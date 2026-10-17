@@ -21,7 +21,7 @@ FS38_PSp49Ext := function()
     K := FS_KnownGroups38();
     S := K[2].group;
     # the proto-essential subgroups and the inclusion N_S(E3) = E1
-    prot := ProtoEssentialSubgroups( S );
+    prot := ProtoEssentialSubgroups( S ).sreps;   # S-class representatives
     E1 := Filtered( prot, E -> Size( E ) = 729 and not IsAbelian( E ) );
     E3 := Filtered( prot, E -> Size( E ) = 81 );
     Say( "proto-essential subgroups: ", List( prot, E -> [ Size( E ), IsElementaryAbelian( E ), Index( Normalizer( S, E ), E ) ] ), "\n" );
