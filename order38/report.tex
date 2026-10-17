@@ -84,8 +84,13 @@ current state is summarised in Section~\ref{sec:status}.
   class groups $2221$ ($7$), $2223$ ($2$), $2224$ ($2$), $2225$ ($1$),
   $2226$ ($3$), and none on the other $31$ groups; all enumerations of
   automizer candidates were complete.  The two Sylow $3$-subgroups of
-  simple groups not identified in the library ($\Alt(18)$, $\PSp_4(9)$) are
-  being treated with the new $\GL_6(3)$ table.  The seven systems on
+  simple groups not identified in the library carry $47$ ($\Alt(18)$) and
+  $25$ ($\PSp_4(9)$) systems (complete enumerations with the $\GL_6(3)$
+  table, Section~\ref{sec:known}); $\F_S(\Alt(18))$, $\F_S(\Sym(18))$,
+  $\F_S(\PSp_4(9))$ are identified among them and the identification of the
+  others (products of systems on $C_3\wr C_3$; the almost simple groups
+  with socle $\PSp_4(9)$) is running; three systems on $\Syl_3(\Alt(18))$
+  and twenty on $\Syl_3(\PSp_4(9))$ are candidates for exotic systems.  The seven systems on
   \texttt{SmallGroup(6561,2221)}
   are identified (three of them are the fusion systems of $\PSL_3(163)$,
   $\PSU_3(647)$, of their extensions by an outer automorphism, and of
@@ -94,9 +99,10 @@ current state is summarised in Section~\ref{sec:status}.
   systems, all candidates for exotic systems (Section~\ref{sec:2225}).
 \item Open: the comparison with the classification of D\'{\i}az--Ruiz--Viruel
   for the two maximal class groups; the groups with a proto-essential
-  subgroup $3^5_{\mathrm e}$, $T\cong C_9$ (no look-up table yet); the Sylow
-  $3$-subgroups of $\mathrm{Alt}(18)$ and $\PSp_4(9)$ (large elementary
-  abelian subgroups, treated last).
+  subgroup $3^5_{\mathrm e}$, $T\cong C_9$ (no look-up table yet); the
+  identification of the remaining systems on the Sylow $3$-subgroups of
+  $\Alt(18)$ and $\PSp_4(9)$ and the comparison with the Parker--Stroth
+  family (Section~\ref{sec:known}).
 \end{itemize}
 
 \section{Conventions and the strategy}\label{sec:strategy}
@@ -801,9 +807,94 @@ $(\mathrm{Sp}_2(9)\times\GL_1(9))/\{\pm1\}$); $\F_S(\mathrm{PGSp}_4(9))$ has
 $\Out_\F(S)\cong C_8\times C_8$ and automisers of order $5760$; $E_3$ is
 essential in neither.
 
-\textcolor{red}{[The enumeration of all saturated fusion systems on these two
-groups (with the complete candidate lists above) and their identification
-with the reference systems is running; results to follow.]}
+\emph{Result for $S=\Syl_3(\Alt(18))$.}  \texttt{AllFusionSystems} (with the
+complete candidate lists above; $65$ Borel subgroups, $45$ minutes) finds
+exactly $47$ saturated fusion systems with $O_3(\F)=1=O^3(\F)$; they are
+listed in Table~\ref{tab:a18}, with the notation $E_1$ ($3^7$ of rank $4$,
+$|\Z(E_1)|=9$), $E_2$ ($3^7$ of rank $5$, $|\Z(E_2)|=81$), $E_3$ (the
+elementary abelian $3^6$) and $E_4$ (the non-abelian $3^6$) for the
+proto-essential subgroups above; $E,E'$ denotes two $\F$-classes of
+essential subgroups of the same type with the same automiser, and
+$E^{(2)}$ one $\F$-class consisting of two $S$-classes.
+By \texttt{IsIsomorphicFusionSystems},
+$\F_{31}=\F_S(\Alt(18))=\F_S(\Alt(19))$ and
+$\F_{44}=\F_S(\Sym(18))=\F_S(\Sym(19))=\F_S(\Alt(20))=\F_S(\Sym(20))$.
+In $44$ of the $47$ systems every essential subgroup contains one of the two
+direct factors $S_1,S_2\cong C_3\wr C_3$ of $S$ (these are $E_1$, $E_2$, $E_4$
+and their images under the automorphism of $S$ interchanging $S_1$ and
+$S_2$); the natural guess is that these are the products $\F'\times\F''$
+of saturated fusion systems $\F',\F''$ on $C_3\wr C_3$ with $O_3=1=O^3$
+(there are seven such systems $\mathcal{W}_1,\dots,\mathcal{W}_7$ on
+\texttt{SmallGroup(81,7)}, among them $\F_{S_1}(\Alt(9))$ and
+$\F_{S_1}(\Sym(9))$), and their ``wreath'' variants in which
+$\Aut_\F(S)$ interchanges $S_1$ and $S_2$ (such as $\F_S(\Alt(9)\wr C_2)$,
+$\F_S(\Sym(9)\wr C_2)$ and the systems of the index-$2$ subgroups of
+$\Sym(9)\wr C_2$).  \textcolor{red}{[The explicit construction of the
+products on $S$ and the comparison with these groups is running
+(\texttt{scripts/reference\_a18\_products.g}); the table will be
+completed from its output.]}  The three remaining systems $\F_{19}$,
+$\F_{27}$, $\F_{28}$ have $E_3$ essential with $\Out_\F(E_3)\cong S_6$ or
+$C_2\times S_6$ (acting on $E_3\cong\mathbb{F}_3^6$ as on the natural
+permutation module, without the sign changes $2^5$, $2^6$ of the
+alternating and symmetric groups) together with $E_4$-type essential
+subgroups; they are not products, no realising group is known to me, and
+they are candidates for exotic systems.
+\input{tables/a18_systems.tex}
+
+\emph{Result for $S=\Syl_3(\PSp_4(9))$.}  \texttt{AllFusionSystems} ($107$
+Borel subgroups, $3.6$ minutes, all candidate enumerations complete) finds
+exactly $25$ saturated fusion systems with $O_3(\F)=1=O^3(\F)$,
+Table~\ref{tab:psp49}.  Here $E_1\cong 9^{1+2}$ is the unipotent radical
+of the stabiliser of a point (the $3^6$ of class $2$ above), $E_2\cong3^6$
+is elementary abelian (the unipotent radical of the Siegel parabolic) and
+$E_3\cong3^4$ is elementary abelian with $N_S(E_3)=E_1$ (it is one of the
+ten abelian subgroups of index $9$ of $E_1$ containing $\Z(E_1)$, namely
+the product of a short root group with the long root group $\Z(E_1)$; the
+other nine are $S$-conjugate to it or not $S$-centric).  Writing
+$E_3=\mathbb{F}_9^2$, the automisers $\Aut_\F(E_3)$ that occur are
+$\SL_2(9)$, $\SL_2(9).2$ and the subgroups of $\Gamma\mathrm{L}_2(9)$
+(order $11520$) containing $\SL_2(9)$ of orders $2880$ and $5760$; the
+automisers of $E_2$ are $\Alt(6){:}C_4$ and groups of order $2880$ ($=|\GL_2(9)/\{\pm1\}|$,
+the Levi factor), $5760$ and $11520$, all contained in
+$N_{\GL_6(3)}(\Alt(6))\cong(C_8\times\mathrm{PGL}_2(9)){:}2$, except in
+$\F_{11}$ and $\F_{18}$, where $\Out_\F(E_2)\cong 2\cdot\PSL_3(4).2$
+(order $80640$) and $2\cdot\PSL_3(4).2^2$ (order $161280$), the subgroups
+of the $\GL_6(3)$ table with perfect residuum $2\cdot\PSL_3(4)<\Omega_6^-(3)$
+acting irreducibly on $E_2$ (recall that $\PSL_3(4)$ has a strongly
+$3$-embedded subgroup).  The systems fall into three groups:
+\begin{itemize}
+\item the five systems $\F_5$, $\F_{13}$, $\F_{16}$, $\F_{20}$, $\F_{23}$
+  with essential subgroups $E_1$, $E_2$: $\F_5=\F_S(\PSp_4(9))$
+  (\texttt{IsIsomorphicFusionSystems}), and the other four should be the
+  fusion systems of $\mathrm{PGSp}_4(9)$, $\PSp_4(9).\langle\varphi\rangle$,
+  $\PSp_4(9).\langle\delta\varphi\rangle$ and
+  $\mathrm{P\Gamma Sp}_4(9)=\Aut(\PSp_4(9))$ ($|\Out_\F(S)|=64,64,64,128$);
+  \textcolor{red}{[the comparison with these four groups, built as
+  permutation groups on the $820$ points of the projective space, is
+  running (\texttt{scripts/reference\_psp49\_ext.g}).]}
+\item ten systems in which $E_3$ is the only essential subgroup
+  ($\F_1$, $\F_2$, $\F_4$, $\F_7$, $\F_9$, $\F_{12}$, $\F_{15}$, $\F_{19}$,
+  $\F_{22}$, $\F_{25}$), one for each of the ten possible pairs
+  $(\Out_\F(S),\Out_\F(E_3))$;
+\item ten systems with essential subgroups $E_2$ and $E_3$ ($\F_3$, $\F_6$,
+  $\F_8$, $\F_{10}$, $\F_{11}$, $\F_{14}$, $\F_{17}$, $\F_{18}$, $\F_{21}$,
+  $\F_{24}$); each of them has a companion in the previous group with the
+  same $\Out_\F(S)$ and the same $\Aut_\F(E_3)$, obtained by discarding
+  $E_2$.
+\end{itemize}
+In the last two groups $E_3$ is essential, so none of these $20$ systems is
+the fusion system of a group with socle $\PSp_4(9)$ (where $E_3$ is not even
+$\F$-centric: it is centralised by the Siegel radical of a second
+parabolic), and I know of no finite group realising any of them; they are
+candidates for exotic systems.  The configuration $E_3\trianglelefteq E_1=N_S(E_3)$
+with $\Aut_\F(E_3)\ge\SL_2(9)$ acting naturally on $E_3\cong\mathbb{F}_9^2$
+is reminiscent of the family of fusion systems on Sylow $p$-subgroups of
+$\mathrm{Sp}_4(p^a)$ constructed by Parker and Stroth \cite{PSt}; the
+comparison with that family (and with the systems with
+$\Out_\F(E_2)\cong2\cdot\PSL_3(4).2$, which have no analogue there as
+far as I remember) is pending, as the paper is not accessible from this
+environment.
+\input{tables/psp49_systems.tex}
 
 \subsection{Groups carrying no fusion system}
 \label{sec:class6none}
@@ -871,6 +962,10 @@ applications to $p$-groups of small order}, Math. Comp. 90 (2021), arXiv:2003.01
 Fischer and Monster sporadic groups II}, arXiv:2607.24674.
 \bibitem{BCGLO} C. Broto, N. Castellana, J. Grodal, R. Levi, B. Oliver,
 \emph{Subgroup families controlling $p$-local finite groups}, Proc. LMS 91 (2005).
+\bibitem{PSt} C. Parker, G. Stroth, \emph{A family of fusion systems related
+to the groups $\mathrm{Sp}_4(p^a)$ and $G_2(p^a)$}, Arch. Math. (Basel) 104 (2015), 311--323.
+\bibitem{PSt2} C. Parker, G. Stroth, \emph{Strongly $p$-embedded subgroups},
+Pure Appl. Math. Q. 7 (2011), 797--858.
 \end{thebibliography}
 
 \end{document}

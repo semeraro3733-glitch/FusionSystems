@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+"""Tables of the saturated fusion systems on Syl_3(Alt(18)) and on
+Syl_3(PSp4(9)) for report.tex.
+
+Reads logs/reference_known_ident.log (the systems, with the identifications
+of F_S(Alt(18)), ... recorded there), logs/reference_a18_products.log (the
+products/wreath identifications) and logs/reference_psp49_ext.log (the five
+almost simple groups with socle PSp4(9)) if present, and writes
+tables/a18_systems.tex and tables/psp49_systems.tex."""
+import os, re, collections
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+KEYS = {"Syl_3(A18)": "a18", "Syl_3(PSp4(9))": "psp49"}
+# names of the proto-essential subgroups, by group
+ENAMES = {
+    "a18": {"3^7 (|Z|=9, cl 3, exp 9)": "E_1", "3^7 (|Z|=81, cl 3, exp 9)": "E_2", "3^6": "E_3", "3^6 (|Z|=27, cl 3, exp 9) #479": "E_4"},
+    "psp49": {"3^6 (|Z|=9, cl 2, exp 3) #469": "E_1", "3^6": "E_2", "3^4": "E_3"},
+}
+GROUPNAMES = {"A6": r"\Alt(6)", "S4": "S_4", "S6": "S_6", "GL(2,3)": r"\GL_2(3)", "SL(2,3)": r"\SL_2(3)",
+              "SL(2,9)": r"\SL_2(9)", "C2": "C_2", "C4": "C_4", "C8": "C_8", "D8": "D_8", "Q8": "Q_8", "QD16": r"\mathrm{SD}_{16}"}
+
+
+def texgroup(s):
+    """StructureDescription -> TeX (C2 x C2 x C2 x S4 -> C_2^3\\times S_4)."""
+    s = s.strip()
+    parts = [p.strip() for p in s.split(" x ")]
+    cnt = collections.OrderedDict()
+    for p in parts:
+        cnt[p] = cnt.get(p, 0) + 1
+    out = []
+    for p, c in cnt.items():
+        p = re.sub(r"\(([^()]*)\)", lambda m: "(" + m.group(1) + ")", p)
+        for k, v in GROUPNAMES.items():
+            p = re.sub(r"(?<![\w\\])" + re.escape(k) + r"(?!\w)", lambda m, v=v: v, p)
+        p = p.replace(" : ", "{:}").replace(" . ", ".")
+        if c > 1:
+            if re.fullmatch(r"C_\d+", p):
+                p = p + "^%d" % c
+            else:
+                p = "(%s)^%d" % (p, c)
+        out.append(p)
+    return r"\times ".join(out)
+
+
+def parse_desc(desc):
+    m = re.match(r"\|Out_F\(S\)\| = (\d+) \((.*)\); essentials: (.*)", desc)
+    out, outdesc, rest = int(m.group(1)), m.group(2), m.group(3)
+    ess = []
+    for part in rest.split("; "):
+        mm = re.match(r"(.*?) \[(\d+) S-class\(es\), N:E=(\d+), Out_F\(E\) = (.*?) of order (\d+)\]", part)
+        if mm:
+            ess.append((mm.group(1).strip(), int(mm.group(2)), int(mm.group(3)), mm.group(4), int(mm.group(5))))
+    return out, outdesc, ess
+
+
+def texess(key, e, mult=1):
+    name, ns, idx, od, oo = e
+    name = ENAMES[key].get(name, name)
+    if od.startswith("order"):
+        od = "[%d]" % oo
+    else:
+        od = texgroup(od)
+    names = ",".join(name + "'" * j for j in range(mult))
+    return "$%s%s{:}\\ %s$" % (names, "" if ns == 1 else "^{(%d)}" % ns, od)
+
+
+def texesslist(key, ess):
+    """identical consecutive entries (same subgroup type, number of S-classes
+    and automiser, i.e. several F-classes of the same kind) are merged."""
+    groups = []
+    for e in ess:
+        k = (e[0], e[1], e[3], e[4])
+        if groups and groups[-1][0] == k:
+            groups[-1][1] += 1
+        else:
+            groups.append([k, 1, e])
+    return "; ".join(texess(key, e, m) for k, m, e in groups)
+
+
+def texident(names):
+    res = []
+    for nm in names:
+        nm = nm.strip()
+        if not nm:
+            continue
+        nm = nm.replace("Alt(", r"\Alt(").replace("Sym(", r"\Sym(")
+        nm = re.sub(r"\bA9\b", r"\\Alt(9)", nm)
+        nm = re.sub(r"\bS9\b", r"\\Sym(9)", nm)
+        nm = nm.replace(" wr C2", r"\wr C_2").replace(" x ", r"\times").replace("meet", r"\cap")
+        nm = nm.replace("PSp4(9)", r"\PSp_4(9)").replace("PGSp4(9)", r"\mathrm{PGSp}_4(9)").replace("PGammaSp4(9)", r"\mathrm{P\Gamma Sp}_4(9)")
+        nm = nm.replace("<delta phi>", r"\langle\delta\varphi\rangle").replace("<delta>", r"\langle\delta\rangle").replace("<phi>", r"\langle\varphi\rangle")
+        nm = nm.replace(" = ", "=")
+        if nm in ("product type", "wreath type (S1, S2 interchanged)", "not of product type"):
+            continue
+        nm = re.sub(r"W(\d+)", r"\\mathcal{W}_{\1}", nm)
+        if nm.startswith("(") and nm.endswith(")") and "diagonal" in nm:
+            nm = nm.replace(" (diagonal)", "")
+        res.append("$" + nm + "$")
+    return ", ".join(res)
+
+
+def main():
+    systems = collections.OrderedDict()
+    ident = collections.defaultdict(list)
+    shape = {}
+    cur = None
+    for line in open(os.path.join(ROOT, "logs", "reference_known_ident.log")):
+        line = line.rstrip("\n")
+        m = re.match(r"(Syl_3\(\w+\(?\d*\)?\)): (\d+) fusion systems", line)
+        if m:
+            cur = KEYS[m.group(1)]
+            systems[cur] = {}
+            continue
+        m = re.match(r"  F(\d+): (.*)", line)
+        if m and cur:
+            systems[cur][int(m.group(1))] = m.group(2)
+            continue
+        m = re.match(r"  F_S\((.*?)\) = \[ (.*?) \]", line)
+        if m and cur:
+            for f in re.findall(r"F(\d+)", m.group(2)):
+                ident[(cur, int(f))].append(m.group(1))
+    for key, fn in [("a18", "reference_a18_products.log"), ("psp49", "reference_psp49_ext.log")]:
+        fn = os.path.join(ROOT, "logs", fn)
+        if not os.path.exists(fn) or key not in systems:
+            continue
+        for line in open(fn):
+            m = re.match(r"F(\d+) \[(.*?)\]: ", line)
+            if m:
+                i = int(m.group(1))
+                for nm in m.group(2).split("; "):
+                    if nm in ("product type", "wreath type (S1, S2 interchanged)", "not of product type"):
+                        shape[(key, i)] = nm
+                    elif nm and nm not in ident[(key, i)]:
+                        ident[(key, i)].append(nm)
+    for key, fname, caption in [
+            ("a18", "a18_systems.tex", r"The $47$ saturated fusion systems on $S=\Syl_3(\Alt(18))$ with $O_3(\F)=1=O^3(\F)$: $\Out_\F(S)$, the essential subgroups (superscript: number of $S$-classes) with $\Out_\F(E)$, and the identification ($\mathcal{W}_i$: the systems on $C_3\wr C_3$ of Section~\ref{sec:known}; a blank entry means no realising group is known)."),
+            ("psp49", "psp49_systems.tex", r"The $25$ saturated fusion systems on $S=\Syl_3(\PSp_4(9))$ with $O_3(\F)=1=O^3(\F)$ (notation as in Table~\ref{tab:a18}; $[n]$: a group of order $n$, see the text).")]:
+        if key not in systems:
+            continue
+        with open(os.path.join(ROOT, "tables", fname), "w") as f:
+            f.write("%% generated by known_table.py\n{\\small\n\\begin{longtable}{clp{7.6cm}p{4.6cm}}\n")
+            f.write("\\caption{%s}\\label{tab:%s}\\\\\n" % (caption, key))
+            f.write("\\toprule\n$\\F$ & $\\Out_\\F(S)$ & essential subgroups${:}\\ \\Out_\\F(E)$ & realised by\\\\\n\\midrule\n\\endfirsthead\n")
+            f.write("\\toprule\n$\\F$ & $\\Out_\\F(S)$ & essential subgroups${:}\\ \\Out_\\F(E)$ & realised by\\\\\n\\midrule\n\\endhead\n\\bottomrule\n\\endfoot\n")
+            for i, desc in sorted(systems[key].items()):
+                out, outdesc, ess = parse_desc(desc)
+                mark = ""
+                if shape.get((key, i)) == "wreath type (S1, S2 interchanged)":
+                    mark = "$^{\\wr}$"
+                elif shape.get((key, i)) == "not of product type":
+                    mark = "$^{*}$"
+                f.write("%d%s & $%s$ & %s & %s\\\\\n" % (i, mark, texgroup(outdesc), texesslist(key, ess), texident(ident.get((key, i), []))))
+            f.write("\\end{longtable}}\n")
+        print(fname, len(systems[key]), "systems;", sum(1 for i in systems[key] if ident.get((key, i))), "identified")
+
+
+if __name__ == "__main__":
+    main()
