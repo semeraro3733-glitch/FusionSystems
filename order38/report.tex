@@ -24,6 +24,8 @@
 \newcommand{\PSL}{\mathrm{PSL}}
 \newcommand{\PGL}{\mathrm{PGL}}
 \newcommand{\PSU}{\mathrm{PSU}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\GU}{\mathrm{GU}}
 \newcommand{\PSp}{\mathrm{PSp}}
 \newcommand{\Sp}{\mathrm{Sp}}
 \newcommand{\Alt}{\mathrm{Alt}}
@@ -59,7 +61,7 @@ current state is summarised in Section~\ref{sec:status}.
 \tableofcontents
 
 \section{Status}\label{sec:status}
-\textcolor{red}{[updated as the work proceeds; last update 18 October 2026, afternoon]}
+\textcolor{red}{[updated as the work proceeds; last update 18 October 2026, evening]}
 \begin{itemize}
 \item Stage 1a (cheap reduction of the $1\,396\,077$ groups): a first run
   was stopped after $17\,600$ groups when the $3$-group test was found to use
@@ -125,15 +127,20 @@ current state is summarised in Section~\ref{sec:status}.
   \texttt{SmallGroup(6561,2221)}
   are identified (three of them are the fusion systems of $\PSL_3(163)$,
   $\PSU_3(647)$, of their extensions by an outer automorphism, and of
-  ${}^3D_4(53)$; the other four are candidates for exotic systems), see
+  ${}^3D_4(53)$, the last identification now proved from the $3$-local
+  structure of ${}^3D_4(q)$; the other four are exotic), see
   Section~\ref{sec:psl3}; the other maximal class groups carry eight more
-  systems, all candidates for exotic systems (Section~\ref{sec:2225}).
-\item Current counts: Stage 1a has processed $77\,000$ groups ($1\,379$
-  survivors, $1\,344$ of them through Stage 1b, which left $96$); Stage 2 has
-  been run for all $96$ Stage 1b survivors and the six Sylow $3$-subgroups of
-  simple groups, and every enumeration is complete (no ``incomplete'' marks
-  remain); the $11$ survivors added in the latest round (library numbers
-  $64639$ to $77878$) carry no fusion system.  The last four survivors to arrive
+  systems, all exotic (Section~\ref{sec:2225}); the comparison with the
+  classification of D\'{\i}az--Ruiz--Viruel and Parker--Semeraro, with a
+  table of the maximal class groups of orders $3^5$ to $3^8$, is in
+  Section~\ref{sec:maxclasslit}.
+\item Current counts: Stage 1a has processed $88\,900$ groups ($1\,836$
+  survivors, $1\,520$ of them through Stage 1b, which left $101$); Stage 2 has
+  been run for $100$ of the $101$ Stage 1b survivors and the six Sylow
+  $3$-subgroups of simple groups, every enumeration is complete (no
+  ``incomplete'' marks remain), and the $15$ survivors added in the latest
+  rounds (library numbers $64639$ to $85921$) carry no fusion system; Stage 2
+  for the last survivor to arrive, $85718$, is running.  The last four survivors to arrive
   ($40744$, $40745$, $40753$, $40817$: candidates a non-abelian $3^7$ with
   $|N_S(E):E|=3$ and a non-abelian $3^6$ with $|N_S(E):E|=9$, whose
   $\Out(E)$ has order $9.6\cdot10^{11}$) carry no fusion system; for the
@@ -143,13 +150,17 @@ current state is summarised in Section~\ref{sec:status}.
   a candidate of $\Out(E)/O_3(\Out(E))\cong2\times\GL_4(3)$, which has
   none), for the $3^7$ by the $t$-closures.  Stage 1b/2 are rerun on the
   new Stage 1a survivors as they arrive.
-\item Open: the comparison with the classification of D\'{\i}az--Ruiz--Viruel
-  for the two maximal class groups; the groups with a proto-essential
+\item Open: the line-by-line comparison of the $15$ systems on the maximal
+  class groups with the tables of D\'{\i}az--Ruiz--Viruel and
+  Parker--Semeraro (the pattern agrees, all $12$ unrealised systems are
+  shown to be exotic, but the papers themselves are not accessible from
+  here; Section~\ref{sec:maxclasslit}); the groups with a proto-essential
   subgroup $3^5_{\mathrm e}$, $T\cong C_9$ (no look-up table yet); the
   look-up tables for elementary abelian proto-essential subgroups of rank
   $7$ (none has occurred so far); the
-  comparison of the twenty unidentified systems on $\Syl_3(\PSp_4(9))$ with
-  the Parker--Stroth family and the question whether the two systems
+  matching of the twenty unidentified systems on $\Syl_3(\PSp_4(9))$ with
+  the classifications of van Beek and Grazian--Parker--Semeraro--van Beek
+  (Clelland--Parker systems), and the question whether the two systems
   $\mathcal{W}_2$, $\mathcal{W}_6$ on $C_3\wr C_3$ (hence $18$ systems on
   $\Syl_3(\Alt(18))$) are exotic (Section~\ref{sec:known}).
 \end{itemize}
@@ -911,49 +922,157 @@ the affected code path.)
 
 \emph{The group ${}^3D_4(q)$.}  The Sylow $3$-subgroups of ${}^3D_4(q)$ for
 $3^3\,\|\,q^2-1$ are also isomorphic to $S$ (Section~\ref{sec:simple}).
-${}^3D_4(53)$ is not available as a permutation or matrix group here, but
-the whole situation has an exact analogue one step down: for $3\,\|\,q^2-1$
-the Sylow $3$-subgroups of ${}^3D_4(q)$, $\PSL_3(q')$ ($9\,\|\,q'-1$) and
-$\PSU_3(q')$ ($9\,\|\,q'+1$) are \texttt{SmallGroup(81,9)}, and
-\texttt{AllFusionSystems} finds on this group again exactly seven systems,
-with the same table as above (three $S$-classes of $V\cong3^2$ with
-$|N_S(V):V|=3$, the same automisers, $|\Out_\F(S)|\in\{2,4\}$); there
-$\F_1=\F_S(\PSL_3(19))=\F_S(\PSU_3(17))$ and
-$\F_4=\F_S({}^3D_4(2))$ (${}^3D_4(2)$ from the library of primitive groups of
+${}^3D_4(53)$ is far beyond a direct computation, but $\F_S({}^3D_4(q))$
+can be read off from the $3$-local structure of $G={}^3D_4(q)$, which is
+uniform in $q$.  Let $3\mid q+1$ (for $3\mid q-1$ replace $\SU_3$ by
+$\SL_3$, $\GU_3$ by $\GL_3$ and $q+1$ by $q-1$ throughout), so that
+$27\,\|\,q+1$, $m:=q^2-q+1$ satisfies $3\,\|\,m$, and
+$|\SU_3(q)|_3=(q+1)_3(q^3+1)_3=3^7$.  We use the following facts from
+Kleidman's determination of the maximal subgroups of ${}^3D_4(q)$
+\cite{Kl88} (for $q=2$ they are visible in the Atlas: $3^{1+2}.2S_4$,
+$3^2{:}2A_4$ and $G_2(2)=U_3(3){:}2$).
+\begin{enumerate}
+\item $G$ has a maximal subgroup $(C_m\circ\SU_3(q)).3.2$ whose subgroup of
+  index two is the centraliser $C_G(z)=(C_m\circ\SU_3(q)).3$ of an element
+  $z$ of order $3$ generating the amalgamated centre $\Z(\SU_3(q))$.  Its
+  order $m|\SU_3(q)|$ has $3$-part $3^8$, so $z$ is $3$-central and we may
+  take $S\le C_G(z)$, $\Z(S)=\langle z\rangle$; this is the subgroup used in
+  Section~\ref{sec:simple} to identify $S$.  The quotient $C_G(z)/C_m$ is
+  $\mathrm{PGU}_3(q)$, the outer $.3$ inducing diagonal automorphisms of
+  $\SU_3(q)$.
+\item $G$ has maximal tori $T_2\cong C_m\times C_m$, forming one conjugacy
+  class, with $N_G(T_2)=T_2.\SL_2(3)$.  One of them lies in $C_G(z)$: the
+  preimage in $C_G(z)$ of the Singer torus $C_m$ of $\mathrm{PGU}_3(q)$ is
+  abelian of order $m^2$, and for $q>2$ the only maximal torus of $G$ whose
+  order is divisible by $m^2$ is $T_2$ (the orders of the maximal tori are
+  $(q^3\pm1)(q\pm1)$, $(q^2\pm q+1)^2$ and $q^4-q^2+1$).  Then
+  $z\in T_2$ and $V:=\Omega_1(O_3(T_2))\cong3^2$ contains $z$.  Since the
+  normaliser of the Singer torus in $\mathrm{PGU}_3(q)$ is $C_m{:}3$, the
+  stabiliser of $z$ in $N_G(T_2)/T_2\cong\SL_2(3)$, which is
+  $N_{C_G(z)}(T_2)/T_2$, has order $3$; so the $\SL_2(3)$-orbit of $z$ has
+  length $8$, i.e.\ \emph{every non-trivial element of $V$ is $G$-conjugate
+  to $z$} (and $\SL_2(3)$ acts faithfully on $V$).
+\item $G\ge G_2(q)$, and $G_2(q)$ has a maximal subgroup $\SU_3(q){:}2$
+  whose outer involution induces the field automorphism of $\SU_3(q)$.
+\end{enumerate}
+Let $E\le\SU_3(q)$ be the Heisenberg group generated by the permutation
+matrix $w$ of a $3$-cycle and $d=\mathrm{diag}(1,\omega,\omega^2)$, $\omega$
+a primitive cube root of unity in $\mathbb{F}_{q^2}$ (both are unitary as
+$3\mid q+1$); $E\cong3^{1+2}_+$ and $\Z(E)=\langle z\rangle$.  Since
+$9\mid q+1$, $\PSU_3(q)$ contains the Hessian group $3^2{:}\SL_2(3)$
+(Mitchell), that is, $N_{\SU_3(q)}(E)=E.\SL_2(3)$ induces
+$\Sp(E/\Z(E))=\SL_2(3)$ on $E/\Z(E)$; the field automorphism fixes $w$ and
+inverts $d$ (as $\omega^q=\omega^{-1}$), so it normalises $E$ and acts on
+$E/\Z(E)$ with determinant $-1$.  Hence $N_{G_2(q)}(E)$, and a fortiori
+$N_G(E)$, induces the full group $\GL_2(3)=\Out(E)$ on $E$.  Next,
+$C_G(E)\le C_G(z)$, and an element of $C_G(z)$ centralising $E$ induces on
+$\SU_3(q)$ an automorphism which is trivial on $E$; as $E$ is absolutely
+irreducible on the natural module, $C_{\GU_3(q)}(E)$ consists of scalars, so
+the induced automorphism is trivial, and no element of the outer $.3$
+(which induces diagonal automorphisms) centralises $E$.  Thus
+$C_G(E)=C_m\circ\Z(E)$ has $3$-part $\Z(E)$, i.e.\ $E$ is centric in
+$\F:=\F_S(G)$, and $E$ is $\F$-essential with $\Out_\F(E)\cong\GL_2(3)$.
+Finally, $\F$ is saturated; $O^3(\F)=\F$, because the hyperfocal subgroup
+of $\F_S(G)$ is $S\cap O^3(G)=S$; and $O_3(\F)=1$: a non-trivial normal
+subgroup $Q$ of $\F$ lies in the essential subgroup $E$ and is
+$\Aut_\F(E)$-invariant, so $Q\in\{\langle z\rangle,E\}$; $E$ is not normal
+in $S$, and if $\langle z\rangle$ were normal in $\F$, every $\F$-morphism
+$\langle z\rangle\to\langle x\rangle$ would extend to one mapping
+$\langle z\rangle$ to itself, so that $z^G\cap S\subseteq\langle z\rangle$,
+whereas by (2) $S$ contains a $G$-conjugate of $V$, a subgroup of order $9$
+all of whose non-trivial elements are conjugate to $z$.  So
+$\F_S({}^3D_4(q))$ is one of the seven systems above, and since $\F_4$ is
+the only one of them in which an extraspecial subgroup is essential,
+\[
+\F_S({}^3D_4(q))=\F_4\qquad\text{for every $q$ with $3^3\,\|\,q^2-1$.}
+\]
+(For $3\,\|\,q^2-1$ the direct computation for ${}^3D_4(2)$ confirms the
+picture one step down: \texttt{SmallGroup(81,9)} carries again exactly
+seven systems with the same table, $\F_1=\F_S(\PSL_3(19))=\F_S(\PSU_3(17))$,
+and $\F_S({}^3D_4(2))$ (${}^3D_4(2)$ from the library of primitive groups of
 degree $819$; \texttt{scripts/reference\_3d4.g},
-\texttt{logs/reference\_3d4.log}).  Since the $3$-local structure of
-${}^3D_4(q)$ which produces the essential subgroups (the normaliser
-$(q^2+\epsilon q+1)^2{:}\SL_2(3)$ of a maximal torus, the subgroup
-$(q^2+\epsilon q+1)\circ\SL_3^\epsilon(q)).3$ containing $S$, and the
-subgroups $G_2(q)\supset\SL_3^\epsilon(q).2$ which contain
-$3^{1+2}_+{:}\GL_2(3)$-type normalisers) does not depend on the
-$3$-adic valuation of $q^2-1$, we identify $\F_4$ with
-$\F_S({}^3D_4(q))$, $3^3\,\|\,q^2-1$.  \textcolor{red}{[A direct
-computation of $\F_S({}^3D_4(53))$, e.g.\ from an explicit construction of
-${}^3D_4(53)$ in $\Omega_8^+(53^3)$ by twisted root subgroups, would make
-this rigorous.]}
+\texttt{logs/reference\_3d4.log}) is the system with an essential
+$3^{1+2}_+$, whose normaliser is the maximal subgroup $3^{1+2}.2S_4$.)
 
-\emph{Exotic systems.}  To our knowledge the almost simple groups with a
-Sylow $3$-subgroup isomorphic to $S$ are $\PSL_3(q)$, $\PSU_3(q)$ (with
-$3^4\,\|\,q\mp1$), their extensions by an outer automorphism of order
-$2$, and ${}^3D_4(q)$ with $3^3\,\|\,q^2-1$, so that $\F_2$, $\F_3$, $\F_6$
-and $\F_7$ are candidates for exotic fusion systems; the same four shapes
-are the unrealised ones on \texttt{SmallGroup(81,9)}.  Saturated fusion
-systems on $3$-groups of maximal class were classified by D\'{\i}az, Ruiz
-and Viruel (\emph{All $p$-local finite groups of rank two for odd prime
-$p$}, Trans.\ AMS 359 (2007)), who found exotic systems on these groups;
-\textcolor{red}{the comparison of $\F_2$, $\F_3$, $\F_6$, $\F_7$ with their
-table is still to be made (the paper could not be accessed from the
-computing environment).}
+\emph{Exotic systems.}\label{par:exotic2221}  By Section~\ref{sec:simple}
+the simple groups with a Sylow $3$-subgroup isomorphic to $S$ are
+$\PSL_3(q)$ ($3^4\,\|\,q-1$), $\PSU_3(q)$ ($3^4\,\|\,q+1$) and ${}^3D_4(q)$
+($3^3\,\|\,q^2-1$).  We claim that $\F_2$, $\F_3$, $\F_6$ and $\F_7$ are
+exotic, and that the same argument proves the eight systems of
+Section~\ref{sec:2225} exotic.  Let $G$ be a finite group with
+$S\in\Syl_3(G)$ and $\F_S(G)=\F$, where $\F$ is one of the systems found on
+a maximal class group of order $3^8$.  Factoring out $O_{3'}(G)$ does not
+change $\F_S(G)$, so we may assume $O_{3'}(G)=1$; and
+$O_3(G)\le O_3(\F)=1$.  Hence $F^*(G)=E(G)$ is a direct product of
+non-abelian simple groups of order divisible by $3$, and
+$S\cap E(G)\in\Syl_3(E(G))$.  As $S$ has rank two, $E(G)$ has at most two
+components; if it had two, their Sylow $3$-subgroups would be cyclic and
+normalised by $S$ (an element of $S$ interchanging them would generate with
+them a copy of $C_3\wr C_3$, of rank three), so $S\cap E(G)$ would be
+abelian and $G/E(G)$ would embed in $\Out(L_1)\times\Out(L_2)$, which is
+abelian for simple groups with cyclic Sylow $3$-subgroups ($\PSL_2(q)$,
+$\PSL_3(q)$ with $3\mid q+1$, $\PSU_3(q)$ with $3\mid q-1$, $J_1$); but
+$O^3(\F)=\F$ means that the hyperfocal subgroup $S\cap O^3(G)$ is $S$, so
+$SE(G)/E(G)\le O^3(G/E(G))$, which is a $3'$-group when $G/E(G)$ is abelian,
+and $S\le E(G)$ would be abelian.  So $E(G)=L$ is simple, $C_G(L)=1$ and
+$L\le G\le\Aut(L)$ with $|S:S\cap L|\in\{1,3\}$.
 
-\subsection{The other groups of maximal class: \texttt{SmallGroup(6561,}$n$\texttt{)}, $n=2222,\dots,2226$}
+If $S\le L$ then $S\cong\texttt{SmallGroup(6561,2221)}$ and $L$ is one of
+the three groups above, $G/L$ is a $3'$-subgroup of $\Out(L)$, and
+$\Out_G(S)$ is a $3'$-group containing $\Out_L(S)$ inside the $3'$-part
+$C_2^2$ of $\Out(S)$ (recall $|\Aut(S)|=2^2\cdot3^{13}$).  If
+$\Out_G(S)=\Out_L(S)$ then $N_G(S)=N_L(S)C_G(S)$, so $G=LC_G(S)$ by the
+Frattini argument and $\F_S(G)=\F_S(L)$; this is always the case for
+$L={}^3D_4(q)$, where $\Out_L(S)\cong C_2^2$ already, giving $\F_4$.  For
+$L=\PSL_3(q)$, $\PSU_3(q)$ the remaining case is $\Out_G(S)\cong C_2^2$,
+where $\F_S(G)\supseteq\F_S(L)=\F_1$; the three subgroups $V_i$ are then
+still centric ($|G:L|$ is prime to $3$) with $\Aut_{\F_S(G)}(V_i)\ge\SL_2(3)$,
+so all three are essential in $\F_S(G)$, and $\F_5$ is the only system with
+$|\Out_\F(S)|=4$ in which this happens.  Thus $\F_S(G)\in\{\F_1,\F_4,\F_5\}$.
+
+If $|S:S\cap L|=3$ then $3$ divides $|\Out(L)|$, and the Sylow $3$-subgroup
+$S\cap L$ of $L$ is a maximal subgroup of a maximal class group of order
+$3^8$: it has order $3^7$, rank two, exponent dividing $81$, and it is
+either $A\cong C_{27}\times C_{81}$ or non-abelian with an abelian subgroup
+of index $3$.  Running through the simple groups (as in
+Section~\ref{sec:simple}): the simple groups with an abelian Sylow
+$3$-subgroup of rank two have homocyclic Sylow $3$-subgroups
+($C_{3^a}^2$: $\PSp_4(q)$, $\PSL_4^\epsilon(q)$ and $\PSL_5^\epsilon(q)$
+with $3\mid q+\epsilon$, and the alternating and sporadic groups with Sylow
+$3$-subgroup $3^2$), which excludes $A$; the simple groups whose Sylow
+$3$-subgroups have order $3^7$ and rank two are $G_2(q)$ with
+$27\,\|\,q\mp1$ and ${}^2F_4(2^9)$, both with Sylow $3$-subgroup
+$C_{27}^2\rtimes C_3$ (alternating groups have no Sylow $3$-subgroup of
+order $3^7$; the sporadic groups with $|L|_3=3^7$, namely $Suz$, $Ly$ and
+$Co_3$, have $3$-rank $5$; in characteristic $3$ only $\PSL_2(3^7)$, of rank
+$7$; and the other groups of Lie type are excluded by their orders or
+ranks).  Both have cyclic outer automorphism groups, so $G/L$ is cyclic,
+$O^3(G/L)$ is a $3'$-group, and $S\le O^3(G)$ forces $S\le L$, a
+contradiction.  Consequently a group realising any of the fifteen systems
+on the maximal class groups of order $3^8$ is almost simple with socle
+$\PSL_3(q)$, $\PSU_3(q)$ or ${}^3D_4(q)$ containing $S$, hence
+$S\cong\texttt{SmallGroup(6561,2221)}$ and the system is $\F_1$, $\F_4$ or
+$\F_5$.  \emph{The systems $\F_2$, $\F_3$, $\F_6$, $\F_7$ and the eight
+systems of Section~\ref{sec:2225} are exotic} (given the classification of
+the finite simple groups, which underlies the lists of simple groups used
+here).  The same four shapes are the unrealised ones among the seven
+systems on \texttt{SmallGroup(81,9)}, where the list of simple groups with
+this Sylow $3$-subgroup is again $\PSL_3(q)$, $\PSU_3(q)$, ${}^3D_4(q)$.
+The comparison with the classification of D\'{\i}az--Ruiz--Viruel and
+Parker--Semeraro is made in Section~\ref{sec:maxclasslit}.
+
+\subsection{The other groups of maximal class: \texttt{SmallGroup(6561,}$n$\texttt{)}, $n=2222,\dots,2227$}
 \label{sec:2225}
 
-The six groups of maximal class and order $3^8$ are
-\texttt{SmallGroup(6561,}$n$\texttt{)}, $2221\le n\le2226$; all have
+The seven groups of maximal class and order $3^8$ (Blackburn: seven for
+even and six for odd exponent at least $5$) are
+\texttt{SmallGroup(6561,}$n$\texttt{)}, $2221\le n\le2227$; all have
 $|\Z(S)|=3$, two generators, exponent $81$ and $|\Aut(S)|=2^a\cdot3^{b}$
-with $a\le2$.  The first four have an abelian maximal subgroup
-$A\cong C_{27}\times C_{81}$, the last two have none.  They are
+with $a\le2$.  In the first four the subgroup
+$\gamma_1(S)=C_S(\gamma_2(S)/\gamma_4(S))$ is an abelian maximal subgroup
+$A\cong C_{27}\times C_{81}$; in the last three $\gamma_1(S)$ is
+non-abelian with $\gamma_1(S)'=\Z(S)$ and $\gamma_1(S)/\gamma_1(S)'\cong
+C_{27}^2$, and there is no abelian maximal subgroup.  They are
 distinguished by the orders of the elements outside $\gamma_1(S)$ (for
 $n\le2224$ this is $A$): all of order $3$ for $2221$, all of order $9$ for
 $2222$ (which therefore has no rank two $S$-centric subgroup outside $A$
@@ -981,10 +1100,112 @@ $n$ & $|\Aut(S)|$ & $\F$ & $\Out_\F(S)$ & essential subgroups, $\Out_\F(E)$ & re
 (For $2226$ the systems $2$ and $3$ are not isomorphic: the two $S$-classes
 of rank two essential subgroups are not interchanged by $\Aut(S)$.)  None of
 these groups is a Sylow $3$-subgroup of a finite simple group (the
-maximal class case of Section~\ref{sec:simple} is \texttt{2221} only), so
-all eight systems are candidates for exotic fusion systems; \textcolor{red}{to
-be compared with the tables of D\'{\i}az--Ruiz--Viruel, which cover all
-$3$-groups of maximal class.}
+maximal class case of Section~\ref{sec:simple} is \texttt{2221} only), and
+the argument of Section~\ref{sec:psl3} (paragraph \emph{Exotic systems})
+shows that no finite group at all realises them: \emph{all eight systems
+are exotic}.
+
+\subsection{The maximal class groups of orders $3^5$ to $3^8$ and the classification of D\'{\i}az--Ruiz--Viruel and Parker--Semeraro}
+\label{sec:maxclasslit}
+
+Saturated fusion systems on $3$-groups of maximal class and rank two (all
+maximal class $3$-groups of order at least $3^5$ have rank two) were
+classified by D\'{\i}az, Ruiz and Viruel \cite[Theorem~5.10]{DRV07}, and the
+classification was completed by Parker and Semeraro \cite{PS19}, who found
+two misstatements in \cite{DRV07} (one of them the assertion that all
+elements of $S\setminus\gamma_1(S)$ have order $9$ when Blackburn's
+parameter $\delta$ is non-zero) and the systems missing because of them;
+Appendix~B of the memoir of Grazian and Parker \cite{GP25} describes all
+saturated fusion systems on maximal class $3$-groups.  In the notation
+$S=B(r;\beta,\gamma,\delta)$ of \cite{PS19}, $|S|=3^r$, their Theorem~1.1
+says that for $r\ge5$ and $\F$ with at least one class of essential
+subgroups either $\F$ is one of the systems of \cite[Theorem~5.10]{DRV07},
+or $\beta\neq0$ and $\F$ is one of a short list of systems whose essential
+subgroups form one or two $\F$-classes of rank two subgroups
+$\langle s,s_{r-1}\rangle$ with $\Aut_\F\cong\SL_2(3)$ and $|\Out_\F(S)|=2$;
+the latter are exotic, and the smallest of them were found during the
+computer classification of the fusion systems on groups of order at most
+$1000$ in \cite{PS}.  Their Lemma~4.4 states that $\gamma_1(S)$ can be
+essential only for odd $r$.  \textcolor{red}{Only the abstracts,
+introductions and fragments of \cite{DRV07,PS19,GP25} could be consulted
+from the computing environment (through a search engine; the papers
+themselves cannot be downloaded), so the comparison is made at the level
+of the pattern of the classification rather than line by line against
+their tables, and the parameters $(\beta,\gamma,\delta)$ are not matched to
+library numbers.}
+
+To compare, the enumeration of this report was run on all groups of
+maximal class of orders $3^5$, $3^6$, $3^7$ and $3^8$
+(\texttt{scripts/check\_maxclass.g}, log \texttt{logs/maxclass\_3n.log};
+at most $30$ seconds per group).  The result is in the following table,
+where $\gamma_1=\gamma_1(S)$ and the last column gives the number of
+saturated fusion systems with $O_3(\F)=1=O^3(\F)$; the systems on the
+groups of order $3^6$ agree with Parker's data file \texttt{All3to6}
+(paragraph \emph{Validation against the data of Parker--Semeraro} in
+Section~\ref{sec:strategy}).
+\begin{center}
+\begin{tabular}{clllcl}
+\toprule
+$r$ & $S$ & $|\Aut(S)|$ & $\gamma_1$ & orders in $S\setminus\gamma_1$ & systems\\
+\midrule
+5 & \texttt{243,26} & $2^2\cdot3^7$ & $C_9^2$ & $3$ & $7$ (all with $|\Out_\F(S)|=4$; see text)\\
+5 & \texttt{243,25} & $2\cdot3^6$ & $C_9^2$ & $3,9$ & $0$\\
+5 & \texttt{243,28}, \texttt{30} & $2\cdot3^6$ & non-abelian & $3,9$ & $0$, $0$\\
+5 & \texttt{243,27}, \texttt{29} & $2\cdot3^{7}$, $2\cdot3^6$ & abelian, non-ab. & $9$ & $0$, $0$\\
+\midrule
+6 & \texttt{729,95} & $2^2\cdot3^9$ & $C_9\times C_{27}$ & $3$ & $7$ (table of Section~\ref{sec:psl3})\\
+6 & \texttt{729,97}, \texttt{98} & $2^2\cdot3^8$ & $C_9\times C_{27}$ & $3,9$ & $2$, $2$ (one $V$: $\SL_2(3)$, $C_2$; $\GL_2(3)$, $C_2^2$)\\
+6 & \texttt{729,99} & $2\cdot3^8$ & non-abelian & $3,9$ & $1$ (one $V$: $\SL_2(3)$, $C_2$)\\
+6 & \texttt{729,100} & $2\cdot3^8$ & non-abelian & $3,9$ & $3$ ($V_1,V_2$; $V_1$; $V_2$: $\SL_2(3)$, $C_2$)\\
+6 & \texttt{729,96}, \texttt{101} & $2\cdot3^9$, $2\cdot3^8$ & abelian, non-ab. & $9$ & $0$, $0$\\
+\midrule
+7 & \texttt{2187,386} & $2^2\cdot3^{11}$ & $C_{27}^2$ & $3$ & $7$ (same table as \texttt{243,26})\\
+7 & \texttt{2187,388} & $2\cdot3^{10}$ & $C_{27}^2$ & $3,9$ & $0$\\
+7 & \texttt{2187,389}, \texttt{390} & $2\cdot3^{10}$ & non-abelian & $3,9$ & $0$, $0$\\
+7 & \texttt{2187,387}, \texttt{391} & $2\cdot3^{11}$, $2\cdot3^{10}$ & abelian, non-ab. & $9$ & $0$, $0$\\
+\midrule
+8 & \texttt{6561,2221} & $2^2\cdot3^{13}$ & $C_{27}\times C_{81}$ & $3$ & $7$ (Section~\ref{sec:psl3})\\
+8 & \texttt{6561,2223}, \texttt{2224} & $2^2\cdot3^{12}$ & $C_{27}\times C_{81}$ & $3,9$ & $2$, $2$ (as \texttt{729,97}, \texttt{98})\\
+8 & \texttt{6561,2225} & $2\cdot3^{12}$ & non-abelian & $3,9$ & $1$ (as \texttt{729,99})\\
+8 & \texttt{6561,2226} & $2\cdot3^{12}$ & non-abelian & $3,9$ & $3$ (as \texttt{729,100})\\
+8 & \texttt{6561,2222}, \texttt{2227} & $2\cdot3^{13}$, $2\cdot3^{12}$ & abelian, non-ab. & $9$ & $0$, $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The picture is uniform in the parity of $r$, as the classification
+predicts.  For odd $r$ only the group with abelian $\gamma_1(S)$ and all
+elements outside $\gamma_1(S)$ of order $3$ carries fusion systems, seven
+of them, all with $\Out_\F(S)\cong C_2^2$, and $\gamma_1(S)\cong C_{3^k}^2$
+is essential with $\Out_\F(\gamma_1(S))\cong\GL_2(3)$ in five of them (the
+essential subgroups, up to $\F$-conjugacy, are $\gamma_1(S)$ together with
+$\{E,E'\}$, $\{E',V\}$, $\{V\}$, $\{E'\}$, $\{E\}$, and without
+$\gamma_1(S)$: $\{E',V\}$ and $\{V\}$, where $E$, $V$ are an extraspecial
+and a rank two subgroup with $\Out_\F\cong\GL_2(3)$ and $E'$ is an
+$\F$-class of extraspecial subgroups consisting of two $S$-classes with
+$\Out_\F(E')\cong\SL_2(3)$); the groups of order $3^5$ and $3^7$ are the
+Sylow $3$-subgroups of $G_2(q)$, ${}^3D_4(q)$ and ${}^2F_4(q)$ for
+$9\,\|\,q\mp1$, respectively $27\,\|\,q\mp1$, which realise some of these
+systems (not pursued here).  For even $r$ the subgroup $\gamma_1(S)$ is never
+essential (in accordance with \cite[Lemma~4.4]{PS19}; indeed for $r$ even
+$\gamma_1(S)$ is not homocyclic and $\Aut(\gamma_1(S))$ has a normal Sylow
+$3$-subgroup), the five groups with elements of order $3$ outside
+$\gamma_1(S)$ carry $7$, $2$, $2$, $1$, $3$ systems, with identical tables
+for $r=6$ and $r=8$, and the four systems on the two groups with
+non-abelian $\gamma_1(S)$ (\texttt{729,99}, \texttt{729,100},
+\texttt{6561,2225}, \texttt{6561,2226}) are exactly of the shape of the
+systems added by \cite[Theorem~1.1]{PS19}: one or two $\F$-classes of
+essential subgroups $V\cong3^2$ generated by $\Z(S)$ and an element of order
+$3$ outside $\gamma_1(S)$, $\Aut_\F(V)\cong\SL_2(3)$ and $|\Out_\F(S)|=2$.
+The eleven systems on the groups with abelian $\gamma_1(S)$ and even $r$
+belong to \cite[Theorem~5.10]{DRV07}: $\F_1$, $\F_4$, $\F_5$ of
+Section~\ref{sec:psl3} are realised by $\PSL_3(q)$, $\PSU_3(q)$, ${}^3D_4(q)$
+and the extensions of the first two by the graph automorphism, and the
+other eight (four on \texttt{2221}, two each on \texttt{2223} and
+\texttt{2224}) are exotic by the argument of Section~\ref{sec:psl3}; so
+are the four systems on \texttt{2225} and \texttt{2226}, as \cite{PS19}
+state for theirs.  In total the maximal class groups of order $3^8$ carry
+$15$ saturated fusion systems with $O_3(\F)=1=O^3(\F)$, of which $3$ are
+realised by finite groups and $12$ are exotic.
 
 \subsection{\texttt{SmallGroup(6561,3016)}: two maximal subgroups as candidates, no fusion system}
 \label{sec:3016}
@@ -1229,11 +1450,27 @@ $\F$-centric: it is centralised by the Siegel radical of a second
 parabolic), and I know of no finite group realising any of them; they are
 candidates for exotic systems.  The configuration $E_3\trianglelefteq E_1=N_S(E_3)$
 with $\Aut_\F(E_3)\ge\SL_2(9)$ acting naturally on $E_3\cong\mathbb{F}_9^2$
-is reminiscent of the family of fusion systems on Sylow $p$-subgroups of
-$\mathrm{Sp}_4(p^a)$ constructed by Parker and Stroth \cite{PSt}; the
-comparison with that family (and with the systems with
-$\Out_\F(E_2)\cong2\cdot\PSL_3(4).2$, which have no analogue there as
-far as I remember) is pending, as the paper is not accessible from this
+is of the kind studied by Clelland and Parker \cite{CP10}, who constructed
+two infinite families of exotic fusion systems on the Sylow $p$-subgroups
+of $\SL_3(q)$ and of $\mathrm{Sp}_4(q)$ ($q=p^n>p$) by amalgams of parabolic
+subgroups with Levi factor $\SL_2(q)$, and by Grazian, Parker, Semeraro and
+van Beek \cite{GPSvB26}, who classify the simple fusion systems on the
+``polynomial $p$-groups'' $S_\Lambda(q)$, a family containing the Sylow
+$p$-subgroups of $\mathrm{Sp}_4(q)$, and find the Clelland--Parker systems,
+the Henke--Shpectorov system and a new infinite family of exotic systems.
+Van Beek \cite{vB24} determined all saturated fusion systems on Sylow
+$p$-subgroups of rank two simple groups of Lie type in characteristic $p$
+and shows that exotic ones occur only for $\PSL_3(p)$, $G_2(p)$ and
+$\mathrm{Sp}_4(p^n)$.  The twenty systems above are therefore to be matched
+with the systems on $\Syl_3(\mathrm{Sp}_4(9))$ in \cite{vB24,GPSvB26}
+(including the non-simple ones, as the enumeration here imposes only
+$O_3(\F)=1=O^3(\F)$); \textcolor{red}{only the abstracts of these papers
+could be consulted from the computing environment, so this matching, in
+particular for the ten systems with $\Out_\F(E_2)\cong2\cdot\PSL_3(4).2$ or
+larger, remains to be done.}  The family of Parker and Stroth \cite{PSt},
+mentioned in an earlier version of this paragraph, exists only for
+$p\ge5$ (its $p$-group contains an extraspecial group of order $p^{p-2}$
+of index $p$) and is not relevant here.
 environment.
 \input{tables/psp49_systems.tex}
 
@@ -1312,6 +1549,20 @@ Series 407, Cambridge University Press, 2013.
 subgroups of classical groups}, GAP package, \texttt{github.com/gap-packages/ClassicalMaximals}.
 \bibitem{PSt2} C. Parker, G. Stroth, \emph{Strongly $p$-embedded subgroups},
 Pure Appl. Math. Q. 7 (2011), 797--858.
+\bibitem{DRV07} A. D\'{\i}az, A. Ruiz, A. Viruel, \emph{All $p$-local finite
+groups of rank two for odd prime $p$}, Trans. Amer. Math. Soc. 359 (2007), 1725--1764.
+\bibitem{PS19} C. Parker, J. Semeraro, \emph{Fusion systems on maximal class
+$3$-groups of rank two revisited}, Proc. Amer. Math. Soc. 147 (2019), 3773--3786, arXiv:1809.01957.
+\bibitem{GP25} V. Grazian, C. Parker, \emph{Saturated fusion systems on
+$p$-groups of maximal class}, Mem. Amer. Math. Soc. 307 (2025), no. 1549, arXiv:2011.05011.
+\bibitem{Kl88} P. B. Kleidman, \emph{The maximal subgroups of the Steinberg
+triality groups ${}^3D_4(q)$ and of their automorphism groups}, J. Algebra 115 (1988), 182--199.
+\bibitem{CP10} M. Clelland, C. Parker, \emph{Two families of exotic fusion
+systems}, J. Algebra 323 (2010), 287--304.
+\bibitem{vB24} M. van Beek, \emph{Fusion systems and rank $2$ simple groups of
+Lie type}, Forum Math. Sigma 12 (2024), e102, arXiv:2302.02222.
+\bibitem{GPSvB26} V. Grazian, C. Parker, J. Semeraro, M. van Beek, \emph{Fusion
+systems related to polynomial representations of $\SL_2(q)$}, J. London Math. Soc. 113 (2026), arXiv:2502.20873.
 \end{thebibliography}
 
 \end{document}
