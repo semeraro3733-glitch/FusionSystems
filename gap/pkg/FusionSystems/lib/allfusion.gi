@@ -176,6 +176,12 @@ InstallGlobalFunction( FS_FusionSystemsForBorel, function( S, borel, proto, clas
     for j in [ 1 .. Length( Pess ) ] do
         if IsIdenticalObj( Pess[j], proto.autreps[ Plabel[j] ] ) and IsOne( Ptheta[j] ) then
             candsrc[j] := classcands[ Plabel[j] ];
+        elif IsRecord( classcands[ Plabel[j] ] ) and IsBound( classcands[ Plabel[j] ].kind ) and classcands[ Plabel[j] ].kind = "closures" then
+            hP := FS_AutHandle( proto.autreps[ Plabel[j] ] );
+            hQ := FS_AutHandle( Pess[j] );
+            candsrc[j] := rec( kind := "closures",
+                               closures := List( classcands[ Plabel[j] ].closures, A -> FS_TransportCandidate( A, hP, hQ, Ptheta[j] ) ),
+                               extra := List( classcands[ Plabel[j] ].extra, A -> FS_TransportCandidate( A, hP, hQ, Ptheta[j] ) ) );
         elif IsRecord( classcands[ Plabel[j] ] ) then
             hP := FS_AutHandle( proto.autreps[ Plabel[j] ] );
             hQ := FS_AutHandle( Pess[j] );

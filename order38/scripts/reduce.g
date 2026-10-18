@@ -195,7 +195,44 @@ for n in [ 2 .. 6 ] do
             FS38_GLTableTypes[n] := Set( List( FS38_GLTables[n], r -> r.Ttype ) );
         fi;
     fi;
+    # the t-closure tables for cyclic T of order 3 (gl_c3_tables.g), n >= 5
+    f := Concatenation( "/home/user/FusionSystems/order38/data/gl", String( n ), "_c3_table.g" );
+    if n >= 5 and IsExistingFile( f ) then
+        Read( f );
+        if not IsBound( FS38_GLTables[n] ) then
+            FS38_GLIso[n] := IsomorphismPermGroup( GL( n, 3 ) );
+            FS38_GLGroups[n] := Image( FS38_GLIso[n] );
+            FS38_GLTables[n] := [];
+            FS38_GLTableTypes[n] := [];
+        fi;
+        for r in ValueGlobal( Concatenation( "GLTABLE_C3_", String( n ) ) ) do
+            if Length( r.incomplete ) > 0 then continue; fi;     # only complete rows are used
+            Add( FS38_GLTables[n], rec( Ttype := "C3", jordan := r.jordan,
+                Tmats := List( r.Tmats, m -> ImmutableMatrix( GF( 3 ), m * One( GF( 3 ) ) ) ),
+                T := Image( FS38_GLIso[n], Group( List( r.Tmats, m -> ImmutableMatrix( GF( 3 ), m * One( GF( 3 ) ) ) ) ) ),
+                cands := fail,
+                closures := List( r.closures, c -> List( c.gens, m -> ImmutableMatrix( GF( 3 ), m * One( GF( 3 ) ) ) ) ) ) );
+        od;
+        FS38_GLTableTypes[n] := Union( FS38_GLTableTypes[n], Set( List( FS38_GLTables[n], r -> r.Ttype ) ) );
+        FS38_GLAdmissible[n] := List( Filtered( FS38_GLTables[n], r -> ( IsBound( r.closures ) and Length( r.closures ) > 0 ) or ( IsList( r.cands ) and Length( r.cands ) > 0 ) ), r -> r.T );
+        FS38_GLAdmissibleMats[n] := List( Filtered( FS38_GLTables[n], r -> ( IsBound( r.closures ) and Length( r.closures ) > 0 ) or ( IsList( r.cands ) and Length( r.cands ) > 0 ) ), r -> r.Tmats );
+    fi;
 od;
+
+# a conjugating matrix g with g^-1 <t0> g = <t> for cyclic T of order 3
+# (t0, t unipotent: conjugate iff isomorphic as modules for <t>)
+FS38_CyclicConjugator := function( t0, t )
+    local M1, M2, X, s;
+    for s in [ t, t^-1 ] do
+        M1 := GModuleByMats( [ t0 ], GF( 3 ) ); M2 := GModuleByMats( [ s ], GF( 3 ) );
+        X := MTX.IsomorphismModules( M1, M2 );
+        if X = fail then continue; fi;
+        X := ImmutableMatrix( GF( 3 ), X );
+        if X^-1 * t0 * X = s then return X; fi;
+        if X * t0 * X^-1 = s then return X^-1; fi;
+    od;
+    return fail;
+end;
 
 # Aut_S(E) as a matrix group on the elementary abelian group E
 FS38_AutSMatrices := function( S, E, N )
@@ -224,7 +261,10 @@ FS38_TableCandidates := function( S, P )
     Tp := Image( FS38_GLIso[n], Tmat );
     for r in FS38_GLTables[n] do
         if Size( r.T ) <> Size( Tp ) then continue; fi;
-        if n >= 5 then
+        if n >= 5 and Size( Tp ) = 3 then
+            gmat := FS38_CyclicConjugator( r.Tmats[1], First( GeneratorsOfGroup( Tmat ), x -> not IsOne( x ) ) );
+            if gmat = fail then continue; fi;
+        elif n >= 5 then
             gmat := FS38_ModuleConjugator( r.Tmats, GeneratorsOfGroup( Tmat ) );
             if gmat = fail then continue; fi;
         else
@@ -234,6 +274,15 @@ FS38_TableCandidates := function( S, P )
         fi;
         pcgs := Pcgs( P );
         res := [];
+        if IsBound( r.closures ) then
+            # a closure row: return the t-closures as a record (the candidates
+            # K Q are formed with the Borel data by the package)
+            for H in r.closures do
+                mats := List( H, m -> gmat^-1 * m * gmat );
+                Add( res, List( mats, m -> GroupHomomorphismByImagesNC( P, P, pcgs, List( [ 1 .. n ], i -> PcElementByExponentsNC( pcgs, List( m[i], IntFFE ) ) ) ) ) );
+            od;
+            return rec( kind := "closures", closures := res, extra := [] );
+        fi;
         for H in r.cands do
             mats := List( H, m -> gmat^-1 * m * gmat );
             Add( res, List( mats, m -> GroupHomomorphismByImagesNC( P, P, pcgs, List( [ 1 .. n ], i -> PcElementByExponentsNC( pcgs, List( m[i], IntFFE ) ) ) ) ) );

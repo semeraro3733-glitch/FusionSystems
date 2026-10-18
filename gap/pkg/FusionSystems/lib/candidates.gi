@@ -367,6 +367,26 @@ InstallGlobalFunction( ProtoEssentialAutomizerCandidates, function( arg )
         # a user function; it may return fail to ask for the default enumeration
         user := opts.candidates( S, P );
     fi;
+    if user <> fail and IsRecord( user ) and IsBound( user.kind ) and user.kind = "closures" then
+        # the t-closures from a look-up table (cyclic Tbar): subgroups K of
+        # the model with Tbar as Sylow p-subgroup of K/Inn(P); the candidates
+        # A = K Q are formed with the Borel data (FS_CandidatesFromClosures)
+        res := rec( kind := "closures", closures := [], extra := [] );
+        for H in user.closures do
+            if IsGroup( H ) and IsSubset( h.model, H ) then
+                H := ClosureGroup( h.inn, H );
+            else
+                if IsGroup( H ) then H := GeneratorsOfGroup( H ); fi;
+                H := ClosureGroup( h.inn, FS_AutSubgroup( h, H ) );
+            fi;
+            if FS_PPart( Size( Image( outd.q, H ) ), p ) = pp and IsSubset( H, T ) then
+                Add( res.closures, H );
+            fi;
+        od;
+        Info( InfoFusionSystems, 2, "automizer candidates for |P| = ", Size( P ), ": ", Length( res.closures ),
+              " closures from the look-up table (", Runtime() - t, " ms)" );
+        return res;
+    fi;
     if user <> fail then
         res := [];
         for H in user do
@@ -381,6 +401,18 @@ InstallGlobalFunction( ProtoEssentialAutomizerCandidates, function( arg )
             fi;
         od;
     else
+        if IsCyclic( Tbar ) and pp = p and not FS_LatticeFeasible( Mbar, p, pp )
+           and ( not IsBound( opts.allowClosures ) or opts.allowClosures ) then
+            # the t-closures by radical reduction and descent (closures.gi);
+            # the candidates K Q are formed from the Borel data later
+            res := FS_CyclicClosures( Mbar, p, First( GeneratorsOfGroup( Tbar ), g -> not IsOne( g ) ) );
+            if res <> fail then
+                Info( InfoFusionSystems, 2, "automizer candidates for |P| = ", Size( P ), ": |Out(P)| = ", Size( Mbar ),
+                      ", ", Length( res ), " t-closures (", Runtime() - t, " ms)" );
+                return rec( kind := "closures", closures := List( res, H -> PreImage( outd.q, H ) ), extra := [] );
+            fi;
+            Info( InfoFusionSystems, 1, "|Out(P)| = ", Size( Mbar ), ": the closure method failed, falling back" );
+        fi;
         res := FS_CandidatesInGroup( Mbar, p, Tbar, IsElementaryAbelian( P ), opts );
         if IsElementaryAbelian( P ) and FS_IsQuaternionOrCyclic( Tbar ) and not FS_LatticeFeasible( Mbar, p, pp )
            and ( not IsBound( opts.allowFrames ) or opts.allowFrames ) then
@@ -637,6 +669,9 @@ end );
 ##
 InstallGlobalFunction( FS_CandCount, function( cands )
     if IsRecord( cands ) then
+        if IsBound( cands.kind ) and cands.kind = "closures" then
+            return Length( cands.closures ) + Length( cands.extra );
+        fi;
         return Sum( List( cands.typedata, td -> Length( td.cands ) ) ) + Length( cands.extra );
     fi;
     return Length( cands );
@@ -779,6 +814,54 @@ end );
 
 #############################################################################
 ##
+#F  FS_CandidatesFromClosures( <F0>, <P>, <closures>, <maxenough> )
+##
+##  closures: subgroups K of the model of Aut(P) containing Inn(P) and
+##  T = Aut_S(P) with K = <T^K> and T a Sylow p-subgroup of K (the
+##  "t-closures", from the look-up tables for cyclic Out_S(P)).  Every
+##  candidate A for Aut_F(P) with O^{p'}(A) = K is of the form A = K Q with
+##  Q a p'-subgroup of R = N_{N(T)}(K) (Frattini argument: A = K N_A(T) and
+##  N_A(T) = T Q by Schur-Zassenhaus).  If maxenough (N_A(T) = Aut_B(P) up
+##  to conjugacy) then |Q| = |Aut_B(P) : T|.  Returns the groups K Q (all
+##  Q up to R-conjugacy) with Sylow p-subgroup T; the Borel compatibility
+##  test is left to FS_BorelCompatibleCandidates.
+##
+InstallGlobalFunction( FS_CandidatesFromClosures, function( F0, P, closures, maxenough )
+    local h, M, T, W, AutB, m, p, res, K, R, lat, Qs, Q, A;
+    p := F0!.p;
+    h := FS_AutHandle( P );
+    M := h.model;
+    T := FS_AutSubgroup( h, FS_AutSGenerators( F0, P ) );
+    AutB := FS_AutSubgroup( h, FS_AutBGenerators( F0, P ) );
+    W := Normalizer( M, T );
+    m := Size( AutB ) / Size( T );
+    res := [];
+    for K in closures do
+        if Size( K ) = Size( T ) then continue; fi;
+        if not IsSubset( K, T ) then Error( "FS_CandidatesFromClosures: T is not contained in the closure" ); fi;
+        R := Normalizer( W, K );
+        if maxenough then
+            lat := LatticeByCyclicExtension( R, function( U ) return Size( U ) mod p <> 0 and m mod Size( U ) = 0; end );
+            Qs := Filtered( List( ConjugacyClassesSubgroups( lat ), Representative ), Q -> Size( Q ) = m );
+        else
+            Info( InfoFusionSystems, 2, "FS_CandidatesFromClosures: all p'-subgroups of N_{N(T)}(K) of order ", Size( R ) );
+            lat := LatticeByCyclicExtension( R, function( U ) return Size( U ) mod p <> 0; end );
+            Qs := List( ConjugacyClassesSubgroups( lat ), Representative );
+        fi;
+        for Q in Qs do
+            A := ClosureGroup( K, Q );
+            if FS_PPart( Size( A ), p ) <> Size( T ) then continue; fi;
+            if maxenough and Size( Normalizer( A, T ) ) <> Size( AutB ) then continue; fi;
+            if ForAny( res, X -> Size( X ) = Size( A ) and X = A ) then continue; fi;
+            Add( res, A );
+        od;
+    od;
+    Info( InfoFusionSystems, 2, "FS_CandidatesFromClosures: ", Length( closures ), " closures, ", Length( res ), " candidates (maxenough = ", maxenough, ")" );
+    return res;
+end );
+
+#############################################################################
+##
 #F  FS_BorelCompatibleCandidates( <F0>, <P>, <classcands>, <maxenough> )
 ##
 ##  F0 a fusion system object carrying S and Aut_F(S); classcands the
@@ -790,6 +873,15 @@ end );
 ##
 InstallGlobalFunction( FS_BorelCompatibleCandidates, function( F0, P, classcands, maxenough )
     local S, p, h, M, T, W, AutB, res, A, NA, subs, sw, w, NW, n, cand, found, tr, fr;
+    if IsRecord( classcands ) and IsBound( classcands.kind ) and classcands.kind = "closures" then
+        fr := FS_BorelCompatibleCandidates( F0, P, FS_CandidatesFromClosures( F0, P, classcands.closures, maxenough ), maxenough );
+        if Length( classcands.extra ) > 0 then
+            for A in FS_BorelCompatibleCandidates( F0, P, classcands.extra, maxenough ) do
+                if not ForAny( fr, K -> Size( K ) = Size( A ) and K = A ) then Add( fr, A ); fi;
+            od;
+        fi;
+        return fr;
+    fi;
     if IsRecord( classcands ) then
         fr := FS_BorelCompatibleFrameCandidates( F0, P, classcands, maxenough );
         if Length( classcands.extra ) > 0 then

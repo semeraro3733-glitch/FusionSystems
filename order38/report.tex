@@ -642,6 +642,72 @@ dimension $7$.  Hence for $n=5$, $\Out_S(E)\cong C_9$ there is no candidate
 at all, and the incompleteness only concerns $\Out_S(E)\cong C_3$ for $n=5$
 and cyclic $\Out_S(E)$ for $n=6,7$.)
 
+\paragraph{Cyclic $T$ in $\GL_5(3)$ and $\GL_6(3)$: the $t$-closures.}
+\label{par:closures}
+For $T=\langle t\rangle$ of order $3$ the candidates $H$ are no longer
+tabulated one by one.  Such an $H$ (Sylow $3$-subgroup $T$, not normal) is
+$H=K\,N_H(T)$ with $K=\langle T^H\rangle=O^{3'}(H)$ by the Frattini
+argument, and $N_H(T)=TQ$ with $Q$ a $3'$-subgroup of $N_{N(T)}(K)$
+(Schur--Zassenhaus).  The tables \texttt{data/gl5\_c3\_table.g} and
+\texttt{data/gl6\_c3\_table.g} therefore list the \emph{$t$-closures}: the
+subgroups $K\le\GL_n(3)$ with $t\in K=\langle t^K\rangle$ and $|K|_3=3$, one
+for each $C_{\GL_n(3)}(t)$-class, for each Jordan type of $t$
+(\texttt{scripts/cyclic\_closures.g}, \texttt{scripts/gl\_c3\_tables.g}).
+The pipeline forms the candidates $KQ$ from the Borel data
+(\texttt{FS\_CandidatesFromClosures}): when $N_S(E)$ lies in no $B$-conjugate
+of another proto-essential subgroup, $N_{\Aut_\F(E)}(T)=\Aut_B(E)$, so
+$|Q|=|\Aut_B(E):T|$ and only the $3'$-subgroups of $N_{N(T)}(K)$ of this
+order are needed; otherwise all $3'$-subgroups $Q$ are formed and the
+Borel compatibility test selects the admissible ones as before.  This
+avoids the thousands of candidates $SL_2(3)\times Q$, $Q$ a $3'$-subgroup
+of the centraliser $\GL_4(3)$, which a complete table of the groups $H$
+would contain for $n=6$.
+
+The closures are enumerated by a recursive Aschbacher analysis in a
+faithful permutation representation of $\GL_n(3)$ on the non-zero vectors.
+(A)~A reducible closure $K$ lies in the stabiliser $P_W$ of a $t$-invariant
+subspace $W$; as $O_3(K)=1$ (for $K\ne T$), $K$ meets $O_3(P_W)$ trivially
+and is a complement to $O_3(P_W)$ in $O_3(P_W)\bar K$, where $\bar K$ is a
+closure of the image $\bar t$ of $t$ in the Levi subgroup
+$\GL(W)\times\GL(V/W)$; the closures of the Levi subgroup are the fibre
+products (Goursat) of closures of the two factors, which are known by
+recursion, and the complements are found by cohomology
+(\texttt{ComplementClassesRepresentatives}).  The conjugates of $P_W$
+containing $t$ correspond to the $t$-invariant subspaces up to $C(t)$.
+(B)~An irreducible closure lies in a maximal subgroup of $\SL_n(3)$ of
+one of the Aschbacher classes $\mathcal C_2$ (imprimitive, $t$ permuting
+the blocks), $\mathcal C_3$, $\mathcal C_4$--$\mathcal C_7$, $\mathcal C_8$
+or $\mathcal S$; the classes $\mathcal C_2,\mathcal C_3,\mathcal
+C_5,\mathcal C_8$ are constructed directly and the others are taken from
+the GAP package \textsf{ClassicalMaximals}~\cite{CM} (the tables of
+Bray--Holt--Roney-Dougal~\cite{BHRD}), which we installed from its sources together
+with the package \textsf{Forms}.  Inside a maximal subgroup of order at
+most $1.2\cdot10^6$ the closures are read off the subgroup lattice (the
+cyclic extension method with the bound $|H|_3\le3$); inside $\Sp_6(3)$ and
+$\Omega_6^\pm(3)$ they lie in the non-reducible maximal subgroups of these
+groups (again from \textsf{ClassicalMaximals}), all of which are small;
+inside $\GL_3(9)$ (the class $\mathcal C_3$ for $n=6$; an element of order
+$3$ of $\Gamma L_3(9)$ lies in $\GL_3(9)$) they are found by the same
+recursion over $\mathbb F_9$, since an $\mathbb F_3$-irreducible subgroup of
+$\GL_3(9)$ is $\mathbb F_9$-irreducible.  In every case the closures are
+transported to contain $t$ through module isomorphisms and collected up to
+conjugacy under $C(t)$.
+
+\emph{Validation.}  For $n=2,3,4$ the candidates $H=KQ$ reconstructed from
+the closures ($Q$ running over all $3'$-subgroups of $N_{N(T)}(K)$)
+coincide with the tables above, which were computed from the subgroup
+lattices: $2$, $5$, $7$, $30$, $33$ and $43$ candidates with the same
+orders for the six classes of $T\cong C_3$ in $\GL_2(3)$, $\GL_3(3)$,
+$\GL_4(3)$.  Table~\ref{tab:gl5c3} lists the $24$ closures for $n=5$ (the
+four Jordan types $J_2+J_1^3$, $J_2^2+J_1$, $J_3+J_1^2$, $J_3+J_2$; under two
+minutes of computation).  With this table the Stage 2 machinery finds
+\textcolor{red}{[the four systems on $\mathrm{Syl}_3(\Alt(15))$ --- being
+checked]} without any incompleteness warning.
+\textcolor{red}{[The table for $n=6$ is being computed.]}
+
+\input{tables/gl5_c3_table.tex}
+\IfFileExists{tables/gl6_c3_table.tex}{\input{tables/gl6_c3_table.tex}}{}
+
 \paragraph{Use of the tables.}  In Stage 1a an elementary abelian candidate
 $E\cong3^n$ is discarded unless $\Aut_S(E)$ is conjugate in $\GL_n(3)$ to a
 class with candidates ($n\le4$, and $n=5$ for $\Out_S(E)\cong3^2$), and in
@@ -1163,6 +1229,11 @@ Fischer and Monster sporadic groups II}, arXiv:2607.24674.
 \emph{Subgroup families controlling $p$-local finite groups}, Proc. LMS 91 (2005).
 \bibitem{PSt} C. Parker, G. Stroth, \emph{A family of fusion systems related
 to the groups $\mathrm{Sp}_4(p^a)$ and $G_2(p^a)$}, Arch. Math. (Basel) 104 (2015), 311--323.
+\bibitem{BHRD} J. N. Bray, D. F. Holt, C. M. Roney-Dougal, \emph{The maximal
+subgroups of the low-dimensional finite classical groups}, LMS Lecture Note
+Series 407, Cambridge University Press, 2013.
+\bibitem{CM} S. Siccha, T. Breuer et al., \emph{ClassicalMaximals --- maximal
+subgroups of classical groups}, GAP package, \texttt{github.com/gap-packages/ClassicalMaximals}.
 \bibitem{PSt2} C. Parker, G. Stroth, \emph{Strongly $p$-embedded subgroups},
 Pure Appl. Math. Q. 7 (2011), 797--858.
 \end{thebibliography}

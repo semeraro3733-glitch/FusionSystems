@@ -10,5 +10,6 @@ ReadPackage( "FusionSystems", "lib/fusion.gd" );
 ReadPackage( "FusionSystems", "lib/saturation.gd" );
 ReadPackage( "FusionSystems", "lib/group.gd" );
 ReadPackage( "FusionSystems", "lib/iso.gd" );
+ReadPackage( "FusionSystems", "lib/closures.gd" );
 ReadPackage( "FusionSystems", "lib/candidates.gd" );
 ReadPackage( "FusionSystems", "lib/allfusion.gd" );
