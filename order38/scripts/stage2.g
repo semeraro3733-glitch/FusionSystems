@@ -80,7 +80,7 @@ end;
 # and Out(P) beyond the lattice bound (layer_closures.g), the package
 # methods otherwise
 Read( "/home/user/FusionSystems/order38/scripts/layer_closures.g" );
-FS38_Candidates := function( S, P )
+FS38_Stage2Candidates := function( S, P )
     local N, outd, r;
     if IsElementaryAbelian( P ) then return FS38_TableCandidates( S, P ); fi;
     N := Normalizer( S, P );
@@ -109,7 +109,7 @@ FS38_Stage2 := function( S, name, logfile, opts )
         opts := ShallowCopy( opts );
         opts.protoCandidates := List( cheap.cands, c -> c.E );
         # complete automizer candidates from the GL_n(3) tables where available
-        if not IsBound( opts.candidates ) then opts.candidates := FS38_Candidates; fi;
+        if not IsBound( opts.candidates ) then opts.candidates := FS38_Stage2Candidates; fi;
         AppendTo( out, "# ", Length( cheap.cands ), " candidate essential subgroups from Stage 1a, orders ", List( cheap.cands, c -> c.order ), "\n" );
     fi;
     FS_Diagnostics.incomplete := false; FS_Diagnostics.messages := [];
