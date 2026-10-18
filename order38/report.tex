@@ -71,7 +71,15 @@ current state is summarised in Section~\ref{sec:status}.
   evening (after $19\,000$ groups) when the look-up table for $\GL_5(3)$,
   $T\cong3^2$, was found to lack two classes (Section~\ref{sec:lookup}).
   The statistics of Section~\ref{sec:statistics} are refreshed from time
-  to time.  The survivors come in bands of library numbers: $520$ among
+  to time.  The measured cost settled at about $2$ s per group (the
+  automorphism groups of the candidate subgroups and the conjugacy tests
+  dominate); on 18 October the Stage 1a script was made $1.6$ times
+  faster (Jordan signatures instead of conjugacy tests for cyclic
+  $\Aut_S(E)$, a signature prefilter in the module test for $\Aut_S(E)\cong3^2$,
+  $|\Aut(E)|$ cached by library number for $|E|\le3^6$, and the
+  automorphism record shared with the radical test), checked to give
+  identical output on $415$ processed groups, and the four workers were
+  restarted with it.  The survivors come in bands of library numbers: $520$ among
   the groups with number at most $3016$, none between $3017$ and $23\,000$,
   and then (as of this update, $77\,000$ groups processed, $1\,379$ survivors)
   new bands around $23\,200$, $24\,900$, $30\,200$, $31\,000$ and $33\,000$
@@ -134,13 +142,13 @@ current state is summarised in Section~\ref{sec:status}.
   classification of D\'{\i}az--Ruiz--Viruel and Parker--Semeraro, with a
   table of the maximal class groups of orders $3^5$ to $3^8$, is in
   Section~\ref{sec:maxclasslit}.
-\item Current counts: Stage 1a has processed $90\,600$ groups ($1\,850$
-  survivors, $1\,835$ of them through Stage 1b, which left $101$); Stage 2 has
-  been run for all $101$ Stage 1b survivors and the six Sylow
+\item Current counts: Stage 1a has processed $94\,700$ groups ($2\,189$
+  survivors, $1\,844$ of them through Stage 1b, which left $115$); Stage 2 has
+  been run for all $115$ Stage 1b survivors and the six Sylow
   $3$-subgroups of simple groups, every enumeration is complete (no
-  ``incomplete'' marks remain), and the $15$ survivors added in the latest
-  rounds (library numbers $64639$ to $85921$) carry no fusion system.  The
-  last of them, $85718$ ($|\Aut(S)|=2^3\cdot3^{17}$; candidates
+  ``incomplete'' marks remain), and the $29$ survivors added in the latest
+  rounds (library numbers $64639$ to $89606$) carry no fusion system.  One
+  of them, $85718$ ($|\Aut(S)|=2^3\cdot3^{17}$; candidates
   $3^{1+2}_+\times3^4$ and an elementary abelian $3^6$ with $\Out_S(E)\cong C_3$,
   as for $36985$), first exhausted $12$\,GB: in a Borel subgroup in which the
   $3^7$ has no compatible automizer, the $3^6$ falls into the case
