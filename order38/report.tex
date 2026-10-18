@@ -79,7 +79,14 @@ current state is summarised in Section~\ref{sec:status}.
   $|\Aut(E)|$ cached by library number for $|E|\le3^6$, and the
   automorphism record shared with the radical test), checked to give
   identical output on $415$ processed groups, and the four workers were
-  restarted with it.  The survivors come in bands of library numbers: $520$ among
+  restarted with it; a second change the same evening (the $S$-classes of
+  candidate subgroups are separated by the canonical pcgs keys of all their
+  conjugates instead of by conjugacy tests, most of which were between
+  non-conjugate subgroups with identical invariants) brought the cost to
+  about $0.9$ s per group (identical output on $407$ sample groups).  The
+  order $3^6$ check of Section~\ref{sec:strategy} was repeated after the
+  changes of this evening to the package and to the script: again $70$
+  systems with the same shapes, every enumeration complete.  The survivors come in bands of library numbers: $520$ among
   the groups with number at most $3016$, none between $3017$ and $23\,000$,
   and then (as of this update, $77\,000$ groups processed, $1\,379$ survivors)
   new bands around $23\,200$, $24\,900$, $30\,200$, $31\,000$ and $33\,000$
