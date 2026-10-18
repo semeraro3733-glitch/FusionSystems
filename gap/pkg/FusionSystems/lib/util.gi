@@ -201,7 +201,12 @@ end );
 InstallGlobalFunction( FS_SubgroupInvariants, function( S, H )
     return [ Size( H ), Size( Normalizer( S, H ) ), Size( Centralizer( S, H ) ),
              Size( Center( H ) ), Size( FrattiniSubgroup( H ) ), Size( DerivedSubgroup( H ) ),
-             Exponent( H ) ];
+             Exponent( H ),
+             # intersections with characteristic subgroups of S and the normal
+             # closure: cheap invariants which separate most non-conjugate
+             # subgroups before the conjugacy test
+             Size( Intersection( H, Center( S ) ) ), Size( Intersection( H, DerivedSubgroup( S ) ) ),
+             Size( Intersection( H, FrattiniSubgroup( S ) ) ), Size( NormalClosure( S, H ) ), Size( Core( S, H ) ) ];
 end );
 
 #############################################################################

@@ -68,8 +68,12 @@ end );
 ##    from    a function mapping a model element to an automorphism of X,
 ##    inn     Inn(X) as a subgroup of the model.
 ##
-InstallGlobalFunction( FS_AutHandle, function( X )
-    local h, A, pcA, nice, P, autrec, gensX, imgs, ok, a, isom, pc, img;
+InstallGlobalFunction( FS_AutHandle, function( arg )
+    local X, h, A, pcA, nice, P, autrec, gensX, imgs, ok, a, isom, pc, img;
+    # FS_AutHandle( X [, autrec] ): an optional second argument is a record
+    # returned by AutomorphismGroupPGroup( X ) computed by the caller, which
+    # is then used instead of computing the automorphism group again
+    X := arg[1];
     if HasFSAutHandle( X ) then return FSAutHandle( X ); fi;
     h := rec( X := X, p := PrimePGroup( X ) );
     if Size( X ) = 1 then
@@ -82,7 +86,11 @@ InstallGlobalFunction( FS_AutHandle, function( X )
         SetFSAutHandle( X, h );
         return h;
     fi;
-    autrec := AutomorphismGroupPGroup( X, "Over" );
+    if Length( arg ) > 1 and IsRecord( arg[2] ) and IsBound( arg[2].glOrder ) then
+        autrec := arg[2];
+    else
+        autrec := AutomorphismGroupPGroup( X, "Over" );
+    fi;
     h.autrec := autrec;
     ok := false;
     if autrec.glOrder = 1 then

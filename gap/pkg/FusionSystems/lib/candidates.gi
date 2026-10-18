@@ -838,7 +838,7 @@ end );
 ##  test is left to FS_BorelCompatibleCandidates.
 ##
 InstallGlobalFunction( FS_CandidatesFromClosures, function( arg )
-    local F0, P, closures, maxenough, bound, h, M, T, W, AutB, m, p, res, K, R, lat, Qs, Q, A, d, key, restr, o, hP2, A2, NA2, Res, G2;
+    local F0, P, closures, maxenough, bound, h, M, T, W, AutB, m, p, res, K, R, lat, Qs, Q, A, d, key, restr, o, hP2, A2, NA2, Res, G2, Q0, cos, w;
     F0 := arg[1]; P := arg[2]; closures := arg[3]; maxenough := arg[4];
     # optional bound on |Q| (when N_S(P) lies in another proto-essential
     # subgroup P', every element of N_{Aut_F(P)}(T) extends to Aut_F(P') by
@@ -922,6 +922,15 @@ InstallGlobalFunction( FS_CandidatesFromClosures, function( arg )
                 else
                     Qs := d.hallcls;
                 fi;
+            elif maxenough and m = 1 then
+                Qs := [ TrivialSubgroup( R ) ];
+            elif maxenough and Index( W, R ) <= FS_Options.closureCosetBound then
+                # non-soluble R: in the maxenough case N_A(T) = Aut_B(P) for the
+                # true A, so Q is a complement to T in Aut_B(P); with a fixed
+                # complement Q0, A = < K^w, Q0 > for the w in W with Q0 <= N_W(K^w),
+                # i.e. the Q0-fixed cosets R w of R = N_W(K) in W (the lattice of
+                # R, which may contain large classical groups, is not needed)
+                Qs := fail;
             elif maxenough then
                 lat := LatticeByCyclicExtension( R, function( U ) return Size( U ) mod p <> 0 and m mod Size( U ) = 0; end );
                 Qs := Filtered( List( ConjugacyClassesSubgroups( lat ), Representative ), Q -> Size( Q ) = m );
@@ -934,7 +943,21 @@ InstallGlobalFunction( FS_CandidatesFromClosures, function( arg )
                 lat := LatticeByCyclicExtension( R, function( U ) return Size( U ) mod p <> 0; end );
                 Qs := List( ConjugacyClassesSubgroups( lat ), Representative );
             fi;
-            d.Qs.( key ) := Qs;
+            if Qs <> fail then d.Qs.( key ) := Qs; fi;
+        fi;
+        if Qs = fail then
+            Q0 := ComplementClassesRepresentatives( AutB, T )[1];
+            Info( InfoFusionSystems, 3, "FS_CandidatesFromClosures: complement Q0 of order ", Size( Q0 ), " acting on the ", Index( W, R ), " cosets of N_{N(T)}(K) in N(T)" );
+            for cos in RightCosets( W, R ) do
+                w := Representative( cos );
+                if not ForAll( GeneratorsOfGroup( Q0 ), g -> w * g * w^-1 in R ) then continue; fi;
+                A := ClosureGroup( ConjugateGroup( K, w ), Q0 );
+                if FS_PPart( Size( A ), p ) <> Size( T ) then continue; fi;
+                if Size( Normalizer( A, T ) ) <> Size( AutB ) then continue; fi;
+                if ForAny( res, X -> Size( X ) = Size( A ) and X = A ) then continue; fi;
+                Add( res, A );
+            od;
+            continue;
         fi;
         for Q in Qs do
             A := ClosureGroup( K, Q );
