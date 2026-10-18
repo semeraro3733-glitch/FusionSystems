@@ -101,6 +101,7 @@ def texident(names):
         nm = re.sub(r"\bS9\b", r"\\Sym(9)", nm)
         nm = re.sub(r" = .*", "", nm)   # drop explanations such as "= <A9 x A9, (odd,odd), swap>"
         nm = nm.replace(" diagonal", "").replace("PSL4(4)", r"\PSL_4(4)")
+        nm = nm.replace(".2 (graph.field)", r".2_{\gamma\varphi}").replace(".2 (graph)", r".2_{\gamma}").replace(".2 (field)", r".2_{\varphi}")
         nm = nm.replace(" wr C2", r"\wr C_2").replace(" x ", r"\times").replace("meet", r"\cap")
         nm = nm.replace("PSU7(2)", r"\PSU_7(2)").replace("PSp12(2)", r"\PSp_{12}(2)").replace("POmega12+(2)", r"\mathrm{P}\Omega_{12}^+(2)")
         nm = nm.replace("PSL7(4)", r"\PSL_7(4)").replace("POmega14+(2)", r"\mathrm{P}\Omega_{14}^+(2)").replace("PSL12(2)", r"\PSL_{12}(2)")
