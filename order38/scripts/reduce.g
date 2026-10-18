@@ -413,6 +413,11 @@ FS38_Counts := rec( cands := 0, pre := 0, classes := 0, type := 0, fingerprint :
 # timers for the stages of FS38_Cheap (ms)
 FS38_Timers := rec( cands := 0, pre := 0, classes := 0, type := 0, frattini := 0, chain := 0, aut := 0, radical := 0, charS := 0 );
 FS38_AutSizeCache := rec();      # |Aut(E)| by library number, |E| <= 3^6
+# a key determining the subgroup H of S: the exponent vectors of its
+# canonical pcgs with respect to the pcgs of S
+FS38_SubgroupKey := function( pcgs, H )
+    return List( CanonicalPcgs( InducedPcgs( pcgs, H ) ), x -> ExponentsOfPcElement( pcgs, x ) );
+end;
 FS38_ResetTimers := function() local n; for n in RecNames( FS38_Timers ) do FS38_Timers.( n ) := 0; od; for n in RecNames( FS38_Counts ) do FS38_Counts.( n ) := 0; od; end;
 
 # invariants used to distinguish S-classes of subgroups
@@ -457,7 +462,7 @@ end;
 #   cands   list of records ( order, index (|N_S(E):E|), type, elab, abelian, rank, chars )
 #   inv     [ |Z(S)|, class, rank, exponent, |S'|, |Phi(S)| ]
 FS38_Cheap := function( S )
-    local Z, cands, seen, seeninv, E, inv, N, q, Q, type, Phi, pairs, C, res, charsE,
+    local Z, cands, seen, seenkeys, pcgsS, g, E, N, q, Q, type, Phi, pairs, C, res, charsE,
           charS, W, result, pre, a, t, elab, n, T, idx, t1, ok, asize, idE, key;
     Z := Center( S );
     if Index( S, Z ) <= 9 then return rec( status := "reject", reason := "|S:Z(S)| <= 9" ); fi;
@@ -465,7 +470,7 @@ FS38_Cheap := function( S )
     cands := FS38_Candidates( S );
     FS38_Timers.cands := FS38_Timers.cands + Runtime() - t;
     FS38_Counts.cands := FS38_Counts.cands + Length( cands );
-    seen := []; seeninv := []; res := [];
+    seen := []; seenkeys := []; res := []; pcgsS := Pcgs( S );
     for E in cands do
         t := Runtime();
         if Size( E ) <= 3 or IsCyclic( E ) then continue; fi;
@@ -496,9 +501,13 @@ FS38_Cheap := function( S )
         fi;
         FS38_Timers.frattini := FS38_Timers.frattini + Runtime() - t; t := Runtime();
         # one representative per S-class from here on
-        inv := FS_SubgroupInvariants( S, E );     # the invariants FS_ClassPosition compares with
-        if FS_ClassPosition( S, seen, seeninv, E ) <> fail then FS38_Timers.classes := FS38_Timers.classes + Runtime() - t; continue; fi;
-        Add( seen, E ); Add( seeninv, inv );
+        # S-conjugacy through canonical keys: every class representative
+        # contributes the keys of all its S-conjugates (|S:N_S(E)| of them),
+        # so the test is a set membership instead of a conjugacy test
+        key := FS38_SubgroupKey( pcgsS, E );
+        if key in seenkeys then FS38_Timers.classes := FS38_Timers.classes + Runtime() - t; continue; fi;
+        for g in RightTransversal( S, N ) do AddSet( seenkeys, FS38_SubgroupKey( pcgsS, ConjugateSubgroup( E, g ) ) ); od;
+        Add( seen, E );
         FS38_Timers.classes := FS38_Timers.classes + Runtime() - t; t := Runtime();
         FS38_Counts.classes := FS38_Counts.classes + 1;
         if elab then
