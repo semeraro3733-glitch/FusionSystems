@@ -148,18 +148,47 @@ FS38_GLAdmissibleMats := []; # generator matrices of the admissible T (for the m
 # conjugate iff for some generating pair (c1,c2) of T the GF(3)-modules
 # given by the generators of T0 and by (c1,c2) are isomorphic (the
 # backtrack conjugacy test in GL(6,3) is too slow for this).
+# The Jordan signature of a unipotent matrix t: the ranks of (t-1)^j.  Two
+# unipotent matrices are conjugate in GL_n(3) iff their signatures agree, and
+# the signature of t^k, 3 does not divide k, is that of t; so two cyclic
+# 3-subgroups <t0>, <t> of GL_n(3) are conjugate iff t0 and t have the same
+# signature.
+FS38_JordanSig := function( t )
+    local n, u, r, j, m;
+    n := Length( t ); u := t - t^0; r := []; m := u;
+    for j in [ 1 .. n ] do
+        Add( r, RankMat( m ) );
+        if r[j] = 0 then break; fi;
+        m := m * u;
+    od;
+    return r;
+end;
+# the signatures of all non-trivial elements of a 3-subgroup, as a sorted list
+FS38_SigMultiset := function( T )
+    local l;
+    l := List( Filtered( Elements( T ), x -> not IsOne( x ) ), FS38_JordanSig );
+    Sort( l );
+    return l;
+end;
 FS38_ModuleConjugator := function( T0mats, Tmats )
-    local F3, T0, T, a1, a2, M1, els, c1, c2, M2, X;
+    local F3, T0, T, a1, a2, M1, els, c1, c2, M2, X, s1, s2, s12, sig;
     F3 := GF( 3 );
     T0 := Group( T0mats ); T := Group( Tmats );
     if Size( T0 ) <> 9 or Size( T ) <> 9 then return fail; fi;
+    # conjugate subgroups have the same multiset of Jordan signatures
+    if FS38_SigMultiset( T0 ) <> FS38_SigMultiset( T ) then return fail; fi;
     a1 := First( Elements( T0 ), x -> not IsOne( x ) );
     a2 := First( Elements( T0 ), x -> not x in Group( a1 ) );
     M1 := GModuleByMats( [ a1, a2 ], F3 );
+    s1 := FS38_JordanSig( a1 ); s2 := FS38_JordanSig( a2 ); s12 := FS38_JordanSig( a1 * a2 );
     els := Filtered( Elements( T ), x -> not IsOne( x ) );
+    sig := List( els, FS38_JordanSig );
     for c1 in els do
+        if sig[ Position( els, c1 ) ] <> s1 then continue; fi;
         for c2 in els do
             if c2 in Group( c1 ) then continue; fi;
+            # a module isomorphism maps c1, c2, c1 c2 to conjugates of a1, a2, a1 a2
+            if sig[ Position( els, c2 ) ] <> s2 or FS38_JordanSig( c1 * c2 ) <> s12 then continue; fi;
             M2 := GModuleByMats( [ c1, c2 ], F3 );
             X := MTX.IsomorphismModules( M1, M2 );
             if X <> fail then
@@ -216,6 +245,20 @@ for n in [ 2 .. 6 ] do
         FS38_GLTableTypes[n] := Union( FS38_GLTableTypes[n], Set( List( FS38_GLTables[n], r -> r.Ttype ) ) );
         FS38_GLAdmissible[n] := List( Filtered( FS38_GLTables[n], r -> ( IsBound( r.closures ) and Length( r.closures ) > 0 ) or ( IsList( r.cands ) and Length( r.cands ) > 0 ) ), r -> r.T );
         FS38_GLAdmissibleMats[n] := List( Filtered( FS38_GLTables[n], r -> ( IsBound( r.closures ) and Length( r.closures ) > 0 ) or ( IsList( r.cands ) and Length( r.cands ) > 0 ) ), r -> r.Tmats );
+    fi;
+od;
+
+# the Jordan signatures of the admissible cyclic T (types C3 and C9), per n
+FS38_GLJordan := [];
+for n in [ 2 .. 6 ] do
+    if IsBound( FS38_GLAdmissibleMats[n] ) then
+        FS38_GLJordan[n] := rec( C3 := [], C9 := [] );
+        for T0 in FS38_GLAdmissibleMats[n] do
+            if Length( T0 ) = 1 then
+                if Order( T0[1] ) = 3 then AddSet( FS38_GLJordan[n].C3, FS38_JordanSig( T0[1] ) );
+                elif Order( T0[1] ) = 9 then AddSet( FS38_GLJordan[n].C9, FS38_JordanSig( T0[1] ) ); fi;
+            fi;
+        od;
     fi;
 od;
 
@@ -369,6 +412,7 @@ FS38_Counts := rec( cands := 0, pre := 0, classes := 0, type := 0, fingerprint :
 
 # timers for the stages of FS38_Cheap (ms)
 FS38_Timers := rec( cands := 0, pre := 0, classes := 0, type := 0, frattini := 0, chain := 0, aut := 0, radical := 0, charS := 0 );
+FS38_AutSizeCache := rec();      # |Aut(E)| by library number, |E| <= 3^6
 FS38_ResetTimers := function() local n; for n in RecNames( FS38_Timers ) do FS38_Timers.( n ) := 0; od; for n in RecNames( FS38_Counts ) do FS38_Counts.( n ) := 0; od; end;
 
 # invariants used to distinguish S-classes of subgroups
@@ -414,7 +458,7 @@ end;
 #   inv     [ |Z(S)|, class, rank, exponent, |S'|, |Phi(S)| ]
 FS38_Cheap := function( S )
     local Z, cands, seen, seeninv, E, inv, N, q, Q, type, Phi, pairs, C, res, charsE,
-          charS, W, result, pre, a, t, elab, n, T, idx, t1, ok;
+          charS, W, result, pre, a, t, elab, n, T, idx, t1, ok, asize, idE, key;
     Z := Center( S );
     if Index( S, Z ) <= 9 then return rec( status := "reject", reason := "|S:Z(S)| <= 9" ); fi;
     t := Runtime();
@@ -462,24 +506,23 @@ FS38_Cheap := function( S )
             FS38_Counts.elab := FS38_Counts.elab + 1;
             n := RankPGroup( E );
             if IsBound( FS38_GLAdmissible[n] ) and ( FS38_GLTableTypes[n] = fail or type in FS38_GLTableTypes[n] ) then
-                if n >= 5 then
-                    # T = 3^2 (two generators) and T = C3 (one generator) are
-                    # tabulated: the module method
-                    T := GeneratorsOfGroup( FS38_AutSMatrices( S, E, N ) );
-                    if type = "C3" then
-                        t1 := First( T, x -> not IsOne( x ) );
-                        ok := ForAny( FS38_GLAdmissibleMats[n], T0 -> Length( T0 ) = 1 and FS38_CyclicConjugator( T0[1], t1 ) <> fail );
-                    else
-                        ok := ForAny( FS38_GLAdmissibleMats[n], T0 -> Length( T0 ) = 2 and FS38_ModuleConjugator( T0, T ) <> fail );
-                    fi;
-                    if not ok then
-                        FS38_Timers.frattini := FS38_Timers.frattini + Runtime() - t; continue;
-                    fi;
+                # Aut_S(E) <= GL_n(3) must be conjugate to an admissible T of the
+                # table: for cyclic T (types C3, C9) by the Jordan signature of
+                # a generator, for T = 3^2 by the module method
+                T := GeneratorsOfGroup( FS38_AutSMatrices( S, E, N ) );
+                if type = "C3" or type = "C9" then
+                    t1 := First( T, x -> Order( x ) = Int( type{[ 2 .. Length( type ) ]} ) );
+                    if t1 = fail then Error( "FS38_Cheap: no generator of Aut_S(E) of the order of the cyclic type" ); fi;
+                    ok := FS38_JordanSig( t1 ) in FS38_GLJordan[n].( type );
+                elif type = "3^2" then
+                    ok := ForAny( FS38_GLAdmissibleMats[n], T0 -> Length( T0 ) = 2 and FS38_ModuleConjugator( T0, T ) <> fail );
                 else
-                    T := Image( FS38_GLIso[n], FS38_AutSMatrices( S, E, N ) );
-                    if not ForAny( FS38_GLAdmissible[n], T0 -> Size( T0 ) = Size( T ) and IsConjugate( FS38_GLGroups[n], T0, T ) ) then
-                        FS38_Timers.frattini := FS38_Timers.frattini + Runtime() - t; continue;
-                    fi;
+                    # other types (none for n <= 4; not tabulated for n >= 5)
+                    T := Image( FS38_GLIso[n], Group( T ) );
+                    ok := ForAny( FS38_GLAdmissible[n], T0 -> Size( T0 ) = Size( T ) and IsConjugate( FS38_GLGroups[n], T0, T ) );
+                fi;
+                if not ok then
+                    FS38_Timers.frattini := FS38_Timers.frattini + Runtime() - t; continue;
                 fi;
             elif n = 5 and type = "C9" then
                 # no subgroup of GL_5(3) has a cyclic Sylow 3-subgroup of
@@ -508,19 +551,35 @@ FS38_Cheap := function( S )
         if not IsSubset( E, C ) then continue; fi;
         FS38_Counts.chain := FS38_Counts.chain + 1;
         # (R2e) Aut(E) is not a 3-group (autpgrp), and the simple section
-        # forced by a non-cyclic Out_S(E) must fit into Out(E)
-        a := AutomorphismGroupPGroup( E );
+        # forced by a non-cyclic Out_S(E) must fit into Out(E).  |Aut(E)|
+        # depends only on the isomorphism type of E; for |E| <= 3^6 it is
+        # cached by the library number (IdGroup is available), which saves
+        # most of the automorphism group computations (few types recur)
+        a := fail; asize := fail;
+        if Size( E ) <= 729 then
+            idE := IdGroup( E );
+            key := Concatenation( "g", String( idE[1] ), "_", String( idE[2] ) );
+            if IsBound( FS38_AutSizeCache.( key ) ) then asize := FS38_AutSizeCache.( key ); fi;
+        fi;
+        if asize = fail then
+            a := AutomorphismGroupPGroup( E );
+            asize := a.size;
+            if Size( E ) <= 729 then FS38_AutSizeCache.( key ) := asize; fi;
+        fi;
         FS38_Timers.aut := FS38_Timers.aut + Runtime() - t; t := Runtime();
-        if a.size = 3^LogInt( a.size, 3 ) then continue; fi;     # Aut(E) is a 3-group
-        if a.size mod FS38_RequiredDivisor( type ) <> 0 then continue; fi;
+        if asize = 3^LogInt( asize, 3 ) then continue; fi;     # Aut(E) is a 3-group
+        if asize mod FS38_RequiredDivisor( type ) <> 0 then continue; fi;
         FS38_Counts.aut := FS38_Counts.aut + 1;
         # the exact radical test Aut_S(E) meet O_3(Aut(E)) = Inn(E), and
-        # Aut(E) insoluble unless Out_S(E) is cyclic [Parker-Semeraro]
+        # Aut(E) insoluble unless Out_S(E) is cyclic [Parker-Semeraro];
+        # an automorphism group computed above is handed to the package's
+        # handle so that it is not computed a second time
+        if a <> fail then FS_AutHandle( E, a ); fi;
         if not FS_RadicalTest( S, E ) then FS38_Timers.radical := FS38_Timers.radical + Runtime() - t; continue; fi;
         if type <> "C3" and not IsCyclic( Q ) and IsSolvableGroup( FS_AutHandle( E ).model ) then FS38_Timers.radical := FS38_Timers.radical + Runtime() - t; continue; fi;
         FS38_Timers.radical := FS38_Timers.radical + Runtime() - t;
         FS38_Counts.kept := FS38_Counts.kept + 1;
-        Add( res, rec( E := E, order := Size( E ), index := idx, type := type, autorder := a.size,
+        Add( res, rec( E := E, order := Size( E ), index := idx, type := type, autorder := asize,
                        elab := false, abelian := IsAbelian( E ), rank := RankPGroup( E ), chars := charsE ) );
     od;
     if Length( res ) = 0 then return rec( status := "reject", reason := "no candidate essential subgroup" ); fi;
