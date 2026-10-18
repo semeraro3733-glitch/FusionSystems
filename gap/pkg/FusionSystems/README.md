@@ -130,6 +130,32 @@ The subgroup lattice of S is never computed.
 soluble all computations with subgroups of Aut(P) take place in the pc
 group `PcGroupAutPGroup`, otherwise in a permutation group.
 
+**Automizer candidates.** For a proto-essential subgroup P the candidates
+for Aut_F(P) are the subgroups A of Aut(P) with Aut_S(P) as a Sylow
+*p*-subgroup and A/Inn(P) having a strongly *p*-embedded subgroup, one per
+Aut(P)-class; the conjugates compatible with a given Borel subgroup
+B = Aut_F(S) ⋉ S (N_A(Aut_S(P)) ⊇ Aut_B(P), with equality when N_S(P) lies
+in no B-conjugate of another proto-essential subgroup) are selected later.
+They come from the subgroup lattice of Out(P) when it is small, otherwise
+from the perfect subgroups (complete when Out_S(P) is neither cyclic nor
+quaternion).  When Out_S(P) = ⟨t⟩ has order *p* the package uses the
+*t-closures* (`lib/closures.gi`): every candidate is A = K N_A(T) with
+K = ⟨T^A⟩ = O^{p'}(A) a subgroup with t ∈ K = ⟨t^K⟩ and |K|_p = p, and
+N_A(T) = T Q for a p'-subgroup Q of N_{N(T)}(K); the closures are found by
+radical reduction (K meets O_p(Out(P)) trivially, so it is a complement to
+O_p over a closure of Out(P)/O_p, found from the lattice or by Parker's
+descent through the maximal subgroups), and the groups K Q are formed
+from the Borel data (`FS_CandidatesFromClosures`; when N_S(P) lies in
+another proto-essential P' the p'-parts Q are taken from the restrictions
+of the candidates for Aut_F(P'), as the extension axiom demands).  A user
+function `opts.candidates(S, P)` can supply candidates from precomputed
+tables, either as lists of automorphisms or as a record
+`rec( kind := "closures", closures := [...] )` of t-closures; the
+order 3^8 project ships such tables for elementary abelian P of rank ≤ 6
+(`order38/data/gl*_table.g`, computed by a recursive Aschbacher analysis
+with the package ClassicalMaximals).  Every enumeration that is not
+complete is recorded in `FS_Diagnostics`.
+
 **Fusion.** Let B = Aut_F(S) ⋉ S.  Every F-isomorphism between subgroups of
 S is a composite of restrictions of elements of Aut_F(S) and of Aut_F(E^s)
 for the S-conjugates E^s of the essential subgroups.  The S-classes of
