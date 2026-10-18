@@ -101,6 +101,12 @@ InstallGlobalFunction( FS_ClosuresDescent, function( X, x, Y, status )
     fi;
     res := [];
     if FS_PPart( Size( X ), p ) = p then Add( res, X ); fi;
+    if Size( X ) > FS_Options.closureDescentBound and not IsSolvableGroup( X ) then
+        # GAP cannot be expected to find the maximal subgroups (e.g. GL_6(3))
+        Info( InfoFusionSystems, 1, "FS_ClosuresDescent: a group of order ", Size( X ), " is beyond the descent bound" );
+        status.ok := false;
+        return res;
+    fi;
     r := CALL_WITH_CATCH( MaximalSubgroupClassReps, [ X ] );
     if not r[1] then
         Info( InfoFusionSystems, 1, "FS_ClosuresDescent: the maximal subgroups of a group of order ", Size( X ), " could not be computed" );
