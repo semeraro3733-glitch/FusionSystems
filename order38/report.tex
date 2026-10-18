@@ -68,29 +68,40 @@ current state is summarised in Section~\ref{sec:status}.
   evening (after $19\,000$ groups) when the look-up table for $\GL_5(3)$,
   $T\cong3^2$, was found to lack two classes (Section~\ref{sec:lookup}).
   The statistics of Section~\ref{sec:statistics} are refreshed from time
-  to time.  So far only the groups with a small library number survive
-  (the library is ordered by the number of generators; in the second run
-  all $520$ survivors among the first $19\,000$ groups had library number
-  at most $3016$).
-\item Stage 1b (automorphism group tests): run on the $520$ survivors so
-  far; $36$ groups survive (Section~\ref{sec:survivors}; six further groups
-  whose only candidates are elementary abelian $3^5$ with
+  to time.  The survivors come in bands of library numbers: $520$ among
+  the groups with number at most $3016$, none between $3017$ and $23\,000$,
+  and then (as of this update, $24\,000$ groups processed, $667$ survivors)
+  a new band starting at $23\,200$ (groups with a single or three
+  non-abelian proto-essential candidates of index $3$).
+\item Stage 1b (automorphism group tests): run on all $667$ survivors so
+  far; $52$ groups survive, namely $36$ with library number at most $3016$
+  and $16$ from the new band (Section~\ref{sec:survivors}; six further
+  groups whose only candidates are elementary abelian $3^5$ with
   $\Out_S(E)\cong C_9$ were survivors of the first version and are now
   discarded, Section~\ref{sec:tierC9}).
 \item Look-up tables for $\GL_n(3)$: complete for $n\le 4$, and for $n=5,6$, $T\cong3^2$ (Section~\ref{sec:lookup}).
 \item Stage 2 (fusion systems group by group): complete for the $36$
-  survivors of Stage 1b found so far (Section~\ref{sec:survivors} lists the
-  result for each group): $15$ fusion systems in all, on the five maximal
-  class groups $2221$ ($7$), $2223$ ($2$), $2224$ ($2$), $2225$ ($1$),
-  $2226$ ($3$), and none on the other $31$ groups; all enumerations of
-  automizer candidates were complete.  The two Sylow $3$-subgroups of
+  survivors of Stage 1b with library number at most $3016$
+  (Section~\ref{sec:survivors} lists the result for each group): $15$
+  fusion systems in all, on the five maximal class groups $2221$ ($7$),
+  $2223$ ($2$), $2224$ ($2$), $2225$ ($1$), $2226$ ($3$), and none on the
+  other $31$ groups; all enumerations of automizer candidates were
+  complete; running for the $16$ new survivors.  The two Sylow $3$-subgroups of
   simple groups not identified in the library carry $47$ ($\Alt(18)$) and
   $25$ ($\PSp_4(9)$) systems (complete enumerations with the $\GL_6(3)$
   table, Section~\ref{sec:known}); $\F_S(\Alt(18))$, $\F_S(\Sym(18))$,
-  $\F_S(\PSp_4(9))$ are identified among them and the identification of the
-  others (products of systems on $C_3\wr C_3$; the almost simple groups
-  with socle $\PSp_4(9)$) is running; three systems on $\Syl_3(\Alt(18))$
-  and twenty on $\Syl_3(\PSp_4(9))$ are candidates for exotic systems.  The seven systems on
+  $\F_S(\PSp_4(9))$, $\F_S(\mathrm{PGSp}_4(9))$,
+  $\F_S(\PSp_4(9).\langle\varphi\rangle)$ are identified among them and
+  the identification of the others (products of systems on $C_3\wr C_3$;
+  the classical groups with the same Sylow $3$-subgroup; the remaining
+  almost simple groups with socle $\PSp_4(9)$) is running; twenty systems on
+  $\Syl_3(\PSp_4(9))$ are candidates for exotic systems.  A flaw in the
+  description routine was found and fixed: it printed the automizer
+  candidate chosen for an essential subgroup rather than the full
+  $\Aut_\F(E)$ of the generated system, which is larger when $E$ lies in
+  another essential subgroup; the tables for the maximal class groups and
+  for $\Syl_3(\PSp_4(9))$ are unaffected (verified), the table for
+  $\Syl_3(\Alt(18))$ is being recomputed.  The seven systems on
   \texttt{SmallGroup(6561,2221)}
   are identified (three of them are the fusion systems of $\PSL_3(163)$,
   $\PSU_3(647)$, of their extensions by an outer automorphism, and of
@@ -950,11 +961,12 @@ acting irreducibly on $E_2$ (recall that $\PSL_3(4)$ has a strongly
 $3$-embedded subgroup).  The systems fall into three groups:
 \begin{itemize}
 \item the five systems $\F_5$, $\F_{13}$, $\F_{16}$, $\F_{20}$, $\F_{23}$
-  with essential subgroups $E_1$, $E_2$: $\F_5=\F_S(\PSp_4(9))$ and
-  $\F_{20}=\F_S(\mathrm{PGSp}_4(9))$ (\texttt{IsIsomorphicFusionSystems}),
-  and the other three should be the fusion systems of
-  $\PSp_4(9).\langle\varphi\rangle$, $\PSp_4(9).\langle\delta\varphi\rangle$
-  and $\mathrm{P\Gamma Sp}_4(9)=\Aut(\PSp_4(9))$ ($|\Out_\F(S)|=64,64,128$);
+  with essential subgroups $E_1$, $E_2$: $\F_5=\F_S(\PSp_4(9))$,
+  $\F_{20}=\F_S(\mathrm{PGSp}_4(9))$ and
+  $\F_{13}=\F_S(\PSp_4(9).\langle\varphi\rangle)$
+  (\texttt{IsIsomorphicFusionSystems}), and the other two should be the
+  fusion systems of $\PSp_4(9).\langle\delta\varphi\rangle$ and
+  $\mathrm{P\Gamma Sp}_4(9)=\Aut(\PSp_4(9))$ ($|\Out_\F(S)|=64,128$);
   \textcolor{red}{[the comparison with these groups, built as
   permutation groups on the $820$ points of the projective space, is
   running (\texttt{scripts/reference\_psp49\_ext.g}).]}
