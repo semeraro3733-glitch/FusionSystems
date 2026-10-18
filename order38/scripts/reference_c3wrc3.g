@@ -26,7 +26,8 @@ FS38_C3wrC3 := function()
               [ "PSU4(2)", PSU( 4, 2 ) ], [ "PSU4(2).2 = PGU4(2)", PGU( 4, 2 ) ], [ "PSp6(2)", PSp( 6, 2 ) ],
               [ "POmega8-(2)", DerivedSubgroup( GO( -1, 8, 2 ) ) ], [ "PGO8-(2)", GO( -1, 8, 2 ) ],
               [ "PSL4(4)", PSL( 4, 4 ) ], [ "PGL4(4)", PGL( 4, 4 ) ],
-              [ "PSU4(5)", PSU( 4, 5 ) ], [ "PSp6(4)", PSp( 6, 4 ) ], [ "PSp6(5)", PSp( 6, 5 ) ], [ "PSL4(7)", PSL( 4, 7 ) ] ];
+              [ "PSU4(5)", PSU( 4, 5 ) ], [ "PSp6(4)", PSp( 6, 4 ) ], [ "PSp6(5)", PSp( 6, 5 ) ], [ "PSL4(7)", PSL( 4, 7 ) ],
+              [ "PSL6(2)", PSL( 6, 2 ) ], [ "PSL7(2)", PSL( 7, 2 ) ], [ "PSU6(4)", PSU( 6, 4 ) ] ];
     for R in refs do
         t := Runtime();
         G := R[2];

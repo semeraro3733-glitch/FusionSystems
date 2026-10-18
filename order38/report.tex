@@ -140,6 +140,23 @@ Section~\ref{sec:reduction}.  All computations are done with the GAP package
 \texttt{FusionSystems}; the scripts for this report are in the directory
 \texttt{order38/scripts} of the repository.
 
+\paragraph{Validation against the data of Parker--Semeraro.}  The repository
+of Parker's MAGMA code contains the lists of all saturated fusion systems
+with $O_3(\F)=1=O^3(\F)$ on the groups of order $3^4$, $3^5$ and $3^6$
+(files \texttt{All3to4}, \texttt{All3to5}, \texttt{All3to6}: for every system
+the group $S$, $\Aut_\F(S)$ and the essential subgroups with their
+automisers).  Running \texttt{AllFusionSystems} on all groups of these
+orders (\texttt{scripts/check\_order81.g}, \texttt{scripts/check\_order3n.g})
+gives, for order $3^4$, $15$ systems ($6$ on $C_3\wr C_3$, $2$ on
+\texttt{SmallGroup(81,8)}, $7$ on \texttt{SmallGroup(81,9)}) and, for order
+$3^5$, $16$ systems ($7$ on \texttt{SmallGroup(243,26)}, $9$ on
+\texttt{SmallGroup(243,51)}$\cong C_3\times(C_3\wr C_3)$), in both cases with
+exactly the same numbers of systems per group and the same multisets of
+orders of essential subgroups per system as the Parker--Semeraro data
+(\texttt{scripts/parker\_shapes.py}; the groups are matched through these
+shapes, as the files give $S$ by a MAGMA compact presentation).
+\textcolor{red}{[Order $3^6$ ($70$ systems in the data) is being compared.]}
+
 \begin{theorem}[Gautam {\cite[Theorem 3.6]{Gautam}}]\label{thm:gautam}
 Let $S=L_1>L_2>\dots>L_m=1$ be a central series of $S$ with all factors
 of order $p$ which refines the lower central series.  Every essential
