@@ -182,9 +182,11 @@ current state is summarised in Section~\ref{sec:status}.
   $7$ (none has occurred so far); the
   matching of the twenty unidentified systems on $\Syl_3(\PSp_4(9))$ with
   the classifications of van Beek and Grazian--Parker--Semeraro--van Beek
-  (Clelland--Parker systems), and the question whether the two systems
-  $\mathcal{W}_2$, $\mathcal{W}_6$ on $C_3\wr C_3$ (hence $18$ systems on
-  $\Syl_3(\Alt(18))$) are exotic (Section~\ref{sec:known}).
+  (Clelland--Parker systems); the exoticity of the two systems
+  $\mathcal{W}_2$, $\mathcal{W}_6$ on $C_3\wr C_3$ (hence of $18$ systems on
+  $\Syl_3(\Alt(18))$) is reduced to the independence of $q$ of the fusion
+  systems of the classical families with this Sylow $3$-subgroup
+  (Section~\ref{sec:known}).
 \end{itemize}
 
 \section{Conventions and the strategy}\label{sec:strategy}
@@ -1400,11 +1402,11 @@ this needs an argument in each case, which we have not written out).
  & $\Out_\F(S_1)$ & essential subgroups${:}\ \Out_\F(E)$ & realised by\\
 \midrule
 $\mathcal{W}_1$ & $C_2$ & $3^3{:}\ S_4$;\ $3^2{:}\ \SL_2(3)$ & $\Alt(9)$, $\Alt(10)$\\
-$\mathcal{W}_2$ & $C_2$ & $3^2{:}\ \SL_2(3)$ & --- (exotic?)\\
+$\mathcal{W}_2$ & $C_2$ & $3^2{:}\ \SL_2(3)$ & --- (exotic, see text)\\
 $\mathcal{W}_3$ & $C_2$ & $3^{1+2}_+{:}\ \SL_2(3)$;\ $3^3{:}\ S_4$ & $\PSU_4(2)$, $\mathrm{PGU}_4(2)$, $\PSL_4(4)$, $\mathrm{PGL}_4(4)$, $\PSU_4(5)$, $\PSL_4(7)$\\
 $\mathcal{W}_4$ & $C_2^2$ & $3^{1+2}_+{:}\ \GL_2(3)$;\ $3^3{:}\ C_2\times S_4$ & $\PSp_6(2)$, $\mathrm{P}\Omega_8^-(2)$, $\mathrm{PGO}_8^-(2)$, $\PSp_6(4)$, $\PSp_6(5)$\\
 $\mathcal{W}_5$ & $C_2^2$ & $3^3{:}\ C_2\times S_4$;\ $3^2{:}\ \GL_2(3)$ & $\Sym(9)$, $\Sym(10)$, $\Alt(11)$, $\Sym(11)$\\
-$\mathcal{W}_6$ & $C_2^2$ & $3^2{:}\ \GL_2(3)$ & --- (exotic?)\\
+$\mathcal{W}_6$ & $C_2^2$ & $3^2{:}\ \GL_2(3)$ & --- (exotic, see text)\\
 \bottomrule
 \end{tabular}
 \caption{The six saturated fusion systems with $O_3(\F)=1=O^3(\F)$ on
@@ -1420,7 +1422,20 @@ $\PSU_7(q)$ ($3\,\|\,q-1$), $\PSp_6(q)$, $\Omega_7(q)$, $\mathrm{P}\Omega_8^-(q)
 or $\mathcal{W}_6$ (a realising group with $O_{3'}=1=O_3$ would have to be
 almost simple, as $S_1$ is not a direct product and a product of three
 simple groups with Sylow $3$-subgroup $C_3$ permuted by $S_1$ gives
-$\Out_\F(3^2)$ of order at most $4$).  These two systems are the analogues
+$\Out_\F(3^2)$ of order at most $4$; and its socle $L$ contains $S_1$: the
+alternative $|S_1:S_1\cap L|=3$ would need a simple group $L$ whose Sylow
+$3$-subgroups have order $27$, i.e.\ one of $\PSL_2(27)$, $\PSL_3(3)$,
+$\PSU_3(3)$, $G_2(q)$ and ${}^2F_4(q)$ with $3\,\|\,q\mp1$, $M_{12}$,
+$M_{24}$, $J_2$, $J_4$, $He$, $Ru$, ${}^2F_4(2)'$, all of which have abelian
+outer automorphism groups, so that $O^3(\F)=\F$, i.e.\ $S_1\le O^3(G)$,
+forces $S_1\le L$, exactly as in the argument of Section~\ref{sec:psl3}).
+Hence $\mathcal{W}_2$ and $\mathcal{W}_6$ are exotic as soon as the fusion
+systems of the families of groups of Lie type listed above do not depend on
+$q$ beyond the condition $3\,\|\,q\mp1$ (their $3$-local subgroups are
+determined by the $3$-adic valuations of the cyclotomic factors of the
+group order), which we have verified for the smallest members of each
+family (\texttt{scripts/reference\_c3wrc3.g},
+\texttt{scripts/reference\_c3wrc3\_ext.g}).  These two systems are the analogues
 on $C_3\wr C_3$ of the systems with a single essential subgroup $3^2$ on
 the maximal class groups of order $81$, cf.\ the classification of
 D\'{\i}az--Ruiz--Viruel.  Our enumeration for the groups of order $81$ agrees
