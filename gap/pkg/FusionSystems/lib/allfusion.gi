@@ -141,7 +141,7 @@ InstallGlobalFunction( FS_FusionSystemsForBorel, function( S, borel, proto, clas
     local p, F0, hS, cplElts, Pess, Pinv, Plabel, Ptheta, i, j, k, pos, P, cand, candsrc, candmax, order, changed, maxenough, N, hP, hQ, theta,
           A0, Nrm, nrmauts, perms, perm, a, img, Pi, subsets, D, results, Ess, lists, stabgens, alpha, sig, act,
           tuples, nt, idx, t, orbrep, uf, find, union, tup, imgtup, c, s, Aimg, F, essauts, r, kept, iso, t0, total, nsat,
-          prod, ok, SdS;
+          prod, ok, SdS, deferred, progress, bound, over;
     p := PrimePGroup( S );
     hS := FS_AutHandle( S );
     F0 := FusionSystem( S, borel.gens, [], [] );
@@ -200,8 +200,9 @@ InstallGlobalFunction( FS_FusionSystemsForBorel, function( S, borel, proto, clas
     # the proto-essentials in increasing order of the number of candidates
     order := ShallowCopy( [ 1 .. Length( Pess ) ] );
     SortBy( order, j -> FS_CandCount( candsrc[j] ) );
-    while changed do
-        changed := false;
+    deferred := false; progress := true;
+    while changed or ( deferred and progress ) do
+        changed := false; deferred := false; progress := false;
         for j in order do
             if cand[j] <> fail and Length( cand[j] ) = 0 then continue; fi;
             # with O_p(F) = 1 a proto-essential which is normal in B cannot be
@@ -224,8 +225,22 @@ InstallGlobalFunction( FS_FusionSystemsForBorel, function( S, borel, proto, clas
                 if not maxenough then break; fi;
             od;
             if cand[j] <> fail and candmax[j] = maxenough then continue; fi;
-            cand[j] := FS_BorelCompatibleCandidates( F0, Pess[j], candsrc[j], maxenough );
-            candmax[j] := maxenough;
+            # closure data and N_S(P) inside another proto-essential P': the
+            # candidates of P' bound |N_{Aut_F(P)}(T)| (extension axiom), so
+            # wait for them and pass the bound
+            bound := fail;
+            if not maxenough and IsRecord( candsrc[j] ) and IsBound( candsrc[j].kind ) and candsrc[j].kind = "closures" then
+                over := [];
+                for k in [ 1 .. Length( Pess ) ] do
+                    if k = j or ( cand[k] <> fail and Length( cand[k] ) = 0 ) then continue; fi;
+                    if Size( Pess[k] ) < Size( N ) then continue; fi;
+                    if ForAny( cplElts, c -> FS_IsConjugateInto( S, ImagesSet( c, N ), Pess[k] ) ) then Add( over, k ); fi;
+                od;
+                if ForAny( over, k -> cand[k] = fail ) then deferred := true; continue; fi;
+                bound := Maximum( Concatenation( [ 1 ], List( over, k -> Maximum( List( cand[k], Size ) ) ) ) );
+            fi;
+            cand[j] := FS_BorelCompatibleCandidates( F0, Pess[j], candsrc[j], maxenough, bound );
+            candmax[j] := maxenough; progress := true;
             Info( InfoFusionSystems, 2, "  proto-essential of order ", Size( Pess[j] ), ": ", Length( cand[j] ),
                   " compatible automizer candidates (maxenough = ", maxenough, ")" );
             if Length( cand[j] ) = 0 then changed := true; fi;

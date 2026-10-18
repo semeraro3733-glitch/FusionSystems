@@ -826,8 +826,14 @@ end );
 ##  Q up to R-conjugacy) with Sylow p-subgroup T; the Borel compatibility
 ##  test is left to FS_BorelCompatibleCandidates.
 ##
-InstallGlobalFunction( FS_CandidatesFromClosures, function( F0, P, closures, maxenough )
-    local h, M, T, W, AutB, m, p, res, K, R, lat, Qs, Q, A, d, key;
+InstallGlobalFunction( FS_CandidatesFromClosures, function( arg )
+    local F0, P, closures, maxenough, bound, h, M, T, W, AutB, m, p, res, K, R, lat, Qs, Q, A, d, key;
+    F0 := arg[1]; P := arg[2]; closures := arg[3]; maxenough := arg[4];
+    # optional bound on |Q| (when N_S(P) lies in another proto-essential
+    # subgroup P', every element of N_{Aut_F(P)}(T) extends to Aut_F(P') by
+    # the extension axiom, so |N_{Aut_F(P)}(T)| <= |Aut_F(P')|)
+    bound := fail;
+    if Length( arg ) > 4 and arg[5] <> fail then bound := arg[5]; fi;
     p := F0!.p;
     h := FS_AutHandle( P );
     M := h.model;
@@ -855,7 +861,9 @@ InstallGlobalFunction( FS_CandidatesFromClosures, function( F0, P, closures, max
             SetFSClosureData( K, d );
         fi;
         R := d.R;
-        if maxenough then key := Concatenation( "m", String( m ) ); else key := "all"; fi;
+        if maxenough then key := Concatenation( "m", String( m ) );
+        elif bound <> fail then key := Concatenation( "b", String( bound ) );
+        else key := "all"; fi;
         if IsBound( d.Qs.( key ) ) then
             Qs := d.Qs.( key );
         else
@@ -870,12 +878,18 @@ InstallGlobalFunction( FS_CandidatesFromClosures, function( F0, P, closures, max
                 fi;
                 if maxenough then
                     Qs := Filtered( d.hallcls, Q -> Size( Q ) = m );
+                elif bound <> fail then
+                    Qs := Filtered( d.hallcls, Q -> Size( Q ) <= bound );
                 else
                     Qs := d.hallcls;
                 fi;
             elif maxenough then
                 lat := LatticeByCyclicExtension( R, function( U ) return Size( U ) mod p <> 0 and m mod Size( U ) = 0; end );
                 Qs := Filtered( List( ConjugacyClassesSubgroups( lat ), Representative ), Q -> Size( Q ) = m );
+            elif bound <> fail then
+                Info( InfoFusionSystems, 2, "FS_CandidatesFromClosures: p'-subgroups of order <= ", bound, " of N_{N(T)}(K) of order ", Size( R ) );
+                lat := LatticeByCyclicExtension( R, function( U ) return Size( U ) mod p <> 0 and Size( U ) <= bound; end );
+                Qs := List( ConjugacyClassesSubgroups( lat ), Representative );
             else
                 Info( InfoFusionSystems, 2, "FS_CandidatesFromClosures: all p'-subgroups of N_{N(T)}(K) of order ", Size( R ) );
                 lat := LatticeByCyclicExtension( R, function( U ) return Size( U ) mod p <> 0; end );
@@ -906,10 +920,13 @@ end );
 ##  Aut(P) conjugate under W = N_{Aut(P)}(T) to a member of classcands with
 ##  N_A(T) >= Aut_B(P) (= if maxenough) which pass the core test.
 ##
-InstallGlobalFunction( FS_BorelCompatibleCandidates, function( F0, P, classcands, maxenough )
-    local S, p, h, M, T, W, AutB, res, A, NA, subs, sw, w, NW, n, cand, found, tr, fr;
+InstallGlobalFunction( FS_BorelCompatibleCandidates, function( arg )
+    local F0, P, classcands, maxenough, bound, S, p, h, M, T, W, AutB, res, A, NA, subs, sw, w, NW, n, cand, found, tr, fr;
+    F0 := arg[1]; P := arg[2]; classcands := arg[3]; maxenough := arg[4];
+    bound := fail;
+    if Length( arg ) > 4 then bound := arg[5]; fi;
     if IsRecord( classcands ) and IsBound( classcands.kind ) and classcands.kind = "closures" then
-        fr := FS_BorelCompatibleCandidates( F0, P, FS_CandidatesFromClosures( F0, P, classcands.closures, maxenough ), maxenough );
+        fr := FS_BorelCompatibleCandidates( F0, P, FS_CandidatesFromClosures( F0, P, classcands.closures, maxenough, bound ), maxenough );
         if Length( classcands.extra ) > 0 then
             for A in FS_BorelCompatibleCandidates( F0, P, classcands.extra, maxenough ) do
                 if not ForAny( fr, K -> Size( K ) = Size( A ) and K = A ) then Add( fr, A ); fi;
