@@ -157,6 +157,22 @@ def main():
                 for nm in m.group(2).split("; "):
                     if nm and nm not in ("product type", "wreath type (S1, S2 interchanged)", "not of product type") and nm not in ident[("a18", int(m.group(1)))]:
                         ident[("a18", int(m.group(1)))].append(nm)
+        # follow-up runs with the same enumeration (same numbering): their
+        # Summary lines add identifications
+        for extra in ["reference_a18_fix.log", "reference_a18_wreath2.log"]:
+            fx = os.path.join(ROOT, "logs", extra)
+            if not os.path.exists(fx) or "Summary:" not in open(fx).read():
+                continue
+            insummary = False
+            for line in open(fx):
+                if line.startswith("Summary:"):
+                    insummary = True
+                    continue
+                m = re.match(r"F(\d+) \[(.*?)\]: ", line)
+                if insummary and m:
+                    for nm in m.group(2).split("; "):
+                        if nm and nm not in ident[("a18", int(m.group(1)))]:
+                            ident[("a18", int(m.group(1)))].append(nm)
     for key, fn in [("a18", "reference_a18_products.log"), ("psp49", "reference_psp49_ext.log")]:
         if key == "a18" and consolidated:
             continue
