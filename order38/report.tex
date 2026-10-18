@@ -851,10 +851,7 @@ and their images under the automorphism of $S$ interchanging $S_1$ and
 $S_2$); the natural guess is that these are the products $\F'\times\F''$
 of saturated fusion systems $\F',\F''$ on $C_3\wr C_3$ with $O_3=1=O^3$
 (there are six such systems $\mathcal{W}_1,\dots,\mathcal{W}_6$ on
-$C_3\wr C_3=$ \texttt{SmallGroup(81,7)}, with $\mathcal{W}_1=\F_{S_1}(\Alt(9))$ and
-$\mathcal{W}_5=\F_{S_1}(\Sym(9))$; their essential subgroups are the base
-group $3^3$ with automiser $S_4$ or $C_2\times S_4$, a $3^2$ or an
-extraspecial $3^{1+2}_+$ with automiser $\SL_2(3)$ or $\GL_2(3)$), and their ``wreath'' variants in which
+$C_3\wr C_3=$ \texttt{SmallGroup(81,7)}, listed in Table~\ref{tab:w}), and their ``wreath'' variants in which
 $\Aut_\F(S)$ interchanges $S_1$ and $S_2$ (such as $\F_S(\Alt(9)\wr C_2)$,
 $\F_S(\Sym(9)\wr C_2)$ and the systems of the index-$2$ subgroups of
 $\Sym(9)\wr C_2$).  \textcolor{red}{[The explicit construction of the
@@ -874,6 +871,44 @@ compared with the $47$ systems (\texttt{scripts/reference\_a18\_classical.g}).]}
 Systems not realised by any of these groups are candidates for exotic
 systems.
 \input{tables/a18_systems.tex}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{clll}
+\toprule
+ & $\Out_\F(S_1)$ & essential subgroups${:}\ \Out_\F(E)$ & realised by\\
+\midrule
+$\mathcal{W}_1$ & $C_2$ & $3^3{:}\ S_4$;\ $3^2{:}\ \SL_2(3)$ & $\Alt(9)$, $\Alt(10)$\\
+$\mathcal{W}_2$ & $C_2$ & $3^2{:}\ \SL_2(3)$ & --- (exotic?)\\
+$\mathcal{W}_3$ & $C_2$ & $3^{1+2}_+{:}\ \SL_2(3)$;\ $3^3{:}\ S_4$ & $\PSU_4(2)$, $\mathrm{PGU}_4(2)$, $\PSL_4(4)$, $\mathrm{PGL}_4(4)$, $\PSU_4(5)$, $\PSL_4(7)$\\
+$\mathcal{W}_4$ & $C_2^2$ & $3^{1+2}_+{:}\ \GL_2(3)$;\ $3^3{:}\ C_2\times S_4$ & $\PSp_6(2)$, $\mathrm{P}\Omega_8^-(2)$, $\mathrm{PGO}_8^-(2)$, $\PSp_6(4)$, $\PSp_6(5)$\\
+$\mathcal{W}_5$ & $C_2^2$ & $3^3{:}\ C_2\times S_4$;\ $3^2{:}\ \GL_2(3)$ & $\Sym(9)$, $\Sym(10)$, $\Alt(11)$, $\Sym(11)$\\
+$\mathcal{W}_6$ & $C_2^2$ & $3^2{:}\ \GL_2(3)$ & --- (exotic?)\\
+\bottomrule
+\end{tabular}
+\caption{The six saturated fusion systems with $O_3(\F)=1=O^3(\F)$ on
+$S_1=C_3\wr C_3$ (\texttt{AllFusionSystems}, $4$ seconds), the factors of the
+product systems on $\Syl_3(\Alt(18))$; $3^3$ is the base group, $3^2$ a
+self-centralising subgroup meeting the base group in $\Z(S_1)$
+(\texttt{scripts/reference\_c3wrc3.g}).  The finite simple groups with Sylow
+$3$-subgroup $C_3\wr C_3$ are $\Alt(9)$, $\Alt(10)$, $\Alt(11)$,
+$\PSU_4(2)\cong\PSp_4(3)$, $\PSL_4(q)$ ($3\,\|\,q-1$), $\PSU_4(q)$
+($3\,\|\,q+1$), $\PSL_6(q)$, $\PSL_7(q)$ ($3\,\|\,q+1$), $\PSU_6(q)$,
+$\PSU_7(q)$ ($3\,\|\,q-1$), $\PSp_6(q)$, $\Omega_7(q)$, $\mathrm{P}\Omega_8^-(q)$
+($3\,\|\,q^2-1$); none of them, nor any extension, realises $\mathcal{W}_2$
+or $\mathcal{W}_6$ (a realising group with $O_{3'}=1=O_3$ would have to be
+almost simple, as $S_1$ is not a direct product and a product of three
+simple groups with Sylow $3$-subgroup $C_3$ permuted by $S_1$ gives
+$\Out_\F(3^2)$ of order at most $4$).  These two systems are the analogues
+on $C_3\wr C_3$ of the systems with a single essential subgroup $3^2$ on
+the maximal class groups of order $81$, cf.\ the classification of
+D\'{\i}az--Ruiz--Viruel.  Our enumeration for the groups of order $81$ agrees
+with the data file \texttt{All3to4} of Parker's repository: $15$ systems
+in all, namely these six, two on \texttt{SmallGroup(81,8)} and seven on
+\texttt{SmallGroup(81,9)} (Section~\ref{sec:psl3}); in that file the six
+systems on $C_3\wr C_3$ appear under two different presentations of the
+group ($2+4$).}\label{tab:w}
+\end{table}
 
 \emph{Result for $S=\Syl_3(\PSp_4(9))$.}  \texttt{AllFusionSystems} ($107$
 Borel subgroups, $3.6$ minutes, all candidate enumerations complete) finds
