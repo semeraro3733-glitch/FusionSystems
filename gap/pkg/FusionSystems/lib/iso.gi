@@ -28,13 +28,49 @@
 ##  contain several S-class representatives of the same F-class).
 ##
 InstallGlobalFunction( FS_EssentialClassOrders, function( F )
+    return Collected( List( FS_GenuineEssentialClasses( F ), c -> Size( F!.nodes[ c[1] ].rep ) ) );
+end );
+
+#############################################################################
+##
+#F  FS_IsGenuineEssentialNode( <F>, <i> )
+##
+##  Is the subgroup of the i-th node of F essential in F, i.e. does
+##  Out_F(P) (computed from the full automizer of the generated fusion
+##  system, not only from the stored generators) have a strongly p-embedded
+##  subgroup?  A stored "essential" subgroup E whose full Aut_F(E) is larger
+##  than the chosen candidate need not be essential (e.g. a candidate S6 on
+##  3^6 together with the restrictions from the essential subgroups
+##  containing it may generate S7).  The result is cached in the node.
+##
+InstallGlobalFunction( FS_IsGenuineEssentialNode, function( F, i )
+    local node, R, h, A;
+    node := F!.nodes[i];
+    if IsBound( node.genuine ) then return node.genuine; fi;
+    R := node.rep;
+    h := FS_AutHandle( R );
+    A := FS_AutSubgroup( h, Concatenation( FS_AutSGenerators( F, R ), FS_AutFGeneratorsOfNode( F, i ) ) );
+    node.genuine := FS_HasStronglyPEmbeddedSubgroupMod( A, FS_AutInn( h ), F!.p );
+    return node.genuine;
+end );
+
+#############################################################################
+##
+#F  FS_GenuineEssentialClasses( <F> )
+##
+##  The F-classes (as sets of node indices) of the stored essential
+##  subgroups of F which are essential (FS_IsGenuineEssentialNode), one
+##  entry per F-class.
+##
+InstallGlobalFunction( FS_GenuineEssentialClasses, function( F )
     local comps, E, c;
     comps := [];
     for E in F!.ess do
         c := Set( FS_ComponentOf( F, FS_NodeOf( F, E )[1] ) );
-        if not c in comps then Add( comps, c ); fi;
+        if c in comps then continue; fi;
+        if FS_IsGenuineEssentialNode( F, c[1] ) then Add( comps, c ); fi;
     od;
-    return Collected( List( comps, c -> Size( F!.nodes[ c[1] ].rep ) ) );
+    return comps;
 end );
 
 #############################################################################

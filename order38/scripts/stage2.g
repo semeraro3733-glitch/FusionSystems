@@ -38,12 +38,20 @@ FS38_Describe := function( F )
     # the essential subgroups up to F-conjugacy (the stored list may contain
     # several S-class representatives of one F-class); nS is the number of
     # S-classes in the F-class
-    comps := [];
+    comps := []; r.nongenuine := [];
     for i in [ 1 .. Length( F!.ess ) ] do
         E := F!.ess[i];
         c := Set( FS_ComponentOf( F, FS_NodeOf( F, E )[1] ) );
         if c in comps then continue; fi;
         Add( comps, c );
+        # a stored subgroup whose full Out_F(E) has no strongly p-embedded
+        # subgroup is not essential: it is only recorded in r.nongenuine
+        if not FS_IsGenuineEssentialNode( F, c[1] ) then
+            hE := FS_AutHandle( E );
+            A := FS_AutSubgroup( hE, Concatenation( FS_AutSGenerators( F, E ), FS_AutFGenerators( F, E ) ) );
+            Add( r.nongenuine, Concatenation( FS38_SubgroupDesc( E ), " with Aut_F(E) of order ", String( Size( A ) ), " (not essential)" ) );
+            continue;
+        fi;
         hE := FS_AutHandle( E );
         # the full automizer Aut_F(E) of the generated fusion system (the
         # stored generators F!.essauts[i] may generate a proper subgroup of
@@ -58,8 +66,13 @@ end;
 
 # run AllFusionSystems on SmallGroup( 6561, id ) (or a given group), log to file
 FS38_DescLine := function( d )
-    return Concatenation( "|Out_F(S)| = ", String( d.OutFS ), " (", d.OutFSdesc, "); essentials: ",
+    local line;
+    line := Concatenation( "|Out_F(S)| = ", String( d.OutFS ), " (", d.OutFSdesc, "); essentials: ",
               JoinStringsWithSeparator( List( d.ess, e -> Concatenation( e.desc, " [", String( e.nS ), " S-class(es), N:E=", String( e.index ), ", Out_F(E) = ", e.OutFEdesc, " of order ", String( e.OutFE ), "]" ) ), "; " ) );
+    if IsBound( d.nongenuine ) and Length( d.nongenuine ) > 0 then
+        line := Concatenation( line, " {generators also stored for: ", JoinStringsWithSeparator( d.nongenuine, "; " ), "}" );
+    fi;
+    return line;
 end;
 
 FS38_Stage2 := function( S, name, logfile, opts )
