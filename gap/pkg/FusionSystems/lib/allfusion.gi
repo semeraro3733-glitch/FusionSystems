@@ -237,7 +237,7 @@ InstallGlobalFunction( FS_FusionSystemsForBorel, function( S, borel, proto, clas
                     if ForAny( cplElts, c -> FS_IsConjugateInto( S, ImagesSet( c, N ), Pess[k] ) ) then Add( over, k ); fi;
                 od;
                 if ForAny( over, k -> cand[k] = fail ) then deferred := true; continue; fi;
-                bound := Maximum( Concatenation( [ 1 ], List( over, k -> Maximum( List( cand[k], Size ) ) ) ) );
+                bound := rec( kind := "overgroups", list := List( over, k -> rec( P := Pess[k], cands := cand[k] ) ) );
             fi;
             cand[j] := FS_BorelCompatibleCandidates( F0, Pess[j], candsrc[j], maxenough, bound );
             candmax[j] := maxenough; progress := true;

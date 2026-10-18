@@ -827,7 +827,7 @@ end );
 ##  test is left to FS_BorelCompatibleCandidates.
 ##
 InstallGlobalFunction( FS_CandidatesFromClosures, function( arg )
-    local F0, P, closures, maxenough, bound, h, M, T, W, AutB, m, p, res, K, R, lat, Qs, Q, A, d, key;
+    local F0, P, closures, maxenough, bound, h, M, T, W, AutB, m, p, res, K, R, lat, Qs, Q, A, d, key, restr, o, hP2, A2, NA2, Res, G2;
     F0 := arg[1]; P := arg[2]; closures := arg[3]; maxenough := arg[4];
     # optional bound on |Q| (when N_S(P) lies in another proto-essential
     # subgroup P', every element of N_{Aut_F(P)}(T) extends to Aut_F(P') by
@@ -839,6 +839,24 @@ InstallGlobalFunction( FS_CandidatesFromClosures, function( arg )
     M := h.model;
     T := FS_AutSubgroup( h, FS_AutSGenerators( F0, P ) );
     AutB := FS_AutSubgroup( h, FS_AutBGenerators( F0, P ) );
+    # the overgroups P' of N_S(P) among the proto-essentials with their
+    # (Borel compatible) candidates A': N_{Aut_F(P)}(T) lies in the
+    # restriction to P of N_{A'}(P) for the true A' = Aut_F(P'), so the
+    # p'-parts Q lie in these restrictions (small groups)
+    restr := fail;
+    if IsRecord( bound ) and IsBound( bound.kind ) and bound.kind = "overgroups" then
+        restr := [];
+        for o in bound.list do
+            hP2 := FS_AutHandle( o.P );
+            for A2 in o.cands do
+                NA2 := Stabilizer( A2, P, function( X, a ) return ImagesSet( hP2.from( a ), X ); end );
+                Res := SubgroupNC( M, List( GeneratorsOfGroup( NA2 ), a -> h.to( FS_RestrictAut( hP2.from( a ), P ) ) ) );
+                if not ForAny( restr, X -> Size( X ) = Size( Res ) and X = Res ) then Add( restr, Res ); fi;
+            od;
+        od;
+        Info( InfoFusionSystems, 2, "FS_CandidatesFromClosures: ", Length( restr ), " restriction groups from the overgroups, orders ", Collected( List( restr, Size ) ) );
+        bound := fail;
+    fi;
     # N_{Aut(P)}(T) is the same for every Borel subgroup: cache it in the handle
     if IsBound( h.closureNT ) and h.closureNT.T = T then
         W := h.closureNT.W;
@@ -864,7 +882,17 @@ InstallGlobalFunction( FS_CandidatesFromClosures, function( arg )
         if maxenough then key := Concatenation( "m", String( m ) );
         elif bound <> fail then key := Concatenation( "b", String( bound ) );
         else key := "all"; fi;
-        if IsBound( d.Qs.( key ) ) then
+        if restr <> fail then
+            # the p'-subgroups of the intersections of R with the restriction groups
+            Qs := [];
+            for Res in restr do
+                G2 := Intersection( Res, R );
+                for Q in List( ConjugacyClassesSubgroups( G2 ), Representative ) do
+                    if Size( Q ) mod p = 0 then continue; fi;
+                    if not ForAny( Qs, X -> Size( X ) = Size( Q ) and X = Q ) then Add( Qs, Q ); fi;
+                od;
+            od;
+        elif IsBound( d.Qs.( key ) ) then
             Qs := d.Qs.( key );
         else
             Info( InfoFusionSystems, 3, "FS_CandidatesFromClosures: |K| = ", Size( K ), ", |N_{N(T)}(K)| = ", Size( R ), ", maxenough = ", maxenough );
