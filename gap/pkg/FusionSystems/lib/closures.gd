@@ -18,3 +18,5 @@ DeclareGlobalFunction( "FS_DedupConjugates" );
 ## cache for FS_CandidatesFromClosures: the normaliser N_{N(T)}(K) of a
 ## closure and the p'-subgroups of given orders
 DeclareAttribute( "FSClosureData", IsGroup, "mutable" );
+
+DeclareGlobalFunction( "FS_RadicalCandidates" );

@@ -208,3 +208,56 @@ InstallGlobalFunction( FS_CyclicClosures, function( G, p, t )
           Length( Kbars ), " closures of G/O_p, ", Length( res ), " closures (", Runtime() - t0, " ms)" );
     return res;
 end );
+
+#############################################################################
+##
+#F  FS_RadicalCandidates( <G>, <p>, <T>, <opts> )
+##
+##  Automizer candidates (subgroups A of G with Sylow p-subgroup T and a
+##  strongly p-embedded subgroup, one per N_G(T)-class ... up to the
+##  conjugation under N_G(T) handled by the caller) by radical reduction,
+##  for arbitrary T: such an A has O_p(A) = 1, so A meets R = O_p(G)
+##  trivially and is a complement to R in R Abar, where Abar is a candidate
+##  of G/R containing the image of T; the candidates of G/R come from
+##  FS_CandidatesInGroup (lattice or perfect subgroups) and the complements
+##  from cohomology, conjugated to contain T as in FS_LiftClosures.
+##  Returns fail when R = 1 (nothing to reduce).
+##
+InstallGlobalFunction( FS_RadicalCandidates, function( G, p, T, opts )
+    local R, nat, Gbar, Tbar, Abars, A, CA, tr, aj, reps, res, Abar, OK, comps, Kc, TK, j, y, K, t0;
+    t0 := Runtime();
+    R := PCore( G, p );
+    if Size( R ) = 1 then return fail; fi;
+    nat := NaturalHomomorphismByNormalSubgroup( G, R );
+    Gbar := Image( nat );
+    Tbar := Image( nat, T );
+    if Size( Tbar ) < Size( T ) then return []; fi;       # T meets O_p(G): no candidate
+    Abars := FS_CandidatesInGroup( Gbar, p, Tbar, false, opts );
+    Info( InfoFusionSystems, 2, "FS_RadicalCandidates: |G| = ", Size( G ), ", |O_p(G)| = ", Size( R ), ", |G/O_p| = ", Size( Gbar ), ": ",
+          Length( Abars ), " candidates of G/O_p" );
+    if Length( Abars ) = 0 then return []; fi;
+    # the lifts T_j of Tbar up to R-conjugacy among the conjugates of T under
+    # the preimage A of N_{G/R}(Tbar)
+    A := PreImage( nat, Normalizer( Gbar, Tbar ) );
+    CA := Normalizer( A, T );
+    tr := RightTransversal( A, ClosureGroup( CA, R ) );
+    aj := List( tr, a -> a );
+    reps := List( aj, a -> T^a );
+    res := [];
+    for Abar in Abars do
+        OK := PreImage( nat, Abar );
+        comps := ComplementClassesRepresentatives( OK, R );
+        for Kc in comps do
+            TK := SylowSubgroup( Kc, p );
+            for j in [ 1 .. Length( reps ) ] do
+                y := RepresentativeAction( R, TK, reps[j] );
+                if y = fail then continue; fi;
+                K := ( Kc^y )^( aj[j]^-1 );
+                if not IsSubset( K, T ) then Error( "FS_RadicalCandidates: T not in the lifted candidate" ); fi;
+                if not ForAny( res, X -> Size( X ) = Size( K ) and X = K ) then Add( res, K ); fi;
+            od;
+        od;
+    od;
+    Info( InfoFusionSystems, 2, "FS_RadicalCandidates: ", Length( res ), " candidates (", Runtime() - t0, " ms)" );
+    return res;
+end );

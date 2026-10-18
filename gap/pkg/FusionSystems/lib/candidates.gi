@@ -413,6 +413,17 @@ InstallGlobalFunction( ProtoEssentialAutomizerCandidates, function( arg )
             fi;
             Info( InfoFusionSystems, 1, "|Out(P)| = ", Size( Mbar ), ": the closure method failed, falling back" );
         fi;
+        if not FS_LatticeFeasible( Mbar, p, pp ) and Size( Mbar ) > FS_Options.perfectBound
+           and ( not IsBound( opts.allowRadical ) or opts.allowRadical ) then
+            # radical reduction for arbitrary T: candidates of Out(P)/O_p lifted
+            # through O_p (closures.gi)
+            res := FS_RadicalCandidates( Mbar, p, Tbar, opts );
+            if res <> fail then
+                Info( InfoFusionSystems, 2, "automizer candidates for |P| = ", Size( P ), ": |Out(P)| = ", Size( Mbar ),
+                      ", ", Length( res ), " candidates by radical reduction (", Runtime() - t, " ms)" );
+                return List( res, H -> PreImage( outd.q, H ) );
+            fi;
+        fi;
         res := FS_CandidatesInGroup( Mbar, p, Tbar, IsElementaryAbelian( P ), opts );
         if IsElementaryAbelian( P ) and FS_IsQuaternionOrCyclic( Tbar ) and not FS_LatticeFeasible( Mbar, p, pp )
            and ( not IsBound( opts.allowFrames ) or opts.allowFrames ) then
