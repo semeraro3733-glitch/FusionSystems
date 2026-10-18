@@ -131,9 +131,8 @@ current state is summarised in Section~\ref{sec:status}.
 \item Open: the comparison with the classification of D\'{\i}az--Ruiz--Viruel
   for the two maximal class groups; the groups with a proto-essential
   subgroup $3^5_{\mathrm e}$, $T\cong C_9$ (no look-up table yet); the
-  remaining rows of the $t$-closure table for $T\cong C_3$ in $\GL_6(3)$
-  (the rows for the two Jordan types with $(t-1)^2=0$ are done, the four
-  others are being computed; the table for $\GL_5(3)$ is complete); the
+  look-up tables for elementary abelian proto-essential subgroups of rank
+  $7$ (none has occurred so far); the
   comparison of the twenty unidentified systems on $\Syl_3(\PSp_4(9))$ with
   the Parker--Stroth family and the question whether the two systems
   $\mathcal{W}_2$, $\mathcal{W}_6$ on $C_3\wr C_3$ (hence $18$ systems on
@@ -712,7 +711,29 @@ $\F_S(\Alt(15))$ with $\Out_\F(E)\cong2^4{:}S_5$, $C_4{:}\GL_2(3)$ and
 $\F_S(\Sym(15))$ with $\Out_\F(E)\cong2^5{:}S_5$, $\GL_2(3)\times D_8$)
 without any incompleteness warning, in $29$ minutes ($130$ Borel subgroups;
 the candidates $KQ$ are formed for each Borel subgroup).
-\textcolor{red}{[The table for $n=6$ is being computed.]}
+Table~\ref{tab:gl6c3} lists the $78$ closures for $n=6$: $1$, $5$, $7$, $7$,
+$18$ and $40$ for the Jordan types $J_2+J_1^4$, $J_2^2+J_1^2$, $J_2^3$,
+$J_3+J_1^3$, $J_3+J_2+J_1$ and $J_3^2$ (the computation took $28$, $7$,
+$25$, $8$, $81$ and $15$ minutes; the lattices of the maximal subgroups are
+cached across the types).  A transvection has the single closure
+$SL_2(3)$, as in every dimension.  The $22$ irreducible closures all
+belong to $t$ of type $J_3^2$: $7{:}3$ (two classes), the subgroups
+$7{:}(13{:}3)$ (two), $Q_8{:}(13{:}3)$ (two) and $(C_8\times C_8){:}3$,
+$(C_4\times C_4){:}3$ of the normalisers of Singer cycles, $A_5$ (acting as
+$3\oplus3'$ over $\mathbb F_9$), $SL_2(5)$, $\PSL_2(7)$ (two classes),
+$SL_2(11)$, $SL_2(13)$, $2^5{:}A_5$ and seven $2$-groups extended by $C_3$
+(orders $48$ to $3072$).  For $T\cong C_9$ and $n=6$ there is no candidate
+at all, by the argument given above for $n=5$: a $3$-soluble candidate would
+need a faithful action of $C_9$ on a $\{2,5,7,11,13\}$-subgroup of
+$\GL_6(3)$ (impossible: the $2$-rank is $6$ with normaliser $2^6{:}S_6$, the
+Sylow $7$-subgroup has order $7$, the elementary abelian $13^2$ has
+normaliser of exponent $3$ on it, the Sylow $5$- and $11$-subgroups are
+cyclic), and a non-$3$-soluble one a simple section with cyclic Sylow
+$3$-subgroup of order $9$ and order dividing $|\GL_6(3)|$, of which there is
+none with a faithful module of dimension $6$ over $\mathbb F_3$.  Together
+with the tables for $T\cong3^2$ the automizer candidates of every elementary
+abelian proto-essential subgroup of rank at most $6$ are therefore
+available from tables.
 
 The same idea serves for the non-abelian proto-essential subgroups $E$
 with $|\Out_S(E)|=3$ whose $\Out(E)$ is beyond the lattice bound
