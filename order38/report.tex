@@ -899,13 +899,14 @@ direct factors $S_1,S_2\cong C_3\wr C_3$ of $S$:
   \texttt{scripts/reference\_c3wrc3\_ext.g}), while
   $\mathcal{W}_2<\mathcal{W}_6$ are the two systems without a realising
   group.  Accordingly $\F_7=\F_S((\Alt(9)\times\Alt(9)).2)$ (the diagonal
-  subgroup of index $2$ of $\Sym(9)\times\Sym(9)$), \textcolor{red}{[the
-  systems for $(\Alt(9)\times\PSL_4(4)).2$ and $(\PSL_4(4)\times\PSL_4(4)).2$
-  are being computed (\texttt{scripts/reference\_a18\_wreath2.g})]}, and the
-  three diagonal systems involving $\mathcal{W}_2<\mathcal{W}_6$ are
-  candidates for exotic systems, as are the $11$ products with a factor
-  $\mathcal{W}_2$ or $\mathcal{W}_6$ (a product is realisable only if both
-  factors are).
+  subgroup of index $2$ of $\Sym(9)\times\Sym(9)$),
+  $\F_{21}=\F_S((\Alt(9)\times\PSL_4(4)).2)$ and
+  $\F_{10}=\F_S((\PSL_4(4)\times\PSL_4(4)).2)$
+  (\texttt{scripts/reference\_a18\_wreath2.g}), and the three diagonal
+  systems involving $\mathcal{W}_2<\mathcal{W}_6$, namely $\F_8$, $\F_9$ and
+  $\F_{22}$, are candidates for exotic systems, as are the $11$ products with
+  a factor $\mathcal{W}_2$ or $\mathcal{W}_6$ (a product is realisable only
+  if both factors are).
 \item $12$ systems of \emph{wreath type}: $\Aut_\F(S)$ interchanges $S_1$
   and $S_2$ (so the two $S$-classes of $E_1$, of $E_2$, of $E_4$ are fused).
   For a pair $L<H$ of index $2$ with $\F_{S_1}(L)=\mathcal{W}_i$,
@@ -916,9 +917,12 @@ direct factors $S_1,S_2\cong C_3\wr C_3$ of $S$:
   $C_2^2$).  For $\Alt(9)<\Sym(9)$ these give
   $\F_{11}=\F_S(\Alt(9)\wr C_2)$, $\F_{30}=\F_S((\Sym(9)\wr C_2)\cap\Alt(18))$,
   $\F_{32}=\F_S((\Alt(9)\times\Alt(9)).2^2)$ and $\F_{44}=\F_S(\Sym(9)\wr C_2)$;
-  \textcolor{red}{[the four groups for $\PSL_4(4)<\PSL_4(4).2$ are being
-  computed]}; the remaining four wreath-type systems should be the ones
-  over $\mathcal{W}_2<\mathcal{W}_6$ and are candidates for exotic systems.
+  for $\PSL_4(4)<\PSL_4(4).2$ they give $\F_{20}=\F_S(\PSL_4(4)\wr C_2)$,
+  $\F_{34}=\F_S((\PSL_4(4)\times\PSL_4(4)).4)$,
+  $\F_{28}=\F_S((\PSL_4(4)\times\PSL_4(4)).2^2)$ and
+  $\F_{43}=\F_S(\PSL_4(4).2\wr C_2)$; the remaining four wreath-type
+  systems $\F_{12}$, $\F_{31}$, $\F_{33}$, $\F_{45}$ are the ones over
+  $\mathcal{W}_2<\mathcal{W}_6$ and are candidates for exotic systems.
 \item $6$ systems \emph{not of product type}:
   $\F_{29}=\F_S(\Alt(18))=\F_S(\Alt(19))$,
   $\F_{42}=\F_S(\Sym(18))=\F_S(\Sym(19))=\F_S(\Alt(20))=\F_S(\Sym(20))$,
@@ -928,17 +932,25 @@ direct factors $S_1,S_2\cong C_3\wr C_3$ of $S$:
   groups on the points of their natural modules), and $\F_{19}$, $\F_{26}$
   above, whose $3$-local structure ($\Aut_\F(E_3)\cong S_7$ on the
   elementary abelian $E_3$, which is a maximal torus of $\mathrm{SL}_7$) is
-  that of $\PSU_7(2)$ and $\PSL_7(4)$; \textcolor{red}{[in the consolidated
-  run $\F_S(\PSU_7(2))$ and $\F_S(\PSL_7(4))$ were not matched because of an
-  asymmetry of the isomorphism test for systems with stored non-essential
-  subgroups (since corrected); they and the almost simple extensions
-  $\PSU_7(2).2$, $\PSL_7(4).2$ are being re-identified
-  (\texttt{scripts/reference\_a18\_fix.g}).]}
+  that of $\PSU_7(2)$ and $\PSL_7(4)$: indeed
+  $\F_{19}=\F_S(\PSU_7(2))=\F_S(\PSL_7(4))$ and
+  $\F_{26}=\F_S(\PSU_7(2).2)=\F_S(\PSL_7(4).2)$ (field automorphism of
+  $\PSU_7(2)$; graph or field automorphism of $\PSL_7(4)$;
+  \texttt{scripts/reference\_a18\_fix.g}, where $\PSL_7(4)$ acts on the
+  points and the hyperplanes of its projective space.  In the consolidated
+  run these two groups were not matched because the isomorphism test was
+  asymmetric for systems with stored non-essential subgroups; this is
+  corrected.)
 \end{itemize}
-In total, with $\mathcal{W}_2$ and $\mathcal{W}_6$ exotic, $18$ of the $45$
-systems ($11$ products, $3$ diagonal, $4$ wreath-type) would be exotic,
-and the other $27$ are realised by the groups named above (two of them
-pending).
+In total $27$ of the $45$ systems are realised by the groups named above,
+and the other $18$ ($11$ products with a factor $\mathcal{W}_2$ or
+$\mathcal{W}_6$, the $3$ diagonal systems $\F_8$, $\F_9$, $\F_{22}$ and the
+$4$ wreath-type systems $\F_{12}$, $\F_{31}$, $\F_{33}$, $\F_{45}$) are
+exotic if and only if $\mathcal{W}_2$ and $\mathcal{W}_6$ are (a product
+$\F'\times\F''$ of saturated fusion systems is realisable only if both
+factors are, and the diagonal and wreath-type systems contain a
+product with such a factor as a normal subsystem of index $2$ or $4$;
+this needs an argument in each case, which we have not written out).
 \input{tables/a18_systems.tex}
 
 \begin{table}[ht]
