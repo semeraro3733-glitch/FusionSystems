@@ -99,8 +99,14 @@ current state is summarised in Section~\ref{sec:status}.
   but was incomplete for both candidates; the automizer candidates are now
   enumerated completely through the ``$t$-closures'' (Section~\ref{sec:lookup},
   paragraph on cyclic $T$): for $E_1$ by the layer-action method ($5$
-  closures), for the $3^6$ by the $t$-closure table of $\GL_6(3)$, which is
-  being computed; Stage 2 for the three groups is then rerun.  The two Sylow $3$-subgroups of
+  closures), for the $3^6$ by the $t$-closure table of $\GL_6(3)$ (a
+  transvection has the single closure $SL_2(3)$).  The rerun of Stage 2
+  for the three groups with these complete candidates finds no fusion
+  system (about $7$ minutes each); the three groups are closed.  (For the
+  $3^6$, whose normaliser is $E_1$, the $3'$-parts of the candidates are
+  taken from the restrictions of the compatible candidates for $\Aut_\F(E_1)$,
+  as the extension axiom demands; the first attempts, which enumerated the
+  $3'$-subgroups of $N_{N(T)}(SL_2(3))\supseteq\GL_4(3)$, ran out of memory.)  The two Sylow $3$-subgroups of
   simple groups not identified in the library carry $45$ ($\Alt(18)$) and
   $25$ ($\PSp_4(9)$) systems (complete enumerations with the $\GL_6(3)$
   table, Section~\ref{sec:known}); $\F_S(\Alt(18))$, $\F_S(\Sym(18))$,
@@ -125,9 +131,9 @@ current state is summarised in Section~\ref{sec:status}.
 \item Open: the comparison with the classification of D\'{\i}az--Ruiz--Viruel
   for the two maximal class groups; the groups with a proto-essential
   subgroup $3^5_{\mathrm e}$, $T\cong C_9$ (no look-up table yet); the
-  $t$-closure table for $T\cong C_3$ in $\GL_6(3)$ (being computed; the
-  one for $\GL_5(3)$ is done) and the rerun of the three survivors with an
-  elementary abelian $3^6$ candidate; the
+  remaining rows of the $t$-closure table for $T\cong C_3$ in $\GL_6(3)$
+  (the rows for the two Jordan types with $(t-1)^2=0$ are done, the four
+  others are being computed; the table for $\GL_5(3)$ is complete); the
   comparison of the twenty unidentified systems on $\Syl_3(\PSp_4(9))$ with
   the Parker--Stroth family and the question whether the two systems
   $\mathcal{W}_2$, $\mathcal{W}_6$ on $C_3\wr C_3$ (hence $18$ systems on
