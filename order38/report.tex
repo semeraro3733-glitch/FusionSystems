@@ -83,7 +83,14 @@ current state is summarised in Section~\ref{sec:status}.
   candidate subgroups are separated by the canonical pcgs keys of all their
   conjugates instead of by conjugacy tests, most of which were between
   non-conjugate subgroups with identical invariants) brought the cost to
-  about $0.9$ s per group (identical output on $407$ sample groups).  The
+  about $0.9$ s per group (identical output on $407$ sample groups), and a
+  third (the radical test $\Aut_S(E)\cap O_3(\Aut(E))=\Inn(E)$ is decided in
+  the image $M$ of $\Aut(E)$ in $\GL(E/\Phi(E))$: the kernel is a $3$-group
+  containing $\Inn(E)$, so, once $N_S(E)/E$ is known to act faithfully on
+  $E/\Phi(E)$, the condition is that the image of $N_S(E)$ meets $O_3(M)$
+  trivially, and no model of the full automorphism group is built) to
+  about $0.6$ s per group (identical output on $445$ sample groups); the
+  sweep then ran at about $14\,000$ groups per hour.  The
   order $3^6$ check of Section~\ref{sec:strategy} was repeated after the
   changes of this evening to the package and to the script: again $70$
   systems with the same shapes, every enumeration complete.  The survivors come in bands of library numbers: $520$ among
