@@ -719,8 +719,21 @@ cohomology.  For the non-abelian $3^5$ of \texttt{SmallGroup(729,479)}
 previous enumeration of the $3$-soluble candidates took $9$ minutes.  For
 the subgroup $E_1\cong3^{1+2}_+\times3^4$ of the three Stage 1b survivors
 $36985$, $36986$, $36997$ ($|\Out(E_1)|=2^{13}3^{19}5\cdot13$,
-$\Out(E_1)/O_3\cong\GL_2(3)\times\GL_4(3)$, $|O_3|=3^{12}$) the descent is
-running.
+$\Out(E_1)/O_3\cong\GL_2(3)\times\GL_4(3)$, $|O_3|=3^{12}$) the descent
+through the maximal subgroups computed by GAP is slow (hours), and we use
+the structure instead (\texttt{scripts/layer\_closures.g}): $\Out(E_1)$
+acts on $W=Z(E_1)/E_1'\cong3^4$ and on $E_1/Z(E_1)\cong3^2$, the kernel of
+the action is $O_3(\Out(E_1))$ and the image is the full product
+$\GL_4(3)\times\GL_2(3)$, so the closures of $\Out(E_1)/O_3$ are the fibre
+products of closures of $\GL_4(3)$ and $\GL_2(3)$ (the Goursat step of the
+recursion above, from the tables), and lifting them through $O_3$ by
+cohomology gives the closures of $\Out(E_1)$: $20$ closures of the product
+and $5$ closures of $\Out(E_1)$, namely $T$, $A_4$, $SL_2(3)$ and two
+classes of $13{:}3$ (as subgroups of $\Out(E_1)$), in $38$ seconds.
+Stage 2 uses this method for every non-abelian proto-essential subgroup
+with $|\Out_S(P)|=3$ and $\Out(P)$ beyond the lattice bound whenever the
+layer action has these two properties, and the package's descent
+otherwise.
 
 \input{tables/gl5_c3_table.tex}
 \IfFileExists{tables/gl6_c3_table.tex}{\input{tables/gl6_c3_table.tex}}{}
