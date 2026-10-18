@@ -863,41 +863,82 @@ essential in neither.
 
 \emph{Result for $S=\Syl_3(\Alt(18))$.}  \texttt{AllFusionSystems} (with the
 complete candidate lists above; $65$ Borel subgroups, $45$ minutes) finds
-exactly $47$ saturated fusion systems with $O_3(\F)=1=O^3(\F)$; they are
-listed in Table~\ref{tab:a18}, with the notation $E_1$ ($3^7$ of rank $4$,
+exactly $45$ saturated fusion systems with $O_3(\F)=1=O^3(\F)$, listed in
+Table~\ref{tab:a18} with the notation $E_1$ ($3^7$ of rank $4$,
 $|\Z(E_1)|=9$), $E_2$ ($3^7$ of rank $5$, $|\Z(E_2)|=81$), $E_3$ (the
 elementary abelian $3^6$) and $E_4$ (the non-abelian $3^6$) for the
 proto-essential subgroups above; $E,E'$ denotes two $\F$-classes of
 essential subgroups of the same type with the same automiser, and
-$E^{(2)}$ one $\F$-class consisting of two $S$-classes.
-By \texttt{IsIsomorphicFusionSystems},
-$\F_{31}=\F_S(\Alt(18))=\F_S(\Alt(19))$ and
-$\F_{44}=\F_S(\Sym(18))=\F_S(\Sym(19))=\F_S(\Alt(20))=\F_S(\Sym(20))$.
-In $44$ of the $47$ systems every essential subgroup contains one of the two
-direct factors $S_1,S_2\cong C_3\wr C_3$ of $S$ (these are $E_1$, $E_2$, $E_4$
-and their images under the automorphism of $S$ interchanging $S_1$ and
-$S_2$); the natural guess is that these are the products $\F'\times\F''$
-of saturated fusion systems $\F',\F''$ on $C_3\wr C_3$ with $O_3=1=O^3$
-(there are six such systems $\mathcal{W}_1,\dots,\mathcal{W}_6$ on
-$C_3\wr C_3=$ \texttt{SmallGroup(81,7)}, listed in Table~\ref{tab:w}), and their ``wreath'' variants in which
-$\Aut_\F(S)$ interchanges $S_1$ and $S_2$ (such as $\F_S(\Alt(9)\wr C_2)$,
-$\F_S(\Sym(9)\wr C_2)$ and the systems of the index-$2$ subgroups of
-$\Sym(9)\wr C_2$).  \textcolor{red}{[The explicit construction of the
-products on $S$ and the comparison with these groups is running
-(\texttt{scripts/reference\_a18\_products.g}); the table will be
-completed from its output.]}  The three remaining systems $\F_{19}$,
-$\F_{27}$, $\F_{28}$ have $E_3$ essential with $\Out_\F(E_3)\cong S_6$ or
-$C_2\times S_6$ (acting on $E_3\cong\mathbb{F}_3^6$ as on the natural
-permutation module, without the sign changes $2^5$, $2^6$ of the
-alternating and symmetric groups) together with $E_4$-type essential
-subgroups; they are not products.  Note that $S$ is also the Sylow
-$3$-subgroup of the classical groups listed in Section~\ref{sec:simple}
-($\PSU_7(2)$, $\PSL_7(4)$, $\PSp_{12}(2)$, $\mathrm{P}\Omega^+_{12}(2)$,
-\dots), whose fusion systems need not be products either (the Weyl group
-mixes the two factors); \textcolor{red}{[they are being computed and
-compared with the $47$ systems (\texttt{scripts/reference\_a18\_classical.g}).]}
-Systems not realised by any of these groups are candidates for exotic
-systems.
+$E^{(2)}$ one $\F$-class consisting of two $S$-classes.  (A first version
+of this enumeration listed $47$ systems: in two cases the chosen
+automiser candidate for $E_3$, e.g.\ $S_6$, generates together with the
+restrictions of $\Aut_\F(E_2)$ a group without strongly $3$-embedded
+subgroup, $S_7$, so that $E_3$ is not essential in the generated system,
+and the isomorphism test then kept these systems apart from their
+duplicates; the test now compares the genuine essential subgroups.  The
+systems $\F_{19}$ and $\F_{26}$ are of this kind: their essential subgroups
+are $E_1$ and $E_2$ only, with $\Aut_\F(E_3)\cong S_7$, resp.\ of order
+$10080$.)  All identifications below were made in one run
+(\texttt{scripts/reference\_a18\_all.g}), since systems with identical
+descriptions cannot be matched across runs by their index.  The systems
+fall into three kinds, according to the action of $\Aut_\F(S)$ on the two
+direct factors $S_1,S_2\cong C_3\wr C_3$ of $S$:
+\begin{itemize}
+\item $27$ systems of \emph{product type}: $\Aut_\F(S)$ stabilises $S_1$
+  and $S_2$ and every essential subgroup contains $S_1$ or $S_2$.  Among
+  them are the $21$ products $\mathcal{W}_i\times\mathcal{W}_j$ ($i\le j$)
+  of the six systems of Table~\ref{tab:w}, built explicitly on $S$ and
+  recognised by \texttt{IsIsomorphicFusionSystems}, and six further
+  systems: for each of the three index-$2$ pairs
+  $\mathcal{W}_1<\mathcal{W}_5$, $\mathcal{W}_3<\mathcal{W}_4$,
+  $\mathcal{W}_2<\mathcal{W}_6$ (and each unordered pair of them) the
+  ``diagonal'' subsystem of index $2$ of $\mathcal{W}_j\times\mathcal{W}_{j'}$
+  containing $\mathcal{W}_i\times\mathcal{W}_{i'}$.  The pairs are realised
+  by $\Alt(9)<\Sym(9)$ and by $\PSL_4(4)<\PSL_4(4).2$ (the extension by the
+  graph or by the field automorphism has fusion system $\mathcal{W}_4$,
+  \texttt{scripts/reference\_c3wrc3\_ext.g}), while
+  $\mathcal{W}_2<\mathcal{W}_6$ are the two systems without a realising
+  group.  Accordingly $\F_7=\F_S((\Alt(9)\times\Alt(9)).2)$ (the diagonal
+  subgroup of index $2$ of $\Sym(9)\times\Sym(9)$), \textcolor{red}{[the
+  systems for $(\Alt(9)\times\PSL_4(4)).2$ and $(\PSL_4(4)\times\PSL_4(4)).2$
+  are being computed (\texttt{scripts/reference\_a18\_wreath2.g})]}, and the
+  three diagonal systems involving $\mathcal{W}_2<\mathcal{W}_6$ are
+  candidates for exotic systems, as are the $11$ products with a factor
+  $\mathcal{W}_2$ or $\mathcal{W}_6$ (a product is realisable only if both
+  factors are).
+\item $12$ systems of \emph{wreath type}: $\Aut_\F(S)$ interchanges $S_1$
+  and $S_2$ (so the two $S$-classes of $E_1$, of $E_2$, of $E_4$ are fused).
+  For a pair $L<H$ of index $2$ with $\F_{S_1}(L)=\mathcal{W}_i$,
+  $\F_{S_1}(H)=\mathcal{W}_j$ there are four such groups between $L\times L$
+  and $H\wr C_2$ containing an element interchanging the factors ($L\wr C_2$,
+  $(L\times L).4$, $(L\times L).2^2$ and $H\wr C_2$, corresponding to the
+  subgroups of $(H\wr C_2)/(L\times L)\cong D_8$ not contained in the base
+  $C_2^2$).  For $\Alt(9)<\Sym(9)$ these give
+  $\F_{11}=\F_S(\Alt(9)\wr C_2)$, $\F_{30}=\F_S((\Sym(9)\wr C_2)\cap\Alt(18))$,
+  $\F_{32}=\F_S((\Alt(9)\times\Alt(9)).2^2)$ and $\F_{44}=\F_S(\Sym(9)\wr C_2)$;
+  \textcolor{red}{[the four groups for $\PSL_4(4)<\PSL_4(4).2$ are being
+  computed]}; the remaining four wreath-type systems should be the ones
+  over $\mathcal{W}_2<\mathcal{W}_6$ and are candidates for exotic systems.
+\item $6$ systems \emph{not of product type}:
+  $\F_{29}=\F_S(\Alt(18))=\F_S(\Alt(19))$,
+  $\F_{42}=\F_S(\Sym(18))=\F_S(\Sym(19))=\F_S(\Alt(20))=\F_S(\Sym(20))$,
+  $\F_{27}=\F_S(\mathrm{P}\Omega_{12}^+(2))$,
+  $\F_{41}=\F_S(\PSp_{12}(2))=\F_S(\mathrm{P}\Omega_{14}^+(2))=\F_S(\PSL_{12}(2))$
+  (the classical groups of Section~\ref{sec:simple}, built as permutation
+  groups on the points of their natural modules), and $\F_{19}$, $\F_{26}$
+  above, whose $3$-local structure ($\Aut_\F(E_3)\cong S_7$ on the
+  elementary abelian $E_3$, which is a maximal torus of $\mathrm{SL}_7$) is
+  that of $\PSU_7(2)$ and $\PSL_7(4)$; \textcolor{red}{[in the consolidated
+  run $\F_S(\PSU_7(2))$ and $\F_S(\PSL_7(4))$ were not matched because of an
+  asymmetry of the isomorphism test for systems with stored non-essential
+  subgroups (since corrected); they and the almost simple extensions
+  $\PSU_7(2).2$, $\PSL_7(4).2$ are being re-identified
+  (\texttt{scripts/reference\_a18\_fix.g}).]}
+\end{itemize}
+In total, with $\mathcal{W}_2$ and $\mathcal{W}_6$ exotic, $18$ of the $45$
+systems ($11$ products, $3$ diagonal, $4$ wreath-type) would be exotic,
+and the other $27$ are realised by the groups named above (two of them
+pending).
 \input{tables/a18_systems.tex}
 
 \begin{table}[ht]
