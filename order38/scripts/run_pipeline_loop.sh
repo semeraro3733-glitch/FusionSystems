@@ -3,7 +3,8 @@
 # sweep runs: every INTERVAL seconds (default 2 h), if analyze.py lists more
 # Stage 1a survivors than Stage 1b has processed, run Stage 1b, analyze1b.py
 # and Stage 2 (which skip the groups already done), then refresh the tables.
-#   usage: nohup sh run_pipeline_loop.sh [INTERVAL] > logs/pipeline_loop.log 2>&1 &
+#   usage: nohup sh scripts/run_pipeline_loop.sh [INTERVAL] >> logs/pipeline_loop.log 2>&1 &
+# (run a single copy: two copies share the data files and the logs)
 INTERVAL=${1:-7200}
 DIR=$(cd "$(dirname "$0")/.." && pwd)
 GAP="gap -q -b -l ;$DIR/../gap"
@@ -16,7 +17,9 @@ while true; do
     echo "$(date '+%F %T') round: $n1a Stage 1a survivors, $n1b through Stage 1b"
     timeout 36000 $GAP -o 6g -c 'Read("'"$DIR"'/scripts/run_stage1b.g"); FS38_RunStage1bAll(); QUIT;' > logs/pipeline_stage1b.log 2>&1
     python3 -I scripts/analyze1b.py > /dev/null 2>&1
-    timeout 72000 $GAP -o 12g -c 'Read("'"$DIR"'/scripts/run_stage2.g"); FS38_RunStage2All( 10^9 ); QUIT;' > logs/pipeline_stage2.log 2>&1
+    # groups listed in data/stage2_skip.txt (one id per line) are left to manual runs
+    SKIP=$(grep -o '^[0-9]*' data/stage2_skip.txt 2>/dev/null | tr '\n' ',' | sed 's/,$//')
+    timeout 72000 $GAP -o 12g -c 'Read("'"$DIR"'/scripts/run_stage2.g"); FS38_RunStage2All( 10^9, [ '"$SKIP"' ] ); QUIT;' > logs/pipeline_stage2.log 2>&1
     python3 -I scripts/survivors_table.py > /dev/null 2>&1
     echo "$(date '+%F %T') done: $(grep -c '' data/stage1b_survivors.txt) Stage 1b survivors, $(grep -c '' data/stage2.txt) Stage 2 results, $(grep -c INCOMPLETE data/stage2.txt) incomplete"
     # commit the refreshed tables (the data files are not tracked)
