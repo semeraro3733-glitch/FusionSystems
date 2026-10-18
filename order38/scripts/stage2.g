@@ -45,7 +45,10 @@ FS38_Describe := function( F )
         if c in comps then continue; fi;
         Add( comps, c );
         hE := FS_AutHandle( E );
-        A := FS_AutSubgroup( hE, Concatenation( FS_AutSGenerators( F, E ), F!.essauts[i] ) );
+        # the full automizer Aut_F(E) of the generated fusion system (the
+        # stored generators F!.essauts[i] may generate a proper subgroup of
+        # it: morphisms restricted from larger subgroups also contribute)
+        A := FS_AutSubgroup( hE, Concatenation( FS_AutSGenerators( F, E ), FS_AutFGenerators( F, E ) ) );
         Add( r.ess, rec( order := Size( E ), desc := FS38_SubgroupDesc( E ), index := Index( Normalizer( S, E ), E ),
                          nS := Length( c ),
                          OutFE := Size( A ) / Index( E, Center( E ) ), OutFEdesc := FS38_OutDesc( A, E ) ) );

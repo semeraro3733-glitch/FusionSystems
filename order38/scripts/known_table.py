@@ -102,22 +102,34 @@ def main():
     systems = collections.OrderedDict()
     ident = collections.defaultdict(list)
     shape = {}
-    cur = None
-    for line in open(os.path.join(ROOT, "logs", "reference_known_ident.log")):
-        line = line.rstrip("\n")
-        m = re.match(r"(Syl_3\(\w+\(?\d*\)?\)): (\d+) fusion systems", line)
-        if m:
-            cur = KEYS[m.group(1)]
-            systems[cur] = {}
+    # the systems: descriptions from logs/redescribe_known.log (full
+    # automizers Aut_F(E)) where available, else from the original log;
+    # the identifications from all logs
+    for fn in ["reference_known_ident.log", "redescribe_known.log", "reference_a18_classical.log"]:
+        fn = os.path.join(ROOT, "logs", fn)
+        if not os.path.exists(fn):
             continue
-        m = re.match(r"  F(\d+): (.*)", line)
-        if m and cur:
-            systems[cur][int(m.group(1))] = m.group(2)
-            continue
-        m = re.match(r"  F_S\((.*?)\) = \[ (.*?) \]", line)
-        if m and cur:
-            for f in re.findall(r"F(\d+)", m.group(2)):
-                ident[(cur, int(f))].append(m.group(1))
+        cur = None
+        for line in open(fn):
+            line = line.rstrip("\n")
+            m = re.match(r"(Syl_3\(\w+\(?\d*\)?\)): (\d+) fusion systems", line)
+            if m:
+                cur = KEYS[m.group(1)]
+                systems.setdefault(cur, {})
+                continue
+            m = re.match(r"  F(\d+): (.*)", line)
+            if m and cur and "redescribe" in fn:
+                systems[cur][int(m.group(1))] = m.group(2)
+                continue
+            if m and cur and int(m.group(1)) not in systems[cur]:
+                systems[cur][int(m.group(1))] = m.group(2)
+                continue
+            m = re.match(r"  F_S\((.*?)\) = \[ (.*?) \]", line)
+            if m:
+                k = cur if cur else "a18"
+                for f in re.findall(r"F(\d+)", m.group(2)):
+                    if m.group(1) not in ident[(k, int(f))]:
+                        ident[(k, int(f))].append(m.group(1))
     for key, fn in [("a18", "reference_a18_products.log"), ("psp49", "reference_psp49_ext.log")]:
         fn = os.path.join(ROOT, "logs", fn)
         if not os.path.exists(fn) or key not in systems:
