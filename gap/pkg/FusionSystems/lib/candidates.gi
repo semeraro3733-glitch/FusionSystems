@@ -837,8 +837,10 @@ InstallGlobalFunction( FS_CandidatesFromClosures, function( F0, P, closures, max
     if IsBound( h.closureNT ) and h.closureNT.T = T then
         W := h.closureNT.W;
     else
+        Info( InfoFusionSystems, 3, "FS_CandidatesFromClosures: N_{Aut(P)}(T) for |Aut(P)| = ", Size( M ) );
         W := Normalizer( M, T );
         h.closureNT := rec( T := T, W := W );
+        Info( InfoFusionSystems, 3, "FS_CandidatesFromClosures: |N_{Aut(P)}(T)| = ", Size( W ) );
     fi;
     m := Size( AutB ) / Size( T );
     res := [];
@@ -856,14 +858,29 @@ InstallGlobalFunction( FS_CandidatesFromClosures, function( F0, P, closures, max
         if maxenough then key := Concatenation( "m", String( m ) ); else key := "all"; fi;
         if IsBound( d.Qs.( key ) ) then
             Qs := d.Qs.( key );
-        elif maxenough then
-            lat := LatticeByCyclicExtension( R, function( U ) return Size( U ) mod p <> 0 and m mod Size( U ) = 0; end );
-            Qs := Filtered( List( ConjugacyClassesSubgroups( lat ), Representative ), Q -> Size( Q ) = m );
-            d.Qs.( key ) := Qs;
         else
-            Info( InfoFusionSystems, 2, "FS_CandidatesFromClosures: all p'-subgroups of N_{N(T)}(K) of order ", Size( R ) );
-            lat := LatticeByCyclicExtension( R, function( U ) return Size( U ) mod p <> 0; end );
-            Qs := List( ConjugacyClassesSubgroups( lat ), Representative );
+            Info( InfoFusionSystems, 3, "FS_CandidatesFromClosures: |K| = ", Size( K ), ", |N_{N(T)}(K)| = ", Size( R ), ", maxenough = ", maxenough );
+            if IsSolvableGroup( R ) then
+                # every p'-subgroup lies in a Hall p'-subgroup (all conjugate):
+                # the subgroups of one Hall p'-subgroup suffice (up to
+                # conjugacy in R; W-conjugates are considered by the caller)
+                if not IsBound( d.hall ) then
+                    d.hall := HallSubgroup( R, Difference( PrimeDivisors( Size( R ) ), [ p ] ) );
+                    d.hallcls := List( ConjugacyClassesSubgroups( d.hall ), Representative );
+                fi;
+                if maxenough then
+                    Qs := Filtered( d.hallcls, Q -> Size( Q ) = m );
+                else
+                    Qs := d.hallcls;
+                fi;
+            elif maxenough then
+                lat := LatticeByCyclicExtension( R, function( U ) return Size( U ) mod p <> 0 and m mod Size( U ) = 0; end );
+                Qs := Filtered( List( ConjugacyClassesSubgroups( lat ), Representative ), Q -> Size( Q ) = m );
+            else
+                Info( InfoFusionSystems, 2, "FS_CandidatesFromClosures: all p'-subgroups of N_{N(T)}(K) of order ", Size( R ) );
+                lat := LatticeByCyclicExtension( R, function( U ) return Size( U ) mod p <> 0; end );
+                Qs := List( ConjugacyClassesSubgroups( lat ), Representative );
+            fi;
             d.Qs.( key ) := Qs;
         fi;
         for Q in Qs do
