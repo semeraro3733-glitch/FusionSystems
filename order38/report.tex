@@ -698,10 +698,29 @@ lattices: $2$, $5$, $7$, $30$, $33$ and $43$ candidates with the same
 orders for the six classes of $T\cong C_3$ in $\GL_2(3)$, $\GL_3(3)$,
 $\GL_4(3)$.  Table~\ref{tab:gl5c3} lists the $24$ closures for $n=5$ (the
 four Jordan types $J_2+J_1^3$, $J_2^2+J_1$, $J_3+J_1^2$, $J_3+J_2$; under two
-minutes of computation).  With this table the Stage 2 machinery finds
-\textcolor{red}{[the four systems on $\mathrm{Syl}_3(\Alt(15))$ --- being
-checked]} without any incompleteness warning.
+minutes of computation).  With this table the Stage 2 machinery finds the
+four systems on $\Syl_3(\Alt(15))=$ \texttt{SmallGroup(729,479)} (among them
+$\F_S(\Alt(15))$ with $\Out_\F(E)\cong2^4{:}S_5$, $C_4{:}\GL_2(3)$ and
+$\F_S(\Sym(15))$ with $\Out_\F(E)\cong2^5{:}S_5$, $\GL_2(3)\times D_8$)
+without any incompleteness warning, in $29$ minutes ($130$ Borel subgroups;
+the candidates $KQ$ are formed for each Borel subgroup).
 \textcolor{red}{[The table for $n=6$ is being computed.]}
+
+The same idea serves for the non-abelian proto-essential subgroups $E$
+with $|\Out_S(E)|=3$ whose $\Out(E)$ is beyond the lattice bound
+(\texttt{closures.gi} in the package, \texttt{FS\_CyclicClosures}): a
+closure $K\ne T$ has $O_3(K)=1$ and meets $R=O_3(\Out(E))$ trivially, so it is
+a complement to $R$ in $R\bar K$ for a closure $\bar K$ of the image of $t$ in
+$\Out(E)/R$; the closures of $\Out(E)/R$ are found from its subgroup lattice
+when it is small and by Parker's descent through its maximal subgroups
+(\texttt{MaximalSubgroupClassReps}) otherwise, and the complements by
+cohomology.  For the non-abelian $3^5$ of \texttt{SmallGroup(729,479)}
+($|\Out(E)|=1\,679\,616$, $|R|=3^6$) this takes $5$ seconds where the
+previous enumeration of the $3$-soluble candidates took $9$ minutes.  For
+the subgroup $E_1\cong3^{1+2}_+\times3^4$ of the three Stage 1b survivors
+$36985$, $36986$, $36997$ ($|\Out(E_1)|=2^{13}3^{19}5\cdot13$,
+$\Out(E_1)/O_3\cong\GL_2(3)\times\GL_4(3)$, $|O_3|=3^{12}$) the descent is
+running.
 
 \input{tables/gl5_c3_table.tex}
 \IfFileExists{tables/gl6_c3_table.tex}{\input{tables/gl6_c3_table.tex}}{}

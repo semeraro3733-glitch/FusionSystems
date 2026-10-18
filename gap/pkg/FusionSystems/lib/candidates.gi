@@ -827,26 +827,44 @@ end );
 ##  test is left to FS_BorelCompatibleCandidates.
 ##
 InstallGlobalFunction( FS_CandidatesFromClosures, function( F0, P, closures, maxenough )
-    local h, M, T, W, AutB, m, p, res, K, R, lat, Qs, Q, A;
+    local h, M, T, W, AutB, m, p, res, K, R, lat, Qs, Q, A, d, key;
     p := F0!.p;
     h := FS_AutHandle( P );
     M := h.model;
     T := FS_AutSubgroup( h, FS_AutSGenerators( F0, P ) );
     AutB := FS_AutSubgroup( h, FS_AutBGenerators( F0, P ) );
-    W := Normalizer( M, T );
+    # N_{Aut(P)}(T) is the same for every Borel subgroup: cache it in the handle
+    if IsBound( h.closureNT ) and h.closureNT.T = T then
+        W := h.closureNT.W;
+    else
+        W := Normalizer( M, T );
+        h.closureNT := rec( T := T, W := W );
+    fi;
     m := Size( AutB ) / Size( T );
     res := [];
     for K in closures do
         if Size( K ) = Size( T ) then continue; fi;
         if not IsSubset( K, T ) then Error( "FS_CandidatesFromClosures: T is not contained in the closure" ); fi;
-        R := Normalizer( W, K );
-        if maxenough then
+        # the normaliser and the p'-subgroups of K depend only on K (not on the Borel subgroup)
+        if HasFSClosureData( K ) then
+            d := FSClosureData( K );
+        else
+            d := rec( R := Normalizer( W, K ), Qs := rec() );
+            SetFSClosureData( K, d );
+        fi;
+        R := d.R;
+        if maxenough then key := Concatenation( "m", String( m ) ); else key := "all"; fi;
+        if IsBound( d.Qs.( key ) ) then
+            Qs := d.Qs.( key );
+        elif maxenough then
             lat := LatticeByCyclicExtension( R, function( U ) return Size( U ) mod p <> 0 and m mod Size( U ) = 0; end );
             Qs := Filtered( List( ConjugacyClassesSubgroups( lat ), Representative ), Q -> Size( Q ) = m );
+            d.Qs.( key ) := Qs;
         else
             Info( InfoFusionSystems, 2, "FS_CandidatesFromClosures: all p'-subgroups of N_{N(T)}(K) of order ", Size( R ) );
             lat := LatticeByCyclicExtension( R, function( U ) return Size( U ) mod p <> 0; end );
             Qs := List( ConjugacyClassesSubgroups( lat ), Representative );
+            d.Qs.( key ) := Qs;
         fi;
         for Q in Qs do
             A := ClosureGroup( K, Q );
