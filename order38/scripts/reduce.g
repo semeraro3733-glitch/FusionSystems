@@ -414,7 +414,7 @@ end;
 #   inv     [ |Z(S)|, class, rank, exponent, |S'|, |Phi(S)| ]
 FS38_Cheap := function( S )
     local Z, cands, seen, seeninv, E, inv, N, q, Q, type, Phi, pairs, C, res, charsE,
-          charS, W, result, pre, a, t, elab, n, T, idx;
+          charS, W, result, pre, a, t, elab, n, T, idx, t1, ok;
     Z := Center( S );
     if Index( S, Z ) <= 9 then return rec( status := "reject", reason := "|S:Z(S)| <= 9" ); fi;
     t := Runtime();
@@ -463,9 +463,16 @@ FS38_Cheap := function( S )
             n := RankPGroup( E );
             if IsBound( FS38_GLAdmissible[n] ) and ( FS38_GLTableTypes[n] = fail or type in FS38_GLTableTypes[n] ) then
                 if n >= 5 then
-                    # only T = 3^2 is tabulated: the module method
+                    # T = 3^2 (two generators) and T = C3 (one generator) are
+                    # tabulated: the module method
                     T := GeneratorsOfGroup( FS38_AutSMatrices( S, E, N ) );
-                    if not ForAny( FS38_GLAdmissibleMats[n], T0 -> FS38_ModuleConjugator( T0, T ) <> fail ) then
+                    if type = "C3" then
+                        t1 := First( T, x -> not IsOne( x ) );
+                        ok := ForAny( FS38_GLAdmissibleMats[n], T0 -> Length( T0 ) = 1 and FS38_CyclicConjugator( T0[1], t1 ) <> fail );
+                    else
+                        ok := ForAny( FS38_GLAdmissibleMats[n], T0 -> Length( T0 ) = 2 and FS38_ModuleConjugator( T0, T ) <> fail );
+                    fi;
+                    if not ok then
                         FS38_Timers.frattini := FS38_Timers.frattini + Runtime() - t; continue;
                     fi;
                 else
