@@ -87,7 +87,7 @@ FS38_Stage2 := function( S, name, logfile, opts )
         if cheap.status <> "survive" then
             AppendTo( out, "# Stage 1a rejects the group: ", cheap.reason, "\n# 0 fusion systems\nDONE\n" );
             CloseStream( out );
-            return rec( systems := [], descriptions := [], time := Runtime() - t );
+            return rec( incomplete := false, systems := [], descriptions := [], time := Runtime() - t );
         fi;
         opts := ShallowCopy( opts );
         opts.protoCandidates := List( cheap.cands, c -> c.E );
