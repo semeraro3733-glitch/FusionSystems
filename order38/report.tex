@@ -188,31 +188,33 @@ through the Stage 2 machinery of this report (cheap candidate tests and
 $\GL_n(3)$ tables, \texttt{scripts/check\_order37.g}) we obtain for all
 eight groups the same numbers of systems ($88$ in all) and the same
 multisets of essential-subgroup orders (between $1$ and $23$ minutes per
-group).  For order $3^6$ the data list $70$ systems on $11$ groups; running
-\texttt{AllFusionSystems} (without the Stage 1a candidate tests) on all
-groups of this order gives $68$, with the same numbers and shapes on ten of
-the eleven groups.  The two missing systems are on
-\texttt{SmallGroup(729,479)}$\cong C_3^2\times(C_3\wr C_3)$, the Sylow
-$3$-subgroup of $\Alt(15)$, and are $\F_S(\Alt(15))=\F_S(\Alt(16))$ and
-$\F_S(\Sym(15))=\F_S(\Alt(17))$ (computed directly,
-\texttt{scripts/debug\_a15.g}): their essential subgroups are an elementary
+group).  For order $3^6$ the data list $70$ systems on $11$ groups.  A first
+comparison with the bare \texttt{AllFusionSystems} (without the Stage 1a
+candidate tests and the look-up tables) gave $68$, missing exactly
+$\F_S(\Alt(15))=\F_S(\Alt(16))$ and $\F_S(\Sym(15))=\F_S(\Alt(17))$ on
+\texttt{SmallGroup(729,479)}$\cong C_3^2\times(C_3\wr C_3)$ (computed directly,
+\texttt{scripts/debug\_a15.g}; their essential subgroups are an elementary
 abelian $3^5$ with $\Out_S(E)\cong C_3$ and $\Out_\F(E)\cong 2^4{:}S_5$,
 resp.\ $2^5{:}S_5$, and an elementary abelian $3^4$ with $\Out_\F(E)\cong
-C_4{:}\GL_2(3)$, resp.\ $\GL_2(3)\times D_8$.  This is precisely the
-situation in which our enumeration of automizer candidates is incomplete
-and says so: for an elementary abelian $E$ of rank $5$ with cyclic
-$\Out_S(E)$ there is no look-up table, $|\GL_5(3)|$ exceeds the bound for
-the perfect-subgroup search, and only the $3$-soluble candidates inside the
-monomial groups of the $T$-invariant frames are added (the ``frame
-method''), which misses the candidates with a non-abelian simple section
-such as $2^4{:}S_5$.  The comparison script had not recorded the
-incompleteness flag.  The same case (elementary abelian $3^6$ with
-$\Out_S(E)\cong C_3$) occurs for three Stage 1b survivors of order $3^8$
-(library numbers $36985$, $36986$, $36997$), whose Stage 2 will therefore
-be incomplete until a look-up table for $T\cong C_3$ in $\GL_5(3)$ and
-$\GL_6(3)$ is built (the non-soluble candidates have a perfect residuum
-$Y$ with $Y/O_{3'}(Y)\in\{\Alt(5),\PSL_2(7),\PSL_2(11),\PSL_2(13)\}$ and
-$O_{3'}(Y)$ a $2$-group, so this is a finite problem).
+C_4{:}\GL_2(3)$, resp.\ $\GL_2(3)\times D_8$).  The bare enumeration has no
+complete method for the automizer candidates of these two subgroups
+($|\GL_5(3)|$ exceeds the bound of the perfect-subgroup search, and the
+candidate for the $3^4$ was not produced either); the Stage 2 machinery
+of this report (\texttt{FS38\_Stage2}: the $\GL_4(3)$ table for the $3^4$
+and, for the $3^5$, the ``frame method'', which adds the candidates
+inside the monomial groups of the $T$-invariant frames, among them
+$2^4{:}S_5<2\wr S_5$) finds all four systems of the data on this group.
+\textcolor{red}{[The comparison of all groups of order $3^6$ through
+\texttt{FS38\_Stage2} is being rerun (\texttt{scripts/check\_order3n\_stage2.g}).]}
+The frame method is nevertheless flagged as incomplete, because candidates
+outside the monomial groups (with a perfect residuum $Y$,
+$Y/O_{3'}(Y)\in\{\Alt(5),\PSL_2(7),\PSL_2(11),\PSL_2(13)\}$ and $O_{3'}(Y)$
+a $2$-group, not of monomial type) are not enumerated; this concerns the
+elementary abelian candidates of rank $5$ and $6$ with $\Out_S(E)\cong C_3$,
+for which there is no look-up table yet.  Three Stage 1b survivors of order
+$3^8$ (library numbers $36985$, $36986$, $36997$, with an elementary abelian
+$3^6$ candidate of this kind) are affected: no system was found, but the
+enumeration is incomplete there.
 
 \begin{theorem}[Gautam {\cite[Theorem 3.6]{Gautam}}]\label{thm:gautam}
 Let $S=L_1>L_2>\dots>L_m=1$ be a central series of $S$ with all factors
