@@ -416,6 +416,28 @@ FS38_Counts := rec( cands := 0, pre := 0, classes := 0, type := 0, fingerprint :
 # timers for the stages of FS38_Cheap (ms)
 FS38_Timers := rec( cands := 0, pre := 0, classes := 0, type := 0, frattini := 0, chain := 0, aut := 0, radical := 0, charS := 0 );
 FS38_AutSizeCache := rec();      # |Aut(E)| by library number, |E| <= 3^6
+# the matrix on E/Phi(E) (with respect to the modulo pcgs pcgsQ) of the map
+# f, an automorphism of E or the conjugation by an element of N_S(E)
+FS38_FrattiniMatrix := function( pcgsQ, f )
+    return ImmutableMatrix( GF( 3 ), List( pcgsQ, g -> ExponentsOfPcElement( pcgsQ, f( g ) ) * One( GF( 3 ) ) ) );
+end;
+# The radical test Aut_S(E) meet O_3(Aut(E)) = Inn(E) through the action on
+# E/Phi(E).  The kernel K of Aut(E) -> GL(E/Phi(E)) is a 3-group containing
+# Inn(E), so O_3(Aut(E))/K = O_3(M) for the image M, and when N_S(E)/E acts
+# faithfully on E/Phi(E) (tested before) the condition is that the image of
+# N_S(E) in M meets O_3(M) trivially.  a is the record of
+# AutomorphismGroupPGroup( E ) (its glAutos and agAutos generate Aut(E)).
+# Returns [ ok, M ]; Aut(E) is soluble iff M is.
+FS38_RadicalTestGL := function( E, N, Phi, a )
+    local pcgsQ, one, mats, M, Tm, O;
+    pcgsQ := ModuloPcgs( E, Phi );
+    one := IdentityMat( Length( pcgsQ ), GF( 3 ) );
+    mats := List( Concatenation( a.glAutos, a.agAutos ), aut -> FS38_FrattiniMatrix( pcgsQ, g -> ImagesRepresentative( aut, g ) ) );
+    M := Group( Filtered( mats, m -> m <> one ), one );
+    Tm := Group( List( GeneratorsOfGroup( N ), n -> FS38_FrattiniMatrix( pcgsQ, g -> g^n ) ), one );
+    O := PCore( M, 3 );
+    return [ Size( Intersection( Tm, O ) ) = 1, M ];
+end;
 # a key determining the subgroup H of S: the exponent vectors of its
 # canonical pcgs with respect to the pcgs of S
 FS38_SubgroupKey := function( pcgs, H )
@@ -466,7 +488,7 @@ end;
 #   inv     [ |Z(S)|, class, rank, exponent, |S'|, |Phi(S)| ]
 FS38_Cheap := function( S )
     local Z, cands, seen, seenkeys, pcgsS, g, E, N, q, Q, type, Phi, pairs, C, res, charsE,
-          charS, W, result, pre, a, t, elab, n, T, idx, t1, ok, asize, idE, key;
+          charS, W, result, pre, a, t, elab, n, T, idx, t1, ok, asize, idE, key, rt;
     Z := Center( S );
     if Index( S, Z ) <= 9 then return rec( status := "reject", reason := "|S:Z(S)| <= 9" ); fi;
     t := Runtime();
@@ -590,12 +612,12 @@ FS38_Cheap := function( S )
         if asize mod FS38_RequiredDivisor( type ) <> 0 then continue; fi;
         FS38_Counts.aut := FS38_Counts.aut + 1;
         # the exact radical test Aut_S(E) meet O_3(Aut(E)) = Inn(E), and
-        # Aut(E) insoluble unless Out_S(E) is cyclic [Parker-Semeraro];
-        # an automorphism group computed above is handed to the package's
-        # handle so that it is not computed a second time
-        if a <> fail then FS_AutHandle( E, a ); fi;
-        if not FS_RadicalTest( S, E ) then FS38_Timers.radical := FS38_Timers.radical + Runtime() - t; continue; fi;
-        if type <> "C3" and not IsCyclic( Q ) and IsSolvableGroup( FS_AutHandle( E ).model ) then FS38_Timers.radical := FS38_Timers.radical + Runtime() - t; continue; fi;
+        # Aut(E) insoluble unless Out_S(E) is cyclic [Parker-Semeraro], both
+        # through the image of Aut(E) in GL(E/Phi(E)) (FS38_RadicalTestGL)
+        if a = fail then a := AutomorphismGroupPGroup( E ); fi;
+        rt := FS38_RadicalTestGL( E, N, Phi, a );
+        if not rt[1] then FS38_Timers.radical := FS38_Timers.radical + Runtime() - t; continue; fi;
+        if type <> "C3" and not IsCyclic( Q ) and IsSolvableGroup( rt[2] ) then FS38_Timers.radical := FS38_Timers.radical + Runtime() - t; continue; fi;
         FS38_Timers.radical := FS38_Timers.radical + Runtime() - t;
         FS38_Counts.kept := FS38_Counts.kept + 1;
         Add( res, rec( E := E, order := Size( E ), index := idx, type := type, autorder := asize,
