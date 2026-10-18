@@ -58,7 +58,7 @@ current state is summarised in Section~\ref{sec:status}.
 \tableofcontents
 
 \section{Status}\label{sec:status}
-\textcolor{red}{[updated as the work proceeds; last update 17 October 2026, evening]}
+\textcolor{red}{[updated as the work proceeds; last update 18 October 2026, early morning]}
 \begin{itemize}
 \item Stage 1a (cheap reduction of the $1\,396\,077$ groups): a first run
   was stopped after $17\,600$ groups when the $3$-group test was found to use
@@ -312,7 +312,30 @@ The finite simple groups $G$ with $|G|_3=3^8$ and non-abelian Sylow
 $3$-subgroups are (up to the obvious isomorphisms):
 \begin{itemize}
 \item $\Alt(18)$, $\Alt(19)$, $\Alt(20)$ (and the symmetric groups), with
-  $S\cong (C_3\wr C_3)\times(C_3\wr C_3)$;
+  $S\cong (C_3\wr C_3)\times(C_3\wr C_3)=C_3\wr\Syl_3(\Sym(6))$;
+\item the classical groups in cross characteristic with the same Sylow
+  $3$-subgroup $C_3\wr\Syl_3(\Sym(6))$, namely (writing $e=v_3(q^2-1)$ and
+  using $v_3(|\GL_n(q)|)=e\lfloor n/d\rfloor+v_3(\lfloor n/d\rfloor!)$ with
+  $d=1$ or $2$ the order of $q$ modulo $3$, and the analogous formulas for the
+  other classical groups): $\PSL_7(q)$ with $3\,\|\,q-1$ and $\PSU_7(q)$ with
+  $3\,\|\,q+1$ (e.g.\ $\PSL_7(4)$, $\PSU_7(2)$; $S$ is the Sylow
+  $3$-subgroup of the monomial group $C_3\wr\Sym(7)$ intersected with
+  $\mathrm{SL}_7$); $\PSL_{12}(q)$, $\PSL_{13}(q)$ with $3\,\|\,q+1$ and
+  $\PSU_{12}(q)$, $\PSU_{13}(q)$ with $3\,\|\,q-1$ (e.g.\ $\PSL_{12}(2)$,
+  $\PSU_{12}(4)$; $S$ is the Sylow $3$-subgroup of $C_3\wr\Sym(6)\le
+  \GL_2(q)\wr\Sym(6)$); $\PSp_{12}(q)$ and $\Omega_{13}(q)$ with
+  $3\,\|\,q^2-1$; $\mathrm{P}\Omega_{12}^+(q)$ with $3\,\|\,q^2-1$;
+  $\mathrm{P}\Omega_{14}^-(q)$ with $3\,\|\,q-1$ and $\mathrm{P}\Omega_{14}^+(q)$
+  with $3\,\|\,q+1$ (e.g.\ $\PSp_{12}(2)$, $\mathrm{P}\Omega_{12}^+(2)$,
+  $\mathrm{P}\Omega_{14}^+(2)$).  \textcolor{red}{[These families were
+  overlooked in the first version of this list; their fusion systems are
+  being computed and compared with the $47$ systems on $S$
+  (Section~\ref{sec:known}, \texttt{scripts/reference\_a18\_classical.g}).]}
+  For the exceptional groups $v_3(|G|)$ is $2e+1$ ($G_2(q)$), $2e+2$
+  (${}^3D_4(q)$, see below), $4e+2$ ($F_4(q)$, ${}^2E_6(q)$ with $3\mid q-1$,
+  $E_6(q)$ with $3\mid q+1$), $6e+3$ ($E_6(q)$ with $3\mid q-1$, ${}^2E_6(q)$
+  with $3\mid q+1$), $7e+4$ ($E_7(q)$), $8e+5$ ($E_8(q)$) and odd for
+  ${}^2F_4(q)$, so only ${}^3D_4(q)$ occurs;
 \item $\PSp_4(9)$, $S$ a Sylow $3$-subgroup of $\mathrm{Sp}_4(9)$;
 \item $\PSL_3(q)$ with $3^4\,\|\,q-1$ (e.g.\ $q=163$) and $\PSU_3(q)$ with
   $3^4\,\|\,q+1$ (e.g.\ $q=647$), with $S\cong\big(\{(x,y,z)\in C_{81}^3 :
@@ -327,9 +350,12 @@ $3$-subgroups are (up to the obvious isomorphisms):
   isomorphic to \texttt{SmallGroup(6561,2221)} (\texttt{scripts/d4model.g},
   \texttt{scripts/reference\_3d4.g}).
 \end{itemize}
-The groups $\PSL_2(3^8)$, $\PSL_2(q)$ with $3^8\,\|\,q\pm1$ and $\PSp_4(q)$
-with $3^4\,\|\,q^2-1$ have abelian Sylow $3$-subgroups, which carry no
-fusion system with $O_3(\F)=1$.  No sporadic group has $|G|_3=3^8$.
+The groups $\PSL_2(3^8)$, $\PSL_2(q)$ and $\PSL_3(q)$ with $3^8\,\|\,q+1$,
+$\PSU_3(q)$ with $3^8\,\|\,q-1$, $\PSL_4(q)$, $\PSL_5(q)$ with $3^4\,\|\,q+1$,
+$\PSU_4(q)$, $\PSU_5(q)$ with $3^4\,\|\,q-1$ and $\PSp_4(q)$ with
+$3^4\,\|\,q^2-1$ have abelian Sylow $3$-subgroups, which carry no fusion
+system with $O_3(\F)=1$ (an abelian Sylow subgroup is normal in every
+saturated fusion system on it).  No sporadic group has $|G|_3=3^8$.
 The first three groups are constructed in \texttt{scripts/known\_groups.g};
 their invariants are
 \begin{center}
@@ -837,8 +863,14 @@ $\F_{27}$, $\F_{28}$ have $E_3$ essential with $\Out_\F(E_3)\cong S_6$ or
 $C_2\times S_6$ (acting on $E_3\cong\mathbb{F}_3^6$ as on the natural
 permutation module, without the sign changes $2^5$, $2^6$ of the
 alternating and symmetric groups) together with $E_4$-type essential
-subgroups; they are not products, no realising group is known to me, and
-they are candidates for exotic systems.
+subgroups; they are not products.  Note that $S$ is also the Sylow
+$3$-subgroup of the classical groups listed in Section~\ref{sec:simple}
+($\PSU_7(2)$, $\PSL_7(4)$, $\PSp_{12}(2)$, $\mathrm{P}\Omega^+_{12}(2)$,
+\dots), whose fusion systems need not be products either (the Weyl group
+mixes the two factors); \textcolor{red}{[they are being computed and
+compared with the $47$ systems (\texttt{scripts/reference\_a18\_classical.g}).]}
+Systems not realised by any of these groups are candidates for exotic
+systems.
 \input{tables/a18_systems.tex}
 
 \emph{Result for $S=\Syl_3(\PSp_4(9))$.}  \texttt{AllFusionSystems} ($107$
@@ -864,12 +896,12 @@ acting irreducibly on $E_2$ (recall that $\PSL_3(4)$ has a strongly
 $3$-embedded subgroup).  The systems fall into three groups:
 \begin{itemize}
 \item the five systems $\F_5$, $\F_{13}$, $\F_{16}$, $\F_{20}$, $\F_{23}$
-  with essential subgroups $E_1$, $E_2$: $\F_5=\F_S(\PSp_4(9))$
-  (\texttt{IsIsomorphicFusionSystems}), and the other four should be the
-  fusion systems of $\mathrm{PGSp}_4(9)$, $\PSp_4(9).\langle\varphi\rangle$,
-  $\PSp_4(9).\langle\delta\varphi\rangle$ and
-  $\mathrm{P\Gamma Sp}_4(9)=\Aut(\PSp_4(9))$ ($|\Out_\F(S)|=64,64,64,128$);
-  \textcolor{red}{[the comparison with these four groups, built as
+  with essential subgroups $E_1$, $E_2$: $\F_5=\F_S(\PSp_4(9))$ and
+  $\F_{20}=\F_S(\mathrm{PGSp}_4(9))$ (\texttt{IsIsomorphicFusionSystems}),
+  and the other three should be the fusion systems of
+  $\PSp_4(9).\langle\varphi\rangle$, $\PSp_4(9).\langle\delta\varphi\rangle$
+  and $\mathrm{P\Gamma Sp}_4(9)=\Aut(\PSp_4(9))$ ($|\Out_\F(S)|=64,64,128$);
+  \textcolor{red}{[the comparison with these groups, built as
   permutation groups on the $820$ points of the projective space, is
   running (\texttt{scripts/reference\_psp49\_ext.g}).]}
 \item ten systems in which $E_3$ is the only essential subgroup
