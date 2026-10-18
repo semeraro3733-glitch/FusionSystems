@@ -22,7 +22,20 @@ GROUPNAMES = {"A6": r"\Alt(6)", "S4": "S_4", "S6": "S_6", "GL(2,3)": r"\GL_2(3)"
 def texgroup(s):
     """StructureDescription -> TeX (C2 x C2 x C2 x S4 -> C_2^3\\times S_4)."""
     s = s.strip()
-    parts = [p.strip() for p in s.split(" x ")]
+    # split at " x " outside parentheses only
+    parts, depth, cur = [], 0, ""
+    i = 0
+    while i < len(s):
+        ch = s[i]
+        if ch == "(":
+            depth += 1
+        elif ch == ")":
+            depth -= 1
+        if depth == 0 and s.startswith(" x ", i):
+            parts.append(cur.strip()); cur = ""; i += 3
+            continue
+        cur += ch; i += 1
+    parts.append(cur.strip())
     cnt = collections.OrderedDict()
     for p in parts:
         cnt[p] = cnt.get(p, 0) + 1
@@ -87,6 +100,7 @@ def texident(names):
         nm = re.sub(r"\bA9\b", r"\\Alt(9)", nm)
         nm = re.sub(r"\bS9\b", r"\\Sym(9)", nm)
         nm = re.sub(r" = .*", "", nm)   # drop explanations such as "= <A9 x A9, (odd,odd), swap>"
+        nm = nm.replace(" diagonal", "").replace("PSL4(4)", r"\PSL_4(4)")
         nm = nm.replace(" wr C2", r"\wr C_2").replace(" x ", r"\times").replace("meet", r"\cap")
         nm = nm.replace("PSU7(2)", r"\PSU_7(2)").replace("PSp12(2)", r"\PSp_{12}(2)").replace("POmega12+(2)", r"\mathrm{P}\Omega_{12}^+(2)")
         nm = nm.replace("PSL7(4)", r"\PSL_7(4)").replace("POmega14+(2)", r"\mathrm{P}\Omega_{14}^+(2)").replace("PSL12(2)", r"\PSL_{12}(2)")
