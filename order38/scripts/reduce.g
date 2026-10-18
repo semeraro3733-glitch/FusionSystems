@@ -86,10 +86,13 @@ FS38_FaithfulOnFrattiniQuotient := function( N, E, Phi )
 end;
 
 # the elements of N acting trivially on D'/D for every covering pair
-FS38_StabilityKernel := function( N, pairs )
+FS38_StabilityKernel := function( N, pairs, E... )
     local C, pr, q, Q, H;
+    # optional third argument E: stop as soon as the kernel lies in E (the
+    # caller only tests IsSubset( E, C ))
     C := N;
     for pr in pairs do
+        if Length( E ) > 0 and IsSubset( E[1], C ) then break; fi;
         # the elements of C centralising D'/D (D = pr[1] < D' = pr[2], both
         # normal in N); computed in <C, D'> since C need not contain D'
         H := ClosureGroup( C, pr[2] );
@@ -552,10 +555,23 @@ FS38_Cheap := function( S )
             continue;
         fi;
         FS38_Counts.frattini := FS38_Counts.frattini + 1;
+        # (R2e) first when |Aut(E)| is already cached (|E| <= 3^6): the size
+        # tests are then cheaper than the chain test below and reject most
+        # candidates; the tests are repeated after the chain test otherwise
+        a := fail; asize := fail;
+        if Size( E ) <= 729 then
+            idE := IdGroup( E );
+            key := Concatenation( "g", String( idE[1] ), "_", String( idE[2] ) );
+            if IsBound( FS38_AutSizeCache.( key ) ) then
+                asize := FS38_AutSizeCache.( key );
+                if asize = 3^LogInt( asize, 3 ) then FS38_Timers.aut := FS38_Timers.aut + Runtime() - t; continue; fi;
+                if asize mod FS38_RequiredDivisor( type ) <> 0 then FS38_Timers.aut := FS38_Timers.aut + Runtime() - t; continue; fi;
+            fi;
+        fi;
         # the finer chain of characteristic subgroups
         charsE := FS38_CharList( E );
         pairs := FS38_CoveringPairs( E, charsE );
-        C := FS38_StabilityKernel( N, pairs );
+        C := FS38_StabilityKernel( N, pairs, E );
         FS38_Timers.chain := FS38_Timers.chain + Runtime() - t; t := Runtime();
         if not IsSubset( E, C ) then continue; fi;
         FS38_Counts.chain := FS38_Counts.chain + 1;
@@ -564,12 +580,6 @@ FS38_Cheap := function( S )
         # depends only on the isomorphism type of E; for |E| <= 3^6 it is
         # cached by the library number (IdGroup is available), which saves
         # most of the automorphism group computations (few types recur)
-        a := fail; asize := fail;
-        if Size( E ) <= 729 then
-            idE := IdGroup( E );
-            key := Concatenation( "g", String( idE[1] ), "_", String( idE[2] ) );
-            if IsBound( FS38_AutSizeCache.( key ) ) then asize := FS38_AutSizeCache.( key ); fi;
-        fi;
         if asize = fail then
             a := AutomorphismGroupPGroup( E );
             asize := a.size;
