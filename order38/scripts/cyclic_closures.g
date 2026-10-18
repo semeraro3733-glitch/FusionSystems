@@ -142,7 +142,7 @@ end;
 ##  element x of order p, up to C_Y(x) where Y >= X is the group in which
 ##  the fusion of the elements of order p with x is tested
 CC_LatticeClosures := function( a, X, t, key )
-    local tm, lat, cls, res, K, cc, z, g, Ks, r, data, e;
+    local tm, lat, cls, res, K, cc, z, g, Ks, r, data, e, iso;
     if Size( X ) mod CC.p <> 0 then return []; fi;
     tm := CC_Mat( a, t );
     # the subgroups K of X with |K|_p = p and their classes of elements of
@@ -150,14 +150,25 @@ CC_LatticeClosures := function( a, X, t, key )
     if key <> fail and IsBound( CC.latcache.( key ) ) and CC.latcache.( key ).size = Size( X ) then
         data := CC.latcache.( key ).data;
     else
-        r := CALL_WITH_CATCH( LatticeByCyclicExtension, [ X, function( H ) return CC_PPart( Size( H ) ) <= CC.p; end ] );
+        if IsSolvableGroup( X ) then
+            # the lattice algorithm for soluble groups (through a pc
+            # presentation) is much faster than the cyclic extension method
+            iso := IsomorphismPcGroup( X );
+            r := CALL_WITH_CATCH( ConjugacyClassesSubgroups, [ Image( iso ) ] );
+            if r[1] then
+                cls := List( Filtered( List( r[2], Representative ), H -> CC_PPart( Size( H ) ) = CC.p ), H -> PreImage( iso, H ) );
+            fi;
+        else
+            r := CALL_WITH_CATCH( LatticeByCyclicExtension, [ X, function( H ) return CC_PPart( Size( H ) ) <= CC.p; end ] );
+            if r[1] then
+                cls := Filtered( List( ConjugacyClassesSubgroups( r[2] ), Representative ), H -> CC_PPart( Size( H ) ) = CC.p );
+            fi;
+        fi;
         if not r[1] then
             CC_Log( "lattice of a group of order ", Size( X ), " failed: ", r[2] );
             Add( CC.incomplete, Concatenation( "lattice of order ", String( Size( X ) ) ) );
             return [];
         fi;
-        lat := r[2];
-        cls := Filtered( List( ConjugacyClassesSubgroups( lat ), Representative ), H -> CC_PPart( Size( H ) ) = CC.p );
         data := [];
         for K in cls do
             for cc in ConjugacyClasses( K ) do
