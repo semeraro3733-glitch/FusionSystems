@@ -59,7 +59,7 @@ current state is summarised in Section~\ref{sec:status}.
 \tableofcontents
 
 \section{Status}\label{sec:status}
-\textcolor{red}{[updated as the work proceeds; last update 18 October 2026, morning]}
+\textcolor{red}{[updated as the work proceeds; last update 18 October 2026, afternoon]}
 \begin{itemize}
 \item Stage 1a (cheap reduction of the $1\,396\,077$ groups): a first run
   was stopped after $17\,600$ groups when the $3$-group test was found to use
@@ -71,7 +71,7 @@ current state is summarised in Section~\ref{sec:status}.
   The statistics of Section~\ref{sec:statistics} are refreshed from time
   to time.  The survivors come in bands of library numbers: $520$ among
   the groups with number at most $3016$, none between $3017$ and $23\,000$,
-  and then (as of this update, $36\,000$ groups processed, $898$ survivors)
+  and then (as of this update, $74\,500$ groups processed, $1\,342$ survivors)
   new bands around $23\,200$, $24\,900$, $30\,200$, $31\,000$ and $33\,000$
   (groups with a single or three non-abelian proto-essential candidates of
   index $3$).
@@ -128,6 +128,20 @@ current state is summarised in Section~\ref{sec:status}.
   ${}^3D_4(53)$; the other four are candidates for exotic systems), see
   Section~\ref{sec:psl3}; the other maximal class groups carry eight more
   systems, all candidates for exotic systems (Section~\ref{sec:2225}).
+\item Current counts: Stage 1a has processed $74\,500$ groups ($1\,342$
+  survivors, $1\,224$ of them through Stage 1b, which left $85$); Stage 2 has
+  been run for all $85$ Stage 1b survivors and the six Sylow $3$-subgroups of
+  simple groups, and every enumeration is now complete (no
+  ``incomplete'' marks remain).  The last four survivors to arrive
+  ($40744$, $40745$, $40753$, $40817$: candidates a non-abelian $3^7$ with
+  $|N_S(E):E|=3$ and a non-abelian $3^6$ with $|N_S(E):E|=9$, whose
+  $\Out(E)$ has order $9.6\cdot10^{11}$) carry no fusion system; for the
+  $3^6$ the candidates are found by \emph{radical reduction}
+  (\texttt{FS\_RadicalCandidates}: a candidate $A$ has $O_3(A)=1$, so it
+  meets $O_3(\Out(E))$ trivially and is a complement to $O_3(\Out(E))$ over
+  a candidate of $\Out(E)/O_3(\Out(E))\cong2\times\GL_4(3)$, which has
+  none), for the $3^7$ by the $t$-closures.  Stage 1b/2 are rerun on the
+  new Stage 1a survivors as they arrive.
 \item Open: the comparison with the classification of D\'{\i}az--Ruiz--Viruel
   for the two maximal class groups; the groups with a proto-essential
   subgroup $3^5_{\mathrm e}$, $T\cong C_9$ (no look-up table yet); the
