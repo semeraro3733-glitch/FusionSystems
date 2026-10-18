@@ -13,11 +13,26 @@ FS38_MakeC3Table := function( n )
     local a, out, tex, ints, lam, t, tp, Ks, K, NT, rows, r, c, t0, desc, mats, types;
     a := CC_Ambient( n, 3 );
     CC.log := Concatenation( "/home/user/FusionSystems/order38/logs/gl", String( n ), "_c3_closures.log" );
-    PrintTo( CC.log, "" );
+    AppendTo( CC.log, "# (re)start\n" );
     ints := m -> List( m, row -> List( row, IntFFE ) );
     rows := [];
+    # resume: keep the complete rows of an existing table file
+    out := Concatenation( "/home/user/FusionSystems/order38/data/gl", String( n ), "_c3_table.g" );
+    if IsExistingFile( out ) then
+        Read( out );
+        for r in ValueGlobal( Concatenation( "GLTABLE_C3_", String( n ) ) ) do
+            if Length( r.incomplete ) = 0 then
+                r := ShallowCopy( r );
+                r.Tmats := List( r.Tmats, m -> ImmutableMatrix( GF( 3 ), m * One( GF( 3 ) ) ) );
+                r.closures := List( r.closures, function( c ) c := ShallowCopy( c ); c.gens := List( c.gens, m -> ImmutableMatrix( GF( 3 ), m * One( GF( 3 ) ) ) ); return c; end );
+                Add( rows, r );
+                CC_Log( "TYPE ", r.jordan, ": ", Length( r.closures ), " closures (from the existing table)" );
+            fi;
+        od;
+    fi;
     types := CC_UnipotentTypes( n );
     for lam in types do
+        if ForAny( rows, r -> r.jordan = lam ) then continue; fi;
         t := CC_JordanMatrix( GF( 3 ), lam );
         tp := CC_Perm( a, t );
         t0 := Runtime();
