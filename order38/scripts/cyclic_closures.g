@@ -43,7 +43,7 @@ fi;
 LoadPackage( "ClassicalMaximals", false );
 BreakOnError := false;
 
-CC := rec( p := 3, amb := rec(), cache := rec(), log := fail, latticeBound := 1200000,
+CC := rec( p := 3, amb := rec(), cache := rec(), latcache := rec(), log := fail, latticeBound := 1200000,
            info := 1, incomplete := [], depth := 0 );
 
 CC_Log := function( arg )
@@ -141,29 +141,40 @@ end;
 ##  the closures inside a small group X (subgroup lattice), containing the
 ##  element x of order p, up to C_Y(x) where Y >= X is the group in which
 ##  the fusion of the elements of order p with x is tested
-CC_LatticeClosures := function( a, X, t )
-    local tm, lat, cls, res, K, cc, z, g, Ks, r;
+CC_LatticeClosures := function( a, X, t, key )
+    local tm, lat, cls, res, K, cc, z, g, Ks, r, data, e;
     if Size( X ) mod CC.p <> 0 then return []; fi;
     tm := CC_Mat( a, t );
-    r := CALL_WITH_CATCH( LatticeByCyclicExtension, [ X, function( H ) return CC_PPart( Size( H ) ) <= CC.p; end ] );
-    if not r[1] then
-        CC_Log( "lattice of a group of order ", Size( X ), " failed: ", r[2] );
-        Add( CC.incomplete, Concatenation( "lattice of order ", String( Size( X ) ) ) );
-        return [];
-    fi;
-    lat := r[2];
-    cls := Filtered( List( ConjugacyClassesSubgroups( lat ), Representative ), H -> CC_PPart( Size( H ) ) = CC.p );
-    res := [];
-    for K in cls do
-        for cc in ConjugacyClasses( K ) do
-            z := Representative( cc );
-            if Order( z ) <> CC.p then continue; fi;
-            # fusion with t in GL(V): module isomorphism (cheap)
-            g := CC_Conjugator( a, CC_Mat( a, z ), tm );
-            if g = fail then continue; fi;
-            Ks := K^CC_Perm( a, g );
-            if CC_IsClosure( Ks, t ) then Add( res, Ks ); fi;
+    # the subgroups K of X with |K|_p = p and their classes of elements of
+    # order p do not depend on t: cache them under <key>
+    if key <> fail and IsBound( CC.latcache.( key ) ) and CC.latcache.( key ).size = Size( X ) then
+        data := CC.latcache.( key ).data;
+    else
+        r := CALL_WITH_CATCH( LatticeByCyclicExtension, [ X, function( H ) return CC_PPart( Size( H ) ) <= CC.p; end ] );
+        if not r[1] then
+            CC_Log( "lattice of a group of order ", Size( X ), " failed: ", r[2] );
+            Add( CC.incomplete, Concatenation( "lattice of order ", String( Size( X ) ) ) );
+            return [];
+        fi;
+        lat := r[2];
+        cls := Filtered( List( ConjugacyClassesSubgroups( lat ), Representative ), H -> CC_PPart( Size( H ) ) = CC.p );
+        data := [];
+        for K in cls do
+            for cc in ConjugacyClasses( K ) do
+                z := Representative( cc );
+                if Order( z ) <> CC.p then continue; fi;
+                Add( data, [ K, z, CC_Mat( a, z ) ] );
+            od;
         od;
+        if key <> fail then CC.latcache.( key ) := rec( size := Size( X ), data := data ); fi;
+    fi;
+    res := [];
+    for e in data do
+        # fusion with t in GL(V): module isomorphism (cheap)
+        g := CC_Conjugator( a, e[3], tm );
+        if g = fail then continue; fi;
+        Ks := e[1]^CC_Perm( a, g );
+        if CC_IsClosure( Ks, t ) then Add( res, Ks ); fi;
     od;
     return res;
 end;
@@ -173,7 +184,7 @@ end;
 CC_DescentClosures := function( a, X, t, C )
     local res, r, maxes, m, cc, z, g, m2, Z, Z2, seen, tm, inv;
     if Size( X ) <= CC.latticeBound or ( IsSolvableGroup( X ) and Size( X ) <= 4 * CC.latticeBound ) then
-        return CC_LatticeClosures( a, X, t );
+        return CC_LatticeClosures( a, X, t, fail );
     fi;
     res := [];
     if t in X and CC_PPart( Size( X ) ) = CC.p and CC_IsClosure( X, t ) then Add( res, X ); fi;
@@ -206,9 +217,9 @@ CC_DescentClosures := function( a, X, t, C )
 end;
 
 # closures inside the subgroup X (a maximal subgroup or a node) relative to Y
-CC_ClosuresInSubgroup := function( a, X, t, C )
+CC_ClosuresInSubgroup := function( a, X, t, C, key )
     if Size( X ) <= CC.latticeBound or ( IsSolvableGroup( X ) and Size( X ) <= 4 * CC.latticeBound ) then
-        return CC_LatticeClosures( a, X, t );
+        return CC_LatticeClosures( a, X, t, key );
     fi;
     return CC_DescentClosures( a, X, t, C );
 end;
@@ -459,7 +470,7 @@ end;
 # the lattice or the descent inside M
 CC_ClosuresInMaxSmall := function( a, Mp, t, name, C )
     local res;
-    res := CC_ClosuresInSubgroup( a, Mp, t, C );
+    res := CC_ClosuresInSubgroup( a, Mp, t, C, Concatenation( "L", String( a.n ), "_", String( a.q ), "_", name, "_", String( Size( Mp ) ) ) );
     CC_Log( name, ": ", Length( res ), " closures" );
     return res;
 end;
@@ -538,7 +549,7 @@ end;
 # closures inside the classical group (type, standard copy): the non-reducible
 # maximal subgroups from ClassicalMaximals
 CC_ClassicalClosures := function( a, cg, t, C )
-    local Np, res, r, c, m, mp, Ks;
+    local Np, res, r, c, m, mp, Ks, i;
     Np := CC_PermGroup( a, GeneratorsOfGroup( cg.node ) );
     SetSize( Np, Size( cg.node ) );
     if Size( Np ) <= CC.latticeBound then
@@ -554,11 +565,12 @@ CC_ClassicalClosures := function( a, cg, t, C )
             Add( CC.incomplete, Concatenation( cg.name, " class ", String( c ) ) );
             continue;
         fi;
-        for m in r[2] do
+        for i in [ 1 .. Length( r[2] ) ] do
+            m := r[2][i];
             if not IsSubset( cg.node, m ) then m := Intersection( m, cg.node ); fi;
             mp := CC_PermGroup( a, GeneratorsOfGroup( m ) );
             if Size( mp ) mod CC.p <> 0 then continue; fi;
-            Ks := CC_ClosuresInSubgroup( a, mp, t, C );
+            Ks := CC_ClosuresInSubgroup( a, mp, t, C, Concatenation( "L", String( a.n ), "_", String( a.q ), "_", cg.name, "_C", String( c ), "_", String( i ) ) );
             CC_Log( cg.name, ", maximal subgroup of class C", c, " of order ", Size( mp ), ": ", Length( Ks ), " closures" );
             Append( res, Ks );
         od;
@@ -567,7 +579,7 @@ CC_ClassicalClosures := function( a, cg, t, C )
 end;
 
 InstallGlobalFunction( CC_ClosuresGLCore, function( a, t, irreducibleOnly )
-    local tp, Tp, C, res, subs, Cmat, orbs, W, M, r, c, pair, x, Ks, name, cg, eg, d, xq, types, lam, xE, Kq, Kqgens, g, K, Np, mp, L;
+    local tp, Tp, C, res, subs, Cmat, orbs, W, M, r, c, pair, x, Ks, name, cg, eg, d, xq, types, lam, xE, Kq, Kqgens, g, K, Np, mp, L, i;
     tp := CC_Perm( a, t ); Tp := Group( tp );
     CC_Log( "GL(", a.n, ",", a.q, "), t of type ", CC_JordanType( t ), irreducibleOnly );
     CC.depth := CC.depth + 1;
@@ -577,7 +589,7 @@ InstallGlobalFunction( CC_ClosuresGLCore, function( a, t, irreducibleOnly )
     if a.n = 1 then CC.depth := CC.depth - 1; return res; fi;
     if Size( a.Gp ) <= CC.latticeBound then
         # the whole group is small: subgroup lattice
-        CC_AddNew( a, res, CC_LatticeClosures( a, a.Gp, tp ), C );
+        CC_AddNew( a, res, CC_LatticeClosures( a, a.Gp, tp, Concatenation( "GL", String( a.n ), "_", String( a.q ) ) ), C );
         CC.depth := CC.depth - 1;
         CC_Log( "GL(", a.n, ",", a.q, "), type ", CC_JordanType( t ), ": ", Length( res ), " closures (lattice), orders ", Collected( List( res, r -> Size( r.K ) ) ) );
         return res;
@@ -641,12 +653,13 @@ InstallGlobalFunction( CC_ClosuresGLCore, function( a, t, irreducibleOnly )
             continue;
         fi;
         L := [];
-        for M in r[2] do
+        for i in [ 1 .. Length( r[2] ) ] do
+            M := r[2][i];
             # skip GL-conjugate copies
             mp := CC_PermGroup( a, GeneratorsOfGroup( M ) );
             if ForAny( L, X -> Size( X ) = Size( mp ) and RepresentativeAction( a.Gp, X, mp ) <> fail ) then continue; fi;
             Add( L, mp );
-            CC_AddNew( a, res, CC_ClosuresInMaxSmall( a, mp, tp, Concatenation( "class C", String( c ), " of order ", String( Size( mp ) ) ), C ), C );
+            CC_AddNew( a, res, CC_ClosuresInMaxSmall( a, mp, tp, Concatenation( "class C", String( c ), " no. ", String( i ), " of order ", String( Size( mp ) ) ), C ), C );
         od;
     od;
     CC.depth := CC.depth - 1;
