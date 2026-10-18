@@ -42,6 +42,7 @@ def texgroup(s):
 
 
 def parse_desc(desc):
+    desc = re.sub(r" \{generators also stored for: .*\}$", "", desc)
     m = re.match(r"\|Out_F\(S\)\| = (\d+) \((.*)\); essentials: (.*)", desc)
     out, outdesc, rest = int(m.group(1)), m.group(2), m.group(3)
     ess = []
@@ -85,7 +86,12 @@ def texident(names):
         nm = nm.replace("Alt(", r"\Alt(").replace("Sym(", r"\Sym(")
         nm = re.sub(r"\bA9\b", r"\\Alt(9)", nm)
         nm = re.sub(r"\bS9\b", r"\\Sym(9)", nm)
+        nm = re.sub(r" = .*", "", nm)   # drop explanations such as "= <A9 x A9, (odd,odd), swap>"
         nm = nm.replace(" wr C2", r"\wr C_2").replace(" x ", r"\times").replace("meet", r"\cap")
+        nm = nm.replace("PSU7(2)", r"\PSU_7(2)").replace("PSp12(2)", r"\PSp_{12}(2)").replace("POmega12+(2)", r"\mathrm{P}\Omega_{12}^+(2)")
+        nm = nm.replace("PSL7(4)", r"\PSL_7(4)").replace("POmega14+(2)", r"\mathrm{P}\Omega_{14}^+(2)").replace("PSL12(2)", r"\PSL_{12}(2)")
+        nm = nm.replace("(A9\\times A9).2 diagonal", r"(\Alt(9)\times\Alt(9)).2").replace("(A9\\times A9).2^2", r"(\Alt(9)\times\Alt(9)).2^2").replace("(A9\\times A9).4", r"(\Alt(9)\times\Alt(9)).4")
+        nm = nm.replace("(S9\\wr C_2)\\cap \\Alt(18)", r"(\Sym(9)\wr C_2)\cap\Alt(18)")
         nm = nm.replace("PSp4(9)", r"\PSp_4(9)").replace("PGSp4(9)", r"\mathrm{PGSp}_4(9)").replace("PGammaSp4(9)", r"\mathrm{P\Gamma Sp}_4(9)")
         nm = nm.replace("<delta phi>", r"\langle\delta\varphi\rangle").replace("<delta>", r"\langle\delta\rangle").replace("<phi>", r"\langle\varphi\rangle")
         nm = nm.replace(" = ", "=")
@@ -105,7 +111,7 @@ def main():
     # the systems: descriptions from logs/redescribe_known.log (full
     # automizers Aut_F(E)) where available, else from the original log;
     # the identifications from all logs
-    for fn in ["reference_known_ident.log", "redescribe_known.log", "reference_a18_classical.log"]:
+    for fn in ["reference_known_ident.log", "redescribe_known.log"]:
         fn = os.path.join(ROOT, "logs", fn)
         if not os.path.exists(fn):
             continue
@@ -130,7 +136,30 @@ def main():
                 for f in re.findall(r"F(\d+)", m.group(2)):
                     if m.group(1) not in ident[(k, int(f))]:
                         ident[(k, int(f))].append(m.group(1))
+    # the consolidated Alt(18) run supersedes all other Alt(18) logs (the
+    # numbering of systems with identical descriptions is not stable
+    # across runs)
+    fn = os.path.join(ROOT, "logs", "reference_a18_all.log")
+    consolidated = os.path.exists(fn) and "  F1: " in open(fn).read()
+    if consolidated:
+        systems["a18"] = {}
+        for k in [k for k in ident if k[0] == "a18"]:
+            del ident[k]
+        for line in open(fn):
+            line = line.rstrip("\n")
+            m = re.match(r"  F(\d+): (.*)  \[(product type|wreath type \(S1, S2 interchanged\)|not of product type)\]$", line)
+            if m:
+                systems["a18"][int(m.group(1))] = m.group(2)
+                shape[("a18", int(m.group(1)))] = m.group(3)
+                continue
+            m = re.match(r"F(\d+) \[(.*?)\]: ", line)
+            if m:
+                for nm in m.group(2).split("; "):
+                    if nm and nm not in ("product type", "wreath type (S1, S2 interchanged)", "not of product type") and nm not in ident[("a18", int(m.group(1)))]:
+                        ident[("a18", int(m.group(1)))].append(nm)
     for key, fn in [("a18", "reference_a18_products.log"), ("psp49", "reference_psp49_ext.log")]:
+        if key == "a18" and consolidated:
+            continue
         fn = os.path.join(ROOT, "logs", fn)
         if not os.path.exists(fn) or key not in systems:
             continue
