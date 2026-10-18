@@ -67,11 +67,16 @@ CC_Ambient := function( n, q )
     a := rec( n := n, q := q, F := F, G := G, iso := iso, Gp := Image( iso ), one := One( G ), vecs := vecs );
     a.Gp := Group( GeneratorsOfGroup( a.Gp ), () );
     SetSize( a.Gp, Size( G ) );
+    # positions of the standard basis vectors (to read off the matrix of a permutation)
+    a.basispos := List( [ 1 .. n ], i -> Position( vecs, ImmutableVector( F, IdentityMat( n, F )[i] ) ) );
     CC.amb.( key ) := a;
     return a;
 end;
 
-CC_Mat := function( a, x ) return ImmutableMatrix( a.F, PreImagesRepresentative( a.iso, x ) ); end;
+CC_Mat := function( a, x )
+    # the matrix of the permutation x: row i is the image of the i-th basis vector
+    return ImmutableMatrix( a.F, List( a.basispos, pos -> a.vecs[ pos^x ] ) );
+end;
 CC_Perm := function( a, m ) return ImageElm( a.iso, ImmutableMatrix( a.F, m ) ); end;
 CC_PermGroup := function( a, mats )
     if Length( mats ) = 0 then return Group( () ); fi;
@@ -593,13 +598,13 @@ InstallGlobalFunction( CC_ClosuresGLCore, function( a, t, irreducibleOnly )
     # C2: imprimitive, t permuting the blocks (m >= 3 blocks)
     for eg in CC_ImprimitiveGroups( a ) do
         mp := CC_PermGroup( a, GeneratorsOfGroup( eg.grp ) );
-        CC_AddNew( a, res, CC_ClosuresInMaxSmall( a, mp, t, eg.name, C ), C );
+        CC_AddNew( a, res, CC_ClosuresInMaxSmall( a, mp, tp, eg.name, C ), C );
     od;
     # C3: extension fields
     for eg in CC_ExtensionFieldGroups( a ) do
         mp := CC_PermGroup( a, GeneratorsOfGroup( eg.grp ) );
         if Size( mp ) <= CC.latticeBound or eg.r = CC.p then
-            CC_AddNew( a, res, CC_ClosuresInMaxSmall( a, mp, t, eg.name, C ), C );
+            CC_AddNew( a, res, CC_ClosuresInMaxSmall( a, mp, tp, eg.name, C ), C );
         else
             # elements of order p lie in GL(m, q^r); their classes are the Jordan types over F_{q^r}
             d := eg.d;
@@ -621,11 +626,11 @@ InstallGlobalFunction( CC_ClosuresGLCore, function( a, t, irreducibleOnly )
     # C5: subfields
     for eg in CC_SubfieldGroups( a ) do
         mp := CC_PermGroup( a, GeneratorsOfGroup( eg.grp ) );
-        CC_AddNew( a, res, CC_ClosuresInMaxSmall( a, mp, t, eg.name, C ), C );
+        CC_AddNew( a, res, CC_ClosuresInMaxSmall( a, mp, tp, eg.name, C ), C );
     od;
     # C8: classical groups
     for cg in CC_ClassicalGroups( a ) do
-        CC_AddNew( a, res, CC_ClassicalClosures( a, cg, t, C ), C );
+        CC_AddNew( a, res, CC_ClassicalClosures( a, cg, tp, C ), C );
     od;
     # C4, C6, C7, C9 from ClassicalMaximals
     for c in [ 4, 6, 7, 9 ] do
@@ -641,7 +646,7 @@ InstallGlobalFunction( CC_ClosuresGLCore, function( a, t, irreducibleOnly )
             mp := CC_PermGroup( a, GeneratorsOfGroup( M ) );
             if ForAny( L, X -> Size( X ) = Size( mp ) and RepresentativeAction( a.Gp, X, mp ) <> fail ) then continue; fi;
             Add( L, mp );
-            CC_AddNew( a, res, CC_ClosuresInMaxSmall( a, mp, t, Concatenation( "class C", String( c ), " of order ", String( Size( mp ) ) ), C ), C );
+            CC_AddNew( a, res, CC_ClosuresInMaxSmall( a, mp, tp, Concatenation( "class C", String( c ), " of order ", String( Size( mp ) ) ), C ), C );
         od;
     od;
     CC.depth := CC.depth - 1;
