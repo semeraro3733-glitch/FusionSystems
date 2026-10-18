@@ -195,8 +195,11 @@ InstallGlobalFunction( FS_IsomorphismFusionSystemsSameS, function( F1, F2 )
         od;
     od;
     targets := DuplicateFreeList( targets );
-    # the images of the essential subgroups of F1 under alpha0
-    ess1 := List( F1!.ess, E -> ImagesSet( h.from( alpha0 ), E ) );
+    # the images of the (genuine) essential subgroups of F1 under alpha0,
+    # one representative per F1-class; stored subgroups which are not
+    # essential in F1 need not correspond to stored subgroups of F2 (their
+    # automorphisms are checked by the containment tests below)
+    ess1 := List( FS_GenuineEssentialClasses( F1 ), c -> ImagesSet( h.from( alpha0 ), F1!.nodes[ c[1] ].rep ) );
     # backtrack: find n in N (modulo A2) with n( alpha0(E) ) in the F2-class of some essential, for all E
     test := function( alpha )
         return FS_IsContainedIn( F1, F2, alpha ) and FS_IsContainedIn( F2, F1, FS_InverseIso( alpha ) );
