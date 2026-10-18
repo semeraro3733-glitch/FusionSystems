@@ -130,9 +130,10 @@ current state is summarised in Section~\ref{sec:status}.
   $\F_S(\PSp_4(9))$ and the systems of the other four almost simple groups
   with socle $\PSp_4(9)$ are identified among them; the identification of
   the others on $\Syl_3(\Alt(18))$ (products of systems on $C_3\wr C_3$; the
-  classical groups with the same Sylow $3$-subgroup) is running; the twenty
-  remaining systems on $\Syl_3(\PSp_4(9))$ are candidates for exotic
-  systems.  A flaw in the
+  classical groups with the same Sylow $3$-subgroup) is running; of the
+  twenty remaining systems on $\Syl_3(\PSp_4(9))$ two are the exotic
+  Henke--Shpectorov systems (Section~\ref{sec:known}) and eighteen are
+  candidates for exotic systems.  A flaw in the
   description routine was found and fixed: it printed the automizer
   candidate chosen for an essential subgroup rather than the full
   $\Aut_\F(E)$ of the generated system, which is larger when $E$ lies in
@@ -180,9 +181,10 @@ current state is summarised in Section~\ref{sec:status}.
   subgroup $3^5_{\mathrm e}$, $T\cong C_9$ (no look-up table yet); the
   look-up tables for elementary abelian proto-essential subgroups of rank
   $7$ (none has occurred so far); the
-  matching of the twenty unidentified systems on $\Syl_3(\PSp_4(9))$ with
+  matching of the eighteen unidentified systems on $\Syl_3(\PSp_4(9))$ with
   the classifications of van Beek and Grazian--Parker--Semeraro--van Beek
-  (Clelland--Parker systems); the exoticity of the two systems
+  (Clelland--Parker systems; the two Henke--Shpectorov systems are
+  identified, Section~\ref{sec:known}); the exoticity of the two systems
   $\mathcal{W}_2$, $\mathcal{W}_6$ on $C_3\wr C_3$ (hence of $18$ systems on
   $\Syl_3(\Alt(18))$) is reduced to the independence of $q$ of the fusion
   systems of the classical families with this Sylow $3$-subgroup
@@ -1504,13 +1506,24 @@ the Henke--Shpectorov system and a new infinite family of exotic systems.
 Van Beek \cite{vB24} determined all saturated fusion systems on Sylow
 $p$-subgroups of rank two simple groups of Lie type in characteristic $p$
 and shows that exotic ones occur only for $\PSL_3(p)$, $G_2(p)$ and
-$\mathrm{Sp}_4(p^n)$.  The twenty systems above are therefore to be matched
-with the systems on $\Syl_3(\mathrm{Sp}_4(9))$ in \cite{vB24,GPSvB26}
-(including the non-simple ones, as the enumeration here imposes only
-$O_3(\F)=1=O^3(\F)$); \textcolor{red}{only the abstracts of these papers
-could be consulted from the computing environment, so this matching, in
-particular for the ten systems with $\Out_\F(E_2)\cong2\cdot\PSL_3(4).2$ or
-larger, remains to be done.}  The family of Parker and Stroth \cite{PSt},
+$\mathrm{Sp}_4(p^n)$.  Two of the twenty systems are identified: by \cite{GPSvB26}
+(Proposition~7.2 and the discussion of the unpublished manuscript of Henke
+and Shpectorov on the core-free fusion systems on $\Syl_p(\mathrm{Sp}_4(q))$,
+$q$ odd), the Sylow $3$-subgroup of $\mathrm{Sp}_4(9)$ carries exactly two
+exotic fusion systems in which the automiser of the module
+$E_2\cong\mathbb{F}_3^6$ involves $2\cdot\PSL_3(4)$ (acting through its
+$6$-dimensional $\mathbb{F}_3$-module), the \emph{Henke--Shpectorov
+systems}, whose saturation was verified in \cite[Theorem~5.8]{PS}; these
+are our $\F_{11}$ ($\Out_\F(E_2)\cong2\cdot\PSL_3(4).2$) and $\F_{18}$
+($\Out_\F(E_2)\cong2\cdot\PSL_3(4).2^2$), the only two systems in the table
+with this property.  The other eighteen systems with $E_3$ essential are
+to be matched with the ``polynomial'' fusion systems of \cite{GPSvB26}
+(the Clelland--Parker systems and their relatives) and the systems of
+\cite{vB24} on $\Syl_3(\mathrm{Sp}_4(9))$, including the non-simple ones,
+as the enumeration here imposes only $O_3(\F)=1=O^3(\F)$;
+\textcolor{red}{only the abstracts and fragments of these papers could be
+consulted from the computing environment, so this matching remains to be
+done.}  The family of Parker and Stroth \cite{PSt},
 mentioned in an earlier version of this paragraph, exists only for
 $p\ge5$ (its $p$-group contains an extraspecial group of order $p^{p-2}$
 of index $p$) and is not relevant here.
