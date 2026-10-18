@@ -198,24 +198,21 @@ $\F_S(\Alt(15))=\F_S(\Alt(16))$ and $\F_S(\Sym(15))=\F_S(\Alt(17))$ on
 abelian $3^5$ with $\Out_S(E)\cong C_3$ and $\Out_\F(E)\cong 2^4{:}S_5$,
 resp.\ $2^5{:}S_5$, and an elementary abelian $3^4$ with $\Out_\F(E)\cong
 C_4{:}\GL_2(3)$, resp.\ $\GL_2(3)\times D_8$).  The bare enumeration has no
-complete method for the automizer candidates of these two subgroups
-($|\GL_5(3)|$ exceeds the bound of the perfect-subgroup search, and the
-candidate for the $3^4$ was not produced either); the Stage 2 machinery
-of this report (\texttt{FS38\_Stage2}: the $\GL_4(3)$ table for the $3^4$
-and, for the $3^5$, the ``frame method'', which adds the candidates
-inside the monomial groups of the $T$-invariant frames, among them
-$2^4{:}S_5<2\wr S_5$) finds all four systems of the data on this group.
-\textcolor{red}{[The comparison of all groups of order $3^6$ through
-\texttt{FS38\_Stage2} is being rerun (\texttt{scripts/check\_order3n\_stage2.g}).]}
-The frame method is nevertheless flagged as incomplete, because candidates
-outside the monomial groups (with a perfect residuum $Y$,
-$Y/O_{3'}(Y)\in\{\Alt(5),\PSL_2(7),\PSL_2(11),\PSL_2(13)\}$ and $O_{3'}(Y)$
-a $2$-group, not of monomial type) are not enumerated; this concerns the
-elementary abelian candidates of rank $5$ and $6$ with $\Out_S(E)\cong C_3$,
-for which there is no look-up table yet.  Three Stage 1b survivors of order
-$3^8$ (library numbers $36985$, $36986$, $36997$, with an elementary abelian
-$3^6$ candidate of this kind) are affected: no system was found, but the
-enumeration is incomplete there.
+complete method for the automizer candidates of these two subgroups.  The
+rerun of all groups of order $3^6$ through the Stage 2 machinery of this
+report (\texttt{scripts/check\_order3n\_stage2.g}: the Stage 1a tests, the
+$\GL_n(3)$ tables and, at the time of the run, the frame method for the
+$3^5$) gives exactly the $70$ systems of the data on the same $11$ groups
+($7$, $2$, $2$, $1$, $3$, $2$, $10$, $13$, $21$, $5$, $4$ systems on the
+library numbers $95$, $97$, $98$, $99$, $100$, $149$, $307$, $321$, $453$,
+$469$, $479$), with the same multiset of shapes (orders of the essential
+subgroups): $3^2$ ($10$ systems), $(3^2,3^2)$ ($3$), $(3^2)^3$ ($1$),
+$(3^3,3^2)$ ($1$), $3^4$ ($3$), $(3^4,3^4)$ ($2$), $3^5$ ($7$), $(3^5,3^4)$
+($15$), $(3^5,3^5)$ ($19$), $(3^5)^3$ ($6$), $(3^5)^4$ ($3$).  The only
+group flagged as incompletely enumerated in that run was \texttt{(729,479)}
+(frame method); with the $t$-closure table for $\GL_5(3)$ of
+Section~\ref{sec:lookup} (paragraph on cyclic $T$) the enumeration for this
+group is complete as well.
 
 \begin{theorem}[Gautam {\cite[Theorem 3.6]{Gautam}}]\label{thm:gautam}
 Let $S=L_1>L_2>\dots>L_m=1$ be a central series of $S$ with all factors
