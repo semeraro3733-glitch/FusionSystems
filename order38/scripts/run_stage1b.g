@@ -3,8 +3,12 @@
 # Reads data/stage1a_survivors.txt (written by analyze.py), skips the ids
 # already in data/stage1b.txt, appends one line per group to data/stage1b.txt.
 Read( "/home/user/FusionSystems/order38/scripts/stage1b.g" );
-FS38_RunStage1bAll := function()
-    local base, done, f, line, ids, id, S, r, parts, out;
+FS38_RunStage1bAll := function( arg )
+    local base, done, f, line, ids, id, S, r, parts, out, k, m;
+    # optional argument [ k, m ]: only the ids congruent to k modulo m are
+    # processed (several processes can share the pending list)
+    k := 0; m := 1;
+    if Length( arg ) > 0 and IsList( arg[1] ) and Length( arg[1] ) = 2 then k := arg[1][1]; m := arg[1][2]; fi;
     base := "/home/user/FusionSystems/order38/data/";
     done := [];
     if IsExistingFile( Concatenation( base, "stage1b.txt" ) ) then
@@ -22,11 +26,11 @@ FS38_RunStage1bAll := function()
     line := ReadLine( f );
     while line <> fail do
         parts := SplitString( line, ";" );
-        if Length( parts ) > 0 and Int( parts[1] ) <> fail and not Int( parts[1] ) in done then Add( ids, Int( parts[1] ) ); fi;
+        if Length( parts ) > 0 and Int( parts[1] ) <> fail and not Int( parts[1] ) in done and Int( parts[1] ) mod m = k then Add( ids, Int( parts[1] ) ); fi;
         line := ReadLine( f );
     od;
     CloseStream( f );
-    Print( Length( ids ), " survivors to process\n" );
+    Print( Length( ids ), " survivors to process (ids = ", k, " mod ", m, ")\n" );
     for id in ids do
         S := SmallGroup( 6561, id );
         r := CALL_WITH_CATCH( FS38_Stage1b, [ S ] );

@@ -17,7 +17,11 @@ while true; do
   pend=$(awk -F';' 'NR==FNR{a[$1];next} !($1 in a){print $1}' data/stage2.txt data/stage1b_survivors.txt | grep -vxF -f data/stage2_skip.txt | grep -c "")
   if [ "$n1a" -gt "$n1b" ] || [ "$pend" -gt 0 ]; then
     echo "$(date '+%F %T') round: $n1a Stage 1a survivors, $n1b through Stage 1b, $pend groups pending in Stage 2"
-    timeout 36000 $GAP -o 6g -c 'Read("'"$DIR"'/scripts/run_stage1b.g"); FS38_RunStage1bAll(); QUIT;' > logs/pipeline_stage1b.log 2>&1
+    # Stage 1b in two parallel processes (ids even / odd); a dense band of
+    # survivors produces them faster than one process handles them
+    timeout 36000 $GAP -o 6g -c 'Read("'"$DIR"'/scripts/run_stage1b.g"); FS38_RunStage1bAll( [ 0, 2 ] ); QUIT;' > logs/pipeline_stage1b.log 2>&1 &
+    timeout 36000 $GAP -o 6g -c 'Read("'"$DIR"'/scripts/run_stage1b.g"); FS38_RunStage1bAll( [ 1, 2 ] ); QUIT;' > logs/pipeline_stage1b_1.log 2>&1 &
+    wait
     python3 -I scripts/analyze1b.py > /dev/null 2>&1
     # groups listed in data/stage2_skip.txt (one id per line) are left to manual runs
     SKIP=$(grep -o '^[0-9]*' data/stage2_skip.txt 2>/dev/null | tr '\n' ',' | sed 's/,$//')
