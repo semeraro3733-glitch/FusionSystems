@@ -145,9 +145,12 @@ current state is summarised in Section~\ref{sec:status}.
   $25$ ($\PSp_4(9)$) systems (complete enumerations with the $\GL_6(3)$
   table, Section~\ref{sec:known}); $\F_S(\Alt(18))$, $\F_S(\Sym(18))$,
   $\F_S(\PSp_4(9))$ and the systems of the other four almost simple groups
-  with socle $\PSp_4(9)$ are identified among them; the identification of
-  the others on $\Syl_3(\Alt(18))$ (products of systems on $C_3\wr C_3$; the
-  classical groups with the same Sylow $3$-subgroup) is running; of the
+  with socle $\PSp_4(9)$ are identified among them; on $\Syl_3(\Alt(18))$
+  exactly $27$ systems are realised (products and wreath constructions
+  over $\Alt(9)$, $\PSL_4(4)$ and their extensions, the alternating groups
+  and the classical groups $\PSU_7(2)$, $\PSL_7(4)$, $\PSp_{12}(2)$,
+  $\mathrm P\Omega_{12}^+(2)$, $\mathrm P\Omega_{14}^+(2)$, $\PSL_{12}(2)$)
+  and $18$ are exotic (Section~\ref{sec:known}); of the
   twenty remaining systems on $\Syl_3(\PSp_4(9))$ two are the exotic
   Henke--Shpectorov systems, and all twenty are shown to be exotic by a
   strongly-closed-subgroup argument and the list of simple groups with
@@ -246,14 +249,13 @@ current state is summarised in Section~\ref{sec:status}.
   the two Henke--Shpectorov systems) with the classifications of van Beek
   and Grazian--Parker--Semeraro--van Beek (Clelland--Parker systems;
   Section~\ref{sec:known}); the exoticity of the two systems
-  $\mathcal{W}_2$, $\mathcal{W}_6$ on $C_3\wr C_3$ is established granting
-  the theorem of Broto--M\o ller--Oliver on the independence of $q$ of the
-  fusion systems of groups of Lie type (its twisted form for $\PSU_6(q)$,
-  $\PSU_7(q)$; representatives of every other family and $3$-adic class
-  have been computed, Table~\ref{tab:w}); what remains for the $18$
-  systems on $\Syl_3(\Alt(18))$ built from $\mathcal W_2$, $\mathcal W_6$ is
-  the argument that a product, diagonal or wreath-type system with such a
-  factor is realisable only if the factor is.
+  $\mathcal{W}_2$, $\mathcal{W}_6$ on $C_3\wr C_3$, and with it that of
+  the $18$ systems on $\Syl_3(\Alt(18))$ built from them, is established
+  granting the theorem of Broto--M\o ller--Oliver on the independence of
+  $q$ of the fusion systems of groups of Lie type (its twisted form for
+  $\PSU_6(q)$, $\PSU_7(q)$; representatives of every other family and
+  $3$-adic class have been computed, Table~\ref{tab:w}), by the
+  strongly-closed-subgroup argument of Section~\ref{sec:known}.
 \end{itemize}
 
 \section{Conventions and the strategy}\label{sec:strategy}
@@ -1457,15 +1459,97 @@ direct factors $S_1,S_2\cong C_3\wr C_3$ of $S$:
   asymmetric for systems with stored non-essential subgroups; this is
   corrected.)
 \end{itemize}
-In total $27$ of the $45$ systems are realised by the groups named above,
-and the other $18$ ($11$ products with a factor $\mathcal{W}_2$ or
+In total $27$ of the $45$ systems are realised by the groups named above.
+\emph{The other $18$ ($11$ products with a factor $\mathcal{W}_2$ or
 $\mathcal{W}_6$, the $3$ diagonal systems $\F_8$, $\F_9$, $\F_{22}$ and the
 $4$ wreath-type systems $\F_{12}$, $\F_{31}$, $\F_{33}$, $\F_{45}$) are
-exotic if and only if $\mathcal{W}_2$ and $\mathcal{W}_6$ are (a product
-$\F'\times\F''$ of saturated fusion systems is realisable only if both
-factors are, and the diagonal and wreath-type systems contain a
-product with such a factor as a normal subsystem of index $2$ or $4$;
-this needs an argument in each case, which we have not written out).
+exotic}, granting the exoticity of $\mathcal W_2$ and $\mathcal W_6$
+(paragraph~\ref{par:c3wrc3simple}, i.e.\ the theorem of
+Broto--M\o ller--Oliver) and the classification of the finite simple
+groups.  The argument is that of paragraph~\ref{par:exoticpsp49}, with the
+strongly closed subgroups computed by \texttt{scripts/exotic\_a18.g}
+(\texttt{logs/exotic\_a18.log}; the systems are numbered differently in
+that run and are recognised by their structure).  Write $S=A\times B$ with
+$A,B\cong C_3\wr C_3$ the factors of the product structure, and $N_A$,
+$N_B$ for the normal subgroups $3^{1+2}_+$ of $A$, $B$ which are the only
+proper non-trivial strongly closed subgroups of $\mathcal W_2$ and
+$\mathcal W_6$ ($\mathcal W_1$, $\mathcal W_3$, $\mathcal W_4$,
+$\mathcal W_5$ have none).  The computation gives: the proper non-trivial
+strongly closed subgroups of the $11+3$ product and diagonal systems are
+among $N_A$, $N_B$, $A$, $B$, $N_A\times N_B$, $A\times N_B$, $N_A\times B$
+(those of the two factors and their products), and the $4$ wreath-type
+systems have exactly one, $N_A\times N_B$.  Three facts about groups:
+(i) $C_3\wr C_3$ and $3^{1+2}_+$ are directly indecomposable (centre of
+order $3$), and by the Krull--Schmidt theorem the only direct
+decompositions of $S$ have two factors isomorphic to $C_3\wr C_3$;
+(ii) every finite simple group with Sylow $3$-subgroup $C_3\wr C_3$ (the
+list of paragraph~\ref{par:c3wrc3simple}) or non-abelian of order $27$
+($\PSL_3(3)$, $\PSU_3(3)$, $G_2(q)$ with $3\,\|\,q^2-1$, ${}^2F_4(q)$ with
+$3\,\|\,q+1$, ${}^2F_4(2)'$, $M_{12}$, $M_{24}$, $J_2$, $J_4$, $He$, $Ru$)
+has an outer automorphism group of order prime to $3$ (a field
+automorphism of order $3$ would force $9\mid q\mp1$ or $27\mid q^2-1$
+against the conditions, and the diagonal automorphisms have order prime
+to $3$); (iii) no simple group has a Sylow $3$-subgroup isomorphic to
+$3^{1+2}_+\times3^{1+2}_+$ (exponent $3$, order $3^6$: the simple groups
+with $|L|_3=3^6$ listed in paragraph~\ref{par:exoticpsp49} all have
+elements of order $9$ in a Sylow $3$-subgroup, or an abelian one, or
+$9^{1+2}$), nor one isomorphic to $C_3\wr C_3\times3^{1+2}_+$ with $3$
+dividing $|\Out(L)|$ (the simple groups with $|L|_3=3^7$ and
+$3\mid|\Out(L)|$ are $\PSL_4^\epsilon(q)$, $\PSp_6(q)$, $\Omega_7(q)$,
+$\mathrm P\Omega_8^-(q)$, $G_2(q)$, ${}^2F_4(q)$ with a field automorphism
+of order $3$, whose Sylow $3$-subgroups contain $C_9^3$ or $C_{27}^2$,
+which $S$ does not), nor one isomorphic to $S=(C_3\wr C_3)^2$ except
+those of (c) in paragraph~\ref{par:exoticpsp49}.
+
+Let $G$ realise one of the $18$ systems $\F$, with $O_{3'}(G)=1=O_3(G)$,
+$E(G)=L_1\times\dots\times L_k$ and $T=S\cap E(G)$, a strongly closed
+subgroup which is the direct product of the Sylow $3$-subgroups
+$P_i=S\cap L_i$, and $S/T$ embeds in $\Out(E(G))$.  If $T<S$ then $T$ is
+one of the strongly closed subgroups above, and by (i) the $P_i$ are its
+Krull--Schmidt factors (or $T$ itself): $T\in\{N_A,N_B,A,B\}$ gives a
+single simple component with $|\Out|$ prime to $3$ by (ii), against
+$|S:T|>1$; $T=N_A\times N_B$ gives two components with Sylow
+$3$-subgroups $3^{1+2}_+$, or one with Sylow $3$-subgroup
+$3^{1+2}_+\times3^{1+2}_+$, against (ii) and (iii) ($|S:T|=9$ must divide
+$|\Out(E(G))|$, whose $3$-part is $1$ in the first case as at most the two
+components are interchanged); $T=A\times N_B$ or $N_A\times B$ gives
+components with Sylow $3$-subgroups $\{C_3\wr C_3,3^{1+2}_+\}$, or one
+with $C_3\wr C_3\times3^{1+2}_+$, against (ii) and (iii).  So $S\le E(G)$,
+and by (i) either $k=1$ or $k=2$ with $P_1\cong P_2\cong C_3\wr C_3$.  In
+both cases $\F_S(E(G))$ is a normal subsystem of $\F$ of index prime to
+$3$ ($G/E(G)$ is a $3'$-group), and such a subsystem has the same
+essential subgroups as $\F$ (centric subgroups, radical subgroups and the
+existence of strongly $3$-embedded subgroups are unchanged by normal
+subgroups of $3'$-index).  For $k=2$, $\F_S(E(G))=\F_{P_1}(L_1)\times
+\F_{P_2}(L_2)$ with both factors among $\mathcal W_1$, $\mathcal W_3$,
+$\mathcal W_4$, $\mathcal W_5$ (the simple groups with Sylow $3$-subgroup
+$C_3\wr C_3$ do not realise $\mathcal W_2$, $\mathcal W_6$), each of which
+has an essential subgroup of order $27$; hence $\F$ has essential
+subgroups of order $3^7$ containing $P_1$ and others containing $P_2$.
+If $G$ interchanges $L_1$ and $L_2$ then $\F$ is of wreath type, but the
+four wreath-type systems in question have only essential subgroups of
+order $3^6$; otherwise $P_1$, $P_2$ are strongly closed, so
+$\{P_1,P_2\}=\{A,B\}$, whereas in a product or diagonal system with a
+factor $\mathcal W_2$ or $\mathcal W_6$ on $A$, say, every essential
+subgroup containing $B$ is $3^2\times B$ of order $3^6$ (the only
+essential subgroup of $\mathcal W_2$, $\mathcal W_6$ is the $3^2$).  For
+$k=1$, $L$ is one of the simple groups with Sylow $3$-subgroup
+$(C_3\wr C_3)^2$: $\PSL_7^\epsilon(q)$, whose fusion systems are
+$\F_{19}$, $\F_{26}$ by the computations above and \cite{BMO12}, with two
+$\F$-classes of essential subgroups of order $3^7$ each consisting of two
+$S$-classes, which none of the $18$ systems has; or the alternating
+groups $\Alt(18)$, $\Alt(19)$, $\Alt(20)$ and the classical groups
+$\PSL_{12}^\epsilon(q)$, $\PSL_{13}^\epsilon(q)$, $\PSp_{12}(q)$,
+$\Omega_{13}(q)$, $\mathrm P\Omega_{12}^+(q)$, $\mathrm P\Omega_{14}^\pm(q)$,
+in which the elementary abelian subgroup $E_0\cong3^6$ (the product of the
+two base groups, the $3$-part of a maximal torus) is self-centralising and
+its automiser contains the group of signed permutations $C_2\wr\Sym(6)$
+or its subgroup of index $2$, whose Sylow $3$-subgroups intersect
+trivially; so $E_0$ is essential in $\F_S(L)$, hence in $\F$, but none of
+the $18$ systems has an elementary abelian essential subgroup with
+$|N_S(E):E|=9$.  This proves the claim.  Together with the previous
+paragraphs: \emph{of the $45$ systems on $\Syl_3(\Alt(18))$ exactly $27$
+are realised by finite groups and $18$ are exotic.}
 \input{tables/a18_systems.tex}
 
 \begin{table}[ht]
