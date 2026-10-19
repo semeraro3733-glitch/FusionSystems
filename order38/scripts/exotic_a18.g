@@ -12,7 +12,28 @@
 ##  Output: logs/exotic_a18.log
 ##
 Read( "/home/user/FusionSystems/order38/scripts/stage2.g" );
-Read( "/home/user/FusionSystems/order38/scripts/exotic_psp49.g" );   # FS38_StronglyClosedSubgroups
+# FS38_StronglyClosedSubgroups as in exotic_psp49.g (that file is not read
+# here, as reading stage2.g twice is not possible)
+if not IsBound( FS38_StronglyClosedSubgroups ) then
+FS38_StronglyClosedSubgroups := function( F )
+    local S, res, N, ok, a, i, E, M;
+    S := F!.S;
+    res := [];
+    for N in NormalSubgroups( S ) do
+        if Size( N ) = 1 or N = S then continue; fi;
+        ok := ForAll( F!.autSgens, a -> Image( a, N ) = N );
+        if not ok then continue; fi;
+        for i in [ 1 .. Length( F!.ess ) ] do
+            E := F!.ess[i];
+            M := Intersection( N, E );
+            if Size( M ) = 1 then continue; fi;
+            if not ForAll( F!.essauts[i], a -> IsSubset( N, Image( a, M ) ) ) then ok := false; break; fi;
+        od;
+        if ok then Add( res, N ); fi;
+    od;
+    return res;
+end;
+fi;
 
 FS38_ExoticA18 := function()
     local out, Say, W, M, j, sc, K, S, S1, S2, Z1, Z2, t, r, L, i, F, descr, stab, pos, N;
