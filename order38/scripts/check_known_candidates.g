@@ -6,7 +6,7 @@
 ##  candidate lists of the known Sylow 3-subgroups (known_groups.g) must be
 ##  the ones recorded here (sorted tuples [ |E|, |N_S(E):E|, type, elementary
 ##  abelian, rank ]).  Run after every change of reduce.g, before restarting
-##  the sweep:  gap -q -b -l ";<repo>/gap" scripts/check_known_candidates.g
+##  the sweep:  gap -q -b -l ";<repo>/gap" scripts/check_known_candidates.g < /dev/null
 ##  The lists were recorded on 19 October after the table-test fault (rows
 ##  with three generators) had been corrected; Syl_3(PSp4(9)) is the case
 ##  that fault missed (its elementary abelian 3^6).
@@ -36,5 +36,4 @@ end;
 
 if not IsBound( FS38_NoAutoRun ) then
     FS38_CheckKnownCandidates();
-    QUIT;
 fi;
