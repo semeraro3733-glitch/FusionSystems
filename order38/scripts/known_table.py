@@ -115,7 +115,8 @@ def texident(names):
         nm = re.sub(r"W(\d+)", r"\\mathcal{W}_{\1}", nm)
         if nm.startswith("(") and nm.endswith(")") and "diagonal" in nm:
             nm = nm.replace(" (diagonal)", "")
-        res.append("$" + nm + "$")
+        if "$" + nm + "$" not in res:
+            res.append("$" + nm + "$")
     return ", ".join(res)
 
 
@@ -220,7 +221,11 @@ def main():
                     mark = "$^{\\wr}$"
                 elif shape.get((key, i)) == "not of product type":
                     mark = "$^{*}$"
-                f.write("%d%s & $%s$ & %s & %s\\\\\n" % (i, mark, texgroup(outdesc), texesslist(key, ess), texident(ident.get((key, i), []))))
+                realised = texident(ident.get((key, i), []))
+                if key == "psp49" and not realised:
+                    # the twenty systems with E_3 essential are exotic (report, paragraph par:exoticpsp49)
+                    realised = "exotic (par.~\\ref{par:exoticpsp49})"
+                f.write("%d%s & $%s$ & %s & %s\\\\\n" % (i, mark, texgroup(outdesc), texesslist(key, ess), realised))
             f.write("\\end{longtable}}\n")
         print(fname, len(systems[key]), "systems;", sum(1 for i in systems[key] if ident.get((key, i))), "identified")
 

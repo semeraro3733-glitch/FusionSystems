@@ -149,8 +149,10 @@ current state is summarised in Section~\ref{sec:status}.
   the others on $\Syl_3(\Alt(18))$ (products of systems on $C_3\wr C_3$; the
   classical groups with the same Sylow $3$-subgroup) is running; of the
   twenty remaining systems on $\Syl_3(\PSp_4(9))$ two are the exotic
-  Henke--Shpectorov systems (Section~\ref{sec:known}) and eighteen are
-  candidates for exotic systems.  A flaw in the
+  Henke--Shpectorov systems, and all twenty are shown to be exotic by a
+  strongly-closed-subgroup argument and the list of simple groups with
+  Sylow $3$-subgroup of order $3^8$ (Section~\ref{sec:known},
+  paragraph~\ref{par:exoticpsp49}).  A flaw in the
   description routine was found and fixed: it printed the automizer
   candidate chosen for an essential subgroup rather than the full
   $\Aut_\F(E)$ of the generated system, which is larger when $E$ lies in
@@ -235,10 +237,10 @@ current state is summarised in Section~\ref{sec:status}.
   subgroup $3^5_{\mathrm e}$, $T\cong C_9$ (no look-up table yet); the
   look-up tables for elementary abelian proto-essential subgroups of rank
   $7$ (none has occurred so far); the
-  matching of the eighteen unidentified systems on $\Syl_3(\PSp_4(9))$ with
-  the classifications of van Beek and Grazian--Parker--Semeraro--van Beek
-  (Clelland--Parker systems; the two Henke--Shpectorov systems are
-  identified, Section~\ref{sec:known}); the exoticity of the two systems
+  matching of the eighteen exotic systems on $\Syl_3(\PSp_4(9))$ (beyond
+  the two Henke--Shpectorov systems) with the classifications of van Beek
+  and Grazian--Parker--Semeraro--van Beek (Clelland--Parker systems;
+  Section~\ref{sec:known}); the exoticity of the two systems
   $\mathcal{W}_2$, $\mathcal{W}_6$ on $C_3\wr C_3$ (hence of $18$ systems on
   $\Syl_3(\Alt(18))$) is reduced to the independence of $q$ of the fusion
   systems of the classical families with this Sylow $3$-subgroup
@@ -1552,8 +1554,8 @@ $3$-embedded subgroup).  The systems fall into three groups:
 In the last two groups $E_3$ is essential, so none of these $20$ systems is
 the fusion system of a group with socle $\PSp_4(9)$ (where $E_3$ is not even
 $\F$-centric: it is centralised by the Siegel radical of a second
-parabolic), and I know of no finite group realising any of them; they are
-candidates for exotic systems.  The configuration $E_3\trianglelefteq E_1=N_S(E_3)$
+parabolic), and in fact no finite group realises any of them: they are
+exotic (paragraph~\ref{par:exoticpsp49} below).  The configuration $E_3\trianglelefteq E_1=N_S(E_3)$
 with $\Aut_\F(E_3)\ge\SL_2(9)$ acting naturally on $E_3\cong\mathbb{F}_9^2$
 is of the kind studied by Clelland and Parker \cite{CP10}, who constructed
 two infinite families of exotic fusion systems on the Sylow $p$-subgroups
@@ -1576,17 +1578,117 @@ $6$-dimensional $\mathbb{F}_3$-module), the \emph{Henke--Shpectorov
 systems}, whose saturation was verified in \cite[Theorem~5.8]{PS}; these
 are our $\F_{11}$ ($\Out_\F(E_2)\cong2\cdot\PSL_3(4).2$) and $\F_{18}$
 ($\Out_\F(E_2)\cong2\cdot\PSL_3(4).2^2$), the only two systems in the table
-with this property.  The other eighteen systems with $E_3$ essential are
-to be matched with the ``polynomial'' fusion systems of \cite{GPSvB26}
-(the Clelland--Parker systems and their relatives) and the systems of
-\cite{vB24} on $\Syl_3(\mathrm{Sp}_4(9))$, including the non-simple ones,
-as the enumeration here imposes only $O_3(\F)=1=O^3(\F)$;
+with this property.
+
+\emph{The twenty systems with $E_3$ essential are exotic.}\label{par:exoticpsp49}
+The argument follows the one for the maximal class groups
+(Section~\ref{sec:psl3}) and rests on three computations
+(\texttt{scripts/exotic\_psp49.g}, \texttt{logs/exotic\_psp49.log}).
+\begin{enumerate}
+\item[(a)] By Alperin's fusion theorem a subgroup $P\le S$ is strongly
+  closed in $\F$ iff $P$ is normalised by $\Aut_\F(S)$ and $P\cap E$ is
+  normalised by $\Aut_\F(E)$ for every essential subgroup $E$; running
+  through the $222$ normal subgroups of $S$: the fifteen systems in which
+  $E_1$ or $E_2$ is essential have no proper non-trivial strongly closed
+  subgroup, and each of the ten systems with $E_3$ as only essential
+  subgroup has exactly one, $E_1=N_S(E_3)$.
+\item[(b)] $S$ is not a direct product $P\times P$ of two groups of order
+  $81$ (for the ten non-abelian groups $P$ of order $81$ the class
+  invariants of $P\times P$ and $S$ differ), and
+  $E_1\cong9^{1+2}$ (exponent $3$, $\Z(E_1)=E_1'$ of order $9$) is not a
+  direct product either: an abelian direct factor would lie in
+  $\Z(E_1)=E_1'$, so the only possibility is $3^{1+2}_+\times3^{1+2}_+$, in
+  which some non-central element has a centraliser of order $3^5$, whereas
+  in $E_1$ every non-central element has centraliser of order $81$.
+\item[(c)] The simple groups $L$ with $|L|_3=3^8$ are, by their orders
+  (the $3$-parts of the orders of the groups of Lie type are read off from
+  the cyclotomic factorisation, $(q^i-1)_3=(q-1)_3\,i_3$ for $3\mid q-1$ and
+  $(q^{2i}-1)_3=(q^2-1)_3\,i_3$, $(q^{2i+1}-1)_3=1$ for $3\mid q+1$):
+  $\PSp_4(9)$ and $\PSL_2(3^8)$ in characteristic $3$; $\Alt(18)$,
+  $\Alt(19)$, $\Alt(20)$; $\PSL_3(q)$ with $81\,\|\,q-1$, $\PSU_3(q)$ with
+  $81\,\|\,q+1$ and ${}^3D_4(q)$ with $27\,\|\,q^2-1$; $\PSL_2(q)$ with
+  $3^8\,\|\,q^2-1$, $\PSp_4(q)$ with $81\,\|\,q^2-1$, $\PSL_4^\epsilon(q)$,
+  $\PSL_5^\epsilon(q)$ with $81\,\|\,q+\epsilon$; $\PSL_7(q)$ with
+  $3\,\|\,q-1$, $\PSU_7(q)$ with $3\,\|\,q+1$, $\PSL_{12}(q)$, $\PSL_{13}(q)$
+  with $3\,\|\,q+1$, $\PSU_{12}(q)$, $\PSU_{13}(q)$ with $3\,\|\,q-1$,
+  $\PSp_{12}(q)$, $\Omega_{13}(q)$, $\mathrm P\Omega_{12}^+(q)$ with
+  $3\,\|\,q^2-1$, $\mathrm P\Omega_{14}^+(q)$ with $3\,\|\,q+1$ and
+  $\mathrm P\Omega_{14}^-(q)$ with $3\,\|\,q-1$; no sporadic group and no
+  other exceptional group has $3$-part $3^8$.  Their Sylow $3$-subgroups
+  are, respectively, $S$; elementary abelian; $(C_3\wr C_3)^2=\Syl_3(\Sym(18))$;
+  of maximal class (Section~\ref{sec:psl3}); abelian; and again
+  $(C_3\wr C_3)^2$ for the remaining classical groups, whose Sylow
+  $3$-subgroups are those of the monomial subgroups $C_{q\mp1}\wr\Sym(m)$
+  resp.\ $C_{q^2-1}\wr\Sym(m)$ of the corresponding general linear and
+  symplectic groups [Weir, Carter--Fong], i.e.\ of $\Sym(18)$ or $\Sym(19)$.
+  As $S$ has rank $4$, is non-abelian and is not $(C_3\wr C_3)^2$ by (b),
+  \emph{$\PSp_4(9)$ is the only simple group with a Sylow $3$-subgroup
+  isomorphic to $S$.}
+\end{enumerate}
+Now let $G$ be a finite group with $S\in\Syl_3(G)$ and $\F_S(G)=\F$ one of
+the twenty systems.  As before we may assume $O_{3'}(G)=1$, and
+$O_3(G)\le O_3(\F)=1$, so $F^*(G)=E(G)=L_1\times\dots\times L_k$ is a
+direct product of non-abelian simple groups of order divisible by $3$ (a
+component of order prime to $3$ would generate with its conjugates a
+normal $3'$-subgroup), permuted by $G$, and $S\cap E(G)\in\Syl_3(E(G))$.
+For every $N\trianglelefteq G$ the subgroup $S\cap N$ is strongly closed in
+$\F$.  If $G$ had two orbits on the components, with products $N_1$ and
+$N_2$, then $S\cap N_1$ would be a non-trivial strongly closed subgroup
+meeting the non-trivial strongly closed subgroup $S\cap N_2$ trivially, so
+both would be proper, and by (a) both would equal $E_1$, a contradiction;
+so $G$ is transitive on the components, and $S\cap E(G)$ is the direct
+product of the $k$ isomorphic groups $S\cap L_i$.  If $S\le E(G)$ this
+gives $k=1$ by (b) ($k=2$ would make $S$ a direct square of a group of
+order $81$, $k\ge4$ would make it abelian).  If $S\not\le E(G)$ then
+$S\cap E(G)$ is a proper non-trivial strongly closed subgroup, so by (a)
+it is $E_1$ and $\F$ is one of the ten systems, and again $k=1$ by (b).
+Hence $E(G)=L$ is simple, $C_G(L)=1$, $L\le G\le\Aut(L)$, and
+$S\cap L\in\{S,E_1\}$.
+
+Suppose $S\cap L=E_1$.  Then $|L|_3=3^6$, the Sylow $3$-subgroups of $L$
+are non-abelian of exponent $3$, and $9$ divides $|\Out(L)|$ because
+$G/L\ge SL/L\cong S/E_1$.  The simple groups with $|L|_3=3^6$ are
+$\PSL_2(3^6)$, $\PSL_3(9)$, $\PSU_3(9)$, $\PSL_4(3)$, $\PSU_4(3)$, $G_2(3)$
+in characteristic $3$; $\Alt(15)$, $\Alt(16)$, $\Alt(17)$, $McL$, $Co_2$,
+$HN$; and the groups of Lie type $\PSL_2(q)$ with $3^6\,\|\,q^2-1$,
+$\PSL_3^\epsilon(q)$, $\PSL_4^\epsilon(q)$, $\PSL_5^\epsilon(q)$ with
+$27\,\|\,q-\epsilon$ resp.\ $27\,\|\,q+\epsilon$ (abelian Sylow
+$3$-subgroups $C_{27}^2$ or cyclic), $\PSL_6^\epsilon(q)$ with
+$3\,\|\,q-\epsilon$, $\PSp_{10}(q)$, $\Omega_{11}(q)$,
+$\mathrm P\Omega_{10}^\pm(q)$, $\mathrm P\Omega_{12}^-(q)$ with
+$3\,\|\,q^2-1$, ${}^3D_4(q)$ with $9\,\|\,q^2-1$, $F_4(q)$ and
+$E_6^\epsilon(q)$ with $3\,\|\,q+\epsilon$.  The $3$-part of $|\Out(L)|$
+is at most $3$ for all of them except ${}^3D_4(q)$ with $3\mid f$: for the
+groups in characteristic $3$, the alternating and the sporadic groups this
+is read off from the known outer automorphism groups ($\Out(\PSL_2(3^6))
+\cong C_2\times C_6$, $\Out(\PSL_3(9))\cong C_2^2$, $\Out(\PSU_3(9))\cong C_4$,
+$\Out(\PSL_4(3))\cong C_2^2$, $\Out(\PSU_4(3))\cong D_8$, $\Out(G_2(3))\cong C_2$);
+for the classical and exceptional groups in cross characteristic a field
+automorphism of order $3$ would mean $q=r^3$, and then $3\mid q-\epsilon$
+forces $9\mid q-\epsilon$ and $3\mid q^2-1$ forces $27\mid q^2-1$, against
+the conditions $3\,\|\,q\mp1$ and $3\,\|\,q^2-1$ (in particular the
+diagonal automorphism of order $3$ of $\PSL_6^\epsilon(q)$ is not
+accompanied by a field automorphism of order $3$).  For $L={}^3D_4(q)$ the
+outer automorphism group is cyclic, so $G/L$ is cyclic, $O^3(G/L)$ is a
+$3'$-group and $O^3(\F)=\F$, i.e.\ $S\le O^3(G)$, forces $S\le L$, against
+$S\cap L=E_1$.  Hence $S\le L$, $|L|_3=3^8$, $L\cong\PSp_4(9)$ by (c), $G$
+is one of the five almost simple groups with socle $\PSp_4(9)$ ($|G:L|$
+is prime to $3$), and $\F$ is one of $\F_5$, $\F_{13}$, $\F_{16}$,
+$\F_{20}$, $\F_{23}$, in none of which $E_3$ is essential.  \emph{So the
+twenty systems in which $E_3$ is essential are exotic} (given the
+classification of the finite simple groups).  For the two Henke--Shpectorov
+systems this agrees with \cite{GPSvB26}.
+
+The matching of the other eighteen exotic systems with the families of
+\cite{GPSvB26} (the Clelland--Parker systems and their relatives) and
+with the systems of \cite{vB24} on $\Syl_3(\mathrm{Sp}_4(9))$, including
+the non-simple ones, as the enumeration here imposes only
+$O_3(\F)=1=O^3(\F)$, remains to be done:
 \textcolor{red}{only the abstracts and fragments of these papers could be
-consulted from the computing environment, so this matching remains to be
-done.}  The family of Parker and Stroth \cite{PSt},
-mentioned in an earlier version of this paragraph, exists only for
-$p\ge5$ (its $p$-group contains an extraspecial group of order $p^{p-2}$
-of index $p$) and is not relevant here.
+consulted from the computing environment.}  The family of Parker and
+Stroth \cite{PSt}, mentioned in an earlier version of this paragraph,
+exists only for $p\ge5$ (its $p$-group contains an extraspecial group of
+order $p^{p-2}$ of index $p$) and is not relevant here.
 \input{tables/psp49_systems.tex}
 
 \subsection{Groups carrying no fusion system}
