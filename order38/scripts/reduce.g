@@ -549,7 +549,7 @@ FS38_Cheap := function( S )
                     if t1 = fail then Error( "FS38_Cheap: no generator of Aut_S(E) of the order of the cyclic type" ); fi;
                     ok := FS38_JordanSig( t1 ) in FS38_GLJordan[n].( type );
                 elif type = "3^2" then
-                    ok := ForAny( FS38_GLAdmissibleMats[n], T0 -> Length( T0 ) = 2 and FS38_ModuleConjugator( T0, T ) <> fail );
+                    ok := ForAny( FS38_GLAdmissibleMats[n], T0 -> Length( T0 ) >= 2 and FS38_ModuleConjugator( T0, T ) <> fail );
                 else
                     # other types (none for n <= 4; not tabulated for n >= 5)
                     T := Image( FS38_GLIso[n], Group( T ) );
