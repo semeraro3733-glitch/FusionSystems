@@ -13,10 +13,14 @@ FS38_Stage2Done := function( id )
     return s <> fail and PositionSublist( s, "DONE" ) <> fail;
 end;
 FS38_RunStage2All := function( maxElab, arg... )
-    local f, line, parts, id, S, r, out, elab, m, protos, t, skip;
-    # optional second argument: a list of ids to skip (deferred groups)
-    skip := [];
+    local f, line, parts, id, S, r, out, elab, m, protos, t, skip, maxgroups, done;
+    # optional second argument: a list of ids to skip (deferred groups);
+    # optional third argument: stop after this many groups (the pipeline
+    # loop restarts GAP between batches: a long-lived session was observed
+    # to slow down by a factor of five on the later groups)
+    skip := []; maxgroups := infinity; done := 0;
     if Length( arg ) > 0 then skip := arg[1]; fi;
+    if Length( arg ) > 1 then maxgroups := arg[2]; fi;
     f := InputTextFile( "/home/user/FusionSystems/order38/data/stage1b_survivors.txt" );
     line := ReadLine( f );
     while line <> fail do
@@ -32,6 +36,8 @@ FS38_RunStage2All := function( maxElab, arg... )
         od;
         if elab > maxElab or id in skip then continue; fi;
         if FS38_Stage2Done( id ) then continue; fi;
+        if done >= maxgroups then break; fi;
+        done := done + 1;
         S := SmallGroup( 6561, id );
         t := Runtime();
         r := CALL_WITH_CATCH( FS38_Stage2, [ S, Concatenation( "SmallGroup(6561,", String( id ), ")" ),
