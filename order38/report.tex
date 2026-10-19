@@ -1531,9 +1531,13 @@ $\mathrm P\Omega_8^-(2)$, $\mathrm P\Omega_8^-(4)$, together with their
 extensions by diagonal, field and graph automorphisms where they exist,
 and all realise $\mathcal W_1$, $\mathcal W_3$, $\mathcal W_4$ or
 $\mathcal W_5$ (Table).  For the unitary groups with $3\,\|\,q-1$ the
-smallest members are $\PSU_6(4)$ (a permutation group of degree $279\,825$,
-\texttt{scripts/reference\_psu64.g}, \textcolor{red}{running}) and
-$\PSU_7(4)$ (degree $4\,473\,105$, out of reach); for these we rely on the
+smallest members are $\PSU_6(4)$ and $\PSU_7(4)$: for $\PSU_6(4)$ the
+computation of the fusion system in the permutation representations of
+degree $1\,118\,481$ (GAP's \texttt{PSU(6,4)}) and of degree $279\,825$ (the
+isotropic points, \texttt{scripts/reference\_psu64.g}, \texttt{\_psu64b.g})
+did not finish within two hours each (the Sylow $3$-subgroup $C_3\wr C_3$
+was found in both), and $\PSU_7(4)$ (degree $4\,473\,105$) is out of
+reach; for these we rely on the
 comparison of twisted and untwisted groups in \cite{BMO12}, which
 identifies the fusion systems of $\PSU_n(q)$ and $\PSL_n(q')$ when $-q$ and
 $q'$ generate the same closed subgroup of $\mathbb Z_3^\times$, here with
