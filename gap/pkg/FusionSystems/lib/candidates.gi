@@ -895,12 +895,17 @@ InstallGlobalFunction( FS_CandidatesFromClosures, function( arg )
         else key := "all"; fi;
         if restr <> fail then
             # the p'-subgroups of the intersections of R with the restriction groups
+            # the p'-subgroups are collected up to R-conjugacy: R-conjugate Q
+            # give R-conjugate candidates K Q, and the Borel compatibility test
+            # considers all W-conjugates anyway; without this the number of
+            # candidates (and the cost of the compatibility tests) depended on
+            # the transport of the closure K from the look-up table
             Qs := [];
             for Res in restr do
                 G2 := Intersection( Res, R );
                 for Q in List( ConjugacyClassesSubgroups( G2 ), Representative ) do
                     if Size( Q ) mod p = 0 then continue; fi;
-                    if not ForAny( Qs, X -> Size( X ) = Size( Q ) and X = Q ) then Add( Qs, Q ); fi;
+                    if not ForAny( Qs, X -> Size( X ) = Size( Q ) and ( X = Q or IsConjugate( R, X, Q ) ) ) then Add( Qs, Q ); fi;
                 od;
             od;
         elif IsBound( d.Qs.( key ) ) then

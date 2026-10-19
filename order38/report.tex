@@ -737,7 +737,13 @@ subgroup lattice exhausts the memory) the subgroups $Q$ are not enumerated at
 all: $Q$ is a complement to $T$ in $\Aut_B(E)$, so with a fixed complement
 $Q_0$ the candidates are the groups $\langle K^w,Q_0\rangle$ for the
 $Q_0$-fixed cosets of $N_{N(T)}(K)$ in $N(T)$ (a few thousand cosets).
-Otherwise all $3'$-subgroups $Q$ are formed and the
+Otherwise all $3'$-subgroups $Q$ are formed, up to conjugacy in
+$N_{N(T)}(K)$ (conjugate $Q$ give conjugate candidates $KQ$, and the Borel
+compatibility test considers all $N(T)$-conjugates of a candidate anyway;
+without this the number of candidates, and the cost of the compatibility
+tests, depended on the transport of $K$ from the table: $1$ or $28$
+candidates for the $3^6$ of \texttt{SmallGroup(6561,85776)}, $13$ minutes
+against more than two hours), and the
 Borel compatibility test selects the admissible ones as before.  This
 avoids the thousands of candidates $SL_2(3)\times Q$, $Q$ a $3'$-subgroup
 of the centraliser $\GL_4(3)$, which a complete table of the groups $H$
