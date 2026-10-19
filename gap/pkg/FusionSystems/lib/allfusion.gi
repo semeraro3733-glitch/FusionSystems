@@ -34,10 +34,37 @@ InstallGlobalFunction( FS_AsHom, function( a, P )
 end );
 
 InstallGlobalFunction( FS_IsCharacteristicIn, function( X, W )
-    local h;
+    local autrec, gensW;
     if Size( W ) = Size( X ) or Size( W ) = 1 then return true; fi;
-    h := FS_AutHandle( X );
-    return ForAll( GeneratorsOfGroup( h.group ), a -> ImagesSet( a, W ) = W );
+    if HasFSAutHandle( X ) then
+        return ForAll( GeneratorsOfGroup( FSAutHandle( X ).group ), a -> ImagesSet( a, W ) = W );
+    fi;
+    # without a model of Aut(X): the generators of the automorphism record
+    # (glAutos and agAutos generate Aut(X)) applied to the generators of W
+    autrec := FS_FrattiniActionData( X ).autrec;
+    gensW := GeneratorsOfGroup( W );
+    return ForAll( Concatenation( autrec.glAutos, autrec.agAutos ),
+                   a -> ForAll( gensW, w -> ImagesRepresentative( a, w ) in W ) );
+end );
+
+#############################################################################
+##
+#F  FS_CharacteristicSubgroups( <S> )
+##
+##  The characteristic subgroups of the p-group S (cached in S), found as
+##  the normal subgroups invariant under generators of Aut(S)
+##  (SubgroupsSolvableGroup with the actions option, as in GAP's own
+##  CharacteristicSubgroups; the result is filtered since that function
+##  may return a few non-invariant subgroups).
+##
+InstallGlobalFunction( FS_CharacteristicSubgroups, function( S )
+    local gens, subs;
+    if HasFSCharSubgroups( S ) then return FSCharSubgroups( S ); fi;
+    gens := GeneratorsOfGroup( FS_AutHandle( S ).group );
+    subs := SubgroupsSolvableGroup( S, rec( normal := true, actions := gens ) );
+    subs := Filtered( subs, W -> IsNormal( S, W ) and FS_IsCharacteristicIn( S, W ) );
+    SetFSCharSubgroups( S, subs );
+    return subs;
 end );
 
 #############################################################################
@@ -54,8 +81,11 @@ InstallGlobalFunction( FS_CharacteristicSubgroupTest, function( protos, S )
     Q := S;
     for P in protos do Q := Intersection( Q, P ); od;
     if Size( Q ) = 1 then return false; fi;
-    for W in NormalSubgroups( Q ) do
-        if Size( W ) > 1 and FS_IsCharacteristicIn( S, W ) and ForAll( protos, P -> FS_IsCharacteristicIn( P, W ) ) then
+    # a subgroup W which is characteristic in S and lies in Q is normal in
+    # Q, so running through the characteristic subgroups of S (few) is the
+    # same as running through the normal subgroups of Q (possibly many)
+    for W in FS_CharacteristicSubgroups( S ) do
+        if Size( W ) > 1 and IsSubset( Q, W ) and ForAll( protos, P -> FS_IsCharacteristicIn( P, W ) ) then
             return true;
         fi;
     od;

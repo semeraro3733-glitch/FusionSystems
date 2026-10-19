@@ -7,6 +7,8 @@
 DeclareGlobalFunction( "BorelSubgroups" );
 DeclareGlobalFunction( "AllFusionSystems" );
 DeclareGlobalFunction( "FS_IsCharacteristicIn" );
+DeclareGlobalFunction( "FS_CharacteristicSubgroups" );
+DeclareAttribute( "FSCharSubgroups", IsGroup, "mutable" );
 DeclareGlobalFunction( "FS_CharacteristicSubgroupTest" );
 DeclareGlobalFunction( "FS_IsConjugateInto" );
 DeclareGlobalFunction( "FS_FusionSystemsForBorel" );
