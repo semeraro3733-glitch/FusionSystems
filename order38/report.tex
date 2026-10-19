@@ -204,6 +204,29 @@ current state is summarised in Section~\ref{sec:status}.
   $|\Z(S)|=9$, around library number $160\,000$, are the slowest: their
   $13$ maximal subgroups are all candidates and are only rejected by the
   chain test).
+\item A fault in the Stage 1a table test, found on 19 October: the
+  module-isomorphism test for elementary abelian candidates with
+  $\Out_S(E)\cong3^2$ (Section~\ref{sec:lookup}), introduced on 18 October
+  in place of a conjugacy test in $\GL_n(3)$, only considered table rows
+  stored with exactly two generator matrices; the $\GL_6(3)$ table has one
+  admissible row of type $3^2$ stored with three generators (the Sylow
+  $3$-subgroup of $\SL_2(9)$ acting on $\mathbb F_9^3$, every non-trivial
+  element with Jordan blocks $(3,3)$), and an elementary abelian $3^6$ with
+  this $\Aut_S(E)$ was rejected.  The enumeration for
+  $\Syl_3(\PSp_4(9))$ dropped from $25$ to $10$ systems (the $15$ systems
+  in which $E_2$ or $E_1$ is essential), which is how the fault was
+  noticed; with the corrected test the $25$ systems are found again.  No
+  other row of any table has a generator count different from two, so only
+  groups with an elementary abelian normal subgroup $E\cong3^6$ of index
+  $9$ and this action of $S/E$ are concerned.  All Stage 1a lines of groups
+  whose Frattini subgroup is elementary abelian (a necessary condition in
+  the processed range, where $S$ has rank at most $3$) were recomputed with
+  the corrected test, the candidate lists of all $138$ groups with a Stage 2
+  result and of the six Sylow $3$-subgroups of simple groups were compared
+  between the faulty and the corrected test, and the Stage 1b/2 results of
+  every group whose candidate list changed are being recomputed
+  (\textcolor{red}{recheck in progress; the outcome will be recorded
+  here}).  The sweep itself was restarted with the corrected code.
 \item Open: the line-by-line comparison of the $15$ systems on the maximal
   class groups with the tables of D\'{\i}az--Ruiz--Viruel and
   Parker--Semeraro (the pattern agrees, all $12$ unrealised systems are
