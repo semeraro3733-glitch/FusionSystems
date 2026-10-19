@@ -13,8 +13,10 @@ while true; do
   python3 -I scripts/analyze.py > /dev/null 2>&1
   n1a=$(grep -c "" data/stage1a_survivors.txt)
   n1b=$(grep -c "" data/stage1b.txt)
-  if [ "$n1a" -gt "$n1b" ]; then
-    echo "$(date '+%F %T') round: $n1a Stage 1a survivors, $n1b through Stage 1b"
+  # Stage 1b survivors without a Stage 2 result (and not in the skip list)
+  pend=$(awk -F';' 'NR==FNR{a[$1];next} !($1 in a){print $1}' data/stage2.txt data/stage1b_survivors.txt | grep -vxF -f data/stage2_skip.txt | grep -c "")
+  if [ "$n1a" -gt "$n1b" ] || [ "$pend" -gt 0 ]; then
+    echo "$(date '+%F %T') round: $n1a Stage 1a survivors, $n1b through Stage 1b, $pend groups pending in Stage 2"
     timeout 36000 $GAP -o 6g -c 'Read("'"$DIR"'/scripts/run_stage1b.g"); FS38_RunStage1bAll(); QUIT;' > logs/pipeline_stage1b.log 2>&1
     python3 -I scripts/analyze1b.py > /dev/null 2>&1
     # groups listed in data/stage2_skip.txt (one id per line) are left to manual runs
