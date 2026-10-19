@@ -223,7 +223,11 @@ current state is summarised in Section~\ref{sec:status}.
   noticed; with the corrected test the $25$ systems are found again.  No
   other row of any table has a generator count different from two, so only
   groups with an elementary abelian normal subgroup $E\cong3^6$ of index
-  $9$ and this action of $S/E$ are concerned.  All Stage 1a lines of groups
+  $9$ and this action of $S/E$ are concerned.  (A regression check of the
+  candidate lists of the four known Sylow $3$-subgroups,
+  \texttt{scripts/check\_known\_candidates.g}, is now run before the
+  sweep is restarted after a change of the Stage 1a code.)  All Stage 1a
+  lines of groups
   whose Frattini subgroup is elementary abelian (a necessary condition in
   the processed range, where $S$ has rank at most $3$) were recomputed with
   the corrected test, the candidate lists of all $138$ groups with a Stage 2
