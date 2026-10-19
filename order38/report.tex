@@ -167,29 +167,43 @@ current state is summarised in Section~\ref{sec:status}.
   classification of D\'{\i}az--Ruiz--Viruel and Parker--Semeraro, with a
   table of the maximal class groups of orders $3^5$ to $3^8$, is in
   Section~\ref{sec:maxclasslit}.
-\item Current counts: Stage 1a has processed $94\,700$ groups ($2\,189$
-  survivors, $1\,844$ of them through Stage 1b, which left $115$); Stage 2 has
-  been run for all $115$ Stage 1b survivors and the six Sylow
-  $3$-subgroups of simple groups, every enumeration is complete (no
-  ``incomplete'' marks remain), and the $29$ survivors added in the latest
-  rounds (library numbers $64639$ to $89606$) carry no fusion system.  One
-  of them, $85718$ ($|\Aut(S)|=2^3\cdot3^{17}$; candidates
-  $3^{1+2}_+\times3^4$ and an elementary abelian $3^6$ with $\Out_S(E)\cong C_3$,
-  as for $36985$), first exhausted $12$\,GB: in a Borel subgroup in which the
-  $3^7$ has no compatible automizer, the $3^6$ falls into the case
-  $N_{\Aut_\F(E)}(T)=\Aut_B(E)$, and the $3'$-parts $Q$ were sought in the
-  subgroup lattice of $N_{N(T)}(K)\supseteq\GL_4(3)$; they are now obtained
-  from the fixed cosets of a complement (Section~\ref{sec:lookup}), and the
-  group is closed in $85$ seconds (no fusion system).  The last four survivors to arrive
-  ($40744$, $40745$, $40753$, $40817$: candidates a non-abelian $3^7$ with
-  $|N_S(E):E|=3$ and a non-abelian $3^6$ with $|N_S(E):E|=9$, whose
-  $\Out(E)$ has order $9.6\cdot10^{11}$) carry no fusion system; for the
-  $3^6$ the candidates are found by \emph{radical reduction}
-  (\texttt{FS\_RadicalCandidates}: a candidate $A$ has $O_3(A)=1$, so it
-  meets $O_3(\Out(E))$ trivially and is a complement to $O_3(\Out(E))$ over
-  a candidate of $\Out(E)/O_3(\Out(E))\cong2\times\GL_4(3)$, which has
-  none), for the $3^7$ by the $t$-closures.  Stage 1b/2 are rerun on the
-  new Stage 1a survivors as they arrive.
+\item Current counts: Stage 1a has processed $163\,000$ groups ($2\,579$
+  survivors, all of them through Stage 1b, which left $132$); Stage 2 has
+  been run for all $132$ Stage 1b survivors and the six Sylow
+  $3$-subgroups of simple groups ($138$ results), every enumeration is
+  complete (no ``incomplete'' marks remain), and no Stage 1b survivor with
+  library number above $2227$ carries a fusion system (the last to arrive
+  are $85718$, $85776$, $88895$ and $89611$; no Stage 1a survivor between
+  $89611$ and $163\,000$ passes Stage 1b).  Two of these groups needed
+  changes in the automiser enumeration.  $85718$ ($|\Aut(S)|=2^3\cdot3^{17}$;
+  candidates $3^{1+2}_+\times3^4$ and an elementary abelian $3^6$ with
+  $\Out_S(E)\cong C_3$, as for $36985$) first exhausted $12$\,GB: in a Borel
+  subgroup in which the $3^7$ has no compatible automizer, the $3^6$ falls
+  into the case $N_{\Aut_\F(E)}(T)=\Aut_B(E)$, and the $3'$-parts $Q$ were
+  sought in the subgroup lattice of $N_{N(T)}(K)\supseteq\GL_4(3)$; they
+  are now obtained from the fixed cosets of a complement
+  (Section~\ref{sec:lookup}), and the group is closed in $85$ seconds (no
+  fusion system).  $85776$ (same candidates) took $13$ minutes in one run
+  and more than two hours in another: the number of candidates $KQ$ formed
+  from the $3'$-subgroups of the overgroup restrictions depended on the
+  transport of the closure $K$ from the table ($1$ or $28$); the $3'$-parts
+  are now collected up to conjugacy in $N_{N(T)}(K)$
+  (Section~\ref{sec:lookup}), which makes the count canonical ($0$ systems
+  in $8.5$ minutes; the enumeration for the groups of order $3^6$ is
+  unchanged, $70$ systems).  The earlier survivors $40744$, $40745$,
+  $40753$, $40817$ (candidates a non-abelian $3^7$ with $|N_S(E):E|=3$
+  and a non-abelian $3^6$ with $|N_S(E):E|=9$, whose $\Out(E)$ has order
+  $9.6\cdot10^{11}$) carry no fusion system; for the $3^6$ the candidates
+  are found by \emph{radical reduction} (\texttt{FS\_RadicalCandidates}: a
+  candidate $A$ has $O_3(A)=1$, so it meets $O_3(\Out(E))$ trivially and is
+  a complement to $O_3(\Out(E))$ over a candidate of
+  $\Out(E)/O_3(\Out(E))\cong2\times\GL_4(3)$, which has none), for the
+  $3^7$ by the $t$-closures.  Stage 1b/2 are rerun on the new Stage 1a
+  survivors as they arrive; the sweep now runs at $0.3$ to $1.3$ seconds
+  per group depending on the band (rank $3$ groups of class $3$ with
+  $|\Z(S)|=9$, around library number $160\,000$, are the slowest: their
+  $13$ maximal subgroups are all candidates and are only rejected by the
+  chain test).
 \item Open: the line-by-line comparison of the $15$ systems on the maximal
   class groups with the tables of D\'{\i}az--Ruiz--Viruel and
   Parker--Semeraro (the pattern agrees, all $12$ unrealised systems are
