@@ -37,7 +37,7 @@ FS38_StronglyClosedSubgroups := function( F )
 end;
 
 FS38_ExoticPSp49 := function()
-    local out, Say, K, S, t, r, L, i, F, sc, P, D, abel, ns, inv, invS, Dr, Z, C, q, Q, K2, isot, maxiso;
+    local out, Say, K, S, t, r, L, i, F, sc, P, D, abel, ns, inv, invS, Dr, Z, C, q, Q, K2, isot, maxiso, E1;
     out := OutputTextFile( "/home/user/FusionSystems/order38/logs/exotic_psp49.log", false ); SetPrintFormattingStatus( out, false );
     Say := function( arg ) CallFuncList( AppendTo, Concatenation( [ out ], arg ) ); end;
     K := FS_KnownGroups38();
@@ -83,6 +83,15 @@ FS38_ExoticPSp49 := function()
     maxiso := Maximum( List( Filtered( List( ConjugacyClassesSubgroups( Q ), Representative ), isot ), Size ) );
     Say( "Q = S/S' of order ", Size( Q ), "; largest isotropic subgroup of Q for the commutator pairing into S'/[S,S']: order ", maxiso, "\n" );
     Say( "hence every abelian subgroup of order >= 3^6 contains S' and lies in C_S(S') = E2: ", maxiso <= 9 and Size( C ) = 729 and IsElementaryAbelian( C ), "\n" );
+    # (D) E1 = 9^{1+2} (the non-abelian proto-essential subgroup of order
+    # 3^6) is directly indecomposable: it is not 3^{1+2} x 3^{1+2} (the only
+    # possible decomposition: a direct factor is non-abelian, as an abelian
+    # factor would lie in Z(E1) = E1')
+    E1 := Filtered( ProtoEssentialSubgroups( S ).sreps, E -> Size( E ) = 729 and not IsAbelian( E ) );
+    Say( "E1: ", Length( E1 ), " S-class(es); |Z| = ", List( E1, E -> Size( Center( E ) ) ), ", Z = E1': ", List( E1, E -> Center( E ) = DerivedSubgroup( E ) ),
+         ", exponent ", List( E1, Exponent ), ", centraliser orders of non-central elements ",
+         List( E1, E -> Set( List( Filtered( Elements( E ), x -> not x in Center( E ) ), x -> Size( Centralizer( E, x ) ) ) ) ),
+         "; E1 isomorphic to 3^{1+2}_+ x 3^{1+2}_+: ", List( E1, E -> IsomorphismGroups( DirectProduct( ExtraspecialGroup( 27, 3 ), ExtraspecialGroup( 27, 3 ) ), E ) <> fail ), "\n" );
     # (A) the systems and their strongly closed subgroups
     t := Runtime();
     r := FS38_Stage2( S, K[2].name, "/home/user/FusionSystems/order38/logs/stage2_psp49_exotic.log", rec() );
@@ -92,7 +101,8 @@ FS38_ExoticPSp49 := function()
         F := L[i];
         sc := FS38_StronglyClosedSubgroups( F );
         Say( "  F", i, ": ", FS38_DescLine( r.descriptions[i] ), "\n" );
-        Say( "       proper non-trivial strongly closed subgroups: ", Length( sc ), " ", List( sc, N -> Size( N ) ), "\n" );
+        Say( "       proper non-trivial strongly closed subgroups: ", Length( sc ), " ",
+             List( sc, N -> [ Size( N ), IsAbelian( N ), Size( Center( N ) ), Exponent( N ), ForAny( E1, E -> E = N ) ] ), " (order, abelian, |Z|, exponent, = E1)\n" );
     od;
     Say( "DONE\n" );
     CloseStream( out );
