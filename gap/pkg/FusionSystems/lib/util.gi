@@ -298,12 +298,76 @@ end );
 ##  saturated fusion system on S.  Uses the automorphism group handle of P
 ##  (see autgroup.gi).
 ##
+#############################################################################
+##
+#F  FS_FrattiniActionData( <P> )
+##
+##  The action of Aut(P) on the Frattini quotient P/Phi(P): a record with
+##  components pcgsQ (a modulo pcgs of P mod Phi(P)), one (the identity
+##  matrix), M (the image of Aut(P) in GL(P/Phi(P)), a matrix group over
+##  GF(p)), matrixOf (a function mapping a map f on P, given as a GAP
+##  function g -> f(g), to its matrix) and autrec (the record of
+##  AutomorphismGroupPGroup( P ), whose glAutos and agAutos generate Aut(P)).
+##  The kernel of Aut(P) -> M is a p-group containing Inn(P), so M carries
+##  the p'-structure of Aut(P): Aut(P) is soluble iff M is, and
+##  O_p(Aut(P)) is the preimage of O_p(M).  Cached in P; the automorphism
+##  record is stored in the attribute FSAutRec for a later FS_AutHandle.
+##
+InstallGlobalFunction( FS_FrattiniActionData, function( P )
+    local p, Phi, pcgsQ, one, autrec, auts, matrixOf, mats, M, d;
+    if HasFSFrattiniAction( P ) then return FSFrattiniAction( P ); fi;
+    p := PrimePGroup( P );
+    Phi := FrattiniSubgroup( P );
+    pcgsQ := ModuloPcgs( P, Phi );
+    one := IdentityMat( Length( pcgsQ ), GF( p ) );
+    if HasFSAutHandle( P ) and IsBound( FSAutHandle( P ).autrec ) then
+        autrec := FSAutHandle( P ).autrec;
+    elif HasFSAutRec( P ) then
+        autrec := FSAutRec( P );
+    else
+        autrec := AutomorphismGroupPGroup( P, "Over" );
+        SetFSAutRec( P, autrec );
+    fi;
+    matrixOf := function( f )
+        return ImmutableMatrix( GF( p ), List( pcgsQ, g -> ExponentsOfPcElement( pcgsQ, f( g ) ) * One( GF( p ) ) ) );
+    end;
+    auts := Concatenation( autrec.glAutos, autrec.agAutos );
+    mats := List( auts, aut -> matrixOf( g -> ImagesRepresentative( aut, g ) ) );
+    M := Group( Filtered( mats, m -> m <> one ), one );
+    d := rec( p := p, Phi := Phi, pcgsQ := pcgsQ, one := one, M := M, matrixOf := matrixOf, autrec := autrec );
+    SetFSFrattiniAction( P, d );
+    return d;
+end );
+
+#############################################################################
+##
+#F  FS_AutIsSolvable( <P> ) . . . . . . . . . . . . . . . . . is Aut(P) soluble?
+##
+InstallGlobalFunction( FS_AutIsSolvable, function( P )
+    if HasFSAutHandle( P ) and FSAutHandle( P ).ispc then return true; fi;
+    return IsSolvableGroup( FS_FrattiniActionData( P ).M );
+end );
+
+#############################################################################
+##
+#F  FS_RadicalTest( <S>, <P> ) . . . . Aut_S(P) meet O_p(Aut(P)) = Inn(P)?
+##
+##  Decided on the Frattini quotient: with K the kernel of the action of
+##  Aut(P) on P/Phi(P) (a p-group containing Inn(P)) and M = Aut(P)/K, the
+##  condition holds iff Aut_S(P) meets K in Inn(P), i.e. N_S(P)/P acts
+##  faithfully on P/Phi(P), and the image of N_S(P) in M meets O_p(M)
+##  trivially (O_p(Aut(P))/K = O_p(M)).  No model of Aut(P) is needed.
+##
 InstallGlobalFunction( FS_RadicalTest, function( S, P )
-    local h, O, A;
-    h := FS_AutHandle( P );
-    O := FS_AutPCore( h );
-    A := FS_AutSubgroup( h, FS_AutomizerGenerators( S, P ) );
-    return Size( Intersection( A, O ) ) = Index( P, Center( P ) );
+    local d, N, Tm, O;
+    if Size( P ) = 1 then return true; fi;
+    d := FS_FrattiniActionData( P );
+    N := Normalizer( S, P );
+    Tm := Group( List( GeneratorsOfGroup( N ), n -> d.matrixOf( g -> g ^ n ) ), d.one );
+    if Size( Tm ) <> Index( N, P ) then return false; fi;
+    if not IsBound( d.pcore ) then d.pcore := PCore( d.M, d.p ); fi;
+    O := d.pcore;
+    return Size( Intersection( Tm, O ) ) = 1;
 end );
 
 #############################################################################

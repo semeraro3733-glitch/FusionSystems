@@ -88,6 +88,8 @@ InstallGlobalFunction( FS_AutHandle, function( arg )
     fi;
     if Length( arg ) > 1 and IsRecord( arg[2] ) and IsBound( arg[2].glOrder ) then
         autrec := arg[2];
+    elif HasFSAutRec( X ) then
+        autrec := FSAutRec( X );
     else
         autrec := AutomorphismGroupPGroup( X, "Over" );
     fi;

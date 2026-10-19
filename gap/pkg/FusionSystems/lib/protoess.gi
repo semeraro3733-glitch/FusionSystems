@@ -210,8 +210,7 @@ InstallGlobalFunction( ProtoEssentialSubgroups, function( arg )
         x := X[ orb.reps[k] ];
         if not FS_RadicalTest( S, x ) then continue; fi;
         if not FS_IsQuaternionOrCyclic( Normalizer( S, x ) / x ) then
-            h := FS_AutHandle( x );
-            if IsSolvableGroup( h.model ) then continue; fi;
+            if FS_AutIsSolvable( x ) then continue; fi;
         fi;
         Add( autreps, x );
         for i in [ 1 .. Length( X ) ] do
