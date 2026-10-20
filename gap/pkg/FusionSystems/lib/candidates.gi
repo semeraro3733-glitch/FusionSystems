@@ -1035,12 +1035,14 @@ InstallGlobalFunction( FS_BorelCompatibleCandidates, function( arg )
             subs := Concatenation( List( subs, U -> AsList( ConjugacyClassSubgroups( NA, U ) ) ) );
             subs := Filtered( subs, U -> IsSubset( U, T ) );
         fi;
+        Info( InfoFusionSystems, 3, "FS_BorelCompatibleCandidates: |A| = ", Size( A ), ", |N_A(T)| = ", Size( NA ), ", ", Length( subs ), " subgroups of N_A(T) of order |Aut_B(P)| = ", Size( AutB ), ", |W| = ", Size( W ), ", |N_W(Aut_B(P))| = ", Size( NW ) );
         for sw in subs do
             w := RepresentativeAction( W, sw, AutB );
             if w = fail then continue; fi;
             cand := ConjugateSubgroup( A, w );
             # all conjugates cand^n, n in NW, modulo the normalizer of cand
             tr := RightTransversal( NW, Normalizer( NW, cand ) );
+            Info( InfoFusionSystems, 3, "FS_BorelCompatibleCandidates:   ", Length( tr ), " conjugates under N_W(Aut_B(P)), ", Length( res ), " candidates so far" );
             for n in tr do
                 found := ConjugateSubgroup( cand, n );
                 if ForAny( res, K -> K = found ) then continue; fi;
