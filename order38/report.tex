@@ -219,7 +219,20 @@ current state is summarised in Section~\ref{sec:status}.
   $J_6$ (here it is $J_4\oplus J_2$); with this rule in Stage 1a the group
   is rejected there, as are the other seven Stage 1a survivors with this
   kind of candidate.  All other $595$ Stage 1b survivors still survive,
-  and no Stage 2 result is marked incomplete.  $3\,784$ survivors are through
+  and no Stage 2 result is marked incomplete.  Stage 2 for
+  \texttt{SmallGroup(6561,294480)} (candidates two non-abelian $3^7$ and
+  an elementary abelian $3^6$, all with $\Out_S(E)\cong C_3$;
+  $|\Aut(S)|=2^4\cdot3^{16}$) did not finish in two hours.  In the first
+  of $67$ Borel subgroups the $3^7$ already give $2\,187$ compatible
+  automiser candidates, and the candidate $\GL_2(3)$ (order $48$) for the
+  $3^6$ has $69\,087\,330$ conjugates
+  under $N_W(\Aut_B(E))$ (with $|W|=1\,910\,126\,499\,840$), each to
+  be tested for compatibility; the tuples of candidates would then far
+  exceed the bound of the enumeration.  The group is set aside
+  (\texttt{data/stage2\_skip.txt}) as an open case until the
+  compatibility step and the tuple loop use the symmetry of the
+  normaliser of the Borel subgroup in $\Aut(S)$; the other Stage 2 runs
+  are not affected.  $3\,784$ survivors are through
   Stage 1b, which left $199$; Stage 2 has been run for all $199$ and the
   six Sylow $3$-subgroups of simple groups ($205$ results, one to three
   minutes each for the new band), every enumeration is complete (no
