@@ -794,19 +794,53 @@ affected groups.  Results for groups whose only proto-essential
 subgroups of this kind are elementary abelian of rank at least $5$ with
 cyclic $\Out_S(E)$ are therefore marked ``complete up to the soluble
 candidates'' below; such groups are, by the ordering of Stage 2, treated
-last.  (For $\Out_S(E)\cong C_9$ the subgroup $\Omega_1(T)$ must act nontrivially
-on $O_{3'}(H)$, so $T$ acts faithfully on a $\{2,5,11,13\}$-group inside
-$\GL_n(3)$; a faithful action of $C_9$ needs a $2$-section of rank at least
-$6$, a $5$- or $11$-section of rank at least $6$ or a $13$-section of rank at
-least $3$, none of which exists in $\GL_5(3)$.  So for $n=5$ and cyclic
-$\Out_S(E)$ of order $9$ there are no $3$-soluble candidates; there are no
-others either, since a non-$3$-soluble candidate would contain a
-non-abelian simple section with cyclic Sylow $3$-subgroups of order $9$
-and order dividing $|\GL_5(3)|=2^{10}\cdot3^{10}\cdot5\cdot11^2\cdot13$,
-i.e.\ $\PSL_2(8)$, whose smallest faithful $\mathbb{F}_3$-module has
-dimension $7$.  Hence for $n=5$, $\Out_S(E)\cong C_9$ there is no candidate
-at all, and the incompleteness only concerns $\Out_S(E)\cong C_3$ for $n=5$
-and cyclic $\Out_S(E)$ for $n=6,7$.)
+last.  (For $\Out_S(E)\cong C_9$ see the paragraph on $C_9$ below: for
+$n=5$ there is no candidate at all, and for $n=6$ there is none unless the
+generator of $T$ is a single Jordan block $J_6$.  So the incompleteness only
+concerns $\Out_S(E)\cong C_3$ for $n=5$, $T=\langle t\rangle$ cyclic with
+$t\sim J_6$ for $n=6$, and cyclic $\Out_S(E)$ for $n=7$.)
+
+\paragraph{$T\cong C_9$ in $\GL_5(3)$ and $\GL_6(3)$.}\label{par:c9}
+Let $H\le\GL_n(3)$, $n\le6$, have a cyclic Sylow $3$-subgroup
+$T=\langle t\rangle$ of order $9$ and $O_3(H)=1$ (for cyclic $T$ this is
+equivalent to $H$ having a strongly $3$-embedded subgroup).
+\emph{If $H$ is $3$-soluble}, Theorem~B of Hall and Higman applies to the
+faithful $\mathbb F_3H$-module $V=\mathbb F_3^n$: the minimal polynomial of
+$t$ is $(X-1)^r$ with $r=9$, or, $3$ being a Fermat prime, $r\ge 3(3-1)=6$
+(and the Sylow $2$-subgroups of $H$ are non-abelian).  As $r\le n\le6$,
+this forces $n=6$ and $t\sim J_6$, a single Jordan block.  \emph{If $H$ is
+not $3$-soluble}, let $\hat H=H/O_{3'}(H)$ and $M$ a minimal normal subgroup
+of $\hat H$; $3$ divides $|M|$.  If $M$ is abelian then $M=\Omega_1(\hat T)$
+is central in $C=C_{\hat H}(M)$, of index at most $2$, and the perfect
+residual $D$ of $C$ would contain $M$ in $Z(D)\cap D'$; as $D/M$ has a
+cyclic Sylow $3$-subgroup, its Schur multiplier has trivial $3$-part, so
+$D=1$ and $\hat H$ is $3$-soluble.  So $M$ is non-abelian, hence simple
+($T$ is cyclic), $C_{\hat H}(M)$ is a $3'$-group, hence trivial, and
+$\hat H\le\Aut(M)$ with $|\hat H|_3=9$.  The simple groups with cyclic
+Sylow $3$-subgroups whose order divides $|\GL_6(3)|=2^{13}3^{15}\cdot5\cdot
+7\cdot11^2\cdot13^2$ are $\Alt(5)$, $\PSL_2(7)$, $\PSL_2(11)$, $\PSL_2(13)$
+($|\Aut(M)|_3=3$, excluded), $\PSL_2(8)$ and $\PSL_2(64)$ (the other
+candidates $\PSL_2(q)$ fail by a prime divisor $17$, $19$, $37$, $61$ or a
+too large $5$-part).  In both remaining cases $H$ contains an element $u$ of
+order $7$, which acts irreducibly on $V$ when $n=6$ ($7$ divides $3^6-1$ but
+no $3^k-1$, $k<6$; for $n=5$, $7\nmid|\GL_5(3)|$ and the case cannot occur),
+and $u$ acts non-trivially on a $u$-invariant Sylow $2$-subgroup $P$ of the
+preimage of the unipotent radical of a Borel subgroup of $M$.  By Clifford
+theory $V|_P$ is homogeneous (the $u$-orbit of homogeneous components has
+length $1$ or $7>6$), so $P$ acts faithfully on an irreducible constituent
+of dimension $1$ or $2$ (dimension $4$ would give multiplicity $3/2$), and
+$P\le\{\pm1\}$ or $P$ is isomorphic to a $2$-subgroup of $\GL_2(3)$; in
+both cases $\Aut(P)$ is a $\{2,3\}$-group, so $u$ centralises $P$, a
+contradiction.  \emph{Hence for $n=5$ there is no candidate, and for $n=6$
+there is none unless $t\sim J_6$} (Stage 1a and the Stage 2 table lookup
+use this from 20 October on).  For $t\sim J_6$ candidates do exist, for
+example $Q_8^3{:}C_9\le\SL_2(3)\wr C_3\le\GL_6(3)$ (order $4\,608$, checked
+in GAP); these are not tabulated, and Stage 2 marks an elementary abelian
+$3^6$ with $\Out_S(E)\cong C_9$, $t\sim J_6$, as incomplete.  (An earlier
+version of this report claimed that there is no candidate for $n=6$ at all;
+the argument given there only considered elementary abelian $2$-subgroups.
+The pipeline had not used that claim: such subgroups were kept by Stage 1a
+and sent to the frame method in Stage 2.)
 
 \paragraph{Cyclic $T$ in $\GL_5(3)$ and $\GL_6(3)$: the $t$-closures.}
 \label{par:closures}
@@ -895,18 +929,12 @@ $7{:}(13{:}3)$ (two), $Q_8{:}(13{:}3)$ (two) and $(C_8\times C_8){:}3$,
 $(C_4\times C_4){:}3$ of the normalisers of Singer cycles, $A_5$ (acting as
 $3\oplus3'$ over $\mathbb F_9$), $SL_2(5)$, $\PSL_2(7)$ (two classes),
 $SL_2(11)$, $SL_2(13)$, $2^5{:}A_5$ and seven $2$-groups extended by $C_3$
-(orders $48$ to $3072$).  For $T\cong C_9$ and $n=6$ there is no candidate
-at all, by the argument given above for $n=5$: a $3$-soluble candidate would
-need a faithful action of $C_9$ on a $\{2,5,7,11,13\}$-subgroup of
-$\GL_6(3)$ (impossible: the $2$-rank is $6$ with normaliser $2^6{:}S_6$, the
-Sylow $7$-subgroup has order $7$, the elementary abelian $13^2$ has
-normaliser of exponent $3$ on it, the Sylow $5$- and $11$-subgroups are
-cyclic), and a non-$3$-soluble one a simple section with cyclic Sylow
-$3$-subgroup of order $9$ and order dividing $|\GL_6(3)|$, of which there is
-none with a faithful module of dimension $6$ over $\mathbb F_3$.  Together
-with the tables for $T\cong3^2$ the automizer candidates of every elementary
-abelian proto-essential subgroup of rank at most $6$ are therefore
-available from tables.
+(orders $48$ to $3072$).  For $T\cong C_9$ see paragraph~\ref{par:c9}: for
+$n=6$ there are candidates only when the generator of $T$ is a single
+Jordan block $J_6$, and these are not tabulated.  Together with the tables
+for $T\cong3^2$ the automizer candidates of every elementary abelian
+proto-essential subgroup of rank at most $6$ are therefore available from
+tables, except for $\Out_S(E)\cong C_9$ with $t\sim J_6$ in rank $6$.
 
 The same idea serves for the non-abelian proto-essential subgroups $E$
 with $|\Out_S(E)|=3$ whose $\Out(E)$ is beyond the lattice bound

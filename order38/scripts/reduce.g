@@ -302,8 +302,14 @@ FS38_TableCandidates := function( S, P )
     N := Normalizer( S, P );
     type := FS38_SylowType( N / P );
     if type = fail then return []; fi;
-    if FS38_GLTableTypes[n] <> fail and not type in FS38_GLTableTypes[n] then return fail; fi;
     Tmat := FS38_AutSMatrices( S, P, N );
+    # C_9 in GL_6(3): no admissible automiser unless t is a single Jordan
+    # block J_6 (see FS38_Cheap); J_6 is not tabulated yet
+    if n = 6 and type = "C9" then
+        if FS38_JordanSig( First( GeneratorsOfGroup( Tmat ), x -> Order( x ) = 9 ) ) <> [ 5, 4, 3, 2, 1, 0 ] then return []; fi;
+        return fail;
+    fi;
+    if FS38_GLTableTypes[n] <> fail and not type in FS38_GLTableTypes[n] then return fail; fi;
     Tp := Image( FS38_GLIso[n], Tmat );
     for r in FS38_GLTables[n] do
         if Size( r.T ) <> Size( Tp ) then continue; fi;
@@ -581,6 +587,14 @@ FS38_Cheap := function( S )
                 if not ok then
                     FS38_Timers.frattini := FS38_Timers.frattini + Runtime() - t; continue;
                 fi;
+            elif n = 6 and type = "C9" and FS38_JordanSig( First( GeneratorsOfGroup( FS38_AutSMatrices( S, E, N ) ), x -> Order( x ) = 9 ) ) <> [ 5, 4, 3, 2, 1, 0 ] then
+                # no subgroup of GL_6(3) with cyclic Sylow 3-subgroup <t> of
+                # order 9 and O_3 = 1 unless t is a single Jordan block J_6
+                # (Hall-Higman B in the 3-soluble case; otherwise the group
+                # involves L_2(8) or L_2(64), excluded by an element of order 7
+                # acting irreducibly; see report.tex, the paragraph on C_9 in
+                # GL_6(3))
+                FS38_Timers.frattini := FS38_Timers.frattini + Runtime() - t; continue;
             elif n = 5 and type = "C9" then
                 # no subgroup of GL_5(3) has a cyclic Sylow 3-subgroup of
                 # order 9 and a strongly 3-embedded subgroup: a 3-soluble one
