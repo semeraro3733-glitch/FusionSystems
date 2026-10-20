@@ -14,10 +14,11 @@ DeclareGlobalFunction( "FS_FrameCandidates" );
 DeclareGlobalFunction( "FS_AutBGenerators" );
 DeclareGlobalFunction( "FS_BorelCompatibleCandidates" );
 DeclareGlobalFunction( "FS_CandidatesFromClosures" );
+DeclareGlobalFunction( "FS_OvergroupRestrictions" );
 DeclareGlobalFunction( "FS_CoreCompatible" );
 DeclareGlobalFunction( "FS_TransportCandidate" );
 
-BindGlobal( "FS_Options", rec( latticeBound := 500000, solvableLatticeBound := 10^6, perfectBound := 10^11, tupleBound := 200000, closureLatticeBound := 1200000, closureDescentBound := 10^12,
+BindGlobal( "FS_Options", rec( latticeBound := 500000, solvableLatticeBound := 10^6, perfectBound := 10^11, tupleBound := 200000, subsystemBound := 64, closureLatticeBound := 1200000, closureDescentBound := 10^12,
     closureCosetBound := 200000,
                                radicalLatticeBound := 500000, hallLatticeBound := 10^6, conjugateBound := 10^5, smallNormalizerBound := 2*10^5 ) );
 ## FS_Diagnostics.incomplete is set to true whenever an enumeration of

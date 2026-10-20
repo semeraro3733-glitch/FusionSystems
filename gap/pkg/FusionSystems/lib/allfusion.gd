@@ -12,4 +12,5 @@ DeclareAttribute( "FSCharSubgroups", IsGroup, "mutable" );
 DeclareGlobalFunction( "FS_CharacteristicSubgroupTest" );
 DeclareGlobalFunction( "FS_IsConjugateInto" );
 DeclareGlobalFunction( "FS_FusionSystemsForBorel" );
+DeclareGlobalFunction( "FS_SubsystemRestrictions" );
 DeclareGlobalFunction( "FS_AsHom" );

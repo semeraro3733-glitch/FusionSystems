@@ -825,6 +825,57 @@ end );
 
 #############################################################################
 ##
+#F  FS_OvergroupRestrictions( <F0>, <P>, <bound> )
+##
+##  The restriction groups of the extension axiom for a proto-essential P
+##  which is not "maxenough": every element of N_{Aut_F(P)}(T), T =
+##  Aut_S(P), extends to an automorphism of N = N_S(P) normalizing P, so
+##  N_{Aut_F(P)}(T) lies in the restriction to P of N_{Aut_F(N)}(P).
+##  bound.kind = "overgroups": bound.list holds records rec( P, cands ), the
+##  proto-essentials containing a B-conjugate of N with their candidates;
+##  the caller guarantees that each of them is N itself, so that Aut_F(N)
+##  is one of the candidates (or Aut_B(N), contained in all of them).
+##  bound.kind = "normaliser": Aut_F(N) is only known to lie in Aut(N)
+##  (bound.N = N).  Returns the list of distinct restriction groups, as
+##  subgroups of the model of Aut(P); each contains Aut_B(P).  Returns
+##  fail if one of them is all of N_{Aut(P)}(T) (no restriction).
+##
+InstallGlobalFunction( FS_OvergroupRestrictions, function( F0, P, bound )
+    local h, M, restr, o, hP2, A2, NA2, Res, hN, St, T, W;
+    h := FS_AutHandle( P );
+    M := h.model;
+    T := FS_AutSubgroup( h, FS_AutSGenerators( F0, P ) );
+    if IsBound( h.closureNT ) and h.closureNT.T = T then
+        W := h.closureNT.W;
+    else
+        W := Normalizer( M, T );
+        h.closureNT := rec( T := T, W := W );
+    fi;
+    restr := [];
+    if bound.kind = "overgroups" then
+        for o in bound.list do
+            hP2 := FS_AutHandle( o.P );
+            for A2 in o.cands do
+                NA2 := Stabilizer( A2, P, function( X, a ) return ImagesSet( hP2.from( a ), X ); end );
+                Res := SubgroupNC( M, List( GeneratorsOfGroup( NA2 ), a -> h.to( FS_RestrictAut( hP2.from( a ), P ) ) ) );
+                if not ForAny( restr, X -> Size( X ) = Size( Res ) and X = Res ) then Add( restr, Res ); fi;
+            od;
+        od;
+    elif bound.kind = "normaliser" then
+        hN := FS_AutHandle( bound.N );
+        St := Stabilizer( hN.model, P, function( X, a ) return ImagesSet( hN.from( a ), X ); end );
+        restr := [ SubgroupNC( M, List( GeneratorsOfGroup( St ), a -> h.to( FS_RestrictAut( hN.from( a ), P ) ) ) ) ];
+    else
+        Error( "FS_OvergroupRestrictions: unknown kind of bound" );
+    fi;
+    Info( InfoFusionSystems, 2, "FS_OvergroupRestrictions: ", Length( restr ), " restriction groups (", bound.kind, "), orders ", Collected( List( restr, Size ) ),
+          ", |N_{Aut(P)}(T)| = ", Size( W ) );
+    if ForAny( restr, X -> Size( X ) = Size( W ) ) then return fail; fi;
+    return restr;
+end );
+
+#############################################################################
+##
 #F  FS_CandidatesFromClosures( <F0>, <P>, <closures>, <maxenough> )
 ##
 ##  closures: subgroups K of the model of Aut(P) containing Inn(P) and
@@ -838,7 +889,7 @@ end );
 ##  test is left to FS_BorelCompatibleCandidates.
 ##
 InstallGlobalFunction( FS_CandidatesFromClosures, function( arg )
-    local F0, P, closures, maxenough, bound, h, M, T, W, AutB, m, p, res, K, R, lat, Qs, Q, A, d, key, restr, o, hP2, A2, NA2, Res, G2, Q0, cos, w;
+    local F0, P, closures, maxenough, bound, h, M, T, W, AutB, m, p, res, K, R, lat, Qs, Q, A, d, key, restr, Res, G2, Q0, cos, w;
     F0 := arg[1]; P := arg[2]; closures := arg[3]; maxenough := arg[4];
     # optional bound on |Q| (when N_S(P) lies in another proto-essential
     # subgroup P', every element of N_{Aut_F(P)}(T) extends to Aut_F(P') by
@@ -855,17 +906,13 @@ InstallGlobalFunction( FS_CandidatesFromClosures, function( arg )
     # restriction to P of N_{A'}(P) for the true A' = Aut_F(P'), so the
     # p'-parts Q lie in these restrictions (small groups)
     restr := fail;
-    if IsRecord( bound ) and IsBound( bound.kind ) and bound.kind = "overgroups" then
-        restr := [];
-        for o in bound.list do
-            hP2 := FS_AutHandle( o.P );
-            for A2 in o.cands do
-                NA2 := Stabilizer( A2, P, function( X, a ) return ImagesSet( hP2.from( a ), X ); end );
-                Res := SubgroupNC( M, List( GeneratorsOfGroup( NA2 ), a -> h.to( FS_RestrictAut( hP2.from( a ), P ) ) ) );
-                if not ForAny( restr, X -> Size( X ) = Size( Res ) and X = Res ) then Add( restr, Res ); fi;
-            od;
-        od;
-        Info( InfoFusionSystems, 2, "FS_CandidatesFromClosures: ", Length( restr ), " restriction groups from the overgroups, orders ", Collected( List( restr, Size ) ) );
+    if IsRecord( bound ) and IsBound( bound.kind ) and bound.kind = "restrictions" then
+        restr := bound.restr;
+        bound := fail;
+    elif IsRecord( bound ) and IsBound( bound.kind ) and bound.kind in [ "overgroups", "normaliser" ] then
+        restr := FS_OvergroupRestrictions( F0, P, bound );
+        bound := fail;
+    elif IsRecord( bound ) then
         bound := fail;
     fi;
     # N_{Aut(P)}(T) is the same for every Borel subgroup: cache it in the handle
@@ -903,7 +950,16 @@ InstallGlobalFunction( FS_CandidatesFromClosures, function( arg )
             Qs := [];
             for Res in restr do
                 G2 := Intersection( Res, R );
-                for Q in List( ConjugacyClassesSubgroups( G2 ), Representative ) do
+                # the p'-subgroups of G2 up to conjugacy (in a Hall p'-subgroup if
+                # G2 is soluble: up to G2-conjugacy each p'-subgroup lies in it)
+                if Size( G2 ) <= 10000 then
+                    lat := List( ConjugacyClassesSubgroups( G2 ), Representative );
+                elif IsSolvableGroup( G2 ) then
+                    lat := List( ConjugacyClassesSubgroups( HallSubgroup( G2, Difference( PrimeDivisors( Size( G2 ) ), [ p ] ) ) ), Representative );
+                else
+                    lat := List( ConjugacyClassesSubgroups( LatticeByCyclicExtension( G2, function( U ) return Size( U ) mod p <> 0; end ) ), Representative );
+                fi;
+                for Q in lat do
                     if Size( Q ) mod p = 0 then continue; fi;
                     if not ForAny( Qs, X -> Size( X ) = Size( Q ) and ( X = Q or IsConjugate( R, X, Q ) ) ) then Add( Qs, Q ); fi;
                 od;
@@ -978,7 +1034,7 @@ end );
 
 #############################################################################
 ##
-#F  FS_BorelCompatibleCandidates( <F0>, <P>, <classcands>, <maxenough> )
+#F  FS_BorelCompatibleCandidates( <F0>, <P>, <classcands>, <maxenough>[, <bound>] )
 ##
 ##  F0 a fusion system object carrying S and Aut_F(S); classcands the
 ##  output of ProtoEssentialAutomizerCandidates for P (or transported to
@@ -987,15 +1043,29 @@ end );
 ##  Aut(P) conjugate under W = N_{Aut(P)}(T) to a member of classcands with
 ##  N_A(T) >= Aut_B(P) (= if maxenough) which pass the core test.
 ##
+##  bound (optional, not maxenough): rec( kind := "overgroups" or
+##  "normaliser", ... ) as for FS_OvergroupRestrictions, or rec( kind :=
+##  "restrictions", restr := <list> ).  Then only the conjugates A with
+##  N_A(T) contained in one of the restriction groups are returned (the
+##  extension axiom); they are found from the subgroups Y of the
+##  restriction groups W-conjugate to N_A(T), so that the other
+##  conjugates (possibly many millions) are never formed.
+##
 InstallGlobalFunction( FS_BorelCompatibleCandidates, function( arg )
-    local F0, P, classcands, maxenough, bound, S, p, h, M, T, W, AutB, res, A, NA, subs, sw, w, NW, n, cand, found, tr, fr;
+    local F0, P, classcands, maxenough, bound, S, p, h, M, T, W, AutB, res, A, NA, subs, sw, w, NW, n, cand, found, tr, fr,
+          restr, Ykeys, Ybuckets, done, Res, cls, Y, key, pos, NY, inv, ninv;
     F0 := arg[1]; P := arg[2]; classcands := arg[3]; maxenough := arg[4];
     bound := fail;
     if Length( arg ) > 4 then bound := arg[5]; fi;
+    if maxenough then bound := fail; fi;
+    if IsRecord( bound ) and IsBound( bound.kind ) and bound.kind in [ "overgroups", "normaliser" ] then
+        restr := FS_OvergroupRestrictions( F0, P, bound );
+        if restr = fail then bound := fail; else bound := rec( kind := "restrictions", restr := restr ); fi;
+    fi;
     if IsRecord( classcands ) and IsBound( classcands.kind ) and classcands.kind = "closures" then
-        fr := FS_BorelCompatibleCandidates( F0, P, FS_CandidatesFromClosures( F0, P, classcands.closures, maxenough, bound ), maxenough );
+        fr := FS_BorelCompatibleCandidates( F0, P, FS_CandidatesFromClosures( F0, P, classcands.closures, maxenough, bound ), maxenough, bound );
         if Length( classcands.extra ) > 0 then
-            for A in FS_BorelCompatibleCandidates( F0, P, classcands.extra, maxenough ) do
+            for A in FS_BorelCompatibleCandidates( F0, P, classcands.extra, maxenough, bound ) do
                 if not ForAny( fr, K -> Size( K ) = Size( A ) and K = A ) then Add( fr, A ); fi;
             od;
         fi;
@@ -1010,6 +1080,8 @@ InstallGlobalFunction( FS_BorelCompatibleCandidates, function( arg )
         fi;
         return fr;
     fi;
+    restr := fail;
+    if IsRecord( bound ) and IsBound( bound.kind ) and bound.kind = "restrictions" then restr := bound.restr; fi;
     S := F0!.S; p := F0!.p;
     h := FS_AutHandle( P );
     M := h.model;
@@ -1018,6 +1090,8 @@ InstallGlobalFunction( FS_BorelCompatibleCandidates, function( arg )
     W := Normalizer( M, T );
     NW := Normalizer( W, AutB );
     res := [];
+    # with restriction groups: the candidates found, by N_A(T) (sorted keys)
+    Ykeys := []; Ybuckets := [];
     for A in classcands do
         if HasFSSylowNormalizer( A ) then
             NA := FSSylowNormalizer( A );
@@ -1026,6 +1100,50 @@ InstallGlobalFunction( FS_BorelCompatibleCandidates, function( arg )
             SetFSSylowNormalizer( A, NA );
         fi;
         if Size( NA ) mod Size( AutB ) <> 0 then continue; fi;
+        if restr <> fail and Size( NA ) <= 5000 and ForAll( restr, X -> Size( X ) <= 20000 ) then
+            # the conjugates A^g, g in W, with Aut_B(P) <= N_{A^g}(T) <= Res for
+            # some restriction group Res: for each subgroup Y of a Res with
+            # Aut_B(P) <= Y and Y = NA^g, the conjugates of A^g under N_W(Y)
+            # (subgroups Y are compared by their sorted element lists)
+            inv := Collected( List( AsList( NA ), Order ) );
+            done := [];
+            ninv := 0;
+            for Res in restr do
+                if Size( Res ) mod Size( NA ) <> 0 then continue; fi;
+                if Size( Res ) = Size( NA ) then
+                    cls := [ Res ];
+                else
+                    cls := Filtered( List( ConjugacyClassesSubgroups( Res ), Representative ), U -> Size( U ) = Size( NA ) );
+                    cls := Concatenation( List( cls, U -> AsList( ConjugacyClassSubgroups( Res, U ) ) ) );
+                fi;
+                for Y in cls do
+                    if not IsSubset( Y, AutB ) then continue; fi;
+                    key := AsSSortedList( Y );
+                    if key in done then continue; fi;
+                    AddSet( done, key );
+                    if Collected( List( key, Order ) ) <> inv then continue; fi;
+                    w := RepresentativeAction( W, NA, Y );
+                    if w = fail then continue; fi;
+                    ninv := ninv + 1;
+                    cand := ConjugateSubgroup( A, w );
+                    NY := Normalizer( W, Y );
+                    tr := RightTransversal( NY, Normalizer( NY, cand ) );
+                    pos := PositionSorted( Ykeys, key );
+                    if pos > Length( Ykeys ) or Ykeys[pos] <> key then
+                        Add( Ykeys, key, pos ); Add( Ybuckets, [], pos );
+                    fi;
+                    for n in tr do
+                        found := ConjugateSubgroup( cand, n );
+                        if ForAny( Ybuckets[pos], K -> K = found ) then continue; fi;
+                        Add( Ybuckets[pos], found );
+                        if FS_CoreCompatible( F0, P, found ) then Add( res, found ); fi;
+                    od;
+                od;
+            od;
+            Info( InfoFusionSystems, 3, "FS_BorelCompatibleCandidates: |A| = ", Size( A ), ", |N_A(T)| = ", Size( NA ), ": ", ninv,
+                  " W-conjugates of N_A(T) in the ", Length( restr ), " restriction groups, ", Length( res ), " candidates so far" );
+            continue;
+        fi;
         if maxenough then
             if Size( NA ) <> Size( AutB ) then continue; fi;
             subs := [ NA ];
@@ -1045,6 +1163,8 @@ InstallGlobalFunction( FS_BorelCompatibleCandidates, function( arg )
             Info( InfoFusionSystems, 3, "FS_BorelCompatibleCandidates:   ", Length( tr ), " conjugates under N_W(Aut_B(P)), ", Length( res ), " candidates so far" );
             for n in tr do
                 found := ConjugateSubgroup( cand, n );
+                # large restriction groups: test the extension axiom directly
+                if restr <> fail and not ForAny( restr, X -> IsSubset( X, Normalizer( found, T ) ) ) then continue; fi;
                 if ForAny( res, K -> K = found ) then continue; fi;
                 if FS_CoreCompatible( F0, P, found ) then Add( res, found ); fi;
             od;

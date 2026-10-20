@@ -165,13 +165,70 @@ end );
 
 #############################################################################
 ##
+#F  FS_SubsystemRestrictions( <S>, <borel>, <P>, <N>, <Qs>, <cands> )
+##
+##  Restriction groups for the extension axiom at P (N = N_S(P)) when a
+##  proto-essential subgroup larger than N contains a B-conjugate of N.
+##  By Alperin's theorem every F-automorphism of N is a composite of
+##  restrictions of automorphisms of S and of essential subgroups of order
+##  at least |N|; so Aut_F(N) is the automizer of N in the system generated
+##  by Aut_F(S) (borel) and the automizers of the essential subgroups among
+##  Qs (the live proto-essentials of order >= |N|, with their Borel
+##  compatible candidates cands).  For each choice (each member of Qs absent
+##  or with one of its candidates) the restriction to P of the stabilizer of
+##  P in that automizer is returned, as subgroups of the model of Aut(P).
+##  Returns fail if there are more than FS_Options.subsystemBound choices or
+##  a restriction group is all of N_{Aut(P)}(T) (no restriction).
+##
+InstallGlobalFunction( FS_SubsystemRestrictions, function( S, borel, P, N, Qs, cands )
+    local hP, hN, choices, restr, c, ess, auts, k, Fc, G, St, Res, W, T, F0, autgens;
+    choices := Product( List( cands, l -> Length( l ) + 1 ) );
+    if choices > FS_Options.subsystemBound then
+        Info( InfoFusionSystems, 2, "FS_SubsystemRestrictions: ", choices, " choices of overgroup automizers, bound not used" );
+        return fail;
+    fi;
+    hP := FS_AutHandle( P ); hN := FS_AutHandle( N );
+    F0 := FusionSystem( S, borel.gens, [], [] );
+    T := FS_AutSubgroup( hP, FS_AutSGenerators( F0, P ) );
+    if IsBound( hP.closureNT ) and hP.closureNT.T = T then
+        W := hP.closureNT.W;
+    else
+        W := Normalizer( hP.model, T );
+        hP.closureNT := rec( T := T, W := W );
+    fi;
+    restr := [];
+    for c in Cartesian( List( cands, l -> [ 0 .. Length( l ) ] ) ) do
+        ess := []; auts := [];
+        for k in [ 1 .. Length( Qs ) ] do
+            if c[k] = 0 then continue; fi;
+            Add( ess, Qs[k] );
+            Add( auts, List( GeneratorsOfGroup( cands[k][ c[k] ] ), x -> FS_AsHom( FS_AutHandle( Qs[k] ).from( x ), Qs[k] ) ) );
+        od;
+        Fc := FusionSystem( S, borel.gens, ess, auts );
+        autgens := Concatenation( FS_AutSGenerators( Fc, N ), FS_AutFGenerators( Fc, N ) );
+        G := SubgroupNC( hN.model, Concatenation( [ One( hN.model ) ], List( autgens, a -> hN.to( FS_AsHom( a, N ) ) ) ) );
+        St := Stabilizer( G, P, function( X, a ) return ImagesSet( hN.from( a ), X ); end );
+        Res := SubgroupNC( hP.model, Concatenation( [ One( hP.model ) ], List( GeneratorsOfGroup( St ), a -> hP.to( FS_RestrictAut( hN.from( a ), P ) ) ) ) );
+        if Size( Res ) = Size( W ) then
+            Info( InfoFusionSystems, 2, "FS_SubsystemRestrictions: a restriction group is N_{Aut(P)}(T), bound not used" );
+            return fail;
+        fi;
+        if not ForAny( restr, X -> Size( X ) = Size( Res ) and X = Res ) then Add( restr, Res ); fi;
+    od;
+    Info( InfoFusionSystems, 2, "FS_SubsystemRestrictions: ", choices, " choices, ", Length( restr ), " restriction groups, orders ", Collected( List( restr, Size ) ),
+          ", |N_{Aut(P)}(T)| = ", Size( W ) );
+    return restr;
+end );
+
+#############################################################################
+##
 #F  FS_FusionSystemsForBorel( <S>, <borel>, <proto>, <classcands>, <opts> )
 ##
 InstallGlobalFunction( FS_FusionSystemsForBorel, function( S, borel, proto, classcands, opts )
     local p, F0, hS, cplElts, Pess, Pinv, Plabel, Ptheta, i, j, k, pos, P, cand, candsrc, candmax, order, changed, maxenough, N, hP, hQ, theta,
           A0, Nrm, nrmauts, perms, perm, a, img, Pi, subsets, D, results, Ess, lists, stabgens, alpha, sig, act,
           tuples, nt, idx, t, orbrep, uf, find, union, tup, imgtup, c, s, Aimg, F, essauts, r, kept, iso, t0, total, nsat,
-          prod, ok, SdS, deferred, progress, bound, over;
+          prod, ok, SdS, deferred, progress, bound, over, L, restr;
     p := PrimePGroup( S );
     hS := FS_AutHandle( S );
     F0 := FusionSystem( S, borel.gens, [], [] );
@@ -255,9 +312,15 @@ InstallGlobalFunction( FS_FusionSystemsForBorel, function( S, borel, proto, clas
                 if not maxenough then break; fi;
             od;
             if cand[j] <> fail and candmax[j] = maxenough then continue; fi;
-            # closure data and N_S(P) inside another proto-essential P': the
-            # candidates of P' bound |N_{Aut_F(P)}(T)| (extension axiom), so
-            # wait for them and pass the bound
+            # closure data and N = N_S(P) inside another proto-essential P':
+            # by the extension axiom N_{Aut_F(P)}(T) lies in the restriction
+            # to P of N_{Aut_F(N)}(P).  If every such P' is N itself, then
+            # Aut_F(N) is a candidate of P' or Aut_B(N), so wait for the
+            # candidates of P' and pass them; otherwise (an overgroup larger
+            # than N, through which Aut_F(N) can receive further
+            # automorphisms, or a B-conjugate of N other than N) Aut_F(N) is
+            # the automizer of N in the subsystem generated by Aut_F(S) and
+            # the essential subgroups of order >= |N| (Alperin)
             bound := fail;
             if not maxenough and IsRecord( candsrc[j] ) and IsBound( candsrc[j].kind ) and candsrc[j].kind = "closures" then
                 over := [];
@@ -266,8 +329,28 @@ InstallGlobalFunction( FS_FusionSystemsForBorel, function( S, borel, proto, clas
                     if Size( Pess[k] ) < Size( N ) then continue; fi;
                     if ForAny( cplElts, c -> FS_IsConjugateInto( S, ImagesSet( c, N ), Pess[k] ) ) then Add( over, k ); fi;
                 od;
+                # (the overgroups are larger than P, so waiting cannot cycle; once
+                # their candidates are known, those without candidates drop out)
                 if ForAny( over, k -> cand[k] = fail ) then deferred := true; continue; fi;
-                bound := rec( kind := "overgroups", list := List( over, k -> rec( P := Pess[k], cands := cand[k] ) ) );
+                if ForAll( over, k -> Pess[k] = N ) then
+                    bound := rec( kind := "overgroups", list := List( over, k -> rec( P := Pess[k], cands := cand[k] ) ) );
+                else
+                    # Aut_F(N) from the automizers of the essential subgroups of
+                    # order >= |N| (FS_SubsystemRestrictions), else Aut_F(N) <= Aut(N)
+                    L := Filtered( [ 1 .. Length( Pess ) ], k -> k <> j and Size( Pess[k] ) >= Size( N )
+                                   and not ( cand[k] <> fail and Length( cand[k] ) = 0 ) );
+                    if ForAny( L, k -> cand[k] = fail ) then deferred := true; continue; fi;
+                    if not IsBound( FS_Diagnostics.normaliserBounds ) then FS_Diagnostics.normaliserBounds := 0; fi;
+                    FS_Diagnostics.normaliserBounds := FS_Diagnostics.normaliserBounds + 1;
+                    Info( InfoFusionSystems, 2, "  proto-essential of order ", Size( Pess[j] ), ": overgroups of orders ",
+                          List( over, k -> Size( Pess[k] ) ), " of N_S(P) of order ", Size( N ), ", bound from the subsystems" );
+                    restr := FS_SubsystemRestrictions( S, borel, Pess[j], N, Pess{ L }, cand{ L } );
+                    if restr = fail then
+                        bound := rec( kind := "normaliser", N := N );
+                    else
+                        bound := rec( kind := "restrictions", restr := restr );
+                    fi;
+                fi;
             fi;
             cand[j] := FS_BorelCompatibleCandidates( F0, Pess[j], candsrc[j], maxenough, bound );
             candmax[j] := maxenough; progress := true;
