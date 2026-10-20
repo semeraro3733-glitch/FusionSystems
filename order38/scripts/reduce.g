@@ -673,6 +673,15 @@ FS38_Cheap := function( S )
         fi;
     od;
     FS38_Timers.charS := FS38_Timers.charS + Runtime() - t;
+    # (R3a) a single candidate E, normal in S.  Every essential subgroup of
+    # a saturated fusion system F on S with O_3(F) = 1 is S-conjugate to a
+    # candidate, hence equal to E; Aut_F(S) permutes the essential
+    # subgroups, so E is invariant under Aut_F(S) and under Aut_F(E), and
+    # E <= O_3(F) by Alperin's theorem (with no essential subgroup at all,
+    # S <= O_3(F)).  Checked after (R3), (R3') so that their reasons are kept.
+    if Length( res ) = 1 and IsNormal( S, res[1].E ) then
+        return rec( status := "reject", reason := "a single candidate essential subgroup, normal in S", cands := res );
+    fi;
     result := rec( status := "survive", cands := res,
                    inv := [ Size( Z ), NilpotencyClassOfGroup( S ), RankPGroup( S ), Exponent( S ),
                             Size( DerivedSubgroup( S ) ), Size( FrattiniSubgroup( S ) ) ] );
