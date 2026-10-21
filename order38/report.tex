@@ -616,6 +616,38 @@ Stage 1b has so far rejected every survivor it was given except those
 listed in Section~\ref{sec:results}, mostly by the characteristic subgroup
 test (R5), then by the generation test (R6).
 
+\paragraph{Layout of the library.}  The groups of order $3^8$ are numbered
+in blocks of constant rank $d(S)=\dim S/\Phi(S)$ and lower exponent-$3$
+class $c$ (\texttt{RankPGroup}, \texttt{PClassPGroup}).  The blocks were
+found by sampling every $500$ numbers and bisecting at each change
+(\texttt{library\_layout.g}):
+\begin{center}
+\small
+\begin{tabular}{rrrr|rrrr}
+\toprule
+$(d,c)$ & first & last & groups & $(d,c)$ & first & last & groups\\
+\midrule
+$(1,8)$ & $1$ & $1$ & $1$ & $(4,3)$ & $285\,048$ & $779\,713$ & $494\,666$\\
+$(2,3)$ & $2$ & $59$ & $58$ & $(4,4)$ & $779\,714$ & $802\,056$ & $22\,343$\\
+$(2,4)$ & $60$ & $545$ & $486$ & $(4,5)$ & $802\,057$ & $802\,107$ & $51$\\
+$(2,5)$ & $546$ & $1\,888$ & $1\,343$ & $(5,2)$ & $802\,108$ & $1\,380\,585$ & $578\,478$\\
+$(2,6)$ & $1\,889$ & $2\,218$ & $330$ & $(5,3)$ & $1\,380\,586$ & $1\,395\,381$ & $14\,796$\\
+$(2,7)$ & $2\,219$ & $2\,227$ & $9$ & $(5,4)$ & $1\,395\,382$ & $1\,395\,461$ & $80$\\
+$(3,2)$ & $2\,228$ & $2\,231$ & $4$ & $(6,2)$ & $1\,395\,462$ & $1\,396\,027$ & $566$\\
+$(3,3)$ & $2\,232$ & $218\,978$ & $216\,747$ & $(6,3)$ & $1\,396\,028$ & $1\,396\,066$ & $39$\\
+$(3,4)$ & $218\,979$ & $259\,499$ & $40\,521$ & $(7,2)$ & $1\,396\,067$ & $1\,396\,076$ & $10$\\
+$(3,5)$ & $259\,500$ & $261\,662$ & $2\,163$ & $(8,1)$ & $1\,396\,077$ & $1\,396\,077$ & $1$\\
+$(3,6)$ & $261\,663$ & $261\,686$ & $24$ & & & & \\
+$(4,2)$ & $261\,687$ & $285\,047$ & $23\,361$ & & & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+The maximal class groups are in the block $(2,7)$; the Sylow $3$-subgroup
+of $\Alt(18)$ and the direct products of two groups of order $81$ in the
+block $(4,3)$; the direct products $3^{1+2}_+\times B$ with $|B|=3^5$ in
+the blocks $(4,4)$ and $(5,3)$ (Section~\ref{sec:prod27}).  The sweep
+processes the library in increasing order.
+
 \section{The surviving groups}\label{sec:groups}
 \textcolor{red}{[to be filled in]}
 
@@ -1487,9 +1519,14 @@ $\gamma_1(S)$: $\{E',V\}$ and $\{V\}$, where $E$, $V$ are an extraspecial
 and a rank two subgroup with $\Out_\F\cong\GL_2(3)$ and $E'$ is an
 $\F$-class of extraspecial subgroups consisting of two $S$-classes with
 $\Out_\F(E')\cong\SL_2(3)$); the groups of order $3^5$ and $3^7$ are the
-Sylow $3$-subgroups of $G_2(q)$, ${}^3D_4(q)$ and ${}^2F_4(q)$ for
-$9\,\|\,q\mp1$, respectively $27\,\|\,q\mp1$, which realise some of these
-systems (not pursued here).  For even $r$ the subgroup $\gamma_1(S)$ is never
+Sylow $3$-subgroups of $G_2(q)$ and ${}^2F_4(q)$ (and of $\mathrm{PGL}_3(q)$,
+$\mathrm{PGU}_3(q)$) for $9\,\|\,q\mp1$, respectively $27\,\|\,q\mp1$
+(${}^3D_4(q)$, listed here in an earlier version, has $v_3(|{}^3D_4(q)|)=
+2v_3(q^2-1)+2$, even).  For order $3^5$ the systems are identified in
+Section~\ref{sec:prod27}: the system with essential subgroups $\{V\}$ is
+$\F_S(\mathrm{PGU}_3(8){:}2)$, the one with $\gamma_1(S)$, $E$, $E'$ is
+$\F_S({}^2F_4(8))$, the other five are exotic, and $G_2(q)$ has
+$O_3(\F_S(G_2(q)))\ne1$.  For even $r$ the subgroup $\gamma_1(S)$ is never
 essential (in accordance with \cite[Lemma~4.4]{PS19}; indeed for $r$ even
 $\gamma_1(S)$ is not homocyclic and $\Aut(\gamma_1(S))$ has a normal Sylow
 $3$-subgroup), the five groups with elements of order $3$ outside
@@ -2261,6 +2298,176 @@ for $\mathcal Y_1$, $\mathcal Y_5$ and $3^{1+2}_+$, $V_2$, $V_3$ for
 $\mathcal Y_4$) gives a set of essential subgroups which none of these
 products has.  \emph{So the systems with an exotic constituent are exotic,
 and the others are the realised systems listed above.}
+
+\subsection{Direct products $3^{1+2}_+\times B$ with $|B|=3^5$ (library numbers $798\,624$, $1\,387\,745$)}\label{sec:prod27}
+A product $\F_A\times\F_B$ of saturated fusion systems has $O_3=1=O^3$
+only if both constituents have, and an abelian group carries no such system;
+so besides the six products of two groups of order $81$
+(Section~\ref{sec:products81}) the only direct products of order $3^8$
+carrying products of reduced systems are $3^{1+2}_+\times B$ with $B$ one of
+the two groups of order $3^5$ with reduced systems, \texttt{SmallGroup(243,26)}
+($7$ systems) and \texttt{SmallGroup(243,51)}${}\cong C_3\times(C_3\wr C_3)$
+($9$ systems), Section~\ref{sec:strategy}.  As \texttt{IdGroup} is not
+available for order $3^8$, the two products were located in the blocks
+$(d,c)=(4,4)$ and $(5,3)$ of the library (table in
+Section~\ref{sec:statistics}) by their invariants (order of the centre,
+abelian invariants, number of conjugacy classes: $9$, $3^4$, $385$ and
+$27$, $3^5$, $561$) and identified by \texttt{IsomorphismGroups}, respectively
+by \texttt{DirectFactorsOfGroup} (whose output $C_3$, $3^{1+2}_+$,
+$C_3\wr C_3$ proves the isomorphism by Krull--Schmidt; the isomorphism
+test itself ran out of memory): \emph{$3^{1+2}_+\times\texttt{SmallGroup(243,26)}
+=\texttt{SmallGroup(6561,798624)}$ and $3^{1+2}_+\times
+\texttt{SmallGroup(243,51)}=\texttt{SmallGroup(6561,1387745)}$}.  Both lie
+beyond the current position of the sweep and were treated in advance with
+the script \texttt{reference\_products.g} (Stage 2 on the group and the
+construction of the product and diagonal systems from the factors; option
+\texttt{first} for the three indecomposable factors of $1\,387\,745$).
+
+\paragraph{The systems on the factors}
+(\texttt{scripts/reference\_factors.g}, \texttt{check\_243\_26\_subsystems.g},
+\texttt{strongly\_closed\_243.g}, \texttt{oprime\_automisers\_243\_51.g}; in the
+logs \texttt{products\_}$n$\texttt{.log} the systems on the first factor are
+called $A_i$ and those on the second $B_i$).
+
+(a) On $3^{1+2}_+$ there are four systems (Ruiz--Viruel), all realised:
+$\mathcal E_1=\F(\PSL_3(3))=\F(M_{12})$ ($\Out_\F(S)\cong C_2^2$, two
+$\F$-classes of essential subgroups $3^2$ with $\Out_\F\cong\GL_2(3)$),
+$\mathcal E_2=\F({}^2F_4(2)')$ ($D_8$, two $\F$-classes of two $S$-classes),
+$\mathcal E_3=\F(\Aut(\PSL_3(3)))=\F(\Aut(M_{12}))$ ($D_8$, one $\F$-class of
+two), $\mathcal E_4=\F({}^2F_4(2))$ ($SD_{16}$, one $\F$-class of four),
+computed from \texttt{PSL(3,3)}, \texttt{MathieuGroup(12)}, their
+automorphism groups and \texttt{PrimitiveGroup(1755,1)},
+\texttt{PrimitiveGroup(1755,2)}; pairs of index $2$:
+$\mathcal E_1<\mathcal E_3$, $\mathcal E_2<\mathcal E_4$.  None has a
+proper non-trivial strongly closed subgroup.
+
+(b) On $B=\texttt{SmallGroup(243,26)}$ (maximal class, $\gamma_1(B)\cong
+C_9^2$, all elements outside $\gamma_1(B)$ of order $3$), with $E$, $E'$,
+$V$ as in Section~\ref{sec:maxclasslit} ($E\cong E'\cong3^{1+2}_+$, $E'$ an
+$\F$-class of two $S$-classes, $V\cong3^2$), all with
+$\Out_\F(B)\cong C_2^2$:
+\begin{center}
+\small
+\begin{tabular}{lll}
+\toprule
+& essential subgroups & \\
+\midrule
+$\mathcal B_1$ & $\gamma_1$ ($\GL_2(3)$), $E$ ($\GL_2(3)$), $E'$ ($\SL_2(3)$) & $\F({}^2F_4(8))$\\
+$\mathcal B_2$ & $\gamma_1$, $E'$, $V$ ($\GL_2(3)$) & exotic\\
+$\mathcal B_3$ & $\gamma_1$, $V$ & exotic\\
+$\mathcal B_4$ & $\gamma_1$, $E'$ & exotic\\
+$\mathcal B_5$ & $E'$, $V$ & exotic\\
+$\mathcal B_6$ & $\gamma_1$, $E$ & exotic\\
+$\mathcal B_7$ & $V$ & $\F(\mathrm{PGU}_3(8){:}2)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+$\mathcal B_7=\F_B(\mathrm{PGU}_3(8){:}2)$ (the $2$ the field automorphism of
+order $2$; \texttt{IsIsomorphicFusionSystems}; $\F(\mathrm{PGU}_3(8))$ has
+$O^3\ne\F$), and $\mathcal B_7$ is the only one of the seven with a proper
+non-trivial strongly closed subgroup, $\Syl_3(\PSU_3(8))\cong
+\texttt{SmallGroup(81,9)}$.  The system of $\mathrm{SU}_3(8){:}2$ has
+$O_3\ne1$ (the centre of $\mathrm{SU}_3(8)$) and essential subgroups
+$E$ ($\GL_2(3)$) and $E'$ ($\SL_2(3)$); \emph{$\mathcal B_1$ is the only one
+of the seven systems containing an $\Aut(B)$-conjugate of
+$\F_B(\mathrm{SU}_3(8){:}2)$} (test of $\Aut_{\F'}(P)\le\Aut_{\mathcal
+B_i}(P)$ for the generating automisers, over the $27$ cosets of
+$\Aut_{\mathcal B_i}(B)$ in $\Aut(B)$), while six of them contain a
+conjugate of $\F_B(\mathrm{PGU}_3(8){:}2)$ (in $\mathcal B_1$ the subgroup
+$V$ is $\F$-conjugate to the non-centric $\Omega_1(\gamma_1)$, so it is not
+essential there).  The simple groups with Sylow $3$-subgroup $B$ are
+$G_2(q)$ with $9\,\|\,q\mp1$ and ${}^2F_4(2^m)$ with $9\,\|\,2^m+1$: by
+the orders listed in Section~\ref{sec:simple} these are the only groups of
+Lie type in cross characteristic with $|L|_3=3^5$ and Sylow $3$-subgroups of
+rank two (the classical groups with $|L|_3=3^5$, e.g.\ $\PSL_5(q)$,
+$\PSp_8(q)$, $\mathrm P\Omega_8^+(q)$, have rank $4$, see (c)); no
+alternating group (for $n\ge12$ the Sylow $3$-subgroup is
+$C_3\times(C_3\wr C_3)$), no group in characteristic $3$ other than
+$\PSL_2(3^5)$ (abelian) and no sporadic group other than $J_3$ (of
+$3$-rank $3$) has $|L|_3=3^5$.  For $L={}^2F_4(8)$: by Malle's list of maximal
+subgroups $L$ contains $\mathrm{SU}_3(8){:}2$ and $9^2{:}\GL_2(3)$, both
+of order divisible by $3^5$ (\textcolor{red}{recalled, the paper being not
+accessible from the computing environment}); so $\F_B(L)$ contains copies
+of $\F_B(\mathrm{SU}_3(8){:}2)$ and of $\Aut_\F(\gamma_1)\cong\GL_2(3)$;
+then $\gamma_1$ and $E$ are essential, $O_3(\F_B(L))$ lies in
+$\gamma_1\cap E=\Omega_1(\gamma_1)$ and is invariant under $\Aut_\F(E)$ and
+$\Aut_\F(\gamma_1)$, which have no common non-trivial invariant subgroup
+there, so $\F_B(L)$ is reduced, and it is $\mathcal B_1$.  The groups
+${}^2F_4(2^m)$, $9\,\|\,2^m+1$, contain ${}^2F_4(8)$ with the same Sylow
+$3$-subgroup, so their systems contain $\mathcal B_1$ and equal it, and so
+do the systems of their extensions of index prime to $3$.  For $L=G_2(q)$
+the subgroup $\Z(B)$ is weakly closed: $B$ lies in $\mathrm{SL}_3^\pm(q)$, a
+generator $z$ of $\Z(B)$ is the scalar $\omega I_3$, and the elements of order $3$
+of $B$ conjugate to $z$ in $G_2(q)$ have no eigenvalue $1$ on the natural
+$3$-dimensional module (their eigenvalue $1$ on the $7$-dimensional module
+$1\oplus3\oplus3^*$ has multiplicity $1$), which leaves only $z^{\pm1}$;
+so $\Z(B)\trianglelefteq\F_B(G)$ for every $G$ with $G_2(q)\le G\le\Aut(G_2(q))$.
+Now let $G$ realise $\mathcal B_i$, $2\le i\le6$, with $O_{3'}(G)=1$; then
+$O_3(G)=1$, $F^*(G)=E(G)$ has order divisible by $3$, and $T=B\cap E(G)$ is
+a non-trivial strongly closed subgroup, so $T=B$; as $B$ is indecomposable,
+$E(G)=L$ is simple with Sylow $3$-subgroup $B$ and $|G:L|$ is prime to $3$,
+which gives $\mathcal B_1$ or $O_3\ne1$.  \emph{So $\mathcal B_2,\dots,\mathcal
+B_6$ are exotic}, and the realised systems on $B$ are $\mathcal B_1$ and
+$\mathcal B_7$ (granting the two subgroups of ${}^2F_4(8)$; without them
+at most one of $\mathcal B_1,\dots,\mathcal B_6$ is realised).
+
+(c) On $C=\texttt{SmallGroup(243,51)}=C_3\times(C_3\wr C_3)$ the nine systems
+have the essential subgroups and automisers below ($K\cong3^{1+2}_+\times
+C_3$ non-abelian of order $81$, $A_4=C_3\times3^3$ and $A_3=C_3\times3^2$
+abelian); none of them has a proper non-trivial strongly closed subgroup.
+\begin{center}
+\footnotesize
+\begin{tabular}{lllp{2.3cm}>{\raggedright\arraybackslash}p{3.4cm}}
+\toprule
+& $|\Out_\F(C)|$ & essential subgroups & $O^{3'}(\Out_\F(A_4))$ & realised by\\
+\midrule
+$\mathcal C_1$ & $4$ & $K$ ($\GL_2(3)$), $A_4$ ($2^3{:}S_4$) & order $96$ & $\mathrm P\Omega_8^+(2)$\\
+$\mathcal C_2$ & $4$ & $A_4$ ($\GL_2(3)$), $A_3$ ($\GL_2(3)$) & $\SL_2(3)$ & exotic\\
+$\mathcal C_3$ & $4$ & $A_4$ ($2\times\Alt(5)$), $A_3$ ($\GL_2(3)$) & $\Alt(5)$ & exotic\\
+$\mathcal C_4$ & $4$ & $A_4$ ($Q_8{:}S_4$), $A_3$ ($\GL_2(3)$) & order $96$ & $\Alt(12)$, $\Alt(13)$\\
+$\mathcal C_5$ & $4$ & $K$ ($2\times\SL_2(3)$), $A_4$ ($S_5$) & $\Alt(5)$ & $\PSU_5(2)$, $\PSL_5(4)$\\
+$\mathcal C_6$ & $8$ & $K$ ($2\times\GL_2(3)$), $A_4$ ($2\times S_5$) & $\Alt(5)$ & $\PSU_5(2){:}2$, $\PSL_5(4){:}2$\\
+$\mathcal C_7$ & $8$ & $K$ ($2\times\GL_2(3)$), $A_4$ ($2^4{:}S_4$) & order $96$ & $\PSp_8(2)$, $\mathrm{SO}_8^+(2)$, $\PSL_8(2)$, $\PSL_9(2)$, $\mathrm P\Omega_{10}^+(2)$\\
+$\mathcal C_8$ & $8$ & $A_4$ ($2\times S_5$), $A_3$ ($2\times\GL_2(3)$) & $\Alt(5)$ & exotic\\
+$\mathcal C_9$ & $8$ & $A_4$ ($2^4{:}S_4$), $A_3$ ($2\times\GL_2(3)$) & order $96$ & $\Sym(12)$, $\Alt(14)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+($\PSL_5(4){:}2$ with the graph, the field or both automorphisms; $\PSL_8(2)$,
+$\PSL_9(2)$, $\mathrm P\Omega_{10}^+(2)$ also with the graph automorphism;
+the group of order $96$ is $(2^3{:}2^2){:}3$.)  Pairs of index $2$:
+$\mathcal C_1<\mathcal C_7$, $\mathcal C_3<\mathcal C_8$,
+$\mathcal C_4<\mathcal C_9$, $\mathcal C_5<\mathcal C_6$.  The simple groups
+with $|L|_3=3^5$ and Sylow $3$-subgroups of rank $4$ are, by the order
+formulas of Section~\ref{sec:simple} and the remarks in (b): $\Alt(12)$,
+$\Alt(13)$, $\Alt(14)$; $\PSL_5(q)$ ($3\,\|\,q-1$), $\PSU_5(q)$
+($3\,\|\,q+1$); $\PSL_8(q)$, $\PSL_9(q)$ ($3\,\|\,q+1$), $\PSU_8(q)$,
+$\PSU_9(q)$ ($3\,\|\,q-1$); $\PSp_8(q)$, $\Omega_9(q)$,
+$\mathrm P\Omega_8^+(q)$ ($3\,\|\,q^2-1$); $\mathrm P\Omega_{10}^+(q)$
+($3\,\|\,q+1$), $\mathrm P\Omega_{10}^-(q)$ ($3\,\|\,q-1$).  By
+\cite{BMO12}, as in paragraph~\ref{par:c3wrc3simple}, each family has one
+$3$-adic class, represented by the groups computed ($q=2$ or $4$; for
+$\Omega_9(q)$, $q$ odd, and the twisted groups the identification with
+$\PSp_8$, resp.\ the untwisted groups, is taken from \cite{BMO12}, recalled
+from memory), and their systems are $\mathcal C_1$, $\mathcal C_4$,
+$\mathcal C_5$, $\mathcal C_7$, $\mathcal C_9$.  If $G$ realises one of the
+nine systems with $O_{3'}(G)=1$, then as in (b) $T=C$; a decomposition
+$E(G)=L_1\times L_2$ would make $C\cap L_1$ a proper strongly closed
+subgroup, so $E(G)=L$ is simple with Sylow $3$-subgroup $C$ and $|G:L|$
+prime to $3$.  Then $\F_C(L)$ is a normal subsystem of index prime to $3$
+of $\F_C(G)$, with the same essential subgroups $E$ and the same groups
+$O^{3'}(\Aut_\F(E))$.  The systems $\mathcal C_2$, $\mathcal C_3$,
+$\mathcal C_8$ have the essential subgroups $A_4$, $A_3$ of $\mathcal C_4$
+and $\mathcal C_9$ only, but $O^{3'}(\Out_\F(A_4))$ is $\SL_2(3)$ or
+$\Alt(5)$ instead of the group of order $96$.  \emph{So $\mathcal C_2$,
+$\mathcal C_3$, $\mathcal C_8$ are exotic} (given the classification of the
+finite simple groups and \cite{BMO12}); the other six are realised.
+
+\paragraph{The systems on the products.}  \textcolor{red}{[Stage 2 and the
+construction from the factors are running.]}  The products
+$\mathcal E_a\times\mathcal B_b$ ($28$) and $\mathcal E_a\times\mathcal
+C_c$ ($36$) and the diagonal subsystems for the pairs of index $2$ on both
+sides are being built and matched with the Stage 2 systems.
 
 \subsection{Groups carrying no fusion system}
 \label{sec:class6none}
