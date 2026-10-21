@@ -941,29 +941,57 @@ InstallGlobalFunction( FS_CandidatesFromClosures, function( arg )
         elif bound <> fail then key := Concatenation( "b", String( bound ) );
         else key := "all"; fi;
         if restr <> fail then
-            # the p'-subgroups of the intersections of R with the restriction groups
-            # the p'-subgroups are collected up to R-conjugacy: R-conjugate Q
-            # give R-conjugate candidates K Q, and the Borel compatibility test
-            # considers all W-conjugates anyway; without this the number of
-            # candidates (and the cost of the compatibility tests) depended on
-            # the transport of the closure K from the look-up table
+            # The true automizer is A = K^w Q* (w in W) with N_A(T) = T Q*
+            # W-conjugate into a restriction group, so Q = Q*^(w^-1) ranges
+            # over the p'-subgroups of R = N_W(K) for which T Q is
+            # W-conjugate into some Res (not only those inside Res meet R:
+            # Res is not invariant under W).  For each p'-subgroup Q' of a
+            # Res and each coset R w of R in W with w Q' w^-1 <= R, take
+            # Q = w Q' w^-1; if there are too many cosets, all p'-subgroups of
+            # R whose order is compatible with some Res (the Borel
+            # compatibility test checks the W-conjugacy into Res).  The
+            # p'-subgroups are collected up to R-conjugacy: R-conjugate Q give
+            # R-conjugate candidates K Q, and the Borel compatibility test
+            # considers all W-conjugates anyway.
             Qs := [];
-            for Res in restr do
-                G2 := Intersection( Res, R );
-                # the p'-subgroups of G2 up to conjugacy (in a Hall p'-subgroup if
-                # G2 is soluble: up to G2-conjugacy each p'-subgroup lies in it)
-                if Size( G2 ) <= 10000 then
-                    lat := List( ConjugacyClassesSubgroups( G2 ), Representative );
-                elif IsSolvableGroup( G2 ) then
-                    lat := List( ConjugacyClassesSubgroups( HallSubgroup( G2, Difference( PrimeDivisors( Size( G2 ) ), [ p ] ) ) ), Representative );
+            if Index( W, R ) <= FS_Options.closureCosetBound then
+                cos := List( RightCosets( W, R ), Representative );
+                for Res in restr do
+                    # the p'-subgroups of Res up to Res-conjugacy (in a Hall
+                    # p'-subgroup if Res is soluble)
+                    if Size( Res ) <= 10000 then
+                        lat := List( ConjugacyClassesSubgroups( Res ), Representative );
+                    elif IsSolvableGroup( Res ) then
+                        lat := List( ConjugacyClassesSubgroups( HallSubgroup( Res, Difference( PrimeDivisors( Size( Res ) ), [ p ] ) ) ), Representative );
+                    else
+                        lat := List( ConjugacyClassesSubgroups( LatticeByCyclicExtension( Res, function( U ) return Size( U ) mod p <> 0; end ) ), Representative );
+                    fi;
+                    for Q0 in lat do
+                        if Size( Q0 ) mod p = 0 then continue; fi;
+                        for w in cos do
+                            if not ForAll( GeneratorsOfGroup( Q0 ), g -> w * g * w^-1 in R ) then continue; fi;
+                            Q := ConjugateGroup( Q0, w^-1 );
+                            if not ForAny( Qs, X -> Size( X ) = Size( Q ) and ( X = Q or IsConjugate( R, X, Q ) ) ) then Add( Qs, Q ); fi;
+                        od;
+                    od;
+                od;
+            else
+                if IsSolvableGroup( R ) then
+                    if not IsBound( d.hall ) then
+                        d.hall := HallSubgroup( R, Difference( PrimeDivisors( Size( R ) ), [ p ] ) );
+                        d.hallcls := List( ConjugacyClassesSubgroups( d.hall ), Representative );
+                    fi;
+                    lat := d.hallcls;
                 else
-                    lat := List( ConjugacyClassesSubgroups( LatticeByCyclicExtension( G2, function( U ) return Size( U ) mod p <> 0; end ) ), Representative );
+                    lat := List( ConjugacyClassesSubgroups( LatticeByCyclicExtension( R, function( U ) return Size( U ) mod p <> 0
+                               and ForAny( restr, Res -> Size( Res ) mod ( Size( T ) * Size( U ) ) = 0 ); end ) ), Representative );
                 fi;
                 for Q in lat do
                     if Size( Q ) mod p = 0 then continue; fi;
+                    if not ForAny( restr, Res -> Size( Res ) mod ( Size( T ) * Size( Q ) ) = 0 ) then continue; fi;
                     if not ForAny( Qs, X -> Size( X ) = Size( Q ) and ( X = Q or IsConjugate( R, X, Q ) ) ) then Add( Qs, Q ); fi;
                 od;
-            od;
+            fi;
         elif IsBound( d.Qs.( key ) ) then
             Qs := d.Qs.( key );
         else
