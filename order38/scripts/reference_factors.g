@@ -11,6 +11,8 @@
 ##        Sym(12), Alt(14), PSU5(2), PSU5(2):2, PSp8(2), POmega8+(2),
 ##        SO8+(2), PSL5(4) and its extensions by the graph and the field
 ##        automorphism;
+##    (4) for SmallGroup(243,51) also PSL8(2), PSL9(2), POmega10+(2) and
+##        their extensions by the graph automorphism;
 ##    (3) for SmallGroup(243,26): the fusion systems of SU3(8):2 and
 ##        PGU3(8):2 (the 2 the field automorphism of order 2), maximal
 ##        subgroups of 2F4(8) containing a Sylow 3-subgroup, to decide which
@@ -161,6 +163,20 @@ FS38_ReferenceFactors := function( arg )
         F := GroupFusionSystem( G[2], 3 );
         Say( "  F_S(", G[1], ") (|G| = ", Size( G[2] ), "): S = SmallGroup", IdGroup( F!.S ), ", O_3(F) = 1: ", IsOpFTrivial( F ), "; ", FS38_DescLine( FS38_Describe( F ) ), "\n" );
     od;
+    fi;
+    # (4) SmallGroup(243,51): the linear groups of dimension 8, 9 with
+    # 3 || q+1 (Sylow 3-subgroup of GL2(q) wr Sym(4)) and POmega10+(q) with
+    # 3 || q+1, at q = 2, and their extensions by the graph automorphism
+    if 4 in parts then
+    M := AllFusionSystems( SmallGroup( 243, 51 ) );
+    Say( "(4) ", Length( M ), " systems on SmallGroup(243,51)\n" );
+    Match( [ 243, 51 ], M, [
+        [ "PSL8(2)", function() return FS38_SLWithGraph( 8, 2, 2 ).L; end ],
+        [ "PSL8(2):2", function() return FS38_SLWithGraph( 8, 2, 2 ).Lgraph; end ],
+        [ "PSL9(2)", function() return FS38_SLWithGraph( 9, 2, 2 ).L; end ],
+        [ "PSL9(2):2", function() return FS38_SLWithGraph( 9, 2, 2 ).Lgraph; end ],
+        [ "POmega10+(2)", function() local G; G := GO( 1, 10, 2 ); return FS38_PermOnLines( DerivedSubgroup( G ), FS38_IsotropicVector( G, 10, 2, false ) ); end ],
+        [ "SO10+(2)", function() local G; G := GO( 1, 10, 2 ); return FS38_PermOnLines( G, FS38_IsotropicVector( G, 10, 2, false ) ); end ] ] );
     fi;
     Say( "DONE\n" );
     CloseStream( out );
