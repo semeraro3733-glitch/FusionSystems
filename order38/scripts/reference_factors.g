@@ -81,9 +81,14 @@ FS38_SLWithGraph := function( n, q, r )
     return gens;
 end;
 
-FS38_ReferenceFactors := function()
-    local out, Say, Match, M, U, G, H, F, t, A, SU38, GU38, v;
-    out := OutputTextFile( "/home/user/FusionSystems/order38/logs/reference_factors.log", false ); SetPrintFormattingStatus( out, false );
+# optional arguments: the parts to run (default [ 1, 2, 3 ]) and the first
+# reference group of part (2); with arguments the log is appended to
+FS38_ReferenceFactors := function( arg )
+    local out, Say, Match, M, U, G, H, F, t, A, SU38, GU38, v, parts, from2, refs2;
+    parts := [ 1, 2, 3 ]; from2 := 1;
+    if Length( arg ) > 0 then parts := arg[1]; fi;
+    if Length( arg ) > 1 then from2 := arg[2]; fi;
+    out := OutputTextFile( "/home/user/FusionSystems/order38/logs/reference_factors.log", Length( arg ) > 0 ); SetPrintFormattingStatus( out, false );
     Say := function( arg ) CallFuncList( AppendTo, Concatenation( [ out ], arg ) ); end;
     Match := function( id, M, refs )
         local names, R, G, F, hit, t, j;
@@ -105,6 +110,7 @@ FS38_ReferenceFactors := function()
         for j in [ 1 .. Length( M ) ] do Say( "  ", j, " [", JoinStringsWithSeparator( names[j], "; " ), "]: ", FS38_DescLine( FS38_Describe( M[j] ) ), "\n" ); od;
     end;
     # (1) 3^{1+2}_+
+    if 1 in parts then
     M := AllFusionSystems( SmallGroup( 27, 3 ) );
     Say( "(1) ", Length( M ), " systems on 3^{1+2}_+\n" );
     Match( [ 27, 3 ], M, [
@@ -114,24 +120,29 @@ FS38_ReferenceFactors := function()
         [ "Aut(M12)", function() return Image( IsomorphismPermGroup( AutomorphismGroup( MathieuGroup( 12 ) ) ) ); end ],
         [ "2F4(2)'", function() return PrimitiveGroup( 1755, 1 ); end ],
         [ "2F4(2)", function() return PrimitiveGroup( 1755, 2 ); end ] ] );
+    fi;
     # (2) SmallGroup(243,51) = C3 x (C3 wr C3)
+    if 2 in parts then
     t := Runtime();
     M := AllFusionSystems( SmallGroup( 243, 51 ) );
     Say( "(2) ", Length( M ), " systems on SmallGroup(243,51) (", Runtime() - t, " ms)\n" );
-    Match( [ 243, 51 ], M, [
+    refs2 := [
         [ "Alt(12)", function() return AlternatingGroup( 12 ); end ],
         [ "Sym(12)", function() return SymmetricGroup( 12 ); end ],
         [ "Alt(14)", function() return AlternatingGroup( 14 ); end ],
         [ "PSU5(2)", function() local G; G := SU( 5, 2 ); return FS38_PermOnLines( G, FS38_IsotropicVector( G, 5, 4, true ) ); end ],
         [ "PSU5(2):2", function() local G; G := SU( 5, 2 ); return FS38_PermOnLinesWithFrobenius( G, FS38_IsotropicVector( G, 5, 4, true ), 2 )[2]; end ],
         [ "PSp8(2)", function() local G; G := Sp( 8, 2 ); return FS38_PermOnLines( G, One( G )[1] ); end ],
-        [ "POmega8+(2)", function() local G; G := DerivedSubgroup( GO( 1, 8, 2 ) ); return FS38_PermOnLines( G, FS38_IsotropicVector( G, 8, 2, false ) ); end ],
+        [ "POmega8+(2)", function() local G; G := GO( 1, 8, 2 ); return FS38_PermOnLines( DerivedSubgroup( G ), FS38_IsotropicVector( G, 8, 2, false ) ); end ],
         [ "SO8+(2)", function() local G; G := GO( 1, 8, 2 ); return FS38_PermOnLines( G, FS38_IsotropicVector( G, 8, 2, false ) ); end ],
         [ "PSL5(4)", function() return FS38_SLWithGraph( 5, 4, 2 ).L; end ],
         [ "PSL5(4):2 (graph)", function() return FS38_SLWithGraph( 5, 4, 2 ).Lgraph; end ],
         [ "PSL5(4):2 (field)", function() return FS38_SLWithGraph( 5, 4, 2 ).Lfield; end ],
-        [ "PSL5(4):2^2", function() return FS38_SLWithGraph( 5, 4, 2 ).Lboth; end ] ] );
+        [ "PSL5(4):2^2", function() return FS38_SLWithGraph( 5, 4, 2 ).Lboth; end ] ];
+    Match( [ 243, 51 ], M, refs2{ [ from2 .. Length( refs2 ) ] } );
+    fi;
     # (3) SmallGroup(243,26): SU3(8):2 and PGU3(8):2
+    if 3 in parts then
     M := AllFusionSystems( SmallGroup( 243, 26 ) );
     Say( "(3) ", Length( M ), " systems on SmallGroup(243,26)\n" );
     for t in [ 1 .. Length( M ) ] do Say( "  B", t, ": ", FS38_DescLine( FS38_Describe( M[t] ) ), "\n" ); od;
@@ -150,6 +161,7 @@ FS38_ReferenceFactors := function()
         F := GroupFusionSystem( G[2], 3 );
         Say( "  F_S(", G[1], ") (|G| = ", Size( G[2] ), "): S = SmallGroup", IdGroup( F!.S ), ", O_3(F) = 1: ", IsOpFTrivial( F ), "; ", FS38_DescLine( FS38_Describe( F ) ), "\n" );
     od;
+    fi;
     Say( "DONE\n" );
     CloseStream( out );
 end;
