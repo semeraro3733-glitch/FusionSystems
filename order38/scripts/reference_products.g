@@ -15,6 +15,8 @@
 ##  matched with the Stage 2 systems on S.
 ##    FS38_ProductAnalysis( id[, opts] ) -> logs/products_<id>.log
 ##  opts.stage2 (default true): also run Stage 2 and match its systems;
+##  opts.first: for S with more than two indecomposable direct factors, the
+##  list of the IdGroups of the factors which form A (the others form B);
 ##  opts.strongly (default false): list the strongly closed subgroups of the
 ##  constructed systems (for the exoticity arguments), as orders of N, of
 ##  N meet A, N meet B and whether N = (N meet A)(N meet B).
@@ -63,6 +65,12 @@ FS38_ProductAnalysis := function( arg )
     Say := function( arg ) CallFuncList( AppendTo, Concatenation( [ out ], arg ) ); end;
     S := SmallGroup( 6561, id );
     D := DirectFactorsOfGroup( S );
+    # more than two indecomposable factors: opts.first lists the library
+    # numbers of the factors forming the first factor A, the others form B
+    if Length( D ) > 2 and IsBound( opts.first ) then
+        D := [ Filtered( D, x -> IdGroup( x ) in opts.first ), Filtered( D, x -> not IdGroup( x ) in opts.first ) ];
+        D := List( D, l -> Subgroup( S, Concatenation( List( l, GeneratorsOfGroup ) ) ) );
+    fi;
     if Length( D ) <> 2 then Say( "not a product of two factors: ", List( D, Size ), "\n" ); CloseStream( out ); return fail; fi;
     same := IdGroup( D[1] ) = IdGroup( D[2] );
     A := SmallGroup( IdGroup( D[1] ) );
