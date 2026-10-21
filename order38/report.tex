@@ -172,6 +172,26 @@ current state is summarised in Section~\ref{sec:status}.
   classification of D\'{\i}az--Ruiz--Viruel and Parker--Semeraro, with a
   table of the maximal class groups of orders $3^5$ to $3^8$, is in
   Section~\ref{sec:maxclasslit}.
+\item \textcolor{red}{Stage 2 error found and fixed (21 October, evening).}
+  On \texttt{SmallGroup(6561,798624)} $=3^{1+2}_+\times\texttt{SmallGroup(243,26)}$
+  Stage 2 found $14$ systems while the construction from the factors gives
+  $30$ saturated systems with $O_3=1=O^3$ (products of saturated systems are
+  saturated, so all $30$ exist); the $16$ missing ones are the products
+  with a constituent having an essential subgroup $V\cong3^2$.  The cause:
+  when the extension axiom bounds the candidates for $\Aut_\F(P)$ by
+  restriction groups $\mathrm{Res}$ (Section~\ref{sec:lookup},
+  paragraph~\ref{par:restr}), the $3'$-parts $Q$ of the closure candidates
+  $KQ$ were taken from $\mathrm{Res}\cap N_W(K)$ for a fixed closure $K$,
+  whereas the true automizer is $K^wQ^*$ with $w\in W=N_{\Aut(P)}(T)$ and
+  only a $W$-conjugate of $TQ^*$ need lie in $\mathrm{Res}$; candidates were
+  lost.  The error came in with the package change of 18 October, 13:16;
+  the $78$ Stage 2 results computed before are not affected, the other
+  $813$ are being recomputed with the corrected code (four parallel
+  processes, the sweep paused meanwhile), and the conclusions below which
+  rest on them (in particular the groups with no fusion system) are
+  provisional until the comparison is done.  The corrected Stage 2 does
+  find the automizers of the missing products on $798624$ (checked step by
+  step for $\mathcal E_3\times\mathcal B_7$).
 \item Current counts (21 October, 17:30): Stage 1a has processed
   $656\,000$ groups (complete up to library number $648\,000$, in the
   block of rank $4$ and $3$-class $3$ of the library, table in
