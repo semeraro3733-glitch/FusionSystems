@@ -199,18 +199,30 @@ current state is summarised in Section~\ref{sec:status}.
   minutes), and the package tests pass.  The corrected Stage 2 does
   find the automizers of the missing products on $798624$ (checked step by
   step for $\mathcal E_3\times\mathcal B_7$).
-\item Current counts (21 October, 17:30): Stage 1a has processed
-  $656\,000$ groups (complete up to library number $648\,000$, in the
-  block of rank $4$ and $3$-class $3$ of the library, table in
-  Section~\ref{sec:statistics}; still $9\,323$ survivors, none since
-  library number $582\,000$), Stage 1b all of them ($885$ survive), and
-  Stage 2 has results for all $885$ (and six groups treated directly).
-  The two remaining direct products which can carry products of reduced
-  systems, $3^{1+2}_+\times\texttt{SmallGroup(243,26)}=
-  \texttt{SmallGroup(6561,798624)}$ and $3^{1+2}_+\times
-  \texttt{SmallGroup(243,51)}=\texttt{SmallGroup(6561,1387745)}$, were
-  located ahead of the sweep and are being treated in advance; the systems
-  on their factors are identified (realised or exotic) in
+\item Current counts (22 October, 14:30): Stage 1a has processed
+  $714\,000$ groups ($51\%$; complete up to library number $709\,000$, in
+  the block of rank $4$ and $3$-class $3$ of the library, table in
+  Section~\ref{sec:statistics}); after none between library numbers
+  $582\,000$ and $704\,000$ there is a new dense band of survivors from
+  $704\,059$ on ($574$ so far, $9\,897$ in all), most of them ($509$) with
+  candidates a non-abelian $3^6$ and an elementary abelian $3^4$, both
+  with $|N_S(E):E|=9$.  Stage 1b (two processes, about $16$ seconds per
+  group) has done $274$ of the new ones and rejects $244$ of them ($241$
+  by R6: $[S,O^3(\Aut(S))]$ and the proto-essential subgroups do not
+  generate $S$; $3$ by R5); the $30$ others go to Stage 2.  Before this band: Stage 1b
+  $885$ survivors, all with Stage 2 results (recomputed with the corrected
+  code, above).  \emph{The two direct products $3^{1+2}_+\times B$ treated
+  ahead of the sweep} (Section~\ref{sec:prod27}):
+  $\texttt{798624}=3^{1+2}_+\times\texttt{SmallGroup(243,26)}$ carries $30$
+  systems ($10$ realised, $20$ exotic) and
+  $\texttt{1387745}=3^{1+2}_+\times\texttt{SmallGroup(243,51)}$ carries $44$
+  ($30$ realised, $14$ exotic); with them all direct products of order
+  $3^8$ carrying products of reduced systems are done.
+\item Previous counts (21 October, 17:30): Stage 1a had processed
+  $656\,000$ groups (complete up to library number $648\,000$; $9\,323$
+  survivors), Stage 1b all of them ($885$ survive), and Stage 2 had
+  results for all $885$ (and six groups treated directly); the systems
+  on the factors of $798\,624$ and $1\,387\,745$ were identified in
   Section~\ref{sec:prod27}.  Earlier state (21 October, 12:00): Stage 1a
   had processed $589\,000$ groups (complete up to library number
   $582\,000$; $9\,323$ survivors), Stage 1b $9\,315$ of the survivors
@@ -2545,22 +2557,97 @@ B_2,\dots,\mathcal B_6$ have other essential subgroups.
 
 \paragraph{The systems on $1\,387\,745=3^{1+2}_+\times C_3\times(C_3\wr C_3)$.}
 The construction from
-the factors (\texttt{logs/products\_1387745\_construction.log}) gives $44$
+the factors (log \texttt{products\_1387745\_}\allowbreak\texttt{construction.log}) gives $44$
 pairwise non-isomorphic saturated systems with $O_3=1=O^3$, and the
 corrected Stage 2 finds $44$ systems (\texttt{incomplete = false}, $7.3$
 hours; \texttt{logs/stage2\_1387745\_fix.log}), so these are all: the $36$ products $\mathcal
 E_a\times\mathcal C_c$ and $8$ diagonal subsystems of index $2$, one for
 each pair of index-$2$ pairs $\mathcal E_1<\mathcal E_3$, $\mathcal
 E_2<\mathcal E_4$ and $\mathcal C_1<\mathcal C_7$, $\mathcal C_3<\mathcal C_8$,
-$\mathcal C_4<\mathcal C_9$, $\mathcal C_5<\mathcal C_6$.  Of these, the
-products and diagonal systems with constituents among the realised
-$\mathcal C_1$, $\mathcal C_4$, $\mathcal C_5$, $\mathcal C_6$, $\mathcal
-C_7$, $\mathcal C_9$ are realised ($24+6=30$, by the direct products of the
-groups of (a) and (c) and their diagonal subgroups of index $2$), and the
-$14$ with a constituent $\mathcal C_2$, $\mathcal C_3$ or $\mathcal C_8$ are
-expected to be exotic by the argument above, with the groups
-$O^{3'}(\Out_\F(E))$ of (c) in place of the essential subgroups (to be
-completed with the strongly closed subgroups once Stage 2 is done).
+$\mathcal C_4<\mathcal C_9$, $\mathcal C_5<\mathcal C_6$ (in the log: the
+systems of index $2$ in $A_i\times B_j$, $i\in\{3,4\}$, $j\in\{6,\dots,9\}$).
+With $S=A'\times C$, $A'\cong3^{1+2}_+$, $C\cong\texttt{SmallGroup(243,51)}$:
+
+\emph{Strongly closed subgroups.}  Let $\F_1$, $\F_2$ be saturated systems
+on $S_1$, $S_2$ with $O^3(\F_i)=\F_i$ and no proper non-trivial strongly
+closed subgroups.  Then the proper non-trivial strongly closed subgroups
+of $\F_1\times\F_2$ are $S_1$ and $S_2$.  Indeed, let $T$ be strongly closed
+and $\pi_1(T)$ its projection to $S_1$.  For $(x,y)\in T$ and $\varphi\in
+\mathrm{Hom}_{\F_1}(\gen x,S_1)$ the morphism $\varphi\times\mathrm{id}$ of $\gen
+x\times\gen y$ maps $(x,y)$ to $(\varphi(x),y)\in T$; so $\pi_1(T)$ is strongly
+closed in $\F_1$, and $x^{-1}\varphi(x)\in T\cap S_1$.  If $\pi_1(T)=S_1$, then
+$T\cap S_1$ contains the focal subgroup of $\F_1$, which is $S_1$ since it
+contains the hyperfocal subgroup and $O^3(\F_1)=\F_1$; so $T=S_1\times(T\cap
+S_2)$ with $T\cap S_2$ strongly closed in $\F_2$.  If $\pi_1(T)=1$, then
+$T\le S_2$ is strongly closed in $\F_2$.  A diagonal system $\mathcal D$ of
+index $2$ in $\mathcal E_a\times\mathcal C_c$ contains the product of the
+subsystems of index $2$ ($\mathcal E_1\times\mathcal C_1$ in $\mathcal
+E_3\times\mathcal C_7$, etc.) and is contained in $\mathcal
+E_a\times\mathcal C_c$, so it has the same strongly closed subgroups.
+\emph{So for all $44$ systems the proper non-trivial strongly closed
+subgroups are $A'$ and $C$} (by (a) and (c)).  This agrees with the
+subgroups computed for the $30$ systems on $798\,624$ above: there
+$\mathcal B_7$ has the strongly closed subgroup $N_B$, and the lemma (with
+$T\cap S_2\in\{1,N_B,B\}$) gives $A'$, $B$, $N_B$, $A'\times N_B$.  (The
+direct computation for $1\,387\,745$ was stopped after $5.6$ hours of
+building the systems.)
+
+\emph{Realised} are the $30$ systems whose constituents are among the
+realised $\mathcal C_1$, $\mathcal C_4$, $\mathcal C_5$, $\mathcal C_6$,
+$\mathcal C_7$, $\mathcal C_9$: the $24$ products, by $L_a\times H$ with the
+groups $L_a$ of (a) and $H$ from the table in (c), and the $6$ diagonal
+systems for the pairs $\mathcal C_1<\mathcal C_7$, $\mathcal C_4<\mathcal
+C_9$, $\mathcal C_5<\mathcal C_6$, by the subgroups of index $2$ of
+$\Aut(\PSL_3(3))\times H$ and of ${}^2F_4(2)\times H$, $H=\mathrm{SO}_8^+(2)$,
+$\Sym(12)$, $\PSU_5(2){:}2$, containing $\PSL_3(3)\times H_0$, resp.\
+${}^2F_4(2)'\times H_0$ ($H_0=\Omega_8^+(2)$, $\Alt(12)$, $\PSU_5(2)$), and
+neither factor.
+
+\emph{Exotic} are the $14$ others: the $12$ products $\mathcal
+E_a\times\mathcal C_c$, $c\in\{2,3,8\}$, and the $2$ diagonal systems
+$\mathcal D$ for the pair $\mathcal C_3<\mathcal C_8$.  Let $G$ realise one
+of them with $O_{3'}(G)=1$.  Then $O_3(G)=1$, $F^*(G)=E(G)$ is a direct
+product of non-abelian simple groups $L_i$ of order divisible by $3$, and
+$S\cap E(G)=\prod_i(S\cap L_i)$.  The product of a $G$-orbit of components
+is normal in $G$, so its Sylow $3$-subgroup, a direct product of isomorphic
+groups $S\cap L_i$, is $A'$, $C$ or $S$; these have pairwise non-isomorphic
+Krull--Schmidt factors ($3^{1+2}_+$, $C_3$, $C_3\wr C_3$), so every
+component is normal in $G$ and every $S\cap L_i$ is one of $A'$, $C$, $S$.
+\begin{itemize}
+\item $T=S\cap E(G)=A'$: $E(G)=L$ with Sylow $3$-subgroup $3^{1+2}_+$, and
+  $S/A'\cong C$ embeds in $\Out(L)$, which has order prime to $3$ (as in
+  Section~\ref{sec:products81}).
+\item $T=C$: $E(G)=L$ with Sylow $3$-subgroup $C$, one of the groups listed
+  in (c), and $S/C\cong3^{1+2}_+$ embeds in $\Out(L)$.  But
+  $|\Out(L)|_3\le3$: $\Out(\Alt(n))$ is a $2$-group; for the groups of Lie
+  type in (c) the diagonal automorphisms have order dividing $5$, a power of
+  $2$, or $\gcd(9,q-1)$ for $\PSL_9(q)$, $3\nmid q-1$, resp.\ $\gcd(9,q+1)$
+  for $\PSU_9(q)$, $3\nmid q+1$; a field automorphism of order $3$ needs
+  $q=q_0^3$, and then $3\mid q\mp1$ forces $q_0\equiv\pm1\pmod 3$ and
+  $9\mid q\mp1$, against $3\,\|\,q\mp1$; the graph automorphisms have order
+  $2$, except the triality of $\mathrm P\Omega_8^+(q)$ (order $3$).
+\item $T=S$: as no simple group has Sylow $3$-subgroup $S$
+  (Section~\ref{sec:simple}), $E(G)=L_1\times L_2$ with $S\cap L_1=A'$,
+  $S\cap L_2=C$, and $\F_S(E(G))=\F_{A'}(L_1)\times\F_C(L_2)$ is a normal
+  subsystem of index prime to $3$, with the same essential subgroups and
+  the same groups $O^{3'}(\Aut_\F(E))$.  The essential subgroups containing
+  $A'$ are $A'\times E_2$, $E_2\in\{A_4,A_3\}$ the essential subgroups of
+  $\mathcal C_c$ (of $\mathcal C_8$ for $\mathcal D$), with
+  $O^{3'}(\Aut_\F(A'\times E_2))=O^{3'}(\Aut_{\mathcal E_a}(A'))\times
+  O^{3'}(\Aut_{\mathcal C_c}(E_2))$ (for $\mathcal D$, which has index $2$
+  in $\mathcal E_a\times\mathcal C_8$, the same group); its subgroup
+  centralising $A'$ is $O^{3'}(\Aut_{\mathcal C_c}(E_2))$.  Hence
+  $\F_C(L_2)$, one of $\mathcal C_1$, $\mathcal C_4$, $\mathcal C_5$,
+  $\mathcal C_7$, $\mathcal C_9$ by (c), would have the essential
+  subgroups $A_4$, $A_3$ with $O^{3'}(\Out(A_4))\cong\SL_2(3)$ or
+  $\Alt(5)$, which none of them has (in $\mathcal C_4$ and $\mathcal C_9$
+  it is the group of order $96$, and $\mathcal C_1$, $\mathcal C_5$,
+  $\mathcal C_7$ have the essential subgroup $K$).
+\end{itemize}
+So, given the classification of the finite simple groups and \cite{BMO12}
+(through (c)), \emph{the $14$ systems with a constituent $\mathcal C_2$,
+$\mathcal C_3$ or $\mathcal C_8$ are exotic and the other $30$ are
+realised.}
 
 \subsection{Groups carrying no fusion system}
 \label{sec:class6none}
