@@ -2,7 +2,7 @@
 # Stage 1a over all groups of order 3^8 in NPROC parallel GAP processes.
 # Resumable: each process appends to data/stage1a_<r>.txt and continues
 # after the last id it has written.
-#   usage: sh run_stage1a.sh [NPROC] [LAST]
+#   usage: [MEM=4g] sh run_stage1a.sh [NPROC] [LAST]   (MEM: GAP memory limit, default 2g)
 NPROC=${1:-4}
 LAST=${2:-1396077}
 DIR=$(cd "$(dirname "$0")/.." && pwd)
@@ -20,7 +20,7 @@ while [ $r -lt $NPROC ]; do
   if [ -s "$pidfile" ] && kill -0 "$(cat "$pidfile")" 2>/dev/null; then
     echo "process $r: still running (pid $(cat "$pidfile"))"
   elif [ $start -le $LAST ]; then
-    nohup gap -q -b -o 2g -l ";$DIR/../gap" -c "Read(\"$DIR/scripts/reduce.g\"); FS38_Run($start, $NPROC, $LAST, \"$out\", \"$prog\"); QUIT;" \
+    nohup gap -q -b -o ${MEM:-2g} -l ";$DIR/../gap" -c "Read(\"$DIR/scripts/reduce.g\"); FS38_Run($start, $NPROC, $LAST, \"$out\", \"$prog\"); QUIT;" \
       > "$DIR/logs/stage1a_$r.log" 2>&1 &
     echo $! > "$pidfile"
     echo "process $r: ids $start, $((start+NPROC)), ... <= $LAST (pid $!)"
