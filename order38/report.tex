@@ -185,14 +185,16 @@ current state is summarised in Section~\ref{sec:status}.
   whereas the true automizer is $K^wQ^*$ with $w\in W=N_{\Aut(P)}(T)$ and
   only a $W$-conjugate of $TQ^*$ need lie in $\mathrm{Res}$; candidates were
   lost.  The error came in with the package change of 18 October, 13:16;
-  the $78$ Stage 2 results computed before are not affected, the other
-  $813$ are being recomputed with the corrected code (four parallel
-  processes, the sweep paused meanwhile), and the conclusions below which
-  rest on them (in particular the groups with no fusion system) are
-  provisional until the comparison is done.  State on 22 October, 08:00:
-  $680$ of the $813$ recomputed ($24.8$ hours of computation), all with
-  the same result as before; the remaining $133$, the slowest ones, run in
-  four processes.  The corrected Stage 2 does
+  the $78$ Stage 2 results computed before are not affected, and the other
+  $813$ were recomputed with the corrected code (four parallel processes,
+  21 October, 21:00, to 22 October, 09:00, $25.9$ hours of computation
+  against $22.7$ before; script \texttt{rerun\_stage2\_fix.g}): \emph{all
+  $813$ give the same number of systems as before, none incomplete}, so the
+  error affected only $798\,624$ and $1\,387\,745$ among the groups
+  treated so far ($798\,624$ recomputed with the corrected code,
+  $1\,387\,745$ in progress, Section~\ref{sec:prod27}).  Regression checks of the corrected code:
+  \textcolor{red}{[running: the $70$ systems on the groups of order $3^6$,
+  the $25$ on $\Syl_3(\PSp_4(9))$.]}  The corrected Stage 2 does
   find the automizers of the missing products on $798624$ (checked step by
   step for $\mathcal E_3\times\mathcal B_7$).
 \item Current counts (21 October, 17:30): Stage 1a has processed
