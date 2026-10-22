@@ -2495,11 +2495,63 @@ $\Alt(5)$ instead of the group of order $96$.  \emph{So $\mathcal C_2$,
 $\mathcal C_3$, $\mathcal C_8$ are exotic} (given the classification of the
 finite simple groups and \cite{BMO12}); the other six are realised.
 
-\paragraph{The systems on the products.}  \textcolor{red}{[Stage 2 and the
-construction from the factors are running.]}  The products
-$\mathcal E_a\times\mathcal B_b$ ($28$) and $\mathcal E_a\times\mathcal
-C_c$ ($36$) and the diagonal subsystems for the pairs of index $2$ on both
-sides are being built and matched with the Stage 2 systems.
+\paragraph{The systems on $798\,624=3^{1+2}_+\times\texttt{SmallGroup(243,26)}$.}
+The construction from the factors (\texttt{logs/products\_798624.log})
+gives $30$ saturated systems with $O_3=1=O^3$, pairwise non-isomorphic:
+the $28$ products $\mathcal E_a\times\mathcal B_b$ and two diagonal
+subsystems of index $2$, in $\mathcal E_3\times\mathcal B_7$ (containing
+$\mathcal E_1\times\F_B(\mathrm{PGU}_3(8))$) and in $\mathcal
+E_4\times\mathcal B_7$ (containing $\mathcal E_2\times\F_B(\mathrm{PGU}_3(8))$);
+the corrected Stage 2 finds $30$ systems (\texttt{incomplete = false}, $27$
+minutes), so these are all.  (The first Stage 2 run, with the error
+described in Section~\ref{sec:status}, found $14$: it missed the $16$
+products with a constituent $\mathcal B_2$, $\mathcal B_3$, $\mathcal B_5$
+or $\mathcal B_7$, whose essential subgroups $3^{1+2}_+\times V$ received
+no automizer candidate.)  The proper non-trivial strongly closed subgroups
+of every one of the $30$ systems (\texttt{scripts/strongly\_closed\_products.g})
+are a direct factor $A'\cong3^{1+2}_+$ and $B$ (with $S=A'\times B$), and in
+the six systems with constituent $\mathcal B_7$ also $N_B\cong
+\texttt{SmallGroup(81,9)}$ (the Sylow $3$-subgroup of $\PSU_3(8)$) and
+$A'\times N_B$.
+\emph{Realised} are the $10$ systems with constituents in $\{\mathcal
+B_1,\mathcal B_7\}$: the products $\F(L_a)\times\F_B({}^2F_4(8))$ and
+$\F(L_a)\times\F_B(\mathrm{PGU}_3(8){:}2)$ for the groups $L_a$ of (a), and
+the two diagonal systems, realised by the subgroups of index $2$ of
+$\Aut(\PSL_3(3))\times\mathrm{PGU}_3(8){:}2$ and of ${}^2F_4(2)\times
+\mathrm{PGU}_3(8){:}2$ containing $\PSL_3(3)\times\mathrm{PGU}_3(8)$, resp.\
+${}^2F_4(2)'\times\mathrm{PGU}_3(8)$, and neither factor.
+\emph{Exotic} are the $20$ products $\mathcal E_a\times\mathcal B_b$,
+$2\le b\le6$: if $G$ realises one of them with $O_{3'}(G)=1$, then
+$T=S\cap E(G)$ is $A'$, $B$ or $S$.  $T=A'$ is impossible since the simple
+groups with Sylow $3$-subgroup $3^{1+2}_+$ have outer automorphism groups of
+order prime to $3$ (as in Section~\ref{sec:products81}); $T=B$ is
+impossible since the simple groups with Sylow $3$-subgroup $B$ ($G_2(q)$,
+${}^2F_4(2^m)$, (b)) have $|\Out(L)|_3\le3<|S:B|$; so $T=S$, and as no
+simple group has Sylow $3$-subgroup $S$ (Section~\ref{sec:simple}),
+$E(G)=L_1\times L_2$ with $S\cap L_1=A'$, $S\cap L_2=B$ (the strongly closed
+subgroups of these orders).  Then $\F_S(E(G))=\F_{A'}(L_1)\times\F_B(L_2)$
+is a normal subsystem of index prime to $3$ with the same essential
+subgroups, $A'\times E_2$ for the essential subgroups $E_2$ of $\mathcal B_b$
+and of $\F_B(L_2)$; but $\F_B(L_2)$ is $\mathcal B_1$ or has $O_3\ne1$ and only
+extraspecial essential subgroups ($G_2(q)$, (b)), and $\mathcal
+B_2,\dots,\mathcal B_6$ have other essential subgroups.
+
+\paragraph{The systems on $1\,387\,745=3^{1+2}_+\times C_3\times(C_3\wr C_3)$.}
+\textcolor{red}{[The corrected Stage 2 is running.]}  The construction from
+the factors (\texttt{logs/products\_1387745\_construction.log}) gives $44$
+saturated systems with $O_3=1=O^3$: the $36$ products $\mathcal
+E_a\times\mathcal C_c$ and $8$ diagonal subsystems of index $2$, one for
+each pair of index-$2$ pairs $\mathcal E_1<\mathcal E_3$, $\mathcal
+E_2<\mathcal E_4$ and $\mathcal C_1<\mathcal C_7$, $\mathcal C_3<\mathcal C_8$,
+$\mathcal C_4<\mathcal C_9$, $\mathcal C_5<\mathcal C_6$.  Of these, the
+products and diagonal systems with constituents among the realised
+$\mathcal C_1$, $\mathcal C_4$, $\mathcal C_5$, $\mathcal C_6$, $\mathcal
+C_7$, $\mathcal C_9$ are realised ($24+6=30$, by the direct products of the
+groups of (a) and (c) and their diagonal subgroups of index $2$), and the
+$14$ with a constituent $\mathcal C_2$, $\mathcal C_3$ or $\mathcal C_8$ are
+expected to be exotic by the argument above, with the groups
+$O^{3'}(\Out_\F(E))$ of (c) in place of the essential subgroups (to be
+completed with the strongly closed subgroups once Stage 2 is done).
 
 \subsection{Groups carrying no fusion system}
 \label{sec:class6none}
