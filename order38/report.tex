@@ -2680,8 +2680,46 @@ $E_2$), in \texttt{704148} and \texttt{704154} it is $C_9^2\times3^2$, so
 that the module $E_2$ is not available and $E\cong3^4$, with
 $\Out_\F(E)\in\{\SL_2(9),\SL_2(9).2,\text{order }2880\}$ and
 $\Out_\F(S)$ containing $C_8$, is the only essential subgroup.
-\textcolor{red}{[Strongly closed subgroups and exoticity: being computed
-(\texttt{scripts/exotic\_band704.g}).]}
+The eight systems on \texttt{704148} and \texttt{704154}:
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+$S$ & & $\Out_\F(S)$ & $\Out_\F(E)$\\
+\midrule
+\texttt{704148} & $\F_1$ & $C_8$ & $\SL_2(9)$\\
+ & $\F_2$, $\F_3$ & $SD_{16}$ & $\SL_2(9).2$ (two systems)\\
+ & $\F_4$ & $C_8\times C_2$ & $\SL_2(9).2$\\
+ & $\F_5$ & $C_2\times SD_{16}$ & order $2880$\\
+\midrule
+\texttt{704154} & $\F_1$ & $C_8$ & $\SL_2(9)$\\
+ & $\F_2$ & $C_8\times C_2$ & $\SL_2(9).2$\\
+ & $\F_3$ & $C_8{:}C_4$ & order $2880$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In all of them (\texttt{scripts/exotic\_band704.g},
+\texttt{logs/exotic\_band704.log}) $N_S(E)$ is normal in $S$ and
+isomorphic to $\texttt{SmallGroup(729,469)}=\Syl_3(\SL_3(9))\cong9^{1+2}$,
+like $E_1=N_S(E_3)$ in $\Syl_3(\PSp_4(9))$; $N_S(E)$ is the only proper
+non-trivial strongly closed subgroup (Alperin criterion over the $222$
+normal subgroups of $S$, as in (a) of paragraph~\ref{par:exoticpsp49}); and
+$S$ is directly indecomposable (\texttt{DirectFactorsOfGroup}).
+\emph{The eight systems are exotic}, by the argument of
+paragraph~\ref{par:exoticpsp49} word for word: a group $G$ realising one of
+them with $O_{3'}(G)=1$ has $E(G)=L$ simple with $S\cap L\in\{S,N_S(E)\}$
+($G$ is transitive on the components since there is only one proper
+strongly closed subgroup, and $S$, $9^{1+2}$ are directly indecomposable);
+$S\cap L=S$ is impossible because by (c) there the Sylow $3$-subgroups of
+the simple groups $L$ with $|L|_3=3^8$ are $\Syl_3(\PSp_4(9))=\texttt{704128}$,
+$(C_3\wr C_3)^2=\texttt{528387}$, the maximal class groups
+$\texttt{2221},\dots,\texttt{2227}$ and abelian groups, none of them
+isomorphic to $S$ (different library numbers); and $S\cap L=N_S(E)$ would
+need $|L|_3=3^6$ and $9\mid|\Out(L)|$, excluded there.  As for the
+eighteen systems on $\Syl_3(\PSp_4(9))$ other than the Henke--Shpectorov
+ones, the comparison with the families of \cite{GPSvB26} (the groups
+\texttt{704148}, \texttt{704154} might be among their ``polynomial''
+$3$-groups or relatives) remains to be done \textcolor{red}{(literature
+not accessible)}.
 
 \subsection{Groups carrying no fusion system}
 \label{sec:class6none}
