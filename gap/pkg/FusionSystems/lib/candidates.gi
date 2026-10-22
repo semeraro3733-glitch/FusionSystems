@@ -1062,6 +1062,81 @@ end );
 
 #############################################################################
 ##
+#F  FS_RestrictedClosureCandidates( <F0>, <P>, <closures>, <restr> )
+##
+##  The Borel compatible candidates A for Aut_F(P) with O^{p'}(A) conjugate
+##  under W = N_{Aut(P)}(T) to one of the closures K, when the extension
+##  axiom gives restriction groups Res (each containing Aut_B(P)): such an
+##  A has Aut_B(P) <= Y = N_A(T) <= Res for some Res, and A = K' Y with
+##  K' = O^{p'}(A) = K^w normalized by Y, i.e. with the coset R w of
+##  R = N_W(K) fixed by Y (w Y w^-1 <= R).  So the candidates are the groups
+##  K^w Y for the subgroups Y between Aut_B(P) and a Res and the Y-fixed
+##  cosets R w, read off from the action of W on the cosets of R (cached
+##  with K).  Returns fail if some |W:R| exceeds FS_Options.closureCosetBound
+##  (the caller then uses FS_CandidatesFromClosures).
+##
+InstallGlobalFunction( FS_RestrictedClosureCandidates, function( F0, P, closures, restr )
+    local p, h, M, T, AutB, W, Ys, Res, Y, K, d, cos, imgs, i, w, A, NA, res, L;
+    p := F0!.p;
+    h := FS_AutHandle( P );
+    M := h.model;
+    T := FS_AutSubgroup( h, FS_AutSGenerators( F0, P ) );
+    AutB := FS_AutSubgroup( h, FS_AutBGenerators( F0, P ) );
+    if IsBound( h.closureNT ) and h.closureNT.T = T then
+        W := h.closureNT.W;
+    else
+        W := Normalizer( M, T );
+        h.closureNT := rec( T := T, W := W );
+    fi;
+    # the closure data and the coset actions first (fail if too large)
+    for K in closures do
+        if Size( K ) = Size( T ) then continue; fi;
+        if HasFSClosureData( K ) then
+            d := FSClosureData( K );
+        else
+            d := rec( R := Normalizer( W, K ), Qs := rec() );
+            SetFSClosureData( K, d );
+        fi;
+        if Index( W, d.R ) > FS_Options.closureCosetBound then return fail; fi;
+        if not IsBound( d.cosets ) then
+            d.cosets := rec( tr := RightTransversal( W, d.R ) );
+            d.cosets.hom := ActionHomomorphism( W, d.cosets.tr, OnRight );
+        fi;
+    od;
+    # the subgroups Y with Aut_B(P) <= Y <= Res
+    Ys := [];
+    for Res in restr do
+        if not IsSubset( Res, AutB ) then continue; fi;
+        L := Concatenation( [ AutB, Res ], IntermediateSubgroups( Res, AutB ).subgroups );
+        for Y in L do
+            if not ForAny( Ys, X -> Size( X ) = Size( Y ) and X = Y ) then Add( Ys, Y ); fi;
+        od;
+    od;
+    res := [];
+    for K in closures do
+        if Size( K ) = Size( T ) then continue; fi;
+        cos := FSClosureData( K ).cosets;
+        for Y in Ys do
+            imgs := List( GeneratorsOfGroup( Y ), g -> ImagesRepresentative( cos.hom, g ) );
+            for i in [ 1 .. Length( cos.tr ) ] do
+                if not ForAll( imgs, g -> i^g = i ) then continue; fi;
+                w := cos.tr[i];
+                A := ClosureGroup( ConjugateGroup( K, w ), Y );
+                if FS_PPart( Size( A ), p ) <> Size( T ) then continue; fi;
+                NA := Normalizer( A, T );
+                if not ForAny( restr, X -> IsSubset( X, NA ) ) then continue; fi;
+                if ForAny( res, X -> Size( X ) = Size( A ) and X = A ) then continue; fi;
+                if FS_CoreCompatible( F0, P, A ) then Add( res, A ); fi;
+            od;
+        od;
+    od;
+    Info( InfoFusionSystems, 2, "FS_RestrictedClosureCandidates: ", Length( closures ), " closures, ", Length( Ys ),
+          " groups between Aut_B(P) and the ", Length( restr ), " restriction groups, ", Length( res ), " candidates" );
+    return res;
+end );
+
+#############################################################################
+##
 #F  FS_BorelCompatibleCandidates( <F0>, <P>, <classcands>, <maxenough>[, <bound>] )
 ##
 ##  F0 a fusion system object carrying S and Aut_F(S); classcands the
@@ -1091,7 +1166,13 @@ InstallGlobalFunction( FS_BorelCompatibleCandidates, function( arg )
         if restr = fail then bound := fail; else bound := rec( kind := "restrictions", restr := restr ); fi;
     fi;
     if IsRecord( classcands ) and IsBound( classcands.kind ) and classcands.kind = "closures" then
-        fr := FS_BorelCompatibleCandidates( F0, P, FS_CandidatesFromClosures( F0, P, classcands.closures, maxenough, bound ), maxenough, bound );
+        fr := fail;
+        if not maxenough and IsRecord( bound ) and IsBound( bound.kind ) and bound.kind = "restrictions" then
+            fr := FS_RestrictedClosureCandidates( F0, P, classcands.closures, bound.restr );
+        fi;
+        if fr = fail then
+            fr := FS_BorelCompatibleCandidates( F0, P, FS_CandidatesFromClosures( F0, P, classcands.closures, maxenough, bound ), maxenough, bound );
+        fi;
         if Length( classcands.extra ) > 0 then
             for A in FS_BorelCompatibleCandidates( F0, P, classcands.extra, maxenough, bound ) do
                 if not ForAny( fr, K -> Size( K ) = Size( A ) and K = A ) then Add( fr, A ); fi;

@@ -14,6 +14,7 @@ DeclareGlobalFunction( "FS_FrameCandidates" );
 DeclareGlobalFunction( "FS_AutBGenerators" );
 DeclareGlobalFunction( "FS_BorelCompatibleCandidates" );
 DeclareGlobalFunction( "FS_CandidatesFromClosures" );
+DeclareGlobalFunction( "FS_RestrictedClosureCandidates" );
 DeclareGlobalFunction( "FS_OvergroupRestrictions" );
 DeclareGlobalFunction( "FS_CoreCompatible" );
 DeclareGlobalFunction( "FS_TransportCandidate" );
