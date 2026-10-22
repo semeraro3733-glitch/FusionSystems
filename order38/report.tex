@@ -1618,9 +1618,15 @@ subgroup lattice of $\Out(E_2)$ ran for more than $40$ minutes).
 \subsection{The Sylow $3$-subgroups of $\Alt(18)$ and of $\PSp_4(9)$}
 \label{sec:known}
 
-These two groups are not identified in the library (no \texttt{IdGroup}
-for order $3^8$) and are treated directly (\texttt{scripts/known\_groups.g},
-\texttt{scripts/reference\_known\_ident.g}).  Both survive Stages 1a and
+These two groups were first treated directly, without their library
+numbers (no \texttt{IdGroup} for order $3^8$; \texttt{scripts/known\_groups.g},
+\texttt{scripts/reference\_known\_ident.g}); they have since been located
+by the sweep: $\Syl_3(\Alt(18))=\texttt{SmallGroup(6561,528387)}$
+(Section~\ref{sec:products81}) and
+$\Syl_3(\PSp_4(9))=\texttt{SmallGroup(6561,704128)}$
+(\texttt{IsomorphismGroups} with the Sylow subgroup of \texttt{PSp(4,9)},
+\texttt{scripts/inspect\_band704.g}), on which the pipeline's Stage 2
+finds again $25$ systems ($5.5$ minutes; Section~\ref{sec:band704}).  Both survive Stages 1a and
 1b.  Their proto-essential subgroups (after merging $S$-conjugates) and the
 reference fusion systems computed with \texttt{GroupFusionSystem} are:
 
@@ -2648,6 +2654,34 @@ So, given the classification of the finite simple groups and \cite{BMO12}
 (through (c)), \emph{the $14$ systems with a constituent $\mathcal C_2$,
 $\mathcal C_3$ or $\mathcal C_8$ are exotic and the other $30$ are
 realised.}
+
+\subsection{The band from library number $704\,059$: $\Syl_3(\PSp_4(9))$ and two relatives}\label{sec:band704}
+From library number $704\,059$ on (rank $4$, $3$-class $3$) Stage 1a
+again lets through a dense band of groups, most of them with candidates a
+non-abelian $3^6$ and an elementary abelian $3^4$, both with
+$|N_S(E):E|=9$.  Among the first $85$ Stage 1b survivors of the band,
+Stage 2 finds fusion systems on three groups (\texttt{incomplete = false}):
+\begin{center}
+\begin{tabular}{lrl}
+\toprule
+$S$ & systems & essential subgroups\\
+\midrule
+\texttt{704128} $=\Syl_3(\PSp_4(9))$ & $25$ & as in Section~\ref{sec:known}\\
+\texttt{704148} & $5$ & $E\cong3^4$ only, $\Out_\F(E)\ge\SL_2(9)$\\
+\texttt{704154} & $3$ & $E\cong3^4$ only, $\Out_\F(E)\ge\SL_2(9)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The three groups share the invariants $|\Z(S)|=9$, class $3$, exponent
+$9$, $|S'|=81$, $S/S'\cong3^4$, rank $4$, derived length $2$
+(\texttt{logs/inspect\_band704.log}); in $\Syl_3(\PSp_4(9))$ the abelian
+normal subgroup of order $3^6$ is elementary abelian (the Siegel radical
+$E_2$), in \texttt{704148} and \texttt{704154} it is $C_9^2\times3^2$, so
+that the module $E_2$ is not available and $E\cong3^4$, with
+$\Out_\F(E)\in\{\SL_2(9),\SL_2(9).2,\text{order }2880\}$ and
+$\Out_\F(S)$ containing $C_8$, is the only essential subgroup.
+\textcolor{red}{[Strongly closed subgroups and exoticity: being computed
+(\texttt{scripts/exotic\_band704.g}).]}
 
 \subsection{Groups carrying no fusion system}
 \label{sec:class6none}
