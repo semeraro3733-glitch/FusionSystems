@@ -11,10 +11,8 @@
 ##  criterion, as in exotic_psp49.g).
 ##    FS38_ExoticBand704( ids )  ->  logs/exotic_band704.log
 ##
-Read( "/home/user/FusionSystems/order38/scripts/stage2.g" );
-if not IsBound( FS38_StronglyClosedSubgroups ) then
-    Read( "/home/user/FusionSystems/order38/scripts/reference_products.g" );
-fi;
+# reads stage2.g and defines FS38_StronglyClosedSubgroups
+Read( "/home/user/FusionSystems/order38/scripts/reference_products.g" );
 
 FS38_ExoticBand704 := function( ids )
     local out, Say, U, idU, id, S, r, i, F, E, N, sc, k;
