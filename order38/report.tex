@@ -191,8 +191,8 @@ current state is summarised in Section~\ref{sec:status}.
   against $22.7$ before; script \texttt{rerun\_stage2\_fix.g}): \emph{all
   $813$ give the same number of systems as before, none incomplete}, so the
   error affected only $798\,624$ and $1\,387\,745$ among the groups
-  treated so far ($798\,624$ recomputed with the corrected code,
-  $1\,387\,745$ in progress, Section~\ref{sec:prod27}).  Regression checks of the corrected code (22 October): the groups of
+  treated so far (both recomputed with the corrected code: $30$ and $44$
+  systems, Section~\ref{sec:prod27}).  Regression checks of the corrected code (22 October): the groups of
   order $3^6$ give the same $70$ systems as before, group by group and
   with the same descriptions (\texttt{logs/order3n\_stage2\_6.log}),
   $\Syl_3(\PSp_4(9))$ the same $25$ (\texttt{incomplete = false}, $5$
@@ -2544,9 +2544,11 @@ extraspecial essential subgroups ($G_2(q)$, (b)), and $\mathcal
 B_2,\dots,\mathcal B_6$ have other essential subgroups.
 
 \paragraph{The systems on $1\,387\,745=3^{1+2}_+\times C_3\times(C_3\wr C_3)$.}
-\textcolor{red}{[The corrected Stage 2 is running.]}  The construction from
+The construction from
 the factors (\texttt{logs/products\_1387745\_construction.log}) gives $44$
-saturated systems with $O_3=1=O^3$: the $36$ products $\mathcal
+pairwise non-isomorphic saturated systems with $O_3=1=O^3$, and the
+corrected Stage 2 finds $44$ systems (\texttt{incomplete = false}, $7.3$
+hours; \texttt{logs/stage2\_1387745\_fix.log}), so these are all: the $36$ products $\mathcal
 E_a\times\mathcal C_c$ and $8$ diagonal subsystems of index $2$, one for
 each pair of index-$2$ pairs $\mathcal E_1<\mathcal E_3$, $\mathcal
 E_2<\mathcal E_4$ and $\mathcal C_1<\mathcal C_7$, $\mathcal C_3<\mathcal C_8$,
