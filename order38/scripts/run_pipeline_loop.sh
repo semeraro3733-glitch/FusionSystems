@@ -39,7 +39,7 @@ while true; do
     # commit the refreshed tables (the data files are not tracked)
     cd "$DIR/.." && git add order38/tables > /dev/null 2>&1 && git -c user.name="Claude" -c user.email="noreply@anthropic.com" commit -q -m "order38: survivor tables refreshed by the pipeline loop ($(grep -c '' order38/data/stage1b_survivors.txt) Stage 1b survivors, $(grep -c '' order38/data/stage2.txt) Stage 2 results)
 
-Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01FNGzsZYJvShTj5Z4BBe7kY" > /dev/null 2>&1 && git push -q -u origin claude/magma-fusion-systems-fast-5tza3s > /dev/null 2>&1
     cd "$DIR"
   fi
