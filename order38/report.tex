@@ -61,7 +61,7 @@ current state is summarised in Section~\ref{sec:status}.
 \tableofcontents
 
 \section{Status}\label{sec:status}
-\textcolor{red}{[updated as the work proceeds; last update 22 October 2026, morning]}
+\textcolor{red}{[updated as the work proceeds; last update 23 October 2026, afternoon]}
 \begin{itemize}
 \item Stage 1a (cheap reduction of the $1\,396\,077$ groups): a first run
   was stopped after $17\,600$ groups when the $3$-group test was found to use
@@ -199,40 +199,23 @@ current state is summarised in Section~\ref{sec:status}.
   minutes), and the package tests pass.  The corrected Stage 2 does
   find the automizers of the missing products on $798624$ (checked step by
   step for $\mathcal E_3\times\mathcal B_7$).
-\item Current counts (22 October, 23:15): Stage 1a has processed
-  $798\,000$ groups ($57\%$; complete up to library number $785\,000$, in
-  the block of rank $4$ and $3$-class $3$ of the library, table in
-  Section~\ref{sec:statistics}); after none between library numbers
-  $582\,000$ and $704\,000$ there is a new dense band of survivors from
-  $704\,059$ on ($1\,260$ so far, $10\,583$ in all), most of them with
-  candidates a non-abelian $3^6$ and an elementary abelian $3^4$, both
-  with $|N_S(E):E|=9$.  Stage 1b (two processes, about $16$ seconds per
-  group) has done the first $720$ of them and rejects $465$ ($442$ by R6:
-  $[S,O^3(\Aut(S))]$ and the proto-essential subgroups do not generate
-  $S$; $23$ by R5); Stage 2 has done the $255$ others ($1\,140$ Stage 1b
-  survivors in all, $1\,146$ Stage 2 results, none incomplete).  Before this band: Stage 1b
-  $885$ survivors, all with Stage 2 results (recomputed with the corrected
-  code, above).  \emph{The two direct products $3^{1+2}_+\times B$ treated
-  ahead of the sweep} (Section~\ref{sec:prod27}):
-  $\texttt{798624}=3^{1+2}_+\times\texttt{SmallGroup(243,26)}$ carries $30$
-  systems ($10$ realised, $20$ exotic) and
-  $\texttt{1387745}=3^{1+2}_+\times\texttt{SmallGroup(243,51)}$ carries $44$
-  ($30$ realised, $14$ exotic); with them all direct products of order
-  $3^8$ carrying products of reduced systems are done.  In the new band
-  Stage 2 finds systems on $\Syl_3(\PSp_4(9))=\texttt{704128}$ (the $25$
-  known ones) and on \texttt{704148} ($5$) and \texttt{704154} ($3$), all
-  eight exotic (Section~\ref{sec:band704}).  (On 22 October three of
-  the four Stage 1a processes stopped at the memory limit of $2$ GB in
-  \texttt{AutomorphismGroupPGroup} of a candidate, on the consecutive
-  groups $747\,905$--$747\,907$; restarted with $4$ GB they took $23$
-  minutes each and were rejected by a characteristic subgroup of order $3$.)
+\item Current counts (23 October, 16:40): Stage 1a has processed
+  $1018055$ groups ($73\%$; complete up to library number $995997$, in the
+  block of rank $5$ and $3$-class $2$); $11200$ Stage 1a survivors, all
+  through Stage 1b ($1501$ survive), and Stage 2 has results for all of
+  them ($1506$ results, none incomplete).  The band of survivors from
+  $704\,059$ to the end of the block $(4,4)$ at $802\,056$ is complete:
+  $1777$ Stage 1a survivors, $546$ through Stage 1b, fusion systems on
+  $704\,128=\Syl_3(\PSp_4(9))$ ($25$), $704\,148$ ($5$), $704\,154$ ($3$;
+  all eight exotic, Section~\ref{sec:band704}) and on the direct product
+  $798\,624$ ($30$, Section~\ref{sec:prod27}), nowhere else.
 \item The block of rank $5$ and $3$-class $2$ (library numbers
   $802\,108$ to $1\,380\,585$, $578\,478$ groups) was reached on 22
-  October.  State on 23 October, 14:00: $191417$ of its groups processed,
-  $87$ Stage 1a survivors ($74$ of them with abelian candidates
+  October.  State on 23 October, 16:40: $215949$ of its groups processed,
+  $87$ Stage 1a survivors (most of them with abelian candidates
   $C_9\times3^4$ only, $|N_S(E):E|=9$; the others with maximal subgroups
   $3^7$ of rank $5$ or $6$ as candidates, $\Out_S(E)\cong C_3$), $57$
-  survive Stage 1b, and Stage 2 has done $54$ of these, none carrying a
+  survive Stage 1b, and Stage 2 has done $56$ of these, none carrying a
   fusion system.  Stage 2 takes one to $13$ minutes per group here, with
   two exceptions so far among the groups whose candidates $3^7$ have
   $|\Aut(E)|=2^{13}\cdot3^{21}\cdot5\cdot13$: \texttt{802877} ($2.3$ hours,
@@ -2681,10 +2664,12 @@ realised.}
 From library number $704\,059$ on (rank $4$, $3$-class $3$) Stage 1a
 again lets through a dense band of groups, most of them with candidates a
 non-abelian $3^6$ and an elementary abelian $3^4$, both with
-$|N_S(E):E|=9$.  Of the $720$ groups of the band found by 22 October,
-17:50 (library numbers $704\,059$ to $747\,956$), Stage 1b rejects $465$ ($442$ by R6,
-$23$ by R5), and on the $255$ survivors Stage 2 ($6.3$ hours, all
-enumerations complete) finds fusion systems on exactly three groups:
+$|N_S(E):E|=9$.  The band ends with the block $(4,4)$ at library number
+$802\,056$; it contains $1777$ Stage 1a survivors, of which Stage 1b rejects
+$1231$ ($508$ by R6, $723$ by R5), and on the $546$ survivors Stage 2 ($11.1$
+hours in all, all enumerations complete, finished 23 October, 16:40)
+finds fusion systems on exactly three groups besides the direct product
+$798\,624$ of Section~\ref{sec:prod27}:
 \begin{center}
 \begin{tabular}{lrl}
 \toprule
