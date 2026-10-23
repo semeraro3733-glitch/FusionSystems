@@ -2710,7 +2710,25 @@ $S$ & & $\Out_\F(S)$ & $\Out_\F(E)$\\
 In all of them (\texttt{scripts/exotic\_band704.g},
 \texttt{logs/exotic\_band704.log}) $N_S(E)$ is normal in $S$ and
 isomorphic to $\texttt{SmallGroup(729,469)}=\Syl_3(\SL_3(9))\cong9^{1+2}$,
-like $E_1=N_S(E_3)$ in $\Syl_3(\PSp_4(9))$; $N_S(E)$ is the only proper
+like $E_1=N_S(E_3)$ in $\Syl_3(\PSp_4(9))$.  The three groups are
+extensions of $N=9^{1+2}$ by $3^2$ of the same kind
+(\texttt{scripts/structure\_band704.g}, \texttt{logs/structure\_band704.log}):
+$\Z(S)=\Z(N)\cong3^2$ is centralised by $S$, $S'\le N$ has order $81$,
+$S/\Z(N)$ has exponent $3$, and the $\mathbb F_3[S/N]$-module $N/\Z(N)\cong3^4$
+has the same invariants in the three cases (four composition factors,
+socle of dimension $2$, endomorphism ring of dimension $6$: those of the
+natural module $\mathbb F_9^2$ of $\SL_2(9)$ restricted to its unipotent
+radical $U\cong3^2$, which is the action in $\PSp_4(9)$).  They differ in
+the extension: for $\Syl_3(\PSp_4(9))$ and \texttt{704148} it splits
+($S=N{:}3^2$) and $S=\Omega_1(S)$, with $5184$, resp.\ $4536$ elements of
+order $9$ and the abelian normal subgroup $A$ of order $3^6$ elementary
+abelian, resp.\ $C_9^2\times3^2$ (\texttt{704148} has three normal
+subgroups $\cong9^{1+2}$); for \texttt{704154} it does not split and
+every element outside $N$ has order $9$ ($\Omega_1(S)=N$, $A\cong
+C_9^2\times3^2$).  In each $S$ there are, up to $N$-conjugacy, $9$
+elementary abelian subgroups $3^4$ of $N$ normal in $N$ with
+$N_S(E)=N$ (the candidates for the essential subgroup; Stage 2 merges the
+$S$-conjugate ones).  Further, $N_S(E)$ is the only proper
 non-trivial strongly closed subgroup (Alperin criterion over the $222$
 normal subgroups of $S$, as in (a) of paragraph~\ref{par:exoticpsp49}); and
 $S$ is directly indecomposable (\texttt{DirectFactorsOfGroup}).
