@@ -226,6 +226,18 @@ current state is summarised in Section~\ref{sec:status}.
   \texttt{AutomorphismGroupPGroup} of a candidate, on the consecutive
   groups $747\,905$--$747\,907$; restarted with $4$ GB they took $23$
   minutes each and were rejected by a characteristic subgroup of order $3$.)
+\item The block of rank $5$ and $3$-class $2$ (library numbers
+  $802\,108$ to $1\,380\,585$, $578\,478$ groups) was reached on 22
+  October.  State on 23 October, 14:00: $191417$ of its groups processed,
+  $87$ Stage 1a survivors ($74$ of them with abelian candidates
+  $C_9\times3^4$ only, $|N_S(E):E|=9$; the others with maximal subgroups
+  $3^7$ of rank $5$ or $6$ as candidates, $\Out_S(E)\cong C_3$), $57$
+  survive Stage 1b, and Stage 2 has done $54$ of these, none carrying a
+  fusion system.  Stage 2 takes one to $13$ minutes per group here, with
+  two exceptions so far among the groups whose candidates $3^7$ have
+  $|\Aut(E)|=2^{13}\cdot3^{21}\cdot5\cdot13$: \texttt{802877} ($2.3$ hours,
+  no system) and \texttt{802183} (running); such groups are taken out of
+  the pipeline's queue (\texttt{data/stage2\_skip.txt}) and run separately.
 \item Previous counts (21 October, 17:30): Stage 1a had processed
   $656\,000$ groups (complete up to library number $648\,000$; $9\,323$
   survivors), Stage 1b all of them ($885$ survive), and Stage 2 had
