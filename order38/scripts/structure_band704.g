@@ -18,23 +18,23 @@ for id in [ 704128, 704148, 704154 ] do
     Ns := Filtered( NormalSubgroups( S ), M -> Size( M ) = 729 and IdGroup( M ) = [ 729, 469 ] );
     Say( "SmallGroup(6561,", id, "): ", Length( Ns ), " normal subgroup(s) 9^{1+2}\n" );
     N := Ns[1];
-    Z := Center( N );
-    Say( "  Z(S) = ", Size( Center( S ) ), ", Z(S) <= Z(N): ", IsSubset( Z, Center( S ) ), ", S' = ", Size( DerivedSubgroup( S ) ),
+    ZN := Center( N );
+    Say( "  Z(S) = ", Size( Center( S ) ), ", Z(S) <= Z(N): ", IsSubset( ZN, Center( S ) ), ", S' = ", Size( DerivedSubgroup( S ) ),
          ", S' <= N: ", IsSubset( N, DerivedSubgroup( S ) ), ", [S,N] = ", Size( CommutatorSubgroup( S, N ) ), "\n" );
     Say( "  complement to N in S: ", ComplementClassesRepresentatives( S, N ) <> [], " (", Length( ComplementClassesRepresentatives( S, N ) ), " classes)\n" );
     o9 := Filtered( Elements( S ), x -> Order( x ) = 9 );
     Say( "  elements of order 9: ", Length( o9 ), ", all outside N: ", ForAll( o9, x -> not x in N ),
-         "; Omega_1(S) = ", Size( Omega( S, 3 ) ), ", agemo_1(S) = ", Size( Agemo( S, 3 ) ), ", exponent of S/Z(N): ", Exponent( S / Z ), "\n" );
+         "; Omega_1(S) = ", Size( Omega( S, 3 ) ), ", agemo_1(S) = ", Size( Agemo( S, 3 ) ), ", exponent of S/Z(N): ", Exponent( S / ZN ), "\n" );
     # action of S on Z(N) and on N/Z(N)
-    hZ := NaturalHomomorphismByNormalSubgroup( S, Z );
+    hZ := NaturalHomomorphismByNormalSubgroup( S, ZN );
     gens := GeneratorsOfGroup( S );
-    matsZ := List( gens, g -> List( Pcgs( Z ), z -> ExponentsOfPcElement( Pcgs( Z ), z^g ) ) * One( GF(3) ) );
+    matsZ := List( gens, g -> List( Pcgs( ZN ), z -> ExponentsOfPcElement( Pcgs( ZN ), z^g ) ) * One( GF(3) ) );
     MZ := GModuleByMats( matsZ, GF(3) );
-    Q := N / Z; pq := Pcgs( Q ); hN := NaturalHomomorphismByNormalSubgroup( N, Z );
+    Q := N / ZN; pq := Pcgs( Q ); hN := NaturalHomomorphismByNormalSubgroup( N, ZN );
     matsQ := List( gens, g -> List( pq, x -> ExponentsOfPcElement( pq, Image( hN, PreImagesRepresentative( hN, x )^g ) ) ) * One( GF(3) ) );
     MQ := GModuleByMats( matsQ, GF(3) );
-    Say( "  action on Z(N) = 3^2: fixed points ", Size( Centralizer( S, Z ) ) = Size( S ), " (trivial) / dim fixed ",
-         Length( MTX.BasisRadical( MZ ) ), " radical; |C_S(Z(N))| = ", Size( Centralizer( S, Z ) ), "\n" );
+    Say( "  action on Z(N) = 3^2: fixed points ", Size( Centralizer( S, ZN ) ) = Size( S ), " (trivial) / dim fixed ",
+         Length( MTX.BasisRadical( MZ ) ), " radical; |C_S(Z(N))| = ", Size( Centralizer( S, ZN ) ), "\n" );
     Say( "  action on N/Z(N) = 3^4: |C_S(N/Z(N))| = ", Size( PreImage( hN, Centre( Q ) ) ), " ... kernel of the action: ",
          Size( Kernel( GroupHomomorphismByImages( S, Group( matsQ ), gens, matsQ ) ) ),
          ", composition factors ", List( MTX.CompositionFactors( MQ ), m -> m.dimension ),
