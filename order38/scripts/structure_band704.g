@@ -38,7 +38,7 @@ for id in [ 704128, 704148, 704154 ] do
     Say( "  action on N/Z(N) = 3^4: |C_S(N/Z(N))| = ", Size( PreImage( hN, Centre( Q ) ) ), " ... kernel of the action: ",
          Size( Kernel( GroupHomomorphismByImages( S, Group( matsQ ), gens, matsQ ) ) ),
          ", composition factors ", List( MTX.CompositionFactors( MQ ), m -> m.dimension ),
-         ", dim End = ", Length( MTX.BasisModuleEndomorphisms( MQ ) ), ", socle dims ", List( MTX.BasesSocleSeries( MQ ), Length ), "\n" );
+         ", dim End = ", Length( MTX.BasisModuleEndomorphisms( MQ ) ), ", dim socle ", Length( MTX.BasisSocle( MQ ) ), "\n" );
     # the abelian normal subgroup A of order 3^6 and C_S(A)
     A := First( NormalSubgroups( S ), M -> Size( M ) = 729 and IsAbelian( M ) );
     Say( "  abelian normal A = ", AbelianInvariants( A ), ", A meet N = ", Size( Intersection( A, N ) ), " (", AbelianInvariants( Intersection( A, N ) ), "), A N = S: ", Size( ClosureGroup( A, N ) ) = Size( S ),
