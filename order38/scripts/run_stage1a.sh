@@ -17,7 +17,9 @@ while [ $r -lt $NPROC ]; do
     start=$((last+NPROC))
   fi
   pidfile="$DIR/data/stage1a/pid_$r.txt"
-  if [ -s "$pidfile" ] && kill -0 "$(cat "$pidfile")" 2>/dev/null; then
+  # alive only if the pid still belongs to a Stage 1a process (after a
+  # reboot the stale pid may have been reused by another process)
+  if [ -s "$pidfile" ] && kill -0 "$(cat "$pidfile")" 2>/dev/null && grep -aq "FS38_Run" "/proc/$(cat "$pidfile")/cmdline" 2>/dev/null; then
     echo "process $r: still running (pid $(cat "$pidfile"))"
   elif [ $start -le $LAST ]; then
     nohup gap -q -b -o ${MEM:-2g} -l ";$DIR/../gap" -c "Read(\"$DIR/scripts/reduce.g\"); FS38_Run($start, $NPROC, $LAST, \"$out\", \"$prog\"); QUIT;" \
