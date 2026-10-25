@@ -8,6 +8,7 @@
 INTERVAL=${1:-7200}
 DIR=$(cd "$(dirname "$0")/.." && pwd)
 GAP="gap -q -b -l ;$DIR/../gap"
+touch "$DIR/data/stage1a_survivors.txt" "$DIR/data/stage1b.txt" "$DIR/data/stage1b_survivors.txt" "$DIR/data/stage2.txt" "$DIR/data/stage2_skip.txt"
 while true; do
   cd "$DIR" || exit 1
   python3 -I scripts/analyze.py > /dev/null 2>&1
@@ -36,12 +37,20 @@ while true; do
     done
     python3 -I scripts/survivors_table.py > /dev/null 2>&1
     echo "$(date '+%F %T') done: $(grep -c '' data/stage1b_survivors.txt) Stage 1b survivors, $(grep -c '' data/stage2.txt) Stage 2 results, $(grep -c INCOMPLETE data/stage2.txt) incomplete"
-    # commit the refreshed tables (the data files are not tracked)
-    cd "$DIR/.." && git add order38/tables > /dev/null 2>&1 && git -c user.name="Claude" -c user.email="noreply@anthropic.com" commit -q -m "order38: survivor tables refreshed by the pipeline loop ($(grep -c '' order38/data/stage1b_survivors.txt) Stage 1b survivors, $(grep -c '' order38/data/stage2.txt) Stage 2 results)
+  fi
+  # archive the complete blocks of the Stage 1a output and commit the data
+  # (the part files are not tracked; everything else here is, so that a
+  # reclaimed container loses nothing: see scripts/archive_stage1a.py)
+  python3 -I scripts/archive_stage1a.py > /dev/null 2>&1
+  python3 -I scripts/analyze.py > /dev/null 2>&1
+  cd "$DIR/.." && git add order38/tables order38/data/archive order38/data/stage1a_survivors.txt order38/data/stage1b.txt \
+      order38/data/stage1b_survivors.txt order38/data/stage2.txt order38/data/stage2_skip.txt > /dev/null 2>&1
+  if ! git diff --cached --quiet; then
+    git -c user.name="Claude" -c user.email="noreply@anthropic.com" commit -q -m "order38: data and tables refreshed by the pipeline loop ($(grep -c '' order38/data/stage1a_survivors.txt) Stage 1a survivors, $(grep -c '' order38/data/stage1b_survivors.txt) Stage 1b survivors, $(grep -c '' order38/data/stage2.txt) Stage 2 results, $(ls order38/data/archive | wc -l) archived Stage 1a blocks)
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01FNGzsZYJvShTj5Z4BBe7kY" > /dev/null 2>&1 && git push -q -u origin claude/magma-fusion-systems-fast-5tza3s > /dev/null 2>&1
-    cd "$DIR"
   fi
+  cd "$DIR"
   sleep "$INTERVAL"
 done
