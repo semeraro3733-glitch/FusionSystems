@@ -61,8 +61,37 @@ current state is summarised in Section~\ref{sec:status}.
 \tableofcontents
 
 \section{Status}\label{sec:status}
-\textcolor{red}{[updated as the work proceeds; last update 23 October 2026, afternoon]}
+\textcolor{red}{[updated as the work proceeds; last update 25 October 2026, evening]}
 \begin{itemize}
+\item \textcolor{red}{Data lost, recomputation (25 October).}  The cloud
+  container running the computation was reclaimed on 25 October, between
+  05:40 and 21:10, and replaced by a fresh one: the files not kept in
+  git (the Stage 1a output for all groups, the survivor lists, the Stage 1b
+  and Stage 2 result files and all logs) and the GAP installation were
+  lost.  The results obtained up to then are those recorded in this report
+  and in the tables committed with it (the Stage 1b survivors with their
+  Stage 2 results as of 23 October, 16:40, kept in
+  \texttt{data/pre\_loss\_25oct/}, and the report of that day).  At the
+  time of the loss Stage 1a had processed all library numbers up to about
+  $1\,385\,000$ (residues $1,2,3$ modulo $4$) and $1\,396\,076$
+  (residue $0$); Stage 2 was complete for the Stage 1b survivors found by
+  25 October, 03:30, except for $21$ groups: the $13$ then in the
+  pipeline's queue and the $8$ run separately (\texttt{data/stage2\_skip.txt};
+  $1\,379\,028$ had been running for ten hours).  No fusion system had been
+  found on any group beyond those listed below.
+  The computation is being repeated from the start, now with GAP 4.16.1
+  (the \texttt{passagemath-gap} distribution, which bundles all packages
+  used; the Ubuntu GAP 4.12 has no usable ClassicalMaximals and the GAP
+  package servers are not reachable from the container; \texttt{README.md}):
+  the package tests pass and Stage 2 on $\Syl_3(\PSp_4(9))=\texttt{704128}$
+  gives again the $25$ systems ($5.6$ minutes), on \texttt{704148} the $5$.
+  The tail $1\,350\,001$--$1\,396\,077$ of the library is done first (it
+  contains the unfinished groups), then $1$--$1\,350\,000$; the results are
+  compared with those recorded here.  To make a further loss harmless the
+  survivor lists and result files are now kept in git, and the Stage 1a
+  output in compressed blocks of $50\,000$ library numbers
+  (\texttt{data/archive/}, \texttt{scripts/archive\_stage1a.py}), committed
+  by the pipeline loop as they complete.
 \item Stage 1a (cheap reduction of the $1\,396\,077$ groups): a first run
   was stopped after $17\,600$ groups when the $3$-group test was found to use
   a wrong quantity (Section~\ref{sec:reduction}); restarted the same day
@@ -663,6 +692,10 @@ writing it reads as follows (the first ids of the library are rich in
 survivors, as the groups are ordered by rank and class).
 
 \begin{center}
+\textcolor{red}{[The statistics below are those of the recomputation started
+on 25 October (Section~\ref{sec:status}); the table of the first sweep,
+complete up to library number $995\,997$ on 23 October, is in the report
+of 25 October, \texttt{data/pre\_loss\_25oct/report\_25oct.pdf}.]}
 \input{tables/stage1a_stats.tex}
 \end{center}
 
@@ -1215,7 +1248,7 @@ order of the largest elementary abelian proto-essential subgroup).
 Stage 1b (the tests R3, R5 and R6 of Section~\ref{sec:reduction}, which
 need $\Aut(S)$) was applied to the survivors of Stage 1a found so far:
 \begin{center}
-\input{tables/stage1b_stats.tex}
+\input{data/pre_loss_25oct/stage1b_stats.tex}
 \end{center}
 The $36$ survivors are listed below, in the order in which Stage 2 treats
 them (increasing order of the largest elementary abelian proto-essential
@@ -1226,7 +1259,7 @@ $|\Aut(S)|_{3'}$ the $3'$-part of the order of the automorphism group.  The
 column ``Stage 2'' gives the number of saturated fusion systems with
 $O_3(\F)=1=O^3(\F)$ found by \texttt{AllFusionSystems}.
 \begin{center}
-\input{tables/stage1b_survivors.tex}
+\input{data/pre_loss_25oct/stage1b_survivors.tex}
 \end{center}
 
 \subsection{The Sylow 3-subgroup of $\PSL_3(q)$, $3^4\,\|\,q-1$, and of $\PSU_3(q)$, $3^4\,\|\,q+1$: \texttt{SmallGroup(6561,2221)}}
