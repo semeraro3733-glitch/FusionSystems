@@ -61,6 +61,8 @@ while true; do
     python3 -I scripts/survivors_table.py > /dev/null 2>&1
     echo "$(date '+%F %T') done: $(grep -c '' data/stage1b_survivors.txt) Stage 1b survivors, $(grep -c '' data/stage2.txt) Stage 2 results, $(grep -c INCOMPLETE data/stage2.txt) incomplete"
   fi
+  # results of the separate Stage 2 runs
+  sh scripts/merge_separate.sh
   # archive the complete blocks of the Stage 1a output and commit the data
   # (the part files are not tracked, the other data files are committed as
   # copies in data/snapshot/, so that a reclaimed container loses at most
