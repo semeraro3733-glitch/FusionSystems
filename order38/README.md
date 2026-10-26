@@ -40,7 +40,13 @@ committed as copies in `data/snapshot/` by the pipeline loop at every
 iteration (and restored from there by the loop if missing).  Running: the sweep (`scripts/run_stage1a.sh`, see its header), the
 pipeline loop (`scripts/run_pipeline_loop.sh`, which also defers groups taking
 over two hours in Stage 2 to separate runs, `scripts/run_stage2_separate.sh`,
-and merges their results), and `scripts/commit_loop.sh` (snapshots and archive
-every 30 minutes).  After a reboot: restart these four (the sweep with the
-`MEM`, `FIRST`, `PREFIX` settings of its header) and the separate runs of
-the ids in `data/stage2_skip.txt`.
+and merges their results), `scripts/commit_loop.sh` (snapshots and archive
+every 30 minutes) and `scripts/slow_stage2_scheduler.py` (see its header: it
+keeps at most one of the slow Stage 2 groups of `data/stage2_skip.txt`
+running, pausing the others with SIGSTOP and giving the core to the one with
+least CPU time so far, and starts their separate runs, so that the sweep
+keeps two of the four cores).  After a reboot: restart these (the sweep with
+the `MEM`, `FIRST`, `PREFIX` settings of its header; the scheduler restarts
+the skip list by itself).  The scheduler treats every GAP process whose
+command line contains `SmallGroup( 6561, <id> )` (with these spaces) as a
+separate run, so ad hoc GAP sessions should write it differently.
