@@ -38,5 +38,9 @@ The survivor lists and the Stage 1b and Stage 2 results (`data/stage1a_survivors
 `data/stage1b.txt`, `data/stage1b_survivors.txt`, `data/stage2.txt`) are
 committed as copies in `data/snapshot/` by the pipeline loop at every
 iteration (and restored from there by the loop if missing).  Running: the sweep (`scripts/run_stage1a.sh`, see its header), the
-pipeline loop (`scripts/run_pipeline_loop.sh`) and the separate Stage 2 runs
-of the groups in `data/stage2_skip.txt` (`scripts/run_stage2_separate.sh`).
+pipeline loop (`scripts/run_pipeline_loop.sh`, which also defers groups taking
+over two hours in Stage 2 to separate runs, `scripts/run_stage2_separate.sh`,
+and merges their results), and `scripts/commit_loop.sh` (snapshots and archive
+every 30 minutes).  After a reboot: restart these four (the sweep with the
+`MEM`, `FIRST`, `PREFIX` settings of its header) and the separate runs of
+the ids in `data/stage2_skip.txt`.
