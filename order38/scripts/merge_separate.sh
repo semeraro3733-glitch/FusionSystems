@@ -15,3 +15,8 @@ for f in logs/stage2_*_result.log; do
   sed -i "/^$id\$/d" data/stage2_skip.txt
   echo "$(date '+%F %T') merged the separate Stage 2 result of $id: $(cut -d';' -f2 "$f") systems"
 done
+# ids in the skip list whose result is already in data/stage2.txt (detached
+# pipeline processes write it themselves) leave the list
+for id in $(grep -o '^[0-9]*' data/stage2_skip.txt 2>/dev/null); do
+  grep -q "^$id;" data/stage2.txt && sed -i "/^$id\$/d" data/stage2_skip.txt && echo "$(date '+%F %T') $id has its Stage 2 result; removed from the skip list"
+done

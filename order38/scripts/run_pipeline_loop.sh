@@ -27,35 +27,41 @@ while true; do
     # Stage 1b in two parallel processes (ids even / odd); a dense band of
     # survivors produces them faster than one process handles them
     timeout 36000 $GAP -o 6g -c 'Read("'"$DIR"'/scripts/run_stage1b.g"); FS38_RunStage1bAll( [ 0, 2 ] ); QUIT;' > logs/pipeline_stage1b.log 2>&1 &
+    b0=$!
     timeout 36000 $GAP -o 6g -c 'Read("'"$DIR"'/scripts/run_stage1b.g"); FS38_RunStage1bAll( [ 1, 2 ] ); QUIT;' > logs/pipeline_stage1b_1.log 2>&1 &
-    wait
+    b1=$!
+    # only these two (detached Stage 2 processes of earlier rounds may still run)
+    wait $b0 $b1
     python3 -I scripts/analyze1b.py > /dev/null 2>&1
-    # Stage 2 in batches of six groups per GAP process (a long-lived process
-    # was observed to slow down considerably), until a batch adds nothing.
-    # The groups in data/stage2_skip.txt (one id per line) are left to
-    # separate runs (scripts/run_stage2_separate.sh); a batch running longer
-    # than STAGE2_BATCH_LIMIT seconds is stopped and the group it was working
-    # on is moved to the skip list and started as a separate run.
+    # Stage 2, one group per GAP process (FS38_RunStage2All picks the first
+    # pending group that is neither done nor in data/stage2_skip.txt).  A
+    # group taking longer than STAGE2_DETACH seconds (default 2 hours) is
+    # detached: its process keeps running and writes its result itself, the
+    # id goes to the skip list (removed again by merge_separate.sh once the
+    # result is there), and the loop goes on with the next group.
     : > logs/pipeline_stage2.log
-    before=-1; after=$(grep -c '' data/stage2.txt); deferred=0
-    while [ "$after" != "$before" ] || [ "$deferred" = 1 ]; do
-      before=$after; deferred=0
+    while true; do
+      sh scripts/merge_separate.sh
       SKIP=$(grep -o '^[0-9]*' data/stage2_skip.txt 2>/dev/null | tr '\n' ',' | sed 's/,$//')
-      t0=$(date +%s)
-      timeout ${STAGE2_BATCH_LIMIT:-7200} $GAP -o 12g -c 'Read("'"$DIR"'/scripts/run_stage2.g"); FS38_RunStage2All( 10^9, [ '"$SKIP"' ], 6 ); QUIT;' >> logs/pipeline_stage2.log 2>&1
-      if [ $? = 124 ]; then
-        # the group being worked on: the newest Stage 2 log without DONE
+      pend=$(awk -F';' 'NR==FNR{a[$1];next} !($1 in a){print $1}' data/stage2.txt data/stage1b_survivors.txt | grep -vxF -f data/stage2_skip.txt | grep -c "")
+      [ "$pend" -gt 0 ] || break
+      before=$(grep -c '' data/stage2.txt); t0=$(date +%s)
+      $GAP -o 12g -c 'Read("'"$DIR"'/scripts/run_stage2.g"); FS38_RunStage2All( 10^9, [ '"$SKIP"' ], 1 ); QUIT;' >> logs/pipeline_stage2.log 2>&1 < /dev/null &
+      gp=$!
+      while kill -0 $gp 2>/dev/null && [ $(( $(date +%s) - t0 )) -lt ${STAGE2_DETACH:-7200} ]; do sleep 15; done
+      if kill -0 $gp 2>/dev/null; then
         cur=$(ls -t logs/stage2_[0-9]*.log 2>/dev/null | grep -v "_separate\|_aborted\|_result\|_gap416" | while read f; do grep -q DONE "$f" || { echo "$f"; break; }; done)
         id=$(basename "$cur" .log | sed 's/stage2_//')
         if [ -n "$id" ] && [ $(stat -c %Y "$cur") -ge $t0 ]; then
           echo "$id" >> data/stage2_skip.txt
-          mv "$cur" "logs/stage2_${id}_pipeline_aborted.log"
-          nohup sh scripts/run_stage2_separate.sh "$id" > /dev/null 2>&1 < /dev/null &
-          echo "$(date '+%F %T') Stage 2 of $id deferred to a separate run (batch over ${STAGE2_BATCH_LIMIT:-7200} s)"
-          deferred=1
+          echo "$(date '+%F %T') Stage 2 of $id detached (over ${STAGE2_DETACH:-7200} s), process $gp keeps running"
+        else
+          wait $gp
         fi
+      elif [ "$(grep -c '' data/stage2.txt)" = "$before" ]; then
+        echo "$(date '+%F %T') Stage 2 process ended without a result; stopping this round"
+        break
       fi
-      after=$(grep -c '' data/stage2.txt)
     done
     python3 -I scripts/survivors_table.py > /dev/null 2>&1
     echo "$(date '+%F %T') done: $(grep -c '' data/stage1b_survivors.txt) Stage 1b survivors, $(grep -c '' data/stage2.txt) Stage 2 results, $(grep -c INCOMPLETE data/stage2.txt) incomplete"
