@@ -91,7 +91,17 @@ current state is summarised in Section~\ref{sec:status}.
   survivor lists and result files are now kept in git, and the Stage 1a
   output in compressed blocks of $50\,000$ library numbers
   (\texttt{data/archive/}, \texttt{scripts/archive\_stage1a.py}), committed
-  by the pipeline loop as they complete.
+  by the pipeline loop as they complete.  State on 26 October, 07:40: the
+  tail is done ($291$ Stage 1a survivors), and where the record of the
+  first run is complete (the library numbers $\equiv0\pmod4$, whose
+  process had finished the tail on 25 October) it agrees exactly: the same
+  $39$ Stage 1a survivors $\equiv0\pmod4$ in $1\,350\,001$--$1\,385\,632$,
+  and all $46$ Stage 1b survivors $\equiv0\pmod4$ of the first run are
+  again Stage 1a survivors.  Of the first $153$ tail survivors Stage 1b
+  passes $52$, and Stage 2 finds no fusion system on the $51$ done so far
+  (none incomplete; $1\,379\,028$ still running).  The pipeline now moves
+  a group taking more than two hours in Stage 2 to a separate run by
+  itself.  The main sweep $1$--$1\,350\,000$ started on 26 October, 05:30.
 \item Stage 1a (cheap reduction of the $1\,396\,077$ groups): a first run
   was stopped after $17\,600$ groups when the $3$-group test was found to use
   a wrong quantity (Section~\ref{sec:reduction}); restarted the same day
