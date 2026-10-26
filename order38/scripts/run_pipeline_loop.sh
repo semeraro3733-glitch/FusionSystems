@@ -31,15 +31,31 @@ while true; do
     timeout 36000 $GAP -o 6g -c 'Read("'"$DIR"'/scripts/run_stage1b.g"); FS38_RunStage1bAll( [ 1, 2 ] ); QUIT;' > logs/pipeline_stage1b_1.log 2>&1 &
     wait
     python3 -I scripts/analyze1b.py > /dev/null 2>&1
-    # groups listed in data/stage2_skip.txt (one id per line) are left to manual runs
-    SKIP=$(grep -o '^[0-9]*' data/stage2_skip.txt 2>/dev/null | tr '\n' ',' | sed 's/,$//')
     # Stage 2 in batches of six groups per GAP process (a long-lived process
-    # was observed to slow down considerably), until a batch adds nothing
+    # was observed to slow down considerably), until a batch adds nothing.
+    # The groups in data/stage2_skip.txt (one id per line) are left to
+    # separate runs (scripts/run_stage2_separate.sh); a batch running longer
+    # than STAGE2_BATCH_LIMIT seconds is stopped and the group it was working
+    # on is moved to the skip list and started as a separate run.
     : > logs/pipeline_stage2.log
-    before=-1; after=$(grep -c '' data/stage2.txt)
-    while [ "$after" != "$before" ]; do
-      before=$after
-      timeout 72000 $GAP -o 12g -c 'Read("'"$DIR"'/scripts/run_stage2.g"); FS38_RunStage2All( 10^9, [ '"$SKIP"' ], 6 ); QUIT;' >> logs/pipeline_stage2.log 2>&1
+    before=-1; after=$(grep -c '' data/stage2.txt); deferred=0
+    while [ "$after" != "$before" ] || [ "$deferred" = 1 ]; do
+      before=$after; deferred=0
+      SKIP=$(grep -o '^[0-9]*' data/stage2_skip.txt 2>/dev/null | tr '\n' ',' | sed 's/,$//')
+      t0=$(date +%s)
+      timeout ${STAGE2_BATCH_LIMIT:-7200} $GAP -o 12g -c 'Read("'"$DIR"'/scripts/run_stage2.g"); FS38_RunStage2All( 10^9, [ '"$SKIP"' ], 6 ); QUIT;' >> logs/pipeline_stage2.log 2>&1
+      if [ $? = 124 ]; then
+        # the group being worked on: the newest Stage 2 log without DONE
+        cur=$(ls -t logs/stage2_[0-9]*.log 2>/dev/null | grep -v "_separate\|_aborted\|_result\|_gap416" | while read f; do grep -q DONE "$f" || { echo "$f"; break; }; done)
+        id=$(basename "$cur" .log | sed 's/stage2_//')
+        if [ -n "$id" ] && [ $(stat -c %Y "$cur") -ge $t0 ]; then
+          echo "$id" >> data/stage2_skip.txt
+          mv "$cur" "logs/stage2_${id}_pipeline_aborted.log"
+          nohup sh scripts/run_stage2_separate.sh "$id" > /dev/null 2>&1 < /dev/null &
+          echo "$(date '+%F %T') Stage 2 of $id deferred to a separate run (batch over ${STAGE2_BATCH_LIMIT:-7200} s)"
+          deferred=1
+        fi
+      fi
       after=$(grep -c '' data/stage2.txt)
     done
     python3 -I scripts/survivors_table.py > /dev/null 2>&1
