@@ -1239,6 +1239,52 @@ soluble candidates for cyclic $\Out_S(E)$ (the frame method) is not
 complete, e.g.\ it misses the irreducible $13{:}3\le\GL_3(3)\le\GL_4(3)$.
 
 
+\section{Summary of the results}\label{sec:summary}
+The groups $S$ of order $3^8$ on which saturated fusion systems $\F$ with
+$O_3(\F)=1$ and $O^3(\F)=\F$ were found, with the numbers of such systems up
+to isomorphism, how many of them are fusion systems of finite groups, and how
+many are exotic (in every case each system is identified as one or the
+other; the exoticity proofs use the classification of the finite simple
+groups):
+\begin{center}
+\small
+\begin{tabular}{rlrrrl}
+\toprule
+$S$ & description & systems & realised & exotic & \\
+\midrule
+\texttt{2221} & maximal class, $\Syl_3(\PSL_3(q))$, $3^4\,\|\,q-1$ & $7$ & $3$ & $4$ & \S\ref{sec:psl3}\\
+\texttt{2223} & maximal class & $2$ & $0$ & $2$ & \S\ref{sec:2225}\\
+\texttt{2224} & maximal class & $2$ & $0$ & $2$ & \S\ref{sec:2225}\\
+\texttt{2225} & maximal class & $1$ & $0$ & $1$ & \S\ref{sec:2225}\\
+\texttt{2226} & maximal class & $3$ & $0$ & $3$ & \S\ref{sec:2225}\\
+\texttt{528387} & $W\times W=\Syl_3(\Alt(18))$, $W=C_3\wr C_3$ & $45$ & $27$ & $18$ & \S\ref{sec:known}\\
+\texttt{528389} & $X\times W$, $X=\texttt{SmallGroup(81,8)}$ & $15$ & $0$ & $15$ & \S\ref{sec:528389}\\
+\texttt{528391} & $W\times Y$, $Y=\texttt{SmallGroup(81,9)}$ & $51$ & $14$ & $37$ & \S\ref{sec:products81}\\
+\texttt{528436} & $X\times X$ & $8$ & $0$ & $8$ & \S\ref{sec:products81}\\
+\texttt{528438} & $Y\times X$ & $17$ & $0$ & $17$ & \S\ref{sec:products81}\\
+\texttt{528472} & $Y\times Y$ & $47$ & $12$ & $35$ & \S\ref{sec:products81}\\
+\texttt{704128} & $\Syl_3(\PSp_4(9))$ & $25$ & $5$ & $20$ & \S\ref{sec:known}\\
+\texttt{704148} & $9^{1+2}.3^2$ (split) & $5$ & $0$ & $5$ & \S\ref{sec:band704}\\
+\texttt{704154} & $9^{1+2}.3^2$ (non-split) & $3$ & $0$ & $3$ & \S\ref{sec:band704}\\
+\texttt{798624} & $3^{1+2}_+\times\texttt{SmallGroup(243,26)}$ & $30$ & $10$ & $20$ & \S\ref{sec:prod27}\\
+\texttt{1387745} & $3^{1+2}_+\times C_3\times(C_3\wr C_3)$ & $44$ & $30$ & $14$ & \S\ref{sec:prod27}\\
+\midrule
+ & $16$ groups & $305$ & $101$ & $204$ & \\
+\bottomrule
+\end{tabular}
+\end{center}
+On every other group of order $3^8$ the reduction (Stages 1a, 1b) or
+Stage 2 shows that there is no such system, with the exceptions listed in
+the status section: \textcolor{red}{[the first run was complete except for
+$21$ groups when its data were lost on 25 October; the recomputation,
+which repeats every group and so also checks this table, is in progress
+(Section~\ref{sec:status})]}.  The systems on the direct products are
+products, diagonal subsystems and systems of wreath type built from the
+systems on the factors; besides them, the systems not of this kind are
+those on the maximal class groups, on $\Syl_3(\PSp_4(9))$ and its two
+relatives \texttt{704148}, \texttt{704154}, and the six systems of simple
+groups on $\Syl_3(\Alt(18))$ that are not of product type.
+
 \section{Results group by group}\label{sec:results}
 
 Each subsection treats one group $S$ and lists the saturated fusion
@@ -1309,12 +1355,12 @@ $\F$-conjugacy; $[2]$ marks an $\F$-class consisting of two $S$-classes.
 $\F$ & $\Out_\F(S)$ & essential subgroups $E$ (all with $|N_S(E):E|=3$) & $\Out_\F(E)$ & realised by\\
 \midrule
 1 & $C_2$ & $V_1$, $V_2$, $V_3$ & $\SL_2(3)$ each & $\PSL_3(163)$, $\PSU_3(647)$\\
-2 & $C_2$ & two of the $V_i$ & $\SL_2(3)$ each & \textcolor{red}{none known (exotic?)}\\
-3 & $C_2$ & one $V_i$ & $\SL_2(3)$ & \textcolor{red}{none known (exotic?)}\\
+2 & $C_2$ & two of the $V_i$ & $\SL_2(3)$ each & exotic (paragraph~\ref{par:exotic2221})\\
+3 & $C_2$ & one $V_i$ & $\SL_2(3)$ & exotic (paragraph~\ref{par:exotic2221})\\
 4 & $C_2^2$ & $E\cong3^{1+2}_+$; $V_2\sim V_3$ $[2]$ & $\GL_2(3)$; $\SL_2(3)$ & ${}^3D_4(53)$ (see text)\\
 5 & $C_2^2$ & $V_1$; $V_2\sim V_3$ $[2]$ & $\GL_2(3)$; $\SL_2(3)$ & $\PSL_3(163){:}2$, $\PSU_3(647){:}2$\\
-6 & $C_2^2$ & $V_1$ & $\GL_2(3)$ & \textcolor{red}{none known (exotic?)}\\
-7 & $C_2^2$ & $V_2\sim V_3$ $[2]$ & $\SL_2(3)$ & \textcolor{red}{none known (exotic?)}\\
+6 & $C_2^2$ & $V_1$ & $\GL_2(3)$ & exotic (paragraph~\ref{par:exotic2221})\\
+7 & $C_2^2$ & $V_2\sim V_3$ $[2]$ & $\SL_2(3)$ & exotic (paragraph~\ref{par:exotic2221})\\
 \bottomrule
 \end{tabular}
 \end{center}
