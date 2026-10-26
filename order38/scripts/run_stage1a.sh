@@ -4,7 +4,8 @@
 # Resumable: each process appends to data/stage1a/part_<PREFIX><r>.txt and
 # continues after the last id it has written.
 #   usage: [MEM=4g] [FIRST=1] [PREFIX=] sh run_stage1a.sh [NPROC] [LAST]
-#   (MEM: GAP memory limit, default 2g)
+#   (MEM: GAP memory limit, default 2g; NICE: niceness, default 10, so that
+#   Stage 1b/2 come first)
 #   main sweep:  MEM=4g sh scripts/run_stage1a.sh 4 1350000
 #   tail:        MEM=4g FIRST=1350001 PREFIX=t sh scripts/run_stage1a.sh 4 1396077
 # After a loss of the part files, scripts/archive_stage1a.py --restore
@@ -30,7 +31,7 @@ while [ $r -lt $NPROC ]; do
   if [ -s "$pidfile" ] && kill -0 "$(cat "$pidfile")" 2>/dev/null && grep -aq "FS38_Run" "/proc/$(cat "$pidfile")/cmdline" 2>/dev/null; then
     echo "process $PREFIX$r: still running (pid $(cat "$pidfile"))"
   elif [ $start -le $LAST ]; then
-    nohup gap -q -b -o ${MEM:-2g} -l ";$DIR/../gap" -c "Read(\"$DIR/scripts/reduce.g\"); FS38_Run($start, $NPROC, $LAST, \"$out\", \"$prog\"); QUIT;" \
+    nohup nice -n ${NICE:-10} gap -q -b -o ${MEM:-2g} -l ";$DIR/../gap" -c "Read(\"$DIR/scripts/reduce.g\"); FS38_Run($start, $NPROC, $LAST, \"$out\", \"$prog\"); QUIT;" \
       > "$DIR/logs/stage1a_$PREFIX$r.log" 2>&1 < /dev/null &
     echo $! > "$pidfile"
     echo "process $PREFIX$r: ids $start, $((start+NPROC)), ... <= $LAST (pid $!)"
