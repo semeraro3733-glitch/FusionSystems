@@ -61,8 +61,64 @@ current state is summarised in Section~\ref{sec:status}.
 \tableofcontents
 
 \section{Status}\label{sec:status}
-\textcolor{red}{[updated as the work proceeds; last update 25 October 2026, evening]}
+\textcolor{red}{[updated as the work proceeds; last update 27 October 2026, early morning]}
 \begin{itemize}
+\item \textcolor{red}{The slow groups of Stage 2 (27 October).}  The groups
+  which Stage 2 could not finish in hours ($1\,379\,028$ had run for more
+  than a day, the first time as well as in the recomputation) are the $22$
+  pending Stage 1b survivors whose automorphism group has a $3'$-part of
+  order at least $128$, all in the block $1\,379\,000$--$1\,396\,077$:
+  $1\,379\,028$, $1\,387\,224$, $1\,387\,614$--$1\,387\,616$, $1\,387\,662$,
+  $1\,387\,713$, $1\,387\,745$, $1\,387\,747$, $1\,387\,749$,
+  $1\,395\,387$, $1\,395\,388$, $1\,395\,407$, $1\,395\,495$, $1\,395\,497$,
+  $1\,395\,539$, $1\,396\,034$--$1\,396\,036$, $1\,396\,039$--$1\,396\,041$.
+  \emph{All of them are direct products} (\texttt{DirectFactorsOfGroup}),
+  mostly with several factors $C_3$: e.g.\ $1\,387\,662=C_3^2\times X$
+  with $|X|=3^6$ of rank $3$ and class $3$, $1\,395\,495$ and $1\,395\,497$
+  $=C_3^2\times3^{1+2}\times3^{1+2}$, $1\,396\,034$--$1\,396\,036$
+  $=C_3^4\times Y$ with $|Y|=81$ of class $3$, $1\,379\,028=X'\times3^{1+2}$
+  with $|X'|=3^5$ of class $2$; $1\,387\,747$ and $1\,387\,749$ are
+  $C_3\times3^{1+2}\times Y'$ like $1\,387\,745$
+  (Section~\ref{sec:prod27}).  Their automorphism groups have large
+  $2$-parts, hence many Borel subgroups (classes of $3'$-subgroups of
+  $\Aut(S)$, the candidates for $\Aut_\F(S)$ modulo $\Inn(S)$): $130$ for
+  $1\,387\,784$, $746$ for $1\,387\,747$ and $1\,387\,749$, $1\,400$ for
+  $1\,387\,662$, $1\,579$ for $1\,379\,028$ and $1\,395\,497$, and $22\,212$
+  for $1\,395\,495$.  A timing of the steps
+  (\texttt{scripts/diag\_slow\_stage2.g}) showed two avoidable costs in the
+  package, both removed on 27 October:
+  (1) \texttt{BorelSubgroups} found the classes for a soluble $\Aut(S)$ by
+  pairwise conjugacy tests in $\Aut(S)$ itself (of order $2^8 3^{17}$ for
+  $1\,387\,662$; not finished after $15$ minutes); it now uses the bijection
+  $K\mapsto KO_3/O_3$ between the classes of $3'$-subgroups of $M=\Aut(S)$
+  and of $M/O_3(M)$ (Schur--Zassenhaus: two $3'$-subgroups $K$, $L$ with
+  $KO_3=LO_3$ are complements of $O_3$ in it, hence conjugate), as it did
+  already for insoluble $M$: $17$ seconds for $1\,387\,662$ ($|M/O_3|=768$),
+  $5$ instead of $422$ seconds for \texttt{SmallGroup(243,62)};
+  (2) the automizer candidates transported to an $S$-class representative
+  other than the chosen $\Aut(S)$-class representative were rebuilt for
+  every Borel subgroup, and with them the normalisers $N_{N(T)}(K)$ of the
+  $t$-closures cached in them (up to a minute each); they depend only on
+  the $S$-class and are now kept.  Checks: the package tests pass; the old
+  and the new \texttt{BorelSubgroups} give the same classes (matched by
+  conjugacy) on all non-abelian groups of order $81$ and $243$ (the sample of
+  order $729$ is running); Stage 2 with the new package gives on
+  \texttt{704128} and \texttt{704148} the same $25$ and $5$ systems with
+  identical descriptions, and on \texttt{2221}, \texttt{528389},
+  \texttt{798624} the $7$, $15$, $30$ systems of this report; the run on
+  $1\,387\,745$ (the $44$ systems of Section~\ref{sec:prod27}, $7.3$ hours
+  with the old package) is under way.  A test excluding Borel subgroups
+  early (does $\Aut_B(E)$ normalise a conjugate of a $t$-closure?) was tried
+  and dropped: it excluded none of the $1\,400$, $130$, $746$ Borel
+  subgroups of $1\,387\,662$, $1\,387\,784$, $1\,387\,747$.
+  Running the slow groups side by side had left the sweep almost no CPU
+  (four cores, load $11$); since 26 October, 23:10, a scheduler
+  (\texttt{scripts/slow\_stage2\_scheduler.py}) keeps one or two of them
+  running and pauses the others, giving the core to the group with least
+  CPU time so far.  The container was restarted on 27 October at 01:37
+  (the files were kept, the processes lost, among them the runs of the
+  slow groups with the old package, which were then restarted with the
+  new one).
 \item \textcolor{red}{Data lost, recomputation (25 October).}  The cloud
   container running the computation was reclaimed on 25 October, between
   05:40 and 21:10, and replaced by a fresh one: the files not kept in
