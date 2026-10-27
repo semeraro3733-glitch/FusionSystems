@@ -115,7 +115,7 @@ end );
 ##  automorphisms.  Inn(S) x| K runs through the possibilities for Aut_F(S).
 ##
 InstallGlobalFunction( BorelSubgroups, function( arg )
-    local S, orders, p, h, M, pr, Hp, cls, keep, K, O, q, Q, lat, Kbar, Khat, res;
+    local S, orders, p, h, M, pr, cls, keep, K, O, q, Q, lat, Kbar, Khat, res;
     S := arg[1];
     orders := fail;
     if Length( arg ) > 1 then orders := arg[2]; fi;
@@ -126,15 +126,12 @@ InstallGlobalFunction( BorelSubgroups, function( arg )
     keep := [];
     if Length( pr ) = 0 then
         keep := [ TrivialSubgroup( M ) ];
-    elif IsSolvableGroup( M ) then
-        Hp := HallSubgroup( M, pr );
-        cls := List( ConjugacyClassesSubgroups( Hp ), Representative );
-        for K in cls do
-            if orders <> fail and not Size( K ) in orders then continue; fi;
-            if ForAny( keep, L -> Size( L ) = Size( K ) and RepresentativeAction( M, K, L ) <> fail ) then continue; fi;
-            Add( keep, K );
-        od;
     else
+        # K -> K O_p(M) / O_p(M) is a bijection between the classes of
+        # p'-subgroups of M and of M / O_p(M) (Schur-Zassenhaus: two
+        # p'-subgroups K, L with K O = L O are complements of O in K O, hence
+        # conjugate), so the classes are found in the small quotient (the
+        # pairwise conjugacy tests in M itself took hours for |M| = 3^17 2^8)
         O := PCore( M, p );
         q := NaturalHomomorphismByNormalSubgroup( M, O );
         Q := Image( q );
@@ -222,10 +219,51 @@ end );
 
 #############################################################################
 ##
+#F  FS_TransportedCandidates( <proto>, <classcands>, <i> )
+##
+##  The automizer candidates of the Aut(S)-class representative
+##  proto.autreps[ proto.label[i] ] transported to the S-class
+##  representative proto.sreps[i].  They depend only on i, not on the Borel
+##  subgroup, and are kept in proto (for these classcands), so that the data
+##  cached in them (FSClosureData: N_{N(T)}(K), which can take a minute) is
+##  computed once and not again for every Borel subgroup.
+##
+InstallGlobalFunction( FS_TransportedCandidates, function( proto, classcands, i )
+    local l, A0, P, a, s, theta, cc, hP, hQ, res;
+    if not IsBound( proto.transported ) or not IsIdenticalObj( proto.transported.classcands, classcands ) then
+        proto.transported := rec( classcands := classcands, cands := [] );
+    fi;
+    if IsBound( proto.transported.cands[i] ) then return proto.transported.cands[i]; fi;
+    l := proto.label[i]; A0 := proto.autreps[l]; P := proto.sreps[i]; cc := classcands[l];
+    # theta: autrep -> P, x -> alpha(x)^s
+    a := proto.path[i][1]; s := proto.path[i][2];
+    theta := GroupHomomorphismByImagesNC( A0, P, FS_PcgsOf( A0 ), List( FS_PcgsOf( A0 ), x -> ImagesRepresentative( a, x )^s ) );
+    if IsIdenticalObj( P, A0 ) and IsOne( theta ) then
+        res := cc;
+    else
+        hP := FS_AutHandle( A0 );
+        hQ := FS_AutHandle( P );
+        if IsRecord( cc ) and IsBound( cc.kind ) and cc.kind = "closures" then
+            res := rec( kind := "closures",
+                        closures := List( cc.closures, A -> FS_TransportCandidate( A, hP, hQ, theta ) ),
+                        extra := List( cc.extra, A -> FS_TransportCandidate( A, hP, hQ, theta ) ) );
+        elif IsRecord( cc ) then
+            res := FS_TransportFrameData( cc, theta );
+            res.extra := List( cc.extra, A -> FS_TransportCandidate( A, hP, hQ, theta ) );
+        else
+            res := List( cc, A -> FS_TransportCandidate( A, hP, hQ, theta ) );
+        fi;
+    fi;
+    proto.transported.cands[i] := res;
+    return res;
+end );
+
+#############################################################################
+##
 #F  FS_FusionSystemsForBorel( <S>, <borel>, <proto>, <classcands>, <opts> )
 ##
 InstallGlobalFunction( FS_FusionSystemsForBorel, function( S, borel, proto, classcands, opts )
-    local p, F0, hS, cplElts, Pess, Pinv, Plabel, Ptheta, i, j, k, pos, P, cand, candsrc, candmax, order, changed, maxenough, N, hP, hQ, theta,
+    local p, F0, hS, cplElts, Pess, Pinv, Plabel, Pidx, i, j, k, pos, P, cand, candsrc, candmax, order, changed, maxenough, N, hP, hQ, theta,
           A0, Nrm, nrmauts, perms, perm, a, img, Pi, subsets, D, results, Ess, lists, stabgens, alpha, sig, act,
           tuples, nt, idx, t, orbrep, uf, find, union, tup, imgtup, c, s, Aimg, F, essauts, r, kept, iso, t0, total, nsat,
           prod, ok, SdS, deferred, progress, bound, over, L, restr;
@@ -239,15 +277,11 @@ InstallGlobalFunction( FS_FusionSystemsForBorel, function( S, borel, proto, clas
     fi;
     cplElts := FS_ComplementElements( F0 );
     # B-classes of the proto-essential S-classes
-    Pess := []; Pinv := []; Plabel := []; Ptheta := [];
+    Pess := []; Pinv := []; Plabel := []; Pidx := [];
     for i in [ 1 .. Length( proto.sreps ) ] do
         P := proto.sreps[i];
         if FS_BClassPosition( F0, Pess, Pinv, P ) <> fail then continue; fi;
-        Add( Pess, P ); Add( Pinv, FS_SubgroupInvariants( S, P ) ); Add( Plabel, proto.label[i] );
-        # theta: autrep -> P, x -> alpha(x)^s
-        a := proto.path[i][1]; s := proto.path[i][2];
-        Add( Ptheta, GroupHomomorphismByImagesNC( proto.autreps[ proto.label[i] ], P, FS_PcgsOf( proto.autreps[ proto.label[i] ] ),
-                 List( FS_PcgsOf( proto.autreps[ proto.label[i] ] ), x -> ImagesRepresentative( a, x )^s ) ) );
+        Add( Pess, P ); Add( Pinv, FS_SubgroupInvariants( S, P ) ); Add( Plabel, proto.label[i] ); Add( Pidx, i );
     od;
     Info( InfoFusionSystems, 1, "Borel with |Out_F(S)| = ", Size( borel.model ), ": ", Length( Pess ),
           " B-classes of proto-essential subgroups of orders ", List( Pess, Size ) );
@@ -261,24 +295,7 @@ InstallGlobalFunction( FS_FusionSystemsForBorel, function( S, borel, proto, clas
     # transport the class candidates to the B-class representatives
     cand := []; candsrc := []; candmax := [];
     for j in [ 1 .. Length( Pess ) ] do
-        if IsIdenticalObj( Pess[j], proto.autreps[ Plabel[j] ] ) and IsOne( Ptheta[j] ) then
-            candsrc[j] := classcands[ Plabel[j] ];
-        elif IsRecord( classcands[ Plabel[j] ] ) and IsBound( classcands[ Plabel[j] ].kind ) and classcands[ Plabel[j] ].kind = "closures" then
-            hP := FS_AutHandle( proto.autreps[ Plabel[j] ] );
-            hQ := FS_AutHandle( Pess[j] );
-            candsrc[j] := rec( kind := "closures",
-                               closures := List( classcands[ Plabel[j] ].closures, A -> FS_TransportCandidate( A, hP, hQ, Ptheta[j] ) ),
-                               extra := List( classcands[ Plabel[j] ].extra, A -> FS_TransportCandidate( A, hP, hQ, Ptheta[j] ) ) );
-        elif IsRecord( classcands[ Plabel[j] ] ) then
-            hP := FS_AutHandle( proto.autreps[ Plabel[j] ] );
-            hQ := FS_AutHandle( Pess[j] );
-            candsrc[j] := FS_TransportFrameData( classcands[ Plabel[j] ], Ptheta[j] );
-            candsrc[j].extra := List( classcands[ Plabel[j] ].extra, A -> FS_TransportCandidate( A, hP, hQ, Ptheta[j] ) );
-        else
-            hP := FS_AutHandle( proto.autreps[ Plabel[j] ] );
-            hQ := FS_AutHandle( Pess[j] );
-            candsrc[j] := List( classcands[ Plabel[j] ], A -> FS_TransportCandidate( A, hP, hQ, Ptheta[j] ) );
-        fi;
+        candsrc[j] := FS_TransportedCandidates( proto, classcands, Pidx[j] );
         cand[j] := fail; candmax[j] := fail;
     od;
     # Borel compatible candidates, iterated until stable (the set of live
