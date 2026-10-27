@@ -46,7 +46,9 @@ keeps at most one of the slow Stage 2 groups of `data/stage2_skip.txt`
 running, pausing the others with SIGSTOP and giving the core to the one with
 least CPU time so far, and starts their separate runs, so that the sweep
 keeps two of the four cores; arguments: the number of slow groups running, the
-interval, the length of a turn in CPU seconds, e.g. `2 300 10800`).  After a
+interval, the length of a turn in CPU seconds, e.g. `1 300 10800`; the groups
+listed in `data/stage2_deferred.txt`, e.g. those whose Stage 2 exceeds the
+memory, are not started).  After a
 reboot: restart these (the sweep with
 the `MEM`, `FIRST`, `PREFIX` settings of its header; the scheduler restarts
 the skip list by itself).  The scheduler treats every GAP process whose

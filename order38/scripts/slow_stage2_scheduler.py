@@ -21,7 +21,12 @@ alone.  Every INTERVAL seconds this script
     as fewer than MAXLIVE slow processes exist and the paused ones hold less
     than MAXRSS GB;
   * if the paused processes hold more than MAXRSS GB, kills the paused one
-    with least CPU time (its id stays in the skip list and is rerun later).
+    with least CPU time (its id stays in the skip list and is rerun later);
+  * never starts the ids of data/stage2_deferred.txt (they stay in the skip
+    list, so the pipeline skips them too), and adds an id there itself when
+    MAXSTARTS separate runs of it have ended without a result (killed for
+    memory, e.g. 1395495 at 7 GB with 22 212 Borel subgroups), so that such
+    a group is not restarted again and again.
 
 After a container restart (all processes gone) it restarts the skip list.
     usage: nohup python3 -I scripts/slow_stage2_scheduler.py [K] [INTERVAL] [H] >> logs/slow_scheduler.log 2>&1 &
@@ -34,6 +39,8 @@ DETACH = 7300          # the pipeline detaches after STAGE2_DETACH = 7200 s
 H = int(sys.argv[3]) if len(sys.argv) > 3 else 3600
 MAXLIVE = 6
 MAXRSS = 6.0
+MAXSTARTS = 2
+starts = {}
 base = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 HZ = os.sysconf("SC_CLK_TCK")
 
@@ -91,6 +98,19 @@ def skip_list():
         return []
 
 
+def deferred():
+    try:
+        return {int(x) for x in re.findall(r"^\d+", open(os.path.join(base, "data", "stage2_deferred.txt")).read(), re.M)}
+    except OSError:
+        return set()
+
+
+def defer(gid, why):
+    with open(os.path.join(base, "data", "stage2_deferred.txt"), "a") as f:
+        f.write("%d\n" % gid)
+    log("deferred %d: %s" % (gid, why))
+
+
 def has_result(gid):
     f = os.path.join(base, "logs", "stage2_%d_result.log" % gid)
     if os.path.exists(f) and os.path.getsize(f) > 0:
@@ -111,6 +131,7 @@ def run(p):
         os.kill(p["pid"], signal.SIGCONT)
         log("resumed %s (pid %d, %.1f h CPU)" % (p["id"], p["pid"], p["cpu"] / 3600))
     else:
+        starts[p["id"]] = starts.get(p["id"], 0) + 1
         subprocess.Popen(["sh", os.path.join(base, "scripts", "run_stage2_separate.sh"), str(p["id"])],
                          cwd=base, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
                          stderr=subprocess.DEVNULL, start_new_session=True)
@@ -124,13 +145,18 @@ def step():
     live = {p["id"] for p in ps}
     room = MAXLIVE - len(ps)
     if sum(p["rss"] for p in waiting) < MAXRSS:
+        dfr = deferred()
         for gid in skip_list():
             if room <= 0:
                 break
-            if gid not in live and not has_result(gid):
-                waiting.append(dict(id=gid, cpu=0.0))
-                live.add(gid)
-                room -= 1
+            if gid in dfr or gid in live or has_result(gid):
+                continue
+            if starts.get(gid, 0) >= MAXSTARTS:
+                defer(gid, "%d separate runs ended without a result" % starts[gid])
+                continue
+            waiting.append(dict(id=gid, cpu=0.0))
+            live.add(gid)
+            room -= 1
     waiting.sort(key=lambda p: p["cpu"])
     while len(running) > K:
         pause(running.pop())
