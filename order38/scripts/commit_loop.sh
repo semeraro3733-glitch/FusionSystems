@@ -24,7 +24,11 @@ open(dst, "w").write(data)' "data/$f" "data/snapshot/$f"
     git -c user.name="Claude" -c user.email="noreply@anthropic.com" commit -q -m "order38: data snapshot ($(grep -c '' order38/data/snapshot/stage1b.txt) through Stage 1b, $(grep -c '' order38/data/snapshot/stage2.txt) Stage 2 results, $(ls order38/data/archive | wc -l) archived Stage 1a blocks)
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01FNGzsZYJvShTj5Z4BBe7kY" > /dev/null 2>&1 && git push -q -u origin claude/magma-fusion-systems-fast-5tza3s > /dev/null 2>&1 && echo "$(date '+%F %T') committed"
+Claude-Session: https://claude.ai/code/session_01FNGzsZYJvShTj5Z4BBe7kY" > /dev/null 2>&1 && echo "$(date '+%F %T') committed"
+  fi
+  # push every unpushed commit (also those of a round whose push failed)
+  if [ -n "$(git log --oneline origin/claude/magma-fusion-systems-fast-5tza3s..HEAD 2>/dev/null)" ]; then
+    git push -q -u origin claude/magma-fusion-systems-fast-5tza3s > /dev/null 2>&1 && echo "$(date '+%F %T') pushed" || echo "$(date '+%F %T') push failed"
   fi
   sleep "$INTERVAL"
 done
