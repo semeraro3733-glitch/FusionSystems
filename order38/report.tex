@@ -101,13 +101,16 @@ current state is summarised in Section~\ref{sec:status}.
   $t$-closures cached in them (up to a minute each); they depend only on
   the $S$-class and are now kept.  Checks: the package tests pass; the old
   and the new \texttt{BorelSubgroups} give the same classes (matched by
-  conjugacy) on all non-abelian groups of order $81$ and $243$ (the sample of
-  order $729$ is running); Stage 2 with the new package gives on
+  conjugacy) on all non-abelian groups of order $81$ and $243$ (and on a sample of
+  order $729$, up to \texttt{SmallGroup(729,491)}); Stage 2 with the new package gives on
   \texttt{704128} and \texttt{704148} the same $25$ and $5$ systems with
   identical descriptions, and on \texttt{2221}, \texttt{528389},
-  \texttt{798624} the $7$, $15$, $30$ systems of this report; the run on
-  $1\,387\,745$ (the $44$ systems of Section~\ref{sec:prod27}, $7.3$ hours
-  with the old package) is under way.  A test excluding Borel subgroups
+  \texttt{798624} the $7$, $15$, $30$ systems of this report; and on $1\,387\,745$
+  the $44$ systems of Section~\ref{sec:prod27} ($6.5$ hours, $7.3$ with
+  the old package: for the groups with fewer Borel subgroups the gain is
+  small, the time going into the tests of the candidate systems).  Since
+  the switch the pipeline has also reproduced the systems on $2221$,
+  \dots, $2226$ ($7$, $2$, $2$, $1$, $3$).  A test excluding Borel subgroups
   early (does $\Aut_B(E)$ normalise a conjugate of a $t$-closure?) was tried
   and dropped: it excluded none of the $1\,400$, $130$, $746$ Borel
   subgroups of $1\,387\,662$, $1\,387\,784$, $1\,387\,747$.
@@ -118,7 +121,9 @@ current state is summarised in Section~\ref{sec:status}.
   CPU time so far.  The container was restarted on 27 October at 01:37
   (the files were kept, the processes lost, among them the runs of the
   slow groups with the old package, which were then restarted with the
-  new one).
+  new one).  \texttt{1395495} ($22\,212$ Borel subgroups) is deferred
+  (\texttt{data/stage2\_deferred.txt}): its Stage 2 was killed twice for
+  memory at $7$\,GB, with the other processes running beside it.
 \item \textcolor{red}{Data lost, recomputation (25 October).}  The cloud
   container running the computation was reclaimed on 25 October, between
   05:40 and 21:10, and replaced by a fresh one: the files not kept in
