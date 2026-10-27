@@ -53,4 +53,7 @@ reboot: restart these (the sweep with
 the `MEM`, `FIRST`, `PREFIX` settings of its header; the scheduler restarts
 the skip list by itself).  The scheduler treats every GAP process whose
 command line contains `SmallGroup( 6561, <id> )` (with these spaces) as a
-separate run, so ad hoc GAP sessions should write it differently.
+separate run, so ad hoc GAP sessions should write it differently.  After a restart of
+the Claude session alone (the machine keeps running) the loops started in the
+old session can no longer push (`push failed` in `logs/commit_loop.log`):
+restart `scripts/commit_loop.sh`, and the pipeline loop between two rounds.
