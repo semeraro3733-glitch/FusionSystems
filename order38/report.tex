@@ -123,7 +123,15 @@ current state is summarised in Section~\ref{sec:status}.
   slow groups with the old package, which were then restarted with the
   new one).  \texttt{1395495} ($22\,212$ Borel subgroups) is deferred
   (\texttt{data/stage2\_deferred.txt}): its Stage 2 was killed twice for
-  memory at $7$\,GB, with the other processes running beside it.
+  memory at $7$\,GB, with the other processes running beside it.  The machine was restarted again on 27 October at 23:07 (the files kept),
+  which cost the run of $1\,395\,497$ after $13$ hours; since then the
+  separate runs keep checkpoints (\texttt{scripts/stage2\_ckpt.g}:
+  \texttt{AllFusionSystems} is split into its setup and the loop over the
+  Borel subgroups, whose systems are never isomorphic to each other, and the
+  descriptions of the systems of each Borel subgroup are written to a file as
+  soon as it is done, so that a rerun continues after the Borel subgroups
+  already treated; tested on \texttt{704148}, interrupted after $3$ of its
+  $34$ Borel subgroups and resumed: the same $5$ systems).
 \item \textcolor{red}{Data lost, recomputation (25 October).}  The cloud
   container running the computation was reclaimed on 25 October, between
   05:40 and 21:10, and replaced by a fresh one: the files not kept in
