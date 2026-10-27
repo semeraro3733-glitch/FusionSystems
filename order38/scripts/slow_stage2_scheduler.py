@@ -24,14 +24,14 @@ alone.  Every INTERVAL seconds this script
     with least CPU time (its id stays in the skip list and is rerun later).
 
 After a container restart (all processes gone) it restarts the skip list.
-    usage: nohup python3 -I scripts/slow_stage2_scheduler.py [K] [INTERVAL] >> logs/slow_scheduler.log 2>&1 &
+    usage: nohup python3 -I scripts/slow_stage2_scheduler.py [K] [INTERVAL] [H] >> logs/slow_scheduler.log 2>&1 &
 """
 import os, re, signal, subprocess, sys, time
 
 K = int(sys.argv[1]) if len(sys.argv) > 1 else 1
 INTERVAL = int(sys.argv[2]) if len(sys.argv) > 2 else 300
 DETACH = 7300          # the pipeline detaches after STAGE2_DETACH = 7200 s
-H = 3600
+H = int(sys.argv[3]) if len(sys.argv) > 3 else 3600
 MAXLIVE = 6
 MAXRSS = 6.0
 base = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
@@ -156,7 +156,7 @@ def step():
 
 
 if __name__ == "__main__":
-    log("scheduler started: at most %d slow Stage 2 processes running, every %d s" % (K, INTERVAL))
+    log("scheduler started: at most %d slow Stage 2 processes running, every %d s, turns of %d s CPU" % (K, INTERVAL, H))
     while True:
         try:
             step()
