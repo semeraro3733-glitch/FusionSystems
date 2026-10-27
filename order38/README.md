@@ -48,7 +48,9 @@ least CPU time so far, and starts their separate runs, so that the sweep
 keeps two of the four cores; arguments: the number of slow groups running, the
 interval, the length of a turn in CPU seconds, e.g. `1 300 10800`; the groups
 listed in `data/stage2_deferred.txt`, e.g. those whose Stage 2 exceeds the
-memory, are not started).  After a
+memory, are not started; the separate runs keep checkpoints, one per Borel
+subgroup, in `logs/stage2_<id>_ckpt.txt` (`scripts/stage2_ckpt.g`), so that a
+run interrupted by a restart resumes where it was).  After a
 reboot: restart these (the sweep with
 the `MEM`, `FIRST`, `PREFIX` settings of its header; the scheduler restarts
 the skip list by itself).  The scheduler treats every GAP process whose

@@ -493,10 +493,19 @@ end );
 
 #############################################################################
 ##
-#F  AllFusionSystems( <S>[, <opts>] )
+#F  FS_AllFusionSystemsSetup( <S>[, <opts>] )
 ##
-InstallGlobalFunction( AllFusionSystems, function( arg )
-    local S, opts, p, h, proto, classcands, i, keep, borels, res, b, t0, x, copts;
+##  The first part of AllFusionSystems: the options, the proto-essential
+##  subgroups, their automizer candidates and the Borel subgroups.  Returns
+##  rec( systems := <list> ) if the answer is found before the Borel
+##  subgroups are treated, otherwise rec( S, opts, proto, classcands, borels,
+##  t0 ); AllFusionSystems then runs FS_FusionSystemsForBorel for each Borel
+##  subgroup (a caller can do the same Borel subgroup by Borel subgroup, e.g.
+##  with checkpoints, since the systems of different Borel subgroups are
+##  never isomorphic).
+##
+InstallGlobalFunction( FS_AllFusionSystemsSetup, function( arg )
+    local S, opts, p, h, proto, classcands, i, keep, borels, t0, x, copts;
     S := arg[1];
     opts := rec( OpTriv := true, pPerfect := true, OutFSOrders := fail, exhaustive := false );
     if Length( arg ) > 1 then
@@ -509,16 +518,16 @@ InstallGlobalFunction( AllFusionSystems, function( arg )
     t0 := Runtime();
     borels := fail;
     if IsAbelian( S ) then
-        if opts.OpTriv then return []; fi;
+        if opts.OpTriv then return rec( systems := [] ); fi;
         borels := BorelSubgroups( S, opts.OutFSOrders );
-        return List( borels, b -> FusionSystem( S, b.gens, [], [] ) );
+        return rec( systems := List( borels, b -> FusionSystem( S, b.gens, [], [] ) ) );
     fi;
     # Parker-Semeraro Lemma 7.1: no saturated F with O_p(F) = 1 if |S:Z(S)| <= p^2 and |S| >= p^4
-    if opts.OpTriv and Index( S, Center( S ) ) <= p^2 and Size( S ) >= p^4 then return []; fi;
+    if opts.OpTriv and Index( S, Center( S ) ) <= p^2 and Size( S ) >= p^4 then return rec( systems := [] ); fi;
     h := FS_AutHandle( S );
     # Diaz-Glesser-Mazza-Park, Corollary 6.2
     if opts.OpTriv and p >= 5 and IsPrimePowerInt( Size( h.model ) ) and PrimePGroup( h.model ) = p then
-        return [];
+        return rec( systems := [] );
     fi;
     copts := rec( exhaustive := opts.exhaustive );
     if IsBound( opts.protoCandidates ) then copts.candidates := opts.protoCandidates; fi;
@@ -526,20 +535,20 @@ InstallGlobalFunction( AllFusionSystems, function( arg )
     Info( InfoFusionSystems, 1, Length( proto.autreps ), " Aut(S)-classes of proto-essential subgroups of orders ",
           List( proto.autreps, Size ), " (", Runtime() - t0, " ms)" );
     if Length( proto.sreps ) = 0 then
-        if opts.OpTriv then return []; fi;
+        if opts.OpTriv then return rec( systems := [] ); fi;
         borels := BorelSubgroups( S, opts.OutFSOrders );
-        return List( borels, b -> FusionSystem( S, b.gens, [], [] ) );
+        return rec( systems := List( borels, b -> FusionSystem( S, b.gens, [], [] ) ) );
     fi;
     if opts.OpTriv and FS_CharacteristicSubgroupTest( proto.sreps, S ) then
         Info( InfoFusionSystems, 1, "a characteristic subgroup lies in all proto-essentials: O_p(F) <> 1 always" );
-        return [];
+        return rec( systems := [] );
     fi;
     if opts.pPerfect then
         x := ClosureGroup( FS_CommutatorWithAutomorphisms( S, GeneratorsOfGroup( h.group ) ),
                  Concatenation( List( proto.sreps, GeneratorsOfGroup ) ) );
         if Size( x ) < Size( S ) then
             Info( InfoFusionSystems, 1, "the proto-essentials and [S,Aut(S)] do not generate S: O^p(F) < F always" );
-            return [];
+            return rec( systems := [] );
         fi;
     fi;
     # automizer candidates for the Aut(S)-class representatives
@@ -553,28 +562,39 @@ InstallGlobalFunction( AllFusionSystems, function( arg )
     od;
     keep := Filtered( [ 1 .. Length( proto.autreps ) ], i -> FS_CandCount( classcands[i] ) > 0 );
     if Length( keep ) = 0 then
-        if opts.OpTriv then return []; fi;
+        if opts.OpTriv then return rec( systems := [] ); fi;
         borels := BorelSubgroups( S, opts.OutFSOrders );
-        return List( borels, b -> FusionSystem( S, b.gens, [], [] ) );
+        return rec( systems := List( borels, b -> FusionSystem( S, b.gens, [], [] ) ) );
     fi;
     if Length( keep ) < Length( proto.autreps ) then
         i := Filtered( [ 1 .. Length( proto.sreps ) ], j -> proto.label[j] in keep );
         proto := rec( autreps := proto.autreps{ keep }, sreps := proto.sreps{ i },
                       label := List( proto.label{ i }, l -> Position( keep, l ) ), path := proto.path{ i } );
         classcands := classcands{ keep };
-        if opts.OpTriv and FS_CharacteristicSubgroupTest( proto.sreps, S ) then return []; fi;
+        if opts.OpTriv and FS_CharacteristicSubgroupTest( proto.sreps, S ) then return rec( systems := [] ); fi;
     fi;
     borels := BorelSubgroups( S, opts.OutFSOrders );
     Info( InfoFusionSystems, 1, Length( borels ), " Borel subgroups, |Out_F(S)| in ", List( borels, b -> Size( b.model ) ),
           " (", Runtime() - t0, " ms)" );
+    return rec( S := S, opts := opts, proto := proto, classcands := classcands, borels := borels, t0 := t0 );
+end );
+
+#############################################################################
+##
+#F  AllFusionSystems( <S>[, <opts>] )
+##
+InstallGlobalFunction( AllFusionSystems, function( arg )
+    local d, res, b;
+    d := CallFuncList( FS_AllFusionSystemsSetup, arg );
+    if IsBound( d.systems ) then return d.systems; fi;
     res := [];
-    for b in borels do
-        Append( res, FS_FusionSystemsForBorel( S, b, proto, classcands, opts ) );
-        Info( InfoFusionSystems, 1, Length( res ), " fusion systems so far (", Runtime() - t0, " ms)" );
+    for b in d.borels do
+        Append( res, FS_FusionSystemsForBorel( d.S, b, d.proto, d.classcands, d.opts ) );
+        Info( InfoFusionSystems, 1, Length( res ), " fusion systems so far (", Runtime() - d.t0, " ms)" );
     od;
-    if not opts.OpTriv then
+    if not d.opts.OpTriv then
         # the systems without essential subgroups
-        Append( res, List( borels, b -> FusionSystem( S, b.gens, [], [] ) ) );
+        Append( res, List( d.borels, b -> FusionSystem( d.S, b.gens, [], [] ) ) );
     fi;
     return res;
 end );
