@@ -19,7 +19,10 @@ if data and not data.endswith("\n"):
     data = data[: data.rfind("\n") + 1]
 open(dst, "w").write(data)' "data/$f" "data/snapshot/$f"
   done
+  # also the checkpoints of the separate Stage 2 runs (scripts/stage2_ckpt.g;
+  # an unfinished last block in a committed copy is ignored when read)
   cd "$DIR/.." && git add order38/data/archive order38/data/snapshot > /dev/null 2>&1
+  git add order38/logs/stage2_*_ckpt.txt > /dev/null 2>&1
   if ! git diff --cached --quiet; then
     git -c user.name="Claude" -c user.email="noreply@anthropic.com" commit -q -m "order38: data snapshot ($(grep -c '' order38/data/snapshot/stage1b.txt) through Stage 1b, $(grep -c '' order38/data/snapshot/stage2.txt) Stage 2 results, $(ls order38/data/archive | wc -l) archived Stage 1a blocks)
 
