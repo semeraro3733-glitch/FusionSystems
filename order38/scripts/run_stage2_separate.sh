@@ -17,6 +17,8 @@
 DIR=$(cd "$(dirname "$0")/.." && pwd)
 for id in "$@"; do
   [ -s "$DIR/logs/stage2_${id}_result.log" ] && continue
+  # after a loss of the logs: the checkpoint from the snapshot (commit_loop.sh)
+  [ -s "$DIR/logs/stage2_${id}_ckpt.txt" ] || { [ -s "$DIR/data/snapshot/ckpt/stage2_${id}_ckpt.txt" ] && cp "$DIR/data/snapshot/ckpt/stage2_${id}_ckpt.txt" "$DIR/logs/"; }
   pgrep -f "SmallGroup\( 6561, $id \)" > /dev/null && continue
   gap -q -b -o 10g -l ";$DIR/../gap" -c 'LoadPackage("sglppow"); Read("'"$DIR"'/scripts/stage2_ckpt.g"); r := FS38_Stage2Ckpt( SmallGroup( 6561, '"$id"' ), "SmallGroup(6561,'"$id"')", "'"$DIR"'/logs/stage2_'"$id"'_separate.log", "'"$DIR"'/logs/stage2_'"$id"'_ckpt.txt" ); res := OutputTextFile( "'"$DIR"'/logs/stage2_'"$id"'_result.log", false ); SetPrintFormattingStatus( res, false ); AppendTo( res, '"$id"', ";", Length( r.descriptions ), ";", r.time, ";", JoinStringsWithSeparator( r.descriptions, " | " ), function() if r.incomplete then return ";INCOMPLETE"; else return ""; fi; end(), "\n" ); CloseStream( res ); QUIT;' > "$DIR/logs/stage2_${id}_separate.run" 2>&1 < /dev/null
 done
