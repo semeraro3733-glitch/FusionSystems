@@ -53,7 +53,7 @@ subgroup, in `logs/stage2_<id>_ckpt.txt` (`scripts/stage2_ckpt.g`), so that a
 run interrupted by a restart resumes where it was).  A deferred group whose
 run takes days runs beside the scheduler's queue, with the same checkpoint
 and result files, by `scripts/run_stage2_deferred.sh <id>` (1395495, since
-1 November).  After a
+31 October).  After a
 reboot: restart these (the sweep with
 the `MEM`, `FIRST`, `PREFIX` settings of its header; the scheduler restarts
 the skip list by itself; the deferred runs with
