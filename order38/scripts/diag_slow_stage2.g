@@ -34,6 +34,8 @@ FS38_DiagSlow := function( id )
         t := Runtime(); cc := FS38_Stage2Candidates( S, E );
         if cc = fail then
             say( "    FS38_Stage2Candidates: fail (", Runtime() - t, " ms)" );
+        elif IsRecord( cc ) then
+            say( "    FS38_Stage2Candidates: ", Length( cc.closures ), " t-closures (", Runtime() - t, " ms)" );
         else
             say( "    FS38_Stage2Candidates: ", Length( cc ), " candidates (", Runtime() - t, " ms)" );
         fi;
