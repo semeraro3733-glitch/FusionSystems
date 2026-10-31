@@ -7,6 +7,9 @@
 DeclareGlobalFunction( "FS_OutData" );
 DeclareGlobalFunction( "FS_CandCount" );
 DeclareAttribute( "FSSylowNormalizer", IsGroup, "mutable" );
+DeclareAttribute( "FSSylowNormalizerClasses", IsGroup, "mutable" );
+DeclareGlobalFunction( "FS_SylowNormalizerClass" );
+DeclareGlobalFunction( "FS_ConjugacyInvariant" );
 DeclareGlobalFunction( "FS_SubgroupClassesWithPPart" );
 DeclareGlobalFunction( "FS_LatticeFeasible" );
 DeclareGlobalFunction( "ProtoEssentialAutomizerCandidates" );

@@ -889,7 +889,7 @@ end );
 ##  test is left to FS_BorelCompatibleCandidates.
 ##
 InstallGlobalFunction( FS_CandidatesFromClosures, function( arg )
-    local F0, P, closures, maxenough, bound, h, M, T, W, AutB, m, p, res, K, R, lat, Qs, Q, A, d, key, restr, Res, G2, Q0, cos, w;
+    local F0, P, closures, maxenough, bound, h, M, T, W, AutB, m, p, res, K, R, lat, Qs, Q, A, d, key, restr, Res, G2, Q0, cos, w, doneK, As;
     F0 := arg[1]; P := arg[2]; closures := arg[3]; maxenough := arg[4];
     # optional bound on |Q| (when N_S(P) lies in another proto-essential
     # subgroup P', every element of N_{Aut_F(P)}(T) extends to Aut_F(P') by
@@ -925,7 +925,7 @@ InstallGlobalFunction( FS_CandidatesFromClosures, function( arg )
         Info( InfoFusionSystems, 3, "FS_CandidatesFromClosures: |N_{Aut(P)}(T)| = ", Size( W ) );
     fi;
     m := Size( AutB ) / Size( T );
-    res := [];
+    res := []; doneK := [];
     for K in closures do
         if Size( K ) = Size( T ) then continue; fi;
         if not IsSubset( K, T ) then Error( "FS_CandidatesFromClosures: T is not contained in the closure" ); fi;
@@ -1048,11 +1048,42 @@ InstallGlobalFunction( FS_CandidatesFromClosures, function( arg )
             od;
             continue;
         fi;
-        for Q in Qs do
-            A := ClosureGroup( K, Q );
-            if FS_PPart( Size( A ), p ) <> Size( T ) then continue; fi;
-            if maxenough and Size( Normalizer( A, T ) ) <> Size( AutB ) then continue; fi;
-            if ForAny( res, X -> Size( X ) = Size( A ) and X = A ) then continue; fi;
+        if restr <> fail then
+            for Q in Qs do
+                A := ClosureGroup( K, Q );
+                if FS_PPart( Size( A ), p ) <> Size( T ) then continue; fi;
+                if maxenough and Size( Normalizer( A, T ) ) <> Size( AutB ) then continue; fi;
+                if ForAny( res, X -> Size( X ) = Size( A ) and X = A ) then continue; fi;
+                Add( res, A );
+            od;
+            continue;
+        fi;
+        # without restriction groups the groups K Q depend only on K and the
+        # key: they are kept in the closure data, with their N_A(T)
+        # (FSSylowNormalizer), so that the later Borel subgroups find them
+        # ready (forming and comparing them took minutes per Borel subgroup
+        # for some groups of order 3^8).  Groups from different closures are
+        # different (O^{p'}(K Q) = K), so only a closure equal to an earlier
+        # one is skipped.
+        if ForAny( doneK, X -> Size( X ) = Size( K ) and X = K ) then continue; fi;
+        Add( doneK, K );
+        # (only for the latest key: the Borel subgroups come in increasing
+        # order, and the groups of all keys together can fill the memory)
+        if not IsBound( d.As ) or d.As.key <> key then
+            As := [];
+            for Q in Qs do
+                A := ClosureGroup( K, Q );
+                if FS_PPart( Size( A ), p ) <> Size( T ) then continue; fi;
+                if ForAny( As, X -> Size( X ) = Size( A ) and X = A ) then continue; fi;
+                Add( As, A );
+            od;
+            d.As := rec( key := key, list := As );
+        fi;
+        for A in d.As.list do
+            if maxenough then
+                if not HasFSSylowNormalizer( A ) then SetFSSylowNormalizer( A, Normalizer( A, T ) ); fi;
+                if Size( FSSylowNormalizer( A ) ) <> Size( AutB ) then continue; fi;
+            fi;
             Add( res, A );
         od;
     od;
@@ -1137,6 +1168,60 @@ end );
 
 #############################################################################
 ##
+#F  FS_ConjugacyInvariant( <Y> )
+##
+##  The orders and sizes of the conjugacy classes of Y: equal for conjugate
+##  subgroups, a cheap test before RepresentativeAction.
+##
+InstallGlobalFunction( FS_ConjugacyInvariant, function( Y )
+    # (on a copy, so that the classes and their centralisers are not stored in Y)
+    Y := GroupByGenerators( GeneratorsOfGroup( Y ), One( Y ) );
+    return Collected( List( ConjugacyClasses( Y ), c -> [ Order( Representative( c ) ), Size( c ) ] ) );
+end );
+
+#############################################################################
+##
+#F  FS_SylowNormalizerClass( <h>, <A>, <NA> )
+##
+##  h the handle of Aut(P), with h.closureNT = rec( T, W ), W = N_{Aut(P)}(T);
+##  A a candidate for Aut_F(P) and NA = N_A(T).  The candidates are the same
+##  for every Borel subgroup, and for each the test whether N_A(T) is
+##  W-conjugate to Aut_B(P) took a conjugacy test in W per candidate.
+##  Instead the W-classes of the groups N_A(T) are registered in
+##  h.closureNT.classes (reps, invs: FS_ConjugacyInvariant), and A keeps its
+##  class (attribute FSSylowNormalizerClasses): returns rec( reg, c, w ) with
+##  NA^w = reg.reps[c], so that A^(w x) has N(T) = Aut_B(P) when
+##  reg.reps[c]^x = Aut_B(P).  Only N_A(T) of order |Aut_B(P)| matter, so
+##  the register holds the classes of one order, that of the latest call
+##  (the Borel subgroups come in increasing order), and A keeps only its
+##  latest class, so that the old registers are freed.
+##
+InstallGlobalFunction( FS_SylowNormalizerClass, function( h, A, NA )
+    local reg, val, inv, c, w, l;
+    if not IsBound( h.closureNT.classes ) or h.closureNT.classes.size <> Size( NA ) then
+        h.closureNT.classes := rec( size := Size( NA ), reps := [], invs := [] );
+    fi;
+    reg := h.closureNT.classes;
+    if not HasFSSylowNormalizerClasses( A ) then SetFSSylowNormalizerClasses( A, [] ); fi;
+    l := FSSylowNormalizerClasses( A );
+    if Length( l ) > 0 and IsIdenticalObj( l[1].reg, reg ) then return l[1]; fi;
+    inv := FS_ConjugacyInvariant( NA );
+    val := fail;
+    for c in [ 1 .. Length( reg.reps ) ] do
+        if Size( reg.reps[c] ) <> Size( NA ) or reg.invs[c] <> inv then continue; fi;
+        w := RepresentativeAction( h.closureNT.W, NA, reg.reps[c] );
+        if w <> fail then val := rec( reg := reg, c := c, w := w ); break; fi;
+    od;
+    if val = fail then
+        Add( reg.reps, NA ); Add( reg.invs, inv );
+        val := rec( reg := reg, c := Length( reg.reps ), w := One( h.closureNT.W ) );
+    fi;
+    l[1] := val;
+    return val;
+end );
+
+#############################################################################
+##
 #F  FS_BorelCompatibleCandidates( <F0>, <P>, <classcands>, <maxenough>[, <bound>] )
 ##
 ##  F0 a fusion system object carrying S and Aut_F(S); classcands the
@@ -1156,7 +1241,7 @@ end );
 ##
 InstallGlobalFunction( FS_BorelCompatibleCandidates, function( arg )
     local F0, P, classcands, maxenough, bound, S, p, h, M, T, W, AutB, res, A, NA, subs, sw, w, NW, n, cand, found, tr, fr,
-          restr, Ykeys, Ybuckets, done, Res, cls, Y, key, pos, NY, inv, ninv;
+          restr, Ykeys, Ybuckets, done, Res, cls, Y, key, pos, NY, inv, ninv, invB, wcs, c;
     F0 := arg[1]; P := arg[2]; classcands := arg[3]; maxenough := arg[4];
     bound := fail;
     if Length( arg ) > 4 then bound := arg[5]; fi;
@@ -1196,8 +1281,14 @@ InstallGlobalFunction( FS_BorelCompatibleCandidates, function( arg )
     M := h.model;
     T := FS_AutSubgroup( h, FS_AutSGenerators( F0, P ) );
     AutB := FS_AutSubgroup( h, FS_AutBGenerators( F0, P ) );
-    W := Normalizer( M, T );
-    NW := Normalizer( W, AutB );
+    # N_{Aut(P)}(T) is the same for every Borel subgroup (cached in the handle)
+    if IsBound( h.closureNT ) and h.closureNT.T = T then
+        W := h.closureNT.W;
+    else
+        W := Normalizer( M, T );
+        h.closureNT := rec( T := T, W := W );
+    fi;
+    NW := fail; invB := fail; wcs := [];
     res := [];
     # with restriction groups: the candidates found, by N_A(T) (sorted keys)
     Ykeys := []; Ybuckets := [];
@@ -1262,12 +1353,34 @@ InstallGlobalFunction( FS_BorelCompatibleCandidates, function( arg )
             subs := Concatenation( List( subs, U -> AsList( ConjugacyClassSubgroups( NA, U ) ) ) );
             subs := Filtered( subs, U -> IsSubset( U, T ) );
         fi;
-        Info( InfoFusionSystems, 3, "FS_BorelCompatibleCandidates: |A| = ", Size( A ), ", |N_A(T)| = ", Size( NA ), ", ", Length( subs ), " subgroups of N_A(T) of order |Aut_B(P)| = ", Size( AutB ), ", |W| = ", Size( W ), ", |N_W(Aut_B(P))| = ", Size( NW ) );
+        Info( InfoFusionSystems, 3, "FS_BorelCompatibleCandidates: |A| = ", Size( A ), ", |N_A(T)| = ", Size( NA ), ", ", Length( subs ), " subgroups of N_A(T) of order |Aut_B(P)| = ", Size( AutB ), ", |W| = ", Size( W ) );
         for sw in subs do
-            w := RepresentativeAction( W, sw, AutB );
-            if w = fail then continue; fi;
+            if maxenough then
+                # sw = N_A(T): its W-class is registered once for A
+                # (FS_SylowNormalizerClass), so that one conjugacy test per
+                # class and Borel subgroup suffices (instead of one per
+                # candidate: hundreds of candidates, all Borel subgroups)
+                c := FS_SylowNormalizerClass( h, A, sw );
+                if not IsBound( wcs[ c.c ] ) then
+                    if invB = fail then invB := FS_ConjugacyInvariant( AutB ); fi;
+                    if Size( c.reg.reps[ c.c ] ) <> Size( AutB ) or c.reg.invs[ c.c ] <> invB then
+                        wcs[ c.c ] := fail;
+                    else
+                        wcs[ c.c ] := RepresentativeAction( W, c.reg.reps[ c.c ], AutB );
+                    fi;
+                fi;
+                if wcs[ c.c ] = fail then continue; fi;
+                w := c.w * wcs[ c.c ];
+            else
+                w := RepresentativeAction( W, sw, AutB );
+                if w = fail then continue; fi;
+            fi;
             cand := ConjugateSubgroup( A, w );
             # all conjugates cand^n, n in NW, modulo the normalizer of cand
+            if NW = fail then
+                NW := Normalizer( W, AutB );
+                Info( InfoFusionSystems, 3, "FS_BorelCompatibleCandidates: |N_W(Aut_B(P))| = ", Size( NW ) );
+            fi;
             tr := RightTransversal( NW, Normalizer( NW, cand ) );
             Info( InfoFusionSystems, 3, "FS_BorelCompatibleCandidates:   ", Length( tr ), " conjugates under N_W(Aut_B(P)), ", Length( res ), " candidates so far" );
             for n in tr do
