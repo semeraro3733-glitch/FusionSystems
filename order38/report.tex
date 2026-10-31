@@ -61,7 +61,7 @@ current state is summarised in Section~\ref{sec:status}.
 \tableofcontents
 
 \section{Status}\label{sec:status}
-\textcolor{red}{[updated as the work proceeds; last update 31 October 2026, 15:35]}
+\textcolor{red}{[updated as the work proceeds; last update 31 October 2026, 20:45]}
 \begin{itemize}
 \item \textcolor{red}{A third speed-up of the package (31 October).}  On
   $1\,387\,713$ ($1\,816$ Borel subgroups) a Borel subgroup took about
@@ -98,7 +98,9 @@ current state is summarised in Section~\ref{sec:status}.
   hours ($386$, $370$, $179$ of orders $32$, $64$, $128$ in $44$, $32$,
   $23$ minutes, including the formation of the classes), where the $420$
   of order $16$ had taken $19$ hours with the old package.  The queued slow
-  groups (now $1\,395\,497$) and the pipeline use the new package.
+  groups and the pipeline use the new package: $1\,395\,497$ ($1\,579$
+  Borel subgroups) took $5.0$ hours, where its run of 27 October had
+  reached $13$ hours when the machine was restarted.
 \item \textcolor{red}{The slow groups of Stage 2 (27 October).}  The groups
   which Stage 2 could not finish in hours ($1\,379\,028$ had run for more
   than a day, the first time as well as in the recomputation) are the $22$
@@ -167,9 +169,9 @@ current state is summarised in Section~\ref{sec:status}.
   descriptions of the systems of each Borel subgroup are written to a file as
   soon as it is done, so that a rerun continues after the Borel subgroups
   already treated; tested on \texttt{704148}, interrupted after $3$ of its
-  $34$ Borel subgroups and resumed: the same $5$ systems).  \emph{State on 31 October, 15:35:} the sweep is at library number
-  about $767\,000$ to $782\,000$; where the first run is recorded, the
-  recomputation agrees with it (Stage 2 on the $1\,175$ groups done in both
+  $34$ Borel subgroups and resumed: the same $5$ systems).  \emph{State on 31 October, 20:45:} the sweep is at library number
+  about $793\,000$ to $805\,000$; where the first run is recorded, the
+  recomputation agrees with it (Stage 2 on the $1\,320$ groups done in both
   runs: the same numbers of systems; Stage 1b: no old survivor rejected, no
   new survivor).  Of the $16$ groups of Section~\ref{sec:summary} carrying
   systems, $15$ have been recomputed and give the same numbers: $2221$,
@@ -178,14 +180,14 @@ current state is summarised in Section~\ref{sec:status}.
   descriptions of $528\,389$, $704\,128$, $704\,148$ compared and
   identical) and $1\,387\,745$ ($44$); $798\,624$ ($30$) is still
   ahead of the sweep.  No system has been found beyond those of this
-  report.  Of the $18$ slow groups eight carry no system: $1\,387\,614$,
+  report.  Of the $18$ slow groups nine carry no system: $1\,387\,614$,
   $1\,387\,615$, $1\,387\,616$, $1\,387\,747$, $1\,387\,749$
   ($746$ Borel subgroups each, $2.8$ to $8.1$ hours), $1\,387\,662$
   ($1\,400$, $9$ hours), $1\,379\,028$ ($1\,579$, $16.6$ hours; the
-  group unfinished in the first run) and $1\,387\,713$ ($1\,816$,
+  group unfinished in the first run), $1\,387\,713$ ($1\,816$,
   $31.7$ hours over three runs, joined by its checkpoint, the last with
-  the new package; first item); $1\,395\,497$ ($1\,579$ Borel subgroups)
-  is running since 15:32.
+  the new package; first item) and $1\,395\,497$ ($1\,579$, $5.0$
+  hours); $1\,387\,224$ is running since 20:37.
 \item \textcolor{red}{Data lost, recomputation (25 October).}  The cloud
   container running the computation was reclaimed on 25 October, between
   05:40 and 21:10, and replaced by a fresh one: the files not kept in
