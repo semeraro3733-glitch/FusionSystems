@@ -61,8 +61,40 @@ current state is summarised in Section~\ref{sec:status}.
 \tableofcontents
 
 \section{Status}\label{sec:status}
-\textcolor{red}{[updated as the work proceeds; last update 31 October 2026, 03:30]}
+\textcolor{red}{[updated as the work proceeds; last update 31 October 2026, 13:50]}
 \begin{itemize}
+\item \textcolor{red}{A third speed-up of the package (31 October).}  On
+  $1\,387\,713$ ($1\,816$ Borel subgroups) a Borel subgroup took about
+  $270$ seconds, nearly all of it in the selection of the automizer
+  candidates compatible with it: for a proto-essential $E$ with
+  $|\Out_S(E)|=3$ the candidates are the groups $A=KQ$, $K$ a $t$-closure
+  and $Q$ a $3'$-subgroup of $N_{N(T)}(K)$, $T=\Aut_S(E)$, and $A$ fits
+  the Borel subgroup $B$ if $N_A(T)$ is conjugate to $\Aut_B(E)$ under
+  $W=N_{\Aut(E)}(T)$; this was a conjugacy test in $W$ for each of the
+  hundreds of groups $A$, repeated for every Borel subgroup.  Now the
+  groups $N_A(T)$ of a given order are sorted once into $W$-classes (with
+  the orders and sizes of the conjugacy classes as a cheap invariant, so
+  that most pairs need no conjugacy test), and a Borel subgroup needs only
+  one test per class whose invariant is that of $\Aut_B(E)$; the groups
+  $KQ$ are kept with the closure data, for the current order only (memory
+  $1.7$\,GB).  Checks: the package tests pass; on $9$ Borel subgroups of
+  $1\,387\,713$ (of orders $4$ to $128$) the new selection accepts exactly
+  the candidates of the old one, and on three of them the numbers of
+  candidates and of systems agree with the old package; Stage 2 on
+  $1\,387\,745$ gives again the $44$ systems of
+  Section~\ref{sec:prod27}, in $3.3$ instead of $6.5$ hours.  The
+  descriptions agree, except that one automizer of order $1536$ has a
+  different \texttt{StructureDescription} in two of them.  The reason is
+  that the element of $W$ conjugating $N_A(T)$ to $\Aut_B(E)$ is now
+  chosen differently, the two choices differing by an element of
+  $N_W(\Aut_B(E))$; the $N_W(\Aut_B(E))$-orbit of candidates enumerated
+  is the same, and only the generators of the groups differ.  On
+  $1\,387\,713$ a Borel subgroup now takes $2$ to $17$ seconds once the
+  classes of its order are formed ($14$, $5$, $2$ minutes, once, for the
+  orders $32$, $64$, $128$).  The run of $1\,387\,713$ was restarted with
+  the new package from its checkpoint at Borel subgroup $850$ (with the
+  old package the remaining $967$ would have taken about three days); the
+  queued slow groups and the pipeline use the new package from now on.
 \item \textcolor{red}{The slow groups of Stage 2 (27 October).}  The groups
   which Stage 2 could not finish in hours ($1\,379\,028$ had run for more
   than a day, the first time as well as in the recomputation) are the $22$
@@ -131,9 +163,9 @@ current state is summarised in Section~\ref{sec:status}.
   descriptions of the systems of each Borel subgroup are written to a file as
   soon as it is done, so that a rerun continues after the Borel subgroups
   already treated; tested on \texttt{704148}, interrupted after $3$ of its
-  $34$ Borel subgroups and resumed: the same $5$ systems).  \emph{State on 31 October, 03:30:} the sweep is at library number
-  about $720\,000$ to $733\,000$; where the first run is recorded, the
-  recomputation agrees with it (Stage 2 on the $987$ groups done in both
+  $34$ Borel subgroups and resumed: the same $5$ systems).  \emph{State on 31 October, 13:50:} the sweep is at library number
+  about $756\,000$ to $772\,000$; where the first run is recorded, the
+  recomputation agrees with it (Stage 2 on the $1\,157$ groups done in both
   runs: the same numbers of systems; Stage 1b: no old survivor rejected, no
   new survivor).  Of the $16$ groups of Section~\ref{sec:summary} carrying
   systems, $15$ have been recomputed and give the same numbers: $2221$,
@@ -147,8 +179,9 @@ current state is summarised in Section~\ref{sec:status}.
   ($746$ Borel subgroups each, $2.8$ to $8.1$ hours), $1\,387\,662$
   ($1\,400$, $9$ hours) and $1\,379\,028$ ($1\,579$, $16.6$ hours; the
   group unfinished in the first run); $1\,387\,713$ ($1\,816$ Borel
-  subgroups) is running, $681$ done, through two restarts of the machine
-  by its checkpoint.
+  subgroups) is running, $849$ done, through two restarts of the machine
+  by its checkpoint, and since 31 October, 13:40, with the new package
+  (first item).
 \item \textcolor{red}{Data lost, recomputation (25 October).}  The cloud
   container running the computation was reclaimed on 25 October, between
   05:40 and 21:10, and replaced by a fresh one: the files not kept in

@@ -147,7 +147,11 @@ O_p over a closure of Out(P)/O_p, found from the lattice or by Parker's
 descent through the maximal subgroups), and the groups K Q are formed
 from the Borel data (`FS_CandidatesFromClosures`; when N_S(P) lies in
 another proto-essential P' the p'-parts Q are taken from the restrictions
-of the candidates for Aut_F(P'), as the extension axiom demands).  A user
+of the candidates for Aut_F(P'), as the extension axiom demands).  The
+selection of the conjugates compatible with B (`FS_BorelCompatibleCandidates`)
+sorts the groups N_A(T) once into classes under W = N_{Aut(P)}(T), with the
+orders and sizes of their conjugacy classes as a cheap invariant, so that
+each Borel subgroup needs only one conjugacy test in W per class.  A user
 function `opts.candidates(S, P)` can supply candidates from precomputed
 tables, either as lists of automorphisms or as a record
 `rec( kind := "closures", closures := [...] )` of t-closures; the
