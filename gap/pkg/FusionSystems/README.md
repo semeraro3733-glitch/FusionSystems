@@ -151,7 +151,13 @@ of the candidates for Aut_F(P'), as the extension axiom demands).  The
 selection of the conjugates compatible with B (`FS_BorelCompatibleCandidates`)
 sorts the groups N_A(T) once into classes under W = N_{Aut(P)}(T), with the
 orders and sizes of their conjugacy classes as a cheap invariant, so that
-each Borel subgroup needs only one conjugacy test in W per class.  A user
+each Borel subgroup needs only one conjugacy test in W per class.  This
+selection is made at the representative A0 of each Aut(S)-class of
+proto-essential subgroups only (`FS_BorelCompatibleCandidatesAtRep`): for an
+S-class representative P = β(A0) with β ∈ Aut(S), the compatible candidates
+of P are the transports of those of A0 under the Borel subgroup conjugated
+by β, so that the cached data of A0 (closures, W-classes) serve all its
+S-classes.  A user
 function `opts.candidates(S, P)` can supply candidates from precomputed
 tables, either as lists of automorphisms or as a record
 `rec( kind := "closures", closures := [...] )` of t-closures; the

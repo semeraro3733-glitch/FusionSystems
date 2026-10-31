@@ -260,6 +260,40 @@ end );
 
 #############################################################################
 ##
+#F  FS_BorelCompatibleCandidatesAtRep( <F0>, <borel>, <proto>, <classcands>, <i>, <maxenough> )
+##
+##  FS_BorelCompatibleCandidates for the S-class representative
+##  P = proto.sreps[i] and its transported candidates, computed at the
+##  Aut(S)-class representative A0 = proto.autreps[ proto.label[i] ]
+##  instead: with beta in Aut(S) mapping A0 to P (proto.path[i]), the
+##  candidates for P compatible with B are the beta-transports of the
+##  candidates for A0 compatible with beta B beta^-1 (all the conditions are
+##  Aut(S)-invariant).  So the data cached with the candidates of A0
+##  (FSClosureData, the W-classes of FS_SylowNormalizerClass) serve all the
+##  S-classes of the Aut(S)-class: kept for each S-class, they filled the
+##  memory for SmallGroup(6561,1395495), with 8 S-classes of a 3^7 and
+##  1.5 GB of closure data each.  No restriction bound (the caller uses
+##  FS_BorelCompatibleCandidates with the transported candidates then).
+##
+InstallGlobalFunction( FS_BorelCompatibleCandidatesAtRep, function( F0, borel, proto, classcands, i, maxenough )
+    local S, l, A0, P, a, s, pcS, beta, betainv, F1, res, theta;
+    S := F0!.S;
+    l := proto.label[i]; A0 := proto.autreps[l]; P := proto.sreps[i];
+    a := proto.path[i][1]; s := proto.path[i][2];
+    pcS := FS_PcgsOf( S );
+    beta := GroupHomomorphismByImagesNC( S, S, pcS, List( pcS, x -> ImagesRepresentative( a, x )^s ) );
+    if IsIdenticalObj( P, A0 ) and IsOne( beta ) then
+        return FS_BorelCompatibleCandidates( F0, P, classcands[l], maxenough );
+    fi;
+    betainv := GroupHomomorphismByImagesNC( S, S, pcS, List( pcS, y -> PreImagesRepresentative( beta, y ) ) );
+    F1 := FusionSystem( S, List( borel.gens, g -> FS_ComposeHoms( [ beta, g, betainv ] ) ), [], [] );
+    res := FS_BorelCompatibleCandidates( F1, A0, classcands[l], maxenough );
+    theta := GroupHomomorphismByImagesNC( A0, P, FS_PcgsOf( A0 ), List( FS_PcgsOf( A0 ), x -> ImagesRepresentative( beta, x ) ) );
+    return List( res, A -> FS_TransportCandidate( A, FS_AutHandle( A0 ), FS_AutHandle( P ), theta ) );
+end );
+
+#############################################################################
+##
 #F  FS_FusionSystemsForBorel( <S>, <borel>, <proto>, <classcands>, <opts> )
 ##
 InstallGlobalFunction( FS_FusionSystemsForBorel, function( S, borel, proto, classcands, opts )
@@ -369,7 +403,11 @@ InstallGlobalFunction( FS_FusionSystemsForBorel, function( S, borel, proto, clas
                     fi;
                 fi;
             fi;
-            cand[j] := FS_BorelCompatibleCandidates( F0, Pess[j], candsrc[j], maxenough, bound );
+            if bound = fail and IsRecord( candsrc[j] ) and IsBound( candsrc[j].kind ) and candsrc[j].kind = "closures" then
+                cand[j] := FS_BorelCompatibleCandidatesAtRep( F0, borel, proto, classcands, Pidx[j], maxenough );
+            else
+                cand[j] := FS_BorelCompatibleCandidates( F0, Pess[j], candsrc[j], maxenough, bound );
+            fi;
             candmax[j] := maxenough; progress := true;
             Info( InfoFusionSystems, 2, "  proto-essential of order ", Size( Pess[j] ), ": ", Length( cand[j] ),
                   " compatible automizer candidates (maxenough = ", maxenough, ")" );
