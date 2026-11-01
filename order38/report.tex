@@ -61,7 +61,7 @@ current state is summarised in Section~\ref{sec:status}.
 \tableofcontents
 
 \section{Status}\label{sec:status}
-\textcolor{red}{[updated as the work proceeds; last update 1 November 2026, 16:30]}
+\textcolor{red}{[updated as the work proceeds; last update 1 November 2026, 18:25]}
 \begin{itemize}
 \item \textcolor{red}{The memory of the Borel subgroups, and two caches (1 November).}
   \emph{The Borel subgroups of $1\,395\,539$.}  Its $10$ candidate
@@ -78,8 +78,11 @@ current state is summarised in Section~\ref{sec:status}.
   $1\,387\,224$ takes $7.5$ minutes (the setup of its Stage 2 run, which
   includes it, had taken $2.6$ hours); Stage 2 of $1\,396\,039$ gives
   again no system, in $26$ minutes.  The run of $1\,395\,539$ was
-  restarted with the new package at 07:18; its setup is at $3.5$\,GB after
-  nine hours.
+  restarted with the new package at 07:18; its setup took $9.2$ hours and
+  ended at $5.0$\,GB, and by 18:17 it had done $1\,407$ of its $12\,411$
+  Borel subgroups (those of orders $1$ to $32$) in $98$ minutes: about
+  $4$ seconds for one of order at most $16$, $11$ for one of order $32$,
+  with no system so far.
   \emph{The caches of $1\,395\,495$.}  With the selection at the
   $\Aut(S)$-class representative (next item) a Borel subgroup of order $8$
   of $1\,395\,495$ still took about $47$ seconds in the scheduler's run
@@ -105,11 +108,12 @@ current state is summarised in Section~\ref{sec:status}.
   keep other representatives of the $W$-classes, so the conjugating
   elements, and with them the generators of the automizers, differ.  The run of $1\,395\,495$ resumed from its checkpoint at
   14:24, beside the scheduler's queue (\texttt{scripts/run\_stage2\_deferred.sh}):
-  setup $26$ minutes; at 16:21 it had done $1\,222$ of the $22\,212$
-  Borel subgroups, the $433$ of order $8$ and $423$ of order $16$ since
-  the resume in about $6$ seconds each (the first one $6$ minutes, filling
+  setup $26$ minutes; at 18:17 it had done $2\,176$ of the $22\,212$
+  Borel subgroups, the $433$ of order $8$ and $1\,377$ of order $16$ since
+  the resume in about $6$ and $7$ seconds each (the first one $6$ minutes, filling
   the caches), at $3.8$\,GB, with no system so far; at this rate the rest
-  takes about a day and a half.
+  takes about a day and a half, if the larger Borel subgroups are not much
+  slower.
 \item \textcolor{red}{Stage 2 of $1\,395\,495$ in memory (31 October).}
   The $8$ candidate essential subgroups of $1\,395\,495$ are of order
   $3^7$, rank $6$, with $|\Out_S(E)|=3$; they form one $\Aut(S)$-class and
