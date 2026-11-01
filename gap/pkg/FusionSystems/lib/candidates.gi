@@ -889,7 +889,7 @@ end );
 ##  test is left to FS_BorelCompatibleCandidates.
 ##
 InstallGlobalFunction( FS_CandidatesFromClosures, function( arg )
-    local F0, P, closures, maxenough, bound, h, M, T, W, AutB, m, p, res, K, R, lat, Qs, Q, A, d, key, restr, Res, G2, Q0, cos, w, doneK, As;
+    local F0, P, closures, maxenough, bound, h, M, T, W, AutB, m, p, res, K, R, lat, Qs, Q, A, d, key, restr, Res, G2, Q0, cos, w, doneK, As, pos;
     F0 := arg[1]; P := arg[2]; closures := arg[3]; maxenough := arg[4];
     # optional bound on |Q| (when N_S(P) lies in another proto-essential
     # subgroup P', every element of N_{Aut_F(P)}(T) extends to Aut_F(P') by
@@ -1067,9 +1067,15 @@ InstallGlobalFunction( FS_CandidatesFromClosures, function( arg )
         # one is skipped.
         if ForAny( doneK, X -> Size( X ) = Size( K ) and X = K ) then continue; fi;
         Add( doneK, K );
-        # (only for the latest key: the Borel subgroups come in increasing
-        # order, and the groups of all keys together can fill the memory)
-        if not IsBound( d.As ) or d.As.key <> key then
+        # (for the FS_Options.closureKeyCache keys used last only: the Borel
+        # subgroups come in increasing order, and the groups of all keys
+        # together can fill the memory; but one Borel subgroup needs several
+        # keys when the S-classes of an Aut(S)-class are treated at its
+        # representative, FS_BorelCompatibleCandidatesAtRep, with different
+        # |Aut_B(P)| for different S-classes)
+        if not IsBound( d.As ) then d.As := rec( keys := [], lists := [] ); fi;
+        pos := Position( d.As.keys, key );
+        if pos = fail then
             As := [];
             for Q in Qs do
                 A := ClosureGroup( K, Q );
@@ -1077,9 +1083,19 @@ InstallGlobalFunction( FS_CandidatesFromClosures, function( arg )
                 if ForAny( As, X -> Size( X ) = Size( A ) and X = A ) then continue; fi;
                 Add( As, A );
             od;
-            d.As := rec( key := key, list := As );
+            Add( d.As.keys, key ); Add( d.As.lists, As );
+            if Length( d.As.keys ) > FS_Options.closureKeyCache then
+                Remove( d.As.keys, 1 ); Remove( d.As.lists, 1 );
+            fi;
+        else
+            As := d.As.lists[pos];
+            if pos < Length( d.As.keys ) then
+                # the most recently used key goes last
+                Remove( d.As.keys, pos ); Remove( d.As.lists, pos );
+                Add( d.As.keys, key ); Add( d.As.lists, As );
+            fi;
         fi;
-        for A in d.As.list do
+        for A in As do
             if maxenough then
                 if not HasFSSylowNormalizer( A ) then SetFSSylowNormalizer( A, Normalizer( A, T ) ); fi;
                 if Size( FSSylowNormalizer( A ) ) <> Size( AutB ) then continue; fi;
