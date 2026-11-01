@@ -61,8 +61,39 @@ current state is summarised in Section~\ref{sec:status}.
 \tableofcontents
 
 \section{Status}\label{sec:status}
-\textcolor{red}{[updated as the work proceeds; last update 31 October 2026, 20:45]}
+\textcolor{red}{[updated as the work proceeds; last update 1 November 2026, 00:45]}
 \begin{itemize}
+\item \textcolor{red}{Stage 2 of $1\,395\,495$ in memory (31 October).}
+  The $8$ candidate essential subgroups of $1\,395\,495$ are of order
+  $3^7$, rank $6$, with $|\Out_S(E)|=3$; they form one $\Aut(S)$-class and
+  $8$ $S$-classes, and $\Aut(S)$ has $3'$-part a $2$-group of order
+  $2^{13}$, whence its $22\,212$ Borel subgroups.  The package selected
+  the automizer candidates compatible with a Borel subgroup separately for
+  each $S$-class representative (with the candidates transported from the
+  $\Aut(S)$-class representative), and kept the data of this selection
+  (the $t$-closures, the Hall $3'$-subgroup of $N(T)$ with its subgroup
+  lattice, the $W$-classes of the next item) for each $S$-class: about
+  $1.5$\,GB each, so that already the first Borel subgroup exceeded the
+  memory.  Now the selection is made at the $\Aut(S)$-class
+  representative $E_0$ only: for $E=\beta(E_0)$, $\beta\in\Aut(S)$, the
+  candidates for $E$ compatible with $B$ are the transports by $\beta$ of
+  those for $E_0$ compatible with $\beta^{-1}B\beta$ (all the conditions
+  are $\Aut(S)$-invariant), so one set of data serves all $8$ $S$-classes
+  ($2.25$\,GB for the first Borel subgroup).  Checks: on $107$ of the
+  $746$ Borel subgroups of $1\,387\,745$ ($7$ $S$-classes in $4$
+  $\Aut(S)$-classes) the old and the new selection give the same
+  candidates in all $749$ cases, $321$ of them for transported
+  $S$-classes, and the new one is three times faster ($15$ against $50$
+  minutes); Stage 2 with the new package reproduces the stored
+  descriptions of $2221$, $2223$--$2226$, $528\,389$, $528\,391$,
+  $528\,436$, $528\,438$, $528\,472$ ($47$ systems, with $162$
+  transported selections), $704\,128$, $704\,148$ and $704\,154$.  The
+  run of $1\,395\,495$: setup $22$ minutes, the trivial Borel subgroup
+  $3$ minutes, those of order $2$ and $4$ on average $2.4$ and $11$
+  seconds, no system so far.  Started beside the queue of the scheduler,
+  it was killed by the kernel for memory at $3.8$\,GB after $40$ Borel
+  subgroups (with the scheduler's run and the pipeline's beside it); it
+  is now in the scheduler's queue and resumes from its checkpoint.
 \item \textcolor{red}{A third speed-up of the package (31 October).}  On
   $1\,387\,713$ ($1\,816$ Borel subgroups) a Borel subgroup took about
   $270$ seconds, nearly all of it in the selection of the automizer
@@ -169,9 +200,9 @@ current state is summarised in Section~\ref{sec:status}.
   descriptions of the systems of each Borel subgroup are written to a file as
   soon as it is done, so that a rerun continues after the Borel subgroups
   already treated; tested on \texttt{704148}, interrupted after $3$ of its
-  $34$ Borel subgroups and resumed: the same $5$ systems).  \emph{State on 31 October, 20:45:} the sweep is at library number
-  about $793\,000$ to $805\,000$; where the first run is recorded, the
-  recomputation agrees with it (Stage 2 on the $1\,320$ groups done in both
+  $34$ Borel subgroups and resumed: the same $5$ systems).  \emph{State on 1 November, 00:45:} the sweep is at library number
+  about $797\,600$ to $812\,100$; where the first run is recorded, the
+  recomputation agrees with it (Stage 2 on the $1\,355$ groups done in both
   runs: the same numbers of systems; Stage 1b: no old survivor rejected, no
   new survivor).  Of the $16$ groups of Section~\ref{sec:summary} carrying
   systems, $15$ have been recomputed and give the same numbers: $2221$,
@@ -180,14 +211,16 @@ current state is summarised in Section~\ref{sec:status}.
   descriptions of $528\,389$, $704\,128$, $704\,148$ compared and
   identical) and $1\,387\,745$ ($44$); $798\,624$ ($30$) is still
   ahead of the sweep.  No system has been found beyond those of this
-  report.  Of the $18$ slow groups nine carry no system: $1\,387\,614$,
+  report.  Of the $18$ slow groups eleven carry no system: $1\,387\,614$,
   $1\,387\,615$, $1\,387\,616$, $1\,387\,747$, $1\,387\,749$
   ($746$ Borel subgroups each, $2.8$ to $8.1$ hours), $1\,387\,662$
   ($1\,400$, $9$ hours), $1\,379\,028$ ($1\,579$, $16.6$ hours; the
   group unfinished in the first run), $1\,387\,713$ ($1\,816$,
   $31.7$ hours over three runs, joined by its checkpoint, the last with
-  the new package; first item) and $1\,395\,497$ ($1\,579$, $5.0$
-  hours); $1\,387\,224$ is running since 20:37.
+  the new package; second item), $1\,395\,497$ ($1\,579$, $5.0$
+  hours), $1\,387\,224$ ($648$, $3.0$ hours) and $1\,396\,039$ ($24$
+  minutes); $1\,396\,040$ is running since 00:12, then come $1\,396\,041$,
+  $1\,395\,495$ (first item), $1\,395\,539$ and $1\,396\,034$--$1\,396\,036$.
 \item \textcolor{red}{Data lost, recomputation (25 October).}  The cloud
   container running the computation was reclaimed on 25 October, between
   05:40 and 21:10, and replaced by a fresh one: the files not kept in
