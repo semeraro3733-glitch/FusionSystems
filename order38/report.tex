@@ -61,7 +61,7 @@ current state is summarised in Section~\ref{sec:status}.
 \tableofcontents
 
 \section{Status}\label{sec:status}
-\textcolor{red}{[updated as the work proceeds; last update 1 November 2026, 11:50]}
+\textcolor{red}{[updated as the work proceeds; last update 1 November 2026, 15:05]}
 \begin{itemize}
 \item \textcolor{red}{The memory of the Borel subgroups, and two caches (1 November).}
   \emph{The Borel subgroups of $1\,395\,539$.}  Its $10$ candidate
@@ -96,9 +96,12 @@ current state is summarised in Section~\ref{sec:status}.
   caches), at $3.5$\,GB.  Checks: with the first change Stage 2 of
   $528\,387$, $528\,389$, $528\,438$ and $528\,472$ gives the stored
   descriptions ($45$, $15$, $17$, $47$ systems) and the package tests
-  pass; the second change is being checked in the same way, and on
-  $798\,624$ and $1\,387\,745$.  Then $1\,395\,495$ resumes from its
-  checkpoint.
+  pass; with both changes the same, and Stage 2 of $798\,624$ gives again
+  its $30$ systems with the stored descriptions ($1\,387\,745$ is being
+  checked).  The run of $1\,395\,495$ resumed from its checkpoint at
+  14:24, beside the scheduler's queue (\texttt{scripts/run\_stage2\_deferred.sh}):
+  setup $26$ minutes, then about $3$ seconds per Borel subgroup of order
+  $8$, at $3.4$\,GB.
 \item \textcolor{red}{Stage 2 of $1\,395\,495$ in memory (31 October).}
   The $8$ candidate essential subgroups of $1\,395\,495$ are of order
   $3^7$, rank $6$, with $|\Out_S(E)|=3$; they form one $\Aut(S)$-class and
@@ -264,8 +267,8 @@ current state is summarised in Section~\ref{sec:status}.
   minutes; its first run was killed by the kernel at $6.5$\,GB, the
   processes of the computation sharing a memory limit of $14.3$\,GB);
   $1\,395\,539$ is running since 07:18 (first item), then come
-  $1\,396\,034$--$1\,396\,036$, and $1\,395\,495$ (first and second
-  items) once the new caches are checked.
+  $1\,396\,034$--$1\,396\,036$; $1\,395\,495$ (first and second
+  items) is running beside them since 14:24.
 \item \textcolor{red}{Data lost, recomputation (25 October).}  The cloud
   container running the computation was reclaimed on 25 October, between
   05:40 and 21:10, and replaced by a fresh one: the files not kept in
