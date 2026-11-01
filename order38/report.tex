@@ -61,8 +61,44 @@ current state is summarised in Section~\ref{sec:status}.
 \tableofcontents
 
 \section{Status}\label{sec:status}
-\textcolor{red}{[updated as the work proceeds; last update 1 November 2026, 03:20]}
+\textcolor{red}{[updated as the work proceeds; last update 1 November 2026, 11:50]}
 \begin{itemize}
+\item \textcolor{red}{The memory of the Borel subgroups, and two caches (1 November).}
+  \emph{The Borel subgroups of $1\,395\,539$.}  Its $10$ candidate
+  essential subgroups, of order $3^6$, form one $\Aut(S)$-class;
+  $\Aut(S)/O_3(\Aut(S))$ has order $552\,960$, and its $3'$-subgroups form
+  $12\,411$ conjugacy classes (of orders $1$ to $5\,120$, found from the
+  subgroup lattice in $39$ minutes).  The setup of its first run (1
+  November, 02:32) grew to $9.9$\,GB: \texttt{BorelSubgroups} took the Hall
+  $3'$-subgroup $K$ of the preimage $\hat K$ in $\Aut(S)$ of each class,
+  and $K$ kept $\hat K$ as its parent group, with its stabiliser chain.
+  Now $K$ is replaced by a new subgroup of $\Aut(S)$ with the same
+  generators.  Checks: the Borel subgroups of $2221$, $528\,438$ and
+  $704\,128$ are the same, generators and all; \texttt{BorelSubgroups} of
+  $1\,387\,224$ takes $7.5$ minutes (the setup of its Stage 2 run, which
+  includes it, had taken $2.6$ hours); Stage 2 of $1\,396\,039$ gives
+  again no system, in $26$ minutes.  The run of $1\,395\,539$ was
+  restarted with the new package at 07:18; its setup is at $2.3$\,GB after
+  four and a half hours.
+  \emph{The caches of $1\,395\,495$.}  With the selection at the
+  $\Aut(S)$-class representative (next item) a Borel subgroup of order $8$
+  of $1\,395\,495$ still took about $47$ seconds in the scheduler's run
+  (stopped at 07:14 after $366$ of the $22\,212$ Borel subgroups, for the
+  restart of $1\,395\,539$; at this rate the group would have taken about
+  twelve days).  A profile showed the cause: two caches of the selection,
+  the groups $KQ$ and the $W$-classes of the groups $N_A(T)$ (third item),
+  held the data of one order of $\Aut_B(E)$ only, but the $8$ $S$-classes
+  are treated at one representative, a Borel subgroup needs the orders of
+  $\Aut_B(E)$ for all of them, and both caches were rebuilt for each
+  $S$-class.  Now the data of the last four orders are kept.  With the
+  first change a Borel subgroup of order $8$ takes about $30$ seconds,
+  with both $2$ to $7$ seconds (after the first three, which fill the
+  caches), at $3.5$\,GB.  Checks: with the first change Stage 2 of
+  $528\,387$, $528\,389$, $528\,438$ and $528\,472$ gives the stored
+  descriptions ($45$, $15$, $17$, $47$ systems) and the package tests
+  pass; the second change is being checked in the same way, and on
+  $798\,624$ and $1\,387\,745$.  Then $1\,395\,495$ resumes from its
+  checkpoint.
 \item \textcolor{red}{Stage 2 of $1\,395\,495$ in memory (31 October).}
   The $8$ candidate essential subgroups of $1\,395\,495$ are of order
   $3^7$, rank $6$, with $|\Out_S(E)|=3$; they form one $\Aut(S)$-class and
@@ -204,17 +240,17 @@ current state is summarised in Section~\ref{sec:status}.
   descriptions of the systems of each Borel subgroup are written to a file as
   soon as it is done, so that a rerun continues after the Borel subgroups
   already treated; tested on \texttt{704148}, interrupted after $3$ of its
-  $34$ Borel subgroups and resumed: the same $5$ systems).  \emph{State on 1 November, 03:20:} the sweep is at library number
-  about $814\,200$ to $832\,300$; where the first run is recorded, the
-  recomputation agrees with it (Stage 2 on the $1\,419$ groups done in both
-  runs: the same numbers of systems; Stage 1b: no old survivor rejected, no
-  new survivor).  Of the $16$ groups of Section~\ref{sec:summary} carrying
+  $34$ Borel subgroups and resumed: the same $5$ systems).  \emph{State on 1 November, 11:50:} the sweep is at library number
+  about $857\,000$ to $876\,000$; where the first run is recorded, the
+  recomputation agrees with it (Stage 2 on the $1\,508$ groups done in both
+  runs: the same numbers of systems; Stage 1b, complete up to $869\,938$:
+  no old survivor rejected, no new survivor).  Of the $16$ groups of Section~\ref{sec:summary} carrying
   systems, all have been recomputed and give the same numbers: $2221$,
   $2223$--$2226$, the six of the band at $528\,000$ ($45$, $15$, $51$, $8$,
   $17$, $47$), $704\,128$, $704\,148$, $704\,154$ ($25$, $5$, $3$; the
   descriptions of $528\,389$, $704\,128$, $704\,148$ compared and
   identical), $798\,624$ ($30$, in $32$ minutes, with the package of
-  the first item; the descriptions of the first run were in the lost
+  the second item; the descriptions of the first run were in the lost
   logs) and $1\,387\,745$ ($44$).  No system has been found beyond those of this
   report.  Of the $18$ slow groups thirteen carry no system: $1\,387\,614$,
   $1\,387\,615$, $1\,387\,616$, $1\,387\,747$, $1\,387\,749$
@@ -222,13 +258,14 @@ current state is summarised in Section~\ref{sec:status}.
   ($1\,400$, $9$ hours), $1\,379\,028$ ($1\,579$, $16.6$ hours; the
   group unfinished in the first run), $1\,387\,713$ ($1\,816$,
   $31.7$ hours over three runs, joined by its checkpoint, the last with
-  the new package; second item), $1\,395\,497$ ($1\,579$, $5.0$
+  the new package; third item), $1\,395\,497$ ($1\,579$, $5.0$
   hours), $1\,387\,224$ ($648$, $3.0$ hours), $1\,396\,039$ and
   $1\,396\,040$ ($25$ minutes each) and $1\,396\,041$ ($648$, $74$
   minutes; its first run was killed by the kernel at $6.5$\,GB, the
   processes of the computation sharing a memory limit of $14.3$\,GB);
-  $1\,395\,539$ is running since 02:32, then come $1\,395\,495$ (first
-  item) and $1\,396\,034$--$1\,396\,036$.
+  $1\,395\,539$ is running since 07:18 (first item), then come
+  $1\,396\,034$--$1\,396\,036$, and $1\,395\,495$ (first and second
+  items) once the new caches are checked.
 \item \textcolor{red}{Data lost, recomputation (25 October).}  The cloud
   container running the computation was reclaimed on 25 October, between
   05:40 and 21:10, and replaced by a fresh one: the files not kept in
