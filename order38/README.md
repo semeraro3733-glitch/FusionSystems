@@ -55,7 +55,12 @@ run beside the scheduler's queue, with the same checkpoint and result files,
 by `scripts/run_stage2_deferred.sh <id>`, if the memory allows it (it did not
 for 1395495: started so on 31 October, 23:51, it was killed by the kernel
 for memory at 3.8 GB on 1 November, 00:23, beside the scheduler's run and
-the pipeline's, and went back into the scheduler's queue).  After a
+the pipeline's, and went back into the scheduler's queue).  The processes
+started from one shell share its memory cgroup, limited to 14.3 GB
+(`memory.limit_in_bytes` under `/sys/fs/cgroup/memory/process_api/`); the
+sweep takes about 4 GB of it, the pipeline's Stage 2 up to 4 GB, and the
+kernel kills the largest process when the sum exceeds the limit (as for
+1396041 at 6.5 GB on 1 November).  After a
 reboot: restart these (the sweep with
 the `MEM`, `FIRST`, `PREFIX` settings of its header; the scheduler restarts
 the skip list by itself; deferred runs, if any, with
