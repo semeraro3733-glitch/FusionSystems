@@ -1208,19 +1208,36 @@ end );
 ##  class (attribute FSSylowNormalizerClasses): returns rec( reg, c, w ) with
 ##  NA^w = reg.reps[c], so that A^(w x) has N(T) = Aut_B(P) when
 ##  reg.reps[c]^x = Aut_B(P).  Only N_A(T) of order |Aut_B(P)| matter, so
-##  the register holds the classes of one order, that of the latest call
-##  (the Borel subgroups come in increasing order), and A keeps only its
-##  latest class, so that the old registers are freed.
+##  a register holds the classes of one order; the registers of the
+##  FS_Options.closureKeyCache orders used last are kept (the Borel subgroups
+##  come in increasing order, but one Borel subgroup needs several orders
+##  when the S-classes of an Aut(S)-class are treated at its representative,
+##  with different |Aut_B(P)|: with one register only, it was rebuilt for
+##  each of them, the conjugacy tests in W taking most of the time, about
+##  30 s per Borel subgroup of order 8 of SmallGroup(6561,1395495)), and A
+##  keeps its classes in the registers still kept, so that the old
+##  registers are freed.
 ##
 InstallGlobalFunction( FS_SylowNormalizerClass, function( h, A, NA )
-    local reg, val, inv, c, w, l;
-    if not IsBound( h.closureNT.classes ) or h.closureNT.classes.size <> Size( NA ) then
-        h.closureNT.classes := rec( size := Size( NA ), reps := [], invs := [] );
+    local regs, reg, pos, val, inv, c, w, l;
+    if not IsBound( h.closureNT.classes ) then h.closureNT.classes := []; fi;
+    regs := h.closureNT.classes;
+    pos := PositionProperty( regs, r -> r.size = Size( NA ) );
+    if pos = fail then
+        Add( regs, rec( size := Size( NA ), reps := [], invs := [] ) );
+        if Length( regs ) > FS_Options.closureKeyCache then Remove( regs, 1 ); fi;
+        pos := Length( regs );
+    elif pos < Length( regs ) then
+        # the most recently used order goes last
+        reg := Remove( regs, pos );
+        Add( regs, reg );
+        pos := Length( regs );
     fi;
-    reg := h.closureNT.classes;
+    reg := regs[pos];
     if not HasFSSylowNormalizerClasses( A ) then SetFSSylowNormalizerClasses( A, [] ); fi;
     l := FSSylowNormalizerClasses( A );
-    if Length( l ) > 0 and IsIdenticalObj( l[1].reg, reg ) then return l[1]; fi;
+    pos := PositionProperty( l, v -> IsIdenticalObj( v.reg, reg ) );
+    if pos <> fail then return l[pos]; fi;
     inv := FS_ConjugacyInvariant( NA );
     val := fail;
     for c in [ 1 .. Length( reg.reps ) ] do
@@ -1232,7 +1249,12 @@ InstallGlobalFunction( FS_SylowNormalizerClass, function( h, A, NA )
         Add( reg.reps, NA ); Add( reg.invs, inv );
         val := rec( reg := reg, c := Length( reg.reps ), w := One( h.closureNT.W ) );
     fi;
-    l[1] := val;
+    # the classes in registers no longer kept are dropped (l is the
+    # attribute value itself, a mutable list)
+    w := Filtered( l, v -> ForAny( regs, r -> IsIdenticalObj( v.reg, r ) ) );
+    while Length( l ) > Length( w ) do Remove( l ); od;
+    l{[ 1 .. Length( w ) ]} := w;
+    Add( l, val );
     return val;
 end );
 

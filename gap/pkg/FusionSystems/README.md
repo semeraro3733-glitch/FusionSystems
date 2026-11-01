@@ -163,12 +163,12 @@ proto-essential subgroups only (`FS_BorelCompatibleCandidatesAtRep`): for an
 S-class representative P = β(A0) with β ∈ Aut(S), the compatible candidates
 of P are the transports of those of A0 under the Borel subgroup conjugated
 by β, so that the cached data of A0 (closures, W-classes) serve all its
-S-classes.  The groups K Q are cached for the last
+S-classes.  The groups K Q and the W-classes are cached for the last
 `FS_Options.closureKeyCache` (default 4) orders of Aut_B(P), since the
 S-classes of one Borel subgroup may need different orders: kept for the
 latest order only, they were formed anew for each S-class, and a Borel
-subgroup of order 8 of SmallGroup(6561,1395495) took about 47 instead of
-30 seconds.  A user
+subgroup of order 8 of SmallGroup(6561,1395495) took about 47 seconds
+(30 with the groups K Q cached, 2 to 7 with both).  A user
 function `opts.candidates(S, P)` can supply candidates from precomputed
 tables, either as lists of automorphisms or as a record
 `rec( kind := "closures", closures := [...] )` of t-closures; the
