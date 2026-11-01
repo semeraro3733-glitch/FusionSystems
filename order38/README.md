@@ -66,7 +66,11 @@ the `MEM`, `FIRST`, `PREFIX` settings of its header; the scheduler restarts
 the skip list by itself; deferred runs, if any, with
 `nohup sh scripts/run_stage2_deferred.sh <id> > /dev/null 2>&1 &`).  The scheduler treats every GAP process whose
 command line contains `SmallGroup( 6561, <id> )` (with these spaces) as a
-separate run, so ad hoc GAP sessions should write it differently.  After a restart of
+separate run, so ad hoc GAP sessions should write it differently;
+`scripts/run_stage2_separate.sh` skips an id for which such a GAP process
+exists (only processes named `gap` count: before 1 November a shell
+merely quoting the pattern in a `grep` made it skip 1395495 twice, and
+the scheduler deferred the group).  After a restart of
 the Claude session alone (the machine keeps running) the loops started in the
 old session can no longer push (`push failed` in `logs/commit_loop.log`):
 restart `scripts/commit_loop.sh`, and the pipeline loop between two rounds.
