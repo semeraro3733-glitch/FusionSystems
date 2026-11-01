@@ -50,13 +50,15 @@ interval, the length of a turn in CPU seconds, e.g. `1 300 10800`; the groups
 listed in `data/stage2_deferred.txt`, e.g. those whose Stage 2 exceeds the
 memory, are not started; the separate runs keep checkpoints, one per Borel
 subgroup, in `logs/stage2_<id>_ckpt.txt` (`scripts/stage2_ckpt.g`), so that a
-run interrupted by a restart resumes where it was).  A deferred group whose
-run takes days runs beside the scheduler's queue, with the same checkpoint
-and result files, by `scripts/run_stage2_deferred.sh <id>` (1395495, since
-31 October).  After a
+run interrupted by a restart resumes where it was).  A deferred group can
+run beside the scheduler's queue, with the same checkpoint and result files,
+by `scripts/run_stage2_deferred.sh <id>`, if the memory allows it (it did not
+for 1395495: started so on 31 October, 23:51, it was killed by the kernel
+for memory at 3.8 GB on 1 November, 00:23, beside the scheduler's run and
+the pipeline's, and went back into the scheduler's queue).  After a
 reboot: restart these (the sweep with
 the `MEM`, `FIRST`, `PREFIX` settings of its header; the scheduler restarts
-the skip list by itself; the deferred runs with
+the skip list by itself; deferred runs, if any, with
 `nohup sh scripts/run_stage2_deferred.sh <id> > /dev/null 2>&1 &`).  The scheduler treats every GAP process whose
 command line contains `SmallGroup( 6561, <id> )` (with these spaces) as a
 separate run, so ad hoc GAP sessions should write it differently.  After a restart of
