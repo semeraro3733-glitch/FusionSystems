@@ -115,7 +115,7 @@ end );
 ##  automorphisms.  Inn(S) x| K runs through the possibilities for Aut_F(S).
 ##
 InstallGlobalFunction( BorelSubgroups, function( arg )
-    local S, orders, p, h, M, pr, cls, keep, K, O, q, Q, lat, Kbar, Khat, res;
+    local S, orders, p, h, M, pr, cls, keep, K, O, q, Q, lat, Kbar, Khat, n, res;
     S := arg[1];
     orders := fail;
     if Length( arg ) > 1 then orders := arg[2]; fi;
@@ -151,6 +151,15 @@ InstallGlobalFunction( BorelSubgroups, function( arg )
                 K := HallSubgroup( Khat, pr );
             else
                 K := ComplementClassesRepresentatives( Khat, O )[1];
+            fi;
+            # a new subgroup of M with the same generators: K has the preimage
+            # Khat as its parent, and kept for every class the preimages (with
+            # their stabilizer chains) filled the memory, beyond 10 GB for the
+            # 12 411 classes of SmallGroup(6561,1395539)
+            if Size( O ) > 1 then
+                n := Size( K );
+                K := SubgroupNC( M, GeneratorsOfGroup( K ) );
+                SetSize( K, n );
             fi;
             Add( keep, K );
         od;
