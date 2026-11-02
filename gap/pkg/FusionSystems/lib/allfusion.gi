@@ -115,7 +115,7 @@ end );
 ##  automorphisms.  Inn(S) x| K runs through the possibilities for Aut_F(S).
 ##
 InstallGlobalFunction( BorelSubgroups, function( arg )
-    local S, orders, p, h, M, pr, cls, keep, K, O, q, Q, lat, Kbar, Khat, n, res;
+    local S, orders, p, h, M, pr, cls, keep, K, O, q, Q, lat, Kbar, Khat, n, res, syl, r, X, y, gens;
     S := arg[1];
     orders := fail;
     if Length( arg ) > 1 then orders := arg[2]; fi;
@@ -142,15 +142,48 @@ InstallGlobalFunction( BorelSubgroups, function( arg )
             cls := List( ConjugacyClassesSubgroups( lat ), Representative );
         fi;
         cls := Filtered( cls, H -> Size( H ) mod p <> 0 );
+        # a Kbar of prime power order r^a lies in a conjugate of a fixed Sylow
+        # r-subgroup Pbar of Q, Kbar^y <= Pbar; a Sylow r-subgroup L of the
+        # preimage of Pbar is a complement of O (|O| is a power of p), q is
+        # injective on L, and K = (q|_L)^-1( Kbar^y )^(z^-1) for a preimage z
+        # of y in M.  This avoids the Hall subgroup of the preimage of each
+        # class (about 3 seconds each for the 12 411 classes of
+        # SmallGroup(6561,1395539), most of them 2-groups)
+        syl := rec( primes := [], data := [] );
         for Kbar in cls do
             if orders <> fail and not Size( Kbar ) in orders then continue; fi;
-            Khat := PreImage( q, Kbar );
-            if Size( O ) = 1 then
-                K := Khat;
-            elif IsSolvableGroup( Khat ) then
-                K := HallSubgroup( Khat, pr );
+            if Size( O ) > 1 and Size( Kbar ) = 1 then
+                K := TrivialSubgroup( M );
+            elif Size( O ) > 1 and IsPrimePowerInt( Size( Kbar ) ) then
+                r := PrimeDivisors( Size( Kbar ) )[1];
+                n := Position( syl.primes, r );
+                if n = fail then
+                    X := SylowSubgroup( Q, r );
+                    K := SylowSubgroup( PreImage( q, X ), r );
+                    Add( syl.primes, r );
+                    Add( syl.data, rec( P := X, psi := GroupHomomorphismByImagesNC( X, M,
+                        List( GeneratorsOfGroup( K ), x -> ImagesRepresentative( q, x ) ), GeneratorsOfGroup( K ) ) ) );
+                    n := Length( syl.primes );
+                fi;
+                # a Sylow r-subgroup X of Q containing Kbar (normalizer chain)
+                X := Kbar;
+                while Size( X ) < Size( syl.data[n].P ) do
+                    X := SylowSubgroup( Normalizer( Q, X ), r );
+                od;
+                y := RepresentativeAction( Q, X, syl.data[n].P );
+                gens := List( GeneratorsOfGroup( Kbar ), x -> ImagesRepresentative( syl.data[n].psi, x^y ) );
+                y := PreImagesRepresentative( q, y )^-1;
+                K := SubgroupNC( M, List( gens, g -> g^y ) );
+                SetSize( K, Size( Kbar ) );
             else
-                K := ComplementClassesRepresentatives( Khat, O )[1];
+                Khat := PreImage( q, Kbar );
+                if Size( O ) = 1 then
+                    K := Khat;
+                elif IsSolvableGroup( Khat ) then
+                    K := HallSubgroup( Khat, pr );
+                else
+                    K := ComplementClassesRepresentatives( Khat, O )[1];
+                fi;
             fi;
             # a new subgroup of M with the same generators: K has the preimage
             # Khat as its parent, and kept for every class the preimages (with
@@ -303,10 +336,70 @@ end );
 
 #############################################################################
 ##
+#F  FS_ProtoClassAction( <S>, <proto> )
+##
+##  The action of Aut(S), on the model M of Aut(S), on the S-classes of the
+##  proto-essential subgroups (the members of proto.sreps, a union of
+##  Aut(S)-classes): a homomorphism from M to the symmetric group on
+##  [ 1 .. Length( proto.sreps ) ], computed once and kept in the handle of
+##  S (fail if the classes are not permuted).  For a Borel subgroup B with
+##  complement C to Inn(S), the B-classes of proto-essentials are then the
+##  orbits of C, and the elements of C fixing the S-class of P a stabilizer,
+##  where FS_BClassPosition and FS_AutBGenerators ran through all the
+##  elements of C, with a conjugacy test in S for each: 98% of the time of
+##  a Borel subgroup of order 128 of SmallGroup(6561,1395539), and growing
+##  with |C|.  Used when |C| >= FS_Options.classActionBound.
+##
+InstallGlobalFunction( FS_ProtoClassAction, function( S, proto )
+    local h, reps, invs, gens, perms, x, a, img, i, pos, n;
+    h := FS_AutHandle( S );
+    if IsBound( h.protoClassAct ) and IsIdenticalObj( h.protoClassAct.reps, proto.sreps ) then
+        return h.protoClassAct.act;
+    fi;
+    reps := proto.sreps; n := Length( reps );
+    invs := List( reps, P -> FS_SubgroupInvariants( S, P ) );
+    gens := GeneratorsOfGroup( h.model );
+    perms := [];
+    for x in gens do
+        a := h.from( x );
+        img := [];
+        for i in [ 1 .. n ] do
+            pos := FS_ClassPosition( S, reps, invs, ImagesSet( a, reps[i] ) );
+            if pos = fail then img := fail; break; fi;
+            img[i] := pos[1];
+        od;
+        if img = fail or not IsDuplicateFreeList( img ) then
+            h.protoClassAct := rec( reps := reps, act := fail );
+            return fail;
+        fi;
+        Add( perms, PermList( img ) );
+    od;
+    h.protoClassAct := rec( reps := reps, act := GroupHomomorphismByImagesNC( h.model, SymmetricGroup( n ), gens, perms ) );
+    return h.protoClassAct.act;
+end );
+
+#############################################################################
+##
+#F  FS_ComplementClassPerms( <F>, <act> )
+##
+##  The images under act (FS_ProtoClassAction) of the generators of the
+##  model of the complement C of F (FS_ComplementData), kept with C.
+##
+InstallGlobalFunction( FS_ComplementClassPerms, function( F, act )
+    local cpl;
+    cpl := FS_ComplementData( F );
+    if not IsBound( cpl.classPerms ) or not IsIdenticalObj( cpl.classPerms.act, act ) then
+        cpl.classPerms := rec( act := act, perms := List( GeneratorsOfGroup( cpl.model ), x -> ImagesRepresentative( act, x ) ) );
+    fi;
+    return cpl.classPerms.perms;
+end );
+
+#############################################################################
+##
 #F  FS_FusionSystemsForBorel( <S>, <borel>, <proto>, <classcands>, <opts> )
 ##
 InstallGlobalFunction( FS_FusionSystemsForBorel, function( S, borel, proto, classcands, opts )
-    local p, F0, hS, cplElts, Pess, Pinv, Plabel, Pidx, i, j, k, pos, P, cand, candsrc, candmax, order, changed, maxenough, N, hP, hQ, theta,
+    local p, F0, hS, cplGens, clact, cperms, bcl, nrmgens, Pess, Pinv, Plabel, Pidx, i, j, k, pos, P, cand, candsrc, candmax, order, changed, maxenough, N, hP, hQ, theta,
           A0, Nrm, nrmauts, perms, perm, a, img, Pi, subsets, D, results, Ess, lists, stabgens, alpha, sig, act,
           tuples, nt, idx, t, orbrep, uf, find, union, tup, imgtup, c, s, Aimg, F, essauts, r, kept, iso, t0, total, nsat,
           prod, ok, SdS, deferred, progress, bound, over, L, restr;
@@ -318,12 +411,29 @@ InstallGlobalFunction( FS_FusionSystemsForBorel, function( S, borel, proto, clas
         Info( InfoFusionSystems, 1, "Borel with Aut_F(S) = Inn(S) skipped (p >= 5, O^p(F) < F)" );
         return [];
     fi;
-    cplElts := FS_ComplementElements( F0 );
-    # B-classes of the proto-essential S-classes
+    # C-invariance is tested on the generators of the complement C (its
+    # elements are formed only where they are needed)
+    cplGens := FS_ComplementData( F0 ).gens;
+    # B-classes of the proto-essential S-classes; for a large complement C
+    # the orbits of C on the S-classes (FS_ProtoClassAction), bcl[i] being
+    # the B-class of proto.sreps[i]
     Pess := []; Pinv := []; Plabel := []; Pidx := [];
+    clact := fail; bcl := fail;
+    if Size( FS_ComplementData( F0 ).model ) >= FS_Options.classActionBound then
+        clact := FS_ProtoClassAction( S, proto );
+    fi;
+    if clact <> fail then
+        cperms := Group( FS_ComplementClassPerms( F0, clact ), () );
+        bcl := List( proto.sreps, P -> 0 );
+    fi;
     for i in [ 1 .. Length( proto.sreps ) ] do
         P := proto.sreps[i];
-        if FS_BClassPosition( F0, Pess, Pinv, P ) <> fail then continue; fi;
+        if bcl <> fail then
+            if bcl[i] <> 0 then continue; fi;
+            for k in Orbit( cperms, i ) do bcl[k] := Length( Pess ) + 1; od;
+        elif FS_BClassPosition( F0, Pess, Pinv, P ) <> fail then
+            continue;
+        fi;
         Add( Pess, P ); Add( Pinv, FS_SubgroupInvariants( S, P ) ); Add( Plabel, proto.label[i] ); Add( Pidx, i );
     od;
     Info( InfoFusionSystems, 1, "Borel with |Out_F(S)| = ", Size( borel.model ), ": ", Length( Pess ),
@@ -355,7 +465,7 @@ InstallGlobalFunction( FS_FusionSystemsForBorel, function( S, borel, proto, clas
             # with O_p(F) = 1 a proto-essential which is normal in B cannot be
             # the only essential subgroup
             if opts.OpTriv and cand[j] = fail and IsNormal( S, Pess[j] )
-               and ForAll( cplElts, c -> ImagesSet( c, Pess[j] ) = Pess[j] )
+               and ForAll( cplGens, c -> ImagesSet( c, Pess[j] ) = Pess[j] )
                and ForAll( [ 1 .. Length( Pess ) ], k -> k = j or ( cand[k] <> fail and Length( cand[k] ) = 0 ) ) then
                 cand[j] := []; candmax[j] := fail;
                 Info( InfoFusionSystems, 2, "  proto-essential of order ", Size( Pess[j] ), " skipped (normal, O_p(F) = 1)" );
@@ -366,7 +476,7 @@ InstallGlobalFunction( FS_FusionSystemsForBorel, function( S, borel, proto, clas
             for k in [ 1 .. Length( Pess ) ] do
                 if cand[k] <> fail and Length( cand[k] ) = 0 then continue; fi;
                 if Size( Pess[k] ) < Size( N ) then continue; fi;
-                for c in cplElts do
+                for c in FS_ComplementElements( F0 ) do
                     if FS_IsConjugateInto( S, ImagesSet( c, N ), Pess[k] ) then maxenough := false; break; fi;
                 od;
                 if not maxenough then break; fi;
@@ -387,7 +497,7 @@ InstallGlobalFunction( FS_FusionSystemsForBorel, function( S, borel, proto, clas
                 for k in [ 1 .. Length( Pess ) ] do
                     if k = j or ( cand[k] <> fail and Length( cand[k] ) = 0 ) then continue; fi;
                     if Size( Pess[k] ) < Size( N ) then continue; fi;
-                    if ForAny( cplElts, c -> FS_IsConjugateInto( S, ImagesSet( c, N ), Pess[k] ) ) then Add( over, k ); fi;
+                    if ForAny( FS_ComplementElements( F0 ), c -> FS_IsConjugateInto( S, ImagesSet( c, N ), Pess[k] ) ) then Add( over, k ); fi;
                 od;
                 # (the overgroups are larger than P, so waiting cannot cycle; once
                 # their candidates are known, those without candidates drop out)
@@ -426,17 +536,26 @@ InstallGlobalFunction( FS_FusionSystemsForBorel, function( S, borel, proto, clas
     idx := Filtered( [ 1 .. Length( Pess ) ], j -> Length( cand[j] ) > 0 );
     if Length( idx ) = 0 then return []; fi;
     Pess := Pess{ idx }; Pinv := Pinv{ idx }; cand := cand{ idx };
-    if opts.OpTriv and Length( Pess ) = 1 and IsNormal( S, Pess[1] ) and ForAll( cplElts, c -> ImagesSet( c, Pess[1] ) = Pess[1] ) then
+    if opts.OpTriv and Length( Pess ) = 1 and IsNormal( S, Pess[1] ) and ForAll( cplGens, c -> ImagesSet( c, Pess[1] ) = Pess[1] ) then
         return [];
     fi;
     # the normalizer of Aut_F(S) in Aut(S) acts on the B-classes
     Nrm := Normalizer( hS.model, A0 );
-    nrmauts := List( GeneratorsOfGroup( Nrm ), x -> FS_AsHom( hS.from( x ), S ) );
+    nrmgens := GeneratorsOfGroup( Nrm );
+    nrmauts := List( nrmgens, x -> FS_AsHom( hS.from( x ), S ) );
     perms := []; ok := true;
-    for a in nrmauts do
+    for k in [ 1 .. Length( nrmauts ) ] do
+        a := nrmauts[k];
+        if bcl <> fail then sig := ImagesRepresentative( clact, nrmgens[k] ); fi;
         perm := [];
         for j in [ 1 .. Length( Pess ) ] do
-            pos := FS_BClassPosition( F0, Pess, Pinv, ImagesSet( a, Pess[j] ) );
+            if bcl <> fail then
+                # the B-class of a(Pess[j]), whose S-class is Pidx[ idx[j] ]^sig
+                pos := Position( idx, bcl[ Pidx[ idx[j] ]^sig ] );
+                if pos <> fail then pos := [ pos ]; fi;
+            else
+                pos := FS_BClassPosition( F0, Pess, Pinv, ImagesSet( a, Pess[j] ) );
+            fi;
             if pos = fail then ok := false; break; fi;
             perm[j] := pos[1];
         od;
@@ -452,7 +571,7 @@ InstallGlobalFunction( FS_FusionSystemsForBorel, function( S, borel, proto, clas
     total := 0; nsat := 0;
     for D in subsets do
         if opts.OpTriv and Length( D ) = 1 and IsNormal( S, Pess[ D[1] ] )
-           and ForAll( cplElts, c -> ImagesSet( c, Pess[ D[1] ] ) = Pess[ D[1] ] ) then
+           and ForAll( cplGens, c -> ImagesSet( c, Pess[ D[1] ] ) = Pess[ D[1] ] ) then
             continue;
         fi;
         Ess := Pess{ D };

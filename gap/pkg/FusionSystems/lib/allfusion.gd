@@ -15,5 +15,7 @@ DeclareGlobalFunction( "FS_IsConjugateInto" );
 DeclareGlobalFunction( "FS_TransportedCandidates" );
 DeclareGlobalFunction( "FS_BorelCompatibleCandidatesAtRep" );
 DeclareGlobalFunction( "FS_FusionSystemsForBorel" );
+DeclareGlobalFunction( "FS_ProtoClassAction" );
+DeclareGlobalFunction( "FS_ComplementClassPerms" );
 DeclareGlobalFunction( "FS_SubsystemRestrictions" );
 DeclareGlobalFunction( "FS_AsHom" );
