@@ -61,7 +61,7 @@ current state is summarised in Section~\ref{sec:status}.
 \tableofcontents
 
 \section{Status}\label{sec:status}
-\textcolor{red}{[updated as the work proceeds; last update 2 November 2026, 20:20]}
+\textcolor{red}{[updated as the work proceeds; last update 2 November 2026, 20:35]}
 \begin{itemize}
 \item \textcolor{red}{A fourth speed-up of the package, and a faster lift of
   the Borel subgroups (2 November).}  At its Borel subgroups of order
@@ -110,10 +110,14 @@ current state is summarised in Section~\ref{sec:status}.
   $2.1$ seconds on average ($138$ of them; before, $36$), and one of
   order $64$ of $1\,395\,495$ $2.3$ seconds ($1\,079$; before, $16$),
   apart from the first ones after the restart ($2.3$ and $24$ minutes,
-  while the caches are filled).  At 20:12 $1\,395\,539$ was at $11\,510$
-  of its $12\,411$ Borel subgroups and $1\,395\,495$ at $9\,971$ of
-  $22\,212$, all without systems; both treat their Borel subgroups in
-  increasing order.  The sweep was restarted at 20:15.
+  while the caches are filled).  $1\,395\,539$ finished at 20:26 without
+  systems: its last $5\,543$ Borel subgroups, of orders $128$ to $5\,120$,
+  took $1.1$ hours together (on average $0.3$ to $5$ seconds each,
+  depending on the order), where its first $6\,868$ had taken $24.6$
+  hours.  At 20:26 $1\,395\,495$ was at $10\,148$ of its $22\,212$ Borel
+  subgroups, without systems (it treats them in increasing order, like
+  all runs).  The sweep was restarted at 20:15, and $1\,396\,034$ was
+  released to the scheduler at 20:28.
 \item \textcolor{red}{The memory of the Borel subgroups, and two caches (1 November).}
   \emph{The Borel subgroups of $1\,395\,539$.}  Its $10$ candidate
   essential subgroups, of order $3^6$, form one $\Aut(S)$-class;
@@ -306,7 +310,7 @@ current state is summarised in Section~\ref{sec:status}.
   descriptions of the systems of each Borel subgroup are written to a file as
   soon as it is done, so that a rerun continues after the Borel subgroups
   already treated; tested on \texttt{704148}, interrupted after $3$ of its
-  $34$ Borel subgroups and resumed: the same $5$ systems).  \emph{State on 2 November, 20:20:} the sweep was restarted at 20:15,
+  $34$ Borel subgroups and resumed: the same $5$ systems).  \emph{State on 2 November, 20:35:} the sweep was restarted at 20:15,
   at library number about $1\,032\,000$ to $1\,047\,000$; where the first run is recorded, the
   recomputation agrees with it (Stage 2 on the $1\,508$ groups done in both
   runs: the same numbers of systems; Stage 1b, complete up to $1\,031\,786$:
@@ -318,7 +322,7 @@ current state is summarised in Section~\ref{sec:status}.
   identical), $798\,624$ ($30$, in $32$ minutes, with the package of
   the third item; the descriptions of the first run were in the lost
   logs) and $1\,387\,745$ ($44$).  No system has been found beyond those of this
-  report.  Of the $18$ slow groups thirteen carry no system: $1\,387\,614$,
+  report.  Of the $18$ slow groups fourteen carry no system: $1\,387\,614$,
   $1\,387\,615$, $1\,387\,616$, $1\,387\,747$, $1\,387\,749$
   ($746$ Borel subgroups each, $2.8$ to $8.1$ hours), $1\,387\,662$
   ($1\,400$, $9$ hours), $1\,379\,028$ ($1\,579$, $16.6$ hours; the
@@ -328,12 +332,13 @@ current state is summarised in Section~\ref{sec:status}.
   hours), $1\,387\,224$ ($648$, $3.0$ hours), $1\,396\,039$ and
   $1\,396\,040$ ($25$ minutes each) and $1\,396\,041$ ($648$, $74$
   minutes; its first run was killed by the kernel at $6.5$\,GB, the
-  processes of the computation sharing a memory limit of $14.3$\,GB);
-  $1\,395\,539$ and $1\,395\,495$ (first three items) are running
-  with the package of the first item since 17:37, from their checkpoints
-  (at 20:12: $11\,510$ of $12\,411$ and $9\,971$ of $22\,212$ Borel
-  subgroups, no system);
-  $1\,396\,034$--$1\,396\,036$ come next.  The sweep was paused from
+  processes of the computation sharing a memory limit of $14.3$\,GB) and
+  $1\,395\,539$ ($12\,411$, $25.7$ hours for the Borel subgroups over
+  several runs, the last $5\,543$ of them in $1.1$ hours with the package
+  of the first item); $1\,395\,495$ (first three items) is running
+  with the package of the first item since 17:37, from its checkpoint
+  (at 20:26: $10\,148$ of $22\,212$ Borel subgroups, no system), and
+  $1\,396\,034$ since 20:28; $1\,396\,035$ and $1\,396\,036$ come next.  The sweep was paused from
   12:50 to 20:15 (first item).
 \item \textcolor{red}{Data lost, recomputation (25 October).}  The cloud
   container running the computation was reclaimed on 25 October, between
