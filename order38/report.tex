@@ -61,7 +61,7 @@ current state is summarised in Section~\ref{sec:status}.
 \tableofcontents
 
 \section{Status}\label{sec:status}
-\textcolor{red}{[updated as the work proceeds; last update 2 November 2026, 02:10]}
+\textcolor{red}{[updated as the work proceeds; last update 2 November 2026, 07:10]}
 \begin{itemize}
 \item \textcolor{red}{The memory of the Borel subgroups, and two caches (1 November).}
   \emph{The Borel subgroups of $1\,395\,539$.}  Its $10$ candidate
@@ -79,10 +79,10 @@ current state is summarised in Section~\ref{sec:status}.
   includes it, had taken $2.6$ hours); Stage 2 of $1\,396\,039$ gives
   again no system, in $26$ minutes.  The run of $1\,395\,539$ was
   restarted with the new package at 07:18; its setup took $9.2$ hours and
-  ended at $5.0$\,GB, and by 2 November, 02:00, it had done $3\,985$ of its $12\,411$
-  Borel subgroups (those of orders $1$ to $64$) in $9.5$ hours: about
+  ended at $5.0$\,GB, and by 2 November, 07:00, it had done $5\,156$ of its $12\,411$
+  Borel subgroups (those of orders $1$ to $64$) in $14.5$ hours: about
   $4$ seconds for one of order at most $16$, $8$ for one of order $32$,
-  $18$ for one of order $64$, with no system so far; the rest, of orders
+  $15$ for one of order $64$, with no system so far; the rest, of orders
   $64$ to $5\,120$, will take at least two days.
   \emph{The caches of $1\,395\,495$.}  With the selection at the
   $\Aut(S)$-class representative (next item) a Borel subgroup of order $8$
@@ -109,11 +109,11 @@ current state is summarised in Section~\ref{sec:status}.
   keep other representatives of the $W$-classes, so the conjugating
   elements, and with them the generators of the automizers, differ.  The run of $1\,395\,495$ resumed from its checkpoint at
   14:24, beside the scheduler's queue (\texttt{scripts/run\_stage2\_deferred.sh}):
-  setup $26$ minutes; by 2 November, 02:00, it had done $4\,595$ of the
-  $22\,212$ Borel subgroups, those of order $8$, $16$ and $32$ since the
-  resume in about $6$, $7$ and $11$ seconds each (the first one $6$ minutes, filling
-  the caches), at $4.3$\,GB, with no system so far; the remaining
-  $17\,617$ will take at least two days.
+  setup $26$ minutes; by 2 November, 07:00, it had done $6\,331$ of the
+  $22\,212$ Borel subgroups, those of order $8$, $16$, $32$ and $64$ since
+  the resume in about $6$, $7$, $10$ and $17$ seconds each (the first one $6$ minutes, filling
+  the caches), at $4.6$\,GB, with no system so far; the remaining
+  $15\,881$ will take at least three days.
 \item \textcolor{red}{Stage 2 of $1\,395\,495$ in memory (31 October).}
   The $8$ candidate essential subgroups of $1\,395\,495$ are of order
   $3^7$, rank $6$, with $|\Out_S(E)|=3$; they form one $\Aut(S)$-class and
@@ -255,10 +255,10 @@ current state is summarised in Section~\ref{sec:status}.
   descriptions of the systems of each Borel subgroup are written to a file as
   soon as it is done, so that a rerun continues after the Borel subgroups
   already treated; tested on \texttt{704148}, interrupted after $3$ of its
-  $34$ Borel subgroups and resumed: the same $5$ systems).  \emph{State on 2 November, 02:00:} the sweep is at library number
-  about $958\,000$ to $975\,000$; where the first run is recorded, the
+  $34$ Borel subgroups and resumed: the same $5$ systems).  \emph{State on 2 November, 07:00:} the sweep is at library number
+  about $994\,000$ to $1\,010\,000$; where the first run is recorded, the
   recomputation agrees with it (Stage 2 on the $1\,508$ groups done in both
-  runs: the same numbers of systems; Stage 1b, complete up to $958\,182$:
+  runs: the same numbers of systems; Stage 1b, complete up to $993\,634$:
   no old survivor rejected, no new survivor).  Of the $16$ groups of Section~\ref{sec:summary} carrying
   systems, all have been recomputed and give the same numbers: $2221$,
   $2223$--$2226$, the six of the band at $528\,000$ ($45$, $15$, $51$, $8$,
