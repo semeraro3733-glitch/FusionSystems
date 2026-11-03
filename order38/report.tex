@@ -61,8 +61,38 @@ current state is summarised in Section~\ref{sec:status}.
 \tableofcontents
 
 \section{Status}\label{sec:status}
-\textcolor{red}{[updated as the work proceeds; last update 2 November 2026, 20:35]}
+\textcolor{red}{[updated as the work proceeds; last update 3 November 2026, 02:00]}
 \begin{itemize}
+\item \textcolor{red}{$1\,396\,034$--$1\,396\,036$ carry no fusion
+  system; a restart of the machine (3 November).}  The setup of Stage 2 for
+  $1\,396\,034$ (released at 20:28) was still running after four hours, at
+  $5.4$\,GB.  A timed rerun of the setup showed why: one of its three
+  candidates is an elementary abelian $A\cong3^7$, an abelian subgroup of
+  index $3$, and for $\Out(A)=\GL_7(3)$ every method for the automizer
+  candidates fails (closure descent, enumeration, frames), so the result
+  would have been marked incomplete; the remaining hours went into the
+  Borel subgroups ($\Aut(S)/O_3(\Aut(S))\cong\GL_4(3)\times2^2$).  It is
+  the first elementary abelian proto-essential subgroup of rank $7$ met in
+  the sweep.  Instead, Proposition~\ref{prop:1396034}
+  (Section~\ref{sec:1396034}) shows that none of $1\,396\,034$,
+  $1\,396\,035$, $1\,396\,036$ supports a saturated fusion system with
+  $O_3(\F)=1$: the subgroup of $\Z(S)\cong3^5$ centralised by all the
+  groups $O^{3'}(\Aut_\F(E))$ is normal in $\F$, the candidates of the two
+  other kinds leave at least two dimensions of it, and an essential $A$
+  would need a ``minimally active'' module (an element of order $3$ with a
+  single Jordan block $J_3$) of dimension $6$ or $7$ for a group with
+  Sylow $3$-subgroups of order $3$, which does not exist (checked from the
+  $3$-modular character tables of $L$ and $2.L$, $L\in\{\Alt(5),
+  \PSL_2(7),\PSL_2(11),\PSL_2(13)\}$; \texttt{scripts/obstruction\_1396034.g}).
+  The three groups stay in \texttt{data/stage2\_deferred.txt}, so
+  no Stage 2 run is started for them.  At 00:40 the machine was
+  restarted and all processes were lost; the data and the checkpoint of
+  $1\,395\,495$ (at $13\,835$ Borel subgroups) survived.  At 00:48 the
+  loops, the scheduler, the sweep (from library number about
+  $1\,065\,000$ to $1\,081\,000$) and $1\,395\,495$ (from its checkpoint)
+  were restarted.  Stage 1b is complete up to $1\,082\,282$ and agrees with
+  the first run (no survivors between $1\,031\,786$ and $1\,082\,282$ in
+  either).
 \item \textcolor{red}{A fourth speed-up of the package, and a faster lift of
   the Borel subgroups (2 November).}  At its Borel subgroups of order
   $128$, $1\,395\,539$ took about $40$ seconds each, and $1\,395\,495$
@@ -97,7 +127,7 @@ current state is summarised in Section~\ref{sec:status}.
   subgroups of order $32$ ($44$ systems in $2.5$ hours, the same
   descriptions up to the names \texttt{StructureDescription} gives to
   an automiser of order $1\,536$ in two of them, as in the
-  recomputation of the second item).  For the
+  recomputation of the third item).  For the
   profile the sweep was paused at 12:50 (its four processes stopped; it
   continues after the last group written).  The runs of $1\,395\,539$
   (at $6\,868$ of its Borel subgroups) and $1\,395\,495$ (at $8\,637$)
@@ -145,7 +175,7 @@ current state is summarised in Section~\ref{sec:status}.
   (stopped at 07:14 after $366$ of the $22\,212$ Borel subgroups, for the
   restart of $1\,395\,539$; at this rate the group would have taken about
   twelve days).  A profile showed the cause: two caches of the selection,
-  the groups $KQ$ and the $W$-classes of the groups $N_A(T)$ (fourth item),
+  the groups $KQ$ and the $W$-classes of the groups $N_A(T)$ (fifth item),
   held the data of one order of $\Aut_B(E)$ only, but the $8$ $S$-classes
   are treated at one representative, a Borel subgroup needs the orders of
   $\Aut_B(E)$ for all of them, and both caches were rebuilt for each
@@ -160,7 +190,7 @@ current state is summarised in Section~\ref{sec:status}.
   $1\,387\,745$ its $44$ systems in $3.5$ hours, with the stored
   descriptions except for the \texttt{StructureDescription} of the
   automizer of one essential subgroup in three of them (of order $1536$ in
-  two, $384$ in one), for the reason given in the fourth item: the caches
+  two, $384$ in one), for the reason given in the fifth item: the caches
   keep other representatives of the $W$-classes, so the conjugating
   elements, and with them the generators of the automizers, differ.  The run of $1\,395\,495$ resumed from its checkpoint at
   14:24, beside the scheduler's queue (\texttt{scripts/run\_stage2\_deferred.sh}):
@@ -310,36 +340,38 @@ current state is summarised in Section~\ref{sec:status}.
   descriptions of the systems of each Borel subgroup are written to a file as
   soon as it is done, so that a rerun continues after the Borel subgroups
   already treated; tested on \texttt{704148}, interrupted after $3$ of its
-  $34$ Borel subgroups and resumed: the same $5$ systems).  \emph{State on 2 November, 20:35:} the sweep was restarted at 20:15,
-  at library number about $1\,032\,000$ to $1\,047\,000$; where the first run is recorded, the
+  $34$ Borel subgroups and resumed: the same $5$ systems).  \emph{State on 3 November, 02:00:} the sweep is at library number
+  about $1\,082\,000$ to $1\,097\,000$; where the first run is recorded, the
   recomputation agrees with it (Stage 2 on the $1\,508$ groups done in both
-  runs: the same numbers of systems; Stage 1b, complete up to $1\,031\,786$:
+  runs: the same numbers of systems; Stage 1b, complete up to $1\,082\,282$:
   no old survivor rejected, no new survivor).  Of the $16$ groups of Section~\ref{sec:summary} carrying
   systems, all have been recomputed and give the same numbers: $2221$,
   $2223$--$2226$, the six of the band at $528\,000$ ($45$, $15$, $51$, $8$,
   $17$, $47$), $704\,128$, $704\,148$, $704\,154$ ($25$, $5$, $3$; the
   descriptions of $528\,389$, $704\,128$, $704\,148$ compared and
   identical), $798\,624$ ($30$, in $32$ minutes, with the package of
-  the third item; the descriptions of the first run were in the lost
+  the fourth item; the descriptions of the first run were in the lost
   logs) and $1\,387\,745$ ($44$).  No system has been found beyond those of this
-  report.  Of the $18$ slow groups fourteen carry no system: $1\,387\,614$,
+  report.  Of the $18$ slow groups seventeen carry no system: $1\,387\,614$,
   $1\,387\,615$, $1\,387\,616$, $1\,387\,747$, $1\,387\,749$
   ($746$ Borel subgroups each, $2.8$ to $8.1$ hours), $1\,387\,662$
   ($1\,400$, $9$ hours), $1\,379\,028$ ($1\,579$, $16.6$ hours; the
   group unfinished in the first run), $1\,387\,713$ ($1\,816$,
   $31.7$ hours over three runs, joined by its checkpoint, the last with
-  the new package; fourth item), $1\,395\,497$ ($1\,579$, $5.0$
+  the new package; fifth item), $1\,395\,497$ ($1\,579$, $5.0$
   hours), $1\,387\,224$ ($648$, $3.0$ hours), $1\,396\,039$ and
   $1\,396\,040$ ($25$ minutes each) and $1\,396\,041$ ($648$, $74$
   minutes; its first run was killed by the kernel at $6.5$\,GB, the
   processes of the computation sharing a memory limit of $14.3$\,GB) and
   $1\,395\,539$ ($12\,411$, $25.7$ hours for the Borel subgroups over
   several runs, the last $5\,543$ of them in $1.1$ hours with the package
-  of the first item); $1\,395\,495$ (first three items) is running
-  with the package of the first item since 17:37, from its checkpoint
-  (at 20:26: $10\,148$ of $22\,212$ Borel subgroups, no system), and
-  $1\,396\,034$ since 20:28; $1\,396\,035$ and $1\,396\,036$ come next.  The sweep was paused from
-  12:50 to 20:15 (first item).
+  of the second item), and $1\,396\,034$--$1\,396\,036$ (by
+  Proposition~\ref{prop:1396034}, without Stage 2; first item);
+  $1\,395\,495$ (second to fourth items) is running with the package of
+  the second item, from its checkpoint (restarted at 00:48 after the
+  restart of the machine; at 01:40: $13\,972$ of $22\,212$ Borel
+  subgroups, no system).  The sweep was paused from
+  12:50 to 20:15 (second item).
 \item \textcolor{red}{Data lost, recomputation (25 October).}  The cloud
   container running the computation was reclaimed on 25 October, between
   05:40 and 21:10, and replaced by a fresh one: the files not kept in
@@ -726,7 +758,8 @@ current state is summarised in Section~\ref{sec:status}.
   here; Section~\ref{sec:maxclasslit}); the groups with a proto-essential
   subgroup $3^5_{\mathrm e}$, $T\cong C_9$ (no look-up table yet); the
   look-up tables for elementary abelian proto-essential subgroups of rank
-  $7$ (none has occurred so far); the
+  $7$ (the only one met so far, in $1\,396\,034$, is settled without a
+  table; Section~\ref{sec:1396034}); the
   matching of the eighteen exotic systems on $\Syl_3(\PSp_4(9))$ (beyond
   the two Henke--Shpectorov systems) with the classifications of van Beek
   and Grazian--Parker--Semeraro--van Beek (Clelland--Parker systems;
@@ -3173,6 +3206,171 @@ divides $|\GL_5(3)|$ is $\PSL_2(8)$, whose smallest faithful module over
 $\mathbb{F}_3$ has dimension $7$), so these six groups carry no fusion
 system.  The pipeline now discards such candidates in Stage 1a.
 
+\subsection{\texttt{SmallGroup(6561,}$n$\texttt{)}, $n=1\,396\,034$, $1\,396\,035$, $1\,396\,036$: no fusion system}
+\label{sec:1396034}
+
+These three groups are $S=C_3^4\times Y$ with $|Y|=81$ of class $3$; in
+each, $\Z(S)\cong3^5$ is elementary abelian, $|S'|=9$ and $|\Z(S)\cap
+S'|=3$.  Their candidate essential subgroups (Stage 1a), all with
+$|N_S(E):E|=3$, are of three kinds (checked by
+\texttt{scripts/obstruction\_1396034.g}, output in
+\texttt{data/obstruction\_1396034.out}):
+\begin{itemize}
+\item[($E_2$)] $E\cong3^7$ non-abelian of rank $6$, normal in $S$, with
+  $\Z(E)=\Z(S)$: one $S$-class for $1\,396\,034$ and $1\,396\,035$, three for
+  $1\,396\,036$;
+\item[($E_3$)] $E\cong3^6$ elementary abelian with three $S$-conjugates, on which
+  an element $t\in N_S(E)\setminus E$ is a transvection with
+  $C_E(t)=\Z(S)$: one $S$-class for $1\,396\,034$ and $1\,396\,035$, three
+  for $1\,396\,036$;
+\item[($A$)] for $1\,396\,034$ only, $A\cong3^7$ elementary abelian, normal
+  (so $A$ is an abelian subgroup of index $3$), on which $t\in S\setminus
+  A$ has Jordan blocks $(3,1,1,1,1)$ and $C_A(t)=\Z(S)$.
+\end{itemize}
+For $A$, $\Out(A)=\GL_7(3)$ is beyond every method of the package
+(Section~\ref{sec:lookup}), so Stage 2 can only give an incomplete answer
+for $1\,396\,034$; its run had spent more than four hours and $5.4$\,GB in
+the Borel subgroups when the machine was restarted on 3 November.  For
+$1\,396\,035$ and $1\,396\,036$ Stage 2 would be complete, but slow
+($|\Aut(S)/O_3(\Aut(S))|=4|\GL_4(3)|$ or $12|\GL_4(3)|$).  The following
+argument settles all three.
+
+\begin{proposition}\label{prop:1396034}
+None of $\texttt{SmallGroup(6561,}n\texttt{)}$, $n=1\,396\,034$,
+$1\,396\,035$, $1\,396\,036$, supports a saturated fusion system $\F$ with
+$O_3(\F)=1$.
+\end{proposition}
+
+\begin{proof}
+Let $\F$ be saturated on $S$ with $O_3(\F)=1$.  Then $\F$ has essential
+subgroups, and they are among the candidates.  For an essential subgroup $E$
+let $K_E=O^{3'}(\Aut_\F(E))$, the subgroup generated by the
+$\Aut_\F(E)$-conjugates of the Sylow $3$-subgroup $\Aut_S(E)$, and let
+\[U=\Z(S)\cap\textstyle\bigcap_E C_E(K_E),\]
+over all essential subgroups $E$.
+
+\emph{(1) $U\trianglelefteq\F$.}  The set of essential subgroups is invariant
+under $\Aut_\F(S)$, and $K_{E\varphi}=K_E^{\varphi}$, so $U$ is
+$\Aut_\F(S)$-invariant.  For an essential $E$, $\Aut_\F(E)=K_E\,
+N_{\Aut_\F(E)}(\Aut_S(E))$ by the Frattini argument; $K_E$ centralises $U$,
+and every element of $N_{\Aut_\F(E)}(\Aut_S(E))$ is the restriction of an
+element of $\Aut_\F(N_S(E))$.  Here $N_S(E)$ is $S$ or has order $3^7$.  In
+the second case, by Alperin's theorem, an element of $\Aut_\F(N_S(E))$ is a
+composite of restrictions of elements of $\Aut_\F(S)$ and of $\Aut_\F(R)$
+for essential subgroups $R$ of order $3^7$, which are normal in $S$; such
+an $\Aut_\F(R)=K_R\,\Aut_\F(S)|_R$ preserves $U$.  So $U$ is invariant under
+$\Aut_\F(S)$ and every $\Aut_\F(E)$.  Since $U\le\Z(S)$ lies in every
+essential subgroup, $U\trianglelefteq\F$ \cite[Proposition~I.4.5]{AKO}.  Hence
+$U=1$.
+
+\emph{(2) Type $E_2$.}  $\Z(E)=\Z(S)$ is characteristic in $E$ and
+centralised by $\Aut_S(E)$, hence by all its $\Aut_\F(E)$-conjugates: $K_E$
+centralises $\Z(S)$.
+
+\emph{(3) Type $E_3$.}  As $K_E$ is generated by conjugates of $t$, every
+non-trivial composition factor of the $K_E$-module $E$ is moved by $t$, and
+the ranks of $t-1$ on the factors add up to at most $\mathrm{rk}(t-1)=1$.
+So there is exactly one, $N$, and $K_E$ acts on it as an irreducible group
+generated by transvections with Sylow $3$-subgroups of order $3$, that is,
+as $\SL_2(3)$ on $N\cong\mathbb F_3^2$ \cite{McL}.  A non-split extension
+of a trivial module by $N$, of $N$ by a trivial module, or of two trivial
+modules stays non-split on restriction to $\gen{t}$ (restriction to a Sylow
+subgroup is injective on $\mathrm{Ext}^1$), where it raises the rank of
+$t-1$.  Hence $E=N\oplus C_E(K_E)$ with $\dim C_E(K_E)=4$, and $C_E(K_E)\le
+C_E(t)=\Z(S)$ is a hyperplane of $\Z(S)$.  The three $S$-conjugates of $E$
+give the same hyperplane, since conjugation by $s\in S$ is trivial on
+$\Z(S)$.
+
+\emph{(4)} If $A$ is not essential (in particular for $1\,396\,035$ and
+$1\,396\,036$), (2) and (3) give $\dim U\ge5-3$ (at most three $S$-classes
+of type $E_3$), so $U\ne1$, a contradiction.  So $\F$ lives on
+$1\,396\,034$, $A$ is essential, and $U\supseteq C_A(K_A)\cap H$ for a
+hyperplane $H$ of $\Z(S)$ (or $U\supseteq C_A(K_A)$), where
+$C_A(K_A)\le C_A(t)=\Z(S)$; so $\dim C_A(K_A)\le1$.
+
+\emph{(5) The action of $K=K_A$ on $A$.}  Now $\mathrm{rk}(t-1)=2$ on $A$,
+and again the non-trivial composition factors are moved by $t$, with ranks
+adding up to at most $2$.  If there are two of them, both are
+$2$-dimensional $\SL_2(3)$-modules, no trivial factor can be glued to them
+without raising the rank, and $\dim C_A(K)=3$.  If there is one, on which $t$
+is a transvection, then $K\cong\SL_2(3)$ is generated by two conjugates of
+$t$, and $\dim C_A(K)\ge7-4$.  So there is exactly one, $N$, with
+$\mathrm{rk}(t-1)=2$ on $N$; trivial factors split off as in (3), so
+$A=N\oplus C_A(K)$ with $n=\dim N\in\{6,7\}$, $K$ acts faithfully and
+irreducibly on $N$, and $t$ acts on $N$ with Jordan blocks $(3,1^{n-3})$
+(a ``minimally active'' module).  We show that no such $K$ exists.
+
+(a) \emph{Every normal subgroup $X$ of $K$ is homogeneous on $N$.}  If $t$
+fixes every homogeneous component of $X$, so do its conjugates, hence $K$,
+and there is only one.  Otherwise $t$ permutes three components of dimension
+$d$ cyclically, with $2d\le2$: the components are lines, permuted
+transitively by $K$ through a group generated by $3$-cycles, i.e.\
+$\Alt(n)$ with $n\ge6$, whose Sylow $3$-subgroups have order at least $9$;
+but $|K|_3=3$.
+
+(b) \emph{Abelian normal subgroups are central.}  For such $X$,
+$\mathbb F_3[X]\subseteq\mathrm{End}(N)$ is a field $\mathbb F_{3^j}$ by
+(a), normalised by $K$.  If $t$ induced an automorphism of order $3$ on it
+then $3\mid j\mid n$, $n=6$, and $t$ would be semilinear with a fixed space
+of dimension $n/3=2$, of rank $4$.  So $t$, and with it $K=\gen{t^K}$,
+centralises $X$.
+
+(c) \emph{$R=O_{3'}(K)$ is central.}  By (b), for each prime $r$ the
+characteristic abelian subgroups of $O_r(R)$ are central, so $O_r(R)$ is
+abelian or of symplectic type.  A non-abelian $O_r(R)$ is homogeneous on $N$
+with a faithful irreducible constituent $W$ whose dimension is divisible by
+$r$ and divides $n$; over $\mathbb F_3$ this leaves only $r=2$, $\dim W=2$,
+$n=6$ ($r=7$ would need $7$th roots of unity, i.e.\ $\mathbb F_{3^6}$).
+Then $N\cong W\otimes M$ with $\dim M=3$ and $t$ acts as $t_1\otimes t_2$
+with $t_1\in\GL(W)$, $t_2\in\GL(M)$ of order dividing $3$; the possible
+Jordan types are $(1^6)$, $(2,2,1,1)$, $(3,3)$ for $t_1=1$ and $(2,2,2)$,
+$(3,2,1)$, $(3,3)$ for $t_1\ne1$, never $(3,1,1,1)$.  A non-abelian simple
+$3'$-group would be a Suzuki group; the only one of order dividing
+$|\GL_7(3)|$ is $\mathrm{Sz}(8)$, whose non-trivial $3$-modular
+irreducibles have degree at least $14$.  So $F^*(R)=F(R)\le\Z(K)$ and $R\le
+C_R(F^*(R))\le\Z(K)$.
+
+(d) \emph{$K$ is quasisimple modulo scalars.}  $O_3(K/R)=1$ (a normal
+Sylow $3$-subgroup of $K/R$ would make $\Aut_S(A)$ normal in $K$), so
+$F^*(K/R)$ is a single non-abelian simple group $L$ with Sylow
+$3$-subgroups of order $3$, $K/R\le\Aut(L)$, and $K/R=L$ because $K$ is
+generated by $3$-elements and $\Out(L)$ is a $2$-group for the groups
+below.  The non-abelian simple groups whose order divides
+$3\,|\GL_7(3)|_{3'}=2^{14}\cdot3\cdot5\cdot7\cdot11^2\cdot13^2\cdot1093$ are
+$\Alt(5)$, $\PSL_2(7)$, $\PSL_2(11)$, $\PSL_2(13)$ and $\mathrm{Sz}(8)$
+(checked against the list of orders behind GAP's
+\texttt{SimpleGroupsIterator}).  So $K'$ is $L$ or $2.L$ for one of the
+first four, $R$ acts by scalars, and $N$ is an absolutely irreducible
+$\mathbb F_3K'$-module (an endomorphism field $\mathbb F_{3^k}$, $k>1$, would
+make the Jordan blocks of $t$ occur in $k$-fold multiples).
+
+(e) \emph{The modules.}  The $3$-modular irreducibles of degree $6$ or $7$
+of these eight groups are as follows.  Those of degree $6$ (of $2.\Alt(5)$,
+$\PSL_2(7)$, $2.\PSL_2(7)$, $2.\PSL_2(11)$, $2.\PSL_2(13)$) lift to
+ordinary characters of degree $6$ and $3$-defect zero, so they are
+projective and $t$ acts with blocks $(3,3)$.  Those of degree $7$ (of
+$\PSL_2(7)$, $2.\PSL_2(7)$, $\PSL_2(13)$, $2.\PSL_2(13)$, all trivial on
+the centre) lift to ordinary characters $\chi$ with $\chi(t)=1$.  A
+$\mathbb Z_3$-lattice affording $\chi$ restricts to $\gen{t}$ as a sum of
+the indecomposable $\mathbb Z_3C_3$-lattices $\mathbb Z_3$,
+$\mathbb Z_3[\omega]$, $\mathbb Z_3C_3$ (character values $1$, $-1$, $0$
+at $t$), which reduce to Jordan blocks of sizes $1$, $2$, $3$; blocks
+$(3,1,1,1,1)$ would need $\chi(t)=4$.  So $N$ does not exist, a
+contradiction.
+\end{proof}
+
+So these three groups need no Stage 2 run.  They stay in
+\texttt{data/stage2\_deferred.txt}, so the scheduler does not start them,
+and they count as groups without a fusion system.  The argument of (1)--(4)
+is a reduction test in its own right: whenever the candidates force a
+non-trivial subgroup of $\Z(S)$ centralised by all the $K_E$, there is no
+system.  It is not yet part of the pipeline.  The case $A$ of (5) is the
+first elementary abelian proto-essential subgroup of rank $7$ met in the
+sweep; for it a look-up table is not needed after all.  (Groups with an
+abelian subgroup of index $p$ are also covered by the classification of
+Craven, Oliver and Semeraro \cite{COS}; the argument above does not use
+it.)
+
 \begin{thebibliography}{9}
 \bibitem{PS} C. Parker, J. Semeraro, \emph{Algorithms for fusion systems with
 applications to $p$-groups of small order}, Math. Comp. 90 (2021), arXiv:2003.01600.
@@ -3211,6 +3409,14 @@ systems}, J. Algebra 323 (2010), 287--304.
 Lie type}, Forum Math. Sigma 12 (2024), e102, arXiv:2302.02222.
 \bibitem{GPSvB26} V. Grazian, C. Parker, J. Semeraro, M. van Beek, \emph{Fusion
 systems related to polynomial representations of $\SL_2(q)$}, J. London Math. Soc. 113 (2026), arXiv:2502.20873.
+\bibitem{AKO} M. Aschbacher, R. Kessar, B. Oliver, \emph{Fusion systems in
+algebra and topology}, London Math. Soc. Lecture Note Ser. 391, Cambridge
+University Press, 2011.
+\bibitem{McL} J. McLaughlin, \emph{Some groups generated by transvections},
+Arch. Math. (Basel) 18 (1967).
+\bibitem{COS} D. A. Craven, B. Oliver, J. Semeraro, \emph{Reduced fusion
+systems over $p$-groups with abelian subgroup of index $p$: II}, Adv. Math.
+322 (2017).
 \end{thebibliography}
 
 \end{document}

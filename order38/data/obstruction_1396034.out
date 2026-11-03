@@ -1,0 +1,61 @@
+== 1396034: |Z(S)| = 243, elementary abelian true, |S'| = 9, |Z(S) cap S'| = 3
+   3 S-classes of candidates, Aut(S)-class labels [ 1, 2, 3 ]
+   E of order 2187: abelian true, elementary abelian true, |N_S(E):E| = 
+3, |S:N_S(E)| = 1, Z(S) <= E true, Z(E) = Z(S) false, rank(t-1) = 
+2, rank((t-1)^2) = 1, C_E(t) = Z(S) true
+   E of order 2187: abelian false, elementary abelian false, |N_S(E):E| = 
+3, |S:N_S(E)| = 1, Z(S) <= E true, Z(E) = Z(S) true
+   E of order 729: abelian true, elementary abelian true, |N_S(E):E| = 
+3, |S:N_S(E)| = 3, Z(S) <= E true, Z(E) = Z(S) false, rank(t-1) = 
+1, rank((t-1)^2) = 0, C_E(t) = Z(S) true
+== 1396035: |Z(S)| = 243, elementary abelian true, |S'| = 9, |Z(S) cap S'| = 3
+   2 S-classes of candidates, Aut(S)-class labels [ 1, 2 ]
+   E of order 2187: abelian false, elementary abelian false, |N_S(E):E| = 
+3, |S:N_S(E)| = 1, Z(S) <= E true, Z(E) = Z(S) true
+   E of order 729: abelian true, elementary abelian true, |N_S(E):E| = 
+3, |S:N_S(E)| = 3, Z(S) <= E true, Z(E) = Z(S) false, rank(t-1) = 
+1, rank((t-1)^2) = 0, C_E(t) = Z(S) true
+== 1396036: |Z(S)| = 243, elementary abelian true, |S'| = 9, |Z(S) cap S'| = 3
+   6 S-classes of candidates, Aut(S)-class labels [ 1, 1, 1, 2, 2, 2 ]
+   E of order 2187: abelian false, elementary abelian false, |N_S(E):E| = 
+3, |S:N_S(E)| = 1, Z(S) <= E true, Z(E) = Z(S) true
+   E of order 2187: abelian false, elementary abelian false, |N_S(E):E| = 
+3, |S:N_S(E)| = 1, Z(S) <= E true, Z(E) = Z(S) true
+   E of order 2187: abelian false, elementary abelian false, |N_S(E):E| = 
+3, |S:N_S(E)| = 1, Z(S) <= E true, Z(E) = Z(S) true
+   E of order 729: abelian true, elementary abelian true, |N_S(E):E| = 
+3, |S:N_S(E)| = 3, Z(S) <= E true, Z(E) = Z(S) false, rank(t-1) = 
+1, rank((t-1)^2) = 0, C_E(t) = Z(S) true
+   E of order 729: abelian true, elementary abelian true, |N_S(E):E| = 
+3, |S:N_S(E)| = 3, Z(S) <= E true, Z(E) = Z(S) false, rank(t-1) = 
+1, rank((t-1)^2) = 0, C_E(t) = Z(S) true
+   E of order 729: abelian true, elementary abelian true, |N_S(E):E| = 
+3, |S:N_S(E)| = 3, Z(S) <= E true, Z(E) = Z(S) false, rank(t-1) = 
+1, rank((t-1)^2) = 0, C_E(t) = Z(S) true
+A5: 3-modular degrees [ 1, 3, 3, 4 ]
+2.A5: 3-modular degrees [ 1, 3, 3, 4, 2, 2, 6 ]
+   degree 6: 1 lift(s), values at the elements of order 3 [ [ 0 ] ]
+L3(2): 3-modular degrees [ 1, 3, 3, 6, 7 ]
+   degree 6: 1 lift(s), values at the elements of order 3 [ [ 0 ] ]
+   degree 7: 1 lift(s), values at the elements of order 3 [ [ 1 ] ]
+2.L3(2): 3-modular degrees [ 1, 3, 3, 6, 7, 4, 4, 6, 6 ]
+   degree 6: 1 lift(s), values at the elements of order 3 [ [ 0 ] ]
+   degree 7: 1 lift(s), values at the elements of order 3 [ [ 1 ] ]
+   degree 6: 1 lift(s), values at the elements of order 3 [ [ 0 ] ]
+   degree 6: 1 lift(s), values at the elements of order 3 [ [ 0 ] ]
+L2(11): 3-modular degrees [ 1, 5, 5, 10, 12, 12 ]
+2.L2(11): 3-modular degrees [ 1, 5, 5, 10, 12, 12, 6, 6, 10, 12, 12 ]
+   degree 6: 1 lift(s), values at the elements of order 3 [ [ 0 ] ]
+   degree 6: 1 lift(s), values at the elements of order 3 [ [ 0 ] ]
+L2(13): 3-modular degrees [ 1, 7, 7, 12, 12, 12, 13 ]
+   degree 7: 1 lift(s), values at the elements of order 3 [ [ 1 ] ]
+   degree 7: 1 lift(s), values at the elements of order 3 [ [ 1 ] ]
+2.L2(13): 3-modular degrees [ 1, 7, 7, 12, 12, 12, 13, 6, 6, 12, 12, 12, 14 ]
+   degree 7: 1 lift(s), values at the elements of order 3 [ [ 1 ] ]
+   degree 7: 1 lift(s), values at the elements of order 3 [ [ 1 ] ]
+   degree 6: 1 lift(s), values at the elements of order 3 [ [ 0 ] ]
+   degree 6: 1 lift(s), values at the elements of order 3 [ [ 0 ] ]
+simple groups of order dividing 38450454282240: 
+[ [ 60, "A", 5 ], [ 29120, "Sz", 8 ] ] and L2(q) for q = [ 4, 5, 7, 11, 13 ]
+Sz(8): 3-modular degrees [ 1, 14, 14, 35, 35, 35, 64, 65, 65, 65, 91 ]
+
