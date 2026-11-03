@@ -61,7 +61,7 @@ current state is summarised in Section~\ref{sec:status}.
 \tableofcontents
 
 \section{Status}\label{sec:status}
-\textcolor{red}{[updated as the work proceeds; last update 3 November 2026, 02:00]}
+\textcolor{red}{[updated as the work proceeds; last update 3 November 2026, 19:30]}
 \begin{itemize}
 \item \textcolor{red}{$1\,396\,034$--$1\,396\,036$ carry no fusion
   system; a restart of the machine (3 November).}  The setup of Stage 2 for
@@ -92,7 +92,15 @@ current state is summarised in Section~\ref{sec:status}.
   $1\,065\,000$ to $1\,081\,000$) and $1\,395\,495$ (from its checkpoint)
   were restarted.  Stage 1b is complete up to $1\,082\,282$ and agrees with
   the first run (no survivors between $1\,031\,786$ and $1\,082\,282$ in
-  either).
+  either).  The machine went down again at about 01:46, a few minutes
+  after the session had become idle, and nothing ran until 09:29 (the
+  container is reclaimed when the session has neither a running turn nor a
+  background task); everything was restarted at 09:30, and since then a
+  background watcher and hourly check-ins keep the session active.
+  \emph{$1\,395\,495$ finished at 19:17 without systems}: $22\,212$ Borel
+  subgroups (orders $1$ to $8\,192$) in $46.3$ hours over several runs, the
+  last $8\,224$ since 09:30.  So all $18$ slow groups of Stage 2 are done,
+  and none carries a system.
 \item \textcolor{red}{A fourth speed-up of the package, and a faster lift of
   the Borel subgroups (2 November).}  At its Borel subgroups of order
   $128$, $1\,395\,539$ took about $40$ seconds each, and $1\,395\,495$
@@ -340,10 +348,10 @@ current state is summarised in Section~\ref{sec:status}.
   descriptions of the systems of each Borel subgroup are written to a file as
   soon as it is done, so that a rerun continues after the Borel subgroups
   already treated; tested on \texttt{704148}, interrupted after $3$ of its
-  $34$ Borel subgroups and resumed: the same $5$ systems).  \emph{State on 3 November, 02:00:} the sweep is at library number
-  about $1\,082\,000$ to $1\,097\,000$; where the first run is recorded, the
+  $34$ Borel subgroups and resumed: the same $5$ systems).  \emph{State on 3 November, 19:20:} the sweep is at library number
+  about $1\,223\,000$ to $1\,237\,000$; where the first run is recorded, the
   recomputation agrees with it (Stage 2 on the $1\,508$ groups done in both
-  runs: the same numbers of systems; Stage 1b, complete up to $1\,082\,282$:
+  runs: the same numbers of systems; Stage 1b, complete up to $1\,223\,682$:
   no old survivor rejected, no new survivor).  Of the $16$ groups of Section~\ref{sec:summary} carrying
   systems, all have been recomputed and give the same numbers: $2221$,
   $2223$--$2226$, the six of the band at $528\,000$ ($45$, $15$, $51$, $8$,
@@ -352,7 +360,7 @@ current state is summarised in Section~\ref{sec:status}.
   identical), $798\,624$ ($30$, in $32$ minutes, with the package of
   the fourth item; the descriptions of the first run were in the lost
   logs) and $1\,387\,745$ ($44$).  No system has been found beyond those of this
-  report.  Of the $18$ slow groups seventeen carry no system: $1\,387\,614$,
+  report.  None of the $18$ slow groups carries a system: $1\,387\,614$,
   $1\,387\,615$, $1\,387\,616$, $1\,387\,747$, $1\,387\,749$
   ($746$ Borel subgroups each, $2.8$ to $8.1$ hours), $1\,387\,662$
   ($1\,400$, $9$ hours), $1\,379\,028$ ($1\,579$, $16.6$ hours; the
@@ -366,11 +374,9 @@ current state is summarised in Section~\ref{sec:status}.
   $1\,395\,539$ ($12\,411$, $25.7$ hours for the Borel subgroups over
   several runs, the last $5\,543$ of them in $1.1$ hours with the package
   of the second item), and $1\,396\,034$--$1\,396\,036$ (by
-  Proposition~\ref{prop:1396034}, without Stage 2; first item);
-  $1\,395\,495$ (second to fourth items) is running with the package of
-  the second item, from its checkpoint (restarted at 00:48 after the
-  restart of the machine; at 01:40: $13\,972$ of $22\,212$ Borel
-  subgroups, no system).  The sweep was paused from
+  Proposition~\ref{prop:1396034}, without Stage 2; first item) and
+  $1\,395\,495$ ($22\,212$, $46.3$ hours over several runs, the last
+  $8\,224$ with the package of the second item; first item).  The sweep was paused from
   12:50 to 20:15 (second item).
 \item \textcolor{red}{Data lost, recomputation (25 October).}  The cloud
   container running the computation was reclaimed on 25 October, between
