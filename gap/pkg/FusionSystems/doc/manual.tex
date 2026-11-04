@@ -90,20 +90,22 @@
 \begin{titlepage}
 \mbox{}\vfill
 
-\begin{center}{\maintitlesize \textbf{FusionSystems\mbox{}}}\\
+\begin{center}{\maintitlesize \textbf{FusionSystems\\
+\mbox{}}}\\
 \vfill
 
-\hypersetup{pdftitle=FusionSystems}
+\hypersetup{pdftitle={FusionSystems}}
 \markright{\scriptsize \mbox{}\hfill FusionSystems \hfill\mbox{}}
-{\Huge \textbf{Saturated fusion systems on finite $p$-groups\mbox{}}}\\
+{\Huge \textbf{Saturated fusion systems on finite $p$\texttt{\symbol{45}}groups\\
+\mbox{}}}\\
 \vfill
 
-{\Huge Version 1.0.0\mbox{}}\\[1cm]
-{October 2026\mbox{}}\\[1cm]
+{\Huge Version 1.1.0\mbox{}}\\[1cm]
+{4 November 2026\mbox{}}\\[1cm]
 \mbox{}\\[2cm]
-{\Large \textbf{Chris Parker\mbox{}}}\\
-{\Large \textbf{Jason Semeraro\mbox{}}}\\
-\hypersetup{pdfauthor=Chris Parker; Jason Semeraro}
+{\Large \textbf{\strut Chris Parker \strut\mbox{}}}\\
+{\Large \textbf{\strut Jason Semeraro \strut\mbox{}}}\\
+\hypersetup{pdfauthor={Chris Parker; Jason Semeraro}}
 \end{center}\vfill
 
 \mbox{}\\
@@ -115,9 +117,11 @@
 {\small 
 \section*{Abstract}
 \logpage{[ 0, 0, 1 ]}
- The package implements the algorithms of Parker and Semeraro (\cite{PS21}) for saturated fusion systems on finite $p$-groups in GAP 4: construction of fusion systems from generating automizers
-and from finite groups, computation of $F$-conjugacy classes and automizers, a saturation test, the isomorphism test and
-the classification of all saturated fusion systems on a given $p$-group. It incorporates the fast search for essential subgroups of Gautam (\cite{Gau26}) and replaces the fusion graph of \cite{PS21} by a lazy, graph free computation. \mbox{}}\\[1cm]
+ The package implements the algorithms of Parker and Semeraro (\cite{PS21}) for saturated fusion systems on finite $p$\texttt{\symbol{45}}groups in GAP 4: construction of fusion systems from
+generating automizers and from finite groups, computation of $F$\texttt{\symbol{45}}conjugacy classes and automizers, a saturation test, the
+isomorphism test and the classification of all saturated fusion systems on a
+given $p$\texttt{\symbol{45}}group. It incorporates the fast search for essential
+subgroups of Gautam (\cite{Gau26}) and replaces the fusion graph of \cite{PS21} by a lazy, graph free computation. \mbox{}}\\[1cm]
 {\small 
 \section*{Copyright}
 \logpage{[ 0, 0, 2 ]}
@@ -141,15 +145,15 @@ License, version 2 or later.\mbox{}}\\[1cm]
 {
  
 
- Let $S$ be a finite $p$-group. A \emph{fusion system} on $S$ is a category $F$ whose objects are the subgroups of $S$ and whose morphisms $Hom_F(P,Q)$ are injective group homomorphisms containing all those induced by conjugation
+ Let $S$ be a finite $p$\texttt{\symbol{45}}group. A \emph{fusion system} on $S$ is a category $F$ whose objects are the subgroups of $S$ and whose morphisms $Hom_F(P,Q)$ are injective group homomorphisms containing all those induced by conjugation
 in $S$, such that every morphism factors as an isomorphism followed by an inclusion.
 The fusion system \emph{generated} by subgroups $A_i \le Aut(E_i)$ ($E_i \le S$) is the smallest fusion system containing them. By the
 Alperin{\textendash}Goldschmidt theorem a saturated fusion system is generated
-by $Aut_F(S)$ together with the groups $Aut_F(E)$, $E$ running through representatives of the $F$-conjugacy classes of \emph{essential} subgroups (the fully normalized $F$-centric subgroups $E$ for which $Out_F(E)$ has a strongly $p$-embedded subgroup). 
+by $Aut_F(S)$ together with the groups $Aut_F(E)$, $E$ running through representatives of the $F$\texttt{\symbol{45}}conjugacy classes of \emph{essential} subgroups (the fully normalized $F$\texttt{\symbol{45}}centric subgroups $E$ for which $Out_F(E)$ has a strongly $p$\texttt{\symbol{45}}embedded subgroup). 
 
  In this package a fusion system is therefore given by the data 
 \begin{itemize}
-\item $S$, a $p$-group given as a pc group,
+\item $S$, a $p$\texttt{\symbol{45}}group given as a pc group,
 \item automorphisms of $S$ which together with $Inn(S)$ generate $Aut_F(S)$,
 \item a list of subgroups $E_1,\dots,E_k$ of $S$ (the essential subgroups) and, for each of them, a list of automorphisms
 generating $Aut_F(E_i)$.
@@ -163,26 +167,27 @@ be saturated. Whether it is saturated is decided by \texttt{IsSaturated} (\ref{I
 {
  
 
- \emph{Essential subgroups.} By \cite[Theorem 3.6]{Gau26} every essential subgroup of a saturated fusion system on $S$ is $S$-conjugate to one of the subgroups $C_S(xA/A)$, where $A$ runs through the terms of a central series of $S$ with factors of order $p$ refining the lower central series and contained in $[S,S]$, and $xA$ through the elements of order $p$ of $S/A$. These candidates are filtered with the tests of \cite{PS21}; all tests are invariant under $Aut(S)$ and the expensive ones (which need $Aut(P)$) are applied once per $Aut(S)$-orbit. The subgroup lattice of $S$ is never computed. 
+ \emph{Essential subgroups.} By \cite[Theorem 3.6]{Gau26} every essential subgroup of a saturated fusion system on $S$ is $S$\texttt{\symbol{45}}conjugate to one of the subgroups $C_S(xA/A)$, where $A$ runs through the terms of a central series of $S$ with factors of order $p$ refining the lower central series and contained in $[S,S]$, and $xA$ through the elements of order $p$ of $S/A$. These candidates are filtered with the tests of \cite{PS21}; all tests are invariant under $Aut(S)$ and the expensive ones (which need $Aut(P)$) are applied once per $Aut(S)$\texttt{\symbol{45}}orbit. The subgroup lattice of $S$ is never computed. 
 
- \emph{Automorphism groups.} Automorphism groups of $p$-groups are computed with the package \textsf{autpgrp}. If $Aut(P)$ is soluble all computations with its subgroups take place in the pc group
+ \emph{Automorphism groups.} Automorphism groups of $p$\texttt{\symbol{45}}groups are computed with the package \textsf{autpgrp}. If $Aut(P)$ is soluble all computations with its subgroups take place in the pc group
 returned by \texttt{PcGroupAutPGroup}; otherwise a permutation representation is used. 
 
- \emph{Fusion.} Let $B = Aut_F(S) \ltimes S$ and let $C$ be a $p'$-complement of $Inn(S)$ in $Aut_F(S)$. Every isomorphism in $F$ is a composite of restrictions of elements of $Aut_F(S)$ and of $Aut_F(E_i^s)$, $s \in S$. The $S$-conjugacy classes of subgroups form the nodes of a graph which is built
-lazily: at a node with representative $R$ and for every $S$-conjugate $E^s$ of an essential subgroup containing $R$ we record the Schreier graph of the orbit of $R$ under $Aut_F(E^s)$, with the arrows conjugated into the class representatives, and the arrows $R \to c(R)$ for the generators $c$ of $C$. By the Reidemeister{\textendash}Schreier procedure for groupoids the $F$-class of $R$ is the connected component of its node and $Aut_F(R)$ is generated by the conjugates of the groups $Aut_S(X)$, $X$ a node of the component, and the loops of the component. 
+ \emph{Fusion.} Let $B = Aut_F(S) \ltimes S$ and let $C$ be a $p'$\texttt{\symbol{45}}complement of $Inn(S)$ in $Aut_F(S)$. Every isomorphism in $F$ is a composite of restrictions of elements of $Aut_F(S)$ and of $Aut_F(E_i^s)$, $s \in S$. The $S$\texttt{\symbol{45}}conjugacy classes of subgroups form the nodes of a graph
+which is built lazily: at a node with representative $R$ and for every $S$\texttt{\symbol{45}}conjugate $E^s$ of an essential subgroup containing $R$ we record the Schreier graph of the orbit of $R$ under $Aut_F(E^s)$, with the arrows conjugated into the class representatives, and the arrows $R \to c(R)$ for the generators $c$ of $C$. By the Reidemeister{\textendash}Schreier procedure for groupoids the $F$\texttt{\symbol{45}}class of $R$ is the connected component of its node and $Aut_F(R)$ is generated by the conjugates of the groups $Aut_S(X)$, $X$ a node of the component, and the loops of the component. 
 
- \emph{Saturation.} By \cite[Theorem 2.3]{PS21} (which rests on \cite[Theorem 2.2]{BCGLO05}) a fusion system generated by $Aut_F(S)$ and the automizers of $F$-centric subgroups is saturated if and only if $Inn(S)$ is a Sylow $p$-subgroup of $Aut_F(S)$, every fully normalized $F$-centric subgroup $P$ is fully automized, and every fully normalized $F$-centric $F$-radical $P$ has the \emph{surjectivity property}: for all $P < V \le N_S(P)$ the restriction map $N_{Aut_F(V)}(P) \to N_{Aut_F(P)}(Aut_V(P))$ is surjective. Let $T$ be the set of subgroups of $S$ contained in a $B$-conjugate of an essential subgroup. $T$ is closed under $F$-conjugacy and under taking subgroups, and for $P \notin T$ every $F$-morphism with source $P$ is the restriction of a conjugation by an element of $B$ (the automizers of the essential subgroups never apply). Hence the $F$-class of $P$, $Aut_F(P)$ and the extension condition at $P$ are those of the saturated fusion system $F_S(B)$, and the conditions hold. It therefore suffices to run the test over the $F$-classes of the $S$-centric subgroups of the essential subgroups. These are found from the
-subgroup lattices of the groups $E_i/Z(E_i)$, their $F$-classes and automizers from the lazy graph. A class is only expanded as far
-as it is needed: the test abandons the $F$-class of an essential subgroup, or of an $S$-centric subgroup of one, at the first member which is not $S$-centric or has a larger normalizer in $S$, as such a member already decides the condition in question. (For a candidate
+ \emph{Saturation.} By \cite[Theorem 2.3]{PS21} (which rests on \cite[Theorem 2.2]{BCGLO05}) a fusion system generated by $Aut_F(S)$ and the automizers of $F$\texttt{\symbol{45}}centric subgroups is saturated if and only if $Inn(S)$ is a Sylow $p$\texttt{\symbol{45}}subgroup of $Aut_F(S)$, every fully normalized $F$\texttt{\symbol{45}}centric subgroup $P$ is fully automized, and every fully normalized $F$\texttt{\symbol{45}}centric $F$\texttt{\symbol{45}}radical $P$ has the \emph{surjectivity property}: for all $P < V \le N_S(P)$ the restriction map $N_{Aut_F(V)}(P) \to N_{Aut_F(P)}(Aut_V(P))$ is surjective. Let $T$ be the set of subgroups of $S$ contained in a $B$\texttt{\symbol{45}}conjugate of an essential subgroup. $T$ is closed under $F$\texttt{\symbol{45}}conjugacy and under taking subgroups, and for $P \notin T$ every $F$\texttt{\symbol{45}}morphism with source $P$ is the restriction of a conjugation by an element of $B$ (the automizers of the essential subgroups never apply). Hence the $F$\texttt{\symbol{45}}class of $P$, $Aut_F(P)$ and the extension condition at $P$ are those of the saturated fusion system $F_S(B)$, and the conditions hold. It therefore suffices to run the test over the $F$\texttt{\symbol{45}}classes of the $S$\texttt{\symbol{45}}centric subgroups of the essential subgroups. These are
+found from the subgroup lattices of the groups $E_i/Z(E_i)$, their $F$\texttt{\symbol{45}}classes and automizers from the lazy graph. A class is
+only expanded as far as it is needed: the test abandons the $F$\texttt{\symbol{45}}class of an essential subgroup, or of an $S$\texttt{\symbol{45}}centric subgroup of one, at the first member which is not $S$\texttt{\symbol{45}}centric or has a larger normalizer in $S$, as such a member already decides the condition in question. (For a candidate
 system which is far from saturated such a class may be enormous, for instance
 when a subgroup of an abelian essential subgroup with a large automizer lies
 in it, while its first bad member is found at once.) This is how the package
-avoids the fusion graph of \cite{PS21}, whose construction (the subgroup lattice of $S$ up to $B$-conjugacy and the $Aut_F(E)$-orbits of all subgroups of all essential subgroups) is the most expensive
-part of the original implementation. 
+avoids the fusion graph of \cite{PS21}, whose construction (the subgroup lattice of $S$ up to $B$\texttt{\symbol{45}}conjugacy and the $Aut_F(E)$\texttt{\symbol{45}}orbits of all subgroups of all essential subgroups) is the
+most expensive part of the original implementation. 
 
- \emph{Classification.} \texttt{AllFusionSystems} (\ref{AllFusionSystems}) follows \cite[Section 4]{PS21}: for each $p'$-subgroup $K$ of $Aut(S)$ up to conjugacy ($Aut_F(S) = Inn(S) \rtimes K$) the proto-essential subgroups are grouped into $B$-classes; the candidates for $Aut_F(P)$ are the subgroups $A$ of $Aut(P)$ with $Aut_S(P)$ as Sylow $p$-subgroup and $A/Inn(P)$ having a strongly $p$-embedded subgroup, one for each $Aut(P)$-class (all conjugates of such a subgroup containing $Aut_S(P)$ as a Sylow $p$-subgroup are conjugate under $N_{Aut(P)}(Aut_S(P))$), expanded to the conjugates whose Sylow normalizer contains $Aut_{N_B(P)}(P)$, with equality when $N_S(P)$ lies in no $B$-conjugate of a proto-essential subgroup; the subsets of proto-essentials and
-the assignments of automizers are run through up to the action of $N_{Aut(S)}(Aut_F(S))$; the resulting systems are tested for $O^p(F)=F$, $O_p(F)=1$ and saturation and finally reduced up to isomorphism. The automizer candidates
-are enumerated by the cyclic extension method with the hereditary bound $|H|_p \le |Out_S(P)|$; this is complete whenever GAP can handle the subgroup lattice of $Out(P)$. For elementary abelian $P$ with a huge $Out(P) = GL(n,p)$ the package falls back to the monomial groups of the $Aut_S(P)$-invariant frames (and reports this through \texttt{InfoFusionSystems} (\ref{InfoFusionSystems})), or uses candidates supplied by the user through the option \texttt{candidates}. }
+ \emph{Classification.} \texttt{AllFusionSystems} (\ref{AllFusionSystems}) follows \cite[Section 4]{PS21}: for each $p'$\texttt{\symbol{45}}subgroup $K$ of $Aut(S)$ up to conjugacy ($Aut_F(S) = Inn(S) \rtimes K$) the proto\texttt{\symbol{45}}essential subgroups are grouped into $B$\texttt{\symbol{45}}classes; the candidates for $Aut_F(P)$ are the subgroups $A$ of $Aut(P)$ with $Aut_S(P)$ as Sylow $p$\texttt{\symbol{45}}subgroup and $A/Inn(P)$ having a strongly $p$\texttt{\symbol{45}}embedded subgroup, one for each $Aut(P)$\texttt{\symbol{45}}class (all conjugates of such a subgroup containing $Aut_S(P)$ as a Sylow $p$\texttt{\symbol{45}}subgroup are conjugate under $N_{Aut(P)}(Aut_S(P))$), expanded to the conjugates whose Sylow normalizer contains $Aut_{N_B(P)}(P)$, with equality when $N_S(P)$ lies in no $B$\texttt{\symbol{45}}conjugate of a proto\texttt{\symbol{45}}essential
+subgroup; the subsets of proto\texttt{\symbol{45}}essentials and the
+assignments of automizers are run through up to the action of $N_{Aut(S)}(Aut_F(S))$; the resulting systems are tested for $O^p(F)=F$, $O_p(F)=1$ and saturation and finally reduced up to isomorphism. The automizer candidates
+are enumerated by the cyclic extension method with the hereditary bound $|H|_p \le |Out_S(P)|$; this is complete whenever GAP can handle the subgroup lattice of $Out(P)$. For elementary abelian $P$ with a huge $Out(P) = GL(n,p)$ the package falls back to the monomial groups of the $Aut_S(P)$\texttt{\symbol{45}}invariant frames (and reports this through \texttt{InfoFusionSystems} (\ref{InfoFusionSystems})), or uses candidates supplied by the user through the option \texttt{candidates}. }
 
  }
 
@@ -232,8 +237,8 @@ are enumerated by the cyclic extension method with the hereditary bound $|H|_p \
 }\hfill{\scriptsize (function)}}\\
 
 
- returns the fusion system $F_S(G)$ of the finite group \mbox{\texttt{\mdseries\slshape G}} on a Sylow \mbox{\texttt{\mdseries\slshape p}}-subgroup \mbox{\texttt{\mdseries\slshape S}}. The underlying group of the result is the pc group \texttt{Image( IsomorphismPcGroup( S ) )}; the isomorphism is stored in the component \texttt{F!.iso} and \mbox{\texttt{\mdseries\slshape G}} is the value of the attribute \texttt{FusionSystemGroup}. The essential subgroups are searched among the candidates of Gautam's
-theorem; with \texttt{opts := rec( exhaustive := true )} all $S$-centric subgroups are examined instead. 
+ returns the fusion system $F_S(G)$ of the finite group \mbox{\texttt{\mdseries\slshape G}} on a Sylow \mbox{\texttt{\mdseries\slshape p}}\texttt{\symbol{45}}subgroup \mbox{\texttt{\mdseries\slshape S}}. The underlying group of the result is the pc group \texttt{Image( IsomorphismPcGroup( S ) )}; the isomorphism is stored in the component \texttt{F!.iso} and \mbox{\texttt{\mdseries\slshape G}} is the value of the attribute \texttt{FusionSystemGroup}. The essential subgroups are searched among the candidates of Gautam's
+theorem; with \texttt{opts := rec( exhaustive := true )} all $S$\texttt{\symbol{45}}centric subgroups are examined instead. 
 \begin{Verbatim}[commandchars=!@|,fontsize=\small,frame=single,label=Example]
   !gapprompt@gap>| !gapinput@F := GroupFusionSystem( PSU( 4, 3 ), 3 );|
   <fusion system on a group of order 3^6 with 2 essential classes>
@@ -306,7 +311,7 @@ theorem; with \texttt{opts := rec( exhaustive := true )} all $S$-centric subgrou
 }\hfill{\scriptsize (operation)}}\\
 
 
- the list of all $F$-conjugates of \mbox{\texttt{\mdseries\slshape P}}; whether \mbox{\texttt{\mdseries\slshape P}} and \mbox{\texttt{\mdseries\slshape Q}} are $F$-conjugate; an isomorphism $P \to Q$ in $F$ (or \texttt{fail}). 
+ the list of all $F$\texttt{\symbol{45}}conjugates of \mbox{\texttt{\mdseries\slshape P}}; whether \mbox{\texttt{\mdseries\slshape P}} and \mbox{\texttt{\mdseries\slshape Q}} are $F$\texttt{\symbol{45}}conjugate; an isomorphism $P \to Q$ in $F$ (or \texttt{fail}). 
 \begin{Verbatim}[commandchars=!@|,fontsize=\small,frame=single,label=Example]
   !gapprompt@gap>| !gapinput@F := GroupFusionSystem( PSL( 3, 4 ), 2 );;|
   !gapprompt@gap>| !gapinput@S := UnderlyingGroup( F );;|
@@ -347,7 +352,7 @@ theorem; with \texttt{opts := rec( exhaustive := true )} all $S$-centric subgrou
 }\hfill{\scriptsize (operation)}}\\
 
 
- the usual properties of a subgroup \mbox{\texttt{\mdseries\slshape P}} of $S$ in \mbox{\texttt{\mdseries\slshape F}}: $C_S(Q) \le Q$ for all $F$-conjugates $Q$ of \mbox{\texttt{\mdseries\slshape P}}; $|N_S(P)|$ (resp. $|C_S(P)|$) is maximal in the $F$-class; $Aut_S(P)$ is a Sylow $p$-subgroup of $Aut_F(P)$; $O_p(Aut_F(P)) = Inn(P)$; \mbox{\texttt{\mdseries\slshape P}} is fully automized and has the surjectivity property; for all $P < V \le N_S(P)$ the automorphisms of \mbox{\texttt{\mdseries\slshape P}} extending to $F$-automorphisms of $V$ are exactly the elements of $Aut_F(P)$ normalizing $Aut_V(P)$. }
+ the usual properties of a subgroup \mbox{\texttt{\mdseries\slshape P}} of $S$ in \mbox{\texttt{\mdseries\slshape F}}: $C_S(Q) \le Q$ for all $F$\texttt{\symbol{45}}conjugates $Q$ of \mbox{\texttt{\mdseries\slshape P}}; $|N_S(P)|$ (resp. $|C_S(P)|$) is maximal in the $F$\texttt{\symbol{45}}class; $Aut_S(P)$ is a Sylow $p$\texttt{\symbol{45}}subgroup of $Aut_F(P)$; $O_p(Aut_F(P)) = Inn(P)$; \mbox{\texttt{\mdseries\slshape P}} is fully automized and has the surjectivity property; for all $P < V \le N_S(P)$ the automorphisms of \mbox{\texttt{\mdseries\slshape P}} extending to $F$\texttt{\symbol{45}}automorphisms of $V$ are exactly the elements of $Aut_F(P)$ normalizing $Aut_V(P)$. }
 
  }
 
@@ -368,8 +373,8 @@ theorem; with \texttt{opts := rec( exhaustive := true )} all $S$-centric subgrou
 }\hfill{\scriptsize (function)}}\\
 
 
- whether the fusion system \mbox{\texttt{\mdseries\slshape F}} is saturated; the second function returns \texttt{[ true ]} or \texttt{[ false, reason ]}. The test is the one described in Chapter \ref{intro}. The essential subgroups of \mbox{\texttt{\mdseries\slshape F}} are required to be $F$-centric and fully normalized (for the fusion system to be saturated with
-these essential subgroups); if this fails the result is \texttt{false}. 
+ whether the fusion system \mbox{\texttt{\mdseries\slshape F}} is saturated; the second function returns \texttt{[ true ]} or \texttt{[ false, reason ]}. The test is the one described in Chapter \ref{intro}. The essential subgroups of \mbox{\texttt{\mdseries\slshape F}} are required to be $F$\texttt{\symbol{45}}centric and fully normalized (for the fusion system to be
+saturated with these essential subgroups); if this fails the result is \texttt{false}. 
 \begin{Verbatim}[commandchars=!@|,fontsize=\small,frame=single,label=Example]
   !gapprompt@gap>| !gapinput@F := GroupFusionSystem( PSL( 3, 3 ), 3 );;|
   !gapprompt@gap>| !gapinput@FS_IsSaturatedWithReason( F );|
@@ -456,7 +461,7 @@ these essential subgroups); if this fails the result is \texttt{false}.
 }\hfill{\scriptsize (function)}}\\
 
 
- a central series of the $p$-group \mbox{\texttt{\mdseries\slshape S}} with all factors of order $p$ refining the lower central series, and the list of the subgroups $C_S(xA/A)$ of Gautam's theorem. }
+ a central series of the $p$\texttt{\symbol{45}}group \mbox{\texttt{\mdseries\slshape S}} with all factors of order $p$ refining the lower central series, and the list of the subgroups $C_S(xA/A)$ of Gautam's theorem. }
 
  
 
@@ -468,7 +473,8 @@ these essential subgroups); if this fails the result is \texttt{false}.
 }\hfill{\scriptsize (function)}}\\
 
 
- returns a record with components \texttt{autreps} (representatives of the $Aut(S)$-classes of proto-essential subgroups), \texttt{sreps} (representatives of their $S$-classes), \texttt{label} and \texttt{path} (\texttt{sreps[i]} is the image of \texttt{autreps[label[i]]} under the automorphism \texttt{path[i][1]} conjugated by \texttt{path[i][2]}). With \texttt{opts := rec( exhaustive := true )} all $S$-centric subgroups are examined instead of Gautam's candidates. 
+ returns a record with components \texttt{autreps} (representatives of the $Aut(S)$\texttt{\symbol{45}}classes of proto\texttt{\symbol{45}}essential subgroups), \texttt{sreps} (representatives of their $S$\texttt{\symbol{45}}classes), \texttt{label} and \texttt{path} (\texttt{sreps[i]} is the image of \texttt{autreps[label[i]]} under the automorphism \texttt{path[i][1]} conjugated by \texttt{path[i][2]}). With \texttt{opts := rec( exhaustive := true )} all $S$\texttt{\symbol{45}}centric subgroups are examined instead of Gautam's
+candidates. 
 \begin{Verbatim}[commandchars=!@|,fontsize=\small,frame=single,label=Example]
   !gapprompt@gap>| !gapinput@S := SylowSubgroup( PSU( 4, 3 ), 3 );;  S := Image( IsomorphismPcGroup( S ) );;|
   !gapprompt@gap>| !gapinput@r := ProtoEssentialSubgroups( S );;|
@@ -487,7 +493,7 @@ these essential subgroups); if this fails the result is \texttt{false}.
 }\hfill{\scriptsize (function)}}\\
 
 
- the subgroups $A$ of $Aut(P)$ (as subgroups of the model group of \texttt{FS{\textunderscore}AutHandle( P )}) containing $Inn(P)$ with $Aut_S(P)$ as Sylow $p$-subgroup and with $A/Inn(P)$ having a strongly $p$-embedded subgroup, one for each $Aut(P)$-class. \texttt{opts.candidates} may be a function \texttt{(S, P)} returning lists of automorphisms (or model subgroups) to be used instead. }
+ the subgroups $A$ of $Aut(P)$ (as subgroups of the model group of \texttt{FS{\textunderscore}AutHandle( P )}) containing $Inn(P)$ with $Aut_S(P)$ as Sylow $p$\texttt{\symbol{45}}subgroup and with $A/Inn(P)$ having a strongly $p$\texttt{\symbol{45}}embedded subgroup, one for each $Aut(P)$\texttt{\symbol{45}}class. \texttt{opts.candidates} may be a function \texttt{(S, P)} returning lists of automorphisms (or model subgroups) to be used instead. }
 
  
 
@@ -499,7 +505,7 @@ these essential subgroups); if this fails the result is \texttt{false}.
 }\hfill{\scriptsize (function)}}\\
 
 
- the $p'$-subgroups $K$ of $Aut(S)$ up to conjugacy, as records with components \texttt{model} and \texttt{gens} (the generators as automorphisms of \mbox{\texttt{\mdseries\slshape S}}); $Inn(S) \rtimes K$ runs through the possibilities for $Aut_F(S)$. }
+ the $p'$\texttt{\symbol{45}}subgroups $K$ of $Aut(S)$ up to conjugacy, as records with components \texttt{model} and \texttt{gens} (the generators as automorphisms of \mbox{\texttt{\mdseries\slshape S}}); $Inn(S) \rtimes K$ runs through the possibilities for $Aut_F(S)$. }
 
  
 
@@ -511,12 +517,12 @@ these essential subgroups); if this fails the result is \texttt{false}.
 }\hfill{\scriptsize (function)}}\\
 
 
- whether the finite group \mbox{\texttt{\mdseries\slshape G}} has a strongly \mbox{\texttt{\mdseries\slshape p}}-embedded subgroup: with $T$ a Sylow $p$-subgroup this is the case iff $\langle N_G(T), N_G(Q) : Q \le T, |Q| = p \rangle \ne G$. }
+ whether the finite group \mbox{\texttt{\mdseries\slshape G}} has a strongly \mbox{\texttt{\mdseries\slshape p}}\texttt{\symbol{45}}embedded subgroup: with $T$ a Sylow $p$\texttt{\symbol{45}}subgroup this is the case iff $\langle N_G(T), N_G(Q) : Q \le T, |Q| = p \rangle \ne G$. }
 
  }
 
  
-\section{\textcolor{Chapter }{All saturated fusion systems on a $p$-group}}\logpage{[ 3, 2, 0 ]}
+\section{\textcolor{Chapter }{All saturated fusion systems on a $p$\texttt{\symbol{45}}group}}\logpage{[ 3, 2, 0 ]}
 \hyperdef{L}{X781E645B7BA9B89B}{}
 {
  

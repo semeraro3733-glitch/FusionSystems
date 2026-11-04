@@ -1,0 +1,228 @@
+\section{Exotic systems}\label{sec:exotic}
+
+In this section we prove that the systems marked ``exotic'' in
+Section~\ref{sec:results} are not fusion systems of finite groups, and compare
+them with the literature.  All arguments use the classification of the finite
+simple groups through lists of simple groups with given Sylow $3$-subgroups.
+The basic reduction is standard.
+
+\begin{lemma}\label{lem:exoticbasic}
+Let $G$ be a finite group with $S\in\Syl_3(G)$ and $\F=\F_S(G)$ satisfying
+$O_3(\F)=1=O^3(\F)$.  Then $\F_S(G/O_{3'}(G))\cong\F$, and if $O_{3'}(G)=1$ then
+$F^*(G)=E(G)=L_1\times\dots\times L_k$ is a product of non-abelian simple groups
+of order divisible by $3$, permuted by $G$; for every $N\trianglelefteq G$ the
+subgroup $S\cap N$ is strongly closed in $\F$; $S\cap E(G)=\prod_i(S\cap L_i)$
+with $S\cap L_i\in\Syl_3(L_i)$; and $S\le O^3(G)$.  If $|G:E(G)|$ is prime to $3$
+then $\F_S(E(G))$ is a normal subsystem of $\F$ of index prime to $3$, and it has
+the same essential subgroups $E$ and the same groups $O^{3'}(\Aut_\F(E))$.
+\end{lemma}
+
+\begin{proof}
+Let $O=O_{3'}(G)$.  If $g\in G$ conjugates $P\le S$ into $QO/O$ modulo $O$,
+then $P^g\le QO$, in which $Q$ is a Sylow $3$-subgroup, so $P^{go}\le Q$ for some
+$o\in O$, and $c_{go}$ and $c_g$ induce the same map $P\to QO/O$; as $S$ meets $O$
+trivially, $\F_S(G)\cong\F_{SO/O}(G/O)$.  If $O_{3'}(G)=1$ then
+$O_3(G)\le O_3(\F)=1$, so $F(G)=1$ and $F^*(G)=E(G)$; a component of order prime
+to $3$ would generate a normal $3'$-subgroup.  The strong closure of $S\cap N$
+is clear, and $S\le O^3(G)$ because the hyperfocal subgroup of $\F_S(G)$ is
+$S\cap O^3(G)$.  For the last statement, a normal subsystem of index prime to
+$3$ has the same centric and radical subgroups, and the automisers differ by
+$3'$-groups normalising $O^{3'}(\Aut_\F(E))$.
+\end{proof}
+
+We say that $\F$ is realised by $G$ if $\F\cong\F_S(G)$; by the lemma we may
+always assume $O_{3'}(G)=1$.  The proper non-trivial strongly closed subgroups of
+each system were computed with the criterion of Section~\ref{sec:prelim} over
+the normal subgroups of $S$.
+
+\subsection{The maximal class groups}
+Let $\F$ be one of the systems on \lib{2221}--\lib{2226} and $G$ a realising
+group with $O_{3'}(G)=1$.  As $S$ has rank two, $E(G)$ has at most two
+components; if it had two, their Sylow $3$-subgroups would be cyclic and
+normalised by $S$ (an element of $S$ interchanging them would generate with them
+a copy of $C_3\wr C_3$, of rank three), so $S\cap E(G)$ would be abelian, and
+$G/E(G)$ would embed in $\Out(L_1)\times\Out(L_2)$, which is abelian for simple
+groups with cyclic Sylow $3$-subgroups; then $O^3(G/E(G))$ is a $3'$-group and
+$S\le O^3(G)$ forces $S\le E(G)$, which is abelian, a contradiction.  So
+$E(G)=L$ is simple, $L\le G\le\Aut(L)$ and $|S:S\cap L|\in\{1,3\}$.
+
+If $S\le L$, then by Theorem~B, $S\cong\lib{2221}$ and $L$ is $\PSL_3(q)$,
+$\PSU_3(q)$ or ${}^3D_4(q)$.  Then $\Out_G(S)$ is a $3'$-group containing
+$\Out_L(S)$ inside the $3'$-part $C_2^2$ of $\Out(S)$.  If $\Out_G(S)=\Out_L(S)$
+then $N_G(S)=N_L(S)C_G(S)$, $G=LC_G(S)$ by the Frattini argument and
+$\F_S(G)=\F_S(L)$; this is always the case for ${}^3D_4(q)$, where
+$\Out_L(S)\cong C_2^2$ already, giving $\F_4$.  For $\PSL_3(q)$, $\PSU_3(q)$ the
+remaining case is $\Out_G(S)\cong C_2^2$, where the three $V_i$ remain essential,
+giving $\F_5$.  If $|S:S\cap L|=3$, the Sylow $3$-subgroup $S\cap L$ has order
+$3^7$ and rank two and is a maximal subgroup of $S$, so it is $\gamma_1(S)\cong
+C_{27}\times C_{81}$ or non-abelian with an abelian subgroup of index $3$; the
+simple groups with abelian Sylow $3$-subgroups of rank two have homocyclic Sylow
+subgroups, which excludes the first case, and the simple groups with Sylow
+$3$-subgroups of order $3^7$ and rank two are $G_2(q)$ with $27\,\|\,q\mp1$ and
+${}^2F_4(2^9)$, with Sylow $3$-subgroup $C_{27}^2{:}C_3$ and cyclic outer
+automorphism groups, so $S\le O^3(G)$ again forces $S\le L$.  Hence a realised
+system on a maximal class group of order $3^8$ is $\F_1$, $\F_4$ or $\F_5$ on
+\lib{2221}, and \emph{the other $12$ are exotic}.
+
+\subsection{The groups of order $81$}
+The simple groups $L$ with $|L|_3=3^4$ and non-abelian Sylow $3$-subgroups are
+those with Sylow $3$-subgroup $W=C_3\wr C_3$, namely $\Alt(9)$, $\Alt(10)$,
+$\Alt(11)$, $\PSU_4(2)$, $\PSL_4^\epsilon(q)$ with $3\,\|\,q-\epsilon$,
+$\PSL_6^\epsilon(q)$, $\PSL_7^\epsilon(q)$ with $3\,\|\,q+\epsilon$, $\PSp_6(q)$,
+$\Omega_7(q)$, $\mathrm P\Omega_8^-(q)$ with $3\,\|\,q^2-1$, and those with Sylow
+$3$-subgroup $Y$: $\PSL_3(q)$ with $9\,\|\,q-1$, $\PSU_3(q)$ with $9\,\|\,q+1$ and
+${}^3D_4(q)$ with $3\,\|\,q^2-1$.  So no simple group has Sylow $3$-subgroup
+$X$, and the argument above shows that $\mathcal X_1$, $\mathcal X_2$ and
+$\mathcal Y_2$, $\mathcal Y_3$, $\mathcal Y_6$, $\mathcal Y_7$ are exotic.  For
+$W$: a group realising $\mathcal W_2$ or $\mathcal W_6$ with $O_{3'}(G)=1$ is
+almost simple with socle $L\ge W$ (as $W$ is directly indecomposable, a product of
+three components with cyclic Sylow subgroups permuted by $W$ gives
+$|\Out_\F(3^2)|\le4$, and a socle with Sylow subgroup of order $27$ has abelian
+outer automorphism group), and $\F_W(L)$ is a normal subsystem of index prime to
+$3$, hence $\mathcal W_2$ or $\mathcal W_6$.  By the theorem of Broto, M\o ller
+and Oliver \cite{BMO12} the $3$-fusion system of a group of Lie type $H(q)$ in
+cross characteristic depends only on the closed subgroup of $\mathbb Z_3^\times$
+generated by $q$ (and twisted and untwisted groups are related through $-q$);
+representatives of every class ($\PSL_4(4)$, $\PSL_4(7)$, $\PSU_4(2)$,
+$\PSU_4(5)$, $\PSL_6(2)$, $\PSL_7(2)$, $\PSp_6(2)$, $\PSp_6(4)$, $\PSp_6(5)$,
+$\Omega_7(5)$, $\Omega_7(7)$, $\mathrm P\Omega_8^-(2)$, $\mathrm P\Omega_8^-(4)$,
+with their extensions) were computed and realise $\mathcal W_1$, $\mathcal W_3$,
+$\mathcal W_4$ or $\mathcal W_5$.  So \emph{$\mathcal W_2$ and $\mathcal W_6$ are
+exotic}.  These are the exotic systems on groups of order $3^4$ found by
+Broto, Levi and Oliver and by D\'{\i}az, Ruiz and Viruel \cite[Remark 5.10]{DRV}.
+
+\subsection{$\Syl_3(\PSp_4(9))$, \lib{704148} and \lib{704154}}
+Let $S$ be one of these groups and $\F$ one of the systems in which the
+subgroup $E\cong3^4$ ($E_3$ for $\Syl_3(\PSp_4(9))$) is essential.  We use three
+computed facts: (a) the systems in which $E_1$ or $E_2$ is essential have no
+proper non-trivial strongly closed subgroup, and the others have exactly one,
+$N_S(E)\cong9^{1+2}$; (b) $S$ and $9^{1+2}$ are directly indecomposable; (c) by
+Theorem~B, $\PSp_4(9)$ is the only simple group with a Sylow $3$-subgroup
+isomorphic to one of the three groups, and \lib{704148}, \lib{704154} are not
+Sylow subgroups of simple groups.  Let $G$ realise $\F$ with $O_{3'}(G)=1$.  If
+$G$ had two orbits on the components, the Sylow subgroups of the two products
+would be two non-trivial strongly closed subgroups meeting trivially, so both
+proper, against (a); so $G$ is transitive on the components, and $S\cap E(G)$ is
+the direct product of $k$ isomorphic groups.  By (a) and (b), $k=1$ and
+$S\cap L\in\{S,N_S(E)\}$.  If $S\cap L=N_S(E)$ then $|L|_3=3^6$ and
+$9\mid|\Out(L)|$; but for the simple groups with $|L|_3=3^6$ (in
+characteristic $3$: $\PSL_2(3^6)$, $\PSL_3(9)$, $\PSU_3(9)$, $\PSL_4(3)$,
+$\PSU_4(3)$, $G_2(3)$; $\Alt(15)$, $\Alt(16)$, $\Alt(17)$, $McL$, $Co_2$, $HN$;
+and the groups of Lie type in cross characteristic with the appropriate
+congruences) the $3$-part of $|\Out(L)|$ is at most $3$, except for
+${}^3D_4(q)$, whose outer automorphism group is cyclic, so that $S\le O^3(G)$
+forces $S\le L$.  Hence $S\le L$, $L\cong\PSp_4(9)$ by (c), $S=\lib{704128}$, and
+$G$ is one of the five almost simple groups with socle $\PSp_4(9)$, in none of
+which $E_3$ is essential.  So \emph{the twenty systems on $\Syl_3(\PSp_4(9))$ with
+$E_3$ essential and the eight systems on \lib{704148}, \lib{704154} are exotic}.
+
+\subsection{Direct products}
+Let $S=S_1\times S_2$ be one of the direct products of Table~\ref{tab:main},
+with directly indecomposable factors (for \lib{1387745} we use $S_1=3^{1+2}_+$
+and $S_2=C$, whose Krull--Schmidt factors are $C_3$ and $W$).  The computed
+strongly closed subgroups of all the systems are products $A_0\times B_0$ of
+strongly closed subgroups of the constituents.  For products this is a general
+fact:
+
+\begin{lemma}\label{lem:sclosedproduct}
+Let $\F_i$ be saturated on $S_i$ with $O^3(\F_i)=\F_i$ ($i=1,2$), and let $T$ be
+strongly closed in $\F_1\times\F_2$.  Then the projections $\pi_i(T)$ are
+strongly closed in $\F_i$.  If $\F_1$ and $\F_2$ have no proper non-trivial
+strongly closed subgroups, the proper non-trivial strongly closed subgroups of
+$\F_1\times\F_2$ are $S_1$ and $S_2$.
+\end{lemma}
+
+\begin{proof}
+For $(x,y)\in T$ and $\varphi\in\Hom_{\F_1}(\gen x,S_1)$ the morphism
+$\varphi\times\mathrm{id}$ maps $(x,y)$ to $(x\varphi,y)\in T$; so $\pi_1(T)$ is
+strongly closed in $\F_1$, and $x^{-1}(x\varphi)\in T\cap S_1$.  Under the
+second hypothesis $\pi_1(T)\in\{1,S_1\}$.  If $\pi_1(T)=S_1$, then $T\cap S_1$
+contains the focal subgroup of $\F_1$, which is $S_1$ as it contains the
+hyperfocal subgroup; so $T=S_1\times(T\cap S_2)$, and $T\cap S_2$ is strongly
+closed in $\F_2$, hence $1$ or $S_2$.  If $\pi_1(T)=1$ then $T\le S_2$ is strongly
+closed in $\F_2$.
+\end{proof}
+
+This covers the systems on \lib{1387745} and those on the other products whose
+constituents have no proper non-trivial strongly closed subgroups; for the
+others (with constituents $\mathcal X_i$, $\mathcal W_2$, $\mathcal W_6$,
+$\mathcal Y_3$, $\mathcal Y_6$ or $\mathcal B_7$, which have the strongly closed
+subgroup $3^{1+2}_+$, resp.\ $\Syl_3(\PSU_3(8))\cong Y$) the strongly closed
+subgroups were computed, and they are again products of strongly closed
+subgroups of the constituents.
+
+A diagonal system contains the product of the subsystems of index $2$ and is
+contained in the product, so it has the same strongly closed subgroups; and
+for the systems of wreath type the computation gives only products of
+strongly closed subgroups.  Now let $G$ realise one of the systems with an exotic
+constituent, with $O_{3'}(G)=1$, and $T=S\cap E(G)$.  By the Krull--Schmidt
+theorem and the list of strongly closed subgroups, each $S\cap L_i$ is a
+product of Krull--Schmidt factors of $S$ or of their strongly closed subgroups
+($3^{1+2}_+\le X,W,Y$), and at most two components occur.  The simple groups
+with Sylow $3$-subgroup $W$, $3^{1+2}_+$ have outer automorphism groups of
+order prime to $3$, those with Sylow subgroup $Y$ have $|\Out(L)|_3\le9$, those
+with Sylow subgroup $B$ ($G_2(q)$, ${}^2F_4(2^m)$) or $C$ (the groups listed
+with Table~\ref{tab:bc}) have $|\Out(L)|_3\le3$, and no simple group has Sylow
+subgroup $X$, $3^{1+2}_+\times3^{1+2}_+$, or $S$ itself (by Theorem~B, as
+$S\not\cong(C_3\wr C_3)^2$ unless $S=\lib{528387}$).  An element of $S$
+normalising a component $L_i$ with $|\Out(L_i)|_3=1$ induces an inner
+automorphism, so $S=C_S(L_i)\times(S\cap L_i)$ and $S\cap L_i$ is isomorphic to a
+direct factor of $S$.  Moreover no simple group has a Sylow $3$-subgroup isomorphic to
+$3^{1+2}_+\times3^{1+2}_+$ (the simple groups with $|L|_3=3^6$ have Sylow
+subgroups which are abelian, contain elements of order $9$, or are $9^{1+2}$),
+and the simple groups with $|L|_3=3^7$ and $3\mid|\Out(L)|$ ($\PSL_4^\epsilon(q)$,
+$\PSp_6(q)$, $\Omega_7(q)$, $\mathrm P\Omega_8^-(q)$, $G_2(q)$, ${}^2F_4(q)$ with
+a field automorphism of order $3$) have Sylow subgroups containing $C_9^3$ or
+$C_{27}^2$, which the strongly closed subgroups of order $3^7$ occurring here do
+not.  Working through the possibilities for $T$ and the components, the only case
+not excluded is $E(G)=L_1\times L_2$ with $S\cap L_i\cong S_i$.  Then
+$\F_S(E(G))=\F_{S_1}(L_1)\times\F_{S_2}(L_2)$ is a normal subsystem of $\F$ of
+index prime to $3$ with the same essential subgroups and the same groups
+$O^{3'}(\Aut_\F(E))$, and the constituents $\F_{S_i}(L_i)$ are realised systems
+on the factors.  But a system with an exotic constituent has essential
+subgroups (or groups $O^{3'}(\Aut_\F(E))$) which no product of realised systems
+has: for $\mathcal X_i$, $\mathcal W_2$, $\mathcal W_6$ the only essential subgroup
+of the constituent is a $3^2$, for $\mathcal Y_2$, $\mathcal Y_3$, $\mathcal Y_6$,
+$\mathcal Y_7$ it is one or two of the three $V_i$ (against all three, or an
+extraspecial one, for $\mathcal Y_1$, $\mathcal Y_4$, $\mathcal Y_5$), for
+$\mathcal B_2,\dots,\mathcal B_6$ the essential subgroups differ from those of
+$\mathcal B_1$ and of the systems of $G_2(q)$, and for $\mathcal C_2$, $\mathcal
+C_3$, $\mathcal C_8$ the group $O^{3'}(\Out_\F(A_4))$ is $\SL_2(3)$ or $\Alt(5)$
+instead of the group of order $96$ of $\mathcal C_4$ and $\mathcal C_9$.  If $S_1\cong
+S_2$ and $G$ interchanges the components, $\F$ is of wreath type and the same
+comparison applies.  For $S=\lib{528387}$ there is the additional possibility
+that $E(G)=L$ is simple with Sylow subgroup $S$; then $L$ is one of the groups of
+Theorem~B(1), whose fusion systems are $\F_{19}$, $\F_{26}$ (for
+$\PSL_7^\epsilon(q)$, by the computations and \cite{BMO12}) or have the elementary
+abelian $E_3$ essential with $|N_S(E_3):E_3|=9$ (for the others, whose
+automiser of $E_3$ contains the group of signed permutations of index at most
+$2$ in $C_2\wr\Sym(6)$), which none of the $18$ systems in question has.  This
+proves that \emph{every system on a direct product with an exotic constituent is
+exotic}, and with the identifications of Section~\ref{sec:results} that the other
+systems are realised.
+
+\subsection{Comparison with the literature}\label{sec:literature}
+\begin{itemize}
+\item The $15$ systems on the maximal class groups, $3$ realised and $12$
+  exotic, are those of D\'{\i}az, Ruiz and Viruel \cite{DRV} (Tables~4 and~5 for
+  $k=4$) and Parker and Semeraro \cite{PS19}; see also Appendix~B of the memoir
+  of Grazian and Parker \cite{GP25}.
+\item The exotic systems on the groups of order $3^4$ and $3^5$ used as
+  constituents ($\mathcal W_2$, $\mathcal W_6$, $\mathcal X_1$, $\mathcal X_2$,
+  $\mathcal Y_2$, $\mathcal Y_3$, $\mathcal Y_6$, $\mathcal Y_7$,
+  $\mathcal B_2$--$\mathcal B_6$, $\mathcal C_2$, $\mathcal C_3$, $\mathcal C_8$)
+  are in the data of \cite{PS}, and those on the maximal class groups in
+  \cite{DRV}.  The $164$ exotic systems on direct products of order $3^8$ are
+  built from them; their structure is that of fusion systems over direct products
+  as studied by Halford \cite{Halford}.
+\item On $\Syl_3(\PSp_4(9))$ the two Henke--Shpectorov systems $\F_{11}$, $\F_{18}$
+  are known \cite{GPSvB}.  The other $18$ exotic systems there, and the $8$ on
+  \lib{704148} and \lib{704154}, have the natural $\SL_2(9)$-module $E\cong3^4$
+  essential with $N_S(E)\cong9^{1+2}$; this is the configuration of the
+  Clelland--Parker systems \cite{CP10} on the Sylow $p$-subgroups of $\Sp_4(q)$ and
+  of the systems on the ``polynomial'' $p$-groups $S_\Lambda(q)$ of
+  \cite{GPSvB}, and of their subsystems of index prime to $3$.  The
+  identification of each of our systems with a member of these families, and
+  the question whether \lib{704148} and \lib{704154} are among the groups
+  $S_\Lambda(9)$, remain to be checked.
+\end{itemize}

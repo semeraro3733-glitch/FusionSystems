@@ -1,0 +1,145 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,longtable,array}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{pdflscape}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem*{theoremC}{Theorem C}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{algorithm}[theorem]{Algorithm}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\E}{\mathcal{E}}
+\newcommand{\Aut}{\mathrm{Aut}}
+\newcommand{\Out}{\mathrm{Out}}
+\newcommand{\Inn}{\mathrm{Inn}}
+\newcommand{\Hom}{\mathrm{Hom}}
+\newcommand{\Syl}{\mathrm{Syl}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\PSL}{\mathrm{PSL}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\PSU}{\mathrm{PSU}}
+\newcommand{\PGU}{\mathrm{PGU}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\GU}{\mathrm{GU}}
+\newcommand{\PSp}{\mathrm{PSp}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\Alt}{\mathrm{Alt}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\Z}{\mathrm{Z}}
+\newcommand{\Res}{\mathrm{Res}}
+\newcommand{\gen}[1]{\langle #1 \rangle}
+\newcommand{\sg}[2]{\texttt{SmallGroup(#1,#2)}}
+\newcommand{\lib}[1]{\texttt{#1}}
+
+\title[Fusion systems on groups of order $3^8$]{Saturated fusion systems on groups of order $3^8$}
+\author{}
+\date{\today}
+
+\setlength{\emergencystretch}{2em}
+\begin{document}
+
+\begin{abstract}
+We determine all saturated fusion systems $\F$ with $O_3(\F)=1$ and
+$O^3(\F)=\F$ on the $1\,396\,077$ groups of order $3^8$.  Exactly $16$ of
+these groups support such a fusion system, and there are $305$ systems up to
+isomorphism, of which $101$ are realised by finite groups and $204$ are
+exotic.  The computation uses the algorithms of Parker and Semeraro with a
+number of changes: a fast enumeration of the candidates for essential
+subgroups due to Gautam, a two-stage reduction which discards all but
+$1\,672$ of the groups before any fusion system is built, look-up tables of
+the subgroups of $\GL_n(3)$ with a strongly $3$-embedded subgroup, a
+description of the candidate automisers through ``closures'', and a
+saturation test which never constructs the fusion graph.  We prove the
+lemmas on which these changes rest, list the finite simple groups whose Sylow
+$3$-subgroups have order $3^8$, and describe every fusion system found,
+together with a realising group or a proof that none exists.  The GAP
+package \textsf{FusionSystems}, which carries out the computation, and all
+data are available with the paper.
+\end{abstract}
+
+\maketitle
+
+\input{sec_intro}
+\input{sec_prelim}
+\input{sec_algorithm}
+\input{sec_reduction}
+\input{sec_simple}
+\input{sec_results}
+\input{sec_exotic}
+\input{sec_verification}
+
+\appendix
+\input{sec_appendix}
+
+\begin{thebibliography}{99}
+\bibitem{AKO} M.~Aschbacher, R.~Kessar, B.~Oliver, \emph{Fusion systems in
+algebra and topology}, London Math. Soc. Lecture Note Ser. 391, Cambridge
+University Press, 2011.
+\bibitem{BHRD} J.~N.~Bray, D.~F.~Holt, C.~M.~Roney-Dougal, \emph{The maximal
+subgroups of the low-dimensional finite classical groups}, London Math. Soc.
+Lecture Note Ser. 407, Cambridge University Press, 2013.
+\bibitem{BCGLO} C.~Broto, N.~Castellana, J.~Grodal, R.~Levi, B.~Oliver,
+\emph{Subgroup families controlling $p$-local finite groups}, Proc. London
+Math. Soc. 91 (2005), 325--354.
+\bibitem{BMO12} C.~Broto, J.~M.~M\o ller, B.~Oliver, \emph{Equivalences
+between fusion systems of finite groups of Lie type}, J. Amer. Math. Soc. 25
+(2012), 1--20.
+\bibitem{CF64} R.~W.~Carter, P.~Fong, \emph{The Sylow $2$-subgroups of the
+finite classical groups}, J. Algebra 1 (1964), 139--151.
+\bibitem{CP10} M.~Clelland, C.~Parker, \emph{Two families of exotic fusion
+systems}, J. Algebra 323 (2010), 287--304.
+\bibitem{CM} T.~Breuer, S.~Siccha et al., \emph{ClassicalMaximals --- maximal
+subgroups of classical groups}, GAP package.
+\bibitem{DRV} A.~D\'{\i}az, A.~Ruiz, A.~Viruel, \emph{All $p$-local finite
+groups of rank two for odd prime $p$}, Trans. Amer. Math. Soc. 359 (2007),
+1725--1764, arXiv:math/0407324.
+\bibitem{Gautam} P.~Gautam, \emph{Fusion systems on Sylow $3$-subgroups of
+Fischer and Monster sporadic groups II}, arXiv:2607.24674.
+\bibitem{COS} D.~A.~Craven, B.~Oliver, J.~Semeraro, \emph{Reduced fusion
+systems over $p$-groups with abelian subgroup of index $p$: II}, Adv. Math.
+322 (2017).
+\bibitem{GP25} V.~Grazian, C.~Parker, \emph{Saturated fusion systems on
+$p$-groups of maximal class}, memoir, preprint.
+\bibitem{GPSvB} V.~Grazian, C.~Parker, J.~Semeraro, M.~van Beek, \emph{Fusion
+systems related to polynomial representations of $\SL_2(q)$}, J. London Math.
+Soc. 113 (2026), arXiv:2502.20873.
+\bibitem{Halford} W.~Halford, \emph{Fusion systems over a direct product of
+$p$-groups}, PhD thesis, University of Birmingham.
+\bibitem{Kl88} P.~B.~Kleidman, \emph{The maximal subgroups of the Steinberg
+triality groups ${}^3D_4(q)$ and of their automorphism groups}, J. Algebra 115
+(1988), 182--199.
+\bibitem{McL} J.~McLaughlin, \emph{Some groups generated by transvections},
+Arch. Math. (Basel) 18 (1967), 364--368.
+\bibitem{PS17} C.~Parker, J.~Semeraro, \emph{Fusion systems over a Sylow
+$p$-subgroup of $\mathrm{G}_2(p)$}, arXiv:1608.08399.
+\bibitem{PS19} C.~Parker, J.~Semeraro, \emph{Fusion systems on maximal class
+$3$-groups of rank two revisited}, Proc. Amer. Math. Soc. 147 (2019),
+3773--3786, arXiv:1809.01957.
+\bibitem{PS} C.~Parker, J.~Semeraro, \emph{Algorithms for fusion systems with
+applications to $p$-groups of small order}, Math. Comp. 90 (2021),
+arXiv:2003.01600.
+\bibitem{RV04} A.~Ruiz, A.~Viruel, \emph{The classification of $p$-local
+finite groups over the extraspecial group of order $p^3$ and exponent $p$},
+Math. Z. 248 (2004), 45--65.
+\bibitem{vB24} M.~van Beek, \emph{Fusion systems and rank $2$ simple groups of
+Lie type}, preprint.
+\bibitem{vB24b} M.~van Beek, \emph{Fusion systems and simple groups with class
+two Sylow $p$-subgroups}, arXiv:2409.18870.
+\bibitem{We55} A.~J.~Weir, \emph{Sylow $p$-subgroups of the classical groups
+over finite fields with characteristic prime to $p$}, Proc. Amer. Math. Soc. 6
+(1955), 529--533.
+\end{thebibliography}
+
+\end{document}

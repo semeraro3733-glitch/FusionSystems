@@ -8,7 +8,7 @@ NAME="FusionSystems-$VERSION"
 rm -rf "/tmp/$NAME" "$NAME.tar.gz"
 mkdir -p "/tmp/$NAME"
 cp -r pkg/FusionSystems/PackageInfo.g pkg/FusionSystems/init.g pkg/FusionSystems/read.g \
-      pkg/FusionSystems/README.md pkg/FusionSystems/makedoc.g pkg/FusionSystems/lib \
+      pkg/FusionSystems/README.md pkg/FusionSystems/CHANGES.md pkg/FusionSystems/makedoc.g pkg/FusionSystems/lib \
       pkg/FusionSystems/tst pkg/FusionSystems/examples "/tmp/$NAME/"
 mkdir -p "/tmp/$NAME/doc"
 cp pkg/FusionSystems/doc/manual.xml pkg/FusionSystems/doc/FusionSystems.bib "/tmp/$NAME/doc/"

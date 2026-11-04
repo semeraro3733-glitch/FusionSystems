@@ -99,6 +99,8 @@ O^p(F) = F) and the fusion system of the starting group is recovered with
 | 5^{1+2}_+ | | 3 | 10 s | Ruiz–Viruel: PSL(3,5), PSL(3,5).2, Th |
 | 7^{1+2}_+ | | 13 | 28 s | Ruiz–Viruel: 10 realised by L3(7), He, Fi24', O'N and extensions, 3 exotic |
 | Sylow 3 of PSU(4,3), order 3^6 | `GroupFusionSystem( PSU(4,3), 3 )` | 13 | 126 s | the U4(3).X family (X ≤ D8), McL, McL.2, U6(2), ... |
+| all 1 396 077 groups of order 3^8 | `order38/` in the repository | 305 on 16 groups | about 700 CPU hours | with the reduction and look-up tables of `order38/scripts`; see `order38/paper/paper.pdf` |
+| Sylow 3 of PSp(4,9), order 3^8 | `SmallGroup( 6561, 704128 )` with the GL_6(3) tables of `order38/data` (option `candidates`, `order38/scripts/stage2.g`) | 25 | 4 min | 5 realised by PSp(4,9) and its extensions, 20 exotic (two Henke–Shpectorov) |
 | Sylow 5 of Alt(30), order 5^7 | `GroupFusionSystem( AlternatingGroup(30), 5 )` | 23 | 56 min (+ 13 s for the isomorphism test) | |Out_F(S)| = 8, 16, 32, 64; essentials 5^6 with 5^4 or 5^3; the automizer candidates of the abelian 5^6 come from the frame method; see `examples/logs/Alt30_p5.log` |
 
 Checks of the engine against finite groups: for the fusion systems of

@@ -1,0 +1,181 @@
+\section{Introduction}\label{sec:intro}
+
+Let $p$ be a prime and $S$ a finite $p$-group.  In \cite{PS} Parker and
+Semeraro described algorithms which, for a given $S$, determine all saturated
+fusion systems $\F$ on $S$ with $O_p(\F)=1$ and $O^p(\F)=\F$, and they applied
+them to the $p$-groups of small order, among them all groups of order $3^n$
+with $n\le7$ (of the $9\,310$ groups of order $3^7$ exactly eight support such
+a system).
+The restriction to $O_p(\F)=1$ and $O^p(\F)=\F$ is natural: every reduced
+fusion system, and so every simple one, has these properties, while systems
+with $O_p(\F)\ne1$ are constrained by the model theorem \cite[Theorem
+I.4.9]{AKO} and systems with $O^p(\F)<\F$ are extensions of systems on smaller
+groups.
+
+In this paper we carry out the same programme for the groups of order $3^8$.
+There are $1\,396\,077$ of them, almost a hundred times as many as of order
+$3^7$, and a direct application of the algorithms of \cite{PS} to all of them
+is out of reach.  The changes which make the computation feasible are
+described in Sections~\ref{sec:algorithm} and~\ref{sec:reduction}; the most
+important are the following.
+\begin{enumerate}
+\item The candidates for essential subgroups are obtained from Gautam's
+  theorem \cite[Theorem 3.6]{Gautam} (Theorem~\ref{thm:gautam}) instead of the
+  subgroup lattice of $S$; the subgroup lattice of $S$ is never computed.
+\item A \emph{reduction} in two stages (Section~\ref{sec:reduction}) discards
+  groups which cannot support a system with $O_3(\F)=1$ and $O^3(\F)=\F$.
+  Stage~1a works with $S$ and its candidate subgroups only and leaves $4\,976$
+  of the $1\,396\,077$ groups; Stage~1b uses $\Aut(S)$ and leaves $1\,672$.
+\item For elementary abelian candidates $E\cong3^n$ the possible automisers,
+  subgroups of $\GL_n(3)$ with a strongly $3$-embedded subgroup, are taken from
+  look-up tables computed once and for all (Section~\ref{sec:lookup}).  For
+  $\Out_S(E)$ of order $3$ the tables list ``$t$-closures'' rather than
+  automisers (Lemma~\ref{lem:closure}).
+\item The candidate automisers of a subgroup $E$ are matched with the
+  candidates for $\Aut_\F(S)$ (the Borel subgroups) using the extension axiom
+  in a sharpened form (Lemma~\ref{lem:restriction}).
+\item The saturation test is carried out only on the subgroups of the
+  essential subgroups (Proposition~\ref{prop:saturation}), so that the
+  ``fusion graph'' of \cite{PS} is never constructed.
+\item Several steps which are repeated for each of up to $22\,212$ Borel
+  subgroups of a single group are organised so that they are done once per
+  group (Section~\ref{sec:implementation}, Lemmas~\ref{lem:sylowlift}
+  to~\ref{lem:transport}).
+\end{enumerate}
+All computations were done with the GAP package \textsf{FusionSystems}, a GAP
+implementation of the algorithms of \cite{PS} with the changes above; the
+package, the scripts and all the data are available with this paper
+(Section~\ref{sec:verification}).
+
+Our main result is the following.
+
+\begin{theoremA}
+Let $S$ be a group of order $3^8$ and let $\F$ be a saturated fusion system on
+$S$ with $O_3(\F)=1$ and $O^3(\F)=\F$.  Then $S$ is one of the sixteen groups
+of Table~\ref{tab:main}, and $\F$ is one of the $305$ fusion systems
+described in Section~\ref{sec:results}.  Of these, $101$ are fusion systems of
+finite groups and $204$ are exotic.
+\end{theoremA}
+
+\begin{table}[ht]
+\centering\small
+\caption{The groups of order $3^8$ which support a saturated fusion system
+$\F$ with $O_3(\F)=1$ and $O^3(\F)=\F$, with the number of such systems up to
+isomorphism.  Here $W=C_3\wr C_3=\sg{81}{7}$, $X=\sg{81}{8}$,
+$Y=\sg{81}{9}=\Syl_3(\PSL_3(19))$, $B=\sg{243}{26}$ and
+$C=\sg{243}{51}\cong C_3\times W$.}\label{tab:main}
+\begin{tabular}{rlrrrl}
+\toprule
+$S$ & description & systems & realised & exotic & \\
+\midrule
+\lib{2221} & maximal class, $\Syl_3(\PSL_3(q))$, $3^4\,\|\,q-1$ & $7$ & $3$ & $4$ & \S\ref{sec:maxclass}\\
+\lib{2223} & maximal class & $2$ & $0$ & $2$ & \S\ref{sec:maxclass}\\
+\lib{2224} & maximal class & $2$ & $0$ & $2$ & \S\ref{sec:maxclass}\\
+\lib{2225} & maximal class & $1$ & $0$ & $1$ & \S\ref{sec:maxclass}\\
+\lib{2226} & maximal class & $3$ & $0$ & $3$ & \S\ref{sec:maxclass}\\
+\lib{528387} & $W\times W=\Syl_3(\Alt(18))$ & $45$ & $27$ & $18$ & \S\ref{sec:a18}\\
+\lib{528389} & $X\times W$ & $15$ & $0$ & $15$ & \S\ref{sec:products81}\\
+\lib{528391} & $W\times Y$ & $51$ & $14$ & $37$ & \S\ref{sec:products81}\\
+\lib{528436} & $X\times X$ & $8$ & $0$ & $8$ & \S\ref{sec:products81}\\
+\lib{528438} & $Y\times X$ & $17$ & $0$ & $17$ & \S\ref{sec:products81}\\
+\lib{528472} & $Y\times Y$ & $47$ & $12$ & $35$ & \S\ref{sec:products81}\\
+\lib{704128} & $\Syl_3(\PSp_4(9))$ & $25$ & $5$ & $20$ & \S\ref{sec:psp49}\\
+\lib{704148} & $9^{1+2}{:}3^2$ & $5$ & $0$ & $5$ & \S\ref{sec:band704}\\
+\lib{704154} & $9^{1+2}.3^2$ (non-split) & $3$ & $0$ & $3$ & \S\ref{sec:band704}\\
+\lib{798624} & $3^{1+2}_+\times B$ & $30$ & $10$ & $20$ & \S\ref{sec:prod27}\\
+\lib{1387745} & $3^{1+2}_+\times C$ & $44$ & $30$ & $14$ & \S\ref{sec:prod27}\\
+\midrule
+ & $16$ groups & $305$ & $101$ & $204$ & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Here and throughout, a number $n$ in typewriter font denotes the group
+$\sg{6561}{n}$ of the SmallGroups library.  The exoticity statements use the
+classification of the finite simple groups, through the list of the simple
+groups with a given Sylow $3$-subgroup, and, for the systems on the groups
+$C_3\wr C_3$, $3^{1+2}_+\times C$ and their relatives, the theorem of Broto,
+M\o ller and Oliver \cite{BMO12} on the $3$-fusion systems of groups of Lie
+type in cross characteristic.
+
+Part of the identification is the determination of the finite simple groups
+with a Sylow $3$-subgroup of order $3^8$, which we record separately.
+
+\begin{theoremB}
+Let $L$ be a finite simple group with a non-abelian Sylow $3$-subgroup $S$ of
+order $3^8$.  Then one of the following holds:
+\begin{enumerate}
+\item $S\cong\Syl_3(\Alt(18))=(C_3\wr C_3)^2=\lib{528387}$ and $L$ is one of
+  $\Alt(18)$, $\Alt(19)$, $\Alt(20)$, $\PSL_7^\epsilon(q)$ with
+  $3\,\|\,q-\epsilon$, $\PSL_{12}^\epsilon(q)$, $\PSL_{13}^\epsilon(q)$ with
+  $3\,\|\,q+\epsilon$, $\PSp_{12}(q)$, $\Omega_{13}(q)$,
+  $\mathrm{P}\Omega_{12}^+(q)$ with $3\,\|\,q^2-1$, or
+  $\mathrm{P}\Omega_{14}^{\epsilon}(q)$ with $3\,\|\,q+\epsilon$;
+\item $S\cong\Syl_3(\PSp_4(9))=\lib{704128}$ and $L\cong\PSp_4(9)$;
+\item $S\cong\lib{2221}$, of maximal class, and $L$ is $\PSL_3(q)$ with
+  $3^4\,\|\,q-1$, $\PSU_3(q)$ with $3^4\,\|\,q+1$, or ${}^3D_4(q)$ with
+  $3^3\,\|\,q^2-1$.
+\end{enumerate}
+\end{theoremB}
+
+(Here $\PSL^+_n=\PSL_n$ and $\PSL^-_n=\PSU_n$.)  The fusion systems of these
+groups and of their automorphism extensions are identified in
+Section~\ref{sec:results}; they are $3$ systems on \lib{2221}, $6$ on
+\lib{528387} and $5$ on \lib{704128}.
+
+The exotic systems fall into two classes.  The \emph{indecomposable} ones live
+on directly indecomposable groups: the $12$ exotic systems on the maximal
+class groups \lib{2221}--\lib{2226}, which are those of D\'{\i}az, Ruiz and
+Viruel \cite{DRV} and Parker and Semeraro \cite{PS19}; the $20$ exotic
+systems on $\Syl_3(\PSp_4(9))$, among them the two Henke--Shpectorov systems
+\cite{GPSvB}; and the $8$ systems on \lib{704148} and \lib{704154}.  All other
+exotic systems live on direct products $S=S_1\times S_2$ and are built from
+systems on the factors: products, ``diagonal'' subsystems of index $2$ of
+products and, when $S_1\cong S_2$, systems of ``wreath type'' in which
+$\Aut_\F(S)$ interchanges the factors (Section~\ref{sec:products81}).  These
+are exotic because one of the constituents is.
+
+\begin{theoremC}
+The $204$ exotic systems of Theorem A are: $12$ on the maximal class groups,
+$20$ on $\Syl_3(\PSp_4(9))$, $8$ on the two groups \lib{704148},
+\lib{704154} of shape $9^{1+2}.3^2$, and $164$ on direct products, each of
+which has an exotic constituent on a direct factor.  Every saturated fusion
+system with $O_3(\F)=1=O^3(\F)$ on one of the direct products of
+Table~\ref{tab:main} is a product, a diagonal subsystem of index $2$ of a
+product, or of wreath type, except the six systems on $\Syl_3(\Alt(18))$ of
+$\Alt(18)$, $\Sym(18)$, $\PSL_7(4)$, $\PSL_7(4).2$,
+$\mathrm{P}\Omega_{12}^+(2)$ and $\PSp_{12}(2)$.
+\end{theoremC}
+
+In the twenty exotic systems on $\Syl_3(\PSp_4(9))$ and the eight on
+\lib{704148}, \lib{704154} the subgroup $E\cong3^4$, the natural module of
+$\SL_2(9)$, is essential with $\Out_\F(E)\ge\SL_2(9)$; this is the
+configuration of the families of Clelland and Parker \cite{CP10} and of
+Grazian, Parker, Semeraro and van Beek \cite{GPSvB}.  The two
+Henke--Shpectorov systems are identified in Section~\ref{sec:psp49}; the
+matching of the others with the members of these families (and with their
+subsystems of index prime to $3$, since we impose only $O_3(\F)=1=O^3(\F)$)
+is discussed in Section~\ref{sec:exotic}.
+
+\subsection*{Organisation} Section~\ref{sec:prelim} collects the facts on
+fusion systems which we use.  Section~\ref{sec:algorithm} describes the
+algorithm, with the changes to \cite{PS} and the lemmas which justify them.
+Section~\ref{sec:reduction} contains the reduction and states which groups
+pass which test.  Section~\ref{sec:simple} proves Theorem~B, and
+Section~\ref{sec:results} describes the fusion systems group by group.
+Section~\ref{sec:exotic} proves the exoticity statements and
+Section~\ref{sec:verification} describes the checks of the computation and the
+software.  The appendix lists the shapes of the candidate lists of the
+$1\,672$ groups which reach the last stage.
+
+\subsection*{Notation} We follow \cite{AKO} and \cite{PS} for fusion systems
+and the Atlas for groups.  Maps are written on the right, $c_g\colon x\mapsto
+g^{-1}xg$, and for $P\le S$ we write $\Aut_S(P)=N_S(P)/C_S(P)$,
+$\Out_S(P)=\Aut_S(P)\Inn(P)/\Inn(P)$ and $\Out_\F(P)=\Aut_\F(P)/\Inn(P)$.  For
+an $S$-centric subgroup $P$ we have $\Out_S(P)\cong N_S(P)/P$.  The extraspecial
+group of order $p^3$ and exponent $p$ is $p^{1+2}_+$, $9^{1+2}$ is the
+Sylow $3$-subgroup of $\SL_3(9)$, and $3^n_{\mathrm e}$ (or simply $3^n$
+when no confusion arises) is elementary abelian of order $3^n$.  A
+subscript~$\mathrm e$ in a list of candidates marks the elementary abelian
+ones.  For a group $G$ with a Sylow $p$-subgroup $S$, $\F_S(G)$ is the fusion
+system of $G$ on $S$.

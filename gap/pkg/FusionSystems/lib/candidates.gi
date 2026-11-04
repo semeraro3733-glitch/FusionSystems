@@ -271,7 +271,7 @@ end );
 ##     enumeration of p-soluble candidates is not complete, which is
 ##     reported through InfoFusionSystems.
 ##
-BindGlobal( "FS_CandidatesInGroup", function( G, p, T, elab, opts )
+InstallGlobalFunction( FS_CandidatesInGroup, function( G, p, T, elab, opts )
     local pp, res, cls, H, Tsyl, g, r, cyc, psol, W, K;
     pp := Size( T );
     cyc := FS_IsQuaternionOrCyclic( T );

@@ -30,3 +30,4 @@ BindGlobal( "FS_Options", rec( latticeBound := 500000, solvableLatticeBound := 1
 ## callers may reset it before and inspect it after a computation.
 BindGlobal( "FS_Diagnostics", rec( incomplete := false, messages := [] ) );
 DeclareGlobalFunction( "FS_PSolubleCyclicCandidates" );
+DeclareGlobalFunction( "FS_CandidatesInGroup" );

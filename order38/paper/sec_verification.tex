@@ -1,0 +1,106 @@
+\section{Verification and software}\label{sec:verification}
+
+\subsection{Checks of the computation}
+\begin{enumerate}
+\item \emph{Groups of order $3^4$ to $3^7$.}  Running Algorithm~\ref{alg:main},
+  with the reduction and the look-up tables, on all groups of orders $3^4$,
+  $3^5$ and $3^6$ gives the same systems as the data of \cite{PS} (files
+  \texttt{All3to4}, \texttt{All3to5}, \texttt{All3to6} of Parker's
+  repository): $15$ systems on three groups of order $3^4$, $16$ on two groups
+  of order $3^5$ and $70$ on eleven groups of order $3^6$, with the same numbers
+  per group and the same multisets of orders of essential subgroups.  On the
+  eight groups of order $3^7$ which carry systems we obtain the $88$ systems of
+  \cite{PS}.  Without the look-up tables the bare enumeration misses the two
+  systems $\F_S(\Alt(15))$ and $\F_S(\Sym(15))$ on \sg{729}{479}, whose
+  elementary abelian essential subgroup $3^5$ with $\Out_S(E)\cong C_3$ is out of
+  reach of the frame method; this was the reason for the tables of closures.
+\item \emph{Groups of maximal class} of orders $3^5$ to $3^8$: the results agree
+  with \cite{DRV,PS19} (Section~\ref{sec:maxclass}).
+\item \emph{Known groups.}  For every simple group of Theorem~B and its
+  extensions, and for the groups realising systems on the direct factors, the
+  fusion system was computed independently and found among the systems of the
+  enumeration.
+\item \emph{Direct products.}  On each direct product the systems found by the
+  enumeration were matched one-to-one with the products, diagonal systems and
+  systems of wreath type constructed from the systems on the factors and tested
+  for saturation.  This check detected an error of an earlier version of
+  Stage~2 (Section~\ref{sec:compat}); after the correction all $813$ results
+  computed with the affected version were recomputed, with no change except on
+  the two groups where the error had been detected.
+\item \emph{Two independent runs.}  The whole computation was done twice: a
+  first run, whose data were lost after it had treated $1\,508$ of the
+  survivors of Stage~1b, and a complete second run with GAP~4.16.  Wherever both
+  have a result they agree: the same survivors of Stage~1b, and the same numbers
+  of systems on the $1\,508$ groups.
+\item \emph{Completeness.}  Every library number $1,\dots,1\,396\,077$ occurs
+  exactly once in the output of Stage~1a, without errors; every survivor of
+  Stage~1a has a result in Stage~1b; every survivor of Stage~1b has a result in
+  Stage~2 or is covered by Proposition~\ref{prop:1396034}; and no Stage~2
+  result is marked incomplete.
+\item \emph{Speed-ups.}  Each change of Section~\ref{sec:implementation} was
+  checked against the previous version: the lists of Borel subgroups of
+  \lib{2221}, \lib{528438}, \lib{704128} and \lib{1387224} are unchanged by
+  Lemma~\ref{lem:sylowlift}(b); with the class action of
+  Lemma~\ref{lem:classaction} forced for every Borel subgroup, Stage~2 reproduces
+  the stored descriptions of the systems on \lib{2221}, \lib{2223}, \lib{528387},
+  \lib{528389}, \lib{528438}, \lib{528472}, \lib{704128}, \lib{704148} and
+  \lib{1387745} (on the last one up to the names which
+  \texttt{StructureDescription} gives to an automiser of order $1536$ in two of
+  the $44$ systems).
+\end{enumerate}
+
+\subsection{Software and data}
+\sloppy
+The computation was done with the GAP package \textsf{FusionSystems}, a GAP
+implementation of the algorithms of \cite{PS} (originally written in MAGMA)
+with the changes described in Section~\ref{sec:algorithm}, the search for
+essential subgroups of Gautam \cite{Gautam} and the saturation test of
+Proposition~\ref{prop:saturation}.  It needs GAP~4.11 or later and the package
+\textsf{autpgrp}; the tables of closures were computed with the package
+\textsf{ClassicalMaximals}.  The main function is
+\begin{center}
+\texttt{AllFusionSystems( S[, opts] )},
+\end{center}
+which returns the saturated fusion systems on a $p$-group $S$ with
+$O_p(\F)=1=O^p(\F)$ (or, with options, all saturated systems), up to
+isomorphism.  The package also provides the functions \texttt{FusionSystem},
+\texttt{GroupFusionSystem}, \texttt{IsSaturated},
+\texttt{IsIsomorphicFusionSystems}, \texttt{ProtoEssentialSubgroups},
+\texttt{BorelSubgroups}, \texttt{AutF}, \texttt{OpF},
+\texttt{FocalSubgroup}, \texttt{HasStronglyPEmbeddedSubgroup},
+\texttt{ProtoEssential\-Automizer\-Candidates} and functions for
+$\F$-conjugacy.  A short
+example:
+\begin{verbatim}
+gap> LoadPackage( "FusionSystems" );;
+gap> S := SmallGroup( 6561, 2221 );;
+gap> L := AllFusionSystems( S );; Length( L );
+7
+gap> F := GroupFusionSystem( PSU( 4, 3 ), 3 );;   # on a group of order 3^6
+gap> ForAny( AllFusionSystems( UnderlyingGroup( F ) ),
+>            G -> IsIsomorphicFusionSystems( G, F ) );
+true
+\end{verbatim}
+
+The repository accompanying the paper contains
+\begin{itemize}
+\item the package (directory \texttt{gap/pkg/FusionSystems}, with its manual,
+  test files and release archive);
+\item the scripts of the computation (\texttt{order38/scripts}): the reduction
+  (\texttt{reduce.g}, \texttt{run\_stage1a.sh}, \texttt{run\_stage1b.g}),
+  Stage~2 with checkpoints (\texttt{stage2.g}, \texttt{stage2\_ckpt.g}), the
+  look-up tables (\texttt{gltables.g}, \texttt{gl5direct.g},
+  \texttt{gl6direct.g}, \texttt{cyclic\_closures.g}, \texttt{gl\_c3\_tables.g}),
+  the identifications (\texttt{reference\_*.g}), the exoticity computations
+  (\texttt{exotic\_*.g}), the checks of Proposition~\ref{prop:1396034}
+  (\texttt{obstruction\_1396034.g}) and the tables of this paper
+  (\texttt{paper\_stats.py}, \texttt{paper\_product\_tables.py});
+\item the data (\texttt{order38/data}): the outcome of Stage~1a for every
+  group, of Stage~1b for its survivors, the Stage~2 descriptions of all systems
+  (\texttt{stage2.txt}: for each group the number of systems and, for each
+  system, $\Out_\F(S)$ and the essential subgroups with their automisers), and
+  the look-up tables in machine-readable form (\texttt{gl*\_table.g}).
+\end{itemize}
+The file \texttt{order38/README.md} explains how to rerun each stage.  Stage~1a
+is resumable and parallel (each process takes every $k$-th library number), and
+Stage~2 writes a checkpoint after each Borel subgroup.

@@ -1,14 +1,65 @@
 # Saturated fusion systems on groups of order 3^8
 
-Work in progress: the search for saturated fusion systems F with O_3(F) = 1
-and O^3(F) = F on the 1 396 077 groups of order 3^8, in the manner of
-Parker-Semeraro (arXiv:2003.01600), using the FusionSystems GAP package in
-`../gap/pkg/FusionSystems` (and the sglppow package for the groups).
+The classification of the saturated fusion systems F with O_3(F) = 1 and
+O^3(F) = F on the 1 396 077 groups of order 3^8, in the manner of
+Parker-Semeraro (arXiv:2003.01600), with the GAP package FusionSystems in
+`../gap/pkg/FusionSystems` (release archive `../gap/FusionSystems-1.1.0.tar.gz`)
+and the sglppow package for the groups.  The computation is complete
+(4 November 2026): 16 groups carry 305 such systems, 101 realised by finite
+groups and 204 exotic.
 
-* `report.tex`   the running report: reduction, surviving groups, tables
-* `scripts/`     the GAP scripts (reduction stages, lookup tables, runs)
-* `data/`        machine-readable results (survivor lists, lookup tables)
-* `logs/`        logs of the runs
+* `paper/paper.pdf` the paper (sources `paper/*.tex`, generated tables in
+  `paper/tables/`, built with `pdflatex paper.tex` in `paper/`)
+* `report.tex`     the working report kept during the computation (status
+  notes, all checks, group-by-group details)
+* `scripts/`       the GAP and Python scripts (reduction stages, look-up
+  tables, Stage 2, identifications, exoticity computations, paper tables)
+* `data/`          machine-readable results: the Stage 1a outcome of every
+  group (`data/archive/stage1a_*.txt.gz`), Stage 1b (`data/snapshot/stage1b.txt`),
+  the survivors (`data/snapshot/stage1b_survivors.txt`), the Stage 2
+  descriptions of all systems (`data/snapshot/stage2.txt`), the look-up tables
+  (`data/gl*_table.g`) and the checks of Proposition 4.3 of the paper
+  (`data/obstruction_1396034.out`)
+* `logs/`          logs of the runs (not all tracked)
+
+## Reproducing the computation
+
+With GAP and the package installed (see below):
+
+1. Stage 1a over library numbers FIRST..LAST in NPROC processes (resumable):
+   `MEM=4g FIRST=1 sh scripts/run_stage1a.sh 4 1396077`; the outcome per group
+   is written to `data/stage1a/part_*.txt` (`scripts/analyze.py` collects the
+   survivors and writes `tables/stage1a_stats.tex`;
+   `scripts/check_stage1a_complete.py` checks that every number occurs once).
+2. Stage 1b and Stage 2 on the survivors: `scripts/run_pipeline_loop.sh`
+   (or directly `scripts/run_stage1b.g` and `scripts/stage2.g`; Stage 2 of a
+   single group with checkpoints: `sh scripts/run_stage2_separate.sh <id>`).
+3. The tables of the paper: `python3 -I scripts/paper_stats.py` and
+   `python3 -I scripts/paper_product_tables.py`; the survivors table:
+   `python3 -I scripts/survivors_table.py`.
+4. The groups 1396034-1396036 (no Stage 2): `gap -q -b -l ";../gap"
+   scripts/obstruction_1396034.g`.
+
+A single group, e.g. the Sylow 3-subgroup of PSp(4,9):
+
+    gap> LoadPackage( "FusionSystems" );; LoadPackage( "sglppow" );;
+    gap> Read( "order38/scripts/stage2.g" );;
+    gap> S := SmallGroup( 6561, 704128 );;
+    gap> cheap := FS38_Cheap( S );;
+    gap> L := AllFusionSystems( S, rec( protoCandidates := List( cheap.cands, c -> c.E ),
+    >                                   candidates := FS38_Stage2Candidates ) );; Length( L );
+    25
+
+(`FS38_Stage2Candidates` supplies the automizer candidates of elementary
+abelian proto-essential subgroups from the GL_n(3) tables.)
+
+The GAP scripts refer to the repository by the absolute path
+`/home/user/FusionSystems` (the shell scripts find it themselves).  In a clone
+elsewhere run, from the root of the clone,
+
+    sed -i "s|/home/user/FusionSystems|$PWD|g" order38/scripts/*.g
+
+before using them.
 
 ## Setting up a fresh container
 
