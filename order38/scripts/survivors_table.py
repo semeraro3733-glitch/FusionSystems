@@ -12,7 +12,11 @@ ROOT = os.path.dirname(HERE)
 KNOWN = {2221: r"$\PSL_3(163)$, $\PSU_3(647)$, ${}^3D_4(53)$"}
 SECTIONS = {2221: "sec:psl3", 2225: "sec:2225",
             2025: "sec:class6none", 2029: "sec:class6none", 2193: "sec:class6none", 2021: "sec:class6none", 2205: "sec:class6none",
-            1111: "sec:tier81", 1115: "sec:tier81", 1167: "sec:tier81", 1176: "sec:tier81", 1225: "sec:tier81", 1229: "sec:tier81"}
+            1111: "sec:tier81", 1115: "sec:tier81", 1167: "sec:tier81", 1176: "sec:tier81", 1225: "sec:tier81", 1229: "sec:tier81",
+            1396034: "sec:1396034", 1396035: "sec:1396034", 1396036: "sec:1396034"}
+# groups settled without Stage 2 (they stay in data/stage2_deferred.txt)
+THEORY = {1396034: r"0 (Prop.~\ref{prop:1396034})", 1396035: r"0 (Prop.~\ref{prop:1396034})",
+          1396036: r"0 (Prop.~\ref{prop:1396034})"}
 
 
 def read_joined(fn):
@@ -136,6 +140,8 @@ def main():
             if str(gid) in [str(x) for x in stage2] or gid in stage2:
                 st = stage2[gid]
                 st = ("%s system%s" % (st, "" if st == "1" else "s")) if st.isdigit() else st
+            elif gid in THEORY:
+                st = THEORY[gid]
             elif gid in running:
                 st = "running"
             else:
