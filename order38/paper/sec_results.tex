@@ -1,13 +1,28 @@
 \section{The fusion systems}\label{sec:results}
 
-We describe the $305$ systems of Theorem~A group by group.  For each system we
-give $\Out_\F(S)$ and the essential subgroups up to $\F$-conjugacy with their
-automisers $\Out_\F(E)$, in the style of the tables of \cite{PS}, together with
-a finite group realising the system or the word ``exotic''.  Realising groups
-were verified by computing their fusion systems (with \texttt{GroupFusionSystem}
-of the package, or from a model of the $3$-local structure where the group is
-too large) and testing isomorphism with \texttt{IsIsomorphicFusionSystems};
-the proofs of exoticity are in Section~\ref{sec:exotic}.
+We describe the $305$ systems of Theorem~A group by group.
+Table~\ref{tab:main} in the introduction summarises the computation for the
+sixteen groups.  The systems on each group are then listed
+in a table in the style of \cite{PS}: the second column gives $\Out_\F(S)$;
+then there is one column for each $S$-class of proto-essential subgroups,
+whose entry is $\Out_\F(E)$ if the class is essential in $\F$ and ``--''
+otherwise, an $\F$-class of essential subgroups consisting of several
+$S$-classes being shown by one entry spanning their columns (or, when the
+columns are not adjacent, by entries with the same superscript letter); the
+placement of the entries among $S$-classes which are interchanged by $\Aut(S)$
+is determined only up to $\Aut(S)$.  The last columns
+give, for a direct product, the construction of the system from systems on
+the factors (Section~\ref{sec:productsdef}), and a finite group realising the
+system or the word ``exotic''.  In the tables groups are written in Atlas
+notation: $n$ is a cyclic group of order $n$, $2^k$ an elementary abelian
+group, $A{:}B$ a split extension and $A.B$ any extension, $A\wr2$ a wreath
+product, and $[n]$ a group of order $n$ described in the text.  Realising
+groups were verified by computing their fusion systems (with
+\texttt{GroupFusionSystem} of the package, or from a model of the $3$-local
+structure where the group is too large) and testing isomorphism with
+\texttt{IsIsomorphicFusionSystems}; the proofs of exoticity are in
+Section~\ref{sec:exotic}.
+
 
 \subsection{The groups of maximal class}\label{sec:maxclass}
 The groups of maximal class of order $3^8$ are \lib{2221},\dots,\lib{2227}.
@@ -31,24 +46,9 @@ $cA$), permuted transitively by $\Aut(S)$, and three $S$-classes (one
 $\Aut(S)$-class) of extraspecial proto-essential subgroups.  There are five
 Borel subgroups, with $|\Out_\F(S)|\in\{1,2,2,2,4\}$; the one with
 $\Out_\F(S)\cong C_2^2$ fixes one class, $V_1$ say, and interchanges $V_2$ and
-$V_3$.  Algorithm~\ref{alg:main} finds seven systems ($17$ seconds):
-\begin{center}
-\footnotesize\setlength{\tabcolsep}{4pt}
-\begin{tabular}{cllll}
-\toprule
-$\F$ & $\Out_\F(S)$ & essential subgroups & $\Out_\F(E)$ & realised by\\
-\midrule
-$\F_1$ & $C_2$ & $V_1$, $V_2$, $V_3$ & $\SL_2(3)$ each & $\PSL_3(163)$, $\PSU_3(647)$\\
-$\F_2$ & $C_2$ & two of the $V_i$ & $\SL_2(3)$ each & exotic\\
-$\F_3$ & $C_2$ & one $V_i$ & $\SL_2(3)$ & exotic\\
-$\F_4$ & $C_2^2$ & $E\cong3^{1+2}_+$; $V_2\sim V_3$ & $\GL_2(3)$; $\SL_2(3)$ & ${}^3D_4(53)$\\
-$\F_5$ & $C_2^2$ & $V_1$; $V_2\sim V_3$ & $\GL_2(3)$; $\SL_2(3)$ & $\PSL_3(163){:}2$, $\PSU_3(647){:}2$\\
-$\F_6$ & $C_2^2$ & $V_1$ & $\GL_2(3)$ & exotic\\
-$\F_7$ & $C_2^2$ & $V_2\sim V_3$ & $\SL_2(3)$ & exotic\\
-\bottomrule
-\end{tabular}
-\end{center}
-($V_2\sim V_3$: one $\F$-class consisting of two $S$-classes.)
+$V_3$.  Algorithm~\ref{alg:main} finds the seven systems of Table~\ref{tab:2221}.
+
+\input{tables/sys_2221.tex}
 
 For $G=\PSL_3(q)$, $3^4\,\|\,q-1$, every element of order $3$ in $S\setminus A$
 has eigenvalues $1,\omega,\omega^2$ and is $G$-conjugate to $z$; the preimage
@@ -82,29 +82,17 @@ systems with an extraspecial essential subgroup.  (For ${}^3D_4(2)$, with
 Sylow $3$-subgroup \sg{81}{9}, the direct computation gives the analogous
 system on \sg{81}{9}.)
 
-\emph{The groups \lib{2223}--\lib{2226}.}
-\begin{center}
-\small
-\begin{tabular}{clllll}
-\toprule
-$S$ & $|\Aut(S)|$ & $\F$ & $\Out_\F(S)$ & essential subgroups, $\Out_\F(E)$ & \\
-\midrule
-\lib{2223} & $2^2\cdot3^{12}$ & $\F_1$ & $C_2$ & $V$, $\SL_2(3)$ & exotic\\
-           &                  & $\F_2$ & $C_2^2$ & $V$, $\GL_2(3)$ & exotic\\
-\lib{2224} & $2^2\cdot3^{12}$ & $\F_1$ & $C_2$ & $V$, $\SL_2(3)$ & exotic\\
-           &                  & $\F_2$ & $C_2^2$ & $V$, $\GL_2(3)$ & exotic\\
-\lib{2225} & $2\cdot3^{12}$   & $\F_1$ & $C_2$ & $V$, $\SL_2(3)$ & exotic\\
-\lib{2226} & $2\cdot3^{12}$   & $\F_1$ & $C_2$ & $V_1$, $V_2$, $\SL_2(3)$ each & exotic\\
-           &                  & $\F_2$ & $C_2$ & $V_1$, $\SL_2(3)$ & exotic\\
-           &                  & $\F_3$ & $C_2$ & $V_2$, $\SL_2(3)$ & exotic\\
-\bottomrule
-\end{tabular}
-\end{center}
-(For \lib{2226} the two $S$-classes of rank two proto-essential subgroups are
-not interchanged by $\Aut(S)$, so $\F_2\not\cong\F_3$.)
+\emph{The groups \lib{2223}--\lib{2226}} carry the eight systems of
+Table~\ref{tab:maxclass}.  (For \lib{2226} the two $S$-classes of rank two
+proto-essential subgroups are not interchanged by $\Aut(S)$, so
+$\F_2\not\cong\F_3$.)
 
-\emph{Comparison with \cite{DRV} and \cite{PS19}.}  In the notation
-$B(3,r;\beta,\gamma,\delta)$ of \cite{DRV}, the groups with $\delta>0$ are
+\input{tables/sys_maxclass.tex}
+
+\emph{Comparison with \cite{DRV} and \cite{PS19}.}  (The numbers of the
+theorems and tables of \cite{DRV} quoted here are those of the arXiv version
+math/0407324v1.)  In the notation $B(3,r;\beta,\gamma,\delta)$ of \cite{DRV},
+the groups with $\delta>0$ are
 resistant \cite[Theorem 5.1]{DRV}; these are the groups with all elements
 outside $\gamma_1(S)$ of order $9$, \lib{2222} and \lib{2227}.  For
 $B(3,2k;0,0,0)$, $k\ge3$, Table~4 of \cite{DRV} lists nine systems with a proper
@@ -141,103 +129,16 @@ $3$-subgroup of $\PSL_3(19)$, $\PSU_3(8)$ and ${}^3D_4(2)$; \sg{81}{10} supports
 no system.  The groups of order $3^5$ involved are $B=\sg{243}{26}$ (maximal
 class, $\gamma_1(B)\cong C_9^2$, all elements outside $\gamma_1(B)$ of order $3$)
 and $C=\sg{243}{51}\cong C_3\times W$.  The systems with $O_3=1=O^3$ on these
-groups and on $3^{1+2}_+$ are:
+groups and on $3^{1+2}_+$ are listed in Tables~\ref{tab:fact81} and~\ref{tab:fact27}.
 
-\begin{table}[ht]
-\centering\small
-\caption{The systems on $W=C_3\wr C_3$; $3^3$ is the base group and $3^2$ a
-self-centralising subgroup meeting it in $\Z(W)$.  Pairs of index $2$:
-$\mathcal W_1<\mathcal W_5$, $\mathcal W_3<\mathcal W_4$, $\mathcal W_2<\mathcal
-W_6$.}\label{tab:w}
-\begin{tabular}{clll}
-\toprule
- & $\Out_\F(W)$ & essential subgroups${:}\ \Out_\F(E)$ & realised by\\
-\midrule
-$\mathcal{W}_1$ & $C_2$ & $3^3{:}\ S_4$;\ $3^2{:}\ \SL_2(3)$ & $\Alt(9)$, $\Alt(10)$\\
-$\mathcal{W}_2$ & $C_2$ & $3^2{:}\ \SL_2(3)$ & exotic\\
-$\mathcal{W}_3$ & $C_2$ & $3^{1+2}_+{:}\ \SL_2(3)$;\ $3^3{:}\ S_4$ & $\PSL_4(4)$, $\PSU_4(2)$, $\PSU_4(5)$, $\PSL_4(7)$\\
-$\mathcal{W}_4$ & $C_2^2$ & $3^{1+2}_+{:}\ \GL_2(3)$;\ $3^3{:}\ C_2\times S_4$ & $\PSL_4(4).2$, $\PSp_6(2)$, $\PSL_6(2)$, $\PSL_7(2)$, \dots\\
-$\mathcal{W}_5$ & $C_2^2$ & $3^3{:}\ C_2\times S_4$;\ $3^2{:}\ \GL_2(3)$ & $\Sym(9)$, $\Sym(10)$, $\Alt(11)$, $\Sym(11)$\\
-$\mathcal{W}_6$ & $C_2^2$ & $3^2{:}\ \GL_2(3)$ & exotic\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{table}[ht]
-\centering\small
-\caption{The systems on $X=\sg{81}{8}$, $Y=\sg{81}{9}$ and $3^{1+2}_+$.  On
-$Y$ the table is that of \lib{2221} (Section~\ref{sec:maxclass}) with
-$\PSL_3(19)$, $\PSU_3(8)$, ${}^3D_4(2)$ in place of $\PSL_3(163)$,
-$\PSU_3(647)$, ${}^3D_4(53)$.  On $3^{1+2}_+$ these are the four systems of
-Ruiz--Viruel \cite{RV04} with $O_3=1=O^3$.}\label{tab:xye}
-\begin{tabular}{clll}
-\toprule
- & $\Out_\F$ & essential subgroups${:}\ \Out_\F(E)$ & realised by\\
-\midrule
-$\mathcal X_1$ & $C_2$ & $3^2{:}\ \SL_2(3)$ & exotic\\
-$\mathcal X_2$ & $C_2^2$ & $3^2{:}\ \GL_2(3)$ & exotic\\
-\midrule
-$\mathcal Y_1$ & $C_2$ & $V_1,V_2,V_3{:}\ \SL_2(3)$ & $\PSL_3(19)$, $\PSU_3(8)$\\
-$\mathcal Y_2$ & $C_2$ & two $V_i{:}\ \SL_2(3)$ & exotic\\
-$\mathcal Y_3$ & $C_2$ & one $V_i{:}\ \SL_2(3)$ & exotic\\
-$\mathcal Y_4$ & $C_2^2$ & $3^{1+2}_+{:}\ \GL_2(3)$; $V_2\sim V_3{:}\ \SL_2(3)$ & ${}^3D_4(2)$\\
-$\mathcal Y_5$ & $C_2^2$ & $V_1{:}\ \GL_2(3)$; $V_2\sim V_3{:}\ \SL_2(3)$ & $\PSL_3(19){:}2$\\
-$\mathcal Y_6$ & $C_2^2$ & $V_1{:}\ \GL_2(3)$ & exotic\\
-$\mathcal Y_7$ & $C_2^2$ & $V_2\sim V_3{:}\ \SL_2(3)$ & exotic\\
-\midrule
-$\mathcal E_1$ & $C_2^2$ & two $\F$-classes $3^2{:}\ \GL_2(3)$ & $\PSL_3(3)$, $M_{12}$\\
-$\mathcal E_2$ & $D_8$ & two $\F$-classes of two $S$-classes $3^2{:}\ \GL_2(3)$ & ${}^2F_4(2)'$\\
-$\mathcal E_3$ & $D_8$ & one $\F$-class of two $S$-classes $3^2{:}\ \GL_2(3)$ & $\Aut(\PSL_3(3))$, $\Aut(M_{12})$\\
-$\mathcal E_4$ & $\mathrm{SD}_{16}$ & one $\F$-class of four $S$-classes $3^2{:}\ \GL_2(3)$ & ${}^2F_4(2)$\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Pairs of index $2$: $\mathcal X_1<\mathcal X_2$; $\mathcal Y_1<\mathcal Y_5$,
-$\mathcal Y_3<\mathcal Y_6$, $\mathcal Y_2<\mathcal Y_7$; $\mathcal
-E_1<\mathcal E_3$, $\mathcal E_2<\mathcal E_4$.
-
-\begin{table}[ht]
-\centering\small
-\caption{The systems on $B=\sg{243}{26}$ (all with $\Out_\F(B)\cong C_2^2$;
-$\gamma_1=\gamma_1(B)\cong C_9^2$, $E\cong E'\cong3^{1+2}_+$ with $E'$ an
-$\F$-class of two $S$-classes, $V\cong3^2$; automisers $\GL_2(3)$ except
-$\SL_2(3)$ on $E'$) and on $C=\sg{243}{51}=C_3\times W$ ($K\cong
-3^{1+2}_+\times C_3$, $A_4=C_3\times3^3$, $A_3=C_3\times3^2$; the group of order
-$96$ is $(2^3{:}2^2){:}3$).  Pairs of index $2$ on $C$: $\mathcal C_1<\mathcal
-C_7$, $\mathcal C_3<\mathcal C_8$, $\mathcal C_4<\mathcal C_9$, $\mathcal
-C_5<\mathcal C_6$.}\label{tab:bc}
-\begin{tabular}{clll}
-\toprule
- & $|\Out_\F|$ & essential subgroups${:}\ \Out_\F(E)$ & realised by\\
-\midrule
-$\mathcal B_1$ & $4$ & $\gamma_1$, $E$, $E'$ & ${}^2F_4(8)$\\
-$\mathcal B_2$ & $4$ & $\gamma_1$, $E'$, $V$ & exotic\\
-$\mathcal B_3$ & $4$ & $\gamma_1$, $V$ & exotic\\
-$\mathcal B_4$ & $4$ & $\gamma_1$, $E'$ & exotic\\
-$\mathcal B_5$ & $4$ & $E'$, $V$ & exotic\\
-$\mathcal B_6$ & $4$ & $\gamma_1$, $E$ & exotic\\
-$\mathcal B_7$ & $4$ & $V$ & $\PGU_3(8){:}2$\\
-\midrule
-$\mathcal C_1$ & $4$ & $K{:}\ \GL_2(3)$; $A_4{:}\ 2^3{:}S_4$ & $\mathrm P\Omega_8^+(2)$\\
-$\mathcal C_2$ & $4$ & $A_4{:}\ \GL_2(3)$; $A_3{:}\ \GL_2(3)$ & exotic\\
-$\mathcal C_3$ & $4$ & $A_4{:}\ 2\times\Alt(5)$; $A_3{:}\ \GL_2(3)$ & exotic\\
-$\mathcal C_4$ & $4$ & $A_4{:}\ Q_8{:}S_4$; $A_3{:}\ \GL_2(3)$ & $\Alt(12)$, $\Alt(13)$\\
-$\mathcal C_5$ & $4$ & $K{:}\ 2\times\SL_2(3)$; $A_4{:}\ S_5$ & $\PSU_5(2)$, $\PSL_5(4)$\\
-$\mathcal C_6$ & $8$ & $K{:}\ 2\times\GL_2(3)$; $A_4{:}\ 2\times S_5$ & $\PSU_5(2){:}2$, $\PSL_5(4){:}2$\\
-$\mathcal C_7$ & $8$ & $K{:}\ 2\times\GL_2(3)$; $A_4{:}\ 2^4{:}S_4$ & $\PSp_8(2)$, $\PSL_8(2)$, $\PSL_9(2)$, $\mathrm P\Omega_{10}^+(2)$\\
-$\mathcal C_8$ & $8$ & $A_4{:}\ 2\times S_5$; $A_3{:}\ 2\times\GL_2(3)$ & exotic\\
-$\mathcal C_9$ & $8$ & $A_4{:}\ 2^4{:}S_4$; $A_3{:}\ 2\times\GL_2(3)$ & $\Sym(12)$, $\Alt(14)$\\
-\bottomrule
-\end{tabular}
-\end{table}
+\input{tables/sys_factors.tex}
 
 For $\F_B(\PGU_3(8){:}2)$ the $2$ is the field automorphism of order $2$; the
 system of $\PGU_3(8)$ itself has $O^3\ne\F$.  The identification
 $\F_B({}^2F_4(8))=\mathcal B_1$ uses that ${}^2F_4(8)$ contains $\SU_3(8){:}2$ and
 $9^2{:}\GL_2(3)$, both of order divisible by $3^5$, and that $\mathcal B_1$ is
 the only one of the seven systems containing an $\Aut(B)$-conjugate of
-$\F_B(\SU_3(8){:}2)$.  All the systems in Tables~\ref{tab:w}--\ref{tab:bc}
+$\F_B(\SU_3(8){:}2)$.  All the systems in Tables~\ref{tab:fact81} and~\ref{tab:fact27}
 agree with the data of \cite{PS} for the groups of orders $3^3$, $3^4$, $3^5$.
 
 \subsection{Products of two groups of order $81$}\label{sec:products81}
@@ -296,46 +197,15 @@ intermediate extension of the realising groups.  So the realised systems are
 \item on \lib{528387}: see Section~\ref{sec:a18};
 \end{itemize}
 and on \lib{528389}, \lib{528436}, \lib{528438}, which have a direct factor
-$X$, every system is exotic.  Table~\ref{tab:528389} lists the fifteen systems on \lib{528389} with their
-essential subgroups and automisers; Tables~\ref{tab:prod528391}--\ref{tab:prod528472}
-list the systems on the other products with their construction, the order of
-$\Out_\F(S)$ and a realising group, the essential subgroups and automisers
-being read off from Tables~\ref{tab:w} and~\ref{tab:xye} by the rules
-above.
+$X$, every system is exotic.  Tables~\ref{tab:prod528389}--\ref{tab:prod528472} list the systems on
+the six products with their essential subgroups and automisers, their
+construction and a realising group.
 
-\begin{table}[ht]
-\centering\footnotesize
-\caption{The $15$ systems on \lib{528389}$=X\times W$; all are exotic.  The
-essential subgroups are $3^2\times W$ ($3^2$ the essential subgroup of
-$\mathcal X_i$), $X\times3^2$, $X\times3^{1+2}_+$ and $X\times3^3$, all with
-$|N_S(E):E|=3$ and one $S$-class each.}\label{tab:528389}
-\begin{tabular}{c>{\raggedright}p{2.6cm}c>{\raggedright\arraybackslash}p{9.4cm}}
-\toprule
- & structure & $|\Out_\F(S)|$ & essential subgroups${:}\ \Out_\F(E)$\\
-\midrule
-$\F_{1}$ & $\mathcal X_1\times\mathcal W_1$ & $4$ & $3^2\times W{:}\ C_2\times \SL_2(3)$; $X\times3^2{:}\ C_2\times \SL_2(3)$; $X\times3^3{:}\ C_2\times S_4$\\
-$\F_{2}$ & $\mathcal X_1\times\mathcal W_2$ & $4$ & $3^2\times W{:}\ C_2\times \SL_2(3)$; $X\times3^2{:}\ C_2\times \SL_2(3)$\\
-$\F_{3}$ & $\mathcal X_1\times\mathcal W_3$ & $4$ & $3^2\times W{:}\ C_2\times \SL_2(3)$; $X\times3^{1+2}_+{:}\ C_2\times \SL_2(3)$; $X\times3^3{:}\ C_2\times S_4$\\
-$\F_{4}$ & $\mathcal X_1\times\mathcal W_4$ & $8$ & $3^2\times W{:}\ C_2^2\times \SL_2(3)$; $X\times3^{1+2}_+{:}\ C_2\times \GL_2(3)$; $X\times3^3{:}\ C_2^2\times S_4$\\
-$\F_{5}$ & $\mathcal X_1\times\mathcal W_5$ & $8$ & $3^2\times W{:}\ C_2^2\times \SL_2(3)$; $X\times3^2{:}\ C_2\times \GL_2(3)$; $X\times3^3{:}\ C_2^2\times S_4$\\
-$\F_{6}$ & $\mathcal X_1\times\mathcal W_6$ & $8$ & $3^2\times W{:}\ C_2^2\times \SL_2(3)$; $X\times3^2{:}\ C_2\times \GL_2(3)$\\
-$\F_{7}$ & $\mathcal X_2\times\mathcal W_1$ & $8$ & $3^2\times W{:}\ C_2\times \GL_2(3)$; $X\times3^2{:}\ C_2^2\times \SL_2(3)$; $X\times3^3{:}\ C_2^2\times S_4$\\
-$\F_{8}$ & $\mathcal X_2\times\mathcal W_2$ & $8$ & $3^2\times W{:}\ C_2\times \GL_2(3)$; $X\times3^2{:}\ C_2^2\times \SL_2(3)$\\
-$\F_{9}$ & $\mathcal X_2\times\mathcal W_3$ & $8$ & $3^2\times W{:}\ C_2\times \GL_2(3)$; $X\times3^{1+2}_+{:}\ C_2^2\times \SL_2(3)$; $X\times3^3{:}\ C_2^2\times S_4$\\
-$\F_{10}$ & $\mathcal X_2\times\mathcal W_4$ & $16$ & $3^2\times W{:}\ C_2^2\times \GL_2(3)$; $X\times3^{1+2}_+{:}\ C_2^2\times \GL_2(3)$; $X\times3^3{:}\ C_2^3\times S_4$\\
-$\F_{11}$ & $\mathcal X_2\times\mathcal W_5$ & $16$ & $3^2\times W{:}\ C_2^2\times \GL_2(3)$; $X\times3^2{:}\ C_2^2\times \GL_2(3)$; $X\times3^3{:}\ C_2^3\times S_4$\\
-$\F_{12}$ & $\mathcal X_2\times\mathcal W_6$ & $16$ & $3^2\times W{:}\ C_2^2\times \GL_2(3)$; $X\times3^2{:}\ C_2^2\times \GL_2(3)$\\
-$\F_{13}$ & diagonal in $\mathcal X_2\times\mathcal W_4$ & $8$ & $3^2\times W{:}\ C_2\times \GL_2(3)$; $X\times3^{1+2}_+{:}\ C_2\times \GL_2(3)$; $X\times3^3{:}\ C_2^2\times S_4$\\
-$\F_{14}$ & diagonal in $\mathcal X_2\times\mathcal W_5$ & $8$ & $3^2\times W{:}\ C_2\times \GL_2(3)$; $X\times3^2{:}\ C_2\times \GL_2(3)$; $X\times3^3{:}\ C_2^2\times S_4$\\
-$\F_{15}$ & diagonal in $\mathcal X_2\times\mathcal W_6$ & $8$ & $3^2\times W{:}\ C_2\times \GL_2(3)$; $X\times3^2{:}\ C_2\times \GL_2(3)$\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\input{tables/prod_528391.tex}
-\input{tables/prod_528436.tex}
-\input{tables/prod_528438.tex}
-\input{tables/prod_528472.tex}
+\input{tables/sys_528389.tex}
+\input{tables/sys_528391.tex}
+\input{tables/sys_528436.tex}
+\input{tables/sys_528438.tex}
+\input{tables/sys_528472.tex}
 
 \subsection{The Sylow $3$-subgroup of $\Alt(18)$}\label{sec:a18}
 $S=\lib{528387}=S_1\times S_2$ with $S_1\cong S_2\cong W$ has
@@ -348,8 +218,8 @@ $|\Out(E_2)|=2^7\cdot3^{13}\cdot13$, $83$ candidates); the elementary abelian
 $E_3\cong3^6$, the product of the two base groups, with $\Out_S(E_3)\cong3^2$ in
 the class of the permutation module of $\Alt(6)$ in the $\GL_6(3)$ table ($10$
 candidates); and two $S$-classes of non-abelian $E_4\cong3^6$ of rank $4$ with
-$|\Z(E_4)|=27$ ($3^2\times W$; $16$ candidates).  The computation ($45$
-minutes) gives the $45$ systems of Table~\ref{tab:a18}.
+$|\Z(E_4)|=27$ ($3^2\times W$; $16$ candidates).  The computation gives the
+$45$ systems of Table~\ref{tab:a18}.
 
 They are of three kinds.  The $27$ systems of \emph{product type}, in which
 $\Aut_\F(S)$ stabilises $S_1$ and $S_2$, are the $21$ products $\mathcal
@@ -383,7 +253,7 @@ $\mathcal W_2$ or $\mathcal W_6$, the diagonal systems $\F_8$, $\F_9$, $\F_{22}$
 over $\mathcal W_2<\mathcal W_6$, and the wreath type systems $\F_{12}$,
 $\F_{31}$, $\F_{33}$, $\F_{45}$) are exotic.
 
-\input{tables/a18_systems.tex}
+\input{tables/sys_528387.tex}
 
 \subsection{The Sylow $3$-subgroup of $\PSp_4(9)$}\label{sec:psp49}
 $S=\lib{704128}$ is the unipotent radical of a Borel subgroup of $\Sp_4(9)$, with
@@ -395,8 +265,8 @@ the unipotent radical of the Siegel parabolic, with $\Out_S(E_2)\cong3^2$ in the
 class of the irreducible module in the $\GL_6(3)$ table ($39$ candidates); and
 the elementary abelian $E_3\cong3^4$ with $N_S(E_3)=E_1$ and
 $\Out_S(E_3)\cong3^2$, the product of a short root group with the long root group
-$\Z(E_1)$ ($10$ candidates from the $\GL_4(3)$ table).  The computation ($3.6$
-minutes) gives the $25$ systems of Table~\ref{tab:psp49}.
+$\Z(E_1)$ ($10$ candidates from the $\GL_4(3)$ table).  The computation gives the $25$
+systems of Table~\ref{tab:psp49}.
 
 Writing $E_3=\mathbb F_9^2$, the automisers of $E_3$ are $\SL_2(9)$, $\SL_2(9).2$
 and the subgroups of $\Gamma\mathrm L_2(9)$ containing $\SL_2(9)$ of orders
@@ -427,7 +297,7 @@ Henke--Shpectorov systems: by \cite[Proposition 7.2]{GPSvB} the Sylow
 $3$-subgroup of $\Sp_4(9)$ carries exactly two exotic fusion systems in which
 the automiser of the module $E_2$ involves $2\cdot\PSL_3(4)$.
 
-\input{tables/psp49_systems.tex}
+\input{tables/sys_704128.tex}
 
 \subsection{The groups \lib{704148} and \lib{704154}}\label{sec:band704}
 From library number $704\,059$ on (block $(4,3)$) Stage 1a lets through a dense
@@ -436,25 +306,8 @@ elementary abelian $3^4$, both with $|N_S(E):E|=9$.  The band ends with the
 block $(4,4)$ at $802\,056$; it contains $1\,777$ survivors of Stage 1a, $546$
 of Stage 1b, and Stage 2 finds systems on exactly four of them:
 \lib{704128}$=\Syl_3(\PSp_4(9))$, the direct product \lib{798624}
-(Section~\ref{sec:prod27}), and
-\begin{center}
-\small
-\begin{tabular}{llll}
-\toprule
-$S$ & & $\Out_\F(S)$ & $\Out_\F(E)$\\
-\midrule
-\lib{704148} & $\F_1$ & $C_8$ & $\SL_2(9)$\\
- & $\F_2$, $\F_3$ & $\mathrm{SD}_{16}$ & $\SL_2(9).2$ (two systems)\\
- & $\F_4$ & $C_8\times C_2$ & $\SL_2(9).2$\\
- & $\F_5$ & $C_2\times\mathrm{SD}_{16}$ & order $2880$\\
-\midrule
-\lib{704154} & $\F_1$ & $C_8$ & $\SL_2(9)$\\
- & $\F_2$ & $C_8\times C_2$ & $\SL_2(9).2$\\
- & $\F_3$ & $C_8{:}C_4$ & order $2880$\\
-\bottomrule
-\end{tabular}
-\end{center}
-In all eight systems the only essential subgroup is an elementary abelian
+(Section~\ref{sec:prod27}), and the two groups \lib{704148} and \lib{704154}
+with the eight systems of Table~\ref{tab:band704}.  In all eight systems the only essential subgroup is an elementary abelian
 $E\cong3^4$, the natural module of $\Out_\F(E)\ge\SL_2(9)$, with $N_S(E)$ normal in
 $S$ and isomorphic to $9^{1+2}=\Syl_3(\SL_3(9))$, as for $E_3\le E_1$ in
 $\Syl_3(\PSp_4(9))$.  The three groups \lib{704128}, \lib{704148},
@@ -471,6 +324,8 @@ elementary abelian $3^6$, so the module $E_2$ of $\Syl_3(\PSp_4(9))$ is not
 available and $E$ is the only essential subgroup.  All eight systems are
 exotic.
 
+\input{tables/sys_band704.tex}
+
 \subsection{Products $3^{1+2}_+\times B$ and $3^{1+2}_+\times C$}\label{sec:prod27}
 A product of systems has $O_3=1=O^3$ only if both constituents have, and an
 abelian group supports no such system, so the direct products of order $3^8$
@@ -479,22 +334,22 @@ order $81$ above and $3^{1+2}_+\times B$, $3^{1+2}_+\times C$.  These two are
 \lib{798624} and \lib{1387745} (identified by \texttt{IsomorphismGroups},
 resp.\ by \texttt{DirectFactorsOfGroup} and the Krull--Schmidt theorem).
 
-\emph{\lib{798624}$=3^{1+2}_+\times B$.}  The algorithm finds $30$ systems ($27$
-minutes): the $28$ products $\mathcal E_a\times\mathcal B_b$ and two diagonal
+\emph{\lib{798624}$=3^{1+2}_+\times B$.}  The algorithm finds $30$ systems
+(Table~\ref{tab:prod798624}): the $28$ products $\mathcal E_a\times\mathcal B_b$ and two diagonal
 subsystems of index $2$, in $\mathcal E_3\times\mathcal B_7$ containing $\mathcal
 E_1\times\F_B(\PGU_3(8))$ and in $\mathcal E_4\times\mathcal B_7$ containing
 $\mathcal E_2\times\F_B(\PGU_3(8))$.  (Here the subsystem of index $2$ of
 $\mathcal B_7$ is $\F_B(\PGU_3(8))$, which has $O^3\ne\F$, so it is not among the
 $\mathcal B_i$.)  Realised are the $10$ systems with constituents in
 $\{\mathcal B_1,\mathcal B_7\}$: the products of the systems of
-Table~\ref{tab:xye} on $3^{1+2}_+$ with $\F_B({}^2F_4(8))$ and
+Table~\ref{tab:fact27} on $3^{1+2}_+$ with $\F_B({}^2F_4(8))$ and
 $\F_B(\PGU_3(8){:}2)$, and the two diagonal systems, realised by the subgroups of
 index $2$ of $\Aut(\PSL_3(3))\times\PGU_3(8){:}2$ and of
 ${}^2F_4(2)\times\PGU_3(8){:}2$ containing $\PSL_3(3)\times\PGU_3(8)$, resp.\
 ${}^2F_4(2)'\times\PGU_3(8)$, and neither factor.  The other $20$ are exotic.
 
-\emph{\lib{1387745}$=3^{1+2}_+\times C$.}  The algorithm finds $44$ systems ($3.3$
-hours, $746$ Borel subgroups): the $36$ products $\mathcal E_a\times\mathcal C_c$
+\emph{\lib{1387745}$=3^{1+2}_+\times C$.}  The algorithm finds $44$ systems
+($746$ Borel subgroups; Table~\ref{tab:prod1387745}): the $36$ products $\mathcal E_a\times\mathcal C_c$
 and $8$ diagonal systems, one for each choice of an index-$2$ pair on
 $3^{1+2}_+$ and one on $C$.  Realised are the $30$ systems whose constituents
 are among $\mathcal C_1$, $\mathcal C_4$, $\mathcal C_5$, $\mathcal C_6$,
@@ -507,8 +362,8 @@ ${}^2F_4(2)'\times H_0$ ($H_0=\Omega_8^+(2)$, $\Alt(12)$, $\PSU_5(2)$) and
 neither factor.  The other $14$, with a constituent $\mathcal C_2$, $\mathcal
 C_3$ or $\mathcal C_8$, are exotic.
 
-\input{tables/prod_798624.tex}
-\input{tables/prod_1387745.tex}
+\input{tables/sys_798624.tex}
+\input{tables/sys_1387745.tex}
 
 \subsection{Groups without systems}\label{sec:none}
 On the other $1\,653$ survivors of Stage 1b Algorithm~\ref{alg:main} finds no

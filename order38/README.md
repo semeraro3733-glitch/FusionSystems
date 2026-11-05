@@ -35,7 +35,7 @@ With GAP and the package installed (see below):
    (or directly `scripts/run_stage1b.g` and `scripts/stage2.g`; Stage 2 of a
    single group with checkpoints: `sh scripts/run_stage2_separate.sh <id>`).
 3. The tables of the paper: `python3 -I scripts/paper_stats.py` and
-   `python3 -I scripts/paper_product_tables.py`; the survivors table:
+   `python3 -I scripts/paper_tables.py` (after `gap scripts/borel_counts.g`); the survivors table:
    `python3 -I scripts/survivors_table.py`.
 4. The groups 1396034-1396036 (no Stage 2): `gap -q -b -l ";../gap"
    scripts/obstruction_1396034.g`.
