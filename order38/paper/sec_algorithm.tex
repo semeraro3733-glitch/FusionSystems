@@ -44,11 +44,29 @@ expensive, and we use instead the following theorem of Gautam.
 
 \begin{theorem}[{Gautam \cite[Theorem 3.6]{Gautam}}]\label{thm:gautam}
 Let $S=L_1>L_2>\dots>L_m=1$ be a central series of $S$ with factors of order
-$p$ which refines the lower central series.  Every essential subgroup of a
-saturated fusion system on $S$ is $S$-conjugate to a subgroup
-\[C_S(xA/A)=\{s\in S : [s,x]\in A\}\]
+$p$ which refines the lower central series, and let $\mathcal C(S)$ be the set
+of the subgroups
+\[C_S(xA/A)=\{s\in S : [s,x]\in A\}\ne S\]
 with $A=L_i\le[S,S]$ for some $i$ and $xA$ an element of order $p$ of $S/A$.
+If $\F$ is a saturated fusion system on $S$ and $E\in\E(\F)$, then $E$ is
+$\F$-conjugate to a member $E_0=C_S(xA/A)$ of $\mathcal C(S)$ which is an
+essential subgroup of the saturated subsystem $SC_\F(A)$ of $\F$ on $S$.
 \end{theorem}
+
+Two features of this statement matter for the computation.  First, $E_0$ is
+an essential subgroup of a saturated fusion system on $S$, so it satisfies
+every necessary condition for being essential which we use below; filtering
+$\mathcal C(S)$ by such conditions loses none of the subgroups $E_0$.  Second,
+$E$ and $E_0$ are $\F$-conjugate but need not be $S$-conjugate ($E_0$ need not
+be fully normalised in $\F$).  No example is known in which an essential
+subgroup is not $S$-conjugate to a member of $\mathcal C(S)$, but the theorem
+does not exclude it, and Gautam closes the list under automorphisms
+(Lemma~\ref{lem:gautamuse}(c)).  For instance, for $S\cong C_3\wr C_3$ a pearl
+$V\cong3^2$ lies in a proto-essential subgroup $E\cong3^{1+2}_+$, and the
+$\Aut(E)$-images of $V$ are $S$-conjugate to $V$ or equal to $\Z_2(S)$, which
+is not centric.  (In the first version of this paper the theorem was quoted
+with $S$-conjugacy; the consequences of the correction are discussed after
+Lemma~\ref{lem:gautamuse}.)
 
 The subgroups of Theorem~\ref{thm:gautam} are filtered by the following
 necessary conditions, most of which are those of \cite[Section 3]{PS}.
@@ -111,8 +129,95 @@ $\Omega_1(\Z(E))$, $\Z(\Phi(E))$ and $C_E(E')$ (the stability group of the set
 of covering pairs is contained in that of every maximal chain in the set).
 All conditions are invariant under $\Aut(S)$.  In \textsf{FusionSystems} the
 conditions which need $\Aut(E)$ (computed with \textsf{autpgrp}) are tested once
-for each $\Aut(S)$-orbit of candidates, and an orbit containing a subgroup
-which fails one of the conditions is discarded altogether.
+for each $\Aut(S)$-orbit of candidates.
+
+\subsection*{From $\F$-conjugacy to $S$-conjugacy}
+Let $\mathcal C_T(S)$ be the set of members of $\mathcal C(S)$ which satisfy
+the conditions of Lemma~\ref{lem:R2} and the table conditions of
+Section~\ref{sec:lookup} (the \emph{candidates} of Section~\ref{sec:reduction}).
+Each condition holds for every essential subgroup of every saturated fusion
+system on $S$ and is invariant under $\Aut(S)$, so the subgroups $E_0$ of
+Theorem~\ref{thm:gautam} lie in $\mathcal C_T(S)$.
+
+\begin{lemma}\label{lem:gautamuse}
+Let $\F$ be a saturated fusion system on $S$.
+\begin{enumerate}
+\item[(a)] If $\mathcal C_T(S)=\emptyset$ then $\E(\F)=\emptyset$.
+\item[(b)] Let $W$ be a characteristic subgroup of $S$ such that $W\le E_0$ and
+  $W$ is characteristic in $E_0$ for every $E_0\in\mathcal C_T(S)$.  Then
+  $W\trianglelefteq\F$.
+\item[(c)] {\rm(Gautam \cite[Algorithm 3.9, Corollary 3.10]{Gautam})} Let
+  $\mathcal C^*$ be the set computed from $\mathcal C:=\mathcal C_T(S)$ as follows:
+  while $\mathcal C\ne\emptyset$, remove a member $E_0$ of largest order from
+  $\mathcal C$; if $E_0$ satisfies the conditions, add the $\Aut(S)$-orbit of
+  $E_0$ to $\mathcal C^*$; and for every $X\in\mathcal C^*$ properly
+  containing $E_0$, add the $S$-centric members of the $\Aut(X)$-orbit of
+  $E_0$ to $\mathcal C$.  Then every essential subgroup of $\F$ is
+  $S$-conjugate to a member of $\mathcal C^*$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $E\in\E(\F)$ and let $\varphi\colon E_0\to E$ be an $\F$-isomorphism with
+$E_0\in\mathcal C_T(S)$ (Theorem~\ref{thm:gautam}).  By
+Theorem~\ref{thm:alperin}, $\varphi=\varphi_1\cdots\varphi_r$, where
+$\varphi_k$ is the restriction to $V_{k-1}$ of some $\alpha_k\in\Aut_\F(R_k)$ with
+$R_k=S$ or $R_k\in\E(\F)$, $V_0=E_0$ and $V_k=V_{k-1}\alpha_k\le R_k$.  Every
+$V_k$ has order $|E|$, so an essential $R_k$ has order larger than $|E|$ or
+equals $V_{k-1}$.  (a) is clear.
+
+(b) We show by descending induction on $|E|$ that $W\le E$ and $W$ is
+characteristic in $E$.  Assume this for the essential subgroups of order
+larger than $|E|$.  We show by induction on $k$ that $W\le V_k$ and
+$W\varphi_1\cdots\varphi_k=W$; then $W$, the image of the characteristic subgroup
+$W$ of $E_0$ under the isomorphism $\varphi_1\cdots\varphi_k\colon E_0\to V_k$, is
+characteristic in $V_k$.  For $k=0$ this is the hypothesis.  For $k\ge1$,
+$W\le V_{k-1}\le R_k$, and $W\alpha_k=W$: if $R_k=S$ because $W$ is
+characteristic in $S$, if $|R_k|>|E|$ by the induction hypothesis, and if
+$R_k=V_{k-1}$ because $W$ is characteristic in $V_{k-1}$.  So $W\le V_k$ and
+$W\varphi_1\cdots\varphi_k=W$.  For $k=r$ we obtain the claim for $E$.  As $W$ is
+also $\Aut_\F(S)$-invariant, Proposition~\ref{prop:normal} gives
+$W\trianglelefteq\F$.
+
+(c) This is \cite[Corollary 3.10]{Gautam}; we recall the argument.  By
+descending induction on $|E|$ we may assume that the essential subgroups of
+order larger than $|E|$ are $S$-conjugate to members of $\mathcal C^*$, which
+is closed under $S$-conjugation and under $\Aut(S)$.  If all $R_k$ equal $S$ or
+$V_{k-1}$, then $E$ is $\Aut(S)$-conjugate to $E_0$ and lies in $\mathcal C^*$.
+Otherwise let $j$ be minimal with $|R_j|>|E|$ and let $\beta\in\Aut_\F(S)$ be the
+product of the $\alpha_k$ with $k<j$ and $R_k=S$, so that $V_{j-1}=E_0\beta$.  Then
+$X=R_j\beta^{-1}$ lies in $\mathcal C^*$ (up to $S$-conjugacy) and contains $E_0$,
+and $V_j\beta^{-1}=E_0(\beta\alpha_j\beta^{-1})$ with $\beta\alpha_j\beta^{-1}\in\Aut(X)$; it
+is $S$-centric, being $\F$-conjugate to $E$, so it is added to $\mathcal C$ when
+$E_0$ is processed (the members of $\mathcal C^*$ of order larger than $|E_0|$
+are all present at that time, since $\mathcal C$ is processed by decreasing
+order).  Repeating the argument with $V_j\beta^{-1}$ in place of $E_0$ shows that
+an $\Aut(S)$-conjugate of $E$ is processed; as $E$ satisfies the conditions,
+its $\Aut(S)$-orbit lies in $\mathcal C^*$.
+\end{proof}
+
+\emph{Consequences for the computation.}  The reduction uses
+Lemma~\ref{lem:gautamuse}(a) for the groups without candidates and (b) for the
+characteristic subgroup tests, and both hold with $\F$-conjugacy, so these
+parts of the reduction are unaffected by the correction of
+Theorem~\ref{thm:gautam}.  The other steps (Stage~1b and Stage~2) need a list
+$\mathcal P$ of proto-essential subgroups containing every essential subgroup
+up to $S$-conjugacy, that is, $\mathcal C^*$.  In the computation $\mathcal P$
+was formed from $\mathcal C_T(S)$ by taking $\Aut(S)$-orbits and discarding an
+orbit which leaves $\mathcal C_T(S)$, which is correct only if essential
+subgroups are $S$-conjugate to members of $\mathcal C(S)$.  We therefore
+computed $\mathcal C^*$, with the conditions of Lemma~\ref{lem:R2} and of
+\textsf{FusionSystems}, for every group for which $\mathcal P$ was used: the
+$4\,976$ survivors of Stage~1a and the $1\,747$ groups rejected in Stage~1a
+because their only candidate is normal in $S$.  For every one of these
+$6\,723$ groups $\mathcal C^*$ is exactly the list $\mathcal P$ used in the
+computation.  The $13\,884$ $S$-classes of candidates are closed under
+$\Aut(S)$, so no orbit was discarded.  In $4\,391$ of the groups a candidate
+contains an $S$-conjugate of a smaller one ($11\,886$ such containments), and
+the closure step was carried out each time, but it produced no
+proto-essential subgroup outside the list.  So the classification is
+unaffected by the correction.  Version 1.1.1 of \textsf{FusionSystems} computes $\mathcal C^*$ in
+\texttt{ProtoEssentialSubgroups}.
 
 \subsection{Borel subgroups}\label{sec:borel}
 Let $M=\Aut(S)$, $O=O_p(M)$ and $q\colon M\to Q=M/O$.  Since $\Inn(S)\le O$,

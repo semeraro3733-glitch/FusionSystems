@@ -153,7 +153,9 @@ FS38_ClosureForGroup := function( S )
         return rec( status := cheap.status, reason := cheap.reason, time := Runtime() - t );
     fi;
     cands := List( cheap.cands, c -> c.E );
-    pipe := ProtoEssentialSubgroups( S, rec( candidates := cands ) ).sreps;
+    # the list used by the pipeline (package 1.1.0: Aut(S)-orbits leaving the
+    # candidate list discarded; closure := false gives this in 1.1.1)
+    pipe := ProtoEssentialSubgroups( S, rec( candidates := cands, closure := false ) ).sreps;
     cl := FS38_Closure( S, cands );
     # the classes of C* not among the pipeline's classes
     pinv := List( pipe, x -> FS_SubgroupInvariants( S, x ) );

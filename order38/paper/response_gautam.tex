@@ -1,0 +1,147 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[margin=2.6cm]{geometry}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\E}{\mathcal{E}}
+\newcommand{\Aut}{\mathrm{Aut}}
+\newcommand{\Out}{\mathrm{Out}}
+\newcommand{\Z}{\mathrm{Z}}
+\newcommand{\lib}[1]{\texttt{#1}}
+\newcommand{\gen}[1]{\langle #1\rangle}
+\title{Reply to Pete Gautam's comments on the $3^8$ classification}
+\date{6 November 2026}
+\begin{document}
+\maketitle
+
+Thank you for the careful reading.  You are right about the statement of
+your theorem, and we have corrected it.  Below we explain what the
+correction affects, why the classification is unchanged, and what we
+computed to make sure.  References are to the revised paper.
+
+\section*{1. The statement of your Theorem 3.6}
+Our Theorem~3.2 claimed that every essential subgroup is $S$-conjugate to
+some $C_S(xA/A)$.  It now reads as in your paper: an essential subgroup $E$
+of a saturated $\F$ is $\F$-conjugate to a member $E_0=C_S(xA/A)$ of the
+list $\mathcal C(S)$, and $E_0$ is essential in the saturated subsystem
+$SC_\F(A)$.  We also say that no example is known where $S$-conjugacy fails,
+and we include your $C_3\wr C_3$ example of the closure step.
+
+The second half of your statement is what makes our pipeline sound.  Since
+$E_0$ is essential in a saturated fusion system on $S$, it satisfies every
+necessary condition we impose.  So filtering $\mathcal C(S)$ by those
+conditions loses none of the subgroups $E_0$.  Write $\mathcal C_T(S)$ for
+the filtered list (our ``candidates'').  What can fail is only that $E$
+itself, the fully normalised member of the $\F$-class, is not $S$-conjugate
+to a member of $\mathcal C_T(S)$.
+
+\section*{2. Which steps used $S$-conjugacy}
+We went through every place where the computation used the list of
+candidates.  They fall into two kinds.
+
+\emph{Steps that are correct with $\F$-conjugacy.}  Two of the rejection
+tests only need your theorem as stated.  They are now Lemma~3.4(a),(b) of
+the paper, with proofs.
+\begin{itemize}
+\item \emph{No candidate} ($1\,308\,560$ groups).  If $\mathcal C_T(S)$ is
+  empty there is no essential subgroup at all, directly from your theorem.
+\item \emph{A characteristic subgroup in all candidates} ($80\,665$ groups in
+  Stage~1a).  Suppose $W$ is characteristic in $S$, and contained and
+  characteristic in every member of $\mathcal C_T(S)$.  Then $W\trianglelefteq\F$.
+  The proof decomposes an $\F$-isomorphism $E_0\to E$ by Alperin's theorem.
+  Each factor is an automorphism of $S$, of an essential subgroup of larger
+  order, or of the intermediate image itself.  By descending induction on
+  $|E|$, each factor maps $W$ onto $W$.  So $W\le E$, and $W$ is
+  characteristic in $E$, being the image of a characteristic subgroup of
+  $E_0$.
+\end{itemize}
+
+\emph{Steps that need the list up to $S$-conjugacy.}  The remaining
+decisions use the list $\mathcal P$ of proto-essential subgroups as a
+complete list up to $S$-conjugacy.
+\begin{itemize}
+\item the $1\,747$ groups rejected because their only candidate is normal in
+  $S$;
+\item the Stage~1b tests on the $4\,976$ survivors of Stage~1a;
+\item Stage~2 on the $1\,672$ groups that survive Stage~1b, including the
+  argument for \lib{1396034}--\lib{1396036}.
+\end{itemize}
+Here there was a genuine gap.  Our package formed $\mathcal P$ from the
+$\Aut(S)$-orbits of the candidates.  It discarded every orbit that contains a
+subgroup outside the candidate list.  That is justified only under
+$S$-conjugacy.
+
+\section*{3. The closure computation}
+We implemented your Algorithm~3.9 and ran it on all $6\,723$ groups of the
+second kind.  It processes the list in decreasing order, adds
+$\Aut(S)$-orbits of proto-essential subgroups to $\mathcal C^*$, and adds
+the $S$-centric $\Aut(X)$-images of $E_0$ for proto-essential overgroups
+$X\in\mathcal C^*$.  By your Corollary~3.10, $\mathcal C^*$ contains every
+essential subgroup up to $S$-conjugacy.
+
+Every new subgroup produced by the closure was tested with all our
+conditions: those of Stage~1a and those of the package.  This matters.  On
+\lib{23206}, \lib{23207} and \lib{23218} the package's conditions alone admit
+some $\Aut(X)$-images of order $3^6$ with $N_S(U)=S$ and $\Out_S(U)\cong3^2$.
+These are excluded by Stage~1a: $\Out_S(U)\cong3^2$ forces $5\mid|\Aut(U)|$,
+but $|\Aut(U)|=2^9\cdot3^{15}\cdot13$.
+
+The result is that $\mathcal C^*$ is exactly the list used in the
+computation, for every one of the $6\,723$ groups.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+ & survivors of Stage 1a & single normal candidate\\
+\midrule
+groups & $4\,976$ & $1\,747$\\
+$S$-classes in the list used & $12\,137$ & $1\,747$\\
+$S$-classes in $\mathcal C^*$ & $12\,137$ & $1\,747$\\
+groups with a containment $E_0^s<X$ & $4\,391$ & $0$\\
+containments processed & $11\,886$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+No $\Aut(S)$-orbit of candidates leaves the candidate list, so the discarding
+step never fired.  The closure step was exercised in $4\,391$ groups, and it
+never produced a proto-essential subgroup outside the list.  For the $1\,747$
+groups with a single normal candidate $E$ we get $\mathcal C^*=\{E\}$, which
+is what the rejection needs.  The whole check took $7.3$ CPU hours.
+
+So the lists used by the reduction and by Stage~2 were complete after all,
+and all results of the paper stand: $16$ groups, $305$ systems, $101$
+realised and $204$ exotic.
+
+\section*{4. Further checks}
+\begin{itemize}
+\item We reran the classification for orders $3^4$, $3^5$ and $3^6$ with the
+  closure switched on.  It reproduces the Parker--Semeraro counts.
+  The counts are $15$, $16$ and $70$ systems, as before.
+\item The systems found on the direct products are matched one-to-one with
+  products, diagonal subsystems and systems of wreath type built from the
+  factors.  A missing essential subgroup on a product would have shown up as
+  a construction without a matching system.
+\item On the groups with systems the closure did find overgroup containments
+  of the kind in your $C_3\wr C_3$ example.  On \lib{2221}, for instance,
+  pearls lie inside extraspecial candidates.  The closure never produced a
+  proto-essential subgroup outside our list.
+\end{itemize}
+
+\section*{5. Semi-characteristic subgroups}
+Thank you for the suggestion.  Remark~4.3 of the revised paper records your
+observation, with a proof.  Call $A\le E$ semi-characteristic if it is
+invariant under $O^p(O^{p'}(\Aut(E)))$.  Then (R3) and (R5) hold for a
+subgroup $W$ that is normal in $S$ and semi-characteristic in every member
+of $\mathcal P$.  The proof replaces $W$ by
+$H=\gen{W\beta:\beta\in\Aut_\F(S)}$.  The Frattini argument reduces the
+invariance of $H$ under $\Aut_\F(E)$ to $O^{p'}(\Aut_\F(E))$ and to
+extensions to $N_S(E)$, which are handled by induction.  We have not used
+it in the computation.  It would reject some groups earlier but cannot
+change the outcome.
+
+\section*{6. Software}
+\sloppy Version 1.1.1 of \textsf{FusionSystems} computes $\mathcal C^*$ in
+\texttt{ProtoEssentialSubgroups}, through the new function
+\texttt{FS\_GautamClosure}, instead of discarding orbits.  The script
+\texttt{closure\_check.g} in \texttt{order38/scripts}, with its output in
+\texttt{order38/data/closure}, records the verification for every group.
+
+\end{document}

@@ -11,7 +11,9 @@
   
   [33X[0;0Ya  central  series of the [22Xp[122X-group [3XS[103X with all factors of order [22Xp[122X refining the
   lower  central  series,  and the list of the subgroups [22XC_S(xA/A)[122X of Gautam's
-  theorem.[133X
+  theorem.  By  that  theorem  every  essential subgroup of a saturated fusion
+  system   [22XF[122X   on   [3XS[103X  is  [22XF[122X-conjugate  (not  necessarily  [22XS[122X-conjugate)  to  a
+  proto-essential member of this list.[133X
   
   [1X3.1-2 ProtoEssentialSubgroups[101X
   
@@ -20,9 +22,15 @@
   [33X[0;0Yreturns   a   record   with   components  [10Xautreps[110X  (representatives  of  the
   [22XAut(S)[122X-classes  of  proto-essential  subgroups),  [10Xsreps[110X  (representatives of
   their [22XS[122X-classes), [10Xlabel[110X and [10Xpath[110X ([10Xsreps[i][110X is the image of [10Xautreps[label[i]][110X
-  under  the  automorphism  [10Xpath[i][1][110X conjugated by [10Xpath[i][2][110X). With [10Xopts :=
-  rec(  exhaustive  :=  true )[110X all [22XS[122X-centric subgroups are examined instead of
-  Gautam's candidates.[133X
+  under  the automorphism [10Xpath[i][1][110X conjugated by [10Xpath[i][2][110X). The candidates
+  passing  the tests are closed under [22XAut(S)[122X and under the automorphism groups
+  of    proto-essential   overgroups   (Gautam's   Algorithm   3.9,   function
+  [10XFS_GautamClosure[110X),  so  that  every  essential  subgroup  of every saturated
+  fusion  system  on  [3XS[103X is [22XS[122X-conjugate to a member of [10Xsreps[110X. With [10Xopts := rec(
+  exhaustive  :=  true  )[110X  all  [22XS[122X-centric  subgroups  are  examined instead of
+  Gautam's  candidates;  [10Xclosure  :=  false[110X  switches the closure off (version
+  1.1.0  and earlier discarded instead the [22XAut(S)[122X-orbits leaving the candidate
+  list).[133X
   
   [4X[32X  Example  [32X[104X
     [4X[25Xgap>[125X [27XS := SylowSubgroup( PSU( 4, 3 ), 3 );;  S := Image( IsomorphismPcGroup( S ) );;[127X[104X

@@ -461,7 +461,9 @@ saturated with these essential subgroups); if this fails the result is \texttt{f
 }\hfill{\scriptsize (function)}}\\
 
 
- a central series of the $p$\texttt{\symbol{45}}group \mbox{\texttt{\mdseries\slshape S}} with all factors of order $p$ refining the lower central series, and the list of the subgroups $C_S(xA/A)$ of Gautam's theorem. }
+ a central series of the $p$\texttt{\symbol{45}}group \mbox{\texttt{\mdseries\slshape S}} with all factors of order $p$ refining the lower central series, and the list of the subgroups $C_S(xA/A)$ of Gautam's theorem. By that theorem every essential subgroup of a saturated
+fusion system $F$ on \mbox{\texttt{\mdseries\slshape S}} is $F$\texttt{\symbol{45}}conjugate (not necessarily $S$\texttt{\symbol{45}}conjugate) to a proto\texttt{\symbol{45}}essential member
+of this list. }
 
  
 
@@ -473,8 +475,9 @@ saturated with these essential subgroups); if this fails the result is \texttt{f
 }\hfill{\scriptsize (function)}}\\
 
 
- returns a record with components \texttt{autreps} (representatives of the $Aut(S)$\texttt{\symbol{45}}classes of proto\texttt{\symbol{45}}essential subgroups), \texttt{sreps} (representatives of their $S$\texttt{\symbol{45}}classes), \texttt{label} and \texttt{path} (\texttt{sreps[i]} is the image of \texttt{autreps[label[i]]} under the automorphism \texttt{path[i][1]} conjugated by \texttt{path[i][2]}). With \texttt{opts := rec( exhaustive := true )} all $S$\texttt{\symbol{45}}centric subgroups are examined instead of Gautam's
-candidates. 
+ returns a record with components \texttt{autreps} (representatives of the $Aut(S)$\texttt{\symbol{45}}classes of proto\texttt{\symbol{45}}essential subgroups), \texttt{sreps} (representatives of their $S$\texttt{\symbol{45}}classes), \texttt{label} and \texttt{path} (\texttt{sreps[i]} is the image of \texttt{autreps[label[i]]} under the automorphism \texttt{path[i][1]} conjugated by \texttt{path[i][2]}). The candidates passing the tests are closed under $Aut(S)$ and under the automorphism groups of proto\texttt{\symbol{45}}essential
+overgroups (Gautam's Algorithm 3.9, function \texttt{FS{\textunderscore}GautamClosure}), so that every essential subgroup of every saturated fusion system on \mbox{\texttt{\mdseries\slshape S}} is $S$\texttt{\symbol{45}}conjugate to a member of \texttt{sreps}. With \texttt{opts := rec( exhaustive := true )} all $S$\texttt{\symbol{45}}centric subgroups are examined instead of Gautam's
+candidates; \texttt{closure := false} switches the closure off (version 1.1.0 and earlier discarded instead the $Aut(S)$\texttt{\symbol{45}}orbits leaving the candidate list). 
 \begin{Verbatim}[commandchars=!@|,fontsize=\small,frame=single,label=Example]
   !gapprompt@gap>| !gapinput@S := SylowSubgroup( PSU( 4, 3 ), 3 );;  S := Image( IsomorphismPcGroup( S ) );;|
   !gapprompt@gap>| !gapinput@r := ProtoEssentialSubgroups( S );;|

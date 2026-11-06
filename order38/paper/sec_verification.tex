@@ -32,6 +32,23 @@
   survivors of Stage~1b, and a complete second run with GAP~4.16.  Wherever both
   have a result they agree: the same survivors of Stage~1b, and the same numbers
   of systems on the $1\,508$ groups.
+\item \emph{The closure of the candidates.}  For the $4\,976$ survivors of
+  Stage~1a and the $1\,747$ groups rejected in Stage~1a because their only
+  candidate is normal in $S$, the set $\mathcal C^*$ of
+  Lemma~\ref{lem:gautamuse}(c) was computed with the conditions of
+  Lemma~\ref{lem:R2}, of Stage~1a and of \textsf{FusionSystems} applied to
+  every new subgroup (\texttt{scripts/closure\_check.g}; output
+  \texttt{data/closure/}).  For each group $\mathcal C^*$ equals the list
+  used in the computation: no $\Aut(S)$-orbit of candidates leaves the list,
+  and the $11\,886$ containments of an $S$-conjugate of a candidate in a larger
+  candidate, in $4\,391$ groups, give no new proto-essential subgroup.  The
+  $\Aut(X)$-images are tested with all conditions of Stage~1a and of the
+  package: the package conditions alone would admit, for \lib{23206},
+  \lib{23207} and \lib{23218}, some normal subgroups of order $3^6$ with
+  $\Out_S(U)\cong3^2$, which Lemma~\ref{lem:R2}(f) excludes ($5\nmid|\Aut(U)|$).
+  The check took $7.3$ CPU hours.  With version 1.1.1 of the package (closure
+  switched on) the classification for orders $3^4$, $3^5$, $3^6$ was repeated
+  and again gives $15$, $16$ and $70$ systems.
 \item \emph{Completeness.}  Every library number $1,\dots,1\,396\,077$ occurs
   exactly once in the output of Stage~1a, without errors; every survivor of
   Stage~1a has a result in Stage~1b; every survivor of Stage~1b has a result in
