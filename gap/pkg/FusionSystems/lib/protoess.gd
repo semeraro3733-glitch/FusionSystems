@@ -8,5 +8,7 @@
 DeclareGlobalFunction( "RefinedLowerCentralSeries" );
 DeclareGlobalFunction( "CentralSeriesCentralizers" );
 DeclareGlobalFunction( "ProtoEssentialSubgroups" );
+DeclareGlobalFunction( "FS_IsProtoEssentialByTests" );
+DeclareGlobalFunction( "FS_GautamClosure" );
 DeclareGlobalFunction( "FS_AutOrbitsOnSubgroupClasses" );
 DeclareGlobalFunction( "FS_CentricSubgroupClasses" );

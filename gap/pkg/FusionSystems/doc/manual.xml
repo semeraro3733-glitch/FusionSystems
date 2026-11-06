@@ -347,7 +347,10 @@ false
 <Description>
 a central series of the <M>p</M>-group <A>S</A> with all factors of order
 <M>p</M> refining the lower central series, and the list of the subgroups
-<M>C_S(xA/A)</M> of Gautam's theorem.
+<M>C_S(xA/A)</M> of Gautam's theorem.  By that theorem every essential
+subgroup of a saturated fusion system <M>F</M> on <A>S</A> is
+<M>F</M>-conjugate (not necessarily <M>S</M>-conjugate) to a proto-essential
+member of this list.
 </Description>
 </ManSection>
 
@@ -359,8 +362,15 @@ returns a record with components <C>autreps</C> (representatives of the
 (representatives of their <M>S</M>-classes), <C>label</C> and
 <C>path</C> (<C>sreps[i]</C> is the image of <C>autreps[label[i]]</C>
 under the automorphism <C>path[i][1]</C> conjugated by
-<C>path[i][2]</C>).  With <C>opts := rec( exhaustive := true )</C> all
-<M>S</M>-centric subgroups are examined instead of Gautam's candidates.
+<C>path[i][2]</C>).  The candidates passing the tests are closed under
+<M>Aut(S)</M> and under the automorphism groups of proto-essential
+overgroups (Gautam's Algorithm 3.9, function <C>FS_GautamClosure</C>), so
+that every essential subgroup of every saturated fusion system on <A>S</A>
+is <M>S</M>-conjugate to a member of <C>sreps</C>.  With
+<C>opts := rec( exhaustive := true )</C> all <M>S</M>-centric subgroups are
+examined instead of Gautam's candidates; <C>closure := false</C> switches
+the closure off (version 1.1.0 and earlier discarded instead the
+<M>Aut(S)</M>-orbits leaving the candidate list).
 <Example><![CDATA[
 gap> S := SylowSubgroup( PSU( 4, 3 ), 3 );;  S := Image( IsomorphismPcGroup( S ) );;
 gap> r := ProtoEssentialSubgroups( S );;

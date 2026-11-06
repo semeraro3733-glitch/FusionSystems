@@ -36,8 +36,12 @@ end );
 ##  RefinedLowerCentralSeries(S) contained in [S,S] (including A = 1) and
 ##  xA through representatives of the conjugacy classes of elements of
 ##  order p of S/A, without repetitions and without S itself.  By [Gautam,
-##  Theorem 3.6] every essential subgroup of a saturated fusion system on S
-##  is S-conjugate to one of these.
+##  Theorem 3.6] every essential subgroup E of a saturated fusion system F on
+##  S is F-conjugate (not necessarily S-conjugate) to one of these, E0 say,
+##  and E0 is proto-essential (it is essential in the saturated subsystem
+##  SC_F(A)).  ProtoEssentialSubgroups therefore closes the proto-essential
+##  members of this list under Aut(S) and under the automorphism groups of
+##  proto-essential overgroups (FS_GautamClosure, [Gautam, Algorithm 3.9]).
 ##
 InstallGlobalFunction( CentralSeriesCentralizers, function( S )
     local p, L, k, cands, i, q, Q, c, C, seenQ, x;
@@ -135,6 +139,112 @@ end );
 
 #############################################################################
 ##
+#F  FS_IsProtoEssentialByTests( <S>, <P> )
+##
+##  The necessary conditions used by ProtoEssentialSubgroups for a single
+##  subgroup P of S: P is S-centric, not cyclic, P < N_S(P), the cheap tests,
+##  the radical test, and Aut(P) is insoluble unless Out_S(P) is cyclic or
+##  quaternion.
+##
+InstallGlobalFunction( FS_IsProtoEssentialByTests, function( S, P )
+    local N;
+    if P = S or IsCyclic( P ) or not FS_IsCentricIn( S, P ) then return false; fi;
+    N := Normalizer( S, P );
+    if N = P then return false; fi;
+    if not FS_CheapProtoEssentialTest( S, P ) then return false; fi;
+    if not FS_RadicalTest( S, P ) then return false; fi;
+    if not FS_IsQuaternionOrCyclic( N / P ) and FS_AutIsSolvable( P ) then return false; fi;
+    return true;
+end );
+
+#############################################################################
+##
+#F  FS_GautamClosure( <S>, <reps>, <autgens>[, <test>] )
+##
+##  [Gautam, Algorithm 3.9 and Corollary 3.10] on S-classes.  reps is a list
+##  of S-class representatives containing, for every saturated fusion system
+##  F on S and every essential subgroup E of F, a subgroup F-conjugate to E
+##  (for instance the proto-essential members of CentralSeriesCentralizers,
+##  [Gautam, Theorem 3.6]); autgens generates Aut(S).  The function returns
+##  S-class representatives of a set C* of subgroups passing <test> (default
+##  FS_IsProtoEssentialByTests) which contains every essential subgroup of
+##  every saturated fusion system on S up to S-conjugacy:
+##
+##    while C is not empty: remove E0 of largest order from C; if E0 passes
+##    the test, add the S-classes of its Aut(S)-orbit to C*; for every
+##    non-abelian X in C* properly containing an S-conjugate Y of E0, add the
+##    S-centric members of the Aut(X)-orbit of Y to C.
+##
+##  (Only S-centric subgroups are added, since an F-conjugate of an essential
+##  subgroup is F-centric, and abelian X have no proper S-centric subgroups.)
+##  The proof is that of [Gautam, Corollary 3.10]: by Alperin's theorem an
+##  F-isomorphism E0 -> E is a composite of restrictions of automorphisms of
+##  S and of essential subgroups, those of order |E| being automorphisms of
+##  the intermediate image, and by induction on |S:E| the essential
+##  subgroups of larger order are already in C*.
+##
+InstallGlobalFunction( FS_GautamClosure, function( arg )
+    local S, reps, autgens, test, cls, add, queue, best, i, k, c, orb, j, a, img, pos, X, Nc, done, s, Y, AX,
+          orbX, U;
+    S := arg[1]; reps := arg[2]; autgens := arg[3];
+    if Length( arg ) > 3 then test := arg[4]; else test := FS_IsProtoEssentialByTests; fi;
+    cls := [];
+    add := function( U )
+        local q;
+        q := FS_ClassPosition( S, List( cls, x -> x.E ), List( cls, x -> x.inv ), U );
+        if q <> fail then return q[1]; fi;
+        Add( cls, rec( E := U, inv := FS_SubgroupInvariants( S, U ), proto := fail, star := false, queued := false ) );
+        return Length( cls );
+    end;
+    queue := [];
+    for U in reps do
+        k := add( U );
+        if not cls[k].queued then cls[k].queued := true; Add( queue, k ); fi;
+    od;
+    while Length( queue ) > 0 do
+        best := 1;
+        for i in [ 2 .. Length( queue ) ] do
+            if Size( cls[ queue[i] ].E ) > Size( cls[ queue[best] ].E ) then best := i; fi;
+        od;
+        k := Remove( queue, best );
+        c := cls[k];
+        if c.proto = fail then c.proto := test( S, c.E ); fi;
+        if c.proto then
+            orb := [ k ]; j := 1;
+            while j <= Length( orb ) do
+                for a in autgens do
+                    img := ImagesSet( a, cls[ orb[j] ].E );
+                    pos := add( img );
+                    if not pos in orb then Add( orb, pos ); fi;
+                od;
+                j := j + 1;
+            od;
+            for pos in orb do
+                cls[pos].star := true; cls[pos].proto := true; cls[pos].queued := true;
+            od;
+        fi;
+        for X in Filtered( cls, x -> x.star and Size( x.E ) > Size( c.E ) and not IsAbelian( x.E ) ) do
+            Nc := Normalizer( S, c.E );
+            done := [];
+            for s in RightTransversal( S, Nc ) do
+                Y := ConjugateSubgroup( c.E, s );
+                if not IsSubset( X.E, Y ) or Y in done then continue; fi;
+                AX := FS_AutHandle( X.E ).group;
+                orbX := Orbit( AX, Y, function( V, b ) return ImagesSet( b, V ); end );
+                Append( done, orbX );
+                for U in orbX do
+                    if not FS_IsCentricIn( S, U ) then continue; fi;
+                    pos := add( U );
+                    if not cls[pos].queued then cls[pos].queued := true; Add( queue, pos ); fi;
+                od;
+            od;
+        od;
+    od;
+    return List( Filtered( cls, x -> x.star ), x -> x.E );
+end );
+
+#############################################################################
+##
 #F  ProtoEssentialSubgroups( <S>[, <options>] )
 ##
 ##  The proto-essential subgroups of the p-group S: the subgroups P which
@@ -150,9 +260,14 @@ end );
 ##  already pass the cheap tests) are used instead.
 ##
 ##  Every test is invariant under Aut(S), so the tests needing Aut(P) are
-##  only applied once per Aut(S)-orbit of S-classes, and orbits which are
-##  not closed under Aut(S) (i.e. which contain subgroups failing the cheap
-##  tests) are discarded.
+##  only applied once per Aut(S)-orbit of S-classes.  By [Gautam, Theorem
+##  3.6] an essential subgroup need only be F-conjugate, not S-conjugate, to
+##  a member of CentralSeriesCentralizers(S); unless the option exhaustive
+##  is set, the candidates passing the tests are therefore closed under
+##  Aut(S) and under the automorphism groups of proto-essential overgroups
+##  (FS_GautamClosure, [Gautam, Algorithm 3.9]; option closure := false
+##  switches this off, which is only safe when the candidates are known to
+##  be closed already).
 ##
 ##  Returns a record with components
 ##    autreps   representatives of the Aut(S)-classes of proto-essentials,
@@ -165,7 +280,7 @@ InstallGlobalFunction( ProtoEssentialSubgroups, function( arg )
     local S, opts, p, exhaustive, cands, seen, seeninv, X, inv, x, pos, autgens, orb,
           autreps, sreps, label, path, k, i, keep, t, h, result, cheap;
     S := arg[1];
-    opts := rec( exhaustive := false, autgens := fail, candidates := fail );
+    opts := rec( exhaustive := false, autgens := fail, candidates := fail, closure := true );
     if Length( arg ) > 1 then
         for x in RecNames( arg[2] ) do opts.( x ) := arg[2].( x ); od;
     fi;
@@ -201,12 +316,28 @@ InstallGlobalFunction( ProtoEssentialSubgroups, function( arg )
     else
         autgens := GeneratorsOfGroup( FS_AutHandle( S ).group );
     fi;
+    if opts.closure and not opts.exhaustive then
+        # [Gautam, Algorithm 3.9]: close under Aut(S) and Aut(X) for
+        # proto-essential overgroups X (the result is closed under Aut(S))
+        X := FS_GautamClosure( S, X, autgens );
+        inv := List( X, x -> FS_SubgroupInvariants( S, x ) );
+        Info( InfoFusionSystems, 2, Length( X ), " S-classes after the closure (", Runtime() - t, " ms)" );
+    fi;
     orb := FS_AutOrbitsOnSubgroupClasses( S, X, inv, autgens );
     Info( InfoFusionSystems, 2, Length( orb.reps ), " Aut(S)-classes, of which ",
           Number( orb.dead, d -> d ), " are not closed under Aut(S) (", Runtime() - t, " ms)" );
     autreps := []; sreps := []; label := []; path := [];
     for k in [ 1 .. Length( orb.reps ) ] do
-        if orb.dead[k] then continue; fi;
+        if orb.dead[k] then
+            # cannot happen after the closure or in the exhaustive search; with
+            # closure := false the orbit is discarded (the earlier behaviour,
+            # correct only if every essential subgroup is S-conjugate to a
+            # candidate)
+            if opts.closure or opts.exhaustive then
+                Error( "ProtoEssentialSubgroups: an Aut(S)-orbit leaves the closed candidate list" );
+            fi;
+            continue;
+        fi;
         x := X[ orb.reps[k] ];
         if not FS_RadicalTest( S, x ) then continue; fi;
         if not FS_IsQuaternionOrCyclic( Normalizer( S, x ) / x ) then

@@ -1,5 +1,20 @@
 # Changes of the GAP package FusionSystems
 
+## 1.1.1 (6 November 2026)
+
+* `ProtoEssentialSubgroups`: Gautam's theorem gives the essential subgroups
+  only up to F-conjugacy (an essential subgroup is F-conjugate to a
+  proto-essential member of `CentralSeriesCentralizers(S)`), not up to
+  S-conjugacy.  The candidates passing the tests are now closed under
+  Aut(S) and under the automorphism groups of proto-essential overgroups
+  (`FS_GautamClosure`, Gautam's Algorithm 3.9), instead of discarding the
+  Aut(S)-orbits which leave the candidate list.  Option `closure := false`
+  restores the old behaviour.  New function `FS_IsProtoEssentialByTests`.
+  For the groups of order 3^8 the closure was computed separately for all
+  groups where the list of proto-essential subgroups is used and gives the
+  same lists (`order38/scripts/closure_check.g`), so the classification is
+  unchanged.
+
 ## 1.1.0 (4 November 2026)
 
 The version used for the classification of the saturated fusion systems on

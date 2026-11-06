@@ -39,6 +39,14 @@ With GAP and the package installed (see below):
    `python3 -I scripts/survivors_table.py`.
 4. The groups 1396034-1396036 (no Stage 2): `gap -q -b -l ";../gap"
    scripts/obstruction_1396034.g`.
+5. Completeness of the proto-essential subgroups under the correct
+   (F-conjugacy) form of Gautam's theorem: `sh scripts/run_closure.sh` runs
+   Gautam's Algorithm 3.9 (`scripts/closure_check.g`) on the Stage 1a
+   survivors and on the groups whose only candidate is normal in S
+   (`data/closure_ids_all.txt`); the output in `data/closure/part_*.txt` has
+   one line `id;status;|C|;|P|;|C*|;extra;missing;containments;...;ms` per
+   group, and `extra = missing = 0` means that the list used by the
+   pipeline is the closed list C*.
 
 A single group, e.g. the Sylow 3-subgroup of PSp(4,9):
 
