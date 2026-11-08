@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Independent check of the system tables of the paper (paper/tables/sys_*.tex).
 
-The generated LaTeX is parsed back (multicolumn spans and superscript marks
-included), and every row is checked:
+The generated LaTeX is parsed back (the S-classes of one F-class repeat the
+automiser with a common superscript letter; no cell may span columns), and
+every row is checked:
 
  1. against the Stage 2 data (data/stage2.txt): for every group the multiset
     of rows (|Out_F(S)|, multiset of (type of the essential subgroup,
@@ -28,14 +29,71 @@ spec = importlib.util.spec_from_file_location("pt", os.path.join(HERE, "paper_ta
 pt = importlib.util.module_from_spec(spec); spec.loader.exec_module(pt)
 
 # ------------------------------------------------------------ group orders
-ATOMS = {"D_8": 8, "\\mathrm{SD}_{16}": 16, "S_4": 24, "S_5": 120, "A_5": 60, "A_6": 360, "Q_8": 8,
-         "\\GL_2(3)": 48, "\\SL_2(3)": 24, "\\SL_2(9)": 720, "\\Alt(6)": 360}
+ATOMS = {"D_8": 8, "\\mathrm{SD}_{16}": 16, "S_4": 24, "S_5": 120, "S_6": 720, "A_5": 60, "A_6": 360, "Q_8": 8,
+         "\\GL_2(3)": 48, "\\SL_2(3)": 24, "\\SL_2(9)": 720, "\\Alt(6)": 360, "\\GL_2(9)": 5760,
+         "\\Gamma\\mathrmL_2(9)": 11520, "\\PSL_3(4)": 20160}
+
+
+# the quotients <delta, phi> = GammaL_2(9)/SL_2(9) = SD_16 and
+# <w, delta, phi> = N_{GL_6(3)}(Omega_3(9))/Omega_3(9) = 2 x SD_16 (Section
+# "The Sylow 3-subgroup of PSp4(9)"), as concrete groups: elements
+# (a, b, c) = w^a delta^b phi^c, phi w phi = w^3, delta central (dim 6), and
+# delta^i phi^j with phi delta phi = delta^3 (dim 4)
+def _mul4(x, y):
+    return ((x[0] + (3 ** x[1]) * y[0]) % 8, (x[1] + y[1]) % 2)
+
+
+def _mul6(x, y):
+    return ((x[0] + (3 ** x[2]) * y[0]) % 8, (x[1] + y[1]) % 2, (x[2] + y[2]) % 2)
+
+
+def _closure(gens, mul, one):
+    elts = {one}
+    frontier = [one]
+    while frontier:
+        new = []
+        for x in frontier:
+            for g in gens:
+                y = mul(x, g)
+                if y not in elts:
+                    elts.add(y); new.append(y)
+        frontier = new
+    return len(elts)
+
+
+def gen_order(words, dim):
+    """order of the subgroup <words> of the quotient for dim 4 (letters
+    \\delta, \\varphi) or dim 6 (\\omega, \\delta, \\varphi)"""
+    gens = []
+    for w in words:
+        x = (0, 0) if dim == 4 else (0, 0, 0)
+        for m in re.finditer(r"\\(omega|delta|varphi)(\^(\d+))?", w):
+            e = int(m.group(3)) if m.group(3) else 1
+            if dim == 4:
+                g = {"delta": (1, 0), "varphi": (0, 1)}[m.group(1)]
+                for _ in range(e):
+                    x = _mul4(x, g)
+            else:
+                g = {"omega": (1, 0, 0), "delta": (0, 1, 0), "varphi": (0, 0, 1)}[m.group(1)]
+                for _ in range(e):
+                    x = _mul6(x, g)
+        assert re.fullmatch(r"(\\(omega|delta|varphi)(\^\d+)?)+", w), w
+        gens.append(x)
+    if dim == 4:
+        return _closure(gens, _mul4, (0, 0))
+    return _closure(gens, _mul6, (0, 0, 0))
 
 
 def order(t):
-    """order of a group written in the Atlas-style TeX of the tables"""
-    t = t.replace(" ", "").replace("{:}", ":")
+    """order of a group written in the Atlas-style TeX of the tables:
+    products \times, extensions {:}, ., {\cdot}, powers, wreath products
+    A\wr k and A\wr S_n, the subgroups (A\times B)_{\triangle} of index 2,
+    [n] (a group of order n), and SL_2(9).\gen{...}, Alt(6).\gen{...} with
+    the generated subgroup of the quotient evaluated by gen_order"""
+    import math
+    t = t.replace(" ", "").replace("{:}", ":").replace("{\\cdot}", ".")
     pos = [0]
+    last = [None]
 
     def peek():
         return t[pos[0]] if pos[0] < len(t) else ""
@@ -55,8 +113,14 @@ def order(t):
                 v *= factor()
             elif t.startswith("\\wr", pos[0]):
                 pos[0] += 3
-                k = factor()
-                v = v ** k * {2: 2}[k]
+                m = re.match(r"S_(\d+)", t[pos[0]:])
+                if m:
+                    n = int(m.group(1)); pos[0] += len(m.group(0))
+                    v = v ** n * math.factorial(n)
+                else:
+                    m = re.match(r"\d+", t[pos[0]:])
+                    k = int(m.group(0)); pos[0] += len(m.group(0))
+                    v = v ** k * k
             else:
                 return v
 
@@ -69,6 +133,10 @@ def order(t):
             else:
                 e = int(peek()); pos[0] += 1
             v = v ** e
+        if t.startswith("_{\\triangle}", pos[0]):
+            pos[0] += len("_{\\triangle}")
+            assert v % 2 == 0
+            v //= 2
         return v
 
     def base():
@@ -82,13 +150,29 @@ def order(t):
         if c == "[":
             j = t.index("]", pos[0]); v = int(t[pos[0] + 1:j]); pos[0] = j + 1
             return v
-        m = re.match(r"\d+", t[pos[0]:])
+        if t.startswith("\\gen{", pos[0]):
+            depth, j = 0, pos[0] + 4
+            while True:
+                if t[j] == "{":
+                    depth += 1
+                elif t[j] == "}":
+                    depth -= 1
+                    if depth == 0:
+                        break
+                j += 1
+            words = t[pos[0] + 5:j].split(",")
+            pos[0] = j + 1
+            dim = {"\\SL_2(9)": 4, "A_6": 6}[last[0]]
+            return gen_order(words, dim)
+        m = re.match(r"\d+(_\d)?", t[pos[0]:])
         if m:
+            # an Atlas subscript (the extension PSL_3(4).2_3) does not change the order
             pos[0] += len(m.group(0))
-            return int(m.group(0))
+            return int(m.group(0).split("_")[0])
         for a in sorted(ATOMS, key=len, reverse=True):
             if t.startswith(a.replace(" ", ""), pos[0]):
                 pos[0] += len(a.replace(" ", ""))
+                last[0] = a
                 return ATOMS[a]
         raise ValueError("cannot parse %r at %d" % (t, pos[0]))
 
@@ -135,21 +219,16 @@ def parse_table(fname):
 
 def expand(cells, ncols):
     """class columns of a row: list of length ncols with (text, key) or None;
-    key identifies the F-class (a span, or a superscript letter)"""
+    key identifies the F-class (the superscript letter, or the column)"""
     out = []
-    k = 0
     for c in cells:
-        m = re.fullmatch(r"\\multicolumn\{(\d+)\}\{c\}\{\$(.*)\$\}", c)
-        if m:
-            n = int(m.group(1))
-            for _ in range(n):
-                out.append((m.group(2), "span%d" % k))
-            k += 1
+        if "\\multicolumn" in c:
+            err("a cell spans columns: %s" % c)
             continue
         if c == "--":
             out.append(None)
             continue
-        m = re.fullmatch(r"\$(.*)\^\{\\mathrm\{([a-h])\}\}\$", c)
+        m = re.fullmatch(r"\$(.*)\\,\{\}\^\{\\mathrm\{([a-h])\}\}\$", c)
         if m:
             out.append((m.group(1), "mark" + m.group(2)))
             continue
@@ -172,6 +251,21 @@ def fclasses(entries):
         cl[key][0].append(i)
         assert cl[key][1] == text, (entries, key)
     return cl
+
+
+# two systems with the same entries in their table (they differ in
+# Aut_F(S) as a subgroup of Aut(S); data/automisers/inspect_704148_pair.txt)
+SAME_ROWS = {("sys_band704.tex", 704148): [("3", "4")]}
+
+
+def check_duplicates(fname, rows, first, key=None):
+    """no two rows agree in the cells from position first on"""
+    seen = collections.defaultdict(list)
+    for cells in rows:
+        seen[tuple(cells[first:])].append(cells[first - 1] if first else "")
+    dups = [tuple(v) for v in seen.values() if len(v) > 1]
+    if sorted(dups) != sorted(SAME_ROWS.get((fname, key), [])):
+        err("%s %s: rows with the same entries: %s" % (fname, key or "", dups))
 
 
 # ------------------------------------------------------------ Stage 2
@@ -204,6 +298,7 @@ def check_product(n):
     ncols = len(cols)
     assert len(head) == ncols + 4, (fname, head)
     f1, f2 = factor_lookup(L1), factor_lookup(L2)
+    check_duplicates(fname, rows, 1)
     got = collections.Counter()
     nreal = 0
     for cells in rows:
@@ -279,6 +374,7 @@ def check_a18():
     cols = [(1, "E"), (2, "E"), (1, "A"), (2, "A"), (1, "V"), (2, "V"), (3, "E3")]
     TYPE = dict(pt.TYPES[(n, 1)]); TYPE["E3"] = "3^6"
     head, rows = parse_table("sys_528387.tex")
+    check_duplicates("sys_528387.tex", rows, 1)
     f = factor_lookup(pt.W)
     got = collections.Counter()
     nreal = 0
@@ -327,6 +423,7 @@ def check_a18():
 def check_simple_table(fname, n, colnames, typemap, outcol=1, firstclass=2, lastextra=1, multi=False):
     """tables with one row per system: number, Out, class columns, realised"""
     head, rows = parse_table(fname)
+    check_duplicates(fname, rows, 1)
     got = collections.Counter()
     nreal = 0
     for cells in rows:
@@ -359,6 +456,7 @@ def check_tabular(fname, groups, ncls, typemap):
             cur = int(m.group(1))
         by[cur].append(cells)
     for n in groups:
+        check_duplicates(fname, by[n], 2, n)
         got = collections.Counter()
         for cells in by[n]:
             entries = expand(cells[3:3 + ncls], ncls)

@@ -3,7 +3,8 @@
 gltables.g and gl_c3_tables.g as GAP StructureDescription strings in
 \\texttt) in the notation of the paper: C2 x SL(2,3) -> 2\\times\\SL_2(3),
 SL(2,9) : QD16 -> \\SL_2(9){:}\\mathrm{SD}_{16}, C2 x C2 x S6 -> 2^2\\times S_6,
-and the Sylow types $C3$ -> $C_3$.  Idempotent.
+the Sylow types $C3$ -> $C_3$, and a cell "none" spanning a row -> dashes.
+Idempotent.
 
     python3 -I scripts/gl_tables_tex.py
 """
@@ -98,6 +99,14 @@ def main():
         s = re.sub(r"\$C(\d+)\$", r"$C_{\1}$", s)
         # parentheses around a single power are not needed: (2^3){:}4 -> 2^3{:}4
         s = re.sub(r"\((\d+\^\d+)\)", r"\1", s)
+        # a Sylow type without such a subgroup H: a dash in each column, not a
+        # cell "none" spanning the row
+        k = s.count("\\multicolumn{6}{l}{none}")
+        s = s.replace("\\multicolumn{6}{l}{none}", " & ".join(["--"] * 6))
+        if k or re.search(r"& -- & -- & -- & -- & --\\\\", s):
+            note = "  A row of dashes: $T$ is the Sylow $3$-subgroup of no such $H$."
+            s = re.sub(r"(the dimensions of the composition factors of the natural module\)\.)(\}\\label)",
+                       lambda m: m.group(1) + (note if note not in s else "") + m.group(2), s, count=1)
         open(path, "w").write(s)
         print(fn, n[0], "names converted")
 

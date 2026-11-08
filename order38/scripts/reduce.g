@@ -7,9 +7,13 @@
 ##  O_3(F) = 1 and O^3(F) = F only if
 ##   (R1) |S : Z(S)| > 9                              [Parker-Semeraro, Lemma 7.1]
 ##   (R2) S has a "cheap proto-essential" subgroup E: by [Gautam, Thm 3.6]
-##        every essential subgroup is S-conjugate to some C_S(xA/A), A a term
-##        of a central series refining the lower central series with A <= S',
-##        xA of order 3 in S/A; and an essential E is S-centric, E < N_S(E),
+##        every essential subgroup is F-conjugate to some E0 = C_S(xA/A), A a
+##        term of a central series refining the lower central series with
+##        A <= S', xA of order 3 in S/A, and E0 is essential in the saturated
+##        subsystem SC_F(A), so it satisfies the necessary conditions below
+##        (the closure of Gautam's Algorithm 3.9, closure_check.g, gives the
+##        essential subgroups up to S-conjugacy); and an essential E is
+##        S-centric, E < N_S(E),
 ##        Out_S(E) = N_S(E)/E is a Sylow 3-subgroup of a group with a strongly
 ##        3-embedded subgroup (so cyclic, elementary abelian, 3^{1+2}_+ or
 ##        Syl_3(U3(9))), |E/Phi(E)| >= |Out_S(E)|^2, and (F-radical) no
@@ -688,8 +692,11 @@ FS38_Cheap := function( S )
     od;
     FS38_Timers.charS := FS38_Timers.charS + Runtime() - t;
     # (R3a) a single candidate E, normal in S.  Every essential subgroup of
-    # a saturated fusion system F on S with O_3(F) = 1 is S-conjugate to a
-    # candidate, hence equal to E; Aut_F(S) permutes the essential
+    # a saturated fusion system F on S with O_3(F) = 1 is F-conjugate to a
+    # candidate [Gautam, Thm 3.6], and S-conjugate to one since the closure
+    # of the candidates is the candidate list (closure_check.g: the closure
+    # of {E} is {E} for all 1747 groups rejected here), hence equal to E;
+    # Aut_F(S) permutes the essential
     # subgroups, so E is invariant under Aut_F(S) and under Aut_F(E), and
     # E <= O_3(F) by Alperin's theorem (with no essential subgroup at all,
     # S <= O_3(F)).  Checked after (R3), (R3') so that their reasons are kept.

@@ -2,9 +2,10 @@
 """The tables of Section "The fusion systems" of the paper, in the style of
 Parker--Semeraro: a summary table (one row per group) and one table per group
 whose columns are the S-classes of proto-essential subgroups (entry: Out_F(E),
-or -- when the subgroup is not essential; an F-class consisting of several
-S-classes spans their columns), followed by the construction (for direct
-products) and a realising group.
+or -- when the subgroup is not essential; the S-classes of an F-class
+consisting of several S-classes repeat its automiser, with a superscript
+letter common to them), followed by the construction (for direct products)
+and a realising group.
 
 Sources:
   * data/stage2.txt          the systems found by Stage 2 (for every group),
@@ -71,7 +72,7 @@ def gap_to_tex_atom(p):
         # two groups of order 192 have this description: W(D_4) = 2^3:S_4 = SmallGroup(192,1493)
         # and Q_8:S_4 = SmallGroup(192,1494) (scripts: the automisers on C_3 x W); ambiguous
         "(((C2 x C2 x C2) : (C2 x C2)) : C3) : C2": "[192]",
-        "((((C2 x C2 x C2 x C2) : C2) : C2) : C3) : C2": "2^4{:}S_4",
+        "((((C2 x C2 x C2 x C2) : C2) : C2) : C3) : C2": "2\\wr S_4",
         "(C2 x C2 x SL(2,3)) : C2": "(2^2\\times\\SL_2(3)){:}2",
         "(SL(2,3) : Q8) : C2": "(\\SL_2(3){:}Q_8){:}2",
         "(SL(2,3) : C4) : C2": "(\\SL_2(3){:}4){:}2",
@@ -121,7 +122,46 @@ def tex_product(atoms):
                 out.append("(%s)^%d" % (a, c))
         else:
             out.append(a)
+    if len(out) > 1:
+        # an extension or wreath product as a direct factor is bracketed:
+        # D_8\times(2\wr S_4), not D_8\times 2\wr S_4
+        out = ["(%s)" % a if is_composite(a) else a for a in out]
     return "\\times ".join(out)
+
+
+def is_composite(a):
+    """an atom which is an extension or a wreath product at top level (not
+    inside brackets): 2\\wr S_4, 2^3{:}S_4, (4\\times2){:}2, but not \\SL_2(3)"""
+    depth = 0
+    i = 0
+    while i < len(a):
+        if a.startswith("{:}", i) or a.startswith("{\\cdot}", i):
+            if depth == 0:
+                return True
+            i += 3 if a.startswith("{:}", i) else 7
+            continue
+        ch = a[i]
+        if ch in "({":
+            depth += 1
+        elif ch in ")}":
+            depth -= 1
+        elif depth == 0 and (ch == "." or a.startswith("\\wr", i)):
+            return True
+        i += 1
+    return False
+
+
+def strip_parens(p):
+    """(X) -> X when the brackets enclose the whole atom"""
+    if p.startswith("(") and p.endswith(")"):
+        depth = 0
+        for i, ch in enumerate(p):
+            depth += ch == "("
+            depth -= ch == ")"
+            if depth == 0 and i < len(p) - 1:
+                return p
+        return p[1:-1]
+    return p
 
 
 def canon(desc):
@@ -138,7 +178,9 @@ def canon(desc):
     return tuple(sorted(atoms))
 
 
-AMBIGUOUS = {"2^3{:}S_4": "[192]", "Q_8{:}S_4": "[192]"}
+# W(D_4) = 2^3:S_4 = SmallGroup(192,1493) and 2^3.S_4 = (2 wr S_4) meet SL_4(3)
+# = SmallGroup(192,1494), which GAP describes alike
+AMBIGUOUS = {"2^3{:}S_4": "[192]", "2^3{\\cdot}S_4": "[192]"}
 
 
 def canon_tex(tex):
@@ -155,7 +197,7 @@ def canon_tex(tex):
         if m:
             atoms += [m.group(1)] * int(m.group(2))
             continue
-        atoms.append(p)
+        atoms.append(strip_parens(p))
     return tuple(sorted(AMBIGUOUS.get(a, a) for a in atoms))
 
 
@@ -173,7 +215,7 @@ def tex_atoms(tex):
         if m:
             atoms += [m.group(1)] * int(m.group(2))
             continue
-        atoms.append(p)
+        atoms.append(strip_parens(p))
     return atoms
 
 
@@ -221,6 +263,87 @@ def read_borel():
         f = line.strip().split(";")
         if len(f) >= 3:
             res[int(f[0])] = int(f[2])
+    return res
+
+
+# ---------------------------------------------------------------- identified automisers
+# data/stage2.txt describes Out_F(E) only for |Out_F(E)| <= 2000; the larger
+# automisers on 704128, 704148, 704154 and 528387 were identified by
+# scripts/identify_automisers*.g (output copied to data/automisers/).
+AUTDIR = os.path.join(ROOT, "data", "automisers")
+ETYPE704 = {"3^6 (|Z|=9, cl 2, exp 3) #469": "E_1", "3^6": "E_2", "3^4": "E_3"}
+
+
+def tex_identified(name):
+    """a name of identify_automisers.g in TeX: SL_2(9).<delta^2, phi> ->
+    \SL_2(9).\gen{\delta^2,\varphi}, Alt(6).<w delta> -> A_6.\gen{\omega\delta}"""
+    special = {"SL_2(9)": "\\SL_2(9)", "SL_2(9).<delta> = GL_2(9)": "\\GL_2(9)",
+               "SL_2(9).<delta, phi> = GammaL_2(9)": "\\Gamma\\mathrm L_2(9)", "Alt(6).<1>": "A_6"}
+    if name in special:
+        return special[name]
+    m = re.fullmatch(r"(SL_2\(9\)|Alt\(6\))\.<(.*)>", name)
+    assert m, name
+    base = "\\SL_2(9)" if m.group(1) == "SL_2(9)" else "A_6"
+    gens = []
+    for g in m.group(2).split(", "):
+        w = ""
+        for tok in g.split(" "):
+            mm = re.fullmatch(r"(w|delta|phi)(\^(\d+))?", tok)
+            assert mm, name
+            w += {"w": "\\omega", "delta": "\\delta", "phi": "\\varphi"}[mm.group(1)]
+            if mm.group(3):
+                w += "^%s" % mm.group(3)
+        gens.append(w)
+    return "%s.\\gen{%s}" % (base, ",".join(gens))
+
+
+def read_identified_hs():
+    """|Out_F(E_2)| -> TeX for the two Henke--Shpectorov systems"""
+    res, cur = {}, None
+    for line in open(os.path.join(AUTDIR, "identify_automisers_hs.txt")):
+        m = re.match(r"704128 F\d+: \|Out_F\(E_2\)\| = (\d+), D = C2 \. PSL\(3,4\)", line)
+        if m:
+            cur = int(m.group(1))
+            continue
+        m = re.match(r"   M/Z\(D\) has the class data of L3\(4\)\.(2_\d|2\^2): true", line)
+        if m:
+            assert cur not in res, cur
+            res[cur] = "2{\\cdot}\\PSL_3(4).%s" % m.group(1)
+    assert sorted(res) == [80640, 161280], res
+    return res
+
+
+def read_identified():
+    """group -> list of systems (Out_F(S) TeX, |Out_F(S)|, [(E type, |Out_F(E)|, TeX)])"""
+    hs = read_identified_hs()
+    res = collections.defaultdict(list)
+    cur = None
+    for line in open(os.path.join(AUTDIR, "identify_automisers.txt")):
+        line = line.rstrip("\n")
+        m = re.match(r"(\d+) F(\d+): Out_F\(S\) = (.*) \(order (\d+)\)$", line)
+        if m:
+            cur = int(m.group(1))
+            res[cur].append((texgroup(m.group(3), int(m.group(4))), int(m.group(4)), []))
+            continue
+        m = re.match(r"   E = (.*) \[(\d+) S-class\(es\), N:E = (\d+)\]: \|Out_F\(E\)\| = (\d+), (.*) \(quotient .*\)$", line)
+        if m:
+            o = int(m.group(4))
+            name = hs[o] if m.group(5).startswith("D = C2 . PSL(3,4)") else tex_identified(m.group(5))
+            res[cur][-1][2].append((m.group(1), o, name))
+    return res
+
+
+def read_identified_a18():
+    """the systems on 528387 with E = 3^3 x 3^3 essential: list of
+    (Out_F(S) TeX, |Out_F(S)|, number of essential F-classes, |Out_F(E)|, TeX)"""
+    model = {"Mon": "2\\wr S_6", "WD": "2^5{:}S_6", "T": "2^5{\\cdot}S_6"}
+    res = []
+    for line in open(os.path.join(AUTDIR, "identify_automisers_a18.txt")):
+        m = re.match(r'528387 F\d+: Out_F\(S\) = (.*) \(order (\d+)\), (\d+) essential classes; E = 3\^6: '
+                     r'\|Out_F\(E\)\| = (\d+), isomorphic to \[ "(\w+)" \]$', line.rstrip("\n"))
+        if m:
+            res.append((texgroup(m.group(1), int(m.group(2))), int(m.group(2)), int(m.group(3)), int(m.group(4)),
+                        model[m.group(5)]))
     return res
 
 
@@ -274,12 +397,12 @@ BP_EXTRA = [(0, 2, 6, "\\PGU_3(8)"), (1, 3, 6, "\\PGU_3(8)")]   # (E_i, E_j, B_7
 C = [F("\\mathcal C_1", "2^2", [(("K",), GL), (("A4",), "2^3{:}S_4")], "\\mathrm P\\Omega_8^+(2)"),
      F("\\mathcal C_2", "2^2", [(("A4",), GL), (("A3",), GL)]),
      F("\\mathcal C_3", "2^2", [(("A4",), "2\\times A_5"), (("A3",), GL)]),
-     F("\\mathcal C_4", "2^2", [(("A4",), "Q_8{:}S_4"), (("A3",), GL)], "\\Alt(12)"),
+     F("\\mathcal C_4", "2^2", [(("A4",), "2^3{\\cdot}S_4"), (("A3",), GL)], "\\Alt(12)"),
      F("\\mathcal C_5", "2^2", [(("K",), "2\\times\\SL_2(3)"), (("A4",), "S_5")], "\\PSU_5(2)"),
      F("\\mathcal C_6", "2^3", [(("K",), "2\\times\\GL_2(3)"), (("A4",), "2\\times S_5")], "\\PSU_5(2){:}2"),
-     F("\\mathcal C_7", "2^3", [(("K",), "2\\times\\GL_2(3)"), (("A4",), "2^4{:}S_4")], "\\mathrm{SO}_8^+(2)"),
+     F("\\mathcal C_7", "2^3", [(("K",), "2\\times\\GL_2(3)"), (("A4",), "2\\wr S_4")], "\\mathrm{SO}_8^+(2)"),
      F("\\mathcal C_8", "2^3", [(("A4",), "2\\times S_5"), (("A3",), "2\\times\\GL_2(3)")]),
-     F("\\mathcal C_9", "2^3", [(("A4",), "2^4{:}S_4"), (("A3",), "2\\times\\GL_2(3)")], "\\Sym(12)")]
+     F("\\mathcal C_9", "2^3", [(("A4",), "2\\wr S_4"), (("A3",), "2\\times\\GL_2(3)")], "\\Sym(12)")]
 CCOLS = [("K", "K"), ("A4", "A_4"), ("A3", "A_3")]
 CP = [(0, 6), (2, 7), (3, 8), (4, 5)]
 
@@ -338,7 +461,7 @@ def constructions(n):
     def order_of(tex):
         # orders of the groups which occur as automisers
         tab = {"2": 2, "4": 4, "8": 8, "D_8": 8, "\\mathrm{SD}_{16}": 16, "S_4": 24, "S_5": 120, "A_5": 60,
-               GL: 48, SL: 24, "Q_8": 8, "2^3{:}S_4": 192, "2^4{:}S_4": 384, "Q_8{:}S_4": 192, "[192]": 192, "2^2\\wr2": 32}
+               GL: 48, SL: 24, "Q_8": 8, "2^3{:}S_4": 192, "2\\wr S_4": 384, "2^3{\\cdot}S_4": 192, "[192]": 192, "2^2\\wr2": 32}
         r = 1
         for a in canon_tex(tex):
             r *= tab[a]
@@ -373,9 +496,11 @@ def constructions(n):
         g2 = real2 if real2 else (L2[i2]["real"] if i2 is not None else None)
         if L1[i]["real"] and g2:
             real = "(%s\\times %s).2" % (L1[i]["real"], g2)
+        # the automisers in the product; the diagonal one has index 2 in it
+        ptexts = [mult(g, Fb["out"]) for cols, g in Fa["classes"]] + [mult(Fa["out"], g) for cols, g in Fb["classes"]]
         res.append({"kind": "diagonal", "name": "$(%s\\times %s)_{\\triangle}$" % (Fa["name"], Fb["name"]),
                     "out": None, "outorder": order_of(Fa["out"]) * order_of(Fb["out"]) // 2,
-                    "classes": cl, "real": real})
+                    "classes": cl, "real": real, "prodtexts": ptexts})
     for k, (i, j) in enumerate(P1):
         for l, (i2, j2) in enumerate(P2):
             if same and l < k:
@@ -499,35 +624,30 @@ def colhead(n, side, c):
     return "$%s\\times %s$" % (names[0], cn)
 
 
-def row_entries(cols, classes, marks=None):
-    """entries for the table columns: list of (span, text) with multicolumn
-    spans for F-classes of several adjacent S-classes; non-adjacent classes
-    get superscript marks"""
+def mark(text, letter):
+    """the entry of an S-class belonging to an F-class of several S-classes:
+    the automiser followed by the letter of the F-class"""
+    return "$%s\\,{}^{\\mathrm{%s}}$" % (text, letter)
+
+
+def row_entries(cols, classes):
+    """the entries of one row, one per column (S-class of proto-essential
+    subgroups): Out_F(E) for an essential S-class, -- otherwise.  The
+    S-classes of an F-class consisting of several S-classes all show its
+    automiser, followed by a superscript letter common to them (a, b, ...
+    in the order of the columns, in each row); no cell spans columns."""
     entry = {}
-    spans = []
-    mark_letters = iter("abcdefgh")
-    for ccols, text in classes:
+    letters = iter("abcdefgh")
+    for ccols, text in sorted(classes, key=lambda c: min(cols.index(x) for x in c[0])):
         pos = sorted(cols.index(c) for c in ccols)
-        if pos == list(range(pos[0], pos[0] + len(pos))):
-            spans.append((pos[0], len(pos), text))
+        assert not any(p in entry for p in pos), (cols, classes)
+        if len(pos) == 1:
+            entry[pos[0]] = "$%s$" % text
         else:
-            m = next(mark_letters)
+            m = next(letters)
             for p in pos:
-                spans.append((p, 1, "%s^{\\mathrm{%s}}" % (text, m)))
-    spans.sort()
-    out = []
-    i = 0
-    for start, ln, text in spans:
-        while i < start:
-            out.append("--"); i += 1
-        if ln == 1:
-            out.append("$%s$" % text)
-        else:
-            out.append("\\multicolumn{%d}{c}{$%s$}" % (ln, text))
-        i = start + ln
-    while i < len(cols):
-        out.append("--"); i += 1
-    return out
+                entry[p] = mark(text, m)
+    return [entry.get(i, "--") for i in range(len(cols))]
 
 
 def write_product_table(n, data):
@@ -542,8 +662,14 @@ def write_product_table(n, data):
     lines = []
     for num, (r, c, assign) in enumerate(matched, 1):
         classes = []
-        for (ccols, g, oo), e in zip(c["classes"], assign):
+        for k, ((ccols, g, oo), e) in enumerate(zip(c["classes"], assign)):
             text = g if g is not None else texgroup(e[3], e[4])
+            if text.startswith("[") and c["kind"] == "diagonal":
+                # not described by Stage 2 (order > 2000, or not a direct
+                # product of known groups): the subgroup of index 2 of the
+                # automiser A x B in the product (Section "Products"),
+                # written (A x B)_triangle
+                text = "(%s)_{\\triangle}" % c["prodtexts"][k]
             classes.append((ccols, text))
         ents = row_entries(cols, classes)
         out = c["out"] if c["out"] else texgroup(r[1], r[0])
@@ -560,7 +686,10 @@ def longtable(fname, caption, label, heads, lines, landscape=False, size="\\foot
         f.write("%% generated by scripts/paper_tables.py\n")
         if landscape:
             f.write("\\begin{landscape}\n")
-        f.write("{%s\\setlength{\\tabcolsep}{%s}\n\\begin{longtable}{%s}\n" % (size, "2.2pt" if landscape else "3.5pt", colspec))
+        # the wide tables: less space between the columns and around the
+        # binary operators (\times, {:} keeps its own spacing)
+        f.write("{%s\\setlength{\\tabcolsep}{%s}%s\n\\begin{longtable}{%s}\n"
+                % (size, "1.6pt" if landscape else "3.5pt", "\\medmuskip=2mu" if landscape else "", colspec))
         f.write("\\caption{%s}\\label{%s}\\\\\n" % (caption, label))
         head = "$\\F$ & $\\Out_\\F(S)$ & " + " & ".join(heads) + "\\\\"
         f.write("\\toprule\n%s\n\\midrule\n\\endfirsthead\n" % head)
@@ -580,16 +709,23 @@ def product_captions(n, nsys, nreal):
     L1, P1, C1, L2, P2, C2, same, label, names = PRODUCTS[n]
     base = ("The $%d$ systems on %s$=%s$ ($%d$ realised, $%d$ exotic): $\\Out_\\F(S)$, the essential "
             "subgroups with $\\Out_\\F(E)$ (one column per $S$-class of proto-essential subgroups; "
-            "an $\\F$-class of several $S$-classes spans their columns), the construction and a "
-            "realising group." % (nsys, lib(n), label, nreal, nsys - nreal))
+            "the $S$-classes of an $\\F$-class of several $S$-classes repeat its automiser and carry a "
+            "common superscript letter), the construction and a realising group."
+            % (nsys, lib(n), label, nreal, nsys - nreal))
     notes = {
         528389: "The subgroups $3^2\\le X$ and $3^{1+2}_+,3^3,3^2\\le W$ are those of Table~\\ref{tab:fact81}.",
         528391: "$V_1,V_2,V_3,3^{1+2}_+\\le Y$ and $3^{1+2}_+,3^3,3^2\\le W$ as in Table~\\ref{tab:fact81}.",
         528436: "$3^2\\le X$ as in Table~\\ref{tab:fact81}.",
         528438: "$V_1,V_2,V_3,3^{1+2}_+\\le Y$ and $3^2\\le X$ as in Table~\\ref{tab:fact81}.",
-        528472: "$V_1,V_2,V_3,3^{1+2}_+\\le Y$ as in Table~\\ref{tab:fact81}; in the rows of wreath type equal superscripts mark $S$-classes forming one $\\F$-class.",
-        798624: "$V_1,\\dots,V_4$ are the four subgroups of order $9$ of $3^{1+2}_+$ and $\\gamma_1,E,E',E'',V\\le B$ as in Table~\\ref{tab:fact27} ($E',E''$ the two $S$-classes of the class $E'$); $[n]$: a group of order $n$, the subgroup of index $2$ of the automiser of the product system.",
-        1387745: "$V_1,\\dots,V_4$ as in Table~\\ref{tab:prod798624}, $K,A_4,A_3\\le C$ as in Table~\\ref{tab:fact27}; $[n]$ as there.",
+        528472: "$V_1,V_2,V_3,3^{1+2}_+\\le Y$ as in Table~\\ref{tab:fact81}.",
+        798624: "$V_1,\\dots,V_4$ are the four subgroups of order $9$ of $3^{1+2}_+$ and $\\gamma_1,E,E',E'',V\\le B$ as in Table~\\ref{tab:fact27} ($E',E''$ the two $S$-classes of the class $E'$).",
+        1387745: ("$V_1,\\dots,V_4$ as in Table~\\ref{tab:prod798624}, $K,A_4,A_3\\le C$ as in Table~\\ref{tab:fact27}.  "
+                  "In the diagonal rows, $(A\\times B)_\\triangle$ is the subgroup of index $2$ of the automiser "
+                  "$A\\times B$ in the product which contains $A_0\\times B_0$, for the automisers $A_0$, $B_0$ in the "
+                  "two subsystems of index $2$, and neither $A$ nor $B$; the two groups "
+                  "$(D_8\\times(2\\wr S_4))_\\triangle$ (from $\\mathcal C_1<\\mathcal C_7$ and "
+                  "$\\mathcal C_4<\\mathcal C_9$) are not isomorphic, nor are the two groups "
+                  "$(\\mathrm{SD}_{16}\\times(2\\wr S_4))_\\triangle$."),
     }
     diag = (" $(\\F_a\\times\\F_b)_\\triangle$ denotes the diagonal subsystem of index $2$ of "
             "$\\F_a\\times\\F_b$ (Section~\\ref{sec:productsdef}), realised by the subgroup of index $2$ "
@@ -612,8 +748,14 @@ def write_products(stage2):
         caption = product_captions(n, nsys, nreal)
         land = len(heads) >= 6
         size = "\\scriptsize" if len(heads) >= 7 else ("\\footnotesize" if len(heads) >= 5 else "\\small")
+        colspec = None
+        if len(heads) >= 9:
+            # 798624: nine columns of automisers; the realising groups may
+            # take two lines (a break after \times)
+            size = "\\fontsize{7}{8.5}\\selectfont"
+            colspec = "c" * (len(heads) + 3) + ">{\\centering\\arraybackslash}p{2.2cm}"
         longtable("sys_%d.tex" % n, caption, "tab:prod%d" % n, heads + ["construction", "realised by"], lines,
-                  landscape=land, size=size)
+                  landscape=land, size=size, colspec=colspec)
         counts[n] = (nsys, nreal)
         print(n, nsys, "systems,", nreal, "realised; columns", len(heads))
     return counts
@@ -716,6 +858,8 @@ def write_a18(stage2):
             raise SystemExit("Alt(18): row %s has no construction; candidates %s" % (r, adj[i]))
     assert len(matchc) == len(cons) == 39, len(matchc)
     rowcon = {i: cons[j] for j, i in matchc.items()}
+    a18ident = read_identified_a18()
+    a18used = set()
     lines = []
     nreal = 0
     for i, (num, mark, out, classes, real) in enumerate(rows):
@@ -723,10 +867,20 @@ def write_a18(stage2):
         cl = []
         if c is None:
             # not of product type: E_i^{(2)} is one F-class of the two S-classes
-            # (both factors), E_3 the product of the base groups
+            # (both factors), E_3 the product of the base groups, whose
+            # automiser the record gives only by its order: it is taken from
+            # the identification (same Out_F(S), number of essential classes
+            # and order)
             for names, g in classes:
                 g = tex_old_to_atlas(g)
                 cc = tuple((2 if nm.endswith("'") else 1, ENAME[nm.rstrip("'")][0]) if nm != "E_3" else (3, "E3") for nm in names)
+                if g.startswith("["):
+                    assert names == ["E_3"], (num, names, g)
+                    hits = set(x[4] for x in a18ident if canon_tex(x[0]) == canon_tex(tex_old_to_atlas(out))
+                               and x[2] == len(classes) and x[3] == order_tex(g))
+                    assert len(hits) == 1, (num, out, g, hits)
+                    g = hits.pop()
+                    a18used.add(num)
                 cl.append((cc, g))
         else:
             # product, diagonal or wreath type: the columns (which factor) come
@@ -760,10 +914,13 @@ def write_a18(stage2):
             nreal += 1
         lines.append("%d & $%s$ & %s & %s & %s\\\\" % (num, tex_old_to_atlas(out), " & ".join(ents), cname, realtex))
     assert nreal == 27, nreal
+    assert len(a18used) == 4 and len(a18ident) == 4, (a18used, a18ident)
     caption = ("The $45$ systems on $\\Syl_3(\\Alt(18))=$\\lib{528387}$=W\\times W$ ($27$ realised, $18$ exotic); "
                "columns and notation as in Table~\\ref{tab:prod528472}, with $3^{1+2}_+,3^3,3^2\\le W$ as in "
-               "Table~\\ref{tab:fact81} and $3^3\\times3^3$ the product of the base groups; a dash in the construction "
-               "column marks the six systems which are not of product type.")
+               "Table~\\ref{tab:fact81} and $3^3\\times3^3$ the product of the base groups, on which the automisers "
+               "$2\\wr S_6$, $2^5{:}S_6=W(D_6)$ and $2^5{\\cdot}S_6=(2\\wr S_6)\\cap\\SL_6(3)$ act by signed permutation "
+               "matrices (Section~\\ref{sec:results}); a dash in the construction column marks the six systems which "
+               "are not of product type.")
     longtable("sys_528387.tex", caption, "tab:a18", heads + ["construction", "realised by"], lines,
               landscape=True, size="\\footnotesize")
     print(528387, len(rows), "systems,", nreal, "realised")
@@ -778,25 +935,62 @@ def texident_atlas(real):
     return real
 
 
+def record_order(g):
+    """orders of the automisers of the tables of record"""
+    m = re.fullmatch(r"\[(\d+)\]", g)
+    if m:
+        return int(m.group(1))
+    return {"\\SL_2(9)": 720, "\\SL_2(9){:}C_2": 1440, "\\Alt(6){:}C_4": 1440}[g]
+
+
+# Out_F(S) as described by GAP in the identification runs and as written in
+# the table of record (two descriptions of the same groups of order 64, 128)
+OUT_RECORD = {"(2\\times\\mathrm{SD}_{16}){:}2": "4{:}\\mathrm{SD}_{16}", "(8{:}Q_8){:}2": "8{:}\\mathrm{SD}_{16}"}
+
+
+def psp49_key(out, ess):
+    """a key of a system on Syl_3(PSp4(9)): Out_F(S) and the orders of the
+    automisers of E_1, E_2, E_3"""
+    return (pt_canon(out), tuple(sorted(ess)))
+
+
+def pt_canon(out):
+    return canon_tex(OUT_RECORD.get(out, out))
+
+
 def write_psp49():
     rows = parse_tex_table("psp49_systems.tex")
     assert len(rows) == 25
+    ident = read_identified()[704128]
+    assert len(ident) == 25
+    table = {}
+    for out, oo, ess in ident:
+        k = psp49_key(out, [(ETYPE704[t], o) for t, o, name in ess])
+        assert k not in table, k
+        table[k] = {ETYPE704[t]: name for t, o, name in ess}
     cols = [(1, "E_1"), (1, "E_2"), (1, "E_3")]
     heads = ["$E_1\\cong9^{1+2}$", "$E_2\\cong3^6$", "$E_3\\cong3^4$"]
     lines = []
     nreal = 0
+    used = set()
     for num, mark, out, classes, real in rows:
-        cl = [(tuple((1, nm) for nm in names), tex_old_to_atlas(g)) for names, g in classes]
+        out = tex_old_to_atlas(out)
+        k = psp49_key(out, [(names[0], record_order(g)) for names, g in classes])
+        names = table[k]
+        used.add(k)
+        cl = [(((1, nm[0]),), names[nm[0]]) for nm, g in classes]
         ents = row_entries(cols, cl)
         r = texident_atlas(real)
         if r not in ("exotic", "exotic (HS)"):
             nreal += 1
-        lines.append("%d & $%s$ & %s & %s\\\\" % (num, tex_old_to_atlas(out), " & ".join(ents), r))
-    assert nreal == 5
+        lines.append("%d & $%s$ & %s & %s\\\\" % (num, tex_product(tex_atoms(out)), " & ".join(ents), r))
+    assert nreal == 5 and len(used) == 25
     caption = ("The $25$ systems on $\\Syl_3(\\PSp_4(9))=$\\lib{704128} ($5$ realised, $20$ exotic): "
-               "$\\Out_\\F(S)$, the automisers of the essential subgroups among $E_1,E_2,E_3$ "
-               "(Section~\\ref{sec:psp49}; $[n]$: a group of order $n$ described in the text), and a "
-               "realising group.  HS: the two Henke--Shpectorov systems.")
+               "$\\Out_\\F(S)$, the automisers of the essential subgroups among $E_1,E_2,E_3$, and a "
+               "realising group.  $\\SL_2(9).\\gen{X}\\le\\Gamma\\mathrm L_2(9)$ and "
+               "$A_6.\\gen{X}\\le(8\\times\\PGL_2(9)){:}2$ are the subgroups generated by $\\SL_2(9)$, resp.\\ "
+               "$A_6\\cong\\Omega_3(9)$, and $X$, with $\\omega$, $\\delta$, $\\varphi$ as in "
+               "Section~\\ref{sec:psp49}; HS: the two Henke--Shpectorov systems.")
     longtable("sys_704128.tex", caption, "tab:psp49", heads + ["realised by"], lines, size="\\small")
     print(704128, len(rows), "systems,", nreal, "realised")
     return len(rows), nreal
@@ -834,7 +1028,8 @@ def write_maxclass(stage2):
         lines.append("%d & $%s$ & %s & %s\\\\" % (num, texgroup(od), " & ".join(ents), real))
     caption = ("The seven systems on \\lib{2221} ($3$ realised, $4$ exotic): $\\Out_\\F(S)$, the automisers of "
                "the essential subgroups among the rank two subgroups $V_1,V_2,V_3$ and $E\\cong3^{1+2}_+$ "
-               "(an entry spanning $V_2$ and $V_3$: one $\\F$-class of two $S$-classes), and realising groups.")
+               "(the two entries with a common superscript letter: one $\\F$-class of two $S$-classes), and "
+               "realising groups.")
     longtable("sys_2221.tex", caption, "tab:2221", heads + ["realised by"], lines, size="\\small")
     # 2223--2226
     lines = []
@@ -867,17 +1062,29 @@ def write_maxclass(stage2):
 
 def write_band704(stage2):
     lines = []
+    ident = read_identified()
     for n in (704148, 704154):
         t, rows = stage2[n]
+        # the identified automisers, by (Out_F(S), |Out_F(E)|); systems with
+        # the same key must have the same automiser
+        table = collections.defaultdict(set)
+        for out, oo, ess in ident[n]:
+            assert len(ess) == 1 and ess[0][0] == "3^4"
+            table[(canon_tex(out), ess[0][1])].add(ess[0][2])
+        assert len(ident[n]) == len(rows)
         for num, (oo, od, ess) in enumerate(rows, 1):
             assert len(ess) == 1 and ess[0][0] == "3^4"
+            names = table[(canon_tex(texgroup(od, oo)), ess[0][4])]
+            assert len(names) == 1, (n, num, names)
             lines.append("%s & %d & $%s$ & $%s$ & exotic\\\\" % (lib(n) if num == 1 else "", num, texgroup(od, oo),
-                                                             texgroup(ess[0][3], ess[0][4])))
+                                                             list(names)[0]))
     with open(os.path.join(OUT, "sys_band704.tex"), "w") as f:
         f.write("%% generated by scripts/paper_tables.py\n\\begin{table}[ht]\n\\centering\\small\n")
         f.write("\\caption{The eight systems on \\lib{704148} and \\lib{704154}, all exotic: $\\Out_\\F(S)$ and the "
-                "automiser of the only essential subgroup $E\\cong3^4$, the natural module of $\\SL_2(9)$ "
-                "($[2880]$: the group of order $2880$ of Section~\\ref{sec:psp49}).}\\label{tab:band704}\n")
+                "automiser of the only essential subgroup $E\\cong3^4$, the natural module of $\\SL_2(9)$, as a "
+                "subgroup $\\SL_2(9).\\gen{X}$ of $\\Gamma\\mathrm L_2(9)$ (Section~\\ref{sec:psp49}).  The systems "
+                "$3$ and $4$ on \\lib{704148} have the same entries; their groups $\\Aut_\\F(S)$ are not conjugate "
+                "in $\\Aut(S)$.}\\label{tab:band704}\n")
         f.write("\\begin{tabular}{ccccc}\n\\toprule\n$S$ & $\\F$ & $\\Out_\\F(S)$ & $\\Out_\\F(E)$ & \\\\\n\\midrule\n")
         for l in lines:
             f.write(l + "\n")
@@ -922,7 +1129,8 @@ def write_factors():
         f.write("\\caption{The systems on $W=C_3\\wr C_3$ ($3^3$ the base group, $3^2$ a self-centralising subgroup "
                 "meeting it in $\\Z(W)$), on $X=\\sg{81}{8}$ and on $Y=\\sg{81}{9}$ ($V_1,V_2,V_3$ the three $S$-classes "
                 "of rank two subgroups containing $\\Z(Y)$, $V_2$ and $V_3$ interchanged by the automiser of order $4$; "
-                "on $Y$ the table is that of \\lib{2221}, Table~\\ref{tab:2221}).  Pairs of index $2$: "
+                "on $Y$ the table is that of \\lib{2221}, Table~\\ref{tab:2221}).  Entries with a common superscript "
+                "letter: one $\\F$-class of several $S$-classes.  Pairs of index $2$: "
                 "$\\mathcal W_1<\\mathcal W_5$, $\\mathcal W_3<\\mathcal W_4$, $\\mathcal W_2<\\mathcal W_6$; "
                 "$\\mathcal X_1<\\mathcal X_2$; $\\mathcal Y_1<\\mathcal Y_5$, $\\mathcal Y_3<\\mathcal Y_6$, "
                 "$\\mathcal Y_2<\\mathcal Y_7$.}\\label{tab:fact81}\n")
@@ -937,7 +1145,10 @@ def write_factors():
                 "four systems of Ruiz--Viruel \\cite{RV04} with $O_3=1=O^3$), on $B=\\sg{243}{26}$ "
                 "($\\gamma_1=\\gamma_1(B)\\cong C_9^2$, $E\\cong E'\\cong E''\\cong3^{1+2}_+$ with $E'$, $E''$ interchanged by "
                 "$\\Aut(B)$, $V\\cong3^2$) and on $C=\\sg{243}{51}=C_3\\times W$ ($K\\cong3^{1+2}_+\\times C_3$, "
-                "$A_4=C_3\\times3^3$, $A_3=C_3\\times3^2$).  Pairs of index $2$: $\\mathcal E_1<\\mathcal E_3$, "
+                "$A_4=C_3\\times3^3$, $A_3=C_3\\times3^2$; the automisers $2\\wr S_4=W(B_4)$, $2^3{:}S_4=W(D_4)$ and "
+                "$2^3{\\cdot}S_4=(2\\wr S_4)\\cap\\SL_4(3)$ of $A_4\\cong3^4$ as in Section~\\ref{sec:results}).  "
+                "Entries with a common superscript letter: one "
+                "$\\F$-class of several $S$-classes.  Pairs of index $2$: $\\mathcal E_1<\\mathcal E_3$, "
                 "$\\mathcal E_2<\\mathcal E_4$; $\\mathcal C_1<\\mathcal C_7$, $\\mathcal C_3<\\mathcal C_8$, "
                 "$\\mathcal C_4<\\mathcal C_9$, $\\mathcal C_5<\\mathcal C_6$; on $B$ the only inclusions of index $2$ "
                 "are $\\F_B(\\PGU_3(8))<\\mathcal B_7$ with $O^3(\\F_B(\\PGU_3(8)))<\\F_B(\\PGU_3(8))$.}\\label{tab:fact27}\n")
@@ -1020,6 +1231,12 @@ def main():
     write_band704(stage2)
     write_factors()
     write_summary(stage2, stage1b, borel, counts)
+    # no group may be given by its order only, and no cell may span columns
+    for fn in sorted(os.listdir(OUT)):
+        if fn.startswith("sys_"):
+            text = open(os.path.join(OUT, fn)).read()
+            if re.search(r"\[\d+\]", text) or "\\multicolumn" in text:
+                raise SystemExit("%s: a group given by its order or a cell spanning columns" % fn)
 
 
 if __name__ == "__main__":

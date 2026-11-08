@@ -1,0 +1,14 @@
+704148 F1: |Out_F(S)| = 8; image on Z(S): C8, on S/Phi(S): C8, on S/N_S(E): C8, on N_S(E)/E: C4
+   |Aut_F(E)| = 720, E normal in S: false, S-classes of E: 9
+704148 F2: |Out_F(S)| = 16; image on Z(S): C8, on S/Phi(S): C8 x C2, on S/N_S(E): C8, on N_S(E)/E: C4
+   |Aut_F(E)| = 1440, E normal in S: false, S-classes of E: 9
+704148 F3: |Out_F(S)| = 16; image on Z(S): QD16, on S/Phi(S): QD16, on S/N_S(E): QD16, on N_S(E)/E: D8
+   |Aut_F(E)| = 1440, E normal in S: false, S-classes of E: 9
+704148 F4: |Out_F(S)| = 16; image on Z(S): QD16, on S/Phi(S): QD16, on S/N_S(E): QD16, on N_S(E)/E: D8
+   |Aut_F(E)| = 1440, E normal in S: false, S-classes of E: 9
+704148 F5: |Out_F(S)| = 32; image on Z(S): QD16, on S/Phi(S): C2 x QD16, on S/N_S(E): QD16, on N_S(E)/E: D8
+   |Aut_F(E)| = 2880, E normal in S: false, S-classes of E: 9
+# Aut_F(S) of F2 and F3 conjugate in Aut(S): false
+# Aut_F(S) of F2 and F4 conjugate in Aut(S): false
+# Aut_F(S) of F3 and F4 conjugate in Aut(S): false
+DONE

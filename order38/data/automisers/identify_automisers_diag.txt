@@ -1,0 +1,11 @@
+# 2 wr S_4: IdGroup [ 384, 5602 ]; W(D_4): [ 192, 1493 ]; 2 wr S_4 meet SL_4(3): [ 192, 1494 ]
+# SD_16 = SmallGroup(16,8): QD16, its D_8: D8
+(E_3 x C_7): (D_8 x 2wrS_4) over (2^2, W(D_4)): order 1536, centre C2 x C2, directly indecomposable true, abelian invariants [ 2, 2, 2 ]
+   StructureDescription: (((((C4 x C2 x C2 x C2) : C2) : C2) : C2) : C3) : C2 (recorded by Stage 2: ((((((C4 x C2) : C4) : C2) : C2) : C3) : C2) : C2)
+(E_3 x C_9): (D_8 x 2wrS_4) over (2^2, Q_8:S_4): order 1536, centre C2 x C2, directly indecomposable true, abelian invariants [ 2, 2, 2 ]
+   StructureDescription: ((((C2 x ((C2 x C2 x C2) : C4)) : C2) : C2) : C3) : C2 (recorded by Stage 2: ((((((C4 x C2) : C4) : C2) : C2) : C3) : C2) : C2)
+(E_4 x C_7): (SD_16 x 2wrS_4) over (D_8, W(D_4)): order 3072, centre C2 x C2, directly indecomposable true, abelian invariants [ 2, 2, 2 ]
+(E_4 x C_9): (SD_16 x 2wrS_4) over (D_8, Q_8:S_4): order 3072, centre C2 x C2, directly indecomposable true, abelian invariants [ 2, 2, 2 ]
+# (E_3 x C_7): (D_8 x 2wrS_4) over (2^2, W(D_4)) isomorphic to (E_3 x C_9): (D_8 x 2wrS_4) over (2^2, Q_8:S_4): false
+# (E_4 x C_7): (SD_16 x 2wrS_4) over (D_8, W(D_4)) isomorphic to (E_4 x C_9): (SD_16 x 2wrS_4) over (D_8, Q_8:S_4): false
+DONE
