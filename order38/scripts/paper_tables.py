@@ -66,7 +66,11 @@ def gap_to_tex_atom(p):
         "A6 : C4": "A_6{:}4",
         "C8 : C4": "8{:}4", "C8 : Q8": "8{:}Q_8", "(C8 : Q8) : C2": "(8{:}Q_8){:}2",
         "(C2 x QD16) : C2": "(2\\times\\mathrm{SD}_{16}){:}2",
-        "(C4 x C2) : C2": "(4\\times2){:}2",
+        # two groups of order 16 have this description, SmallGroup(16,3) = 2^2:4
+        # and SmallGroup(16,13) = 4 o D_8; the groups Out_F(S) described so in
+        # data/stage2.txt are those of the systems (F_j wr C_2)_4 and of
+        # Alt(18), SmallGroup(16,3) (data/automisers/identify_outfs.txt)
+        "(C4 x C2) : C2": "2^2{:}4",
         "(C2 x C2 x C2 x C2) : C2": "2^2\\wr2",
         "A5 : D8": "A_5{:}D_8", "A5 : QD16": "A_5{:}\\mathrm{SD}_{16}",
         # two groups of order 192 have this description: W(D_4) = 2^3:S_4 = SmallGroup(192,1493)
@@ -333,6 +337,34 @@ def read_identified():
     return res
 
 
+def read_outfs_ids():
+    """group -> list (in the order of Stage 2) of the IdGroup of Out_F(S),
+    from identify_outfs.g"""
+    res = collections.defaultdict(list)
+    for line in open(os.path.join(AUTDIR, "identify_outfs.txt")):
+        m = re.match(r"(\d+) F(\d+): Out_F\(S\) IdGroup \[ (\d+), (\d+) \]", line)
+        if m:
+            assert int(m.group(2)) == len(res[int(m.group(1))]) + 1
+            res[int(m.group(1))].append((int(m.group(3)), int(m.group(4))))
+    return res
+
+
+# names of Out_F(S) in Tables tab:psp49, tab:band704 which describe several
+# groups of their order: their SmallGroup ids are given in the captions
+AMBIG_OUT = ["8{:}4", "4{:}\\mathrm{SD}_{16}", "8{:}Q_8", "8{:}\\mathrm{SD}_{16}"]
+
+
+def outfs_note(seen):
+    """seen: Out_F(S) TeX -> set of IdGroups (one each)"""
+    parts = []
+    for o in AMBIG_OUT:
+        if o in seen:
+            assert len(seen[o]) == 1, (o, seen[o])
+            n, k = list(seen[o])[0]
+            parts.append("$%s=$\\sg{%d}{%d}" % (o, n, k))
+    return ", ".join(parts)
+
+
 def read_identified_a18():
     """the systems on 528387 with E = 3^3 x 3^3 essential: list of
     (Out_F(S) TeX, |Out_F(S)|, number of essential F-classes, |Out_F(E)|, TeX)"""
@@ -522,7 +554,7 @@ def constructions(n):
                         "real": ("%s\\wr C_2" % Fa["real"]) if Fa["real"] else None})
         for (i, j) in P1:
             Fi, Fj = L1[i], L1[j]
-            for kind, outtex in (("4", "(4\\times2){:}2"), ("2^2", "2\\times D_8")):
+            for kind, outtex in (("4", "2^2{:}4"), ("2^2", "2\\times D_8")):
                 cl = []
                 for cols, g in Fj["classes"]:
                     cl.append((tuple((1, c) for c in cols) + tuple((2, c) for c in cols), None,
@@ -785,7 +817,7 @@ def parse_tex_table(fname):
 
 def tex_old_to_atlas(g):
     """the group names of the tables of record (C_n notation) in Atlas style"""
-    g = g.replace("(C_4\\times C_2){:}C_2", "(4\\times2){:}2")
+    g = g.replace("(C_4\\times C_2){:}C_2", "2^2{:}4")
     g = g.replace("(C_2\\times C_2\\times C_2\\times C_2){:}C_2", "2^2\\wr2")
     g = g.replace("C_2^2", "2^2").replace("C_2^3", "2^3").replace("C_2^4", "2^4").replace("C_2", "2")
     g = g.replace("C_8^2", "8^2").replace("C_8", "8").replace("C_4", "4")
@@ -805,7 +837,7 @@ def write_a18(stage2):
     ENAME = {"E_1": ("E", "3^7 (|Z|=9, cl 3, exp 9)"), "E_2": ("A", "3^7 (|Z|=81, cl 3, exp 9)"),
              "E_4": ("V", "3^6 (|Z|=27, cl 3, exp 9) #479"), "E_3": ("E3", "3^6")}
     ORDERS = {"2": 2, "D_8": 8, "\\mathrm{SD}_{16}": 16, "S_4": 24, GL: 48, SL: 24, "4": 4,
-              "(4\\times2){:}2": 16, "2^2\\wr2": 32}
+              "2^2{:}4": 16, "2^2\\wr2": 32}
     def order_tex(g):
         m = re.fullmatch(r"\[(\d+)\]", g)
         if m:
@@ -819,7 +851,7 @@ def write_a18(stage2):
         return tuple(sorted((ENAME[c[0].rstrip("'")][1], len(c), order_tex(tex_old_to_atlas(g))) for c, g in classes))
     def sig_con(c):
         return tuple(sorted((typeof(528387, cols_[0][0], cols_[0][1]), len(cols_), oo) for cols_, g, oo in c["classes"]))
-    outorder_tex = {"2^2": 4, "2^3": 8, "D_8": 8, "(4\\times2){:}2": 16, "2\\times D_8": 16, "2^4": 16, "2^2\\wr2": 32}
+    outorder_tex = {"2^2": 4, "2^3": 8, "D_8": 8, "2^2{:}4": 16, "2\\times D_8": 16, "2^4": 16, "2^2\\wr2": 32}
     def compatible(row, c):
         num, mark, out, classes, real = row
         kind = {"\\wr": "wreath", "*": "none", None: "product"}[mark]
@@ -962,12 +994,16 @@ def write_psp49():
     rows = parse_tex_table("psp49_systems.tex")
     assert len(rows) == 25
     ident = read_identified()[704128]
-    assert len(ident) == 25
-    table = {}
-    for out, oo, ess in ident:
+    ids = read_outfs_ids()[704128]
+    assert len(ident) == 25 and len(ids) == 25
+    table, idof = {}, {}
+    for (out, oo, ess), gid in zip(ident, ids):
+        assert gid[0] == oo, (out, oo, gid)
         k = psp49_key(out, [(ETYPE704[t], o) for t, o, name in ess])
         assert k not in table, k
         table[k] = {ETYPE704[t]: name for t, o, name in ess}
+        idof[k] = gid
+    seen = collections.defaultdict(set)
     cols = [(1, "E_1"), (1, "E_2"), (1, "E_3")]
     heads = ["$E_1\\cong9^{1+2}$", "$E_2\\cong3^6$", "$E_3\\cong3^4$"]
     lines = []
@@ -978,6 +1014,7 @@ def write_psp49():
         k = psp49_key(out, [(names[0], record_order(g)) for names, g in classes])
         names = table[k]
         used.add(k)
+        seen[tex_product(tex_atoms(out))].add(idof[k])
         cl = [(((1, nm[0]),), names[nm[0]]) for nm, g in classes]
         ents = row_entries(cols, cl)
         r = texident_atlas(real)
@@ -990,7 +1027,7 @@ def write_psp49():
                "realising group.  $\\SL_2(9).\\gen{X}\\le\\Gamma\\mathrm L_2(9)$ and "
                "$A_6.\\gen{X}\\le(8\\times\\PGL_2(9)){:}2$ are the subgroups generated by $\\SL_2(9)$, resp.\\ "
                "$A_6\\cong\\Omega_3(9)$, and $X$, with $\\omega$, $\\delta$, $\\varphi$ as in "
-               "Section~\\ref{sec:psp49}; HS: the two Henke--Shpectorov systems.")
+               "Section~\\ref{sec:psp49}; HS: the two Henke--Shpectorov systems; %s." % outfs_note(seen))
     longtable("sys_704128.tex", caption, "tab:psp49", heads + ["realised by"], lines, size="\\small")
     print(704128, len(rows), "systems,", nreal, "realised")
     return len(rows), nreal
@@ -1063,7 +1100,12 @@ def write_maxclass(stage2):
 def write_band704(stage2):
     lines = []
     ident = read_identified()
+    allids = read_outfs_ids()
+    seen = collections.defaultdict(set)
     for n in (704148, 704154):
+        for (out, oo, ess), gid in zip(ident[n], allids[n]):
+            assert gid[0] == oo
+            seen[out].add(gid)
         t, rows = stage2[n]
         # the identified automisers, by (Out_F(S), |Out_F(E)|); systems with
         # the same key must have the same automiser
@@ -1084,7 +1126,7 @@ def write_band704(stage2):
                 "automiser of the only essential subgroup $E\\cong3^4$, the natural module of $\\SL_2(9)$, as a "
                 "subgroup $\\SL_2(9).\\gen{X}$ of $\\Gamma\\mathrm L_2(9)$ (Section~\\ref{sec:psp49}).  The systems "
                 "$3$ and $4$ on \\lib{704148} have the same entries; their groups $\\Aut_\\F(S)$ are not conjugate "
-                "in $\\Aut(S)$.}\\label{tab:band704}\n")
+                "in $\\Aut(S)$.  %s.}\\label{tab:band704}\n" % outfs_note(seen))
         f.write("\\begin{tabular}{ccccc}\n\\toprule\n$S$ & $\\F$ & $\\Out_\\F(S)$ & $\\Out_\\F(E)$ & \\\\\n\\midrule\n")
         for l in lines:
             f.write(l + "\n")

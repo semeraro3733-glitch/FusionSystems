@@ -36,7 +36,18 @@ With GAP and the package installed (see below):
    single group with checkpoints: `sh scripts/run_stage2_separate.sh <id>`).
 3. The tables of the paper: `python3 -I scripts/paper_stats.py` and
    `python3 -I scripts/paper_tables.py` (after `gap scripts/borel_counts.g`); the survivors table:
-   `python3 -I scripts/survivors_table.py`.
+   `python3 -I scripts/survivors_table.py`.  `data/stage2.txt` describes the
+   automisers only up to order 2000; the larger ones are identified by
+   recomputing the systems: `scripts/identify_automisers.g` (704128, 704148,
+   704154: the subgroups SL_2(9).<X> of GammaL_2(9) and A_6.<X> of
+   (8 x PGL_2(9)):2), `scripts/identify_automisers_hs.g` (the two
+   Henke-Shpectorov systems), `scripts/identify_automisers_a18.g` (528387),
+   `scripts/identify_automisers_diag.g` (the diagonal systems on 1387745) and
+   `scripts/identify_outfs.g` (SmallGroup ids of the groups Out_F(S) whose
+   descriptions are ambiguous), all run as `gap -q -b -l ";../gap" <script>`
+   with output in `data/automisers/`, which `paper_tables.py` reads.
+   `python3 -I scripts/check_tables.py` checks the generated tables against
+   the Stage 2 data and the factor tables.
 4. The groups 1396034-1396036 (no Stage 2): `gap -q -b -l ";../gap"
    scripts/obstruction_1396034.g`.
 5. Completeness of the proto-essential subgroups under the correct

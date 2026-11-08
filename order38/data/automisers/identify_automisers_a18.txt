@@ -4,3 +4,9 @@
 # WD isomorphic to T: false
 # N_Sym(18)(E)/E: order 46080, isomorphic to [ "Mon" ]
 # N_Alt(18)(E)/E: order 23040, isomorphic to [ "T" ]
+# 528387: 45 systems
+528387 F27: Out_F(S) = C2 x D8 (order 16), 3 essential classes; E = 3^6: |Out_F(E)| = 23040, isomorphic to [ "WD" ]
+528387 F38: Out_F(S) = (C4 x C2) : C2 (order 16), 3 essential classes; E = 3^6: |Out_F(E)| = 23040, isomorphic to [ "T" ]
+528387 F41: Out_F(S) = (C2 x C2 x C2 x C2) : C2 (order 32), 3 essential classes; E = 3^6: |Out_F(E)| = 46080, isomorphic to [ "Mon" ]
+528387 F42: Out_F(S) = (C2 x C2 x C2 x C2) : C2 (order 32), 3 essential classes; E = 3^6: |Out_F(E)| = 46080, isomorphic to [ "Mon" ]
+DONE
