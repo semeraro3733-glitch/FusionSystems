@@ -1,0 +1,1367 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,longtable,array}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{pdflscape}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\E}{\mathcal{E}}
+\newcommand{\Aut}{\mathrm{Aut}}
+\newcommand{\Out}{\mathrm{Out}}
+\newcommand{\Inn}{\mathrm{Inn}}
+\newcommand{\Hom}{\mathrm{Hom}}
+\newcommand{\Syl}{\mathrm{Syl}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\PSL}{\mathrm{PSL}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\PSU}{\mathrm{PSU}}
+\newcommand{\PGU}{\mathrm{PGU}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\PSp}{\mathrm{PSp}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\Alt}{\mathrm{Alt}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\Z}{\mathrm{Z}}
+\newcommand{\Res}{\mathrm{Res}}
+\newcommand{\gen}[1]{\langle #1 \rangle}
+\newcommand{\sg}[2]{\texttt{SmallGroup(#1,#2)}}
+\newcommand{\lib}[1]{\texttt{#1}}
+% where the GAP package, the scripts and the data of the computation are kept
+\newcommand{\repo}{\url{https://github.com/semeraro3733-glitch/FusionSystems}}
+
+\title[Fusion systems on groups of order $3^8$]{Saturated fusion systems on
+groups of order $3^8$: an addendum to ``Algorithms for fusion systems with
+applications to $p$-groups of small order''}
+\author{Chris Parker}
+\address{School of Mathematics, University of Birmingham, Edgbaston,
+Birmingham B15 2TT, United Kingdom}
+\author{Jason Semeraro}
+\address{Department of Mathematical Sciences, Loughborough University,
+Loughborough LE11 3TU, United Kingdom}
+\date{\today}
+
+\setlength{\emergencystretch}{2em}
+\begin{document}
+
+\begin{abstract}
+In \emph{Algorithms for fusion systems with applications to $p$-groups of
+small order} we described algorithms which determine the saturated fusion
+systems $\F$ with $O_p(\F)=1$ and $O^p(\F)=\F$ on a given $p$-group, and
+listed these systems for, among others, the groups of order $3^n$ with
+$n\le7$.  In this addendum we extend the list to the $1\,396\,077$ groups of
+order $3^8$.  Exactly $16$ of them support such a fusion system, and there are
+$305$ systems up to isomorphism, of which $101$ are realised by finite groups
+and $204$ are exotic.  We describe only the methods which differ from those
+of the original article: the candidates for essential subgroups are taken
+from a theorem of Gautam, a reduction discards all but $1\,672$ of the groups
+before any fusion system is constructed, the possible automisers of
+elementary abelian subgroups are read off from tables of subgroups of
+$\GL_n(3)$, and saturation is tested on the subgroups of the essential
+subgroups only.  The computations were carried out with a new GAP package,
+\textsf{FusionSystems}.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Let $p$ be a prime and $S$ a finite $p$-group.  In \cite{PS} we described
+algorithms which, for a given $S$, determine all saturated fusion systems
+$\F$ on $S$ with $O_p(\F)=1$ and $O^p(\F)=\F$, and we applied a MAGMA
+implementation of them to the $p$-groups of small order, in particular to all
+groups of order $3^n$ with $n\le7$.  This addendum treats the groups of order
+$3^8$.  There are $1\,396\,077$ of them, almost a hundred times as many as of
+order $3^7$, and a direct application of the programs of \cite{PS} to all of
+them is out of reach.  We explain in Section~\ref{sec:algorithm} how the
+algorithms were changed; apart from this we use the terminology and notation
+of \cite{PS} without further comment.  Our result is the following.
+
+\begin{theorem}\label{thm:main}
+Let $S$ be a group of order $3^8$ and let $\F$ be a saturated fusion system on
+$S$ with $O_3(\F)=1$ and $O^3(\F)=\F$.  Then $S$ is one of the sixteen groups
+of Table~\ref{tab:main}, and $\F$ is one of the $305$ fusion systems listed
+in Section~\ref{sec:results}.  Of these, $101$ are fusion systems of finite
+groups and $204$ are exotic.
+\end{theorem}
+
+\begin{table}[ht]
+\centering\small
+\caption{The sixteen groups of order $3^8$ which support a saturated fusion
+system $\F$ with $O_3(\F)=1$ and $O^3(\F)=\F$, with the numbers of such
+systems up to isomorphism and the tables which list them.  Here
+$W=C_3\wr C_3=\sg{81}{7}$, $X=\sg{81}{8}$, $Y=\sg{81}{9}=\Syl_3(\PSL_3(19))$,
+$B=\sg{243}{26}$ and $C=\sg{243}{51}\cong C_3\times W$.}\label{tab:main}
+\input{tables/summary.tex}
+\end{table}
+
+Here and throughout, a number $n$ in typewriter font denotes the group
+$\sg{6561}{n}$ of the library of groups of order $3^8$ \cite{sglppow}.  The
+systems are of the following kinds.
+\begin{itemize}
+\item The $15$ systems on the groups \lib{2221}--\lib{2226} of maximal class
+  are those of D\'{\i}az, Ruiz and Viruel \cite{DRV} and of \cite{PS19}.  Three
+  of them, on $\lib{2221}$, are realised: by $\PSL_3(q)$ with $3^4\,\|\,q-1$ or
+  $\PSU_3(q)$ with $3^4\,\|\,q+1$, by the extensions of these groups by a
+  graph automorphism, and by ${}^3D_4(q)$ with $3^3\,\|\,q^2-1$.
+\item Eight of the groups are direct products $S=S_1\times S_2$.  Every system
+  on them is built from systems on the factors (it is a product, a
+  ``diagonal'' subsystem of index $2$ of a product, or of ``wreath type'',
+  Section~\ref{sec:productsdef}), with six exceptions on
+  $\Syl_3(\Alt(18))=W\times W$: the fusion systems of $\Alt(18)$, $\Sym(18)$,
+  $\PSL_7(4)$, $\PSL_7(4).2$, $\mathrm P\Omega_{12}^+(2)$ and $\PSp_{12}(2)$.
+  A system built from the factors is realised if and only if its constituents
+  are; this gives $164$ exotic systems.
+\item On $\Syl_3(\PSp_4(9))$ there are the systems of the five almost simple
+  groups with socle $\PSp_4(9)$ and $20$ exotic systems, among them the two
+  Henke--Shpectorov systems \cite{GPSvB}.
+\item The eight systems on \lib{704148} and \lib{704154} are exotic.  They
+  are not new: they were found by Gautam, and we call them the \emph{Gautam
+  fusion systems}.  In each of them the only essential subgroup is $E\cong3^4$,
+  a natural module for $\SL_2(9)\le\Out_\F(E)$ (a $9$-pearl, in the terminology
+  of \cite{GvB}), and they are classified in the work of Gautam and van Beek
+  \cite{GvB} on fusion systems with an essential $q$-pearl for $q>p$.
+\end{itemize}
+The finite simple groups with a non-abelian Sylow $3$-subgroup of order $3^8$
+are listed in Proposition~\ref{prop:simple}; their Sylow $3$-subgroups are
+\lib{2221}, $\lib{528387}=\Syl_3(\Alt(18))$ and $\lib{704128}=\Syl_3(\PSp_4(9))$.
+The exoticity statements depend on the classification of the finite simple
+groups through such lists.
+
+The programs of \cite{PS} were replaced by a new implementation in GAP
+\cite{GAP}, the package \textsf{FusionSystems}, which contains the changes of
+Section~\ref{sec:algorithm}.  The package, the scripts of the computation and
+its complete output are available at \repo.
+
+\subsection*{Notation} For $P\le S$ we write $\Aut_S(P)=N_S(P)/C_S(P)$,
+$\Out_S(P)=\Aut_S(P)\Inn(P)/\Inn(P)$ and $\Out_\F(P)=\Aut_\F(P)/\Inn(P)$, and
+$\E(\F)$ for the set of essential subgroups of $\F$.  Maps are written on the
+right.  Groups are named as in the Atlas; $p^{1+2}_+$ is the extraspecial
+group of order $p^3$ and exponent $p$, $9^{1+2}$ is the Sylow $3$-subgroup of
+$\SL_3(9)$, and $3^n$ is elementary abelian of order $3^n$.
+
+\subsection*{Acknowledgement} We thank Pete Gautam for his comments on an
+earlier version of this work, in particular on the use of his theorem in
+Section~\ref{sec:proto} and for Remark~\ref{rem:semichar}.
+
+\section{The changes to the algorithms}\label{sec:algorithm}
+
+Throughout this section $S$ is a $p$-group with $p$ odd.  We recall the
+strategy of \cite[Section 6]{PS}.  A saturated fusion system $\F$ on $S$ is
+generated by $\Aut_\F(S)$ and the groups $\Aut_\F(E)$, $E\in\E(\F)$, by the
+Alperin--Goldschmidt theorem, and $\Aut_\F(S)=\Inn(S)K$ for a $p'$-subgroup
+$K$ of $\Aut(S)$.  The algorithm determines
+\begin{enumerate}
+\item a set $\mathcal P$ of representatives of the $S$-classes of
+  \emph{proto-essential} subgroups, that is, of subgroups which pass certain
+  necessary conditions for being essential in a saturated fusion system on
+  $S$;
+\item the candidates $B=\Inn(S)K$ for $\Aut_\F(S)$ up to conjugacy in
+  $\Aut(S)$, which we call \emph{Borel subgroups};
+\item for each $E\in\mathcal P$ the candidates for $\Aut_\F(E)$: the subgroups
+  $A\le\Aut(E)$ containing $\Inn(E)$ such that $\Aut_S(E)\in\Syl_p(A)$ and
+  $A/\Inn(E)$ has a strongly $p$-embedded subgroup;
+\end{enumerate}
+and then, for each Borel subgroup $B$, each set of members of $\mathcal P$
+and each choice of candidates compatible with $B$, tests whether the fusion
+system $\F$ generated by them satisfies $O^p(\F)=\F$ and $O_p(\F)=1$ and is
+saturated.  We keep this strategy.  The steps were changed as follows.
+
+\subsection{Candidates for essential subgroups}\label{sec:proto}
+In \cite{PS} the proto-essential subgroups are selected from the conjugacy
+classes of subgroups of $S$.  For groups of order $3^8$ this is too expensive,
+and we use instead the following theorem of Gautam.
+
+\begin{theorem}[{Gautam \cite[Theorem 3.6]{Gautam}}]\label{thm:gautam}
+Let $S=L_1>L_2>\dots>L_m=1$ be a central series of $S$ with factors of order
+$p$ which refines the lower central series, and let $\mathcal C(S)$ be the set
+of the subgroups
+\[C_S(xA/A)=\{s\in S : [s,x]\in A\}\ne S\]
+with $A=L_i\le[S,S]$ for some $i$ and $xA$ an element of order $p$ of $S/A$.
+If $\F$ is a saturated fusion system on $S$ and $E\in\E(\F)$, then $E$ is
+$\F$-conjugate to a member $E_0=C_S(xA/A)$ of $\mathcal C(S)$ which is an
+essential subgroup of the saturated subsystem $SC_\F(A)$ of $\F$ on $S$.
+\end{theorem}
+
+So the subgroup lattice of $S$ is not needed.  Two features of the statement
+matter for us.  First, $E_0$ is an essential subgroup of a saturated fusion
+system on $S$, so it satisfies every necessary condition for being essential;
+filtering $\mathcal C(S)$ by such conditions loses none of the subgroups
+$E_0$.  Second, $E$ and $E_0$ are $\F$-conjugate but need not be
+$S$-conjugate.  We know of no example in which an essential subgroup is not
+$S$-conjugate to a member of $\mathcal C(S)$, but the theorem does not exclude
+it, and Gautam closes the list under automorphisms
+(Lemma~\ref{lem:gautamuse}(c)).
+
+The members of $\mathcal C(S)$ are filtered by the conditions of \cite[Section
+3]{PS} ($E$ is $S$-centric, $E<N_S(E)$, $\Out_S(E)$ is a Sylow $p$-subgroup of
+a group with a strongly $p$-embedded subgroup, $|E/\Phi(E)|\ge|\Out_S(E)|^2$,
+$\Out_S(E)\cap O_p(\Out(E))=1$) and by two further ones, the first of which
+does not involve $\Aut(E)$.
+
+\begin{lemma}\label{lem:R2}
+Let $E$ be an essential subgroup of a saturated fusion system $\F$ on $S$ and
+$T=\Out_S(E)$.
+\begin{enumerate}
+\item[(a)] If $1=D_0<D_1<\dots<D_k=E$ is a chain of characteristic subgroups of
+  $E$, then no element of $N_S(E)\setminus E$ centralises every factor
+  $D_i/D_{i-1}$.
+\item[(b)] If $|S|=3^8$ then $T$ is cyclic or $T\cong3^2$, and in the second
+  case $\Out(E)$ is insoluble of order divisible by $5$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The automorphisms of $E$ centralising all factors $D_i/D_{i-1}$ form a
+normal $p$-subgroup of $\Aut(E)$, whose image in $\Out(E)$ meets $\Out_\F(E)$
+in a normal $p$-subgroup; this is trivial as $E$ is $\F$-radical.  So such an
+automorphism in $\Aut_S(E)$ is inner, and as $E$ is $S$-centric it is induced
+by an element of $E$.  (b) If $T$ is not cyclic then, by the classification of
+the groups with a strongly $p$-embedded subgroup \cite[Proposition A.7]{AKO},
+$O^{3'}(\Out_\F(E)/O_{3'}(\Out_\F(E)))$ is one of $\PSL_2(3^n)$ ($n\ge2$),
+$\PSU_3(3^n)$, ${}^2G_2(3^n)$, $\PSL_3(4)$ and $M_{11}$, with Sylow
+$3$-subgroup $T$.  So $T\cong3^2$ and the group is $\PSL_2(9)$, $\PSL_3(4)$ or
+$M_{11}$, of order divisible by $5$, or $|T|\ge27$; but then $|E|\ge
+|E/\Phi(E)|\ge|T|^2\ge3^6$ and $|N_S(E)|=|E||T|>3^8$.
+\end{proof}
+
+In (a) we use chains made from $\Z(E)$, $\Z_2(E)$, $\Phi(E)$, $E'$,
+$\gamma_3(E)$, $\mho^1(E)$, $\Omega_1(\Z(E))$, $\Z(\Phi(E))$, $C_E(E')$ and
+their intersections and products.  For an elementary abelian subgroup
+$E\cong3^n$ we require in addition that the class of $\Aut_S(E)$ in $\GL_n(3)$
+admits an automiser according to the tables of Section~\ref{sec:lookup}.  We
+call the members of $\mathcal C(S)$ which pass all these conditions the
+\emph{candidates}, and write $\mathcal C_T(S)$ for the set of candidates.
+Every condition holds for every essential subgroup of every saturated fusion
+system on $S$ and is invariant under $\Aut(S)$, so the subgroups $E_0$ of
+Theorem~\ref{thm:gautam} are candidates.
+
+\begin{lemma}\label{lem:gautamuse}
+Let $\F$ be a saturated fusion system on $S$.
+\begin{enumerate}
+\item[(a)] If $\mathcal C_T(S)=\emptyset$ then $\E(\F)=\emptyset$.
+\item[(b)] Let $W$ be a characteristic subgroup of $S$ such that $W\le E_0$ and
+  $W$ is characteristic in $E_0$ for every $E_0\in\mathcal C_T(S)$.  Then
+  $W\trianglelefteq\F$.
+\item[(c)] {\rm(Gautam \cite[Algorithm 3.9, Corollary 3.10]{Gautam})} Let
+  $\mathcal C^*$ be the set computed from $\mathcal C:=\mathcal C_T(S)$ as
+  follows: while $\mathcal C\ne\emptyset$, remove a member $E_0$ of largest
+  order from $\mathcal C$; if $E_0$ satisfies the conditions above, add the
+  $\Aut(S)$-orbit of $E_0$ to $\mathcal C^*$; and for every $X\in\mathcal C^*$
+  properly containing $E_0$, add the $S$-centric members of the
+  $\Aut(X)$-orbit of $E_0$ to $\mathcal C$.  Then every essential subgroup of
+  $\F$ is $S$-conjugate to a member of $\mathcal C^*$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $E\in\E(\F)$ and let $\varphi\colon E_0\to E$ be an $\F$-isomorphism with
+$E_0\in\mathcal C_T(S)$ (Theorem~\ref{thm:gautam}).  By the
+Alperin--Goldschmidt theorem $\varphi=\varphi_1\cdots\varphi_r$, where
+$\varphi_k$ is the restriction to $V_{k-1}$ of some $\alpha_k\in\Aut_\F(R_k)$
+with $R_k=S$ or $R_k\in\E(\F)$, $V_0=E_0$ and $V_k=V_{k-1}\alpha_k\le R_k$.
+Every $V_k$ has order $|E|$, so an essential $R_k$ has order larger than $|E|$
+or equals $V_{k-1}$.  Now (a) is clear.
+
+(b) We show by descending induction on $|E|$ that $W\le E$ and that $W$ is
+characteristic in $E$; assume this for the essential subgroups of order larger
+than $|E|$.  By induction on $k$ we have $W\le V_k$ and
+$W\varphi_1\cdots\varphi_k=W$: for $k=0$ this is the hypothesis, and for
+$k\ge1$ we have $W\le V_{k-1}\le R_k$ and $W\alpha_k=W$, because $W$ is
+characteristic in $S$ if $R_k=S$, by the induction on $|E|$ if $|R_k|>|E|$, and
+because $W$ is characteristic in $V_{k-1}$ (the image of the characteristic
+subgroup $W$ of $E_0$ under an isomorphism $E_0\to V_{k-1}$ fixing $W$) if
+$R_k=V_{k-1}$.  For $k=r$ we obtain the claim for $E$.  As $W$ is also
+$\Aut_\F(S)$-invariant, $W\trianglelefteq\F$ by \cite[Proposition I.4.5]{AKO}.
+
+(c) This is \cite[Corollary 3.10]{Gautam}, applied with our conditions; we
+recall the argument.  By descending induction on $|E|$ we may assume that the
+essential subgroups of order larger than $|E|$ are $S$-conjugate to members
+of $\mathcal C^*$, which is closed under $S$-conjugation and under $\Aut(S)$.
+If all $R_k$ equal $S$ or $V_{k-1}$, then $E$ is $\Aut(S)$-conjugate to $E_0$ and
+lies in $\mathcal C^*$.  Otherwise let $j$ be minimal with $|R_j|>|E|$ and let
+$\beta\in\Aut_\F(S)$ be the product of the $\alpha_k$ with $k<j$ and $R_k=S$,
+so that $V_{j-1}=E_0\beta$.  Then $X=R_j\beta^{-1}$ lies in $\mathcal C^*$ up to
+$S$-conjugacy and contains $E_0$, and $V_j\beta^{-1}=
+E_0(\beta\alpha_j\beta^{-1})$ with $\beta\alpha_j\beta^{-1}\in\Aut(X)$ is
+$S$-centric, being $\F$-conjugate to $E$; so it is added to $\mathcal C$ when
+$E_0$ is processed.  Repeating the argument with $V_j\beta^{-1}$ in place of
+$E_0$ shows that an $\Aut(S)$-conjugate of $E$ is processed, and as $E$
+satisfies the conditions its $\Aut(S)$-orbit lies in $\mathcal C^*$.
+\end{proof}
+
+For the groups of order $3^8$ the closure step of (c) never changes the list.
+We computed $\mathcal C^*$ for the $6\,723$ groups for which a complete list
+of proto-essential subgroups is needed below (the $4\,976$ groups which
+survive the first stage of the reduction, and the $1\,747$ groups with a
+single candidate which is normal in $S$): in every case the candidates are
+closed under $\Aut(S)$ and $\mathcal C^*$ consists of the $S$-conjugates of
+the candidates, although in $4\,391$ of the groups a candidate properly
+contains an $S$-conjugate of another one.  So $\mathcal P$ is a set of
+representatives of the $S$-classes of candidates.
+
+\subsection{The reduction}\label{sec:reduction}
+Most groups of order $3^8$ are discarded by the following tests, which use
+the candidates but neither Borel subgroups nor automisers.
+
+\begin{lemma}\label{lem:reduction}
+Let $S$ be a group of order $3^8$ and $\F$ a saturated fusion system on $S$.
+\begin{enumerate}
+\item[(R1)] {\rm(\cite[Lemma 7.1]{PS})} If $|S:\Z(S)|\le9$ then $O_3(\F)\ne1$.
+\item[(R2)] If $\mathcal C_T(S)=\emptyset$ then $O_3(\F)=S$.  If
+  $\mathcal C^*$ consists of a single subgroup, normal in $S$, then
+  $O_3(\F)\ne1$.
+\item[(R3)] If $W\ne1$ is a characteristic subgroup of $S$ which is contained
+  in and characteristic in every candidate, then $W\le O_3(\F)$.
+\item[(R4)] If $S\ne\gen{[S,O^3(\Aut(S))],\ E : E\in\mathcal P}$ then
+  $O^3(\F)<\F$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(R2) Without candidates there are no essential subgroups
+(Lemma~\ref{lem:gautamuse}(a)), so $\F=N_\F(S)$.  If $\mathcal C^*=\{E\}$ with
+$E\trianglelefteq S$, then $E$ is the only possible essential subgroup
+(Lemma~\ref{lem:gautamuse}(c)); it is invariant under $\Aut_\F(S)$, which
+permutes the essential subgroups, and under $\Aut_\F(E)$, so
+$E\trianglelefteq\F$ by \cite[Proposition I.4.5]{AKO} (and $S\trianglelefteq\F$
+if $E$ is not essential).  (R3) is Lemma~\ref{lem:gautamuse}(b).  (R4) By the
+Alperin--Goldschmidt theorem the focal subgroup of $\F$ is generated by
+$[S,\Aut_\F(S)]$ and the subgroups $[E,\Aut_\F(E)]\le E$ for $E\in\E(\F)$.
+Here $\Aut_\F(S)=\Inn(S)K$ with $K$ a $3'$-group, so $K\le O^3(\Aut(S))$ and
+$[S,\Aut_\F(S)]\le[S,S]\,[S,O^3(\Aut(S))]$; and every essential subgroup is
+$S$-conjugate to a member of $\mathcal P$.  If the subgroup $H_0$ generated by
+$[S,O^3(\Aut(S))]$ and the members of $\mathcal P$ is proper, it lies in a
+maximal subgroup $M$ of $S$, which is normal and contains $[S,S]$; so $M$
+contains the focal subgroup, and $O^3(\F)<\F$ \cite[Section I.7]{AKO}.
+\end{proof}
+
+The tests were applied in two stages.  The first stage uses only $S$ and its
+candidates, with (R3) tested for characteristic subgroups of the kind listed
+after Lemma~\ref{lem:R2}: of the $1\,396\,077$ groups, $129$ fail (R1),
+$1\,308\,560$ have no candidate, $1\,747$ have a single candidate, which is
+normal (and $\mathcal C^*$ consists of it), and $80\,665$ are excluded by (R3),
+which leaves $4\,976$ groups.  For these we compute $\Aut(S)$; then (R3), now
+tested with all characteristic subgroups it applies to, excludes $2\,623$ of
+them and (R4) another $681$.  The algorithm is run on the remaining $1\,672$
+groups (three of them are treated by hand, Section~\ref{sec:1396034}).
+
+\begin{remark}[Gautam]\label{rem:semichar}
+Call a subgroup $A$ of a $p$-group $E$ \emph{semi-characteristic} if it is
+invariant under $O^p(O^{p'}(\Aut(E)))$.  Gautam observed that (R3) remains
+true for a non-trivial subgroup $W$ which is normal in $S$ and contained in
+and semi-characteristic in every member of $\mathcal P$; this generalises
+\cite[Proposition 2.2(g)]{AOV17}.  (For the proof one shows by descending
+induction on $|E|$ that $H=\gen{W\beta:\beta\in\Aut_\F(S)}$ is
+$\Aut_\F(E)$-invariant for every $E\in\E(\F)$, using
+$\Aut_\F(E)=O^{p'}(\Aut_\F(E))N_{\Aut_\F(E)}(\Aut_S(E))$ and the fact that the
+elements of the second factor extend to $N_S(E)$.)  We have not used this
+stronger test; it would discard some groups earlier.
+\end{remark}
+
+\subsection{Automisers of elementary abelian subgroups}\label{sec:lookup}
+Let $E\cong3^n$ be an elementary abelian essential subgroup.  Then
+$\Aut_\F(E)\le\GL_n(3)$ has the Sylow $3$-subgroup $T=\Aut_S(E)$ and a strongly
+$3$-embedded subgroup.  Instead of searching $\GL_n(3)$ for each subgroup $E$,
+which is not feasible for $n=5,6$, we computed once and for all tables of the
+subgroups of $\GL_n(3)$, $n\le6$, which can occur, and the algorithm reads the
+candidates off these tables.  By Lemma~\ref{lem:R2}(b), $T$ is cyclic or
+$T\cong3^2$.
+
+For $n\le4$ the tables contain all subgroups $H\le\GL_n(3)$ with a strongly
+$3$-embedded subgroup, one for each $N_{\GL_n(3)}(T)$-class, computed from the
+subgroup lattice of $\GL_n(3)$.  For $n\in\{5,6\}$ and $T\cong3^2$ the group
+$O^{3'}(H/O_{3'}(H))$ is $\Alt(6)$, $\PSL_3(4)$ or $M_{11}$, and $H$ lies
+between its perfect residuum $Y$ and $N_{\GL_n(3)}(Y)$; the groups $Y$ are
+found from the faithful $\mathbb F_3Y$-modules of dimension $n$, and for $n=6$
+there are $644$ candidates in ten classes of $T$.  For cyclic $T$ the number
+of candidates is too
+large to list, and the tables contain instead the following subgroups, from
+which the candidates are built.
+
+\begin{lemma}\label{lem:closure}
+Let $G$ be a finite group, $t\in G$ of order $p$, $T=\gen t$, and let $H\le G$
+have $T$ as a Sylow $p$-subgroup which is not normal in $H$.  Put
+$K=\gen{T^H}=O^{p'}(H)$.  Then
+\begin{enumerate}
+\item[(a)] $K=\gen{t^K}$, $|K|_p=p$ and $O_p(K)=1$;
+\item[(b)] $H=K\,N_H(T)$ and $N_H(T)=TQ$ for a $p'$-subgroup $Q$ of
+  $N_{N_G(T)}(K)$;
+\item[(c)] conversely, if $K\le G$ satisfies $t\in K=\gen{t^K}$, $|K|_p=p$ and
+  $K\neq T$, and $Q$ is a $p'$-subgroup of $N_{N_G(T)}(K)$, then $H=KQ$ has $T$
+  as a non-normal Sylow $p$-subgroup;
+\item[(d)] $K\cap O_p(G)=1$, and the image of $K$ in $G/O_p(G)$ has the
+  properties {\rm(a)} with respect to the image of $t$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $K$ is generated by the Sylow $p$-subgroups of $H$, so $|K|_p=p$, and
+$O_p(K)\le O_p(H)=1$ as $T$ is not normal in $H$.  The subgroup $K_0=\gen{t^K}$
+is normal in $K$ and normalised by $N_H(T)$; as $H=K N_H(T)$ by the Frattini
+argument, $K_0$ is normal in $H$ and contains $t$, whence $K_0=K$.  (b) The
+first statement is the Frattini argument.  $T$ is a normal Sylow subgroup of
+$N_H(T)$, so $N_H(T)=TQ$ with $Q$ a $p'$-group by the Schur--Zassenhaus theorem,
+and $Q$ normalises $T$ and $K$.  (c) $|KQ|_p=|K|_p=p$; if $T$ were normal in
+$KQ$ it would be normal in $K$, and then $K=\gen{t^K}=T$.  (d) $K\cap O_p(G)$ is
+a normal $p$-subgroup of $K$, so it is trivial by (a), and the properties (a)
+pass to the isomorphic image of $K$.
+\end{proof}
+
+We call a subgroup $K$ as in (a) a \emph{$t$-closure}.  There are far fewer
+closures than candidates: for $E\cong3^6$ and $t$ a transvection the only
+closure is $\SL_2(3)$, while the candidates $\SL_2(3)Q$ involve all
+$3'$-subgroups $Q$ of a centraliser $\GL_4(3)$.  The tables list the
+$t$-closures of $\GL_5(3)$ and $\GL_6(3)$, one for each $C_{\GL_n(3)}(t)$-class
+and Jordan type of $t$ ($24$ for $n=5$ and $78$ for $n=6$).  They were computed
+recursively: a reducible closure lies in a parabolic subgroup, meets its
+unipotent radical trivially by (d), and is a complement to the radical over a
+subdirect product of closures of the two Levi factors; an irreducible closure
+lies in a maximal subgroup of one of the other Aschbacher classes, taken from
+\cite{BHRD,CM}.  For $n\le4$ the candidates $KQ$ reconstructed from the
+closures agree with the tables computed from the lattices.  Closures are also
+used for non-abelian subgroups $E$ with $|\Out_S(E)|=p$: by (d) the closures of
+$\Out(E)$ are complements to $O_p(\Out(E))$ in the preimages of closures of the
+quotient.
+
+The groups $Q$ of Lemma~\ref{lem:closure}(b) are taken inside the restriction
+groups of Section~\ref{sec:compat}.  For $T$ cyclic of order $9$ no tables are
+needed.
+
+\begin{lemma}\label{lem:c9}
+Let $H\le\GL_n(3)$, $n\le6$, have a cyclic Sylow $3$-subgroup $T=\gen t$ of
+order $9$ and a strongly $3$-embedded subgroup.  Then $n=6$ and $t$ is a single
+Jordan block.
+\end{lemma}
+
+\begin{proof}
+Let $V=\mathbb F_3^n$.  If $H$ is $3$-soluble, Theorem~B of Hall and Higman
+gives that the minimal polynomial of $t$ on $V$ is $(X-1)^r$ with $r=9$ or, $3$
+being a Fermat prime, $r\ge6$; as $r\le n\le6$ this forces $n=6$ and a single
+Jordan block.  Suppose $H$ is not $3$-soluble, let $\hat H=H/O_{3'}(H)$ and $M$ a
+minimal normal subgroup of $\hat H$, so $3$ divides $|M|$.  If $M$ were abelian,
+$M=\Omega_1(\hat T)$ would be central in $C=C_{\hat H}(M)$ of index at most $2$,
+and the perfect residuum $D$ of $C$ would have $M\le\Z(D)\cap D'$; as $D/M$ has
+cyclic Sylow $3$-subgroups its Schur multiplier has trivial $3$-part, so $D=1$
+and $\hat H$ would be $3$-soluble.  So $M$ is non-abelian simple with cyclic
+Sylow $3$-subgroups, $C_{\hat H}(M)=1$ and $\hat H\le\Aut(M)$ with
+$|\hat H|_3=9$.  The simple groups with cyclic Sylow $3$-subgroups of order
+dividing $|\GL_6(3)|=2^{13}3^{15}\cdot5\cdot7\cdot11^2\cdot13^2$ are $\Alt(5)$,
+$\PSL_2(7)$, $\PSL_2(11)$, $\PSL_2(13)$, which have $|\Aut(M)|_3=3$, and
+$\PSL_2(8)$, $\PSL_2(64)$.  In the last two cases $H$ contains an element $u$ of
+order $7$; for $n=5$ this contradicts $7\nmid|\GL_5(3)|$, and for $n=6$ $u$ acts
+irreducibly on $V$ and non-trivially on a $u$-invariant Sylow $2$-subgroup $P$
+of the preimage of the unipotent radical of a Borel subgroup of $M$; by Clifford
+theory $V|_P$ is homogeneous, so $P$ is isomorphic to a subgroup of $\{\pm1\}$
+or of $\GL_2(3)$, and $\Aut(P)$ is a $\{2,3\}$-group, so $u$ centralises $P$, a
+contradiction.
+\end{proof}
+
+So elementary abelian candidates $E$ of rank at most $6$ with
+$\Out_S(E)\cong C_9$ are discarded unless $E\cong3^6$ and $\Out_S(E)$ is
+generated by a single Jordan block, a case which does not occur.  With the
+tables, the candidates for the automisers of all
+elementary abelian proto-essential subgroups of rank at most $6$ are known;
+the only one of rank $7$ which occurs is treated in
+Section~\ref{sec:1396034}.
+
+\subsection{Compatibility with a Borel subgroup}\label{sec:compat}
+Fix a Borel subgroup $B$ and a saturated fusion system $\F$ with
+$\Aut_\F(S)=B$, and let $E$ be a fully normalised essential subgroup,
+$T=\Aut_S(E)$ and $N=N_S(E)$.  For $P\le S$ we write $\Aut_B(P)$ for the group
+induced on $P$ by $N_B(P)$.  Then $\Aut_B(E)\le N_{\Aut_\F(E)}(T)$, with
+equality if $N$ is contained in no $B$-conjugate of a proto-essential subgroup:
+every element of $N_{\Aut_\F(E)}(T)$ extends to $N$, and by the
+Alperin--Goldschmidt theorem the extension is then the restriction of an
+element of $B$.  In the remaining cases $N_{\Aut_\F(E)}(T)$ may be larger than
+$\Aut_B(E)$, and we bound it from above.
+
+\begin{lemma}\label{lem:restriction}
+\begin{enumerate}
+\item[(a)] $N_{\Aut_\F(E)}(T)\le\Res_E\bigl(N_{\Aut_\F(N)}(E)\bigr)$, the group of
+  restrictions to $E$ of the $\F$-automorphisms of $N$ normalising $E$.
+\item[(b)] $\Aut_\F(N)$ is the automiser of $N$ in the fusion system generated
+  by $B$ and the groups $\Aut_\F(R)$ for the essential subgroups $R$ with
+  $|R|\ge|N|$.
+\item[(c)] If the only proto-essential subgroups which contain a $B$-conjugate
+  of $N$ are equal to $N$, then $\Aut_\F(N)$ is either $\Aut_B(N)$ or the
+  automiser of $N$ as an essential subgroup of $\F$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) As $E$ is receptive, every $\varphi\in N_{\Aut_\F(E)}(T)$ extends to some
+$\bar\varphi\in\Hom_\F(N,S)$, and $N\bar\varphi\le N_S(E\varphi)=N$.  (b) In a
+decomposition of an element of $\Aut_\F(N)$ as in the Alperin--Goldschmidt
+theorem each factor is defined on an image of $N$, of order $|N|$, so it is the
+restriction of an automorphism of $S$ or of an essential subgroup of order at
+least $|N|$.  (c) In such a decomposition every essential subgroup involved
+contains a $B$-conjugate of $N$ of the same order, so it is that conjugate;
+hence $\Aut_\F(N)$ is generated by $\Aut_B(N)$ and, if $N$ is essential, by its
+automiser, which contains $\Aut_B(N)$.
+\end{proof}
+
+The groups $\Res_E(N_{A'}(E))$, for $A'$ running through the possibilities for
+$\Aut_\F(N)$ given by (b) and (c), are the \emph{restriction groups} of $E$.  A
+candidate $A$ is accepted for $E$ only if $\Aut_B(E)\le N_A(T)$ and $N_A(T)$ is
+contained in a restriction group, and the $3'$-groups $Q$ of
+Lemma~\ref{lem:closure}(b) are sought only inside restriction groups.  This
+removes almost all conjugates of the candidates: for the subgroup $3^6$ of
+\lib{294480} a candidate $\GL_2(3)$ has $69\,087\,330$ conjugates under
+$N_{\Aut(E)}(\Aut_B(E))$, and none of them satisfies the upper bound.
+
+\subsection{The saturation test}\label{sec:sat}
+The saturation test of \cite[Section 5]{PS} uses the fusion graph, whose
+vertices are the $S$-classes of subgroups of $S$, and the saturation criterion
+\cite[Theorem 2.3]{PS}, which consists of conditions on the fully normalised
+$\F$-centric subgroups.  The following observation shows that only subgroups
+of the essential subgroups need to be considered, so the subgroup lattice of
+$S$ is not needed here either.
+
+\begin{proposition}\label{prop:saturation}
+Let $B\le\Aut(S)$ contain $\Inn(S)$ as a Sylow $p$-subgroup, let
+$E_1,\dots,E_k\le S$ and $A_i\le\Aut(E_i)$, and let $\F$ be the fusion system
+generated by $B$ and $A_1,\dots,A_k$.  Let $\mathcal T$ be the set of subgroups
+of $S$ which are contained in $E_i\beta$ for some $i$ and some $\beta\in B$.
+\begin{enumerate}
+\item[(a)] $\mathcal T$ is closed under taking subgroups, under $B$-conjugation
+  and under $\F$-conjugation.
+\item[(b)] If $P\notin\mathcal T$ then every $\F$-morphism with source $P$ is the
+  restriction of an element of $B$.
+\item[(c)] $\F$ is saturated if and only if the conditions of
+  \cite[Theorem 2.3]{PS} hold for the $\F$-centric subgroups in $\mathcal T$,
+  that is, for the $\F$-classes of $\F$-centric subgroups of the $E_i$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(b) An $\F$-morphism is a composite of restrictions of elements of $B$ and of
+the $A_i$.  If $P\notin\mathcal T$ the first factor cannot be a restriction of
+an element of $A_i$, as $P\not\le E_i$; so it is the restriction of some
+$\beta\in B$, and $P\beta\notin\mathcal T$ since $\mathcal T$ is $B$-invariant.
+Induction on the number of factors gives (b).  (a) The first two properties
+are clear.  If $P\in\mathcal T$ and $Q\in P^\F$ with $Q\notin\mathcal T$, then
+by (b) the inverse isomorphism $Q\to P$ is the restriction of some $\beta\in B$,
+so $P=Q\beta\notin\mathcal T$, a contradiction.  (c) Let $G_B=S{:}K$ with
+$B=\Inn(S)K$, a finite group with Sylow $p$-subgroup $S$ whose fusion system
+$\F_S(G_B)$ consists of the restrictions of the elements of $B$ and is
+saturated.  For $P\notin\mathcal T$, (a) and (b) give $P^\F=P^{\F_S(G_B)}$,
+$\Hom_\F(P,S)=\Hom_{G_B}(P,S)$ and $\Aut_\F(V)=\Aut_{G_B}(V)$ for every $V\ge P$,
+since then $V\notin\mathcal T$.  So the conditions of the criterion at $P$ hold
+in $\F$ because they hold in the saturated system $\F_S(G_B)$.  Finally every
+$\F$-class in $\mathcal T$ contains a subgroup of some $E_i$, as $\mathcal T$ is
+closed under $B$-conjugation.
+\end{proof}
+
+The $\F$-centric subgroups of $E_i$ contain $\Z(E_i)$, so they are found from
+the subgroups of $E_i/\Z(E_i)$; their $\F$-classes and automisers are computed
+from the generators of $B$ and of the $A_i$, on a graph which is built only as
+far as it is needed.
+
+\subsection{Three groups}\label{sec:1396034}
+For three of the $1\,672$ groups, $\lib{1396034}=C_3^4\times W$,
+$\lib{1396035}=C_3^4\times X$ and $\lib{1396036}=C_3^4\times Y$, the
+enumeration of the Borel subgroups and of the automisers is not feasible (the
+first has an elementary abelian proto-essential subgroup of rank $7$, beyond
+the tables).  They are excluded by a direct argument.
+
+\begin{proposition}\label{prop:1396034}
+None of the groups \lib{1396034}, \lib{1396035}, \lib{1396036} supports a
+saturated fusion system $\F$ with $O_3(\F)=1$.
+\end{proposition}
+
+The proof is given in the appendix.
+
+\subsection{The package and the checks}\label{sec:package}
+The GAP package \textsf{FusionSystems} implements the algorithms of
+\cite{PS} with the changes described above.  It uses the package
+\textsf{AutPGrp} \cite{autpgrp} for the automorphism groups of $p$-groups.  Its
+main function \texttt{AllFusionSystems(S)} returns the saturated fusion systems
+$\F$ on $S$ with $O_p(\F)=1$ and $O^p(\F)=\F$ up to isomorphism; for example
+\begin{verbatim}
+gap> LoadPackage( "FusionSystems" );;
+gap> S := SmallGroup( 6561, 2221 );;
+gap> L := AllFusionSystems( S );; Length( L );
+7
+gap> F := GroupFusionSystem( PSU( 4, 3 ), 3 );;   # on a group of order 3^6
+gap> ForAny( AllFusionSystems( UnderlyingGroup( F ) ),
+>            G -> IsIsomorphicFusionSystems( G, F ) );
+true
+\end{verbatim}
+Besides the changes of this section, the package organises the work so that
+the expensive steps are done once for each group $S$ and not once for each
+Borel subgroup (a single group of order $3^8$ has up to $22\,212$ Borel
+subgroups); this is documented with the package.  The computation for the
+groups of order $3^8$ took about $700$ hours of CPU time, $441$ of them for the
+first stage of the reduction.  The following checks were made.
+\begin{itemize}
+\item For the groups of orders $3^4$, $3^5$ and $3^6$ the package finds the
+  systems of \cite{PS}: $15$ systems on three groups, $16$ on two groups and
+  $70$ on eleven groups; and on the eight groups of order $3^7$ which support
+  systems it finds the $88$ systems of \cite{PS}.
+\item On each of the eight direct products of Table~\ref{tab:main} the systems
+  found by the algorithm were matched one-to-one with the systems constructed
+  from the factors (Section~\ref{sec:productsdef}).
+\item For every group named in the tables of Section~\ref{sec:results} as
+  realising a system, the fusion system of the group was computed
+  independently (from the group, or from a model of its $3$-local structure
+  when the group is too large) and identified among the systems found.
+\item The closure $\mathcal C^*$ of Lemma~\ref{lem:gautamuse}(c) was computed
+  for all groups for which it is needed (Section~\ref{sec:proto}).
+\item No group of nilpotency class two supports a system, in agreement with
+  van Beek's theorem \cite{vB24b}: if $S$ has class two and $O_p(\F)=1$ then
+  $O^{p'}(\F)$ is a product of systems on Sylow $p$-subgroups of
+  $\PSL_3(p^{a})$, so $|S|$ is a power of $p^3$.
+\end{itemize}
+
+\section{The fusion systems}\label{sec:results}
+
+We list the $305$ systems of Theorem~\ref{thm:main} group by group, in tables
+in the style of \cite{PS}.  The second column of a table gives $\Out_\F(S)$;
+then there is one column for each $S$-class of proto-essential subgroups, whose
+entry is $\Out_\F(E)$ if the class is essential in $\F$ and ``--'' otherwise.
+When an $\F$-class of essential subgroups consists of several $S$-classes, each
+of their columns shows its automiser, followed by a superscript letter common
+to these columns (the letters $\mathrm a$, $\mathrm b$, \dots\ are assigned
+afresh in each row); so the entries of a row with the same letter describe one
+$\F$-class, and entries without a letter are $\F$-classes consisting of one
+$S$-class.  The placement of the entries among $S$-classes which are
+interchanged by $\Aut(S)$ is determined only up to $\Aut(S)$.  The last columns
+give, for a direct product, the construction of the system from systems on the
+factors (Section~\ref{sec:productsdef}), and a finite group realising the
+system or the word ``exotic''; the proofs of exoticity are in
+Section~\ref{sec:exotic}.
+
+Groups are written in Atlas notation: $n$ is a cyclic group of order $n$, $2^k$
+an elementary abelian group, $A{:}B$ a split extension, $A{\cdot}B$ a
+non-split extension and $A.B$ any extension, $A\wr k$ and $A\wr S_n$ wreath
+products.  For $n=4,6$ the group $2\wr S_n=W(B_n)$ acts on $3^n$ by signed
+permutation matrices, and $2^{n-1}{:}S_n=W(D_n)$ and $2^{n-1}{\cdot}S_n=(2\wr
+S_n)\cap\SL_n(3)$ denote its subgroups of index $2$ of the elements whose
+product of signs is $1$, resp.\ the sign of the permutation; the second does
+not split over $2^{n-1}$ (in $\Sym(3n)$ and $\Alt(3n)$ the automisers of the
+subgroup generated by $n$ disjoint $3$-cycles are $2\wr S_n$ and
+$2^{n-1}{\cdot}S_n$).  The automisers $\SL_2(9).\gen X$ and $A_6.\gen X$ on the
+Sylow $3$-subgroup of $\PSp_4(9)$ are defined in Section~\ref{sec:psp49}, and
+$(A\times B)_\triangle$ in Table~\ref{tab:prod1387745}.
+
+\subsection{The groups of maximal class}\label{sec:maxclass}
+The groups of maximal class of order $3^8$ are \lib{2221},\dots,\lib{2227}.
+Their proto-essential subgroups are subgroups $V\cong3^2$ and
+$E\cong3^{1+2}_+$ with $|N_S(E):E|=3$; the groups \lib{2222} and \lib{2227}, in
+which all elements outside $\gamma_1(S)$ have order $9$, have no candidates.
+The group \lib{2221} is the Sylow $3$-subgroup of $\PSL_3(q)$ for
+$3^4\,\|\,q-1$: it is $(T_3{:}\gen c)/\gen{\omega I}$, where
+$T_3=\{\mathrm{diag}(a,b,c):a,b,c\in C_{81},\ abc=1\}$, $c$ is a $3$-cycle and
+$\omega$ a primitive cube root of unity.  It has three $S$-classes $V_1$, $V_2$,
+$V_3$ of proto-essential subgroups of rank two, permuted transitively by
+$\Aut(S)$, and three $S$-classes (one $\Aut(S)$-class) of extraspecial ones,
+and it supports the seven systems of Table~\ref{tab:2221}.  The groups
+\lib{2223}--\lib{2226} support the eight systems of Table~\ref{tab:maxclass}.
+
+\input{tables/sys_2221.tex}
+
+The systems $\F_1$ and $\F_5$ on \lib{2221} are those of $\PSL_3(q)$ with
+$3^4\,\|\,q-1$ and $\PSU_3(q)$ with $3^4\,\|\,q+1$, in which the three $V_i$ are
+essential, and of the extensions of these groups by a graph automorphism,
+which normalises one of the classes $V_i$ and interchanges the other two.  The
+system $\F_4$, with an extraspecial essential subgroup, is that of
+${}^3D_4(q)$ with $3^3\,\|\,q^2-1$; here the Sylow $3$-subgroup and the fusion
+system are read off from the $3$-local structure of ${}^3D_4(q)$ given by
+Kleidman \cite{Kl88}.
+
+\input{tables/sys_maxclass.tex}
+
+The fifteen systems are exactly the systems with $O_3(\F)=1$ and
+$O^3(\F)=\F$ on groups of order $3^8$ in the classification of D\'{\i}az, Ruiz
+and Viruel \cite{DRV} as corrected in \cite{PS19}; see also \cite{GP25}.  In
+the notation of \cite[Tables 4 and 5]{DRV} (arXiv version), $\F_1$, $\F_5$,
+$\F_4$ on \lib{2221} are the systems of $L_3^\pm(q)$, $L_3^\pm(q){:}2$ and
+${}^3D_4(q)$, and $\F_3$, $\F_2$, $\F_6$, $\F_7$ are the exotic systems
+$\mathcal F(3^8,1)$, $\mathcal F(3^8,2)$, $\mathcal F(3^8,1).2$, $\mathcal
+F(3^8,2).2$; the systems on \lib{2223} and \lib{2224} are $\mathcal
+F(3^8,2+\gamma)$, $\gamma=1,2$, and their extensions; and the systems on
+\lib{2225} and \lib{2226} are those found in \cite{PS19}.
+
+\subsection{The systems on the direct factors}\label{sec:factors}
+Eight of the groups of Table~\ref{tab:main} are direct products: of two of the
+groups $W$, $X$, $Y$ of order $81$, or of $3^{1+2}_+$ with $B$ or $C$.  Here
+$W=C_3\wr C_3$; $X=\sg{81}{8}$ has maximal class, exponent $9$ and an abelian
+maximal subgroup $C_9\times C_3$; $Y=\sg{81}{9}$ is the Sylow $3$-subgroup of
+$\PSL_3(19)$, $\PSU_3(8)$ and ${}^3D_4(2)$; $B=\sg{243}{26}$ has maximal class,
+$\gamma_1(B)\cong C_9^2$ and all elements outside $\gamma_1(B)$ of order $3$;
+and $C=\sg{243}{51}\cong C_3\times W$.  The systems with $O_3(\F)=1$ and
+$O^3(\F)=\F$ on these groups and on $3^{1+2}_+$ are known from \cite{PS} and
+\cite{RV04}; they are listed in Tables~\ref{tab:fact81} and~\ref{tab:fact27}
+with the names used below.  (In $\F_B(\PGU_3(8){:}2)$ the $2$ is the field
+automorphism of order $2$; the system of $\PGU_3(8)$ itself has
+$O^3(\F)\ne\F$.)
+
+\input{tables/sys_factors.tex}
+
+\subsection{Products}\label{sec:productsdef}
+Let $\F_i$ be a saturated fusion system on $S_i$ with $O_3(\F_i)=1$ and
+$O^3(\F_i)=\F_i$ ($i=1,2$).  The product $\F_1\times\F_2$ on $S_1\times S_2$
+\cite[Section I.6]{AKO} is saturated, with
+$\Aut_{\F_1\times\F_2}(P_1\times P_2)=\Aut_{\F_1}(P_1)\times\Aut_{\F_2}(P_2)$;
+in the products occurring here its essential subgroups are the subgroups
+$E_1\times S_2$ and $S_1\times E_2$ with $E_i\in\E(\F_i)$.  Two further
+constructions give systems with $O_3(\F)=1$ and $O^3(\F)=\F$ on $S_1\times
+S_2$.  If $\F_i'\le\F_i$ are subsystems of index $2$ (containing
+$O^{3'}(\F_i)$), the \emph{diagonal} subsystem $(\F_1\times\F_2)_\triangle$ is
+generated by the groups $O^{3'}(\Aut_{\F_1\times\F_2}(E))$ for the essential
+subgroups $E$ of the product and by the subgroup of index $2$ of
+$\Aut_{\F_1}(S_1)\times\Aut_{\F_2}(S_2)$ which contains
+$\Aut_{\F_1'}(S_1)\times\Aut_{\F_2'}(S_2)$ and neither factor
+$\Aut_{\F_i}(S_i)$; it is the fusion system of the subgroup of index $2$ of
+$G_1\times G_2$ containing $G_1'\times G_2'$ and neither $G_i$, when
+$\F_i=\F_{S_i}(G_i)$ and $\F_i'=\F_{S_i}(G_i')$.  If $S_1=S_2$ and $\F_1=\F_2$,
+the systems of \emph{wreath type} are generated by $\F_1\times\F_1$, or a
+diagonal subsystem of it, and an automorphism of order $2$ of $S_1\times S_1$
+interchanging the factors; they correspond to the groups between $G\times G$
+and $G\wr C_2$.  The diagonal systems and the systems of wreath type have the
+same essential subgroups as the products they are built from (in the wreath
+case the subgroups $E\times S_2$ and $S_1\times E$ are fused), with the
+automisers cut down to subgroups of index $2$ in the diagonal case.
+
+On each of the eight direct products the algorithm finds exactly the systems
+constructed in this way, and, on $W\times W$, six further ones
+(Section~\ref{sec:a18}):
+\begin{center}
+\small
+\begin{tabular}{cccccccc}
+\toprule
+$S$ & & products & diagonal & wreath type & total & realised & exotic\\
+\midrule
+\lib{528389} & $X\times W$ & $12$ & $3$ & -- & $15$ & $0$ & $15$\\
+\lib{528436} & $X\times X$ & $3$ & $1$ & $4$ & $8$ & $0$ & $8$\\
+\lib{528438} & $Y\times X$ & $14$ & $3$ & -- & $17$ & $0$ & $17$\\
+\lib{528472} & $Y\times Y$ & $28$ & $6$ & $13$ & $47$ & $12$ & $35$\\
+\lib{528391} & $W\times Y$ & $42$ & $9$ & -- & $51$ & $14$ & $37$\\
+\lib{528387} & $W\times W$ & $21$ & $6$ & $12$ & $45$ & $27$ & $18$\\
+\lib{798624} & $3^{1+2}_+\times B$ & $28$ & $2$ & -- & $30$ & $10$ & $20$\\
+\lib{1387745} & $3^{1+2}_+\times C$ & $36$ & $8$ & -- & $44$ & $30$ & $14$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The numbers are explained as follows.  For $S_1\not\cong S_2$ the products are
+the systems $\F_a\times\F_b$ for all pairs of systems on the factors, and there
+is one diagonal system for each choice of an index-$2$ pair $\F_i<\F_j$ on
+$S_1$ and one on $S_2$ (the pairs are listed with Tables~\ref{tab:fact81}
+and~\ref{tab:fact27}).  For $S_1=S_2$ the products and the diagonal systems
+correspond to unordered pairs, and the systems of wreath type are $\F_a\wr C_2$
+for each $\F_a$ and, for each index-$2$ pair $\F_i<\F_j$, the two systems
+strictly between $\F_i\wr C_2$ and $\F_j\wr C_2$ (the analogues of $(L\times
+L).4$ and $(L\times L).2^2$ for groups $L<H$ of index $2$).  A system is
+realised when all its constituents are, by the corresponding direct product,
+wreath product or intermediate extension of the realising groups; all other
+systems are exotic (Section~\ref{sec:exotic}).  The systems on the products of
+two groups of order $81$ other than $W\times W$ are listed in
+Tables~\ref{tab:prod528389}--\ref{tab:prod528472}.
+
+\input{tables/sys_528389.tex}
+\input{tables/sys_528391.tex}
+\input{tables/sys_528436.tex}
+\input{tables/sys_528438.tex}
+\input{tables/sys_528472.tex}
+
+\subsection{The Sylow $3$-subgroup of $\Alt(18)$}\label{sec:a18}
+Let $S=\lib{528387}=S_1\times S_2$ with $S_1\cong S_2\cong W$.  Its
+proto-essential subgroups are those of the products, $E\times S_2$ and
+$S_1\times E$ with $E\in\{3^{1+2}_+,3^3,3^2\}$, and the elementary abelian
+subgroup $3^3\times3^3$, the product of the two base groups, with
+$\Out_S(3^3\times3^3)\cong3^2$.  The $45$ systems on $S$
+(Table~\ref{tab:a18}) are of three kinds: $27$ systems of product type, in
+which $\Aut_\F(S)$ stabilises $S_1$ and $S_2$ (the $21$ products and six
+diagonal systems); $12$ systems of wreath type; and six systems which are not
+built from the factors, the fusion systems of simple groups and their
+extensions:
+\begin{itemize}
+\item $\F_{29}=\F_S(\Alt(18))=\F_S(\Alt(19))$ and
+  $\F_{42}=\F_S(\Sym(18))=\F_S(\Sym(19))=\F_S(\Alt(20))=\F_S(\Sym(20))$;
+\item $\F_{19}=\F_S(\PSU_7(2))=\F_S(\PSL_7(4))$ and
+  $\F_{26}=\F_S(\PSU_7(2).2)=\F_S(\PSL_7(4).2)$;
+\item $\F_{27}=\F_S(\mathrm P\Omega_{12}^+(2))$ and
+  $\F_{41}=\F_S(\PSp_{12}(2))=\F_S(\mathrm P\Omega_{14}^+(2))=\F_S(\PSL_{12}(2))$.
+\end{itemize}
+In $\F_{19}$ and $\F_{26}$ the subgroup $3^3\times3^3$, a maximal torus of
+$\SL_7$, has the automiser $S_7$, resp.\ a group of order $10\,080$, which has
+no strongly $3$-embedded subgroup, so it is not essential.  Of the systems
+built from the factors, those with a constituent $\mathcal W_2$ or $\mathcal
+W_6$ are exotic, which gives $18$ exotic systems.
+
+\input{tables/sys_528387.tex}
+
+\subsection{The Sylow $3$-subgroup of $\PSp_4(9)$}\label{sec:psp49}
+$S=\lib{704128}$ is the unipotent radical of a Borel subgroup of $\Sp_4(9)$.
+Its proto-essential subgroups are $E_1\cong9^{1+2}$, the unipotent radical of
+the stabiliser of a point; the elementary abelian subgroup $E_2\cong3^6$, the
+unipotent radical of the Siegel parabolic subgroup; and the elementary abelian
+subgroup $E_3\cong3^4$ with $N_S(E_3)=E_1$, the product of a short root group
+with the long root group $\Z(E_1)$.  All three have $\Out_S(E_i)\cong3^2$.  The
+group $S$ supports the $25$ systems of Table~\ref{tab:psp49}.
+
+The automisers are written as follows.  Let $\omega$ be a generator of
+$\mathbb F_9^\times$ and $\varphi$ the Frobenius map.  An automiser of $E_1$ or
+$E_3$ acts faithfully on $E_1/\Z(E_1)$, resp.\ $E_3$, which is the natural
+module $\mathbb F_9^2$ of a normal subgroup $\SL_2(9)$; so it lies in
+$N_{\GL_4(3)}(\SL_2(9))=\Gamma\mathrm L_2(9)$, and modulo $\SL_2(9)$ it is a
+subgroup of $\gen{\delta,\varphi}\cong\mathrm{SD}_{16}$, where
+$\delta=\mathrm{diag}(\omega,1)$.  We write $\SL_2(9).\gen X$ for the subgroup
+generated by $\SL_2(9)$ and $X$ (the ten classes of subgroups of
+$\mathrm{SD}_{16}$ give ten such groups up to conjugacy, pairwise
+non-isomorphic).  Thus $\SL_2(9).\gen{\delta}=\GL_2(9)$,
+$\SL_2(9).\gen{\delta,\varphi}=\Gamma\mathrm L_2(9)$,
+$\SL_2(9).\gen\varphi=\Sigma\mathrm L_2(9)$,
+$\SL_2(9).\gen{\delta^4}=\{g\in\GL_2(9):\det g=\pm1\}$, and
+$\SL_2(9).\gen{\delta^2}=\mathbb F_9^\times\SL_2(9)$ is the Levi factor
+$(\GL_1(9)\times\Sp_2(9))/\{\pm1\}$ of the stabiliser of a point.  Similarly,
+except in $\F_{11}$ and $\F_{18}$, an automiser of $E_2\cong3^6$ has a normal
+subgroup $A_6\cong\Omega_3(9)$ acting on $E_2$ as on its natural module
+$\mathbb F_9^3$ (the symmetric square of $\mathbb F_9^2$), and lies in
+$N_{\GL_6(3)}(\Omega_3(9))=(\gen\omega\times\mathrm{SO}_3(9)).\gen\varphi\cong
+(8\times\PGL_2(9)){:}2$; now $\omega$ is a scalar, $\delta=\mathrm{diag}(\omega,
+1,\omega^{-1})\in\mathrm{SO}_3(9)\setminus\Omega_3(9)$, the quotient by $A_6$ is
+$\gen{\omega,\delta,\varphi}\cong2\times\mathrm{SD}_{16}$, and $A_6.\gen X$ is
+defined as before.  So $A_6.\gen{\omega\delta}\cong\GL_2(9)/\{\pm1\}$ is the
+Levi factor of the Siegel parabolic subgroup,
+$A_6.\gen{\omega,\delta}=8\times\PGL_2(9)$, and
+$A_6.\gen{\omega,\delta,\varphi}$ is the whole normaliser.  In $\F_{11}$ and
+$\F_{18}$ the automiser of $E_2$ is $2{\cdot}\PSL_3(4).2_3$, resp.\
+$2{\cdot}\PSL_3(4).2^2=N_{\GL_6(3)}(2{\cdot}\PSL_3(4))$, in Atlas notation; it
+acts irreducibly on $E_2$ through the $6$-dimensional module of
+$2{\cdot}\PSL_3(4)<\Omega_6^-(3)$.  The systems fall into three groups:
+\begin{itemize}
+\item the five systems $\F_5$, $\F_{13}$, $\F_{16}$, $\F_{20}$, $\F_{23}$ with
+  essential subgroups $E_1$, $E_2$ are the fusion systems of the five almost
+  simple groups with socle $\PSp_4(9)$: $\PSp_4(9)$,
+  $\PSp_4(9).\gen\varphi$, $\PSp_4(9).\gen{\delta\varphi}$, $\mathrm{PGSp}_4(9)$ and
+  $\mathrm{P\Gamma Sp}_4(9)$;
+\item ten systems in which $E_3$ is the only essential subgroup, one for each of
+  the ten possible pairs $(\Out_\F(S),\Out_\F(E_3))$;
+\item ten systems with essential subgroups $E_2$ and $E_3$, each with a
+  companion in the previous group with the same $\Out_\F(S)$ and
+  $\Aut_\F(E_3)$, obtained by discarding $E_2$.
+\end{itemize}
+In the last two groups $E_3$ is essential, which it is not in a group with
+socle $\PSp_4(9)$ (where it is not even centric), and these twenty systems are
+exotic.  The two of them with $\Out_\F(E_2)\ge2{\cdot}\PSL_3(4)$, $\F_{11}$ and
+$\F_{18}$, are the two Henke--Shpectorov systems: by \cite[Proposition
+7.2]{GPSvB} the Sylow $3$-subgroup of $\Sp_4(9)$ supports exactly two exotic
+fusion systems in which the automiser of the module $E_2$ involves
+$2{\cdot}\PSL_3(4)$.
+
+\input{tables/sys_704128.tex}
+
+\subsection{The Gautam fusion systems}\label{sec:band704}
+The groups \lib{704148} and \lib{704154} support the eight systems of
+Table~\ref{tab:band704}.  In all of them the only essential subgroup is an
+elementary abelian subgroup $E\cong3^4$, the natural module of
+$\Out_\F(E)\ge\SL_2(9)$, with $N_S(E)$ normal in $S$ and isomorphic to
+$9^{1+2}$, as for $E_3\le E_1$ in $\Syl_3(\PSp_4(9))$.  The three groups
+\lib{704128}, \lib{704148}, \lib{704154} are extensions of $N=9^{1+2}$ by $3^2$
+of the same kind: they share the invariants $|\Z(S)|=9$, class $3$, exponent
+$9$, $|S'|=81$, $S/S'\cong3^4$, $\Z(S)=\Z(N)$, and the
+$\mathbb F_3[S/N]$-module $N/\Z(N)\cong3^4$ is in each case the natural module
+of $\SL_2(9)$ restricted to its unipotent radical.  For \lib{704128} and
+\lib{704148} the extension splits and the abelian normal subgroup of order
+$3^6$ is elementary abelian, resp.\ $C_9^2\times3^2$; for \lib{704154} it does
+not split, every element outside $N$ has order $9$, and the abelian normal
+subgroup is $C_9^2\times3^2$.  In \lib{704148} and \lib{704154} there is no
+elementary abelian subgroup of order $3^6$, so the module $E_2$ of
+$\Syl_3(\PSp_4(9))$ is not available and $E$ is the only essential subgroup.
+These eight systems were found by Gautam; they are exotic
+(Section~\ref{sec:exotic}), and they are among the fusion systems with an
+essential $q$-pearl, $q>p$, classified by Gautam and van Beek \cite{GvB}.
+
+\input{tables/sys_band704.tex}
+
+\subsection{The products $3^{1+2}_+\times B$ and $3^{1+2}_+\times C$}\label{sec:prod27}
+A product of systems has $O_3(\F)=1$ and $O^3(\F)=\F$ only if both constituents
+have, and an abelian group supports no such system; so the direct products of
+order $3^8$ which support products of such systems are the products of two
+groups of order $81$ above and $3^{1+2}_+\times B=\lib{798624}$,
+$3^{1+2}_+\times C=\lib{1387745}$.
+
+On \lib{798624} there are $30$ systems (Table~\ref{tab:prod798624}): the $28$
+products $\mathcal E_a\times\mathcal B_b$ and two diagonal subsystems of index
+$2$, in $\mathcal E_3\times\mathcal B_7$ containing $\mathcal
+E_1\times\F_B(\PGU_3(8))$ and in $\mathcal E_4\times\mathcal B_7$ containing
+$\mathcal E_2\times\F_B(\PGU_3(8))$.  (The subsystem of index $2$ of $\mathcal
+B_7$ is $\F_B(\PGU_3(8))$, which has $O^3(\F)\ne\F$ and so is not among the
+$\mathcal B_i$.)  Realised are the ten systems with constituents in
+$\{\mathcal B_1,\mathcal B_7\}$.
+
+On \lib{1387745} there are $44$ systems (Table~\ref{tab:prod1387745}): the $36$
+products $\mathcal E_a\times\mathcal C_c$ and eight diagonal systems, one for
+each choice of an index-$2$ pair on $3^{1+2}_+$ and one on $C$.  Realised are
+the $30$ systems whose constituents on $C$ are among $\mathcal C_1$, $\mathcal
+C_4$, $\mathcal C_5$, $\mathcal C_6$, $\mathcal C_7$, $\mathcal C_9$; the other
+$14$, with a constituent $\mathcal C_2$, $\mathcal C_3$ or $\mathcal C_8$, are
+exotic.
+
+\input{tables/sys_798624.tex}
+\input{tables/sys_1387745.tex}
+
+\section{Exotic systems}\label{sec:exotic}
+
+In this section we prove that the systems marked ``exotic'' in
+Section~\ref{sec:results} are not fusion systems of finite groups.  All
+arguments use the classification of the finite simple groups through lists of
+simple groups with given Sylow $3$-subgroups.
+
+\begin{proposition}\label{prop:simple}
+Let $L$ be a finite simple group with a non-abelian Sylow $3$-subgroup $S$ of
+order $3^8$.  Then one of the following holds:
+\begin{enumerate}
+\item $S\cong\Syl_3(\Alt(18))=(C_3\wr C_3)^2=\lib{528387}$ and $L$ is one of
+  $\Alt(18)$, $\Alt(19)$, $\Alt(20)$, $\PSL_7^\epsilon(q)$ with
+  $3\,\|\,q-\epsilon$, $\PSL_{12}^\epsilon(q)$, $\PSL_{13}^\epsilon(q)$ with
+  $3\,\|\,q+\epsilon$, $\PSp_{12}(q)$, $\Omega_{13}(q)$,
+  $\mathrm{P}\Omega_{12}^+(q)$ with $3\,\|\,q^2-1$, or
+  $\mathrm{P}\Omega_{14}^{\epsilon}(q)$ with $3\,\|\,q+\epsilon$;
+\item $S\cong\Syl_3(\PSp_4(9))=\lib{704128}$ and $L\cong\PSp_4(9)$;
+\item $S\cong\lib{2221}$, of maximal class, and $L$ is $\PSL_3(q)$ with
+  $3^4\,\|\,q-1$, $\PSU_3(q)$ with $3^4\,\|\,q+1$, or ${}^3D_4(q)$ with
+  $3^3\,\|\,q^2-1$.
+\end{enumerate}
+Here $\PSL^+_n=\PSL_n$ and $\PSL^-_n=\PSU_n$.
+\end{proposition}
+
+\begin{proof}
+We have $v_3(n!)=8$ exactly for $n\in\{18,19,20\}$, and the Sylow $3$-subgroup
+of $\Alt(n)$ is then that of $\Sym(18)$.  No sporadic group has $|L|_3=3^8$.
+For a group of Lie type in characteristic $3$ we have $|L|_3=q^N$ with $q=3^a$
+and $N$ the number of positive roots, and $aN=8$ only for $\PSL_2(3^8)$, with
+abelian Sylow subgroups, and $\PSp_4(9)$.  For a group of Lie type $L(q)$ in
+characteristic prime to $3$ the $3$-part of the order is found from the order
+formula and $(q^i-1)_3=(q-1)_3\,i_3$ for $3\mid q-1$, resp.\
+$(q^{2i}-1)_3=(q^2-1)_3\,i_3$ and $(q^{2i+1}-1)_3=1$ for $3\mid q+1$.  With
+$e=v_3(q^2-1)$ one finds $v_3(|L|)=2e+1$ for $G_2(q)$, $2e+2$ for
+${}^3D_4(q)$, $4e+2$ or $6e+3$ for $F_4(q)$, $E_6(q)$ and ${}^2E_6(q)$, $7e+4$
+for $E_7(q)$, $8e+5$ for $E_8(q)$, and an odd number for ${}^2F_4(q)$; so among
+the exceptional groups only ${}^3D_4(q)$ with $e=3$ occurs.  For the classical
+groups one finds the groups of (1), the groups $\PSL_3^\epsilon(q)$ with
+$3^4\,\|\,q-\epsilon$, and groups with abelian Sylow $3$-subgroups
+($\PSL_2(q)$, $\PSp_4(q)$, $\PSL_3^\epsilon(q)$ with $3^8\,\|\,q+\epsilon$, and
+$\PSL_4^\epsilon(q)$, $\PSL_5^\epsilon(q)$ with $3^4\,\|\,q+\epsilon$).  By Weir
+\cite{We55} the Sylow $3$-subgroups of the groups of (1) are those of monomial
+subgroups $C_{q\mp1}\wr\Sym(m)$ or $C_{q^2-1}\wr\Sym(m)$, hence those of
+$\Sym(18)$.  The Sylow $3$-subgroup of $\PSL_3(q)$, $3^4\,\|\,q-1$, is the group
+$(T_3{:}\gen c)/\gen{\omega I}$ of Section~\ref{sec:maxclass}, which is
+\lib{2221}, and the same holds for $\PSU_3(q)$ with $3^4\,\|\,q+1$.  For
+${}^3D_4(q)$ with $3^3\,\|\,q^2-1$ the centraliser of a $3$-central element of
+order $3$ is $(C_{q^2\mp q+1}\circ\SL^\pm_3(q)).3$ \cite{Kl88}, and from this an
+explicit model of the Sylow $3$-subgroup is obtained, which is again
+\lib{2221}.  Finally \lib{704128} and \lib{528387} are not isomorphic: they
+have $161$ and $289$ conjugacy classes.
+\end{proof}
+
+\begin{lemma}\label{lem:exoticbasic}
+Let $G$ be a finite group with $S\in\Syl_3(G)$ such that $\F=\F_S(G)$ satisfies
+$O_3(\F)=1$ and $O^3(\F)=\F$.  Then $\F_S(G/O_{3'}(G))\cong\F$, and if
+$O_{3'}(G)=1$ then $F^*(G)=E(G)=L_1\times\dots\times L_k$ is a product of
+non-abelian simple groups of order divisible by $3$, permuted by $G$; for every
+$N\trianglelefteq G$ the subgroup $S\cap N$ is strongly closed in $\F$;
+$S\cap E(G)=\prod_i(S\cap L_i)$ with $S\cap L_i\in\Syl_3(L_i)$; and $S\le
+O^3(G)$.  If $|G:E(G)|$ is prime to $3$ then $\F_S(E(G))$ is a normal subsystem
+of $\F$ of index prime to $3$, and it has the same essential subgroups $E$ and
+the same groups $O^{3'}(\Aut_\F(E))$.
+\end{lemma}
+
+\begin{proof}
+The first statement is standard.  If $O_{3'}(G)=1$ then $O_3(G)\le O_3(\F)=1$,
+so $F(G)=1$ and $F^*(G)=E(G)$; a component of order prime to $3$ would
+generate a normal $3'$-subgroup.  The strong closure of $S\cap N$ is clear,
+and $S\le O^3(G)$ because the hyperfocal subgroup of $\F_S(G)$ is
+$S\cap O^3(G)$.  For the last statement, a normal subsystem of index prime to
+$3$ has the same centric and radical subgroups, and the automisers differ by
+$3'$-groups normalising $O^{3'}(\Aut_\F(E))$.
+\end{proof}
+
+We say that $\F$ is realised by $G$ if $\F\cong\F_S(G)$; by the lemma we may
+assume $O_{3'}(G)=1$.  A normal subgroup $Q$ of $S$ is strongly closed in $\F$
+if and only if $Q$ is $\Aut_\F(S)$-invariant and $Q\cap E$ is
+$\Aut_\F(E)$-invariant for every $E\in\E(\F)$; with this criterion the proper
+non-trivial strongly closed subgroups of each system were computed.
+
+\subsection{The maximal class groups}
+Let $\F$ be one of the systems on \lib{2221}--\lib{2226} and $G$ a realising
+group with $O_{3'}(G)=1$.  As $S$ has rank two, $E(G)$ has at most two
+components; if it had two, their Sylow $3$-subgroups would be cyclic and
+normalised by $S$ (an element of $S$ interchanging them would generate with them
+a copy of $C_3\wr C_3$, of rank three), so $S\cap E(G)$ would be abelian, and
+$G/E(G)$ would embed in $\Out(L_1)\times\Out(L_2)$, which is abelian for simple
+groups with cyclic Sylow $3$-subgroups; then $O^3(G/E(G))$ is a $3'$-group and
+$S\le O^3(G)$ forces $S\le E(G)$, which is abelian, a contradiction.  So
+$E(G)=L$ is simple, $L\le G\le\Aut(L)$ and $|S:S\cap L|\in\{1,3\}$.
+
+If $S\le L$, then by Proposition~\ref{prop:simple}, $S\cong\lib{2221}$ and $L$
+is $\PSL_3(q)$, $\PSU_3(q)$ or ${}^3D_4(q)$.  Then $\Out_G(S)$ is a $3'$-group
+containing $\Out_L(S)$ inside the $3'$-part $C_2^2$ of $\Out(S)$.  If
+$\Out_G(S)=\Out_L(S)$ then $N_G(S)=N_L(S)C_G(S)$, $G=LC_G(S)$ by the Frattini
+argument and $\F_S(G)=\F_S(L)$; this is always the case for ${}^3D_4(q)$, where
+$\Out_L(S)\cong C_2^2$ already, giving $\F_4$.  For $\PSL_3(q)$, $\PSU_3(q)$ the
+remaining case is $\Out_G(S)\cong C_2^2$, where the three $V_i$ remain essential,
+giving $\F_5$.  If $|S:S\cap L|=3$, the Sylow $3$-subgroup $S\cap L$ has order
+$3^7$ and rank two and is a maximal subgroup of $S$, so it is $\gamma_1(S)\cong
+C_{27}\times C_{81}$ or non-abelian with an abelian subgroup of index $3$; the
+simple groups with abelian Sylow $3$-subgroups of rank two have homocyclic Sylow
+subgroups, which excludes the first case, and the simple groups with Sylow
+$3$-subgroups of order $3^7$ and rank two are $G_2(q)$ with $27\,\|\,q\mp1$ and
+${}^2F_4(2^9)$, with Sylow $3$-subgroup $C_{27}^2{:}C_3$ and cyclic outer
+automorphism groups, so $S\le O^3(G)$ again forces $S\le L$.  Hence a realised
+system on a maximal class group of order $3^8$ is $\F_1$, $\F_4$ or $\F_5$ on
+\lib{2221}, and the other $12$ are exotic.
+
+\subsection{The groups of order $81$}
+The simple groups $L$ with $|L|_3=3^4$ and non-abelian Sylow $3$-subgroups are
+those with Sylow $3$-subgroup $W=C_3\wr C_3$, namely $\Alt(9)$, $\Alt(10)$,
+$\Alt(11)$, $\PSU_4(2)$, $\PSL_4^\epsilon(q)$ with $3\,\|\,q-\epsilon$,
+$\PSL_6^\epsilon(q)$, $\PSL_7^\epsilon(q)$ with $3\,\|\,q+\epsilon$, $\PSp_6(q)$,
+$\Omega_7(q)$, $\mathrm P\Omega_8^-(q)$ with $3\,\|\,q^2-1$, and those with Sylow
+$3$-subgroup $Y$: $\PSL_3(q)$ with $9\,\|\,q-1$, $\PSU_3(q)$ with $9\,\|\,q+1$ and
+${}^3D_4(q)$ with $3\,\|\,q^2-1$.  So no simple group has Sylow $3$-subgroup
+$X$, and the argument above shows that $\mathcal X_1$, $\mathcal X_2$ and
+$\mathcal Y_2$, $\mathcal Y_3$, $\mathcal Y_6$, $\mathcal Y_7$ are exotic.  For
+$W$: a group realising $\mathcal W_2$ or $\mathcal W_6$ with $O_{3'}(G)=1$ is
+almost simple with socle $L\ge W$ (as $W$ is directly indecomposable, a product of
+three components with cyclic Sylow subgroups permuted by $W$ gives
+$|\Out_\F(3^2)|\le4$, and a socle with Sylow subgroup of order $27$ has abelian
+outer automorphism group), and $\F_W(L)$ is a normal subsystem of index prime to
+$3$, hence $\mathcal W_2$ or $\mathcal W_6$.  By the theorem of Broto, M\o ller
+and Oliver \cite{BMO12} the $3$-fusion system of a group of Lie type $H(q)$ in
+cross characteristic depends only on the closed subgroup of $\mathbb Z_3^\times$
+generated by $q$ (and twisted and untwisted groups are related through $-q$);
+representatives of every class were computed and realise $\mathcal W_1$,
+$\mathcal W_3$, $\mathcal W_4$ or $\mathcal W_5$.  So $\mathcal W_2$ and
+$\mathcal W_6$ are exotic.
+
+\subsection{$\Syl_3(\PSp_4(9))$ and the Gautam fusion systems}
+Let $S$ be one of \lib{704128}, \lib{704148}, \lib{704154} and $\F$ one of the
+systems in which the subgroup $E\cong3^4$ ($E_3$ for $\Syl_3(\PSp_4(9))$) is
+essential.  We use three computed facts: (a) the systems in which $E_1$ or $E_2$
+is essential have no proper non-trivial strongly closed subgroup, and the
+others have exactly one, $N_S(E)\cong9^{1+2}$; (b) $S$ and $9^{1+2}$ are directly
+indecomposable; (c) by Proposition~\ref{prop:simple}, $\PSp_4(9)$ is the only
+simple group with a Sylow $3$-subgroup isomorphic to one of the three groups.
+Let $G$ realise $\F$ with $O_{3'}(G)=1$.  If $G$ had two orbits on the
+components, the Sylow subgroups of the two products would be two non-trivial
+strongly closed subgroups meeting trivially, so both proper, against (a); so
+$G$ is transitive on the components, and $S\cap E(G)$ is the direct product of
+$k$ isomorphic groups.  By (a) and (b), $k=1$ and $S\cap L\in\{S,N_S(E)\}$.  If
+$S\cap L=N_S(E)$ then $|L|_3=3^6$ and $9\mid|\Out(L)|$; but for the simple groups
+with $|L|_3=3^6$ (in characteristic $3$: $\PSL_2(3^6)$, $\PSL_3(9)$,
+$\PSU_3(9)$, $\PSL_4(3)$, $\PSU_4(3)$, $G_2(3)$; $\Alt(15)$, $\Alt(16)$,
+$\Alt(17)$, $McL$, $Co_2$, $HN$; and the groups of Lie type in cross
+characteristic with the appropriate congruences) the $3$-part of $|\Out(L)|$ is
+at most $3$, except for ${}^3D_4(q)$, whose outer automorphism group is cyclic,
+so that $S\le O^3(G)$ forces $S\le L$.  Hence $S\le L$, $L\cong\PSp_4(9)$ by
+(c), $S=\lib{704128}$, and $G$ is one of the five almost simple groups with
+socle $\PSp_4(9)$, in none of which $E_3$ is essential.  So the twenty systems
+on $\Syl_3(\PSp_4(9))$ with $E_3$ essential and the eight Gautam fusion systems
+are exotic.
+
+In all $28$ of these systems the essential subgroup $E\cong3^4$ is a natural
+module for $\SL_2(9)\le\Out_\F(E)$ with $N_S(E)\cong9^{1+2}$.  On
+$\Syl_3(\PSp_4(9))$ this is the configuration of the systems of Clelland and
+Parker \cite{CP10} on the Sylow $p$-subgroups of $\Sp_4(q)$ and of the systems
+of \cite{GPSvB}, and of their subsystems of index prime to $3$ (recall that we
+impose only $O_3(\F)=1$ and $O^3(\F)=\F$).
+
+\subsection{Direct products}
+Let $S=S_1\times S_2$ be one of the direct products of Table~\ref{tab:main}
+(for \lib{1387745} with $S_1=3^{1+2}_+$ and $S_2=C$, whose indecomposable
+factors are $C_3$ and $W$).  For every system on $S$ the computed strongly
+closed subgroups are products $A_0\times B_0$ of strongly closed subgroups of
+the constituents.  For products of systems this is partly a general fact:
+
+\begin{lemma}\label{lem:sclosedproduct}
+Let $\F_i$ be saturated on $S_i$ with $O^3(\F_i)=\F_i$ ($i=1,2$), and let $T$ be
+strongly closed in $\F_1\times\F_2$.  Then the projections $\pi_i(T)$ are
+strongly closed in $\F_i$.  If $\F_1$ and $\F_2$ have no proper non-trivial
+strongly closed subgroups, the proper non-trivial strongly closed subgroups of
+$\F_1\times\F_2$ are $S_1$ and $S_2$.
+\end{lemma}
+
+\begin{proof}
+For $(x,y)\in T$ and $\varphi\in\Hom_{\F_1}(\gen x,S_1)$ the morphism
+$\varphi\times\mathrm{id}$ maps $(x,y)$ to $(x\varphi,y)\in T$; so $\pi_1(T)$ is
+strongly closed in $\F_1$, and $x^{-1}(x\varphi)\in T\cap S_1$.  Under the
+second hypothesis $\pi_1(T)\in\{1,S_1\}$.  If $\pi_1(T)=S_1$, then $T\cap S_1$
+contains the focal subgroup of $\F_1$, which is $S_1$; so
+$T=S_1\times(T\cap S_2)$, and $T\cap S_2$ is strongly closed in $\F_2$, hence
+$1$ or $S_2$.  If $\pi_1(T)=1$ then $T\le S_2$ is strongly closed in $\F_2$.
+\end{proof}
+
+Now let $G$ realise one of the systems with an exotic constituent, with
+$O_{3'}(G)=1$, and $T=S\cap E(G)$.  By the Krull--Schmidt theorem and the list
+of strongly closed subgroups, each $S\cap L_i$ is a product of indecomposable
+direct factors of $S$ or of their strongly closed subgroups
+($3^{1+2}_+\le X,W,Y$), and at most two components occur.  The simple groups
+with Sylow $3$-subgroup $W$ or $3^{1+2}_+$ have outer automorphism groups of
+order prime to $3$, those with Sylow subgroup $Y$ have $|\Out(L)|_3\le9$, those
+with Sylow subgroup $B$ ($G_2(q)$, ${}^2F_4(2^m)$) or $C$ (the groups listed
+with Table~\ref{tab:fact27}) have $|\Out(L)|_3\le3$, and no simple group has Sylow
+subgroup $X$, $3^{1+2}_+\times3^{1+2}_+$, or $S$ itself (by
+Proposition~\ref{prop:simple}, unless $S=\lib{528387}$).  An element of $S$
+normalising a component $L_i$ with $|\Out(L_i)|_3=1$ induces an inner
+automorphism, so $S=C_S(L_i)\times(S\cap L_i)$ and $S\cap L_i$ is isomorphic to a
+direct factor of $S$.  Moreover the simple groups with $|L|_3=3^6$ have Sylow
+subgroups which are abelian, contain elements of order $9$, or are $9^{1+2}$,
+and the simple groups with $|L|_3=3^7$ and $3\mid|\Out(L)|$
+($\PSL_4^\epsilon(q)$, $\PSp_6(q)$, $\Omega_7(q)$, $\mathrm P\Omega_8^-(q)$,
+$G_2(q)$, ${}^2F_4(q)$ with a field automorphism of order $3$) have Sylow
+subgroups containing $C_9^3$ or $C_{27}^2$, which the strongly closed subgroups
+of order $3^7$ occurring here do not.  Working through the possibilities for
+$T$ and the components, the only case not excluded is $E(G)=L_1\times L_2$ with
+$S\cap L_i\cong S_i$.  Then $\F_S(E(G))=\F_{S_1}(L_1)\times\F_{S_2}(L_2)$ is a
+normal subsystem of $\F$ of index prime to $3$ with the same essential
+subgroups and the same groups $O^{3'}(\Aut_\F(E))$, and the constituents
+$\F_{S_i}(L_i)$ are realised systems on the factors.  But a system with an
+exotic constituent has essential subgroups (or groups $O^{3'}(\Aut_\F(E))$)
+which no product of realised systems has: for $\mathcal X_i$, $\mathcal W_2$,
+$\mathcal W_6$ the only essential subgroup of the constituent is a $3^2$, for
+$\mathcal Y_2$, $\mathcal Y_3$, $\mathcal Y_6$, $\mathcal Y_7$ it is one or two
+of the three $V_i$ (against all three, or an extraspecial one, for $\mathcal
+Y_1$, $\mathcal Y_4$, $\mathcal Y_5$), for $\mathcal B_2,\dots,\mathcal B_6$ the
+essential subgroups differ from those of $\mathcal B_1$ and of the systems of
+$G_2(q)$, and for $\mathcal C_2$, $\mathcal C_3$, $\mathcal C_8$ the group
+$O^{3'}(\Out_\F(A_4))$ is $\SL_2(3)$ or $\Alt(5)$ instead of the group of order
+$96$ of $\mathcal C_4$ and $\mathcal C_9$.  If $S_1\cong S_2$ and $G$
+interchanges the components, $\F$ is of wreath type and the same comparison
+applies.  For $S=\lib{528387}$ there is the additional possibility that
+$E(G)=L$ is simple with Sylow subgroup $S$; then $L$ is one of the groups of
+Proposition~\ref{prop:simple}(1), whose fusion systems are $\F_{19}$, $\F_{26}$
+(for $\PSL_7^\epsilon(q)$, by the computations and \cite{BMO12}) or have the
+elementary abelian subgroup $3^3\times3^3$ essential (for the others, in which
+its automiser contains a subgroup of index at most $2$ of $2\wr S_6$), which
+none of the $18$ systems in question has.  So every system on a direct product
+with an exotic constituent is exotic, and with the identifications of
+Section~\ref{sec:results} the other systems are realised.  The structure of
+these systems is that of fusion systems over direct products studied by
+Halford \cite{Halford}.
+
+\appendix
+\section{Proof of Proposition~\ref{prop:1396034}}\label{sec:appendix}
+
+Let $S=C_3^4\times Y_0$ with $Y_0\in\{W,X,Y\}$.  Then $\Z(S)\cong3^5$ is
+elementary abelian, $|S'|=9$ and $|\Z(S)\cap S'|=3$, and the proto-essential
+subgroups, all with $|N_S(E):E|=3$, are of three kinds:
+\begin{itemize}
+\item[($E_2$)] $E\cong3^7$ non-abelian of rank $6$, normal in $S$, with
+  $\Z(E)=\Z(S)$;
+\item[($E_3$)] $E\cong3^6$ elementary abelian with three $S$-conjugates, on
+  which an element $t\in N_S(E)\setminus E$ acts as a transvection with
+  $C_E(t)=\Z(S)$;
+\item[($A$)] for $Y_0=W$ only, $A\cong3^7$ elementary abelian, normal of index
+  $3$, on which $t\in S\setminus A$ has Jordan blocks $(3,1,1,1,1)$ and
+  $C_A(t)=\Z(S)$.
+\end{itemize}
+Let $\F$ be a saturated fusion system on $S$ with $O_3(\F)=1$; then
+$\E(\F)\ne\emptyset$.  For $E\in\E(\F)$ let $K_E=O^{3'}(\Aut_\F(E))$, the
+subgroup generated by the $\Aut_\F(E)$-conjugates of $\Aut_S(E)$, and put
+$U=\Z(S)\cap\bigcap_{E\in\E(\F)}C_E(K_E)$.
+
+\emph{(1) $U\trianglelefteq\F$.}  The set $\E(\F)$ is $\Aut_\F(S)$-invariant and
+$K_{E\varphi}=\varphi^{-1}K_E\varphi$, so $U$ is $\Aut_\F(S)$-invariant.  For
+$E\in\E(\F)$ we have $\Aut_\F(E)=K_E\,N_{\Aut_\F(E)}(\Aut_S(E))$ by the Frattini
+argument; $K_E$ centralises $U$, and every element of
+$N_{\Aut_\F(E)}(\Aut_S(E))$ is the restriction of an element of
+$\Aut_\F(N_S(E))$.  Here $N_S(E)$ is $S$ or (type $E_3$) a normal subgroup of
+order $3^7$; in the second case, by the Alperin--Goldschmidt theorem, an
+element of $\Aut_\F(N_S(E))$ is a composite of restrictions of elements of
+$\Aut_\F(S)$ and of $\Aut_\F(R)=K_R\,\Aut_\F(S)|_R$ for essential $R$ of order
+$3^7$, all of which preserve $U$.  So $U$ is invariant under $\Aut_\F(S)$ and all
+$\Aut_\F(E)$, and as $U\le\Z(S)$ lies in every essential subgroup,
+$U\trianglelefteq\F$ by \cite[Proposition I.4.5]{AKO}.  Hence $U=1$.
+
+\emph{(2) Type $E_2$.}  $\Z(E)=\Z(S)$ is characteristic in $E$ and centralised by
+$\Aut_S(E)$, hence by all its $\Aut_\F(E)$-conjugates, so $K_E$ centralises
+$\Z(S)$.
+
+\emph{(3) Type $E_3$.}  We use two general facts about a finite group $K$ with
+a Sylow $3$-subgroup $\gen t$ of order $3$ and an $\mathbb F_3K$-module $M$.
+First, if $M_0\le M$ is a submodule then the rank of $t-1$ on $M$ is at least
+the sum of its ranks on $M_0$ and on $M/M_0$ (as $(t-1)M_0\le(t-1)M\cap M_0$),
+so the ranks on the factors of a composition series add up to at most the rank
+on $M$.  Second, ($\star$) if $M$ has no subquotient which is a non-split
+extension of two trivial modules or of a trivial module and a non-trivial
+irreducible module (in either order), then $M=C_M(K)\oplus[M,K]$ and $[M,K]$
+has no trivial composition factor.  Indeed, $M/C_M(K)$ has no trivial
+submodule (its preimage would be a non-split extension of trivial modules), so
+if $M/C_M(K)$ had a trivial composition factor, a lowest one in a composition
+series would yield, descending through the series, a non-split extension of a
+trivial module by a non-trivial irreducible one; so $M/C_M(K)$ has no trivial
+factor, and dually (apply this to the dual module) $[M,K]$ has none; counting
+dimensions, $M=C_M(K)\oplus[M,K]$.  Restriction to the Sylow subgroup $\gen t$
+is injective on $\mathrm{Ext}^1$, and over $\gen t$ a non-split extension of two
+trivial modules is a Jordan block of size $2$, of rank $1$, while a non-split
+extension of a trivial module and a module on which $t$ has Jordan blocks $(2)$
+or $(3,1^k)$ has rank $2$, resp.\ at least $3$.
+
+Now every non-trivial composition factor of the $K_E$-module $E$ is moved by
+$t$ (as $K_E=\gen{t^{\Aut_\F(E)}}$), and the ranks of $t-1$ on the factors add
+up to at most $1$.  So there is exactly one such factor $N$, on which $K_E$
+acts as an irreducible group generated by transvections with Sylow
+$3$-subgroups of order $3$, that is as $\SL_2(3)$ on $N\cong\mathbb F_3^2$
+\cite{McL}, and every non-split extension as in ($\star$) would raise the rank
+of $t-1$ above $1$.  Hence $E=N\oplus C_E(K_E)$ by ($\star$), with
+$\dim C_E(K_E)=4$ and $C_E(K_E)\le C_E(t)=\Z(S)$: a hyperplane of $\Z(S)$.  The
+three $S$-conjugates of $E$ give the same hyperplane, as conjugation by $S$ is
+trivial on $\Z(S)$.
+
+\emph{(4)} If $A$ is not essential (in particular for $Y_0\in\{X,Y\}$), (2) and
+(3) give $\dim U\ge5-3>0$, a contradiction.  So $Y_0=W$, $A$ is essential, and
+$U\supseteq C_A(K_A)\cap H$ for a hyperplane $H$ of $\Z(S)$, where
+$C_A(K_A)\le C_A(t)=\Z(S)$.  Therefore $\dim C_A(K_A)\le1$.
+
+\emph{(5) The action of $K=K_A$ on $A$.}  Note that $O_3(K)=1$, since $O_3(K)$
+is characteristic in $K\trianglelefteq\Aut_\F(A)$ and $A$ is radical; in
+particular a normal subgroup of $K$ which acts trivially on all composition
+factors of $A$ (a $3$-group) is trivial.  Now $t-1$ has rank $2$ on $A$, and
+again the non-trivial composition factors are moved by $t$ with ranks adding up
+to at most $2$.  If there are two of them, both are $2$-dimensional
+$\SL_2(3)$-modules on which $t$ has rank $1$; a non-split extension as in
+($\star$) would raise the sum of the ranks to at least $3$, so by ($\star$)
+$\dim C_A(K)=3$.  If there is one, $N$, on which $t$ is a transvection, then the
+kernel of $K$ on $N$ is trivial, $K\cong\SL_2(3)$ is generated by two conjugates
+$t_1,t_2$ of $t$, and $\dim C_A(K)=\dim(C_A(t_1)\cap C_A(t_2))\ge7-4$.  Both
+contradict $\dim C_A(K)\le1$.  So there is exactly one, $N$, with $t-1$ of rank
+$2$ on $N$; a non-split extension as in ($\star$) would raise the rank, so
+$A=N\oplus C_A(K)$ with $n=\dim N\in\{6,7\}$, $K$ is faithful and irreducible on
+$N$, and $t$ has Jordan blocks $(3,1^{n-3})$ on $N$.  We show that no such $K$
+exists.
+
+(a) \emph{Every normal subgroup $X$ of $K$ acts homogeneously on $N$.}  If $t$
+fixes every homogeneous component of $X$ then so do its conjugates, hence $K$,
+and there is only one component.  Otherwise $t$ permutes three components of
+dimension $d$ with $2d\le2$: the components are lines, permuted transitively by
+$K$ through a group generated by $3$-cycles, i.e.\ through $\Alt(n)$ with
+$n\ge6$, whose Sylow $3$-subgroups have order at least $9$; but $|K|_3=3$.
+
+(b) \emph{Abelian normal subgroups of $K$ are central.}  For such $X$,
+$\mathbb F_3[X]\subseteq\mathrm{End}(N)$ is a field $\mathbb F_{3^j}$ by (a),
+normalised by $K$.  If $t$ induced an automorphism of order $3$ on it then
+$3\mid j\mid n$, $n=6$, and $t$ would be semilinear with a fixed space of
+dimension $n/3=2$, of rank $4$.  So $t$, and with it $K=\gen{t^K}$, centralises
+$X$.
+
+(c) \emph{$R=O_{3'}(K)$ is central.}  By (b), for each prime $r$ the
+characteristic abelian subgroups of $O_r(R)$ are central in $K$, hence cyclic
+(they lie in $\mathrm{End}_K(N)$, a finite field by Schur's lemma), so $O_r(R)$
+is cyclic or of symplectic type by P.~Hall's theorem.  A non-abelian $O_r(R)$
+is homogeneous on $N$ with a faithful irreducible constituent $W_0$ of
+dimension divisible by $r$ and dividing $n$; over $\mathbb F_3$ this leaves
+only $r=2$, $\dim W_0=2$, $n=6$ ($r=7$ would need $7$th roots of unity, i.e.\
+$\mathbb F_{3^6}$).  Then $N\cong W_0\otimes M$ with $\dim M=3$ and
+$t=t_1\otimes t_2$ with $t_1\in\GL(W_0)$, $t_2\in\GL(M)$ of order dividing $3$;
+the possible Jordan types are $(1^6)$, $(2,2,1,1)$, $(3,3)$ for $t_1=1$ and
+$(2,2,2)$, $(3,2,1)$, $(3,3)$ for $t_1\ne1$, never $(3,1,1,1)$.  A non-abelian
+simple $3'$-group is a Suzuki group, and the only one of order dividing
+$|\GL_7(3)|$ is $\mathrm{Sz}(8)$, whose non-trivial $3$-modular irreducibles
+have degree at least $14$.  So $F^*(R)=F(R)\le\Z(K)$ and
+$R\le C_R(F^*(R))\le\Z(K)$.
+
+(d) \emph{$K$ is quasisimple modulo scalars.}  $O_3(K/R)=1$, since a normal
+Sylow $3$-subgroup of $K/R$ would make $\Aut_S(A)$ normal in $K$.  So
+$F^*(K/R)$ is a single non-abelian simple group $L$ with Sylow $3$-subgroups of
+order $3$, $K/R\le\Aut(L)$, and $K/R=L$ because $K$ is generated by
+$3$-elements and $\Out(L)$ is a $2$-group for the groups below.  The non-abelian
+simple groups of order dividing $3\,|\GL_7(3)|_{3'}=2^{14}\cdot3\cdot5\cdot
+7\cdot11^2\cdot13^2\cdot1093$ are $\Alt(5)$, $\PSL_2(7)$, $\PSL_2(11)$,
+$\PSL_2(13)$ and $\mathrm{Sz}(8)$, the last of order prime to $3$.  So
+$K'\cong L$ or $2.L$ for one of the first four, $R$ acts by scalars, and $N$ is
+an absolutely irreducible $\mathbb F_3K'$-module (an endomorphism field
+$\mathbb F_{3^k}$ with $k>1$ would make the Jordan blocks of $t$ occur with
+multiplicity divisible by $k$).
+
+(e) \emph{The modules.}  The $3$-modular irreducibles of degree $6$ of these
+eight groups lift to ordinary characters of degree $6$ and $3$-defect zero, so
+they are projective and $t$ has blocks $(3,3)$; those of degree $7$ (of
+$\PSL_2(7)$, $\PSL_2(13)$ and their covers, trivial on the centre) lift to
+ordinary characters $\chi$ with $\chi(t)=1$, whose values lie in $\mathbb Q$ or
+$\mathbb Q(\sqrt{13})\subseteq\mathbb Q_3$.  A $\mathbb Z_3$-lattice affording
+$\chi$ restricts to $\gen t$ as a sum of copies of the indecomposable
+$\mathbb Z_3C_3$-lattices $\mathbb Z_3$, $\mathbb Z_3[\omega]$, $\mathbb Z_3C_3$,
+with character values $1$, $-1$, $0$ at $t$, which reduce to Jordan blocks of
+sizes $1$, $2$, $3$; blocks $(3,1,1,1,1)$ would need $\chi(t)=4$.  So $N$ does
+not exist, a contradiction.  This proves Proposition~\ref{prop:1396034}.
+
+The structural facts listed at the beginning, the list of simple groups in (d)
+and the character values in (e) were checked by computer.  For $Y_0=W$ the
+group $A$ is an abelian subgroup of index $3$ of $S$, so this case is also
+within the scope of the work of Craven, Oliver and Semeraro \cite{COS} on
+fusion systems over $p$-groups with an abelian subgroup of index $p$; we have
+not used it.
+
+\begin{thebibliography}{99}
+\bibitem{AOV17} K.~Andersen, B.~Oliver, J.~Ventura, \emph{Reduced fusion
+systems over $2$-groups of small order}, J. Algebra 489 (2017), 310--372.
+\bibitem{AKO} M.~Aschbacher, R.~Kessar, B.~Oliver, \emph{Fusion systems in
+algebra and topology}, London Math. Soc. Lecture Note Ser. 391, Cambridge
+University Press, 2011.
+\bibitem{BHRD} J.~N.~Bray, D.~F.~Holt, C.~M.~Roney-Dougal, \emph{The maximal
+subgroups of the low-dimensional finite classical groups}, London Math. Soc.
+Lecture Note Ser. 407, Cambridge University Press, 2013.
+\bibitem{CM} T.~Breuer, S.~Siccha et al., \emph{ClassicalMaximals --- maximal
+subgroups of classical groups}, GAP package.
+\bibitem{BMO12} C.~Broto, J.~M.~M\o ller, B.~Oliver, \emph{Equivalences
+between fusion systems of finite groups of Lie type}, J. Amer. Math. Soc. 25
+(2012), 1--20.
+\bibitem{CP10} M.~Clelland, C.~Parker, \emph{Two families of exotic fusion
+systems}, J. Algebra 323 (2010), 287--304.
+\bibitem{COS} D.~A.~Craven, B.~Oliver, J.~Semeraro, \emph{Reduced fusion
+systems over $p$-groups with abelian subgroup of index $p$: II}, Adv. Math.
+322 (2017), 201--268.
+\bibitem{DRV} A.~D\'{\i}az, A.~Ruiz, A.~Viruel, \emph{All $p$-local finite
+groups of rank two for odd prime $p$}, Trans. Amer. Math. Soc. 359 (2007),
+1725--1764, arXiv:math/0407324.
+\bibitem{autpgrp} B.~Eick, E.~A.~O'Brien, \emph{AutPGrp --- computing the
+automorphism group of a $p$-group}, GAP package.
+\bibitem{GAP} The GAP Group, \emph{GAP --- Groups, Algorithms, and
+Programming}, \url{https://www.gap-system.org}.
+\bibitem{Gautam} P.~Gautam, \emph{Fusion systems on Sylow $3$-subgroups of
+Fischer and Monster sporadic groups -- II}, arXiv:2607.24674 (2026).
+\bibitem{GvB} P.~Gautam, M.~van Beek, \emph{Fusion systems with an essential
+$q$-pearl}, in preparation.
+\bibitem{GP25} V.~Grazian, C.~Parker, \emph{Saturated fusion systems on
+$p$-groups of maximal class}, Mem. Amer. Math. Soc., to appear.
+\bibitem{GPSvB} V.~Grazian, C.~Parker, J.~Semeraro, M.~van Beek, \emph{Fusion
+systems related to polynomial representations of $\SL_2(q)$}, J. London Math.
+Soc. 113 (2026), arXiv:2502.20873.
+\bibitem{Halford} W.~Halford, \emph{Fusion systems over a direct product of
+$p$-groups}, PhD thesis, University of Birmingham.
+\bibitem{Kl88} P.~B.~Kleidman, \emph{The maximal subgroups of the Steinberg
+triality groups ${}^3D_4(q)$ and of their automorphism groups}, J. Algebra 115
+(1988), 182--199.
+\bibitem{McL} J.~McLaughlin, \emph{Some groups generated by transvections},
+Arch. Math. (Basel) 18 (1967), 364--368.
+\bibitem{PS19} C.~Parker, J.~Semeraro, \emph{Fusion systems on maximal class
+$3$-groups of rank two revisited}, Proc. Amer. Math. Soc. 147 (2019),
+3773--3786.
+\bibitem{PS} C.~Parker, J.~Semeraro, \emph{Algorithms for fusion systems with
+applications to $p$-groups of small order}, Math. Comp. 90 (2021),
+2415--2461.
+\bibitem{RV04} A.~Ruiz, A.~Viruel, \emph{The classification of $p$-local
+finite groups over the extraspecial group of order $p^3$ and exponent $p$},
+Math. Z. 248 (2004), 45--65.
+\bibitem{vB24b} M.~van Beek, \emph{Fusion systems and simple groups with class
+two Sylow $p$-subgroups}, arXiv:2409.18870.
+\bibitem{sglppow} M.~Vaughan-Lee, B.~Eick, \emph{SglPPow --- database of groups
+of prime-power order for some prime-powers}, GAP package.
+\bibitem{We55} A.~J.~Weir, \emph{Sylow $p$-subgroups of the classical groups
+over finite fields with characteristic prime to $p$}, Proc. Amer. Math. Soc. 6
+(1955), 529--533.
+\end{thebibliography}
+
+\end{document}

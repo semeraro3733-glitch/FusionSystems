@@ -19,14 +19,15 @@ every row is checked:
     Out_{F_a}(S_1) x Out_{F_b}(E)) and Out_F(S) = Out_{F_a}(S_1) x Out_{F_b}(S_2);
  3. the totals of systems, realised and exotic per table against Table 1.
 
-    python3 -I scripts/check_tables.py
+    python3 -I scripts/check_tables.py [--addendum]
 """
 import os, re, sys, collections, importlib.util
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-TAB = os.path.join(ROOT, "paper", "tables")
 spec = importlib.util.spec_from_file_location("pt", os.path.join(HERE, "paper_tables.py"))
 pt = importlib.util.module_from_spec(spec); spec.loader.exec_module(pt)
+# the tables of the paper, or with --addendum those of the addendum
+TAB = pt.OUT
 
 # ------------------------------------------------------------ group orders
 ATOMS = {"D_8": 8, "\\mathrm{SD}_{16}": 16, "S_4": 24, "S_5": 120, "S_6": 720, "A_5": 60, "A_6": 360, "Q_8": 8,
@@ -472,7 +473,10 @@ def check_tabular(fname, groups, ncls, typemap):
 def summary():
     res = {}
     for line in open(os.path.join(TAB, "summary.tex")):
-        m = re.match(r"\\lib\{(\d+)\} & .* & \$(\d+)\$ & \$(\d+)\$ & \$(\d+)\$ & .* & \\ref", line)
+        if pt.ADDENDUM:
+            m = re.match(r"\\lib\{(\d+)\} & .* & \$(\d+)\$ & \$(\d+)\$ & \$(\d+)\$ & \\ref", line)
+        else:
+            m = re.match(r"\\lib\{(\d+)\} & .* & \$(\d+)\$ & \$(\d+)\$ & \$(\d+)\$ & .* & \\ref", line)
         if m:
             res[int(m.group(1))] = (int(m.group(2)), int(m.group(3)), int(m.group(4)))
     return res
