@@ -38,13 +38,13 @@ the normal subgroups of $S$.
 \subsection{The maximal class groups}
 Let $\F$ be one of the systems on \lib{2221}--\lib{2226} and $G$ a realising
 group with $O_{3'}(G)=1$.  As $S$ has rank two, $E(G)$ has at most two
-components; if it had two, their Sylow $3$-subgroups would be cyclic and
-normalised by $S$ (an element of $S$ interchanging them would generate with them
-a copy of $C_3\wr C_3$, of rank three), so $S\cap E(G)$ would be abelian, and
-$G/E(G)$ would embed in $\Out(L_1)\times\Out(L_2)$, which is abelian for simple
-groups with cyclic Sylow $3$-subgroups; then $O^3(G/E(G))$ is a $3'$-group and
-$S\le O^3(G)$ forces $S\le E(G)$, which is abelian, a contradiction.  So
-$E(G)=L$ is simple, $L\le G\le\Aut(L)$ and $|S:S\cap L|\in\{1,3\}$.
+components.  If it had two, $L_1$ and $L_2$, then $S$ would normalise both, and
+as the Sylow $3$-subgroups $S\cap L_i$ of the $L_i$ are cyclic, $S$ would
+centralise $\Omega_1(S\cap L_1)\times\Omega_1(S\cap L_2)\cong3^2$, whereas
+$|\Z(S)|=3$.  So $E(G)=L$ is simple and $L\le G\le\Aut(L)$.  Moreover $S\cap L$
+is strongly closed in $\F$, and by computation each of the fifteen systems has
+at most one proper non-trivial strongly closed subgroup, which is non-abelian
+of order $3^7$.
 
 If $S\le L$, then by Theorem~B, $S\cong\lib{2221}$ and $L$ is $\PSL_3(q)$,
 $\PSU_3(q)$ or ${}^3D_4(q)$.  Then $\Out_G(S)$ is a $3'$-group containing
@@ -53,14 +53,11 @@ then $N_G(S)=N_L(S)C_G(S)$, $G=LC_G(S)$ by the Frattini argument and
 $\F_S(G)=\F_S(L)$; this is always the case for ${}^3D_4(q)$, where
 $\Out_L(S)\cong C_2^2$ already, giving $\F_4$.  For $\PSL_3(q)$, $\PSU_3(q)$ the
 remaining case is $\Out_G(S)\cong C_2^2$, where the three $V_i$ remain essential,
-giving $\F_5$.  If $|S:S\cap L|=3$, the Sylow $3$-subgroup $S\cap L$ has order
-$3^7$ and rank two and is a maximal subgroup of $S$, so it is $\gamma_1(S)\cong
-C_{27}\times C_{81}$ or non-abelian with an abelian subgroup of index $3$; the
-simple groups with abelian Sylow $3$-subgroups of rank two have homocyclic Sylow
-subgroups, which excludes the first case, and the simple groups with Sylow
-$3$-subgroups of order $3^7$ and rank two are $G_2(q)$ with $27\,\|\,q\mp1$ and
-${}^2F_4(2^9)$, with Sylow $3$-subgroup $C_{27}^2{:}C_3$ and cyclic outer
-automorphism groups, so $S\le O^3(G)$ again forces $S\le L$.  Hence a realised
+giving $\F_5$.  Otherwise $S\cap L$ is a non-abelian Sylow $3$-subgroup of $L$
+of order $3^7$ and rank two; the simple groups with such Sylow $3$-subgroups
+are $G_2(q)$ with $27\,\|\,q\mp1$ and ${}^2F_4(2^9)$, with Sylow $3$-subgroup
+$C_{27}^2{:}C_3$ and cyclic outer automorphism groups, so $S\le O^3(G)$ forces
+$S\le L$, a contradiction.  Hence a realised
 system on a maximal class group of order $3^8$ is $\F_1$, $\F_4$ or $\F_5$ on
 \lib{2221}, and \emph{the other $12$ are exotic}.
 
@@ -72,8 +69,12 @@ $\PSL_6^\epsilon(q)$, $\PSL_7^\epsilon(q)$ with $3\,\|\,q+\epsilon$, $\PSp_6(q)$
 $\Omega_7(q)$, $\mathrm P\Omega_8^-(q)$ with $3\,\|\,q^2-1$, and those with Sylow
 $3$-subgroup $Y$: $\PSL_3(q)$ with $9\,\|\,q-1$, $\PSU_3(q)$ with $9\,\|\,q+1$ and
 ${}^3D_4(q)$ with $3\,\|\,q^2-1$.  So no simple group has Sylow $3$-subgroup
-$X$, and the argument above shows that $\mathcal X_1$, $\mathcal X_2$ and
-$\mathcal Y_2$, $\mathcal Y_3$, $\mathcal Y_6$, $\mathcal Y_7$ are exotic.  For
+$X$.  The argument above applies to the systems on $X$ and $Y$, which have rank
+two and centre of order $3$: by computation each of them has at most one proper
+non-trivial strongly closed subgroup, isomorphic to $3^{1+2}_+$, and the simple
+groups with Sylow $3$-subgroup $3^{1+2}_+$ have outer automorphism groups of
+order prime to $3$.  So $\mathcal X_1$, $\mathcal X_2$ and $\mathcal Y_2$,
+$\mathcal Y_3$, $\mathcal Y_6$, $\mathcal Y_7$ are exotic.  For
 $W$: a group realising $\mathcal W_2$ or $\mathcal W_6$ with $O_{3'}(G)=1$ is
 almost simple with socle $L\ge W$ (as $W$ is directly indecomposable, a product of
 three components with cyclic Sylow subgroups permuted by $W$ gives

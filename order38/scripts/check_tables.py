@@ -205,6 +205,9 @@ def parse_table(fname):
     head, rows = None, []
     for line in open(os.path.join(TAB, fname)):
         line = line.rstrip("\n")
+        # a row may end with \\* (no page break after it)
+        if line.endswith("\\\\*"):
+            line = line[:-1]
         if not line.endswith("\\\\"):
             continue
         body = line[:-2]

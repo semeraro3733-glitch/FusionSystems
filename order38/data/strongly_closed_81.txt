@@ -1,0 +1,12 @@
+81,8: 2 systems, incomplete = false, |Z(S)| = 3, rank 2
+  F1: [ [ 27, false, [ 27, 3 ] ] ]; |Out_F(S)| = 2 (C2); essentials: 3^2 [1 S-class(es), N:E=3, Out_F(E) = SL(2,3) of order 24]
+  F2: [ [ 27, false, [ 27, 3 ] ] ]; |Out_F(S)| = 4 (C2 x C2); essentials: 3^2 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]
+81,9: 7 systems, incomplete = false, |Z(S)| = 3, rank 2
+  F1: [  ]; |Out_F(S)| = 2 (C2); essentials: 3^2 [1 S-class(es), N:E=3, Out_F(E) = SL(2,3) of order 24]; 3^2 [1 S-class(es), N:E=3, Out_F(E) = SL(2,3) of order 24]; 3^2 [1 S-class(es), N:E=3, Out_F(E) = SL(2,3) of order 24]
+  F2: [  ]; |Out_F(S)| = 2 (C2); essentials: 3^2 [1 S-class(es), N:E=3, Out_F(E) = SL(2,3) of order 24]; 3^2 [1 S-class(es), N:E=3, Out_F(E) = SL(2,3) of order 24]
+  F3: [ [ 27, false, [ 27, 3 ] ] ]; |Out_F(S)| = 2 (C2); essentials: 3^2 [1 S-class(es), N:E=3, Out_F(E) = SL(2,3) of order 24]
+  F4: [  ]; |Out_F(S)| = 4 (C2 x C2); essentials: 3^{1+2}_+ [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; 3^2 [2 S-class(es), N:E=3, Out_F(E) = SL(2,3) of order 24]
+  F5: [  ]; |Out_F(S)| = 4 (C2 x C2); essentials: 3^2 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; 3^2 [2 S-class(es), N:E=3, Out_F(E) = SL(2,3) of order 24]
+  F6: [ [ 27, false, [ 27, 3 ] ] ]; |Out_F(S)| = 4 (C2 x C2); essentials: 3^2 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]
+  F7: [  ]; |Out_F(S)| = 4 (C2 x C2); essentials: 3^2 [2 S-class(es), N:E=3, Out_F(E) = SL(2,3) of order 24]
+DONE
