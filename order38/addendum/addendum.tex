@@ -82,7 +82,7 @@ algorithms which, for a given $S$, determine all saturated fusion systems
 $\F$ on $S$ with $O_p(\F)=1$ and $O^p(\F)=\F$, and we applied a MAGMA
 implementation of them to the $p$-groups of small order, in particular to all
 groups of order $3^n$ with $n\le7$.  This addendum treats the groups of order
-$3^8$.  There are $1\,396\,077$ of them, almost a hundred times as many as of
+$3^8$.  There are $1\,396\,077$ of them, about $150$ times as many as of
 order $3^7$, and a direct application of the programs of \cite{PS} to all of
 them is out of reach.  We explain in Section~\ref{sec:algorithm} how the
 algorithms were changed; apart from this we use the terminology and notation
@@ -993,7 +993,7 @@ $\Out_L(S)\cong C_2^2$ already, giving $\F_4$.  For $\PSL_3(q)$, $\PSU_3(q)$ the
 remaining case is $\Out_G(S)\cong C_2^2$, where the three $V_i$ remain essential,
 giving $\F_5$.  Otherwise $S\cap L$ is a non-abelian Sylow $3$-subgroup of $L$
 of order $3^7$ and rank two; the simple groups with such Sylow $3$-subgroups
-are $G_2(q)$ with $27\,\|\,q\mp1$ and ${}^2F_4(2^9)$, with Sylow $3$-subgroup
+are $G_2(q)$ with $27\,\|\,q\mp1$ and ${}^2F_4(q)$ with $27\,\|\,q+1$, with Sylow $3$-subgroup
 $C_{27}^2{:}C_3$ and cyclic outer automorphism groups, so $S\le O^3(G)$ forces
 $S\le L$, a contradiction.  Hence a realised
 system on a maximal class group of order $3^8$ is $\F_1$, $\F_4$ or $\F_5$ on
@@ -1038,14 +1038,18 @@ Let $G$ realise $\F$ with $O_{3'}(G)=1$.  If $G$ had two orbits on the
 components, the Sylow subgroups of the two products would be two non-trivial
 strongly closed subgroups meeting trivially, so both proper, against (a); so
 $G$ is transitive on the components, and $S\cap E(G)$ is the direct product of
-$k$ isomorphic groups.  By (a) and (b), $k=1$ and $S\cap L\in\{S,N_S(E)\}$.  If
-$S\cap L=N_S(E)$ then $|L|_3=3^6$ and $9\mid|\Out(L)|$; but for the simple groups
-with $|L|_3=3^6$ (in characteristic $3$: $\PSL_2(3^6)$, $\PSL_3(9)$,
-$\PSU_3(9)$, $\PSL_4(3)$, $\PSU_4(3)$, $G_2(3)$; $\Alt(15)$, $\Alt(16)$,
-$\Alt(17)$, $McL$, $Co_2$, $HN$; and the groups of Lie type in cross
-characteristic with the appropriate congruences) the $3$-part of $|\Out(L)|$ is
-at most $3$, except for ${}^3D_4(q)$, whose outer automorphism group is cyclic,
-so that $S\le O^3(G)$ forces $S\le L$.  Hence $S\le L$, $L\cong\PSp_4(9)$ by
+$k$ isomorphic groups.  By (a) and (b), $k=1$ and $S\cap L\in\{S,N_S(E)\}$.  If $S\cap L=N_S(E)$ then the Sylow $3$-subgroups of $L$ are non-abelian of
+order $3^6$ and exponent $3$.  The simple groups with $|L|_3=3^6$ are, in
+characteristic $3$, $\PSL_2(3^6)$, $\PSL_3(9)$, $\PSU_3(9)$, $\PSL_4(3)$,
+$\PSU_4(3)$, $G_2(3)$; further $\Alt(15)$, $\Alt(16)$, $\Alt(17)$, $McL$,
+$Co_2$, $HN$; and groups of Lie type over a field of order $q$ prime to $3$.
+In the last case, with $3^e\,\|\,q^2-1$, a Sylow $3$-subgroup of $L$ contains
+an element of order $3^e$ of a maximal torus, and if $e=1$ a subgroup
+$C_3\wr C_3$ (by Weir \cite{We55}; no exceptional group has $|L|_3=3^6$ and
+$e=1$).  The Sylow $3$-subgroups of $\PSL_4(3)$, $\PSU_4(3)$, $G_2(3)$ and of
+the alternating and sporadic groups listed contain elements of order $9$ as
+well.  So $L$ is $\PSL_3(9)$ or $\PSU_3(9)$, whose outer automorphism groups
+are $2$-groups, and $S\le O^3(G)$ forces $S\le L$, a contradiction.  Hence $S\le L$, $L\cong\PSp_4(9)$ by
 (c), $S=\lib{704128}$, and $G$ is one of the five almost simple groups with
 socle $\PSp_4(9)$, in none of which $E_3$ is essential.  So the twenty systems
 on $\Syl_3(\PSp_4(9))$ with $E_3$ essential and the eight Gautam fusion systems

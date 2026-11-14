@@ -110,7 +110,7 @@ pt.BP_EXTRA = BP_EXTRA
 # tables which would leave a stretched page in front of them if fixed with
 # [H] (the class uses \\flushbottom): placed "here" if they fit, else at the
 # top of the next page
-PLACEMENT = {528436: "ht"}
+PLACEMENT = {528436: "ht", 528438: "ht"}
 
 CAPTION = {
     528389: "the group $X\\times W$",
