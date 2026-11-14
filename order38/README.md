@@ -48,6 +48,16 @@ With GAP and the package installed (see below):
    with output in `data/automisers/`, which `paper_tables.py` reads.
    `python3 -I scripts/check_tables.py` checks the generated tables against
    the Stage 2 data and the factor tables.
+   The addendum to [PS]: `addendum/` (first, longer version; tables by
+   `paper_tables.py --addendum`, checked by `check_tables.py --addendum`) and
+   `addendum_v2/` (the short version in the style of the appendix of [PS];
+   its tables are converted from those of `addendum/` by
+   `python3 -I scripts/addendum_v2_tables.py`).  Supporting data for it:
+   `scripts/blackburn_maxclass.g` and `blackburn_vperm.g` (the maximal class
+   groups as Blackburn groups, the essential V_i and E_i),
+   `scripts/strongly_closed_maxclass.g` and `strongly_closed_81.g` (strongly
+   closed subgroups for the exoticity arguments) and
+   `scripts/summary_invariants.g` (sectional ranks), output in `data/`.
 4. The groups 1396034-1396036 (no Stage 2): `gap -q -b -l ";../gap"
    scripts/obstruction_1396034.g`.
 5. Completeness of the proto-essential subgroups under the correct
