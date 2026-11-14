@@ -14,7 +14,7 @@ order"), typeset exactly as the tables of the appendix of that paper:
     \\end{tabular}
     \\end{table}
 
-(longer tables as longtables without the arraystretch, as in that paper).
+(tables with more than 25 rows in a smaller font without the arraystretch, so that no table breaks across pages).
 F-conjugate S-classes are recorded as "P\\sim_\\F Q", an exotic system has
 "$-$" in the Example(s) column, and one example is given.
 
@@ -110,7 +110,9 @@ pt.BP_EXTRA = BP_EXTRA
 # tables which would leave a stretched page in front of them if fixed with
 # [H] (the class uses \\flushbottom): placed "here" if they fit, else at the
 # top of the next page
-PLACEMENT = {528436: "ht", 528438: "ht"}
+PLACEMENT = {528389: "ht", 528436: "ht", 528438: "ht", 528387: "p", 528391: "p", 528472: "p", 1387745: "p"}
+# font size of the tables with more than 25 rows, so that each fits on a page
+SIZE = {528391: "footnotesize"}
 
 CAPTION = {
     528389: "the group $X\\times W$",
@@ -184,7 +186,7 @@ def ps_cell(cell):
     return "$%s$" % ps_inner(inner)
 
 
-def table(fname, caption, label, heads, rows, long=False, wide=False, placement="H"):
+def table(fname, caption, label, heads, rows, wide=False, placement="H", size=None, stretch="1.4"):
     """the markup of the tables of [PS] (a wide table in a landscape page, as
     the table of SmallGroup(5^4,7) there)"""
     spec = "|" + "|".join("c" * len(heads)) + "|"
@@ -193,19 +195,17 @@ def table(fname, caption, label, heads, rows, long=False, wide=False, placement=
         if wide:
             f.write("\\begin{landscape}\n\\scriptsize\n\\begin{table}[]\n\\caption{%s}\n\\label{%s}\n"
                     "\\renewcommand{\\arraystretch}{1.4}\n\\begin{tabular}{%s}\n\\hline\n" % (caption, label, spec))
-        elif long:
-            f.write("\\begin{longtable}{%s}\n\\caption{%s}\\label{%s}\n\\\\\n\\hline\n" % (spec, caption, label))
         else:
-            f.write("\\begin{table}[%s]\n\\caption{%s}\n\\label{%s}\n\\renewcommand{\\arraystretch}{1.4}\n"
-                    "\\begin{tabular}{%s}\n\\hline\n" % (placement, caption, label, spec))
+            # a table never breaks across pages; a tall one is set in a smaller
+            # font without the extra row spacing (as the long tables of [PS])
+            f.write("\\begin{table}[%s]\n\\caption{%s}\n\\label{%s}\n%s\\renewcommand{\\arraystretch}{%s}\n"
+                    "\\begin{tabular}{%s}\n\\hline\n"
+                    % (placement, caption, label, ("\\%s\n" % size) if size else "", stretch, spec))
         f.write(" & ".join(heads) + " \\\\ \\hline\n")
         for k, r in enumerate(rows):
-            end = " \\\\ \\hline\n" if (k == len(rows) - 1 and not long) else " \\\\\n"
+            end = " \\\\ \\hline\n" if k == len(rows) - 1 else " \\\\\n"
             f.write(" & ".join(r) + end)
-        if long:
-            f.write("\\hline\n\\end{longtable}\n")
-        else:
-            f.write("\\end{tabular}\n\\end{table}\n")
+        f.write("\\end{tabular}\n\\end{table}\n")
         if wide:
             f.write("\\end{landscape}\n")
 
@@ -303,12 +303,21 @@ def products(stage2):
         rs = construction_rows(n, stage2)
         rows = [[num(j), ps_name(nm), "$%s$" % ps_inner(out), ps_real(real)] for j, (nm, out, real) in enumerate(rs, 1)]
         if n == 528387:
+            # the six systems not built from the factors: the Description
+            # column lists their essential subgroups up to F-conjugacy (one
+            # table per group; the automizers are given in the text)
             for k, r in enumerate(alt18_rows(), len(rows) + 1):
-                rows.append([num(k), "$-$", r[-2], r[-1]])
+                ess = []
+                for i, pair in [(0, "E_1\\sim_\\F E_2"), (2, "A_1\\sim_\\F A_2"), (4, "V_1\\sim_\\F V_2"), (6, "T")]:
+                    if r[i] != "$-$":
+                        ess.append("$%s$" % pair)
+                rows.append([num(k), ", ".join(ess), r[-2], r[-1]])
         nreal = sum(1 for r in rows if r[-1] != "$-$")
         table("prod_%d.tex" % n, "Saturated fusion systems on %s" % CAPTION[n], "%d.t" % n,
-              ["$\\F$", "Description", "$\\Out_\\F(S)$", "Example(s)"], rows, long=len(rows) > 25,
-              placement=PLACEMENT.get(n, "H"))
+              ["$\\F$", "Description", "$\\Out_\\F(S)$", "Example(s)"], rows,
+              placement=PLACEMENT.get(n, "htbp" if len(rows) > 25 else "H"),
+              size=(SIZE.get(n, "small") if len(rows) > 25 else None),
+              stretch=("1" if len(rows) > 25 else "1.4"))
         counts[n] = (len(rows), nreal)
     expect = {528389: (15, 0), 528391: (51, 14), 528436: (8, 0), 528438: (17, 0), 528472: (47, 12),
               798624: (30, 10), 1387745: (44, 30), 528387: (45, 27)}
@@ -380,7 +389,8 @@ def main():
             os.remove(os.path.join(OUT, fn))
     stage2 = pt.read_stage2()
     print("products:", products(stage2))
-    alt18()
+    # alt18() wrote a separate table of the six systems; they are now rows of the
+    # table of 528387 (one table per group)
     psp49()
     gautam()
 
