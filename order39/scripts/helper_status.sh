@@ -4,7 +4,8 @@ DIR=$(cd "$(dirname "$0")/.." && pwd)
 FAM=${1:-r3c4}; OUTD="$DIR/data/stage1a/$FAM"; WORK="$DIR/work/$FAM"
 echo "== $(date -u)  up $(uptime -p 2>/dev/null)  load $(cut -d' ' -f1-3 /proc/loadavg)"
 echo "== memory: $(free -m | awk 'NR==2 {print $3 " MB used, " $7 " MB available"}');  disk: $(df -h "$DIR" | awk 'NR==2 {print $4 " free"}')"
-echo "== runner: $(pgrep -f 'sh scripts/run_units_helper.sh' | wc -l) shell processes, $(pgrep -f 'FS39_RunUnit' | wc -l) GAP processes; loop: $(pgrep -f 'sh scripts/helper_loop.sh' | wc -l)"
+if [ "$(cd /home/user/FusionSystems 2>/dev/null && pwd -P)" = "$(cd "$DIR/.." && pwd -P)" ]; then echo "== /home/user/FusionSystems links to this clone (order38 tables load)"; else echo "== WARNING: /home/user/FusionSystems missing or elsewhere: stop the runner, run scripts/helper_restart.sh, discard output computed without the tables"; fi
+echo "== runner:$(pgrep -f 'sh scripts/run_units_helper.sh' | wc -l) shell processes, $(pgrep -f 'FS39_RunUnit' | wc -l) GAP processes; loop: $(pgrep -f 'sh scripts/helper_loop.sh' | wc -l)"
 echo "== in progress:"; for f in "$WORK"/u[0-9]*.txt; do case "$f" in *_codes.txt) continue;; esac; [ -f "$f" ] && echo "   $(basename "$f" .txt): $(wc -l < "$f") lines"; done
 NU=$(wc -l < "$WORK/units.txt"); ND=$(ls "$OUTD"/u*.txt.gz 2>/dev/null | wc -l)
 echo "== units done here: $ND of $NU; floor $(cat "$WORK/floor" 2>/dev/null || echo 1)"
