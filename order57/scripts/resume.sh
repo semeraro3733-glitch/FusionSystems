@@ -17,3 +17,7 @@ fi
 if ! grep -q "^DONE" logs/gl4_c5_closures.log 2>/dev/null && ! running "run_closure_tables.sh 4"; then
   start gl4_c5 sh scripts/run_closure_tables.sh 4
 fi
+# the table for T = 5^2 in GL_5(5)
+if [ ! -s data/gl5_5x5_table.g ] && ! running "FS57_MakeNoncyclicTable( 5 )"; then
+  start gl5_5x5 gap -q -b -o 3g -l ";$DIR/../gap" scripts/common.g scripts/noncyclic_tables.g -c 'FS57_MakeNoncyclicTable( 5 ); QUIT;'
+fi

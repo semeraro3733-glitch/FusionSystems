@@ -1,47 +1,124 @@
 #############################################################################
 ##
 ##  tests5.g      Additions to Stage 1a (../order76/scripts/reduce.g) for
-##                the groups of order 5^7.
+##                the groups of order 5^7: FS76_FullTest is replaced by a
+##                version with two more tests, both made before Aut(E) is
+##                computed (which takes about half of the time of Stage 1a).
 ##
 ##  (N1) Candidates E which are not elementary abelian, with T = Out_S(E)
 ##  of order 25.  For an essential subgroup E the group Out_F(E) acts
 ##  faithfully on V = E/Phi(E) (the kernel of Aut(E) -> GL(V) is a 5-group
-##  and O_5(Out_F(E)) = 1), its image has the image of T as a Sylow
-##  5-subgroup and has a strongly 5-embedded subgroup, and
-##  |V| >= |T|^2 = 5^4.  In a group S of order 5^7 this forces |E| = 5^5,
-##  dim V = 4 (and E normal in S).  By the Proposition of
-##  noncyclic_tables.g the image of T in GL(V) is then conjugate to the
-##  subgroup T of a row of the table of GL_4(5), and the image M of Aut(E)
-##  in GL(V) contains a subgroup Y isomorphic to SL_2(25) or L_2(25) which
-##  is irreducible on V; so |M| is divisible by |L_2(25)| = 7800 and M is
-##  irreducible on V.  (It follows that E is extraspecial of exponent 5:
-##  E' = Phi(E) has order 5, and the commutator form on V is invariant
-##  under Y, hence non-degenerate, and Omega_1(E) Phi(E) is invariant.)
+##  and O_5(Out_F(E)) = 1), its image H has the image of T as a Sylow
+##  5-subgroup and a strongly 5-embedded subgroup, and |V| >= |T|^2 = 5^4.
+##  Suppose that |E| = 5^5 (in a group S of order 5^7 this is forced), so
+##  dim V = 4 and |Phi(E)| = 5.  By the Proposition of noncyclic_tables.g
+##  the image of T is conjugate to the subgroup T of a row of the table of
+##  GL_4(5), and H contains a subgroup Y isomorphic to SL_2(25) or L_2(25)
+##  which is irreducible on V.  Then E is extraspecial of exponent 5:
+##   - E is not abelian: otherwise E = C_25 x C_5^3 and Omega_1(E)/Phi(E)
+##     is an invariant subspace of dimension 3;
+##   - so E' = Phi(E) has order 5, the commutator defines an alternating
+##     form on V, invariant under the perfect group Y, whose radical
+##     Z(E)/Phi(E) is a proper Y-invariant subspace: Z(E) = Phi(E), E is
+##     extraspecial;
+##   - if E had exponent 25 then Omega_1(E) would have index 5 in E.
+##  Moreover the image M of Aut(E) in GL(V) is irreducible and its order is
+##  divisible by |L_2(25)| = 7800.
 ##
-##  The test is applied after the tests of FS76_FullTest, for dim V = 4.
+##  (N2) A finer chain of characteristic subgroups.  If an element of
+##  N_S(E) \ E centralises all factors of a chain of characteristic
+##  subgroups of E then Aut_S(E) meets O_5(Aut(E)) outside Inn(E), which is
+##  the condition tested exactly by FS76_RadicalTestGL after the
+##  computation of Aut(E).  FS76_FullTest tests it before with the chain
+##  from FS76_CharList; here it is tested once more with a larger family of
+##  characteristic subgroups (FS57_CharListRich).  This does not change the
+##  result of Stage 1a, only the time: in a sample it rejects four of five
+##  subgroups which reach this point.
 ##
+FS57_CharListRich := function( X )
+    local p, L, add, U, round, n, i, j, q, cnt, Q, Zq;
+    p := FS76_P; n := Size( X );
+    L := [];
+    add := function( Y ) if Size( Y ) > 1 and Size( Y ) < n and not Y in L then Add( L, Y ); fi; end;
+    for U in FS76_CharList( X ) do add( U ); od;
+    add( Omega( X, p ) ); add( Agemo( X, p ) );
+    for U in LowerCentralSeriesOfGroup( X ) do add( U ); od;
+    for U in UpperCentralSeriesOfGroup( X ) do add( U ); od;
+    for round in [ 1 .. 2 ] do
+        for U in ShallowCopy( L ) do
+            add( Centralizer( X, U ) ); add( Omega( U, p ) ); add( Agemo( U, p ) ); add( Center( U ) ); add( CommutatorSubgroup( U, X ) );
+            add( FrattiniSubgroup( U ) ); add( DerivedSubgroup( U ) );
+            # the preimages of Z(X/U) and Omega_1(Z(X/U))
+            q := NaturalHomomorphismByNormalSubgroup( X, U );
+            Zq := Center( Image( q ) );
+            add( PreImage( q, Zq ) );
+            add( PreImage( q, Omega( Zq, p ) ) );
+        od;
+    od;
+    cnt := Length( L );
+    for i in [ 1 .. cnt ] do for j in [ i + 1 .. cnt ] do add( Intersection( L[i], L[j] ) ); add( ClosureGroup( L[i], L[j] ) ); od; od;
+    return L;
+end;
+
+FS57_Counts := rec( n1 := 0, n1aut := 0, rich := 0, reachaut := 0 );
+# (FS57_UseN1 := false switches (N1) off, for the comparison of the new function with the old one)
+if not IsBound( FS57_UseN1 ) then FS57_UseN1 := true; fi;
 FS57_FullTest0 := FS76_FullTest;
-FS57_N1Rejects := 0;
 FS76_FullTest := function( S, E, pre )
-    local c, pcgsQ, Tm, row, a, one, mats, M, F;
-    c := FS57_FullTest0( S, E, pre );
-    if c = fail or pre.elab or pre.type <> "5^2" or FS76_P <> 5 then return c; fi;
-    F := FS76_F;
-    pcgsQ := ModuloPcgs( E, pre.Phi );
-    if Length( pcgsQ ) <> 4 then return c; fi;
-    # the image of T in GL(E/Phi(E)) (T acts faithfully: FS76_PreTest)
-    Tm := List( ModuloPcgs( pre.N, E ), n -> FS76_FrattiniMatrix( pcgsQ, g -> g^n ) );
-    row := FS76_TableRow( 4, "5^2", Tm );
-    if row = fail then return c; fi;                 # no table
-    if row = false then FS57_N1Rejects := FS57_N1Rejects + 1; return fail; fi;
-    # the image M of Aut(E) in GL(E/Phi(E))
-    a := c.aut;
-    one := IdentityMat( 4, F );
-    mats := List( Concatenation( a.glAutos, a.agAutos ), aut -> FS76_FrattiniMatrix( pcgsQ, g -> ImagesRepresentative( aut, g ) ) );
-    mats := Filtered( mats, m -> m <> one );
-    if Length( mats ) = 0 then FS57_N1Rejects := FS57_N1Rejects + 1; return fail; fi;
-    if not MTX.IsIrreducible( GModuleByMats( mats, F ) ) then FS57_N1Rejects := FS57_N1Rejects + 1; return fail; fi;
-    M := Group( mats, one );
-    if Size( M ) mod 7800 <> 0 then FS57_N1Rejects := FS57_N1Rejects + 1; return fail; fi;
-    return c;
+    local p, t, n, glorder, row, charsE, pairs, C, a, asize, rt, N, idx, type, Q, Phi, n1, pcgsQ, Tm, F, mats, one, rich;
+    p := FS76_P;
+    if p <> 5 or pre.elab then return FS57_FullTest0( S, E, pre ); fi;
+    N := pre.N; idx := pre.idx; type := pre.type; Q := pre.Q; Phi := pre.Phi; F := FS76_F;
+    t := Runtime();
+    FS76_Counts.frattini := FS76_Counts.frattini + 1;
+    # (N1), the part which does not need Aut(E)
+    n1 := FS57_UseN1 and type = "5^2" and Size( E ) = 5^5;
+    if n1 then
+        if Size( Phi ) <> 5 or Size( Center( E ) ) <> 5 or Exponent( E ) <> 5 then
+            FS57_Counts.n1 := FS57_Counts.n1 + 1; FS76_Timers.chain := FS76_Timers.chain + Runtime() - t; return fail;
+        fi;
+        pcgsQ := ModuloPcgs( E, Phi );
+        Tm := List( ModuloPcgs( N, E ), x -> FS76_FrattiniMatrix( pcgsQ, g -> g^x ) );
+        row := FS76_TableRow( 4, "5^2", Tm );
+        if row = false then
+            FS57_Counts.n1 := FS57_Counts.n1 + 1; FS76_Timers.chain := FS76_Timers.chain + Runtime() - t; return fail;
+        fi;
+    fi;
+    # the chain of characteristic subgroups of FS76_FullTest
+    charsE := FS76_CharList( E );
+    pairs := FS76_CoveringPairs( E, charsE );
+    C := FS76_StabilityKernel( N, pairs, E );
+    if not IsSubset( E, C ) then FS76_Timers.chain := FS76_Timers.chain + Runtime() - t; return fail; fi;
+    # (N2) the finer chain
+    rich := FS57_CharListRich( E );
+    C := FS76_StabilityKernel( N, FS76_CoveringPairs( E, rich ), E );
+    FS76_Timers.chain := FS76_Timers.chain + Runtime() - t; t := Runtime();
+    if not IsSubset( E, C ) then FS57_Counts.rich := FS57_Counts.rich + 1; return fail; fi;
+    FS76_Counts.chain := FS76_Counts.chain + 1;
+    FS57_Counts.reachaut := FS57_Counts.reachaut + 1;
+    # Aut(E) is not a p-group (autpgrp), and the simple section forced by
+    # a non-cyclic Out_S(E) must fit into Out(E)
+    if HasFSAutRec( E ) then a := FSAutRec( E ); else a := AutomorphismGroupPGroup( E, "Over" ); SetFSAutRec( E, a ); fi;
+    asize := a.size;
+    FS76_Timers.aut := FS76_Timers.aut + Runtime() - t; t := Runtime();
+    if asize = p^LogInt( asize, p ) then return fail; fi;     # Aut(E) is a p-group
+    if asize mod FS76_RequiredDivisor( type ) <> 0 then return fail; fi;
+    FS76_Counts.aut := FS76_Counts.aut + 1;
+    # the exact radical test and the solubility of Aut(E), as in FS76_FullTest
+    rt := FS76_RadicalTestGL( E, N, Phi, a );
+    if not rt[1] then FS76_Timers.radical := FS76_Timers.radical + Runtime() - t; return fail; fi;
+    if Q <> fail and not IsCyclic( Q ) and IsSolvableGroup( rt[2] ) then FS76_Timers.radical := FS76_Timers.radical + Runtime() - t; return fail; fi;
+    # (N1), the part with the image M of Aut(E) in GL(E/Phi(E))
+    if n1 then
+        one := IdentityMat( 4, F );
+        mats := Filtered( GeneratorsOfGroup( rt[2] ), m -> m <> one );
+        if Length( mats ) = 0 or not MTX.IsIrreducible( GModuleByMats( mats, F ) ) or Size( rt[2] ) mod 7800 <> 0 then
+            FS57_Counts.n1aut := FS57_Counts.n1aut + 1; FS76_Timers.radical := FS76_Timers.radical + Runtime() - t; return fail;
+        fi;
+    fi;
+    FS76_Timers.radical := FS76_Timers.radical + Runtime() - t;
+    FS76_Counts.kept := FS76_Counts.kept + 1;
+    # (the component chars is used by the rule (R3) of FS76_Cheap: the list of FS76_CharList, as before)
+    return rec( E := E, order := Size( E ), index := idx, type := type, autorder := asize,
+                elab := false, abelian := IsAbelian( E ), rank := RankPGroup( E ), chars := charsE, aut := a );
 end;
