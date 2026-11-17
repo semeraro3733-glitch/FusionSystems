@@ -175,6 +175,15 @@ abelian subgroups of rank at most 6.  What is new for the order 3^9:
   the Sylow 3-subgroup of a row of these tables, P has no candidate
   (`FS39_ExtraspecialExcluded` in `scripts/tables27.g`).  This settles the
   candidate 3^{1+6}_+ of the Sylow 3-subgroup of Omega_7(3).
+* **Lists of Borel subgroups computed beforehand.**  For the groups of
+  rank 6 the quotient of Aut(S) by its largest normal 3-subgroup contains
+  GL_4(3), and the classes of its 3'-subgroups (1183 classes for seven of
+  the groups) are found with conjugacy tests in a permutation group whose
+  time depends on the state of the random sources: 70 seconds in a fresh
+  process, more than 40 minutes inside Stage 2 for the groups `r6c4.8` and
+  `r6c4.33`.  For these the list was computed in a process of its own and
+  stored (`data/borels/<label>.g`, `FS_Options.borelListFile`);
+  `FS39_RunStage2` reads such a file if it exists.
 * The systems are stored with generators (`data/systems/<label>.g`,
   `FS39_SystemFromData` in `scripts/stage2.g`), as for the order 7^6.
 
@@ -238,6 +247,7 @@ abelian subgroups of rank at most 6.  What is new for the order 3^9:
 * `data/systems/<label>.g`  the systems with generators.
 * `data/summary.txt`  one line per family (written by `scripts/assemble.py`).
 * `data/gl6_27_table.g`  the table for Out_S(E) of order 27.
+* `data/borels/`  lists of Borel subgroups computed beforehand (see above).
 * `logs/`  the logs of Stage 2 (`stage2_<label>.log`, the checkpoints and
   result lines) and of the runs; `logs/unfinished/`: the run for
   Syl_3(Alt(21)) which was stopped.

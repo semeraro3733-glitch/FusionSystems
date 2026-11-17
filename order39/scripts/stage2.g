@@ -98,6 +98,14 @@ FS39_ReadCheckpoint := function( ckfile, hdr, keys )
     return done;
 end;
 
+# The random sources are reset before the setup, so that a run which is
+# continued from its checkpoint finds the Borel subgroups in the same order.
+# FS39_SEED (default 1) may be set to another value before the run: for two
+# groups of rank 6 the enumeration of the Borel subgroups, which takes about
+# a minute from most states of the random sources, did not finish in 40
+# minutes with the seed 1 (a randomised routine for permutation groups).
+if not IsBound( FS39_SEED ) then FS39_SEED := 1; fi;
+
 FS39_Stage2 := function( S, name, logfile, ckfile )
     local log, t, cheap, opts, d, inc, msgs, descs, data, keys, hdr, done, ck, i, k, b, tb, res, di, ms, nb, rej;
     log := function( arg )
@@ -118,7 +126,8 @@ FS39_Stage2 := function( S, name, logfile, ckfile )
     opts := rec( protoCandidates := List( cheap.cands, c -> c.E ), candidates := FS39_Stage2Candidates );
     FS_Diagnostics.incomplete := false; FS_Diagnostics.messages := [];
     FS_Diagnostics.rejectedByCompleteTest := 0;
-    Reset( GlobalMersenneTwister, 1 ); Reset( GlobalRandomSource, 1 );
+    Reset( GlobalMersenneTwister, FS39_SEED ); Reset( GlobalRandomSource, FS39_SEED );
+    if FS39_SEED <> 1 then log( "# random seed ", FS39_SEED ); fi;
     d := FS_AllFusionSystemsSetup( S, opts );
     inc := FS_Diagnostics.incomplete; msgs := ShallowCopy( FS_Diagnostics.messages );
     descs := []; data := [];
@@ -182,6 +191,15 @@ FS39_RunStage2 := function( r, c, idx )
     local S, label, res, line, f, out, k;
     S := FS39_Group( r, c, idx );
     label := FS39_Label( r, c, idx );
+    # a list of the classes of 3'-subgroups of Aut(S) computed beforehand
+    # (data/borels/<label>.g, written by BorelSubgroups with
+    # FS_Options.borelListFile in a process of its own): the enumeration of
+    # these classes uses conjugacy tests in a permutation group whose time
+    # depends on the state of the random sources, between a minute and more
+    # than 40 minutes for two groups of rank 6
+    if IsExistingFile( FS39_Path( "data/borels/", label, ".g" ) ) then
+        FS_Options.borelListFile := FS39_Path( "data/borels/", label, ".g" );
+    fi;
     res := FS39_Stage2( S, Concatenation( "the group ", label, " of order 3^9" ),
                         FS39_Path( "logs/stage2_", label, ".log" ), FS39_Path( "logs/stage2_", label, "_ckpt.txt" ) );
     line := Concatenation( label, ";", String( Length( res.descriptions ) ), ";", String( res.time ), ";", JoinStringsWithSeparator( res.descriptions, " | " ) );
