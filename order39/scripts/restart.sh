@@ -3,6 +3,8 @@
 # machine); everything they do is resumable.
 DIR=$(cd "$(dirname "$0")/.." && pwd)
 cd "$DIR"
+# order38/scripts/reduce.g and stage2_ckpt.g read from the absolute path /home/user/FusionSystems
+[ -e /home/user/FusionSystems ] || { ln -s "$(cd "$DIR/.." && pwd)" /home/user/FusionSystems; echo "created the link /home/user/FusionSystems"; }
 if ! pgrep -f 'sh scripts/campaign3.sh' > /dev/null; then
   if ! grep -q "queue finished" logs/campaign3.log 2>/dev/null; then
     nohup sh scripts/campaign3.sh >> logs/campaign3.out 2>&1 &
