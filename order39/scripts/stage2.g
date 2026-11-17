@@ -71,6 +71,39 @@ FS39_SystemFromData := function( S, d )
     return FusionSystem( S, autS, ess, auts );
 end;
 
+# The Borel subgroups are lifted to Aut(S) only when they are used
+# (FS_Options.lazyBorels): for r6c4.8 the 8524 lifted subgroups of the
+# permutation model of Aut(S) exceeded 4 GB.  The key of a Borel subgroup in
+# the checkpoint (as FS76_BorelKey of ../order76/scripts/stage2.g): for a
+# class read from a list kept in a file (data/borels) a fingerprint of the
+# matrices on S/Phi(S) stored there, the same in every process; for a
+# record not lifted yet the order, the abelian invariants and a fingerprint
+# of the generators of its image in Aut(S)/O_3(Aut(S)); otherwise the order
+# and the abelian invariants (FS38_BorelKey).
+FS_Options.lazyBorels := true;
+FS39_BorelKey := function( b )
+    local hash, a, x, e, G, ai;
+    if IsBound( b.fmats ) then
+        hash := 13;
+        for a in b.fmats do
+            for x in a do for e in x do hash := ( hash * 1000003 + e + 1 ) mod 2305843009213693951; od; od;
+            hash := ( hash * 1000003 + 12345 ) mod 2305843009213693951;
+        od;
+        return Concatenation( String( b.size ), " M", String( hash ) );
+    elif IsBound( b.bar ) and not IsBound( b.gens ) then
+        G := b.bar;
+        ai := AbelianInvariants( G );
+        if Length( ai ) = 0 then ai := [ 1 ]; fi;
+        hash := 11;
+        for a in GeneratorsOfGroup( G ) do
+            for e in ListPerm( a, LargestMovedPoint( G ) ) do hash := ( hash * 1000003 + e ) mod 2305843009213693951; od;
+            hash := ( hash * 1000003 + 12345 ) mod 2305843009213693951;
+        od;
+        return Concatenation( String( Size( G ) ), " ", JoinStringsWithSeparator( List( ai, String ), "," ), ":L", String( hash ) );
+    fi;
+    return FS38_BorelKey( b );
+end;
+
 FS39_ReadCheckpoint := function( ckfile, hdr, keys )
     local done, lines, k, w, i, n, j, descs, data;
     done := [];
@@ -137,7 +170,7 @@ FS39_Stage2 := function( S, name, logfile, ckfile )
         ms := Runtime() - t; nb := 0;
         log( "# the setup gives the answer: ", Length( descs ), " systems (", ms, " ms)" );
     else
-        keys := List( d.borels, FS38_BorelKey );
+        keys := List( d.borels, FS39_BorelKey );
         nb := Length( keys );
         hdr := Concatenation( "H ", String( nb ), " ",
                    String( Sum( [ 1 .. nb ], i -> i * Sum( List( keys[i], IntChar ) ) ) mod 1000000007 ) );

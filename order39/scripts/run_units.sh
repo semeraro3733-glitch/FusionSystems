@@ -64,7 +64,8 @@ run_unit() {
     fi
   done
   sort -t';' -k1,1n "$TMP" | gzip -9 -c > "$OUTD/u$j.txt.gz.tmp" && mv "$OUTD/u$j.txt.gz.tmp" "$OUTD/u$j.txt.gz"
-  if [ -f "$CODES" ]; then sort -t';' -k1,1n "$CODES" > "$OUTD/u${j}_codes.txt"; else : > "$OUTD/u${j}_codes.txt"; fi
+  if [ -f "$CODES" ]; then sort -t';' -k1,1n "$CODES" > "$OUTD/u${j}_codes.txt.tmp"; else : > "$OUTD/u${j}_codes.txt.tmp"; fi
+  mv "$OUTD/u${j}_codes.txt.tmp" "$OUTD/u${j}_codes.txt"
   rm -f "$TMP" "$CODES" "$CUR" "$WORK/u$j.run"
   echo "u$j: done ($n groups, $(wc -l < "$OUTD/u${j}_codes.txt") survive) $(date -u)" >> "$DIR/logs/units_$FAM.log"
 }

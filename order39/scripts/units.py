@@ -9,6 +9,9 @@ ages a..b) with about U groups; a parent with more than U descendants is split i
 
 usage: units.py RANK PCLASS [U]      writes work/r<rank>c<pclass>/units.txt with the lines
           j;first index;number of groups;k:a-b,k:a-b,...
+The parents listed in scripts/excluded_parents.txt (lines "r<rank>c<pclass> order#id reason"),
+whose descendants anupq cannot compute, are left out; their index ranges stay reserved, so
+that the indices of the other groups do not change.
 """
 import os, re, sys
 
@@ -18,10 +21,15 @@ def class_matrix(d):
     m = re.search(r'GRPS39_CLASS_MATRIX\s*:=\s*(\[.*?\]);', text, re.S)
     return eval(m.group(1).replace('\n', ' '))
 
-def units(plist, U):
+def units(plist, U, excluded=()):
     res = []                      # (first index, count, [(k, a, b)])
     cur = []; cur_n = 0; first = 1; idx = 1
     for k, (porder, pid, nd) in enumerate(plist, start=1):
+        if (porder, pid) in excluded:
+            if cur:
+                res.append((first, cur_n, cur)); cur = []; cur_n = 0
+            idx += nd; first = idx
+            continue
         a = 1
         while a <= nd:
             take = min(nd - a + 1, U - cur_n)
@@ -37,14 +45,23 @@ def main():
     r, c = int(sys.argv[1]), int(sys.argv[2])
     U = int(sys.argv[3]) if len(sys.argv) > 3 else 3000
     plist = class_matrix(d)[r - 1][c - 1]
-    us = units(plist, U)
+    excluded = set()
+    ex = os.path.join(d, 'scripts', 'excluded_parents.txt')
+    if os.path.exists(ex):
+        for line in open(ex):
+            w = line.split()
+            if len(w) >= 2 and w[0] == 'r%dc%d' % (r, c):
+                o, i = w[1].split('#'); excluded.add((int(o), int(i)))
+    us = units(plist, U, excluded)
     total = sum(x[2] for x in plist)
-    assert sum(u[1] for u in us) == total
+    nex = sum(x[2] for x in plist if (x[0], x[1]) in excluded)
+    assert sum(u[1] for u in us) == total - nex
     out = os.path.join(d, 'work', 'r%dc%d' % (r, c))
     os.makedirs(out, exist_ok=True)
     with open(os.path.join(out, 'units.txt'), 'w') as f:
         for j, (first, n, segs) in enumerate(us, start=1):
             f.write('%d;%d;%d;%s\n' % (j, first, n, ','.join('%d:%d-%d' % s for s in segs)))
-    print('r%dc%d: %d groups, %d parents, %d units of at most %d groups' % (r, c, total, len(plist), len(us), U))
+    print('r%dc%d: %d groups, %d parents, %d units of at most %d groups; %d groups of %d excluded parents left out'
+          % (r, c, total, len(plist), len(us), U, nex, len(excluded)))
 
 main()
