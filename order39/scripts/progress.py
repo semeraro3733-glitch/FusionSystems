@@ -100,6 +100,11 @@ def main():
         w = line.split()
         if len(w) == 3 and w[0] in ('small', 'units'):
             queue.append((w[0], int(w[1]), int(w[2])))
+    # families worked on only by the helper sessions (no line in the queue)
+    for f in sorted(glob.glob(os.path.join(d, 'data', 'stage1a', 'r*c*'))):
+        m = re.match(r'r(\d+)c(\d+)$', os.path.basename(f))
+        if m and os.path.isdir(f) and ('units', int(m.group(1)), int(m.group(2))) not in queue:
+            queue.append(('helpers', int(m.group(1)), int(m.group(2))))
     excluded = {}
     ex = os.path.join(d, 'scripts', 'excluded_parents.txt')
     if os.path.exists(ex):
