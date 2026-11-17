@@ -11,6 +11,13 @@ echo "== units done here: $ND of $NU; floor $(cat "$WORK/floor" 2>/dev/null || e
 if [ "$ND" -gt 0 ]; then
   zcat "$OUTD"/u*.txt.gz | awk -F';' '{n++; t+=$NF; if ($2=="survive") s++; if ($2=="error") e++} END {printf "== %d groups, %d survive (%.1f%%), %d errors, mean %.2f s per group, %.1f CPU hours\n", n, s, 100*s/n, e, t/n/1000, t/3.6e6}'
 fi
+S1B="$DIR/data/stage1b/$FAM.txt"
+if [ -s "$S1B" ]; then
+  awk -F';' '{n++; t+=$NF; if ($2=="survive") s++; if ($2=="error") e++} END {printf "== Stage 1b: %d groups, %d survive, %d errors, mean %.1f s\n", n, s, e, t/n/1000}' "$S1B"
+  nr=$(ls "$DIR"/logs/stage2_$FAM.*_result.log 2>/dev/null | wc -l)
+  nsys=$(cat "$DIR"/logs/stage2_$FAM.*_result.log 2>/dev/null | awk -F';' '$2 > 0' | wc -l)
+  echo "== Stage 2: $nr groups done, $nsys with systems, $(grep -c "^$FAM\." "$DIR/logs/stage2_unfinished.txt" 2>/dev/null) unfinished; follow: $(pgrep -f 'sh scripts/helper_follow.sh' | wc -l) processes"
+fi
 echo "== log (last 4):"; tail -4 "$DIR/logs/units_${FAM}_helper.log" 2>/dev/null
 grep -h "timeout\|giving up\|failed\|no result" "$DIR/logs/units_${FAM}_helper.log" 2>/dev/null | tail -3
 echo "== loop log (last 2):"; tail -2 "$DIR/logs/helper_loop.log" 2>/dev/null

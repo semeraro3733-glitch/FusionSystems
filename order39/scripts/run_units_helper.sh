@@ -64,21 +64,26 @@ run_unit() {
     fi
   done
   sort -t';' -k1,1n "$TMP" | gzip -9 -c > "$OUTD/u$j.txt.gz.tmp" && mv "$OUTD/u$j.txt.gz.tmp" "$OUTD/u$j.txt.gz"
-  if [ -f "$CODES" ]; then sort -t';' -k1,1n "$CODES" > "$OUTD/u${j}_codes.txt.tmp"; else : > "$OUTD/u${j}_codes.txt.tmp"; fi
+  if [ -f "$CODES" ]; then sort -t';' -k1,1n -u "$CODES" > "$OUTD/u${j}_codes.txt.tmp"; else : > "$OUTD/u${j}_codes.txt.tmp"; fi
   mv "$OUTD/u${j}_codes.txt.tmp" "$OUTD/u${j}_codes.txt"
   rm -f "$TMP" "$CODES" "$CUR" "$WORK/u$j.run"
   echo "u$j: done ($n groups, $(wc -l < "$OUTD/u${j}_codes.txt") survive) $(date -u)" >> "$DIR/logs/units_${FAM}_helper.log"
 }
 floor() { f=$(cat "$WORK/floor" 2>/dev/null); case "$f" in ''|*[!0-9]*) echo 1;; *) echo "$f";; esac; }
+# the number of active workers (work/<family>/workers, read again before each unit, default W):
+# worker k stops before taking a new unit when k exceeds it
+active() { f=$(cat "$WORK/workers" 2>/dev/null); case "$f" in ''|*[!0-9]*) echo "$W";; *) echo "$f";; esac; }
 worker() {
+  k=$1
   tac "$WORK/units.txt" | while IFS=';' read -r j first n segs; do
     [ "$j" -lt "$(floor)" ] && break
+    [ "$k" -gt "$(active)" ] && break
     [ -f "$OUTD/u$j.txt.gz" ] && continue
     mkdir "$WORK/locks/u$j" 2>/dev/null || continue
     run_unit "$j" "$n" "$segs"
   done
 }
-for k in $(seq 1 "$W"); do worker & sleep 5; done
+for k in $(seq 1 "$W"); do worker "$k" & sleep 5; done
 wait
 NU=$(wc -l < "$WORK/units.txt"); ND=$(ls "$OUTD"/u*.txt.gz 2>/dev/null | wc -l)
 echo "$FAM: $ND of $NU units done here or copied, floor $(floor), workers finished $(date -u)" >> "$DIR/logs/units_${FAM}_helper.log"
