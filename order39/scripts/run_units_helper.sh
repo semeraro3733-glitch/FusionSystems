@@ -17,7 +17,9 @@ WORK="$DIR/work/$FAM"; OUTD="$DIR/data/stage1a/$FAM"
 mkdir -p "$WORK/locks" "$OUTD" "$DIR/logs"
 [ -f "$WORK/units.txt" ] || python3 "$DIR/scripts/units.py" "$R" "$C" "$U" >> "$DIR/logs/units_${FAM}_helper.log"
 rm -rf "$WORK/locks"; mkdir -p "$WORK/locks"
-lines() { if [ -f "$1" ]; then wc -l < "$1"; else echo 0; fi; }
+# the number of groups with a line (distinct indices, so that a line written twice, e.g. by two
+# processes on the same unit after an unclean restart, cannot make a unit look complete)
+lines() { if [ -f "$1" ]; then cut -d';' -f1 "$1" | sort -u | wc -l; else echo 0; fi; }
 run_unit() {
   j=$1; n=$2; segs=$3
   TMP="$WORK/u$j.txt"; CODES="$WORK/u${j}_codes.txt"; CUR="$WORK/u$j.cur"
@@ -63,7 +65,7 @@ run_unit() {
       fi
     fi
   done
-  sort -t';' -k1,1n "$TMP" | gzip -9 -c > "$OUTD/u$j.txt.gz.tmp" && mv "$OUTD/u$j.txt.gz.tmp" "$OUTD/u$j.txt.gz"
+  sort -t';' -k1,1n -u "$TMP" | gzip -9 -c > "$OUTD/u$j.txt.gz.tmp" && mv "$OUTD/u$j.txt.gz.tmp" "$OUTD/u$j.txt.gz"
   if [ -f "$CODES" ]; then sort -t';' -k1,1n -u "$CODES" > "$OUTD/u${j}_codes.txt.tmp"; else : > "$OUTD/u${j}_codes.txt.tmp"; fi
   mv "$OUTD/u${j}_codes.txt.tmp" "$OUTD/u${j}_codes.txt"
   rm -f "$TMP" "$CODES" "$CUR" "$WORK/u$j.run"
