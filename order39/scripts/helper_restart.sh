@@ -4,7 +4,8 @@
 #   * GAP 4.16.1 from the passagemath wheels in /opt/gapenv and the wrapper /usr/local/bin/gap
 #     (as in ../order38/README.md), if missing;
 #   * work/<family>/units.txt from the frozen unit list data/stage1a/<family>_units.txt;
-#   * scripts/run_units_helper.sh with W workers (default 4) and scripts/helper_loop.sh, if not
+#   * scripts/run_units_helper.sh with W workers (default 4; the number active is in
+#     work/<family>/workers), scripts/helper_follow.sh (unless FOLLOW=0) and scripts/helper_loop.sh, if not
 #     running.  Finished units are in git (data/stage1a/<family>/), so a fresh container
 #     continues where the pushed state ends; units of a lost container are recomputed.
 #   usage: sh scripts/helper_restart.sh [family]        (default r3c4)
@@ -28,6 +29,10 @@ cd "$DIR"
 if ! pgrep -f "sh scripts/run_units_helper.sh $R $C" > /dev/null; then
   nohup sh scripts/run_units_helper.sh "$R" "$C" "$W" >> logs/run_units_helper.out 2>&1 < /dev/null &
   echo "started run_units_helper.sh $R $C $W"
+fi
+if [ "${FOLLOW:-1}" = 1 ] && ! pgrep -f "sh scripts/helper_follow.sh" > /dev/null; then
+  nohup sh scripts/helper_follow.sh "$FAM" >> logs/helper_follow.log 2>&1 < /dev/null &
+  echo "started helper_follow.sh"
 fi
 if ! pgrep -f "sh scripts/helper_loop.sh" > /dev/null; then
   nohup sh scripts/helper_loop.sh "$FAM" >> logs/helper_loop.log 2>&1 < /dev/null &

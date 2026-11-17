@@ -16,4 +16,8 @@ if [ -n "$top" ]; then
   new=$((top + MARGIN))
   [ "$new" -gt "$old" ] && { echo "$new" > "$DIR/work/$FAM/floor"; old=$new; }
 fi
-echo "first machine: $n units of $FAM published (highest ${top:-none}); helper floor $old $(date -u)"
+# a floor set by the first machine: order39/scripts/helper_floor_<family>.txt on its branch
+# (one number; the helper starts no unit below it; a number above the last unit stops the helper)
+set=$(git show "FETCH_HEAD:order39/scripts/helper_floor_$FAM.txt" 2>/dev/null | tr -dc '0-9')
+if [ -n "$set" ] && [ "$set" -gt "$old" ]; then echo "$set" > "$DIR/work/$FAM/floor"; old=$set; fi
+echo "first machine: $n units of $FAM published (highest ${top:-none}); floor set there ${set:-none}; helper floor $old $(date -u)"
