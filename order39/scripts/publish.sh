@@ -21,6 +21,12 @@ done
 for f in order39/data/stage1a/*/u*.txt.gz order39/data/stage1a/*/u*_codes.txt; do
   [ -f "$f" ] && git add -f "$f"
 done
+# Stage 1b files of new families are ignored while Stage 1b runs; add them once it is done
+if [ -f order39/logs/stage1b_done.txt ]; then
+  for fam in $(sed -n 's/^\(r[0-9]*c[0-9]*\): Stage 1b done.*/\1/p' order39/logs/stage1b_done.txt); do
+    [ -f "order39/data/stage1b/$fam.txt" ] && git add -f "order39/data/stage1b/$fam.txt"
+  done
+fi
 mkdir -p order39/logs/snapshot
 for f in campaign3.log campaign3_done.txt family_runs.txt stage1a_done.txt stage1b_done.txt stage2_done.txt stage2_unfinished.txt follow_done.txt; do
   [ -f "order39/logs/$f" ] && cp "order39/logs/$f" order39/logs/snapshot/
