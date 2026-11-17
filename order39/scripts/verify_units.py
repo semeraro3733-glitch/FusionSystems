@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Recompute a random sample of the groups of the imported units (logs/imported_units.txt)
-here and compare the Stage 1a lines (index, status, reason or invariants).  Writes
-logs/verify_units.txt.
+here, k random groups and k random survivors of each unit, and compare the Stage 1a lines
+(all fields except the time).  Writes logs/verify_units.txt.
 
 usage: verify_units.py [SAMPLES_PER_UNIT]      (default 2)
 """
@@ -30,7 +30,11 @@ for fam, u in todo:
     for x in plist: offsets.append(offsets[-1] + x[2])
     lines = gzip.open(os.path.join(d, 'data', 'stage1a', fam, u + '.txt.gz'), 'rt').read().split('\n')
     lines = [l for l in lines if l]
+    # k random groups and k random survivors (groups wrongly kept by Stage 1a, e.g. when the
+    # look-up tables were not read, show up among the survivors)
     sample = random.sample(lines, min(k, len(lines)))
+    surv = [l for l in lines if l.split(';')[1] == 'survive' and l not in sample]
+    sample += random.sample(surv, min(k, len(surv)))
     segs = []
     for l in sample:
         idx = int(l.split(';')[0])
@@ -42,11 +46,12 @@ for fam, u in todo:
     cmd = ['gap', '-q', '-b', '-o', '3g', '-l', ';' + os.path.join(d, '..', 'gap'), os.path.join(d, 'scripts', 'unit1a.g'),
            '-c', 'FS39_RunUnit( %d, %d, %s, "%s", "%s" ); QUIT;' % (r, c, gsegs, out, codes)]
     subprocess.run(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=7200)
+    # all fields except the last (the time)
     new = {}
     if os.path.exists(out):
         for l in open(out):
-            w = l.rstrip('\n').split(';'); new[w[0]] = ';'.join(w[1:3])
-    ok = all(new.get(l.split(';')[0]) == ';'.join(l.split(';')[1:3]) for l in sample)
+            w = l.rstrip('\n').split(';'); new[w[0]] = ';'.join(w[1:-1])
+    ok = all(new.get(l.split(';')[0]) == ';'.join(l.split(';')[1:-1]) for l in sample)
     with open(vf, 'a') as f:
         f.write('%s %s: %d groups recomputed, %s\n' % (fam, u, len(sample), 'identical' if ok else 'DIFFERENT: ' + repr((sample, new))))
     print(fam, u, 'identical' if ok else 'DIFFERENT')

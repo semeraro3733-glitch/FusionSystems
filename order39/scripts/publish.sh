@@ -29,6 +29,9 @@ for f in order39/logs/units_*.log; do [ -f "$f" ] && cp "$f" order39/logs/snapsh
 python3 order39/scripts/progress.py --update-readme > /dev/null
 for f in order39/logs/imported_units.txt order39/logs/verify_units.txt; do [ -f "$f" ] && git add "$f"; done
 [ -d order39/logs/snapshot_helper ] && git add order39/logs/snapshot_helper
+# the research notes, and the test data of finished runs (the running ones are ignored)
+[ -d order39/pclass2 ] && git add order39/pclass2
+for f in order39/pclass2/small_order_3_*.txt; do [ -f "$f" ] && tail -1 "$f" | grep -q "^# done" && git add -f "$f"; done
 git add order39/README.md order39/logs/snapshot order39/data order39/scripts .gitignore
 if git diff --cached --quiet; then echo "nothing to commit"; else
   git commit -q -m "$MSG

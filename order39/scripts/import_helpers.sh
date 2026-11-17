@@ -7,7 +7,7 @@
 #   usage: sh scripts/import_helpers.sh
 DIR=$(cd "$(dirname "$0")/.." && pwd)
 cd "$DIR/.."
-for fam in r3c4 r5c4; do
+for fam in r3c4 r5c4 r3c5 r4c4 r6c3; do
   git fetch -q --depth 1 origin "claude/order39-helper-$fam" 2>/dev/null || continue
   mkdir -p "order39/data/stage1a/$fam"
   n=0; same=0; diff=0
