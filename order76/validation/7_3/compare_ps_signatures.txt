@@ -1,0 +1,26 @@
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order76/sc\
+ripts/known_groups.g:172
+    r := First( GLTABLE_7x7_4, r -> PositionSublist( r.residuum, "Omega" ) <> \
+fail );
+                ^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order76/sc\
+ripts/known_groups.g:179
+    r := First( GLTABLE_7x7_4, r -> PositionSublist( r.residuum, "SL(2,49)" ) \
+<> fail );
+                ^^^^^^^^^^^^^
+reference system 1: group 3, signature [ 12, [ [ 49, 672 ], [ 49, 672 ] ] ]
+reference system 2: group 3, signature [ 18, [ [ 49, 336 ] ] ]
+reference system 3: group 3, signature [ 24, [ [ 49, 672 ], [ 49, 672 ] ] ]
+reference system 4: group 3, signature [ 24, [ [ 49, 672 ] ] ]
+reference system 5: group 3, signature [ 36, [ [ 49, 2016 ], [ 49, 2016 ] ] ]
+reference system 6: group 3, signature [ 36, [ [ 49, 672 ], [ 49, 672 ] ] ]
+reference system 7: group 3, signature [ 36, [ [ 49, 672 ] ] ]
+reference system 8: group 3, signature [ 48, [ [ 49, 672 ], [ 49, 672 ] ] ]
+reference system 9: group 3, signature [ 48, [ [ 49, 672 ] ] ]
+reference system 10: group 3, signature [ 72, [ [ 49, 672 ], [ 49, 2016 ] ] ]
+reference system 11: group 3, signature [ 72, [ [ 49, 2016 ] ] ]
+reference system 12: group 3, signature [ 72, [ [ 49, 672 ] ] ]
+reference system 13: group 3, signature [ 96, [ [ 49, 672 ] ] ]
+group 3: 13 reference systems, 
+13 systems of the pipeline, equal signatures: true
+comparison of the signatures: true

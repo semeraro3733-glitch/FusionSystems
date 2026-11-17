@@ -1,5 +1,141 @@
 # Changes of the GAP package FusionSystems
 
+## 1.2.0 (17 November 2026)
+
+The version used for the classification of the saturated fusion systems on
+the groups of order 7^6 (`order76/README.md` in the repository).
+
+* **Saturation test.**  Up to version 1.1.1 the test ran over the
+  S-centric subgroups U of the essential subgroups E with U/Z(E) invariant
+  under the given generators of Aut_F(E) only (`SubgroupsSolvableGroup`
+  with the option `actions` returns the invariant subgroups, not
+  representatives of the orbits), not over all S-centric subgroups of the
+  essential subgroups as the criterion (Proposition 3.11 of the paper on
+  the groups of order 3^8) requires: for the fusion system of PSL_4(3) it
+  looked at 7 of the 52 classes, for PSU_4(3) at 3 of 32.  So `true` was
+  only a necessary condition.  `IsSaturated` now uses the old list as a
+  first, cheap stage and then tests all S-centric subgroups of the
+  essential subgroups (`FS_CentricClassesInEssentials( F, true )`,
+  `FS_CentricClassIdsIn`, `FS_SaturationCheckClasses`);
+  `FS_Options.saturationTest := "invariant"` restores the old test, and
+  `FS_Diagnostics.rejectedByCompleteTest` counts the candidate systems
+  which pass the first stage and fail the second.  No such system occurred
+  in the classifications recomputed with this version (orders 3^4, 3^5,
+  7^3, 7^4, 7^5, 7^6), nor in the rerun of Stage 2 for the 16 groups of
+  order 3^8 with fusion systems, whose classification had been computed
+  with the old test: the same 305 systems
+  (`order76/validation/3_8_recheck`).
+* **Speed of the saturation test.**  `HasSurjectivityProperty` computed
+  Aut(V) again for every overgroup V of P in N_S(P), for every P and every
+  candidate system (64 of the 77 seconds of one test on
+  7^{1+2}_+ x 7^{1+2}_+).  Now V runs through representatives of the
+  N_S(P)-classes only, and Aut_F(V) is formed in the representative of the
+  S-class of V in the registry, whose automorphism group is kept; the
+  stabilizer of P in Aut_F(V) is the stabilizer of a subspace of
+  V/Phi(V) when P contains Phi(V).  The test whether P is F-radical no
+  longer computes O_p(Aut_F(P)) in a permutation model:
+  as Aut_S(P) is a Sylow p-subgroup of A = Aut_F(P), O_p(A) is the image
+  of the elements of N_S(P) which act trivially on the composition factors
+  of the A-module P/Phi(P) (`FS_PCoreOrderOfAutomizer`, `FS_FrattiniMatrix`;
+  `FS_Options.radicalTestByModule := false` restores the computation with
+  `PCore`; the two were compared on the systems of the orders 7^3, 7^4,
+  7^5).  A test on 7^{1+2}_+ x 7^{1+2}_+ now takes 4 to 8 seconds once the
+  automorphism groups of the class representatives are known; the 16
+  groups of order 3^8 took 94 minutes instead of 572.
+* **Registry of S-classes** (`FS_ClassRegistry`, `FS_RegistryPosition`,
+  `FS_KeyOf`): the subgroups of S met by the lazy fusion graphs of all
+  candidate systems on S are identified through an integer key of their
+  canonical pcgs and stored once per S-class with their invariants; the
+  nodes of the graphs share these representatives (`FS_NodeOfClass`).
+* `FS_IsStronglypSylow`: for odd p the Sylow p-subgroups of PSU_3(p^k) are
+  recognised by invariants (`FS_IsHeisenbergOverSquareField`,
+  `FS_SylowSubgroupSU3`); the earlier comparison with
+  `SylowSubgroup( SU( 3, p^k ), p )` does not finish for p = 7.
+* `FS_CharacteristicSubgroupTest` works inside the largest
+  Aut(S)-invariant subgroup of the intersection of the proto-essential
+  subgroups (208 s -> 0.1 s for SmallGroup(7^6,66)).
+* `FS_AutModuloPCore`: Aut(S)/O_p(Aut(S)) for a permutation model of
+  Aut(S) through the action on S/Phi(S), restricted to few orbits when
+  this is faithful (`FS_SmallerOrbitAction`).  `BorelSubgroups`: the
+  classes of p'-subgroups of Q = Aut(S)/O_p(Aut(S)) are taken from the
+  whole subgroup lattice of Q for |Q| <= `FS_Options.fullLatticeBound`
+  (GAP computes it through the radical; the lattice of the p'-subgroups by
+  cyclic extension did not finish for Q = GL_2(7) wr C_2 with its 10 514
+  classes of 7'-subgroups).  The classes of composite order are lifted
+  inside a complement of O_p in the preimage of a larger p'-subgroup
+  instead of through a Hall subgroup of each preimage, and the conjugacy
+  tests are preceded by a cycle structure invariant.  For a permutation
+  group Q with |Q| > `FS_Options.borelCoverBound` (20 000; always with
+  `FS_Options.borelMethod := "cover"`, never with `"lattice"`) the classes
+  are found from above (`FS_PPrimeCovers`, `FS_PPrimeSubgroupClasses`:
+  p'-subgroups Y_j covering all p'-subgroups up to conjugacy, by descent
+  through maximal subgroups and Hall subgroups after dividing out the
+  normal p'-part of the Fitting subgroup, and the classes of subgroups of
+  the Y_j fused under Q) and lifted without a search, by the inverse of
+  Aut(S) -> Q on a complement of O_p(Aut(S)) over Y_j.  With
+  `FS_Options.borelMethod := "latticecover"` the classes are taken from
+  the lattice of Q and conjugated into the Y_j through the actions of Q on
+  the cosets of the Y_j (`FS_PPrimeSubgroupClassesByLattice`); this is the
+  faster way if the Y_j have many classes of subgroups which fuse in Q.
+  The records have the components `size` and `bar` (the class
+  representative in Q).  `FS_Options.borelFilter` (a function of S and a
+  p'-subgroup of Q which is invariant under conjugation; also the option
+  `borelFilter` of `FS_AllFusionSystemsSetup`, a function of S, the
+  proto-essential subgroups and their automizer candidates which returns
+  such a filter or fail) restricts the classes to those which can be the
+  image of Out_F(S), and with `FS_Options.lazyBorels` the subgroups of the
+  model of Aut(S) are formed only when a Borel subgroup is used
+  (`FS_RealizeBorel`).
+  `FS_Options.borelListFile` keeps the classes in a file, in a form which
+  does not depend on the permutation representation of Q (matrices on
+  S/Phi(S) of p'-subgroups lifting the Y_j and the class representatives;
+  `FS_WriteBorelClasses`, `FS_ReadBorelClasses`, component `fmats` of the
+  records): the enumeration is not reproducible from one GAP session to
+  the next, and with the file an interrupted classification can be
+  resumed and several processes can share one numbered list.
+* `FS_FusionSystemsForBorel`: before the normalizer of Aut_F(S) in Aut(S)
+  is computed, the conditions O^p(F) = F and O_p(F) = 1 are tested once for
+  all classes which still have automizer candidates (the focal subgroup
+  lies in < [S, Aut_F(S)], P_j >; a subgroup of the cores of the P_j which
+  is invariant under Aut_F(S) and under all candidates is normal in every
+  system built from them).  In a permutation model of Aut(S) of degree
+  above `FS_Options.normalizerDegreeBound` (20 000) the normalizer, which
+  only serves to treat the sets of classes and the assignments of
+  automizers up to symmetry, is replaced by Aut_F(S) itself (it did not
+  finish in 15 minutes in degree 100 842); isomorphic systems are removed
+  at the end as before.
+* `FS_IsGenuineEssentialNode` (is a stored essential subgroup P essential,
+  i.e. does Out_F(P) have a strongly p-embedded subgroup?) works in the
+  image of Aut_F(P) in GL(P/Phi(P)) (`FS_FrattiniImage`): the kernel is a
+  normal p-subgroup, so either it is larger than Inn(P) and the answer is
+  no, or Out_F(P) is this image.  The quotient by Inn(P) in a permutation
+  model of Aut(P) took 7 to 17 seconds per essential subgroup of each
+  system on 7^{1+2}_+ x 7^{1+2}_+.
+* `FS_AutBGenerators` uses generators of the stabilizer of the S-class of
+  P in the complement C of Inn(S) in Aut_F(S) (an orbit of class numbers
+  of the registry) instead of a loop over all elements of C, and
+  `FS_ComplementElements` no longer lists the elements of C as
+  permutations of the model of Aut(S) (9216 elements of degree 117 600 for
+  UT_3(49): 4.3 GB).
+* `FS_AutHandle`: a subgroup object which is the whole group S uses the
+  automorphism group of S, and `FS_Options.autHandleHook` can supply the
+  automorphism group of a group for which autpgrp is too expensive
+  (UT_3(49): `order76/scripts/aut_heisenberg.g`).
+* Automizer candidates from closures: N_A(T) = N_K(T) Q for A = K Q is used
+  instead of a normalizer computation for each K Q; for Borel compatible
+  candidates with N_A(T) = Aut_B(P) the cosets of N_W(K) in
+  W = N_{Aut(P)}(T) fixed by Aut_B(P) are read off a permutation action
+  computed once per closure (`FS_MaxenoughClosureCandidates`; 0.5 s -> 65 ms
+  per Borel subgroup for SmallGroup(7^6,68)); the cached conjugates are
+  bounded (`FS_Options.closureConjCache`).
+* The complement of Inn(S) in Aut_F(S), the group Aut_F(S) and its
+  normalizer in Aut(S) are computed once per Borel subgroup and shared by
+  the candidate systems (`FS_ComplementDataOfBorel`, `FS_AutFSModel`,
+  `FS_AutFSNormalizer`).
+* `ProtoEssentialSubgroups`: option `test` (a replacement for
+  `FS_IsProtoEssentialByTests` in the closure); `AllFusionSystems`: options
+  `protoTest` and `protoCandidates`.
+
 ## 1.1.1 (6 November 2026)
 
 * `ProtoEssentialSubgroups`: Gautam's theorem gives the essential subgroups

@@ -68,7 +68,7 @@ InstallGlobalFunction( FusionSystem, function( S, autSgens, essentials, essautos
         S := S, p := PrimePGroup( S ),
         autSgens := Filtered( autSgens, a -> not IsOne( a ) ),
         ess := ShallowCopy( essentials ), essauts := essautos,
-        nodes := [], nodeinv := [], comps := rec(),
+        nodes := [], nodeinv := [], classnode := [], comps := rec(),
         stop := fail, stopped := false, stopnode := 0 ) );
     return F;
 end );
@@ -147,14 +147,71 @@ end );
 
 #############################################################################
 ##
+#F  FS_ComplementDataOfBorel( <S>, <borel> )
+##
+##  The record of FS_ComplementData for Aut_F(S) = Inn(S) K, where
+##  K = borel.model is a p'-subgroup of the model of Aut(S) (a record of
+##  BorelSubgroups): K itself is the complement.  The record is kept in
+##  borel and shared by all fusion systems with this Aut_F(S), so that the
+##  data computed in it (the elements of K, Aut_F(S), its normalizer in
+##  Aut(S), the action on the classes of proto-essential subgroups) are
+##  computed once.
+##
+InstallGlobalFunction( FS_ComplementDataOfBorel, function( S, borel )
+    if not IsBound( borel.cpl ) then
+        borel.cpl := rec( sylow := true, model := borel.model, gens := borel.gens );
+    fi;
+    return borel.cpl;
+end );
+
+#############################################################################
+##
+#F  FS_AutFSModel( <F> ) . . . . . . . Aut_F(S) as a subgroup of the model of Aut(S)
+#F  FS_AutFSNormalizer( <F> )  . . . . its normalizer in the model (cached)
+##
+InstallGlobalFunction( FS_AutFSModel, function( F )
+    local cpl;
+    cpl := FS_ComplementData( F );
+    if not IsBound( cpl.autF ) then
+        cpl.autF := ClosureGroup( FS_AutHandle( F!.S ).inn, cpl.model );
+    fi;
+    return cpl.autF;
+end );
+
+InstallGlobalFunction( FS_AutFSNormalizer, function( F )
+    local cpl;
+    cpl := FS_ComplementData( F );
+    if not IsBound( cpl.normalizer ) then
+        cpl.normalizer := Normalizer( FS_AutHandle( F!.S ).model, FS_AutFSModel( F ) );
+    fi;
+    return cpl.normalizer;
+end );
+
+#############################################################################
+##
 #F  FS_ComplementElements( <F> ) . . . . all elements of the complement as automorphisms
 ##
 BindGlobal( "FS_ComplementElements", function( F )
-    local cpl, h;
+    local cpl, h, K, md, gens, imgs, Kbar, iso;
     cpl := FS_ComplementData( F );
     if not IsBound( cpl.elts ) then
         h := FS_AutHandle( F!.S );
-        cpl.elts := List( Elements( cpl.model ), h.from );
+        K := cpl.model;
+        if IsPermGroup( K ) and Size( K ) mod F!.p <> 0 and Size( K ) * NrMovedPoints( K ) > 10^7 then
+            # the list of all elements of K as permutations of large degree
+            # can be too big (9216 elements of degree 117 600 for S = UT_3(49):
+            # 4.3 GB), so the elements are enumerated in the isomorphic image
+            # of K in Aut(S)/O_p(Aut(S)) and lifted one at a time
+            md := FS_AutModuloPCore( F!.S );
+            gens := GeneratorsOfGroup( K );
+            imgs := List( gens, g -> ImagesRepresentative( md.q, g ) );
+            Kbar := SubgroupNC( md.Q, imgs );
+            if Size( Kbar ) <> Size( K ) then Error( "FS_ComplementElements: the complement meets O_p(Aut(S))" ); fi;
+            iso := GroupHomomorphismByImagesNC( Kbar, K, imgs, gens );
+            cpl.elts := List( Elements( Kbar ), y -> h.from( ImagesRepresentative( iso, y ) ) );
+        else
+            cpl.elts := List( Elements( K ), h.from );
+        fi;
     fi;
     return cpl.elts;
 end );
@@ -172,16 +229,27 @@ end );
 #F  FS_NodeOf( <F>, <X> ) . . . . . . . [ i, s ] with X^s = F!.nodes[i].rep
 ##
 InstallGlobalFunction( FS_NodeOf, function( F, X )
-    local S, pos, inv, node;
-    S := F!.S;
-    pos := FS_ClassPosition( S, List( F!.nodes, n -> n.rep ), F!.nodeinv, X );
-    if pos <> fail then return pos; fi;
-    inv := FS_SubgroupInvariants( S, X );
-    node := rec( rep := X, inv := inv, nS := inv[2], centric := ( inv[3] <= Size( X ) and IsSubset( X, Centralizer( S, X ) ) ),
+    local v;
+    # the S-class of X in the registry of S; the node of the class has the
+    # representative of the registry (shared by all fusion systems on S)
+    v := FS_RegistryPosition( F!.S, X );
+    return [ FS_NodeOfClass( F, v[1] ), v[2] ];
+end );
+
+#############################################################################
+##
+#F  FS_NodeOfClass( <F>, <id> ) . . the node of the S-class number id of the registry
+##
+InstallGlobalFunction( FS_NodeOfClass, function( F, id )
+    local reg, node;
+    if IsBound( F!.classnode[id] ) then return F!.classnode[id]; fi;
+    reg := FS_ClassRegistry( F!.S );
+    node := rec( rep := reg.reps[id], inv := reg.invs[id], nS := reg.invs[id][2], centric := reg.centric[id],
                  expanded := false, cpldone := false, done := [], edges := [], parent := Length( F!.nodes ) + 1 );
     Add( F!.nodes, node );
-    Add( F!.nodeinv, inv );
-    return [ Length( F!.nodes ), One( S ) ];
+    Add( F!.nodeinv, node.inv );
+    F!.classnode[id] := Length( F!.nodes );
+    return Length( F!.nodes );
 end );
 
 #############################################################################
@@ -308,7 +376,7 @@ end );
 ##  the corresponding conjugate of the essential subgroup.
 ##
 BindGlobal( "FS_ProcessOrbit", function( F, i, k, m )
-    local S, data, Et, gens, R, orbit, pos, imgs, y, g, Z, z, ny, nz, gensY, map, conjlist, idx, cnj;
+    local S, data, Et, gens, R, orbit, pos, imgs, y, g, Z, z, ny, nz, gensY, map, conjlist, idx, cnj, usekeys, okeys, opos, key, kp;
     S := F!.S;
     conjlist := FS_EssentialSConjugates( F )[k];
     data := conjlist[m];
@@ -316,17 +384,28 @@ BindGlobal( "FS_ProcessOrbit", function( F, i, k, m )
     R := F!.nodes[i].rep;
     orbit := [ R ];
     pos := [ FS_NodeOf( F, R ) ];
+    # the members of the orbit are compared by their keys (sorted, with the
+    # positions in the orbit)
+    usekeys := FS_KeyOf( S, R ) <> fail;
+    if usekeys then okeys := [ FS_KeyOf( S, R ) ]; opos := [ 1 ]; fi;
     imgs := [];
     y := 1;
     while y <= Length( orbit ) do
         imgs[y] := [];
         for g in [ 1 .. Length( gens ) ] do
             Z := ImagesSet( gens[g], orbit[y] );
-            z := Position( orbit, Z );
+            if usekeys then
+                key := FS_KeyOf( S, Z );
+                kp := PositionSorted( okeys, key );
+                if kp <= Length( okeys ) and okeys[kp] = key then z := opos[kp]; else z := fail; fi;
+            else
+                z := Position( orbit, Z );
+            fi;
             if z = fail then
                 Add( orbit, Z );
                 Add( pos, FS_NodeOf( F, Z ) );
                 z := Length( orbit );
+                if usekeys then Add( okeys, key, kp ); Add( opos, z, kp ); fi;
                 # early abort (nothing has been marked as processed yet)
                 if FS_CheckStop( F, pos[z][1] ) then return; fi;
             fi;

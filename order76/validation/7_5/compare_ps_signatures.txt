@@ -1,0 +1,31 @@
+reference system 1: group 37, signature [ 6, [ [ 49, 336 ] ] ] (
+[ "matrices", "stored generators" ])
+reference system 2: group 32, signature [ 6, [ [ 49, 336 ] ] ] (
+[ "matrices", "modified pc sequence" ])
+reference system 3: group 32, signature [ 12, [ [ 49, 672 ] ] ] (
+[ "matrices", "stored generators" ])
+reference system 4: group 32, signature 
+[ 12, [ [ 343, 672 ], [ 2401, 10080 ] ] ] ([ "matrices", "stored generators" 
+ ])
+reference system 5: group 32, signature [ 12, [ [ 343, 672 ], [ 2401, 672 ] ] 
+ ] ([ "matrices", "stored generators" ])
+reference system 6: group 32, signature [ 18, [ [ 49, 1008 ] ] ] (
+[ "matrices", "modified pc sequence" ])
+reference system 7: group 32, signature 
+[ 36, [ [ 49, 2016 ], [ 2401, 30240 ] ] ] ([ "matrices", "stored generators" 
+ ])
+reference system 8: group 32, signature 
+[ 36, [ [ 49, 2016 ], [ 2401, 2016 ] ] ] ([ "matrices", "stored generators" ])
+reference system 9: group 32, signature 
+[ 36, [ [ 343, 2016 ], [ 2401, 30240 ] ] ] ([ "matrices", "stored generators" 
+ ])
+reference system 10: group 32, signature 
+[ 36, [ [ 343, 2016 ], [ 2401, 2016 ] ] ] ([ "matrices", "stored generators" 
+ ])
+reference system 11: group 32, signature [ 36, [ [ 49, 2016 ] ] ] (
+[ "matrices", "stored generators" ])
+group 32: 10 reference systems, 
+10 systems of the pipeline, equal signatures: true
+group 37: 1 reference systems, 
+1 systems of the pipeline, equal signatures: true
+comparison of the signatures: true

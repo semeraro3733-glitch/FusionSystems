@@ -69,12 +69,42 @@ end );
 ##    inn     Inn(X) as a subgroup of the model.
 ##
 InstallGlobalFunction( FS_AutHandle, function( arg )
-    local X, h, A, pcA, nice, P, autrec, gensX, imgs, ok, a, isom, pc, img;
+    local X, h, A, pcA, nice, P, autrec, gensX, imgs, ok, a, isom, pc, img, S0, hS, gS;
     # FS_AutHandle( X [, autrec] ): an optional second argument is a record
     # returned by AutomorphismGroupPGroup( X ) computed by the caller, which
     # is then used instead of computing the automorphism group again
     X := arg[1];
     if HasFSAutHandle( X ) then return FSAutHandle( X ); fi;
+    # a subgroup object which is the whole parent group (e.g. the
+    # representative of the class of S in the registry of S-classes): the
+    # handle of the parent is used, with the automorphisms translated
+    # between the two objects, instead of computing Aut(S) a second time
+    # (for S = UT_3(49) autpgrp does not finish, and the handle of S is the
+    # one set by the caller)
+    if HasParent( X ) and not IsIdenticalObj( Parent( X ), X ) and Size( Parent( X ) ) = Size( X )
+       and HasFSAutHandle( Parent( X ) ) then
+        S0 := Parent( X ); hS := FSAutHandle( S0 );
+        gS := GeneratorsOfGroup( S0 ); gensX := GeneratorsOfGroup( X );
+        h := ShallowCopy( hS );
+        h.X := X;
+        h.to := a -> hS.to( GroupHomomorphismByImagesNC( S0, S0, gS, List( gS, g -> ImagesRepresentative( a, g ) ) ) );
+        h.from := function( x )
+            local b;
+            b := hS.from( x );
+            return GroupHomomorphismByImagesNC( X, X, gensX, List( gensX, g -> ImagesRepresentative( b, g ) ) );
+        end;
+        SetFSAutHandle( X, h );
+        return h;
+    fi;
+    # a handle supplied by the caller for groups whose automorphism group
+    # is known (FS_Options.autHandleHook( X ) returns the handle or fail)
+    if FS_Options.autHandleHook <> fail then
+        h := FS_Options.autHandleHook( X );
+        if h <> fail then
+            if not HasFSAutHandle( X ) then SetFSAutHandle( X, h ); fi;
+            return h;
+        fi;
+    fi;
     h := rec( X := X, p := PrimePGroup( X ) );
     if Size( X ) = 1 then
         h.group := Group( IdentityMapping( X ) );

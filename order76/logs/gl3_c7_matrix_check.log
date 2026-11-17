@@ -1,0 +1,42 @@
+# (re)start (matrix method)
+GL(3,7), Jordan type [ 2, 1 ] (matrix method)
+16 invariant subspaces in 4 orbits
+  Levi closure of order 336: dim H^1(T,U) classes 1, dim X = 0, orbit of [t] 1\
+, 1 closures
+subspace of dimension 1: 1 closures, 1 new
+subspace of dimension 1: 0 closures, 0 new
+subspace of dimension 2: 0 closures, 0 new
+  Levi closure of order 336: dim H^1(T,U) classes 1, dim X = 0, orbit of [t] 1\
+, 1 closures
+subspace of dimension 2: 1 closures, 0 new
+GL(3,7), t of type [ 1 ]true
+  GL(1,7) wr S3: 0 closures
+  GammaL(1,343): 0 closures
+  Omega: 0 closures
+  class C6 no. 1 of order 216: 0 closures
+GL(3,7), type [ 1 ]: 1 closures, orders [ [ 7, 1 ] ]
+irreducible: 0 closures, 0 new
+TYPE [ 2, 1 ]: 1 closures [ [ 336, "SL(2,7)", [ 1, 2 ] ] ] (883 ms); incomplet\
+e = [  ]
+COMPARE [ 2, 1 ]: matrix method [ [ 336, 42, [ 1, 2 ] ] ], table [ [ 336, 42, \
+[ 2, 1 ] ] ], NT 74088 / 74088: true
+GL(3,7), Jordan type [ 3 ] (matrix method)
+2 invariant subspaces in 2 orbits
+  Levi closure of order 336: dim H^1(T,U) classes 1, dim X = 0, orbit of [t] 6\
+, 0 closures
+subspace of dimension 1: 0 closures, 0 new
+  Levi closure of order 336: dim H^1(T,U) classes 1, dim X = 0, orbit of [t] 6\
+, 0 closures
+subspace of dimension 2: 0 closures, 0 new
+GL(3,7), t of type [ 2, 1 ]true
+  GL(1,7) wr S3: 0 closures
+  GammaL(1,343): 0 closures
+  Omega: 8 closures
+  class C6 no. 1 of order 216: 0 closures
+GL(3,7), type [ 2, 1 ]: 2 closures, orders [ [ 7, 1 ], [ 168, 1 ] ]
+irreducible: 1 closures, 1 new
+TYPE [ 3 ]: 1 closures [ [ 168, "PSL(3,2)", [ 3 ] ] ] (108 ms); incomplete = [\
+  ]
+COMPARE [ 3 ]: matrix method [ [ 168, 21, [ 3 ] ] ], table [ [ 168, 21, [ 3 ] \
+] ], NT 1764 / 1764: true
+DONE

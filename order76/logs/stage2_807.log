@@ -1,0 +1,40 @@
+# Stage 2 for SmallGroup(117649,807)
+# 16 candidate essential subgroups from Stage 1a, orders [ 16807, 16807, 2401, 343, 343, 343, 343, 343, 343, 343, 49, 49, 49, 49, 49, 49 ]
+# 6 Aut(S)-classes (16 S-classes) of proto-essential subgroups of orders [ 16807, 16807, 2401, 343, 343, 49 ] with [ 3, 2, 1, 1, 4, 1 ] candidates/closures
+# 30 Borel subgroups, 25 of them in the checkpoint (setup 437239 ms)
+# Borel 26/30 (|Out_F(S)| = 12): 6 systems (31336 ms)
+# Borel 27/30 (|Out_F(S)| = 18): 2 systems (3470 ms)
+# Borel 28/30 (|Out_F(S)| = 18): 0 systems (2085 ms)
+# Borel 29/30 (|Out_F(S)| = 18): 0 systems (3456 ms)
+# Borel 30/30 (|Out_F(S)| = 36): 8 systems (138693 ms)
+# 29 fusion systems (667456 ms); systems rejected only by the complete saturation test in this run: 0
+F: |Out_F(S)| = 6 (C6); essentials: 7^2 [1 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]; 7^2 [1 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]; 7^2 [1 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]; 7^2 [1 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]; 7^2 [1 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]; 7^2 [1 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]
+F: |Out_F(S)| = 6 (C6); essentials: 7^2 [1 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]; 7^2 [1 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]; 7^2 [1 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]; 7^2 [1 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]; 7^2 [1 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]
+F: |Out_F(S)| = 6 (C6); essentials: 7^2 [1 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]; 7^2 [1 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]; 7^2 [1 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]; 7^2 [1 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]
+F: |Out_F(S)| = 6 (C6); essentials: 7^2 [1 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]; 7^2 [1 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]; 7^2 [1 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]; 7^2 [1 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]
+F: |Out_F(S)| = 6 (C6); essentials: 7^2 [1 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]; 7^2 [1 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]; 7^2 [1 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]; 7^2 [1 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]
+F: |Out_F(S)| = 6 (C6); essentials: 7^2 [1 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]; 7^2 [1 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]; 7^2 [1 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]
+F: |Out_F(S)| = 6 (C6); essentials: 7^2 [1 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]; 7^2 [1 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]; 7^2 [1 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]
+F: |Out_F(S)| = 6 (C6); essentials: 7^2 [1 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]; 7^2 [1 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]; 7^2 [1 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]
+F: |Out_F(S)| = 6 (C6); essentials: 7^2 [1 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]; 7^2 [1 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]; 7^2 [1 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]
+F: |Out_F(S)| = 6 (C6); essentials: 7^2 [1 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]; 7^2 [1 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]
+F: |Out_F(S)| = 6 (C6); essentials: 7^2 [1 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]; 7^2 [1 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]
+F: |Out_F(S)| = 6 (C6); essentials: 7^2 [1 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]; 7^2 [1 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]
+F: |Out_F(S)| = 6 (C6); essentials: 7^2 [1 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]
+F: |Out_F(S)| = 12 (C6 x C2); essentials: 7^5 (|Z|=49, cl 3, exp 7, rank 2, |E'|=343, |Phi|=343) [1 S-class(es), N:E=7, Out_F(E) = SL(2,7) : C2 of order 672]; 7^2 [2 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]; 7^2 [2 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]; 7^2 [2 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]
+F: |Out_F(S)| = 12 (C6 x C2); essentials: 7^5 (|Z|=49, cl 3, exp 7, rank 2, |E'|=343, |Phi|=343) [1 S-class(es), N:E=7, Out_F(E) = SL(2,7) : C2 of order 672]; 7^2 [2 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]; 7^2 [2 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]
+F: |Out_F(S)| = 12 (C6 x C2); essentials: 7^2 [2 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]; 7^2 [2 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]; 7^2 [2 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]
+F: |Out_F(S)| = 12 (C6 x C2); essentials: 7^5 (|Z|=49, cl 3, exp 7, rank 2, |E'|=343, |Phi|=343) [1 S-class(es), N:E=7, Out_F(E) = SL(2,7) : C2 of order 672]; 7^2 [2 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]
+F: |Out_F(S)| = 12 (C6 x C2); essentials: 7^2 [2 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]; 7^2 [2 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]
+F: |Out_F(S)| = 12 (C6 x C2); essentials: 7^2 [2 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]
+F: |Out_F(S)| = 18 (C6 x C3); essentials: 7^2 [3 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]; 7^2 [3 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]
+F: |Out_F(S)| = 18 (C6 x C3); essentials: 7^2 [3 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]
+F: |Out_F(S)| = 36 (C6 x C6); essentials: 7^{1+4}_+ (extraspecial, |E'|=7, |Phi|=7) [1 S-class(es), N:E=7, Out_F(E) = C3 x ((C2 . A7) : C2) of order 30240]; 7^5 (|Z|=49, cl 3, exp 7, rank 2, |E'|=343, |Phi|=343) [1 S-class(es), N:E=7, Out_F(E) = GL(2,7) of order 2016]; 7^2 [6 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]
+F: |Out_F(S)| = 36 (C6 x C6); essentials: 7^{1+4}_+ (extraspecial, |E'|=7, |Phi|=7) [1 S-class(es), N:E=7, Out_F(E) = GL(2,7) of order 2016]; 7^5 (|Z|=49, cl 3, exp 7, rank 2, |E'|=343, |Phi|=343) [1 S-class(es), N:E=7, Out_F(E) = GL(2,7) of order 2016]; 7^2 [6 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]
+F: |Out_F(S)| = 36 (C6 x C6); essentials: 7^{1+4}_+ (extraspecial, |E'|=7, |Phi|=7) [1 S-class(es), N:E=7, Out_F(E) = C3 x ((C2 . A7) : C2) of order 30240]; 7^5 (|Z|=49, cl 3, exp 7, rank 2, |E'|=343, |Phi|=343) [1 S-class(es), N:E=7, Out_F(E) = GL(2,7) of order 2016]
+F: |Out_F(S)| = 36 (C6 x C6); essentials: 7^{1+4}_+ (extraspecial, |E'|=7, |Phi|=7) [1 S-class(es), N:E=7, Out_F(E) = GL(2,7) of order 2016]; 7^5 (|Z|=49, cl 3, exp 7, rank 2, |E'|=343, |Phi|=343) [1 S-class(es), N:E=7, Out_F(E) = GL(2,7) of order 2016]
+F: |Out_F(S)| = 36 (C6 x C6); essentials: 7^{1+4}_+ (extraspecial, |E'|=7, |Phi|=7) [1 S-class(es), N:E=7, Out_F(E) = C3 x ((C2 . A7) : C2) of order 30240]; 7^2 [6 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]
+F: |Out_F(S)| = 36 (C6 x C6); essentials: 7^{1+4}_+ (extraspecial, |E'|=7, |Phi|=7) [1 S-class(es), N:E=7, Out_F(E) = GL(2,7) of order 2016]; 7^2 [6 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]
+F: |Out_F(S)| = 36 (C6 x C6); essentials: 7^5 (|Z|=49, cl 3, exp 7, rank 2, |E'|=343, |Phi|=343) [1 S-class(es), N:E=7, Out_F(E) = GL(2,7) of order 2016]; 7^2 [6 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]
+F: |Out_F(S)| = 36 (C6 x C6); essentials: 7^2 [6 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]
+DONE

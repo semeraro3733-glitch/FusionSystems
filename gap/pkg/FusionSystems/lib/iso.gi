@@ -43,14 +43,32 @@ end );
 ##  3^6 together with the restrictions from the essential subgroups
 ##  containing it may generate S7).  The result is cached in the node.
 ##
+##
+##  The test is made in the image Abar of A = Aut_F(P) in GL(P/Phi(P)): the
+##  kernel of the action on P/Phi(P) is a normal p-subgroup of A containing
+##  Inn(P); if it is larger than Inn(P) then O_p(Out_F(P)) <> 1 and Out_F(P)
+##  has no strongly p-embedded subgroup, otherwise Out_F(P) = Abar.  (The
+##  quotient of A by Inn(P) in a permutation model of Aut(P) of degree some
+##  thousand took 7 to 17 seconds for each essential subgroup of each
+##  system on 7^{1+2}_+ x 7^{1+2}_+.)
+##
 InstallGlobalFunction( FS_IsGenuineEssentialNode, function( F, i )
-    local node, R, h, A;
+    local node, R, h, A, Abar;
     node := F!.nodes[i];
     if IsBound( node.genuine ) then return node.genuine; fi;
     R := node.rep;
     h := FS_AutHandle( R );
     A := FS_AutSubgroup( h, Concatenation( FS_AutSGenerators( F, R ), FS_AutFGeneratorsOfNode( F, i ) ) );
-    node.genuine := FS_HasStronglyPEmbeddedSubgroupMod( A, FS_AutInn( h ), F!.p );
+    if CanEasilyComputePcgs( R ) and Size( R ) > 1 then
+        Abar := FS_FrattiniImage( R, Concatenation( FS_AutSGenerators( F, R ), FS_AutFGeneratorsOfNode( F, i ) ) );
+        if Size( A ) <> Size( Abar ) * Index( R, Center( R ) ) then
+            node.genuine := false;
+        else
+            node.genuine := HasStronglyPEmbeddedSubgroup( Abar, F!.p );
+        fi;
+    else
+        node.genuine := FS_HasStronglyPEmbeddedSubgroupMod( A, FS_AutInn( h ), F!.p );
+    fi;
     return node.genuine;
 end );
 
@@ -85,7 +103,7 @@ InstallGlobalFunction( FS_IsContainedIn, function( F1, F2, alpha )
     local S2, h, A2, i, E, theta, img, hR, AR, a, pos, node, R, s;
     S2 := F2!.S;
     h := FS_AutHandle( S2 );
-    A2 := FS_ComplementData( F2 ).autF;
+    A2 := FS_AutFSModel( F2 );
     for a in F1!.autSgens do
         if not h.to( FS_TransportAut( a, alpha ) ) in A2 then return false; fi;
     od;
@@ -179,12 +197,16 @@ InstallGlobalFunction( FS_IsomorphismFusionSystemsSameS, function( F1, F2 )
     # may contain F-conjugate representatives)
     if FS_EssentialClassOrders( F1 ) <> FS_EssentialClassOrders( F2 ) then return fail; fi;
     h := FS_AutHandle( S );
-    A1 := FS_ComplementData( F1 ).autF;
-    A2 := FS_ComplementData( F2 ).autF;
+    A1 := FS_AutFSModel( F1 );
+    A2 := FS_AutFSModel( F2 );
     if Size( A1 ) <> Size( A2 ) then return fail; fi;
-    alpha0 := RepresentativeAction( h.model, A1, A2 );
+    if IsIdenticalObj( A1, A2 ) then
+        alpha0 := One( h.model );
+    else
+        alpha0 := RepresentativeAction( h.model, A1, A2 );
+    fi;
     if alpha0 = fail then return fail; fi;
-    N := Normalizer( h.model, A2 );
+    N := FS_AutFSNormalizer( F2 );
     # the essential subgroups of F2, as nodes of F2, with their F2-classes
     ess2 := F2!.ess;
     classnodes := List( ess2, E -> FS_ComponentOf( F2, FS_NodeOf( F2, E )[1] ) );
@@ -245,7 +267,7 @@ InstallMethod( IsomorphismFusionSystems, [ IsFusionSystem, IsFusionSystem ], fun
     local S1, S2, iso, G1, alpha;
     S1 := F1!.S; S2 := F2!.S;
     if F1!.p <> F2!.p or Size( S1 ) <> Size( S2 ) then return fail; fi;
-    if Size( FS_ComplementData( F1 ).autF ) <> Size( FS_ComplementData( F2 ).autF ) then return fail; fi;
+    if Size( FS_AutFSModel( F1 ) ) <> Size( FS_AutFSModel( F2 ) ) then return fail; fi;
     if FS_EssentialClassOrders( F1 ) <> FS_EssentialClassOrders( F2 ) then return fail; fi;
     if IsIdenticalObj( S1, S2 ) then
         alpha := FS_IsomorphismFusionSystemsSameS( F1, F2 );

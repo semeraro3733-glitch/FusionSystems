@@ -1,0 +1,30 @@
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order76/sc\
+ripts/reduce.g:245
+        row.sig := List( FS76_PairElements( row.Tmats[1], row.Tmats[2] ), FS76\
+_JordanSig ); Sort( row.sig );
+                         ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order76/sc\
+ripts/reduce.g:247
+    sig := List( FS76_PairElements( c1, c2 ), FS76_JordanSig ); Sort( sig );
+                 ^^^^^^^^^^^^^^^^^
+rec(
+  aut := 940,
+  cands := 8859,
+  chain := 940,
+  classes := 1645,
+  elab := 196,
+  frattini := 1449,
+  kept := 220,
+  pre := 8859,
+  radical := 0,
+  type := 8859 )
+rec(
+  aut := 229548,
+  cands := 96876,
+  chain := 27347,
+  charS := 3885,
+  classes := 2333,
+  frattini := 30920,
+  pre := 495,
+  radical := 70554,
+  type := 23539 )

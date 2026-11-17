@@ -5,6 +5,14 @@
 ##  The classification of saturated fusion systems on a p-group.
 ##
 DeclareGlobalFunction( "BorelSubgroups" );
+DeclareGlobalFunction( "FS_RealizeBorel" );
+DeclareGlobalFunction( "FS_PPrimeCovers" );
+DeclareGlobalFunction( "FS_PPrimeSubgroupClasses" );
+DeclareGlobalFunction( "FS_PPrimeSubgroupClassesByLattice" );
+DeclareGlobalFunction( "FS_WriteBorelClasses" );
+DeclareGlobalFunction( "FS_ReadBorelClasses" );
+DeclareGlobalFunction( "FS_SmallerOrbitAction" );
+DeclareGlobalFunction( "FS_AutModuloPCore" );
 DeclareGlobalFunction( "FS_AllFusionSystemsSetup" );
 DeclareGlobalFunction( "AllFusionSystems" );
 DeclareGlobalFunction( "FS_IsCharacteristicIn" );

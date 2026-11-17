@@ -768,7 +768,7 @@ end );
 ##  with c(P) S-conjugate to P.
 ##
 InstallGlobalFunction( FS_AutBGenerators, function( F, P )
-    local S, gens, c, Y, s, pcP, h, cpl, i, elts, stab;
+    local S, gens, c, Y, s, pcP, h, cpl, i, elts, stab, reg, kgens;
     S := F!.S;
     gens := FS_AutSGenerators( F, P );
     pcP := FS_PcgsOf( P );
@@ -788,6 +788,16 @@ InstallGlobalFunction( FS_AutBGenerators, function( F, P )
                         FS_ComplementClassPerms( F, h.protoClassAct.act ), OnPoints ) ), h.from );
             stab := true;
         fi;
+    fi;
+    if elts = fail and cpl.sylow and Size( cpl.model ) >= FS_Options.classActionBound then
+        # any other P: the stabilizer in C of the S-class of P from the orbit
+        # of the class (C acts on the S-classes, which are numbered in the
+        # registry of S), instead of a loop over all elements of C
+        reg := FS_ClassRegistry( S );
+        kgens := GeneratorsOfGroup( cpl.model );
+        elts := List( GeneratorsOfGroup( OrbitStabilizer( cpl.model, FS_RegistryPosition( S, P )[1], kgens, List( kgens, h.from ),
+                    function( j, a ) return FS_RegistryPosition( S, ImagesSet( a, reg.reps[j] ) )[1]; end ).stabilizer ), h.from );
+        stab := true;
     fi;
     if elts = fail then elts := FS_ComplementElements( F ); fi;
     for c in elts do
@@ -832,7 +842,7 @@ InstallGlobalFunction( FS_CoreCompatible, function( F0, P, A )
     S := F0!.S;
     h := FS_AutHandle( P );
     T := FS_AutSubgroup( h, FS_AutSGenerators( F0, P ) );
-    NT := Normalizer( A, T );
+    if HasFSSylowNormalizer( A ) then NT := FSSylowNormalizer( A ); else NT := Normalizer( A, T ); fi;
     auts := Concatenation( FS_InnerAutGenerators( S ), F0!.autSgens, List( GeneratorsOfGroup( NT ), h.from ) );
     X := FS_LargestInvariantSubgroup( Core( S, P ), auts );
     if Size( X ) = 1 then return true; fi;
@@ -910,7 +920,7 @@ end );
 ##  test is left to FS_BorelCompatibleCandidates.
 ##
 InstallGlobalFunction( FS_CandidatesFromClosures, function( arg )
-    local F0, P, closures, maxenough, bound, h, M, T, W, AutB, m, p, res, K, R, lat, Qs, Q, A, d, key, restr, Res, G2, Q0, cos, w, doneK, As, pos;
+    local F0, P, closures, maxenough, bound, h, M, T, W, AutB, m, p, res, K, R, lat, Qs, Q, A, d, key, restr, Res, G2, Q0, cos, w, doneK, As, pos, NA;
     F0 := arg[1]; P := arg[2]; closures := arg[3]; maxenough := arg[4];
     # optional bound on |Q| (when N_S(P) lies in another proto-essential
     # subgroup P', every element of N_{Aut_F(P)}(T) extends to Aut_F(P') by
@@ -958,6 +968,12 @@ InstallGlobalFunction( FS_CandidatesFromClosures, function( arg )
             SetFSClosureData( K, d );
         fi;
         R := d.R;
+        # For a p'-subgroup Q of N(T) normalizing K (or a conjugate K^w, w in
+        # N(T)) the group A = K Q has N_A(T) = N_K(T) Q, of order
+        # |N_K(T)| |A| / |K|: if T^(kq) = T then T^k = T.  So N_K(T) is
+        # computed once for K, instead of a normalizer for each of the
+        # hundreds of groups K Q.
+        if not IsBound( d.NKT ) then d.NKT := Normalizer( K, T ); fi;
         if maxenough then key := Concatenation( "m", String( m ) );
         elif bound <> fail then key := Concatenation( "b", String( bound ) );
         else key := "all"; fi;
@@ -1063,7 +1079,7 @@ InstallGlobalFunction( FS_CandidatesFromClosures, function( arg )
                 if not ForAll( GeneratorsOfGroup( Q0 ), g -> w * g * w^-1 in R ) then continue; fi;
                 A := ClosureGroup( ConjugateGroup( K, w ), Q0 );
                 if FS_PPart( Size( A ), p ) <> Size( T ) then continue; fi;
-                if Size( Normalizer( A, T ) ) <> Size( AutB ) then continue; fi;
+                if Size( d.NKT ) * Size( A ) / Size( K ) <> Size( AutB ) then continue; fi;
                 if ForAny( res, X -> Size( X ) = Size( A ) and X = A ) then continue; fi;
                 Add( res, A );
             od;
@@ -1073,7 +1089,7 @@ InstallGlobalFunction( FS_CandidatesFromClosures, function( arg )
             for Q in Qs do
                 A := ClosureGroup( K, Q );
                 if FS_PPart( Size( A ), p ) <> Size( T ) then continue; fi;
-                if maxenough and Size( Normalizer( A, T ) ) <> Size( AutB ) then continue; fi;
+                if maxenough and Size( d.NKT ) * Size( A ) / Size( K ) <> Size( AutB ) then continue; fi;
                 if ForAny( res, X -> Size( X ) = Size( A ) and X = A ) then continue; fi;
                 Add( res, A );
             od;
@@ -1102,6 +1118,14 @@ InstallGlobalFunction( FS_CandidatesFromClosures, function( arg )
                 A := ClosureGroup( K, Q );
                 if FS_PPart( Size( A ), p ) <> Size( T ) then continue; fi;
                 if ForAny( As, X -> Size( X ) = Size( A ) and X = A ) then continue; fi;
+                # N_A(T) = N_K(T) Q
+                if not HasFSSylowNormalizer( A ) then
+                    NA := ClosureGroup( d.NKT, Q );
+                    if Size( NA ) <> Size( d.NKT ) * Size( A ) / Size( K ) then
+                        Error( "FS_CandidatesFromClosures: N_A(T) <> N_K(T) Q" );
+                    fi;
+                    SetFSSylowNormalizer( A, NA );
+                fi;
                 Add( As, A );
             od;
             Add( d.As.keys, key ); Add( d.As.lists, As );
@@ -1125,6 +1149,92 @@ InstallGlobalFunction( FS_CandidatesFromClosures, function( arg )
         od;
     od;
     Info( InfoFusionSystems, 2, "FS_CandidatesFromClosures: ", Length( closures ), " closures, ", Length( res ), " candidates (maxenough = ", maxenough, ")" );
+    return res;
+end );
+
+#############################################################################
+##
+#F  FS_MaxenoughClosureCandidates( <F0>, <P>, <closures> )
+##
+##  The candidates A for Aut_F(P) with O^{p'}(A) conjugate under
+##  W = N_{Aut(P)}(T), T = Aut_S(P), to one of the closures K, in the case
+##  where N_A(T) = Aut_B(P) =: Y is required (N_S(P) lies in no B-conjugate
+##  of a proto-essential subgroup).  Such an A is K^w Y with w in W and Y
+##  normalizing K^w (Frattini argument), i.e. with the coset R w of
+##  R = N_W(K) fixed by Y in the action of W on the right cosets of R (T
+##  lies in every K^w, so only the p'-part of Y matters, but no complement
+##  is needed).  Conversely, for a fixed coset, A = K^w Y has
+##  N_A(T) = N_{K^w}(T) Y, which is Y if and only if N_K(T)^w <= Y.  So the
+##  candidates are read off from the fixed points of the generators of Y in
+##  the coset action, which is computed once for K (with the conjugates of
+##  N_K(T)), instead of running through all cosets with membership tests and
+##  forming K^w Q for each (most of the time of a Borel subgroup for the
+##  groups of order 7^6).  Returns fail if some |W:R| exceeds
+##  FS_Options.closureCosetBound.
+##
+InstallGlobalFunction( FS_MaxenoughClosureCandidates, function( F0, P, closures )
+    local p, h, M, T, AutB, W, res, K, d, imgs, i, w, A;
+    p := F0!.p;
+    h := FS_AutHandle( P );
+    M := h.model;
+    T := FS_AutSubgroup( h, FS_AutSGenerators( F0, P ) );
+    AutB := FS_AutSubgroup( h, FS_AutBGenerators( F0, P ) );
+    if IsBound( h.closureNT ) and h.closureNT.T = T then
+        W := h.closureNT.W;
+    else
+        W := Normalizer( M, T );
+        h.closureNT := rec( T := T, W := W );
+    fi;
+    for K in closures do
+        if Size( K ) = Size( T ) then continue; fi;
+        if not IsSubset( K, T ) then Error( "FS_MaxenoughClosureCandidates: T is not contained in the closure" ); fi;
+        if HasFSClosureData( K ) then
+            d := FSClosureData( K );
+        else
+            d := rec( R := Normalizer( W, K ), Qs := rec() );
+            SetFSClosureData( K, d );
+        fi;
+        if not IsBound( d.NKT ) then d.NKT := Normalizer( K, T ); fi;
+        if Index( W, d.R ) > FS_Options.closureCosetBound then return fail; fi;
+        if not IsBound( d.cosets ) then
+            d.cosets := rec( tr := RightTransversal( W, d.R ) );
+            d.cosets.hom := ActionHomomorphism( W, d.cosets.tr, OnRight );
+        fi;
+        if not IsBound( d.cosets.conj ) then d.cosets.conj := []; d.cosets.nkt := []; d.cosets.nconj := 0; d.cosets.nnkt := 0; fi;
+    od;
+    res := [];
+    for K in closures do
+        if Size( K ) = Size( T ) then continue; fi;
+        d := FSClosureData( K );
+        if Size( AutB ) mod Size( d.NKT ) <> 0 then continue; fi;
+        imgs := List( GeneratorsOfGroup( AutB ), g -> ImagesRepresentative( d.cosets.hom, g ) );
+        for i in [ 1 .. Length( d.cosets.tr ) ] do
+            if not ForAll( imgs, g -> i^g = i ) then continue; fi;
+            w := d.cosets.tr[i];
+            # (the conjugates are cached, but only a bounded number of them:
+            # a group with many Borel subgroups would otherwise accumulate a
+            # stabilizer chain for every coset)
+            if not IsBound( d.cosets.nkt[i] ) then
+                if d.cosets.nnkt >= 16 * FS_Options.closureConjCache then d.cosets.nkt := []; d.cosets.nnkt := 0; fi;
+                d.cosets.nkt[i] := List( GeneratorsOfGroup( d.NKT ), g -> g^w );
+                d.cosets.nnkt := d.cosets.nnkt + 1;
+            fi;
+            if not ForAll( d.cosets.nkt[i], g -> g in AutB ) then continue; fi;
+            if not IsBound( d.cosets.conj[i] ) then
+                if d.cosets.nconj >= FS_Options.closureConjCache then d.cosets.conj := []; d.cosets.nconj := 0; fi;
+                d.cosets.conj[i] := ConjugateGroup( K, w );
+                d.cosets.nconj := d.cosets.nconj + 1;
+            fi;
+            A := ClosureGroup( d.cosets.conj[i], AutB );
+            if Size( A ) * Size( d.NKT ) <> Size( K ) * Size( AutB ) then
+                Error( "FS_MaxenoughClosureCandidates: |K^w Aut_B(P)| is not |K| |Aut_B(P)| / |N_K(T)|" );
+            fi;
+            if ForAny( res, X -> Size( X ) = Size( A ) and X = A ) then continue; fi;
+            if not HasFSSylowNormalizer( A ) then SetFSSylowNormalizer( A, AutB ); fi;
+            Add( res, A );
+        od;
+    od;
+    Info( InfoFusionSystems, 2, "FS_MaxenoughClosureCandidates: ", Length( closures ), " closures, ", Length( res ), " candidates with N_A(T) = Aut_B(P)" );
     return res;
 end );
 
@@ -1311,6 +1421,10 @@ InstallGlobalFunction( FS_BorelCompatibleCandidates, function( arg )
     fi;
     if IsRecord( classcands ) and IsBound( classcands.kind ) and classcands.kind = "closures" then
         fr := fail;
+        if maxenough then
+            fr := FS_MaxenoughClosureCandidates( F0, P, classcands.closures );
+            if fr <> fail then fr := Filtered( fr, A -> FS_CoreCompatible( F0, P, A ) ); fi;
+        fi;
         if not maxenough and IsRecord( bound ) and IsBound( bound.kind ) and bound.kind = "restrictions" then
             fr := FS_RestrictedClosureCandidates( F0, P, classcands.closures, bound.restr );
         fi;

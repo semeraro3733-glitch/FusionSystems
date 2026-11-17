@@ -25,9 +25,20 @@ DeclareGlobalFunction( "FS_AutomizerGenerators" );
 DeclareGlobalFunction( "FS_InnerAutGenerators" );
 DeclareGlobalFunction( "FS_IsCentricIn" );
 DeclareGlobalFunction( "FS_SubgroupInvariants" );
+DeclareGlobalFunction( "FS_ComputeSubgroupInvariants" );
 DeclareGlobalFunction( "FS_ClassPosition" );
+## the registry of the S-conjugacy classes of subgroups of S met so far
+## (FS_ClassRegistry) and the entry of a subgroup in it
+DeclareAttribute( "FSClassRegistry", IsGroup, "mutable" );
+DeclareAttribute( "FSRegistryEntry", IsGroup, "mutable" );
+DeclareGlobalFunction( "FS_ClassRegistry" );
+DeclareGlobalFunction( "FS_SubgroupKey" );
+DeclareGlobalFunction( "FS_KeyOf" );
+DeclareGlobalFunction( "FS_RegistryPosition" );
 DeclareGlobalFunction( "FS_IsQuaternionOrCyclic" );
 DeclareGlobalFunction( "FS_IsStronglypSylow" );
+DeclareGlobalFunction( "FS_SylowSubgroupSU3" );
+DeclareGlobalFunction( "FS_IsHeisenbergOverSquareField" );
 DeclareGlobalFunction( "FS_RadicalTest" );
 DeclareGlobalFunction( "FS_FrattiniActionData" );
 DeclareGlobalFunction( "FS_AutIsSolvable" );

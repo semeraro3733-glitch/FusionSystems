@@ -1,0 +1,20 @@
+Error, reached the pre-set memory limit
+(change it with the -o command line option)
+Stack trace:
+*[1] hash!.ValueArray := [  ];
+   @ /opt/gapenv/lib/python3.11/site-packages/gap/lib/dict.gi:843
+ [2] DoubleHashDictSize( hash );
+   @ /opt/gapenv/lib/python3.11/site-packages/gap/lib/dict.gi:780
+ [3] AddDictionary( dict, new[s], [ Length( orbit ) + 1, s ] );
+   @ /opt/gapenv/lib/python3.11/site-packages/gap/pkg/autpgrp/gap/hybrstab.gi:\
+267
+ [4] BlockOrbitStabilizer( A, glMats, os, oper, info )
+   @ /opt/gapenv/lib/python3.11/site-packages/gap/pkg/autpgrp/gap/hybrstab.gi:\
+330
+ [5] PGHybridOrbitStabilizer( A, glMats, agMats, pt, OnBasis, rec(
+     ) );
+   @ /opt/gapenv/lib/python3.11/site-packages/gap/pkg/autpgrp/gap/matrstab.gi:\
+156
+...  at stream:1
+you can 'return;'
+[1m[34m[0m[31m

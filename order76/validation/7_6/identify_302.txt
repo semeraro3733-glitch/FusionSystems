@@ -1,0 +1,40 @@
+10 classes of subgroups of Out(PSL_3(49)), 10 systems in the list
+the invariants [ order, abelian invariants, |centre|, number of classes, class\
+ orders, elements with |C_Z(S)| = 1, 7, 49 ] of the ten groups N_G(S)/S are pa\
+irwise different: true
+the groups Out_F(S) of the systems of the list have the same invariants: true
+  system 1: |Out_F(S)| = 768, abelian invariants [ 3, 16, 16 ], centre 768, 
+768 classes, |C_Z(S)(g)| = 1, 7, 49 for 
+[ 752, 0, 16 ] elements: PSL_3(49); essential subgroups fused: false
+  system 2: |Out_F(S)| = 1536, abelian invariants [ 2, 3, 16 ], centre 48, 
+456 classes, |C_Z(S)(g)| = 1, 7, 49 for [ 1392, 128, 16 
+ ] elements: PSL_3(49).<gamma phi>; essential subgroups fused: true
+  system 3: |Out_F(S)| = 1536, abelian invariants [ 2, 3, 16 ], centre 48, 
+456 classes, |C_Z(S)(g)| = 1, 7, 49 for 
+[ 1504, 0, 32 ] elements: PSL_3(49).<gamma>; essential subgroups fused: true
+  system 4: |Out_F(S)| = 1536, abelian invariants [ 2, 2, 2, 3 ], centre 12, 
+402 classes, |C_Z(S)(g)| = 1, 7, 49 for [ 1392, 128, 16 
+ ] elements: PSL_3(49).<phi>; essential subgroups fused: false
+  system 5: |Out_F(S)| = 2304, abelian invariants [ 3, 3, 16, 16 ], centre 
+2304, 2304 classes, |C_Z(S)(g)| = 1, 7, 49 for 
+[ 2256, 0, 48 ] elements: PSL_3(49).<d>; essential subgroups fused: false
+  system 6: |Out_F(S)| = 3072, abelian invariants [ 2, 2, 2, 3 ], centre 6, 
+282 classes, |C_Z(S)(g)| = 1, 7, 49 for [ 2784, 256, 32 
+ ] elements: PSL_3(49).<phi, gamma, gamma phi>; essential subgroups fused: tru\
+e
+  system 7: |Out_F(S)| = 4608, abelian invariants [ 2, 3, 16 ], centre 48, 
+1224 classes, |C_Z(S)(g)| = 1, 7, 49 for 
+[ 4512, 0, 96 
+ ] elements: PSL_3(49).<d, gamma>; essential subgroups fused: true
+  system 8: |Out_F(S)| = 4608, abelian invariants [ 2, 2, 2, 3, 3 ], centre 
+36, 1206 classes, |C_Z(S)(g)| = 1, 7, 49 for [ 4176, 384, 48 
+ ] elements: PSL_3(49).<d, phi>; essential subgroups fused: false
+  system 9: |Out_F(S)| = 4608, abelian invariants [ 2, 3, 16 ], centre 48, 
+1224 classes, |C_Z(S)(g)| = 1, 7, 49 for [ 4176, 384, 48 
+ ] elements: PSL_3(49).<d, gamma phi>; essential subgroups fused: true
+  system 10: |Out_F(S)| = 9216, abelian invariants [ 2, 2, 2, 3 ], centre 6, 
+684 classes, |C_Z(S)(g)| = 1, 7, 49 for [ 8352, 768, 96 
+ ] elements: PSL_3(49).<d, phi, gamma, gamma phi>; essential subgroups fused: \
+true
+all ten systems are realised by the groups G with PSL_3(49) <= G <= Aut(PSL_3(\
+49)): true

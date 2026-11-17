@@ -193,12 +193,12 @@ end );
 
 #############################################################################
 ##
-#F  FS_SubgroupInvariants( <S>, <H> )
+#F  FS_ComputeSubgroupInvariants( <S>, <H> )
 ##
-##  Cheap invariants of the S-conjugacy class of H, used to avoid calls to
-##  IsConjugate.
+##  Cheap invariants of the S-conjugacy class of H, used to avoid conjugacy
+##  tests.  All of them are invariant under Aut(S).
 ##
-InstallGlobalFunction( FS_SubgroupInvariants, function( S, H )
+InstallGlobalFunction( FS_ComputeSubgroupInvariants, function( S, H )
     return [ Size( H ), Size( Normalizer( S, H ) ), Size( Centralizer( S, H ) ),
              Size( Center( H ) ), Size( FrattiniSubgroup( H ) ), Size( DerivedSubgroup( H ) ),
              Exponent( H ),
@@ -211,20 +211,159 @@ end );
 
 #############################################################################
 ##
+##  The registry of S-classes.
+##
+##  The classification runs through thousands of fusion systems on the same
+##  group S, and each of them asks again and again in which S-class a
+##  subgroup lies (the B-classes of proto-essential subgroups, the nodes of
+##  the fusion graph in the saturation test, the orbits of subgroups under
+##  automizers).  Answering each question by invariants and a conjugacy test
+##  took most of the time of AllFusionSystems.  The registry of S (cached
+##  in S) therefore keeps
+##    reps, invs, centric   the representatives of the S-classes met so far,
+##                          their invariants and whether they are S-centric,
+##    keys, vals            for every subgroup H looked up so far, an integer
+##                          key determining H (FS_SubgroupKey) and
+##                          [ id, s ] with H^s = reps[id],
+##  so that a subgroup which was seen before is found by a binary search.
+##  The representatives are shared by all fusion systems on S, so the data
+##  cached in them (normalizers, automorphism groups) are computed once.
+##
+InstallGlobalFunction( FS_ClassRegistry, function( S )
+    local reg;
+    if HasFSClassRegistry( S ) then return FSClassRegistry( S ); fi;
+    reg := rec( S := S, pcgs := fail, p := fail, keys := [], vals := [], reps := [], invs := [], centric := [],
+                invkeys := [], invlists := [], hits := 0, misses := 0 );
+    if CanEasilyComputePcgs( S ) and IsPGroup( S ) and Size( S ) > 1 then
+        reg.pcgs := Pcgs( S );
+        reg.p := PrimePGroup( S );
+    fi;
+    SetFSClassRegistry( S, reg );
+    return reg;
+end );
+
+#############################################################################
+##
+#F  FS_SubgroupKey( <reg>, <H> )
+##
+##  An integer determining the subgroup H of the p-group S of the registry:
+##  the exponent vectors of the canonical pcgs of H with respect to the pcgs
+##  of S, read as the digits of a number in base p behind a leading 1.
+##
+InstallGlobalFunction( FS_SubgroupKey, function( reg, H )
+    local key, x, e, p;
+    p := reg.p;
+    key := 1;
+    for x in CanonicalPcgs( InducedPcgs( reg.pcgs, H ) ) do
+        for e in ExponentsOfPcElement( reg.pcgs, x ) do key := key * p + e; od;
+    od;
+    return key;
+end );
+
+#############################################################################
+##
+#F  FS_KeyOf( <S>, <H> ) . . . . . . . the key of H <= S (cached in H), or fail
+##
+InstallGlobalFunction( FS_KeyOf, function( S, H )
+    local e, reg;
+    if HasFSRegistryEntry( H ) then
+        e := FSRegistryEntry( H );
+        if IsIdenticalObj( e.S, S ) then return e.key; fi;
+    fi;
+    reg := FS_ClassRegistry( S );
+    if reg.pcgs = fail then return fail; fi;
+    e := rec( S := S, key := FS_SubgroupKey( reg, H ) );
+    if not HasFSRegistryEntry( H ) then SetFSRegistryEntry( H, e ); fi;
+    return e.key;
+end );
+
+#############################################################################
+##
+#F  FS_RegistryPosition( <S>, <H> )
+##
+##  Returns [ id, s ] with H^s = FS_ClassRegistry( S ).reps[ id ]; the class
+##  of H is added to the registry if it is new.
+##
+InstallGlobalFunction( FS_RegistryPosition, function( S, H )
+    local reg, e, key, pos, inv, ipos, id, s, val;
+    e := fail;
+    if HasFSRegistryEntry( H ) then
+        e := FSRegistryEntry( H );
+        if not IsIdenticalObj( e.S, S ) then e := fail;
+        elif IsBound( e.val ) then return e.val; fi;
+    fi;
+    reg := FS_ClassRegistry( S );
+    key := fail; pos := fail;
+    if reg.pcgs <> fail then
+        if e <> fail then key := e.key; else key := FS_SubgroupKey( reg, H ); fi;
+        pos := PositionSorted( reg.keys, key );
+        if pos <= Length( reg.keys ) and reg.keys[pos] = key then
+            reg.hits := reg.hits + 1;
+            val := reg.vals[pos];
+            if e <> fail then e.val := val;
+            elif not HasFSRegistryEntry( H ) then SetFSRegistryEntry( H, rec( S := S, key := key, val := val ) ); fi;
+            return val;
+        fi;
+    fi;
+    reg.misses := reg.misses + 1;
+    inv := FS_ComputeSubgroupInvariants( S, H );
+    val := fail;
+    ipos := PositionSorted( reg.invkeys, inv );
+    if ipos <= Length( reg.invkeys ) and reg.invkeys[ipos] = inv then
+        for id in reg.invlists[ipos] do
+            if H = reg.reps[id] then
+                s := One( S );
+            else
+                s := RepresentativeAction( S, H, reg.reps[id] );
+            fi;
+            if s <> fail then val := [ id, s ]; break; fi;
+        od;
+    else
+        Add( reg.invkeys, inv, ipos ); Add( reg.invlists, [], ipos );
+    fi;
+    if val = fail then
+        Add( reg.reps, H ); Add( reg.invs, inv );
+        Add( reg.centric, inv[3] <= Size( H ) and IsSubset( H, Centralizer( S, H ) ) );
+        id := Length( reg.reps );
+        Add( reg.invlists[ipos], id );
+        val := [ id, One( S ) ];
+    fi;
+    MakeImmutable( val );
+    if key <> fail then
+        Add( reg.keys, key, pos ); Add( reg.vals, val, pos );
+    fi;
+    if e <> fail then e.val := val;
+    elif not HasFSRegistryEntry( H ) then
+        if key <> fail then SetFSRegistryEntry( H, rec( S := S, key := key, val := val ) ); fi;
+    fi;
+    return val;
+end );
+
+#############################################################################
+##
+#F  FS_SubgroupInvariants( <S>, <H> )
+##
+##  The invariants (FS_ComputeSubgroupInvariants) of the S-class of H, from
+##  the registry.
+##
+InstallGlobalFunction( FS_SubgroupInvariants, function( S, H )
+    return FS_ClassRegistry( S ).invs[ FS_RegistryPosition( S, H )[1] ];
+end );
+
+#############################################################################
+##
 #F  FS_ClassPosition( <S>, <reps>, <invs>, <H> )
 ##
 ##  Returns [ j, s ] where H^s = reps[j], or fail if H is not S-conjugate
-##  to any member of reps.  invs[j] = FS_SubgroupInvariants( S, reps[j] ).
+##  to any member of reps.  (invs, the invariants of the members of reps,
+##  is no longer used: the classes are compared through the registry.)
 ##
 InstallGlobalFunction( FS_ClassPosition, function( S, reps, invs, H )
-    local inv, j, s;
-    inv := FS_SubgroupInvariants( S, H );
+    local v, j, w;
+    v := FS_RegistryPosition( S, H );
     for j in [ 1 .. Length( reps ) ] do
-        if invs[j] = inv then
-            if H = reps[j] then return [ j, One( S ) ]; fi;
-            s := RepresentativeAction( S, H, reps[j] );
-            if s <> fail then return [ j, s ]; fi;
-        fi;
+        w := FS_RegistryPosition( S, reps[j] );
+        if w[1] = v[1] then return [ j, v[2] / w[2] ]; fi;
     od;
     return fail;
 end );
@@ -254,18 +393,66 @@ end );
 ##
 BindGlobal( "FS_StronglypSylowTesters", rec() );
 
+#############################################################################
+##
+#F  FS_SylowSubgroupSU3( <p>, <k> )
+##
+##  The Sylow p-subgroup of SU_3(q), q = p^k, p odd, as a pc group.  It is
+##  the group of the matrices u(a,b) = [[1,a,b],[0,1,-a^q],[0,0,1]] with a, b
+##  in GF(q^2) and b + b^q = -a^(q+1): a group of order q^3, class 2 and
+##  exponent p with centre and derived subgroup Z = { u(0,b) : b^q = -b },
+##  quotient GF(q^2) and commutator map (a,a') -> a a'^q - a^q a'.  A group
+##  of class 2 and exponent p, p odd, is determined by its commutator map
+##  (Baer), so the group is built from a polycyclic presentation with this
+##  commutator map instead of from the matrix group SU(3,q) (whose Sylow
+##  subgroup GAP finds through a permutation representation on the q^6
+##  vectors: impossible for q = 49).
+##
+InstallGlobalFunction( FS_SylowSubgroupSU3, function( p, k )
+    local q, F, B, lam, Fq, BZ, n, f, gens, rels, i, j, om, c, w, l, G;
+    if p = 2 then Error( "FS_SylowSubgroupSU3: p must be odd" ); fi;
+    q := p^k;
+    F := GF( q^2 );
+    B := BasisVectors( Basis( F ) );                       # 2k elements
+    lam := Z( q^2 )^( ( q + 1 ) / 2 );                     # lam^(q-1) = -1
+    Fq := GF( q );
+    BZ := Basis( AsVectorSpace( GF( p ), VectorSpace( GF( p ), List( BasisVectors( Basis( Fq ) ), b -> lam * b ) ) ),
+                 List( BasisVectors( Basis( Fq ) ), b -> lam * b ) );
+    n := 3 * k;
+    f := FreeGroup( IsSyllableWordsFamily, n );
+    gens := GeneratorsOfGroup( f );
+    rels := List( gens, g -> g^p );
+    for i in [ 1 .. 2 * k ] do
+        for j in [ i + 1 .. 2 * k ] do
+            om := B[j] * B[i]^q - B[j]^q * B[i];
+            c := List( Coefficients( BZ, om ), IntFFE );
+            w := One( f );
+            for l in [ 1 .. k ] do w := w * gens[ 2 * k + l ]^c[l]; od;
+            Add( rels, Comm( gens[j], gens[i] ) / w );
+        od;
+    od;
+    for i in [ 1 .. n ] do
+        for j in [ Maximum( i + 1, 2 * k + 1 ) .. n ] do
+            Add( rels, Comm( gens[j], gens[i] ) );
+        od;
+    od;
+    G := PcGroupFpGroup( f / rels );
+    if Size( G ) <> q^3 then Error( "FS_SylowSubgroupSU3: inconsistent presentation" ); fi;
+    return G;
+end );
+
 BindGlobal( "FS_StronglypSylowTestersFor", function( p )
-    local name, X, Y, T, i;
+    local name, T;
+    # (only used for p = 2: the Sylow 2-subgroups of PSU_3(4) and Sz(8))
     name := String( p );
     if IsBound( FS_StronglypSylowTesters.( name ) ) then
         return FS_StronglypSylowTesters.( name );
     fi;
-    X := CyclicGroup( IsPcGroup, p ); Y := X; T := [];
-    for i in [ 1 .. 7 ] do Y := DirectProduct( Y, X ); Add( T, Y ); od;
-    Add( T, SylowSubgroup( SU( 3, p ), p ) );
-    Add( T, SylowSubgroup( SU( 3, p^2 ), p ) );
-    if p = 3 then Add( T, SylowSubgroup( AutomorphismGroup( PSL( 2, 8 ) ), 3 ) ); fi;
-    if p = 2 then Add( T, SylowSubgroup( SuzukiGroup( IsPermGroup, 8 ), 2 ) ); fi;
+    T := [];
+    if p = 2 then
+        Add( T, SylowSubgroup( SU( 3, 4 ), 2 ) );
+        Add( T, SylowSubgroup( SuzukiGroup( IsPermGroup, 8 ), 2 ) );
+    fi;
     T := List( T, G -> Image( IsomorphismPcGroup( G ) ) );
     FS_StronglypSylowTesters.( name ) := T;
     return T;
@@ -273,21 +460,62 @@ end );
 
 #############################################################################
 ##
+#F  FS_IsHeisenbergOverSquareField( <Q> )
+##
+##  Is the group Q of order p^6, p odd, isomorphic to the group U of
+##  unitriangular 3x3 matrices over GF(p^2), which is the Sylow p-subgroup
+##  of PSL_3(p^2) and of PSU_3(p^2) (FS_SylowSubgroupSU3( p, 2 ))?  U has
+##  exponent p and class 2, Z(U) = U' has order p^2, and every non-central
+##  element has a centralizer of order p^4; these properties characterise U:
+##  a group Q of class 2 and exponent p is determined by its commutator map
+##  w: Q/Z x Q/Z -> Q' (Baer), here a 2-dimensional space of alternating
+##  forms on GF(p)^4 in which every non-zero form is non-degenerate (a form
+##  f.w with radical containing xZ would give [x,Q] <= ker f, a centralizer
+##  of order at least p^5).  For two forms f, g spanning it, A = f^-1 g is
+##  self-adjoint for f without eigenvalues in GF(p), so its minimal
+##  polynomial is an irreducible quadratic, GF(p)[A] = GF(p^2) makes Q/Z a
+##  2-dimensional space over GF(p^2), and f, g are the two coordinates of
+##  the unique alternating GF(p^2)-form on it: the map w of U.
+##
+InstallGlobalFunction( FS_IsHeisenbergOverSquareField, function( Q )
+    local p, Z;
+    p := PrimePGroup( Q );
+    if p = 2 or Size( Q ) <> p^6 or Exponent( Q ) <> p then return false; fi;
+    Z := Center( Q );
+    if Size( Z ) <> p^2 or Size( DerivedSubgroup( Q ) ) <> p^2 or not IsSubset( Z, DerivedSubgroup( Q ) ) then return false; fi;
+    return ForAll( ConjugacyClasses( Q ), c -> Size( c ) = 1 or Size( c ) = p^2 );
+end );
+
+#############################################################################
+##
 #F  FS_IsStronglypSylow( <Q> )
 ##
 ##  Can the p-group Q be a Sylow p-subgroup of a group with a strongly
-##  p-embedded subgroup?  Returns true or false (a necessary condition).
+##  p-embedded subgroup?  Returns true or false (a necessary condition):
+##  true for cyclic and quaternion groups and for groups of order larger
+##  than p^7; for the other orders Q must be elementary abelian (PSL_2(p^n),
+##  Alt(2p), ...), a Sylow p-subgroup of PSU_3(p) (p^{1+2}_+ for odd p) or
+##  PSU_3(p^2) (FS_IsHeisenbergOverSquareField), of PGammaL_2(8) (3^{1+2}_-,
+##  p = 3) or of Sz(8) (p = 2), as in the function IsStronglypSylow of
+##  Parker and Semeraro.  For odd p the groups are recognised by their
+##  invariants (the isomorphism tests of the earlier versions with the Sylow
+##  subgroups of the matrix groups SU(3,p^2) are impossible for p >= 5).
 ##
 InstallGlobalFunction( FS_IsStronglypSylow, function( Q )
-    local p;
+    local p, n;
     if Size( Q ) = 1 then return false; fi;
     p := PrimePGroup( Q );
     if FS_IsQuaternionOrCyclic( Q ) then return true; fi;
-    if Size( Q ) <= p^7 then
+    n := LogInt( Size( Q ), p );
+    if n > 7 then return true; fi;
+    if IsElementaryAbelian( Q ) then return true; fi;
+    if p = 2 then
         return ForAny( FS_StronglypSylowTestersFor( p ),
                        T -> Size( T ) = Size( Q ) and IsomorphismGroups( T, Q ) <> fail );
     fi;
-    return true;
+    if n = 3 then return not IsAbelian( Q ) and ( Exponent( Q ) = p or p = 3 ); fi;
+    if n = 6 then return FS_IsHeisenbergOverSquareField( Q ); fi;
+    return false;
 end );
 
 #############################################################################

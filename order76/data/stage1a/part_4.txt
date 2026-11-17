@@ -1,0 +1,215 @@
+4;reject;|S:Z(S)| <= 7^2;0
+8;reject;|S:Z(S)| <= 7^2;0
+12;reject;|S:Z(S)| <= 7^2;2
+16;reject;|S:Z(S)| <= 7^2;1
+20;reject;|S:Z(S)| <= 7^2;1
+24;reject;|S:Z(S)| <= 7^2;1
+28;reject;|S:Z(S)| <= 7^2;0
+32;reject;|S:Z(S)| <= 7^2;0
+36;reject;|S:Z(S)| <= 7^2;1
+40;reject;|S:Z(S)| <= 7^2;1
+44;reject;characteristic subgroup of order 343 in all candidates;1018
+48;reject;characteristic subgroup of order 343 in all candidates;1844
+52;reject;characteristic subgroup of order 7 in all candidates;2186
+56;reject;characteristic subgroup of order 7 in all candidates;5280
+60;reject;characteristic subgroup of order 7 in all candidates;1916
+64;reject;characteristic subgroup of order 2401 in all candidates;1304
+68;survive;[ 343, 3, 3, 49, 49, 343 ];[16807,7,C7,false,false,4,23429627053056][16807,7,C7,false,true,4,166936092753024][2401,7,C7,true,true,4,27811094169600];4232
+72;reject;no candidate essential subgroup;793
+76;reject;characteristic subgroup of order 49 in all candidates;1547
+80;reject;characteristic subgroup of order 7 in all candidates;2101
+84;reject;no candidate essential subgroup;795
+88;reject;no candidate essential subgroup;855
+92;reject;no candidate essential subgroup;778
+96;reject;characteristic subgroup of order 2401 in all candidates (automorphisms);2189
+100;reject;no candidate essential subgroup;1116
+104;reject;no candidate essential subgroup;1061
+108;reject;no candidate essential subgroup;1013
+112;reject;no candidate essential subgroup;518
+116;reject;no candidate essential subgroup;532
+120;reject;no candidate essential subgroup;484
+124;reject;no candidate essential subgroup;482
+128;reject;no candidate essential subgroup;7453
+132;reject;no candidate essential subgroup;1886
+136;reject;characteristic subgroup of order 343 in all candidates;1305
+140;reject;characteristic subgroup of order 7 in all candidates (automorphisms);2998
+144;reject;no candidate essential subgroup;733
+148;reject;no candidate essential subgroup;603
+152;survive;[ 343, 3, 3, 7, 343, 343 ];[16807,7,C7,false,false,4,23429627053056][16807,7,C7,false,false,4,23429627053056][16807,7,C7,false,false,4,23429627053056][16807,7,C7,false,false,4,23429627053056][16807,7,C7,false,false,4,23429627053056][16807,7,C7,false,false,4,23429627053056][16807,7,C7,false,false,4,23429627053056][16807,7,C7,false,false,4,23429627053056][2401,7,C7,true,true,4,27811094169600][2401,7,C7,true,true,4,27811094169600][2401,7,C7,true,true,4,27811094169600][2401,7,C7,true,true,4,27811094169600][2401,7,C7,true,true,4,27811094169600][2401,7,C7,true,true,4,27811094169600][2401,7,C7,true,true,4,27811094169600][2401,7,C7,true,true,4,27811094169600];14683
+156;survive;[ 343, 3, 3, 49, 343, 343 ];[16807,7,C7,false,false,4,23429627053056][2401,7,C7,true,true,4,27811094169600];4683
+160;reject;no candidate essential subgroup;10836
+164;reject;no candidate essential subgroup;3742
+168;reject;no candidate essential subgroup;2649
+172;reject;characteristic subgroup of order 7 in all candidates;3272
+176;reject;no candidate essential subgroup;9884
+180;survive;[ 49, 3, 3, 49, 49, 343 ];[16807,7,C7,false,false,4,23429627053056][2401,7,C7,true,true,4,27811094169600];4513
+184;reject;no candidate essential subgroup;2751
+188;reject;characteristic subgroup of order 49 in all candidates;1497
+192;reject;no candidate essential subgroup;3058
+196;reject;no candidate essential subgroup;2904
+200;reject;no candidate essential subgroup;1120
+204;reject;characteristic subgroup of order 7 in all candidates;1542
+208;survive;[ 49, 4, 3, 7, 343, 343 ];[16807,7,C7,true,true,5,1122211189922928537600][2401,7,C7,false,false,3,203297472][2401,7,C7,false,false,3,203297472][2401,7,C7,false,false,3,203297472][2401,7,C7,false,false,3,203297472][2401,7,C7,false,false,3,203297472][2401,7,C7,false,false,3,203297472][2401,7,C7,false,false,3,203297472][343,7,C7,true,true,3,33784128][343,7,C7,true,true,3,33784128][343,7,C7,true,true,3,33784128][343,7,C7,true,true,3,33784128][343,7,C7,true,true,3,33784128][343,7,C7,true,true,3,33784128][343,7,C7,true,true,3,33784128];2215
+212;survive;[ 49, 4, 3, 49, 343, 343 ];[16807,7,C7,false,true,4,166936092753024][2401,7,C7,false,false,3,203297472][343,7,C7,true,true,3,33784128];3330
+216;reject;characteristic subgroup of order 2401 in all candidates;1702
+220;reject;characteristic subgroup of order 49 in all candidates;1208
+224;reject;characteristic subgroup of order 49 in all candidates;794
+228;survive;[ 49, 4, 2, 49, 343, 2401 ];[16807,7,C7,false,false,4,23429627053056][2401,7,C7,true,true,4,27811094169600];2087
+232;survive;[ 49, 4, 2, 49, 343, 2401 ];[2401,7,C7,false,false,3,203297472][343,7,C7,true,true,3,33784128];795
+236;reject;no candidate essential subgroup;683
+240;reject;no candidate essential subgroup;414
+244;reject;no candidate essential subgroup;311
+248;reject;no candidate essential subgroup;399
+252;reject;no candidate essential subgroup;290
+256;reject;no candidate essential subgroup;418
+260;reject;no candidate essential subgroup;416
+264;reject;characteristic subgroup of order 7 in all candidates;2741
+268;reject;no candidate essential subgroup;899
+272;reject;characteristic subgroup of order 2401 in all candidates (automorphisms);2056
+276;reject;no candidate essential subgroup;871
+280;reject;no candidate essential subgroup;927
+284;reject;no candidate essential subgroup;896
+288;reject;no candidate essential subgroup;814
+292;reject;no candidate essential subgroup;913
+296;reject;no candidate essential subgroup;868
+300;reject;no candidate essential subgroup;794
+304;reject;characteristic subgroup of order 2401 in all candidates (automorphisms);1228
+308;reject;characteristic subgroup of order 2401 in all candidates (automorphisms);1187
+312;reject;characteristic subgroup of order 16807 in all candidates;2223
+316;reject;characteristic subgroup of order 7 in all candidates;2166
+320;reject;characteristic subgroup of order 7 in all candidates;1649
+324;reject;characteristic subgroup of order 16807 in all candidates (automorphisms);1601
+328;reject;no candidate essential subgroup;480
+332;reject;no candidate essential subgroup;466
+336;reject;characteristic subgroup of order 343 in all candidates;2536
+340;survive;[ 49, 3, 3, 49, 343, 343 ];[16807,7,C7,false,false,4,23429627053056][16807,7,C7,false,false,4,488117230272][2401,7,C7,true,true,4,27811094169600];3244
+344;reject;characteristic subgroup of order 7 in all candidates;2075
+348;reject;characteristic subgroup of order 49 in all candidates;1627
+352;reject;no candidate essential subgroup;671
+356;reject;characteristic subgroup of order 343 in all candidates;1750
+360;reject;characteristic subgroup of order 7 in all candidates;1492
+364;reject;no candidate essential subgroup;680
+368;reject;no candidate essential subgroup;723
+372;reject;no candidate essential subgroup;702
+376;reject;characteristic subgroup of order 7 in all candidates (automorphisms);797
+380;reject;no candidate essential subgroup;700
+384;reject;no candidate essential subgroup;688
+388;reject;no candidate essential subgroup;611
+392;reject;no candidate essential subgroup;775
+396;reject;no candidate essential subgroup;733
+400;reject;no candidate essential subgroup;829
+404;reject;no candidate essential subgroup;270
+408;reject;no candidate essential subgroup;361
+412;reject;no candidate essential subgroup;279
+416;reject;no candidate essential subgroup;332
+420;reject;no candidate essential subgroup;424
+424;reject;no candidate essential subgroup;295
+428;reject;no candidate essential subgroup;379
+432;reject;characteristic subgroup of order 2401 in all candidates (automorphisms);4481
+436;reject;characteristic subgroup of order 2401 in all candidates (automorphisms);3403
+440;reject;characteristic subgroup of order 2401 in all candidates (automorphisms);3451
+444;reject;no candidate essential subgroup;2800
+448;reject;no candidate essential subgroup;2663
+452;reject;no candidate essential subgroup;2825
+456;reject;no candidate essential subgroup;2618
+460;reject;no candidate essential subgroup;2587
+464;reject;no candidate essential subgroup;2589
+468;reject;no candidate essential subgroup;2760
+472;reject;no candidate essential subgroup;2821
+476;reject;no candidate essential subgroup;2656
+480;reject;no candidate essential subgroup;2860
+484;reject;no candidate essential subgroup;2755
+488;reject;no candidate essential subgroup;2839
+492;reject;no candidate essential subgroup;2776
+496;reject;no candidate essential subgroup;2736
+500;reject;no candidate essential subgroup;2700
+504;reject;no candidate essential subgroup;2592
+508;reject;no candidate essential subgroup;2400
+512;reject;no candidate essential subgroup;2656
+516;reject;no candidate essential subgroup;2509
+520;reject;no candidate essential subgroup;2444
+524;reject;characteristic subgroup of order 7 in all candidates (automorphisms);2738
+528;reject;characteristic subgroup of order 7 in all candidates (automorphisms);2568
+532;survive;[ 49, 3, 3, 49, 343, 343 ];[16807,7,C7,false,false,4,23429627053056][16807,7,C7,false,false,4,488117230272][2401,7,C7,true,true,4,27811094169600];4955
+536;reject;characteristic subgroup of order 7 in all candidates;3953
+540;reject;no candidate essential subgroup;2888
+544;reject;no candidate essential subgroup;3170
+548;survive;[ 49, 3, 3, 7, 343, 343 ];[16807,7,C7,false,false,4,23429627053056][16807,7,C7,false,false,4,23429627053056][2401,7,C7,true,true,4,27811094169600][2401,7,C7,true,true,4,27811094169600];6678
+552;survive;[ 49, 3, 3, 49, 343, 343 ];[16807,7,C7,false,false,4,23429627053056][2401,7,C7,true,true,4,27811094169600];4173
+556;reject;no candidate essential subgroup;2707
+560;reject;no candidate essential subgroup;3528
+564;reject;no candidate essential subgroup;3938
+568;reject;no candidate essential subgroup;2508
+572;reject;no candidate essential subgroup;2541
+576;reject;no candidate essential subgroup;2733
+580;reject;no candidate essential subgroup;2486
+584;reject;characteristic subgroup of order 49 in all candidates;3117
+588;reject;no candidate essential subgroup;2555
+592;reject;no candidate essential subgroup;2551
+596;reject;no candidate essential subgroup;2477
+600;reject;no candidate essential subgroup;2435
+604;reject;characteristic subgroup of order 2401 in all candidates;2927
+608;reject;characteristic subgroup of order 2401 in all candidates;2554
+612;reject;characteristic subgroup of order 2401 in all candidates;2548
+616;reject;no candidate essential subgroup;2080
+620;reject;no candidate essential subgroup;2428
+624;reject;no candidate essential subgroup;2361
+628;reject;no candidate essential subgroup;2535
+632;reject;no candidate essential subgroup;2487
+636;reject;no candidate essential subgroup;2677
+640;reject;characteristic subgroup of order 2401 in all candidates;2767
+644;reject;characteristic subgroup of order 2401 in all candidates;2712
+648;reject;characteristic subgroup of order 2401 in all candidates;2836
+652;reject;characteristic subgroup of order 2401 in all candidates;3099
+656;reject;characteristic subgroup of order 2401 in all candidates;2650
+660;reject;characteristic subgroup of order 2401 in all candidates;2632
+664;reject;characteristic subgroup of order 2401 in all candidates;2725
+668;reject;characteristic subgroup of order 2401 in all candidates;2801
+672;reject;characteristic subgroup of order 2401 in all candidates;2915
+676;reject;characteristic subgroup of order 2401 in all candidates;2799
+680;reject;characteristic subgroup of order 2401 in all candidates;2685
+684;reject;characteristic subgroup of order 2401 in all candidates;2810
+688;reject;characteristic subgroup of order 2401 in all candidates;2913
+692;reject;characteristic subgroup of order 7 in all candidates;37599
+696;reject;characteristic subgroup of order 7 in all candidates;11910
+700;survive;[ 49, 4, 2, 49, 2401, 2401 ];[16807,7,C7,false,false,4,23429627053056][2401,7,C7,true,true,4,27811094169600];3396
+704;survive;[ 49, 4, 2, 49, 2401, 2401 ];[16807,7,C7,false,false,4,23429627053056][2401,7,C7,true,true,4,27811094169600];1855
+708;survive;[ 49, 4, 2, 49, 2401, 2401 ];[16807,7,C7,false,false,4,488117230272][2401,7,C7,false,false,3,203297472][343,7,C7,true,true,3,33784128];2119
+712;reject;no candidate essential subgroup;795
+716;reject;no candidate essential subgroup;706
+720;reject;no candidate essential subgroup;968
+724;reject;no candidate essential subgroup;954
+728;survive;[ 7, 4, 3, 49, 343, 343 ];[16807,7,C7,false,false,4,488117230272][2401,7,C7,false,false,3,203297472][343,7,C7,true,true,3,33784128];3447
+732;reject;no candidate essential subgroup;597
+736;reject;no candidate essential subgroup;478
+740;reject;no candidate essential subgroup;355
+744;survive;[ 7, 4, 3, 49, 343, 343 ];[16807,7,C7,false,false,4,488117230272][2401,7,C7,false,false,3,203297472][343,7,C7,true,true,3,33784128];2986
+748;reject;characteristic subgroup of order 7 in all candidates;2969
+752;reject;no candidate essential subgroup;577
+756;reject;no candidate essential subgroup;793
+760;reject;no candidate essential subgroup;502
+764;reject;characteristic subgroup of order 49 in all candidates;1848
+768;reject;characteristic subgroup of order 7 in all candidates;2043
+772;reject;characteristic subgroup of order 7 in all candidates;2315
+776;reject;characteristic subgroup of order 2401 in all candidates (automorphisms);2578
+780;survive;[ 7, 3, 3, 7, 343, 343 ];[16807,7,C7,false,false,4,3984630451200][2401,49,7^2,true,true,4,27811094169600];3988
+784;reject;characteristic subgroup of order 7 in all candidates;2080
+788;reject;characteristic subgroup of order 7 in all candidates;2039
+792;reject;no candidate essential subgroup;549
+796;survive;[ 7, 5, 2, 49, 2401, 2401 ];[16807,7,C7,false,true,4,166936092753024][343,7,C7,false,false,2,98784][49,7,C7,true,true,2,2016];2796
+800;survive;[ 7, 5, 2, 49, 2401, 2401 ];[16807,7,C7,false,false,4,488117230272][343,7,C7,false,false,2,98784][49,7,C7,true,true,2,2016];2876
+804;survive;[ 7, 5, 2, 49, 2401, 2401 ];[16807,7,C7,false,false,4,23429627053056][2401,7,C7,true,true,4,27811094169600];2939
+808;survive;[ 7, 5, 2, 49, 2401, 2401 ];[16807,7,C7,false,false,4,1660262688][16807,7,C7,false,false,2,237180384][2401,7,C7,false,false,3,203297472][343,7,C7,true,true,3,33784128];2366
+812;survive;[ 7, 5, 2, 49, 2401, 2401 ];[16807,7,C7,false,false,4,1660262688][343,7,C7,false,false,2,98784][49,7,C7,true,true,2,2016];2653
+816;survive;[ 7, 5, 2, 49, 2401, 2401 ];[343,7,C7,false,false,2,98784][49,7,C7,true,true,2,2016];1888
+820;survive;[ 7, 5, 2, 49, 2401, 2401 ];[343,7,C7,false,false,2,98784][49,7,C7,true,true,2,2016];1907
+824;survive;[ 7, 5, 2, 49, 2401, 2401 ];[16807,7,C7,false,false,2,237180384][2401,7,C7,false,false,3,203297472][343,7,C7,true,true,3,33784128];1690
+828;survive;[ 7, 5, 2, 49, 2401, 2401 ];[2401,7,C7,false,false,3,203297472][343,7,C7,true,true,3,33784128];1961
+832;survive;[ 7, 5, 2, 49, 2401, 2401 ];[343,7,C7,false,false,2,98784][49,7,C7,true,true,2,2016];1966
+836;survive;[ 7, 5, 2, 49, 2401, 2401 ];[343,7,C7,false,false,2,98784][49,7,C7,true,true,2,2016];1898
+840;survive;[ 7, 4, 2, 49, 2401, 2401 ];[2401,7,C7,false,false,3,203297472][343,7,C7,true,true,3,33784128];2304
+844;survive;[ 7, 4, 2, 49, 2401, 2401 ];[2401,49,7^2,true,true,4,27811094169600][2401,7,C7,false,false,3,203297472][343,7,C7,true,true,3,33784128];1872
+848;reject;no candidate essential subgroup;930
+852;reject;no candidate essential subgroup;929
+856;reject;no candidate essential subgroup;401
+860;reject;no candidate essential subgroup;467

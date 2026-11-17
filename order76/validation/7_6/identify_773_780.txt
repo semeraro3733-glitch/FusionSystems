@@ -1,0 +1,44 @@
+SmallGroup(7^6,773), L = PSL_4(7): Out(L) of order 4 with 
+5 classes of subgroups, 5 systems in the list
+  the invariants [ order, abelian invariants, |centre|, number of classes, cla\
+ss orders ] of the groups N_G(S)/S, L <= G <= Aut(L), are pairwise different: \
+true
+  the groups Out_F(S) of the systems of the list have the same invariants: tru\
+e
+  system 1: |Out_F(S)| = 108, abelian invariants [ 2, 2, 3, 3, 3 
+ ]: G/L of order 1 (1), G/L meets T/T0 in a group of order 1
+  system 2: |Out_F(S)| = 216, abelian invariants [ 2, 3, 3, 4 ]: G/L of order 
+2 (C2), G/L meets T/T0 in a group of order 1
+  system 3: |Out_F(S)| = 216, abelian invariants [ 2, 2, 2, 3, 3 
+ ]: G/L of order 2 (C2), G/L meets T/T0 in a group of order 1
+  system 4: |Out_F(S)| = 216, abelian invariants [ 2, 2, 2, 3, 3, 3 
+ ]: G/L of order 2 (C2), G/L meets T/T0 in a group of order 2
+  system 5: |Out_F(S)| = 432, abelian invariants [ 2, 2, 2, 3, 3 
+ ]: G/L of order 4 (C2 x C2), G/L meets T/T0 in a group of order 2
+  all systems of the list are realised by the groups G with L <= G <= Aut(L): \
+true
+SmallGroup(7^6,780), L = PSU_4(7): Out(L) of order 8 with 
+8 classes of subgroups, 8 systems in the list
+  the invariants [ order, abelian invariants, |centre|, number of classes, cla\
+ss orders ] of the groups N_G(S)/S, L <= G <= Aut(L), are pairwise different: \
+true
+  the groups Out_F(S) of the systems of the list have the same invariants: tru\
+e
+  system 1: |Out_F(S)| = 72, abelian invariants [ 3, 3, 8 ]: G/L of order 
+1 (1), G/L meets T/T0 in a group of order 1
+  system 2: |Out_F(S)| = 144, abelian invariants [ 2, 2, 3, 3 ]: G/L of order 
+2 (C2), G/L meets T/T0 in a group of order 1
+  system 3: |Out_F(S)| = 144, abelian invariants [ 2, 2, 3, 3 ]: G/L of order 
+2 (C2), G/L meets T/T0 in a group of order 1
+  system 4: |Out_F(S)| = 144, abelian invariants [ 2, 3, 3, 8 ]: G/L of order 
+2 (C2), G/L meets T/T0 in a group of order 2
+  system 5: |Out_F(S)| = 288, abelian invariants [ 2, 2, 2, 3, 3 
+ ]: G/L of order 4 (C2 x C2), G/L meets T/T0 in a group of order 2
+  system 6: |Out_F(S)| = 288, abelian invariants [ 2, 2, 2, 3, 3 
+ ]: G/L of order 4 (C2 x C2), G/L meets T/T0 in a group of order 2
+  system 7: |Out_F(S)| = 288, abelian invariants 
+[ 2, 3, 3, 16 ]: G/L of order 4 (C4), G/L meets T/T0 in a group of order 4
+  system 8: |Out_F(S)| = 576, abelian invariants [ 2, 2, 2, 3, 3 
+ ]: G/L of order 8 (D8), G/L meets T/T0 in a group of order 4
+  all systems of the list are realised by the groups G with L <= G <= Aut(L): \
+true

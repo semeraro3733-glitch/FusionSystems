@@ -1,0 +1,13 @@
+reference system 1: group 37, saturated true, isomorphic to the systems 
+[ 1 ] of the pipeline (1 on this group)
+Error, a stored map is not an automorphism
+Stack trace:
+*[1] Error( "a stored map is not an automorphism" );
+   @ /home/user/fusionsystems/order76/scripts/ps_reference.g:72
+ [2] FS76_PSSystem( L[k] )
+   @ scripts/compare_ps.g:23
+<function "FS76_ComparePS">( <arguments> )
+ called from read-eval loop at stream:1
+you can 'quit;' to quit to outer loop, or
+you can 'return;' to continue
+[1m[34m[0m[31m
