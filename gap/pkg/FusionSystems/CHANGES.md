@@ -1,5 +1,33 @@
 # Changes of the GAP package FusionSystems
 
+## 1.2.1 (17 November 2026)
+
+The version used for the groups of order 3^9 (`order39/README.md` in the
+repository).
+
+* **The registry of S-classes without conjugacy tests.**
+  `FS_RegistryPosition` identified a subgroup which was not looked up
+  before by its invariants and `RepresentativeAction` against the
+  representatives with the same invariants, that is by one orbit
+  enumeration for each of these representatives and for each new member of
+  a class.  For the candidate systems on a Sylow 3-subgroup of PSp_6(3)
+  (order 3^9; three essential subgroups of order 3^8 with 4083 classes of
+  S-centric subgroups) these tests took 86 per cent of the time of the
+  complete saturation test, about 0.3 seconds per subgroup, and the test of
+  the first candidate system was not finished after 35 minutes.  Now the
+  keys of all S-conjugates of the subgroup are computed once (a transversal
+  of its normalizer); the smallest key is a canonical key of the class, and
+  the keys of all members of a new class are stored with the conjugating
+  elements, so that later questions about members of the class are answered
+  by a table (a hash table, `FS_RegistryLookup`, `FS_RegistryStore`; one
+  sorted list would not do for 10^5..10^6 keys).  The Borel subgroup of the
+  fusion system of PSp_6(3) (8 candidate systems, one saturated) now takes
+  3.3 minutes.  Options: `FS_Options.registryByOrbits` (default `true`),
+  `registryOrbitBound` (2500: the old method is used for longer orbits) and
+  `registryOrbitStore` (1 500 000 keys).  The numbering of the classes and
+  their representatives are as before; the test files give the same
+  results.
+
 ## 1.2.0 (17 November 2026)
 
 The version used for the classification of the saturated fusion systems on

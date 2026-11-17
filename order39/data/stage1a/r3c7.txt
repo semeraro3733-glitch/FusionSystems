@@ -1,0 +1,25 @@
+1;reject;|S:Z(S)| <= 9;2
+2;reject;|S:Z(S)| <= 9;78
+3;reject;|S:Z(S)| <= 9;80
+4;survive;[ 9, 7, 3, 81, 729, 729 ];[81,3,C3,false,false,3,23328][81,3,C3,false,false,3,23328][81,3,C3,false,false,3,23328][27,3,C3,true,true,3,11232][27,3,C3,true,true,3,11232][27,3,C3,true,true,3,11232];1973
+5;reject;no candidate essential subgroup;1386
+6;survive;[ 9, 7, 3, 81, 729, 729 ];[81,3,C3,false,false,3,23328][27,3,C3,true,true,3,11232];1815
+7;survive;[ 9, 7, 3, 81, 729, 729 ];[81,3,C3,false,false,3,23328][27,3,C3,true,true,3,11232];1780
+8;reject;characteristic subgroup of order 9 in all candidates;1507
+9;survive;[ 3, 7, 3, 81, 729, 729 ];[81,3,C3,false,false,3,23328][81,3,C3,false,false,3,23328][81,3,C3,false,false,3,23328][27,3,C3,true,true,3,11232][27,3,C3,true,true,3,11232][27,3,C3,true,true,3,11232];1878
+10;reject;no candidate essential subgroup;1380
+11;survive;[ 3, 7, 3, 81, 729, 729 ];[81,3,C3,false,false,3,23328][27,3,C3,true,true,3,11232];1720
+12;survive;[ 3, 7, 3, 81, 729, 729 ];[81,3,C3,false,false,3,23328][27,3,C3,true,true,3,11232];1669
+13;reject;characteristic subgroup of order 3 in all candidates;1376
+14;survive;[ 9, 7, 3, 81, 729, 729 ];[81,3,C3,false,false,3,23328][27,3,C3,true,true,3,11232];1661
+15;survive;[ 9, 7, 3, 81, 729, 729 ];[81,3,C3,false,false,3,23328][81,3,C3,false,false,3,23328][27,3,C3,true,true,3,11232][27,3,C3,true,true,3,11232];1682
+16;reject;no candidate essential subgroup;1333
+17;reject;characteristic subgroup of order 9 in all candidates;1407
+18;survive;[ 3, 7, 3, 81, 729, 729 ];[81,3,C3,false,false,3,23328][27,3,C3,true,true,3,11232];1652
+19;survive;[ 3, 7, 3, 81, 729, 729 ];[81,3,C3,false,false,3,23328][81,3,C3,false,false,3,23328][27,3,C3,true,true,3,11232][27,3,C3,true,true,3,11232];1786
+20;reject;no candidate essential subgroup;1369
+21;reject;characteristic subgroup of order 3 in all candidates;1447
+22;survive;[ 3, 7, 3, 81, 729, 729 ];[81,3,C3,false,false,3,23328][81,3,C3,false,false,3,1296][81,3,C3,false,false,3,1296][27,3,C3,true,true,3,11232];1594
+23;reject;characteristic subgroup of order 3 in all candidates;1244
+24;survive;[ 3, 7, 3, 81, 729, 729 ];[81,3,C3,false,false,3,23328][81,3,C3,false,false,3,1296][81,3,C3,false,false,3,1296][27,3,C3,true,true,3,11232];1559
+25;reject;characteristic subgroup of order 3 in all candidates;1303

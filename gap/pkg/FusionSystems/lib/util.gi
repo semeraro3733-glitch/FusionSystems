@@ -222,24 +222,62 @@ end );
 ##  in S) therefore keeps
 ##    reps, invs, centric   the representatives of the S-classes met so far,
 ##                          their invariants and whether they are S-centric,
-##    keys, vals            for every subgroup H looked up so far, an integer
-##                          key determining H (FS_SubgroupKey) and
-##                          [ id, s ] with H^s = reps[id],
-##  so that a subgroup which was seen before is found by a binary search.
+##    bkeys, bvals          for every subgroup H looked up so far, and for
+##                          all members of the classes found through their
+##                          S-orbits, an integer key determining H
+##                          (FS_SubgroupKey) and [ id, s ] with H^s = reps[id]
+##                          (a hash table, FS_RegistryLookup),
+##    ckeys, cids, cconj    the canonical keys of the classes found through
+##                          their S-orbits (the smallest key of a member),
+##                          their numbers, and for each class an element c
+##                          with reps[id]^c = the member with this key,
+##  so that a subgroup which was seen before is found in the table.
 ##  The representatives are shared by all fusion systems on S, so the data
 ##  cached in them (normalizers, automorphism groups) are computed once.
 ##
 InstallGlobalFunction( FS_ClassRegistry, function( S )
     local reg;
     if HasFSClassRegistry( S ) then return FSClassRegistry( S ); fi;
-    reg := rec( S := S, pcgs := fail, p := fail, keys := [], vals := [], reps := [], invs := [], centric := [],
-                invkeys := [], invlists := [], hits := 0, misses := 0 );
+    reg := rec( S := S, pcgs := fail, p := fail, bkeys := [], bvals := [], reps := [], invs := [], centric := [],
+                invkeys := [], invlists := [], ckeys := [], cids := [], cconj := [], stored := 0,
+                hits := 0, misses := 0, orbits := 0, orbitpoints := 0 );
     if CanEasilyComputePcgs( S ) and IsPGroup( S ) and Size( S ) > 1 then
         reg.pcgs := Pcgs( S );
         reg.p := PrimePGroup( S );
     fi;
     SetFSClassRegistry( S, reg );
     return reg;
+end );
+
+#############################################################################
+##
+#F  FS_RegistryLookup( <reg>, <key> ) . . . . . . . . the value of key, or fail
+#F  FS_RegistryStore( <reg>, <key>, <val> )
+##
+##  The table key -> [ id, s ] of the registry: a hash table whose buckets
+##  (the keys modulo 2^16) are short sorted lists.  (Up to version 1.2.0 the
+##  keys were kept in one sorted list; since the keys of whole S-orbits are
+##  stored, the insertions into one list of 10^5..10^6 keys would dominate.)
+##
+BindGlobal( "FS_REGISTRY_BUCKETS", 65536 );
+InstallGlobalFunction( FS_RegistryLookup, function( reg, key )
+    local b, pos;
+    b := key mod FS_REGISTRY_BUCKETS + 1;
+    if not IsBound( reg.bkeys[b] ) then return fail; fi;
+    pos := PositionSorted( reg.bkeys[b], key );
+    if pos <= Length( reg.bkeys[b] ) and reg.bkeys[b][pos] = key then return reg.bvals[b][pos]; fi;
+    return fail;
+end );
+InstallGlobalFunction( FS_RegistryStore, function( reg, key, val )
+    local b, pos;
+    b := key mod FS_REGISTRY_BUCKETS + 1;
+    if not IsBound( reg.bkeys[b] ) then
+        reg.bkeys[b] := [ key ]; reg.bvals[b] := [ val ];
+        return;
+    fi;
+    pos := PositionSorted( reg.bkeys[b], key );
+    if pos <= Length( reg.bkeys[b] ) and reg.bkeys[b][pos] = key then return; fi;
+    Add( reg.bkeys[b], key, pos ); Add( reg.bvals[b], val, pos );
 end );
 
 #############################################################################
@@ -284,8 +322,28 @@ end );
 ##  Returns [ id, s ] with H^s = FS_ClassRegistry( S ).reps[ id ]; the class
 ##  of H is added to the registry if it is new.
 ##
+##  A subgroup which was not looked up before is identified with its S-class
+##  as follows (FS_Options.registryByOrbits, for a p-group S and
+##  |S : N_S(H)| <= FS_Options.registryOrbitBound): the keys of the
+##  conjugates H^t, t in a transversal of N_S(H) in S, are computed; the
+##  smallest of them is a canonical key of the class, and the classes met so
+##  far are kept with their canonical keys.  If the class is new, the keys of
+##  all its members are stored with the conjugating elements (as long as at
+##  most FS_Options.registryOrbitStore keys are stored), so that every later
+##  question about a subgroup of this class is answered by the table.  No
+##  conjugacy test is needed.
+##
+##  (Up to version 1.2.0, and still for longer orbits or if S is not a
+##  p-group, the subgroup was compared with the representatives with the
+##  same invariants by RepresentativeAction, i.e. one orbit enumeration for
+##  each of these representatives and for each new member of a class.  For
+##  the candidate systems on a Sylow 3-subgroup of PSp_6(3), of order 3^9,
+##  these tests took 86 per cent of the time of the saturation test, about
+##  0.3 seconds for each of the 4000 S-centric subgroups of the essential
+##  subgroups.)
+##
 InstallGlobalFunction( FS_RegistryPosition, function( S, H )
-    local reg, e, key, pos, inv, ipos, id, s, val;
+    local reg, e, key, inv, ipos, id, s, val, N, T, gens, keys, t, x, ex, k, p, ckey, cpos, tmin, i, igs;
     e := fail;
     if HasFSRegistryEntry( H ) then
         e := FSRegistryEntry( H );
@@ -293,45 +351,87 @@ InstallGlobalFunction( FS_RegistryPosition, function( S, H )
         elif IsBound( e.val ) then return e.val; fi;
     fi;
     reg := FS_ClassRegistry( S );
-    key := fail; pos := fail;
+    key := fail;
     if reg.pcgs <> fail then
         if e <> fail then key := e.key; else key := FS_SubgroupKey( reg, H ); fi;
-        pos := PositionSorted( reg.keys, key );
-        if pos <= Length( reg.keys ) and reg.keys[pos] = key then
+        val := FS_RegistryLookup( reg, key );
+        if val <> fail then
             reg.hits := reg.hits + 1;
-            val := reg.vals[pos];
             if e <> fail then e.val := val;
             elif not HasFSRegistryEntry( H ) then SetFSRegistryEntry( H, rec( S := S, key := key, val := val ) ); fi;
             return val;
         fi;
     fi;
     reg.misses := reg.misses + 1;
-    inv := FS_ComputeSubgroupInvariants( S, H );
     val := fail;
-    ipos := PositionSorted( reg.invkeys, inv );
-    if ipos <= Length( reg.invkeys ) and reg.invkeys[ipos] = inv then
-        for id in reg.invlists[ipos] do
-            if H = reg.reps[id] then
-                s := One( S );
+    if key <> fail and FS_Options.registryByOrbits then
+        N := Normalizer( S, H );
+        if Index( S, N ) <= FS_Options.registryOrbitBound then
+            # the keys of all conjugates of H
+            p := reg.p;
+            T := AsList( RightTransversal( S, N ) );
+            gens := AsList( CanonicalPcgs( InducedPcgs( reg.pcgs, H ) ) );
+            keys := [];
+            for t in T do
+                igs := InducedPcgsByGeneratorsNC( reg.pcgs, List( gens, y -> y^t ) );
+                k := 1;
+                for x in CanonicalPcgs( igs ) do
+                    for ex in ExponentsOfPcElement( reg.pcgs, x ) do k := k * p + ex; od;
+                od;
+                Add( keys, k );
+            od;
+            reg.orbits := reg.orbits + 1; reg.orbitpoints := reg.orbitpoints + Length( T );
+            ckey := Minimum( keys );
+            tmin := T[ Position( keys, ckey ) ];
+            cpos := PositionSorted( reg.ckeys, ckey );
+            if cpos <= Length( reg.ckeys ) and reg.ckeys[cpos] = ckey then
+                # a known class: H^tmin = reps[id]^cconj[id]
+                id := reg.cids[cpos];
+                val := [ id, tmin / reg.cconj[id] ];
             else
-                s := RepresentativeAction( S, H, reg.reps[id] );
+                inv := FS_ComputeSubgroupInvariants( S, H );
+                Add( reg.reps, H ); Add( reg.invs, inv );
+                Add( reg.centric, inv[3] <= Size( H ) and IsSubset( H, Centralizer( S, H ) ) );
+                id := Length( reg.reps );
+                reg.cconj[id] := tmin;
+                Add( reg.ckeys, ckey, cpos ); Add( reg.cids, id, cpos );
+                val := [ id, One( S ) ];
+                if reg.stored + Length( T ) <= FS_Options.registryOrbitStore then
+                    # H^t is the member with the key keys[i], and (H^t)^(t^-1) = H
+                    for i in [ 1 .. Length( T ) ] do
+                        if keys[i] <> key then FS_RegistryStore( reg, keys[i], Immutable( [ id, T[i]^-1 ] ) ); fi;
+                    od;
+                    reg.stored := reg.stored + Length( T );
+                fi;
             fi;
-            if s <> fail then val := [ id, s ]; break; fi;
-        od;
-    else
-        Add( reg.invkeys, inv, ipos ); Add( reg.invlists, [], ipos );
+        fi;
     fi;
     if val = fail then
-        Add( reg.reps, H ); Add( reg.invs, inv );
-        Add( reg.centric, inv[3] <= Size( H ) and IsSubset( H, Centralizer( S, H ) ) );
-        id := Length( reg.reps );
-        Add( reg.invlists[ipos], id );
-        val := [ id, One( S ) ];
+        # comparison with the representatives with the same invariants
+        inv := FS_ComputeSubgroupInvariants( S, H );
+        ipos := PositionSorted( reg.invkeys, inv );
+        if ipos <= Length( reg.invkeys ) and reg.invkeys[ipos] = inv then
+            for id in reg.invlists[ipos] do
+                if H = reg.reps[id] then
+                    s := One( S );
+                else
+                    s := RepresentativeAction( S, H, reg.reps[id] );
+                fi;
+                if s <> fail then val := [ id, s ]; break; fi;
+            od;
+        else
+            Add( reg.invkeys, inv, ipos ); Add( reg.invlists, [], ipos );
+        fi;
+        if val = fail then
+            Add( reg.reps, H ); Add( reg.invs, inv );
+            Add( reg.centric, inv[3] <= Size( H ) and IsSubset( H, Centralizer( S, H ) ) );
+            id := Length( reg.reps );
+            Add( reg.invlists[ipos], id );
+            val := [ id, One( S ) ];
+        fi;
     fi;
     MakeImmutable( val );
-    if key <> fail then
-        Add( reg.keys, key, pos ); Add( reg.vals, val, pos );
-    fi;
+    if key <> fail then FS_RegistryStore( reg, key, val ); fi;
     if e <> fail then e.val := val;
     elif not HasFSRegistryEntry( H ) then
         if key <> fail then SetFSRegistryEntry( H, rec( S := S, key := key, val := val ) ); fi;

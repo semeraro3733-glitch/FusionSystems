@@ -1,0 +1,50 @@
+1;reject;|S:Z(S)| <= 9;1
+2;reject;|S:Z(S)| <= 9;1
+3;reject;|S:Z(S)| <= 9;2
+4;reject;no candidate essential subgroup;1281
+5;survive;[ 27, 6, 4, 27, 243, 243 ];[6561,3,C3,false,true,4,99179645184][243,3,C3,false,false,4,15116544][243,3,C3,false,false,4,15116544][243,3,C3,false,false,4,15116544][81,3,C3,true,true,4,24261120][81,3,C3,true,true,4,24261120][81,3,C3,true,true,4,24261120];1746
+6;reject;characteristic subgroup of order 81 in all candidates;1451
+7;survive;[ 27, 6, 4, 27, 243, 243 ];[6561,3,C3,false,true,4,99179645184][243,3,C3,false,false,4,15116544][81,3,C3,true,true,4,24261120];1899
+8;survive;[ 27, 6, 4, 27, 243, 243 ];[6561,3,C3,false,true,4,99179645184][243,3,C3,false,false,4,209952][243,3,C3,false,false,4,209952][243,3,C3,false,false,4,209952];1765
+9;survive;[ 9, 6, 4, 27, 243, 243 ];[243,3,C3,false,false,4,15116544][243,3,C3,false,false,4,15116544][243,3,C3,false,false,4,15116544][81,3,C3,true,true,4,24261120][81,3,C3,true,true,4,24261120][81,3,C3,true,true,4,24261120];1788
+10;reject;no candidate essential subgroup;1394
+11;survive;[ 9, 6, 4, 27, 243, 243 ];[243,3,C3,false,false,4,15116544][81,3,C3,true,true,4,24261120];1712
+12;reject;characteristic subgroup of order 9 in all candidates;1530
+13;reject;characteristic subgroup of order 3 in all candidates;1649
+14;reject;characteristic subgroup of order 3 in all candidates;1703
+15;reject;no candidate essential subgroup;1253
+16;reject;characteristic subgroup of order 3 in all candidates;1413
+17;reject;characteristic subgroup of order 3 in all candidates;1461
+18;reject;characteristic subgroup of order 3 in all candidates;1486
+19;survive;[ 27, 6, 4, 27, 243, 243 ];[243,3,C3,false,false,4,15116544][81,3,C3,true,true,4,24261120];1828
+20;survive;[ 27, 6, 4, 27, 243, 243 ];[243,3,C3,false,false,4,15116544][243,3,C3,false,false,4,15116544][81,3,C3,true,true,4,24261120][81,3,C3,true,true,4,24261120];1763
+21;reject;no candidate essential subgroup;1607
+22;reject;characteristic subgroup of order 27 in all candidates;1613
+23;survive;[ 9, 6, 4, 27, 243, 243 ];[243,3,C3,false,false,4,15116544][81,3,C3,true,true,4,24261120];1688
+24;survive;[ 9, 6, 4, 27, 243, 243 ];[243,3,C3,false,false,4,15116544][243,3,C3,false,false,4,15116544][81,3,C3,true,true,4,24261120][81,3,C3,true,true,4,24261120];1837
+25;reject;no candidate essential subgroup;1369
+26;reject;characteristic subgroup of order 9 in all candidates;1674
+27;reject;characteristic subgroup of order 9 in all candidates;1510
+28;reject;characteristic subgroup of order 3 in all candidates;2100
+29;reject;characteristic subgroup of order 3 in all candidates;1837
+30;reject;characteristic subgroup of order 3 in all candidates;2046
+31;reject;no candidate essential subgroup;1727
+32;reject;characteristic subgroup of order 3 in all candidates;1974
+33;survive;[ 9, 6, 4, 27, 243, 243 ];[243,3,C3,false,false,4,15116544][243,3,C3,false,false,4,209952][243,3,C3,false,false,4,209952][81,3,C3,true,true,4,24261120];2320
+34;reject;characteristic subgroup of order 9 in all candidates;1779
+35;reject;characteristic subgroup of order 3 in all candidates;1690
+36;survive;[ 9, 6, 4, 27, 243, 243 ];[6561,3,C3,false,false,4,1377495072][243,3,C3,false,false,4,15116544][243,3,C3,false,false,4,209952][243,3,C3,false,false,4,209952][81,3,C3,true,true,4,24261120];1950
+37;survive;[ 9, 6, 4, 27, 243, 243 ];[6561,3,C3,false,false,4,1377495072][243,3,C3,false,false,4,209952][243,3,C3,false,false,4,209952];1859
+38;survive;[ 9, 6, 4, 27, 243, 243 ];[6561,3,C3,false,false,4,1377495072][243,3,C3,false,false,4,209952][243,3,C3,false,false,4,209952][243,3,C3,false,false,4,209952];1780
+39;survive;[ 3, 6, 4, 27, 243, 243 ];[243,3,C3,false,false,4,15116544][243,3,C3,false,false,4,209952][243,3,C3,false,false,4,209952][81,3,C3,true,true,4,24261120];1840
+40;reject;characteristic subgroup of order 3 in all candidates;1652
+41;reject;characteristic subgroup of order 3 in all candidates;1661
+42;reject;characteristic subgroup of order 3 in all candidates;1625
+43;reject;characteristic subgroup of order 3 in all candidates;1509
+44;reject;characteristic subgroup of order 3 in all candidates;1593
+45;reject;characteristic subgroup of order 3 in all candidates;1539
+46;reject;characteristic subgroup of order 3 in all candidates;1524
+47;reject;characteristic subgroup of order 3 in all candidates;1469
+48;reject;characteristic subgroup of order 3 in all candidates;1450
+49;reject;characteristic subgroup of order 3 in all candidates;1745
+50;reject;characteristic subgroup of order 3 in all candidates;1495

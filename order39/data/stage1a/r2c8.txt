@@ -1,0 +1,8 @@
+1;reject;|S:Z(S)| <= 9;1
+2;reject;|S:Z(S)| <= 9;2
+3;survive;[ 3, 8, 2, 81, 2187, 2187 ];[6561,3,C3,false,true,2,25509168][27,3,C3,false,false,2,432][27,3,C3,false,false,2,432][27,3,C3,false,false,2,432][9,3,C3,true,true,2,48][9,3,C3,true,true,2,48][9,3,C3,true,true,2,48];2874
+4;reject;characteristic subgroup of order 729 in all candidates;1130
+5;survive;[ 3, 8, 2, 81, 2187, 2187 ];[6561,3,C3,false,true,2,25509168][27,3,C3,false,false,2,432][9,3,C3,true,true,2,48];2128
+6;survive;[ 3, 8, 2, 81, 2187, 2187 ];[27,3,C3,false,false,2,432][9,3,C3,true,true,2,48];1662
+7;survive;[ 3, 8, 2, 81, 2187, 2187 ];[27,3,C3,false,false,2,432][27,3,C3,false,false,2,432][9,3,C3,true,true,2,48][9,3,C3,true,true,2,48];2077
+8;reject;no candidate essential subgroup;982
