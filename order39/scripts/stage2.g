@@ -1,0 +1,203 @@
+#############################################################################
+##
+##  stage2.g   Stage 2 (the enumeration of Parker and Semeraro) for a group
+##             of order 3^9 of a family: FS_AllFusionSystemsSetup and
+##             FS_FusionSystemsForBorel of the package with the candidates of
+##             Stage 1a (FS38_Cheap) as proto-essential candidates and the
+##             automizer candidates of ../order38/scripts (the GL_n(3)
+##             tables, n <= 6, for elementary abelian subgroups; the layer
+##             closures; the package methods otherwise) and of
+##             scripts/tables27.g (elementary abelian subgroups of order
+##             3^6 with |Out_S| = 27; the exclusion of 3^{1+6}_+).  Aut(X) is
+##             written down for X = 3^{1+6}_+ (extraspecial.g) and for
+##             S = UT_3(27) (aut_heisenberg27.g).
+##
+##  FS39_Stage2 is FS38_Stage2Ckpt of ../order38/scripts/stage2_ckpt.g with
+##  the generators of the systems added: the checkpoint has, after each
+##  description line "F: ...", a line "D: ..." with the data of
+##  FS39_SystemData, and FS39_RunStage2 writes
+##     logs/stage2_<label>.log, logs/stage2_<label>_ckpt.txt,
+##     logs/stage2_<label>_result.log    (label;number of systems;ms;descriptions[;INCOMPLETE])
+##     data/systems/<label>.g            (if there are systems)
+##  for the group <label> = r<rank>c<pclass>.<index>.
+##
+##  usage: gap -q -b -l ";<repo>/gap" scripts/stage2.g -c 'FS39_RunStage2( 2, 8, 3 ); QUIT;'
+##
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/common.g" ) );
+Read( Concatenation( FS39_REPO, "/order38/scripts/stage2_ckpt.g" ) );
+# (the candidates for elementary abelian subgroups of order 3^6 with |Out_S| = 27)
+Read( FS39_Path( "scripts/tables27.g" ) );
+# (Aut(S) for S = UT_3(27), which autpgrp cannot compute)
+Read( FS39_Path( "scripts/aut_heisenberg27.g" ) );
+FS39_AutHandleHookExtraspecial := FS_Options.autHandleHook;
+FS_Options.autHandleHook := function( X )
+    if Size( X ) = 3^9 and FS39_IsUT327( X ) then return FS39_SetAutHandleHeisenberg( X ); fi;
+    return FS39_AutHandleHookExtraspecial( X );
+end;
+
+# the fusion system F on S as a record of integers (exponent vectors with
+# respect to the pcgs of S): autS = the images of Pcgs(S) under generators
+# of a complement of Inn(S) in Aut_F(S); ess = for the stored essential
+# subgroups E their generators and the images of these under generators of
+# the stored automizer.  FS39_SystemFromData rebuilds the fusion system.
+FS39_SystemData := function( F )
+    local S, pcgsS, d, i, E, gens, ex;
+    S := F!.S; pcgsS := Pcgs( S );
+    ex := x -> ExponentsOfPcElement( pcgsS, x );
+    d := rec( autS := List( F!.autSgens, a -> List( pcgsS, x -> ex( ImagesRepresentative( a, x ) ) ) ), ess := [] );
+    for i in [ 1 .. Length( F!.ess ) ] do
+        E := F!.ess[i];
+        gens := FS_PcgsOf( E );
+        Add( d.ess, rec( gens := List( gens, ex ),
+                         auts := List( F!.essauts[i], a -> List( gens, x -> ex( ImagesRepresentative( a, x ) ) ) ) ) );
+    od;
+    return d;
+end;
+FS39_DataString := function( d )
+    return Filtered( String( d ), c -> c <> ' ' and c <> '\n' );
+end;
+FS39_SystemFromData := function( S, d )
+    local pcgsS, el, autS, ess, auts, e, E, gens;
+    pcgsS := Pcgs( S );
+    el := v -> PcElementByExponentsNC( pcgsS, v );
+    autS := List( d.autS, imgs -> GroupHomomorphismByImagesNC( S, S, AsList( pcgsS ), List( imgs, el ) ) );
+    ess := []; auts := [];
+    for e in d.ess do
+        gens := List( e.gens, el );
+        E := SubgroupNC( S, gens );
+        Add( ess, E );
+        Add( auts, List( e.auts, imgs -> GroupHomomorphismByImagesNC( E, E, gens, List( imgs, el ) ) ) );
+    od;
+    return FusionSystem( S, autS, ess, auts );
+end;
+
+FS39_ReadCheckpoint := function( ckfile, hdr, keys )
+    local done, lines, k, w, i, n, j, descs, data;
+    done := [];
+    if not IsReadableFile( ckfile ) then return fail; fi;
+    lines := SplitString( StringFile( ckfile ), "\n" );
+    if Length( lines ) = 0 or lines[1] <> hdr then return fail; fi;
+    k := 2;
+    while k <= Length( lines ) do
+        w := SplitString( lines[k], " " );
+        if Length( w ) <> 7 or w[1] <> "B" then break; fi;
+        i := Int( w[2] );
+        if i = fail or i > Length( keys ) or Concatenation( w[3], " ", w[4] ) <> keys[i] then return fail; fi;
+        n := Int( w[5] );
+        if k + 2 * n + 1 > Length( lines ) or lines[ k + 2 * n + 1 ] <> Concatenation( "E ", w[2] ) then break; fi;
+        descs := []; data := [];
+        for j in [ 1 .. n ] do
+            if Length( lines[ k + 2 * j - 1 ] ) < 3 or lines[ k + 2 * j - 1 ]{ [ 1 .. 3 ] } <> "F: "
+               or Length( lines[ k + 2 * j ] ) < 3 or lines[ k + 2 * j ]{ [ 1 .. 3 ] } <> "D: " then return done; fi;
+            Add( descs, lines[ k + 2 * j - 1 ]{ [ 4 .. Length( lines[ k + 2 * j - 1 ] ) ] } );
+            Add( data, lines[ k + 2 * j ]{ [ 4 .. Length( lines[ k + 2 * j ] ) ] } );
+        od;
+        done[i] := rec( descs := descs, data := data, incomplete := w[6] = "1", ms := Int( w[7] ) );
+        k := k + 2 * n + 2;
+    od;
+    return done;
+end;
+
+FS39_Stage2 := function( S, name, logfile, ckfile )
+    local log, t, cheap, opts, d, inc, msgs, descs, data, keys, hdr, done, ck, i, k, b, tb, res, di, ms, nb, rej;
+    log := function( arg )
+        local out;
+        out := OutputTextFile( logfile, true ); SetPrintFormattingStatus( out, false );
+        CallFuncList( AppendTo, Concatenation( [ out ], arg, [ "\n" ] ) );
+        CloseStream( out );
+    end;
+    PrintTo( logfile, "" );
+    log( "# Stage 2 for ", name );
+    t := Runtime();
+    cheap := FS38_Cheap( S );
+    if cheap.status <> "survive" then
+        log( "# Stage 1a rejects the group: ", cheap.reason, "\n# 0 fusion systems\nDONE" );
+        return rec( incomplete := false, descriptions := [], data := [], time := Runtime() - t, nborel := 0, rejectedByCompleteTest := 0 );
+    fi;
+    log( "# ", Length( cheap.cands ), " candidate essential subgroups from Stage 1a, orders ", List( cheap.cands, c -> c.order ) );
+    opts := rec( protoCandidates := List( cheap.cands, c -> c.E ), candidates := FS39_Stage2Candidates );
+    FS_Diagnostics.incomplete := false; FS_Diagnostics.messages := [];
+    FS_Diagnostics.rejectedByCompleteTest := 0;
+    Reset( GlobalMersenneTwister, 1 ); Reset( GlobalRandomSource, 1 );
+    d := FS_AllFusionSystemsSetup( S, opts );
+    inc := FS_Diagnostics.incomplete; msgs := ShallowCopy( FS_Diagnostics.messages );
+    descs := []; data := [];
+    if IsBound( d.systems ) then
+        descs := List( d.systems, F -> FS38_DescLine( FS38_Describe( F ) ) );
+        data := List( d.systems, F -> FS39_DataString( FS39_SystemData( F ) ) );
+        ms := Runtime() - t; nb := 0;
+        log( "# the setup gives the answer: ", Length( descs ), " systems (", ms, " ms)" );
+    else
+        keys := List( d.borels, FS38_BorelKey );
+        nb := Length( keys );
+        hdr := Concatenation( "H ", String( nb ), " ",
+                   String( Sum( [ 1 .. nb ], i -> i * Sum( List( keys[i], IntChar ) ) ) mod 1000000007 ) );
+        done := FS39_ReadCheckpoint( ckfile, hdr, keys );
+        if done = fail then
+            done := [];
+            PrintTo( ckfile, hdr, "\n" );
+        fi;
+        log( "# ", Length( d.proto.autreps ), " Aut(S)-classes (", Length( d.proto.sreps ), " S-classes) of proto-essential subgroups of orders ", List( d.proto.autreps, Size ) );
+        log( "# ", nb, " Borel subgroups, ", Number( done ), " of them in the checkpoint (setup ", Runtime() - t, " ms)" );
+        ms := Runtime() - t;
+        for i in [ 1 .. nb ] do
+            if IsBound( done[i] ) then
+                di := done[i];
+            else
+                b := d.borels[i];
+                FS_Diagnostics.incomplete := false;
+                tb := Runtime();
+                res := FS_FusionSystemsForBorel( d.S, b, d.proto, d.classcands, d.opts );
+                di := rec( descs := List( res, F -> FS38_DescLine( FS38_Describe( F ) ) ),
+                           data := List( res, F -> FS39_DataString( FS39_SystemData( F ) ) ),
+                           incomplete := FS_Diagnostics.incomplete, ms := Runtime() - tb );
+                ck := OutputTextFile( ckfile, true ); SetPrintFormattingStatus( ck, false );
+                AppendTo( ck, "B ", i, " ", keys[i], " ", Length( di.descs ), " ", function() if di.incomplete then return 1; else return 0; fi; end(), " ", di.ms, "\n" );
+                for k in [ 1 .. Length( di.descs ) ] do AppendTo( ck, "F: ", di.descs[k], "\n", "D: ", di.data[k], "\n" ); od;
+                AppendTo( ck, "E ", i, "\n" );
+                CloseStream( ck );
+                ms := ms + di.ms;
+                log( "# Borel ", i, "/", nb, " (|Out_F(S)| = ", Size( b.model ), "): ", Length( di.descs ), " systems (", di.ms, " ms)" );
+                Unbind( res ); Unbind( b );
+            fi;
+            Unbind( d.borels[i] );
+            Append( descs, di.descs ); Append( data, di.data );
+            inc := inc or di.incomplete;
+        od;
+        ms := ms + Sum( List( Filtered( [ 1 .. nb ], i -> IsBound( done[i] ) ), i -> done[i].ms ) );
+    fi;
+    rej := FS_Diagnostics.rejectedByCompleteTest;
+    log( "# ", Length( descs ), " fusion systems (", ms, " ms); systems rejected only by the complete saturation test in this run: ", rej );
+    if inc then
+        log( "# WARNING: the enumeration of automizer candidates was incomplete: ",
+             JoinStringsWithSeparator( Concatenation( msgs, FS_Diagnostics.messages ), "; " ) );
+    fi;
+    for i in descs do log( "F: ", i ); od;
+    log( "DONE" );
+    return rec( incomplete := inc, descriptions := descs, data := data, time := ms, nborel := nb, rejectedByCompleteTest := rej );
+end;
+
+# Stage 2 for the group number idx of the family (rank r, p-class c)
+FS39_RunStage2 := function( r, c, idx )
+    local S, label, res, line, f, out, k;
+    S := FS39_Group( r, c, idx );
+    label := FS39_Label( r, c, idx );
+    res := FS39_Stage2( S, Concatenation( "the group ", label, " of order 3^9" ),
+                        FS39_Path( "logs/stage2_", label, ".log" ), FS39_Path( "logs/stage2_", label, "_ckpt.txt" ) );
+    line := Concatenation( label, ";", String( Length( res.descriptions ) ), ";", String( res.time ), ";", JoinStringsWithSeparator( res.descriptions, " | " ) );
+    if res.incomplete then line := Concatenation( line, ";INCOMPLETE" ); fi;
+    PrintTo( FS39_Path( "logs/stage2_", label, "_result.log" ), "" );
+    FS39_AppendLine( FS39_Path( "logs/stage2_", label, "_result.log" ), line );
+    if Length( res.data ) > 0 then
+        f := FS39_Path( "data/systems/", label, ".g" );
+        out := OutputTextFile( f, false ); SetPrintFormattingStatus( out, false );
+        AppendTo( out, "# the saturated fusion systems F with O_3(F) = 1 and O^3(F) = F on the group ", label, " of order 3^9 (data/groups): for each the description and the data of FS39_SystemData (scripts/stage2.g)\n" );
+        AppendTo( out, "FS39_SYSTEMS := [\n" );
+        for k in [ 1 .. Length( res.data ) ] do
+            AppendTo( out, "rec( desc := \"", res.descriptions[k], "\",\n     data := ", res.data[k], " ),\n" );
+        od;
+        AppendTo( out, "];\n" );
+        CloseStream( out );
+    fi;
+    return res;
+end;

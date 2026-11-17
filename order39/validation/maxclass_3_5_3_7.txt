@@ -1,0 +1,50 @@
+order 3^5: maximal class with abelian maximal subgroup C9 x C9: [ 25, 26, 27 ]
+SmallGroup(3^5,25): 0 systems (745 ms)
+SmallGroup(3^5,26): 7 systems (5521 ms)
+   |Out_F(S)| = 4 (C2 x C2); essentials: 9x9 [1 S-class(es), N:E=3, Out_F(E) =\
+ GL(2,3) of order 48]; 3^{1+2}_+ [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of \
+order 48]; 3^{1+2}_+ [2 S-class(es), N:E=3, Out_F(E) = SL(2,3) of order 24]
+   |Out_F(S)| = 4 (C2 x C2); essentials: 9x9 [1 S-class(es), N:E=3, Out_F(E) =\
+ GL(2,3) of order 48]; 3^{1+2}_+ [2 S-class(es), N:E=3, Out_F(E) = SL(2,3) of \
+order 24]; 3^2 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]
+   |Out_F(S)| = 4 (C2 x C2); essentials: 9x9 [1 S-class(es), N:E=3, Out_F(E) =\
+ GL(2,3) of order 48]; 3^2 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order \
+48]
+   |Out_F(S)| = 4 (C2 x C2); essentials: 9x9 [1 S-class(es), N:E=3, Out_F(E) =\
+ GL(2,3) of order 48]; 3^{1+2}_+ [2 S-class(es), N:E=3, Out_F(E) = SL(2,3) of \
+order 24]
+   |Out_F(S)| = 4 (C2 x C2); essentials: 3^{1+2}_+ [2 S-class(es), N:E=3, Out_\
+F(E) = SL(2,3) of order 24]; 3^2 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of \
+order 48]
+   |Out_F(S)| = 4 (C2 x C2); essentials: 9x9 [1 S-class(es), N:E=3, Out_F(E) =\
+ GL(2,3) of order 48]; 3^{1+2}_+ [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of \
+order 48]
+   |Out_F(S)| = 4 (C2 x C2); essentials: 3^2 [1 S-class(es), N:E=3, Out_F(E) =\
+ GL(2,3) of order 48]
+SmallGroup(3^5,27): 0 systems (309 ms)
+order 3^7: maximal class with abelian maximal subgroup C27 x C27: 
+[ 386, 387, 388 ]
+SmallGroup(3^7,386): 7 systems (7501 ms)
+   |Out_F(S)| = 4 (C2 x C2); essentials: 27x27 [1 S-class(es), N:E=3, Out_F(E)\
+ = GL(2,3) of order 48]; 3^{1+2}_+ [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) o\
+f order 48]; 3^{1+2}_+ [2 S-class(es), N:E=3, Out_F(E) = SL(2,3) of order 24]
+   |Out_F(S)| = 4 (C2 x C2); essentials: 27x27 [1 S-class(es), N:E=3, Out_F(E)\
+ = GL(2,3) of order 48]; 3^{1+2}_+ [2 S-class(es), N:E=3, Out_F(E) = SL(2,3) o\
+f order 24]; 3^2 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]
+   |Out_F(S)| = 4 (C2 x C2); essentials: 27x27 [1 S-class(es), N:E=3, Out_F(E)\
+ = GL(2,3) of order 48]; 3^2 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of orde\
+r 48]
+   |Out_F(S)| = 4 (C2 x C2); essentials: 27x27 [1 S-class(es), N:E=3, Out_F(E)\
+ = GL(2,3) of order 48]; 3^{1+2}_+ [2 S-class(es), N:E=3, Out_F(E) = SL(2,3) o\
+f order 24]
+   |Out_F(S)| = 4 (C2 x C2); essentials: 3^{1+2}_+ [2 S-class(es), N:E=3, Out_\
+F(E) = SL(2,3) of order 24]; 3^2 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of \
+order 48]
+   |Out_F(S)| = 4 (C2 x C2); essentials: 27x27 [1 S-class(es), N:E=3, Out_F(E)\
+ = GL(2,3) of order 48]; 3^{1+2}_+ [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) o\
+f order 48]
+   |Out_F(S)| = 4 (C2 x C2); essentials: 3^2 [1 S-class(es), N:E=3, Out_F(E) =\
+ GL(2,3) of order 48]
+SmallGroup(3^7,387): 0 systems (894 ms)
+SmallGroup(3^7,388): 0 systems (1256 ms)
+exit 0

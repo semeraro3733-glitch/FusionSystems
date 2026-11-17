@@ -1,0 +1,14 @@
+5;survive;|Aut(S)|=24794911296;|Aut:O^3|=9;[6561,3,false,true,4,1][243,3,false,false,4,3][81,3,true,true,4,3];3980
+7;survive;|Aut(S)|=4132485216;|Aut:O^3|=81;[6561,3,false,true,4,1][243,3,false,false,4,1][81,3,true,true,4,1];2885
+8;survive;|Aut(S)|=344373768;|Aut:O^3|=9;[6561,3,false,true,4,1][243,3,false,false,4,3];2696
+9;survive;|Aut(S)|=3099363912;|Aut:O^3|=9;[243,3,false,false,4,3][81,3,true,true,4,3];3801
+11;survive;|Aut(S)|=516560652;|Aut:O^3|=243;[243,3,false,false,4,1][81,3,true,true,4,1];2683
+19;reject;|Aut(S)|=4132485216;|Aut:O^3|=27;[S,O^3(Aut(S))] and the proto-essentials do not generate S (R6);[243,3,false,false,4,1][81,3,true,true,4,1];2838
+20;survive;|Aut(S)|=4132485216;|Aut:O^3|=27;[243,3,false,false,4,2][81,3,true,true,4,2];3049
+23;reject;|Aut(S)|=516560652;|Aut:O^3|=81;[S,O^3(Aut(S))] and the proto-essentials do not generate S (R6);[243,3,false,false,4,1][81,3,true,true,4,1];2472
+24;survive;|Aut(S)|=516560652;|Aut:O^3|=81;[243,3,false,false,4,2][81,3,true,true,4,2];2857
+33;survive;|Aut(S)|=57395628;|Aut:O^3|=81;[243,3,false,false,4,1][243,3,false,false,4,2][81,3,true,true,4,1];2889
+36;survive;|Aut(S)|=114791256;|Aut:O^3|=9;[6561,3,false,false,4,1][243,3,false,false,4,1][243,3,false,false,4,2][81,3,true,true,4,1];2835
+37;survive;|Aut(S)|=57395628;|Aut:O^3|=27;[6561,3,false,false,4,1][243,3,false,false,4,2];2360
+38;survive;|Aut(S)|=19131876;|Aut:O^3|=9;[6561,3,false,false,4,1][243,3,false,false,4,3];2644
+39;survive;|Aut(S)|=19131876;|Aut:O^3|=27;[243,3,false,false,4,1][243,3,false,false,4,2][81,3,true,true,4,1];2744

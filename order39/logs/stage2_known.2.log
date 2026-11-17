@@ -1,0 +1,19 @@
+# Stage 2 for the group known.2 of order 3^9
+# 7 candidate essential subgroups from Stage 1a, orders [ 6561, 6561, 2187, 729, 6561, 6561, 6561 ]
+# 3 Aut(S)-classes (5 S-classes) of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# 16 Borel subgroups, 9 of them in the checkpoint (setup 451383 ms)
+# Borel 10/16 (|Out_F(S)| = 4): 3 systems (916627 ms)
+# Borel 11/16 (|Out_F(S)| = 4): 0 systems (233 ms)
+# Borel 12/16 (|Out_F(S)| = 4): 0 systems (5149 ms)
+# Borel 13/16 (|Out_F(S)| = 4): 0 systems (547 ms)
+# Borel 14/16 (|Out_F(S)| = 4): 0 systems (5022 ms)
+# Borel 15/16 (|Out_F(S)| = 4): 0 systems (529 ms)
+# Borel 16/16 (|Out_F(S)| = 8): 3 systems (408523 ms)
+# 6 fusion systems (1791305 ms); systems rejected only by the complete saturation test in this run: 0
+F: |Out_F(S)| = 4 (C2 x C2); essentials: 3^8 (|Z|=9, cl 3, exp 9) [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; 3^8 (|Z|=3, cl 3, exp 9) [1 S-class(es), N:E=3, Out_F(E) = C2 x S4 of order 48]; 3^8 (|Z|=3, cl 4, exp 9) [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; 3^8 (|Z|=3, cl 4, exp 9) [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; 3^8 (|Z|=3, cl 4, exp 9) [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]
+F: |Out_F(S)| = 4 (C2 x C2); essentials: 3^8 (|Z|=9, cl 3, exp 9) [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; 3^8 (|Z|=3, cl 3, exp 9) [1 S-class(es), N:E=3, Out_F(E) = C2 x S4 of order 48]; 3^8 (|Z|=3, cl 4, exp 9) [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; 3^8 (|Z|=3, cl 4, exp 9) [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]
+F: |Out_F(S)| = 4 (C2 x C2); essentials: 3^8 (|Z|=9, cl 3, exp 9) [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; 3^8 (|Z|=3, cl 3, exp 9) [1 S-class(es), N:E=3, Out_F(E) = C2 x S4 of order 48]; 3^8 (|Z|=3, cl 4, exp 9) [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]
+F: |Out_F(S)| = 8 (C2 x C2 x C2); essentials: 3^8 (|Z|=9, cl 3, exp 9) [1 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]; 3^8 (|Z|=3, cl 3, exp 9) [1 S-class(es), N:E=3, Out_F(E) = C2 x C2 x S4 of order 96]; 3^8 (|Z|=3, cl 4, exp 9) [1 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]; 3^8 (|Z|=3, cl 4, exp 9) [2 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]
+F: |Out_F(S)| = 8 (C2 x C2 x C2); essentials: 3^8 (|Z|=9, cl 3, exp 9) [1 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]; 3^8 (|Z|=3, cl 3, exp 9) [1 S-class(es), N:E=3, Out_F(E) = C2 x C2 x S4 of order 96]; 3^8 (|Z|=3, cl 4, exp 9) [1 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]
+F: |Out_F(S)| = 8 (C2 x C2 x C2); essentials: 3^8 (|Z|=9, cl 3, exp 9) [1 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]; 3^8 (|Z|=3, cl 3, exp 9) [1 S-class(es), N:E=3, Out_F(E) = C2 x C2 x S4 of order 96]; 3^8 (|Z|=3, cl 4, exp 9) [2 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]
+DONE

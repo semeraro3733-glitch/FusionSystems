@@ -32,6 +32,8 @@ DeclareGlobalFunction( "FS_ClassPosition" );
 DeclareAttribute( "FSClassRegistry", IsGroup, "mutable" );
 DeclareAttribute( "FSRegistryEntry", IsGroup, "mutable" );
 DeclareGlobalFunction( "FS_ClassRegistry" );
+DeclareGlobalFunction( "FS_RegistryLookup" );
+DeclareGlobalFunction( "FS_RegistryStore" );
 DeclareGlobalFunction( "FS_SubgroupKey" );
 DeclareGlobalFunction( "FS_KeyOf" );
 DeclareGlobalFunction( "FS_RegistryPosition" );

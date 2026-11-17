@@ -1,0 +1,33 @@
+rank 2, p-class 4: 70 parents, 1419 groups (expected 1419), 0 mismatches, 
+7646 ms
+rank 2, p-class 6: 302 parents, 4126 groups (expected 4126), 0 mismatches, 
+27016 ms
+rank 2, p-class 5: 348 parents, 11051 groups (expected 11051), 0 mismatches, 
+42645 ms
+rank 3, p-class 7: 3 parents, 25 groups (expected 25), 0 mismatches, 904 ms
+rank 4, p-class 6: 3 parents, 50 groups (expected 50), 0 mismatches, 960 ms
+rank 5, p-class 5: 3 parents, 79 groups (expected 79), 0 mismatches, 2806 ms
+rank 6, p-class 4: 3 parents, 110 groups (expected 110), 0 mismatches, 
+15512 ms
+rank 3, p-class 6: 251 parents, 3990 groups (expected 3990), 0 mismatches, 
+66231 ms
+Error, failed to find any more of line (iostream dead?)
+Stack trace:
+*[1] Error( "failed to find any more of line (iostream dead?)\n" );
+   @ /opt/gapenv/lib/python3.11/site-packages/gap/lib/streams.gi:1477
+ [2] ReadAllLine( iostream, true, IS_ALL_PQ_LINE )
+   @ /opt/gapenv/lib/python3.11/site-packages/gap/pkg/anupq/lib/anupqios.gi:38\
+9
+ [3] PQ_READ_NEXT_LINE( datarec.stream )
+   @ /opt/gapenv/lib/python3.11/site-packages/gap/pkg/anupq/lib/anupqios.gi:46\
+9
+ [4] FILTER_PQ_STREAM_UNTIL_PROMPT( datarec );
+   @ /opt/gapenv/lib/python3.11/site-packages/gap/pkg/anupq/lib/anupqios.gi:64\
+0
+ [5] ToPQ( datarec, [ 1 ], [ "  #default output" ] );
+   @ /opt/gapenv/lib/python3.11/site-packages/gap/pkg/anupq/lib/anupqi.gi:2979
+...  at stream:1
+you can 'quit;' to quit to outer loop, or
+you can 'return;' to continue
+[1m[34m[0m[31mrank 4, p-class 5: 402 parents, 27607 groups (expected 27607), 0 mismatches, 
+175089 ms
