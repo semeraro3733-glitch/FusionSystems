@@ -8,7 +8,7 @@ reduction (Stage 1a), tests with the automorphism groups (Stage 1b) and the
 enumeration of Parker and Semeraro (Stage 2).
 
 There is no complete classification here, and none is in reach by this
-method: Stage 1a needs one to four seconds per group.  The groups of order
+method: Stage 1a alone needs one to five seconds per group.  The groups of order
 3^9 were enumerated by D. Burrell; his GAP package GRPS39
 (<https://github.com/davidburrell/GRPS39>) sorts them by rank, p-class,
 parent and age and gives access to 203 045 160 of them through a
@@ -40,8 +40,9 @@ These are
 * all 17 599 groups of rank 2,
 * all 9 184 groups of p-class at least 6 (of rank 2, 3 or 4, and the cyclic
   group),
-* the groups of rank 5 and p-class 5, of rank 6 and p-class 4, of rank 3
-  and p-class 2 (one group), of rank 8 and the elementary abelian group,
+* the groups of rank 5 and p-class 5, of rank 6 and p-class 4 (109 of the
+  110 groups are decided, see below), of rank 3 and p-class 2 (one group),
+  of rank 8 and the elementary abelian group,
 
 21 868 groups in all, 0.00037 per cent of the groups of order 3^9.
 
@@ -50,10 +51,13 @@ F with O_3(F) = 1 and O^3(F) = F**: the group `r2c8.3`, of maximal class
 with the abelian maximal subgroup C_81 x C_81 (the first descendant of order
 3^9 of SmallGroup(3^8,2221)).  It carries seven such systems, all with
 Out_F(S) = C_2 x C_2.  505 groups survive Stage 1a, 247 of these survive
-Stage 1b, and Stage 2 finds no system on 243 others; for three groups of
-rank 6 and p-class 4 (`r6c4.8`, `r6c4.33`, `r6c4.60`, whose automorphism
-groups have orders up to 10^17) Stage 2 was still running when this was
-written.
+Stage 1b, and Stage 2 finds no system on 245 others.  One group is not
+decided: for `r6c4.8` (rank 6, p-class 4, |Aut(S)| = 112791059689052160)
+the list of the Borel subgroups (the classes of 3'-subgroups of
+Aut(S)/O_3(Aut(S)), a group of order 97044480 = 4 |GL_4(3)| with the derived
+subgroup SL_4(3)) was not finished after 100 minutes.  So the statement is
+proved for 21 867 groups, and all families except that of rank 6 and
+p-class 4 are complete.
 
 <!-- families:begin -->
 | family | groups | survive Stage 1a | survive Stage 1b | Stage 2 done | systems | groups with systems | Stage 1a CPU hours |
@@ -70,13 +74,14 @@ written.
 | r3c7 (rank 3, p-class 7) | 25 | 12 | 12 | 12 of 12 | 0 |  | 0.0 |
 | r4c6 (rank 4, p-class 6) | 50 | 14 | 12 | 12 of 12 | 0 |  | 0.0 |
 | r5c5 (rank 5, p-class 5) | 79 | 13 | 13 | 13 of 13 | 0 |  | 0.0 |
-| r6c4 (rank 6, p-class 4) | 110 | 14 | 12 | 9 of 12 | 0 |  | 0.1 |
+| r6c4 (rank 6, p-class 4) | 110 | 14 | 12 | 11 of 12 | 0 |  | 0.1 |
 | r8c2 (rank 8, p-class 2) | 12 | 0 | 0 | 0 of 0 | 0 |  | 0.0 |
 | r9c1 (rank 9, p-class 1) | 1 | 0 | 0 | 0 of 0 | 0 |  | 0.0 |
-| total | 21868 | 505 | 247 | 244 of 247 | 7 | on 1 groups | 7.7 |
+| total | 21868 | 505 | 247 | 246 of 247 | 7 | on 1 groups | 7.7 |
 <!-- families:end -->
 
-(Stage 1a took 7.7 CPU hours in all, Stage 1b 0.4 and Stage 2 about 2.5.)
+(Stage 1a took 7.9 CPU hours in all, Stage 1b 0.4 and Stage 2 3.6, of which 1.4 for the
+group `r6c4.60`.)
 
 `RESULTS.md` lists the systems, `data/systems/` has their generators.
 
@@ -175,30 +180,35 @@ abelian subgroups of rank at most 6.  What is new for the order 3^9:
   the Sylow 3-subgroup of a row of these tables, P has no candidate
   (`FS39_ExtraspecialExcluded` in `scripts/tables27.g`).  This settles the
   candidate 3^{1+6}_+ of the Sylow 3-subgroup of Omega_7(3).
-* **Lists of Borel subgroups computed beforehand.**  For the groups of
+* **Lists of Borel subgroups computed beforehand.**  For some groups of
   rank 6 the quotient of Aut(S) by its largest normal 3-subgroup contains
-  GL_4(3), and the classes of its 3'-subgroups (1183 classes for seven of
-  the groups) are found with conjugacy tests in a permutation group whose
-  time depends on the state of the random sources: 70 seconds in a fresh
-  process, more than 40 minutes inside Stage 2 for the groups `r6c4.8` and
-  `r6c4.33`.  For these the list was computed in a process of its own and
-  stored (`data/borels/<label>.g`, `FS_Options.borelListFile`);
-  `FS39_RunStage2` reads such a file if it exists.
+  GL_4(3), and the classes of its 3'-subgroups (1183 classes for `r6c4.7`
+  and `r6c4.33`) are found with conjugacy tests in a permutation group
+  whose time depends on the state of the random sources: for `r6c4.33` 74
+  seconds in a fresh process, but not finished after 40 minutes inside
+  Stage 2.  There the list was computed in a process of its own and stored
+  (`data/borels/<label>.g`, `FS_Options.borelListFile`); `FS39_RunStage2`
+  reads such a file if it exists.  For `r6c4.8`, where this quotient is
+  twice as large, neither way came to an end.
 * The systems are stored with generators (`data/systems/<label>.g`,
   `FS39_SystemFromData` in `scripts/stage2.g`), as for the order 7^6.
 
 ## What is not covered, and why
 
-* **The other families.**  Stage 1a needs 1.2 seconds per group for the
-  groups of rank 2 and 2 to 4 seconds for the larger ranks (one core).  The
-  families of p-class 5 not treated, of rank 4 (27 607 groups) and rank 3
-  (126 766 groups, among them the Sylow 3-subgroups of PSp_6(3) and
-  Omega_7(3)), would take about 20 and 100 CPU hours; the families of
+* **The other families.**  Stage 1a needs 1.1 to 1.6 seconds per group for
+  the groups of rank 2, 3 and 4 and 2 to 5 seconds for the ranks 5 and 6
+  (one core); between 7 and 50 per cent of the groups of rank at least 3
+  survive it, and Stage 1b and Stage 2 then need between a few seconds and
+  85 minutes per group.  The families of p-class 5 not treated, of rank 4
+  (27 607 groups) and rank 3 (126 766 groups, among them the Sylow
+  3-subgroups of PSp_6(3) and Omega_7(3)), would take about 12 and 50 CPU
+  hours for Stage 1a alone; the families of
   p-class 2, 3 and 4 have between 66 667 and 3.7 * 10^9 groups, except the
   two of rank 7 (1713 and 47 groups), for which the groups were not
   obtained (anupq did not finish for the parents of the 47 groups in half
   an hour, and the 1713 are the descendants of step size 2 of the
   elementary abelian group of order 3^7).
+* **The group `r6c4.8`** is not decided (see the result above).
 * **The library of GRPS39** was not used (see above), so the groups are
   identified by their parents and their position among the descendants
   computed by anupq, not by GRPS39 numbers.

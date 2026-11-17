@@ -18,6 +18,8 @@ def short(e):
     typ, ns, idx, out, order = m.groups()
     typ = re.sub(r"\(\|Z\|=(\d+), cl (\d+), exp (\d+), rank (\d+), \|E'\|=(\d+), \|Phi\|=(\d+)\)", r'(|Z|=\1, class \2, exp \3, rank \4)', typ)
     out = out.replace('PSL(3,2)', 'L2(7)')
+    if out == 'order 511056' and order == '511056':
+        out = 'GL(2,27)'          # SL(2,27).C26 of the table data/gl6_27_table.g; too large for StructureDescription
     s = typ
     if ns != '1':
         s += ' (x%s)' % ns

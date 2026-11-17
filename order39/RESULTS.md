@@ -56,7 +56,7 @@ Syl_3(PSL_3(27)) = UT_3(27); rank 6, p-class 2, class 2, |Z| = 27, exponent 3
 
 | no. | Out_F(S) | essential subgroups E (number of S-classes): Out_F(E) [order] |
 |-----|----------|------------------|
-| 1 | 676 (C26 x C26) | 3^6: order 511056 [511056]; 3^6: order 511056 [511056] |
-| 2 | 1352 (C13 x (C13 : D8)) | 3^6 (x2): order 511056 [511056] |
+| 1 | 676 (C26 x C26) | 3^6: GL(2,27) [511056]; 3^6: GL(2,27) [511056] |
+| 2 | 1352 (C13 x (C13 : D8)) | 3^6 (x2): GL(2,27) [511056] |
 
 Total: 11 systems on 3 groups.
