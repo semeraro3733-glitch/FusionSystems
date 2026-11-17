@@ -89,6 +89,13 @@ def main():
         w = line.split()
         if len(w) == 3 and w[0] in ('small', 'units'):
             queue.append((w[0], int(w[1]), int(w[2])))
+    excluded = {}
+    ex = os.path.join(d, 'scripts', 'excluded_parents.txt')
+    if os.path.exists(ex):
+        for line in open(ex):
+            w = line.split()
+            if len(w) >= 2:
+                excluded.setdefault(w[0], set()).add(tuple(int(x) for x in w[1].split('#')))
     donefile = os.path.join(d, 'logs', 'campaign3_done.txt')
     done = set(l.strip() for l in open(donefile)) if os.path.exists(donefile) else set()
     out = []
@@ -99,13 +106,15 @@ def main():
     for kind, r, c in queue:
         fam = 'r%dc%d' % (r, c)
         n = sum(x[2] for x in cm[r - 1][c - 1])
+        nex = sum(x[2] for x in cm[r - 1][c - 1] if (x[0], x[1]) in excluded.get(fam, ()))
         t1, s1, e1 = stage1a_counts(d, fam)
         n1b, s1b = stage1b_counts(d, fam)
         d2, sy, withsys, inc = stage2_counts(d, fam)
         if '2 ' + fam in done: state = 'finished'
         elif '1a ' + fam in done: state = 'Stage 1b/2 running'
-        elif t1 > 0: state = 'Stage 1a running (%.1f%%)' % (100.0 * t1 / n)
+        elif t1 > 0: state = 'Stage 1a running (%.1f%%)' % (100.0 * t1 / (n - nex))
         else: state = 'queued'
+        if nex: state += '; %d groups (descendants of %s) cannot be generated' % (nex, ', '.join('%d#%d' % x for x in sorted(excluded[fam])))
         if e1: state += ', %d errors' % e1
         if inc: state += ', %d incomplete' % inc
         out.append('| %s (rank %d, p-class %d) | %d | %d | %d | %s | %s | %s | %s |'
