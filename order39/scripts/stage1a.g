@@ -15,6 +15,13 @@
 ##
 Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/common.g" ) );
 Read( Concatenation( FS39_REPO, "/order38/scripts/reduce.g" ) );
+# reduce.g reads the look-up tables (GL_n(3) tables, fingerprints) from the absolute path
+# /home/user/FusionSystems/order38/data and silently goes on without them if the path is
+# missing, which makes Stage 1a weaker (on a sample of r3c4, 53 instead of 3 survivors of
+# 1047 groups, observed by a helper session).  So check that they were read.
+if FS38_FingerprintSets = fail or ForAny( [ 2 .. 6 ], n -> not IsBound( FS38_GLTables[n] ) ) then
+    Error( "Stage 1a: the look-up tables of order38/data were not read; the path /home/user/FusionSystems must exist (see scripts/restart.sh)" );
+fi;
 
 FS39_RunStage1a := function( r, c, a, step, b, file )
     local fam, idx, S, res, t, line, old;
