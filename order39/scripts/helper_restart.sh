@@ -21,6 +21,12 @@ fi
 if [ ! -x /usr/local/bin/gap ]; then
   cp "$DIR/../order38/scripts/gap_wrapper.sh" /usr/local/bin/gap && chmod +x /usr/local/bin/gap && echo "installed /usr/local/bin/gap"
 fi
+# the scripts of ../order38 read their look-up tables (GL(n,3) tables, fingerprints) and each other
+# by the absolute path /home/user/FusionSystems; without it Stage 1a silently runs without the
+# tables (reduce.g only reads them if they exist) and Stage 1b and Stage 2 fail
+REPO=$(cd "$DIR/.." && pwd)
+if [ ! -e /home/user/FusionSystems ]; then ln -s "$REPO" /home/user/FusionSystems && echo "linked /home/user/FusionSystems -> $REPO"; fi
+[ "$(cd /home/user/FusionSystems && pwd -P)" = "$(cd "$REPO" && pwd -P)" ] || { echo "/home/user/FusionSystems is not this clone: stop"; exit 1; }
 mkdir -p "$DIR/work/$FAM" "$DIR/logs"
 if [ ! -f "$DIR/work/$FAM/units.txt" ]; then
   cp "$DIR/data/stage1a/${FAM}_units.txt" "$DIR/work/$FAM/units.txt" && echo "restored work/$FAM/units.txt"
