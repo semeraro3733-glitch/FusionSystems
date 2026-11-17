@@ -21,10 +21,10 @@ the groups of order 7^6 (`order76/README.md` in the repository).
   `FS_Diagnostics.rejectedByCompleteTest` counts the candidate systems
   which pass the first stage and fail the second.  No such system occurred
   in the classifications recomputed with this version (orders 3^4, 3^5,
-  7^3, 7^4, 7^5, 7^6), nor in the rerun of Stage 2 for the 16 groups of
+  7^3, 7^4, 7^5, 7^6), nor in the reruns of Stage 2 for the 16 groups of
   order 3^8 with fusion systems, whose classification had been computed
   with the old test: the same 305 systems
-  (`order76/validation/3_8_recheck`).
+  (`order76/validation/3_8_recheck`, `3_8_recheck_final`).
 * **Speed of the saturation test.**  `HasSurjectivityProperty` computed
   Aut(V) again for every overgroup V of P in N_S(P), for every P and every
   candidate system (64 of the 77 seconds of one test on
@@ -41,7 +41,8 @@ the groups of order 7^6 (`order76/README.md` in the repository).
   `PCore`; the two were compared on the systems of the orders 7^3, 7^4,
   7^5).  A test on 7^{1+2}_+ x 7^{1+2}_+ now takes 4 to 8 seconds once the
   automorphism groups of the class representatives are known; the 16
-  groups of order 3^8 took 94 minutes instead of 572.
+  groups of order 3^8 took 61 minutes instead of 572
+  (`order76/validation/3_8_recheck_final`).
 * **Registry of S-classes** (`FS_ClassRegistry`, `FS_RegistryPosition`,
   `FS_KeyOf`): the subgroups of S met by the lazy fusion graphs of all
   candidate systems on S are identified through an integer key of their

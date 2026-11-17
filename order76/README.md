@@ -17,11 +17,6 @@ the package").
 with O_7(F) = 1 and O^7(F) = F, and there are 273 such systems up to
 isomorphism.**
 
-(Status of this commit: Stage 2 is finished for 110 of the 111 groups
-which survive Stage 1; for the last one, SmallGroup(7^6,65), 6400 of its
-6437 Borel subgroups have been treated, without a system so far.  The
-numbers above assume that this group carries no system.)
-
 | SmallGroup(7^6, . ) | S | systems | \|Out_F(S)\| (number of systems) |
 |-----|---|---------|----------------------------------|
 | 262 | 7^{1+2}_+ x 7^{1+2}_+ | 142 | 144, 216, 288 (4), 324, 432 (7), 576 (8), 648 (5), 864 (17), 1152 (9), 1296 (13), 1728 (17), 2304 (8), 2592 (15), 3456 (11), 4608 (5), 5184 (10), 6912 (3), 9216 (3), 10368 (3), 18432 |
@@ -297,7 +292,7 @@ at least as many systems as there are products
 (`validation/7_6/product_check.txt`), and constructs the products as fusion
 systems on SmallGroup(7^6,262), tests that they are saturated with O_7 = 1
 and O^7 = F and compares their signatures with the formula
-(`validation/7_6/product_signatures.g`).
+(`validation/7_6/product_signatures.g`): all 91 products pass.
 
 **Two runs for SmallGroup(7^6,262).**  A first run for this group (one
 process, the package before the last changes, another list of
@@ -309,13 +304,14 @@ Borel subgroups, when it had treated all those of order at most 648.  Its
 **The final version of the package.**  The package was changed while the
 classification was running (see below), and the groups were treated with
 different intermediate versions.  With the final version Stage 2 was run
-again on the groups 773, 780, 794, 807 of order 7^6 and 32, 37 of order
-7^5: the same numbers of systems with the same signatures
+again on the groups 302, 773, 780, 794, 807 of order 7^6 and 32, 37 of
+order 7^5: the same numbers of systems with the same signatures
 (`validation/7_6/rerun_final_code.txt`, `validation/7_5/rerun_final_code.txt`,
-`scripts/compare_stage2_runs.py`); the groups 65, 262 and 302 were treated
-with (almost) the final version.  The rerun of Stage 2 for the 16 groups
-of order 3^8 with the final version is in `validation/3_8_recheck_final`
-(13 of the 16 groups at the time of this commit).
+`scripts/compare_stage2_runs.py`); the groups 65 and 262 were treated
+with the final version (65 before the last change, which concerns only
+the description of the systems found).  Stage 2 for the 16 groups of order
+3^8 was also run once more with the final version: again the 305 systems,
+in 61 minutes (`validation/3_8_recheck_final/comparison.txt`).
 
 **Other checks.**
 
@@ -369,7 +365,8 @@ core):
 | closures of Out(P) for |P| = 7^5, Out(P)/O_7 = GL_2(7) x GL_2(7) or CSp_4(7) | did not finish | 6 s, 5 min (`closures_nonabelian.g`) |
 | saturation test of one candidate system on 7^{1+2}_+ x 7^{1+2}_+ (complete test) | 77 s | 4 - 8 s |
 | Stage 2 for one Borel subgroup of UT_3(49) (one system) | 75 - 160 s | 27 - 50 s |
-| Stage 2 of `../order38` for the 16 groups of order 3^8 with fusion systems | 572 min (weaker saturation test) | 94 min (complete test) |
+| Stage 2 of `../order38` for the 16 groups of order 3^8 with fusion systems | 572 min (weaker saturation test) | 61 min (complete test; 94 min before the last changes) |
+| Stage 2 for SmallGroup(7^6,773), 780, 794, 807 (version at the first run / final version) | 814, 403, 232, 667 s | 345, 236, 179, 465 s |
 | `AllFusionSystems` on all groups of order 3^5 (`run_regression.sh 243`) | 102 s | 75 s |
 
 **The saturation test** was the bottleneck for 7^{1+2}_+ x 7^{1+2}_+
