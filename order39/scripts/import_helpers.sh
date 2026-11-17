@@ -27,4 +27,23 @@ for fam in r3c4 r5c4; do
     [ "$f" = "$gz" ] && { n=$((n + 1)); echo "$fam ${f%.txt.gz} imported $(date -u)" >> order39/logs/imported_units.txt; }
   done
   echo "$fam: $n units imported, $same identical to local ones, $diff different"
+  R=${fam#r}; C=${R#*c}; R=${R%c*}
+  # Stage 1b lines of the helper (merged only while no Stage 1b run of this family is active here)
+  if git cat-file -e "FETCH_HEAD:order39/data/stage1b/${fam}_helper.txt" 2>/dev/null; then
+    if pgrep -f "run_stage1b(_par)?\.sh $R $C" > /dev/null; then
+      echo "$fam: Stage 1b running here, helper Stage 1b lines not merged now"
+    else
+      out="order39/data/stage1b/$fam.txt"
+      { [ -f "$out" ] && cat "$out"; git show "FETCH_HEAD:order39/data/stage1b/${fam}_helper.txt"; } | sort -t';' -k1,1n -u > "$out.tmp" && mv "$out.tmp" "$out"
+      git show "FETCH_HEAD:order39/data/stage1b/${fam}_helper.txt" > "order39/data/stage1b/${fam}_helper.txt"
+      echo "$fam: Stage 1b lines merged, $(wc -l < "$out") lines in $out"
+    fi
+  fi
+  # Stage 2 logs and systems of the helper (local files are never overwritten)
+  before=$(ls order39/logs/stage2_$fam.*_result.log 2>/dev/null | wc -l)
+  git archive FETCH_HEAD order39/logs 2>/dev/null | tar -x --skip-old-files --wildcards "order39/logs/stage2_$fam.*" 2>/dev/null
+  git archive FETCH_HEAD order39/data/systems 2>/dev/null | tar -x --skip-old-files --wildcards "order39/data/systems/$fam.*" 2>/dev/null
+  git archive FETCH_HEAD order39/logs 2>/dev/null | tar -x --skip-old-files --wildcards "order39/logs/snapshot_helper*" 2>/dev/null
+  after=$(ls order39/logs/stage2_$fam.*_result.log 2>/dev/null | wc -l)
+  echo "$fam: $((after - before)) Stage 2 results imported ($after in all)"
 done
