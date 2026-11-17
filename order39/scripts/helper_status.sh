@@ -1,0 +1,16 @@
+#!/bin/sh
+# One-screen status of the helper for the r3c4 family (scripts/run_units_helper.sh).
+DIR=$(cd "$(dirname "$0")/.." && pwd)
+FAM=${1:-r3c4}; OUTD="$DIR/data/stage1a/$FAM"; WORK="$DIR/work/$FAM"
+echo "== $(date -u)  up $(uptime -p 2>/dev/null)  load $(cut -d' ' -f1-3 /proc/loadavg)"
+echo "== memory: $(free -m | awk 'NR==2 {print $3 " MB used, " $7 " MB available"}');  disk: $(df -h "$DIR" | awk 'NR==2 {print $4 " free"}')"
+echo "== runner: $(pgrep -f 'sh scripts/run_units_helper.sh' | wc -l) shell processes, $(pgrep -f 'FS39_RunUnit' | wc -l) GAP processes; loop: $(pgrep -f 'sh scripts/helper_loop.sh' | wc -l)"
+echo "== in progress:"; for f in "$WORK"/u[0-9]*.txt; do case "$f" in *_codes.txt) continue;; esac; [ -f "$f" ] && echo "   $(basename "$f" .txt): $(wc -l < "$f") lines"; done
+NU=$(wc -l < "$WORK/units.txt"); ND=$(ls "$OUTD"/u*.txt.gz 2>/dev/null | wc -l)
+echo "== units done here: $ND of $NU; floor $(cat "$WORK/floor" 2>/dev/null || echo 1)"
+if [ "$ND" -gt 0 ]; then
+  zcat "$OUTD"/u*.txt.gz | awk -F';' '{n++; t+=$NF; if ($2=="survive") s++; if ($2=="error") e++} END {printf "== %d groups, %d survive (%.1f%%), %d errors, mean %.2f s per group, %.1f CPU hours\n", n, s, 100*s/n, e, t/n/1000, t/3.6e6}'
+fi
+echo "== log (last 4):"; tail -4 "$DIR/logs/units_${FAM}_helper.log" 2>/dev/null
+grep -h "timeout\|giving up\|failed\|no result" "$DIR/logs/units_${FAM}_helper.log" 2>/dev/null | tail -3
+echo "== loop log (last 2):"; tail -2 "$DIR/logs/helper_loop.log" 2>/dev/null
