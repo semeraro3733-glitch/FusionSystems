@@ -25,8 +25,8 @@ for r in order39/logs/stage2_$FAM.*_result.log; do
   [ -f "${base}_ckpt.txt" ] && git add -f "${base}_ckpt.txt"
 done
 for f in order39/data/systems/$FAM.*.g; do [ -f "$f" ] && git add -f "$f"; done
-grep "^$FAM\." order39/logs/stage2_unfinished.txt > "order39/logs/snapshot_helper/stage2_unfinished_${FAM}_helper.txt" 2>/dev/null
-[ -f order39/logs/helper_follow.log ] && cp order39/logs/helper_follow.log order39/logs/snapshot_helper/
+grep -q "^$FAM\." order39/logs/stage2_unfinished.txt 2>/dev/null && grep "^$FAM\." order39/logs/stage2_unfinished.txt > "order39/logs/snapshot_helper/stage2_unfinished_${FAM}_helper.txt"
+[ -s order39/logs/helper_follow.log ] && cp order39/logs/helper_follow.log order39/logs/snapshot_helper/
 git add -f order39/logs/snapshot_helper order39/scripts/run_units_helper.sh order39/scripts/helper_*.sh \
     "order39/data/stage1a/${FAM}_units.txt" 2>/dev/null
 if git diff --cached --quiet; then echo "nothing to commit"; else
