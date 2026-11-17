@@ -39,3 +39,19 @@ order76/dist/
 order39/**/*.run
 order39/work/
 order39/logs/*.out
+# live outputs of the running campaign in order39 (they change all the time); finished results
+# and snapshots of the logs are committed by order39/scripts/publish.sh at the periodic checks
+order39/data/stage1a/*_part*of*.txt
+order39/data/stage1b/*_part*of*.txt
+order39/data/stage1a/*/u*
+order39/logs/stage2_*.log
+order39/logs/stage2_*_ckpt.txt
+order39/logs/campaign3.log
+order39/logs/campaign3_done.txt
+order39/logs/family_runs.txt
+order39/logs/units_*.log
+order39/logs/stage1a_done.txt
+order39/logs/stage1b_done.txt
+order39/logs/stage2_done.txt
+order39/logs/stage2_unfinished.txt
+order39/logs/follow_done.txt

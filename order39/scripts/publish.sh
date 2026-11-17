@@ -1,0 +1,51 @@
+#!/bin/sh
+# Publish the state of the second campaign at a periodic check: the live outputs of the running
+# processes are git-ignored (see ../.gitignore); this script commits the finished results (Stage 2
+# groups with a result line: result, log and checkpoint; finished units of Stage 1a; new files in
+# data/), snapshots of the campaign logs (logs/snapshot/), and the progress table of README.md,
+# then pushes the work branch.  With --ff-default the default branch is fast-forwarded as well
+# (at milestones).
+#   usage: sh scripts/publish.sh [--ff-default] [message]
+DIR=$(cd "$(dirname "$0")/.." && pwd)
+cd "$DIR/.."
+FF=0; [ "$1" = "--ff-default" ] && { FF=1; shift; }
+MSG=${1:-"order39: progress of the second campaign"}
+BR=claude/order39-remaining; DEF=claude/magma-fusion-systems-fast-5tza3s
+for r in order39/logs/stage2_*_result.log; do
+  [ -s "$r" ] || continue
+  base=${r%_result.log}
+  git add -f "$r"
+  [ -f "$base.log" ] && git add -f "$base.log"
+  [ -f "${base}_ckpt.txt" ] && git add -f "${base}_ckpt.txt"
+done
+for f in order39/data/stage1a/*/u*.txt.gz order39/data/stage1a/*/u*_codes.txt; do
+  [ -f "$f" ] && git add -f "$f"
+done
+mkdir -p order39/logs/snapshot
+for f in campaign3.log campaign3_done.txt family_runs.txt stage1a_done.txt stage1b_done.txt stage2_done.txt stage2_unfinished.txt follow_done.txt; do
+  [ -f "order39/logs/$f" ] && cp "order39/logs/$f" order39/logs/snapshot/
+done
+for f in order39/logs/units_*.log; do [ -f "$f" ] && cp "$f" order39/logs/snapshot/; done
+python3 order39/scripts/progress.py --update-readme > /dev/null
+git add order39/README.md order39/logs/snapshot order39/data order39/scripts .gitignore
+if git diff --cached --quiet; then echo "nothing to commit"; else
+  git commit -q -m "$MSG
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01N9s5qv14VYYxxEfano5Ev5"
+fi
+for i in 1 2 3 4; do
+  git push -q origin "$BR" 2>&1 | grep -v "^remote:"
+  git ls-remote origin "refs/heads/$BR" | grep -q "$(git rev-parse HEAD)" && { echo "pushed $BR at $(git rev-parse --short HEAD)"; break; }
+  sleep $((2 * i))
+done
+if [ "$FF" = 1 ]; then
+  git fetch -q origin "$DEF"
+  if git merge-base --is-ancestor "origin/$DEF" HEAD; then
+    git push -q origin "HEAD:$DEF" 2>&1 | grep -v "^remote:"
+    echo "default branch fast-forwarded to $(git rev-parse --short HEAD)"
+  else
+    echo "default branch has other commits: not fast-forwarded"
+  fi
+fi
+git status --short | head -5
