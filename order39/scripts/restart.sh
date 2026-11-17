@@ -20,3 +20,8 @@ if [ ! -s logs/stage2_r6c4.8_result.log ] && ! pgrep -f 'FS39_RunStage2\( 6, 4, 
   MEM=7g TLIMIT=172800 nohup sh scripts/run_stage2.sh 6 4 8 > /dev/null 2>&1 &
   echo "restarted Stage 2 of r6c4.8"
 fi
+# Stage 2 of the known groups 5 and 6 after r6c4.8
+if ! pgrep -f 'run_known_chain.sh' > /dev/null && { [ ! -s logs/stage2_known.5_result.log ] || [ ! -s logs/stage2_known.6_result.log ]; }; then
+  nohup sh scripts/run_known_chain.sh > /dev/null 2>&1 &
+  echo "restarted the Stage 2 chain of the known groups 5 and 6"
+fi

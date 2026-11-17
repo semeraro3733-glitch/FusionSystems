@@ -12,6 +12,27 @@ and 3^{1+2}_+ x UT_3(9) have p-class 2, rank 6 and order 3^9, and carry systems 
 products of systems on the factors).  At order 3^8 none of the 16 groups with systems has
 p-class 2 (`order38`).
 
+## Conjecture (from the data at orders 3^3 to 3^8)
+
+**A 3-group `S` of p-class 2 carries a saturated fusion system `F` with `O_3(F) = 1` and
+`O^3(F) = F` only if `S` is a direct product of groups `UT_3(3^k)`** (Sylow 3-subgroups of
+`PSL_3(3^k)`; `UT_3(3) = 3^{1+2}_+`).  For order 3^9 this leaves exactly `UT_3(27)`,
+`UT_3(3) x UT_3(9)` and `UT_3(3)^3`, all of rank 6; the families of rank 4, 5, 7 and 8 would
+carry no systems.
+
+Evidence (`small_orders.g`, `small_order_3_<n>.txt`; all groups of p-class 2):
+
+| order | p-class 2 groups | survive Stage 1a | with systems |
+|---|---:|---:|---|
+| 3^4 | 7 | 0 | none |
+| 3^5 | 24 | 0 | none |
+| 3^6 | 103 | 3 | SmallGroup(729,453) = `UT_3(3)^2` (21 systems), SmallGroup(729,469) = `UT_3(9)` (5 systems) |
+| 3^7 | 1565 | 7 | none |
+| 3^8 | (all groups, `order38`) | | none of the 16 groups with systems has p-class 2 |
+| 3^9 | rank 8 (12 groups), rank 3 (1 group): none | | `UT_3(27)`: 2 systems (`known.3`); `UT_3(3) x UT_3(9)`, `UT_3(3)^3`: `known.5`, `known.6` (Stage 2 queued) |
+
+(Orders 3^7 and 3^8 are not multiples of 3, as the conjecture requires, and 3^4, 3^5 neither.)
+
 ## Setting and notation
 
 `S` of order 3^9 with `Phi(S) <= Z(S)` and `Phi(S)` elementary abelian; `d` its rank, `V = S/Phi(S)`
