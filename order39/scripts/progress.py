@@ -1,0 +1,135 @@
+#!/usr/bin/env python3
+"""The progress table of the second campaign (README.md, between <!-- progress:begin --> and
+<!-- progress:end -->), from the logs and data files.
+
+For each family of scripts/campaign3_queue.txt: the number of groups (GRPS39 metadata), the number
+treated by Stage 1a so far (finished units, partial units, or the part files of a small family), the
+survivors of Stage 1a and Stage 1b, the groups finished by Stage 2 and the systems found, and the
+state.  Also the groups of the earlier campaign whose Stage 2 is still open.
+
+usage: progress.py [--update-readme] [DIR]
+"""
+import os, re, sys, glob, gzip, time
+
+def class_matrix(d):
+    text = open(os.path.join(d, 'data', 'grps39_class_matrix.g')).read()
+    text = re.sub(r'#.*', '', text)
+    m = re.search(r'GRPS39_CLASS_MATRIX\s*:=\s*(\[.*?\]);', text, re.S)
+    return eval(m.group(1).replace('\n', ' '))
+
+def nlines(path):
+    try:
+        with open(path, 'rb') as f:
+            return sum(1 for _ in f)
+    except OSError:
+        return 0
+
+def stage1a_counts(d, fam):
+    """(treated, survive, errors) for the family so far"""
+    treated = surv = err = 0
+    udir = os.path.join(d, 'data', 'stage1a', fam)
+    if os.path.isdir(udir):
+        log = os.path.join(d, 'logs', 'units_%s.log' % fam)
+        if os.path.exists(log):
+            for line in open(log):
+                m = re.match(r'u\d+: done \((\d+) groups, (\d+) survive\)', line)
+                if m:
+                    treated += int(m.group(1)); surv += int(m.group(2))
+        for f in glob.glob(os.path.join(d, 'work', fam, 'u*.txt')):
+            if re.search(r'u\d+\.txt$', f):
+                for line in open(f):
+                    w = line.split(';')
+                    treated += 1
+                    if len(w) > 1 and w[1] == 'survive': surv += 1
+                    if len(w) > 1 and w[1] == 'error': err += 1
+        for f in glob.glob(os.path.join(udir, 'u*.txt.gz')):
+            with gzip.open(f, 'rt') as g:
+                for line in g:
+                    if ';error;' in line: err += 1
+        return treated, surv, err
+    files = glob.glob(os.path.join(d, 'data', 'stage1a', fam + '_part*of*.txt'))
+    if not files and os.path.exists(os.path.join(d, 'data', 'stage1a', fam + '.txt')):
+        files = [os.path.join(d, 'data', 'stage1a', fam + '.txt')]
+    for f in files:
+        for line in open(f):
+            w = line.split(';')
+            treated += 1
+            if len(w) > 1 and w[1] == 'survive': surv += 1
+            if len(w) > 1 and w[1] == 'error': err += 1
+    return treated, surv, err
+
+def stage1b_counts(d, fam):
+    f = os.path.join(d, 'data', 'stage1b', fam + '.txt')
+    n = s = 0
+    for g in [f] + glob.glob(os.path.join(d, 'data', 'stage1b', fam + '_part*of*.txt')):
+        if os.path.exists(g):
+            for line in open(g):
+                w = line.split(';')
+                n += 1
+                if len(w) > 1 and w[1] == 'survive': s += 1
+    return n, s
+
+def stage2_counts(d, fam):
+    done = 0; systems = 0; withsys = []; inc = 0
+    for f in glob.glob(os.path.join(d, 'logs', 'stage2_%s.*_result.log' % fam)):
+        line = open(f).read().strip()
+        if not line: continue
+        w = line.split(';', 3)
+        done += 1; systems += int(w[1])
+        if int(w[1]) > 0: withsys.append(w[0])
+        if line.endswith(';INCOMPLETE'): inc += 1
+    return done, systems, sorted(withsys), inc
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith('--')]
+    d = args[0] if args else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+    cm = class_matrix(d)
+    queue = []
+    for line in open(os.path.join(d, 'scripts', 'campaign3_queue.txt')):
+        w = line.split()
+        if len(w) == 3 and w[0] in ('small', 'units'):
+            queue.append((w[0], int(w[1]), int(w[2])))
+    donefile = os.path.join(d, 'logs', 'campaign3_done.txt')
+    done = set(l.strip() for l in open(donefile)) if os.path.exists(donefile) else set()
+    out = []
+    out.append('Last update: %s UTC.' % time.strftime('%d %B %Y, %H:%M', time.gmtime()))
+    out.append('')
+    out.append('| family | groups | Stage 1a done | survive 1a | survive 1b | Stage 2 done | systems | state |')
+    out.append('|---|---:|---:|---:|---:|---:|---:|---|')
+    for kind, r, c in queue:
+        fam = 'r%dc%d' % (r, c)
+        n = sum(x[2] for x in cm[r - 1][c - 1])
+        t1, s1, e1 = stage1a_counts(d, fam)
+        n1b, s1b = stage1b_counts(d, fam)
+        d2, sy, withsys, inc = stage2_counts(d, fam)
+        if '2 ' + fam in done: state = 'finished'
+        elif '1a ' + fam in done: state = 'Stage 1b/2 running'
+        elif t1 > 0: state = 'Stage 1a running (%.1f%%)' % (100.0 * t1 / n)
+        else: state = 'queued'
+        if e1: state += ', %d errors' % e1
+        if inc: state += ', %d incomplete' % inc
+        out.append('| %s (rank %d, p-class %d) | %d | %d | %d | %s | %s | %s | %s |'
+                   % (fam, r, c, n, t1, s1, s1b if n1b else '', d2 if (n1b or d2) else '',
+                      ('%d on %s' % (sy, ', '.join(withsys))) if sy else ('0' if d2 else ''), state))
+    out.append('')
+    # the group of the first campaign which was not decided
+    r = os.path.join(d, 'logs', 'stage2_r6c4.8_result.log')
+    ck = os.path.join(d, 'logs', 'stage2_r6c4.8_ckpt.txt')
+    if os.path.exists(r) and os.path.getsize(r) > 0:
+        w = open(r).read().strip().split(';', 3)
+        out.append('`r6c4.8` (undecided in the first campaign): Stage 2 finished, %s systems.' % w[1])
+    elif os.path.exists(ck):
+        nb = sum(1 for l in open(ck) if l.startswith('E '))
+        tot = re.match(r'H (\d+)', open(ck).readline())
+        out.append('`r6c4.8` (undecided in the first campaign): Stage 2 running, %d of %s Borel subgroups done.' % (nb, tot.group(1) if tot else '?'))
+    text = '\n'.join(out)
+    if '--update-readme' in sys.argv:
+        p = os.path.join(d, 'README.md')
+        s = open(p).read()
+        a = '<!-- progress:begin -->'; b = '<!-- progress:end -->'
+        i = s.index(a) + len(a); j = s.index(b)
+        s = s[:i] + '\n' + text + '\n' + s[j:]
+        open(p, 'w').write(s)
+    print(text)
+
+main()
