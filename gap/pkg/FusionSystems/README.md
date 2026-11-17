@@ -101,6 +101,8 @@ O^p(F) = F) and the fusion system of the starting group is recovered with
 | Sylow 3 of PSU(4,3), order 3^6 | `GroupFusionSystem( PSU(4,3), 3 )` | 13 | 126 s | the U4(3).X family (X ≤ D8), McL, McL.2, U6(2), ... |
 | all 1 396 077 groups of order 3^8 | `order38/` in the repository | 305 on 16 groups | about 700 CPU hours | with the reduction and look-up tables of `order38/scripts`; see `order38/paper/paper.pdf` |
 | all 860 groups of order 7^6 | `order76/` in the repository | 273 on 6 groups | about 10 CPU hours | version 1.2.0; with the reduction and look-up tables of `order76/scripts`; see `order76/README.md` and `order76/RESULTS.md` |
+| 21 867 groups of order 3^9 (all of rank 2, all of p-class at least 6, some small families) | `order39/` in the repository | 7 on 1 group | about 12 CPU hours | version 1.2.1; see `order39/README.md` |
+| Sylow 3 of PSp(6,3), of Omega(7,3) and of PSL(3,27), order 3^9 | `order39/` in the repository (`data/groups/known.txt`) | 3, 6, 2 | 7, 30, 2 min | PSp(6,3), PSp(6,3).2 and one more; Omega(7,3), Fi22, 2E6(2) and extensions by 2; PSL(3,27), PSL(3,27).2 (identified by structure only) |
 | Sylow 3 of PSp(4,9), order 3^8 | `SmallGroup( 6561, 704128 )` with the GL_6(3) tables of `order38/data` (option `candidates`, `order38/scripts/stage2.g`) | 25 | 4 min | 5 realised by PSp(4,9) and its extensions, 20 exotic (two Henke–Shpectorov) |
 | Sylow 5 of Alt(30), order 5^7 | `GroupFusionSystem( AlternatingGroup(30), 5 )` | 23 | 56 min (+ 13 s for the isomorphism test) | |Out_F(S)| = 8, 16, 32, 64; essentials 5^6 with 5^4 or 5^3; the automizer candidates of the abelian 5^6 come from the frame method; see `examples/logs/Alt30_p5.log` |
 
