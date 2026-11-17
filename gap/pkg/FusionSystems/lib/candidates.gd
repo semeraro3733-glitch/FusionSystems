@@ -18,13 +18,15 @@ DeclareGlobalFunction( "FS_AutBGenerators" );
 DeclareGlobalFunction( "FS_BorelCompatibleCandidates" );
 DeclareGlobalFunction( "FS_CandidatesFromClosures" );
 DeclareGlobalFunction( "FS_RestrictedClosureCandidates" );
+DeclareGlobalFunction( "FS_MaxenoughClosureCandidates" );
 DeclareGlobalFunction( "FS_OvergroupRestrictions" );
 DeclareGlobalFunction( "FS_CoreCompatible" );
 DeclareGlobalFunction( "FS_TransportCandidate" );
 
 BindGlobal( "FS_Options", rec( latticeBound := 500000, solvableLatticeBound := 10^6, perfectBound := 10^11, tupleBound := 200000, subsystemBound := 64, closureLatticeBound := 1200000, closureDescentBound := 10^12,
-    closureCosetBound := 200000, closureKeyCache := 4, classActionBound := 16,
-                               radicalLatticeBound := 500000, hallLatticeBound := 10^6, conjugateBound := 10^5, smallNormalizerBound := 2*10^5 ) );
+    closureCosetBound := 200000, closureConjCache := 128, closureKeyCache := 4, borelMethod := "auto", borelCoverBound := 20000, fullLatticeBound := 10^8, borelFilter := fail, autHandleHook := fail, lazyBorels := false, radicalTestByModule := true, borelListFile := fail, borelListTag := "", normalizerDegreeBound := 20000, classActionBound := 16,
+                               radicalLatticeBound := 500000, hallLatticeBound := 10^6, conjugateBound := 10^5, smallNormalizerBound := 2*10^5,
+                               saturationTest := "complete" ) );
 ## FS_Diagnostics.incomplete is set to true whenever an enumeration of
 ## automizer candidates is known to be incomplete (see FS_CandidatesInGroup);
 ## callers may reset it before and inspect it after a computation.

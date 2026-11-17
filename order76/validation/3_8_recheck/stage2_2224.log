@@ -1,0 +1,7 @@
+# Stage 2 for SmallGroup(6561,2224) (checkpoint /home/user/fusionsystems/order76/validation/3_8_recheck/stage2_2224_ckpt.txt)
+# 2 candidate essential subgroups from Stage 1a, orders [ 27, 9 ]
+# 5 Borel subgroups, 0 of them in the checkpoint (1309 ms)
+# 2 fusion systems (2011 ms)
+F: |Out_F(S)| = 2 (C2); essentials: 3^2 [1 S-class(es), N:E=3, Out_F(E) = SL(2,3) of order 24]
+F: |Out_F(S)| = 4 (C2 x C2); essentials: 3^2 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]
+DONE

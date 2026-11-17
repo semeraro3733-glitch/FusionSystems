@@ -1,0 +1,26 @@
+#!/bin/sh
+# Stage 2 for the given library numbers, one after the other (each in its own
+# GAP process; a finished id, with logs/stage2_<id>_result.log, is skipped).
+#   usage: sh scripts/run_stage2.sh id1 [id2 ...]        (P, N, FSDIR, MEM from the environment;
+#          DIV: a divisor of |Out_F(S)| forced by the automizer candidates, see FS76_OutFSDivisor in stage2.g;
+#          FILTER=true: the filter FS76_BorelFilterTwoEssentials for the Borel subgroups;
+#          LAZY=true: the Borel subgroups are formed in the model of Aut(S) only when they are treated;
+#          BOREL: FS_Options.borelMethod, "auto" (default), "cover", "latticecover" or "lattice";
+#          PERSIST=true: the list of the Borel subgroups is kept in logs/stage2_<id>_borels.g (see stage2.g);
+#          PART="r m": only the Borel subgroups number i with (i-1) mod m = r (needs PERSIST=true; a part
+#          with r > 0 waits for the list written by the part 0; then scripts/merge_parts.py and a run without PART))
+DIR=$(cd "$(dirname "$0")/.." && pwd)
+P=${P:-7}; N=${N:-6}; FSDIR=${FSDIR:-$DIR}; MEM=${MEM:-6g}; DIV=${DIV:-1}; FILTER=${FILTER:-false}; LAZY=${LAZY:-false}; BOREL=${BOREL:-auto}; PERSIST=${PERSIST:-false}; PART=${PART:-0 1}
+PR=${PART% *}; PM=${PART#* }
+mkdir -p "$FSDIR/logs" "$FSDIR/data/systems"
+for id in "$@"; do
+  [ -s "$FSDIR/logs/stage2_${id}_result.log" ] && continue
+  RUN="$FSDIR/logs/stage2_${id}.run"
+  if [ "$PM" -gt 1 ]; then
+    RUN="$FSDIR/logs/stage2_${id}_part${PR}of${PM}.run"
+    # the parts other than the first wait for the list of the Borel subgroups
+    if [ "$PR" -gt 0 ]; then while [ ! -s "$FSDIR/logs/stage2_${id}_borels.g" ]; do sleep 20; done; fi
+  fi
+  gap -q -b -o $MEM -l ";$DIR/../gap" -c 'FS76_P := '"$P"'; FS76_N := '"$N"'; FS76_DIR := "'"$FSDIR"'"; FS76_OutFSDivisor := '"$DIV"'; FS76_UseBorelFilter := '"$FILTER"'; FS76_LazyBorels := '"$LAZY"'; FS76_PersistBorels := '"$PERSIST"'; FS76_Part := [ '"$PR"', '"$PM"' ];' "$DIR/scripts/stage2.g" \
+      -c 'FS_Options.borelMethod := "'"$BOREL"'"; SetInfoLevel( InfoFusionSystems, 2 ); FS76_RunStage2( '"$id"' ); QUIT;' > "$RUN" 2>&1 < /dev/null
+done

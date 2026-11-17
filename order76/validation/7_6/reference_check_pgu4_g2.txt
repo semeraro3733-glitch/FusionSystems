@@ -1,0 +1,15 @@
+PGU4(7): library number 
+[ 780 ], saturated true, O_7(F) = 1: true, O^7(F) = F: true
+   |Out_F(S)| = 288 (C48 x C6); essentials: 7^4 [1 S-class(es), N:E=49, Out_F(\
+E) = PSL(2,49) . C12 of order 705600]; 7^{1+4}_+ (extraspecial, |E'|=7, |Phi|=\
+7) [1 S-class(es), N:E=7, Out_F(E) = C3 x ((C2 . (PSL(3,2) : C2) = SL(2,7) . C\
+2) : C8) of order 16128]
+   systems of the pipeline on SmallGroup(7^6,780) with this signature: 3 of 8
+G2(7): library number 
+[ 807 ], saturated true, O_7(F) = 1: true, O^7(F) = F: true
+   |Out_F(S)| = 36 (C6 x C6); essentials: 7^{1+4}_+ (extraspecial, |E'|=7, |Ph\
+i|=7) [1 S-class(es), N:E=7, Out_F(E) = GL(2,7) of order 2016]; 7^5 (|Z|=49, c\
+l 3, exp 7, rank 2, |E'|=343, |Phi|=343) [1 S-class(es), N:E=7, Out_F(E) = GL(\
+2,7) of order 2016]
+   systems of the pipeline on SmallGroup(7^6,807) with this signature: 1 of 29
+all reference systems found exactly once: false (355329 ms)

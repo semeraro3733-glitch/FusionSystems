@@ -1,0 +1,15 @@
+1;reject;|S:Z(S)| <= 7^2;1
+2;reject;|S:Z(S)| <= 7^2;0
+3;reject;|S:Z(S)| <= 7^2;0
+4;reject;|S:Z(S)| <= 7^2;0
+5;reject;|S:Z(S)| <= 7^2;0
+6;reject;|S:Z(S)| <= 7^2;0
+7;survive;[ 7, 3, 2, 7, 49, 49 ];[343,7,C7,false,false,2,98784][343,7,C7,true,true,3,33784128][343,7,C7,false,false,2,98784][343,7,C7,false,false,2,98784][343,7,C7,false,false,2,98784][343,7,C7,false,false,2,98784][343,7,C7,false,false,2,98784][343,7,C7,false,false,2,98784][49,7,C7,true,true,2,2016][49,7,C7,true,true,2,2016][49,7,C7,true,true,2,2016][49,7,C7,true,true,2,2016][49,7,C7,true,true,2,2016][49,7,C7,true,true,2,2016][49,7,C7,true,true,2,2016];451
+8;reject;characteristic subgroup of order 343 in all candidates;280
+9;survive;[ 7, 3, 2, 49, 49, 49 ];[343,7,C7,false,false,2,98784][49,7,C7,true,true,2,2016];277
+10;survive;[ 7, 3, 2, 49, 49, 49 ];[343,7,C7,false,false,2,98784][49,7,C7,true,true,2,2016];279
+11;reject;|S:Z(S)| <= 7^2;1
+12;reject;|S:Z(S)| <= 7^2;0
+13;reject;|S:Z(S)| <= 7^2;1
+14;reject;|S:Z(S)| <= 7^2;1
+15;reject;|S:Z(S)| <= 7^2;0

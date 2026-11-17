@@ -1,0 +1,26 @@
+# Stage 2 for SmallGroup(117649,773)
+# 3 candidate essential subgroups from Stage 1a, orders [ 16807, 16807, 16807 ]
+# 2 Aut(S)-classes (3 S-classes) of proto-essential subgroups of orders [ 16807, 16807 ] with [ 2, 2 ] candidates/closures
+# 452 Borel subgroups, 437 of them in the checkpoint (setup 63006 ms)
+# Borel 438/452 (|Out_F(S)| = 108): 1 systems (279204 ms)
+# Borel 439/452 (|Out_F(S)| = 108): 0 systems (430 ms)
+# Borel 440/452 (|Out_F(S)| = 144): 0 systems (489 ms)
+# Borel 441/452 (|Out_F(S)| = 144): 0 systems (479 ms)
+# Borel 442/452 (|Out_F(S)| = 144): 0 systems (101 ms)
+# Borel 443/452 (|Out_F(S)| = 144): 0 systems (134 ms)
+# Borel 444/452 (|Out_F(S)| = 144): 0 systems (2031 ms)
+# Borel 445/452 (|Out_F(S)| = 216): 0 systems (485 ms)
+# Borel 446/452 (|Out_F(S)| = 216): 0 systems (430 ms)
+# Borel 447/452 (|Out_F(S)| = 216): 0 systems (483 ms)
+# Borel 448/452 (|Out_F(S)| = 216): 0 systems (315 ms)
+# Borel 449/452 (|Out_F(S)| = 216): 1 systems (75780 ms)
+# Borel 450/452 (|Out_F(S)| = 216): 1 systems (71705 ms)
+# Borel 451/452 (|Out_F(S)| = 216): 1 systems (128547 ms)
+# Borel 452/452 (|Out_F(S)| = 432): 1 systems (86727 ms)
+# 5 fusion systems (813690 ms); systems rejected only by the complete saturation test in this run: 0
+F: |Out_F(S)| = 108 (C6 x C6 x C3); essentials: 7^{1+4}_+ (extraspecial, |E'|=7, |Phi|=7) [1 S-class(es), N:E=7, Out_F(E) = C3 x C3 x (SL(2,7) : C2) of order 6048]; 7^5 (|Z|=49, cl 2, exp 7, rank 3, |E'|=49, |Phi|=49) [1 S-class(es), N:E=7, Out_F(E) = C3 x C3 x (SL(2,7) : C2) of order 6048]; 7^5 (|Z|=49, cl 2, exp 7, rank 3, |E'|=49, |Phi|=49) [1 S-class(es), N:E=7, Out_F(E) = C3 x C3 x (SL(2,7) : C2) of order 6048]
+F: |Out_F(S)| = 216 (C3 x C6 x (C3 : C4)); essentials: 7^{1+4}_+ (extraspecial, |E'|=7, |Phi|=7) [1 S-class(es), N:E=7, Out_F(E) = C3 x ((SL(2,7) : C2) : S3) of order 12096]; 7^5 (|Z|=49, cl 2, exp 7, rank 3, |E'|=49, |Phi|=49) [2 S-class(es), N:E=7, Out_F(E) = C3 x C3 x (SL(2,7) : C2) of order 6048]
+F: |Out_F(S)| = 216 (C6 x C6 x S3); essentials: 7^{1+4}_+ (extraspecial, |E'|=7, |Phi|=7) [1 S-class(es), N:E=7, Out_F(E) = C3 x ((SL(2,7) : C2) x S3) of order 12096]; 7^5 (|Z|=49, cl 2, exp 7, rank 3, |E'|=49, |Phi|=49) [2 S-class(es), N:E=7, Out_F(E) = C3 x C3 x (SL(2,7) : C2) of order 6048]
+F: |Out_F(S)| = 216 (C6 x C6 x C6); essentials: 7^{1+4}_+ (extraspecial, |E'|=7, |Phi|=7) [1 S-class(es), N:E=7, Out_F(E) = C3 x C6 x (SL(2,7) : C2) of order 12096]; 7^5 (|Z|=49, cl 2, exp 7, rank 3, |E'|=49, |Phi|=49) [1 S-class(es), N:E=7, Out_F(E) = C3 x C6 x (SL(2,7) : C2) of order 12096]; 7^5 (|Z|=49, cl 2, exp 7, rank 3, |E'|=49, |Phi|=49) [1 S-class(es), N:E=7, Out_F(E) = C3 x C6 x (SL(2,7) : C2) of order 12096]
+F: |Out_F(S)| = 432 (C3 x C6 x ((C6 x C2) : C2)); essentials: 7^{1+4}_+ (extraspecial, |E'|=7, |Phi|=7) [1 S-class(es), N:E=7, Out_F(E) = C3 x (C3 : ((C2 . (PSL(3,2) : C2) = SL(2,7) . C2) : (C2 x C2))) of order 24192]; 7^5 (|Z|=49, cl 2, exp 7, rank 3, |E'|=49, |Phi|=49) [2 S-class(es), N:E=7, Out_F(E) = C3 x C6 x (SL(2,7) : C2) of order 12096]
+DONE

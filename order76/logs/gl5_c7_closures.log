@@ -1,0 +1,313 @@
+# (re)start
+GL(5,7), t of type [ 1 ]false
+  7186 invariant subspaces in 10 orbits
+  GL(4,7), t of type [ 1 ]false
+    220 invariant subspaces in 7 orbits
+    GL(3,7), t of type [ 1 ]false
+      16 invariant subspaces in 4 orbits
+      GL(2,7), t of type [ 1 ]false
+      GL(2,7), type [ 1 ]: 2 closures (lattice), orders [ [ 7, 1 ], [ 336, 1 ]\
+ ]
+      subspace of dimension 1: 2 closures
+      subspace of dimension 1: 0 closures
+      subspace of dimension 2: 0 closures
+      subspace of dimension 2: 2 closures
+      GL(1,7) wr S3: 0 closures
+      GammaL(1,343): 0 closures
+      Omega: 0 closures
+      class C6 no. 1 of order 216: 0 closures
+    GL(3,7), type [ 1 ]: 2 closures, orders [ [ 7, 1 ], [ 336, 1 ] ]
+    subspace of dimension 1: 2 closures
+    subspace of dimension 2: 2 closures
+    subspace of dimension 1: 0 closures
+    subspace of dimension 2: 0 closures
+    subspace of dimension 3: 0 closures
+    subspace of dimension 2: 2 closures
+    subspace of dimension 3: 2 closures
+    GL(1,7) wr S4: 0 closures
+    GammaL(2,49): 0 closures (recursion over the extension field)
+    Sp, maximal subgroup of class C2 of order 225792: 8 closures
+    Sp, maximal subgroup of class C2 of order 4032: 0 closures
+    Sp, maximal subgroup of class C3 of order 235200: 0 closures
+    Sp, maximal subgroup of class C3 of order 5376: 0 closures
+    Sp, maximal subgroup of class C9 of order 5040: 0 closures
+    Omega+: 0 closures
+    Omega-: 0 closures
+    class C9 no. 1 of order 51840: 0 closures
+  GL(4,7), type [ 1 ]: 2 closures, orders [ [ 7, 1 ], [ 336, 1 ] ]
+  subspace of dimension 1: 2 closures
+  subspace of dimension 2: 2 closures
+  subspace of dimension 3: 2 closures
+  subspace of dimension 1: 0 closures
+  subspace of dimension 2: 0 closures
+  subspace of dimension 3: 0 closures
+  subspace of dimension 4: 0 closures
+  subspace of dimension 2: 2 closures
+# (re)start
+GL(5,7), t of type [ 4, 3, 2, 1 ]false
+  4 invariant subspaces in 4 orbits
+  GL(4,7), t of type [ 3, 2, 1 ]false
+    3 invariant subspaces in 3 orbits
+    GL(3,7), t of type [ 2, 1 ]false
+      2 invariant subspaces in 2 orbits
+      GL(2,7), t of type [ 1 ]false
+      GL(2,7), type [ 1 ]: 2 closures (lattice), orders [ [ 7, 1 ], [ 336, 1 ]\
+ ]
+      subspace of dimension 1: 6 closures
+      subspace of dimension 2: 6 closures
+      GL(1,7) wr S3: 0 closures
+      GammaL(1,343): 0 closures
+      Omega: 8 closures
+      class C6 no. 1 of order 216: 0 closures
+    GL(3,7), type [ 2, 1 ]: 2 closures, orders [ [ 7, 1 ], [ 168, 1 ] ]
+    subspace of dimension 1: 6 closures
+    subspace of dimension 2: 42 closures
+    subspace of dimension 3: 6 closures
+    GL(1,7) wr S4: 0 closures
+    GammaL(2,49): 0 closures (recursion over the extension field)
+    Sp, maximal subgroup of class C2 of order 225792: 0 closures
+    Sp, maximal subgroup of class C2 of order 4032: 0 closures
+    Sp, maximal subgroup of class C3 of order 235200: 0 closures
+    Sp, maximal subgroup of class C3 of order 5376: 0 closures
+    Sp, maximal subgroup of class C9 of order 5040: 12 closures
+    Omega+: 0 closures
+    Omega-: 0 closures
+    class C9 no. 1 of order 51840: 0 closures
+  GL(4,7), type [ 3, 2, 1 ]: 3 closures, orders [ [ 7, 1 ], [ 336, 1 ], [ 5040\
+, 1 ] ]
+  subspace of dimension 1: 6 closures
+# (re)start (matrix method)
+GL(5,7), Jordan type [ 5 ] (matrix method)
+4 invariant subspaces in 4 orbits
+  Levi closure of order 336: dim H^1(T,U) classes 1, dim X = 0, orbit of [t] 6\
+, 0 closures
+  Levi closure of order 5040: dim H^1(T,U) classes 1, dim X = 0, orbit of [t] \
+6, 0 closures
+subspace of dimension 1: 0 closures, 0 new
+  Levi closure of order 336: dim H^1(T,U) classes 2, dim X = 0, orbit of [t] 4\
+2, 0 closures
+subspace of dimension 2: 0 closures, 0 new
+  Levi closure of order 336: dim H^1(T,U) classes 2, dim X = 0, orbit of [t] 4\
+2, 0 closures
+subspace of dimension 3: 0 closures, 0 new
+  Levi closure of order 336: dim H^1(T,U) classes 1, dim X = 0, orbit of [t] 6\
+, 0 closures
+  Levi closure of order 5040: dim H^1(T,U) classes 1, dim X = 0, orbit of [t] \
+6, 0 closures
+subspace of dimension 4: 0 closures, 0 new
+GL(5,7), t of type [ 4, 3, 2, 1 ]true
+  GL(1,7) wr S5: 0 closures
+  GammaL(1,16807): 0 closures
+  Omega, maximal subgroup of class C9 of order 2520: 12 closures
+  class C9 no. 1 of order 25920: 0 closures
+GL(5,7), type [ 4, 3, 2, 1 ]: 3 closures, orders [ [ 7, 1 ], [ 168, 1 ], [ 252\
+0, 1 ] ]
+irreducible: 2 closures, 2 new
+TYPE [ 5 ]: 2 closures [ [ 168, "PSL(3,2)", [ 5 ] ], [ 2520, "A7", [ 5 ] ] ] (\
+24861 ms); incomplete = [  ]
+GL(5,7), Jordan type [ 4, 1 ] (matrix method)
+32 invariant subspaces in 10 orbits
+  Levi closure of order 336: dim H^1(T,U) classes 1, dim X = 0, orbit of [t] 1\
+, 1 closures
+  Levi closure of order 5040: dim H^1(T,U) classes 1, dim X = 0, orbit of [t] \
+1, 1 closures
+subspace of dimension 1: 2 closures, 2 new
+  Levi closure of order 168: dim H^1(T,U) classes 2, dim X = 0, orbit of [t] 4\
+2, 0 closures
+subspace of dimension 1: 0 closures, 0 new
+  Levi closure of order 168: dim H^1(T,U) classes 2, dim X = 0, orbit of [t] 4\
+8, 0 closures
+subspace of dimension 2: 0 closures, 0 new
+  Levi closure of order 336: dim H^1(T,U) classes 3, dim X = 0, orbit of [t] 2\
+94, 0 closures
+subspace of dimension 2: 0 closures, 0 new
+  Levi closure of order 336: dim H^1(T,U) classes 3, dim X = 0, orbit of [t] 2\
+94, 0 closures
+subspace of dimension 3: 0 closures, 0 new
+  Levi closure of order 336: dim H^1(T,U) classes 2, dim X = 0, orbit of [t] 6\
+, 0 closures
+subspace of dimension 2: 0 closures, 0 new
+  Levi closure of order 168: dim H^1(T,U) classes 2, dim X = 0, orbit of [t] 4\
+8, 0 closures
+subspace of dimension 3: 0 closures, 0 new
+  Levi closure of order 168: dim H^1(T,U) classes 2, dim X = 0, orbit of [t] 4\
+2, 0 closures
+subspace of dimension 4: 0 closures, 0 new
+  Levi closure of order 336: dim H^1(T,U) classes 2, dim X = 0, orbit of [t] 6\
+, 0 closures
+subspace of dimension 3: 0 closures, 0 new
+  Levi closure of order 336: dim H^1(T,U) classes 1, dim X = 0, orbit of [t] 1\
+, 1 closures
+  Levi closure of order 5040: dim H^1(T,U) classes 1, dim X = 0, orbit of [t] \
+1, 1 closures
+subspace of dimension 4: 2 closures, 0 new
+GL(5,7), t of type [ 3, 2, 1 ]true
+  GL(1,7) wr S5: 0 closures
+  GammaL(1,16807): 0 closures
+  Omega, maximal subgroup of class C9 of order 2520: 0 closures
+  class C9 no. 1 of order 25920: 0 closures
+GL(5,7), type [ 3, 2, 1 ]: 1 closures, orders [ [ 7, 1 ] ]
+irreducible: 0 closures, 0 new
+TYPE [ 4, 1 ]: 2 closures [ [ 336, "SL(2,7)", [ 1, 4 ] ], [ 5040, "C2 . A7", [\
+ 4, 1 ] ] ] (10735 ms); incomplete = [  ]
+GL(5,7), Jordan type [ 3, 1, 1 ] (matrix method)
+326 invariant subspaces in 12 orbits
+  Levi closure of order 168: dim H^1(T,U) classes 2, dim X = 0, orbit of [t] 1\
+, 1 closures
+subspace of dimension 1: 1 closures, 1 new
+  Levi closure of order 168: dim H^1(T,U) classes 2, dim X = 0, orbit of [t] 1\
+, 1 closures
+subspace of dimension 2: 1 closures, 0 new
+  Levi closure of order 336: dim H^1(T,U) classes 3, dim X = 0, orbit of [t] 2\
+94, 0 closures
+subspace of dimension 1: 0 closures, 0 new
+  Levi closure of order 336: dim H^1(T,U) classes 4, dim X = 0, orbit of [t] 3\
+36, 0 closures
+subspace of dimension 2: 0 closures, 0 new
+  Levi closure of order 336: dim H^1(T,U) classes 3, dim X = 0, orbit of [t] 3\
+42, 0 closures
+subspace of dimension 3: 0 closures, 0 new
+  Levi closure of order 336: dim H^1(T,U) classes 3, dim X = 0, orbit of [t] 3\
+42, 0 closures
+subspace of dimension 2: 0 closures, 0 new
+  Levi closure of order 336: dim H^1(T,U) classes 4, dim X = 0, orbit of [t] 3\
+36, 0 closures
+subspace of dimension 3: 0 closures, 0 new
+  Levi closure of order 336: dim H^1(T,U) classes 3, dim X = 0, orbit of [t] 2\
+94, 0 closures
+subspace of dimension 4: 0 closures, 0 new
+  Levi closure of order 336: dim H^1(T,U) classes 3, dim X = 0, orbit of [t] 6\
+, 0 closures
+subspace of dimension 2: 0 closures, 0 new
+  Levi closure of order 336: dim H^1(T,U) classes 3, dim X = 0, orbit of [t] 6\
+, 0 closures
+subspace of dimension 3: 0 closures, 0 new
+  Levi closure of order 168: dim H^1(T,U) classes 2, dim X = 0, orbit of [t] 1\
+, 1 closures
+subspace of dimension 3: 1 closures, 0 new
+  Levi closure of order 168: dim H^1(T,U) classes 2, dim X = 0, orbit of [t] 1\
+, 1 closures
+subspace of dimension 4: 1 closures, 0 new
+GL(5,7), t of type [ 2, 1 ]true
+  GL(1,7) wr S5: 0 closures
+  GammaL(1,16807): 0 closures
+  Omega, maximal subgroup of class C9 of order 2520: 0 closures
+  class C9 no. 1 of order 25920: 0 closures
+GL(5,7), type [ 2, 1 ]: 1 closures, orders [ [ 7, 1 ] ]
+irreducible: 0 closures, 0 new
+TYPE [ 3, 1, 1 ]: 1 closures [ [ 168, "PSL(3,2)", [ 3, 1, 1 ] ] ] (6500 ms); i\
+ncomplete = [  ]
+DONE
+# (re)start (matrix method)
+GL(5,7), Jordan type [ 3, 2 ] (matrix method)
+130 invariant subspaces in 10 orbits
+  Levi closure of order 168: dim H^1(T,U) classes 2, dim X = 0, orbit of [t] 6\
+, 0 closures
+subspace of dimension 1: 0 closures, 0 new
+  Levi closure of order 336: dim H^1(T,U) classes 2, dim X = 0, orbit of [t] 1\
+, 1 closures
+subspace of dimension 2: 1 closures, 1 new
+  Levi closure of order 336: dim H^1(T,U) classes 2, dim X = 0, orbit of [t] 4\
+8, 0 closures
+subspace of dimension 1: 0 closures, 0 new
+  Levi closure of order 336: dim H^1(T,U) classes 4, dim X = 0, orbit of [t] 2\
+016, 0 closures
+subspace of dimension 2: 0 closures, 0 new
+  Levi closure of order 336: dim H^1(T,U) classes 3, dim X = 0, orbit of [t] 4\
+2, 0 closures
+subspace of dimension 3: 0 closures, 0 new
+  Levi closure of order 336: dim H^1(T,U) classes 3, dim X = 0, orbit of [t] 4\
+2, 0 closures
+subspace of dimension 2: 0 closures, 0 new
+  Levi closure of order 336: dim H^1(T,U) classes 4, dim X = 0, orbit of [t] 2\
+016, 0 closures
+subspace of dimension 3: 0 closures, 0 new
+  Levi closure of order 336: dim H^1(T,U) classes 2, dim X = 0, orbit of [t] 4\
+8, 0 closures
+subspace of dimension 4: 0 closures, 0 new
+  Levi closure of order 336: dim H^1(T,U) classes 2, dim X = 0, orbit of [t] 1\
+, 1 closures
+subspace of dimension 3: 1 closures, 0 new
+  Levi closure of order 168: dim H^1(T,U) classes 2, dim X = 0, orbit of [t] 6\
+, 0 closures
+subspace of dimension 4: 0 closures, 0 new
+GL(5,7), t of type [ 3, 1 ]true
+  GL(1,7) wr S5: 0 closures
+  GammaL(1,16807): 0 closures
+  Omega, maximal subgroup of class C9 of order 2520: 0 closures
+  class C9 no. 1 of order 25920: 0 closures
+GL(5,7), type [ 3, 1 ]: 1 closures, orders [ [ 7, 1 ] ]
+irreducible: 0 closures, 0 new
+TYPE [ 3, 2 ]: 1 closures [ [ 336, "SL(2,7)", [ 2, 3 ] ] ] (18000 ms); incompl\
+ete = [  ]
+GL(5,7), Jordan type [ 2, 2, 1 ] (matrix method)
+1012 invariant subspaces in 10 orbits
+  Levi closure of order 336: dim H^1(T,U) classes 2, dim X = 0, orbit of [t] 1\
+, 1 closures
+subspace of dimension 1: 1 closures, 1 new
+  Levi closure of order 336: dim H^1(T,U) classes 3, dim X = 0, orbit of [t] 4\
+8, 0 closures
+subspace of dimension 1: 0 closures, 0 new
+  Levi closure of order 336: dim H^1(T,U) classes 4, dim X = 0, orbit of [t] 4\
+8, 0 closures
+subspace of dimension 2: 0 closures, 0 new
+  Levi closure of order 336: dim H^1(T,U) classes 3, dim X = 0, orbit of [t] 1\
+, 1 closures
+subspace of dimension 2: 1 closures, 0 new
+  Levi closure of order 336: dim H^1(T,U) classes 3, dim X = 0, orbit of [t] 1\
+, 1 closures
+subspace of dimension 3: 1 closures, 0 new
+subspace of dimension 2: 0 closures, 0 new
+subspace of dimension 3: 0 closures, 0 new
+  Levi closure of order 336: dim H^1(T,U) classes 4, dim X = 0, orbit of [t] 4\
+8, 0 closures
+subspace of dimension 3: 0 closures, 0 new
+  Levi closure of order 336: dim H^1(T,U) classes 3, dim X = 0, orbit of [t] 4\
+8, 0 closures
+subspace of dimension 4: 0 closures, 0 new
+  Levi closure of order 336: dim H^1(T,U) classes 2, dim X = 0, orbit of [t] 1\
+, 1 closures
+subspace of dimension 4: 1 closures, 0 new
+GL(5,7), t of type [ 2 ]true
+  GL(1,7) wr S5: 0 closures
+  GammaL(1,16807): 0 closures
+  Omega, maximal subgroup of class C9 of order 2520: 0 closures
+  class C9 no. 1 of order 25920: 0 closures
+GL(5,7), type [ 2 ]: 1 closures, orders [ [ 7, 1 ] ]
+irreducible: 0 closures, 0 new
+TYPE [ 2, 2, 1 ]: 1 closures [ [ 336, "SL(2,7)", [ 1, 2, 2 ] ] ] (7430 ms); in\
+complete = [  ]
+GL(5,7), Jordan type [ 2, 1, 1, 1 ] (matrix method)
+7186 invariant subspaces in 10 orbits
+  Levi closure of order 336: dim H^1(T,U) classes 3, dim X = 0, orbit of [t] 1\
+, 1 closures
+subspace of dimension 1: 1 closures, 1 new
+  Levi closure of order 336: dim H^1(T,U) classes 4, dim X = 0, orbit of [t] 1\
+, 1 closures
+subspace of dimension 2: 1 closures, 0 new
+  Levi closure of order 336: dim H^1(T,U) classes 3, dim X = 0, orbit of [t] 1\
+, 1 closures
+subspace of dimension 3: 1 closures, 0 new
+subspace of dimension 1: 0 closures, 0 new
+subspace of dimension 2: 0 closures, 0 new
+subspace of dimension 3: 0 closures, 0 new
+subspace of dimension 4: 0 closures, 0 new
+  Levi closure of order 336: dim H^1(T,U) classes 3, dim X = 0, orbit of [t] 1\
+, 1 closures
+subspace of dimension 2: 1 closures, 0 new
+  Levi closure of order 336: dim H^1(T,U) classes 4, dim X = 0, orbit of [t] 1\
+, 1 closures
+subspace of dimension 3: 1 closures, 0 new
+  Levi closure of order 336: dim H^1(T,U) classes 3, dim X = 0, orbit of [t] 1\
+, 1 closures
+subspace of dimension 4: 1 closures, 0 new
+GL(5,7), t of type [ 1 ]true
+  GL(1,7) wr S5: 0 closures
+  GammaL(1,16807): 0 closures
+  Omega, maximal subgroup of class C9 of order 2520: 0 closures
+  class C9 no. 1 of order 25920: 0 closures
+GL(5,7), type [ 1 ]: 1 closures, orders [ [ 7, 1 ] ]
+irreducible: 0 closures, 0 new
+TYPE [ 2, 1, 1, 1 ]: 1 closures [ [ 336, "SL(2,7)", [ 1, 2, 1, 1 ] ] ] (11069 \
+ms); incomplete = [  ]
+DONE

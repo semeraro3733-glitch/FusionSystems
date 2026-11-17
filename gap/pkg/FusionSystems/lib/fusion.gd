@@ -27,12 +27,16 @@ DeclareAttribute( "OutFSOrder", IsFusionSystem );
 DeclareAttribute( "FusionSystemGroup", IsFusionSystem );
 
 DeclareGlobalFunction( "FS_NodeOf" );
+DeclareGlobalFunction( "FS_NodeOfClass" );
 DeclareGlobalFunction( "FS_ExpandNode" );
 DeclareGlobalFunction( "FS_ComponentOf" );
 DeclareGlobalFunction( "FS_EssentialSConjugates" );
 DeclareGlobalFunction( "FS_AutFGeneratorsOfNode" );
 DeclareGlobalFunction( "FS_AutFGenerators" );
 DeclareGlobalFunction( "FS_ComplementData" );
+DeclareGlobalFunction( "FS_ComplementDataOfBorel" );
+DeclareGlobalFunction( "FS_AutFSModel" );
+DeclareGlobalFunction( "FS_AutFSNormalizer" );
 DeclareGlobalFunction( "FS_BClassPosition" );
 DeclareGlobalFunction( "FS_AutSGenerators" );
 DeclareGlobalFunction( "FS_IsoToNode" );

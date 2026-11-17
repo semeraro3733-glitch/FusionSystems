@@ -24,7 +24,12 @@
 ##    OutFSOrders (default fail)  restrict |Out_F(S)| to this list,
 ##    exhaustive  (default false) examine all S-centric subgroups as
 ##                proto-essential candidates instead of Gautam's candidates,
-##    candidates  a function (S, P) supplying automizer candidates.
+##    candidates  a function (S, P) supplying automizer candidates,
+##    protoCandidates  S-class representatives to start the search for the
+##                proto-essential subgroups from (instead of
+##                CentralSeriesCentralizers),
+##    protoTest   a function (S, P): the test applied by the closure of the
+##                proto-essential subgroups (see ProtoEssentialSubgroups).
 ##
 
 InstallGlobalFunction( FS_AsHom, function( a, P )
@@ -77,15 +82,29 @@ end );
 ##  among (conjugates of) the protos.
 ##
 InstallGlobalFunction( FS_CharacteristicSubgroupTest, function( protos, S )
-    local Q, P, W;
+    local Q, P, W, gens, C, acts, subs;
     Q := S;
     for P in protos do Q := Intersection( Q, P ); od;
     if Size( Q ) = 1 then return false; fi;
-    # a subgroup W which is characteristic in S and lies in Q is normal in
-    # Q, so running through the characteristic subgroups of S (few) is the
-    # same as running through the normal subgroups of Q (possibly many)
-    for W in FS_CharacteristicSubgroups( S ) do
-        if Size( W ) > 1 and IsSubset( Q, W ) and ForAll( protos, P -> FS_IsCharacteristicIn( P, W ) ) then
+    # A characteristic subgroup W of S inside Q lies in C, the largest
+    # subgroup of Q invariant under Aut(S) (itself characteristic in S),
+    # and the characteristic subgroups of S inside Q are the subgroups of C
+    # invariant under Aut(S).  They are found inside C, which is small,
+    # instead of among all characteristic subgroups of S
+    # (FS_CharacteristicSubgroups, which took minutes for groups of order 7^6).
+    gens := GeneratorsOfGroup( FS_AutHandle( S ).group );
+    C := FS_LargestInvariantSubgroup( Core( S, Q ), gens );
+    if Size( C ) = 1 then return false; fi;
+    acts := List( gens, a -> FS_RestrictAut( a, C ) );
+    acts := Filtered( acts, a -> not IsOne( a ) );
+    if IsCyclic( C ) and IsPrimeInt( Size( C ) ) then
+        subs := [ C ];
+    else
+        subs := SubgroupsSolvableGroup( C, rec( actions := acts ) );
+        subs := Filtered( subs, W -> Size( W ) > 1 and ForAll( acts, a -> ImagesSet( a, W ) = W ) );
+    fi;
+    for W in subs do
+        if ForAll( protos, P -> FS_IsCharacteristicIn( P, W ) ) then
             return true;
         fi;
     od;
@@ -107,6 +126,357 @@ end );
 
 #############################################################################
 ##
+#F  FS_AutModuloPCore( <S> )
+##
+##  A record rec( O, q, Q ) for the model M of Aut(S): O = O_p(M), an
+##  epimorphism q: M -> Q with kernel O.  For a pc group model this is the
+##  natural homomorphism.  For a permutation model it is the composite of
+##  the action of Aut(S) on S/Phi(S) (a matrix group Mbar over GF(p) of
+##  degree rank(S), computed from the images of the generators of M) with
+##  the natural homomorphism of Mbar onto Mbar/O_p(Mbar): the kernel of
+##  Aut(S) -> GL(S/Phi(S)) is a normal p-subgroup, so O_p(M) is the
+##  preimage of O_p(Mbar) and M/O_p(M) = Mbar/O_p(Mbar).  Cached in the
+##  handle of S.
+##
+#############################################################################
+##
+#F  FS_PPrimeCovers( <Q>, <p> )
+##
+##  p'-subgroups Y_1, ..., Y_m of the permutation group Q such that every
+##  p'-subgroup of Q is conjugate to a subgroup of some Y_j.
+##
+##  If R is a non-trivial normal p'-subgroup of Q (the p'-part of the
+##  Fitting subgroup is used), the p'-subgroups of Q are the subgroups of
+##  the preimages of the p'-subgroups of Q/R, so the preimages of covers of
+##  Q/R are covers of Q.  Otherwise Q is replaced by a Hall p'-subgroup if it
+##  is soluble, and by representatives of its classes of maximal subgroups
+##  if not (a p'-subgroup of a group of order divisible by p is contained in
+##  a maximal subgroup), and so on.
+##
+InstallGlobalFunction( FS_PPrimeCovers, function( Q, p )
+    local dom, pr, R, r, nat, small, covers, todo, seen, X, M, Y, pi, inv;
+    if Size( Q ) mod p <> 0 then return [ Q ]; fi;
+    pr := Difference( PrimeDivisors( Size( Q ) ), [ p ] );
+    if Length( pr ) = 0 then return [ TrivialSubgroup( Q ) ]; fi;
+    if IsSolvableGroup( Q ) then return [ HallSubgroup( Q, pr ) ]; fi;
+    R := TrivialSubgroup( Q );
+    for r in pr do R := ClosureGroup( R, PCore( Q, r ) ); od;
+    if Size( R ) > 1 then
+        nat := NaturalHomomorphismByNormalSubgroup( Q, R );
+        return List( FS_PPrimeCovers( Image( nat ), p ), Y -> PreImage( nat, Y ) );
+    fi;
+    if IsPermGroup( Q ) then
+        dom := MovedPoints( Q );
+        small := function( A ) return [ Size( A ), SortedList( List( Orbits( A, dom ), Length ) ) ]; end;
+    else
+        small := function( A ) return [ Size( A ), AbelianInvariants( A ) ]; end;
+    fi;
+    covers := []; todo := [ Q ]; seen := [];
+    while Length( todo ) > 0 do
+        X := Remove( todo );
+        if Size( X ) mod p <> 0 then
+            Y := X;
+        elif IsSolvableGroup( X ) then
+            pi := Intersection( pr, PrimeDivisors( Size( X ) ) );
+            if Length( pi ) = 0 then continue; fi;
+            Y := HallSubgroup( X, pi );
+        else
+            for M in MaximalSubgroupClassReps( X ) do
+                inv := small( M );
+                if not ForAny( seen, s -> s[1] = inv and RepresentativeAction( Q, s[2], M ) <> fail ) then
+                    Add( seen, [ inv, M ] ); Add( todo, M );
+                fi;
+            od;
+            continue;
+        fi;
+        if Size( Y ) = 1 then continue; fi;
+        inv := small( Y );
+        if not ForAny( covers, s -> s[1] = inv and RepresentativeAction( Q, s[2], Y ) <> fail ) then Add( covers, [ inv, Y ] ); fi;
+    od;
+    return List( covers, s -> s[2] );
+end );
+
+#############################################################################
+##
+#F  FS_PPrimeSubgroupClasses( <Q>, <p>[, <orders>[, <filter>]] )
+##
+##  The conjugacy classes of p'-subgroups of the permutation group Q
+##  (optionally only those whose order is in the list orders and for which
+##  the function filter, which must be invariant under conjugation in Q,
+##  returns true), found from above: the classes of subgroups of the covers Y_j of FS_PPrimeCovers,
+##  fused under Q.  Returns rec( covers, classes ) where classes is a list
+##  of records rec( U, j ): a representative U of the class, contained in
+##  covers[j] (j = 0 for the trivial subgroup).  A representative inside a
+##  known cover is lifted to Aut(S) without a search, and no subgroup whose
+##  order is divisible by p is ever enumerated.
+##
+InstallGlobalFunction( FS_PPrimeSubgroupClasses, function( arg )
+    local Q, p, orders, filter, dom, covers, classes, byinv, j, k, iso, reps, U, Y, inv, key, list, found, r, invof, redundant, sizes;
+    Q := arg[1]; p := arg[2];
+    orders := fail; filter := fail;
+    if Length( arg ) > 2 then orders := arg[3]; fi;
+    if Length( arg ) > 3 then filter := arg[4]; fi;
+    dom := MovedPoints( Q );
+    covers := ShallowCopy( FS_PPrimeCovers( Q, p ) );
+    SortBy( covers, Y -> -Size( Y ) );
+    classes := [];
+    if orders = fail or 1 in orders then Add( classes, rec( U := TrivialSubgroup( Q ), j := 0 ) ); fi;
+    byinv := NewDictionary( "", true );
+    invof := function( U )
+        local G;
+        # an invariant of the Q-class: the orbits and the cycle structures
+        # of the elements (computed in a copy of U)
+        G := GroupByGenerators( GeneratorsOfGroup( U ), One( U ) );
+        return [ Size( U ), SortedList( List( Orbits( G, dom ), Length ) ),
+                 Collected( List( ConjugacyClasses( G ), c -> [ CycleStructurePerm( Representative( c ) ), Size( c ) ] ) ) ];
+    end;
+    redundant := [];
+    for j in [ 1 .. Length( covers ) ] do
+        if IsBound( redundant[j] ) then continue; fi;
+        Y := covers[j];
+        if IsSolvableGroup( Y ) then
+            iso := IsomorphismPcGroup( Y );
+            reps := List( ConjugacyClassesSubgroups( Image( iso ) ), c -> PreImage( iso, Representative( c ) ) );
+        else
+            reps := List( ConjugacyClassesSubgroups( Y ), Representative );
+        fi;
+        sizes := Set( List( Filtered( [ j + 1 .. Length( covers ) ], k -> not IsBound( redundant[k] ) ), k -> Size( covers[k] ) ) );
+        for U in reps do
+            if Size( U ) = 1 then continue; fi;
+            # a later cover which is conjugate to a subgroup of this one gives nothing new
+            if Size( U ) in sizes and Size( U ) < Size( Y ) then
+                for k in [ j + 1 .. Length( covers ) ] do
+                    if not IsBound( redundant[k] ) and Size( covers[k] ) = Size( U ) and RepresentativeAction( Q, covers[k], U ) <> fail then
+                        redundant[k] := true;
+                    fi;
+                od;
+            fi;
+            if orders <> fail and not Size( U ) in orders then continue; fi;
+            if filter <> fail and not filter( U ) then continue; fi;
+            inv := invof( U );
+            key := String( inv );
+            list := LookupDictionary( byinv, key );
+            if list = fail then list := []; AddDictionary( byinv, key, list ); fi;
+            found := false;
+            for r in list do
+                if RepresentativeAction( Q, classes[r].U, U ) <> fail then found := true; break; fi;
+            od;
+            if not found then
+                # (few generators: the generators of the lift to Aut(S) are
+                # permutations of large degree)
+                U := SubgroupNC( Q, SmallGeneratingSet( U ) );
+                SetSize( U, inv[1] );
+                Add( classes, rec( U := U, j := j ) );
+                Add( list, Length( classes ) );
+            fi;
+        od;
+    od;
+    return rec( covers := covers, classes := classes );
+end );
+
+#############################################################################
+##
+#F  FS_PPrimeSubgroupClassesByLattice( <Q>, <p>[, <orders>[, <filter>]] )
+##
+##  The same classes, in the same form, from the lattice of all subgroups
+##  of Q (which GAP computes through the soluble radical): the classes of
+##  p'-subgroups are selected, and a representative U is replaced by a
+##  conjugate inside a cover Y_j, so that it can be lifted like the
+##  representatives of FS_PPrimeSubgroupClasses.  U is conjugate to a
+##  subgroup of Y_j iff it fixes a point in the action of Q on the right
+##  cosets of Y_j, and if it fixes the coset Y_j x then U^(x^-1) <= Y_j.
+##  This is the faster way when Q has few classes of subgroups of order
+##  divisible by p but the covers have many classes of subgroups which fuse
+##  in Q (Q = C3 x C6 x C6 x (SL(2,7) : C2), of order 72 576 with 14 436
+##  classes of 7'-subgroups: 6 minutes, against hours for the fusion of the
+##  classes of the Hall 7'-subgroups).
+##
+InstallGlobalFunction( FS_PPrimeSubgroupClassesByLattice, function( arg )
+    local Q, p, orders, filter, covers, acts, classes, c, U, V, j, gens, fp, x, found;
+    Q := arg[1]; p := arg[2];
+    orders := fail; filter := fail;
+    if Length( arg ) > 2 then orders := arg[3]; fi;
+    if Length( arg ) > 3 then filter := arg[4]; fi;
+    covers := ShallowCopy( FS_PPrimeCovers( Q, p ) );
+    SortBy( covers, Y -> -Size( Y ) );
+    acts := List( covers, Y -> FactorCosetAction( Q, Y ) );
+    classes := [];
+    for c in ConjugacyClassesSubgroups( Q ) do
+        U := Representative( c );
+        if Size( U ) mod p = 0 then continue; fi;
+        if orders <> fail and not Size( U ) in orders then continue; fi;
+        if Size( U ) = 1 then Add( classes, rec( U := TrivialSubgroup( Q ), j := 0 ) ); continue; fi;
+        if filter <> fail and not filter( U ) then continue; fi;
+        found := false;
+        for j in [ 1 .. Length( covers ) ] do
+            if Size( covers[j] ) mod Size( U ) <> 0 then continue; fi;
+            gens := List( GeneratorsOfGroup( U ), g -> ImagesRepresentative( acts[j], g ) );
+            fp := Difference( [ 1 .. Index( Q, covers[j] ) ], MovedPoints( gens ) );
+            if Length( fp ) = 0 then continue; fi;
+            # the point 1 is the coset of the identity; x maps it to the fixed coset
+            x := PreImagesRepresentative( acts[j], RepresentativeAction( Image( acts[j] ), 1, fp[1] ) );
+            V := SubgroupNC( Q, SmallGeneratingSet( ConjugateSubgroup( U, x^-1 ) ) );
+            if not IsSubset( covers[j], V ) then Error( "FS_PPrimeSubgroupClassesByLattice: conjugate not in the cover" ); fi;
+            SetSize( V, Size( U ) );
+            Add( classes, rec( U := V, j := j ) );
+            found := true;
+            break;
+        od;
+        if not found then Error( "FS_PPrimeSubgroupClassesByLattice: a p'-subgroup which is not conjugate into a cover" ); fi;
+    od;
+    return rec( covers := covers, classes := classes );
+end );
+
+#############################################################################
+##
+#F  FS_WriteBorelClasses( <S>, <data>, <file>, <tag> )
+#F  FS_ReadBorelClasses( <S>, <file>, <tag> )
+##
+##  The classes of p'-subgroups of Q = Aut(S)/O_p(Aut(S)) found by
+##  FS_PPrimeSubgroupClasses (data = rec( covers, classes )) in a form which
+##  does not depend on the permutation representation of Q chosen in this
+##  GAP session: every cover Y_j is lifted to a p'-subgroup L_j of the image
+##  of Aut(S) in GL(S/Phi(S)), and Y_j and the class representatives inside
+##  it are stored by the matrices (with respect to the pcgs of S modulo
+##  Phi(S)) of generators of L_j and of the subgroups of L_j.  The matrices
+##  of a class are also kept in its record (component fmats): they identify
+##  the class in every session which reads the file.  A run which finds the
+##  file reads the classes instead of enumerating them, so that several
+##  processes can share one list (and its numbering) and an interrupted run
+##  can be resumed although the enumeration is not reproducible.  tag is a
+##  string describing the options of the enumeration; a file with another
+##  tag is refused.
+##
+InstallGlobalFunction( FS_WriteBorelClasses, function( S, data, file, tag )
+    local md, psi, covermats, coversizes, j, Y, L, gensL, classes, c, m, intmat, out;
+    md := FS_AutModuloPCore( S );
+    if not IsBound( md.matrixOfFrattiniAction ) then Error( "FS_WriteBorelClasses: only for a permutation model of Aut(S)" ); fi;
+    intmat := m -> List( m, IntVecFFE );
+    psi := []; covermats := []; coversizes := [];
+    for j in [ 1 .. Length( data.covers ) ] do
+        Y := data.covers[j];
+        L := md.liftToFrattiniAction( Y );
+        gensL := GeneratorsOfGroup( L );
+        psi[j] := GroupHomomorphismByImagesNC( Y, L, List( gensL, md.frattiniActionToQ ), gensL );
+        covermats[j] := List( gensL, x -> intmat( md.matrixOfFrattiniAction( x ) ) );
+        coversizes[j] := Size( Y );
+    od;
+    classes := [];
+    for c in data.classes do
+        if c.j = 0 then
+            c.fmats := [];
+        else
+            c.fmats := List( GeneratorsOfGroup( c.U ), x -> intmat( md.matrixOfFrattiniAction( ImagesRepresentative( psi[ c.j ], x ) ) ) );
+        fi;
+        Add( classes, [ c.j, Size( c.U ), c.fmats ] );
+    od;
+    out := OutputTextFile( file, false ); SetPrintFormattingStatus( out, false );
+    AppendTo( out, "FS_BOREL_CLASSES := rec( order := ", Size( S ), ", tag := \"", tag, "\",\n coversizes := ", coversizes, ",\n covers := ", covermats, ",\n classes := [\n" );
+    for c in classes do AppendTo( out, c, ",\n" ); od;
+    AppendTo( out, "] );\n" );
+    CloseStream( out );
+end );
+
+InstallGlobalFunction( FS_ReadBorelClasses, function( S, file, tag )
+    local md, d, F, toQ, covers, classes, c, U, j;
+    md := FS_AutModuloPCore( S );
+    if not IsBound( md.frattiniMatrixToQ ) then Error( "FS_ReadBorelClasses: only for a permutation model of Aut(S)" ); fi;
+    Read( file );
+    d := ValueGlobal( "FS_BOREL_CLASSES" );
+    if d.order <> Size( S ) or d.tag <> tag then
+        Error( "FS_ReadBorelClasses: the file ", file, " belongs to another group or to other options (tag \"", d.tag, "\")" );
+    fi;
+    F := GF( PrimePGroup( S ) );
+    toQ := m -> md.frattiniMatrixToQ( ImmutableMatrix( F, m * One( F ) ) );
+    covers := List( d.covers, mats -> SubgroupNC( md.Q, List( mats, toQ ) ) );
+    for j in [ 1 .. Length( covers ) ] do
+        if Size( covers[j] ) <> d.coversizes[j] then Error( "FS_ReadBorelClasses: a cover of the wrong order" ); fi;
+    od;
+    classes := [];
+    for c in d.classes do
+        if c[1] = 0 then
+            Add( classes, rec( U := TrivialSubgroup( md.Q ), j := 0, fmats := [] ) );
+        else
+            U := SubgroupNC( md.Q, List( c[3], toQ ) );
+            SetSize( U, c[2] );
+            Add( classes, rec( U := U, j := c[1], fmats := c[3] ) );
+        fi;
+    od;
+    return rec( covers := covers, classes := classes );
+end );
+
+InstallGlobalFunction( FS_SmallerOrbitAction, function( Q )
+    local orbs, dom, o, hom;
+    if not IsPermGroup( Q ) or NrMovedPoints( Q ) <= 200 then return IdentityMapping( Q ); fi;
+    orbs := ShallowCopy( Orbits( Q, MovedPoints( Q ) ) );
+    if Length( orbs ) = 1 then return IdentityMapping( Q ); fi;
+    SortBy( orbs, Length );
+    dom := [];
+    for o in orbs do
+        Append( dom, o );
+        if 2 * Length( dom ) > NrMovedPoints( Q ) then break; fi;
+        hom := ActionHomomorphism( Q, dom, OnPoints, "surjective" );
+        if Size( Image( hom ) ) = Size( Q ) then return hom; fi;
+    od;
+    return IdentityMapping( Q );
+end );
+
+InstallGlobalFunction( FS_AutModuloPCore, function( S )
+    local h, M, p, d, gens, mats, Mm, iso, Mp, Op, q2, q3, Q, q, r;
+    h := FS_AutHandle( S );
+    if IsBound( h.modpcore ) then return h.modpcore; fi;
+    M := h.model; p := h.p;
+    if h.ispc or Size( M ) = 1 then
+        r := rec( O := PCore( M, p ) );
+        r.q := NaturalHomomorphismByNormalSubgroup( M, r.O );
+        r.Q := Image( r.q );
+    else
+        d := FS_FrattiniActionData( S );
+        gens := GeneratorsOfGroup( M );
+        mats := List( gens, x -> d.matrixOf( g -> ImagesRepresentative( h.from( x ), g ) ) );
+        Mm := Group( mats, d.one );
+        iso := IsomorphismPermGroup( Mm );
+        Mp := Image( iso );
+        Op := PCore( Mp, p );
+        q2 := NaturalHomomorphismByNormalSubgroup( Mp, Op );
+        Q := Image( q2 );
+        # a faithful action of Q on few of its orbits, if there is one: the
+        # classes of p'-subgroups of Q are computed in this representation
+        # (for S = 7^{1+2}_+ x 7^{1+2}_+ the group Q = GL_2(7) wr C_2 acts
+        # faithfully on 96 of the 2400 non-zero vectors of S/Phi(S))
+        q3 := FS_SmallerOrbitAction( Q );
+        Q := Image( q3 );
+        q := GroupHomomorphismByImagesNC( M, Q, gens, List( mats, m -> ImagesRepresentative( q3, ImagesRepresentative( q2, ImagesRepresentative( iso, m ) ) ) ) );
+        r := rec( O := KernelOfMultiplicativeGeneralMapping( q ), q := q, Q := Q );
+        # for a p'-subgroup Kbar of Q: a p'-subgroup L of the permutation
+        # group Mp (the image of Aut(S) in GL(S/Phi(S))) which maps
+        # isomorphically onto Kbar (unique up to conjugacy in Mp), and the
+        # matrix on S/Phi(S) (with respect to FS_FrattiniActionData( S ).pcgsQ)
+        # of an element of Mp
+        r.liftToFrattiniAction := function( Kbar )
+            local Khat, pr;
+            Khat := PreImage( q2, PreImage( q3, Kbar ) );
+            if Size( Op ) = 1 then return Khat; fi;
+            pr := Difference( PrimeDivisors( Size( Khat ) ), [ p ] );
+            if Length( pr ) = 0 then return TrivialSubgroup( Mp ); fi;
+            if IsSolvableGroup( Khat ) then return HallSubgroup( Khat, pr ); fi;
+            return ComplementClassesRepresentatives( Khat, Op )[1];
+        end;
+        r.matrixOfFrattiniAction := x -> PreImagesRepresentative( iso, x );
+        # the image in Q of an element of Mp and of a matrix of the image of
+        # Aut(S) in GL(S/Phi(S))
+        r.frattiniActionToQ := x -> ImagesRepresentative( q3, ImagesRepresentative( q2, x ) );
+        r.frattiniMatrixToQ := m -> ImagesRepresentative( q3, ImagesRepresentative( q2, ImagesRepresentative( iso, m ) ) );
+        if Size( r.O ) * Size( Q ) <> Size( M ) or not IsPrimePowerInt( Size( r.O ) * p ) then
+            Error( "FS_AutModuloPCore: the kernel of the action on the Frattini quotient is not as expected" );
+        fi;
+    fi;
+    h.modpcore := r;
+    return r;
+end );
+
+#############################################################################
+##
 #F  BorelSubgroups( <S>[, <orders>] )
 ##
 ##  The p'-subgroups K of Aut(S) up to conjugacy (optionally only those
@@ -115,7 +485,8 @@ end );
 ##  automorphisms.  Inn(S) x| K runs through the possibilities for Aut_F(S).
 ##
 InstallGlobalFunction( BorelSubgroups, function( arg )
-    local S, orders, p, h, M, pr, cls, keep, K, O, q, Q, lat, Kbar, Khat, n, res, syl, r, X, y, gens;
+    local S, orders, p, h, M, pr, cls, keep, bars, K, O, q, Q, lat, Kbar, Khat, n, res, syl, r, X, y, gens,
+          sizes, invs, cover, i, j, L, psi, U, invU, inv, data, lifts, lazy, classfun, fms;
     S := arg[1];
     orders := fail;
     if Length( arg ) > 1 then orders := arg[2]; fi;
@@ -123,7 +494,7 @@ InstallGlobalFunction( BorelSubgroups, function( arg )
     h := FS_AutHandle( S );
     M := h.model;
     pr := Difference( PrimeDivisors( Size( M ) ), [ p ] );
-    keep := [];
+    keep := []; bars := []; lazy := []; fms := [];
     if Length( pr ) = 0 then
         keep := [ TrivialSubgroup( M ) ];
     else
@@ -132,10 +503,81 @@ InstallGlobalFunction( BorelSubgroups, function( arg )
         # p'-subgroups K, L with K O = L O are complements of O in K O, hence
         # conjugate), so the classes are found in the small quotient (the
         # pairwise conjugacy tests in M itself took hours for |M| = 3^17 2^8)
-        O := PCore( M, p );
-        q := NaturalHomomorphismByNormalSubgroup( M, O );
-        Q := Image( q );
-        if IsSolvableGroup( Q ) then
+        # (for a permutation model of Aut(S) the quotient by O_p is formed
+        # through the action on the Frattini quotient of S,
+        # FS_AutModuloPCore: the natural homomorphism of a permutation group
+        # of degree 19 208 by a normal subgroup of order 7^10 did not finish)
+        O := FS_AutModuloPCore( S ).O;
+        q := FS_AutModuloPCore( S ).q;
+        Q := FS_AutModuloPCore( S ).Q;
+        if IsPermGroup( Q ) and ( FS_Options.borelMethod in [ "cover", "latticecover" ] or
+                                  ( FS_Options.borelMethod = "auto" and Size( Q ) > FS_Options.borelCoverBound ) ) then
+            # the classes of p'-subgroups from covering p'-subgroups; a
+            # class representative inside the cover Y_j is lifted by the
+            # inverse psi_j of q restricted to a complement of O in the
+            # preimage of Y_j
+            # (borelMethod "latticecover": the classes from the lattice of
+            # all subgroups of Q, conjugated into the covers)
+            if FS_Options.borelMethod = "latticecover" then
+                classfun := FS_PPrimeSubgroupClassesByLattice;
+            else
+                classfun := FS_PPrimeSubgroupClasses;
+            fi;
+            if FS_Options.borelListFile <> fail and IsExistingFile( FS_Options.borelListFile ) then
+                # the classes found by an earlier run or by another process
+                data := FS_ReadBorelClasses( S, FS_Options.borelListFile, FS_Options.borelListTag );
+                Info( InfoFusionSystems, 1, Length( data.classes ), " classes of p'-subgroups read from ", FS_Options.borelListFile );
+            else
+                if FS_Options.borelFilter = fail then
+                    data := classfun( Q, p, orders );
+                else
+                    data := classfun( Q, p, orders, U -> Size( U ) = 1 or FS_Options.borelFilter( S, U ) );
+                fi;
+                if FS_Options.borelListFile <> fail then
+                    FS_WriteBorelClasses( S, data, Concatenation( FS_Options.borelListFile, ".tmp" ), FS_Options.borelListTag );
+                    Exec( Concatenation( "mv \"", FS_Options.borelListFile, ".tmp\" \"", FS_Options.borelListFile, "\"" ) );
+                fi;
+            fi;
+            lifts := [];
+            for i in [ 1 .. Length( data.classes ) ] do
+                Kbar := data.classes[i].U; j := data.classes[i].j;
+                if orders <> fail and not Size( Kbar ) in orders then continue; fi;
+                if IsBound( data.classes[i].fmats ) then fms[ Length( keep ) + 1 ] := data.classes[i].fmats; fi;
+                if Size( Kbar ) = 1 then
+                    K := TrivialSubgroup( M );
+                elif Size( O ) = 1 then
+                    K := SubgroupNC( M, List( GeneratorsOfGroup( Kbar ), x -> PreImagesRepresentative( q, x ) ) );
+                else
+                    if not IsBound( lifts[j] ) then
+                        Khat := PreImage( q, data.covers[j] );
+                        if IsSolvableGroup( Khat ) then
+                            L := HallSubgroup( Khat, pr );
+                        else
+                            L := ComplementClassesRepresentatives( Khat, O )[1];
+                        fi;
+                        lifts[j] := GroupHomomorphismByImagesNC( data.covers[j], M,
+                                        List( GeneratorsOfGroup( L ), x -> ImagesRepresentative( q, x ) ), GeneratorsOfGroup( L ) );
+                        Unbind( Khat );
+                    fi;
+                    if FS_Options.lazyBorels then
+                        # the subgroup of the model is formed when the Borel
+                        # subgroup is used (FS_RealizeBorel): the generators
+                        # are permutations of large degree, and there may be
+                        # thousands of classes
+                        Add( keep, fail ); Add( bars, Kbar ); lazy[ Length( keep ) ] := lifts[j];
+                        continue;
+                    fi;
+                    K := SubgroupNC( M, List( GeneratorsOfGroup( Kbar ), x -> ImagesRepresentative( lifts[j], x ) ) );
+                fi;
+                SetSize( K, Size( Kbar ) );
+                Add( keep, K ); Add( bars, Kbar );
+            od;
+            cls := [];
+        elif IsSolvableGroup( Q ) or Size( Q ) <= FS_Options.fullLatticeBound then
+            # (the whole lattice: for an insoluble group GAP computes it
+            # through the radical, which is much faster than the cyclic
+            # extension method with a filter: 34 774 classes of subgroups of
+            # GL_2(7) wr C_2, 10 514 of them 7'-subgroups, in 5 minutes)
             cls := List( ConjugacyClassesSubgroups( Q ), Representative );
         else
             lat := LatticeByCyclicExtension( Q, function( H ) return Size( H ) mod p <> 0; end );
@@ -150,8 +592,33 @@ InstallGlobalFunction( BorelSubgroups, function( arg )
         # class (about 3 seconds each for the 12 411 classes of
         # SmallGroup(6561,1395539), most of them 2-groups)
         syl := rec( primes := [], data := [] );
-        for Kbar in cls do
+        # A Kbar of composite order is lifted in the same way inside a
+        # complement L of O in the preimage of a larger p'-subgroup Xbar
+        # containing a conjugate Kbar^y: with psi the inverse of the
+        # isomorphism q|_L: L -> Xbar and q(z) = y, the group
+        # ((Kbar^y) psi)^(z^-1) is a complement to O in the preimage of Kbar.
+        # The classes are treated in decreasing order; a class which is not
+        # covered yet is lifted by a Hall subgroup of its preimage (about 3
+        # seconds each in a permutation model of degree 19 208, for 2 266
+        # classes of composite order of SmallGroup(7^6,66)), and this lift
+        # then covers the classes of its subgroups.
+        SortBy( cls, H -> -Size( H ) );
+        sizes := List( cls, Size );
+        invs := []; cover := [];
+        # an invariant of the Q-class of a subgroup: for a permutation group
+        # Q the cycle structures of the elements (the orders and sizes of the
+        # classes alone do not separate the many classes of abelian subgroups
+        # of a torus normalizer, and each failing conjugacy test is expensive)
+        if IsPermGroup( Q ) then
+            inv := U -> Collected( List( ConjugacyClasses( GroupByGenerators( GeneratorsOfGroup( U ), One( U ) ) ),
+                                         c -> [ CycleStructurePerm( Representative( c ) ), Size( c ) ] ) );
+        else
+            inv := FS_ConjugacyInvariant;
+        fi;
+        for i in [ 1 .. Length( cls ) ] do
+            Kbar := cls[i];
             if orders <> fail and not Size( Kbar ) in orders then continue; fi;
+            if FS_Options.borelFilter <> fail and Size( Kbar ) > 1 and not FS_Options.borelFilter( S, Kbar ) then continue; fi;
             if Size( O ) > 1 and Size( Kbar ) = 1 then
                 K := TrivialSubgroup( M );
             elif Size( O ) > 1 and IsPrimePowerInt( Size( Kbar ) ) then
@@ -175,15 +642,41 @@ InstallGlobalFunction( BorelSubgroups, function( arg )
                 y := PreImagesRepresentative( q, y )^-1;
                 K := SubgroupNC( M, List( gens, g -> g^y ) );
                 SetSize( K, Size( Kbar ) );
+            elif Size( O ) = 1 then
+                K := PreImage( q, Kbar );
             else
-                Khat := PreImage( q, Kbar );
-                if Size( O ) = 1 then
-                    K := Khat;
-                elif IsSolvableGroup( Khat ) then
-                    K := HallSubgroup( Khat, pr );
-                else
-                    K := ComplementClassesRepresentatives( Khat, O )[1];
+                if not IsBound( cover[i] ) then
+                    Khat := PreImage( q, Kbar );
+                    if IsSolvableGroup( Khat ) then
+                        L := HallSubgroup( Khat, pr );
+                    else
+                        L := ComplementClassesRepresentatives( Khat, O )[1];
+                    fi;
+                    psi := GroupHomomorphismByImagesNC( Kbar, M,
+                               List( GeneratorsOfGroup( L ), x -> ImagesRepresentative( q, x ) ), GeneratorsOfGroup( L ) );
+                    cover[i] := rec( psi := psi, y := One( Q ) );
+                    # the classes of composite order of the subgroups of Kbar
+                    for U in List( ConjugacyClassesSubgroups( Kbar ), Representative ) do
+                        if Size( U ) = Size( Kbar ) or Size( U ) = 1 or IsPrimePowerInt( Size( U ) ) then continue; fi;
+                        if orders <> fail and not Size( U ) in orders then continue; fi;
+                        invU := fail;
+                        for j in [ i + 1 .. Length( cls ) ] do
+                            if sizes[j] <> Size( U ) or IsBound( cover[j] ) then continue; fi;
+                            if invU = fail then invU := inv( U ); fi;
+                            if not IsBound( invs[j] ) then invs[j] := inv( cls[j] ); fi;
+                            if invs[j] <> invU then continue; fi;
+                            y := RepresentativeAction( Q, cls[j], U );
+                            if y <> fail then cover[j] := rec( psi := psi, y := y ); break; fi;
+                        od;
+                    od;
                 fi;
+                gens := List( GeneratorsOfGroup( Kbar ), x -> ImagesRepresentative( cover[i].psi, x^cover[i].y ) );
+                if not IsOne( cover[i].y ) then
+                    y := PreImagesRepresentative( q, cover[i].y )^-1;
+                    gens := List( gens, g -> g^y );
+                fi;
+                K := SubgroupNC( M, gens );
+                SetSize( K, Size( Kbar ) );
             fi;
             # a new subgroup of M with the same generators: K has the preimage
             # Khat as its parent, and kept for every class the preimages (with
@@ -194,12 +687,48 @@ InstallGlobalFunction( BorelSubgroups, function( arg )
                 K := SubgroupNC( M, GeneratorsOfGroup( K ) );
                 SetSize( K, n );
             fi;
-            Add( keep, K );
+            Add( keep, K ); Add( bars, Kbar );
         od;
     fi;
-    res := List( keep, K -> rec( model := K, gens := List( GeneratorsOfGroup( K ), x -> FS_AsHom( h.from( x ), S ) ) ) );
-    SortBy( res, r -> Size( r.model ) );
+    # (bar: a subgroup of M / O_p(M) isomorphic to K, in the class of the
+    # image of K; its invariants are cheaper than those of K in the model)
+    res := [];
+    for i in [ 1 .. Length( keep ) ] do
+        if keep[i] = fail then
+            res[i] := rec( size := Size( bars[i] ), lift := lazy[i], S := S );
+        else
+            res[i] := rec( model := keep[i], size := Size( keep[i] ), gens := List( GeneratorsOfGroup( keep[i] ), x -> FS_AsHom( h.from( x ), S ) ) );
+        fi;
+        if IsBound( bars[i] ) then res[i].bar := bars[i]; fi;
+        # (the matrices on S/Phi(S) which identify the class in a list
+        # shared by several sessions, see FS_WriteBorelClasses)
+        if IsBound( fms[i] ) then res[i].fmats := fms[i]; fi;
+    od;
+    StableSortBy( res, r -> r.size );
     return res;
+end );
+
+#############################################################################
+##
+#F  FS_RealizeBorel( <borel> )
+##
+##  Completes a record of BorelSubgroups made with FS_Options.lazyBorels:
+##  the subgroup model of the model of Aut(S) and its generators gens as
+##  automorphisms, from the representative bar in Aut(S)/O_p(Aut(S)) and the
+##  lift (the inverse of the restriction of Aut(S) -> Aut(S)/O_p(Aut(S)) to
+##  a complement of O_p(Aut(S)) in the preimage of a p'-subgroup containing
+##  bar).
+##
+InstallGlobalFunction( FS_RealizeBorel, function( borel )
+    local h, K;
+    if IsBound( borel.model ) then return borel; fi;
+    h := FS_AutHandle( borel.S );
+    K := SubgroupNC( h.model, List( GeneratorsOfGroup( borel.bar ), x -> ImagesRepresentative( borel.lift, x ) ) );
+    SetSize( K, borel.size );
+    borel.model := K;
+    borel.gens := List( GeneratorsOfGroup( K ), x -> FS_AsHom( h.from( x ), borel.S ) );
+    Unbind( borel.lift );
+    return borel;
 end );
 
 #############################################################################
@@ -329,6 +858,12 @@ InstallGlobalFunction( FS_BorelCompatibleCandidatesAtRep, function( F0, borel, p
     fi;
     betainv := GroupHomomorphismByImagesNC( S, S, pcS, List( pcS, y -> PreImagesRepresentative( beta, y ) ) );
     F1 := FusionSystem( S, List( borel.gens, g -> FS_ComposeHoms( [ beta, g, betainv ] ) ), [], [] );
+    # the conjugate of the complement borel.model is the complement of F1
+    # (FS_ComplementData would compute a Hall subgroup of the conjugate of Aut_F(S))
+    if Length( F1!.autSgens ) = Length( borel.gens ) then
+        F1!.cpl := rec( sylow := true, gens := F1!.autSgens,
+                        model := SubgroupNC( FS_AutHandle( S ).model, List( F1!.autSgens, FS_AutHandle( S ).to ) ) );
+    fi;
     res := FS_BorelCompatibleCandidates( F1, A0, classcands[l], maxenough );
     theta := GroupHomomorphismByImagesNC( A0, P, FS_PcgsOf( A0 ), List( FS_PcgsOf( A0 ), x -> ImagesRepresentative( beta, x ) ) );
     return List( res, A -> FS_TransportCandidate( A, FS_AutHandle( A0 ), FS_AutHandle( P ), theta ) );
@@ -402,11 +937,15 @@ InstallGlobalFunction( FS_FusionSystemsForBorel, function( S, borel, proto, clas
     local p, F0, hS, cplGens, clact, cperms, bcl, nrmgens, Pess, Pinv, Plabel, Pidx, i, j, k, pos, P, cand, candsrc, candmax, order, changed, maxenough, N, hP, hQ, theta,
           A0, Nrm, nrmauts, perms, perm, a, img, Pi, subsets, D, results, Ess, lists, stabgens, alpha, sig, act,
           tuples, nt, idx, t, orbrep, uf, find, union, tup, imgtup, c, s, Aimg, F, essauts, r, kept, iso, t0, total, nsat,
-          prod, ok, SdS, deferred, progress, bound, over, L, restr;
+          prod, ok, SdS, deferred, progress, bound, over, L, restr, X, auts;
     p := PrimePGroup( S );
     hS := FS_AutHandle( S );
+    FS_RealizeBorel( borel );
     F0 := FusionSystem( S, borel.gens, [], [] );
-    A0 := FS_ComplementData( F0 ).autF;
+    # borel.model is a complement to Inn(S) in Aut_F(S): it is used as the
+    # complement of F0 and of every system built below (FS_ComplementData
+    # would compute a Hall subgroup of Aut_F(S) for each of them)
+    F0!.cpl := FS_ComplementDataOfBorel( S, borel );
     if p >= 5 and Size( borel.model ) = 1 and opts.pPerfect then
         Info( InfoFusionSystems, 1, "Borel with Aut_F(S) = Inn(S) skipped (p >= 5, O^p(F) < F)" );
         return [];
@@ -539,9 +1078,48 @@ InstallGlobalFunction( FS_FusionSystemsForBorel, function( S, borel, proto, clas
     if opts.OpTriv and Length( Pess ) = 1 and IsNormal( S, Pess[1] ) and ForAll( cplGens, c -> ImagesSet( c, Pess[1] ) = Pess[1] ) then
         return [];
     fi;
+    # necessary conditions on the classes which still have candidates
+    # (the tests made for every candidate system below, applied once to all
+    # candidates together): the focal subgroup of a system with essential
+    # subgroups in these classes lies in < [S, Aut_F(S)], P_j >, and a
+    # subgroup of the intersection of the cores of the P_j which is
+    # invariant under Aut_F(S) and under all candidates of all classes is
+    # normal in each of these systems
+    if opts.pPerfect and Size( ClosureGroup( SdS, Concatenation( List( Pess, GeneratorsOfGroup ) ) ) ) < Size( S ) then
+        Info( InfoFusionSystems, 1, "  focal subgroup cannot be S (classes with candidates): Borel skipped" );
+        return [];
+    fi;
+    if opts.OpTriv then
+        X := S;
+        for P in Pess do X := Intersection( X, Core( S, P ) ); od;
+        auts := Concatenation( FS_InnerAutGenerators( S ), borel.gens );
+        X := FS_LargestInvariantSubgroup( X, auts );
+        if Size( X ) > 1 then
+            for j in [ 1 .. Length( Pess ) ] do
+                hP := FS_AutHandle( Pess[j] );
+                for A0 in cand[j] do Append( auts, List( GeneratorsOfGroup( A0 ), x -> FS_AsHom( hP.from( x ), Pess[j] ) ) ); od;
+            od;
+            X := FS_LargestInvariantSubgroup( X, auts );
+        fi;
+        if Size( X ) > 1 then
+            Info( InfoFusionSystems, 1, "  a subgroup of order ", Size( X ), " is normal in every system with these candidates: Borel skipped" );
+            return [];
+        fi;
+    fi;
     # the normalizer of Aut_F(S) in Aut(S) acts on the B-classes
-    Nrm := Normalizer( hS.model, A0 );
-    nrmgens := GeneratorsOfGroup( Nrm );
+    if IsPermGroup( hS.model ) and NrMovedPoints( hS.model ) > FS_Options.normalizerDegreeBound
+       and not IsBound( F0!.cpl.normalizer ) then
+        # In a permutation model of large degree the normalizer is expensive
+        # (it did not finish in 15 minutes in degree 100 842).  It only
+        # serves to treat the sets of B-classes and the assignments of
+        # automizers up to symmetry, so it may be replaced by a subgroup;
+        # here by Aut_F(S) itself: all sets and assignments are treated, and
+        # isomorphic systems are removed at the end.
+        nrmgens := [];
+    else
+        Nrm := FS_AutFSNormalizer( F0 );
+        nrmgens := GeneratorsOfGroup( Nrm );
+    fi;
     nrmauts := List( nrmgens, x -> FS_AsHom( hS.from( x ), S ) );
     perms := []; ok := true;
     for k in [ 1 .. Length( nrmauts ) ] do
@@ -634,6 +1212,7 @@ InstallGlobalFunction( FS_FusionSystemsForBorel, function( S, borel, proto, clas
             essauts := List( [ 1 .. Length( D ) ], j -> List( GeneratorsOfGroup( lists[j][ tup[j] ] ),
                            x -> FS_AsHom( FS_AutHandle( Ess[j] ).from( x ), Ess[j] ) ) );
             F := FusionSystem( S, borel.gens, Ess, essauts );
+            F!.cpl := F0!.cpl;
             if opts.pPerfect and not IsPPerfectFusionSystem( F ) then continue; fi;
             if opts.OpTriv and not IsOpFTrivial( F ) then continue; fi;
             r := FS_IsSaturatedWithReason( F );
@@ -686,7 +1265,7 @@ InstallGlobalFunction( FS_AllFusionSystemsSetup, function( arg )
     if IsAbelian( S ) then
         if opts.OpTriv then return rec( systems := [] ); fi;
         borels := BorelSubgroups( S, opts.OutFSOrders );
-        return rec( systems := List( borels, b -> FusionSystem( S, b.gens, [], [] ) ) );
+        return rec( systems := List( borels, b -> FusionSystem( S, FS_RealizeBorel( b ).gens, [], [] ) ) );
     fi;
     # Parker-Semeraro Lemma 7.1: no saturated F with O_p(F) = 1 if |S:Z(S)| <= p^2 and |S| >= p^4
     if opts.OpTriv and Index( S, Center( S ) ) <= p^2 and Size( S ) >= p^4 then return rec( systems := [] ); fi;
@@ -697,13 +1276,14 @@ InstallGlobalFunction( FS_AllFusionSystemsSetup, function( arg )
     fi;
     copts := rec( exhaustive := opts.exhaustive );
     if IsBound( opts.protoCandidates ) then copts.candidates := opts.protoCandidates; fi;
+    if IsBound( opts.protoTest ) then copts.test := opts.protoTest; fi;
     proto := ProtoEssentialSubgroups( S, copts );
     Info( InfoFusionSystems, 1, Length( proto.autreps ), " Aut(S)-classes of proto-essential subgroups of orders ",
           List( proto.autreps, Size ), " (", Runtime() - t0, " ms)" );
     if Length( proto.sreps ) = 0 then
         if opts.OpTriv then return rec( systems := [] ); fi;
         borels := BorelSubgroups( S, opts.OutFSOrders );
-        return rec( systems := List( borels, b -> FusionSystem( S, b.gens, [], [] ) ) );
+        return rec( systems := List( borels, b -> FusionSystem( S, FS_RealizeBorel( b ).gens, [], [] ) ) );
     fi;
     if opts.OpTriv and FS_CharacteristicSubgroupTest( proto.sreps, S ) then
         Info( InfoFusionSystems, 1, "a characteristic subgroup lies in all proto-essentials: O_p(F) <> 1 always" );
@@ -730,7 +1310,7 @@ InstallGlobalFunction( FS_AllFusionSystemsSetup, function( arg )
     if Length( keep ) = 0 then
         if opts.OpTriv then return rec( systems := [] ); fi;
         borels := BorelSubgroups( S, opts.OutFSOrders );
-        return rec( systems := List( borels, b -> FusionSystem( S, b.gens, [], [] ) ) );
+        return rec( systems := List( borels, b -> FusionSystem( S, FS_RealizeBorel( b ).gens, [], [] ) ) );
     fi;
     if Length( keep ) < Length( proto.autreps ) then
         i := Filtered( [ 1 .. Length( proto.sreps ) ], j -> proto.label[j] in keep );
@@ -739,8 +1319,21 @@ InstallGlobalFunction( FS_AllFusionSystemsSetup, function( arg )
         classcands := classcands{ keep };
         if opts.OpTriv and FS_CharacteristicSubgroupTest( proto.sreps, S ) then return rec( systems := [] ); fi;
     fi;
-    borels := BorelSubgroups( S, opts.OutFSOrders );
-    Info( InfoFusionSystems, 1, Length( borels ), " Borel subgroups, |Out_F(S)| in ", List( borels, b -> Size( b.model ) ),
+    # opts.borelFilter( S, proto, classcands ) may return a function
+    # ( S, Kbar ) -> true/false on the subgroups Kbar of Aut(S)/O_p(Aut(S)),
+    # invariant under conjugation, which holds for the image of Out_F(S) for
+    # every saturated F with the properties asked for (a necessary
+    # condition derived from the automizer candidates); only the classes
+    # passing it are lifted to Borel subgroups
+    if IsBound( opts.borelFilter ) and opts.borelFilter <> fail then
+        i := FS_Options.borelFilter;
+        FS_Options.borelFilter := opts.borelFilter( S, proto, classcands );
+        borels := BorelSubgroups( S, opts.OutFSOrders );
+        FS_Options.borelFilter := i;
+    else
+        borels := BorelSubgroups( S, opts.OutFSOrders );
+    fi;
+    Info( InfoFusionSystems, 1, Length( borels ), " Borel subgroups, |Out_F(S)| in ", List( borels, b -> b.size ),
           " (", Runtime() - t0, " ms)" );
     return rec( S := S, opts := opts, proto := proto, classcands := classcands, borels := borels, t0 := t0 );
 end );

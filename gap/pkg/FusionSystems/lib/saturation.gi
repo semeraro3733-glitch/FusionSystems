@@ -28,17 +28,37 @@
 
 #############################################################################
 ##
-#F  FS_CentricClassesInEssentials( <F> )
+#F  FS_CentricClassesInEssentials( <F>[, <complete>] )
 ##
-##  The nodes (one per S-conjugacy class) of the S-centric subgroups of
-##  the essential subgroups, together with the node of S.
+##  Nodes (one per S-conjugacy class) of S-centric subgroups of the
+##  essential subgroups, together with the node of S.
 ##
-InstallGlobalFunction( FS_CentricClassesInEssentials, function( F )
-    local S, nodes, i, E, Z, q, Ebar, induced, cls, U, pos, h;
+##  With complete = true: ALL S-centric subgroups U of the essential
+##  subgroups E_i (an S-centric subgroup of E_i contains Z(E_i), so they are
+##  the preimages of the subgroups of E_i/Z(E_i), taken up to conjugacy in
+##  E_i).  These are the subgroups which the saturation criterion requires
+##  (paper, Proposition 3.11: every F-class of subgroups contained in a
+##  B-conjugate of some E_i contains a subgroup of some E_i).
+##
+##  With complete = false (the default, and the only list used up to
+##  version 1.1.1): only those U with U/Z(E_i) invariant under the given
+##  generators of Aut_F(E_i) (SubgroupsSolvableGroup with the option
+##  actions returns the invariant subgroups, not orbit representatives).
+##  This list is much shorter and gives necessary conditions only; the
+##  saturation test uses it as a first, cheap stage.
+##
+InstallGlobalFunction( FS_CentricClassesInEssentials, function( arg )
+    local F, complete, S, nodes, i, E, Z, q, Ebar, induced, cls, U, pos, id;
+    F := arg[1];
+    complete := Length( arg ) > 1 and arg[2] = true;
     S := F!.S;
     nodes := [ FS_NodeOf( F, S )[1] ];
     for i in [ 1 .. Length( F!.ess ) ] do
         E := F!.ess[i];
+        if complete then
+            for id in FS_CentricClassIdsIn( S, E ) do AddSet( nodes, FS_NodeOfClass( F, id ) ); od;
+            continue;
+        fi;
         Z := Center( E );
         if Size( Z ) = Size( E ) then
             cls := [ E ];
@@ -62,6 +82,158 @@ end );
 
 #############################################################################
 ##
+#F  FS_CentricClassIdsIn( <S>, <E> )
+##
+##  The S-classes (as numbers in the registry of S) of the S-centric
+##  subgroups of the subgroup E of S: the preimages of the subgroups of
+##  E/Z(E), up to conjugacy in E, which contain their centralizer in S.  The
+##  list does not depend on a fusion system and is kept in E, so that the
+##  complete saturation test of the thousands of candidate systems with the
+##  proto-essential subgroup E computes it once.
+##
+InstallGlobalFunction( FS_CentricClassIdsIn, function( S, E )
+    local c, Z, q, ids, U;
+    if HasFSCentricClassIds( E ) then
+        c := FSCentricClassIds( E );
+        if IsIdenticalObj( c.S, S ) then return c.ids; fi;
+    fi;
+    Z := Center( E );
+    ids := [];
+    if Size( Z ) = Size( E ) then
+        if FS_IsCentricIn( S, E ) then AddSet( ids, FS_RegistryPosition( S, E )[1] ); fi;
+    else
+        q := NaturalHomomorphismByNormalSubgroup( E, Z );
+        for U in SubgroupsSolvableGroup( Image( q ) ) do
+            U := PreImage( q, U );
+            if FS_IsCentricIn( S, U ) then AddSet( ids, FS_RegistryPosition( S, U )[1] ); fi;
+        od;
+    fi;
+    if not HasFSCentricClassIds( E ) then SetFSCentricClassIds( E, rec( S := S, ids := ids ) ); fi;
+    return ids;
+end );
+
+#############################################################################
+##
+#F  FS_FrattiniMatrix( <P>, <f> )
+##
+##  The matrix over GF(p) of the map induced on P/Phi(P) by the endomorphism
+##  of P given as a GAP function f (the rows are the images of the modulo
+##  pcgs of P mod Phi(P), which is kept in P; row vectors, action from the
+##  right).
+##
+InstallGlobalFunction( FS_FrattiniMatrix, function( P, f )
+    local d, p;
+    if HasFSFrattiniPcgs( P ) then
+        d := FSFrattiniPcgs( P );
+    else
+        p := PrimePGroup( P );
+        d := rec( p := p, pcgsQ := ModuloPcgs( P, FrattiniSubgroup( P ) ), one := One( GF( p ) ) );
+        SetFSFrattiniPcgs( P, d );
+    fi;
+    return ImmutableMatrix( GF( d.p ), List( d.pcgsQ, g -> ExponentsOfPcElement( d.pcgsQ, f( g ) ) * d.one ) );
+end );
+
+#############################################################################
+##
+#F  FS_FrattiniImage( <P>, <auts> )
+##
+##  The group induced on P/Phi(P) by the automorphisms in the list auts, as
+##  a permutation group (on the vectors of P/Phi(P) moved by the matrices).
+##  The kernel of < auts > on P/Phi(P) is a p-group.
+##
+InstallGlobalFunction( FS_FrattiniImage, function( P, auts )
+    local p, mats, d, one, G;
+    p := PrimePGroup( P );
+    mats := List( auts, a -> FS_FrattiniMatrix( P, y -> ImagesRepresentative( a, y ) ) );
+    d := Length( FSFrattiniPcgs( P ).pcgsQ );
+    one := ImmutableMatrix( GF( p ), IdentityMat( d, GF( p ) ) );
+    mats := Filtered( mats, m -> m <> one );
+    if Length( mats ) = 0 then return Group( () ); fi;
+    G := Group( mats );
+    return Image( IsomorphismPermGroup( G ) );
+end );
+
+#############################################################################
+##
+#F  FS_PCoreOrderOfAutomizer( <S>, <P>, <auts> )
+##
+##  The order of O_p(A) for the subgroup A = < auts > of Aut(P), where auts
+##  contains generators of Aut_S(P) and Aut_S(P) is a Sylow p-subgroup of A.
+##
+##  A normal p-subgroup of A acts trivially on every composition factor of
+##  the GF(p)A-module W = P/Phi(P).  Conversely the elements of A which act
+##  trivially on all composition factors of W form a normal p-subgroup of A
+##  (the kernel of A on W is a p-group, and modulo this kernel they are
+##  unipotent).  So O_p(A) is the centralizer in A of the composition
+##  factors of W, and as O_p(A) lies in the Sylow p-subgroup Aut_S(P) it is
+##  the image of
+##     K = { n in N_S(P) : n acts trivially on every composition factor }.
+##  Hence |O_p(A)| = |K| / |C_S(P)| = |N_S(P)| / ( |U| |C_S(P)| ), where U is
+##  the (small) p-group of matrices induced by N_S(P) on the composition
+##  factors: a composition series from the MeatAxe and a few products of
+##  matrices of degree at most the rank of P, instead of a Sylow subgroup
+##  and a core in a permutation model of Aut(P).
+##
+InstallGlobalFunction( FS_PCoreOrderOfAutomizer, function( S, P, auts )
+    local p, F, mats, d, one, N, bases, basis, dims, B, v, X, Xi, nmats, g, m, mm, lo, i, elts, queue, x, y, pos, sizeU;
+    p := PrimePGroup( P ); F := GF( p );
+    mats := List( auts, a -> FS_FrattiniMatrix( P, y -> ImagesRepresentative( a, y ) ) );
+    d := Length( FSFrattiniPcgs( P ).pcgsQ );
+    one := ImmutableMatrix( F, IdentityMat( d, F ) );
+    mats := Filtered( mats, m -> m <> one );
+    N := Normalizer( S, P );
+    # A acts trivially on W: A is a p-group, A = Aut_S(P)
+    if Length( mats ) = 0 then return Size( N ) / Size( Centralizer( S, P ) ); fi;
+    # a basis of W adapted to a composition series; dims: the dimensions of its terms
+    bases := MTX.BasesCompositionSeries( GModuleByMats( mats, F ) );
+    basis := []; dims := [];
+    for B in bases do
+        for v in B do
+            if RankMat( Concatenation( basis, [ v ] ) ) > Length( basis ) then Add( basis, v ); fi;
+        od;
+        if Length( basis ) > 0 and ( Length( dims ) = 0 or dims[ Length( dims ) ] < Length( basis ) ) then
+            Add( dims, Length( basis ) );
+        fi;
+    od;
+    if Length( basis ) <> d then Error( "FS_PCoreOrderOfAutomizer: composition series" ); fi;
+    X := ImmutableMatrix( F, basis ); Xi := X^-1;
+    # the matrices of the generators of N_S(P) on the composition factors
+    nmats := [];
+    for g in GeneratorsOfGroup( N ) do
+        m := X * FS_FrattiniMatrix( P, y -> y^g ) * Xi;
+        mm := NullMat( d, d, F );
+        lo := 0;
+        for i in dims do
+            mm{[ lo + 1 .. i ]}{[ lo + 1 .. i ]} := m{[ lo + 1 .. i ]}{[ lo + 1 .. i ]};
+            lo := i;
+        od;
+        mm := ImmutableMatrix( F, mm );
+        if mm <> one and not mm in nmats then Add( nmats, mm ); fi;
+    od;
+    # the order of the p-group U generated by nmats (at most |N_S(P) : P|)
+    if Length( nmats ) = 0 then
+        sizeU := 1;
+    elif Index( N, P ) > 20000 then
+        sizeU := Size( Group( nmats ) );
+    else
+        elts := [ one ]; queue := [ one ];
+        while Length( queue ) > 0 do
+            x := Remove( queue );
+            for g in nmats do
+                y := x * g;
+                pos := PositionSorted( elts, y );
+                if pos > Length( elts ) or elts[pos] <> y then
+                    Add( elts, y, pos ); Add( queue, y );
+                fi;
+            od;
+        od;
+        sizeU := Length( elts );
+    fi;
+    return Size( N ) / ( sizeU * Size( Centralizer( S, P ) ) );
+end );
+
+#############################################################################
+##
 #M  HasSurjectivityProperty( <F>, <P> )
 ##
 ##  For every V with P < V <= N_S(P): the automorphisms of P which extend
@@ -69,19 +241,64 @@ end );
 ##  normalizing Aut_V(P).  (For F-centric P this is equivalent to the
 ##  extension axiom for the F-automorphisms of P.)
 ##
+##
+##  It suffices to take V up to conjugacy in N_S(P) (conjugation by an
+##  element of N_S(P) carries the two groups which are compared for V to
+##  those for the conjugate of V).  The automizer of V is computed in the
+##  representative V0 = V^s of the S-class of V in the registry of S, and
+##  P is replaced by P^s <= V0: the model of Aut(V0) is kept in V0 and
+##  shared by all subgroups P and all fusion systems on S.  (Up to version
+##  1.1.1 Aut(V) was computed again for every V, P and fusion system; for
+##  the candidate systems on 7^{1+2}_+ x 7^{1+2}_+ this took 64 of the 77
+##  seconds of a saturation test.)
+##
 InstallMethod( HasSurjectivityProperty, [ IsFusionSystem, IsGroup ], function( F, P )
-    local S, N, h, A, overs, V, hV, AV, stab, res, nor, autV;
+    local S, N, h, A, overs, V, V0, P0, s, si, pos, gensP, hV, AV, stab, res, nor, autV, q, autsV, mgens, mats, sub, pcgsQ;
     S := F!.S;
     N := Normalizer( S, P );
     if N = P then return true; fi;
     h := FS_AutHandle( P );
     A := FS_AutSubgroup( h, Concatenation( FS_AutSGenerators( F, P ), FS_AutFGenerators( F, P ) ) );
-    overs := FS_SubgroupsContaining( N, P );
+    gensP := FS_PcgsOf( P );
+    q := NaturalHomomorphismByNormalSubgroup( N, P );
+    overs := List( Filtered( List( ConjugacyClassesSubgroups( Image( q ) ), Representative ), U -> Size( U ) > 1 ),
+                   U -> PreImage( q, U ) );
     for V in overs do
-        hV := FS_AutHandle( V );
-        AV := FS_AutSubgroup( hV, Concatenation( FS_AutSGenerators( F, V ), FS_AutFGenerators( F, V ) ) );
-        stab := FS_AutStabilizer( hV, AV, P );
-        res := FS_AutSubgroup( h, List( GeneratorsOfGroup( stab ), x -> FS_RestrictAut( hV.from( x ), P ) ) );
+        pos := FS_NodeOf( F, V );
+        V0 := F!.nodes[ pos[1] ].rep; s := pos[2]; si := s^-1;
+        P0 := ConjugateSubgroup( P, s );
+        hV := FS_AutHandle( V0 );
+        autsV := Concatenation( FS_AutSGenerators( F, V0 ), FS_AutFGeneratorsOfNode( F, pos[1] ) );
+        mgens := List( autsV, hV.to );
+        AV := SubgroupNC( hV.model, mgens );
+        if Length( mgens ) = 0 then
+            stab := AV;
+        elif CanEasilyComputePcgs( V0 ) and IsSubset( P0, FrattiniSubgroup( V0 ) ) then
+            # P0 contains Phi(V0) (e.g. if V0/P0 is elementary abelian): an
+            # automorphism of V0 stabilizes P0 iff it stabilizes the subspace
+            # P0/Phi(V0) of V0/Phi(V0), so the stabilizer is found from an
+            # orbit of subspaces under matrices instead of an orbit of
+            # subgroups under automorphisms
+            mats := List( autsV, a -> FS_FrattiniMatrix( V0, y -> ImagesRepresentative( a, y ) ) );
+            pcgsQ := FSFrattiniPcgs( V0 ).pcgsQ;
+            sub := List( GeneratorsOfGroup( P0 ), y -> ExponentsOfPcElement( pcgsQ, y ) * One( GF( F!.p ) ) );
+            sub := Filtered( TriangulizedMat( sub ), v -> not IsZero( v ) );
+            if Length( sub ) = 0 then
+                stab := AV;
+            else
+                # (the starting point in the form in which the action returns the images)
+                sub := OnSubspacesByCanonicalBasis( ImmutableMatrix( GF( F!.p ), sub ), mats[1]^0 );
+                stab := OrbitStabilizer( AV, sub, mgens, mats, OnSubspacesByCanonicalBasis ).stabilizer;
+            fi;
+        else
+            stab := FS_AutStabilizer( hV, AV, P0 );
+        fi;
+        # the restrictions to P0 of the elements of the stabilizer, as automorphisms of P
+        res := FS_AutSubgroup( h, List( GeneratorsOfGroup( stab ), function( x )
+                   local a;
+                   a := hV.from( x );
+                   return GroupHomomorphismByImagesNC( P, P, gensP, List( gensP, y -> ImagesRepresentative( a, y^s )^si ) );
+               end ) );
         autV := FS_AutSubgroup( h, List( GeneratorsOfGroup( V ), g -> ConjugatorAutomorphismNC( P, g ) ) );
         nor := Normalizer( A, autV );
         if Size( res ) <> Size( nor ) then
@@ -99,10 +316,78 @@ end );
 
 #############################################################################
 ##
-#F  FS_IsSaturatedWithReason( <F> ) . . . . . . [ true ] or [ false, reason ]
+#F  FS_SaturationCheckClasses( <F>, <nodes>, <done> )
 ##
-InstallGlobalFunction( FS_IsSaturatedWithReason, function( F )
-    local S, p, cpl, nodes, comps, i, j, r, comp, best, P, h, A, T, essnodes, pos, pp, nSE;
+##  The conditions of the saturation criterion for the F-classes of the
+##  given nodes: a class which is F-centric must have a fully normalized
+##  member which is fully automized and, if it is F-radical, has the
+##  surjectivity property.  done is the list of the fully normalized
+##  representatives (node numbers) of the classes treated so far; classes
+##  whose representative is in done are skipped and the new ones are added.
+##  Returns [ true ] or [ false, reason ].
+##
+InstallGlobalFunction( FS_SaturationCheckClasses, function( F, nodes, done )
+    local S, p, i, j, comp, best, P, h, T, A, pp, autS, autF, op;
+    S := F!.S; p := F!.p;
+    for i in nodes do
+        # the class matters only if it is F-centric: give up at the first
+        # member which is not S-centric
+        comp := FS_ComponentWithStop( F, i, node -> not node.centric );
+        if comp = fail then continue; fi;
+        # a fully normalized representative (the same for every member of
+        # the class: comp is a set)
+        best := comp[1];
+        for j in comp do if F!.nodes[j].nS > F!.nodes[ best ].nS then best := j; fi; od;
+        if best in done then continue; fi;
+        AddSet( done, best );
+        P := F!.nodes[ best ].rep;
+        h := FS_AutHandle( P );
+        autS := FS_AutSGenerators( F, P );
+        autF := FS_AutFGeneratorsOfNode( F, best );
+        T := FS_AutSubgroup( h, autS );
+        A := SubgroupNC( h.model, Concatenation( GeneratorsOfGroup( T ), List( autF, h.to ) ) );
+        pp := FS_PPart( Size( A ), p );
+        if pp <> Size( T ) then
+            return [ false, Concatenation( "a subgroup of order ", String( Size( P ) ),
+                     " is not fully automized: |Aut_S(P)| = ", String( Size( T ) ), ", |Aut_F(P)|_p = ", String( pp ) ) ];
+        fi;
+        if P = S then continue; fi;
+        # F-radical?  O_p(Aut_F(P)) = Inn(P)  (Aut_S(P) is a Sylow p-subgroup of
+        # Aut_F(P), so the order of O_p(Aut_F(P)) is read off from the action
+        # on the composition factors of P/Phi(P))
+        if FS_Options.radicalTestByModule and CanEasilyComputePcgs( P ) then
+            op := FS_PCoreOrderOfAutomizer( S, P, Concatenation( autS, autF ) );
+        else
+            op := Size( PCore( A, p ) );
+        fi;
+        if op <> Index( P, Center( P ) ) then continue; fi;
+        if not HasSurjectivityProperty( F, P ) then
+            return [ false, Concatenation( "the surjectivity property fails at a subgroup of order ", String( Size( P ) ) ) ];
+        fi;
+    od;
+    return [ true ];
+end );
+
+#############################################################################
+##
+#F  FS_IsSaturatedWithReason( <F>[, <mode>] ) . . . [ true ] or [ false, reason ]
+##
+##  mode (default FS_Options.saturationTest) is "complete" or "invariant".
+##  In both modes the test first runs over the S-centric subgroups of the
+##  essential subgroups which are invariant under the given generators of
+##  their automizers (few; necessary conditions).  In mode "complete" it
+##  then runs over all S-centric subgroups of the essential subgroups, which
+##  is what the criterion requires; a system rejected only in this second
+##  stage is counted in FS_Diagnostics.rejectedByCompleteTest.  Mode
+##  "invariant" is the test of the versions up to 1.1.1: it never rejects a
+##  saturated system, but it is not known to reject every system which is
+##  not saturated.
+##
+InstallGlobalFunction( FS_IsSaturatedWithReason, function( arg )
+    local F, mode, S, p, cpl, i, r, comp, essnodes, nSE, done;
+    F := arg[1];
+    if Length( arg ) > 1 then mode := arg[2]; else mode := FS_Options.saturationTest; fi;
+    if not mode in [ "complete", "invariant" ] then Error( "FS_IsSaturatedWithReason: <mode> must be \"complete\" or \"invariant\"" ); fi;
     S := F!.S; p := F!.p;
     cpl := FS_ComplementData( F );
     if not cpl.sylow then
@@ -122,39 +407,16 @@ InstallGlobalFunction( FS_IsSaturatedWithReason, function( F )
             return [ false, Concatenation( "essential subgroup ", String( i ), " is not fully normalized" ) ];
         fi;
     od;
-    nodes := FS_CentricClassesInEssentials( F );
-    comps := [];
-    for i in nodes do
-        r := FS_Find( F, i );
-        if not IsBound( comps[r] ) then
-            # the class matters only if it is F-centric: give up at the
-            # first member which is not S-centric
-            comps[r] := FS_ComponentWithStop( F, i, node -> not node.centric );
-        fi;
-    od;
-    for r in [ 1 .. Length( comps ) ] do
-        if not IsBound( comps[r] ) or comps[r] = fail then continue; fi;
-        comp := comps[r];
-        # a fully normalized representative
-        best := comp[1];
-        for j in comp do if F!.nodes[j].nS > F!.nodes[ best ].nS then best := j; fi; od;
-        P := F!.nodes[ best ].rep;
-        h := FS_AutHandle( P );
-        T := FS_AutSubgroup( h, FS_AutSGenerators( F, P ) );
-        A := SubgroupNC( h.model, Concatenation( GeneratorsOfGroup( T ), List( FS_AutFGeneratorsOfNode( F, best ), h.to ) ) );
-        pp := FS_PPart( Size( A ), p );
-        if pp <> Size( T ) then
-            return [ false, Concatenation( "a subgroup of order ", String( Size( P ) ),
-                     " is not fully automized: |Aut_S(P)| = ", String( Size( T ) ), ", |Aut_F(P)|_p = ", String( pp ) ) ];
-        fi;
-        if P = S then continue; fi;
-        # F-radical?  O_p(Aut_F(P)) = Inn(P)
-        if Size( PCore( A, p ) ) <> Index( P, Center( P ) ) then continue; fi;
-        if not HasSurjectivityProperty( F, P ) then
-            return [ false, Concatenation( "the surjectivity property fails at a subgroup of order ", String( Size( P ) ) ) ];
-        fi;
-    od;
-    return [ true ];
+    done := [];
+    r := FS_SaturationCheckClasses( F, FS_CentricClassesInEssentials( F, false ), done );
+    if not r[1] or mode = "invariant" then return r; fi;
+    r := FS_SaturationCheckClasses( F, FS_CentricClassesInEssentials( F, true ), done );
+    if not r[1] then
+        if not IsBound( FS_Diagnostics.rejectedByCompleteTest ) then FS_Diagnostics.rejectedByCompleteTest := 0; fi;
+        FS_Diagnostics.rejectedByCompleteTest := FS_Diagnostics.rejectedByCompleteTest + 1;
+        Info( InfoFusionSystems, 1, "a system passing the test on the invariant subgroups is rejected by the complete test: ", r[2] );
+    fi;
+    return r;
 end );
 
 InstallGlobalFunction( FS_SaturationTest, F -> FS_IsSaturatedWithReason( F )[1] );

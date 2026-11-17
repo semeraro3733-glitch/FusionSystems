@@ -1,0 +1,56 @@
+PSL4(7): library number 
+[ 773 ], saturated true, O_7(F) = 1: true, O^7(F) = F: true
+   |Out_F(S)| = 108 (C6 x C6 x C3); essentials: 7^5 (|Z|=49, cl 2, exp 7, rank\
+ 3, |E'|=49, |Phi|=49) [1 S-class(es), N:E=7, Out_F(E) = C3 x C3 x (SL(2,7) : \
+C2) of order 6048]; 7^{1+4}_+ (extraspecial, |E'|=7, |Phi|=7) [1 S-class(es), \
+N:E=7, Out_F(E) = C3 x C3 x (SL(2,7) : C2) of order 6048]; 7^5 (|Z|=49, cl 2, \
+exp 7, rank 3, |E'|=49, |Phi|=49) [1 S-class(es), N:E=7, Out_F(E) = C3 x C3 x \
+(SL(2,7) : C2) of order 6048]
+   systems of the pipeline on SmallGroup(7^6,773) with this signature: 1 of 5
+PGL4(7): library number 
+[ 773 ], saturated true, O_7(F) = 1: true, O^7(F) = F: true
+   |Out_F(S)| = 216 (C6 x C6 x C6); essentials: 7^5 (|Z|=49, cl 2, exp 7, rank\
+ 3, |E'|=49, |Phi|=49) [1 S-class(es), N:E=7, Out_F(E) = C3 x C6 x (SL(2,7) : \
+C2) of order 12096]; 7^{1+4}_+ (extraspecial, |E'|=7, |Phi|=7) [1 S-class(es),\
+ N:E=7, Out_F(E) = C3 x C6 x (SL(2,7) : C2) of order 12096]; 7^5 (|Z|=49, cl 2\
+, exp 7, rank 3, |E'|=49, |Phi|=49) [1 S-class(es), N:E=7, Out_F(E) = C3 x C6 \
+x (SL(2,7) : C2) of order 12096]
+   systems of the pipeline on SmallGroup(7^6,773) with this signature: 1 of 5
+PSL3(49): library number 
+[ 302 ], saturated true, O_7(F) = 1: true, O^7(F) = F: true
+   |Out_F(S)| = 768 (C48 x C16); essentials: 7^4 [1 S-class(es), N:E=49, Out_F\
+(E) = SL(2,49) . C16 of order 1881600]; 7^4 [1 S-class(es), N:E=49, Out_F(E) =\
+ SL(2,49) . C16 of order 1881600]
+   systems of the pipeline on SmallGroup(7^6,302) with this signature: 1 of 10
+PGL3(49): library number 
+[ 302 ], saturated true, O_7(F) = 1: true, O^7(F) = F: true
+   |Out_F(S)| = 2304 (C48 x C48); essentials: 7^4 [1 S-class(es), N:E=49, Out_\
+F(E) = SL(2,49) . C48 of order 5644800]; 7^4 [1 S-class(es), N:E=49, Out_F(E) \
+= SL(2,49) . C48 of order 5644800]
+   systems of the pipeline on SmallGroup(7^6,302) with this signature: 1 of 10
+PSU4(7): library number 
+[ 780 ], saturated true, O_7(F) = 1: true, O^7(F) = F: true
+   |Out_F(S)| = 72 (C24 x C3); essentials: 7^4 [1 S-class(es), N:E=49, Out_F(E\
+) = C3 x PSL(2,49) of order 176400]; 7^{1+4}_+ (extraspecial, |E'|=7, |Phi|=7)\
+ [1 S-class(es), N:E=7, Out_F(E) = C3 x (C4 . (PSL(3,2) : C2) = SL(2,7) . C4) \
+of order 4032]
+   systems of the pipeline on SmallGroup(7^6,780) with this signature: 1 of 8
+PGU4(7): library number 
+[ 780 ], saturated true, O_7(F) = 1: true, O^7(F) = F: true
+   |Out_F(S)| = 288 (C48 x C6); essentials: 7^4 [1 S-class(es), N:E=49, Out_F(\
+E) = PSL(2,49) . C12 of order 705600]; 7^{1+4}_+ (extraspecial, |E'|=7, |Phi|=\
+7) [1 S-class(es), N:E=7, Out_F(E) = C3 x ((C2 . (PSL(3,2) : C2) = SL(2,7) . C\
+2) : C8) of order 16128]
+   systems of the pipeline on SmallGroup(7^6,780) with this signature: 3 of 8
+   Out_F(S) = SmallGroup(288,
+327
+ ); systems of the list with this signature and this group Out_F(S): numbers 
+[ 7 ]
+G2(7): library number 
+[ 807 ], saturated true, O_7(F) = 1: true, O^7(F) = F: true
+   |Out_F(S)| = 36 (C6 x C6); essentials: 7^{1+4}_+ (extraspecial, |E'|=7, |Ph\
+i|=7) [1 S-class(es), N:E=7, Out_F(E) = GL(2,7) of order 2016]; 7^5 (|Z|=49, c\
+l 3, exp 7, rank 2, |E'|=343, |Phi|=343) [1 S-class(es), N:E=7, Out_F(E) = GL(\
+2,7) of order 2016]
+   systems of the pipeline on SmallGroup(7^6,807) with this signature: 1 of 29
+all reference systems found exactly once: true (1190830 ms)

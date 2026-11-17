@@ -1,0 +1,69 @@
+# Stage 2 for SmallGroup(343,3)
+# 8 candidate essential subgroups from Stage 1a, orders [ 49, 49, 49, 49, 49, 49, 49, 49 ]
+# 1 Aut(S)-classes (8 S-classes) of proto-essential subgroups of orders [ 49 ] with [ 1 ] candidates/closures
+# 50 Borel subgroups, 0 of them in the checkpoint (setup 1443 ms)
+# Borel 1/50 (|Out_F(S)| = 1): 0 systems (0 ms)
+# Borel 2/50 (|Out_F(S)| = 2): 0 systems (107 ms)
+# Borel 3/50 (|Out_F(S)| = 2): 0 systems (11 ms)
+# Borel 4/50 (|Out_F(S)| = 3): 0 systems (14 ms)
+# Borel 5/50 (|Out_F(S)| = 3): 0 systems (17 ms)
+# Borel 6/50 (|Out_F(S)| = 3): 0 systems (11 ms)
+# Borel 7/50 (|Out_F(S)| = 4): 0 systems (16 ms)
+# Borel 8/50 (|Out_F(S)| = 4): 0 systems (21 ms)
+# Borel 9/50 (|Out_F(S)| = 6): 0 systems (21 ms)
+# Borel 10/50 (|Out_F(S)| = 6): 0 systems (20 ms)
+# Borel 11/50 (|Out_F(S)| = 6): 0 systems (28 ms)
+# Borel 12/50 (|Out_F(S)| = 6): 0 systems (13 ms)
+# Borel 13/50 (|Out_F(S)| = 6): 0 systems (13 ms)
+# Borel 14/50 (|Out_F(S)| = 6): 0 systems (20 ms)
+# Borel 15/50 (|Out_F(S)| = 6): 0 systems (13 ms)
+# Borel 16/50 (|Out_F(S)| = 6): 0 systems (20 ms)
+# Borel 17/50 (|Out_F(S)| = 8): 0 systems (15 ms)
+# Borel 18/50 (|Out_F(S)| = 8): 0 systems (19 ms)
+# Borel 19/50 (|Out_F(S)| = 8): 0 systems (19 ms)
+# Borel 20/50 (|Out_F(S)| = 9): 0 systems (24 ms)
+# Borel 21/50 (|Out_F(S)| = 12): 0 systems (23 ms)
+# Borel 22/50 (|Out_F(S)| = 12): 0 systems (32 ms)
+# Borel 23/50 (|Out_F(S)| = 12): 0 systems (21 ms)
+# Borel 24/50 (|Out_F(S)| = 12): 0 systems (23 ms)
+# Borel 25/50 (|Out_F(S)| = 12): 0 systems (37 ms)
+# Borel 26/50 (|Out_F(S)| = 12): 1 systems (496 ms)
+# Borel 27/50 (|Out_F(S)| = 16): 0 systems (13 ms)
+# Borel 28/50 (|Out_F(S)| = 16): 0 systems (2 ms)
+# Borel 29/50 (|Out_F(S)| = 16): 0 systems (1 ms)
+# Borel 30/50 (|Out_F(S)| = 18): 0 systems (12 ms)
+# Borel 31/50 (|Out_F(S)| = 18): 1 systems (264 ms)
+# Borel 32/50 (|Out_F(S)| = 18): 0 systems (13 ms)
+# Borel 33/50 (|Out_F(S)| = 24): 0 systems (5 ms)
+# Borel 34/50 (|Out_F(S)| = 24): 0 systems (4 ms)
+# Borel 35/50 (|Out_F(S)| = 24): 0 systems (4 ms)
+# Borel 36/50 (|Out_F(S)| = 24): 0 systems (4 ms)
+# Borel 37/50 (|Out_F(S)| = 24): 0 systems (5 ms)
+# Borel 38/50 (|Out_F(S)| = 24): 2 systems (876 ms)
+# Borel 39/50 (|Out_F(S)| = 32): 0 systems (2 ms)
+# Borel 40/50 (|Out_F(S)| = 36): 0 systems (7 ms)
+# Borel 41/50 (|Out_F(S)| = 36): 2 systems (829 ms)
+# Borel 42/50 (|Out_F(S)| = 36): 1 systems (1614 ms)
+# Borel 43/50 (|Out_F(S)| = 48): 0 systems (4 ms)
+# Borel 44/50 (|Out_F(S)| = 48): 2 systems (958 ms)
+# Borel 45/50 (|Out_F(S)| = 48): 0 systems (3 ms)
+# Borel 46/50 (|Out_F(S)| = 48): 0 systems (2 ms)
+# Borel 47/50 (|Out_F(S)| = 72): 0 systems (7 ms)
+# Borel 48/50 (|Out_F(S)| = 72): 3 systems (2253 ms)
+# Borel 49/50 (|Out_F(S)| = 96): 1 systems (415 ms)
+# Borel 50/50 (|Out_F(S)| = 144): 0 systems (4 ms)
+# 13 fusion systems (9798 ms); systems rejected only by the complete saturation test in this run: 0
+F: |Out_F(S)| = 12 (C6 x C2); essentials: 7^2 [1 S-class(es), N:E=7, Out_F(E) = SL(2,7) : C2 of order 672]; 7^2 [1 S-class(es), N:E=7, Out_F(E) = SL(2,7) : C2 of order 672]
+F: |Out_F(S)| = 18 (C3 x S3); essentials: 7^2 [3 S-class(es), N:E=7, Out_F(E) = SL(2,7) of order 336]
+F: |Out_F(S)| = 24 (C3 x D8); essentials: 7^2 [2 S-class(es), N:E=7, Out_F(E) = SL(2,7) : C2 of order 672]; 7^2 [2 S-class(es), N:E=7, Out_F(E) = SL(2,7) : C2 of order 672]
+F: |Out_F(S)| = 24 (C3 x D8); essentials: 7^2 [2 S-class(es), N:E=7, Out_F(E) = SL(2,7) : C2 of order 672]
+F: |Out_F(S)| = 36 (C6 x S3); essentials: 7^2 [3 S-class(es), N:E=7, Out_F(E) = SL(2,7) : C2 of order 672]; 7^2 [3 S-class(es), N:E=7, Out_F(E) = SL(2,7) : C2 of order 672]
+F: |Out_F(S)| = 36 (C6 x S3); essentials: 7^2 [3 S-class(es), N:E=7, Out_F(E) = SL(2,7) : C2 of order 672]
+F: |Out_F(S)| = 36 (C6 x C6); essentials: 7^2 [1 S-class(es), N:E=7, Out_F(E) = GL(2,7) of order 2016]; 7^2 [1 S-class(es), N:E=7, Out_F(E) = GL(2,7) of order 2016]
+F: |Out_F(S)| = 48 (C3 x D16); essentials: 7^2 [4 S-class(es), N:E=7, Out_F(E) = SL(2,7) : C2 of order 672]; 7^2 [4 S-class(es), N:E=7, Out_F(E) = SL(2,7) : C2 of order 672]
+F: |Out_F(S)| = 48 (C3 x D16); essentials: 7^2 [4 S-class(es), N:E=7, Out_F(E) = SL(2,7) : C2 of order 672]
+F: |Out_F(S)| = 72 (C3 x ((C6 x C2) : C2)); essentials: 7^2 [2 S-class(es), N:E=7, Out_F(E) = GL(2,7) of order 2016]; 7^2 [6 S-class(es), N:E=7, Out_F(E) = SL(2,7) : C2 of order 672]
+F: |Out_F(S)| = 72 (C3 x ((C6 x C2) : C2)); essentials: 7^2 [2 S-class(es), N:E=7, Out_F(E) = GL(2,7) of order 2016]
+F: |Out_F(S)| = 72 (C3 x ((C6 x C2) : C2)); essentials: 7^2 [6 S-class(es), N:E=7, Out_F(E) = SL(2,7) : C2 of order 672]
+F: |Out_F(S)| = 96 (C3 x QD32); essentials: 7^2 [8 S-class(es), N:E=7, Out_F(E) = SL(2,7) : C2 of order 672]
+DONE

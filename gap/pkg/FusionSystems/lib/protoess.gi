@@ -267,7 +267,12 @@ end );
 ##  Aut(S) and under the automorphism groups of proto-essential overgroups
 ##  (FS_GautamClosure, [Gautam, Algorithm 3.9]; option closure := false
 ##  switches this off, which is only safe when the candidates are known to
-##  be closed already).
+##  be closed already).  The option test := func replaces the test
+##  FS_IsProtoEssentialByTests which the closure applies to every subgroup
+##  before admitting it; func( S, P ) must be a necessary condition for P
+##  being essential in a saturated fusion system on S, invariant under
+##  Aut(S), and at least as strong as the tests of this function (so that
+##  the members of an Aut(S)-class are not discarded afterwards).
 ##
 ##  Returns a record with components
 ##    autreps   representatives of the Aut(S)-classes of proto-essentials,
@@ -280,7 +285,7 @@ InstallGlobalFunction( ProtoEssentialSubgroups, function( arg )
     local S, opts, p, exhaustive, cands, seen, seeninv, X, inv, x, pos, autgens, orb,
           autreps, sreps, label, path, k, i, keep, t, h, result, cheap;
     S := arg[1];
-    opts := rec( exhaustive := false, autgens := fail, candidates := fail, closure := true );
+    opts := rec( exhaustive := false, autgens := fail, candidates := fail, closure := true, test := fail );
     if Length( arg ) > 1 then
         for x in RecNames( arg[2] ) do opts.( x ) := arg[2].( x ); od;
     fi;
@@ -319,7 +324,11 @@ InstallGlobalFunction( ProtoEssentialSubgroups, function( arg )
     if opts.closure and not opts.exhaustive then
         # [Gautam, Algorithm 3.9]: close under Aut(S) and Aut(X) for
         # proto-essential overgroups X (the result is closed under Aut(S))
-        X := FS_GautamClosure( S, X, autgens );
+        if opts.test <> fail then
+            X := FS_GautamClosure( S, X, autgens, opts.test );
+        else
+            X := FS_GautamClosure( S, X, autgens );
+        fi;
         inv := List( X, x -> FS_SubgroupInvariants( S, x ) );
         Info( InfoFusionSystems, 2, Length( X ), " S-classes after the closure (", Runtime() - t, " ms)" );
     fi;

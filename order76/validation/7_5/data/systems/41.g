@@ -1,0 +1,3 @@
+# the saturated fusion systems F with O_p(F) = 1 and O^p(F) = F on SmallGroup(16807,41): for each the description and the data of FS76_SystemData (stage2.g)
+FS76_SYSTEMS_41 := [
+];

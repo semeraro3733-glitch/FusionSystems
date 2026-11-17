@@ -100,6 +100,7 @@ O^p(F) = F) and the fusion system of the starting group is recovered with
 | 7^{1+2}_+ | | 13 | 28 s | Ruiz–Viruel: 10 realised by L3(7), He, Fi24', O'N and extensions, 3 exotic |
 | Sylow 3 of PSU(4,3), order 3^6 | `GroupFusionSystem( PSU(4,3), 3 )` | 13 | 126 s | the U4(3).X family (X ≤ D8), McL, McL.2, U6(2), ... |
 | all 1 396 077 groups of order 3^8 | `order38/` in the repository | 305 on 16 groups | about 700 CPU hours | with the reduction and look-up tables of `order38/scripts`; see `order38/paper/paper.pdf` |
+| all 860 groups of order 7^6 | `order76/` in the repository | 273 on 6 groups | about 10 CPU hours | version 1.2.0; with the reduction and look-up tables of `order76/scripts`; see `order76/README.md` and `order76/RESULTS.md` |
 | Sylow 3 of PSp(4,9), order 3^8 | `SmallGroup( 6561, 704128 )` with the GL_6(3) tables of `order38/data` (option `candidates`, `order38/scripts/stage2.g`) | 25 | 4 min | 5 realised by PSp(4,9) and its extensions, 20 exotic (two Henke–Shpectorov) |
 | Sylow 5 of Alt(30), order 5^7 | `GroupFusionSystem( AlternatingGroup(30), 5 )` | 23 | 56 min (+ 13 s for the isomorphism test) | |Out_F(S)| = 8, 16, 32, 64; essentials 5^6 with 5^4 or 5^3; the automizer candidates of the abelian 5^6 come from the frame method; see `examples/logs/Alt30_p5.log` |
 
@@ -231,6 +232,18 @@ S-centric or has a larger normalizer in S, since that member already
 decides the condition.  For a candidate system far from saturation such a
 class can be enormous (a subgroup of an abelian essential subgroup with a
 large automizer, say) while its first bad member is found at once.
+The test has two stages: first the subgroups U of the essential subgroups
+E with U/Z(E) invariant under the generators of Aut_F(E) (few; this was
+the whole test up to version 1.1.1, and it gives necessary conditions
+only), then all S-centric subgroups of the essential subgroups
+(`FS_Options.saturationTest`).  The S-classes of the subgroups met are
+kept in a registry of S shared by all fusion systems on S, so that the
+automorphism groups of their representatives are computed once; the
+overgroups V in the surjectivity property are taken up to conjugacy in
+N_S(P) and replaced by these representatives, the stabilizer of P in
+Aut_F(V) is that of a subspace of V/Phi(V) when P contains Phi(V), and
+whether P is F-radical is read off the composition factors of P/Phi(P)
+as a module for Aut_F(P) (`FS_PCoreOrderOfAutomizer`).
 
 **Classification.** `AllFusionSystems` follows Parker–Semeraro: for each
 *p'*-subgroup K of Aut(S) up to conjugacy (Aut_F(S) = Inn(S) ⋊ K), the
