@@ -26,7 +26,7 @@ Read( FS39_Path( "scripts/pattern32.g" ) );
 Read( FS39_Path( "scripts/pclass2_filter.g" ) );
 
 # FS38_Cheap followed by these two filters, which drop candidates and apply the rules (R3a),
-# (R3), (R3') of Stage 1a to the others, as Stage 2 does (from 18 November 2026, 11:45 UTC;
+# (R3), (R3') of Stage 1a to the others, as Stage 2 does (from 18 November 2026, 11:10 UTC;
 # the lines written before have the plain Stage 1a outcome)
 FB_Cheap := function( S )
     local r, f, filt;
