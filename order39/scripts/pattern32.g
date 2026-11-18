@@ -61,28 +61,70 @@ FS39_Pattern32Allowed := function( T )
     return c = [ 4 ] or c = [ 2, 2 ];
 end;
 
-# For an abelian candidate P of S with N_S(P)/P = 3^2: [] if the condition
-# fails (no automizer candidate), fail otherwise (the other methods apply).
+# For a candidate P of S with N_S(P)/P = 3^2: [] if the condition fails on
+# one of the sections M of P on which Out(P) acts with a kernel which is a
+# 3-group (so that an automizer X, with O_3(X) = 1, acts faithfully): M =
+# P/Phi(P) (the automorphisms acting trivially on the Frattini quotient form
+# a 3-group), and for P = C9 x 3^k also Omega_1(P)/Phi(P); fail otherwise
+# (the other methods apply).
 FS39_Pattern32Candidates := function( S, P )
-    local N, inv, pcM, mats, T;
-    if not IsAbelian( P ) then return fail; fi;
+    local N, inv, sections, pcM, mats, T;
     N := Normalizer( S, P );
-    if Size( N ) / Size( P ) <> 9 then return fail; fi;
-    inv := AbelianInvariants( P );
-    if ForAll( inv, x -> x = 3 ) then
-        pcM := InducedPcgs( Pcgs( S ), P );
-    elif Number( inv, x -> x = 9 ) = 1 and ForAll( inv, x -> x = 3 or x = 9 ) then
-        pcM := InducedPcgs( Pcgs( S ), Omega( P, 3 ) ) mod InducedPcgs( Pcgs( S ), FrattiniSubgroup( P ) );
-    else
-        return fail;
+    if Size( N ) / Size( P ) <> 9 or ForAny( GeneratorsOfGroup( N ), g -> not g^3 in P ) then return fail; fi;
+    sections := [ [ "P/Phi(P)", InducedPcgs( Pcgs( S ), P ) mod InducedPcgs( Pcgs( S ), FrattiniSubgroup( P ) ) ] ];
+    if IsAbelian( P ) then
+        inv := AbelianInvariants( P );
+        if Number( inv, x -> x = 9 ) = 1 and ForAll( inv, x -> x = 3 or x = 9 ) then
+            Add( sections, [ "Omega_1(P)/Phi(P)", InducedPcgs( Pcgs( S ), Omega( P, 3 ) ) mod InducedPcgs( Pcgs( S ), FrattiniSubgroup( P ) ) ] );
+        fi;
     fi;
-    if Length( pcM ) < 2 then return fail; fi;
-    mats := List( GeneratorsOfGroup( N ), s -> ImmutableMatrix( GF( 3 ),
-                List( pcM, e -> ExponentsOfPcElement( pcM, e^s ) ) * One( GF( 3 ) ) ) );
-    T := Group( mats, IdentityMat( Length( pcM ), GF( 3 ) ) );
-    if Size( T ) <> 9 or not IsElementaryAbelian( T ) then return fail; fi;
-    if FS39_Pattern32Allowed( T ) then return fail; fi;
-    Info( InfoFusionSystems, 1, "abelian candidate with invariants ", inv, " and Out_S(P) = 3^2: the Jordan types ",
-          FS39_Pattern32Types( T ), " of the subgroups of order 3 of Out_S(P) admit no group with a strongly 3-embedded subgroup (pattern32.g): no automizer candidate" );
-    return [];
+    for pcM in sections do
+        if Length( pcM[2] ) < 2 then continue; fi;
+        mats := List( GeneratorsOfGroup( N ), s -> ImmutableMatrix( GF( 3 ),
+                    List( pcM[2], e -> ExponentsOfPcElement( pcM[2], e^s ) ) * One( GF( 3 ) ) ) );
+        T := Group( mats, IdentityMat( Length( pcM[2] ), GF( 3 ) ) );
+        if Size( T ) <> 9 then continue; fi;
+        if not FS39_Pattern32Allowed( T ) then
+            Info( InfoFusionSystems, 1, "candidate of order ", Size( P ), " with Out_S(P) = 3^2: the Jordan types ", FS39_Pattern32Types( T ),
+                  " on ", pcM[1], " of the subgroups of order 3 of Out_S(P) admit no group with a strongly 3-embedded subgroup (pattern32.g): no automizer candidate" );
+            return [];
+        fi;
+    od;
+    return fail;
+end;
+
+# Stage 2: the candidates of Stage 1a (the record cheap = FS38_Cheap( S ))
+# without those excluded by FS39_Pattern32Candidates, which are essential in
+# no saturated fusion system on S.  As in Stage 1a, the remaining candidates
+# still contain every essential subgroup up to S-conjugacy, so the rules
+# (R3a) (a single candidate, normal in S: it is normal in F) and (R3), (R3')
+# (a characteristic subgroup of S in all candidates, characteristic in each)
+# of ../order38/scripts/reduce.g apply to them.  Returns fail if nothing is
+# excluded, otherwise rec( status := "reject" or "survive", log, cheap ).
+FS39_Pattern32Filter := function( S, cheap )
+    local excl, keep, out, charS, W;
+    excl := Filtered( [ 1 .. Length( cheap.cands ) ], i -> FS39_Pattern32Candidates( S, cheap.cands[i].E ) = [] );
+    if Length( excl ) = 0 then return fail; fi;
+    keep := cheap.cands{ Difference( [ 1 .. Length( cheap.cands ) ], excl ) };
+    out := Concatenation( "pattern32.g: the candidates of orders ", String( List( excl, i -> cheap.cands[i].order ) ),
+                          " are excluded by the fusion-pattern test" );
+    if Length( keep ) = 0 then
+        return rec( status := "reject", log := Concatenation( out, "; no candidate is left" ) );
+    fi;
+    if Length( keep ) = 1 and IsNormal( S, keep[1].E ) then
+        return rec( status := "reject", log := Concatenation( out, "; a single candidate is left, normal in S (R3a)" ) );
+    fi;
+    charS := FS38_CharList( S );
+    for W in charS do
+        if ForAll( keep, r -> IsSubset( r.E, W ) and W in r.chars ) then
+            return rec( status := "reject", log := Concatenation( out, "; characteristic subgroup of order ", String( Size( W ) ), " in all remaining candidates (R3)" ) );
+        fi;
+    od;
+    for W in FS38_CharListPlus( S, charS ) do
+        if ForAll( keep, r -> IsSubset( r.E, W ) and ( W in r.chars or ( not r.elab and FS38_IsCharUnderAut( r.aut, W ) ) ) ) then
+            return rec( status := "reject", log := Concatenation( out, "; characteristic subgroup of order ", String( Size( W ) ), " in all remaining candidates (automorphisms, R3')" ) );
+        fi;
+    od;
+    return rec( status := "survive", log := Concatenation( out, "; ", String( Length( keep ) ), " candidates are left" ),
+                cheap := rec( status := "survive", cands := keep, inv := cheap.inv ) );
 end;
