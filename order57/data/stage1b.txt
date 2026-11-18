@@ -508,4 +508,356 @@
 19480;survive;|Aut(S)|=15625000000;|Aut:O^p|=5;[15625,5,false,false,4,1][15625,5,false,true,4,1][3125,5,false,true,4,1];classes 3->3;7013
 19513;survive;|Aut(S)|=78125000000;|Aut:O^p|=1;[15625,5,false,false,5,1][15625,5,false,false,4,1][3125,5,true,true,5,1];classes 3->3;22108
 19518;reject;|Aut(S)|=19531250000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;16349
+19612;reject;|Aut(S)|=78125000000;|Aut:O^p|=1;characteristic subgroup in all proto-essentials compatible with Aut(S) (R7, R5);[15625,5,false,false,5,1][15625,5,false,false,4,1];classes 2->2;23254
 19751;survive;|Aut(S)|=781250000;|Aut:O^p|=25;[15625,5,false,false,4,1][15625,5,false,false,4,1][3125,5,false,true,4,1];classes 3->3;6689
+20206;survive;|Aut(S)|=78125000000;|Aut:O^p|=1;[15625,5,false,false,5,1][3125,5,true,true,5,1][3125,5,false,false,4,5][625,5,true,true,4,5];classes 12->12;61180
+20207;reject;|Aut(S)|=19531250000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;37529
+20208;reject;|Aut(S)|=3906250000;|Aut:O^p|=25;no proto-essential subgroup compatible with Aut(S) (R7);[3125,5,false,false,4,1][625,5,true,true,4,1];classes 2->2;4185
+20210;reject;|Aut(S)|=19531250000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[3125,5,false,false,4,5][625,5,true,true,4,5];classes 10->10;19671
+20212;reject;|Aut(S)|=976562500;|Aut:O^p|=125;no proto-essential subgroup compatible with Aut(S) (R7);[3125,5,false,false,4,1][625,5,true,true,4,1];classes 2->2;4224
+20214;survive;|Aut(S)|=6250000000;|Aut:O^p|=1;[15625,5,false,false,4,2][3125,5,false,false,4,4][625,5,true,true,4,4];classes 10->10;20178
+20215;reject;|Aut(S)|=390625000;|Aut:O^p|=125;no proto-essential subgroup compatible with Aut(S) (R7);[3125,5,false,false,4,1][625,5,true,true,4,1];classes 2->2;4178
+20218;survive;|Aut(S)|=9375000000;|Aut:O^p|=1;[3125,5,false,false,4,6][3125,25,true,true,5,1][625,5,true,true,4,6];classes 13->13;19626
+20219;reject;|Aut(S)|=390625000;|Aut:O^p|=125;no proto-essential subgroup compatible with Aut(S) (R7);[3125,5,false,false,4,1][625,5,true,true,4,1];classes 2->2;4391
+20221;reject;|Aut(S)|=39062500000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;46489
+20222;reject;|Aut(S)|=19531250000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;34280
+20223;reject;|Aut(S)|=19531250000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;36616
+20232;reject;|Aut(S)|=39062500000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;31581
+20233;reject;|Aut(S)|=19531250000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;33369
+20234;reject;|Aut(S)|=19531250000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;30780
+20243;reject;|Aut(S)|=3906250000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[3125,5,false,false,4,1][625,5,true,true,4,1];classes 2->2;29346
+20244;reject;|Aut(S)|=976562500;|Aut:O^p|=125;[S,O^p(Aut(S))] and the proto-essentials do not generate S (R6);[3125,5,false,false,4,1][625,5,true,true,4,1];classes 2->2;3082
+20251;reject;|Aut(S)|=976562500;|Aut:O^p|=25;no proto-essential subgroup compatible with Aut(S) (R7);[3125,5,false,false,4,1][625,5,true,true,4,1];classes 2->2;3382
+20252;reject;|Aut(S)|=244140625;Aut(S) is a p-group (R0);;2359
+20301;survive;|Aut(S)|=781250000;|Aut:O^p|=1;[15625,5,false,false,3,1][3125,5,false,false,4,1][625,5,true,true,4,1];classes 3->3;8724
+20305;reject;|Aut(S)|=195312500;|Aut:O^p|=5;no proto-essential subgroup compatible with Aut(S) (R7);[3125,5,false,false,4,1][625,5,true,true,4,1];classes 2->2;3533
+20307;reject;|Aut(S)|=19531250000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;32453
+20308;reject;|Aut(S)|=4882812500;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;32870
+20316;reject;|Aut(S)|=390625000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[3125,5,false,false,4,1][625,5,true,true,4,1];classes 2->2;4241
+20318;reject;|Aut(S)|=97656250;|Aut:O^p|=125;no proto-essential subgroup compatible with Aut(S) (R7);[3125,5,false,false,4,1][625,5,true,true,4,1];classes 2->2;3916
+20323;reject;|Aut(S)|=390625000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[3125,5,false,false,4,1][625,5,true,true,4,1];classes 2->2;4323
+20325;reject;|Aut(S)|=97656250;|Aut:O^p|=125;no proto-essential subgroup compatible with Aut(S) (R7);[3125,5,false,false,4,1][625,5,true,true,4,1];classes 2->2;4005
+20336;reject;|Aut(S)|=9765625000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;33481
+20337;reject;|Aut(S)|=4882812500;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;30147
+20338;reject;|Aut(S)|=4882812500;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;33373
+20350;reject;|Aut(S)|=9765625000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;32341
+20351;reject;|Aut(S)|=4882812500;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;33810
+20352;reject;|Aut(S)|=4882812500;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;32424
+20364;reject;|Aut(S)|=39062500;|Aut:O^p|=25;no proto-essential subgroup compatible with Aut(S) (R7);[3125,5,false,false,4,1][625,5,true,true,4,1];classes 2->2;3004
+20707;survive;|Aut(S)|=3906250000;|Aut:O^p|=1;[15625,5,false,false,4,1][3125,5,true,true,5,1][3125,5,false,false,4,1][625,5,true,true,4,1];classes 4->4;33346
+20710;reject;|Aut(S)|=976562500;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,4,1][3125,5,true,true,5,1];classes 2->2;27566
+20711;reject;|Aut(S)|=976562500;|Aut:O^p|=625;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,4,1][15625,5,false,false,4,1][3125,5,false,false,4,1][625,5,true,true,4,1];classes 4->4;10925
+20713;reject;|Aut(S)|=976562500;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,4,1][3125,5,false,false,4,1][625,5,true,true,4,1];classes 3->3;9298
+20720;reject;|Aut(S)|=244140625;Aut(S) is a p-group (R0);;2950
+20725;reject;|Aut(S)|=390625000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,3,1][3125,5,false,false,4,2][625,5,true,true,4,2];classes 5->5;15247
+20728;reject;|Aut(S)|=48828125;Aut(S) is a p-group (R0);;3355
+20734;survive;|Aut(S)|=781250000;|Aut:O^p|=1;[15625,5,false,false,4,2][3125,5,false,false,4,2][625,5,true,true,4,2];classes 6->6;16906
+20737;reject;|Aut(S)|=97656250;|Aut:O^p|=3125;no proto-essential subgroup compatible with Aut(S) (R7);[3125,5,false,false,4,1][625,5,true,true,4,1];classes 2->2;8251
+20740;survive;|Aut(S)|=781250000;|Aut:O^p|=1;[15625,5,false,false,4,2][3125,5,false,false,4,2][625,5,true,true,4,2];classes 6->6;16657
+20742;reject;|Aut(S)|=97656250;|Aut:O^p|=3125;no proto-essential subgroup compatible with Aut(S) (R7);[3125,5,false,false,4,1][625,5,true,true,4,1];classes 2->2;7979
+20748;reject;|Aut(S)|=195312500;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,4,1][3125,5,false,false,4,1][625,5,true,true,4,1];classes 3->3;12407
+20752;reject;|Aut(S)|=48828125;Aut(S) is a p-group (R0);;2879
+20757;reject;|Aut(S)|=390625000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[3125,5,false,false,4,2][625,5,true,true,4,2];classes 4->4;10242
+20759;reject;|Aut(S)|=48828125;Aut(S) is a p-group (R0);;4009
+20762;reject;|Aut(S)|=390625000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[3125,5,false,false,4,2][625,5,true,true,4,2];classes 4->4;8197
+20764;reject;|Aut(S)|=48828125;Aut(S) is a p-group (R0);;3950
+20767;reject;|Aut(S)|=390625000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[3125,5,false,false,4,2][625,5,true,true,4,2];classes 4->4;10425
+20770;reject;|Aut(S)|=48828125;Aut(S) is a p-group (R0);;6690
+20774;survive;|Aut(S)|=976562500;|Aut:O^p|=1;[15625,5,false,false,4,1][3125,5,false,false,4,1][625,5,true,true,4,1];classes 3->3;31193
+20775;reject;|Aut(S)|=244140625;Aut(S) is a p-group (R0);;2121
+20776;reject;|Aut(S)|=244140625;Aut(S) is a p-group (R0);;2260
+20777;reject;|Aut(S)|=244140625;Aut(S) is a p-group (R0);;2224
+20778;reject;|Aut(S)|=244140625;Aut(S) is a p-group (R0);;2169
+20779;reject;|Aut(S)|=244140625;Aut(S) is a p-group (R0);;2022
+20780;reject;|Aut(S)|=244140625;Aut(S) is a p-group (R0);;2068
+20812;reject;|Aut(S)|=1953125000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[3125,5,true,true,5,1];classes 1->1;24021
+20814;reject;|Aut(S)|=976562500;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[3125,5,true,true,5,1];classes 1->1;26360
+20815;reject;|Aut(S)|=976562500;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[3125,5,true,true,5,1];classes 1->1;26582
+20848;reject;|Aut(S)|=19531250;|Aut:O^p|=625;no proto-essential subgroup compatible with Aut(S) (R7);[3125,5,false,false,4,1][625,5,true,true,4,1];classes 2->2;3572
+20859;reject;|Aut(S)|=1953125000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[3125,5,true,true,5,1];classes 1->1;26970
+20861;reject;|Aut(S)|=976562500;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[3125,5,true,true,5,1];classes 1->1;27815
+20862;reject;|Aut(S)|=976562500;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[3125,5,true,true,5,1];classes 1->1;25673
+20895;reject;|Aut(S)|=19531250;|Aut:O^p|=625;no proto-essential subgroup compatible with Aut(S) (R7);[3125,5,false,false,4,1][625,5,true,true,4,1];classes 2->2;3572
+22246;reject;|Aut(S)|=19531250000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;12776
+22249;reject;|Aut(S)|=4882812500;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;14650
+22298;survive;|Aut(S)|=15625000000;|Aut:O^p|=1;[15625,5,false,true,5,1][3125,5,false,false,4,1][625,5,true,true,4,1];classes 3->3;30866
+22301;reject;|Aut(S)|=3906250000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,4,1][3125,5,false,false,4,1][625,5,true,true,4,1];classes 3->3;6514
+22304;reject;|Aut(S)|=3906250000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[3125,5,false,false,4,1][625,5,true,true,4,1];classes 2->2;3394
+22310;reject;|Aut(S)|=976562500;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,4,1][3125,5,false,false,4,1][625,5,true,true,4,1];classes 3->3;6431
+22318;reject;|Aut(S)|=156250000;|Aut:O^p|=5;no proto-essential subgroup compatible with Aut(S) (R7);[3125,5,false,false,4,1][625,5,true,true,4,1];classes 2->2;3946
+22347;reject;|Aut(S)|=156250000;|Aut:O^p|=625;characteristic subgroup in all proto-essentials compatible with Aut(S) (R7, R5);[15625,5,false,true,4,1][3125,5,false,false,3,1][625,5,false,true,3,1];classes 3->3;3746
+22349;reject;|Aut(S)|=39062500;|Aut:O^p|=3125;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,4,1][3125,5,false,false,3,1][625,5,false,true,3,1];classes 3->3;3420
+22389;survive;|Aut(S)|=15625000000;|Aut:O^p|=1;[15625,5,false,false,4,1][15625,5,false,false,5,1][3125,5,false,false,4,1][625,5,true,true,4,1];classes 4->4;33962
+22390;survive;|Aut(S)|=3906250000;|Aut:O^p|=25;[15625,5,false,false,4,1][15625,5,false,false,4,1][3125,5,false,false,4,1][625,5,true,true,4,1];classes 4->4;11278
+22391;reject;|Aut(S)|=3906250000;|Aut:O^p|=1;characteristic subgroup in all proto-essentials compatible with Aut(S) (R7, R5);[15625,5,false,false,4,1][15625,5,false,false,5,1];classes 2->2;32596
+22394;survive;|Aut(S)|=781250000;|Aut:O^p|=1;[15625,5,false,false,4,1][15625,5,false,false,4,1][3125,5,false,false,4,1][625,5,true,true,4,1];classes 4->4;11978
+22395;survive;|Aut(S)|=195312500;|Aut:O^p|=125;[15625,5,false,false,4,1][15625,5,false,false,4,1][3125,5,false,false,4,1][625,5,true,true,4,1];classes 4->4;9433
+22404;reject;|Aut(S)|=781250000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,4,1][3125,5,false,false,4,1][625,5,true,true,4,1];classes 3->3;10568
+22405;reject;|Aut(S)|=195312500;|Aut:O^p|=125;no proto-essential subgroup compatible with Aut(S) (R7);[3125,5,false,false,4,1][625,5,true,true,4,1];classes 2->2;3852
+22410;reject;|Aut(S)|=195312500;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[3125,5,false,false,4,1][625,5,true,true,4,1];classes 2->2;4510
+22411;reject;|Aut(S)|=48828125;Aut(S) is a p-group (R0);;2552
+22423;reject;|Aut(S)|=3906250000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,4,1][3125,5,false,false,4,1][625,5,true,true,4,1];classes 3->3;9121
+22428;reject;|Aut(S)|=976562500;|Aut:O^p|=625;[S,O^p(Aut(S))] and the proto-essentials do not generate S (R6);[15625,5,false,false,4,1][3125,5,false,false,4,1][625,5,true,true,4,1];classes 3->3;8417
+22496;reject;|Aut(S)|=97656250000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;14985
+22497;reject;|Aut(S)|=97656250000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;15087
+22498;reject;|Aut(S)|=97656250000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;15035
+22499;reject;|Aut(S)|=97656250000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;13868
+22500;reject;|Aut(S)|=97656250000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;14268
+22503;reject;|Aut(S)|=24414062500;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;16889
+22504;reject;|Aut(S)|=24414062500;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;15340
+22505;reject;|Aut(S)|=24414062500;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;16402
+22506;reject;|Aut(S)|=24414062500;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;17460
+22507;reject;|Aut(S)|=24414062500;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;15233
+22516;reject;|Aut(S)|=1953125000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;41924
+22517;reject;|Aut(S)|=1953125000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;43211
+22518;survive;|Aut(S)|=3906250000;|Aut:O^p|=1;[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;45278
+22627;survive;|Aut(S)|=3906250000;|Aut:O^p|=1;[15625,5,false,false,4,1][15625,5,false,false,5,1][3125,5,false,false,4,1][625,5,true,true,4,1];classes 4->4;34985
+22628;reject;|Aut(S)|=976562500;|Aut:O^p|=125;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,4,1][15625,5,false,false,4,1][3125,5,false,false,4,1][625,5,true,true,4,1];classes 4->4;11197
+22633;reject;|Aut(S)|=976562500;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,4,1][3125,5,false,false,4,1][625,5,true,true,4,1];classes 3->3;7351
+22638;reject;|Aut(S)|=244140625;Aut(S) is a p-group (R0);;2186
+22643;reject;|Aut(S)|=78125000;|Aut:O^p|=25;no proto-essential subgroup compatible with Aut(S) (R7);[3125,5,false,false,4,1][625,5,true,true,4,1];classes 2->2;3818
+22648;reject;|Aut(S)|=78125000;|Aut:O^p|=25;no proto-essential subgroup compatible with Aut(S) (R7);[3125,5,false,false,4,1][625,5,true,true,4,1];classes 2->2;3413
+22661;reject;|Aut(S)|=4882812500;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;15280
+22664;reject;|Aut(S)|=1220703125;Aut(S) is a p-group (R0);;2103
+23224;survive;|Aut(S)|=3125000000;|Aut:O^p|=1;[15625,5,true,true,6,1][625,5,false,false,3,1][125,5,true,true,3,1];classes 3->3;19013
+23225;survive;|Aut(S)|=15625000000;|Aut:O^p|=1;[15625,5,false,true,5,1][625,5,false,false,3,5][125,5,true,true,3,5];classes 11->11;33153
+23226;survive;|Aut(S)|=3125000000;|Aut:O^p|=1;[15625,5,false,true,5,1][625,5,false,false,3,1][125,5,true,true,3,1];classes 3->3;29516
+23227;survive;|Aut(S)|=3125000000;|Aut:O^p|=1;[15625,5,false,true,5,1][625,5,false,false,3,1][125,5,true,true,3,1];classes 3->3;28211
+23228;survive;|Aut(S)|=3125000000;|Aut:O^p|=1;[15625,5,false,true,5,1][625,5,false,false,3,1][125,5,true,true,3,1];classes 3->3;27853
+23231;survive;|Aut(S)|=781250000;|Aut:O^p|=1;[15625,5,false,false,5,1][625,5,false,false,3,1][125,5,true,true,3,1];classes 3->3;27634
+23232;survive;|Aut(S)|=3906250000;|Aut:O^p|=1;[15625,5,false,false,5,1][625,5,false,false,3,5][125,5,true,true,3,5];classes 11->11;30519
+23233;survive;|Aut(S)|=781250000;|Aut:O^p|=1;[15625,5,false,false,5,1][625,5,false,false,3,1][125,5,true,true,3,1];classes 3->3;31466
+23234;survive;|Aut(S)|=781250000;|Aut:O^p|=1;[15625,5,false,false,5,1][625,5,false,false,3,1][125,5,true,true,3,1];classes 3->3;31281
+23235;survive;|Aut(S)|=781250000;|Aut:O^p|=1;[15625,5,false,false,5,1][625,5,false,false,3,1][125,5,true,true,3,1];classes 3->3;33036
+23238;survive;|Aut(S)|=781250000;|Aut:O^p|=1;[15625,5,false,false,5,1][625,5,false,false,3,1][125,5,true,true,3,1][3125,5,true,true,5,1];classes 4->4;35565
+23239;survive;|Aut(S)|=3906250000;|Aut:O^p|=1;[625,5,false,false,3,5][125,5,true,true,3,5];classes 10->10;30338
+23240;survive;|Aut(S)|=781250000;|Aut:O^p|=1;[625,5,false,false,3,1][125,5,true,true,3,1];classes 2->2;24239
+23241;survive;|Aut(S)|=781250000;|Aut:O^p|=1;[625,5,false,false,3,1][125,5,true,true,3,1];classes 2->2;27221
+23242;survive;|Aut(S)|=781250000;|Aut:O^p|=1;[625,5,false,false,3,1][125,5,true,true,3,1];classes 2->2;26226
+23246;survive;|Aut(S)|=195312500;|Aut:O^p|=1;[625,5,false,false,3,1][125,5,true,true,3,1][3125,5,true,true,5,1];classes 3->3;27831
+23247;survive;|Aut(S)|=976562500;|Aut:O^p|=1;[625,5,false,false,3,5][125,5,true,true,3,5];classes 10->10;30026
+23248;survive;|Aut(S)|=195312500;|Aut:O^p|=1;[625,5,false,false,3,1][125,5,true,true,3,1];classes 2->2;29961
+23249;survive;|Aut(S)|=195312500;|Aut:O^p|=1;[625,5,false,false,3,1][125,5,true,true,3,1];classes 2->2;28000
+23250;survive;|Aut(S)|=195312500;|Aut:O^p|=1;[625,5,false,false,3,1][125,5,true,true,3,1];classes 2->2;29021
+23254;survive;|Aut(S)|=625000000;|Aut:O^p|=1;[15625,5,false,false,3,1][15625,5,false,false,5,1][3125,5,false,false,4,1][625,5,true,true,4,1];classes 4->4;113136
+23255;survive;|Aut(S)|=156250000;|Aut:O^p|=1;[15625,5,false,false,3,1][15625,5,false,false,5,1][3125,5,false,false,4,1][625,5,true,true,4,1][625,5,false,false,3,1][125,5,true,true,3,1];classes 6->6;20105
+23258;survive;|Aut(S)|=156250000;|Aut:O^p|=1;[15625,5,false,false,5,1][625,5,false,false,3,1][625,5,false,false,3,1][125,5,true,true,3,1][125,5,true,true,3,1];classes 5->5;13893
+23259;survive;|Aut(S)|=312500000;|Aut:O^p|=1;[15625,5,false,false,5,1][625,5,false,false,3,2][125,5,true,true,3,2];classes 5->5;24157
+23260;survive;|Aut(S)|=156250000;|Aut:O^p|=1;[15625,5,false,false,5,1][625,5,false,false,3,1][125,5,true,true,3,1];classes 3->3;8188
+23264;reject;|Aut(S)|=39062500;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,5,1][625,5,false,false,3,1][125,5,true,true,3,1];classes 3->3;8665
+23267;reject;|Aut(S)|=39062500;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,5,1][625,5,false,false,3,1][625,5,false,false,3,1][125,5,true,true,3,1][125,5,true,true,3,1];classes 5->5;12101
+23268;survive;|Aut(S)|=78125000;|Aut:O^p|=1;[15625,5,false,false,5,1][625,5,false,false,3,2][125,5,true,true,3,2];classes 5->5;24117
+23269;reject;|Aut(S)|=39062500;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,5,1][625,5,false,false,3,1][125,5,true,true,3,1];classes 3->3;11924
+23272;reject;|Aut(S)|=195312500;|Aut:O^p|=625;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,4,1][625,5,false,false,3,1][125,5,true,true,3,1];classes 3->3;4815
+23273;reject;|Aut(S)|=781250000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[625,5,false,false,3,4][625,5,false,false,3,1][125,5,true,true,3,4][125,5,true,true,3,1];classes 10->10;5329
+23274;reject;|Aut(S)|=195312500;|Aut:O^p|=625;[S,O^p(Aut(S))] and the proto-essentials do not generate S (R6);[625,5,false,false,3,1][125,5,true,true,3,1];classes 2->2;2383
+23275;reject;|Aut(S)|=195312500;|Aut:O^p|=625;[S,O^p(Aut(S))] and the proto-essentials do not generate S (R6);[625,5,false,false,3,1][125,5,true,true,3,1];classes 2->2;2198
+23276;reject;|Aut(S)|=195312500;|Aut:O^p|=625;[S,O^p(Aut(S))] and the proto-essentials do not generate S (R6);[625,5,false,false,3,1][125,5,true,true,3,1];classes 2->2;2256
+23278;reject;|Aut(S)|=781250000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[625,5,false,false,3,1][125,5,true,true,3,1];classes 2->2;2699
+23279;reject;|Aut(S)|=781250000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[625,5,false,false,3,1][125,5,true,true,3,1];classes 2->2;2688
+23280;reject;|Aut(S)|=781250000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,4,1][625,5,false,false,3,1][125,5,true,true,3,1];classes 3->3;5134
+23281;reject;|Aut(S)|=781250000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[625,5,false,false,3,1][125,5,true,true,3,1];classes 2->2;2505
+23283;reject;|Aut(S)|=48828125;Aut(S) is a p-group (R0);;1864
+23284;reject;|Aut(S)|=195312500;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[625,5,false,false,3,4][625,5,false,false,3,1][125,5,true,true,3,4][125,5,true,true,3,1];classes 10->10;5613
+23285;reject;|Aut(S)|=48828125;Aut(S) is a p-group (R0);;3126
+23286;reject;|Aut(S)|=48828125;Aut(S) is a p-group (R0);;3124
+23287;reject;|Aut(S)|=48828125;Aut(S) is a p-group (R0);;3456
+23289;reject;|Aut(S)|=195312500;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[625,5,false,false,3,1][125,5,true,true,3,1];classes 2->2;3933
+23290;reject;|Aut(S)|=195312500;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[625,5,false,false,3,1][125,5,true,true,3,1];classes 2->2;3906
+23291;reject;|Aut(S)|=195312500;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,4,1][625,5,false,false,3,1][125,5,true,true,3,1];classes 3->3;5828
+23292;reject;|Aut(S)|=195312500;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[625,5,false,false,3,1][125,5,true,true,3,1];classes 2->2;3955
+23295;survive;|Aut(S)|=156250000;|Aut:O^p|=1;[15625,5,false,false,3,1][3125,5,false,false,4,1][625,5,true,true,4,1][3125,5,false,false,4,1][625,5,true,true,4,1];classes 5->5;10708
+23296;reject;|Aut(S)|=39062500;|Aut:O^p|=125;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,3,1][3125,5,false,false,4,1][625,5,true,true,4,1][625,5,false,false,3,1][125,5,true,true,3,1];classes 5->5;8145
+23297;reject;|Aut(S)|=78125000;|Aut:O^p|=5;no proto-essential subgroup compatible with Aut(S) (R7);[3125,5,false,false,4,1][625,5,true,true,4,1];classes 2->2;5237
+23299;reject;|Aut(S)|=39062500;|Aut:O^p|=125;no proto-essential subgroup compatible with Aut(S) (R7);[625,5,false,false,3,1][625,5,false,false,3,1][125,5,true,true,3,1][125,5,true,true,3,1];classes 4->4;3641
+23300;reject;|Aut(S)|=78125000;|Aut:O^p|=5;no proto-essential subgroup compatible with Aut(S) (R7);[3125,5,false,false,4,1][625,5,false,false,3,2][625,5,true,true,4,1][125,5,true,true,3,2];classes 6->6;5865
+23301;reject;|Aut(S)|=39062500;|Aut:O^p|=125;[S,O^p(Aut(S))] and the proto-essentials do not generate S (R6);[625,5,false,false,3,1][125,5,true,true,3,1];classes 2->2;3065
+23304;reject;|Aut(S)|=39062500;|Aut:O^p|=5;no proto-essential subgroup compatible with Aut(S) (R7);[3125,5,false,false,4,1][625,5,true,true,4,1];classes 2->2;4914
+23305;reject;|Aut(S)|=9765625;Aut(S) is a p-group (R0);;2788
+23306;reject;|Aut(S)|=19531250;|Aut:O^p|=25;no proto-essential subgroup compatible with Aut(S) (R7);[3125,5,false,false,4,1][625,5,true,true,4,1];classes 2->2;6120
+23308;reject;|Aut(S)|=9765625;Aut(S) is a p-group (R0);;3502
+23309;reject;|Aut(S)|=19531250;|Aut:O^p|=25;no proto-essential subgroup compatible with Aut(S) (R7);[3125,5,false,false,4,1][625,5,false,false,3,2][625,5,true,true,4,1][125,5,true,true,3,2];classes 6->6;6581
+23310;reject;|Aut(S)|=9765625;Aut(S) is a p-group (R0);;3938
+23313;reject;|Aut(S)|=39062500;|Aut:O^p|=125;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,4,1][625,5,false,false,3,1][125,5,true,true,3,1];classes 3->3;5520
+23314;reject;|Aut(S)|=195312500;|Aut:O^p|=125;no proto-essential subgroup compatible with Aut(S) (R7);[625,5,false,false,3,5][125,5,true,true,3,5];classes 10->10;6662
+23316;reject;|Aut(S)|=39062500;|Aut:O^p|=125;no proto-essential subgroup compatible with Aut(S) (R7);[625,5,false,false,3,1][125,5,true,true,3,1];classes 2->2;4305
+23317;reject;|Aut(S)|=39062500;|Aut:O^p|=125;no proto-essential subgroup compatible with Aut(S) (R7);[625,5,false,false,3,1][125,5,true,true,3,1];classes 2->2;4709
+23318;reject;|Aut(S)|=39062500;|Aut:O^p|=125;no proto-essential subgroup compatible with Aut(S) (R7);[625,5,false,false,3,1][125,5,true,true,3,1];classes 2->2;4448
+23324;survive;|Aut(S)|=156250000;|Aut:O^p|=1;[15625,5,false,false,4,1][625,5,false,false,3,1][125,5,true,true,3,1];classes 3->3;5326
+23325;survive;|Aut(S)|=781250000;|Aut:O^p|=1;[625,5,false,false,3,5][125,5,true,true,3,5];classes 10->10;7007
+23327;survive;|Aut(S)|=156250000;|Aut:O^p|=1;[625,5,false,false,3,1][125,5,true,true,3,1];classes 2->2;4437
+23328;survive;|Aut(S)|=156250000;|Aut:O^p|=1;[625,5,false,false,3,1][125,5,true,true,3,1];classes 2->2;4590
+23329;survive;|Aut(S)|=156250000;|Aut:O^p|=1;[625,5,false,false,3,1][125,5,true,true,3,1];classes 2->2;4375
+23335;survive;|Aut(S)|=156250000;|Aut:O^p|=1;[15625,5,false,false,3,1][15625,5,false,false,4,1][3125,5,false,false,4,1][625,5,true,true,4,1];classes 4->4;11743
+23337;survive;|Aut(S)|=78125000;|Aut:O^p|=1;[15625,5,false,false,4,1][625,5,false,false,3,2][125,5,true,true,3,2];classes 5->5;6411
+23338;survive;|Aut(S)|=39062500;|Aut:O^p|=1;[15625,5,false,false,3,1][15625,5,false,false,4,1][3125,5,false,false,4,1][625,5,true,true,4,1][625,5,false,false,3,1][125,5,true,true,3,1];classes 6->6;11756
+23340;survive;|Aut(S)|=39062500;|Aut:O^p|=1;[15625,5,false,false,4,1][625,5,false,false,3,1][125,5,true,true,3,1];classes 3->3;5807
+23342;survive;|Aut(S)|=39062500;|Aut:O^p|=1;[15625,5,false,false,4,1][625,5,false,false,3,1][625,5,false,false,3,1][125,5,true,true,3,1][125,5,true,true,3,1];classes 5->5;5520
+23347;reject;|Aut(S)|=19531250;|Aut:O^p|=125;no proto-essential subgroup compatible with Aut(S) (R7);[625,5,false,false,3,2][125,5,true,true,3,2];classes 4->4;6209
+23348;reject;|Aut(S)|=9765625;Aut(S) is a p-group (R0);;3665
+23350;reject;|Aut(S)|=9765625;Aut(S) is a p-group (R0);;4685
+23352;reject;|Aut(S)|=9765625;Aut(S) is a p-group (R0);;3874
+23355;reject;|Aut(S)|=9765625;Aut(S) is a p-group (R0);;2761
+23356;reject;|Aut(S)|=39062500;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,4,1][625,5,false,false,3,1][125,5,true,true,3,1];classes 3->3;4385
+23357;reject;|Aut(S)|=39062500;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[625,5,false,false,3,4][625,5,false,false,3,1][125,5,true,true,3,4][125,5,true,true,3,1];classes 10->10;6283
+23359;reject;|Aut(S)|=9765625;Aut(S) is a p-group (R0);;3789
+23360;reject;|Aut(S)|=39062500;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[625,5,false,false,3,1][125,5,true,true,3,1];classes 2->2;4630
+23361;reject;|Aut(S)|=9765625;Aut(S) is a p-group (R0);;3655
+23362;reject;|Aut(S)|=39062500;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[625,5,false,false,3,1][125,5,true,true,3,1];classes 2->2;4805
+23363;reject;|Aut(S)|=9765625;Aut(S) is a p-group (R0);;3784
+23364;reject;|Aut(S)|=39062500;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[625,5,false,false,3,1][125,5,true,true,3,1];classes 2->2;5626
+23370;reject;|Aut(S)|=39062500;|Aut:O^p|=5;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,3,1][15625,5,false,false,4,1][3125,5,false,false,4,1][625,5,true,true,4,1][3125,5,false,false,4,1];classes 5->5;13086
+23372;reject;|Aut(S)|=19531250;|Aut:O^p|=125;no proto-essential subgroup compatible with Aut(S) (R7);[3125,5,false,false,4,1][625,5,false,false,3,2][125,5,true,true,3,2];classes 5->5;7712
+23373;reject;|Aut(S)|=9765625;Aut(S) is a p-group (R0);;4430
+23375;reject;|Aut(S)|=9765625;Aut(S) is a p-group (R0);;4821
+23377;reject;|Aut(S)|=9765625;Aut(S) is a p-group (R0);;4126
+23384;reject;|Aut(S)|=9765625;Aut(S) is a p-group (R0);;5594
+23385;reject;|Aut(S)|=9765625;Aut(S) is a p-group (R0);;5431
+23387;reject;|Aut(S)|=9765625;Aut(S) is a p-group (R0);;3476
+23389;reject;|Aut(S)|=9765625;Aut(S) is a p-group (R0);;4797
+23391;reject;|Aut(S)|=9765625;Aut(S) is a p-group (R0);;3924
+23392;reject;|Aut(S)|=9765625;Aut(S) is a p-group (R0);;3718
+23393;reject;|Aut(S)|=9765625;Aut(S) is a p-group (R0);;3905
+23395;reject;|Aut(S)|=9765625;Aut(S) is a p-group (R0);;4762
+23397;reject;|Aut(S)|=9765625;Aut(S) is a p-group (R0);;3544
+23398;reject;|Aut(S)|=9765625;Aut(S) is a p-group (R0);;3807
+23400;reject;|Aut(S)|=9765625;Aut(S) is a p-group (R0);;4934
+23402;reject;|Aut(S)|=9765625;Aut(S) is a p-group (R0);;3865
+23404;reject;|Aut(S)|=9765625;Aut(S) is a p-group (R0);;4854
+23406;reject;|Aut(S)|=9765625;Aut(S) is a p-group (R0);;3928
+23411;reject;|Aut(S)|=15625000;|Aut:O^p|=25;no proto-essential subgroup compatible with Aut(S) (R7);[625,5,false,false,3,1][125,5,true,true,3,1];classes 2->2;2722
+23412;reject;|Aut(S)|=78125000;|Aut:O^p|=25;no proto-essential subgroup compatible with Aut(S) (R7);[625,5,false,false,3,5][125,5,true,true,3,5];classes 10->10;6376
+23414;reject;|Aut(S)|=15625000;|Aut:O^p|=25;no proto-essential subgroup compatible with Aut(S) (R7);[625,5,false,false,3,1][125,5,true,true,3,1];classes 2->2;3959
+23415;reject;|Aut(S)|=15625000;|Aut:O^p|=25;no proto-essential subgroup compatible with Aut(S) (R7);[625,5,false,false,3,1][125,5,true,true,3,1];classes 2->2;3950
+23416;reject;|Aut(S)|=15625000;|Aut:O^p|=25;no proto-essential subgroup compatible with Aut(S) (R7);[625,5,false,false,3,1][125,5,true,true,3,1];classes 2->2;3893
+23424;reject;|Aut(S)|=31250000;|Aut:O^p|=5;no proto-essential subgroup compatible with Aut(S) (R7);[625,5,false,false,3,1][125,5,true,true,3,1];classes 2->2;3072
+23425;reject;|Aut(S)|=156250000;|Aut:O^p|=5;no proto-essential subgroup compatible with Aut(S) (R7);[625,5,false,false,3,5][125,5,true,true,3,5];classes 10->10;6756
+23427;reject;|Aut(S)|=31250000;|Aut:O^p|=5;no proto-essential subgroup compatible with Aut(S) (R7);[625,5,false,false,3,1][125,5,true,true,3,1];classes 2->2;3874
+23428;reject;|Aut(S)|=31250000;|Aut:O^p|=5;no proto-essential subgroup compatible with Aut(S) (R7);[625,5,false,false,3,1][125,5,true,true,3,1];classes 2->2;4254
+23429;reject;|Aut(S)|=31250000;|Aut:O^p|=5;no proto-essential subgroup compatible with Aut(S) (R7);[625,5,false,false,3,1][125,5,true,true,3,1];classes 2->2;4013
+23436;reject;|Aut(S)|=15625000;|Aut:O^p|=25;no proto-essential subgroup compatible with Aut(S) (R7);[625,5,false,false,3,1][125,5,true,true,3,1];classes 2->2;2779
+23437;reject;|Aut(S)|=78125000;|Aut:O^p|=25;no proto-essential subgroup compatible with Aut(S) (R7);[625,5,false,false,3,5][125,5,true,true,3,5];classes 10->10;6342
+23439;reject;|Aut(S)|=15625000;|Aut:O^p|=25;no proto-essential subgroup compatible with Aut(S) (R7);[625,5,false,false,3,1][125,5,true,true,3,1];classes 2->2;4007
+23440;reject;|Aut(S)|=15625000;|Aut:O^p|=25;no proto-essential subgroup compatible with Aut(S) (R7);[625,5,false,false,3,1][125,5,true,true,3,1];classes 2->2;4460
+23441;reject;|Aut(S)|=15625000;|Aut:O^p|=25;no proto-essential subgroup compatible with Aut(S) (R7);[625,5,false,false,3,1][125,5,true,true,3,1];classes 2->2;3926
+23449;reject;|Aut(S)|=3906250;|Aut:O^p|=25;no proto-essential subgroup compatible with Aut(S) (R7);[625,5,false,false,3,1][125,5,true,true,3,1];classes 2->2;2588
+23450;reject;|Aut(S)|=3906250;|Aut:O^p|=25;no proto-essential subgroup compatible with Aut(S) (R7);[625,5,false,false,3,1][125,5,true,true,3,1];classes 2->2;3288
+23451;reject;|Aut(S)|=7812500;|Aut:O^p|=5;no proto-essential subgroup compatible with Aut(S) (R7);[625,5,false,false,3,1][125,5,true,true,3,1];classes 2->2;2893
+23452;reject;|Aut(S)|=7812500;|Aut:O^p|=5;no proto-essential subgroup compatible with Aut(S) (R7);[625,5,false,false,3,2][625,5,false,false,3,2][625,5,false,false,3,1][125,5,true,true,3,2][125,5,true,true,3,2][125,5,true,true,3,1];classes 10->10;6658
+23455;reject;|Aut(S)|=3906250;|Aut:O^p|=25;no proto-essential subgroup compatible with Aut(S) (R7);[625,5,false,false,3,1][125,5,true,true,3,1];classes 2->2;3759
+23456;reject;|Aut(S)|=3906250;|Aut:O^p|=25;no proto-essential subgroup compatible with Aut(S) (R7);[625,5,false,false,3,1][125,5,true,true,3,1];classes 2->2;4295
+23457;reject;|Aut(S)|=7812500;|Aut:O^p|=5;no proto-essential subgroup compatible with Aut(S) (R7);[625,5,false,false,3,1][125,5,true,true,3,1];classes 2->2;4288
+23458;reject;|Aut(S)|=3906250;|Aut:O^p|=25;no proto-essential subgroup compatible with Aut(S) (R7);[625,5,false,false,3,1][125,5,true,true,3,1];classes 2->2;3804
+23459;reject;|Aut(S)|=7812500;|Aut:O^p|=5;no proto-essential subgroup compatible with Aut(S) (R7);[625,5,false,false,3,1][125,5,true,true,3,1];classes 2->2;4071
+23460;reject;|Aut(S)|=3906250;|Aut:O^p|=25;no proto-essential subgroup compatible with Aut(S) (R7);[625,5,false,false,3,1][125,5,true,true,3,1];classes 2->2;4353
+23461;reject;|Aut(S)|=3906250;|Aut:O^p|=25;no proto-essential subgroup compatible with Aut(S) (R7);[625,5,false,false,3,1][125,5,true,true,3,1];classes 2->2;3716
+23462;reject;|Aut(S)|=3906250;|Aut:O^p|=25;no proto-essential subgroup compatible with Aut(S) (R7);[625,5,false,false,3,1][125,5,true,true,3,1];classes 2->2;4413
+23463;reject;|Aut(S)|=7812500;|Aut:O^p|=5;no proto-essential subgroup compatible with Aut(S) (R7);[625,5,false,false,3,1][125,5,true,true,3,1];classes 2->2;4075
+23540;survive;|Aut(S)|=9375000000000;|Aut:O^p|=1;[15625,5,false,false,4,6][15625,5,false,false,5,1];classes 7->7;28677
+23643;reject;|Aut(S)|=1171875000000;characteristic subgroup in all proto-essentials (R5);[3125,25,true,true,5,1];classes 1->1;7508
+23704;survive;|Aut(S)|=390625000000;|Aut:O^p|=5;[15625,5,false,false,4,1][15625,5,false,false,5,1];classes 2->2;14148
+23711;survive;|Aut(S)|=78125000000000;|Aut:O^p|=1;[15625,5,false,false,5,2];classes 2->2;16990
+23712;survive;|Aut(S)|=9765625000000;|Aut:O^p|=1;[15625,5,false,false,5,1][15625,5,false,false,5,1];classes 2->2;20982
+24936;reject;|Aut(S)|=181640625000000000;characteristic subgroup in all proto-essentials (R5);[15625,5,true,true,6,1];classes 1->1;36826
+29608;reject;|Aut(S)|=292968750000;characteristic subgroup in all proto-essentials (R5);[3125,25,true,true,5,1];classes 1->1;6543
+29610;reject;|Aut(S)|=175781250000000;characteristic subgroup in all proto-essentials (R5);[3125,25,true,true,5,1];classes 1->1;9629
+30092;survive;|Aut(S)|=1406250000000000;|Aut:O^p|=1;[15625,5,false,false,5,6][3125,5,true,true,5,6];classes 12->12;105214
+30093;survive;|Aut(S)|=117187500000000;|Aut:O^p|=1;[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;33637
+30094;survive;|Aut(S)|=117187500000000;|Aut:O^p|=1;[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;36841
+30095;survive;|Aut(S)|=11718750000000;|Aut:O^p|=1;[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;21153
+30104;reject;|Aut(S)|=9765625000000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;18888
+30105;reject;|Aut(S)|=4882812500000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;16766
+30106;reject;|Aut(S)|=4882812500000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;16882
+30107;reject;|Aut(S)|=488281250000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;15058
+30159;survive;|Aut(S)|=3906250000000;|Aut:O^p|=1;[15625,5,false,false,5,2][3125,5,true,true,5,2];classes 4->4;31993
+30160;survive;|Aut(S)|=488281250000;|Aut:O^p|=1;[15625,5,false,false,5,1][15625,5,false,false,5,1][3125,5,true,true,5,1];classes 3->3;24516
+30161;reject;|Aut(S)|=976562500000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;16191
+30162;reject;|Aut(S)|=244140625000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;16912
+30163;reject;|Aut(S)|=976562500000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;18115
+30164;reject;|Aut(S)|=244140625000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;16283
+30309;reject;|Aut(S)|=488281250000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;22571
+30310;reject;|Aut(S)|=244140625000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;17815
+30311;reject;|Aut(S)|=244140625000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;16463
+30312;reject;|Aut(S)|=24414062500;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;16728
+30729;survive;|Aut(S)|=93750000000;|Aut:O^p|=1;[15625,5,false,false,4,5][15625,5,false,false,5,1][3125,5,false,false,4,5];classes 11->11;112291
+30733;survive;|Aut(S)|=4687500000;|Aut:O^p|=5;[15625,5,false,false,4,1][3125,5,false,false,4,1];classes 2->2;7037
+30740;survive;|Aut(S)|=9375000000;|Aut:O^p|=5;[15625,5,false,false,4,1][3125,5,false,false,4,1];classes 2->2;10501
+30743;survive;|Aut(S)|=2343750000;|Aut:O^p|=125;[15625,5,false,false,4,1][3125,5,false,false,4,1];classes 2->2;11080
+30748;survive;|Aut(S)|=9375000000;|Aut:O^p|=5;[15625,5,false,false,4,1][3125,5,false,false,4,1];classes 2->2;10677
+30751;survive;|Aut(S)|=2343750000;|Aut:O^p|=125;[15625,5,false,false,4,1][3125,5,false,false,4,1];classes 2->2;10791
+30915;reject;|Aut(S)|=3906250000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,4,5][3125,5,false,false,4,5];classes 10->10;44770
+30919;reject;|Aut(S)|=195312500;|Aut:O^p|=25;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,4,1][3125,5,false,false,4,1];classes 2->2;6233
+30926;reject;|Aut(S)|=390625000;|Aut:O^p|=25;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,4,1][3125,5,false,false,4,1];classes 2->2;9974
+30929;reject;|Aut(S)|=97656250;characteristic subgroup in all proto-essentials (R5);[3125,5,false,false,4,1];classes 1->1;8324
+30934;reject;|Aut(S)|=390625000;|Aut:O^p|=25;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,4,1][3125,5,false,false,4,1];classes 2->2;9987
+30937;reject;|Aut(S)|=97656250;characteristic subgroup in all proto-essentials (R5);[3125,5,false,false,4,1];classes 1->1;8407
+32361;survive;|Aut(S)|=46875000000000;|Aut:O^p|=1;[15625,5,false,false,5,1][15625,5,false,true,5,1][3125,5,true,true,5,1];classes 3->3;31895
+32366;reject;|Aut(S)|=1953125000000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;16872
+32499;survive;|Aut(S)|=7812500000000;|Aut:O^p|=1;[15625,5,false,false,5,1][15625,5,false,false,5,1][3125,5,true,true,5,1];classes 3->3;30736
+32500;survive;|Aut(S)|=1953125000000;|Aut:O^p|=1;[15625,5,false,false,5,1][15625,5,false,false,5,1];classes 2->2;16161
+32501;survive;|Aut(S)|=3906250000000;|Aut:O^p|=1;[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;16765
+32503;survive;|Aut(S)|=3906250000000;|Aut:O^p|=1;[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;16906
+32518;survive;|Aut(S)|=1953125000000;|Aut:O^p|=1;[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;19177
+32520;survive;|Aut(S)|=976562500000;|Aut:O^p|=1;[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;16272
+32522;survive;|Aut(S)|=976562500000;|Aut:O^p|=1;[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;16743
+32525;survive;|Aut(S)|=390625000000;|Aut:O^p|=1;[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;17050
+32526;survive;|Aut(S)|=195312500000;|Aut:O^p|=1;[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;17313
+32527;survive;|Aut(S)|=195312500000;|Aut:O^p|=1;[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;16343
+32539;survive;|Aut(S)|=125000000000;|Aut:O^p|=1;[15625,5,false,false,5,1][15625,5,false,false,4,2];classes 3->3;20398
+32547;survive;|Aut(S)|=187500000000;|Aut:O^p|=1;[15625,5,false,false,5,1][3125,25,true,true,5,1];classes 2->2;14140
+32597;survive;|Aut(S)|=1953125000000;|Aut:O^p|=1;[15625,5,false,false,5,1][15625,5,false,false,5,1][3125,5,true,true,5,1];classes 3->3;23357
+32599;reject;|Aut(S)|=976562500000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;16349
+32601;reject;|Aut(S)|=976562500000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;16591
+32605;reject;|Aut(S)|=97656250000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;15601
+32953;survive;|Aut(S)|=375000000000;|Aut:O^p|=1;[15625,5,false,false,4,5][15625,5,false,false,5,1][15625,5,false,false,4,6][3125,5,false,false,4,5];classes 17->17;69342
+32954;survive;|Aut(S)|=93750000000;|Aut:O^p|=1;[15625,5,false,false,5,1][15625,5,false,false,4,6];classes 7->7;18329
+32955;survive;|Aut(S)|=37500000000;|Aut:O^p|=5;[15625,5,false,false,4,1][15625,5,false,false,4,6][3125,5,false,false,4,1];classes 8->8;18745
+32956;survive;|Aut(S)|=37500000000;|Aut:O^p|=5;[15625,5,false,false,4,1][15625,5,false,false,4,6][3125,5,false,false,4,1];classes 8->8;18614
+32961;survive;|Aut(S)|=15625000000;|Aut:O^p|=1;[15625,5,false,false,4,5][15625,5,false,false,4,1][3125,5,false,false,4,5];classes 11->11;39338
+32963;survive;|Aut(S)|=1562500000;|Aut:O^p|=25;[15625,5,false,false,4,1][15625,5,false,false,4,1][3125,5,false,false,4,1];classes 3->3;8785
+32964;survive;|Aut(S)|=1562500000;|Aut:O^p|=25;[15625,5,false,false,4,1][15625,5,false,false,4,1][3125,5,false,false,4,1];classes 3->3;8372
+32993;survive;|Aut(S)|=18750000000;|Aut:O^p|=5;[15625,5,false,false,4,1][15625,5,false,false,5,1][3125,5,false,false,4,1];classes 3->3;11571
+32994;survive;|Aut(S)|=9375000000;|Aut:O^p|=25;[15625,5,false,false,4,1][3125,5,false,false,4,1];classes 2->2;6943
+32995;survive;|Aut(S)|=9375000000;|Aut:O^p|=25;[15625,5,false,false,4,1][3125,5,false,false,4,1];classes 2->2;6970
+33005;reject;|Aut(S)|=781250000;|Aut:O^p|=25;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,4,1][3125,5,false,false,4,1];classes 2->2;5943
+33006;reject;|Aut(S)|=390625000;|Aut:O^p|=625;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,4,1][3125,5,false,false,4,1];classes 2->2;5844
+33007;reject;|Aut(S)|=390625000;|Aut:O^p|=625;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,4,1][3125,5,false,false,4,1];classes 2->2;5553
+33064;survive;|Aut(S)|=15625000000;|Aut:O^p|=1;[15625,5,false,false,4,1][15625,5,false,false,5,1][15625,5,false,false,4,5][3125,5,false,false,4,5];classes 12->12;24566
+33066;reject;|Aut(S)|=3906250000;|Aut:O^p|=1;characteristic subgroup in all proto-essentials compatible with Aut(S) (R7, R5);[15625,5,false,false,4,1][15625,5,false,false,4,1][15625,5,false,false,4,5];classes 7->7;12302
+33068;survive;|Aut(S)|=1562500000;|Aut:O^p|=5;[15625,5,false,false,4,1][15625,5,false,false,4,1][3125,5,false,false,4,1];classes 3->3;6965
+33069;survive;|Aut(S)|=1562500000;|Aut:O^p|=5;[15625,5,false,false,4,1][15625,5,false,false,4,1][3125,5,false,false,4,1];classes 3->3;6357
+33076;reject;|Aut(S)|=3906250000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,4,1][15625,5,false,false,4,5][3125,5,false,false,4,5];classes 11->11;34270
+33080;reject;|Aut(S)|=390625000;|Aut:O^p|=125;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,4,1][15625,5,false,false,4,1][3125,5,false,false,4,1];classes 3->3;6280
+33081;reject;|Aut(S)|=390625000;|Aut:O^p|=125;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,4,1][15625,5,false,false,4,1][3125,5,false,false,4,1];classes 3->3;6314
+33963;survive;|Aut(S)|=468750000000;|Aut:O^p|=25;[15625,5,false,true,5,1][3125,5,false,false,4,1][625,5,true,true,4,1];classes 3->3;17604
+33964;survive;|Aut(S)|=9375000000000;|Aut:O^p|=1;[15625,5,true,true,6,1][3125,5,false,false,4,5][625,5,true,true,4,5];classes 11->11;47558
+33967;reject;|Aut(S)|=117187500000;|Aut:O^p|=125;[S,O^p(Aut(S))] and the proto-essentials do not generate S (R6);[3125,5,false,false,4,1][625,5,true,true,4,1];classes 2->2;7647
+33968;survive;|Aut(S)|=2343750000000;|Aut:O^p|=1;[15625,5,false,false,5,1][3125,5,false,false,4,5][3125,5,true,true,5,1][625,5,true,true,4,5];classes 12->12;41668
+33969;survive;|Aut(S)|=2343750000000;|Aut:O^p|=1;[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;32174
+33970;survive;|Aut(S)|=2343750000000;|Aut:O^p|=1;[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;32383
+33971;survive;|Aut(S)|=2343750000000;|Aut:O^p|=1;[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;33371
+33972;survive;|Aut(S)|=2343750000000;|Aut:O^p|=1;[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;30288
+33975;survive;|Aut(S)|=19531250000;|Aut:O^p|=125;[15625,5,false,false,5,1][3125,5,false,false,4,1][625,5,true,true,4,1];classes 3->3;12114
+33976;survive;|Aut(S)|=390625000000;|Aut:O^p|=1;[15625,5,false,false,5,1][3125,5,false,false,4,5][625,5,true,true,4,5];classes 11->11;25198
+33981;reject;|Aut(S)|=4882812500;|Aut:O^p|=3125;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,5,1][3125,5,false,false,4,1][625,5,true,true,4,1];classes 3->3;11486
+33982;survive;|Aut(S)|=97656250000;|Aut:O^p|=1;[15625,5,false,false,5,1][3125,5,false,false,4,5][3125,5,true,true,5,1][625,5,true,true,4,5];classes 12->12;36516
+33983;reject;|Aut(S)|=97656250000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;18460
+33984;reject;|Aut(S)|=97656250000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;19506
+33985;reject;|Aut(S)|=97656250000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;17751
+33986;reject;|Aut(S)|=97656250000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;22622
+34001;survive;|Aut(S)|=15625000000;|Aut:O^p|=1;[15625,5,false,false,4,1][3125,5,false,false,4,5][625,5,true,true,4,5];classes 11->11;24372
+34003;survive;|Aut(S)|=781250000;|Aut:O^p|=25;[3125,5,false,false,4,1][625,5,true,true,4,1];classes 2->2;4772
+34008;reject;|Aut(S)|=3906250000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[3125,5,false,false,4,5][625,5,true,true,4,5];classes 10->10;23051
+34010;reject;|Aut(S)|=195312500;|Aut:O^p|=125;no proto-essential subgroup compatible with Aut(S) (R7);[3125,5,false,false,4,1][625,5,true,true,4,1];classes 2->2;5126
+34015;reject;|Aut(S)|=3906250000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,4,1][3125,5,false,false,4,5];classes 6->6;14529
+34046;reject;|Aut(S)|=3515625000000000000;characteristic subgroup in all proto-essentials (R5);[15625,5,true,true,6,1];classes 1->1;47108
+34047;survive;|Aut(S)|=11250000000000000;|Aut:O^p|=1;[15625,5,false,false,5,12];classes 12->12;66119
+34049;survive;|Aut(S)|=18281250000000000;|Aut:O^p|=1;[3125,25,true,true,5,26];classes 26->26;61080
+34050;reject;|Aut(S)|=234375000000000;characteristic subgroup in all proto-essentials (R5);[15625,5,false,false,5,1];classes 1->1;47558
+34057;survive;|Aut(S)|=234375000000000;|Aut:O^p|=1;[15625,5,false,false,5,1][15625,5,false,false,5,6];classes 7->7;59629
+34263;survive;|Aut(S)|=145312500000000000;|Aut:O^p|=1;[15625,5,true,true,6,1][15625,5,false,false,5,5][3125,5,true,true,5,5];classes 11->11;109978
+34265;survive;|Aut(S)|=14531250000000000;|Aut:O^p|=1;[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;25879
+34266;survive;|Aut(S)|=14531250000000000;|Aut:O^p|=1;[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;25859
+34268;survive;|Aut(S)|=1171875000000000;|Aut:O^p|=1;[15625,5,false,false,5,5][3125,5,true,true,5,5];classes 10->10;100341
+34270;survive;|Aut(S)|=117187500000000;|Aut:O^p|=1;[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;26441
+34271;survive;|Aut(S)|=117187500000000;|Aut:O^p|=1;[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;27795

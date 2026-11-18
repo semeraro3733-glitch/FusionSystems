@@ -16,6 +16,11 @@ PR=${PART% *}; PM=${PART#* }
 mkdir -p "$FSDIR/logs" "$FSDIR/data/systems"
 for id in "$@"; do
   [ -s "$FSDIR/logs/stage2_${id}_result.log" ] && continue
+  # deferred groups (an elementary abelian proto-essential subgroup whose row
+  # of the table of GL_6(5) is not computed yet, see data/gl6_types.txt)
+  if [ -s "$FSDIR/logs/stage2_defer.txt" ] && grep -qx "$id" "$FSDIR/logs/stage2_defer.txt"; then
+    echo "$id deferred $(date -u +%FT%TZ)" >> "$FSDIR/logs/stage2_deferred.log"; continue
+  fi
   RUN="$FSDIR/logs/stage2_${id}.run"
   if [ "$PM" -gt 1 ]; then
     RUN="$FSDIR/logs/stage2_${id}_part${PR}of${PM}.run"
