@@ -29,7 +29,7 @@ Evidence (`small_orders.g`, `small_order_3_<n>.txt`; all groups of p-class 2):
 | 3^6 | 103 | 3 | SmallGroup(729,453) = `UT_3(3)^2` (21 systems), SmallGroup(729,469) = `UT_3(9)` (5 systems) |
 | 3^7 | 1565 | 7 | none |
 | 3^8 | (all groups, `order38`) | | none of the 16 groups with systems has p-class 2 |
-| 3^9 | rank 8 (12 groups), rank 3 (1 group): none | | `UT_3(27)`: 2 systems (`known.3`); `UT_3(3) x UT_3(9)`: 32 systems (`known.5`, 18 November 2026); `UT_3(3)^3`: `known.6` (Stage 2 running) |
+| 3^9 | rank 8 (12 groups), rank 3 (1 group): none | | `UT_3(27)`: 2 systems (`known.3`); `UT_3(3) x UT_3(9)`: 32 systems (`known.5`, 18 November 2026); `UT_3(3)^3`: 100 systems (`known.6`, 18 November 2026) |
 
 (Orders 3^7 and 3^8 are not multiples of 3, as the conjecture requires, and 3^4, 3^5 neither.)
 
