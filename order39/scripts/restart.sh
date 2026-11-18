@@ -37,3 +37,8 @@ if ! pgrep -f 'rerun_incomplete.sh' > /dev/null; then
     fi
   done
 fi
+# the fibre products of pclass2/notes.md, Lemma 8 (resumable)
+if ! pgrep -f 'pclass2/run_fibre.sh' > /dev/null && ! grep -q "fibre n = 2 done" pclass2/fibre/done.txt 2>/dev/null; then
+  nohup sh pclass2/run_fibre.sh > /dev/null 2>&1 &
+  echo "restarted the fibre products (pclass2/run_fibre.sh)"
+fi

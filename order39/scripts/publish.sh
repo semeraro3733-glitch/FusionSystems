@@ -41,6 +41,13 @@ for f in order39/logs/imported_units.txt order39/logs/verify_units.txt order39/l
 # the research notes, and the test data of finished runs (the running ones are ignored)
 [ -d order39/pclass2 ] && git add order39/pclass2
 for f in order39/pclass2/*.txt; do [ -f "$f" ] && tail -1 "$f" | grep -q "^# done" && git add -f "$f"; done
+# the finished chunks of the fibre products (pclass2/run_fibre.sh)
+for f in order39/pclass2/fibre/n*_[0-9]*.txt; do
+  case "$f" in *_groups.txt) continue;; esac
+  [ -f "$f" ] && tail -1 "$f" | grep -q "^# done" || continue
+  git add -f "$f"; g="${f%.txt}_groups.txt"; [ -f "$g" ] && git add -f "$g"
+done
+[ -f order39/pclass2/fibre/done.txt ] && git add -f order39/pclass2/fibre/done.txt
 git add order39/README.md order39/logs/snapshot order39/data order39/scripts .gitignore
 if git diff --cached --quiet; then echo "nothing to commit"; else
   git commit -q -m "$MSG
