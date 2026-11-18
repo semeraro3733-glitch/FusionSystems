@@ -8,8 +8,6 @@
 #     work/<family>/workers), scripts/helper_follow.sh (unless FOLLOW=0) and scripts/helper_loop.sh, if not
 #     running.  Finished units are in git (data/stage1a/<family>/), so a fresh container
 #     continues where the pushed state ends; units of a lost container are recomputed.
-#   PUBLISH=0: the loop only synchronises the floor; PUBLISH=local: it commits but does not push;
-#   MARGIN: see helper_sync.sh.
 #   usage: sh scripts/helper_restart.sh [family]        (default r3c4)
 DIR=$(cd "$(dirname "$0")/.." && pwd)
 FAM=${1:-r3c4}; W=${W:-4}
