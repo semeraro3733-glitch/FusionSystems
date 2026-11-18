@@ -50,5 +50,10 @@ if ! pgrep -f 'pclass2/follow_pc2fibre.sh' > /dev/null && ! grep -q "pc2fibre fo
   nohup sh pclass2/follow_pc2fibre.sh > /dev/null 2>&1 &
   echo "restarted the Stage 1b/2 follow-up of the fibre products (pclass2/follow_pc2fibre.sh)"
 fi
+# the deferred Stage 2 runs of pc2fibre (out of memory with the default limit), after the known groups
+if ! pgrep -f 'pclass2/run_deferred.sh' > /dev/null && ! grep -q "deferred pc2fibre runs finished" pclass2/fibre/done.txt 2>/dev/null; then
+  nohup sh pclass2/run_deferred.sh >> pclass2/fibre/run_deferred.out 2>&1 &
+  echo "restarted the deferred pc2fibre runs (pclass2/run_deferred.sh)"
+fi
 # the OOM killer should choose other processes before the Stage 2 runs of the known groups
 sleep 5; sh scripts/oom_protect.sh

@@ -25,7 +25,10 @@ touch "$OUT"
 # index;group;reason), are skipped
 EXCL=pclass2/fibre/pc2fibre_excluded.txt
 ISO=pclass2/fibre/pc2fibre_isomorphic.txt
-touch "$EXCL" "$ISO"
+# groups whose Stage 2 ran out of memory are deferred (index;reason) and run later with more memory
+# (like known.5, about 6-10 GB), one at a time
+DEF=pclass2/fibre/pc2fibre_deferred.txt
+touch "$EXCL" "$ISO" "$DEF"
 todo=$(awk -F';' 'FILENAME == ARGV[1] || FILENAME == ARGV[2] || FILENAME == ARGV[3] { done[$1] = 1; next } !($1 in done) { print $1 }' "$OUT" "$EXCL" "$ISO" data/groups/pc2fibre.txt | tr '\n' ',' | sed 's/,$//')
 if [ -n "$todo" ]; then
   # (written to a part file, appended to the output when the process ends)
@@ -35,15 +38,21 @@ if [ -n "$todo" ]; then
 fi
 # the survivors isomorphic to known.5 or known.6, whose Stage 2 takes hours and is done once for
 # the known group, are recorded in $ISO first (pclass2/iso_known.g)
-new=$(awk -F';' 'FILENAME == ARGV[1] || FILENAME == ARGV[2] { ex[$1] = 1; next } $2 == "survive" && !($1 in ex) { print $1 }' "$EXCL" "$ISO" "$OUT" | while read i; do [ -s "logs/stage2_pc2fibre.${i}_result.log" ] || echo "$i"; done | tr '\n' ',' | sed 's/,$//')
+new=$(awk -F';' 'FILENAME == ARGV[1] || FILENAME == ARGV[2] || FILENAME == ARGV[3] { ex[$1] = 1; next } $2 == "survive" && !($1 in ex) { print $1 }' "$EXCL" "$ISO" "$DEF" "$OUT" | while read i; do [ -s "logs/stage2_pc2fibre.${i}_result.log" ] || echo "$i"; done | tr '\n' ',' | sed 's/,$//')
 if [ -n "$new" ]; then
   gap -q -b -o "$MEM" -l ";$DIR/../gap" pclass2/iso_known.g -c 'FB_IsoKnown( [ '"$new"' ], "'"$ISO"'" ); QUIT;' > pclass2/fibre/iso_known.run 2>&1 < /dev/null
 fi
-for i in $(awk -F';' 'FILENAME == ARGV[1] || FILENAME == ARGV[2] { ex[$1] = 1; next } $2 == "survive" && !($1 in ex) { print $1 }' "$EXCL" "$ISO" "$OUT"); do
+for i in $(awk -F';' 'FILENAME == ARGV[1] || FILENAME == ARGV[2] || FILENAME == ARGV[3] { ex[$1] = 1; next } $2 == "survive" && !($1 in ex) { print $1 }' "$EXCL" "$ISO" "$DEF" "$OUT"); do
   L="pc2fibre.$i"
   [ -s "logs/stage2_${L}_result.log" ] && continue
   timeout "$TLIMIT" gap -q -b -o "$MEM" -l ";$DIR/../gap" scripts/stage2.g \
       -c 'SetInfoLevel( InfoFusionSystems, 1 ); FS39_RunStage2( "pc2fibre", 0, '"$i"' ); QUIT;' > "logs/stage2_${L}.run" 2>&1 < /dev/null
-  [ -s "logs/stage2_${L}_result.log" ] || echo "$L;rc=$?;$(tail -n 1 "logs/stage2_${L}.log" 2>/dev/null | cut -c1-120)" >> logs/stage2_unfinished.txt
+  rc=$?
+  if [ ! -s "logs/stage2_${L}_result.log" ]; then
+    echo "$L;rc=$rc;$(tail -n 1 "logs/stage2_${L}.log" 2>/dev/null | cut -c1-120)" >> logs/stage2_unfinished.txt
+    if grep -q "reached the pre-set memory limit" "logs/stage2_${L}.run" 2>/dev/null || [ $rc = 137 ]; then
+      echo "$i;out of memory with $MEM ($(date -u))" >> "$DEF"
+    fi
+  fi
 done
-echo "pc2fibre: $(wc -l < data/groups/pc2fibre.txt) groups ($(wc -l < "$EXCL") not needed by Lemma 10, $(wc -l < "$ISO") isomorphic to groups treated elsewhere), $(grep -c ';survive;' "$OUT") survive Stage 1b, $(ls logs/stage2_pc2fibre.*_result.log 2>/dev/null | wc -l) Stage 2 results, systems on: $(awk -F';' '$2 > 0 { print $1 }' logs/stage2_pc2fibre.*_result.log 2>/dev/null | tr '\n' ' ') $(date -u)" >> pclass2/fibre/pc2fibre_runs.txt
+echo "pc2fibre: $(wc -l < data/groups/pc2fibre.txt) groups ($(wc -l < "$EXCL") not needed by Lemma 10, $(wc -l < "$ISO") isomorphic to groups treated elsewhere, $(wc -l < "$DEF") deferred), $(grep -c ';survive;' "$OUT") survive Stage 1b, $(ls logs/stage2_pc2fibre.*_result.log 2>/dev/null | wc -l) Stage 2 results, systems on: $(awk -F';' '$2 > 0 { print $1 }' logs/stage2_pc2fibre.*_result.log 2>/dev/null | tr '\n' ' ') $(date -u)" >> pclass2/fibre/pc2fibre_runs.txt

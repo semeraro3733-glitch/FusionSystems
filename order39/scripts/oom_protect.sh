@@ -8,7 +8,7 @@
 n=0
 for p in $(pgrep -f "gap -q|run_units.sh|run_fibre.sh|run_fibre2.sh|run_pc2fibre.sh|follow_pc2fibre.sh|run_stage2_par.sh|run_stage1b_par.sh|run_stage1a_wd.sh|run_family.sh|campaign3.sh|follow3.sh|rerun_incomplete.sh"); do
   args=$(tr '\0' ' ' < /proc/$p/cmdline 2>/dev/null)
-  case "$args" in *'"known"'*|*run_known_chain*) continue;; esac
+  case "$args" in *'"known"'*|*run_known_chain*|*FS39_DEFERRED*|*run_deferred*) continue;; esac
   echo 1000 > /proc/$p/oom_score_adj 2>/dev/null && n=$((n + 1))
 done
 echo "oom_score_adj 1000 on $n processes"

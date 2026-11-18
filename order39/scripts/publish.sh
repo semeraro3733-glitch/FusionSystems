@@ -53,7 +53,8 @@ done
 for f in order39/pclass2/fibre/a2.txt order39/pclass2/fibre/a2_groups.txt order39/pclass2/fibre/n7_direct.txt order39/pclass2/fibre/n7_direct_groups.txt \
          order39/pclass2/fibre/n8_direct.txt order39/pclass2/fibre/n8_direct_groups.txt order39/pclass2/fibre/pc2fibre_index.txt \
          order39/pclass2/fibre/pc2fibre_stage1b.txt order39/pclass2/fibre/pc2fibre_runs.txt \
-         order39/pclass2/fibre/pc2fibre_excluded.txt order39/pclass2/fibre/pc2fibre_isomorphic.txt; do
+         order39/pclass2/fibre/pc2fibre_excluded.txt order39/pclass2/fibre/pc2fibre_isomorphic.txt \
+         order39/pclass2/fibre/pc2fibre_deferred.txt order39/pclass2/fibre/pc2fibre_deferred_failed.txt; do
   [ -f "$f" ] && git add -f "$f"
 done
 git add order39/README.md order39/HELPERS.md order39/logs/snapshot order39/data order39/scripts .gitignore
