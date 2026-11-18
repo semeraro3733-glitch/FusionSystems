@@ -1,0 +1,5 @@
+# |S*| = 19683 = 3^9, rank 4, p-class 2, |Phi| = 243, |Z| = 243, exponent 9
+# E = < v1, v2, Phi >: order 2187, elementary abelian true, normal true, C_S(E) = E: true
+# Stage 1a: reject [ true ] [[2187,9,"3^2",true,true,7]] (294 ms)
+# reason: characteristic subgroup of order 2187 in all candidates (automorphisms)
+# done

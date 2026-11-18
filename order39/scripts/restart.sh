@@ -20,3 +20,33 @@ if [ ! -s logs/stage2_r6c4.8_result.log ] && ! pgrep -f 'FS39_RunStage2\( 6, 4, 
   MEM=7g TLIMIT=172800 nohup sh scripts/run_stage2.sh 6 4 8 > /dev/null 2>&1 &
   echo "restarted Stage 2 of r6c4.8"
 fi
+# Stage 2 of the known groups 5 and 6 after r6c4.8
+if ! pgrep -f 'run_known_chain.sh' > /dev/null && { [ ! -s logs/stage2_known.5_result.log ] || [ ! -s logs/stage2_known.6_result.log ]; }; then
+  nohup sh scripts/run_known_chain.sh > /dev/null 2>&1 &
+  echo "restarted the Stage 2 chain of the known groups 5 and 6"
+fi
+# interrupted reruns of incomplete Stage 2 results (scripts/rerun_incomplete.sh)
+if ! pgrep -f 'rerun_incomplete.sh' > /dev/null; then
+  for f in logs/superseded/stage2_*_result.log; do
+    [ -e "$f" ] || continue
+    L=$(basename "$f" _result.log)
+    if [ ! -s "logs/${L}_result.log" ]; then
+      nohup sh scripts/rerun_incomplete.sh >> logs/rerun_incomplete.out 2>&1 &
+      echo "restarted the reruns of incomplete Stage 2 results"
+      break
+    fi
+  done
+fi
+# the fibre products of pclass2/notes.md, Lemma 8 (resumable)
+if ! pgrep -f 'pclass2/run_fibre.sh' > /dev/null && ! grep -q "fibre n = 2 done" pclass2/fibre/done.txt 2>/dev/null; then
+  nohup sh pclass2/run_fibre.sh > /dev/null 2>&1 &
+  echo "restarted the fibre products (pclass2/run_fibre.sh)"
+fi
+if ! pgrep -f 'pclass2/run_fibre2.sh' > /dev/null && ! grep -q "fibre n = 6 done" pclass2/fibre/done.txt 2>/dev/null; then
+  nohup sh pclass2/run_fibre2.sh > /dev/null 2>&1 &
+  echo "restarted the fibre products n = 3 .. 6 (pclass2/run_fibre2.sh)"
+fi
+if ! pgrep -f 'pclass2/follow_pc2fibre.sh' > /dev/null && ! grep -q "pc2fibre follow-up finished" pclass2/fibre/done.txt 2>/dev/null; then
+  nohup sh pclass2/follow_pc2fibre.sh > /dev/null 2>&1 &
+  echo "restarted the Stage 1b/2 follow-up of the fibre products (pclass2/follow_pc2fibre.sh)"
+fi
