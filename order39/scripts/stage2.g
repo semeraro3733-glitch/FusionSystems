@@ -140,7 +140,7 @@ end;
 if not IsBound( FS39_SEED ) then FS39_SEED := 1; fi;
 
 FS39_Stage2 := function( S, name, logfile, ckfile )
-    local log, t, cheap, opts, d, inc, msgs, descs, data, keys, hdr, done, ck, i, k, b, tb, res, di, ms, nb, rej;
+    local log, t, cheap, opts, d, inc, msgs, descs, data, keys, hdr, done, ck, i, k, b, tb, res, di, ms, nb, rej, pf;
     log := function( arg )
         local out;
         out := OutputTextFile( logfile, true ); SetPrintFormattingStatus( out, false );
@@ -156,6 +156,17 @@ FS39_Stage2 := function( S, name, logfile, ckfile )
         return rec( incomplete := false, descriptions := [], data := [], time := Runtime() - t, nborel := 0, rejectedByCompleteTest := 0 );
     fi;
     log( "# ", Length( cheap.cands ), " candidate essential subgroups from Stage 1a, orders ", List( cheap.cands, c -> c.order ) );
+    # candidates excluded by the fusion-pattern test (scripts/pattern32.g), and
+    # the rules (R3a), (R3), (R3') of Stage 1a applied to the others
+    pf := FS39_Pattern32Filter( S, cheap );
+    if pf <> fail then
+        log( "# ", pf.log );
+        if pf.status = "reject" then
+            log( "# 0 fusion systems (", Runtime() - t, " ms)\nDONE" );
+            return rec( incomplete := false, descriptions := [], data := [], time := Runtime() - t, nborel := 0, rejectedByCompleteTest := 0 );
+        fi;
+        cheap := pf.cheap;
+    fi;
     opts := rec( protoCandidates := List( cheap.cands, c -> c.E ), candidates := FS39_Stage2Candidates );
     FS_Diagnostics.incomplete := false; FS_Diagnostics.messages := [];
     FS_Diagnostics.rejectedByCompleteTest := 0;

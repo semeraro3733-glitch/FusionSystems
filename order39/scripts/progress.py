@@ -9,7 +9,7 @@ state.  Also the groups of the earlier campaign whose Stage 2 is still open.
 
 usage: progress.py [--update-readme] [DIR]
 """
-import os, re, sys, glob, gzip, time
+import os, re, sys, glob, gzip, json, time
 
 def class_matrix(d):
     text = open(os.path.join(d, 'data', 'grps39_class_matrix.g')).read()
@@ -29,12 +29,27 @@ def stage1a_counts(d, fam):
     treated = surv = err = 0
     udir = os.path.join(d, 'data', 'stage1a', fam)
     if os.path.isdir(udir):
-        log = os.path.join(d, 'logs', 'units_%s.log' % fam)
-        if os.path.exists(log):
-            for line in open(log):
-                m = re.match(r'u\d+: done \((\d+) groups, (\d+) survive\)', line)
-                if m:
-                    treated += int(m.group(1)); surv += int(m.group(2))
+        # the finished units (computed here or imported from the helper sessions), counted
+        # from the files themselves; the counts are cached by file name and size
+        cachef = os.path.join(d, 'work', 'progress_cache.json')
+        try:
+            cache = json.load(open(cachef))
+        except (OSError, ValueError):
+            cache = {}
+        for f in glob.glob(os.path.join(udir, 'u*.txt.gz')):
+            key = '%s:%d' % (f, os.path.getsize(f))
+            if key not in cache:
+                n = sv = er = 0
+                with gzip.open(f, 'rt') as g:
+                    for line in g:
+                        w = line.split(';')
+                        n += 1
+                        if len(w) > 1 and w[1] == 'survive': sv += 1
+                        if len(w) > 1 and w[1] == 'error': er += 1
+                cache[key] = [n, sv, er]
+            treated += cache[key][0]; surv += cache[key][1]; err += cache[key][2]
+        os.makedirs(os.path.dirname(cachef), exist_ok=True)
+        json.dump(cache, open(cachef, 'w'))
         for f in glob.glob(os.path.join(d, 'work', fam, 'u*.txt')):
             if re.search(r'u\d+\.txt$', f):
                 for line in open(f):
@@ -42,10 +57,6 @@ def stage1a_counts(d, fam):
                     treated += 1
                     if len(w) > 1 and w[1] == 'survive': surv += 1
                     if len(w) > 1 and w[1] == 'error': err += 1
-        for f in glob.glob(os.path.join(udir, 'u*.txt.gz')):
-            with gzip.open(f, 'rt') as g:
-                for line in g:
-                    if ';error;' in line: err += 1
         return treated, surv, err
     files = glob.glob(os.path.join(d, 'data', 'stage1a', fam + '_part*of*.txt'))
     if not files and os.path.exists(os.path.join(d, 'data', 'stage1a', fam + '.txt')):
@@ -89,6 +100,11 @@ def main():
         w = line.split()
         if len(w) == 3 and w[0] in ('small', 'units'):
             queue.append((w[0], int(w[1]), int(w[2])))
+    # families worked on only by the helper sessions (no line in the queue)
+    for f in sorted(glob.glob(os.path.join(d, 'data', 'stage1a', 'r*c*'))):
+        m = re.match(r'r(\d+)c(\d+)$', os.path.basename(f))
+        if m and os.path.isdir(f) and ('units', int(m.group(1)), int(m.group(2))) not in queue:
+            queue.append(('helpers', int(m.group(1)), int(m.group(2))))
     excluded = {}
     ex = os.path.join(d, 'scripts', 'excluded_parents.txt')
     if os.path.exists(ex):
