@@ -27,8 +27,8 @@ def h16(lines):
 NUMS = r'(-|\d+(?:,\d+)*)'
 PAT = {
     'A': re.compile(r'^A (\d+) (\d+) (\d+) (\d+) ([0-9a-f]{16}) ' + NUMS + r'$'),
-    'B': re.compile(r'^B (\d+) (\d+) ([0-9a-f]{16}) ' + NUMS + r'$'),
-    'S': re.compile(r'^S (\d+) (\d+:\d+(?:,\d+:\d+)*)$'),
+    'B': re.compile(r'^B (\d+) (\d+) ([0-9a-f]{16}) (all|-|\d+(?:,\d+)*)$'),
+    'S': re.compile(r'^S (\d+) (all:0|\d+:\d+(?:,\d+:\d+)*)$'),
     'D': re.compile(r'^D (\d+) (.+)$'),
     'I': re.compile(r'^I (\d+) (1a|1b|2) (.+)$'),
 }
@@ -135,6 +135,16 @@ def check_block(head, body, endl, recs, last):
             remarks.append(l); continue
         t0 = l[:1]
         if t0 not in PAT or not PAT[t0].match(l): return None, 'bad record: ' + l
+        # the abbreviations "B ... all" and "S j all:0" are recorded in full
+        w = l.split(' ')
+        if t0 == 'B' and w[4] == 'all':
+            a = new.get('A ' + w[1]) or recs.get('A ' + w[1])
+            if a is None: return None, 'B ... all without A: ' + l
+            l = ' '.join(w[:4] + [a.split(' ')[6]])
+        if t0 == 'S' and w[2] == 'all:0':
+            b = new.get('B ' + w[1]) or recs.get('B ' + w[1])
+            if b is None or b.split(' ')[4] == '-': return None, 'S j all:0 without Stage 1b survivors: ' + l
+            l = 'S %s %s' % (w[1], ','.join(x + ':0' for x in b.split(' ')[4].split(',')))
         k = key(l)
         if k in new and new[k] != l: return None, 'two different records %s / %s' % (new[k], l)
         new[k] = l

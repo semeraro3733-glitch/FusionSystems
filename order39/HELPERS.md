@@ -29,8 +29,8 @@ about 30 KB; what does not fit goes into the next report.  The records:
 | record | meaning |
 |---|---|
 | `A j n nsurv nerr h1a survivors` | unit `j` (`data/stage1a/<family>_units.txt`) finished in Stage 1a: `n` groups, `nsurv` survivors, `nerr` errors, the hash `h1a` of its lines, the survivors (group numbers) or `-` |
-| `B j nb h1b survivors1b` | Stage 1b finished for all survivors of unit `j`: `nb` lines with hash `h1b`, the groups that survive Stage 1b, or `-` |
-| `S j num:k,...` | Stage 2 finished, with a complete result, for all Stage 1b survivors of unit `j`: `k` systems for group `num` |
+| `B j nb h1b survivors1b` | Stage 1b finished for all survivors of unit `j`: `nb` lines with hash `h1b`, the groups that survive Stage 1b, `all` (all survivors of `A j`), or `-` |
+| `S j num:k,...` | Stage 2 finished, with a complete result, for all Stage 1b survivors of unit `j`: `k` systems for group `num`; `S j all:0` means `k = 0` for all of them |
 | `D num descriptions` | the systems found on a group with `k > 0` (this branch recomputes such a group) |
 | `I num stage reason` | an error line of Stage 1a or 1b, or an INCOMPLETE result of Stage 2 |
 | `P text` | a remark |
@@ -54,7 +54,8 @@ END line.  The END line catches copying errors.
   and every `D` needs a group with systems;
 - a record must equal any record already recorded under the same key.
 
-It also compares each record with the files of this checkout where they exist.  Those are the
+The abbreviations `all` and `all:0` are written out in full when a report is recorded.  The
+script also compares each record with the files of this checkout where they exist.  Those are the
 units imported from the helper branches, and the groups recomputed here.  It then adds the
 records to `data/helpers/<family>.txt` and the report to `data/helpers/<family>_reports.txt`.
 `scripts/progress.py` counts these records together with the files of this branch.

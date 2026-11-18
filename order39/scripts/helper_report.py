@@ -18,9 +18,11 @@ has recorded, so a lost report is sent again), at most MAXBYTES bytes (environme
                                               n groups, nsurv lines "survive", nerr lines "error",
                                               the survivors (group numbers, ascending) or "-"
   B <j> <nb> <h1b> <survivors1b>              Stage 1b finished for all survivors of unit j:
-                                              nb lines, the groups which survive Stage 1b or "-"
+                                              nb lines, the groups which survive Stage 1b, "all"
+                                              (all survivors of A j) or "-"
   S <j> <num>:<k>,...                         Stage 2 finished, with a complete result, for all
                                               Stage 1b survivors of unit j: k fusion systems
+                                              ("S <j> all:0": k = 0 for all of them)
   D <num> <descriptions>                      the descriptions of the systems of a group with k > 0
   I <num> <stage> <reason>                    an error line of Stage 1a or 1b (stage 1a, 1b), or an
                                               INCOMPLETE result of Stage 2 (stage 2)
@@ -83,7 +85,7 @@ def records(d, fam):
             if o not in (['survive'], ['reject']):
                 w = s1b[n].split(';')
                 out.append(('I %d 1b' % n, 'I %d 1b %s' % (n, ' '.join(';'.join(w[1:-1]).split())[:200] or 'error')))
-        out.append(('B %d' % j, 'B %d %d %s %s' % (j, len(bl), h16(bl), ','.join(map(str, surv1b)) or '-')))
+        out.append(('B %d' % j, 'B %d %d %s %s' % (j, len(bl), h16(bl), 'all' if surv1b == surv else (','.join(map(str, surv1b)) or '-'))))
         if not surv1b: continue
         ready = True; ks = []
         for n in surv1b:
@@ -95,7 +97,7 @@ def records(d, fam):
             if int(w[1]) > 0:
                 out.append(('D %d' % n, 'D %d %s' % (n, ' '.join(w[3].split()) if len(w) > 3 else '')))
         if ready:
-            out.append(('S %d' % j, 'S %d %s' % (j, ','.join(ks))))
+            out.append(('S %d' % j, 'S %d %s' % (j, 'all:0' if all(x.endswith(':0') for x in ks) else ','.join(ks))))
     return out
 
 def main():
