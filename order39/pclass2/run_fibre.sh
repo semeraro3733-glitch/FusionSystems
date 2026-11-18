@@ -10,7 +10,7 @@ while [ $a -le 9310 ]; do
   b=$((a + 499)); [ $b -gt 9310 ] && b=9310
   out="$DIR/pclass2/fibre/n2_$a.txt"; grp="$DIR/pclass2/fibre/n2_${a}_groups.txt"
   if ! tail -1 "$out" 2>/dev/null | grep -q "^# done"; then
-    rm -f "$out" "$grp"
+    # (an unfinished chunk is continued by FB_Run, see FB_Resume in fibre.g)
     gap -q -b -o 3g -l ";$DIR/../gap" "$DIR/pclass2/fibre.g" \
         -c 'FB_Run( 2, "'"$out"'", "'"$grp"'", [ '"$a"', '"$b"' ] ); QUIT;' > "$DIR/pclass2/fibre/n2_$a.run" 2>&1 < /dev/null
   fi

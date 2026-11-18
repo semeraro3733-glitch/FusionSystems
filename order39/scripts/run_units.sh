@@ -70,15 +70,19 @@ run_unit() {
   rm -f "$TMP" "$CODES" "$CUR" "$WORK/u$j.run"
   echo "u$j: done ($n groups, $(wc -l < "$OUTD/u${j}_codes.txt") survive) $(date -u)" >> "$DIR/logs/units_$FAM.log"
 }
+# the units recorded from the reports of the helper sessions (HELPERS.md) are not computed here
+HREC="$DIR/data/helpers/$FAM.txt"
 worker() {
   while IFS=';' read -r j first n segs; do
     [ -f "$OUTD/u$j.txt.gz" ] && continue
+    grep -q "^A $j " "$HREC" 2>/dev/null && continue
     mkdir "$WORK/locks/u$j" 2>/dev/null || continue
     run_unit "$j" "$n" "$segs"
   done < "$WORK/units.txt"
 }
 for k in $(seq 1 "$W"); do worker & sleep 5; done
 wait
-NU=$(wc -l < "$WORK/units.txt"); ND=$(ls "$OUTD"/u*.txt.gz 2>/dev/null | wc -l)
+NU=$(wc -l < "$WORK/units.txt")
+ND=$( { ls "$OUTD" 2>/dev/null | sed -n 's/^u\([0-9]*\)\.txt\.gz$/\1/p'; [ -f "$HREC" ] && sed -n 's/^A \([0-9]*\) .*/\1/p' "$HREC"; } | sort -u | wc -l)
 echo "$FAM: $ND of $NU units done $(date -u)" >> "$DIR/logs/units_$FAM.log"
 [ "$ND" -eq "$NU" ] && echo "$FAM: Stage 1a units done ($NU units) $(date -u)" >> "$DIR/logs/stage1a_done.txt"

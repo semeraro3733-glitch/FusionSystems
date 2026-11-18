@@ -14,7 +14,7 @@ for n in 3 4 5 6; do
     b=$((a + 99)); [ $b -gt $N ] && b=$N
     out="$DIR/pclass2/fibre/n${n}_$a.txt"; grp="$DIR/pclass2/fibre/n${n}_${a}_groups.txt"
     if ! tail -1 "$out" 2>/dev/null | grep -q "^# done"; then
-      rm -f "$out" "$grp"
+      # (an unfinished chunk is continued by FB_Run, see FB_Resume in fibre.g)
       gap -q -b -o 3g -l ";$DIR/../gap" "$DIR/pclass2/fibre.g" \
           -c 'FB_Run( '"$n"', "'"$out"'", "'"$grp"'", [ '"$a"', '"$b"' ] ); QUIT;' > "$DIR/pclass2/fibre/n${n}_$a.run" 2>&1 < /dev/null
     fi

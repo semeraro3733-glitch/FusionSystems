@@ -1,5 +1,20 @@
 # Changes of the GAP package FusionSystems
 
+## 1.2.2 (18 November 2026)
+
+* **t-closures from the subnormal closure of t.**  `FS_CyclicClosures`
+  started Parker's descent (`FS_ClosuresDescent`) from the whole group
+  G = Out(P) (or G/O_p(G)), although a t-closure K = <t^K> always lies in
+  the subnormal closure of <t> in G, as the descent already assumes for the
+  intermediate groups.  For P = 3^2 x UT_3(9) (an index-3 subgroup of
+  UT_3(3) x UT_3(9), order 3^9) the descent computed the subgroup lattice of
+  Out(P)/O_3 = GL_2(3) x GammaL_2(9)-like (order 552960) and ran out of
+  memory, while the subnormal closure of t is SL_2(3).  The descent now
+  starts from the subnormal closure; the closures are the same.  Checked by
+  computing Stage 2 again for `r2c8.3`, `known.1` (Syl_3(PSp_6(3))) and
+  `known.2` (Syl_3(Omega_7(3))) of `order39`: the same 7, 3 and 6 systems,
+  with identical descriptions.
+
 ## 1.2.1 (17 November 2026)
 
 The version used for the groups of order 3^9 (`order39/README.md` in the
