@@ -48,6 +48,11 @@ for f in order39/pclass2/fibre/n*_[0-9]*.txt; do
   git add -f "$f"; g="${f%.txt}_groups.txt"; [ -f "$g" ] && git add -f "$g"
 done
 [ -f order39/pclass2/fibre/done.txt ] && git add -f order39/pclass2/fibre/done.txt
+for f in order39/pclass2/fibre/a2.txt order39/pclass2/fibre/a2_groups.txt order39/pclass2/fibre/n7_direct.txt order39/pclass2/fibre/n7_direct_groups.txt \
+         order39/pclass2/fibre/n8_direct.txt order39/pclass2/fibre/n8_direct_groups.txt order39/pclass2/fibre/pc2fibre_index.txt \
+         order39/pclass2/fibre/pc2fibre_stage1b.txt order39/pclass2/fibre/pc2fibre_runs.txt; do
+  [ -f "$f" ] && git add -f "$f"
+done
 git add order39/README.md order39/logs/snapshot order39/data order39/scripts .gitignore
 if git diff --cached --quiet; then echo "nothing to commit"; else
   git commit -q -m "$MSG

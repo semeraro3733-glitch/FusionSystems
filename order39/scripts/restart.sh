@@ -42,3 +42,11 @@ if ! pgrep -f 'pclass2/run_fibre.sh' > /dev/null && ! grep -q "fibre n = 2 done"
   nohup sh pclass2/run_fibre.sh > /dev/null 2>&1 &
   echo "restarted the fibre products (pclass2/run_fibre.sh)"
 fi
+if ! pgrep -f 'pclass2/run_fibre2.sh' > /dev/null && ! grep -q "fibre n = 6 done" pclass2/fibre/done.txt 2>/dev/null; then
+  nohup sh pclass2/run_fibre2.sh > /dev/null 2>&1 &
+  echo "restarted the fibre products n = 3 .. 6 (pclass2/run_fibre2.sh)"
+fi
+if ! pgrep -f 'pclass2/follow_pc2fibre.sh' > /dev/null && ! grep -q "pc2fibre follow-up finished" pclass2/fibre/done.txt 2>/dev/null; then
+  nohup sh pclass2/follow_pc2fibre.sh > /dev/null 2>&1 &
+  echo "restarted the Stage 1b/2 follow-up of the fibre products (pclass2/follow_pc2fibre.sh)"
+fi

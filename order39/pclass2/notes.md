@@ -196,11 +196,35 @@ p-class 2 groups to be examined are the fibre products `P x_{S/E} R` with:
   and p-class at most 2 with a maximal subgroup `C~` (SmallGroups library, order `<= 3^7`);
 * `a = 2`: `N~` contains a natural `SL_2(9)`-module (rank 4: only `S*`, done; rank 7:
   `3^3 x S_0`, `abelian_factor.g`), `R` of order `<= 3^5`;
-* `a = 3`: `C~ = 1`, `S = P` of the type of `UT_3(27)`.
+* `a = 3`: only `S = UT_3(27)` (Lemma 9), which carries 2 systems (`known.3`).
 The dominant case is `a = 1`, `n = 2`: about 1566 groups `R` of order 3^7 (p-class at most 2),
 their maximal subgroups up to `Aut(R)`, two groups `P` and two identifications of the
-quotients: some 25 000 groups, Stage 1a about 10 CPU hours.  To be implemented
-(`pclass2/fibre.g`).
+quotients: some 25 000 groups, Stage 1a about 10 CPU hours.
+
+*Implementation* (`fibre.g`): `FB_Run( n, ... )` for `a = 1`, `2 <= n <= 6` (`P` and `R` from
+the SmallGroups library; `run_fibre.sh` for `n = 2` in chunks, `run_fibre2.sh` for `n = 3..6`),
+`FB_RunDirect( n, ... )` for `n = 7, 8` (`P = 3^n <t>` built from `t`: `k` Jordan blocks of
+size 2 and `t^3` in one of the three orbits of `C(u)` on `C_N(u)`), `FB_RunA2` for `a = 2`
+(`P` among `SmallGroup(729, 469..473)`, `R` of order 3^5, the identifications up to double
+cosets in `GL_2(3)`).  Outputs in `fibre/`; the survivors of Stage 1a are collected into the
+family `pc2fibre` (`fibre_collect.py`) and run through Stage 1b and Stage 2
+(`run_pc2fibre.sh`).  Done so far: `a = 2` (995 fibre products, 75 survive Stage 1a),
+`n = 7, 8` (36 + 11, 6 survive).
+
+## Lemma 9 (proved): index 27 gives only `UT_3(27)`
+
+If `|S : E| = 27`, then `S = UT_3(27)`.
+
+*Proof.*  By Lemma 4, `E = 3^6` is a natural `SL_2(27)`-module, `T = S/E` acts as a Sylow
+3-subgroup of `SL_2(27)`, `d = 6` and `Phi(S) = [E, T] = C_E(T) =: W`.  Identify `E = GF(27)^2`
+with `T = GF(27)` acting by `(a, b) -> (a + t b, b)`; for lifts `x_t` of `t` the commutators
+`c(s, t) = [x_s, x_t]` and cubes `q(t) = x_t^3` lie in `W`, `q` does not depend on the lifts,
+and `c` changes by coboundaries.  The central involution `z = diag(-1, -1)` of `SL_2(27)` lies
+in `K <= Aut_F(E)` and normalizes `Aut_S(E)`, so it extends to an automorphism `phi` of `S`
+(extension axiom; `E` is normal).  `phi` induces the identity on `S/E` and `-1` on `W`; so
+`x_t^3 = phi(x_t^3) = -x_t^3` for every `t` (as `phi(x_t) = x_t e_t` with `e_t` in `E`, and
+`(x_t e_t)^3 = x_t^3`), i.e. `q = 0`, and `2c` is a coboundary, so `c` is one.  Hence `S` splits
+over `E` with `[x_s, x_t] = 1` for suitable lifts: `S = E : T = UT_3(27)`. []
 
 ## Essential subgroups of index 3 (partial results and plan)
 
