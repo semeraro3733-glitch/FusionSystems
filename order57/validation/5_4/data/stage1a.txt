@@ -1,0 +1,15 @@
+1;reject;|S:Z(S)| <= 5^2;1
+2;reject;|S:Z(S)| <= 5^2;1
+3;reject;|S:Z(S)| <= 5^2;1
+4;reject;|S:Z(S)| <= 5^2;0
+5;reject;|S:Z(S)| <= 5^2;1
+6;reject;|S:Z(S)| <= 5^2;1
+7;survive;[ 5, 3, 2, 5, 25, 25 ];[125,5,C5,false,false,2,12000][125,5,C5,true,true,3,1488000][125,5,C5,false,false,2,12000][125,5,C5,false,false,2,12000][125,5,C5,false,false,2,12000][125,5,C5,false,false,2,12000][25,5,C5,true,true,2,480][25,5,C5,true,true,2,480][25,5,C5,true,true,2,480][25,5,C5,true,true,2,480][25,5,C5,true,true,2,480];274
+8;reject;characteristic subgroup of order 125 in all candidates;143
+9;survive;[ 5, 3, 2, 25, 25, 25 ];[125,5,C5,false,false,2,12000][25,5,C5,true,true,2,480];179
+10;survive;[ 5, 3, 2, 25, 25, 25 ];[125,5,C5,false,false,2,12000][25,5,C5,true,true,2,480];196
+11;reject;|S:Z(S)| <= 5^2;1
+12;reject;|S:Z(S)| <= 5^2;0
+13;reject;|S:Z(S)| <= 5^2;0
+14;reject;|S:Z(S)| <= 5^2;1
+15;reject;|S:Z(S)| <= 5^2;1

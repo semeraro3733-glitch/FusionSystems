@@ -6,14 +6,23 @@
 DIR=$(cd "$(dirname "$0")/.." && pwd)
 cd "$DIR"
 mkdir -p logs data
-running() { pgrep -f "$1" > /dev/null 2>&1; }
+# (the patterns are regular expressions matched against the command lines)
+running() { pgrep -f -- "$1" > /dev/null 2>&1; }
 start() { name=$1; shift; echo "starting $name"; (setsid nohup "$@" > "logs/job_$name.out" 2>&1 &); }
 
-# Stage 1a, first pass (all groups, without the tables)
-if [ ! -s logs/stage1a_pass1_done.txt ] && ! running "run_stage1a.sh 2 $DIR/data/stage1a_pass1"; then
-  start stage1a_pass1 sh scripts/run_stage1a.sh 2 "$DIR/data/stage1a_pass1"
+# Stage 1a (first pass) with the follower for Stage 1b and Stage 2
+if [ ! -s logs/campaign_done.txt ] && ! running "scripts/campaign.sh"; then
+  start campaign sh scripts/campaign.sh
 fi
-# the table of t-closures of GL_4(5)
-if ! grep -q "^DONE" logs/gl4_c5_closures.log 2>/dev/null && ! running "run_closure_tables.sh 4"; then
-  start gl4_c5 sh scripts/run_closure_tables.sh 4
+# the validation run on the groups of order 5^6 (Stage 2): the 15 groups with
+# reference systems first; the other survivors of Stage 1b when the campaign
+# for the order 5^7 is finished (the two cores are needed for it)
+if [ ! -s validation/5_6/logs/pipeline_done.txt ] && ! running "scripts/validation56.sh"; then
+  if [ ! -s validation/5_6/logs/ps_groups_done.txt ] || [ -s logs/campaign_done.txt ]; then
+    start validation_5_6 sh scripts/validation56.sh
+  fi
+fi
+# rows of the table of t-closures of GL_6(5) (types in data/gl6_types.txt)
+if [ -s data/gl6_types.txt ] && ! grep -qF "$(cat data/gl6_types.txt)" logs/gl6_done.txt 2>/dev/null && ! running "FS76_MakeClosureRows. 6,"; then
+  start gl6 sh scripts/run_gl6.sh
 fi

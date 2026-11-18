@@ -129,18 +129,21 @@ FS57_MakeNoncyclicTable := function( n )
         if n = 5 then SetSize( N, 4 * Size( N4 ) ); fi;
         T := SylowSubgroup( Yn, p );
         if FS_PPart( Size( N ), p ) <> p^2 then Error( "|N(Y)|_p > p^2" ); fi;
-        # the groups between Y and N(Y): the preimages of the subgroups of N(Y)/Y
+        # the groups H between Y and N(Y) are the preimages of the subgroups
+        # of Q = N(Y)/Y.  Two of them are conjugate under N(T) iff they are
+        # conjugate under N(Y) (an element of N(T) conjugating H to H'
+        # normalizes Y, the perfect residuum of both), i.e. iff the subgroups
+        # of Q are conjugate in Q: one H for each class of subgroups of Q
         nat := NaturalHomomorphismByNormalSubgroup( N, Yn );
         Q := Image( nat );
-        ints := List( Concatenation( List( ConjugacyClassesSubgroups( Q ), AsList ) ), U -> PreImage( nat, U ) );
-        Print( Y.name, ": |N(Y)| = ", Size( N ), ", |N(Y):Y| = ", Size( N ) / Size( Yn ), ", ", Length( ints ), " groups between Y and N(Y)\n" );
+        ints := List( ConjugacyClassesSubgroups( Q ), cl -> PreImage( nat, Representative( cl ) ) );
+        Print( Y.name, ": |N(Y)| = ", Size( N ), ", |N(Y):Y| = ", Size( N ) / Size( Yn ), ", ", Length( ints ), " classes of groups between Y and N(Y)\n" );
         r := rec( T := T, NT := Normalizer( a.Gp, T ), cands := [], name := Y.name, Ksize := Size( Yn ) );
         Print( "   |N(T)| = ", Size( r.NT ), " (", Runtime() - t0, " ms)\n" );
         for H in ints do
-            if FS_PPart( Size( H ), p ) <> p^2 then continue; fi;
+            if FS_PPart( Size( H ), p ) <> p^2 then Error( "|H|_p <> p^2" ); fi;
             if not HasStronglyPEmbeddedSubgroup( H, p ) then Error( "a group between Y and N(Y) without a strongly p-embedded subgroup" ); fi;
-            # T is a Sylow p-subgroup of H; one H per N(T)-class
-            if ForAll( r.cands, L -> Size( L ) <> Size( H ) or RepresentativeAction( r.NT, L, H ) = fail ) then Add( r.cands, H ); fi;
+            Add( r.cands, H );
         od;
         Print( "   ", Length( r.cands ), " candidates up to N(T) (", Runtime() - t0, " ms)\n" );
         Add( tab, r );
