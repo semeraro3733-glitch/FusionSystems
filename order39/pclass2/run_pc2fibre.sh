@@ -20,18 +20,24 @@ for f in $(grep -l INCOMPLETE logs/stage2_pc2fibre.*_result.log 2>/dev/null); do
 done
 OUT=pclass2/fibre/pc2fibre_stage1b.txt
 touch "$OUT"
-todo=$(awk -F';' 'FILENAME == ARGV[1] { done[$1] = 1; next } !($1 in done) { print $1 }' "$OUT" data/groups/pc2fibre.txt | tr '\n' ',' | sed 's/,$//')
+# the groups not needed by Lemma 10 of pclass2/notes.md (written by fibre_collect.py), and the
+# groups shown to be isomorphic to a group treated elsewhere (pc2fibre_isomorphic.txt, by hand:
+# index;group;reason), are skipped
+EXCL=pclass2/fibre/pc2fibre_excluded.txt
+ISO=pclass2/fibre/pc2fibre_isomorphic.txt
+touch "$EXCL" "$ISO"
+todo=$(awk -F';' 'FILENAME == ARGV[1] || FILENAME == ARGV[2] || FILENAME == ARGV[3] { done[$1] = 1; next } !($1 in done) { print $1 }' "$OUT" "$EXCL" "$ISO" data/groups/pc2fibre.txt | tr '\n' ',' | sed 's/,$//')
 if [ -n "$todo" ]; then
   # (written to a part file, appended to the output when the process ends)
   rm -f "$OUT.part"
   gap -q -b -o "$MEM" -l ";$DIR/../gap" scripts/stage1b.g -c 'FS39_RunStage1b( "pc2fibre", 0, [ '"$todo"' ], "'"$OUT.part"'" ); QUIT;' > pclass2/fibre/pc2fibre_stage1b.run 2>&1 < /dev/null
   [ -f "$OUT.part" ] && cat "$OUT.part" >> "$OUT" && rm -f "$OUT.part"
 fi
-for i in $(awk -F';' '$2 == "survive" { print $1 }' "$OUT"); do
+for i in $(awk -F';' 'FILENAME == ARGV[1] || FILENAME == ARGV[2] { ex[$1] = 1; next } $2 == "survive" && !($1 in ex) { print $1 }' "$EXCL" "$ISO" "$OUT"); do
   L="pc2fibre.$i"
   [ -s "logs/stage2_${L}_result.log" ] && continue
   timeout "$TLIMIT" gap -q -b -o "$MEM" -l ";$DIR/../gap" scripts/stage2.g \
       -c 'SetInfoLevel( InfoFusionSystems, 1 ); FS39_RunStage2( "pc2fibre", 0, '"$i"' ); QUIT;' > "logs/stage2_${L}.run" 2>&1 < /dev/null
   [ -s "logs/stage2_${L}_result.log" ] || echo "$L;rc=$?;$(tail -n 1 "logs/stage2_${L}.log" 2>/dev/null | cut -c1-120)" >> logs/stage2_unfinished.txt
 done
-echo "pc2fibre: $(wc -l < data/groups/pc2fibre.txt) groups, $(grep -c ';survive;' "$OUT") survive Stage 1b, $(ls logs/stage2_pc2fibre.*_result.log 2>/dev/null | wc -l) Stage 2 results, systems on: $(awk -F';' '$2 > 0 { print $1 }' logs/stage2_pc2fibre.*_result.log 2>/dev/null | tr '\n' ' ') $(date -u)" >> pclass2/fibre/pc2fibre_runs.txt
+echo "pc2fibre: $(wc -l < data/groups/pc2fibre.txt) groups ($(wc -l < "$EXCL") not needed by Lemma 10, $(wc -l < "$ISO") isomorphic to groups treated elsewhere), $(grep -c ';survive;' "$OUT") survive Stage 1b, $(ls logs/stage2_pc2fibre.*_result.log 2>/dev/null | wc -l) Stage 2 results, systems on: $(awk -F';' '$2 > 0 { print $1 }' logs/stage2_pc2fibre.*_result.log 2>/dev/null | tr '\n' ' ') $(date -u)" >> pclass2/fibre/pc2fibre_runs.txt

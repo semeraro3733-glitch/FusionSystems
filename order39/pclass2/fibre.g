@@ -99,6 +99,10 @@ end;
 FB_Run := function( n, file, gfile, range )
     local pairsP, j, R, Ms, M, x, Ss, eps, S, r, t, line, nsurv, nall, k, resume;
     pairsP := FB_PairsP( n );
+    # Lemma 10 (notes.md): for n = 2 only P = 3^(1+2)_+ = SmallGroup(27, 3), with the first
+    # identification of P/N~ and R/M (eps = 1); the chunks begun before (n2_392 .. n2_5892, up to
+    # R = 6157) contain all four combinations
+    if n = 2 then pairsP := Filtered( pairsP, x -> x[1] = 3 ); fi;
     # (an interrupted run of this chunk is continued)
     resume := FB_Resume( file, gfile );
     FS39_AppendLine( file, Concatenation( "# n = ", String( n ), ": ", String( Length( pairsP ) ), " pairs (P, N): ",
@@ -114,7 +118,7 @@ FB_Run := function( n, file, gfile, range )
             M := Ms[k];
             for x in pairsP do
                 Ss := FB_FibreProducts( x[2], x[3], R, M );
-                for eps in [ 1, 2 ] do
+                for eps in Filtered( [ 1, 2 ], e -> n <> 2 or e = 1 ) do
                     S := Ss[eps];
                     nall := nall + 1;
                     t := Runtime();
