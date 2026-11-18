@@ -23,7 +23,112 @@ rank 2, p-class 8; descendant number 1 of SmallGroup(6561,2221)
 | 6 | 4 (C2 x C2) | 81x81: GL(2,3) [48]; 3^{1+2}_+: GL(2,3) [48] |
 | 7 | 4 (C2 x C2) | 3^2: GL(2,3) [48] |
 
-Total: 7 systems on 1 groups of the families treated (see `README.md`).
+### r4c5.23618: 34 systems
+
+rank 4, p-class 5; descendant number 1 of SmallGroup(6561,798624)
+
+| no. | Out_F(S) | essential subgroups E (number of S-classes): Out_F(E) [order] |
+|-----|----------|------------------|
+| 1 | 8 (C2 x C2 x C2) | 3^8 (|Z|=27, cl 5, exp 27): C2 x GL(2,3) [96]; 3^8 (|Z|=27, cl 5, exp 27): C2 x GL(2,3) [96]; 3^5 (|Z|=27, cl 2, exp 3) #62: C2 x C2 x SL(2,3) [96]; 3^5 (|Z|=27, cl 2, exp 3) #62: C2 x C2 x SL(2,3) [96]; 3^5 (|Z|=27, cl 2, exp 3) #62: C2 x C2 x SL(2,3) [96] |
+| 2 | 8 (C2 x C2 x C2) | 3^8 (|Z|=27, cl 5, exp 27): C2 x GL(2,3) [96]; 3^8 (|Z|=27, cl 5, exp 27): C2 x GL(2,3) [96]; 3^5 (|Z|=27, cl 2, exp 3) #62: C2 x C2 x SL(2,3) [96]; 3^5 (|Z|=27, cl 2, exp 3) #62: C2 x C2 x SL(2,3) [96] |
+| 3 | 8 (C2 x C2 x C2) | 3^8 (|Z|=27, cl 5, exp 27): C2 x GL(2,3) [96]; 3^8 (|Z|=27, cl 5, exp 27): C2 x GL(2,3) [96]; 3^5 (|Z|=27, cl 2, exp 3) #62: C2 x C2 x SL(2,3) [96] |
+| 4 | 16 (C2 x C2 x C2 x C2) | 3^8 (|Z|=27, cl 5, exp 27): C2 x C2 x GL(2,3) [192]; 3^8 (|Z|=27, cl 5, exp 27): C2 x C2 x GL(2,3) [192]; 3^6 (|Z|=9, cl 2, exp 3) #453: C2 x C2 x GL(2,3) [192]; 3^5 (|Z|=27, cl 2, exp 3) #62 (x2): C2 x C2 x SL(2,3) [96] |
+| 5 | 16 (C2 x C2 x C2 x C2) | 3^8 (|Z|=27, cl 5, exp 27): C2 x C2 x GL(2,3) [192]; 3^8 (|Z|=27, cl 5, exp 27): C2 x C2 x GL(2,3) [192]; 3^5 (|Z|=27, cl 2, exp 3) #62: C2 x C2 x GL(2,3) [192]; 3^5 (|Z|=27, cl 2, exp 3) #62 (x2): C2 x C2 x SL(2,3) [96] |
+| 6 | 16 (C2 x C2 x C2 x C2) | 3^8 (|Z|=27, cl 5, exp 27): C2 x C2 x GL(2,3) [192]; 3^8 (|Z|=27, cl 5, exp 27): C2 x C2 x GL(2,3) [192]; 3^5 (|Z|=27, cl 2, exp 3) #62: C2 x C2 x GL(2,3) [192] |
+| 7 | 16 (C2 x C2 x C2 x C2) | 3^8 (|Z|=27, cl 5, exp 27): C2 x C2 x GL(2,3) [192]; 3^8 (|Z|=27, cl 5, exp 27): C2 x C2 x GL(2,3) [192]; 3^5 (|Z|=27, cl 2, exp 3) #62 (x2): C2 x C2 x SL(2,3) [96] |
+| 8 | 16 (C2 x D8) | 3^8 (|Z|=27, cl 5, exp 27) (x2): C2 x GL(2,3) [96]; 3^5 (|Z|=27, cl 2, exp 3) #62: (C2 x C2 x SL(2,3)) : C2 [192]; 3^5 (|Z|=27, cl 2, exp 3) #62 (x2): C2 x C2 x SL(2,3) [96] |
+| 9 | 16 (C2 x D8) | 3^8 (|Z|=27, cl 5, exp 27) (x2): C2 x GL(2,3) [96]; 3^5 (|Z|=27, cl 2, exp 3) #62: (C2 x C2 x SL(2,3)) : C2 [192] |
+| 10 | 16 (C2 x D8) | 3^8 (|Z|=27, cl 5, exp 27) (x2): C2 x GL(2,3) [96]; 3^5 (|Z|=27, cl 2, exp 3) #62 (x2): C2 x C2 x SL(2,3) [96] |
+| 11 | 16 (C2 x D8) | 3^8 (|Z|=27, cl 5, exp 27) (x2): C2 x GL(2,3) [96]; 3^8 (|Z|=27, cl 5, exp 27) (x2): C2 x GL(2,3) [96]; 3^5 (|Z|=27, cl 2, exp 3) #62: D8 x SL(2,3) [192]; 3^5 (|Z|=27, cl 2, exp 3) #62: D8 x SL(2,3) [192]; 3^5 (|Z|=27, cl 2, exp 3) #62: D8 x SL(2,3) [192] |
+| 12 | 16 (C2 x D8) | 3^8 (|Z|=27, cl 5, exp 27) (x2): C2 x GL(2,3) [96]; 3^8 (|Z|=27, cl 5, exp 27) (x2): C2 x GL(2,3) [96]; 3^5 (|Z|=27, cl 2, exp 3) #62: D8 x SL(2,3) [192]; 3^5 (|Z|=27, cl 2, exp 3) #62: D8 x SL(2,3) [192] |
+| 13 | 16 (C2 x D8) | 3^8 (|Z|=27, cl 5, exp 27) (x2): C2 x GL(2,3) [96]; 3^5 (|Z|=27, cl 2, exp 3) #62: D8 x SL(2,3) [192]; 3^5 (|Z|=27, cl 2, exp 3) #62: D8 x SL(2,3) [192]; 3^5 (|Z|=27, cl 2, exp 3) #62: D8 x SL(2,3) [192] |
+| 14 | 16 (C2 x D8) | 3^8 (|Z|=27, cl 5, exp 27) (x2): C2 x GL(2,3) [96]; 3^8 (|Z|=27, cl 5, exp 27) (x2): C2 x GL(2,3) [96]; 3^5 (|Z|=27, cl 2, exp 3) #62: D8 x SL(2,3) [192] |
+| 15 | 16 (C2 x D8) | 3^8 (|Z|=27, cl 5, exp 27) (x2): C2 x GL(2,3) [96]; 3^5 (|Z|=27, cl 2, exp 3) #62: D8 x SL(2,3) [192]; 3^5 (|Z|=27, cl 2, exp 3) #62: D8 x SL(2,3) [192] |
+| 16 | 16 (C2 x D8) | 3^8 (|Z|=27, cl 5, exp 27) (x2): C2 x GL(2,3) [96]; 3^5 (|Z|=27, cl 2, exp 3) #62: D8 x SL(2,3) [192] |
+| 17 | 32 (C2 x QD16) | 3^8 (|Z|=27, cl 5, exp 27) (x4): C2 x GL(2,3) [96]; 3^5 (|Z|=27, cl 2, exp 3) #62: QD16 x SL(2,3) [384]; 3^5 (|Z|=27, cl 2, exp 3) #62: QD16 x SL(2,3) [384]; 3^5 (|Z|=27, cl 2, exp 3) #62: QD16 x SL(2,3) [384] |
+| 18 | 32 (C2 x QD16) | 3^8 (|Z|=27, cl 5, exp 27) (x4): C2 x GL(2,3) [96]; 3^5 (|Z|=27, cl 2, exp 3) #62: QD16 x SL(2,3) [384]; 3^5 (|Z|=27, cl 2, exp 3) #62: QD16 x SL(2,3) [384] |
+| 19 | 32 (C2 x QD16) | 3^8 (|Z|=27, cl 5, exp 27) (x4): C2 x GL(2,3) [96]; 3^5 (|Z|=27, cl 2, exp 3) #62: QD16 x SL(2,3) [384] |
+| 20 | 32 (C2 x C2 x D8) | 3^8 (|Z|=27, cl 5, exp 27) (x2): C2 x C2 x GL(2,3) [192]; 3^8 (|Z|=27, cl 5, exp 27) (x2): C2 x C2 x GL(2,3) [192]; 3^6 (|Z|=9, cl 2, exp 3) #453: D8 x GL(2,3) [384]; 3^5 (|Z|=27, cl 2, exp 3) #62 (x2): D8 x SL(2,3) [192] |
+| 21 | 32 (C2 x C2 x D8) | 3^8 (|Z|=27, cl 5, exp 27) (x2): C2 x C2 x GL(2,3) [192]; 3^8 (|Z|=27, cl 5, exp 27) (x2): C2 x C2 x GL(2,3) [192]; 3^5 (|Z|=27, cl 2, exp 3) #62: D8 x GL(2,3) [384]; 3^5 (|Z|=27, cl 2, exp 3) #62 (x2): D8 x SL(2,3) [192] |
+| 22 | 32 (C2 x C2 x D8) | 3^8 (|Z|=27, cl 5, exp 27) (x2): C2 x C2 x GL(2,3) [192]; 3^8 (|Z|=27, cl 5, exp 27) (x2): C2 x C2 x GL(2,3) [192]; 3^5 (|Z|=27, cl 2, exp 3) #62: D8 x GL(2,3) [384] |
+| 23 | 32 (C2 x C2 x D8) | 3^8 (|Z|=27, cl 5, exp 27) (x2): C2 x C2 x GL(2,3) [192]; 3^8 (|Z|=27, cl 5, exp 27) (x2): C2 x C2 x GL(2,3) [192]; 3^5 (|Z|=27, cl 2, exp 3) #62 (x2): D8 x SL(2,3) [192] |
+| 24 | 32 (C2 x C2 x D8) | 3^8 (|Z|=27, cl 5, exp 27) (x2): C2 x C2 x GL(2,3) [192]; 3^6 (|Z|=9, cl 2, exp 3) #453: D8 x GL(2,3) [384]; 3^5 (|Z|=27, cl 2, exp 3) #62 (x2): D8 x SL(2,3) [192] |
+| 25 | 32 (C2 x C2 x D8) | 3^8 (|Z|=27, cl 5, exp 27) (x2): C2 x C2 x GL(2,3) [192]; 3^5 (|Z|=27, cl 2, exp 3) #62: D8 x GL(2,3) [384]; 3^5 (|Z|=27, cl 2, exp 3) #62 (x2): D8 x SL(2,3) [192] |
+| 26 | 32 (C2 x C2 x D8) | 3^8 (|Z|=27, cl 5, exp 27) (x2): C2 x C2 x GL(2,3) [192]; 3^5 (|Z|=27, cl 2, exp 3) #62: D8 x GL(2,3) [384] |
+| 27 | 32 (C2 x C2 x D8) | 3^8 (|Z|=27, cl 5, exp 27) (x2): C2 x C2 x GL(2,3) [192]; 3^5 (|Z|=27, cl 2, exp 3) #62 (x2): D8 x SL(2,3) [192] |
+| 28 | 32 (C2 x QD16) | 3^8 (|Z|=27, cl 5, exp 27) (x4): C2 x GL(2,3) [96]; 3^5 (|Z|=27, cl 2, exp 3) #62: (SL(2,3) : C8) : C2 [384]; 3^5 (|Z|=27, cl 2, exp 3) #62 (x2): D8 x SL(2,3) [192] |
+| 29 | 32 (C2 x QD16) | 3^8 (|Z|=27, cl 5, exp 27) (x4): C2 x GL(2,3) [96]; 3^5 (|Z|=27, cl 2, exp 3) #62: (SL(2,3) : C8) : C2 [384] |
+| 30 | 32 (C2 x QD16) | 3^8 (|Z|=27, cl 5, exp 27) (x4): C2 x GL(2,3) [96]; 3^5 (|Z|=27, cl 2, exp 3) #62 (x2): D8 x SL(2,3) [192] |
+| 31 | 64 (C2 x C2 x QD16) | 3^8 (|Z|=27, cl 5, exp 27) (x4): C2 x C2 x GL(2,3) [192]; 3^6 (|Z|=9, cl 2, exp 3) #453: QD16 x GL(2,3) [768]; 3^5 (|Z|=27, cl 2, exp 3) #62 (x2): QD16 x SL(2,3) [384] |
+| 32 | 64 (C2 x C2 x QD16) | 3^8 (|Z|=27, cl 5, exp 27) (x4): C2 x C2 x GL(2,3) [192]; 3^5 (|Z|=27, cl 2, exp 3) #62: QD16 x GL(2,3) [768]; 3^5 (|Z|=27, cl 2, exp 3) #62 (x2): QD16 x SL(2,3) [384] |
+| 33 | 64 (C2 x C2 x QD16) | 3^8 (|Z|=27, cl 5, exp 27) (x4): C2 x C2 x GL(2,3) [192]; 3^5 (|Z|=27, cl 2, exp 3) #62: QD16 x GL(2,3) [768] |
+| 34 | 64 (C2 x C2 x QD16) | 3^8 (|Z|=27, cl 5, exp 27) (x4): C2 x C2 x GL(2,3) [192]; 3^5 (|Z|=27, cl 2, exp 3) #62 (x2): QD16 x SL(2,3) [384] |
+
+### r4c5.23620: 10 systems
+
+rank 4, p-class 5; descendant number 3 of SmallGroup(6561,798624)
+
+| no. | Out_F(S) | essential subgroups E (number of S-classes): Out_F(E) [order] |
+|-----|----------|------------------|
+| 1 | 8 (C2 x C2 x C2) | 3^8 (|Z|=27, cl 5, exp 27): C2 x GL(2,3) [96]; 3^8 (|Z|=27, cl 5, exp 27): C2 x GL(2,3) [96]; 3^5 (|Z|=27, cl 2, exp 3) #62: C2 x C2 x SL(2,3) [96] |
+| 2 | 16 (C2 x C2 x C2 x C2) | 3^8 (|Z|=27, cl 5, exp 27): C2 x C2 x GL(2,3) [192]; 3^8 (|Z|=27, cl 5, exp 27): C2 x C2 x GL(2,3) [192]; 3^5 (|Z|=27, cl 2, exp 3) #62: C2 x C2 x GL(2,3) [192] |
+| 3 | 16 (C2 x D8) | 3^8 (|Z|=27, cl 5, exp 27) (x2): C2 x GL(2,3) [96]; 3^5 (|Z|=27, cl 2, exp 3) #62: (C2 x C2 x SL(2,3)) : C2 [192] |
+| 4 | 16 (C2 x D8) | 3^8 (|Z|=27, cl 5, exp 27) (x2): C2 x GL(2,3) [96]; 3^8 (|Z|=27, cl 5, exp 27) (x2): C2 x GL(2,3) [96]; 3^5 (|Z|=27, cl 2, exp 3) #62: D8 x SL(2,3) [192] |
+| 5 | 16 (C2 x D8) | 3^8 (|Z|=27, cl 5, exp 27) (x2): C2 x GL(2,3) [96]; 3^5 (|Z|=27, cl 2, exp 3) #62: D8 x SL(2,3) [192] |
+| 6 | 32 (C2 x QD16) | 3^8 (|Z|=27, cl 5, exp 27) (x4): C2 x GL(2,3) [96]; 3^5 (|Z|=27, cl 2, exp 3) #62: QD16 x SL(2,3) [384] |
+| 7 | 32 (C2 x C2 x D8) | 3^8 (|Z|=27, cl 5, exp 27) (x2): C2 x C2 x GL(2,3) [192]; 3^8 (|Z|=27, cl 5, exp 27) (x2): C2 x C2 x GL(2,3) [192]; 3^5 (|Z|=27, cl 2, exp 3) #62: D8 x GL(2,3) [384] |
+| 8 | 32 (C2 x C2 x D8) | 3^8 (|Z|=27, cl 5, exp 27) (x2): C2 x C2 x GL(2,3) [192]; 3^5 (|Z|=27, cl 2, exp 3) #62: D8 x GL(2,3) [384] |
+| 9 | 32 (C2 x QD16) | 3^8 (|Z|=27, cl 5, exp 27) (x4): C2 x GL(2,3) [96]; 3^5 (|Z|=27, cl 2, exp 3) #62: (SL(2,3) : C8) : C2 [384] |
+| 10 | 64 (C2 x C2 x QD16) | 3^8 (|Z|=27, cl 5, exp 27) (x4): C2 x C2 x GL(2,3) [192]; 3^5 (|Z|=27, cl 2, exp 3) #62: QD16 x GL(2,3) [768] |
+
+### r4c5.23622: 10 systems
+
+rank 4, p-class 5; descendant number 5 of SmallGroup(6561,798624)
+
+| no. | Out_F(S) | essential subgroups E (number of S-classes): Out_F(E) [order] |
+|-----|----------|------------------|
+| 1 | 8 (C2 x C2 x C2) | 3^8 (|Z|=27, cl 5, exp 27): C2 x GL(2,3) [96]; 3^8 (|Z|=27, cl 5, exp 27): C2 x GL(2,3) [96]; 3^5 (|Z|=27, cl 2, exp 3) #62: C2 x C2 x SL(2,3) [96] |
+| 2 | 16 (C2 x C2 x C2 x C2) | 3^8 (|Z|=27, cl 5, exp 27): C2 x C2 x GL(2,3) [192]; 3^8 (|Z|=27, cl 5, exp 27): C2 x C2 x GL(2,3) [192]; 3^5 (|Z|=27, cl 2, exp 3) #62: C2 x C2 x GL(2,3) [192] |
+| 3 | 16 (C2 x D8) | 3^8 (|Z|=27, cl 5, exp 27) (x2): C2 x GL(2,3) [96]; 3^5 (|Z|=27, cl 2, exp 3) #62: (C2 x C2 x SL(2,3)) : C2 [192] |
+| 4 | 16 (C2 x D8) | 3^8 (|Z|=27, cl 5, exp 27) (x2): C2 x GL(2,3) [96]; 3^8 (|Z|=27, cl 5, exp 27) (x2): C2 x GL(2,3) [96]; 3^5 (|Z|=27, cl 2, exp 3) #62: D8 x SL(2,3) [192] |
+| 5 | 16 (C2 x D8) | 3^8 (|Z|=27, cl 5, exp 27) (x2): C2 x GL(2,3) [96]; 3^5 (|Z|=27, cl 2, exp 3) #62: D8 x SL(2,3) [192] |
+| 6 | 32 (C2 x QD16) | 3^8 (|Z|=27, cl 5, exp 27) (x4): C2 x GL(2,3) [96]; 3^5 (|Z|=27, cl 2, exp 3) #62: QD16 x SL(2,3) [384] |
+| 7 | 32 (C2 x C2 x D8) | 3^8 (|Z|=27, cl 5, exp 27) (x2): C2 x C2 x GL(2,3) [192]; 3^8 (|Z|=27, cl 5, exp 27) (x2): C2 x C2 x GL(2,3) [192]; 3^5 (|Z|=27, cl 2, exp 3) #62: D8 x GL(2,3) [384] |
+| 8 | 32 (C2 x C2 x D8) | 3^8 (|Z|=27, cl 5, exp 27) (x2): C2 x C2 x GL(2,3) [192]; 3^5 (|Z|=27, cl 2, exp 3) #62: D8 x GL(2,3) [384] |
+| 9 | 32 (C2 x QD16) | 3^8 (|Z|=27, cl 5, exp 27) (x4): C2 x GL(2,3) [96]; 3^5 (|Z|=27, cl 2, exp 3) #62: (SL(2,3) : C8) : C2 [384] |
+| 10 | 64 (C2 x C2 x QD16) | 3^8 (|Z|=27, cl 5, exp 27) (x4): C2 x C2 x GL(2,3) [192]; 3^5 (|Z|=27, cl 2, exp 3) #62: QD16 x GL(2,3) [768] |
+
+### r4c5.23638: 4 systems
+
+rank 4, p-class 5; descendant number 21 of SmallGroup(6561,798624)
+
+| no. | Out_F(S) | essential subgroups E (number of S-classes): Out_F(E) [order] |
+|-----|----------|------------------|
+| 1 | 8 (C2 x C2 x C2) | 3^8 (|Z|=27, cl 5, exp 27): C2 x GL(2,3) [96]; 3^8 (|Z|=27, cl 5, exp 27): C2 x GL(2,3) [96]; 3^5 (|Z|=27, cl 2, exp 3) #62: C2 x C2 x SL(2,3) [96] |
+| 2 | 16 (C2 x D8) | 3^8 (|Z|=27, cl 5, exp 27) (x2): C2 x GL(2,3) [96]; 3^8 (|Z|=27, cl 5, exp 27) (x2): C2 x GL(2,3) [96]; 3^5 (|Z|=27, cl 2, exp 3) #62: SL(2,3) x D8 [192] |
+| 3 | 16 (C2 x D8) | 3^8 (|Z|=27, cl 5, exp 27) (x2): C2 x GL(2,3) [96]; 3^5 (|Z|=27, cl 2, exp 3) #62: SL(2,3) x D8 [192] |
+| 4 | 32 (C2 x QD16) | 3^8 (|Z|=27, cl 5, exp 27) (x4): C2 x GL(2,3) [96]; 3^5 (|Z|=27, cl 2, exp 3) #62: SL(2,3) x QD16 [384] |
+
+### r4c5.23640: 12 systems
+
+rank 4, p-class 5; descendant number 23 of SmallGroup(6561,798624)
+
+| no. | Out_F(S) | essential subgroups E (number of S-classes): Out_F(E) [order] |
+|-----|----------|------------------|
+| 1 | 8 (C2 x C2 x C2) | 3^8 (|Z|=27, cl 5, exp 27): C2 x GL(2,3) [96]; 3^8 (|Z|=27, cl 5, exp 27): C2 x GL(2,3) [96]; 3^5 (|Z|=27, cl 2, exp 3) #62: C2 x C2 x SL(2,3) [96]; 3^5 (|Z|=27, cl 2, exp 3) #62: C2 x C2 x SL(2,3) [96] |
+| 2 | 8 (C2 x C2 x C2) | 3^8 (|Z|=27, cl 5, exp 27): C2 x GL(2,3) [96]; 3^8 (|Z|=27, cl 5, exp 27): C2 x GL(2,3) [96]; 3^5 (|Z|=27, cl 2, exp 3) #62: C2 x C2 x SL(2,3) [96] |
+| 3 | 8 (C2 x C2 x C2) | 3^8 (|Z|=27, cl 5, exp 27): C2 x GL(2,3) [96]; 3^8 (|Z|=27, cl 5, exp 27): C2 x GL(2,3) [96]; 3^5 (|Z|=27, cl 2, exp 3) #62: C2 x C2 x SL(2,3) [96] |
+| 4 | 16 (C2 x D8) | 3^8 (|Z|=27, cl 5, exp 27) (x2): C2 x GL(2,3) [96]; 3^8 (|Z|=27, cl 5, exp 27) (x2): C2 x GL(2,3) [96]; 3^5 (|Z|=27, cl 2, exp 3) #62: D8 x SL(2,3) [192]; 3^5 (|Z|=27, cl 2, exp 3) #62: D8 x SL(2,3) [192] |
+| 5 | 16 (C2 x D8) | 3^8 (|Z|=27, cl 5, exp 27) (x2): C2 x GL(2,3) [96]; 3^8 (|Z|=27, cl 5, exp 27) (x2): C2 x GL(2,3) [96]; 3^5 (|Z|=27, cl 2, exp 3) #62: D8 x SL(2,3) [192] |
+| 6 | 16 (C2 x D8) | 3^8 (|Z|=27, cl 5, exp 27) (x2): C2 x GL(2,3) [96]; 3^8 (|Z|=27, cl 5, exp 27) (x2): C2 x GL(2,3) [96]; 3^5 (|Z|=27, cl 2, exp 3) #62: D8 x SL(2,3) [192] |
+| 7 | 16 (C2 x D8) | 3^8 (|Z|=27, cl 5, exp 27) (x2): C2 x GL(2,3) [96]; 3^5 (|Z|=27, cl 2, exp 3) #62: D8 x SL(2,3) [192]; 3^5 (|Z|=27, cl 2, exp 3) #62: D8 x SL(2,3) [192] |
+| 8 | 16 (C2 x D8) | 3^8 (|Z|=27, cl 5, exp 27) (x2): C2 x GL(2,3) [96]; 3^5 (|Z|=27, cl 2, exp 3) #62: D8 x SL(2,3) [192] |
+| 9 | 16 (C2 x D8) | 3^8 (|Z|=27, cl 5, exp 27) (x2): C2 x GL(2,3) [96]; 3^5 (|Z|=27, cl 2, exp 3) #62: D8 x SL(2,3) [192] |
+| 10 | 32 (C2 x QD16) | 3^8 (|Z|=27, cl 5, exp 27) (x4): C2 x GL(2,3) [96]; 3^5 (|Z|=27, cl 2, exp 3) #62: QD16 x SL(2,3) [384]; 3^5 (|Z|=27, cl 2, exp 3) #62: QD16 x SL(2,3) [384] |
+| 11 | 32 (C2 x QD16) | 3^8 (|Z|=27, cl 5, exp 27) (x4): C2 x GL(2,3) [96]; 3^5 (|Z|=27, cl 2, exp 3) #62: QD16 x SL(2,3) [384] |
+| 12 | 32 (C2 x QD16) | 3^8 (|Z|=27, cl 5, exp 27) (x4): C2 x GL(2,3) [96]; 3^5 (|Z|=27, cl 2, exp 3) #62: QD16 x SL(2,3) [384] |
+
+Total: 77 systems on 6 groups of the families treated (see `README.md`).
 
 ## Sylow 3-subgroups of known groups (outside these families)
 
