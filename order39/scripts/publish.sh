@@ -3,8 +3,9 @@
 # processes are git-ignored (see ../.gitignore); this script commits the finished results (Stage 2
 # groups with a result line: result, log and checkpoint; finished units of Stage 1a; new files in
 # data/), snapshots of the campaign logs (logs/snapshot/), and the progress table of README.md,
-# then pushes the work branch.  With --ff-default the default branch is fast-forwarded as well
-# (at milestones).
+# merges the default branch into the work branch (so that pull requests merge without
+# conflicts) and pushes the work branch.  With --ff-default the default branch is fast-forwarded
+# as well (not used: the default branch receives the work branch through pull requests).
 #   usage: sh scripts/publish.sh [--ff-default] [message]
 DIR=$(cd "$(dirname "$0")/.." && pwd)
 cd "$DIR/.."
@@ -60,12 +61,30 @@ if git diff --cached --quiet; then echo "nothing to commit"; else
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01N9s5qv14VYYxxEfano5Ev5"
 fi
+# keep the branch mergeable on GitHub: the default branch (which receives the pull requests of
+# this branch and of the helper branches) is merged into the work branch before every push, so
+# that a pull request of the work branch always merges without conflicts; on a conflict nothing
+# is pushed and the merge is left to be resolved by hand
+git fetch -q origin "$DEF"
+if ! git merge-base --is-ancestor FETCH_HEAD HEAD; then
+  if git merge -q --no-ff -m "Merge the default branch $DEF into $BR (keeps the branch mergeable)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01N9s5qv14VYYxxEfano5Ev5" FETCH_HEAD; then
+    echo "merged the default branch into $BR"
+  else
+    git merge --abort
+    echo "CONFLICT between $BR and the default branch: nothing pushed, to be resolved by hand"
+    exit 1
+  fi
+fi
 for i in 1 2 3 4; do
   git push -q origin "$BR" 2>&1 | grep -v "^remote:"
   git ls-remote origin "refs/heads/$BR" | grep -q "$(git rev-parse HEAD)" && { echo "pushed $BR at $(git rev-parse --short HEAD)"; break; }
   sleep $((2 * i))
 done
 if [ "$FF" = 1 ]; then
+  # (not used any more: the default branch receives this branch through pull requests)
   git fetch -q origin "$DEF"
   if git merge-base --is-ancestor "origin/$DEF" HEAD; then
     git push -q origin "HEAD:$DEF" 2>&1 | grep -v "^remote:"
