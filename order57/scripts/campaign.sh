@@ -19,9 +19,17 @@ while true; do
       (setsid nohup sh scripts/run_stage1a.sh 2 "$P1" > logs/job_stage1a_pass1.out 2>&1 &)
     fi
     NP=1; final=0
+    # (Linux divides the CPU time between sessions, not processes: without
+    # this the two Stage 1a processes, which form one session, get one core
+    # and the follower the other)
+    echo 5 > /proc/$$/autogroup 2>/dev/null
   else
     NP=2; final=1
+    echo 0 > /proc/$$/autogroup 2>/dev/null
   fi
+  # (with the file logs/pause_follower the follower waits for the end of
+  # Stage 1a, which then has both cores)
+  if [ $final = 0 ] && [ -e logs/pause_follower ]; then sleep 60; continue; fi
   n1=$(cat data/stage1b/part_*.txt 2>/dev/null | wc -l)
   n2=$(ls logs/stage2_*_result.log 2>/dev/null | wc -l)
   sh scripts/run_stage1b_batch.sh 1

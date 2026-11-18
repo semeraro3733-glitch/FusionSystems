@@ -1,10 +1,10 @@
-Syntax warning: Unbound global variable in /home/claude/fusionsystems/order76/\
-scripts/known_groups.g:172
+Syntax warning: Unbound global variable in /home/claude/fusionsystems/order57/\
+../order76/scripts/known_groups.g:172
     r := First( GLTABLE_7x7_4, r -> PositionSublist( r.residuum, "Omega" ) <> \
 fail );
                 ^^^^^^^^^^^^^
-Syntax warning: Unbound global variable in /home/claude/fusionsystems/order76/\
-scripts/known_groups.g:179
+Syntax warning: Unbound global variable in /home/claude/fusionsystems/order57/\
+../order76/scripts/known_groups.g:179
     r := First( GLTABLE_7x7_4, r -> PositionSublist( r.residuum, "SL(2,49)" ) \
 <> fail );
                 ^^^^^^^^^^^^^

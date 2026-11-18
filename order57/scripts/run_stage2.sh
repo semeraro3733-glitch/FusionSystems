@@ -7,6 +7,7 @@
 #          LAZY=true: the Borel subgroups are formed in the model of Aut(S) only when they are treated;
 #          BOREL: FS_Options.borelMethod, "auto" (default), "cover", "latticecover" or "lattice";
 #          PERSIST=true: the list of the Borel subgroups is kept in logs/stage2_<id>_borels.g (see stage2.g);
+#          SEED: the seed of the random sources for the closures of Out(P), see FS57_Seed in stage2.g;
 #          PART="r m": only the Borel subgroups number i with (i-1) mod m = r (needs PERSIST=true; a part
 #          with r > 0 waits for the list written by the part 0; then scripts/merge_parts.py and a run without PART))
 DIR=$(cd "$(dirname "$0")/.." && pwd)
@@ -21,6 +22,6 @@ for id in "$@"; do
     # the parts other than the first wait for the list of the Borel subgroups
     if [ "$PR" -gt 0 ]; then while [ ! -s "$FSDIR/logs/stage2_${id}_borels.g" ]; do sleep 20; done; fi
   fi
-  gap -q -b -o $MEM -l ";$DIR/../gap" -c 'FS76_P := '"$P"'; FS76_N := '"$N"'; FS76_DIR := "'"$FSDIR"'"; FS76_OutFSDivisor := '"$DIV"'; FS76_UseBorelFilter := '"$FILTER"'; FS76_LazyBorels := '"$LAZY"'; FS76_PersistBorels := '"$PERSIST"'; FS76_Part := [ '"$PR"', '"$PM"' ];' "$DIR/scripts/stage2.g" \
+  gap -q -b -o $MEM -l ";$DIR/../gap" -c 'FS76_P := '"$P"'; FS76_N := '"$N"'; FS76_DIR := "'"$FSDIR"'"; FS76_OutFSDivisor := '"$DIV"'; FS76_UseBorelFilter := '"$FILTER"'; FS76_LazyBorels := '"$LAZY"'; FS76_PersistBorels := '"$PERSIST"'; FS76_Part := [ '"$PR"', '"$PM"' ]; FS57_Seed := '"${SEED:-1}"';' "$DIR/scripts/stage2.g" \
       -c 'FS_Options.borelMethod := "'"$BOREL"'"; SetInfoLevel( InfoFusionSystems, 2 ); FS76_RunStage2( '"$id"' ); QUIT;' > "$RUN" 2>&1 < /dev/null
 done

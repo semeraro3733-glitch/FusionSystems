@@ -44,6 +44,16 @@ wrapper /usr/local/bin/gap).
   other 79 survivors of Stage 1b of order 5^6 (`scripts/validation56.sh`,
   started by resume.sh when the campaign is finished) are still to do.
 
+* 18 Nov 12:16: the follower is paused (`logs/pause_follower`) until Stage 1a
+  has finished: with three sessions sharing two cores Stage 2 got too little
+  CPU time and three groups ran into the 30 minute limit (10820, 13414,
+  13432; the list `logs/stage2_timeout.txt` was emptied, they are tried
+  again).  Their slow step is FS_OutData (the quotient Aut(P) -> Out(P) in a
+  permutation model of degree 15600, 5 minutes and more for the subgroups P
+  of order 5^6 with class-preserving outer automorphisms); the sweep now
+  makes three attempts with different seeds (`FS57_Seed`).  When Stage 1a
+  is done the campaign continues by itself with two processes.
+
 ## To do
 
 1. When the campaign has finished: groups in `logs/stage2_timeout.txt`

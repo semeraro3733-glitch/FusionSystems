@@ -29,7 +29,25 @@ end;
 # from the subgroup lattice of Out(P) when Out(P) was small; for the groups
 # of order 5^7 the lattice of a group Out(P) of order 240000 took 36
 # seconds, the closures take less than a second).
+# The time of the computations in the permutation model of Aut(P) (degree
+# about 15600 for |P| = 5^6) depends very much on the state of the random
+# sources: lifting the closures for the abelian subgroup of order 5^6 of
+# SmallGroup(5^7,1287) took 52 seconds in one process and 21 minutes in
+# another.  FS57_Seed (default 1) seeds the random sources for this function
+# only (their state is restored afterwards, so that the list of the Borel
+# subgroups and the checkpoint do not depend on it); a run which exceeds its
+# time limit is repeated with another seed (scripts/run_stage2_sweep.sh).
+if not IsBound( FS57_Seed ) then FS57_Seed := 1; fi;
+FS57_NonabelianClosures0 := fail;
 FS57_NonabelianClosures := function( S, P )
+    local st1, st2, res;
+    st1 := State( GlobalMersenneTwister ); st2 := State( GlobalRandomSource );
+    Reset( GlobalMersenneTwister, FS57_Seed ); Reset( GlobalRandomSource, FS57_Seed );
+    res := FS57_NonabelianClosures0( S, P );
+    Reset( GlobalMersenneTwister, st1 ); Reset( GlobalRandomSource, st2 );
+    return res;
+end;
+FS57_NonabelianClosures0 := function( S, P )
     local p, h, outd, G, T, Tbar, t, R, nat, Gbar, x, Kbars, cls, t0, F, pcgsQ, mat, gensG, matsG, tm, orb, perm, Mp, psi, nu, tcl, how;
     p := FS76_P;
     t0 := Runtime();
@@ -98,4 +116,48 @@ end;
 FS76_Stage2Candidates := function( S, P )
     if IsElementaryAbelian( P ) then return FS76_TableCandidates( S, P ); fi;
     return FS57_NonabelianClosures( S, P );
+end;
+
+# Out(P) for the non-abelian proto-essential subgroups.  The package forms
+# Out(P) as the quotient of its permutation model of Aut(P) (on about |P|
+# points) by Inn(P) with NaturalHomomorphismByNormalSubgroup, which took 5
+# minutes for a subgroup P of order 5^6 of SmallGroup(5^7,10820) and did not
+# finish within the time limit in other runs.  Here the action of the model
+# on the orbits of Inn(P) (the conjugacy classes of P among the points) is
+# used if its kernel is Inn(P), i.e. if the image has the order of Out(P);
+# otherwise the package computes the quotient as before.
+FS57_FastOutData := function( h )
+    local orbs, hom, img;
+    if h.ispc or IsBound( h.out ) or Size( h.inn ) = 1 or not IsPermGroup( h.model ) then return; fi;
+    orbs := Set( Orbits( h.inn, MovedPoints( h.model ) ), Set );
+    hom := ActionHomomorphism( h.model, orbs, OnSets, "surjective" );
+    img := Image( hom );
+    if Size( img ) * Size( h.inn ) = Size( h.model ) then
+        SetKernelOfMultiplicativeGeneralMapping( hom, h.inn );
+        h.out := rec( q := hom, Mbar := img );
+    fi;
+end;
+FS57_AutHandleHook0 := FS_Options.autHandleHook;
+FS_Options.autHandleHook := function( X )
+    local h, save, st1, st2, q;
+    if FS57_AutHandleHook0 <> fail then
+        h := FS57_AutHandleHook0( X );
+        if h <> fail then return h; fi;
+    fi;
+    if IsAbelian( X ) or Size( X ) < 5^5 then return fail; fi;
+    # the handle of the package, with Out(P) added
+    save := FS_Options.autHandleHook; FS_Options.autHandleHook := FS57_AutHandleHook0;
+    h := FS_AutHandle( X );
+    FS_Options.autHandleHook := save;
+    FS57_FastOutData( h );
+    if not h.ispc and not IsBound( h.out ) then
+        # (class-preserving automorphisms which are not inner: the quotient as in the
+        # package, but with the seed FS57_Seed, see FS57_NonabelianClosures)
+        st1 := State( GlobalMersenneTwister ); st2 := State( GlobalRandomSource );
+        Reset( GlobalMersenneTwister, FS57_Seed ); Reset( GlobalRandomSource, FS57_Seed );
+        q := NaturalHomomorphismByNormalSubgroup( h.model, h.inn );
+        h.out := rec( q := q, Mbar := Image( q ) );
+        Reset( GlobalMersenneTwister, st1 ); Reset( GlobalRandomSource, st2 );
+    fi;
+    return h;
 end;
