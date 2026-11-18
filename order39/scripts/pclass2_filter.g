@@ -75,3 +75,28 @@ FS39_PClass2Filter := function( S, cheap )
     return rec( status := "survive", log := Concatenation( out, "; ", String( Length( keep ) ), " candidates are left" ),
                 cheap := rec( status := "survive", cands := keep, inv := cheap.inv ) );
 end;
+
+# The same lemmas applied to the list of candidates of Stage 1a before its tests, which compute
+# the automorphism groups of the candidates (this saves most of the time of Stage 1a on groups
+# of p-class 2): FS38_Candidates (../order38/scripts/reduce.g, used only by FS38_Cheap) is
+# wrapped; groups of other p-classes are not affected.  (From 18 November 2026, 11:40 UTC.)
+if not IsBound( FS39_UnfilteredCandidates ) then
+    FS39_UnfilteredCandidates := FS38_Candidates;
+    FS38_Candidates := function( S )
+        local c, P, ut;
+        c := FS39_UnfilteredCandidates( S );
+        if PClassPGroup( S ) <> 2 then return c; fi;
+        P := FrattiniSubgroup( S ); ut := fail;
+        return Filtered( c, function( E )
+            local i;
+            if not IsSubset( E, P ) or not IsNormal( S, E ) then return false; fi;
+            i := Index( S, E );
+            if i > 27 then return false; fi;
+            if i = 27 then
+                if ut = fail then ut := FS39_MayBeUT327( S ); fi;
+                return ut;
+            fi;
+            return true;
+        end );
+    end;
+fi;

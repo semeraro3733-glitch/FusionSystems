@@ -154,10 +154,16 @@ FS39_Stage2 := function( S, name, logfile, ckfile )
     t := Runtime();
     cheap := FS38_Cheap( S );
     if cheap.status <> "survive" then
+        if PClassPGroup( S ) = 2 and IsBound( FS39_UnfilteredCandidates ) then
+            log( "# (p-class 2: the candidates of Stage 1a are restricted by Lemmas 1, 4, 9 of pclass2/notes.md, scripts/pclass2_filter.g)" );
+        fi;
         log( "# Stage 1a rejects the group: ", cheap.reason, "\n# 0 fusion systems\nDONE" );
         return rec( incomplete := false, descriptions := [], data := [], time := Runtime() - t, nborel := 0, rejectedByCompleteTest := 0 );
     fi;
     log( "# ", Length( cheap.cands ), " candidate essential subgroups from Stage 1a, orders ", List( cheap.cands, c -> c.order ) );
+    if PClassPGroup( S ) = 2 and IsBound( FS39_UnfilteredCandidates ) then
+        log( "# (p-class 2: the candidates of Stage 1a are restricted by Lemmas 1, 4, 9 of pclass2/notes.md, scripts/pclass2_filter.g)" );
+    fi;
     # candidates excluded by the fusion-pattern test (scripts/pattern32.g), and
     # the rules (R3a), (R3), (R3') of Stage 1a applied to the others
     pf := FS39_Pattern32Filter( S, cheap );
