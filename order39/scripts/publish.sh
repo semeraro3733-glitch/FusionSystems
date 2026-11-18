@@ -49,12 +49,15 @@ for f in order39/pclass2/fibre/n*_[0-9]*.txt; do
   [ -f "$f" ] && tail -1 "$f" | grep -q "^# done" || continue
   git add -f "$f"; g="${f%.txt}_groups.txt"; [ -f "$g" ] && git add -f "$g"
 done
-[ -f order39/pclass2/fibre/done.txt ] && git add -f order39/pclass2/fibre/done.txt
+# the state files of the p-class 2 runs change all the time: they are not tracked themselves,
+# a copy is kept in logs/snapshot/pclass2/ (updated here); the finished chunk outputs are tracked
+mkdir -p order39/logs/snapshot/pclass2
+for f in done.txt pc2fibre_index.txt pc2fibre_stage1b.txt pc2fibre_runs.txt pc2fibre_excluded.txt pc2fibre_isomorphic.txt \
+         pc2fibre_deferred.txt pc2fibre_deferred_failed.txt; do
+  [ -f "order39/pclass2/fibre/$f" ] && cp "order39/pclass2/fibre/$f" order39/logs/snapshot/pclass2/
+done
 for f in order39/pclass2/fibre/a2.txt order39/pclass2/fibre/a2_groups.txt order39/pclass2/fibre/n7_direct.txt order39/pclass2/fibre/n7_direct_groups.txt \
-         order39/pclass2/fibre/n8_direct.txt order39/pclass2/fibre/n8_direct_groups.txt order39/pclass2/fibre/pc2fibre_index.txt \
-         order39/pclass2/fibre/pc2fibre_stage1b.txt order39/pclass2/fibre/pc2fibre_runs.txt \
-         order39/pclass2/fibre/pc2fibre_excluded.txt order39/pclass2/fibre/pc2fibre_isomorphic.txt \
-         order39/pclass2/fibre/pc2fibre_deferred.txt order39/pclass2/fibre/pc2fibre_deferred_failed.txt; do
+         order39/pclass2/fibre/n8_direct.txt order39/pclass2/fibre/n8_direct_groups.txt; do
   [ -f "$f" ] && git add -f "$f"
 done
 git add order39/README.md order39/HELPERS.md order39/logs/snapshot order39/data order39/scripts .gitignore
