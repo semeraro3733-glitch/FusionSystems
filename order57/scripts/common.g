@@ -25,3 +25,17 @@ FS57_TABLEDIR := Concatenation( FS76_REPO, "/order57/data/" );
 FS76_TablePath := function( name )
     return Concatenation( FS57_TABLEDIR, name );
 end;
+
+# the library numbers which have a line (with at least three fields) in a result file
+FS57_DoneIds := function( file )
+    local done, line, w;
+    done := [];
+    if IsExistingFile( file ) then
+        for line in SplitString( StringFile( file ), "\n" ) do
+            w := SplitString( line, ";" );
+            if Length( w ) > 2 and Int( w[1] ) <> fail then Add( done, Int( w[1] ) ); fi;
+        od;
+    fi;
+    return Set( done );
+end;
+

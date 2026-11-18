@@ -9,20 +9,33 @@ wrapper /usr/local/bin/gap).
 
 ## State (update at every milestone)
 
-* 17 Nov 21:04 UTC: Stage 1a pass 1 started (`data/stage1a_pass1/part_{1,2}.txt`,
-  all 34297 groups, resumable).  From 21:46 with `tests5.g` (N1, N2) and the
-  table `gl4_5x5`.  Pass 1 is a mixture of code versions, all sound; the
-  survivors are recomputed with the final tables in pass 2.
-* Tables: `gl2_c5`, `gl3_c5`, `gl4_5x5` done; `gl4_c5` (t-closures of
-  GL_4(5)) and `gl5_5x5` running.
+* The session was suspended twice (17 Nov 21:48-22:15 and 23:04 - 18 Nov
+  04:50 UTC); all jobs are resumable, `sh scripts/resume.sh` restarts them.
+* `scripts/campaign.sh` (started by resume.sh) runs everything: Stage 1a
+  first pass (`data/stage1a_pass1/part_{1,2}.txt`, two processes), and a
+  follower for the survivors found so far: Stage 1b in batch
+  (`data/stage1b/part_1.txt`; FS76_Stage1b repeats Stage 1a with the final
+  tests, which is the second pass) and Stage 2 with a limit of 30 minutes
+  per group (`logs/stage2_<id>_result.log`, `logs/stage2_timeout.txt`).
+  `python3 -I scripts/progress.py -v` prints the state.
+* Tables done and checked (`logs/check_tables.txt`): t-closures of GL_n(5),
+  n = 2..5 (`data/gl<n>_c5_table.g`), T = 5^2 in GL_4(5), GL_5(5)
+  (`data/gl<n>_5x5_table.g`).  GL_6(5) not done: needed only if a survivor
+  of Stage 1b has an elementary abelian proto-essential subgroup of order 5^6.
+* Validation: 5^3 (3 systems), 5^4 (30), 5^5 (58) agree with Parker-Semeraro
+  (signatures).  5^6 running (`validation/5_6`, reference
+  `validation/ps/All5to6.g`: 15 groups, 102 systems); compare with
+  `scripts/compare_ps.g` (usage in its header).
+* Stage 2 uses closures for all non-abelian proto-essentials with
+  |Out_S(P)| = 5 (`scripts/stage2.g`, FS57_NonabelianClosures); for
+  |Out_S(P)| = 25 and P = 5^{1+4}_+ the package's generic search is used
+  (not yet met).
 
 ## To do
 
-1. `gl5_c5` (matrix method of `../order76/scripts/closure_tables_matrix.g`),
-   `gl6_c5` only if a survivor needs it (elementary abelian candidate of
-   order 5^6).
-2. Validation on 5^3 .. 5^6 against Parker-Semeraro
-   (`../order76/validation/ps/All5to{3,4,5}.g`; 5^6: the files
-   `AllFusionSystemsFound/All5to6/F15625-*` of github.com/chris1961parker/fusion-systems
-   must be converted with `../order76/scripts/ps_to_gap.py`).
-3. Stage 1a pass 2 on the survivors, Stage 1b, Stage 2, README/RESULTS.
+1. When the campaign has finished: groups in `logs/stage2_timeout.txt`
+   (separate runs with more time), errors of Stage 1b.
+2. Assemble `data/stage1a.txt`, `data/stage1b.txt`, `data/stage2.txt`,
+   `RESULTS.md`, `README.md`; identification of the systems found (known
+   groups: products, Sylow 5-subgroups of groups of Lie type).
+3. Commit and push regularly (branch claude/order57).

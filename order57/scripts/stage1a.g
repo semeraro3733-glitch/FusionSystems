@@ -16,18 +16,6 @@ if IsExistingFile( Concatenation( FS76_REPO, "/order57/scripts/tests5.g" ) ) the
     Read( Concatenation( FS76_REPO, "/order57/scripts/tests5.g" ) );
 fi;
 
-FS57_DoneIds := function( file )
-    local done, line, w;
-    done := [];
-    if IsExistingFile( file ) then
-        for line in SplitString( StringFile( file ), "\n" ) do
-            w := SplitString( line, ";" );
-            if Length( w ) > 2 and Int( w[1] ) <> fail then Add( done, Int( w[1] ) ); fi;
-        od;
-    fi;
-    return Set( done );
-end;
-
 FS57_RunIds := function( ids, file )
     local done, id, S, t, r, line;
     done := FS57_DoneIds( file );
