@@ -40,7 +40,7 @@ for f in order39/logs/imported_units.txt order39/logs/verify_units.txt order39/l
 [ -d order39/logs/snapshot_helper ] && git add order39/logs/snapshot_helper
 # the research notes, and the test data of finished runs (the running ones are ignored)
 [ -d order39/pclass2 ] && git add order39/pclass2
-for f in order39/pclass2/small_order_3_*.txt; do [ -f "$f" ] && tail -1 "$f" | grep -q "^# done" && git add -f "$f"; done
+for f in order39/pclass2/*.txt; do [ -f "$f" ] && tail -1 "$f" | grep -q "^# done" && git add -f "$f"; done
 git add order39/README.md order39/logs/snapshot order39/data order39/scripts .gitignore
 if git diff --cached --quiet; then echo "nothing to commit"; else
   git commit -q -m "$MSG
