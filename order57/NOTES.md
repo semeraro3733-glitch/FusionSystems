@@ -41,7 +41,14 @@ wrapper /usr/local/bin/gap).
   /tmp/t57/jt6.g): in 23224 t has Jordan type (5,1) (row done); in 24936
   the type is (2,2,2) but that subgroup is the only candidate and normal
   in S (the unique abelian subgroup of index 5), so (R3a) rejects 24936 in
-  Stage 1b and no new row is needed.
+  Stage 1b and no new row is needed.  After the end of Stage 1a: 33964
+  (type (4,1,1)), 34046 ((2,2,1,1), rejected by (R5) in Stage 1b) and
+  34263 ((3,1,1,1)); the rows (4,1,1) and (3,1,1,1) were requested on
+  18 Nov 18:51 (data/gl6_types.txt; resume.sh starts run_gl6.sh again when
+  a list of types is not yet in logs/gl6_done.txt).  33964 and 34263 are in
+  `logs/stage2_defer.txt` (run_stage2.sh skips them, so the sweep lists them
+  in logs/stage2_timeout.txt): when the rows are done, remove them from both
+  files and run their Stage 2.
 * Validation: 5^3 (3 systems), 5^4 (30), 5^5 (58) agree with Parker-Semeraro
   (signatures).  5^6: the 15 groups with reference systems give the same
   numbers (102 systems); the comparison of the signatures
@@ -58,6 +65,11 @@ wrapper /usr/local/bin/gap).
   of order 5^6 with class-preserving outer automorphisms); the sweep now
   makes three attempts with different seeds (`FS57_Seed`).  When Stage 1a
   is done the campaign continues by itself with two processes.
+
+* 18 Nov 19:15: Stage 1a (34297 groups, 18:12) and Stage 1b (1129
+  survivors of the first pass) are complete: 193 survivors of Stage 1b;
+  the Stage 2 sweep (two processes) started at 18:55; row (4,1,1) done
+  at 19:13 (9 closures, 14 minutes).
 
 ## To do
 
