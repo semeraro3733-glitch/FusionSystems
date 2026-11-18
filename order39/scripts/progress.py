@@ -139,6 +139,15 @@ def main():
         m = re.match(r'r(\d+)c(\d+)$', os.path.basename(f))
         if m and not any(q[1:] == (int(m.group(1)), int(m.group(2))) for q in queue):
             queue.append(('helpers', int(m.group(1)), int(m.group(2))))
+    # families with a group file written down directly and run by hand (e.g. r7c3,
+    # scripts/generate_r7c3.g), which are neither in the queue nor of the first campaign
+    first = {(1, 9), (2, 3), (2, 4), (2, 5), (2, 6), (2, 7), (2, 8), (3, 2), (3, 6), (3, 7), (4, 6), (5, 5), (6, 4), (8, 2), (9, 1)}
+    for f in sorted(glob.glob(os.path.join(d, 'data', 'groups', 'r*c*.txt'))):
+        m = re.match(r'r(\d+)c(\d+)\.txt$', os.path.basename(f))
+        if m:
+            rc = (int(m.group(1)), int(m.group(2)))
+            if rc not in first and not any(q[1:] == rc for q in queue):
+                queue.append(('direct',) + rc)
     excluded = {}
     ex = os.path.join(d, 'scripts', 'excluded_parents.txt')
     if os.path.exists(ex):
@@ -160,7 +169,13 @@ def main():
         t1, s1, e1 = stage1a_counts(d, fam)
         n1b, s1b = stage1b_counts(d, fam)
         d2, sy, withsys, inc = stage2_counts(d, fam)
-        if '2 ' + fam in done: state = 'finished'
+        if kind == 'direct':
+            if t1 < n: state = 'Stage 1a running (%.1f%%)' % (100.0 * t1 / n)
+            elif n1b < s1: state = 'Stage 1b running'
+            elif d2 < s1b: state = 'Stage 2 running'
+            else: state = 'finished'
+            state += ' (groups written down directly)'
+        elif '2 ' + fam in done: state = 'finished'
         elif '1a ' + fam in done: state = 'Stage 1b/2 running'
         elif t1 > 0: state = 'Stage 1a running (%.1f%%)' % (100.0 * t1 / (n - nex))
         else: state = 'queued'
