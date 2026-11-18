@@ -38,7 +38,8 @@ for f in order39/logs/imported_units.txt order39/logs/verify_units.txt order39/l
 # the results replaced by a rerun (scripts/rerun_incomplete.sh), and the checks
 [ -d order39/logs/superseded ] && git add order39/logs/superseded
 [ -d order39/validation ] && git add order39/validation
-[ -d order39/logs/snapshot_helper ] && git add order39/logs/snapshot_helper
+# (logs/snapshot_helper/ and data/stage1b/*_helper.txt belong to the helper sessions: they reach
+# this branch through the default branch and are not added here)
 # the research notes, and the test data of finished runs (the running ones are ignored)
 [ -d order39/pclass2 ] && git add order39/pclass2
 for f in order39/pclass2/*.txt; do [ -f "$f" ] && tail -1 "$f" | grep -q "^# done" && git add -f "$f"; done
