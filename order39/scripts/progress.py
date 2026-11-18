@@ -196,6 +196,38 @@ def main():
         nb = sum(1 for l in open(ck) if l.startswith('E '))
         tot = re.match(r'H (\d+)', open(ck).readline())
         out.append('`r6c4.8` (undecided in the first campaign): Stage 2 running, %d of %s Borel subgroups done.' % (nb, tot.group(1) if tot else '?'))
+    # the fibre products of p-class 2 (pclass2/notes.md, Lemma 8)
+    fd = os.path.join(d, 'pclass2', 'fibre')
+    if os.path.isdir(fd):
+        def chunk_stats(pattern):
+            done = tot = nall = nsurv = 0; rs = set()
+            for f in glob.glob(os.path.join(fd, pattern)):
+                if f.endswith('_groups.txt'): continue
+                tot += 1
+                lines = open(f).read().rstrip('\n').split('\n')
+                if lines and lines[-1].startswith('# done'): done += 1
+                for l in lines:
+                    if l and not l.startswith('#'):
+                        w = l.split(';'); nall += 1
+                        # (for |N~| = 9 only P = SmallGroup(27, 3) with eps = 1 is needed, Lemma 10)
+                        if len(w) > 5 and w[5] == 'survive' and (w[0] != '2' or (w[1] == '3' and w[4] == '1')): nsurv += 1
+                        if len(w) > 2: rs.add(w[2])
+            return done, tot, nall, nsurv, len(rs)
+        n2 = chunk_stats('n2_[0-9]*.txt'); n36 = [chunk_stats('n%d_[0-9]*.txt' % n) for n in (3, 4, 5, 6)]
+        doneflags = open(os.path.join(fd, 'done.txt')).read() if os.path.exists(os.path.join(fd, 'done.txt')) else ''
+        fam = os.path.join(d, 'data', 'groups', 'pc2fibre.txt')
+        ngr = nlines(fam)
+        nex = nlines(os.path.join(fd, 'pc2fibre_excluded.txt')); niso = nlines(os.path.join(fd, 'pc2fibre_isomorphic.txt'))
+        s1b = [l.split(';') for l in open(os.path.join(fd, 'pc2fibre_stage1b.txt'))] if os.path.exists(os.path.join(fd, 'pc2fibre_stage1b.txt')) else []
+        ns1b = sum(1 for w in s1b if len(w) > 1 and w[1] == 'survive')
+        d2, sy, withsys, inc = stage2_counts(d, 'pc2fibre')
+        out.append('')
+        out.append('p-class 2 (`pclass2/notes.md`, fibre products of Lemma 8): |N~| = 9: %s of 1566 groups R treated (%d fibre products, %d needed survivors of Stage 1a)%s; '
+                   '|N~| = 27 .. 729: %s.  Family `pc2fibre`: %d groups collected (%d not needed by Lemma 10, %d isomorphic to `known.5`/`known.6`), '
+                   '%d survive Stage 1b, %d Stage 2 results, %s.'
+                   % (n2[4], n2[2], n2[3], ', finished' if 'fibre n = 2 done' in doneflags else '',
+                      ', '.join('n = %d %s' % (n, 'finished' if 'fibre n = %d done' % n in doneflags else ('running' if glob.glob(os.path.join(fd, 'n%d_[0-9]*.txt' % n)) else 'queued')) for n in (3, 4, 5, 6)),
+                      ngr, nex, niso, ns1b, d2, ('systems on ' + ', '.join(withsys)) if sy else 'no systems'))
     text = '\n'.join(out)
     if '--update-readme' in sys.argv:
         p = os.path.join(d, 'README.md')
