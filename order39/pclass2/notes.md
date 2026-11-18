@@ -193,7 +193,7 @@ with `O_3(F) = 1` is such a fibre product (take any essential subgroup; there is
 `O_3(F) = 1`).  A fibre product of groups of p-class at most 2 has p-class at most 2.  So the
 p-class 2 groups to be examined are the fibre products `P x_{S/E} R` with:
 * `a = 1`: `P` of order `3^(n+1)` with an elementary abelian maximal subgroup `N~` on which
-  `t` acts quadratically (`n = 2`: `P = 3^{1+2}_+` or `3^{1+2}_-`), `R` of order `3^(8-n+1)`
+  `t` acts quadratically (`n = 2`: `P = 3^{1+2}_+`, by Lemma 10), `R` of order `3^(8-n+1)`
   and p-class at most 2 with a maximal subgroup `C~` (SmallGroups library, order `<= 3^7`);
 * `a = 2`: `N~` contains a natural `SL_2(9)`-module (rank 4: only `S*`, done; rank 7:
   `3^3 x S_0`, `abelian_factor.g`), `R` of order `<= 3^5`; moreover `P = S/C~ = UT_3(9)`:
@@ -204,9 +204,12 @@ p-class 2 groups to be examined are the fibre products `P x_{S/E} R` with:
   candidate of the GL_4(3) table on `N~` and a 3'-subgroup of `Out(C~)`, constructed by
   `../scripts/pclass2_a2.g` (one decomposition suffices, by Remak-Krull-Schmidt);
 * `a = 3`: only `S = UT_3(27)` (Lemma 9), which carries 2 systems (`known.3`).
-The dominant case is `a = 1`, `n = 2`: about 1566 groups `R` of order 3^7 (p-class at most 2),
-their maximal subgroups up to `Aut(R)`, two groups `P` and two identifications of the
-quotients: some 25 000 groups, Stage 1a about 10 CPU hours.
+The dominant case is `a = 1`, `n = 2`: the 1566 groups `R` of order 3^7 and p-class at most 2
+(1523 of them among the library numbers 5892 .. 9310), their maximal subgroups up to `Aut(R)`
+(up to 40 classes for a group `R` of rank 6), and by Lemma 10 a single group `P = 3^{1+2}_+`
+and a single identification.  (Before Lemma 10 the enumeration also took `3^{1+2}_-` and both
+identifications, four products per pair `(R, C~)`: about 45 products per group `R`, of which
+a fifth survived Stage 1a.)
 
 *Implementation* (`fibre.g`): `FB_Run( n, ... )` for `a = 1`, `2 <= n <= 6` (`P` and `R` from
 the SmallGroups library; `run_fibre.sh` for `n = 2` in chunks, `run_fibre2.sh` for `n = 3..6`),
@@ -215,8 +218,17 @@ size 2 and `t^3` in one of the three orbits of `C(u)` on `C_N(u)`), `FB_RunA2` f
 (`P` among `SmallGroup(729, 469..473)`, `R` of order 3^5, the identifications up to double
 cosets in `GL_2(3)`).  Outputs in `fibre/`; the survivors of Stage 1a are collected into the
 family `pc2fibre` (`fibre_collect.py`) and run through Stage 1b and Stage 2
-(`run_pc2fibre.sh`).  Done so far: `a = 2` (995 fibre products, 75 survive Stage 1a),
-`n = 7, 8` (36 + 11, 6 survive).
+(`run_pc2fibre.sh`).  Done so far: `a = 2` (995 fibre products, 75 survive Stage 1a; 27 of
+them with `P = UT_3(9)`, the others not needed by Lemma 10), `n = 7, 8` (36 + 11, 6 survive).
+
+*Filters* (from 18 November 2026).  Stage 1a of the fibre products (`FB_Cheap`), Stage 1b and
+Stage 2 drop the candidates which cannot be essential by Lemmas 1, 4 and 9 (not normal in `S`,
+not containing `Phi(S)`, index above 27, index 27 unless `S = UT_3(27)`), apply the fusion-pattern
+test of `../scripts/pattern32.g`, and then the rules (R3a), (R3), (R3') of Stage 1a to the
+remaining candidates (`../scripts/pclass2_filter.g`).  Most fibre products had candidates of
+index 27 (elementary abelian of order 3^6), and are now rejected in Stage 1a.  Survivors
+isomorphic to `known.5` or `known.6` are recognised by their direct factors
+(`iso_known.g`), and their Stage 2 is the one of the known group.  `pc2fibre.32` is `known.5`.
 
 ## Lemma 9 (proved): index 27 gives only `UT_3(27)`
 
