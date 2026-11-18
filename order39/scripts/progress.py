@@ -24,10 +24,24 @@ def nlines(path):
     except OSError:
         return 0
 
+def helper_records(d, fam):
+    """the records of the helper sessions for the family (HELPERS.md), by type"""
+    recs = {'A': [], 'B': [], 'S': [], 'D': [], 'I': []}
+    f = os.path.join(d, 'data', 'helpers', fam + '.txt')
+    if os.path.exists(f):
+        for line in open(f):
+            w = line.split()
+            if w and w[0] in recs: recs[w[0]].append(w)
+    return recs
+
 def stage1a_counts(d, fam):
     """(treated, survive, errors) for the family so far"""
     treated = surv = err = 0
     udir = os.path.join(d, 'data', 'stage1a', fam)
+    # the units reported by the helper sessions which have no file here
+    for w in helper_records(d, fam)['A']:
+        if not os.path.exists(os.path.join(udir, 'u%s.txt.gz' % w[1])):
+            treated += int(w[2]); surv += int(w[3]); err += int(w[4])
     if os.path.isdir(udir):
         # the finished units (computed here or imported from the helper sessions), counted
         # from the files themselves; the counts are cached by file name and size
@@ -71,13 +85,20 @@ def stage1a_counts(d, fam):
 
 def stage1b_counts(d, fam):
     f = os.path.join(d, 'data', 'stage1b', fam + '.txt')
-    n = s = 0
+    n = s = 0; here = set()
     for g in [f] + glob.glob(os.path.join(d, 'data', 'stage1b', fam + '_part*of*.txt')):
         if os.path.exists(g):
             for line in open(g):
                 w = line.split(';')
                 n += 1
+                if w[0].isdigit(): here.add(int(w[0]))
                 if len(w) > 1 and w[1] == 'survive': s += 1
+    # the units of the helper sessions whose Stage 1b lines are not here
+    hr = helper_records(d, fam)
+    surv = {w[1]: ([] if w[6] == '-' else [int(x) for x in w[6].split(',')]) for w in hr['A']}
+    for w in hr['B']:
+        if not any(x in here for x in surv.get(w[1], [])):
+            n += int(w[2]); s += 0 if w[4] == '-' else len(w[4].split(','))
     return n, s
 
 def stage2_counts(d, fam):
@@ -89,6 +110,17 @@ def stage2_counts(d, fam):
         done += 1; systems += int(w[1])
         if int(w[1]) > 0: withsys.append(w[0])
         if line.endswith(';INCOMPLETE'): inc += 1
+    # the Stage 2 results of the helper sessions which are not here
+    hr = helper_records(d, fam); covered = set()
+    for w in hr['S']:
+        for p in w[2].split(','):
+            num, k = p.split(':'); covered.add(num)
+            if not os.path.exists(os.path.join(d, 'logs', 'stage2_%s.%s_result.log' % (fam, num))):
+                done += 1; systems += int(k)
+                if int(k) > 0: withsys.append('%s.%s' % (fam, num))
+    for w in hr['I']:
+        if w[2] == '2' and w[1] not in covered and not os.path.exists(os.path.join(d, 'logs', 'stage2_%s.%s_result.log' % (fam, w[1]))):
+            inc += 1
     return done, systems, sorted(withsys), inc
 
 def main():
@@ -101,9 +133,11 @@ def main():
         if len(w) == 3 and w[0] in ('small', 'units'):
             queue.append((w[0], int(w[1]), int(w[2])))
     # families worked on only by the helper sessions (no line in the queue)
-    for f in sorted(glob.glob(os.path.join(d, 'data', 'stage1a', 'r*c*'))):
+    cands = [f for f in glob.glob(os.path.join(d, 'data', 'stage1a', 'r*c*')) if os.path.isdir(f)]
+    cands += [f[:-4] for f in glob.glob(os.path.join(d, 'data', 'helpers', 'r*c*.txt'))]
+    for f in sorted(cands):
         m = re.match(r'r(\d+)c(\d+)$', os.path.basename(f))
-        if m and os.path.isdir(f) and ('units', int(m.group(1)), int(m.group(2))) not in queue:
+        if m and not any(q[1:] == (int(m.group(1)), int(m.group(2))) for q in queue):
             queue.append(('helpers', int(m.group(1)), int(m.group(2))))
     excluded = {}
     ex = os.path.join(d, 'scripts', 'excluded_parents.txt')
