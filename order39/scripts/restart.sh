@@ -50,3 +50,5 @@ if ! pgrep -f 'pclass2/follow_pc2fibre.sh' > /dev/null && ! grep -q "pc2fibre fo
   nohup sh pclass2/follow_pc2fibre.sh > /dev/null 2>&1 &
   echo "restarted the Stage 1b/2 follow-up of the fibre products (pclass2/follow_pc2fibre.sh)"
 fi
+# the OOM killer should choose other processes before the Stage 2 runs of the known groups
+sleep 5; sh scripts/oom_protect.sh
