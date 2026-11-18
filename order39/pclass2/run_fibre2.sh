@@ -1,11 +1,11 @@
 #!/bin/sh
-# The fibre products of Lemma 8 (pclass2/fibre.g), a = 1, n = 3 .. 6, after the run for n = 2
-# (pclass2/run_fibre.sh): R runs through the groups of order 3^(9-n) of p-class at most 2, in
+# The fibre products of Lemma 8 (pclass2/fibre.g), a = 1, n = 3 .. 6 (the run for n = 2 is
+# pclass2/run_fibre.sh): R runs through the groups of order 3^(9-n) of p-class at most 2, in
 # chunks of 100 library numbers; resumable like run_fibre.sh.
 #   usage: sh pclass2/run_fibre2.sh
 DIR=$(cd "$(dirname "$0")/.." && pwd)
 mkdir -p "$DIR/pclass2/fibre"
-while ! grep -q "fibre n = 2 done" "$DIR/pclass2/fibre/done.txt" 2>/dev/null; do sleep 300; done
+# (n = 3 .. 6 does not depend on n = 2: from 18 November 2026 the two run at the same time)
 for n in 3 4 5 6; do
   grep -q "fibre n = $n done" "$DIR/pclass2/fibre/done.txt" 2>/dev/null && continue
   N=$(gap -q -b -c "Print( NrSmallGroups( 3^( 9 - $n ) ), \"\\n\" ); QUIT;" < /dev/null | tr -d '\r')

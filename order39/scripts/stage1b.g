@@ -11,14 +11,40 @@
 ##
 Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/common.g" ) );
 Read( Concatenation( FS39_REPO, "/order38/scripts/stage1b.g" ) );
+Read( FS39_Path( "scripts/pattern32.g" ) );
+Read( FS39_Path( "scripts/pclass2_filter.g" ) );
+
+# For a group of p-class 2: Stage 1a with the filters of Stage 2 (the fusion-pattern test,
+# scripts/pattern32.g, and Lemmas 1, 4, 9 of pclass2/notes.md, scripts/pclass2_filter.g) before
+# Stage 1b, which first computes Aut(S).  Returns the reason of a rejection, or fail.  (From 18
+# November 2026, 11:30 UTC; such a group gets a Stage 1b line without |Aut(S)|.)
+FS39_PreFilter1b := function( S )
+    local r, f, filt;
+    if PClassPGroup( S ) <> 2 then return fail; fi;
+    r := FS38_Cheap( S );
+    if r.status <> "survive" then return Concatenation( "Stage 1a: ", r.reason ); fi;
+    for filt in [ FS39_Pattern32Filter, FS39_PClass2Filter ] do
+        f := filt( S, r );
+        if f <> fail then
+            if f.status = "reject" then return f.log; fi;
+            r := f.cheap;
+        fi;
+    od;
+    return fail;
+end;
 
 FS39_RunStage1b := function( r, c, indices, file )
-    local fam, idx, S, res, line, old, t;
+    local fam, idx, S, res, line, old, t, pre;
     fam := FS39_ReadFamily( r, c );
     old := BreakOnError; BreakOnError := false;
     for idx in indices do
         S := PcGroupCode( fam[ idx ].code, FS39_ORDER );
         t := Runtime();
+        pre := CALL_WITH_CATCH( FS39_PreFilter1b, [ S ] );
+        if pre[1] and pre[2] <> fail then
+            FS39_AppendLine( file, Concatenation( String( idx ), ";reject;|Aut(S)|=not computed;", ReplacedString( pre[2], ";", "," ), ";;", String( Runtime() - t ) ) );
+            continue;
+        fi;
         res := CALL_WITH_CATCH( FS38_Stage1b, [ S ] );
         if res[1] then
             line := FS38_Stage1bLine( idx, res[2] );

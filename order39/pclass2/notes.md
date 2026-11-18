@@ -193,7 +193,7 @@ with `O_3(F) = 1` is such a fibre product (take any essential subgroup; there is
 `O_3(F) = 1`).  A fibre product of groups of p-class at most 2 has p-class at most 2.  So the
 p-class 2 groups to be examined are the fibre products `P x_{S/E} R` with:
 * `a = 1`: `P` of order `3^(n+1)` with an elementary abelian maximal subgroup `N~` on which
-  `t` acts quadratically (`n = 2`: `P = 3^{1+2}_+` or `3^{1+2}_-`), `R` of order `3^(8-n+1)`
+  `t` acts quadratically (`n = 2`: `P = 3^{1+2}_+`, by Lemma 10), `R` of order `3^(8-n+1)`
   and p-class at most 2 with a maximal subgroup `C~` (SmallGroups library, order `<= 3^7`);
 * `a = 2`: `N~` contains a natural `SL_2(9)`-module (rank 4: only `S*`, done; rank 7:
   `3^3 x S_0`, `abelian_factor.g`), `R` of order `<= 3^5`; moreover `P = S/C~ = UT_3(9)`:
@@ -204,9 +204,12 @@ p-class 2 groups to be examined are the fibre products `P x_{S/E} R` with:
   candidate of the GL_4(3) table on `N~` and a 3'-subgroup of `Out(C~)`, constructed by
   `../scripts/pclass2_a2.g` (one decomposition suffices, by Remak-Krull-Schmidt);
 * `a = 3`: only `S = UT_3(27)` (Lemma 9), which carries 2 systems (`known.3`).
-The dominant case is `a = 1`, `n = 2`: about 1566 groups `R` of order 3^7 (p-class at most 2),
-their maximal subgroups up to `Aut(R)`, two groups `P` and two identifications of the
-quotients: some 25 000 groups, Stage 1a about 10 CPU hours.
+The dominant case is `a = 1`, `n = 2`: the 1566 groups `R` of order 3^7 and p-class at most 2
+(1523 of them among the library numbers 5892 .. 9310), their maximal subgroups up to `Aut(R)`
+(up to 40 classes for a group `R` of rank 6), and by Lemma 10 a single group `P = 3^{1+2}_+`
+and a single identification.  (Before Lemma 10 the enumeration also took `3^{1+2}_-` and both
+identifications, four products per pair `(R, C~)`: about 45 products per group `R`, of which
+a fifth survived Stage 1a.)
 
 *Implementation* (`fibre.g`): `FB_Run( n, ... )` for `a = 1`, `2 <= n <= 6` (`P` and `R` from
 the SmallGroups library; `run_fibre.sh` for `n = 2` in chunks, `run_fibre2.sh` for `n = 3..6`),
@@ -215,8 +218,17 @@ size 2 and `t^3` in one of the three orbits of `C(u)` on `C_N(u)`), `FB_RunA2` f
 (`P` among `SmallGroup(729, 469..473)`, `R` of order 3^5, the identifications up to double
 cosets in `GL_2(3)`).  Outputs in `fibre/`; the survivors of Stage 1a are collected into the
 family `pc2fibre` (`fibre_collect.py`) and run through Stage 1b and Stage 2
-(`run_pc2fibre.sh`).  Done so far: `a = 2` (995 fibre products, 75 survive Stage 1a),
-`n = 7, 8` (36 + 11, 6 survive).
+(`run_pc2fibre.sh`).  Done so far: `a = 2` (995 fibre products, 75 survive Stage 1a; 27 of
+them with `P = UT_3(9)`, the others not needed by Lemma 10), `n = 7, 8` (36 + 11, 6 survive).
+
+*Filters* (from 18 November 2026).  Stage 1a of the fibre products (`FB_Cheap`), Stage 1b and
+Stage 2 drop the candidates which cannot be essential by Lemmas 1, 4 and 9 (not normal in `S`,
+not containing `Phi(S)`, index above 27, index 27 unless `S = UT_3(27)`), apply the fusion-pattern
+test of `../scripts/pattern32.g`, and then the rules (R3a), (R3), (R3') of Stage 1a to the
+remaining candidates (`../scripts/pclass2_filter.g`).  Most fibre products had candidates of
+index 27 (elementary abelian of order 3^6), and are now rejected in Stage 1a.  Survivors
+isomorphic to `known.5` or `known.6` are recognised by their direct factors
+(`iso_known.g`), and their Stage 2 is the one of the known group.  `pc2fibre.32` is `known.5`.
 
 ## Lemma 9 (proved): index 27 gives only `UT_3(27)`
 
@@ -232,6 +244,48 @@ in `K <= Aut_F(E)` and normalizes `Aut_S(E)`, so it extends to an automorphism `
 `x_t^3 = phi(x_t^3) = -x_t^3` for every `t` (as `phi(x_t) = x_t e_t` with `e_t` in `E`, and
 `(x_t e_t)^3 = x_t^3`), i.e. `q = 0`, and `2c` is a coboundary, so `c` is one.  Hence `S` splits
 over `E` with `[x_s, x_t] = 1` for suitable lifts: `S = E : T = UT_3(27)`. []
+
+## Lemma 10 (proved): the fibre products split; for `n = 2` only `P = 3^{1+2}_+`
+
+Let `E`, `K`, `D~`, `N~`, `C~` be as in Lemma 8, and suppose that `K` has a central involution
+`z` acting as `-1` on `[V_E, D]`.  This holds for `a = 1, n = 2` and for `a = 2`; see below.
+Then `S = N~ : R_0` splits over `N~`, with a complement `R_0` isomorphic to `R = S/N~` and
+containing `C~`.  So `S` is the semidirect product of `N~` and `R`, where `R` acts on `N~`
+through `R/C~ = S/E = T`.  In particular `P = S/C~ = N~ : T` splits:
+* for `a = 1, n = 2`, `P = 3^{1+2}_+` (never `3^{1+2}_-`), and the two identifications of
+  `P/N~` with `R/C~` give isomorphic groups (an automorphism of `3^{1+2}_+` normalizes `N~`
+  and inverts `P/N~`): one group per pair `(R, C~)`;
+* for `a = 2`, `P = UT_3(9) = SmallGroup(729, 469)`.
+
+*Proof.*  (1) `z` exists.  For `a = 1, n = 2`, `C_K(N~)` is a normal subgroup of `K` not
+containing `t`, which acts non-trivially on `N~` (Lemma 8).  So `C_K(N~)` is a 3'-group, it lies
+in `D`, and it is trivial, as `D` acts faithfully on `[V_E, D]`, the image of `N~`.  So `K` embeds
+into `GL_2(3)`, generated by transvections, and `K = SL_2(3)` (not `C3`, as `O_3(K) = 1`) with
+`z = -1`.  For `a = 2` take the central involution of `SL_2(9)` (Lemma 4).
+(2) `z` extends.  Lift `z` to an involution `z~` of `D~ <= Aut_F(E)`: it is `-1` on `N~` and
+the identity on `C~`.  Its image `z` is central in `K` and commutes with `T`, so `z~`
+normalizes `Aut_S(E)`.  `E` is normal in `S`, hence fully normalized and receptive, so `z~`
+extends to `z^` in `Aut_F(S)`.  `z^` acts trivially on `S/E`, as `z` centralizes `T` in
+`Out(E)`.  Replace `z^` by a power of odd order 2: it still extends `z~`.  It acts trivially on
+`S/E` and on `E/N~`, hence (a 2-element in the stability group of a series of `S/N~`) trivially
+on `S/N~`.
+(3) Splitting.  `z^` acts on the extension `1 -> N~ -> S -> R -> 1` as `-1` on `N~` and as the
+identity on `R`.  So it maps the class of the extension in `H^2(R, N~)` (`R` acting on `N~`
+through `R/C~`) to its negative.  The class is therefore 0, as 2 is invertible on a 3-group:
+`S` splits over `N~`.  Concretely `R_0 = C_S(z^)`: by coprime action `S = [S, z^] C_S(z^)`,
+`[S, z^] = N~` and `C_S(z^) meet N~ = 1`, and `C~ <= C_S(z^)`.  The same holds for `P = S/C~`,
+which splits over `N~` with complement `T`.  For `a = 1` that is `N~ : C3` with `C3` acting as
+a transvection, i.e. `3^{1+2}_+`.  For `a = 2` it is `N~ : T`, the natural `SL_2(9)`-module
+with a Sylow 3-subgroup, i.e. `UT_3(9)`.  For the identifications with `a = 1`, `diag(1, -1)`
+(on `P/Z(P)`, in the stabilizer of the line `N~/Z(P)`) lifts to an automorphism of
+`3^{1+2}_+` which normalizes `N~` and inverts `P/N~`. []
+
+*Consequence for the enumeration* (`fibre.g`).  For `n = 2` only `P = SmallGroup(27, 3)` with
+the first identification (`eps = 1`) is needed.  For `a = 2` only `P = SmallGroup(729, 469)` is
+needed.  The fibre products with `P = SmallGroup(27, 4)`, `eps = 2`, or `P` in
+`SmallGroup(729, 470 .. 473)` computed before this lemma are not needed; their survivors are
+listed in `fibre/pc2fibre_excluded.txt` and skipped by `run_pc2fibre.sh`.  (The case
+`n >= 3` is still enumerated in full: the existence of `z` is not shown there.)
 
 ## Essential subgroups of index 3 (partial results and plan)
 

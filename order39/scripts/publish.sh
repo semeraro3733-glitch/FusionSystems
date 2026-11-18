@@ -34,7 +34,7 @@ for f in campaign3.log campaign3_done.txt family_runs.txt stage1a_done.txt stage
 done
 for f in order39/logs/units_*.log; do [ -f "$f" ] && cp "$f" order39/logs/snapshot/; done
 python3 order39/scripts/progress.py --update-readme > /dev/null
-for f in order39/logs/imported_units.txt order39/logs/verify_units.txt order39/logs/rerun_incomplete.txt; do [ -f "$f" ] && git add "$f"; done
+for f in order39/logs/imported_units.txt order39/logs/verify_units.txt order39/logs/verify_reported.txt order39/logs/rerun_incomplete.txt; do [ -f "$f" ] && git add -f "$f"; done
 # the results replaced by a rerun (scripts/rerun_incomplete.sh), and the checks
 [ -d order39/logs/superseded ] && git add order39/logs/superseded
 [ -d order39/validation ] && git add order39/validation
@@ -49,10 +49,15 @@ for f in order39/pclass2/fibre/n*_[0-9]*.txt; do
   [ -f "$f" ] && tail -1 "$f" | grep -q "^# done" || continue
   git add -f "$f"; g="${f%.txt}_groups.txt"; [ -f "$g" ] && git add -f "$g"
 done
-[ -f order39/pclass2/fibre/done.txt ] && git add -f order39/pclass2/fibre/done.txt
+# the state files of the p-class 2 runs change all the time: they are not tracked themselves,
+# a copy is kept in logs/snapshot/pclass2/ (updated here); the finished chunk outputs are tracked
+mkdir -p order39/logs/snapshot/pclass2
+for f in done.txt pc2fibre_index.txt pc2fibre_stage1b.txt pc2fibre_runs.txt pc2fibre_excluded.txt pc2fibre_isomorphic.txt \
+         pc2fibre_deferred.txt pc2fibre_deferred_failed.txt; do
+  [ -f "order39/pclass2/fibre/$f" ] && cp "order39/pclass2/fibre/$f" order39/logs/snapshot/pclass2/
+done
 for f in order39/pclass2/fibre/a2.txt order39/pclass2/fibre/a2_groups.txt order39/pclass2/fibre/n7_direct.txt order39/pclass2/fibre/n7_direct_groups.txt \
-         order39/pclass2/fibre/n8_direct.txt order39/pclass2/fibre/n8_direct_groups.txt order39/pclass2/fibre/pc2fibre_index.txt \
-         order39/pclass2/fibre/pc2fibre_stage1b.txt order39/pclass2/fibre/pc2fibre_runs.txt; do
+         order39/pclass2/fibre/n8_direct.txt order39/pclass2/fibre/n8_direct_groups.txt; do
   [ -f "$f" ] && git add -f "$f"
 done
 git add order39/README.md order39/HELPERS.md order39/logs/snapshot order39/data order39/scripts .gitignore

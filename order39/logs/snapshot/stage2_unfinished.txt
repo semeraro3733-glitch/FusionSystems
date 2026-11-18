@@ -2,3 +2,12 @@ known.4;stopped: no tables for two of the candidates, 3^12 automizer assignments
 r3c4.2771772;rc=143;# 3 candidate essential subgroups from Stage 1a, orders [ 6561, 2187, 2187 ]
 pc2fibre.3;rc=1;# pattern32.g: the candidates of orders [ 2187 ] are excluded by the fusion-pattern test; 10 candidates are left
 pc2fibre.4;rc=1;# pattern32.g: the candidates of orders [ 2187 ] are excluded by the fusion-pattern test; 10 candidates are left
+pc2fibre.75;rc=1;# (p-class 2: the candidates of Stage 1a are restricted by Lemmas 1, 4, 9 of pclass2/notes.md, scripts/pclass2_filter.g)
+pc2fibre.98;rc=1;# (p-class 2: the candidates of Stage 1a are restricted by Lemmas 1, 4, 9 of pclass2/notes.md, scripts/pclass2_filter.g)
+pc2fibre.110;rc=0;# Borel 7/1579 (|Out_F(S)| = 2): 0 systems (43 ms)
+pc2fibre.111;rc=0;# pattern32.g: the candidates of orders [ 2187, 2187, 2187 ] are excluded by the fusion-pattern test; 3 candidates are l
+pc2fibre.117;rc=0;# pattern32.g: the candidates of orders [ 2187, 2187, 2187 ] are excluded by the fusion-pattern test; 3 candidates are l
+pc2fibre.155;rc=0;# (p-class 2: the candidates of Stage 1a are restricted by Lemmas 1, 4, 9 of pclass2/notes.md, scripts/pclass2_filter.g)
+pc2fibre.156;rc=0;# (p-class 2: the candidates of Stage 1a are restricted by Lemmas 1, 4, 9 of pclass2/notes.md, scripts/pclass2_filter.g)
+pc2fibre.157;rc=0;# pattern32.g: the candidates of orders [ 2187, 2187, 2187 ] are excluded by the fusion-pattern test; 3 candidates are l
+pc2fibre.158;rc=0;# pattern32.g: the candidates of orders [ 2187, 2187, 2187 ] are excluded by the fusion-pattern test; 3 candidates are l

@@ -1,0 +1,7 @@
+# output of: gap -q -b -o 3g -l ";<repo>/gap" scripts/generate_r7c3.g -c 'FS39_GenerateR7C3(); QUIT;'  (18 November 2026, about 4 minutes)
+central products not separated by the cheap invariants: S_0 = SmallGroup(2187,\
+ i), i in [ 9299, 9300 ]
+rank 7, p-class 3: 
+47
+  groups (39 products S_1 x C_3, 8 central products S_0 o 3^(1+2)_+); parents 
+[ [ 1396067, 7 ], [ 1396068, 40 ] ]
