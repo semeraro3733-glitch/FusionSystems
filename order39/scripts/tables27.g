@@ -10,6 +10,7 @@
 ##
 Read( FS39_Path( "data/gl6_27_table.g" ) );
 Read( FS39_Path( "scripts/pattern32.g" ) );
+Read( FS39_Path( "scripts/pclass2_a2.g" ) );
 FS39_Tables27 := List( GLTABLE39_27_6, r -> rec( Ttype := r.Ttype,
     Tmats := List( r.Tmats, m -> ImmutableMatrix( GF( 3 ), m * One( GF( 3 ) ) ) ),
     cands := List( r.cands, c -> List( c.gens, m -> ImmutableMatrix( GF( 3 ), m * One( GF( 3 ) ) ) ) ),
@@ -141,6 +142,9 @@ FS39_Stage2Candidates := function( S, P )
     # an abelian P with Out_S(P) = 3^2 whose subgroups of order 3 have
     # Jordan types which no automizer allows (pattern32.g)
     r := FS39_Pattern32Candidates( S, P );
+    if r <> fail then return r; fi;
+    # a subgroup of index 9 of a group of p-class 2 (pclass2_a2.g)
+    r := FS39_PClass2A2Candidates( S, P );
     if r <> fail then return r; fi;
     if FS39_ExtraspecialExcluded( S, P ) then
         Info( InfoFusionSystems, 1, "3^{1+6}_+: Out_S(P) is not conjugate in GL_6(3) to the Sylow 3-subgroup of a group with a strongly 3-embedded subgroup (tables): no automizer candidate" );

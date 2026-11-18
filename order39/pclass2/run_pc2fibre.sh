@@ -9,6 +9,15 @@ DIR=$(cd "$(dirname "$0")/.." && pwd)
 cd "$DIR"
 MEM=${MEM:-4g}; TLIMIT=${TLIMIT:-7200}
 python3 pclass2/fibre_collect.py
+# results which ended INCOMPLETE because a candidate search was too large (before
+# scripts/pclass2_a2.g) are redone once; the old files go to logs/superseded/
+mkdir -p logs/superseded
+for f in $(grep -l INCOMPLETE logs/stage2_pc2fibre.*_result.log 2>/dev/null); do
+  L=$(basename "$f" _result.log)
+  [ -e "logs/superseded/${L}_result.log" ] && continue
+  grep -q "too large for the enumeration\|perfect subgroups could not be computed" "logs/$L.log" 2>/dev/null || continue
+  for g in "logs/$L.log" "logs/${L}_result.log" "logs/${L}_ckpt.txt"; do [ -e "$g" ] && mv "$g" logs/superseded/; done
+done
 OUT=pclass2/fibre/pc2fibre_stage1b.txt
 touch "$OUT"
 todo=$(awk -F';' 'FILENAME == ARGV[1] { done[$1] = 1; next } !($1 in done) { print $1 }' "$OUT" data/groups/pc2fibre.txt | tr '\n' ',' | sed 's/,$//')

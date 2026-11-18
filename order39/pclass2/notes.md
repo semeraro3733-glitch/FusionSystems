@@ -196,7 +196,13 @@ p-class 2 groups to be examined are the fibre products `P x_{S/E} R` with:
   `t` acts quadratically (`n = 2`: `P = 3^{1+2}_+` or `3^{1+2}_-`), `R` of order `3^(8-n+1)`
   and p-class at most 2 with a maximal subgroup `C~` (SmallGroups library, order `<= 3^7`);
 * `a = 2`: `N~` contains a natural `SL_2(9)`-module (rank 4: only `S*`, done; rank 7:
-  `3^3 x S_0`, `abelian_factor.g`), `R` of order `<= 3^5`;
+  `3^3 x S_0`, `abelian_factor.g`), `R` of order `<= 3^5`; moreover `P = S/C~ = UT_3(9)`:
+  the central involution `z` of `SL_2(9)` extends to an involution of `S` acting as `-1` on
+  `N~` and trivially on `S/E` and on `C~`, which forces the `N~`-components of the cubes and
+  commutators of lifts of `T` to vanish (as in Lemma 9).  The automizer candidates of such
+  an essential subgroup `P = N~ x C~` (needed in Stage 2) are the subdirect products of a
+  candidate of the GL_4(3) table on `N~` and a 3'-subgroup of `Out(C~)`, constructed by
+  `../scripts/pclass2_a2.g` (one decomposition suffices, by Remak-Krull-Schmidt);
 * `a = 3`: only `S = UT_3(27)` (Lemma 9), which carries 2 systems (`known.3`).
 The dominant case is `a = 1`, `n = 2`: about 1566 groups `R` of order 3^7 (p-class at most 2),
 their maximal subgroups up to `Aut(R)`, two groups `P` and two identifications of the
