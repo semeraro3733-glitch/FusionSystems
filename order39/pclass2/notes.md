@@ -167,7 +167,8 @@ rank 7.
 Let `E` be an essential subgroup (any index `3^a`), `K = O^{3'}(X)`, `D = O_{3'}(K)`.  Then
 `D != 1`, and for a lift `D~` of `D` to `Aut_F(E)`, `N~ = [E, D~]` and `C~ = C_E(D~)` satisfy:
 `E = N~ x C~`, `N~` is elementary abelian of order `3^n`, `n = dim [V_E, D] >= 2`, both are
-normal in `S`, and `S/E` acts faithfully on `N~`.  Hence `S` is the fibre product of
+normal in `S`, and `S/E` acts non-trivially on `N~` (faithfully: for `a = 1` trivially, for
+`a >= 2` as `T` acts faithfully on a natural module).  Hence `S` is the fibre product of
 `P = S/C~` (order `3^(a+n)`, with the elementary abelian normal subgroup `N~` of index `3^a`)
 and `R = S/N~` (order `3^(9-n)`) over `S/E = 3^a`.
 
