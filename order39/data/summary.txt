@@ -18,12 +18,13 @@ r3c6: 3990 groups; Stage 1a: 3990 treated, 300 survive, 0 errors (1.6 h); Stage 
     Stage 1a rejections: no candidate essential subgroup: 3061; characteristic subgroup of order * in all candidates: 607; characteristic subgroup of order * in all candidates (automorphisms): 13; |S:Z(S)| <= 9: 9
 r3c7: 25 groups; Stage 1a: 25 treated, 12 survive, 0 errors (0.0 h); Stage 1b: 12 treated, 12 survive, 0 errors; Stage 2: 12 of 12 done, 0 incomplete; 0 systems on 0 groups ; complete
     Stage 1a rejections: characteristic subgroup of order * in all candidates: 6; no candidate essential subgroup: 4; |S:Z(S)| <= 9: 3
-r4c5: 27607 groups; Stage 1a: 0 treated, 0 survive, 0 errors (0.0 h); Stage 1b: 0 treated, 0 survive, 0 errors; Stage 2: 0 of 0 done, 0 incomplete; 0 systems on 0 groups ; INCOMPLETE
+r4c5: 27607 groups; Stage 1a: 27607 treated, 1191 survive, 0 errors (8.9 h); Stage 1b: 1191 treated, 338 survive, 0 errors; Stage 2: 63 of 338 done, 0 incomplete; 0 systems on 0 groups ; INCOMPLETE
+    Stage 1a rejections: no candidate essential subgroup: 19941; characteristic subgroup of order * in all candidates: 6226; characteristic subgroup of order * in all candidates (automorphisms): 238; |S:Z(S)| <= 9: 11
 r4c6: 50 groups; Stage 1a: 50 treated, 14 survive, 0 errors (0.0 h); Stage 1b: 14 treated, 12 survive, 0 errors; Stage 2: 12 of 12 done, 0 incomplete; 0 systems on 0 groups ; complete
     Stage 1a rejections: characteristic subgroup of order * in all candidates: 27; no candidate essential subgroup: 6; |S:Z(S)| <= 9: 3
 r5c5: 79 groups; Stage 1a: 79 treated, 13 survive, 0 errors (0.0 h); Stage 1b: 13 treated, 13 survive, 0 errors; Stage 2: 13 of 13 done, 0 incomplete; 0 systems on 0 groups ; complete
     Stage 1a rejections: characteristic subgroup of order * in all candidates: 53; no candidate essential subgroup: 10; |S:Z(S)| <= 9: 3
-r6c4: 110 groups; Stage 1a: 110 treated, 14 survive, 0 errors (0.1 h); Stage 1b: 14 treated, 12 survive, 0 errors; Stage 2: 11 of 12 done, 0 incomplete; 0 systems on 0 groups ; INCOMPLETE
+r6c4: 110 groups; Stage 1a: 110 treated, 14 survive, 0 errors (0.1 h); Stage 1b: 14 treated, 12 survive, 0 errors; Stage 2: 12 of 12 done, 0 incomplete; 0 systems on 0 groups ; complete
     Stage 1a rejections: characteristic subgroup of order * in all candidates: 81; no candidate essential subgroup: 12; |S:Z(S)| <= 9: 3
 r8c2: 12 groups; Stage 1a: 12 treated, 0 survive, 0 errors (0.0 h); Stage 1b: 0 treated, 0 survive, 0 errors; Stage 2: 0 of 0 done, 0 incomplete; 0 systems on 0 groups ; complete
     Stage 1a rejections: no candidate essential subgroup: 8; |S:Z(S)| <= 9: 4
@@ -33,4 +34,6 @@ known.1: Stage 2 done, 3 systems
 known.2: Stage 2 done, 6 systems
 known.3: Stage 2 done, 2 systems
 known.4: Stage 2 not done
-total: 49475 groups in the family files; Stage 1a: 21868 treated, 505 survive; Stage 1b: 247 survive; Stage 2 done for 246; 7 systems on 1 groups
+known.5: Stage 2 not done
+known.6: Stage 2 not done
+total: 49475 groups in the family files; Stage 1a: 49475 treated, 1696 survive; Stage 1b: 585 survive; Stage 2 done for 310; 7 systems on 1 groups

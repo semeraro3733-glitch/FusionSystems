@@ -30,14 +30,24 @@ end;
 # the family (rank r, p-class c): a list of records rec( idx, porder, pid, age, code )
 FS39_FamilyCache := rec();
 FS39_ReadFamily := function( r, c )
-    local name, res, line, w;
+    local name, res, line, w, files, f;
     name := FS39_FamilyName( r, c );
     if IsBound( FS39_FamilyCache.( name ) ) then return FS39_FamilyCache.( name ); fi;
     res := [];
-    for line in SplitString( StringFile( FS39_Path( "data/groups/", name, ".txt" ) ), "\n" ) do
-        if Length( line ) = 0 then continue; fi;
-        w := SplitString( line, ";" );
-        res[ Int( w[1] ) ] := rec( idx := Int( w[1] ), porder := Int( w[2] ), pid := Int( w[3] ), age := Int( w[4] ), code := Int( w[5] ) );
+    files := [ FS39_Path( "data/groups/", name, ".txt" ) ];
+    if not IsExistingFile( files[1] ) and IsDirectoryPath( FS39_Path( "data/stage1a/", name ) ) then
+        # a family treated in units (scripts/run_units.sh) whose Stage 1a is not
+        # finished: the survivors of the finished units, from their code files
+        files := List( Filtered( DirectoryContents( FS39_Path( "data/stage1a/", name ) ),
+                                 f -> Length( f ) > 10 and f{[ Length( f ) - 9 .. Length( f ) ]} = "_codes.txt" ),
+                       f -> FS39_Path( "data/stage1a/", name, "/", f ) );
+    fi;
+    for f in files do
+        for line in SplitString( StringFile( f ), "\n" ) do
+            if Length( line ) = 0 then continue; fi;
+            w := SplitString( line, ";" );
+            res[ Int( w[1] ) ] := rec( idx := Int( w[1] ), porder := Int( w[2] ), pid := Int( w[3] ), age := Int( w[4] ), code := Int( w[5] ) );
+        od;
     od;
     FS39_FamilyCache.( name ) := res;
     return res;
