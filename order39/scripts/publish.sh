@@ -21,17 +21,38 @@ done
 for f in order39/data/stage1a/*/u*.txt.gz order39/data/stage1a/*/u*_codes.txt; do
   [ -f "$f" ] && git add -f "$f"
 done
+# Stage 1b files of new families are ignored while Stage 1b runs; add them once it is done
+if [ -f order39/logs/stage1b_done.txt ]; then
+  for fam in $(sed -n 's/^\(r[0-9]*c[0-9]*\): Stage 1b done.*/\1/p' order39/logs/stage1b_done.txt); do
+    [ -f "order39/data/stage1b/$fam.txt" ] && git add -f "order39/data/stage1b/$fam.txt"
+  done
+fi
 mkdir -p order39/logs/snapshot
 for f in campaign3.log campaign3_done.txt family_runs.txt stage1a_done.txt stage1b_done.txt stage2_done.txt stage2_unfinished.txt follow_done.txt; do
   [ -f "order39/logs/$f" ] && cp "order39/logs/$f" order39/logs/snapshot/
 done
 for f in order39/logs/units_*.log; do [ -f "$f" ] && cp "$f" order39/logs/snapshot/; done
 python3 order39/scripts/progress.py --update-readme > /dev/null
-for f in order39/logs/imported_units.txt order39/logs/verify_units.txt; do [ -f "$f" ] && git add "$f"; done
+for f in order39/logs/imported_units.txt order39/logs/verify_units.txt order39/logs/rerun_incomplete.txt; do [ -f "$f" ] && git add "$f"; done
+# the results replaced by a rerun (scripts/rerun_incomplete.sh), and the checks
+[ -d order39/logs/superseded ] && git add order39/logs/superseded
+[ -d order39/validation ] && git add order39/validation
 [ -d order39/logs/snapshot_helper ] && git add order39/logs/snapshot_helper
 # the research notes, and the test data of finished runs (the running ones are ignored)
 [ -d order39/pclass2 ] && git add order39/pclass2
-for f in order39/pclass2/small_order_3_*.txt; do [ -f "$f" ] && tail -1 "$f" | grep -q "^# done" && git add -f "$f"; done
+for f in order39/pclass2/*.txt; do [ -f "$f" ] && tail -1 "$f" | grep -q "^# done" && git add -f "$f"; done
+# the finished chunks of the fibre products (pclass2/run_fibre.sh)
+for f in order39/pclass2/fibre/n*_[0-9]*.txt; do
+  case "$f" in *_groups.txt) continue;; esac
+  [ -f "$f" ] && tail -1 "$f" | grep -q "^# done" || continue
+  git add -f "$f"; g="${f%.txt}_groups.txt"; [ -f "$g" ] && git add -f "$g"
+done
+[ -f order39/pclass2/fibre/done.txt ] && git add -f order39/pclass2/fibre/done.txt
+for f in order39/pclass2/fibre/a2.txt order39/pclass2/fibre/a2_groups.txt order39/pclass2/fibre/n7_direct.txt order39/pclass2/fibre/n7_direct_groups.txt \
+         order39/pclass2/fibre/n8_direct.txt order39/pclass2/fibre/n8_direct_groups.txt order39/pclass2/fibre/pc2fibre_index.txt \
+         order39/pclass2/fibre/pc2fibre_stage1b.txt order39/pclass2/fibre/pc2fibre_runs.txt; do
+  [ -f "$f" ] && git add -f "$f"
+done
 git add order39/README.md order39/logs/snapshot order39/data order39/scripts .gitignore
 if git diff --cached --quiet; then echo "nothing to commit"; else
   git commit -q -m "$MSG

@@ -2,11 +2,15 @@
 """Two Markdown tables for README.md, from data/grps39_class_matrix.g and the results:
 
 1. the numbers of groups of order 3^9 by rank and p-class (GRPS39), the families treated in bold;
-2. one row per family treated: groups, survivors of Stage 1a and 1b, Stage 2, systems, time.
+2. one row per family of the first campaign: groups, survivors of Stage 1a and 1b, Stage 2, systems, time.
 
 usage: scope_table.py [DIR]
 """
 import os, re, sys, glob, collections
+
+# the families of the first campaign; the families of the second campaign have their own table
+# (scripts/progress.py) until they are finished
+FIRST = {(1, 9), (2, 3), (2, 4), (2, 5), (2, 6), (2, 7), (2, 8), (3, 2), (3, 6), (3, 7), (4, 6), (5, 5), (6, 4), (8, 2), (9, 1)}
 
 def main():
     d = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
@@ -51,7 +55,7 @@ def main():
     tot = collections.Counter()
     for k in sorted(summ):
         v = summ[k]
-        if v['t1'] == 0:
+        if v['t1'] == 0 or k not in FIRST:
             continue
         st2 = '%d of %d' % (v['d2'], v['n2']) + (' (%d incomplete)' % v['inc'] if v['inc'] else '')
         which = v['which'].strip()
