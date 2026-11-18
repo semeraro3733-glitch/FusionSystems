@@ -30,7 +30,7 @@ end;
 # of order 5^7 the lattice of a group Out(P) of order 240000 took 36
 # seconds, the closures take less than a second).
 FS57_NonabelianClosures := function( S, P )
-    local p, h, outd, G, T, Tbar, t, R, nat, Gbar, x, Kbars, cls, t0, F, pcgsQ, mat, gensG, matsG, tm, orb, perm, Mp, psi, nu, tcl;
+    local p, h, outd, G, T, Tbar, t, R, nat, Gbar, x, Kbars, cls, t0, F, pcgsQ, mat, gensG, matsG, tm, orb, perm, Mp, psi, nu, tcl, how;
     p := FS76_P;
     t0 := Runtime();
     h := FS_AutHandle( P );
@@ -58,19 +58,26 @@ FS57_NonabelianClosures := function( S, P )
         nat := psi * nu;
         Gbar := Image( nu );
         x := ImageElm( nat, t );
-        tcl := FS57_TableClosuresInM( Mp, orb, tm, GModuleByMats( Filtered( matsG, m -> not IsOne( m ) ), F ), true );
-        if tcl = fail then
-            FS_Diagnostics.incomplete := true;
-            Add( FS_Diagnostics.messages, Concatenation( "|P| = ", String( Size( P ) ), ", |Out(P)/O_5| = ", String( Size( G ) / Size( R ) ), ": no table of closures for this subgroup" ) );
-            return rec( kind := "closures", closures := [ T ], extra := [] );
+        if Size( Gbar ) / Size( Normalizer( Gbar, Subgroup( Gbar, [ x ] ) ) ) <= FS57_ConjugatesBound then
+            # few conjugates of <x>: the closures by adjoining conjugates, as for small groups
+            Kbars := FS76_TwoGeneratedClosures( Gbar, p, x );
+            how := "by conjugates";
+        else
+            tcl := FS57_TableClosuresInM( Mp, orb, tm, GModuleByMats( Filtered( matsG, m -> not IsOne( m ) ), F ), true );
+            if tcl = fail then
+                FS_Diagnostics.incomplete := true;
+                Add( FS_Diagnostics.messages, Concatenation( "|P| = ", String( Size( P ) ), ", |Out(P)/O_5| = ", String( Size( G ) / Size( R ) ), ": no table of closures for this subgroup" ) );
+                return rec( kind := "closures", closures := [ T ], extra := [] );
+            fi;
+            Kbars := List( tcl, c -> Subgroup( Gbar, List( c.gens, m -> ImageElm( nu, perm( m ) ) ) ) );
+            Kbars := Filtered( Kbars, K -> Size( K ) > p );
+            how := "from the table";
         fi;
-        Kbars := List( tcl, c -> Subgroup( Gbar, List( c.gens, m -> ImageElm( nu, perm( m ) ) ) ) );
-        Kbars := Filtered( Kbars, K -> Size( K ) > p );
         if ForAny( Kbars, K -> not x in K or FS_PPart( Size( K ), p ) <> p ) then Error( "closures from the table" ); fi;
         cls := FS_LiftClosures( G, R, nat, Kbars, t );
         cls := FS_DedupConjugates( Concatenation( [ Tbar ], cls ), Centralizer( G, t ) );
         Info( InfoFusionSystems, 1, "FS57_NonabelianClosures: |P| = ", Size( P ), ", |Out(P)| = ", Size( G ), ", |O_p| = ", Size( R ), ", |Out/O_p| = ", Size( Gbar ), ": ",
-              Length( Kbars ), " closures of Out/O_p from the table, of orders ", List( Kbars, Size ), ", ", Length( cls ), " closures of Out(P) (", Runtime() - t0, " ms)" );
+              Length( Kbars ), " closures of Out/O_p ", how, ", of orders ", List( Kbars, Size ), ", ", Length( cls ), " closures of Out(P) (", Runtime() - t0, " ms)" );
         return rec( kind := "closures", closures := List( cls, K -> PreImage( outd.q, K ) ), extra := [] );
     fi;
     nat := NaturalHomomorphismByNormalSubgroup( G, R );

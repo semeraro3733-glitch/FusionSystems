@@ -9,33 +9,46 @@ wrapper /usr/local/bin/gap).
 
 ## State (update at every milestone)
 
-* The session was suspended twice (17 Nov 21:48-22:15 and 23:04 - 18 Nov
-  04:50 UTC); all jobs are resumable, `sh scripts/resume.sh` restarts them.
+* The machine is suspended whenever the session is idle (17 Nov 21:48-22:15,
+  23:04 - 18 Nov 04:50, 06:39-06:41 UTC); all jobs are resumable,
+  `sh scripts/resume.sh` restarts them (do not put the patterns of resume.sh
+  into the same shell command: pgrep then finds the calling shell).
 * `scripts/campaign.sh` (started by resume.sh) runs everything: Stage 1a
   first pass (`data/stage1a_pass1/part_{1,2}.txt`, two processes), and a
   follower for the survivors found so far: Stage 1b in batch
   (`data/stage1b/part_1.txt`; FS76_Stage1b repeats Stage 1a with the final
   tests, which is the second pass) and Stage 2 with a limit of 30 minutes
   per group (`logs/stage2_<id>_result.log`, `logs/stage2_timeout.txt`).
-  `python3 -I scripts/progress.py -v` prints the state.
+  `python3 -I scripts/progress.py -v` prints the state;
+  `python3 -I scripts/assemble.py` writes data/stage1a.txt, stage1b.txt, stage2.txt.
+* Rules added on 18 Nov (all in `scripts/tests5.g`, `scripts/stage1b.g`, with
+  proofs in the headers): (N3) sharpened (2-part of N_K(T)), (N5) closures
+  inside the image of Aut(E) in GL(E/Phi(E)) (by adjoining conjugates, or from
+  the tables when the image is very large), (R7) compatibility of the
+  proto-essential subgroups with the 2-elements of Aut(S).  When the rules
+  change, the "survive" lines of `data/stage1b/part_1.txt` must be removed
+  (and `attempts_1.txt`) so that the batch treats them again; Stage 2
+  results stay valid.  `logs/check_rules.txt`: the 17 groups of order 5^4,
+  5^5, 5^6 with fusion systems survive Stage 1b with all rules.
 * Tables done and checked (`logs/check_tables.txt`): t-closures of GL_n(5),
-  n = 2..5 (`data/gl<n>_c5_table.g`), T = 5^2 in GL_4(5), GL_5(5)
-  (`data/gl<n>_5x5_table.g`).  GL_6(5) not done: needed only if a survivor
-  of Stage 1b has an elementary abelian proto-essential subgroup of order 5^6.
+  n = 2..5, T = 5^2 in GL_4(5), GL_5(5); GL_6(5): the row (5,1) only
+  (`data/gl6_types.txt`, `scripts/run_gl6.sh`; 35 minutes).  Other rows of
+  GL_6(5) are needed only for the Jordan types of elementary abelian
+  proto-essential subgroups of order 5^6 of survivors of Stage 1b: add the
+  type to data/gl6_types.txt (a GAP list of all types wanted) and run
+  resume.sh.  Stage 2 of a group with such a subgroup must wait for its row.
 * Validation: 5^3 (3 systems), 5^4 (30), 5^5 (58) agree with Parker-Semeraro
-  (signatures).  5^6 running (`validation/5_6`, reference
-  `validation/ps/All5to6.g`: 15 groups, 102 systems); compare with
-  `scripts/compare_ps.g` (usage in its header).
-* Stage 2 uses closures for all non-abelian proto-essentials with
-  |Out_S(P)| = 5 (`scripts/stage2.g`, FS57_NonabelianClosures); for
-  |Out_S(P)| = 25 and P = 5^{1+4}_+ the package's generic search is used
-  (not yet met).
+  (signatures).  5^6: the 15 groups with reference systems give the same
+  numbers (102 systems); the comparison of the signatures
+  (`scripts/compare_ps.g`, needs more than 20 minutes) and Stage 2 of the
+  other 79 survivors of Stage 1b of order 5^6 (`scripts/validation56.sh`,
+  started by resume.sh when the campaign is finished) are still to do.
 
 ## To do
 
 1. When the campaign has finished: groups in `logs/stage2_timeout.txt`
-   (separate runs with more time), errors of Stage 1b.
-2. Assemble `data/stage1a.txt`, `data/stage1b.txt`, `data/stage2.txt`,
-   `RESULTS.md`, `README.md`; identification of the systems found (known
-   groups: products, Sylow 5-subgroups of groups of Lie type).
+   (separate runs with more time), INCOMPLETE results, errors of Stage 1b.
+2. `python3 -I scripts/assemble.py`, `RESULTS.md` (../order76/scripts/summary.py),
+   update `README.md` (rules N5, R7, table route, GL_6(5), results);
+   identification of the systems found.
 3. Commit and push regularly (branch claude/order57).

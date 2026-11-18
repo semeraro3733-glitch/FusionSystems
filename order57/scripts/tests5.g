@@ -314,8 +314,9 @@ FS57_ClosureInfoByTable := function( G, orb, tm, modM )
     return rec( nclosures := Length( cls ), min2 := min2, allowed := allowed, bytable := true );
 end;
 FS57_ClosureInfoBound := 2000000;
+FS57_ConjugatesBound := 300000;
 FS57_ClosureInfo := function( mats, tm )
-    local F, r, one, seeds, orb, perm, gens, G, tp, O, nat, Gb, Tb, cls, K, Nk, Q, o, z, lift, c, y, allowed, min2, hom, ordl, m5;
+    local F, r, one, seeds, orb, perm, gens, G, tp, O, nat, Gb, Tb, cls, K, Nk, Q, o, z, lift, c, y, allowed, min2, hom, ordl, m5, info;
     F := FS76_F; r := Length( tm ); one := IdentityMat( r, F );
     mats := Filtered( mats, m -> m <> one );
     if Length( mats ) = 0 then return rec( nclosures := 0, min2 := 1, allowed := [] ); fi;
@@ -327,9 +328,17 @@ FS57_ClosureInfo := function( mats, tm )
     if not tp in G then Error( "the image of T is not in the image of Aut(E)" ); fi;
     O := PCore( G, 5 );
     if Size( G ) / Size( O ) > FS57_ClosureInfoBound then
-        return FS57_ClosureInfoByTable( G, orb, tm, GModuleByMats( mats, F ) );
+        # Mbar is large: the closures from the table of GL(V), or, if this is
+        # not possible, by adjoining conjugates if <tbar> has few conjugates
+        info := FS57_ClosureInfoByTable( G, orb, tm, GModuleByMats( mats, F ) );
+        if info <> fail then return info; fi;
+        nat := NaturalHomomorphismByNormalSubgroup( G, O ); Gb := Image( nat );
+        Tb := Subgroup( Gb, [ ImageElm( nat, tp ) ] );
+        if Size( Tb ) = 1 then return rec( nclosures := 0, min2 := 1, allowed := [] ); fi;
+        if Size( Gb ) / Size( Normalizer( Gb, Tb ) ) > FS57_ConjugatesBound then return fail; fi;
+    else
+        nat := NaturalHomomorphismByNormalSubgroup( G, O ); Gb := Image( nat );
     fi;
-    nat := NaturalHomomorphismByNormalSubgroup( G, O ); Gb := Image( nat );
     Tb := Subgroup( Gb, [ ImageElm( nat, tp ) ] );
     if Size( Tb ) = 1 then return rec( nclosures := 0, min2 := 1, allowed := [] ); fi;
     cls := Filtered( FS57_ClosuresInGroup( Gb, 5, Tb ), K -> Size( K ) > 5 );
