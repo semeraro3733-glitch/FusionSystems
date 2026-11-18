@@ -5,3 +5,7 @@ logs/job_*
 data/stage1a_pass1/part_*.txt
 data/stage1a/part_*.txt
 __pycache__/
+validation/*/data/stage1a/
+validation/*/logs/*.run
+validation/*/logs/stage1a_*.log
+validation/*/logs/stage1b_*.log

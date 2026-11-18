@@ -21,3 +21,138 @@ GL(4,5), t of type [ 1 ]false
   subspace of dimension 2: 2 closures
   subspace of dimension 3: 2 closures
   GL(1,5) wr S4: 0 closures
+# (re)start
+GL(4,5), t of type [ 1 ]false
+  118 invariant subspaces in 7 orbits
+  GL(3,5), t of type [ 1 ]false
+    12 invariant subspaces in 4 orbits
+    GL(2,5), t of type [ 1 ]false
+    GL(2,5), type [ 1 ]: 2 closures (lattice), orders [ [ 5, 1 ], [ 120, 1 ] ]
+    subspace of dimension 1: 2 closures
+    subspace of dimension 1: 0 closures
+    subspace of dimension 2: 0 closures
+    subspace of dimension 2: 2 closures
+    GL(1,5) wr S3: 0 closures
+    GammaL(1,125): 0 closures
+    Omega: 0 closures
+  GL(3,5), type [ 1 ]: 2 closures, orders [ [ 5, 1 ], [ 120, 1 ] ]
+  subspace of dimension 1: 2 closures
+  subspace of dimension 2: 2 closures
+  subspace of dimension 1: 0 closures
+  subspace of dimension 2: 0 closures
+  subspace of dimension 3: 0 closures
+  subspace of dimension 2: 2 closures
+  subspace of dimension 3: 2 closures
+  GL(1,5) wr S4: 0 closures
+# (re)start
+GL(4,5), t of type [ 1 ]false
+  118 invariant subspaces in 7 orbits
+  GL(3,5), t of type [ 1 ]false
+    12 invariant subspaces in 4 orbits
+    GL(2,5), t of type [ 1 ]false
+    GL(2,5), type [ 1 ]: 2 closures (lattice), orders [ [ 5, 1 ], [ 120, 1 ] ]
+    subspace of dimension 1: 2 closures
+    subspace of dimension 1: 0 closures
+    subspace of dimension 2: 0 closures
+    subspace of dimension 2: 2 closures
+    GL(1,5) wr S3: 0 closures
+    GammaL(1,125): 0 closures
+    Omega: 0 closures
+  GL(3,5), type [ 1 ]: 2 closures, orders [ [ 5, 1 ], [ 120, 1 ] ]
+  subspace of dimension 1: 2 closures
+  subspace of dimension 2: 2 closures
+  subspace of dimension 1: 0 closures
+  subspace of dimension 2: 0 closures
+  subspace of dimension 3: 0 closures
+  subspace of dimension 2: 2 closures
+  subspace of dimension 3: 2 closures
+  GL(1,5) wr S4: 0 closures
+  GammaL(2,25): 0 closures (recursion over the extension field)
+  Sp, maximal subgroup of class C2 of order 28800: 6 closures
+  Sp, maximal subgroup of class C2 of order 960: 0 closures
+  Sp, maximal subgroup of class C3 of order 31200: 0 closures
+  Sp, maximal subgroup of class C3 of order 1440: 0 closures
+  Sp, maximal subgroup of class C6 of order 1920: 0 closures
+  Sp, maximal subgroup of class C9 of order 720: 0 closures
+  Omega+: 0 closures
+  Omega-: 0 closures
+  class C6 no. 1 of order 23040: 0 closures
+GL(4,5), type [ 1 ]: 2 closures, orders [ [ 5, 1 ], [ 120, 1 ] ]
+TYPE [ 2, 1, 1 ]: 1 closures (45106 ms); incomplete = [  ]
+GL(4,5), t of type [ 2 ]false
+  43 invariant subspaces in 4 orbits
+  subspace of dimension 1: 4 closures
+  subspace of dimension 2: 2 closures
+  subspace of dimension 2: 0 closures
+  subspace of dimension 3: 4 closures
+  GL(1,5) wr S4: 0 closures
+  GL(2,25), t of type [ 1 ]true
+    GammaL(1,625): 0 closures
+    GL(2,5): 6 closures
+    Sp: 12 closures
+    Omega+: 0 closures
+    Omega-: 0 closures
+    SU: 6 closures
+  GL(2,25), type [ 1 ]: 2 closures, orders [ [ 5, 1 ], [ 120, 1 ] ]
+  GammaL(2,25): 2 closures (recursion over the extension field)
+  Sp, maximal subgroup of class C2 of order 28800: 12 closures
+  Sp, maximal subgroup of class C2 of order 960: 6 closures
+  Sp, maximal subgroup of class C3 of order 31200: 12 closures
+  Sp, maximal subgroup of class C3 of order 1440: 6 closures
+  Sp, maximal subgroup of class C6 of order 1920: 0 closures
+  Sp, maximal subgroup of class C9 of order 720: 0 closures
+  Omega+: 12 closures
+  Omega-: 0 closures
+  class C6 no. 1 of order 23040: 0 closures
+GL(4,5), type [ 2 ]: 2 closures, orders [ [ 5, 1 ], [ 120, 1 ] ]
+TYPE [ 2, 2 ]: 1 closures (15013 ms); incomplete = [  ]
+GL(4,5), t of type [ 2, 1 ]false
+  18 invariant subspaces in 7 orbits
+  GL(3,5), t of type [ 2, 1 ]false
+    2 invariant subspaces in 2 orbits
+    subspace of dimension 1: 4 closures
+    subspace of dimension 2: 4 closures
+    GL(1,5) wr S3: 0 closures
+    GammaL(1,125): 0 closures
+    Omega: 6 closures
+  GL(3,5), type [ 2, 1 ]: 2 closures, orders [ [ 5, 1 ], [ 60, 1 ] ]
+  subspace of dimension 1: 2 closures
+  subspace of dimension 1: 20 closures
+  subspace of dimension 2: 24 closures
+  subspace of dimension 2: 24 closures
+  subspace of dimension 3: 20 closures
+  subspace of dimension 2: 4 closures
+  subspace of dimension 3: 2 closures
+  GL(1,5) wr S4: 0 closures
+  GammaL(2,25): 0 closures (recursion over the extension field)
+  Sp, maximal subgroup of class C2 of order 28800: 0 closures
+  Sp, maximal subgroup of class C2 of order 960: 0 closures
+  Sp, maximal subgroup of class C3 of order 31200: 0 closures
+  Sp, maximal subgroup of class C3 of order 1440: 0 closures
+  Sp, maximal subgroup of class C6 of order 1920: 0 closures
+  Sp, maximal subgroup of class C9 of order 720: 0 closures
+  Omega+: 12 closures
+  Omega-: 12 closures
+  class C6 no. 1 of order 23040: 0 closures
+GL(4,5), type [ 2, 1 ]: 2 closures, orders [ [ 5, 1 ], [ 60, 1 ] ]
+TYPE [ 3, 1 ]: 1 closures (11139 ms); incomplete = [  ]
+GL(4,5), t of type [ 3, 2, 1 ]false
+  3 invariant subspaces in 3 orbits
+  subspace of dimension 1: 8 closures
+  subspace of dimension 2: 24 closures
+  subspace of dimension 3: 8 closures
+  GL(1,5) wr S4: 0 closures
+  GammaL(2,25): 0 closures (recursion over the extension field)
+  Sp, maximal subgroup of class C2 of order 28800: 0 closures
+  Sp, maximal subgroup of class C2 of order 960: 0 closures
+  Sp, maximal subgroup of class C3 of order 31200: 0 closures
+  Sp, maximal subgroup of class C3 of order 1440: 0 closures
+  Sp, maximal subgroup of class C6 of order 1920: 12 closures
+  Sp, maximal subgroup of class C9 of order 720: 10 closures
+  Omega+: 0 closures
+  Omega-: 0 closures
+  class C6 no. 1 of order 23040: 28 closures
+GL(4,5), type [ 3, 2, 1 ]: 10 closures, orders [ [ 5, 1 ], [ 60, 2 ], [ 120, 2\
+ ], [ 160, 1 ], [ 720, 1 ], [ 1920, 1 ], [ 3840, 1 ], [ 23040, 1 ] ]
+TYPE [ 4 ]: 9 closures (7598 ms); incomplete = [  ]
+DONE
