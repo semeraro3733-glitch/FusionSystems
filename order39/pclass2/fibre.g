@@ -72,13 +72,41 @@ FB_PairsP := function( n )
     return res;
 end;
 
+# the groups R already finished in an interrupted run of a chunk: the numbers R occurring in the
+# output, except the last one, whose lines are removed (from the output and the survivors) so
+# that it is done again; the counts of the finished part are returned as well
+FB_Resume := function( file, gfile )
+    local lines, rs, jmax, keep, w, glines, nall, nsurv;
+    if not IsExistingFile( file ) then return rec( done := [], nall := 0, nsurv := 0 ); fi;
+    lines := Filtered( SplitString( StringFile( file ), "\n" ), l -> Length( l ) > 0 );
+    rs := List( Filtered( lines, l -> l[1] <> '#' ), l -> Int( SplitString( l, ";" )[3] ) );
+    if Length( rs ) = 0 then PrintTo( file, "" ); if IsExistingFile( gfile ) then PrintTo( gfile, "" ); fi; return rec( done := [], nall := 0, nsurv := 0 ); fi;
+    jmax := Maximum( rs );
+    keep := Filtered( lines, l -> l[1] <> '#' and Int( SplitString( l, ";" )[3] ) <> jmax );
+    PrintTo( file, "" );
+    for w in keep do FS39_AppendLine( file, w ); od;
+    nall := Length( keep );
+    nsurv := Number( keep, l -> SplitString( l, ";" )[6] = "survive" );
+    if IsExistingFile( gfile ) then
+        glines := Filtered( SplitString( StringFile( gfile ), "\n" ), l -> Length( l ) > 0 );
+        glines := Filtered( glines, l -> Int( SplitString( SplitString( l, ";" )[3], ":" )[1] ) <> jmax );
+        PrintTo( gfile, "" );
+        for w in glines do FS39_AppendLine( gfile, w ); od;
+    fi;
+    return rec( done := Difference( Set( rs ), [ jmax ] ), nall := nall, nsurv := nsurv );
+end;
+
 FB_Run := function( n, file, gfile, range )
-    local pairsP, j, R, Ms, M, x, Ss, eps, S, r, t, line, nsurv, nall, k;
+    local pairsP, j, R, Ms, M, x, Ss, eps, S, r, t, line, nsurv, nall, k, resume;
     pairsP := FB_PairsP( n );
+    # (an interrupted run of this chunk is continued)
+    resume := FB_Resume( file, gfile );
     FS39_AppendLine( file, Concatenation( "# n = ", String( n ), ": ", String( Length( pairsP ) ), " pairs (P, N): ",
-        String( List( pairsP, x -> x[1] ) ), "; R of order 3^", String( 9 - n ), ", numbers ", String( range ) ) );
-    nsurv := 0; nall := 0;
+        String( List( pairsP, x -> x[1] ) ), "; R of order 3^", String( 9 - n ), ", numbers ", String( range ),
+        "; ", String( Length( resume.done ) ), " groups R finished before" ) );
+    nsurv := resume.nsurv; nall := resume.nall;
     for j in [ range[1] .. Minimum( range[2], NrSmallGroups( 3^( 9 - n ) ) ) ] do
+        if j in resume.done then continue; fi;
         R := SmallGroup( 3^( 9 - n ), j );
         if PClassPGroup( R ) > 2 then continue; fi;
         Ms := FB_MaximalClasses( R, U -> true );
