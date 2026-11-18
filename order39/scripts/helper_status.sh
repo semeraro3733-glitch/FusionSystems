@@ -9,9 +9,6 @@ echo "== runner: $(pgrep -f 'sh scripts/run_units_helper.sh' | wc -l) shell proc
 echo "== in progress:"; for f in "$WORK"/u[0-9]*.txt; do case "$f" in *_codes.txt) continue;; esac; [ -f "$f" ] && echo "   $(basename "$f" .txt): $(wc -l < "$f") lines"; done
 NU=$(wc -l < "$WORK/units.txt"); ND=$(ls "$OUTD"/u*.txt.gz 2>/dev/null | wc -l)
 echo "== units done here: $ND of $NU; floor $(cat "$WORK/floor" 2>/dev/null || echo 1)"
-TOP=$(tac "$WORK/units.txt" | cut -d';' -f1 | while read -r j; do [ -f "$OUTD/u$j.txt.gz" ] || { echo "$j"; break; }; done)
-FL=$(cat "$WORK/floor" 2>/dev/null); FL=${FL:-1}
-[ -n "$TOP" ] && [ "$FL" -gt "$TOP" ] && echo "== WARNING: floor $FL is above the highest unit not done here (u$TOP): the workers take no new units"
 if [ "$ND" -gt 0 ]; then
   zcat "$OUTD"/u*.txt.gz | awk -F';' '{n++; t+=$NF; if ($2=="survive") s++; if ($2=="error") e++} END {printf "== %d groups, %d survive (%.1f%%), %d errors, mean %.2f s per group, %.1f CPU hours\n", n, s, 100*s/n, e, t/n/1000, t/3.6e6}'
 fi
