@@ -230,3 +230,215 @@ FS_Options.autHandleHook := function( X )
     fi;
     return h;
 end;
+
+#############################################################################
+##
+##  The closure candidates of large automorphism groups.
+##
+##  (1) FS_MaxenoughClosureCandidates and FS_RestrictedClosureCandidates of
+##  the package act with W = N_{Aut(P)}(T) on the right cosets of
+##  R = N_W(K) for every closure K, in the permutation model of Aut(P); for
+##  the elementary abelian P of order 5^6 of SmallGroup(5^7,23224) (model of
+##  degree 15624) the 33 coset actions of the row (5,1) took 15 minutes.
+##  Here W is mapped injectively onto its action on a union of its smallest
+##  orbits (FS57_SmallActionOf; the order of the image is checked) and the
+##  coset action is formed there (FS57_CosetData); the cosets and the action
+##  are the same.
+##
+##  (2) In FS_MaxenoughClosureCandidates the candidates are K^w Aut_B(P) for
+##  the cosets R w fixed by Aut_B(P) with N_K(T)^w <= Aut_B(P).  If Aut_B(P)
+##  contains a scalar matrix, every coset is fixed: for 23224 and |Out_F(S)|
+##  = 2 these are about 1.5 * 10^5 candidates.  Let N be the normalizer of
+##  Aut_F(S) in Aut(S) and suppose that every element of N maps P to itself
+##  (P characteristic in S).  For n in N with restriction nP to P, the
+##  fusion system F^n has Aut_{F^n}(S) = Aut_F(S), Aut_{F^n}(P) =
+##  Aut_F(P)^{nP}, and the essential subgroups and automizers of F moved by
+##  n; and (K^w Aut_B(P))^{nP} = K^{w nP} Aut_B(P), where the coset R w nP
+##  is again fixed by Aut_B(P) and satisfies the condition on N_K(T).  So
+##  the candidates of F^n are those of F with the coset R w replaced by
+##  R w nP.  The candidates for the other classes of proto-essential
+##  subgroups are not reduced (the package enumerates them completely, for
+##  the representatives of the classes under Aut_F(S)), so every fusion
+##  system found with all cosets is isomorphic (by an element of N) to one
+##  found with one coset from each orbit of N on the fixed cosets.  Only
+##  these representatives are used (FS57_MaxenoughClosureCandidates).  If
+##  P is not characteristic in S, if another class of proto-essential
+##  subgroups was already reduced for this Borel subgroup, or if the
+##  candidates of P could bound those of another class (FS57_NoBoundFrom),
+##  the package function is used unchanged.
+##
+FS57_SmallActionCache := [];
+FS57_SmallActionOf := function( W )
+    local x, orbs, pts, o, phi;
+    x := First( FS57_SmallActionCache, c -> IsIdenticalObj( c[1], W ) );
+    if x <> fail then return x[2]; fi;
+    orbs := ShallowCopy( Orbits( W, MovedPoints( W ) ) );
+    SortBy( orbs, Length );
+    pts := []; phi := fail;
+    for o in orbs do
+        Append( pts, o );
+        phi := ActionHomomorphism( W, pts, "surjective" );
+        if Size( Image( phi ) ) = Size( W ) then break; fi;
+        phi := fail;
+    od;
+    if phi = fail then phi := IdentityMapping( W ); fi;
+    Add( FS57_SmallActionCache, [ W, phi ] );
+    if Length( FS57_SmallActionCache ) > 8 then Remove( FS57_SmallActionCache, 1 ); fi;
+    return phi;
+end;
+FS57_CosetData := function( W, R )
+    local phi, gW, W1, R1, tr1, hom1, psi, tr;
+    phi := FS57_SmallActionOf( W );
+    gW := GeneratorsOfGroup( W );
+    W1 := Image( phi ); R1 := Image( phi, R );
+    psi := GroupHomomorphismByImagesNC( W1, W, List( gW, g -> ImagesRepresentative( phi, g ) ), gW );
+    tr1 := RightTransversal( W1, R1 );
+    hom1 := ActionHomomorphism( W1, tr1, OnRight );
+    tr := EnumeratorByFunctions( W, rec(
+              ElementNumber := function( e, i ) return ImagesRepresentative( psi, tr1[i] ); end,
+              NumberElement := function( e, x ) return PositionCanonical( tr1, ImagesRepresentative( phi, x ) ); end,
+              Length := e -> Length( tr1 ) ) );
+    return rec( tr := tr, hom := CompositionMapping( hom1, phi ) );
+end;
+# W = N_{Aut(P)}(T) in the model of Aut(P), cached as in the package
+FS57_ClosureW := function( h, T )
+    if not ( IsBound( h.closureNT ) and h.closureNT.T = T ) then
+        h.closureNT := rec( T := T, W := Normalizer( h.model, T ) );
+    fi;
+    return h.closureNT.W;
+end;
+# the closure data of the package, with the coset data of (1)
+FS57_PrepareClosureCosets := function( F0, P, closures )
+    local h, M, T, W, K, d;
+    h := FS_AutHandle( P );
+    M := h.model;
+    if not IsPermGroup( M ) or NrMovedPoints( M ) < 1000 then return; fi;
+    T := FS_AutSubgroup( h, FS_AutSGenerators( F0, P ) );
+    W := FS57_ClosureW( h, T );
+    for K in closures do
+        if Size( K ) = Size( T ) then continue; fi;
+        if HasFSClosureData( K ) then
+            d := FSClosureData( K );
+        else
+            d := rec( R := Normalizer( W, K ), Qs := rec() );
+            SetFSClosureData( K, d );
+        fi;
+        if Index( W, d.R ) > FS_Options.closureCosetBound then return; fi;
+        if not IsBound( d.cosets ) then d.cosets := FS57_CosetData( W, d.R ); fi;
+    od;
+end;
+# is P invariant under Aut(S)?  (cached in the handle of P)
+FS57_IsCharacteristicInS := function( F0, P, h )
+    local hS, pg;
+    if IsBound( h.fs57char ) then return h.fs57char; fi;
+    hS := FS_AutHandle( F0!.S );
+    pg := GeneratorsOfGroup( P );
+    h.fs57char := ForAll( GeneratorsOfGroup( hS.model ), g -> ForAll( pg, x -> ImagesRepresentative( hS.from( g ), x ) in P ) );
+    return h.fs57char;
+end;
+# the restrictions to P (characteristic in S) of the generators of the
+# normalizer of Aut_F(S) in Aut(S), as elements of the model of Aut(P)
+FS57_BorelNormalizerOnP := function( F0, P, h )
+    local hS, NB, pg;
+    hS := FS_AutHandle( F0!.S );
+    NB := FS_AutFSNormalizer( F0 );
+    pg := GeneratorsOfGroup( P );
+    return List( GeneratorsOfGroup( NB ), function( g ) local al;
+                 al := hS.from( g );
+                 return h.to( GroupHomomorphismByImagesNC( P, P, pg, List( pg, x -> ImagesRepresentative( al, x ) ) ) ); end );
+end;
+# The package bounds the candidates of a proto-essential Q which is not
+# "maxenough" by the candidates of the proto-essential subgroups containing
+# a conjugate of N_S(Q) (FS_FusionSystemsForBorel); the candidates of P are
+# reduced only if P contains no N_S(Q) (P is normal in S), so that the lists
+# of the other classes are complete.  The proto-essential subgroups of the
+# current group are recorded by a wrapper of FS_FusionSystemsForBorel.
+FS57_CurrentProto := fail;
+FS57_NoBoundFrom := function( F0, P )
+    local S;
+    if FS57_CurrentProto = fail or not IsBound( FS57_CurrentProto.sreps ) then return false; fi;
+    S := F0!.S;
+    return ForAll( FS57_CurrentProto.sreps, Q -> ( Size( Q ) = Size( P ) and Q = P ) or not IsSubset( P, Normalizer( S, Q ) ) );
+end;
+FS57_FusionSystemsForBorel0 := FS_FusionSystemsForBorel;
+MakeReadWriteGlobal( "FS_FusionSystemsForBorel" );
+FS_FusionSystemsForBorel := function( arg )
+    FS57_CurrentProto := arg[3];
+    return CallFuncList( FS57_FusionSystemsForBorel0, arg );
+end;
+FS57_MaxenoughClosureCandidates0 := FS_MaxenoughClosureCandidates;
+FS57_RestrictedClosureCandidates0 := FS_RestrictedClosureCandidates;
+FS57_ReductionLog := [];
+FS57_MaxenoughClosureCandidates := function( F0, P, closures )
+    local p, h, M, T, AutB, W, nb, res, K, d, imgs, nimgs, fixed, reps, i, w, A, nfix;
+    p := F0!.p;
+    h := FS_AutHandle( P );
+    M := h.model;
+    if not IsPermGroup( M ) or NrMovedPoints( M ) < 1000 then return FS57_MaxenoughClosureCandidates0( F0, P, closures ); fi;
+    # (only one class of proto-essential subgroups of a Borel subgroup is
+    # reduced: the argument needs the complete lists for the others; the
+    # normalizer of Aut_F(S) is formed only if some closure has more than
+    # one fixed coset)
+    if ( IsBound( F0!.fs57reduced ) and not ( Size( F0!.fs57reduced ) = Size( P ) and F0!.fs57reduced = P ) )
+       or not FS57_IsCharacteristicInS( F0, P, h ) or not FS57_NoBoundFrom( F0, P ) then
+        FS57_PrepareClosureCosets( F0, P, closures );
+        return FS57_MaxenoughClosureCandidates0( F0, P, closures );
+    fi;
+    F0!.fs57reduced := P;
+    nb := fail;
+    T := FS_AutSubgroup( h, FS_AutSGenerators( F0, P ) );
+    AutB := FS_AutSubgroup( h, FS_AutBGenerators( F0, P ) );
+    W := FS57_ClosureW( h, T );
+    for K in closures do
+        if Size( K ) = Size( T ) then continue; fi;
+        if not IsSubset( K, T ) then Error( "FS57_MaxenoughClosureCandidates: T is not contained in the closure" ); fi;
+        if HasFSClosureData( K ) then
+            d := FSClosureData( K );
+        else
+            d := rec( R := Normalizer( W, K ), Qs := rec() );
+            SetFSClosureData( K, d );
+        fi;
+        if not IsBound( d.NKT ) then d.NKT := Normalizer( K, T ); fi;
+        if Index( W, d.R ) > FS_Options.closureCosetBound then return fail; fi;
+        if not IsBound( d.cosets ) then d.cosets := FS57_CosetData( W, d.R ); fi;
+    od;
+    res := []; nfix := 0;
+    for K in closures do
+        if Size( K ) = Size( T ) then continue; fi;
+        d := FSClosureData( K );
+        if Size( AutB ) mod Size( d.NKT ) <> 0 then continue; fi;
+        imgs := List( GeneratorsOfGroup( AutB ), g -> ImagesRepresentative( d.cosets.hom, g ) );
+        fixed := Filtered( [ 1 .. Length( d.cosets.tr ) ], i -> ForAll( imgs, g -> i^g = i ) );
+        if Length( fixed ) = 0 then continue; fi;
+        nfix := nfix + Length( fixed );
+        if Length( fixed ) = 1 then
+            reps := fixed;
+        else
+            if nb = fail then nb := FS57_BorelNormalizerOnP( F0, P, h ); fi;
+            nimgs := List( nb, g -> ImagesRepresentative( d.cosets.hom, g ) );
+            reps := List( Orbits( Group( nimgs, () ), fixed ), o -> o[1] );
+        fi;
+        for i in reps do
+            w := d.cosets.tr[i];
+            if not ForAll( GeneratorsOfGroup( d.NKT ), g -> g^w in AutB ) then continue; fi;
+            A := ClosureGroup( ConjugateGroup( K, w ), AutB );
+            if Size( A ) * Size( d.NKT ) <> Size( K ) * Size( AutB ) then
+                Error( "FS57_MaxenoughClosureCandidates: |K^w Aut_B(P)| is not |K| |Aut_B(P)| / |N_K(T)|" );
+            fi;
+            if ForAny( res, X -> Size( X ) = Size( A ) and X = A ) then continue; fi;
+            if not HasFSSylowNormalizer( A ) then SetFSSylowNormalizer( A, AutB ); fi;
+            Add( res, A );
+        od;
+    od;
+    Add( FS57_ReductionLog, [ Size( P ), nfix, Length( res ) ] );
+    Info( InfoFusionSystems, 2, "FS57_MaxenoughClosureCandidates: ", Length( closures ), " closures, ", nfix,
+          " fixed cosets, ", Length( res ), " candidates with N_A(T) = Aut_B(P) up to the normalizer of Aut_F(S)" );
+    return res;
+end;
+MakeReadWriteGlobal( "FS_MaxenoughClosureCandidates" );
+MakeReadWriteGlobal( "FS_RestrictedClosureCandidates" );
+FS_MaxenoughClosureCandidates := FS57_MaxenoughClosureCandidates;
+FS_RestrictedClosureCandidates := function( F0, P, closures, restr )
+    FS57_PrepareClosureCosets( F0, P, closures );
+    return FS57_RestrictedClosureCandidates0( F0, P, closures, restr );
+end;

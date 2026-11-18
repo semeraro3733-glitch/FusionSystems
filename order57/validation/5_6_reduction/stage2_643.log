@@ -1,0 +1,26 @@
+# Stage 2 for SmallGroup(15625,643)
+# 4 candidate essential subgroups from Stage 1a, orders [ 3125, 3125, 625, 125 ]
+# 4 Aut(S)-classes (4 S-classes) of proto-essential subgroups of orders [ 3125, 3125, 625, 125 ] with [ 6, 2, 1, 1 ] candidates/closures
+# 15 Borel subgroups, 0 of them in the checkpoint (setup 303531 ms)
+# Borel 1/15 (|Out_F(S)| = 1): 0 systems (0 ms)
+# Borel 2/15 (|Out_F(S)| = 2): 0 systems (1697 ms)
+# Borel 3/15 (|Out_F(S)| = 2): 0 systems (29 ms)
+# Borel 4/15 (|Out_F(S)| = 2): 0 systems (57 ms)
+# Borel 5/15 (|Out_F(S)| = 4): 0 systems (211 ms)
+# Borel 6/15 (|Out_F(S)| = 4): 0 systems (42 ms)
+# Borel 7/15 (|Out_F(S)| = 4): 0 systems (367 ms)
+# Borel 8/15 (|Out_F(S)| = 4): 0 systems (44 ms)
+# Borel 9/15 (|Out_F(S)| = 4): 0 systems (41 ms)
+# Borel 10/15 (|Out_F(S)| = 4): 0 systems (77 ms)
+# Borel 11/15 (|Out_F(S)| = 4): 0 systems (273 ms)
+# Borel 12/15 (|Out_F(S)| = 8): 1 systems (7073 ms)
+# Borel 13/15 (|Out_F(S)| = 8): 0 systems (122 ms)
+# Borel 14/15 (|Out_F(S)| = 8): 0 systems (343 ms)
+# Borel 15/15 (|Out_F(S)| = 16): 4 systems (17850 ms)
+# 5 fusion systems (331757 ms); systems rejected only by the complete saturation test in this run: 0
+F: |Out_F(S)| = 8 (C4 x C2); essentials: 5^{1+4}_+ (extraspecial, #75) [1 S-class(es), N:E=5, Out_F(E) = (((C2 x Q8) : C2) : C5) : C4 of order 640]; 5^5 (|Z|=25, cl 3, exp 5, rank 2, #3) [1 S-class(es), N:E=5, Out_F(E) = SL(2,5) : C2 of order 240]
+F: |Out_F(S)| = 16 (C4 x C4); essentials: 5^{1+4}_+ (extraspecial, #75) [1 S-class(es), N:E=5, Out_F(E) = ((((C2 x Q8) : C2) : C5) : C4) : C2 of order 1280]; 5^5 (|Z|=25, cl 3, exp 5, rank 2, #3) [1 S-class(es), N:E=5, Out_F(E) = GL(2,5) of order 480]
+F: |Out_F(S)| = 16 (C4 x C4); essentials: 5^{1+4}_+ (extraspecial, #75) [1 S-class(es), N:E=5, Out_F(E) = SL(2,9) : C4 of order 2880]; 5^5 (|Z|=25, cl 3, exp 5, rank 2, #3) [1 S-class(es), N:E=5, Out_F(E) = GL(2,5) of order 480]
+F: |Out_F(S)| = 16 (C4 x C4); essentials: 5^{1+4}_+ (extraspecial, #75) [1 S-class(es), N:E=5, Out_F(E) = (C2 . ((C2 x C2 x C2 x C2) : A5)) : C4 of order 7680]; 5^5 (|Z|=25, cl 3, exp 5, rank 2, #3) [1 S-class(es), N:E=5, Out_F(E) = GL(2,5) of order 480]
+F: |Out_F(S)| = 16 (C4 x C4); essentials: 5^{1+4}_+ (extraspecial, #75) [1 S-class(es), N:E=5, Out_F(E) = GL(2,5) of order 480]; 5^5 (|Z|=25, cl 3, exp 5, rank 2, #3) [1 S-class(es), N:E=5, Out_F(E) = GL(2,5) of order 480]
+DONE

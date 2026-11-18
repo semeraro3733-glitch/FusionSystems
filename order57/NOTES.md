@@ -80,13 +80,31 @@ wrapper /usr/local/bin/gap).
    identification of the systems found.
 3. Commit and push regularly (branch claude/order57).
 
-## Stage 2: separate runs (18 Nov)
+## Stage 2: notes (18 Nov)
 
-* 13432 needs more than 3 GB (GAP: "reached the pre-set memory limit" in
-  TryPcgsPermGroup after the proto-essential subgroups, attempts 2 and 3);
-  it is in logs/stage2_timeout.txt and runs separately since 19:40:
-  `MEM=4500m SEED=1 timeout 14400 sh scripts/run_stage2.sh 13432`
-  (not restarted by resume.sh).  Meanwhile `logs/sweep_nproc` (= 1) limits
-  the sweep to one process (remove the file when 13432 is done).
-* The sweep now drops duplicate ids (13432 had two "survive" lines) and
+* 13432 exceeded 3 GB and then 4.5 GB in the quotient Aut(P) -> Out(P) of
+  the package for P = UT_3(25) (handle of ../order76/scripts/aut_heisenberg.g).
+  Fix (19:55): `FS57_HeisenbergOutData` in stage2.g builds Out(P) from the
+  action on the Inn(P)-classes of complements of Z(P) in the 26 abelian
+  subgroups of order 5^4 (650 points) and on P/Z(P) - 0 (624 points); 7 s,
+  and the closures agree with the earlier run of 13414 (1 closure of
+  Out/O_5, 2 of Out(P)).  13414 and 13432 run again in the sweep.
+* `logs/sweep_nproc` (if present) limits the number of processes of the
+  sweep; the sweep drops duplicate ids (13432 had two "survive" lines);
   run_stage2.sh keeps the log of the previous attempt (`.run.prev`).
+* Killing an attempt's `sh -c` (child of xargs) stops xargs from starting
+  new groups; kill only the gap process of an attempt.
+* 23224 (= C5 wr C5 x C5, abelian A = 5^6 of index 5, row (5,1) with 33
+  closures): the coset actions of the package (FS_MaxenoughClosureCandidates)
+  took 15 minutes and more than 3 GB, and for Borel subgroups whose
+  restriction to A contains scalars every coset is fixed (about 10^5
+  candidates).  Fix (stage2.g, 18 Nov 22:50): (1) coset actions in a small
+  faithful representation of W = N_{Aut(P)}(T); (2) for a characteristic
+  proto-essential P (one class per Borel, and not if P contains N_S(Q) for
+  another proto-essential Q) only one fixed coset per orbit of the
+  normalizer of Aut_F(S) in Aut(S) (argument in the header).  Regression:
+  the 15 groups of order 5^6 with reference systems give the same
+  signatures (logs/check_reduction.txt, validation/5_6_reduction/).  A test
+  run of 23224 found 29 systems in 16 minutes; the official run started at
+  22:50 (`MEM=4g SEED=1 timeout 10800 sh scripts/run_stage2.sh 23224`, not
+  restarted by resume.sh; if it is lost, remove nothing, just run it again).
