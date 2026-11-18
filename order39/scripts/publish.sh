@@ -60,7 +60,7 @@ for f in order39/pclass2/fibre/a2.txt order39/pclass2/fibre/a2_groups.txt order3
          order39/pclass2/fibre/n8_direct.txt order39/pclass2/fibre/n8_direct_groups.txt; do
   [ -f "$f" ] && git add -f "$f"
 done
-git add order39/README.md order39/HELPERS.md order39/logs/snapshot order39/data order39/scripts .gitignore
+git add order39/README.md order39/RESULTS.md order39/HELPERS.md order39/logs/snapshot order39/data order39/scripts .gitignore
 if git diff --cached --quiet; then echo "nothing to commit"; else
   git commit -q -m "$MSG
 
