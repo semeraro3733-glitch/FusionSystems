@@ -501,3 +501,11 @@
 15802;reject;|Aut(S)|=19531250;|Aut:O^p|=625;no proto-essential subgroup compatible with Aut(S) (R7);[625,25,true,true,4,5];classes 5->5;8272
 16244;reject;|Aut(S)|=19531250;|Aut:O^p|=625;no proto-essential subgroup compatible with Aut(S) (R7);[625,25,true,true,4,5];classes 5->5;8099
 16606;reject;|Aut(S)|=19531250;|Aut:O^p|=625;no proto-essential subgroup compatible with Aut(S) (R7);[625,25,true,true,4,5];classes 5->5;7999
+17584;reject;|Aut(S)|=97656250000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;15641
+17585;reject;|Aut(S)|=4882812500;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;16072
+17586;reject;|Aut(S)|=48828125000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;16196
+17587;reject;|Aut(S)|=48828125000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;16109
+19480;survive;|Aut(S)|=15625000000;|Aut:O^p|=5;[15625,5,false,false,4,1][15625,5,false,true,4,1][3125,5,false,true,4,1];classes 3->3;7013
+19513;survive;|Aut(S)|=78125000000;|Aut:O^p|=1;[15625,5,false,false,5,1][15625,5,false,false,4,1][3125,5,true,true,5,1];classes 3->3;22108
+19518;reject;|Aut(S)|=19531250000;|Aut:O^p|=1;no proto-essential subgroup compatible with Aut(S) (R7);[15625,5,false,false,5,1][3125,5,true,true,5,1];classes 2->2;16349
+19751;survive;|Aut(S)|=781250000;|Aut:O^p|=25;[15625,5,false,false,4,1][15625,5,false,false,4,1][3125,5,false,true,4,1];classes 3->3;6689

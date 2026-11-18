@@ -17581,6 +17581,10 @@
 17581;reject;no candidate essential subgroup
 17582;reject;no candidate essential subgroup
 17583;reject;no candidate essential subgroup
+17584;survive;[ 125, 3, 3, 25, 625, 625 ];[15625,5,C5,false,false,5,34875000000000000][3125,5,C5,true,true,5,226614960000000000]
+17585;survive;[ 125, 3, 3, 25, 625, 625 ];[15625,5,C5,false,false,5,34875000000000000][3125,5,C5,true,true,5,226614960000000000]
+17586;survive;[ 125, 3, 3, 25, 625, 625 ];[15625,5,C5,false,false,5,34875000000000000][3125,5,C5,true,true,5,226614960000000000]
+17587;survive;[ 125, 3, 3, 25, 625, 625 ];[15625,5,C5,false,false,5,34875000000000000][3125,5,C5,true,true,5,226614960000000000]
 17588;reject;characteristic subgroup of order 25 in all candidates
 17589;reject;characteristic subgroup of order 25 in all candidates
 17590;reject;characteristic subgroup of order 25 in all candidates
@@ -19473,6 +19477,7 @@
 19477;reject;no candidate essential subgroup
 19478;reject;characteristic subgroup of order 25 in all candidates
 19479;reject;no candidate essential subgroup
+19480;survive;[ 625, 3, 3, 25, 25, 625 ];[15625,5,C5,false,false,4,375000000000][15625,5,C5,false,true,4,56250000000000][3125,5,C5,false,true,4,465000000000]
 19481;reject;characteristic subgroup of order 625 in all candidates
 19482;reject;characteristic subgroup of order 5 in all candidates (automorphisms)
 19483;reject;no candidate essential subgroup
@@ -19505,10 +19510,12 @@
 19510;reject;no candidate essential subgroup
 19511;reject;characteristic subgroup of order 5 in all candidates
 19512;reject;no candidate essential subgroup
+19513;survive;[ 125, 3, 3, 25, 125, 625 ];[15625,5,C5,false,false,5,34875000000000000][15625,5,C5,false,false,4,9375000000000][3125,5,C5,true,true,5,226614960000000000]
 19514;reject;characteristic subgroup of order 3125 in all candidates (automorphisms)
 19515;reject;characteristic subgroup of order 125 in all candidates
 19516;reject;characteristic subgroup of order 5 in all candidates
 19517;reject;characteristic subgroup of order 5 in all candidates
+19518;survive;[ 25, 3, 3, 25, 125, 625 ];[15625,5,C5,false,false,5,34875000000000000][3125,5,C5,true,true,5,226614960000000000]
 19519;reject;characteristic subgroup of order 5 in all candidates
 19520;reject;characteristic subgroup of order 5 in all candidates
 19521;reject;characteristic subgroup of order 5 in all candidates
@@ -19740,6 +19747,7 @@
 19748;reject;no candidate essential subgroup
 19749;reject;characteristic subgroup of order 625 in all candidates (automorphisms)
 19750;reject;no candidate essential subgroup
+19751;survive;[ 125, 3, 3, 25, 125, 625 ];[15625,5,C5,false,false,4,375000000000][15625,5,C5,false,false,4,2343750000000][3125,5,C5,false,true,4,465000000000]
 19752;reject;characteristic subgroup of order 5 in all candidates (automorphisms)
 19753;reject;characteristic subgroup of order 5 in all candidates (automorphisms)
 19754;reject;characteristic subgroup of order 625 in all candidates
@@ -31345,13 +31353,2593 @@
 31635;reject;no candidate essential subgroup
 31636;reject;no candidate essential subgroup
 31637;reject;no candidate essential subgroup
+31638;reject;no candidate essential subgroup
 31639;reject;no candidate essential subgroup
+31640;reject;no candidate essential subgroup
 31641;reject;no candidate essential subgroup
+31642;reject;no candidate essential subgroup
 31643;reject;no candidate essential subgroup
+31644;reject;no candidate essential subgroup
 31645;reject;no candidate essential subgroup
+31646;reject;no candidate essential subgroup
 31647;reject;characteristic subgroup of order 25 in all candidates
+31648;reject;no candidate essential subgroup
 31649;reject;no candidate essential subgroup
+31650;reject;no candidate essential subgroup
 31651;reject;no candidate essential subgroup
+31652;reject;no candidate essential subgroup
 31653;reject;no candidate essential subgroup
+31654;reject;no candidate essential subgroup
 31655;reject;no candidate essential subgroup
+31656;reject;no candidate essential subgroup
 31657;reject;no candidate essential subgroup
+31658;reject;no candidate essential subgroup
+31659;reject;no candidate essential subgroup
+31660;reject;no candidate essential subgroup
+31661;reject;no candidate essential subgroup
+31662;reject;characteristic subgroup of order 25 in all candidates
+31663;reject;no candidate essential subgroup
+31664;reject;no candidate essential subgroup
+31665;reject;no candidate essential subgroup
+31666;reject;no candidate essential subgroup
+31667;reject;no candidate essential subgroup
+31668;reject;no candidate essential subgroup
+31669;reject;no candidate essential subgroup
+31670;reject;no candidate essential subgroup
+31671;reject;no candidate essential subgroup
+31672;reject;no candidate essential subgroup
+31673;reject;no candidate essential subgroup
+31674;reject;no candidate essential subgroup
+31675;reject;no candidate essential subgroup
+31676;reject;no candidate essential subgroup
+31677;reject;characteristic subgroup of order 25 in all candidates
+31678;reject;no candidate essential subgroup
+31679;reject;no candidate essential subgroup
+31680;reject;no candidate essential subgroup
+31681;reject;no candidate essential subgroup
+31682;reject;no candidate essential subgroup
+31683;reject;no candidate essential subgroup
+31684;reject;no candidate essential subgroup
+31685;reject;no candidate essential subgroup
+31686;reject;no candidate essential subgroup
+31687;reject;no candidate essential subgroup
+31688;reject;no candidate essential subgroup
+31689;reject;no candidate essential subgroup
+31690;reject;no candidate essential subgroup
+31691;reject;no candidate essential subgroup
+31692;reject;characteristic subgroup of order 25 in all candidates
+31693;reject;no candidate essential subgroup
+31694;reject;characteristic subgroup of order 25 in all candidates
+31695;reject;no candidate essential subgroup
+31696;reject;no candidate essential subgroup
+31697;reject;no candidate essential subgroup
+31698;reject;no candidate essential subgroup
+31699;reject;no candidate essential subgroup
+31700;reject;no candidate essential subgroup
+31701;reject;no candidate essential subgroup
+31702;reject;no candidate essential subgroup
+31703;reject;no candidate essential subgroup
+31704;reject;characteristic subgroup of order 25 in all candidates
+31705;reject;no candidate essential subgroup
+31706;reject;no candidate essential subgroup
+31707;reject;no candidate essential subgroup
+31708;reject;no candidate essential subgroup
+31709;reject;no candidate essential subgroup
+31710;reject;no candidate essential subgroup
+31711;reject;no candidate essential subgroup
+31712;reject;no candidate essential subgroup
+31713;reject;no candidate essential subgroup
+31714;reject;no candidate essential subgroup
+31715;reject;no candidate essential subgroup
+31716;reject;no candidate essential subgroup
+31717;reject;no candidate essential subgroup
+31718;reject;no candidate essential subgroup
+31719;reject;no candidate essential subgroup
+31720;reject;no candidate essential subgroup
+31721;reject;no candidate essential subgroup
+31722;reject;no candidate essential subgroup
+31723;reject;no candidate essential subgroup
+31724;reject;no candidate essential subgroup
+31725;reject;no candidate essential subgroup
+31726;reject;no candidate essential subgroup
+31727;reject;no candidate essential subgroup
+31728;reject;no candidate essential subgroup
+31729;reject;no candidate essential subgroup
+31730;reject;no candidate essential subgroup
+31731;reject;no candidate essential subgroup
+31732;reject;no candidate essential subgroup
+31733;reject;no candidate essential subgroup
+31734;reject;no candidate essential subgroup
+31735;reject;no candidate essential subgroup
+31736;reject;no candidate essential subgroup
+31737;reject;no candidate essential subgroup
+31738;reject;no candidate essential subgroup
+31739;reject;no candidate essential subgroup
+31740;reject;no candidate essential subgroup
+31741;reject;no candidate essential subgroup
+31742;reject;no candidate essential subgroup
+31743;reject;no candidate essential subgroup
+31744;reject;no candidate essential subgroup
+31745;reject;no candidate essential subgroup
+31746;reject;no candidate essential subgroup
+31747;reject;no candidate essential subgroup
+31748;reject;no candidate essential subgroup
+31749;reject;no candidate essential subgroup
+31750;reject;no candidate essential subgroup
+31751;reject;no candidate essential subgroup
+31752;reject;no candidate essential subgroup
+31753;reject;no candidate essential subgroup
+31754;reject;no candidate essential subgroup
+31755;reject;no candidate essential subgroup
+31756;reject;no candidate essential subgroup
+31757;reject;no candidate essential subgroup
+31758;reject;no candidate essential subgroup
+31759;reject;no candidate essential subgroup
+31760;reject;no candidate essential subgroup
+31761;reject;no candidate essential subgroup
+31762;reject;no candidate essential subgroup
+31763;reject;no candidate essential subgroup
+31764;reject;no candidate essential subgroup
+31765;reject;no candidate essential subgroup
+31766;reject;no candidate essential subgroup
+31767;reject;no candidate essential subgroup
+31768;reject;no candidate essential subgroup
+31769;reject;no candidate essential subgroup
+31770;reject;no candidate essential subgroup
+31771;reject;no candidate essential subgroup
+31772;reject;no candidate essential subgroup
+31773;reject;no candidate essential subgroup
+31774;reject;no candidate essential subgroup
+31775;reject;no candidate essential subgroup
+31776;reject;no candidate essential subgroup
+31777;reject;no candidate essential subgroup
+31778;reject;no candidate essential subgroup
+31779;reject;no candidate essential subgroup
+31780;reject;no candidate essential subgroup
+31781;reject;no candidate essential subgroup
+31782;reject;no candidate essential subgroup
+31783;reject;no candidate essential subgroup
+31784;reject;no candidate essential subgroup
+31785;reject;no candidate essential subgroup
+31786;reject;no candidate essential subgroup
+31787;reject;no candidate essential subgroup
+31788;reject;no candidate essential subgroup
+31789;reject;no candidate essential subgroup
+31790;reject;no candidate essential subgroup
+31791;reject;no candidate essential subgroup
+31792;reject;no candidate essential subgroup
+31793;reject;no candidate essential subgroup
+31794;reject;no candidate essential subgroup
+31795;reject;no candidate essential subgroup
+31796;reject;no candidate essential subgroup
+31797;reject;no candidate essential subgroup
+31798;reject;no candidate essential subgroup
+31799;reject;no candidate essential subgroup
+31800;reject;no candidate essential subgroup
+31801;reject;no candidate essential subgroup
+31802;reject;no candidate essential subgroup
+31803;reject;no candidate essential subgroup
+31804;reject;no candidate essential subgroup
+31805;reject;no candidate essential subgroup
+31806;reject;no candidate essential subgroup
+31807;reject;no candidate essential subgroup
+31808;reject;no candidate essential subgroup
+31809;reject;no candidate essential subgroup
+31810;reject;no candidate essential subgroup
+31811;reject;no candidate essential subgroup
+31812;reject;no candidate essential subgroup
+31813;reject;no candidate essential subgroup
+31814;reject;no candidate essential subgroup
+31815;reject;no candidate essential subgroup
+31816;reject;no candidate essential subgroup
+31817;reject;no candidate essential subgroup
+31818;reject;no candidate essential subgroup
+31819;reject;no candidate essential subgroup
+31820;reject;no candidate essential subgroup
+31821;reject;no candidate essential subgroup
+31822;reject;no candidate essential subgroup
+31823;reject;no candidate essential subgroup
+31824;reject;no candidate essential subgroup
+31825;reject;no candidate essential subgroup
+31826;reject;no candidate essential subgroup
+31827;reject;no candidate essential subgroup
+31828;reject;no candidate essential subgroup
+31829;reject;no candidate essential subgroup
+31830;reject;no candidate essential subgroup
+31831;reject;no candidate essential subgroup
+31832;reject;no candidate essential subgroup
+31833;reject;no candidate essential subgroup
+31834;reject;no candidate essential subgroup
+31835;reject;no candidate essential subgroup
+31836;reject;no candidate essential subgroup
+31837;reject;no candidate essential subgroup
+31838;reject;no candidate essential subgroup
+31839;reject;no candidate essential subgroup
+31840;reject;no candidate essential subgroup
+31841;reject;no candidate essential subgroup
+31842;reject;no candidate essential subgroup
+31843;reject;no candidate essential subgroup
+31844;reject;no candidate essential subgroup
+31845;reject;no candidate essential subgroup
+31846;reject;no candidate essential subgroup
+31847;reject;no candidate essential subgroup
+31848;reject;no candidate essential subgroup
+31849;reject;no candidate essential subgroup
+31850;reject;no candidate essential subgroup
+31851;reject;no candidate essential subgroup
+31852;reject;no candidate essential subgroup
+31853;reject;no candidate essential subgroup
+31854;reject;no candidate essential subgroup
+31855;reject;no candidate essential subgroup
+31856;reject;no candidate essential subgroup
+31857;reject;no candidate essential subgroup
+31858;reject;no candidate essential subgroup
+31859;reject;no candidate essential subgroup
+31860;reject;no candidate essential subgroup
+31861;reject;no candidate essential subgroup
+31862;reject;no candidate essential subgroup
+31863;reject;no candidate essential subgroup
+31864;reject;no candidate essential subgroup
+31865;reject;no candidate essential subgroup
+31866;reject;no candidate essential subgroup
+31867;reject;no candidate essential subgroup
+31868;reject;no candidate essential subgroup
+31869;reject;no candidate essential subgroup
+31870;reject;no candidate essential subgroup
+31871;reject;no candidate essential subgroup
+31872;reject;no candidate essential subgroup
+31873;reject;no candidate essential subgroup
+31874;reject;no candidate essential subgroup
+31875;reject;no candidate essential subgroup
+31876;reject;no candidate essential subgroup
+31877;reject;no candidate essential subgroup
+31878;reject;no candidate essential subgroup
+31879;reject;no candidate essential subgroup
+31880;reject;no candidate essential subgroup
+31881;reject;no candidate essential subgroup
+31882;reject;no candidate essential subgroup
+31883;reject;no candidate essential subgroup
+31884;reject;no candidate essential subgroup
+31885;reject;no candidate essential subgroup
+31886;reject;no candidate essential subgroup
+31887;reject;no candidate essential subgroup
+31888;reject;no candidate essential subgroup
+31889;reject;no candidate essential subgroup
+31890;reject;no candidate essential subgroup
+31891;reject;no candidate essential subgroup
+31892;reject;no candidate essential subgroup
+31893;reject;no candidate essential subgroup
+31894;reject;no candidate essential subgroup
+31895;reject;no candidate essential subgroup
+31896;reject;no candidate essential subgroup
+31897;reject;no candidate essential subgroup
+31898;reject;no candidate essential subgroup
+31899;reject;no candidate essential subgroup
+31900;reject;no candidate essential subgroup
+31901;reject;no candidate essential subgroup
+31902;reject;no candidate essential subgroup
+31903;reject;no candidate essential subgroup
+31904;reject;no candidate essential subgroup
+31905;reject;no candidate essential subgroup
+31906;reject;no candidate essential subgroup
+31907;reject;no candidate essential subgroup
+31908;reject;no candidate essential subgroup
+31909;reject;no candidate essential subgroup
+31910;reject;no candidate essential subgroup
+31911;reject;no candidate essential subgroup
+31912;reject;no candidate essential subgroup
+31913;reject;no candidate essential subgroup
+31914;reject;no candidate essential subgroup
+31915;reject;no candidate essential subgroup
+31916;reject;no candidate essential subgroup
+31917;reject;no candidate essential subgroup
+31918;reject;no candidate essential subgroup
+31919;reject;no candidate essential subgroup
+31920;reject;no candidate essential subgroup
+31921;reject;no candidate essential subgroup
+31922;reject;no candidate essential subgroup
+31923;reject;no candidate essential subgroup
+31924;reject;no candidate essential subgroup
+31925;reject;no candidate essential subgroup
+31926;reject;no candidate essential subgroup
+31927;reject;no candidate essential subgroup
+31928;reject;no candidate essential subgroup
+31929;reject;no candidate essential subgroup
+31930;reject;no candidate essential subgroup
+31931;reject;no candidate essential subgroup
+31932;reject;no candidate essential subgroup
+31933;reject;no candidate essential subgroup
+31934;reject;no candidate essential subgroup
+31935;reject;no candidate essential subgroup
+31936;reject;no candidate essential subgroup
+31937;reject;no candidate essential subgroup
+31938;reject;no candidate essential subgroup
+31939;reject;no candidate essential subgroup
+31940;reject;no candidate essential subgroup
+31941;reject;no candidate essential subgroup
+31942;reject;no candidate essential subgroup
+31943;reject;no candidate essential subgroup
+31944;reject;no candidate essential subgroup
+31945;reject;no candidate essential subgroup
+31946;reject;no candidate essential subgroup
+31947;reject;no candidate essential subgroup
+31948;reject;no candidate essential subgroup
+31949;reject;no candidate essential subgroup
+31950;reject;no candidate essential subgroup
+31951;reject;no candidate essential subgroup
+31952;reject;no candidate essential subgroup
+31953;reject;no candidate essential subgroup
+31954;reject;no candidate essential subgroup
+31955;reject;no candidate essential subgroup
+31956;reject;no candidate essential subgroup
+31957;reject;no candidate essential subgroup
+31958;reject;no candidate essential subgroup
+31959;reject;no candidate essential subgroup
+31960;reject;no candidate essential subgroup
+31961;reject;no candidate essential subgroup
+31962;reject;no candidate essential subgroup
+31963;reject;no candidate essential subgroup
+31964;reject;no candidate essential subgroup
+31965;reject;no candidate essential subgroup
+31966;reject;no candidate essential subgroup
+31967;reject;no candidate essential subgroup
+31968;reject;no candidate essential subgroup
+31969;reject;no candidate essential subgroup
+31970;reject;no candidate essential subgroup
+31971;reject;no candidate essential subgroup
+31972;reject;no candidate essential subgroup
+31973;reject;no candidate essential subgroup
+31974;reject;no candidate essential subgroup
+31975;reject;no candidate essential subgroup
+31976;reject;no candidate essential subgroup
+31977;reject;no candidate essential subgroup
+31978;reject;no candidate essential subgroup
+31979;reject;no candidate essential subgroup
+31980;reject;no candidate essential subgroup
+31981;reject;no candidate essential subgroup
+31982;reject;no candidate essential subgroup
+31983;reject;no candidate essential subgroup
+31984;reject;no candidate essential subgroup
+31985;reject;no candidate essential subgroup
+31986;reject;no candidate essential subgroup
+31987;reject;no candidate essential subgroup
+31988;reject;no candidate essential subgroup
+31989;reject;no candidate essential subgroup
+31990;reject;no candidate essential subgroup
+31991;reject;no candidate essential subgroup
+31992;reject;no candidate essential subgroup
+31993;reject;no candidate essential subgroup
+31994;reject;no candidate essential subgroup
+31995;reject;no candidate essential subgroup
+31996;reject;no candidate essential subgroup
+31997;reject;no candidate essential subgroup
+31998;reject;no candidate essential subgroup
+31999;reject;no candidate essential subgroup
+32000;reject;no candidate essential subgroup
+32001;reject;no candidate essential subgroup
+32002;reject;no candidate essential subgroup
+32003;reject;no candidate essential subgroup
+32004;reject;no candidate essential subgroup
+32005;reject;no candidate essential subgroup
+32006;reject;no candidate essential subgroup
+32007;reject;no candidate essential subgroup
+32008;reject;no candidate essential subgroup
+32009;reject;no candidate essential subgroup
+32010;reject;no candidate essential subgroup
+32011;reject;no candidate essential subgroup
+32012;reject;no candidate essential subgroup
+32013;reject;no candidate essential subgroup
+32014;reject;no candidate essential subgroup
+32015;reject;no candidate essential subgroup
+32016;reject;no candidate essential subgroup
+32017;reject;no candidate essential subgroup
+32018;reject;no candidate essential subgroup
+32019;reject;no candidate essential subgroup
+32020;reject;no candidate essential subgroup
+32021;reject;no candidate essential subgroup
+32022;reject;no candidate essential subgroup
+32023;reject;no candidate essential subgroup
+32024;reject;no candidate essential subgroup
+32025;reject;no candidate essential subgroup
+32026;reject;no candidate essential subgroup
+32027;reject;no candidate essential subgroup
+32028;reject;no candidate essential subgroup
+32029;reject;no candidate essential subgroup
+32030;reject;no candidate essential subgroup
+32031;reject;no candidate essential subgroup
+32032;reject;no candidate essential subgroup
+32033;reject;no candidate essential subgroup
+32034;reject;no candidate essential subgroup
+32035;reject;no candidate essential subgroup
+32036;reject;no candidate essential subgroup
+32037;reject;no candidate essential subgroup
+32038;reject;no candidate essential subgroup
+32039;reject;no candidate essential subgroup
+32040;reject;no candidate essential subgroup
+32041;reject;no candidate essential subgroup
+32042;reject;no candidate essential subgroup
+32043;reject;no candidate essential subgroup
+32044;reject;no candidate essential subgroup
+32045;reject;no candidate essential subgroup
+32046;reject;no candidate essential subgroup
+32047;reject;no candidate essential subgroup
+32048;reject;no candidate essential subgroup
+32049;reject;no candidate essential subgroup
+32050;reject;no candidate essential subgroup
+32051;reject;no candidate essential subgroup
+32052;reject;no candidate essential subgroup
+32053;reject;no candidate essential subgroup
+32054;reject;no candidate essential subgroup
+32055;reject;no candidate essential subgroup
+32056;reject;no candidate essential subgroup
+32057;reject;no candidate essential subgroup
+32058;reject;no candidate essential subgroup
+32059;reject;no candidate essential subgroup
+32060;reject;no candidate essential subgroup
+32061;reject;no candidate essential subgroup
+32062;reject;no candidate essential subgroup
+32063;reject;no candidate essential subgroup
+32064;reject;no candidate essential subgroup
+32065;reject;no candidate essential subgroup
+32066;reject;no candidate essential subgroup
+32067;reject;no candidate essential subgroup
+32068;reject;no candidate essential subgroup
+32069;reject;no candidate essential subgroup
+32070;reject;no candidate essential subgroup
+32071;reject;no candidate essential subgroup
+32072;reject;no candidate essential subgroup
+32073;reject;no candidate essential subgroup
+32074;reject;no candidate essential subgroup
+32075;reject;no candidate essential subgroup
+32076;reject;no candidate essential subgroup
+32077;reject;no candidate essential subgroup
+32078;reject;no candidate essential subgroup
+32079;reject;no candidate essential subgroup
+32080;reject;no candidate essential subgroup
+32081;reject;no candidate essential subgroup
+32082;reject;no candidate essential subgroup
+32083;reject;no candidate essential subgroup
+32084;reject;no candidate essential subgroup
+32085;reject;no candidate essential subgroup
+32086;reject;no candidate essential subgroup
+32087;reject;no candidate essential subgroup
+32088;reject;no candidate essential subgroup
+32089;reject;no candidate essential subgroup
+32090;reject;no candidate essential subgroup
+32091;reject;no candidate essential subgroup
+32092;reject;no candidate essential subgroup
+32093;reject;no candidate essential subgroup
+32094;reject;no candidate essential subgroup
+32095;reject;no candidate essential subgroup
+32096;reject;no candidate essential subgroup
+32097;reject;no candidate essential subgroup
+32098;reject;no candidate essential subgroup
+32099;reject;no candidate essential subgroup
+32100;reject;no candidate essential subgroup
+32101;reject;no candidate essential subgroup
+32102;reject;no candidate essential subgroup
+32103;reject;no candidate essential subgroup
+32104;reject;no candidate essential subgroup
+32105;reject;no candidate essential subgroup
+32106;reject;no candidate essential subgroup
+32107;reject;no candidate essential subgroup
+32108;reject;no candidate essential subgroup
+32109;reject;no candidate essential subgroup
+32110;reject;no candidate essential subgroup
+32111;reject;no candidate essential subgroup
+32112;reject;no candidate essential subgroup
+32113;reject;no candidate essential subgroup
+32114;reject;no candidate essential subgroup
+32115;reject;no candidate essential subgroup
+32116;reject;no candidate essential subgroup
+32117;reject;no candidate essential subgroup
+32118;reject;no candidate essential subgroup
+32119;reject;no candidate essential subgroup
+32120;reject;no candidate essential subgroup
+32121;reject;no candidate essential subgroup
+32122;reject;no candidate essential subgroup
+32123;reject;no candidate essential subgroup
+32124;reject;no candidate essential subgroup
+32125;reject;no candidate essential subgroup
+32126;reject;no candidate essential subgroup
+32127;reject;no candidate essential subgroup
+32128;reject;no candidate essential subgroup
+32129;reject;no candidate essential subgroup
+32130;reject;no candidate essential subgroup
+32131;reject;no candidate essential subgroup
+32132;reject;no candidate essential subgroup
+32133;reject;no candidate essential subgroup
+32134;reject;no candidate essential subgroup
+32135;reject;no candidate essential subgroup
+32136;reject;no candidate essential subgroup
+32137;reject;no candidate essential subgroup
+32138;reject;no candidate essential subgroup
+32139;reject;no candidate essential subgroup
+32140;reject;no candidate essential subgroup
+32141;reject;no candidate essential subgroup
+32142;reject;no candidate essential subgroup
+32143;reject;no candidate essential subgroup
+32144;reject;no candidate essential subgroup
+32145;reject;no candidate essential subgroup
+32146;reject;no candidate essential subgroup
+32147;reject;no candidate essential subgroup
+32148;reject;no candidate essential subgroup
+32149;reject;no candidate essential subgroup
+32150;reject;no candidate essential subgroup
+32151;reject;no candidate essential subgroup
+32152;reject;no candidate essential subgroup
+32153;reject;no candidate essential subgroup
+32154;reject;no candidate essential subgroup
+32155;reject;no candidate essential subgroup
+32156;reject;no candidate essential subgroup
+32157;reject;no candidate essential subgroup
+32158;reject;no candidate essential subgroup
+32159;reject;no candidate essential subgroup
+32160;reject;no candidate essential subgroup
+32161;reject;no candidate essential subgroup
+32162;reject;no candidate essential subgroup
+32163;reject;no candidate essential subgroup
+32164;reject;no candidate essential subgroup
+32165;reject;no candidate essential subgroup
+32166;reject;no candidate essential subgroup
+32167;reject;no candidate essential subgroup
+32168;reject;no candidate essential subgroup
+32169;reject;no candidate essential subgroup
+32170;reject;no candidate essential subgroup
+32171;reject;no candidate essential subgroup
+32172;reject;no candidate essential subgroup
+32173;reject;no candidate essential subgroup
+32174;reject;no candidate essential subgroup
+32175;reject;no candidate essential subgroup
+32176;reject;no candidate essential subgroup
+32177;reject;no candidate essential subgroup
+32178;reject;no candidate essential subgroup
+32179;reject;no candidate essential subgroup
+32180;reject;no candidate essential subgroup
+32181;reject;no candidate essential subgroup
+32182;reject;no candidate essential subgroup
+32183;reject;no candidate essential subgroup
+32184;reject;no candidate essential subgroup
+32185;reject;no candidate essential subgroup
+32186;reject;no candidate essential subgroup
+32187;reject;no candidate essential subgroup
+32188;reject;no candidate essential subgroup
+32189;reject;no candidate essential subgroup
+32190;reject;no candidate essential subgroup
+32191;reject;no candidate essential subgroup
+32192;reject;no candidate essential subgroup
+32193;reject;no candidate essential subgroup
+32194;reject;no candidate essential subgroup
+32195;reject;no candidate essential subgroup
+32196;reject;no candidate essential subgroup
+32197;reject;no candidate essential subgroup
+32198;reject;no candidate essential subgroup
+32199;reject;no candidate essential subgroup
+32200;reject;no candidate essential subgroup
+32201;reject;no candidate essential subgroup
+32202;reject;no candidate essential subgroup
+32203;reject;no candidate essential subgroup
+32204;reject;no candidate essential subgroup
+32205;reject;no candidate essential subgroup
+32206;reject;no candidate essential subgroup
+32207;reject;no candidate essential subgroup
+32208;reject;no candidate essential subgroup
+32209;reject;no candidate essential subgroup
+32210;reject;no candidate essential subgroup
+32211;reject;no candidate essential subgroup
+32212;reject;no candidate essential subgroup
+32213;reject;no candidate essential subgroup
+32214;reject;no candidate essential subgroup
+32215;reject;no candidate essential subgroup
+32216;reject;no candidate essential subgroup
+32217;reject;no candidate essential subgroup
+32218;reject;no candidate essential subgroup
+32219;reject;no candidate essential subgroup
+32220;reject;no candidate essential subgroup
+32221;reject;no candidate essential subgroup
+32222;reject;no candidate essential subgroup
+32223;reject;no candidate essential subgroup
+32224;reject;no candidate essential subgroup
+32225;reject;no candidate essential subgroup
+32226;reject;no candidate essential subgroup
+32227;reject;no candidate essential subgroup
+32228;reject;no candidate essential subgroup
+32229;reject;no candidate essential subgroup
+32230;reject;no candidate essential subgroup
+32231;reject;no candidate essential subgroup
+32232;reject;no candidate essential subgroup
+32233;reject;no candidate essential subgroup
+32234;reject;no candidate essential subgroup
+32235;reject;no candidate essential subgroup
+32236;reject;no candidate essential subgroup
+32237;reject;no candidate essential subgroup
+32238;reject;no candidate essential subgroup
+32239;reject;no candidate essential subgroup
+32240;reject;no candidate essential subgroup
+32241;reject;no candidate essential subgroup
+32242;reject;no candidate essential subgroup
+32243;reject;no candidate essential subgroup
+32244;reject;no candidate essential subgroup
+32245;reject;no candidate essential subgroup
+32246;reject;no candidate essential subgroup
+32247;reject;no candidate essential subgroup
+32248;reject;no candidate essential subgroup
+32249;reject;no candidate essential subgroup
+32250;reject;no candidate essential subgroup
+32251;reject;no candidate essential subgroup
+32252;reject;no candidate essential subgroup
+32253;reject;no candidate essential subgroup
+32254;reject;no candidate essential subgroup
+32255;reject;no candidate essential subgroup
+32256;reject;no candidate essential subgroup
+32257;reject;no candidate essential subgroup
+32258;reject;no candidate essential subgroup
+32259;reject;no candidate essential subgroup
+32260;reject;no candidate essential subgroup
+32261;reject;no candidate essential subgroup
+32262;reject;no candidate essential subgroup
+32263;reject;no candidate essential subgroup
+32264;reject;no candidate essential subgroup
+32265;reject;no candidate essential subgroup
+32266;reject;no candidate essential subgroup
+32267;reject;no candidate essential subgroup
+32268;reject;no candidate essential subgroup
+32269;reject;no candidate essential subgroup
+32270;reject;no candidate essential subgroup
+32271;reject;no candidate essential subgroup
+32272;reject;no candidate essential subgroup
+32273;reject;no candidate essential subgroup
+32274;reject;no candidate essential subgroup
+32275;reject;no candidate essential subgroup
+32276;reject;no candidate essential subgroup
+32277;reject;no candidate essential subgroup
+32278;reject;no candidate essential subgroup
+32279;reject;no candidate essential subgroup
+32280;reject;no candidate essential subgroup
+32281;reject;no candidate essential subgroup
+32282;reject;no candidate essential subgroup
+32283;reject;no candidate essential subgroup
+32284;reject;no candidate essential subgroup
+32285;reject;no candidate essential subgroup
+32286;reject;no candidate essential subgroup
+32287;reject;no candidate essential subgroup
+32288;reject;no candidate essential subgroup
+32289;reject;no candidate essential subgroup
+32290;reject;no candidate essential subgroup
+32291;reject;no candidate essential subgroup
+32292;reject;no candidate essential subgroup
+32293;reject;no candidate essential subgroup
+32294;reject;no candidate essential subgroup
+32295;reject;no candidate essential subgroup
+32296;reject;no candidate essential subgroup
+32297;reject;no candidate essential subgroup
+32298;reject;no candidate essential subgroup
+32299;reject;no candidate essential subgroup
+32300;reject;no candidate essential subgroup
+32301;reject;no candidate essential subgroup
+32302;reject;no candidate essential subgroup
+32303;reject;no candidate essential subgroup
+32304;reject;no candidate essential subgroup
+32305;reject;no candidate essential subgroup
+32306;reject;no candidate essential subgroup
+32307;reject;no candidate essential subgroup
+32308;reject;no candidate essential subgroup
+32309;reject;no candidate essential subgroup
+32310;reject;no candidate essential subgroup
+32311;reject;no candidate essential subgroup
+32312;reject;no candidate essential subgroup
+32313;reject;no candidate essential subgroup
+32314;reject;no candidate essential subgroup
+32315;reject;no candidate essential subgroup
+32316;reject;no candidate essential subgroup
+32317;reject;no candidate essential subgroup
+32318;reject;no candidate essential subgroup
+32319;reject;no candidate essential subgroup
+32320;reject;no candidate essential subgroup
+32321;reject;no candidate essential subgroup
+32322;reject;no candidate essential subgroup
+32323;reject;no candidate essential subgroup
+32324;reject;no candidate essential subgroup
+32325;reject;no candidate essential subgroup
+32326;reject;no candidate essential subgroup
+32327;reject;no candidate essential subgroup
+32328;reject;no candidate essential subgroup
+32329;reject;no candidate essential subgroup
+32330;reject;no candidate essential subgroup
+32331;reject;no candidate essential subgroup
+32332;reject;|S:Z(S)| <= 5^2
+32333;reject;|S:Z(S)| <= 5^2
+32334;reject;|S:Z(S)| <= 5^2
+32335;reject;|S:Z(S)| <= 5^2
+32336;reject;no candidate essential subgroup
+32337;reject;|S:Z(S)| <= 5^2
+32338;reject;no candidate essential subgroup
+32339;reject;|S:Z(S)| <= 5^2
+32340;reject;no candidate essential subgroup
+32341;reject;no candidate essential subgroup
+32342;reject;no candidate essential subgroup
+32343;reject;no candidate essential subgroup
+32344;reject;no candidate essential subgroup
+32345;reject;no candidate essential subgroup
+32346;reject;no candidate essential subgroup
+32347;reject;|S:Z(S)| <= 5^2
+32348;reject;characteristic subgroup of order 5 in all candidates
+32349;reject;no candidate essential subgroup
+32350;reject;no candidate essential subgroup
+32351;reject;characteristic subgroup of order 5 in all candidates
+32352;reject;characteristic subgroup of order 25 in all candidates
+32353;reject;characteristic subgroup of order 625 in all candidates
+32354;reject;characteristic subgroup of order 5 in all candidates
+32355;reject;characteristic subgroup of order 25 in all candidates
+32356;reject;characteristic subgroup of order 625 in all candidates
+32357;reject;characteristic subgroup of order 5 in all candidates
+32358;reject;characteristic subgroup of order 25 in all candidates
+32359;reject;characteristic subgroup of order 25 in all candidates
+32360;reject;no candidate essential subgroup
+32362;reject;characteristic subgroup of order 3125 in all candidates
+32363;reject;characteristic subgroup of order 625 in all candidates
+32364;reject;characteristic subgroup of order 5 in all candidates
+32365;reject;characteristic subgroup of order 125 in all candidates
+32367;reject;no candidate essential subgroup
+32368;reject;characteristic subgroup of order 5 in all candidates
+32369;reject;no candidate essential subgroup
+32370;reject;characteristic subgroup of order 5 in all candidates
+32371;reject;characteristic subgroup of order 5 in all candidates
+32372;reject;no candidate essential subgroup
+32373;reject;no candidate essential subgroup
+32374;reject;characteristic subgroup of order 5 in all candidates
+32375;reject;no candidate essential subgroup
+32376;reject;no candidate essential subgroup
+32377;reject;characteristic subgroup of order 5 in all candidates
+32378;reject;characteristic subgroup of order 15625 in all candidates
+32379;reject;no candidate essential subgroup
+32380;reject;no candidate essential subgroup
+32381;reject;no candidate essential subgroup
+32382;reject;no candidate essential subgroup
+32383;reject;no candidate essential subgroup
+32384;reject;no candidate essential subgroup
+32385;reject;no candidate essential subgroup
+32386;reject;|S:Z(S)| <= 5^2
+32387;reject;no candidate essential subgroup
+32388;reject;no candidate essential subgroup
+32389;reject;no candidate essential subgroup
+32390;reject;no candidate essential subgroup
+32391;reject;no candidate essential subgroup
+32392;reject;no candidate essential subgroup
+32393;reject;no candidate essential subgroup
+32394;reject;|S:Z(S)| <= 5^2
+32395;reject;no candidate essential subgroup
+32396;reject;no candidate essential subgroup
+32397;reject;no candidate essential subgroup
+32398;reject;no candidate essential subgroup
+32399;reject;no candidate essential subgroup
+32400;reject;no candidate essential subgroup
+32401;reject;no candidate essential subgroup
+32402;reject;no candidate essential subgroup
+32403;reject;no candidate essential subgroup
+32404;reject;no candidate essential subgroup
+32405;reject;|S:Z(S)| <= 5^2
+32406;reject;characteristic subgroup of order 25 in all candidates
+32407;reject;characteristic subgroup of order 25 in all candidates
+32408;reject;no candidate essential subgroup
+32409;reject;characteristic subgroup of order 25 in all candidates
+32410;reject;characteristic subgroup of order 25 in all candidates
+32411;reject;characteristic subgroup of order 25 in all candidates
+32412;reject;characteristic subgroup of order 5 in all candidates (automorphisms)
+32413;reject;characteristic subgroup of order 5 in all candidates (automorphisms)
+32414;reject;characteristic subgroup of order 5 in all candidates
+32415;reject;characteristic subgroup of order 15625 in all candidates (automorphisms)
+32416;reject;characteristic subgroup of order 25 in all candidates
+32417;reject;characteristic subgroup of order 5 in all candidates (automorphisms)
+32418;reject;characteristic subgroup of order 5 in all candidates (automorphisms)
+32419;reject;characteristic subgroup of order 5 in all candidates
+32420;reject;no candidate essential subgroup
+32421;reject;characteristic subgroup of order 25 in all candidates
+32422;reject;characteristic subgroup of order 5 in all candidates (automorphisms)
+32423;reject;characteristic subgroup of order 5 in all candidates (automorphisms)
+32424;reject;characteristic subgroup of order 5 in all candidates
+32425;reject;no candidate essential subgroup
+32426;reject;characteristic subgroup of order 25 in all candidates
+32427;reject;characteristic subgroup of order 25 in all candidates
+32428;reject;characteristic subgroup of order 25 in all candidates
+32429;reject;characteristic subgroup of order 25 in all candidates
+32430;reject;characteristic subgroup of order 25 in all candidates
+32431;reject;characteristic subgroup of order 25 in all candidates
+32432;reject;characteristic subgroup of order 25 in all candidates
+32433;reject;characteristic subgroup of order 25 in all candidates
+32434;reject;characteristic subgroup of order 25 in all candidates
+32435;reject;characteristic subgroup of order 25 in all candidates
+32436;reject;characteristic subgroup of order 25 in all candidates
+32437;reject;no candidate essential subgroup
+32438;reject;characteristic subgroup of order 25 in all candidates
+32439;reject;characteristic subgroup of order 125 in all candidates
+32440;reject;characteristic subgroup of order 25 in all candidates
+32441;reject;characteristic subgroup of order 25 in all candidates
+32442;reject;characteristic subgroup of order 25 in all candidates
+32443;reject;characteristic subgroup of order 25 in all candidates
+32444;reject;|S:Z(S)| <= 5^2
+32445;reject;no candidate essential subgroup
+32446;reject;no candidate essential subgroup
+32447;reject;no candidate essential subgroup
+32448;reject;no candidate essential subgroup
+32449;reject;characteristic subgroup of order 625 in all candidates (automorphisms)
+32450;reject;characteristic subgroup of order 625 in all candidates (automorphisms)
+32451;reject;no candidate essential subgroup
+32452;reject;no candidate essential subgroup
+32453;reject;no candidate essential subgroup
+32454;reject;no candidate essential subgroup
+32455;reject;no candidate essential subgroup
+32456;reject;no candidate essential subgroup
+32457;reject;characteristic subgroup of order 625 in all candidates (automorphisms)
+32458;reject;characteristic subgroup of order 625 in all candidates (automorphisms)
+32459;reject;no candidate essential subgroup
+32460;reject;no candidate essential subgroup
+32461;reject;no candidate essential subgroup
+32462;reject;no candidate essential subgroup
+32463;reject;no candidate essential subgroup
+32464;reject;no candidate essential subgroup
+32465;reject;no candidate essential subgroup
+32466;reject;no candidate essential subgroup
+32467;reject;no candidate essential subgroup
+32468;reject;no candidate essential subgroup
+32469;reject;no candidate essential subgroup
+32470;reject;no candidate essential subgroup
+32471;reject;no candidate essential subgroup
+32472;reject;no candidate essential subgroup
+32473;reject;no candidate essential subgroup
+32474;reject;no candidate essential subgroup
+32475;reject;no candidate essential subgroup
+32476;reject;no candidate essential subgroup
+32477;reject;no candidate essential subgroup
+32478;reject;no candidate essential subgroup
+32479;reject;no candidate essential subgroup
+32480;reject;no candidate essential subgroup
+32481;reject;no candidate essential subgroup
+32482;reject;no candidate essential subgroup
+32483;reject;no candidate essential subgroup
+32484;reject;no candidate essential subgroup
+32485;reject;no candidate essential subgroup
+32486;reject;no candidate essential subgroup
+32487;reject;no candidate essential subgroup
+32488;reject;no candidate essential subgroup
+32489;reject;no candidate essential subgroup
+32490;reject;no candidate essential subgroup
+32491;reject;no candidate essential subgroup
+32492;reject;no candidate essential subgroup
+32493;reject;no candidate essential subgroup
+32494;reject;no candidate essential subgroup
+32495;reject;no candidate essential subgroup
+32496;reject;no candidate essential subgroup
+32497;reject;no candidate essential subgroup
+32498;reject;characteristic subgroup of order 5 in all candidates
+32502;reject;characteristic subgroup of order 5 in all candidates
+32504;reject;characteristic subgroup of order 5 in all candidates
+32505;reject;characteristic subgroup of order 125 in all candidates
+32506;reject;characteristic subgroup of order 25 in all candidates
+32507;reject;characteristic subgroup of order 25 in all candidates
+32508;reject;characteristic subgroup of order 25 in all candidates
+32509;reject;characteristic subgroup of order 25 in all candidates
+32510;reject;characteristic subgroup of order 25 in all candidates
+32511;reject;no candidate essential subgroup
+32512;reject;characteristic subgroup of order 25 in all candidates
+32513;reject;no candidate essential subgroup
+32514;reject;characteristic subgroup of order 25 in all candidates
+32515;reject;no candidate essential subgroup
+32516;reject;characteristic subgroup of order 5 in all candidates
+32517;reject;characteristic subgroup of order 5 in all candidates
+32519;reject;characteristic subgroup of order 5 in all candidates
+32521;reject;characteristic subgroup of order 5 in all candidates
+32523;reject;characteristic subgroup of order 5 in all candidates
+32524;reject;characteristic subgroup of order 5 in all candidates
+32528;reject;characteristic subgroup of order 5 in all candidates
+32529;reject;characteristic subgroup of order 5 in all candidates
+32530;reject;characteristic subgroup of order 5 in all candidates
+32531;reject;characteristic subgroup of order 5 in all candidates
+32532;reject;characteristic subgroup of order 5 in all candidates
+32533;reject;characteristic subgroup of order 5 in all candidates
+32534;reject;no candidate essential subgroup
+32535;reject;characteristic subgroup of order 5 in all candidates
+32536;reject;characteristic subgroup of order 5 in all candidates
+32537;reject;characteristic subgroup of order 5 in all candidates
+32538;reject;characteristic subgroup of order 25 in all candidates
+32540;reject;characteristic subgroup of order 25 in all candidates
+32541;reject;characteristic subgroup of order 25 in all candidates
+32542;reject;characteristic subgroup of order 25 in all candidates
+32543;reject;characteristic subgroup of order 25 in all candidates
+32544;reject;characteristic subgroup of order 3125 in all candidates (automorphisms)
+32545;reject;no candidate essential subgroup
+32546;reject;characteristic subgroup of order 25 in all candidates
+32548;reject;characteristic subgroup of order 25 in all candidates
+32549;reject;characteristic subgroup of order 25 in all candidates
+32550;reject;characteristic subgroup of order 25 in all candidates
+32551;reject;characteristic subgroup of order 25 in all candidates
+32552;reject;characteristic subgroup of order 5 in all candidates
+32553;reject;characteristic subgroup of order 5 in all candidates
+32554;reject;characteristic subgroup of order 5 in all candidates
+32555;reject;characteristic subgroup of order 5 in all candidates
+32556;reject;characteristic subgroup of order 5 in all candidates
+32557;reject;characteristic subgroup of order 5 in all candidates
+32558;reject;no candidate essential subgroup
+32559;reject;no candidate essential subgroup
+32560;reject;characteristic subgroup of order 5 in all candidates
+32561;reject;characteristic subgroup of order 5 in all candidates
+32562;reject;characteristic subgroup of order 5 in all candidates
+32563;reject;characteristic subgroup of order 5 in all candidates
+32564;reject;characteristic subgroup of order 5 in all candidates
+32565;reject;characteristic subgroup of order 5 in all candidates
+32566;reject;characteristic subgroup of order 5 in all candidates
+32567;reject;characteristic subgroup of order 15625 in all candidates
+32568;reject;characteristic subgroup of order 15625 in all candidates
+32569;reject;characteristic subgroup of order 5 in all candidates
+32570;reject;characteristic subgroup of order 5 in all candidates
+32571;reject;characteristic subgroup of order 5 in all candidates
+32572;reject;characteristic subgroup of order 5 in all candidates
+32573;reject;no candidate essential subgroup
+32574;reject;no candidate essential subgroup
+32575;reject;characteristic subgroup of order 5 in all candidates
+32576;reject;characteristic subgroup of order 5 in all candidates
+32577;reject;characteristic subgroup of order 5 in all candidates
+32578;reject;characteristic subgroup of order 5 in all candidates
+32579;reject;characteristic subgroup of order 5 in all candidates
+32580;reject;no candidate essential subgroup
+32581;reject;no candidate essential subgroup
+32582;reject;characteristic subgroup of order 5 in all candidates
+32583;reject;no candidate essential subgroup
+32584;reject;no candidate essential subgroup
+32585;reject;no candidate essential subgroup
+32586;reject;no candidate essential subgroup
+32587;reject;characteristic subgroup of order 5 in all candidates
+32588;reject;characteristic subgroup of order 5 in all candidates
+32589;reject;no candidate essential subgroup
+32590;reject;no candidate essential subgroup
+32591;reject;no candidate essential subgroup
+32592;reject;no candidate essential subgroup
+32593;reject;no candidate essential subgroup
+32594;reject;no candidate essential subgroup
+32595;reject;characteristic subgroup of order 5 in all candidates
+32596;reject;characteristic subgroup of order 125 in all candidates
+32598;reject;characteristic subgroup of order 3125 in all candidates (automorphisms)
+32600;reject;characteristic subgroup of order 5 in all candidates
+32602;reject;characteristic subgroup of order 5 in all candidates
+32603;reject;characteristic subgroup of order 5 in all candidates
+32604;reject;characteristic subgroup of order 5 in all candidates
+32606;reject;characteristic subgroup of order 5 in all candidates
+32607;reject;characteristic subgroup of order 25 in all candidates
+32608;reject;characteristic subgroup of order 25 in all candidates
+32609;reject;characteristic subgroup of order 25 in all candidates
+32610;reject;characteristic subgroup of order 25 in all candidates
+32611;reject;characteristic subgroup of order 25 in all candidates
+32612;reject;characteristic subgroup of order 25 in all candidates
+32613;reject;no candidate essential subgroup
+32614;reject;characteristic subgroup of order 25 in all candidates
+32615;reject;characteristic subgroup of order 25 in all candidates
+32616;reject;characteristic subgroup of order 5 in all candidates
+32617;reject;no candidate essential subgroup
+32618;reject;no candidate essential subgroup
+32619;reject;characteristic subgroup of order 5 in all candidates
+32620;reject;no candidate essential subgroup
+32621;reject;no candidate essential subgroup
+32622;reject;characteristic subgroup of order 5 in all candidates
+32623;reject;no candidate essential subgroup
+32624;reject;no candidate essential subgroup
+32625;reject;characteristic subgroup of order 5 in all candidates
+32626;reject;no candidate essential subgroup
+32627;reject;no candidate essential subgroup
+32628;reject;characteristic subgroup of order 5 in all candidates
+32629;reject;no candidate essential subgroup
+32630;reject;no candidate essential subgroup
+32631;reject;characteristic subgroup of order 5 in all candidates
+32632;reject;no candidate essential subgroup
+32633;reject;no candidate essential subgroup
+32634;reject;characteristic subgroup of order 5 in all candidates
+32635;reject;no candidate essential subgroup
+32636;reject;characteristic subgroup of order 5 in all candidates
+32637;reject;no candidate essential subgroup
+32638;reject;no candidate essential subgroup
+32639;reject;characteristic subgroup of order 5 in all candidates
+32640;reject;characteristic subgroup of order 5 in all candidates
+32641;reject;no candidate essential subgroup
+32642;reject;no candidate essential subgroup
+32643;reject;no candidate essential subgroup
+32644;reject;no candidate essential subgroup
+32645;reject;no candidate essential subgroup
+32646;reject;no candidate essential subgroup
+32647;reject;no candidate essential subgroup
+32648;reject;no candidate essential subgroup
+32649;reject;no candidate essential subgroup
+32650;reject;no candidate essential subgroup
+32651;reject;no candidate essential subgroup
+32652;reject;no candidate essential subgroup
+32653;reject;no candidate essential subgroup
+32654;reject;no candidate essential subgroup
+32655;reject;characteristic subgroup of order 5 in all candidates
+32656;reject;characteristic subgroup of order 15625 in all candidates
+32657;reject;characteristic subgroup of order 5 in all candidates
+32658;reject;characteristic subgroup of order 5 in all candidates
+32659;reject;characteristic subgroup of order 5 in all candidates
+32660;reject;characteristic subgroup of order 25 in all candidates
+32661;reject;characteristic subgroup of order 5 in all candidates
+32662;reject;characteristic subgroup of order 5 in all candidates (automorphisms)
+32663;reject;characteristic subgroup of order 5 in all candidates (automorphisms)
+32664;reject;characteristic subgroup of order 625 in all candidates
+32665;reject;no candidate essential subgroup
+32666;reject;no candidate essential subgroup
+32667;reject;no candidate essential subgroup
+32668;reject;no candidate essential subgroup
+32669;reject;characteristic subgroup of order 5 in all candidates
+32670;reject;characteristic subgroup of order 5 in all candidates (automorphisms)
+32671;reject;characteristic subgroup of order 5 in all candidates (automorphisms)
+32672;reject;no candidate essential subgroup
+32673;reject;characteristic subgroup of order 5 in all candidates
+32674;reject;no candidate essential subgroup
+32675;reject;characteristic subgroup of order 25 in all candidates
+32676;reject;no candidate essential subgroup
+32677;reject;characteristic subgroup of order 25 in all candidates
+32678;reject;no candidate essential subgroup
+32679;reject;characteristic subgroup of order 25 in all candidates
+32680;reject;no candidate essential subgroup
+32681;reject;characteristic subgroup of order 25 in all candidates
+32682;reject;characteristic subgroup of order 25 in all candidates
+32683;reject;characteristic subgroup of order 5 in all candidates (automorphisms)
+32684;reject;characteristic subgroup of order 5 in all candidates (automorphisms)
+32685;reject;no candidate essential subgroup
+32686;reject;no candidate essential subgroup
+32687;reject;no candidate essential subgroup
+32688;reject;no candidate essential subgroup
+32689;reject;no candidate essential subgroup
+32690;reject;characteristic subgroup of order 25 in all candidates
+32691;reject;characteristic subgroup of order 25 in all candidates
+32692;reject;characteristic subgroup of order 25 in all candidates
+32693;reject;characteristic subgroup of order 25 in all candidates
+32694;reject;no candidate essential subgroup
+32695;reject;characteristic subgroup of order 25 in all candidates
+32696;reject;no candidate essential subgroup
+32697;reject;characteristic subgroup of order 25 in all candidates
+32698;reject;no candidate essential subgroup
+32699;reject;characteristic subgroup of order 25 in all candidates
+32700;reject;no candidate essential subgroup
+32701;reject;characteristic subgroup of order 25 in all candidates
+32702;reject;no candidate essential subgroup
+32703;reject;characteristic subgroup of order 25 in all candidates
+32704;reject;no candidate essential subgroup
+32705;reject;no candidate essential subgroup
+32706;reject;no candidate essential subgroup
+32707;reject;no candidate essential subgroup
+32708;reject;no candidate essential subgroup
+32709;reject;no candidate essential subgroup
+32710;reject;no candidate essential subgroup
+32711;reject;no candidate essential subgroup
+32712;reject;no candidate essential subgroup
+32713;reject;characteristic subgroup of order 25 in all candidates
+32714;reject;characteristic subgroup of order 15625 in all candidates (automorphisms)
+32715;reject;characteristic subgroup of order 5 in all candidates
+32716;reject;no candidate essential subgroup
+32717;reject;no candidate essential subgroup
+32718;reject;no candidate essential subgroup
+32719;reject;no candidate essential subgroup
+32720;reject;no candidate essential subgroup
+32721;reject;no candidate essential subgroup
+32722;reject;no candidate essential subgroup
+32723;reject;characteristic subgroup of order 25 in all candidates
+32724;reject;no candidate essential subgroup
+32725;reject;no candidate essential subgroup
+32726;reject;no candidate essential subgroup
+32727;reject;no candidate essential subgroup
+32728;reject;no candidate essential subgroup
+32729;reject;no candidate essential subgroup
+32730;reject;no candidate essential subgroup
+32731;reject;no candidate essential subgroup
+32732;reject;characteristic subgroup of order 25 in all candidates
+32733;reject;characteristic subgroup of order 25 in all candidates
+32734;reject;no candidate essential subgroup
+32735;reject;no candidate essential subgroup
+32736;reject;no candidate essential subgroup
+32737;reject;no candidate essential subgroup
+32738;reject;no candidate essential subgroup
+32739;reject;no candidate essential subgroup
+32740;reject;no candidate essential subgroup
+32741;reject;no candidate essential subgroup
+32742;reject;no candidate essential subgroup
+32743;reject;no candidate essential subgroup
+32744;reject;no candidate essential subgroup
+32745;reject;no candidate essential subgroup
+32746;reject;no candidate essential subgroup
+32747;reject;no candidate essential subgroup
+32748;reject;no candidate essential subgroup
+32749;reject;no candidate essential subgroup
+32750;reject;no candidate essential subgroup
+32751;reject;no candidate essential subgroup
+32752;reject;no candidate essential subgroup
+32753;reject;no candidate essential subgroup
+32754;reject;characteristic subgroup of order 5 in all candidates
+32755;reject;no candidate essential subgroup
+32756;reject;no candidate essential subgroup
+32757;reject;characteristic subgroup of order 625 in all candidates
+32758;reject;no candidate essential subgroup
+32759;reject;no candidate essential subgroup
+32760;reject;no candidate essential subgroup
+32761;reject;no candidate essential subgroup
+32762;reject;no candidate essential subgroup
+32763;reject;no candidate essential subgroup
+32764;reject;no candidate essential subgroup
+32765;reject;no candidate essential subgroup
+32766;reject;no candidate essential subgroup
+32767;reject;no candidate essential subgroup
+32768;reject;no candidate essential subgroup
+32769;reject;no candidate essential subgroup
+32770;reject;no candidate essential subgroup
+32771;reject;no candidate essential subgroup
+32772;reject;no candidate essential subgroup
+32773;reject;no candidate essential subgroup
+32774;reject;no candidate essential subgroup
+32775;reject;characteristic subgroup of order 5 in all candidates
+32776;reject;characteristic subgroup of order 3125 in all candidates
+32777;reject;no candidate essential subgroup
+32778;reject;no candidate essential subgroup
+32779;reject;no candidate essential subgroup
+32780;reject;no candidate essential subgroup
+32781;reject;no candidate essential subgroup
+32782;reject;no candidate essential subgroup
+32783;reject;no candidate essential subgroup
+32784;reject;no candidate essential subgroup
+32785;reject;no candidate essential subgroup
+32786;reject;no candidate essential subgroup
+32787;reject;no candidate essential subgroup
+32788;reject;no candidate essential subgroup
+32789;reject;no candidate essential subgroup
+32790;reject;no candidate essential subgroup
+32791;reject;no candidate essential subgroup
+32792;reject;no candidate essential subgroup
+32793;reject;no candidate essential subgroup
+32794;reject;no candidate essential subgroup
+32795;reject;characteristic subgroup of order 5 in all candidates
+32796;reject;no candidate essential subgroup
+32797;reject;no candidate essential subgroup
+32798;reject;no candidate essential subgroup
+32799;reject;no candidate essential subgroup
+32800;reject;characteristic subgroup of order 625 in all candidates
+32801;reject;no candidate essential subgroup
+32802;reject;no candidate essential subgroup
+32803;reject;characteristic subgroup of order 625 in all candidates
+32804;reject;no candidate essential subgroup
+32805;reject;no candidate essential subgroup
+32806;reject;no candidate essential subgroup
+32807;reject;no candidate essential subgroup
+32808;reject;no candidate essential subgroup
+32809;reject;no candidate essential subgroup
+32810;reject;no candidate essential subgroup
+32811;reject;no candidate essential subgroup
+32812;reject;no candidate essential subgroup
+32813;reject;no candidate essential subgroup
+32814;reject;no candidate essential subgroup
+32815;reject;no candidate essential subgroup
+32816;reject;no candidate essential subgroup
+32817;reject;no candidate essential subgroup
+32818;reject;no candidate essential subgroup
+32819;reject;no candidate essential subgroup
+32820;reject;no candidate essential subgroup
+32821;reject;no candidate essential subgroup
+32822;reject;no candidate essential subgroup
+32823;reject;no candidate essential subgroup
+32824;reject;no candidate essential subgroup
+32825;reject;no candidate essential subgroup
+32826;reject;no candidate essential subgroup
+32827;reject;no candidate essential subgroup
+32828;reject;no candidate essential subgroup
+32829;reject;characteristic subgroup of order 25 in all candidates
+32830;reject;characteristic subgroup of order 25 in all candidates
+32831;reject;characteristic subgroup of order 5 in all candidates
+32832;reject;characteristic subgroup of order 5 in all candidates (automorphisms)
+32833;reject;characteristic subgroup of order 5 in all candidates (automorphisms)
+32834;reject;characteristic subgroup of order 125 in all candidates
+32835;reject;no candidate essential subgroup
+32836;reject;no candidate essential subgroup
+32837;reject;characteristic subgroup of order 5 in all candidates
+32838;reject;characteristic subgroup of order 5 in all candidates (automorphisms)
+32839;reject;characteristic subgroup of order 5 in all candidates (automorphisms)
+32840;reject;no candidate essential subgroup
+32841;reject;no candidate essential subgroup
+32842;reject;no candidate essential subgroup
+32843;reject;characteristic subgroup of order 25 in all candidates
+32844;reject;characteristic subgroup of order 25 in all candidates
+32845;reject;characteristic subgroup of order 25 in all candidates
+32846;reject;characteristic subgroup of order 25 in all candidates
+32847;reject;characteristic subgroup of order 25 in all candidates
+32848;reject;characteristic subgroup of order 25 in all candidates
+32849;reject;characteristic subgroup of order 5 in all candidates
+32850;reject;characteristic subgroup of order 5 in all candidates (automorphisms)
+32851;reject;characteristic subgroup of order 5 in all candidates (automorphisms)
+32852;reject;no candidate essential subgroup
+32853;reject;no candidate essential subgroup
+32854;reject;no candidate essential subgroup
+32855;reject;no candidate essential subgroup
+32856;reject;no candidate essential subgroup
+32857;reject;characteristic subgroup of order 5 in all candidates
+32858;reject;characteristic subgroup of order 5 in all candidates (automorphisms)
+32859;reject;characteristic subgroup of order 5 in all candidates (automorphisms)
+32860;reject;no candidate essential subgroup
+32861;reject;no candidate essential subgroup
+32862;reject;no candidate essential subgroup
+32863;reject;no candidate essential subgroup
+32864;reject;no candidate essential subgroup
+32865;reject;no candidate essential subgroup
+32866;reject;no candidate essential subgroup
+32867;reject;no candidate essential subgroup
+32868;reject;characteristic subgroup of order 25 in all candidates
+32869;reject;characteristic subgroup of order 25 in all candidates
+32870;reject;characteristic subgroup of order 25 in all candidates
+32871;reject;characteristic subgroup of order 25 in all candidates
+32872;reject;no candidate essential subgroup
+32873;reject;characteristic subgroup of order 25 in all candidates
+32874;reject;no candidate essential subgroup
+32875;reject;characteristic subgroup of order 25 in all candidates
+32876;reject;no candidate essential subgroup
+32877;reject;characteristic subgroup of order 25 in all candidates
+32878;reject;no candidate essential subgroup
+32879;reject;characteristic subgroup of order 25 in all candidates
+32880;reject;no candidate essential subgroup
+32881;reject;characteristic subgroup of order 25 in all candidates
+32882;reject;characteristic subgroup of order 25 in all candidates
+32883;reject;characteristic subgroup of order 25 in all candidates
+32884;reject;no candidate essential subgroup
+32885;reject;no candidate essential subgroup
+32886;reject;no candidate essential subgroup
+32887;reject;no candidate essential subgroup
+32888;reject;no candidate essential subgroup
+32889;reject;no candidate essential subgroup
+32890;reject;no candidate essential subgroup
+32891;reject;no candidate essential subgroup
+32892;reject;characteristic subgroup of order 25 in all candidates
+32893;reject;characteristic subgroup of order 25 in all candidates
+32894;reject;characteristic subgroup of order 25 in all candidates
+32895;reject;characteristic subgroup of order 25 in all candidates
+32896;reject;no candidate essential subgroup
+32897;reject;characteristic subgroup of order 25 in all candidates
+32898;reject;no candidate essential subgroup
+32899;reject;characteristic subgroup of order 25 in all candidates
+32900;reject;no candidate essential subgroup
+32901;reject;characteristic subgroup of order 25 in all candidates
+32902;reject;no candidate essential subgroup
+32903;reject;characteristic subgroup of order 25 in all candidates
+32904;reject;no candidate essential subgroup
+32905;reject;characteristic subgroup of order 25 in all candidates
+32906;reject;characteristic subgroup of order 25 in all candidates
+32907;reject;characteristic subgroup of order 25 in all candidates
+32908;reject;no candidate essential subgroup
+32909;reject;no candidate essential subgroup
+32910;reject;no candidate essential subgroup
+32911;reject;characteristic subgroup of order 25 in all candidates
+32912;reject;no candidate essential subgroup
+32913;reject;no candidate essential subgroup
+32914;reject;characteristic subgroup of order 5 in all candidates
+32915;reject;characteristic subgroup of order 15625 in all candidates (automorphisms)
+32916;reject;characteristic subgroup of order 25 in all candidates
+32917;reject;characteristic subgroup of order 25 in all candidates
+32918;reject;characteristic subgroup of order 25 in all candidates
+32919;reject;no candidate essential subgroup
+32920;reject;no candidate essential subgroup
+32921;reject;characteristic subgroup of order 25 in all candidates
+32922;reject;no candidate essential subgroup
+32923;reject;no candidate essential subgroup
+32924;reject;no candidate essential subgroup
+32925;reject;no candidate essential subgroup
+32926;reject;no candidate essential subgroup
+32927;reject;no candidate essential subgroup
+32928;reject;no candidate essential subgroup
+32929;reject;no candidate essential subgroup
+32930;reject;no candidate essential subgroup
+32931;reject;no candidate essential subgroup
+32932;reject;no candidate essential subgroup
+32933;reject;no candidate essential subgroup
+32934;reject;no candidate essential subgroup
+32935;reject;no candidate essential subgroup
+32936;reject;no candidate essential subgroup
+32937;reject;no candidate essential subgroup
+32938;reject;no candidate essential subgroup
+32939;reject;no candidate essential subgroup
+32940;reject;no candidate essential subgroup
+32941;reject;no candidate essential subgroup
+32942;reject;no candidate essential subgroup
+32943;reject;no candidate essential subgroup
+32944;reject;no candidate essential subgroup
+32945;reject;no candidate essential subgroup
+32946;reject;no candidate essential subgroup
+32947;reject;no candidate essential subgroup
+32948;reject;no candidate essential subgroup
+32949;reject;no candidate essential subgroup
+32950;reject;no candidate essential subgroup
+32951;reject;no candidate essential subgroup
+32952;reject;no candidate essential subgroup
+32957;reject;characteristic subgroup of order 5 in all candidates
+32958;reject;characteristic subgroup of order 5 in all candidates
+32959;reject;characteristic subgroup of order 5 in all candidates
+32960;reject;characteristic subgroup of order 5 in all candidates
+32962;reject;characteristic subgroup of order 5 in all candidates
+32965;reject;characteristic subgroup of order 25 in all candidates
+32966;reject;no candidate essential subgroup
+32967;reject;characteristic subgroup of order 25 in all candidates
+32968;reject;characteristic subgroup of order 25 in all candidates
+32969;reject;characteristic subgroup of order 5 in all candidates
+32970;reject;characteristic subgroup of order 5 in all candidates
+32971;reject;characteristic subgroup of order 5 in all candidates
+32972;reject;characteristic subgroup of order 5 in all candidates
+32973;reject;characteristic subgroup of order 5 in all candidates
+32974;reject;characteristic subgroup of order 5 in all candidates
+32975;reject;characteristic subgroup of order 5 in all candidates
+32976;reject;characteristic subgroup of order 5 in all candidates
+32977;reject;characteristic subgroup of order 5 in all candidates
+32978;reject;characteristic subgroup of order 5 in all candidates
+32979;reject;characteristic subgroup of order 5 in all candidates
+32980;reject;characteristic subgroup of order 5 in all candidates
+32981;reject;characteristic subgroup of order 5 in all candidates
+32982;reject;characteristic subgroup of order 5 in all candidates
+32983;reject;characteristic subgroup of order 5 in all candidates
+32984;reject;characteristic subgroup of order 5 in all candidates
+32985;reject;characteristic subgroup of order 5 in all candidates
+32986;reject;characteristic subgroup of order 5 in all candidates
+32987;reject;no candidate essential subgroup
+32988;reject;no candidate essential subgroup
+32989;reject;no candidate essential subgroup
+32990;reject;characteristic subgroup of order 5 in all candidates
+32991;reject;characteristic subgroup of order 5 in all candidates
+32992;reject;characteristic subgroup of order 5 in all candidates
+32996;reject;characteristic subgroup of order 125 in all candidates
+32997;reject;no candidate essential subgroup
+32998;reject;no candidate essential subgroup
+32999;reject;characteristic subgroup of order 25 in all candidates
+33000;reject;characteristic subgroup of order 25 in all candidates
+33001;reject;characteristic subgroup of order 25 in all candidates
+33002;reject;no candidate essential subgroup
+33003;reject;no candidate essential subgroup
+33004;reject;no candidate essential subgroup
+33008;reject;no candidate essential subgroup
+33009;reject;characteristic subgroup of order 25 in all candidates
+33010;reject;no candidate essential subgroup
+33011;reject;no candidate essential subgroup
+33012;reject;no candidate essential subgroup
+33013;reject;no candidate essential subgroup
+33014;reject;no candidate essential subgroup
+33015;reject;no candidate essential subgroup
+33016;reject;no candidate essential subgroup
+33017;reject;no candidate essential subgroup
+33018;reject;no candidate essential subgroup
+33019;reject;characteristic subgroup of order 25 in all candidates
+33020;reject;no candidate essential subgroup
+33021;reject;characteristic subgroup of order 25 in all candidates
+33022;reject;no candidate essential subgroup
+33023;reject;characteristic subgroup of order 25 in all candidates
+33024;reject;no candidate essential subgroup
+33025;reject;characteristic subgroup of order 25 in all candidates
+33026;reject;no candidate essential subgroup
+33027;reject;characteristic subgroup of order 25 in all candidates
+33028;reject;no candidate essential subgroup
+33029;reject;characteristic subgroup of order 25 in all candidates
+33030;reject;no candidate essential subgroup
+33031;reject;characteristic subgroup of order 25 in all candidates
+33032;reject;no candidate essential subgroup
+33033;reject;characteristic subgroup of order 25 in all candidates
+33034;reject;no candidate essential subgroup
+33035;reject;characteristic subgroup of order 25 in all candidates
+33036;reject;no candidate essential subgroup
+33037;reject;characteristic subgroup of order 25 in all candidates
+33038;reject;no candidate essential subgroup
+33039;reject;characteristic subgroup of order 25 in all candidates
+33040;reject;no candidate essential subgroup
+33041;reject;characteristic subgroup of order 25 in all candidates
+33042;reject;no candidate essential subgroup
+33043;reject;characteristic subgroup of order 5 in all candidates
+33044;reject;no candidate essential subgroup
+33045;reject;no candidate essential subgroup
+33046;reject;characteristic subgroup of order 25 in all candidates
+33047;reject;no candidate essential subgroup
+33048;reject;no candidate essential subgroup
+33049;reject;characteristic subgroup of order 15625 in all candidates (automorphisms)
+33050;reject;characteristic subgroup of order 25 in all candidates
+33051;reject;no candidate essential subgroup
+33052;reject;no candidate essential subgroup
+33053;reject;no candidate essential subgroup
+33054;reject;no candidate essential subgroup
+33055;reject;no candidate essential subgroup
+33056;reject;no candidate essential subgroup
+33057;reject;no candidate essential subgroup
+33058;reject;no candidate essential subgroup
+33059;reject;no candidate essential subgroup
+33060;reject;no candidate essential subgroup
+33061;reject;no candidate essential subgroup
+33062;reject;no candidate essential subgroup
+33063;reject;no candidate essential subgroup
+33065;reject;characteristic subgroup of order 3125 in all candidates (automorphisms)
+33067;reject;characteristic subgroup of order 3125 in all candidates (automorphisms)
+33070;reject;characteristic subgroup of order 5 in all candidates (automorphisms)
+33071;reject;characteristic subgroup of order 5 in all candidates (automorphisms)
+33072;reject;characteristic subgroup of order 25 in all candidates
+33073;reject;characteristic subgroup of order 25 in all candidates
+33074;reject;characteristic subgroup of order 25 in all candidates
+33075;reject;characteristic subgroup of order 25 in all candidates
+33077;reject;characteristic subgroup of order 5 in all candidates
+33078;reject;characteristic subgroup of order 5 in all candidates (automorphisms)
+33079;reject;no candidate essential subgroup
+33082;reject;no candidate essential subgroup
+33083;reject;no candidate essential subgroup
+33084;reject;no candidate essential subgroup
+33085;reject;characteristic subgroup of order 25 in all candidates
+33086;reject;no candidate essential subgroup
+33087;reject;no candidate essential subgroup
+33088;reject;characteristic subgroup of order 5 in all candidates
+33089;reject;no candidate essential subgroup
+33090;reject;characteristic subgroup of order 25 in all candidates
+33091;reject;no candidate essential subgroup
+33092;reject;characteristic subgroup of order 5 in all candidates (automorphisms)
+33093;reject;characteristic subgroup of order 25 in all candidates
+33094;reject;characteristic subgroup of order 25 in all candidates
+33095;reject;no candidate essential subgroup
+33096;reject;characteristic subgroup of order 5 in all candidates (automorphisms)
+33097;reject;characteristic subgroup of order 25 in all candidates
+33098;reject;characteristic subgroup of order 25 in all candidates
+33099;reject;no candidate essential subgroup
+33100;reject;characteristic subgroup of order 5 in all candidates (automorphisms)
+33101;reject;characteristic subgroup of order 25 in all candidates
+33102;reject;characteristic subgroup of order 25 in all candidates
+33103;reject;no candidate essential subgroup
+33104;reject;characteristic subgroup of order 5 in all candidates (automorphisms)
+33105;reject;characteristic subgroup of order 25 in all candidates
+33106;reject;characteristic subgroup of order 25 in all candidates
+33107;reject;no candidate essential subgroup
+33108;reject;no candidate essential subgroup
+33109;reject;no candidate essential subgroup
+33110;reject;characteristic subgroup of order 25 in all candidates
+33111;reject;no candidate essential subgroup
+33112;reject;no candidate essential subgroup
+33113;reject;no candidate essential subgroup
+33114;reject;characteristic subgroup of order 5 in all candidates
+33115;reject;no candidate essential subgroup
+33116;reject;characteristic subgroup of order 25 in all candidates
+33117;reject;no candidate essential subgroup
+33118;reject;characteristic subgroup of order 5 in all candidates (automorphisms)
+33119;reject;characteristic subgroup of order 25 in all candidates
+33120;reject;characteristic subgroup of order 25 in all candidates
+33121;reject;no candidate essential subgroup
+33122;reject;characteristic subgroup of order 5 in all candidates (automorphisms)
+33123;reject;characteristic subgroup of order 25 in all candidates
+33124;reject;characteristic subgroup of order 25 in all candidates
+33125;reject;no candidate essential subgroup
+33126;reject;characteristic subgroup of order 5 in all candidates (automorphisms)
+33127;reject;characteristic subgroup of order 25 in all candidates
+33128;reject;characteristic subgroup of order 25 in all candidates
+33129;reject;no candidate essential subgroup
+33130;reject;characteristic subgroup of order 5 in all candidates (automorphisms)
+33131;reject;characteristic subgroup of order 25 in all candidates
+33132;reject;characteristic subgroup of order 25 in all candidates
+33133;reject;no candidate essential subgroup
+33134;reject;no candidate essential subgroup
+33135;reject;no candidate essential subgroup
+33136;reject;characteristic subgroup of order 25 in all candidates
+33137;reject;no candidate essential subgroup
+33138;reject;no candidate essential subgroup
+33139;reject;no candidate essential subgroup
+33140;reject;characteristic subgroup of order 5 in all candidates
+33141;reject;characteristic subgroup of order 5 in all candidates (automorphisms)
+33142;reject;characteristic subgroup of order 5 in all candidates (automorphisms)
+33143;reject;characteristic subgroup of order 25 in all candidates
+33144;reject;characteristic subgroup of order 25 in all candidates
+33145;reject;characteristic subgroup of order 25 in all candidates
+33146;reject;characteristic subgroup of order 25 in all candidates
+33147;reject;characteristic subgroup of order 25 in all candidates
+33148;reject;characteristic subgroup of order 25 in all candidates
+33149;reject;characteristic subgroup of order 25 in all candidates
+33150;reject;characteristic subgroup of order 25 in all candidates
+33151;reject;characteristic subgroup of order 25 in all candidates
+33152;reject;characteristic subgroup of order 25 in all candidates
+33153;reject;no candidate essential subgroup
+33154;reject;characteristic subgroup of order 25 in all candidates
+33155;reject;no candidate essential subgroup
+33156;reject;characteristic subgroup of order 125 in all candidates
+33157;reject;no candidate essential subgroup
+33158;reject;no candidate essential subgroup
+33159;reject;no candidate essential subgroup
+33160;reject;no candidate essential subgroup
+33161;reject;no candidate essential subgroup
+33162;reject;no candidate essential subgroup
+33163;reject;no candidate essential subgroup
+33164;reject;no candidate essential subgroup
+33165;reject;no candidate essential subgroup
+33166;reject;no candidate essential subgroup
+33167;reject;no candidate essential subgroup
+33168;reject;no candidate essential subgroup
+33169;reject;no candidate essential subgroup
+33170;reject;no candidate essential subgroup
+33171;reject;no candidate essential subgroup
+33172;reject;no candidate essential subgroup
+33173;reject;no candidate essential subgroup
+33174;reject;no candidate essential subgroup
+33175;reject;no candidate essential subgroup
+33176;reject;no candidate essential subgroup
+33177;reject;no candidate essential subgroup
+33178;reject;no candidate essential subgroup
+33179;reject;no candidate essential subgroup
+33180;reject;no candidate essential subgroup
+33181;reject;no candidate essential subgroup
+33182;reject;no candidate essential subgroup
+33183;reject;no candidate essential subgroup
+33184;reject;no candidate essential subgroup
+33185;reject;no candidate essential subgroup
+33186;reject;no candidate essential subgroup
+33187;reject;no candidate essential subgroup
+33188;reject;no candidate essential subgroup
+33189;reject;no candidate essential subgroup
+33190;reject;no candidate essential subgroup
+33191;reject;no candidate essential subgroup
+33192;reject;no candidate essential subgroup
+33193;reject;no candidate essential subgroup
+33194;reject;no candidate essential subgroup
+33195;reject;no candidate essential subgroup
+33196;reject;no candidate essential subgroup
+33197;reject;no candidate essential subgroup
+33198;reject;characteristic subgroup of order 25 in all candidates
+33199;reject;characteristic subgroup of order 25 in all candidates
+33200;reject;characteristic subgroup of order 25 in all candidates
+33201;reject;characteristic subgroup of order 25 in all candidates
+33202;reject;no candidate essential subgroup
+33203;reject;no candidate essential subgroup
+33204;reject;no candidate essential subgroup
+33205;reject;no candidate essential subgroup
+33206;reject;characteristic subgroup of order 5 in all candidates
+33207;reject;no candidate essential subgroup
+33208;reject;no candidate essential subgroup
+33209;reject;no candidate essential subgroup
+33210;reject;no candidate essential subgroup
+33211;reject;no candidate essential subgroup
+33212;reject;no candidate essential subgroup
+33213;reject;no candidate essential subgroup
+33214;reject;no candidate essential subgroup
+33215;reject;no candidate essential subgroup
+33216;reject;no candidate essential subgroup
+33217;reject;no candidate essential subgroup
+33218;reject;no candidate essential subgroup
+33219;reject;no candidate essential subgroup
+33220;reject;characteristic subgroup of order 5 in all candidates (automorphisms)
+33221;reject;characteristic subgroup of order 5 in all candidates (automorphisms)
+33222;reject;no candidate essential subgroup
+33223;reject;no candidate essential subgroup
+33224;reject;no candidate essential subgroup
+33225;reject;no candidate essential subgroup
+33226;reject;no candidate essential subgroup
+33227;reject;no candidate essential subgroup
+33228;reject;no candidate essential subgroup
+33229;reject;no candidate essential subgroup
+33230;reject;no candidate essential subgroup
+33231;reject;no candidate essential subgroup
+33232;reject;no candidate essential subgroup
+33233;reject;no candidate essential subgroup
+33234;reject;no candidate essential subgroup
+33235;reject;no candidate essential subgroup
+33236;reject;no candidate essential subgroup
+33237;reject;no candidate essential subgroup
+33238;reject;no candidate essential subgroup
+33239;reject;no candidate essential subgroup
+33240;reject;no candidate essential subgroup
+33241;reject;no candidate essential subgroup
+33242;reject;no candidate essential subgroup
+33243;reject;no candidate essential subgroup
+33244;reject;no candidate essential subgroup
+33245;reject;no candidate essential subgroup
+33246;reject;no candidate essential subgroup
+33247;reject;no candidate essential subgroup
+33248;reject;no candidate essential subgroup
+33249;reject;no candidate essential subgroup
+33250;reject;no candidate essential subgroup
+33251;reject;no candidate essential subgroup
+33252;reject;no candidate essential subgroup
+33253;reject;no candidate essential subgroup
+33254;reject;no candidate essential subgroup
+33255;reject;no candidate essential subgroup
+33256;reject;no candidate essential subgroup
+33257;reject;no candidate essential subgroup
+33258;reject;no candidate essential subgroup
+33259;reject;no candidate essential subgroup
+33260;reject;no candidate essential subgroup
+33261;reject;no candidate essential subgroup
+33262;reject;no candidate essential subgroup
+33263;reject;no candidate essential subgroup
+33264;reject;no candidate essential subgroup
+33265;reject;no candidate essential subgroup
+33266;reject;no candidate essential subgroup
+33267;reject;no candidate essential subgroup
+33268;reject;no candidate essential subgroup
+33269;reject;no candidate essential subgroup
+33270;reject;no candidate essential subgroup
+33271;reject;no candidate essential subgroup
+33272;reject;no candidate essential subgroup
+33273;reject;no candidate essential subgroup
+33274;reject;no candidate essential subgroup
+33275;reject;no candidate essential subgroup
+33276;reject;no candidate essential subgroup
+33277;reject;no candidate essential subgroup
+33278;reject;no candidate essential subgroup
+33279;reject;no candidate essential subgroup
+33280;reject;no candidate essential subgroup
+33281;reject;no candidate essential subgroup
+33282;reject;no candidate essential subgroup
+33283;reject;no candidate essential subgroup
+33284;reject;no candidate essential subgroup
+33285;reject;no candidate essential subgroup
+33286;reject;no candidate essential subgroup
+33287;reject;no candidate essential subgroup
+33288;reject;no candidate essential subgroup
+33289;reject;no candidate essential subgroup
+33290;reject;no candidate essential subgroup
+33291;reject;no candidate essential subgroup
+33292;reject;no candidate essential subgroup
+33293;reject;no candidate essential subgroup
+33294;reject;no candidate essential subgroup
+33295;reject;no candidate essential subgroup
+33296;reject;no candidate essential subgroup
+33297;reject;no candidate essential subgroup
+33298;reject;no candidate essential subgroup
+33299;reject;no candidate essential subgroup
+33300;reject;no candidate essential subgroup
+33301;reject;no candidate essential subgroup
+33302;reject;no candidate essential subgroup
+33303;reject;no candidate essential subgroup
+33304;reject;no candidate essential subgroup
+33305;reject;no candidate essential subgroup
+33306;reject;no candidate essential subgroup
+33307;reject;no candidate essential subgroup
+33308;reject;no candidate essential subgroup
+33309;reject;no candidate essential subgroup
+33310;reject;no candidate essential subgroup
+33311;reject;no candidate essential subgroup
+33312;reject;no candidate essential subgroup
+33313;reject;no candidate essential subgroup
+33314;reject;no candidate essential subgroup
+33315;reject;no candidate essential subgroup
+33316;reject;no candidate essential subgroup
+33317;reject;no candidate essential subgroup
+33318;reject;no candidate essential subgroup
+33319;reject;characteristic subgroup of order 5 in all candidates
+33320;reject;no candidate essential subgroup
+33321;reject;characteristic subgroup of order 25 in all candidates
+33322;reject;no candidate essential subgroup
+33323;reject;characteristic subgroup of order 25 in all candidates
+33324;reject;no candidate essential subgroup
+33325;reject;characteristic subgroup of order 25 in all candidates
+33326;reject;no candidate essential subgroup
+33327;reject;characteristic subgroup of order 25 in all candidates
+33328;reject;no candidate essential subgroup
+33329;reject;characteristic subgroup of order 5 in all candidates (automorphisms)
+33330;reject;no candidate essential subgroup
+33331;reject;characteristic subgroup of order 25 in all candidates
+33332;reject;no candidate essential subgroup
+33333;reject;characteristic subgroup of order 25 in all candidates
+33334;reject;no candidate essential subgroup
+33335;reject;characteristic subgroup of order 25 in all candidates
+33336;reject;no candidate essential subgroup
+33337;reject;characteristic subgroup of order 25 in all candidates
+33338;reject;no candidate essential subgroup
+33339;reject;characteristic subgroup of order 5 in all candidates (automorphisms)
+33340;reject;no candidate essential subgroup
+33341;reject;characteristic subgroup of order 25 in all candidates
+33342;reject;no candidate essential subgroup
+33343;reject;characteristic subgroup of order 25 in all candidates
+33344;reject;no candidate essential subgroup
+33345;reject;characteristic subgroup of order 25 in all candidates
+33346;reject;no candidate essential subgroup
+33347;reject;characteristic subgroup of order 25 in all candidates
+33348;reject;no candidate essential subgroup
+33349;reject;characteristic subgroup of order 5 in all candidates (automorphisms)
+33350;reject;no candidate essential subgroup
+33351;reject;characteristic subgroup of order 25 in all candidates
+33352;reject;no candidate essential subgroup
+33353;reject;characteristic subgroup of order 25 in all candidates
+33354;reject;no candidate essential subgroup
+33355;reject;characteristic subgroup of order 25 in all candidates
+33356;reject;no candidate essential subgroup
+33357;reject;characteristic subgroup of order 25 in all candidates
+33358;reject;no candidate essential subgroup
+33359;reject;characteristic subgroup of order 5 in all candidates (automorphisms)
+33360;reject;no candidate essential subgroup
+33361;reject;characteristic subgroup of order 25 in all candidates
+33362;reject;no candidate essential subgroup
+33363;reject;characteristic subgroup of order 25 in all candidates
+33364;reject;no candidate essential subgroup
+33365;reject;characteristic subgroup of order 25 in all candidates
+33366;reject;no candidate essential subgroup
+33367;reject;characteristic subgroup of order 25 in all candidates
+33368;reject;no candidate essential subgroup
+33369;reject;no candidate essential subgroup
+33370;reject;no candidate essential subgroup
+33371;reject;no candidate essential subgroup
+33372;reject;no candidate essential subgroup
+33373;reject;no candidate essential subgroup
+33374;reject;no candidate essential subgroup
+33375;reject;no candidate essential subgroup
+33376;reject;no candidate essential subgroup
+33377;reject;no candidate essential subgroup
+33378;reject;no candidate essential subgroup
+33379;reject;no candidate essential subgroup
+33380;reject;no candidate essential subgroup
+33381;reject;no candidate essential subgroup
+33382;reject;no candidate essential subgroup
+33383;reject;no candidate essential subgroup
+33384;reject;no candidate essential subgroup
+33385;reject;no candidate essential subgroup
+33386;reject;no candidate essential subgroup
+33387;reject;no candidate essential subgroup
+33388;reject;no candidate essential subgroup
+33389;reject;no candidate essential subgroup
+33390;reject;no candidate essential subgroup
+33391;reject;no candidate essential subgroup
+33392;reject;no candidate essential subgroup
+33393;reject;no candidate essential subgroup
+33394;reject;no candidate essential subgroup
+33395;reject;no candidate essential subgroup
+33396;reject;no candidate essential subgroup
+33397;reject;no candidate essential subgroup
+33398;reject;no candidate essential subgroup
+33399;reject;no candidate essential subgroup
+33400;reject;no candidate essential subgroup
+33401;reject;no candidate essential subgroup
+33402;reject;no candidate essential subgroup
+33403;reject;no candidate essential subgroup
+33404;reject;no candidate essential subgroup
+33405;reject;no candidate essential subgroup
+33406;reject;no candidate essential subgroup
+33407;reject;no candidate essential subgroup
+33408;reject;no candidate essential subgroup
+33409;reject;no candidate essential subgroup
+33410;reject;no candidate essential subgroup
+33411;reject;no candidate essential subgroup
+33412;reject;no candidate essential subgroup
+33413;reject;no candidate essential subgroup
+33414;reject;no candidate essential subgroup
+33415;reject;no candidate essential subgroup
+33416;reject;no candidate essential subgroup
+33417;reject;no candidate essential subgroup
+33418;reject;no candidate essential subgroup
+33419;reject;no candidate essential subgroup
+33420;reject;no candidate essential subgroup
+33421;reject;no candidate essential subgroup
+33422;reject;no candidate essential subgroup
+33423;reject;no candidate essential subgroup
+33424;reject;no candidate essential subgroup
+33425;reject;no candidate essential subgroup
+33426;reject;no candidate essential subgroup
+33427;reject;no candidate essential subgroup
+33428;reject;no candidate essential subgroup
+33429;reject;no candidate essential subgroup
+33430;reject;no candidate essential subgroup
+33431;reject;no candidate essential subgroup
+33432;reject;no candidate essential subgroup
+33433;reject;no candidate essential subgroup
+33434;reject;no candidate essential subgroup
+33435;reject;no candidate essential subgroup
+33436;reject;no candidate essential subgroup
+33437;reject;no candidate essential subgroup
+33438;reject;no candidate essential subgroup
+33439;reject;no candidate essential subgroup
+33440;reject;no candidate essential subgroup
+33441;reject;no candidate essential subgroup
+33442;reject;no candidate essential subgroup
+33443;reject;no candidate essential subgroup
+33444;reject;characteristic subgroup of order 5 in all candidates
+33445;reject;no candidate essential subgroup
+33446;reject;characteristic subgroup of order 25 in all candidates
+33447;reject;no candidate essential subgroup
+33448;reject;characteristic subgroup of order 25 in all candidates
+33449;reject;no candidate essential subgroup
+33450;reject;characteristic subgroup of order 25 in all candidates
+33451;reject;no candidate essential subgroup
+33452;reject;characteristic subgroup of order 25 in all candidates
+33453;reject;no candidate essential subgroup
+33454;reject;characteristic subgroup of order 5 in all candidates (automorphisms)
+33455;reject;no candidate essential subgroup
+33456;reject;characteristic subgroup of order 25 in all candidates
+33457;reject;no candidate essential subgroup
+33458;reject;characteristic subgroup of order 25 in all candidates
+33459;reject;no candidate essential subgroup
+33460;reject;characteristic subgroup of order 25 in all candidates
+33461;reject;no candidate essential subgroup
+33462;reject;characteristic subgroup of order 25 in all candidates
+33463;reject;no candidate essential subgroup
+33464;reject;characteristic subgroup of order 5 in all candidates (automorphisms)
+33465;reject;no candidate essential subgroup
+33466;reject;characteristic subgroup of order 25 in all candidates
+33467;reject;no candidate essential subgroup
+33468;reject;characteristic subgroup of order 25 in all candidates
+33469;reject;no candidate essential subgroup
+33470;reject;characteristic subgroup of order 25 in all candidates
+33471;reject;no candidate essential subgroup
+33472;reject;characteristic subgroup of order 25 in all candidates
+33473;reject;no candidate essential subgroup
+33474;reject;characteristic subgroup of order 5 in all candidates (automorphisms)
+33475;reject;no candidate essential subgroup
+33476;reject;characteristic subgroup of order 25 in all candidates
+33477;reject;no candidate essential subgroup
+33478;reject;characteristic subgroup of order 25 in all candidates
+33479;reject;no candidate essential subgroup
+33480;reject;characteristic subgroup of order 25 in all candidates
+33481;reject;no candidate essential subgroup
+33482;reject;characteristic subgroup of order 25 in all candidates
+33483;reject;no candidate essential subgroup
+33484;reject;characteristic subgroup of order 5 in all candidates (automorphisms)
+33485;reject;no candidate essential subgroup
+33486;reject;characteristic subgroup of order 25 in all candidates
+33487;reject;no candidate essential subgroup
+33488;reject;characteristic subgroup of order 25 in all candidates
+33489;reject;no candidate essential subgroup
+33490;reject;characteristic subgroup of order 25 in all candidates
+33491;reject;no candidate essential subgroup
+33492;reject;characteristic subgroup of order 25 in all candidates
+33493;reject;no candidate essential subgroup
+33494;reject;characteristic subgroup of order 5 in all candidates
+33495;reject;characteristic subgroup of order 25 in all candidates
+33496;reject;characteristic subgroup of order 15625 in all candidates (automorphisms)
+33497;reject;characteristic subgroup of order 25 in all candidates
+33498;reject;characteristic subgroup of order 25 in all candidates
+33499;reject;characteristic subgroup of order 25 in all candidates
+33500;reject;characteristic subgroup of order 25 in all candidates
+33501;reject;no candidate essential subgroup
+33502;reject;characteristic subgroup of order 25 in all candidates
+33503;reject;no candidate essential subgroup
+33504;reject;no candidate essential subgroup
+33505;reject;no candidate essential subgroup
+33506;reject;no candidate essential subgroup
+33507;reject;no candidate essential subgroup
+33508;reject;no candidate essential subgroup
+33509;reject;no candidate essential subgroup
+33510;reject;no candidate essential subgroup
+33511;reject;no candidate essential subgroup
+33512;reject;no candidate essential subgroup
+33513;reject;no candidate essential subgroup
+33514;reject;no candidate essential subgroup
+33515;reject;no candidate essential subgroup
+33516;reject;no candidate essential subgroup
+33517;reject;no candidate essential subgroup
+33518;reject;no candidate essential subgroup
+33519;reject;no candidate essential subgroup
+33520;reject;no candidate essential subgroup
+33521;reject;no candidate essential subgroup
+33522;reject;no candidate essential subgroup
+33523;reject;no candidate essential subgroup
+33524;reject;no candidate essential subgroup
+33525;reject;no candidate essential subgroup
+33526;reject;no candidate essential subgroup
+33527;reject;no candidate essential subgroup
+33528;reject;no candidate essential subgroup
+33529;reject;no candidate essential subgroup
+33530;reject;no candidate essential subgroup
+33531;reject;no candidate essential subgroup
+33532;reject;no candidate essential subgroup
+33533;reject;no candidate essential subgroup
+33534;reject;no candidate essential subgroup
+33535;reject;no candidate essential subgroup
+33536;reject;no candidate essential subgroup
+33537;reject;no candidate essential subgroup
+33538;reject;no candidate essential subgroup
+33539;reject;no candidate essential subgroup
+33540;reject;no candidate essential subgroup
+33541;reject;no candidate essential subgroup
+33542;reject;no candidate essential subgroup
+33543;reject;no candidate essential subgroup
+33544;reject;no candidate essential subgroup
+33545;reject;no candidate essential subgroup
+33546;reject;no candidate essential subgroup
+33547;reject;no candidate essential subgroup
+33548;reject;no candidate essential subgroup
+33549;reject;no candidate essential subgroup
+33550;reject;no candidate essential subgroup
+33551;reject;no candidate essential subgroup
+33552;reject;no candidate essential subgroup
+33553;reject;no candidate essential subgroup
+33554;reject;no candidate essential subgroup
+33555;reject;no candidate essential subgroup
+33556;reject;no candidate essential subgroup
+33557;reject;no candidate essential subgroup
+33558;reject;no candidate essential subgroup
+33559;reject;no candidate essential subgroup
+33560;reject;no candidate essential subgroup
+33561;reject;no candidate essential subgroup
+33562;reject;no candidate essential subgroup
+33563;reject;no candidate essential subgroup
+33564;reject;no candidate essential subgroup
+33565;reject;no candidate essential subgroup
+33566;reject;no candidate essential subgroup
+33567;reject;no candidate essential subgroup
+33568;reject;no candidate essential subgroup
+33569;reject;no candidate essential subgroup
+33570;reject;no candidate essential subgroup
+33571;reject;no candidate essential subgroup
+33572;reject;no candidate essential subgroup
+33573;reject;no candidate essential subgroup
+33574;reject;no candidate essential subgroup
+33575;reject;no candidate essential subgroup
+33576;reject;no candidate essential subgroup
+33577;reject;no candidate essential subgroup
+33578;reject;no candidate essential subgroup
+33579;reject;no candidate essential subgroup
+33580;reject;no candidate essential subgroup
+33581;reject;no candidate essential subgroup
+33582;reject;no candidate essential subgroup
+33583;reject;no candidate essential subgroup
+33584;reject;no candidate essential subgroup
+33585;reject;no candidate essential subgroup
+33586;reject;no candidate essential subgroup
+33587;reject;no candidate essential subgroup
+33588;reject;no candidate essential subgroup
+33589;reject;no candidate essential subgroup
+33590;reject;no candidate essential subgroup
+33591;reject;no candidate essential subgroup
+33592;reject;no candidate essential subgroup
+33593;reject;no candidate essential subgroup
+33594;reject;no candidate essential subgroup
+33595;reject;no candidate essential subgroup
+33596;reject;no candidate essential subgroup
+33597;reject;no candidate essential subgroup
+33598;reject;no candidate essential subgroup
+33599;reject;no candidate essential subgroup
+33600;reject;no candidate essential subgroup
+33601;reject;no candidate essential subgroup
+33602;reject;no candidate essential subgroup
+33603;reject;no candidate essential subgroup
+33604;reject;no candidate essential subgroup
+33605;reject;no candidate essential subgroup
+33606;reject;no candidate essential subgroup
+33607;reject;no candidate essential subgroup
+33608;reject;no candidate essential subgroup
+33609;reject;no candidate essential subgroup
+33610;reject;no candidate essential subgroup
+33611;reject;no candidate essential subgroup
+33612;reject;no candidate essential subgroup
+33613;reject;no candidate essential subgroup
+33614;reject;no candidate essential subgroup
+33615;reject;characteristic subgroup of order 15625 in all candidates (automorphisms)
+33616;reject;characteristic subgroup of order 15625 in all candidates (automorphisms)
+33617;reject;no candidate essential subgroup
+33618;reject;no candidate essential subgroup
+33619;reject;no candidate essential subgroup
+33620;reject;no candidate essential subgroup
+33621;reject;no candidate essential subgroup
+33622;reject;no candidate essential subgroup
+33623;reject;no candidate essential subgroup
+33624;reject;no candidate essential subgroup
+33625;reject;no candidate essential subgroup
+33626;reject;no candidate essential subgroup
+33627;reject;no candidate essential subgroup
+33628;reject;no candidate essential subgroup
+33629;reject;no candidate essential subgroup
+33630;reject;no candidate essential subgroup
+33631;reject;no candidate essential subgroup
+33632;reject;no candidate essential subgroup
+33633;reject;no candidate essential subgroup
+33634;reject;no candidate essential subgroup
+33635;reject;no candidate essential subgroup
+33636;reject;no candidate essential subgroup
+33637;reject;no candidate essential subgroup
+33638;reject;no candidate essential subgroup
+33639;reject;characteristic subgroup of order 3125 in all candidates (automorphisms)
+33640;reject;characteristic subgroup of order 3125 in all candidates (automorphisms)
+33641;reject;no candidate essential subgroup
+33642;reject;no candidate essential subgroup
+33643;reject;no candidate essential subgroup
+33644;reject;no candidate essential subgroup
+33645;reject;no candidate essential subgroup
+33646;reject;no candidate essential subgroup
+33647;reject;no candidate essential subgroup
+33648;reject;no candidate essential subgroup
+33649;reject;no candidate essential subgroup
+33650;reject;no candidate essential subgroup
+33651;reject;no candidate essential subgroup
+33652;reject;no candidate essential subgroup
+33653;reject;no candidate essential subgroup
+33654;reject;characteristic subgroup of order 5 in all candidates
+33655;reject;no candidate essential subgroup
+33656;reject;no candidate essential subgroup
+33657;reject;characteristic subgroup of order 3125 in all candidates (automorphisms)
+33658;reject;no candidate essential subgroup
+33659;reject;no candidate essential subgroup
+33660;reject;no candidate essential subgroup
+33661;reject;no candidate essential subgroup
+33662;reject;no candidate essential subgroup
+33663;reject;no candidate essential subgroup
+33664;reject;no candidate essential subgroup
+33665;reject;no candidate essential subgroup
+33666;reject;no candidate essential subgroup
+33667;reject;no candidate essential subgroup
+33668;reject;no candidate essential subgroup
+33669;reject;no candidate essential subgroup
+33670;reject;no candidate essential subgroup
+33671;reject;no candidate essential subgroup
+33672;reject;no candidate essential subgroup
+33673;reject;no candidate essential subgroup
+33674;reject;no candidate essential subgroup
+33675;reject;no candidate essential subgroup
+33676;reject;no candidate essential subgroup
+33677;reject;no candidate essential subgroup
+33678;reject;no candidate essential subgroup
+33679;reject;no candidate essential subgroup
+33680;reject;no candidate essential subgroup
+33681;reject;no candidate essential subgroup
+33682;reject;no candidate essential subgroup
+33683;reject;no candidate essential subgroup
+33684;reject;no candidate essential subgroup
+33685;reject;no candidate essential subgroup
+33686;reject;no candidate essential subgroup
+33687;reject;no candidate essential subgroup
+33688;reject;no candidate essential subgroup
+33689;reject;no candidate essential subgroup
+33690;reject;no candidate essential subgroup
+33691;reject;no candidate essential subgroup
+33692;reject;no candidate essential subgroup
+33693;reject;no candidate essential subgroup
+33694;reject;no candidate essential subgroup
+33695;reject;no candidate essential subgroup
+33696;reject;no candidate essential subgroup
+33697;reject;no candidate essential subgroup
+33698;reject;no candidate essential subgroup
+33699;reject;no candidate essential subgroup
+33700;reject;no candidate essential subgroup
+33701;reject;no candidate essential subgroup
+33702;reject;characteristic subgroup of order 5 in all candidates
+33703;reject;characteristic subgroup of order 15625 in all candidates (automorphisms)
+33704;reject;no candidate essential subgroup
+33705;reject;no candidate essential subgroup
+33706;reject;no candidate essential subgroup
+33707;reject;no candidate essential subgroup
+33708;reject;no candidate essential subgroup
+33709;reject;no candidate essential subgroup
+33710;reject;no candidate essential subgroup
+33711;reject;no candidate essential subgroup
+33712;reject;no candidate essential subgroup
+33713;reject;no candidate essential subgroup
+33714;reject;no candidate essential subgroup
+33715;reject;no candidate essential subgroup
+33716;reject;no candidate essential subgroup
+33717;reject;no candidate essential subgroup
+33718;reject;no candidate essential subgroup
+33719;reject;no candidate essential subgroup
+33720;reject;no candidate essential subgroup
+33721;reject;no candidate essential subgroup
+33722;reject;no candidate essential subgroup
+33723;reject;no candidate essential subgroup
+33724;reject;no candidate essential subgroup
+33725;reject;no candidate essential subgroup
+33726;reject;no candidate essential subgroup
+33727;reject;no candidate essential subgroup
+33728;reject;no candidate essential subgroup
+33729;reject;no candidate essential subgroup
+33730;reject;no candidate essential subgroup
+33731;reject;no candidate essential subgroup
+33732;reject;no candidate essential subgroup
+33733;reject;no candidate essential subgroup
+33734;reject;no candidate essential subgroup
+33735;reject;no candidate essential subgroup
+33736;reject;no candidate essential subgroup
+33737;reject;no candidate essential subgroup
+33738;reject;no candidate essential subgroup
+33739;reject;no candidate essential subgroup
+33740;reject;no candidate essential subgroup
+33741;reject;no candidate essential subgroup
+33742;reject;no candidate essential subgroup
+33743;reject;no candidate essential subgroup
+33744;reject;no candidate essential subgroup
+33745;reject;no candidate essential subgroup
+33746;reject;no candidate essential subgroup
+33747;reject;no candidate essential subgroup
+33748;reject;no candidate essential subgroup
+33749;reject;no candidate essential subgroup
+33750;reject;no candidate essential subgroup
+33751;reject;characteristic subgroup of order 15625 in all candidates (automorphisms)
+33752;reject;no candidate essential subgroup
+33753;reject;characteristic subgroup of order 5 in all candidates
+33754;reject;no candidate essential subgroup
+33755;reject;no candidate essential subgroup
+33756;reject;no candidate essential subgroup
+33757;reject;no candidate essential subgroup
+33758;reject;no candidate essential subgroup
+33759;reject;no candidate essential subgroup
+33760;reject;no candidate essential subgroup
+33761;reject;no candidate essential subgroup
+33762;reject;no candidate essential subgroup
+33763;reject;no candidate essential subgroup
+33764;reject;no candidate essential subgroup
+33765;reject;no candidate essential subgroup
+33766;reject;no candidate essential subgroup
+33767;reject;no candidate essential subgroup
+33768;reject;no candidate essential subgroup
+33769;reject;no candidate essential subgroup
+33770;reject;no candidate essential subgroup
+33771;reject;no candidate essential subgroup
+33772;reject;no candidate essential subgroup
+33773;reject;no candidate essential subgroup
+33774;reject;no candidate essential subgroup
+33775;reject;no candidate essential subgroup
+33776;reject;no candidate essential subgroup
+33777;reject;no candidate essential subgroup
+33778;reject;no candidate essential subgroup
+33779;reject;no candidate essential subgroup
+33780;reject;no candidate essential subgroup
+33781;reject;no candidate essential subgroup
+33782;reject;no candidate essential subgroup
+33783;reject;no candidate essential subgroup
+33784;reject;no candidate essential subgroup
+33785;reject;no candidate essential subgroup
+33786;reject;no candidate essential subgroup
+33787;reject;no candidate essential subgroup
+33788;reject;no candidate essential subgroup
+33789;reject;no candidate essential subgroup
+33790;reject;no candidate essential subgroup
+33791;reject;no candidate essential subgroup
+33792;reject;no candidate essential subgroup
+33793;reject;no candidate essential subgroup
+33794;reject;no candidate essential subgroup
+33795;reject;no candidate essential subgroup
+33796;reject;no candidate essential subgroup
+33797;reject;no candidate essential subgroup
+33798;reject;no candidate essential subgroup
+33799;reject;characteristic subgroup of order 125 in all candidates
+33800;reject;no candidate essential subgroup
+33801;reject;characteristic subgroup of order 125 in all candidates
+33802;reject;no candidate essential subgroup
+33803;reject;no candidate essential subgroup
+33804;reject;no candidate essential subgroup
+33805;reject;no candidate essential subgroup
+33806;reject;no candidate essential subgroup
+33807;reject;no candidate essential subgroup
+33808;reject;no candidate essential subgroup
+33809;reject;no candidate essential subgroup
+33810;reject;no candidate essential subgroup
+33811;reject;no candidate essential subgroup
+33812;reject;no candidate essential subgroup
+33813;reject;no candidate essential subgroup
+33814;reject;no candidate essential subgroup
+33815;reject;no candidate essential subgroup
+33816;reject;no candidate essential subgroup
+33817;reject;no candidate essential subgroup
+33818;reject;no candidate essential subgroup
+33819;reject;no candidate essential subgroup
+33820;reject;no candidate essential subgroup
+33821;reject;no candidate essential subgroup
+33822;reject;no candidate essential subgroup
+33823;reject;no candidate essential subgroup
+33824;reject;no candidate essential subgroup
+33825;reject;no candidate essential subgroup
+33826;reject;no candidate essential subgroup
+33827;reject;no candidate essential subgroup
+33828;reject;no candidate essential subgroup
+33829;reject;no candidate essential subgroup
+33830;reject;no candidate essential subgroup
+33831;reject;no candidate essential subgroup
+33832;reject;no candidate essential subgroup
+33833;reject;no candidate essential subgroup
+33834;reject;no candidate essential subgroup
+33835;reject;no candidate essential subgroup
+33836;reject;no candidate essential subgroup
+33837;reject;no candidate essential subgroup
+33838;reject;no candidate essential subgroup
+33839;reject;no candidate essential subgroup
+33840;reject;no candidate essential subgroup
+33841;reject;no candidate essential subgroup
+33842;reject;no candidate essential subgroup
+33843;reject;no candidate essential subgroup
+33844;reject;no candidate essential subgroup
+33845;reject;no candidate essential subgroup
+33846;reject;no candidate essential subgroup
+33847;reject;no candidate essential subgroup
+33848;reject;no candidate essential subgroup
+33849;reject;no candidate essential subgroup
+33850;reject;no candidate essential subgroup
+33851;reject;no candidate essential subgroup
+33852;reject;no candidate essential subgroup
+33853;reject;no candidate essential subgroup
+33854;reject;no candidate essential subgroup
+33855;reject;no candidate essential subgroup
+33856;reject;no candidate essential subgroup
+33857;reject;no candidate essential subgroup
+33858;reject;no candidate essential subgroup
+33859;reject;no candidate essential subgroup
+33860;reject;no candidate essential subgroup
+33861;reject;no candidate essential subgroup
+33862;reject;no candidate essential subgroup
+33863;reject;no candidate essential subgroup
+33864;reject;no candidate essential subgroup
+33865;reject;no candidate essential subgroup
+33866;reject;no candidate essential subgroup
+33867;reject;no candidate essential subgroup
+33868;reject;no candidate essential subgroup
+33869;reject;no candidate essential subgroup
+33870;reject;no candidate essential subgroup
+33871;reject;no candidate essential subgroup
+33872;reject;no candidate essential subgroup
+33873;reject;no candidate essential subgroup
+33874;reject;no candidate essential subgroup
+33875;reject;no candidate essential subgroup
+33876;reject;no candidate essential subgroup
+33877;reject;no candidate essential subgroup
+33878;reject;no candidate essential subgroup
+33879;reject;no candidate essential subgroup
+33880;reject;no candidate essential subgroup
+33881;reject;no candidate essential subgroup
+33882;reject;no candidate essential subgroup
+33883;reject;no candidate essential subgroup
+33884;reject;no candidate essential subgroup
+33885;reject;no candidate essential subgroup
+33886;reject;no candidate essential subgroup
+33887;reject;no candidate essential subgroup
+33888;reject;no candidate essential subgroup
+33889;reject;no candidate essential subgroup
+33890;reject;no candidate essential subgroup
+33891;reject;no candidate essential subgroup
+33892;reject;no candidate essential subgroup
+33893;reject;no candidate essential subgroup
+33894;reject;no candidate essential subgroup
+33895;reject;no candidate essential subgroup
+33896;reject;no candidate essential subgroup
+33897;reject;no candidate essential subgroup
+33898;reject;no candidate essential subgroup
+33899;reject;no candidate essential subgroup
+33900;reject;no candidate essential subgroup
+33901;reject;no candidate essential subgroup
+33902;reject;no candidate essential subgroup
+33903;reject;no candidate essential subgroup
+33904;reject;no candidate essential subgroup
+33905;reject;no candidate essential subgroup
+33906;reject;no candidate essential subgroup
+33907;reject;no candidate essential subgroup
+33908;reject;no candidate essential subgroup
+33909;reject;no candidate essential subgroup
+33910;reject;no candidate essential subgroup
+33911;reject;no candidate essential subgroup
+33912;reject;no candidate essential subgroup
+33913;reject;no candidate essential subgroup
+33914;reject;no candidate essential subgroup
+33915;reject;no candidate essential subgroup
+33916;reject;no candidate essential subgroup
+33917;reject;no candidate essential subgroup
+33918;reject;no candidate essential subgroup
+33919;reject;no candidate essential subgroup
+33920;reject;no candidate essential subgroup
+33921;reject;no candidate essential subgroup
+33922;reject;no candidate essential subgroup
+33923;reject;no candidate essential subgroup
+33924;reject;no candidate essential subgroup
+33925;reject;no candidate essential subgroup
+33926;reject;no candidate essential subgroup
+33927;reject;no candidate essential subgroup
+33928;reject;no candidate essential subgroup
+33929;reject;no candidate essential subgroup
+33930;reject;no candidate essential subgroup
+33931;reject;no candidate essential subgroup
+33932;reject;no candidate essential subgroup
+33933;reject;no candidate essential subgroup
+33934;reject;no candidate essential subgroup
+33935;reject;no candidate essential subgroup
+33936;reject;no candidate essential subgroup
+33937;reject;no candidate essential subgroup
+33938;reject;no candidate essential subgroup
+33939;reject;no candidate essential subgroup
+33940;reject;no candidate essential subgroup
+33941;reject;no candidate essential subgroup
+33942;reject;no candidate essential subgroup
+33943;reject;no candidate essential subgroup
+33944;reject;no candidate essential subgroup
+33945;reject;no candidate essential subgroup
+33946;reject;no candidate essential subgroup
+33947;reject;no candidate essential subgroup
+33948;reject;no candidate essential subgroup
+33949;reject;no candidate essential subgroup
+33950;reject;characteristic subgroup of order 5 in all candidates
+33951;reject;no candidate essential subgroup
+33952;reject;no candidate essential subgroup
+33953;reject;no candidate essential subgroup
+33954;reject;characteristic subgroup of order 5 in all candidates
+33955;reject;no candidate essential subgroup
+33956;reject;no candidate essential subgroup
+33957;reject;no candidate essential subgroup
+33958;reject;|S:Z(S)| <= 5^2
+33959;reject;|S:Z(S)| <= 5^2
+33960;reject;|S:Z(S)| <= 5^2
+33961;reject;no candidate essential subgroup
+33962;reject;characteristic subgroup of order 5 in all candidates
+33965;reject;characteristic subgroup of order 15625 in all candidates
+33966;reject;characteristic subgroup of order 5 in all candidates
+33973;reject;characteristic subgroup of order 5 in all candidates
+33974;reject;characteristic subgroup of order 5 in all candidates
+33977;reject;characteristic subgroup of order 5 in all candidates
+33978;reject;characteristic subgroup of order 5 in all candidates
+33979;reject;characteristic subgroup of order 5 in all candidates
+33980;reject;characteristic subgroup of order 5 in all candidates
+33987;reject;characteristic subgroup of order 5 in all candidates
+33988;reject;characteristic subgroup of order 5 in all candidates
+33989;reject;characteristic subgroup of order 5 in all candidates
+33990;reject;characteristic subgroup of order 5 in all candidates
+33991;reject;characteristic subgroup of order 5 in all candidates
+33992;reject;characteristic subgroup of order 5 in all candidates
+33993;reject;characteristic subgroup of order 5 in all candidates
+33994;reject;characteristic subgroup of order 5 in all candidates
+33995;reject;characteristic subgroup of order 5 in all candidates
+33996;reject;characteristic subgroup of order 5 in all candidates
+33997;reject;characteristic subgroup of order 5 in all candidates
+33998;reject;characteristic subgroup of order 5 in all candidates
+33999;reject;characteristic subgroup of order 5 in all candidates
+34000;reject;characteristic subgroup of order 5 in all candidates
+34002;reject;characteristic subgroup of order 25 in all candidates
+34004;reject;characteristic subgroup of order 25 in all candidates
+34005;reject;characteristic subgroup of order 25 in all candidates
+34006;reject;characteristic subgroup of order 25 in all candidates
+34007;reject;characteristic subgroup of order 5 in all candidates
+34009;reject;characteristic subgroup of order 5 in all candidates
+34011;reject;characteristic subgroup of order 5 in all candidates
+34012;reject;no candidate essential subgroup
+34013;reject;characteristic subgroup of order 5 in all candidates
+34014;reject;characteristic subgroup of order 5 in all candidates
+34016;reject;characteristic subgroup of order 5 in all candidates
+34017;reject;characteristic subgroup of order 5 in all candidates
+34018;reject;characteristic subgroup of order 5 in all candidates
+34019;reject;characteristic subgroup of order 25 in all candidates
+34020;reject;characteristic subgroup of order 5 in all candidates
+34021;reject;characteristic subgroup of order 5 in all candidates
+34022;reject;characteristic subgroup of order 5 in all candidates
+34023;reject;characteristic subgroup of order 5 in all candidates
+34024;reject;characteristic subgroup of order 5 in all candidates
+34025;reject;characteristic subgroup of order 5 in all candidates
+34026;reject;characteristic subgroup of order 5 in all candidates
+34027;reject;characteristic subgroup of order 5 in all candidates
+34028;reject;characteristic subgroup of order 5 in all candidates
+34029;reject;no candidate essential subgroup
+34030;reject;no candidate essential subgroup
+34031;reject;no candidate essential subgroup
+34032;reject;no candidate essential subgroup
+34033;reject;|S:Z(S)| <= 5^2
+34034;reject;|S:Z(S)| <= 5^2
+34035;reject;|S:Z(S)| <= 5^2
+34036;reject;|S:Z(S)| <= 5^2
+34037;reject;|S:Z(S)| <= 5^2
+34038;reject;|S:Z(S)| <= 5^2
+34039;reject;|S:Z(S)| <= 5^2
+34040;reject;no candidate essential subgroup
+34041;reject;no candidate essential subgroup
+34042;reject;no candidate essential subgroup
+34043;reject;no candidate essential subgroup
+34044;reject;no candidate essential subgroup
+34045;reject;no candidate essential subgroup
+34048;reject;no candidate essential subgroup
+34051;reject;no candidate essential subgroup
+34052;reject;characteristic subgroup of order 15625 in all candidates (automorphisms)
+34053;reject;characteristic subgroup of order 5 in all candidates
+34054;reject;no candidate essential subgroup
+34055;reject;characteristic subgroup of order 5 in all candidates
+34056;reject;characteristic subgroup of order 5 in all candidates
+34058;reject;characteristic subgroup of order 5 in all candidates
+34059;reject;characteristic subgroup of order 15625 in all candidates (automorphisms)
+34060;reject;no candidate essential subgroup
+34061;reject;characteristic subgroup of order 5 in all candidates
+34062;reject;no candidate essential subgroup
+34063;reject;no candidate essential subgroup
+34064;reject;no candidate essential subgroup
+34065;reject;no candidate essential subgroup
+34066;reject;no candidate essential subgroup
+34067;reject;no candidate essential subgroup
+34068;reject;no candidate essential subgroup
+34069;reject;no candidate essential subgroup
+34070;reject;no candidate essential subgroup
+34071;reject;characteristic subgroup of order 5 in all candidates
+34072;reject;no candidate essential subgroup
+34073;reject;no candidate essential subgroup
+34074;reject;characteristic subgroup of order 5 in all candidates
+34075;reject;no candidate essential subgroup
+34076;reject;no candidate essential subgroup
+34077;reject;no candidate essential subgroup
+34078;reject;no candidate essential subgroup
+34079;reject;no candidate essential subgroup
+34080;reject;characteristic subgroup of order 5 in all candidates
+34081;reject;characteristic subgroup of order 15625 in all candidates (automorphisms)
+34082;reject;no candidate essential subgroup
+34083;reject;no candidate essential subgroup
+34084;reject;no candidate essential subgroup
+34085;reject;no candidate essential subgroup
+34086;reject;no candidate essential subgroup
+34087;reject;no candidate essential subgroup
+34088;reject;no candidate essential subgroup
+34089;reject;no candidate essential subgroup
+34090;reject;characteristic subgroup of order 3125 in all candidates (automorphisms)
+34091;reject;no candidate essential subgroup
+34092;reject;no candidate essential subgroup
+34093;reject;no candidate essential subgroup
+34094;reject;no candidate essential subgroup
+34095;reject;no candidate essential subgroup
+34096;reject;no candidate essential subgroup
+34097;reject;no candidate essential subgroup
+34098;reject;no candidate essential subgroup
+34099;reject;characteristic subgroup of order 3125 in all candidates (automorphisms)
+34100;reject;no candidate essential subgroup
+34101;reject;no candidate essential subgroup
+34102;reject;no candidate essential subgroup
+34103;reject;no candidate essential subgroup
+34104;reject;no candidate essential subgroup
+34105;reject;no candidate essential subgroup
+34106;reject;no candidate essential subgroup
+34107;reject;no candidate essential subgroup
+34108;reject;no candidate essential subgroup
+34109;reject;no candidate essential subgroup
+34110;reject;characteristic subgroup of order 3125 in all candidates (automorphisms)
+34111;reject;no candidate essential subgroup
+34112;reject;no candidate essential subgroup
+34113;reject;characteristic subgroup of order 3125 in all candidates (automorphisms)
+34114;reject;characteristic subgroup of order 3125 in all candidates (automorphisms)
+34115;reject;no candidate essential subgroup
+34116;reject;no candidate essential subgroup
+34117;reject;no candidate essential subgroup
+34118;reject;no candidate essential subgroup
+34119;reject;no candidate essential subgroup
+34120;reject;no candidate essential subgroup
+34121;reject;no candidate essential subgroup
+34122;reject;no candidate essential subgroup
+34123;reject;no candidate essential subgroup
+34124;reject;no candidate essential subgroup
+34125;reject;no candidate essential subgroup
+34126;reject;no candidate essential subgroup
+34127;reject;no candidate essential subgroup
+34128;reject;no candidate essential subgroup
+34129;reject;no candidate essential subgroup
+34130;reject;no candidate essential subgroup
+34131;reject;no candidate essential subgroup
+34132;reject;no candidate essential subgroup
+34133;reject;no candidate essential subgroup
+34134;reject;characteristic subgroup of order 3125 in all candidates (automorphisms)
+34135;reject;no candidate essential subgroup
+34136;reject;characteristic subgroup of order 3125 in all candidates (automorphisms)
+34137;reject;no candidate essential subgroup
+34138;reject;no candidate essential subgroup
+34139;reject;no candidate essential subgroup
+34140;reject;no candidate essential subgroup
+34141;reject;no candidate essential subgroup
+34142;reject;no candidate essential subgroup
+34143;reject;characteristic subgroup of order 3125 in all candidates (automorphisms)
+34144;reject;no candidate essential subgroup
+34145;reject;no candidate essential subgroup
+34146;reject;no candidate essential subgroup
+34147;reject;no candidate essential subgroup
+34148;reject;no candidate essential subgroup
+34149;reject;no candidate essential subgroup
+34150;reject;no candidate essential subgroup
+34151;reject;no candidate essential subgroup
+34152;reject;no candidate essential subgroup
+34153;reject;no candidate essential subgroup
+34154;reject;no candidate essential subgroup
+34155;reject;no candidate essential subgroup
+34156;reject;no candidate essential subgroup
+34157;reject;no candidate essential subgroup
+34158;reject;no candidate essential subgroup
+34159;reject;no candidate essential subgroup
+34160;reject;no candidate essential subgroup
+34161;reject;characteristic subgroup of order 3125 in all candidates (automorphisms)
+34162;reject;no candidate essential subgroup
+34163;reject;no candidate essential subgroup
+34164;reject;no candidate essential subgroup
+34165;reject;no candidate essential subgroup
+34166;reject;no candidate essential subgroup
+34167;reject;no candidate essential subgroup
+34168;reject;no candidate essential subgroup
+34169;reject;no candidate essential subgroup
+34170;reject;no candidate essential subgroup
+34171;reject;no candidate essential subgroup
+34172;reject;no candidate essential subgroup
+34173;reject;no candidate essential subgroup
+34174;reject;no candidate essential subgroup
+34175;reject;no candidate essential subgroup
+34176;reject;no candidate essential subgroup
+34177;reject;no candidate essential subgroup
+34178;reject;no candidate essential subgroup
+34179;reject;no candidate essential subgroup
+34180;reject;no candidate essential subgroup
+34181;reject;no candidate essential subgroup
+34182;reject;no candidate essential subgroup
+34183;reject;no candidate essential subgroup
+34184;reject;no candidate essential subgroup
+34185;reject;no candidate essential subgroup
+34186;reject;no candidate essential subgroup
+34187;reject;no candidate essential subgroup
+34188;reject;no candidate essential subgroup
+34189;reject;no candidate essential subgroup
+34190;reject;no candidate essential subgroup
+34191;reject;no candidate essential subgroup
+34192;reject;no candidate essential subgroup
+34193;reject;no candidate essential subgroup
+34194;reject;no candidate essential subgroup
+34195;reject;no candidate essential subgroup
+34196;reject;no candidate essential subgroup
+34197;reject;no candidate essential subgroup
+34198;reject;no candidate essential subgroup
+34199;reject;no candidate essential subgroup
+34200;reject;no candidate essential subgroup
+34201;reject;no candidate essential subgroup
+34202;reject;no candidate essential subgroup
+34203;reject;no candidate essential subgroup
+34204;reject;no candidate essential subgroup
+34205;reject;no candidate essential subgroup
+34206;reject;no candidate essential subgroup
+34207;reject;no candidate essential subgroup
+34208;reject;no candidate essential subgroup
+34209;reject;no candidate essential subgroup
+34210;reject;no candidate essential subgroup
+34211;reject;no candidate essential subgroup
+34212;reject;no candidate essential subgroup
+34213;reject;no candidate essential subgroup
+34214;reject;no candidate essential subgroup
+34215;reject;no candidate essential subgroup
+34216;reject;no candidate essential subgroup
+34217;reject;no candidate essential subgroup
+34218;reject;no candidate essential subgroup
+34219;reject;no candidate essential subgroup
+34220;reject;no candidate essential subgroup
+34221;reject;no candidate essential subgroup
+34222;reject;no candidate essential subgroup
+34223;reject;no candidate essential subgroup
+34224;reject;no candidate essential subgroup
+34225;reject;no candidate essential subgroup
+34226;reject;no candidate essential subgroup
+34227;reject;no candidate essential subgroup
+34228;reject;no candidate essential subgroup
+34229;reject;no candidate essential subgroup
+34230;reject;no candidate essential subgroup
+34231;reject;no candidate essential subgroup
+34232;reject;no candidate essential subgroup
+34233;reject;no candidate essential subgroup
+34234;reject;no candidate essential subgroup
+34235;reject;no candidate essential subgroup
+34236;reject;no candidate essential subgroup
+34237;reject;no candidate essential subgroup
+34238;reject;no candidate essential subgroup
+34239;reject;no candidate essential subgroup
+34240;reject;no candidate essential subgroup
+34241;reject;no candidate essential subgroup
+34242;reject;no candidate essential subgroup
+34243;reject;no candidate essential subgroup
+34244;reject;no candidate essential subgroup
+34245;reject;no candidate essential subgroup
+34246;reject;no candidate essential subgroup
+34247;reject;no candidate essential subgroup
+34248;reject;no candidate essential subgroup
+34249;reject;no candidate essential subgroup
+34250;reject;no candidate essential subgroup
+34251;reject;no candidate essential subgroup
+34252;reject;no candidate essential subgroup
+34253;reject;no candidate essential subgroup
+34254;reject;no candidate essential subgroup
+34255;reject;no candidate essential subgroup
+34256;reject;no candidate essential subgroup
+34257;reject;no candidate essential subgroup
+34258;reject;|S:Z(S)| <= 5^2
+34259;reject;|S:Z(S)| <= 5^2
+34260;reject;|S:Z(S)| <= 5^2
+34261;reject;no candidate essential subgroup
+34262;reject;no candidate essential subgroup
+34264;reject;characteristic subgroup of order 15625 in all candidates
+34267;reject;characteristic subgroup of order 5 in all candidates
+34269;reject;no candidate essential subgroup
+34272;reject;characteristic subgroup of order 125 in all candidates
+34273;reject;characteristic subgroup of order 5 in all candidates
+34274;reject;characteristic subgroup of order 5 in all candidates
+34275;reject;characteristic subgroup of order 5 in all candidates
+34276;reject;characteristic subgroup of order 25 in all candidates
+34277;reject;characteristic subgroup of order 25 in all candidates
+34278;reject;characteristic subgroup of order 5 in all candidates
+34279;reject;characteristic subgroup of order 25 in all candidates
+34280;reject;characteristic subgroup of order 25 in all candidates
+34281;reject;characteristic subgroup of order 5 in all candidates
+34282;reject;characteristic subgroup of order 5 in all candidates
+34283;reject;characteristic subgroup of order 5 in all candidates
+34284;reject;characteristic subgroup of order 5 in all candidates
+34285;reject;characteristic subgroup of order 5 in all candidates
+34286;reject;characteristic subgroup of order 5 in all candidates
+34287;reject;no candidate essential subgroup
+34288;reject;|S:Z(S)| <= 5^2
+34289;reject;|S:Z(S)| <= 5^2
+34290;reject;|S:Z(S)| <= 5^2
+34291;reject;|S:Z(S)| <= 5^2
+34292;reject;no candidate essential subgroup
+34293;reject;no candidate essential subgroup
+34294;reject;no candidate essential subgroup
+34295;reject;no candidate essential subgroup
+34296;reject;no candidate essential subgroup
+34297;reject;|S:Z(S)| <= 5^2

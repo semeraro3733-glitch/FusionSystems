@@ -37,6 +37,11 @@ wrapper /usr/local/bin/gap).
   proto-essential subgroups of order 5^6 of survivors of Stage 1b: add the
   type to data/gl6_types.txt (a GAP list of all types wanted) and run
   resume.sh.  Stage 2 of a group with such a subgroup must wait for its row.
+  First pass: only 23224 and 24936 have such candidates (18 Nov 17:30,
+  /tmp/t57/jt6.g): in 23224 t has Jordan type (5,1) (row done); in 24936
+  the type is (2,2,2) but that subgroup is the only candidate and normal
+  in S (the unique abelian subgroup of index 5), so (R3a) rejects 24936 in
+  Stage 1b and no new row is needed.
 * Validation: 5^3 (3 systems), 5^4 (30), 5^5 (58) agree with Parker-Semeraro
   (signatures).  5^6: the 15 groups with reference systems give the same
   numbers (102 systems); the comparison of the signatures
