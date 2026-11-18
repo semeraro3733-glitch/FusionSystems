@@ -137,12 +137,81 @@ FS57_FastOutData := function( h )
         h.out := rec( q := hom, Mbar := img );
     fi;
 end;
+# Out(P) for the handle of P = UT_3(25) (../order76/scripts/aut_heisenberg.g),
+# whose quotient by NaturalHomomorphismByNormalSubgroup exceeded 4.5 GB for
+# SmallGroup(5^7,13432).  Here Z = Z(P), V = P/Z is a 2-dimensional space
+# over K = GF(25), the commutator is a non-degenerate alternating K-form B,
+# and the central automorphisms C = Hom(V, Z) (the kernel of the action of
+# Aut(P) on V) contain Inn(P) = { v -> B(v, g) } = Hom_K(V, K).  For each of
+# the 26 abelian subgroups A = C_P(x) of order 5^4 (the preimages of the
+# K-lines) let X_A be the set of Inn(P)-orbits of the complements of Z in A.
+# Aut(P) permutes the union X of the X_A, and an element theta of C fixes
+# every point of X iff its restriction to every K-line is K-linear, that is,
+# iff theta is K-linear, iff theta is inner.  So the action on X (650
+# points) together with the action on V - 0 (624 points) has kernel Inn(P);
+# the order of the image is checked.
+FS57_HeisenbergOutData := function( h )
+    local P, F, Z, xs, dom, sdom, perm, pt, As, x, A, a, zs, W, pairs, orbs, Xl, ptset, gens, n1, pcgsV, mat, vecs,
+          imgs, i, pv, Mbar, q, actX, t0, w, rep, seen, o;
+    if IsBound( h.out ) or h.ispc or not IsPermGroup( h.model ) or not IsBound( h.nice ) then return; fi;
+    P := h.X; F := GF( h.p ); Z := Center( P );
+    if Size( P ) <> h.p^6 or Size( Z ) <> h.p^2 or not IsActionHomomorphism( h.nice ) then return; fi;
+    t0 := Runtime();
+    xs := UnderlyingExternalSet( h.nice );
+    if FunctionAction( xs ) <> OnPoints then return; fi;
+    dom := HomeEnumerator( xs );
+    sdom := ShallowCopy( dom ); perm := Sortex( sdom );     # sdom[i] = dom[i^perm]
+    pt := y -> PositionSorted( sdom, y )^( perm^-1 );
+    # the abelian subgroups of order p^4
+    As := [];
+    for x in dom do
+        if ForAny( As, A -> x in A ) then continue; fi;
+        Add( As, Centralizer( P, x ) );
+    od;
+    if Length( As ) <> h.p^2 + 1 or ForAny( As, A -> Size( A ) <> h.p^4 or not IsAbelian( A ) ) then return; fi;
+    zs := AsList( Z );
+    Xl := [];
+    for A in As do
+        a := AsList( ModuloPcgs( A, Z ) );
+        # the complement < a1 z1, a2 z2 > as the set of the points of its non-identity elements
+        ptset := pr -> Set( Filtered( AsList( Group( a[1] * pr[1], a[2] * pr[2] ) ), y -> not IsOne( y ) ), pt );
+        W := Set( dom, g -> [ Comm( a[1], g ), Comm( a[2], g ) ] );
+        pairs := Cartesian( zs, zs );
+        seen := [];
+        for rep in pairs do
+            if rep in seen then continue; fi;
+            o := Set( W, w -> [ rep[1] * w[1], rep[2] * w[2] ] );
+            UniteSet( seen, o );
+            Add( Xl, Set( o, ptset ) );
+        od;
+    od;
+    Xl := Set( Xl );
+    n1 := Length( Xl );
+    if n1 <> ( h.p^2 + 1 ) * h.p^2 then return; fi;
+    gens := GeneratorsOfGroup( h.model );
+    pcgsV := ModuloPcgs( P, Z );
+    mat := al -> List( pcgsV, y -> ExponentsOfPcElement( pcgsV, ImagesRepresentative( al, y ) ) * One( F ) );
+    vecs := Set( Filtered( List( Tuples( [ 0 .. h.p - 1 ], Length( pcgsV ) ), v -> v * One( F ) ), v -> not IsZero( v ) ) );
+    imgs := [];
+    for i in [ 1 .. Length( gens ) ] do
+        actX := List( Xl, s -> PositionSorted( Xl, OnSetsSets( s, gens[i] ) ) );
+        pv := List( vecs, v -> PositionSorted( vecs, v * mat( h.from( gens[i] ) ) ) );
+        Add( imgs, PermList( Concatenation( actX, pv + n1 ) ) );
+    od;
+    if fail in imgs then return; fi;
+    Mbar := Group( imgs, () );
+    if Size( Mbar ) * Size( h.inn ) <> Size( h.model ) then return; fi;
+    q := GroupHomomorphismByImagesNC( h.model, Mbar, gens, imgs );
+    SetKernelOfMultiplicativeGeneralMapping( q, h.inn );
+    h.out := rec( q := q, Mbar := Mbar );
+    Info( InfoFusionSystems, 1, "FS57_HeisenbergOutData: Out(P) of order ", Size( Mbar ), " in degree ", NrMovedPoints( Mbar ), " (", Runtime() - t0, " ms)" );
+end;
 FS57_AutHandleHook0 := FS_Options.autHandleHook;
 FS_Options.autHandleHook := function( X )
     local h, save, st1, st2, q;
     if FS57_AutHandleHook0 <> fail then
         h := FS57_AutHandleHook0( X );
-        if h <> fail then return h; fi;
+        if h <> fail then FS57_HeisenbergOutData( h ); return h; fi;
     fi;
     if IsAbelian( X ) or Size( X ) < 5^5 then return fail; fi;
     # the handle of the package, with Out(P) added

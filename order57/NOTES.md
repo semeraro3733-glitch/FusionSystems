@@ -79,3 +79,14 @@ wrapper /usr/local/bin/gap).
    update `README.md` (rules N5, R7, table route, GL_6(5), results);
    identification of the systems found.
 3. Commit and push regularly (branch claude/order57).
+
+## Stage 2: separate runs (18 Nov)
+
+* 13432 needs more than 3 GB (GAP: "reached the pre-set memory limit" in
+  TryPcgsPermGroup after the proto-essential subgroups, attempts 2 and 3);
+  it is in logs/stage2_timeout.txt and runs separately since 19:40:
+  `MEM=4500m SEED=1 timeout 14400 sh scripts/run_stage2.sh 13432`
+  (not restarted by resume.sh).  Meanwhile `logs/sweep_nproc` (= 1) limits
+  the sweep to one process (remove the file when 13432 is done).
+* The sweep now drops duplicate ids (13432 had two "survive" lines) and
+  run_stage2.sh keeps the log of the previous attempt (`.run.prev`).
