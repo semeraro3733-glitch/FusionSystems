@@ -12,7 +12,9 @@
 DIR=$(cd "$(dirname "$0")/.." && pwd)
 FAM=${1:-r3c4}; MARGIN=${MARGIN:-15}; MAIN=claude/order39-remaining
 cd "$DIR/.."
-git fetch -q --depth 1 origin "$MAIN" 2>/dev/null || { echo "fetch of $MAIN failed $(date -u)"; exit 1; }
+# (no --depth: a shallow fetch would make this clone shallow again, and scripts/helper_publish.sh
+# needs the whole history to merge the default branch)
+git fetch -q origin "$MAIN" 2>/dev/null || { echo "fetch of $MAIN failed $(date -u)"; exit 1; }
 top=$(git ls-tree -r --name-only FETCH_HEAD "order39/data/stage1a/$FAM/" 2>/dev/null | sed -n 's|.*/u\([0-9]*\)\.txt\.gz$|\1|p' \
       | while read -r j; do [ -f "$DIR/data/stage1a/$FAM/u$j.txt.gz" ] || echo "$j"; done | sort -n | tail -1)
 n=$(git ls-tree -r --name-only FETCH_HEAD "order39/data/stage1a/$FAM/" 2>/dev/null | grep -c '\.txt\.gz$')
