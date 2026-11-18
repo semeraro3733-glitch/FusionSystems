@@ -61,6 +61,8 @@ for f in order39/pclass2/fibre/a2.txt order39/pclass2/fibre/a2_groups.txt order3
   [ -f "$f" ] && git add -f "$f"
 done
 git add order39/README.md order39/RESULTS.md order39/HELPERS.md order39/logs/snapshot order39/data order39/scripts .gitignore
+# changes and deletions of tracked files (e.g. results moved to logs/superseded/ for a rerun)
+git add -u order39
 if git diff --cached --quiet; then echo "nothing to commit"; else
   git commit -q -m "$MSG
 
