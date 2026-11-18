@@ -70,21 +70,6 @@ Read( Concatenation( FS76_REPO, "/order57/scripts/tests5.g" ) );
 # first candidate of a row is the perfect residuum Y), with jordan the type
 # of the non-trivial elements of T.
 FS57_R7Rows := []; FS57_R7Rows25 := [];
-FS57_MaxTwoElements := function( mats, nT, F )
-    # mats: generators of the group, the first nT of them generating T
-    local n, seeds, orb, gens, G, T, N, hom, z, o, els, res;
-    n := Length( mats[1] );
-    seeds := List( IdentityMat( n, F ), v -> ImmutableVector( F, v ) );
-    orb := Set( Concatenation( Orbits( Group( mats ), seeds, OnRight ) ) );
-    gens := List( mats, m -> PermList( List( orb, v -> PositionSorted( orb, v * m ) ) ) );
-    G := Group( gens, () ); T := Subgroup( G, gens{[ 1 .. nT ]} );
-    N := Normalizer( G, T );
-    hom := GroupHomomorphismByImagesNC( G, Group( mats ), gens, mats );
-    els := Filtered( Elements( SylowSubgroup( N, 2 ) ), z -> not IsOne( z ) );
-    if Length( els ) = 0 then return []; fi;
-    o := Maximum( List( els, Order ) );
-    return Set( Filtered( els, z -> Order( z ) = o ), z -> [ o, CharacteristicPolynomial( F, F, ImagesRepresentative( hom, z ), 1 ) ] );
-end;
 FS57_ReadR7Rows := function()
     local F, n, f, name, r, t, c, allowed, mat, x, jt;
     F := GF( 5 );

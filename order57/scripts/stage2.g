@@ -30,7 +30,7 @@ end;
 # of order 5^7 the lattice of a group Out(P) of order 240000 took 36
 # seconds, the closures take less than a second).
 FS57_NonabelianClosures := function( S, P )
-    local p, h, outd, G, T, Tbar, t, R, nat, Gbar, x, Kbars, cls, t0;
+    local p, h, outd, G, T, Tbar, t, R, nat, Gbar, x, Kbars, cls, t0, F, pcgsQ, mat, gensG, matsG, tm, orb, perm, Mp, psi, nu, tcl;
     p := FS76_P;
     t0 := Runtime();
     h := FS_AutHandle( P );
@@ -41,6 +41,38 @@ FS57_NonabelianClosures := function( S, P )
     if Size( Tbar ) <> p then return fail; fi;
     t := First( GeneratorsOfGroup( Tbar ), g -> not IsOne( g ) );
     R := PCore( G, p );
+    if Size( G ) / Size( R ) > FS57_ClosureInfoBound then
+        # Out(P)/O_5(Out(P)) is too large for the enumeration of its closures:
+        # they are taken from the table of GL(P/Phi(P)) (FS57_TableClosuresInM in
+        # tests5.g).  The action of Out(P) on V = P/Phi(P) gives psi: G -> M with
+        # a kernel of 5-power order, and nat is psi followed by M -> M/O_5(M).
+        F := FS76_F;
+        pcgsQ := ModuloPcgs( P, FrattiniSubgroup( P ) );
+        mat := function( y ) local al; al := h.from( PreImagesRepresentative( outd.q, y ) ); return FS76_FrattiniMatrix( pcgsQ, g -> ImagesRepresentative( al, g ) ); end;
+        gensG := GeneratorsOfGroup( G ); matsG := List( gensG, mat ); tm := mat( t );
+        orb := Set( Concatenation( Orbits( Group( Concatenation( matsG, [ tm ] ) ), List( IdentityMat( Length( tm ), F ), v -> ImmutableVector( F, v ) ), OnRight ) ) );
+        perm := m -> PermList( List( orb, v -> PositionSorted( orb, v * m ) ) );
+        Mp := Group( List( matsG, perm ), () );
+        psi := GroupHomomorphismByImagesNC( G, Mp, gensG, List( matsG, perm ) );
+        nu := NaturalHomomorphismByNormalSubgroup( Mp, PCore( Mp, p ) );
+        nat := psi * nu;
+        Gbar := Image( nu );
+        x := ImageElm( nat, t );
+        tcl := FS57_TableClosuresInM( Mp, orb, tm, GModuleByMats( Filtered( matsG, m -> not IsOne( m ) ), F ), true );
+        if tcl = fail then
+            FS_Diagnostics.incomplete := true;
+            Add( FS_Diagnostics.messages, Concatenation( "|P| = ", String( Size( P ) ), ", |Out(P)/O_5| = ", String( Size( G ) / Size( R ) ), ": no table of closures for this subgroup" ) );
+            return rec( kind := "closures", closures := [ T ], extra := [] );
+        fi;
+        Kbars := List( tcl, c -> Subgroup( Gbar, List( c.gens, m -> ImageElm( nu, perm( m ) ) ) ) );
+        Kbars := Filtered( Kbars, K -> Size( K ) > p );
+        if ForAny( Kbars, K -> not x in K or FS_PPart( Size( K ), p ) <> p ) then Error( "closures from the table" ); fi;
+        cls := FS_LiftClosures( G, R, nat, Kbars, t );
+        cls := FS_DedupConjugates( Concatenation( [ Tbar ], cls ), Centralizer( G, t ) );
+        Info( InfoFusionSystems, 1, "FS57_NonabelianClosures: |P| = ", Size( P ), ", |Out(P)| = ", Size( G ), ", |O_p| = ", Size( R ), ", |Out/O_p| = ", Size( Gbar ), ": ",
+              Length( Kbars ), " closures of Out/O_p from the table, of orders ", List( Kbars, Size ), ", ", Length( cls ), " closures of Out(P) (", Runtime() - t0, " ms)" );
+        return rec( kind := "closures", closures := List( cls, K -> PreImage( outd.q, K ) ), extra := [] );
+    fi;
     nat := NaturalHomomorphismByNormalSubgroup( G, R );
     Gbar := Image( nat );
     x := ImageElm( nat, t );
