@@ -8,10 +8,13 @@
 #   usage: sh scripts/run_stage2_sweep.sh [NPROC]
 DIR=$(cd "$(dirname "$0")/.." && pwd)
 NPROC=${1:-1}; TMO=${TMO:-1800}; MEM=${MEM:-3g}
+# logs/sweep_nproc (if present) overrides NPROC, e.g. while a group runs
+# separately with more memory
+[ -s "$(cd "$(dirname "$0")/.." && pwd)/logs/sweep_nproc" ] && NPROC=$(cat "$(cd "$(dirname "$0")/.." && pwd)/logs/sweep_nproc")
 export DIR TMO MEM
 mkdir -p "$DIR/logs" "$DIR/data/systems"
 touch "$DIR/logs/stage2_timeout.txt"
-ids=$(cat "$DIR"/data/stage1b/part_*.txt 2>/dev/null | awk -F';' '$2=="survive"{print $1}' | sort -n)
+ids=$(cat "$DIR"/data/stage1b/part_*.txt 2>/dev/null | awk -F';' '$2=="survive"{print $1}' | sort -nu)
 for id in $ids; do
   [ -s "$DIR/logs/stage2_${id}_result.log" ] && continue
   grep -qx "$id" "$DIR/logs/stage2_timeout.txt" && continue
