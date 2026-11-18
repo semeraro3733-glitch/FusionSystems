@@ -41,14 +41,24 @@
 ##  normalizes Aut_S(E), so N_x = N_S(E), and as E is fully normalized (hence
 ##  receptive) x extends to an F-automorphism phi of N_S(E) (phi(E) = E
 ##  gives phi(N_S(E)) = N_S(E)); the order of phi is a multiple of that of
-##  x.  So |Aut(N_S(E))| is divisible by the order of every such x:
+##  x.  More precisely, a 2-subgroup Q of N_{Out_F(E)}(T) is the isomorphic
+##  image of a 2-subgroup X of Aut_F(E), the extensions of the elements of X
+##  form a group R of F-automorphisms of N_S(E) which maps onto X with a
+##  kernel of 5-power order (a 5'-automorphism of N_S(E) which is trivial on
+##  the centric subgroup E is trivial), and a Sylow 2-subgroup of R is
+##  isomorphic to Q.  So |Aut(N_S(E))| is divisible by |Q| (and by the order
+##  of every 5'-element of N_{Out_F(E)}(T)):
 ##   - T of order 25: K contains SL_2(25) or L_2(25), whose torus N_K(T)/T
-##     is cyclic of order 24 or 12, so 12 divides |Aut(N_S(E))|;
+##     is cyclic of order 24 or 12 (the elements of T have Jordan type
+##     (2,2) on [V,K] in the first case and (3,1) in the second), so 24,
+##     respectively 12, divides |Aut(N_S(E))|;
 ##   - T of order 5 and V = E/Phi(E) of dimension r: K acts on V as a
 ##     t-closure of GL_r(5) different from T, t the image of a generator of
-##     T; if |N_K(T)| is even for every such closure of the Jordan type of t
-##     (read off the tables gl<r>_c5_table.g; it is for all types with
-##     r <= 4), then |Aut(N_S(E))| is even.
+##     T; |Aut(N_S(E))| is divisible by the smallest 2-part of |N_K(T)| over
+##     the closures K of the Jordan type of t (read off the tables
+##     gl<r>_c5_table.g: 4 for the types (2,1^k), (2,2), (2,2,1), (3,2),
+##     whose only closure is SL_2(5), and 2 for the other types with
+##     r <= 5 except (5), where there are closures with N_K(T) = T).
 ##  For E normal in S this is a condition on Aut(S).  The test is applied
 ##  before Aut(E) is computed.
 ##
@@ -77,20 +87,21 @@ FS57_CharListRich := function( X )
     return L;
 end;
 
-# FS57_NKTEven[r]: the Jordan types (lists of block sizes) of GL_r(5) for
-# which the table has a complete row and |N_K(T)| is even for all closures K
-FS57_NKTEven := [];
+# FS57_NKT2[r]: for the complete rows of the table of GL_r(5) the pairs
+# [ Jordan type (sorted block sizes), smallest 2-part of |N_K(T)| over the closures K ]
+FS57_NKT2 := [];
 FS57_ReadNKT := function()
-    local n, f, name, r;
+    local n, f, name, r, two;
+    two := function( m ) local x; x := 1; while m mod 2 = 0 do m := m / 2; x := 2 * x; od; return x; end;
     for n in [ 2 .. 6 ] do
-        FS57_NKTEven[n] := [];
+        FS57_NKT2[n] := [];
         f := FS76_TablePath( Concatenation( "gl", String( n ), "_c5_table.g" ) );
         if not IsExistingFile( f ) then continue; fi;
         Read( f );
         name := Concatenation( "GLTABLE_C5_", String( n ) );
         for r in ValueGlobal( name ) do
-            if Length( r.incomplete ) = 0 and ForAll( r.closures, c -> c.NKT mod 2 = 0 ) then
-                Add( FS57_NKTEven[n], SortedList( r.jordan ) );
+            if Length( r.incomplete ) = 0 and Length( r.closures ) > 0 then
+                Add( FS57_NKT2[n], [ SortedList( r.jordan ), Minimum( List( r.closures, c -> two( c.NKT ) ) ) ] );
             fi;
         od;
     od;
@@ -113,26 +124,106 @@ end;
 # matrix of a non-trivial element of N/E on E/Phi(E) (for cyclic N/E):
 # false if E is excluded
 FS57_N3 := function( S, E, N, type, tmat )
-    local r, jt;
+    local r, jt, x;
     if not FS57_UseN3 then return true; fi;
+    jt := SortedList( FS76_JordanBlocks( tmat ) );
     if type = "5^2" then
+        # SL_2(25): the elements of T have the Jordan type (2,2) or (2,2,1); L_2(25): (3,1) or (3,1,1)
+        if Maximum( jt ) = 2 then return FS57_AutOrder( S, N ) mod 24 = 0; fi;
         return FS57_AutOrder( S, N ) mod 12 = 0;
     elif type = "C5" then
         r := Length( tmat );
         if r > 6 then return true; fi;
-        jt := SortedList( FS76_JordanBlocks( tmat ) );
-        if not jt in FS57_NKTEven[r] then return true; fi;
-        return FS57_AutOrder( S, N ) mod 2 = 0;
+        x := First( FS57_NKT2[r], y -> y[1] = jt );
+        if x = fail or x[2] = 1 then return true; fi;
+        return FS57_AutOrder( S, N ) mod x[2] = 0;
     fi;
     return true;
 end;
 
-FS57_Counts := rec( n1 := 0, n1aut := 0, rich := 0, reachaut := 0, n3 := 0 );
+# (N5) The closures inside Aut(E).  Let E be a subgroup which is not
+# elementary abelian, with T = Out_S(E) of order 5, V = E/Phi(E), M the image
+# of Aut(E) in GL(V) and t the image of a generator of T.  If E is essential
+# then K = O^{5'}(Out_F(E)) is mapped isomorphically onto a subgroup of M
+# which meets O_5(M) trivially, and its image in Mbar = M/O_5(M) is a closure
+# of the image tbar of t (a subgroup Kbar with tbar in Kbar = <tbar^Kbar>,
+# |Kbar|_5 = 5) different from <tbar>.  FS57_ClosureInfo( mats, tm ) returns
+# for M = <mats> and t = tm
+#   rec( nclosures := the number of closures Kbar <> <tbar> of Mbar up to
+#                     N_Mbar(<tbar>) (closures_generic.g),
+#        min2      := the smallest order of a Sylow 2-subgroup of
+#                     N_Kbar(<tbar>) over these closures,
+#        allowed   := the pairs [ order, characteristic polynomial on V ] of
+#                     the 2-elements of M which map to an element of the
+#                     largest order of a Sylow 2-subgroup of N_Kbar(<tbar>)
+#                     (all 2-elements of M above a 2-element zbar of Mbar of
+#                     the same order as zbar are conjugate under O_5(M)) ),
+# or fail if Mbar has more than FS57_ClosureInfoBound elements.  So E is not
+# essential if nclosures = 0, min2 divides |Aut(N_S(E))| (see (N3)), and the
+# pairs are used by the rule (R7) of Stage 1b.
+Read( Concatenation( FS76_REPO, "/order57/scripts/closures_generic.g" ) );
+FS57_ClosureInfoBound := 2000000;
+FS57_ClosureInfo := function( mats, tm )
+    local F, r, one, seeds, orb, perm, gens, G, tp, O, nat, Gb, Tb, cls, K, Nk, Q, o, z, lift, c, y, allowed, min2, hom, ordl, m5;
+    F := FS76_F; r := Length( tm ); one := IdentityMat( r, F );
+    mats := Filtered( mats, m -> m <> one );
+    if Length( mats ) = 0 then return rec( nclosures := 0, min2 := 1, allowed := [] ); fi;
+    seeds := List( one, v -> ImmutableVector( F, v ) );
+    orb := Set( Concatenation( Orbits( Group( Concatenation( mats, [ tm ] ) ), seeds, OnRight ) ) );
+    perm := m -> PermList( List( orb, v -> PositionSorted( orb, v * m ) ) );
+    gens := List( mats, perm ); tp := perm( tm );
+    G := Group( gens, () );
+    if not tp in G then Error( "the image of T is not in the image of Aut(E)" ); fi;
+    O := PCore( G, 5 );
+    nat := NaturalHomomorphismByNormalSubgroup( G, O ); Gb := Image( nat );
+    if Size( Gb ) > FS57_ClosureInfoBound then return fail; fi;
+    Tb := Subgroup( Gb, [ ImageElm( nat, tp ) ] );
+    if Size( Tb ) = 1 then return rec( nclosures := 0, min2 := 1, allowed := [] ); fi;
+    cls := Filtered( FS57_ClosuresInGroup( Gb, 5, Tb ), K -> Size( K ) > 5 );
+    hom := GroupHomomorphismByImagesNC( G, Group( mats ), gens, mats );
+    allowed := []; min2 := 0;
+    for K in cls do
+        Nk := Normalizer( K, Tb );
+        Q := SylowSubgroup( Nk, 2 );
+        if min2 = 0 or Size( Q ) < min2 then min2 := Size( Q ); fi;
+        if Size( Q ) = 1 then continue; fi;
+        o := Maximum( List( Elements( Q ), Order ) );
+        for z in Elements( Q ) do
+            if Order( z ) <> o then continue; fi;
+            lift := PreImagesRepresentative( nat, z );
+            ordl := Order( lift ); m5 := ordl / o;
+            y := lift^ChineseRem( [ o, m5 ], [ 1, 0 ] );
+            AddSet( allowed, [ o, CharacteristicPolynomial( F, F, ImagesRepresentative( hom, y ), 1 ) ] );
+        od;
+    od;
+    if min2 = 0 then min2 := 1; fi;
+    return rec( nclosures := Length( cls ), min2 := min2, allowed := allowed );
+end;
+# the cache of these records for the subgroups E of the group S treated last
+FS57_InfoCache := rec( S := fail, subs := [], infos := [] );
+FS57_ClosureInfoOf := function( S, E, N )
+    local c, i, a, Phi, pcgsQ, mats, tm, info;
+    c := FS57_InfoCache;
+    if not IsIdenticalObj( c.S, S ) then c.S := S; c.subs := []; c.infos := []; fi;
+    i := Position( c.subs, E );
+    if i <> fail then return c.infos[i]; fi;
+    if HasFSAutRec( E ) then a := FSAutRec( E ); else a := AutomorphismGroupPGroup( E, "Over" ); SetFSAutRec( E, a ); fi;
+    Phi := FrattiniSubgroup( E );
+    pcgsQ := ModuloPcgs( E, Phi );
+    mats := List( Concatenation( a.glAutos, a.agAutos ), aut -> FS76_FrattiniMatrix( pcgsQ, g -> ImagesRepresentative( aut, g ) ) );
+    tm := FS76_FrattiniMatrix( pcgsQ, g -> g^( First( GeneratorsOfGroup( N ), x -> not x in E ) ) );
+    info := FS57_ClosureInfo( mats, tm );
+    Add( c.subs, E ); Add( c.infos, info );
+    return info;
+end;
+if not IsBound( FS57_UseN5 ) then FS57_UseN5 := true; fi;
+
+FS57_Counts := rec( n1 := 0, n1aut := 0, rich := 0, reachaut := 0, n3 := 0, n5 := 0 );
 # (FS57_UseN1 := false switches (N1) off, for the comparison of the new function with the old one)
 if not IsBound( FS57_UseN1 ) then FS57_UseN1 := true; fi;
 FS57_FullTest0 := FS76_FullTest;
 FS76_FullTest := function( S, E, pre )
-    local p, t, n, glorder, row, charsE, pairs, C, a, asize, rt, N, idx, type, Q, Phi, n1, pcgsQ, Tm, F, mats, one, rich, c, tm;
+    local p, t, n, glorder, row, charsE, pairs, C, a, asize, rt, N, idx, type, Q, Phi, n1, pcgsQ, Tm, F, mats, one, rich, c, tm, info;
     p := FS76_P;
     if p <> 5 then return FS57_FullTest0( S, E, pre ); fi;
     N := pre.N; idx := pre.idx; type := pre.type; Q := pre.Q; Phi := pre.Phi; F := FS76_F;
@@ -178,10 +269,12 @@ FS76_FullTest := function( S, E, pre )
     if type = "C5" then
         pcgsQ := ModuloPcgs( E, Phi );
         tm := FS76_FrattiniMatrix( pcgsQ, g -> g^( First( GeneratorsOfGroup( N ), x -> not x in E ) ) );
+    elif type = "5^2" and n1 then
+        tm := First( Tm, x -> not IsOne( x ) );
     else
         tm := fail;
     fi;
-    if not FS57_N3( S, E, N, type, tm ) then
+    if tm <> fail and not FS57_N3( S, E, N, type, tm ) then
         FS57_Counts.n3 := FS57_Counts.n3 + 1; FS76_Timers.aut := FS76_Timers.aut + Runtime() - t; return fail;
     fi;
     FS76_Timers.aut := FS76_Timers.aut + Runtime() - t; t := Runtime();
@@ -205,6 +298,14 @@ FS76_FullTest := function( S, E, pre )
         mats := Filtered( GeneratorsOfGroup( rt[2] ), m -> m <> one );
         if Length( mats ) = 0 or not MTX.IsIrreducible( GModuleByMats( mats, F ) ) or Size( rt[2] ) mod 7800 <> 0 then
             FS57_Counts.n1aut := FS57_Counts.n1aut + 1; FS76_Timers.radical := FS76_Timers.radical + Runtime() - t; return fail;
+        fi;
+    fi;
+    # (N5) and the sharper form of (N3) with the closures inside Aut(E)
+    if FS57_UseN5 and type = "C5" then
+        SetFSAutRec( E, a );
+        info := FS57_ClosureInfoOf( S, E, N );
+        if info <> fail and ( info.nclosures = 0 or FS57_AutOrder( S, N ) mod info.min2 <> 0 ) then
+            FS57_Counts.n5 := FS57_Counts.n5 + 1; FS76_Timers.radical := FS76_Timers.radical + Runtime() - t; return fail;
         fi;
     fi;
     FS76_Timers.radical := FS76_Timers.radical + Runtime() - t;

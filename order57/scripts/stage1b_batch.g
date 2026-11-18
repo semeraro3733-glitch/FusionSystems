@@ -9,8 +9,8 @@
 ##  final tables and tests (this is the second pass of Stage 1a: a line
 ##  "id;reject;|Aut(S)|=0;Stage 1a: ..." is a rejection by Stage 1a) and then
 ##  applies the tests of Stage 1b.  Before a group is treated its number is
-##  appended to the file attempts; a number which occurs there twice without
-##  a result (the process was killed twice while treating it) is not tried
+##  appended to the file attempts; a number which occurs there three times without
+##  a result (the process was killed three times while treating it) is not tried
 ##  again and gets the line "id;error;gave up".
 ##
 if not IsBound( FS76_ORDER ) then Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order57/scripts/common.g" ) ); fi;
@@ -37,8 +37,8 @@ FS57_Stage1bBatch := function( k, m, outfile, attempts )
     if IsExistingFile( attempts ) then tried := List( Filtered( SplitString( StringFile( attempts ), "\n" ), l -> Length( l ) > 0 ), Int ); fi;
     ids := Filtered( FS57_Pass1Survivors(), id -> id mod m = k mod m and not id in done );
     for id in ids do
-        if Number( tried, x -> x = id ) >= 2 then
-            FS76_AppendLine( outfile, Concatenation( String( id ), ";error;gave up after two attempts" ) );
+        if Number( tried, x -> x = id ) >= 3 then
+            FS76_AppendLine( outfile, Concatenation( String( id ), ";error;gave up after three attempts" ) );
             continue;
         fi;
         FS76_AppendLine( attempts, String( id ) );

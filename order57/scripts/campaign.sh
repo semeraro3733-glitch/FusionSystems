@@ -7,8 +7,8 @@
 DIR=$(cd "$(dirname "$0")/.." && pwd)
 cd "$DIR"
 mkdir -p logs data
-exec 9> logs/campaign.lock
-flock -n 9 || exit 0
+# (a second copy does nothing; resume.sh also checks this)
+[ "$(pgrep -f -- "scripts/campaign.sh" | wc -l)" -gt 2 ] && exit 0
 log() { echo "$(date -u +%FT%TZ) $*" >> logs/campaign.log; }
 log "campaign (re)started"
 P1="$DIR/data/stage1a_pass1"

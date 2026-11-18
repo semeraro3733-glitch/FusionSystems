@@ -14,7 +14,15 @@ start() { name=$1; shift; echo "starting $name"; (setsid nohup "$@" > "logs/job_
 if [ ! -s logs/campaign_done.txt ] && ! running "scripts/campaign.sh"; then
   start campaign sh scripts/campaign.sh
 fi
-# the validation run on the groups of order 5^6
-if [ ! -s validation/5_6/logs/pipeline_done.txt ] && ! running "scripts/run_pipeline.sh"; then
-  N=6 start pipeline_5_6 sh scripts/run_pipeline.sh 1
+# the validation run on the groups of order 5^6 (Stage 2): the 15 groups with
+# reference systems first; the other survivors of Stage 1b when the campaign
+# for the order 5^7 is finished (the two cores are needed for it)
+if [ ! -s validation/5_6/logs/pipeline_done.txt ] && ! running "scripts/validation56.sh"; then
+  if [ ! -s validation/5_6/logs/ps_groups_done.txt ] || [ -s logs/campaign_done.txt ]; then
+    start validation_5_6 sh scripts/validation56.sh
+  fi
+fi
+# rows of the table of t-closures of GL_6(5) (types in data/gl6_types.txt)
+if [ -s data/gl6_types.txt ] && ! grep -qF "$(cat data/gl6_types.txt)" logs/gl6_done.txt 2>/dev/null && ! running "FS76_MakeClosureRows. 6,"; then
+  start gl6 sh scripts/run_gl6.sh
 fi
