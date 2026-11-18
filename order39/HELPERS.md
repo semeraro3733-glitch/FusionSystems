@@ -15,9 +15,11 @@ number of the last report of that family it has recorded.  The helper runs, in i
 
     python3 scripts/helper_report.py <family> <helper letter> <k>
 
-and puts the output, unchanged, into the final message of that turn, as one fenced code block per
-family with nothing else in the block.  The main session reads the final message from the helper's
-transcript, copies the block into a file and runs `scripts/ingest_report.py` on it.  "FS39 REPORT
+and sends the output unchanged to the main session as a cross-session message.  The output goes
+in one fenced code block per family, with nothing else inside the block.  (If a helper cannot send
+messages, it puts the blocks into the final message of that turn, and the main session reads them
+from its transcript.)  The main session copies each block into a file and runs
+`scripts/ingest_report.py` on it.  "FS39 REPORT
 RESEND <family> <seq>" asks for an earlier report again (`helper_report.py resend <family> <seq>`).
 
 A report holds every record of the family's finished work which was not in a report numbered `k`

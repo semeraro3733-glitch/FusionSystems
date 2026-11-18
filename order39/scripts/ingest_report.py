@@ -10,8 +10,8 @@ For each report block in FILE (the text between a line "FS39-REPORT v1 ..." and 
   - records already recorded must be identical (a difference is reported and stops the report);
   - the records are compared with the files of this checkout where these exist (the units
     imported from the helper branches before 18 November 2026, the groups recomputed here);
-  - the new records are added to data/helpers/<family>.txt, and the report to
-    data/helpers/<family>_reports.txt.
+  - the new records are added to data/helpers/<family>.txt, the report to
+    data/helpers/<family>_reports.txt, and its text to data/helpers/reports/<family>_seq<k>.txt.
 usage: ingest_report.py FILE [--dry-run]
 """
 import os, re, sys, glob, gzip, hashlib, time
@@ -199,6 +199,10 @@ def main():
             g.write('# records of the helper sessions for the family %s (HELPERS.md; scripts/ingest_report.py)\n' % fam)
             for l in sorted(allr.values(), key=sortkey): g.write(l + '\n')
         os.replace(f + '.tmp', f)
+        # the report itself, as received
+        os.makedirs(os.path.join(D, 'data', 'helpers', 'reports'), exist_ok=True)
+        with open(os.path.join(D, 'data', 'helpers', 'reports', '%s_seq%d.txt' % (fam, seq)), 'w') as g:
+            g.write('\n'.join(cur) + '\n' + endl + '\n')
         with open(os.path.join(D, 'data', 'helpers', fam + '_reports.txt'), 'a') as g:
             g.write('seq=%d since=%d helper=%s time=%s lines=%d sha=%s records=%d new=%d compared=%d recorded=%s\n'
                     % (seq, since, helper, t, nl, sha, len(new), len(added), checked, time.strftime('%Y-%m-%dT%H:%MZ', time.gmtime())))
