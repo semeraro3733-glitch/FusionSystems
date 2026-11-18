@@ -1,0 +1,7 @@
+# live outputs of running jobs (finished results are committed by scripts/publish.sh)
+logs/*.run
+logs/*.out
+logs/job_*
+data/stage1a_pass1/part_*.txt
+data/stage1a/part_*.txt
+__pycache__/

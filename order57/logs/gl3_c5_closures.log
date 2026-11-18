@@ -1,0 +1,24 @@
+# (re)start
+GL(3,5), t of type [ 1 ]false
+  12 invariant subspaces in 4 orbits
+  GL(2,5), t of type [ 1 ]false
+  GL(2,5), type [ 1 ]: 2 closures (lattice), orders [ [ 5, 1 ], [ 120, 1 ] ]
+  subspace of dimension 1: 2 closures
+  subspace of dimension 1: 0 closures
+  subspace of dimension 2: 0 closures
+  subspace of dimension 2: 2 closures
+  GL(1,5) wr S3: 0 closures
+  GammaL(1,125): 0 closures
+  Omega: 0 closures
+GL(3,5), type [ 1 ]: 2 closures, orders [ [ 5, 1 ], [ 120, 1 ] ]
+TYPE [ 2, 1 ]: 1 closures (1088 ms); incomplete = [  ]
+GL(3,5), t of type [ 2, 1 ]false
+  2 invariant subspaces in 2 orbits
+  subspace of dimension 1: 4 closures
+  subspace of dimension 2: 4 closures
+  GL(1,5) wr S3: 0 closures
+  GammaL(1,125): 0 closures
+  Omega: 6 closures
+GL(3,5), type [ 2, 1 ]: 2 closures, orders [ [ 5, 1 ], [ 60, 1 ] ]
+TYPE [ 3 ]: 1 closures (191 ms); incomplete = [  ]
+DONE
