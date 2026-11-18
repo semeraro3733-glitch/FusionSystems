@@ -6,6 +6,6 @@ cd "$DIR"
 while [ ! -s logs/stage2_r6c4.8_result.log ]; do sleep 120; done
 for i in 5 6; do
   [ -s "logs/stage2_known.${i}_result.log" ] && continue
-  timeout 172800 gap -q -b -o 7g -l ";$DIR/../gap" scripts/stage2.g \
+  timeout 172800 gap -q -b -o 10g -l ";$DIR/../gap" scripts/stage2.g \
       -c 'SetInfoLevel( InfoFusionSystems, 1 ); FS39_RunStage2( "known", 0, '"$i"' ); QUIT;' > "logs/stage2_known.$i.run" 2>&1 < /dev/null
 done
