@@ -66,16 +66,29 @@ fi
 # that a pull request of the work branch always merges without conflicts; on a conflict nothing
 # is pushed and the merge is left to be resolved by hand
 git fetch -q origin "$DEF"
+# (a shallow clone may lack the common history: deepen it until a merge base exists)
+for k in 1 2 3; do git merge-base HEAD FETCH_HEAD > /dev/null 2>&1 && break; git fetch -q --deepen=300 origin "$DEF" "$BR"; git fetch -q origin "$DEF"; done
 if ! git merge-base --is-ancestor FETCH_HEAD HEAD; then
-  if git merge -q --no-ff -m "Merge the default branch $DEF into $BR (keeps the branch mergeable)
+  MSG2="Merge the default branch $DEF into $BR (keeps the branch mergeable)
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01N9s5qv14VYYxxEfano5Ev5" FETCH_HEAD; then
+Claude-Session: https://claude.ai/code/session_01N9s5qv14VYYxxEfano5Ev5"
+  if git merge -q --no-ff -m "$MSG2" FETCH_HEAD; then
     echo "merged the default branch into $BR"
   else
-    git merge --abort
-    echo "CONFLICT between $BR and the default branch: nothing pushed, to be resolved by hand"
-    exit 1
+    # conflicts in files owned by a helper session (its growing Stage 1b file and its logs in
+    # logs/snapshot_helper/, of which this branch holds imported copies) are resolved with the
+    # version of the default branch, which has the helper's newer state; any other conflict
+    # stops the push
+    bad=$(git diff --name-only --diff-filter=U | grep -v -E '^order39/data/stage1b/r[0-9]+c[0-9]+_helper\.txt$|^order39/logs/snapshot_helper/' || true)
+    if [ -z "$bad" ]; then
+      for f in $(git diff --name-only --diff-filter=U); do git checkout --theirs -- "$f" && git add -- "$f"; done
+      git commit -q -m "$MSG2" && echo "merged the default branch into $BR (helper files taken from the default branch)"
+    else
+      git merge --abort
+      echo "CONFLICT between $BR and the default branch in: $bad -- nothing pushed, to be resolved by hand"
+      exit 1
+    fi
   fi
 fi
 for i in 1 2 3 4; do
