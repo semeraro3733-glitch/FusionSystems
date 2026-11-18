@@ -1,6 +1,5 @@
 # Stage 2 for the group r3c4.2754226 of order 3^9
 # 3 candidate essential subgroups from Stage 1a, orders [ 2187, 2187, 6561 ]
-# the setup gives the answer: 0 systems (1235251 ms)
-# 0 fusion systems (1235251 ms); systems rejected only by the complete saturation test in this run: 0
-# WARNING: the enumeration of automizer candidates was incomplete: |G| = 1164533760: perfect subgroups could not be computed; |G| = 134068444202678083338240: too large for the enumeration of automizer candidates; |G| = 1164533760: perfect subgroups could not be computed; |G| = 134068444202678083338240: too large for the enumeration of automizer candidates
+# pattern32.g: the candidates of orders [ 2187, 2187 ] are excluded by the fusion-pattern test; a single candidate is left, normal in S (R3a)
+# 0 fusion systems (4271 ms)
 DONE
