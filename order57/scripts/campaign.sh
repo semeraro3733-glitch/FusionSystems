@@ -32,7 +32,7 @@ while true; do
   if [ $final = 0 ] && [ -e logs/pause_follower ]; then sleep 60; continue; fi
   n1=$(cat data/stage1b/part_*.txt 2>/dev/null | wc -l)
   n2=$(ls logs/stage2_*_result.log 2>/dev/null | wc -l)
-  sh scripts/run_stage1b_batch.sh 1
+  sh scripts/run_stage1b_batch.sh $NP
   TMO=${TMO:-1800} sh scripts/run_stage2_sweep.sh $NP
   m1=$(cat data/stage1b/part_*.txt 2>/dev/null | wc -l)
   m2=$(ls logs/stage2_*_result.log 2>/dev/null | wc -l)

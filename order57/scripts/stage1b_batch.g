@@ -32,7 +32,9 @@ end;
 
 FS57_Stage1bBatch := function( k, m, outfile, attempts )
     local done, tried, ids, id, r, line;
-    done := FS57_DoneIds( outfile );
+    # (the numbers done by any process: the number of processes may change between runs)
+    done := Union( List( [ 1 .. 64 ], function( j ) local f; f := FS76_Path( "data/stage1b/part_", String( j ), ".txt" );
+                         if IsExistingFile( f ) then return FS57_DoneIds( f ); fi; return []; end ) );
     tried := [];
     if IsExistingFile( attempts ) then tried := List( Filtered( SplitString( StringFile( attempts ), "\n" ), l -> Length( l ) > 0 ), Int ); fi;
     ids := Filtered( FS57_Pass1Survivors(), id -> id mod m = k mod m and not id in done );
