@@ -1,0 +1,153 @@
+# (re)start (matrix method)
+GL(4,5), Jordan type [ 2, 1, 1 ] (matrix method)
+118 invariant subspaces in 7 orbits
+  Levi closure of order 120: dim H^1(T,U) classes 2, dim X = 0, orbit of [t] 1\
+, 1 closures
+subspace of dimension 1: 1 closures, 1 new
+  Levi closure of order 120: dim H^1(T,U) classes 2, dim X = 0, orbit of [t] 1\
+, 1 closures
+subspace of dimension 2: 1 closures, 0 new
+subspace of dimension 1: 0 closures, 0 new
+subspace of dimension 2: 0 closures, 0 new
+subspace of dimension 3: 0 closures, 0 new
+  Levi closure of order 120: dim H^1(T,U) classes 2, dim X = 0, orbit of [t] 1\
+, 1 closures
+subspace of dimension 2: 1 closures, 0 new
+  Levi closure of order 120: dim H^1(T,U) classes 2, dim X = 0, orbit of [t] 1\
+, 1 closures
+subspace of dimension 3: 1 closures, 0 new
+GL(4,5), t of type [ 1 ]true
+  GL(1,5) wr S4: 0 closures
+  GammaL(2,25): 0 closures (recursion over the extension field)
+  Sp, maximal subgroup of class C2 of order 28800: 8 closures
+  Sp, maximal subgroup of class C2 of order 960: 0 closures
+  Sp, maximal subgroup of class C3 of order 31200: 0 closures
+  Sp, maximal subgroup of class C3 of order 1440: 0 closures
+  Sp, maximal subgroup of class C6 of order 1920: 0 closures
+  Sp, maximal subgroup of class C9 of order 720: 0 closures
+  Omega+: 0 closures
+  Omega-: 0 closures
+  class C6 no. 1 of order 23040: 0 closures
+GL(4,5), type [ 1 ]: 2 closures, orders [ [ 5, 1 ], [ 120, 1 ] ]
+irreducible: 1 closures, 0 new
+TYPE [ 2, 1, 1 ]: 1 closures [ [ 120, "SL(2,5)", [ 2, 1, 1 ] ] ] (5894 ms); in\
+complete = [  ]
+COMPARE [ 2, 1, 1 ]: matrix method [ [ 120, 20, [ 2, 1, 1 ] ] ], table [ [ 120\
+, 20, [ 2, 1, 1 ] ] ], NT 24000000 / 24000000: true
+GL(4,5), Jordan type [ 2, 2 ] (matrix method)
+43 invariant subspaces in 4 orbits
+  Levi closure of order 120: dim H^1(T,U) classes 2, dim X = 0, orbit of [t] 4\
+, 0 closures
+subspace of dimension 1: 0 closures, 0 new
+  Levi closure of order 120: dim H^1(T,U) classes 2, dim X = 1, orbit of [t] 1\
+, 1 closures
+subspace of dimension 2: 1 closures, 1 new
+subspace of dimension 2: 0 closures, 0 new
+  Levi closure of order 120: dim H^1(T,U) classes 2, dim X = 0, orbit of [t] 4\
+, 0 closures
+subspace of dimension 3: 0 closures, 0 new
+GL(4,5), t of type [ 2 ]true
+  GL(1,5) wr S4: 0 closures
+  GL(2,25), t of type [ 1 ]true
+    GammaL(1,625): 0 closures
+    GL(2,5): 8 closures
+    Sp: 16 closures
+    Omega+: 0 closures
+    Omega-: 0 closures
+    SU: 8 closures
+  GL(2,25), type [ 1 ]: 2 closures, orders [ [ 5, 1 ], [ 120, 1 ] ]
+  GammaL(2,25): 2 closures (recursion over the extension field)
+  Sp, maximal subgroup of class C2 of order 28800: 16 closures
+  Sp, maximal subgroup of class C2 of order 960: 8 closures
+  Sp, maximal subgroup of class C3 of order 31200: 16 closures
+  Sp, maximal subgroup of class C3 of order 1440: 8 closures
+  Sp, maximal subgroup of class C6 of order 1920: 0 closures
+  Sp, maximal subgroup of class C9 of order 720: 0 closures
+  Omega+: 16 closures
+  Omega-: 0 closures
+  class C6 no. 1 of order 23040: 0 closures
+GL(4,5), type [ 2 ]: 2 closures, orders [ [ 5, 1 ], [ 120, 1 ] ]
+irreducible: 1 closures, 0 new
+TYPE [ 2, 2 ]: 1 closures [ [ 120, "SL(2,5)", [ 2, 2 ] ] ] (2336 ms); incomple\
+te = [  ]
+COMPARE [ 2, 2 ]: matrix method [ [ 120, 20, [ 2, 2 ] ] ], table [ [ 120, 20, \
+[ 2, 2 ] ] ], NT 1200000 / 1200000: true
+GL(4,5), Jordan type [ 3, 1 ] (matrix method)
+18 invariant subspaces in 7 orbits
+  Levi closure of order 60: dim H^1(T,U) classes 1, dim X = 1, orbit of [t] 1,\
+ 1 closures
+subspace of dimension 1: 1 closures, 1 new
+  Levi closure of order 120: dim H^1(T,U) classes 2, dim X = 0, orbit of [t] 2\
+0, 0 closures
+subspace of dimension 1: 0 closures, 0 new
+  Levi closure of order 120: dim H^1(T,U) classes 2, dim X = 0, orbit of [t] 2\
+4, 0 closures
+subspace of dimension 2: 0 closures, 0 new
+  Levi closure of order 120: dim H^1(T,U) classes 2, dim X = 0, orbit of [t] 2\
+4, 0 closures
+subspace of dimension 2: 0 closures, 0 new
+  Levi closure of order 120: dim H^1(T,U) classes 2, dim X = 0, orbit of [t] 2\
+0, 0 closures
+subspace of dimension 3: 0 closures, 0 new
+  Levi closure of order 120: dim H^1(T,U) classes 2, dim X = 1, orbit of [t] 4\
+, 0 closures
+subspace of dimension 2: 0 closures, 0 new
+  Levi closure of order 60: dim H^1(T,U) classes 1, dim X = 1, orbit of [t] 1,\
+ 1 closures
+subspace of dimension 3: 1 closures, 0 new
+GL(4,5), t of type [ 2, 1 ]true
+  GL(1,5) wr S4: 0 closures
+  GammaL(2,25): 0 closures (recursion over the extension field)
+  Sp, maximal subgroup of class C2 of order 28800: 0 closures
+  Sp, maximal subgroup of class C2 of order 960: 0 closures
+  Sp, maximal subgroup of class C3 of order 31200: 0 closures
+  Sp, maximal subgroup of class C3 of order 1440: 0 closures
+  Sp, maximal subgroup of class C6 of order 1920: 0 closures
+  Sp, maximal subgroup of class C9 of order 720: 0 closures
+  Omega+: 16 closures
+  Omega-: 16 closures
+  class C6 no. 1 of order 23040: 0 closures
+GL(4,5), type [ 2, 1 ]: 2 closures, orders [ [ 5, 1 ], [ 60, 1 ] ]
+irreducible: 1 closures, 0 new
+TYPE [ 3, 1 ]: 1 closures [ [ 60, "A5", [ 1, 3 ] ] ] (1139 ms); incomplete = [\
+  ]
+COMPARE [ 3, 1 ]: matrix method [ [ 60, 10, [ 1, 3 ] ] ], table [ [ 60, 10, [ \
+3, 1 ] ] ], NT 40000 / 40000: true
+GL(4,5), Jordan type [ 4 ] (matrix method)
+3 invariant subspaces in 3 orbits
+  Levi closure of order 60: dim H^1(T,U) classes 1, dim X = 1, orbit of [t] 4,\
+ 1 closures
+subspace of dimension 1: 1 closures, 1 new
+  Levi closure of order 120: dim H^1(T,U) classes 2, dim X = 1, orbit of [t] 2\
+0, 1 closures
+subspace of dimension 2: 1 closures, 1 new
+  Levi closure of order 60: dim H^1(T,U) classes 1, dim X = 1, orbit of [t] 4,\
+ 1 closures
+subspace of dimension 3: 1 closures, 1 new
+GL(4,5), t of type [ 3, 2, 1 ]true
+  GL(1,5) wr S4: 0 closures
+  GammaL(2,25): 0 closures (recursion over the extension field)
+  Sp, maximal subgroup of class C2 of order 28800: 0 closures
+  Sp, maximal subgroup of class C2 of order 960: 0 closures
+  Sp, maximal subgroup of class C3 of order 31200: 0 closures
+  Sp, maximal subgroup of class C3 of order 1440: 0 closures
+  Sp, maximal subgroup of class C6 of order 1920: 16 closures
+  Sp, maximal subgroup of class C9 of order 720: 16 closures
+  Omega+: 0 closures
+  Omega-: 0 closures
+  class C6 no. 1 of order 23040: 48 closures
+GL(4,5), type [ 3, 2, 1 ]: 10 closures, orders [ [ 5, 1 ], [ 60, 2 ], [ 120, 2\
+ ], [ 160, 1 ], [ 720, 1 ], [ 1920, 1 ], [ 3840, 1 ], [ 23040, 1 ] ]
+irreducible: 9 closures, 6 new
+TYPE [ 4 ]: 9 closures [ [ 60, "A5", [ 1, 3 ] ], [ 60, "A5", [ 3, 1 ] ], [ 120\
+, "SL(2,5)", [ 2, 2 ] ], [ 120, "SL(2,5)", [ 4 ] ], [ 160, "((C2 x Q8) : C2) :\
+ C5", [ 4 ] ], [ 720, "SL(2,9)", [ 4 ] ], [ 1920, "C2 . ((C2 x C2 x C2 x C2) :\
+ A5)", [ 4 ] ], [ 3840, "((C2 x ((C4 x C2) : C2)) : C2) : A5", [ 4 ] ], [ 2304\
+0, "C4 . ((C2 x C2 x C2 x C2) : A6)", [ 4 ] ] ] (5846 ms); incomplete = [  ]
+COMPARE [ 4 ]: matrix method [ [ 60, 10, [ 1, 3 ] ], [ 60, 10, [ 3, 1 ] ], [ 1\
+20, 20, [ 2, 2 ] ], [ 120, 20, [ 4 ] ], [ 160, 10, [ 4 ] ], [ 720, 20, [ 4 ] ]\
+, [ 1920, 20, [ 4 ] ], [ 3840, 40, [ 4 ] ], [ 23040, 40, [ 4 ] ] ], table [ [ \
+60, 10, [ 1, 3 ] ], [ 60, 10, [ 3, 1 ] ], [ 120, 20, [ 2, 2 ] ], [ 120, 20, [ \
+4 ] ], [ 160, 10, [ 4 ] ], [ 720, 20, [ 4 ] ], [ 1920, 20, [ 4 ] ], [ 3840, 40\
+, [ 4 ] ], [ 23040, 40, [ 4 ] ] ], NT 2000 / 2000: true
+DONE

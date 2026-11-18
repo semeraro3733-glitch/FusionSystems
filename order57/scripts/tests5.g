@@ -35,6 +35,23 @@
 ##  result of Stage 1a, only the time: in a sample it rejects four of five
 ##  subgroups which reach this point.
 ##
+##  (N3) Automorphisms of N_S(E).  Let E be essential in a saturated fusion
+##  system F on S, T = Out_S(E), A = Out_F(E), K = O^{5'}(A) = <T^A>, and
+##  let x be a 5'-element of Aut_F(E) whose image in A normalizes T.  Then x
+##  normalizes Aut_S(E), so N_x = N_S(E), and as E is fully normalized (hence
+##  receptive) x extends to an F-automorphism phi of N_S(E) (phi(E) = E
+##  gives phi(N_S(E)) = N_S(E)); the order of phi is a multiple of that of
+##  x.  So |Aut(N_S(E))| is divisible by the order of every such x:
+##   - T of order 25: K contains SL_2(25) or L_2(25), whose torus N_K(T)/T
+##     is cyclic of order 24 or 12, so 12 divides |Aut(N_S(E))|;
+##   - T of order 5 and V = E/Phi(E) of dimension r: K acts on V as a
+##     t-closure of GL_r(5) different from T, t the image of a generator of
+##     T; if |N_K(T)| is even for every such closure of the Jordan type of t
+##     (read off the tables gl<r>_c5_table.g; it is for all types with
+##     r <= 4), then |Aut(N_S(E))| is even.
+##  For E normal in S this is a condition on Aut(S).  The test is applied
+##  before Aut(E) is computed.
+##
 FS57_CharListRich := function( X )
     local p, L, add, U, round, n, i, j, q, cnt, Q, Zq;
     p := FS76_P; n := Size( X );
@@ -60,15 +77,78 @@ FS57_CharListRich := function( X )
     return L;
 end;
 
-FS57_Counts := rec( n1 := 0, n1aut := 0, rich := 0, reachaut := 0 );
+# FS57_NKTEven[r]: the Jordan types (lists of block sizes) of GL_r(5) for
+# which the table has a complete row and |N_K(T)| is even for all closures K
+FS57_NKTEven := [];
+FS57_ReadNKT := function()
+    local n, f, name, r;
+    for n in [ 2 .. 6 ] do
+        FS57_NKTEven[n] := [];
+        f := FS76_TablePath( Concatenation( "gl", String( n ), "_c5_table.g" ) );
+        if not IsExistingFile( f ) then continue; fi;
+        Read( f );
+        name := Concatenation( "GLTABLE_C5_", String( n ) );
+        for r in ValueGlobal( name ) do
+            if Length( r.incomplete ) = 0 and ForAll( r.closures, c -> c.NKT mod 2 = 0 ) then
+                Add( FS57_NKTEven[n], SortedList( r.jordan ) );
+            fi;
+        od;
+    od;
+end;
+if FS76_P = 5 then FS57_ReadNKT(); fi;
+if not IsBound( FS57_UseN3 ) then FS57_UseN3 := true; fi;
+# the cache of |Aut(N)| for the subgroups N of the group S treated last
+FS57_AutOrderCache := rec( S := fail, subs := [], orders := [] );
+FS57_AutOrder := function( S, N )
+    local c, i, a;
+    c := FS57_AutOrderCache;
+    if not IsIdenticalObj( c.S, S ) then c.S := S; c.subs := []; c.orders := []; fi;
+    i := Position( c.subs, N );
+    if i <> fail then return c.orders[i]; fi;
+    if HasFSAutRec( N ) then a := FSAutRec( N ); else a := AutomorphismGroupPGroup( N, "Over" ); SetFSAutRec( N, a ); fi;
+    Add( c.subs, N ); Add( c.orders, a.size );
+    return a.size;
+end;
+# (N3) for the subgroup E with N = N_S(E), type the type of N/E and tmat the
+# matrix of a non-trivial element of N/E on E/Phi(E) (for cyclic N/E):
+# false if E is excluded
+FS57_N3 := function( S, E, N, type, tmat )
+    local r, jt;
+    if not FS57_UseN3 then return true; fi;
+    if type = "5^2" then
+        return FS57_AutOrder( S, N ) mod 12 = 0;
+    elif type = "C5" then
+        r := Length( tmat );
+        if r > 6 then return true; fi;
+        jt := SortedList( FS76_JordanBlocks( tmat ) );
+        if not jt in FS57_NKTEven[r] then return true; fi;
+        return FS57_AutOrder( S, N ) mod 2 = 0;
+    fi;
+    return true;
+end;
+
+FS57_Counts := rec( n1 := 0, n1aut := 0, rich := 0, reachaut := 0, n3 := 0 );
 # (FS57_UseN1 := false switches (N1) off, for the comparison of the new function with the old one)
 if not IsBound( FS57_UseN1 ) then FS57_UseN1 := true; fi;
 FS57_FullTest0 := FS76_FullTest;
 FS76_FullTest := function( S, E, pre )
-    local p, t, n, glorder, row, charsE, pairs, C, a, asize, rt, N, idx, type, Q, Phi, n1, pcgsQ, Tm, F, mats, one, rich;
+    local p, t, n, glorder, row, charsE, pairs, C, a, asize, rt, N, idx, type, Q, Phi, n1, pcgsQ, Tm, F, mats, one, rich, c, tm;
     p := FS76_P;
-    if p <> 5 or pre.elab then return FS57_FullTest0( S, E, pre ); fi;
+    if p <> 5 then return FS57_FullTest0( S, E, pre ); fi;
     N := pre.N; idx := pre.idx; type := pre.type; Q := pre.Q; Phi := pre.Phi; F := FS76_F;
+    if pre.elab then
+        # the table test of FS76_FullTest, then (N3)
+        c := FS57_FullTest0( S, E, pre );
+        if c = fail then return fail; fi;
+        t := Runtime();
+        tm := First( FS76_AutSMatrices( S, E, N ), x -> not IsOne( x ) );
+        if not FS57_N3( S, E, N, type, tm ) then
+            FS57_Counts.n3 := FS57_Counts.n3 + 1; FS76_Counts.kept := FS76_Counts.kept - 1;
+            FS76_Timers.aut := FS76_Timers.aut + Runtime() - t; return fail;
+        fi;
+        FS76_Timers.aut := FS76_Timers.aut + Runtime() - t;
+        return c;
+    fi;
     t := Runtime();
     FS76_Counts.frattini := FS76_Counts.frattini + 1;
     # (N1), the part which does not need Aut(E)
@@ -94,6 +174,17 @@ FS76_FullTest := function( S, E, pre )
     C := FS76_StabilityKernel( N, FS76_CoveringPairs( E, rich ), E );
     FS76_Timers.chain := FS76_Timers.chain + Runtime() - t; t := Runtime();
     if not IsSubset( E, C ) then FS57_Counts.rich := FS57_Counts.rich + 1; return fail; fi;
+    # (N3)
+    if type = "C5" then
+        pcgsQ := ModuloPcgs( E, Phi );
+        tm := FS76_FrattiniMatrix( pcgsQ, g -> g^( First( GeneratorsOfGroup( N ), x -> not x in E ) ) );
+    else
+        tm := fail;
+    fi;
+    if not FS57_N3( S, E, N, type, tm ) then
+        FS57_Counts.n3 := FS57_Counts.n3 + 1; FS76_Timers.aut := FS76_Timers.aut + Runtime() - t; return fail;
+    fi;
+    FS76_Timers.aut := FS76_Timers.aut + Runtime() - t; t := Runtime();
     FS76_Counts.chain := FS76_Counts.chain + 1;
     FS57_Counts.reachaut := FS57_Counts.reachaut + 1;
     # Aut(E) is not a p-group (autpgrp), and the simple section forced by

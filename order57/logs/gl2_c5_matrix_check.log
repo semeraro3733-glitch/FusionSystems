@@ -1,0 +1,12 @@
+# (re)start (matrix method)
+GL(2,5), Jordan type [ 2 ] (matrix method)
+1 invariant subspaces in 1 orbits
+subspace of dimension 1: 0 closures, 0 new
+GL(2,5), t of type [ 1 ]true
+GL(2,5), type [ 1 ]: 2 closures (lattice), orders [ [ 5, 1 ], [ 120, 1 ] ]
+irreducible: 1 closures, 1 new
+TYPE [ 2 ]: 1 closures [ [ 120, "SL(2,5)", [ 2 ] ] ] (615 ms); incomplete = [ \
+ ]
+COMPARE [ 2 ]: matrix method [ [ 120, 20, [ 2 ] ] ], table [ [ 120, 20, [ 2 ] \
+] ], NT 80 / 80: true
+DONE

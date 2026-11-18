@@ -1,0 +1,39 @@
+# (re)start (matrix method)
+GL(3,5), Jordan type [ 2, 1 ] (matrix method)
+12 invariant subspaces in 4 orbits
+  Levi closure of order 120: dim H^1(T,U) classes 1, dim X = 0, orbit of [t] 1\
+, 1 closures
+subspace of dimension 1: 1 closures, 1 new
+subspace of dimension 1: 0 closures, 0 new
+subspace of dimension 2: 0 closures, 0 new
+  Levi closure of order 120: dim H^1(T,U) classes 1, dim X = 0, orbit of [t] 1\
+, 1 closures
+subspace of dimension 2: 1 closures, 0 new
+GL(3,5), t of type [ 1 ]true
+  GL(1,5) wr S3: 0 closures
+  GammaL(1,125): 0 closures
+  Omega: 0 closures
+GL(3,5), type [ 1 ]: 1 closures, orders [ [ 5, 1 ] ]
+irreducible: 0 closures, 0 new
+TYPE [ 2, 1 ]: 1 closures [ [ 120, "SL(2,5)", [ 2, 1 ] ] ] (840 ms); incomplet\
+e = [  ]
+COMPARE [ 2, 1 ]: matrix method [ [ 120, 20, [ 2, 1 ] ] ], table [ [ 120, 20, \
+[ 1, 2 ] ] ], NT 8000 / 8000: true
+GL(3,5), Jordan type [ 3 ] (matrix method)
+2 invariant subspaces in 2 orbits
+  Levi closure of order 120: dim H^1(T,U) classes 1, dim X = 0, orbit of [t] 4\
+, 0 closures
+subspace of dimension 1: 0 closures, 0 new
+  Levi closure of order 120: dim H^1(T,U) classes 1, dim X = 0, orbit of [t] 4\
+, 0 closures
+subspace of dimension 2: 0 closures, 0 new
+GL(3,5), t of type [ 2, 1 ]true
+  GL(1,5) wr S3: 0 closures
+  GammaL(1,125): 0 closures
+  Omega: 8 closures
+GL(3,5), type [ 2, 1 ]: 2 closures, orders [ [ 5, 1 ], [ 60, 1 ] ]
+irreducible: 1 closures, 1 new
+TYPE [ 3 ]: 1 closures [ [ 60, "A5", [ 3 ] ] ] (63 ms); incomplete = [  ]
+COMPARE [ 3 ]: matrix method [ [ 60, 10, [ 3 ] ] ], table [ [ 60, 10, [ 3 ] ] \
+], NT 400 / 400: true
+DONE

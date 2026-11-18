@@ -1,0 +1,77 @@
+1;reject;|S:Z(S)| <= 5^2;1
+2;reject;|S:Z(S)| <= 5^2;1
+3;survive;[ 25, 3, 2, 5, 125, 125 ];[625,5,C5,false,false,3,6000000][625,5,C5,false,false,3,6000000][625,5,C5,false,false,3,6000000][625,5,C5,false,false,3,6000000][625,5,C5,false,false,3,6000000][625,5,C5,false,false,3,6000000][125,5,C5,true,true,3,1488000][125,5,C5,true,true,3,1488000][125,5,C5,true,true,3,1488000][125,5,C5,true,true,3,1488000][125,5,C5,true,true,3,1488000][125,5,C5,true,true,3,1488000];791
+4;survive;[ 25, 3, 2, 25, 125, 125 ];[625,5,C5,false,false,3,6000000][125,5,C5,true,true,3,1488000];361
+5;survive;[ 25, 3, 2, 25, 125, 125 ];[625,5,C5,false,false,3,6000000][125,5,C5,true,true,3,1488000];387
+6;survive;[ 25, 3, 2, 25, 125, 125 ];[625,5,C5,false,false,3,6000000][125,5,C5,true,true,3,1488000];425
+7;reject;no candidate essential subgroup;433
+8;reject;no candidate essential subgroup;326
+9;reject;no candidate essential subgroup;342
+10;reject;no candidate essential subgroup;339
+11;reject;no candidate essential subgroup;396
+12;reject;no candidate essential subgroup;340
+13;reject;no candidate essential subgroup;353
+14;reject;no candidate essential subgroup;244
+15;reject;|S:Z(S)| <= 5^2;0
+16;reject;|S:Z(S)| <= 5^2;1
+17;reject;|S:Z(S)| <= 5^2;3
+18;reject;characteristic subgroup of order 625 in all candidates;57
+19;reject;no candidate essential subgroup;52
+20;reject;no candidate essential subgroup;134
+21;reject;characteristic subgroup of order 5 in all candidates;159
+22;survive;[ 25, 3, 2, 25, 25, 125 ];[625,5,C5,false,false,3,6000000][625,5,C5,false,true,3,6000000][125,5,C5,true,true,3,1488000];290
+23;reject;characteristic subgroup of order 125 in all candidates;187
+24;reject;characteristic subgroup of order 25 in all candidates;249
+25;reject;characteristic subgroup of order 25 in all candidates;160
+26;reject;|S:Z(S)| <= 5^2;0
+27;reject;no candidate essential subgroup;70
+28;reject;|S:Z(S)| <= 5^2;1
+29;reject;|S:Z(S)| <= 5^2;0
+30;survive;[ 5, 4, 2, 5, 125, 125 ];[625,5,C5,true,true,4,116064000000][125,5,C5,false,false,2,12000][125,5,C5,false,false,2,12000][125,5,C5,false,false,2,12000][125,5,C5,false,false,2,12000][125,5,C5,false,false,2,12000][25,5,C5,true,true,2,480][25,5,C5,true,true,2,480][25,5,C5,true,true,2,480][25,5,C5,true,true,2,480][25,5,C5,true,true,2,480];468
+31;reject;characteristic subgroup of order 625 in all candidates;407
+32;survive;[ 5, 4, 2, 25, 125, 125 ];[625,5,C5,false,true,3,6000000][125,5,C5,false,false,2,12000][25,5,C5,true,true,2,480];432
+33;survive;[ 5, 4, 2, 5, 125, 125 ];[625,5,C5,false,false,3,6000000][125,5,C5,false,false,2,12000][125,5,C5,false,false,2,12000][125,5,C5,false,false,2,12000][125,5,C5,false,false,2,12000][125,5,C5,false,false,2,12000][125,5,C5,true,true,3,1488000][25,5,C5,true,true,2,480][25,5,C5,true,true,2,480][25,5,C5,true,true,2,480][25,5,C5,true,true,2,480][25,5,C5,true,true,2,480];569
+34;survive;[ 5, 4, 2, 25, 125, 125 ];[625,5,C5,false,false,3,6000000][125,5,C5,true,true,3,1488000];510
+35;survive;[ 5, 4, 2, 25, 125, 125 ];[625,5,C5,false,false,3,6000000][125,5,C5,true,true,3,1488000];445
+36;survive;[ 5, 4, 2, 25, 125, 125 ];[625,5,C5,false,false,3,6000000][125,5,C5,true,true,3,1488000];518
+37;survive;[ 5, 4, 2, 25, 125, 125 ];[625,5,C5,false,false,3,6000000][125,5,C5,true,true,3,1488000];426
+38;survive;[ 5, 4, 2, 25, 125, 125 ];[125,5,C5,false,false,2,12000][25,5,C5,true,true,2,480];379
+39;reject;|S:Z(S)| <= 5^2;1
+40;reject;|S:Z(S)| <= 5^2;0
+41;reject;|S:Z(S)| <= 5^2;0
+42;reject;|S:Z(S)| <= 5^2;1
+43;reject;|S:Z(S)| <= 5^2;1
+44;reject;|S:Z(S)| <= 5^2;1
+45;survive;[ 25, 2, 3, 5, 25, 25 ];[625,5,C5,true,true,4,116064000000];178
+46;reject;characteristic subgroup of order 625 in all candidates (automorphisms);70
+47;reject;characteristic subgroup of order 5 in all candidates;238
+48;reject;no candidate essential subgroup;85
+49;reject;characteristic subgroup of order 125 in all candidates (automorphisms);167
+50;reject;no candidate essential subgroup;72
+51;reject;no candidate essential subgroup;62
+52;reject;no candidate essential subgroup;60
+53;reject;no candidate essential subgroup;58
+54;reject;no candidate essential subgroup;164
+55;reject;no candidate essential subgroup;69
+56;reject;no candidate essential subgroup;66
+57;reject;no candidate essential subgroup;63
+58;reject;|S:Z(S)| <= 5^2;1
+59;reject;|S:Z(S)| <= 5^2;1
+60;reject;|S:Z(S)| <= 5^2;0
+61;survive;[ 25, 3, 3, 5, 25, 25 ];[625,5,C5,true,true,4,116064000000][625,5,C5,false,false,3,6000000][625,5,C5,false,false,3,6000000][625,5,C5,false,false,3,6000000][625,5,C5,false,false,3,6000000][625,5,C5,false,false,3,6000000][125,5,C5,true,true,3,1488000][125,5,C5,true,true,3,1488000][125,5,C5,true,true,3,1488000][125,5,C5,true,true,3,1488000][125,5,C5,true,true,3,1488000];714
+62;reject;characteristic subgroup of order 625 in all candidates;319
+63;survive;[ 25, 3, 3, 25, 25, 25 ];[625,5,C5,false,false,3,6000000][125,5,C5,true,true,3,1488000];366
+64;survive;[ 25, 3, 3, 25, 25, 25 ];[625,5,C5,false,false,3,6000000][125,5,C5,true,true,3,1488000];396
+65;reject;characteristic subgroup of order 5 in all candidates;735
+66;survive;[ 5, 3, 3, 5, 25, 25 ];[625,5,C5,false,false,3,6000000][625,5,C5,false,false,3,6000000][625,5,C5,false,false,3,6000000][625,5,C5,false,false,3,6000000][625,5,C5,false,false,3,6000000][125,5,C5,true,true,3,1488000][125,5,C5,true,true,3,1488000][125,5,C5,true,true,3,1488000][125,5,C5,true,true,3,1488000][125,5,C5,true,true,3,1488000];803
+67;reject;no candidate essential subgroup;265
+68;survive;[ 5, 3, 3, 25, 25, 25 ];[625,5,C5,false,false,3,6000000][125,5,C5,true,true,3,1488000];373
+69;survive;[ 5, 3, 3, 25, 25, 25 ];[625,5,C5,false,false,3,6000000][125,5,C5,true,true,3,1488000];447
+70;reject;characteristic subgroup of order 5 in all candidates;599
+71;reject;|S:Z(S)| <= 5^2;1
+72;reject;|S:Z(S)| <= 5^2;1
+73;reject;|S:Z(S)| <= 5^2;1
+74;reject;|S:Z(S)| <= 5^2;0
+75;reject;no candidate essential subgroup;903
+76;reject;no candidate essential subgroup;197
+77;reject;|S:Z(S)| <= 5^2;0
