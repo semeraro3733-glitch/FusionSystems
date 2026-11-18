@@ -29,6 +29,8 @@ Read( Concatenation( FS39_REPO, "/order38/scripts/stage2_ckpt.g" ) );
 Read( FS39_Path( "scripts/tables27.g" ) );
 # (Aut(S) for S = UT_3(27), which autpgrp cannot compute)
 Read( FS39_Path( "scripts/aut_heisenberg27.g" ) );
+# candidates which cannot be essential on a group of p-class 2 (pclass2/notes.md)
+Read( FS39_Path( "scripts/pclass2_filter.g" ) );
 FS39_AutHandleHookExtraspecial := FS_Options.autHandleHook;
 FS_Options.autHandleHook := function( X )
     if Size( X ) = 3^9 and FS39_IsUT327( X ) then return FS39_SetAutHandleHeisenberg( X ); fi;
@@ -159,6 +161,16 @@ FS39_Stage2 := function( S, name, logfile, ckfile )
     # candidates excluded by the fusion-pattern test (scripts/pattern32.g), and
     # the rules (R3a), (R3), (R3') of Stage 1a applied to the others
     pf := FS39_Pattern32Filter( S, cheap );
+    if pf <> fail then
+        log( "# ", pf.log );
+        if pf.status = "reject" then
+            log( "# 0 fusion systems (", Runtime() - t, " ms)\nDONE" );
+            return rec( incomplete := false, descriptions := [], data := [], time := Runtime() - t, nborel := 0, rejectedByCompleteTest := 0 );
+        fi;
+        cheap := pf.cheap;
+    fi;
+    # candidates which cannot be essential on a group of p-class 2 (scripts/pclass2_filter.g)
+    pf := FS39_PClass2Filter( S, cheap );
     if pf <> fail then
         log( "# ", pf.log );
         if pf.status = "reject" then

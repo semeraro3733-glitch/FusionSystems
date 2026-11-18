@@ -20,6 +20,27 @@
 ##  usage: gap -q -b -l ";<repo>/gap" pclass2/fibre.g -c 'FB_Run( 2, "pclass2/fibre_n2.txt", "pclass2/fibre_n2_groups.txt", [ 1, 9310 ] ); QUIT;'
 ##
 Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage1a.g" ) );
+# the fusion-pattern test of Stage 2 (../scripts/pattern32.g), and the candidates which cannot be
+# essential on a group of p-class 2 (Lemmas 1, 4, 9 of notes.md, ../scripts/pclass2_filter.g)
+Read( FS39_Path( "scripts/pattern32.g" ) );
+Read( FS39_Path( "scripts/pclass2_filter.g" ) );
+
+# FS38_Cheap followed by these two filters, which drop candidates and apply the rules (R3a),
+# (R3), (R3') of Stage 1a to the others, as Stage 2 does (from 18 November 2026, 11:45 UTC;
+# the lines written before have the plain Stage 1a outcome)
+FB_Cheap := function( S )
+    local r, f, filt;
+    r := FS38_Cheap( S );
+    for filt in [ FS39_Pattern32Filter, FS39_PClass2Filter ] do
+        if r.status <> "survive" then return r; fi;
+        f := filt( S, r );
+        if f <> fail then
+            if f.status = "reject" then return rec( status := "reject", reason := f.log ); fi;
+            r := f.cheap;
+        fi;
+    od;
+    return r;
+end;
 
 # the maximal subgroups of G up to Aut(G): representatives (as subgroups of G)
 FB_MaximalClasses := function( G, filter )
@@ -122,7 +143,7 @@ FB_Run := function( n, file, gfile, range )
                     S := Ss[eps];
                     nall := nall + 1;
                     t := Runtime();
-                    r := FS38_Cheap( S );
+                    r := FB_Cheap( S );
                     line := Concatenation( String( n ), ";", String( x[1] ), ";", String( j ), ";", String( k ), ";", String( eps ), ";", r.status, ";" );
                     if r.status = "reject" then
                         Append( line, r.reason );
@@ -198,7 +219,7 @@ FB_RunDirect := function( n, file, gfile )
                         continue;
                     fi;
                     t := Runtime();
-                    r := FS38_Cheap( S );
+                    r := FB_Cheap( S );
                     line := Concatenation( lab, ";", r.status, ";" );
                     if r.status = "reject" then
                         Append( line, r.reason );
@@ -307,7 +328,7 @@ FB_RunA2 := function( file, gfile )
                         continue;
                     fi;
                     t := Runtime();
-                    r := FS38_Cheap( S );
+                    r := FB_Cheap( S );
                     line := Concatenation( lab, ";", r.status, ";" );
                     if r.status = "reject" then
                         Append( line, r.reason );
