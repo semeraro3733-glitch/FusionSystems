@@ -33,7 +33,10 @@ for f in campaign3.log campaign3_done.txt family_runs.txt stage1a_done.txt stage
 done
 for f in order39/logs/units_*.log; do [ -f "$f" ] && cp "$f" order39/logs/snapshot/; done
 python3 order39/scripts/progress.py --update-readme > /dev/null
-for f in order39/logs/imported_units.txt order39/logs/verify_units.txt; do [ -f "$f" ] && git add "$f"; done
+for f in order39/logs/imported_units.txt order39/logs/verify_units.txt order39/logs/rerun_incomplete.txt; do [ -f "$f" ] && git add "$f"; done
+# the results replaced by a rerun (scripts/rerun_incomplete.sh), and the checks
+[ -d order39/logs/superseded ] && git add order39/logs/superseded
+[ -d order39/validation ] && git add order39/validation
 [ -d order39/logs/snapshot_helper ] && git add order39/logs/snapshot_helper
 # the research notes, and the test data of finished runs (the running ones are ignored)
 [ -d order39/pclass2 ] && git add order39/pclass2

@@ -25,3 +25,15 @@ if ! pgrep -f 'run_known_chain.sh' > /dev/null && { [ ! -s logs/stage2_known.5_r
   nohup sh scripts/run_known_chain.sh > /dev/null 2>&1 &
   echo "restarted the Stage 2 chain of the known groups 5 and 6"
 fi
+# interrupted reruns of incomplete Stage 2 results (scripts/rerun_incomplete.sh)
+if ! pgrep -f 'rerun_incomplete.sh' > /dev/null; then
+  for f in logs/superseded/stage2_*_result.log; do
+    [ -e "$f" ] || continue
+    L=$(basename "$f" _result.log)
+    if [ ! -s "logs/${L}_result.log" ]; then
+      nohup sh scripts/rerun_incomplete.sh >> logs/rerun_incomplete.out 2>&1 &
+      echo "restarted the reruns of incomplete Stage 2 results"
+      break
+    fi
+  done
+fi
