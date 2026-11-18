@@ -18,6 +18,9 @@
 #      default branch did not change; commit;
 #   4. check that the default branch is contained in the result and that git merge-tree finds no
 #      conflict, then push (a fast-forward of the helper branch).
+# The commit messages end with the lines of work/<family>/commit_trailer (not in git, one per
+# machine) or, without that file, with the Co-Authored-By and Claude-Session trailers of the last
+# commit of the helper branch.
 #   usage: sh scripts/helper_publish.sh [family]        (default r3c4; DRYRUN=1: everything but the push)
 DIR=$(cd "$(dirname "$0")/.." && pwd)
 ROOT=$(cd "$DIR/.." && pwd)
@@ -25,8 +28,7 @@ FAM=${1:-r3c4}
 BR=claude/order39-helper-$FAM
 PUB=${PUBDIR:-$ROOT-publish}
 URL=$(git -C "$ROOT" remote get-url origin)
-TRAILER="Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01N9s5qrwcYbhgLcHVYkaDxs"
+TRAILER=$(cat "$DIR/work/$FAM/commit_trailer" 2> /dev/null)
 case "$(cd "$ROOT" && pwd -P)" in "$(cd "$PUB" 2>/dev/null && pwd -P)") echo "PUBDIR is this clone: stop"; exit 1;; esac
 exec 9> "$ROOT/.git/helper_publish_$FAM.lock"
 flock -n 9 || { echo "another helper_publish.sh is running $(date -u)"; exit 0; }
@@ -47,6 +49,7 @@ done
 git merge --abort > /dev/null 2>&1
 git checkout -q -f --detach "origin/$BR" && git reset -q --hard && git clean -q -fdx \
   || { echo "checkout of origin/$BR failed: not published $(date -u)"; exit 1; }
+[ -n "$TRAILER" ] || TRAILER=$(git log -1 --format='%(trailers:key=Co-Authored-By,key=Claude-Session)' "origin/$BR" | sed '/^$/d')
 
 # 2. merge the default branch
 own() {
