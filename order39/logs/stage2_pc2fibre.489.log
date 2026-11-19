@@ -1,0 +1,8 @@
+# Stage 2 for the group pc2fibre.489 of order 3^9
+# 4 candidate essential subgroups from Stage 1a, orders [ 6561, 2187, 2187, 2187 ]
+# (p-class 2: the candidates of Stage 1a are restricted by Lemmas 1, 4, 9 of pclass2/notes.md, scripts/pclass2_filter.g)
+# the setup gives the answer: 0 systems (21629 ms)
+# 0 fusion systems (21629 ms); systems rejected only by the complete saturation test in this run: 0
+# the enumeration of automizer candidates was incomplete for the proto-essential subgroups of orders [ 6561 ] (|G| = 168259223117905920: too large for the enumeration of automizer candidates; |G| = 168259223117905920: too large for the enumeration of automizer candidates)
+# but a non-trivial subgroup characteristic in S lies in each of the 1 Aut(S)-classes of proto-essential subgroups which have automizer candidates or an incomplete enumeration (orders [ 6561 ]) and is characteristic in it (R3 after the automizer enumeration): O_3(F) <> 1 for every saturated F on S, so the result 0 is complete
+DONE
