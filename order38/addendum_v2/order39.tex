@@ -7,7 +7,26 @@
 
 \section{Groups of order $3^9$}\label{s:3^9}
 
-There are $5\,937\,876\,645$ groups of order $3^9$, far too many for the method of Section~\ref{s:computation}. We treated the families of groups of order $3^9$ of a given rank and $3$-class (the length of the lower exponent-$3$ central series) listed in Table~\ref{t:3^9scope}, and the groups of $3$-class $2$ by the argument of Section~\ref{s:3^9pc2}. The groups were obtained as the descendants computed by anupq of the capable groups of smaller order, with the counts checked against the data of the library of groups of order $3^9$ \red{[reference]}; a few families were written down directly. \red{[Scope table, numbers, CPU time.]}
+There are $5\,937\,876\,645$ groups of order $3^9$ \cite{GRPS39}, far too many for the method of Section~\ref{s:computation}. Table~\ref{t:3^9scope} gives their numbers by rank and $3$-class (the length of the lower exponent-$3$ central series). We treated the families in bold face by the computation, and all groups of $3$-class $2$ by the argument of Section~\ref{s:3^9pc2}, which reduces them to a list of $2\,006$ groups and $\mathrm{UT}_3(27)$; the families of $3$-class $3$ and rank $3$, $4$ and $5$, about $1.02\cdot10^9$ groups, are not treated. \red{[Final statement of what is covered; the descendants of $2187\#9302$; CPU time.]}
+
+\begin{table}[H]
+\renewcommand{\arraystretch}{1.2}
+\caption{The groups of order $3^9$ by rank and $3$-class \cite{GRPS39}; bold: treated by the computation; $3$-class $2$: Section~\ref{s:3^9pc2}}\label{t:3^9scope}
+\begin{tabular}{|c|r|r|r|r|r|r|r|r|r|r|}
+\hline
+rank $\backslash$ class & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & $8$ & $9$ & all \\ \hline
+$1$ & & & & & & & & & $\mathbf{1}$ & $1$ \\
+$2$ & & & $\mathbf{11}$ & $\mathbf{1\,419}$ & $\mathbf{11\,051}$ & $\mathbf{4\,126}$ & $\mathbf{984}$ & $\mathbf{8}$ & & $17\,599$ \\
+$3$ & & $\mathbf{1}$ & $88\,957\,516$ & $\mathbf{2\,781\,287}$ & $\mathbf{126\,766}$ & $\mathbf{3\,990}$ & $\mathbf{25}$ & & & $91\,869\,585$ \\
+$4$ & & $66\,667$ & $248\,989\,396$ & $\mathbf{14\,849\,264}$ & $\mathbf{27\,607}$ & $\mathbf{50}$ & & & & $263\,932\,984$ \\
+$5$ & & $3\,676\,421\,905$ & $684\,890\,930$ & $\mathbf{518\,018}$ & $\mathbf{79}$ & & & & & $4\,361\,830\,932$ \\
+$6$ & & $1\,220\,110\,640$ & $\mathbf{113\,021}$ & $\mathbf{110}$ & & & & & & $1\,220\,223\,771$ \\
+$7$ & & $1\,713$ & $\mathbf{47}$ & & & & & & & $1\,760$ \\
+$8$ & & $\mathbf{12}$ & & & & & & & & $12$ \\
+$9$ & $\mathbf{1}$ & & & & & & & & & $1$ \\ \hline
+all & $1$ & $4\,896\,600\,938$ & $1\,022\,950\,921$ & $18\,150\,098$ & $165\,503$ & $8\,166$ & $1\,009$ & $8$ & $1$ & $5\,937\,876\,645$ \\ \hline
+\end{tabular}
+\end{table}
 
 \subsection{Additions to the method}\label{s:3^9method}
 The groups of a family were computed from the parents listed in the metadata of the package GRPS39 of Burrell \cite{GRPS39} with the $p$-group generation algorithm \cite{OBrien1990} of the package anupq, and for every parent the number of descendants, and for every descendant its order, rank and $3$-class, agree with the metadata. (The library data of GRPS39 were not used.) The groups of rank $8$, the cyclic and the elementary abelian group, and the $47$ groups of rank $7$ and $3$-class $3$, for whose parents anupq does not finish, were written down directly. Stage 1a, Stage 1b and Stage 2 are those of Section~\ref{s:computation}, with the following additions.
