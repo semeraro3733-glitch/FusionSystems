@@ -230,6 +230,17 @@ index 27 (elementary abelian of order 3^6), and are now rejected in Stage 1a.  S
 isomorphic to `known.5` or `known.6` are recognised by their direct factors
 (`iso_known.g`), and their Stage 2 is the one of the known group.  `pc2fibre.32` is `known.5`.
 
+*Incomplete automizer enumerations* (from 19 November 2026).  An elementary abelian candidate of
+order 3^8 has its automizer candidates in GL_8(3), whose enumeration is out of reach (`pc2fibre.151`:
+`|N~| = 3^7`, two Jordan blocks, `R = C3 x C3`; also `pc2fibre.170`, `.171`, `n = 3`, with a
+candidate of order 3^8).  This does not matter when (R3) holds for the candidates which can still
+be essential, i.e. those whose automizer enumeration is incomplete or non-empty: there the only
+such candidate is a normal subgroup of index 3, the only proto-essential subgroup of its order
+(so characteristic in `S`), and it is normal in every saturated `F` (Alperin-Goldschmidt).  The
+check is now part of Stage 2 (`../scripts/stage2.g`, after the run).  A direct argument for
+`pc2fibre.151` (via the decomposition of Lemma 8 and the quadratic action: the homogeneous
+components of `D` on `N~` are `K`-invariant, `t` acts non-trivially on each, ...) is not needed.
+
 ## Lemma 9 (proved): index 27 gives only `UT_3(27)`
 
 If `|S : E| = 27`, then `S = UT_3(27)`.

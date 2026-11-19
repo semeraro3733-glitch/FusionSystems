@@ -37,6 +37,28 @@ FS_Options.autHandleHook := function( X )
     return FS39_AutHandleHookExtraspecial( X );
 end;
 
+# For the check of incomplete results in FS39_Stage2: the automizer candidates
+# of each Aut(S)-class of proto-essential subgroups (one call of
+# ProtoEssentialAutomizerCandidates per class in FS_AllFusionSystemsSetup) are
+# recorded with their number and whether their enumeration was complete
+# (FS_Diagnostics.incomplete set during the call).  The wrapper changes no
+# computation and no random source.  (From 19 November 2026.)
+if not IsBound( FS39_PECOriginal ) then
+    FS39_PECRecord := [];
+    FS39_PECOriginal := ProtoEssentialAutomizerCandidates;
+    MakeReadWriteGlobal( "ProtoEssentialAutomizerCandidates" );
+    ProtoEssentialAutomizerCandidates := function( arg )
+        local before, r;
+        before := FS_Diagnostics.incomplete;
+        FS_Diagnostics.incomplete := false;
+        r := CallFuncList( FS39_PECOriginal, arg );
+        Add( FS39_PECRecord, rec( P := arg[2], incomplete := FS_Diagnostics.incomplete, count := FS_CandCount( r ) ) );
+        FS_Diagnostics.incomplete := before or FS_Diagnostics.incomplete;
+        return r;
+    end;
+    MakeReadOnlyGlobal( "ProtoEssentialAutomizerCandidates" );
+fi;
+
 # the fusion system F on S as a record of integers (exponent vectors with
 # respect to the pcgs of S): autS = the images of Pcgs(S) under generators
 # of a complement of Inn(S) in Aut_F(S); ess = for the stored essential
@@ -142,7 +164,7 @@ end;
 if not IsBound( FS39_SEED ) then FS39_SEED := 1; fi;
 
 FS39_Stage2 := function( S, name, logfile, ckfile )
-    local log, t, cheap, opts, d, inc, msgs, descs, data, keys, hdr, done, ck, i, k, b, tb, res, di, ms, nb, rej, pf;
+    local log, t, cheap, opts, d, inc, msgs, descs, data, keys, hdr, done, ck, i, k, b, tb, res, di, ms, nb, rej, pf, pec;
     log := function( arg )
         local out;
         out := OutputTextFile( logfile, true ); SetPrintFormattingStatus( out, false );
@@ -190,7 +212,9 @@ FS39_Stage2 := function( S, name, logfile, ckfile )
     FS_Diagnostics.rejectedByCompleteTest := 0;
     Reset( GlobalMersenneTwister, FS39_SEED ); Reset( GlobalRandomSource, FS39_SEED );
     if FS39_SEED <> 1 then log( "# random seed ", FS39_SEED ); fi;
+    FS39_PECRecord := [];
     d := FS_AllFusionSystemsSetup( S, opts );
+    pec := ShallowCopy( FS39_PECRecord );
     inc := FS_Diagnostics.incomplete; msgs := ShallowCopy( FS_Diagnostics.messages );
     descs := []; data := [];
     if IsBound( d.systems ) then
@@ -239,6 +263,29 @@ FS39_Stage2 := function( S, name, logfile, ckfile )
     fi;
     rej := FS_Diagnostics.rejectedByCompleteTest;
     log( "# ", Length( descs ), " fusion systems (", ms, " ms); systems rejected only by the complete saturation test in this run: ", rej );
+    # An incomplete enumeration does not matter if (R3) holds for the proto-essential
+    # subgroups which can still be essential: those whose Aut(S)-class has automizer
+    # candidates or an incomplete enumeration (a class with a complete empty list
+    # cannot contain an essential subgroup).  If some non-trivial subgroup W,
+    # characteristic in S, lies in all of them and is characteristic in each
+    # (FS_CharacteristicSubgroupTest; the conditions are invariant under Aut(S) and
+    # S-conjugacy, so the class representatives suffice), then every morphism of a
+    # saturated F on S extends to one mapping W to W (Alperin-Goldschmidt), W is
+    # normal in F and O_3(F) <> 1: there are no systems, and the result 0 is complete.
+    # (The case of a single possible class, normal and Aut(S)-invariant, is (R3a).)
+    if inc and Length( pec ) > 0 then
+        pf := List( Filtered( pec, x -> x.incomplete or x.count > 0 ), x -> x.P );
+        if Length( pf ) = 0 or FS_CharacteristicSubgroupTest( pf, S ) then
+            if Length( descs ) > 0 then Error( "FS39_Stage2: systems found although (R3) holds for the possible proto-essential classes" ); fi;
+            log( "# the enumeration of automizer candidates was incomplete for the proto-essential subgroups of orders ",
+                 List( Filtered( pec, x -> x.incomplete ), x -> Size( x.P ) ), " (",
+                 JoinStringsWithSeparator( Concatenation( msgs, FS_Diagnostics.messages ), "; " ), ")" );
+            log( "# but a non-trivial subgroup characteristic in S lies in each of the ", Length( pf ),
+                 " Aut(S)-classes of proto-essential subgroups which have automizer candidates or an incomplete enumeration (orders ",
+                 List( pf, Size ), ") and is characteristic in it (R3 after the automizer enumeration): O_3(F) <> 1 for every saturated F on S, so the result 0 is complete" );
+            inc := false;
+        fi;
+    fi;
     if inc then
         log( "# WARNING: the enumeration of automizer candidates was incomplete: ",
              JoinStringsWithSeparator( Concatenation( msgs, FS_Diagnostics.messages ), "; " ) );
