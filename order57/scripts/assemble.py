@@ -51,3 +51,14 @@ nb = sum(1 for l in out1b if l.split(';')[1] == 'survive')
 ne = sum(1 for l in out1a + out1b if l.split(';')[1] == 'error')
 print('Stage 1a: %d groups, %d survive; Stage 1b: %d survive; errors: %d' % (len(out1a), n1, nb, ne))
 subprocess.call([sys.executable, '-I', os.path.join(d, '..', 'order76', 'scripts', 'assemble_stage2.py'), d])
+# the survivors of Stage 1b decided without Stage 2 (data/stage2_theory.txt) are
+# added to data/stage2.txt, in the order of the library numbers
+theory = {int(l.split(';')[0]): l for l in lines('data/stage2_theory.txt')}
+if theory:
+    f = os.path.join(d, 'data', 'stage2.txt')
+    st2 = {int(l.split(';')[0]): l for l in open(f).read().splitlines() if l.strip()}
+    clash = sorted(set(st2) & set(theory))
+    if clash: print('warning: decided both by Stage 2 and by Proposition p:abfactor: %s' % clash)
+    st2.update({i: l for i, l in theory.items() if i not in st2})
+    open(f, 'w').write('\n'.join(st2[i] for i in sorted(st2)) + '\n')
+    print('decided without Stage 2 (data/stage2_theory.txt): %d groups, %s; data/stage2.txt: %d groups' % (len(theory), sorted(theory), len(st2)))

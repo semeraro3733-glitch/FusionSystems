@@ -1,0 +1,119 @@
+GL_6(5), t of Jordan type [ 4, 1, 1 ]: 9 t-closures
+    A5 (order 60, composition factors [ 1, 3, 1, 1 ]): [ "(i)", 3, 3 ]
+    A5 (order 60, composition factors [ 3, 1, 1, 1 ]): [ "(ii)", 3, 2, 1, 2 ]
+    SL(2,5) (order 120, composition factors [ 2, 2, 1, 1 ]): [ "(ii)", 3, 2, 1, 4 ]
+    SL(2,5) (order 120, composition factors [ 4, 1, 1 ]): [ "(ii)", 3, 2, 1, 4 ]
+    ((C2 x Q8) : C2) : C5 (order 160, composition factors [ 4, 1, 1 ]): [ "(ii)", 3, 2, 1, 2 ]
+    SL(2,9) (order 720, composition factors [ 4, 1, 1 ]): [ "(ii)", 3, 2, 1, 4 ]
+    C2 . ((C2 x C2 x C2 x C2) : A5) (order 1920, composition factors [ 4, 1, 1 ]): [ "(ii)", 3, 2, 1, 4 ]
+    ((C2 x ((C4 x C2) : C2)) : C2) : A5 (order 3840, composition factors [ 1, 4, 1 ]): [ "(ii)", 3, 2, 1, 2 ]
+    C4 . ((C2 x C2 x C2 x C2) : A6) (order 23040, composition factors [ 1, 4, 1 ]): [ "(ii)", 3, 2, 1, 2 ]
+GL_6(5), t of Jordan type [ 3, 1, 1, 1 ]: 1 t-closures
+    A5 (order 60, composition factors [ 1, 3, 1, 1 ]): [ "(ii)", 4, 3, 1, 2 ]
+GL_5(5), T = 5^2, residuum SL(2,25): 142 candidates H, [ [ "(ii)", 142 ] ] (dim C(T), dim C(K), dim [E,T] meet C(T)) = [ [ 3, 1, 2 ] ]
+GL_5(5), T = 5^2, residuum Omega-(4,5) = L2(25): 71 candidates H, [ [ "(ii)", 71 ] ] (dim C(T), dim C(K), dim [E,T] meet C(T)) = [ [ 2, 1, 1 ] ]
+tables: all closures and candidates satisfy (i) or (ii): true
+
+SmallGroup(5^7,33964): direct factors of orders [ 5, 5, 3125 ]; Z(S) elementary abelian of order 125: true; |W| = |Z(S) meet Phi(S)| = 5; 11 S-classes of candidates
+    candidate 1: order 15625, abelian true, normal true, |N_S(E):E| = 5, kind (3), Jordan type [ 4, 1, 1 ]
+    candidate 2: order 3125, abelian false, normal false, |N_S(E):E| = 5, kind (1)
+    candidate 3: order 3125, abelian false, normal false, |N_S(E):E| = 5, kind (1)
+    candidate 4: order 3125, abelian false, normal false, |N_S(E):E| = 5, kind (1)
+    candidate 5: order 3125, abelian false, normal false, |N_S(E):E| = 5, kind (1)
+    candidate 6: order 3125, abelian false, normal false, |N_S(E):E| = 5, kind (1)
+    candidate 7: order 625, abelian true, normal false, |N_S(E):E| = 5, kind (4): N_S(E) = candidate 2 of kind (1); tameness facts: true
+    candidate 8: order 625, abelian true, normal false, |N_S(E):E| = 5, kind (4): N_S(E) = candidate 3 of kind (1); tameness facts: true
+    candidate 9: order 625, abelian true, normal false, |N_S(E):E| = 5, kind (4): N_S(E) = candidate 4 of kind (1); tameness facts: true
+    candidate 10: order 625, abelian true, normal false, |N_S(E):E| = 5, kind (4): N_S(E) = candidate 5 of kind (1); tameness facts: true
+    candidate 11: order 625, abelian true, normal false, |N_S(E):E| = 5, kind (4): N_S(E) = candidate 6 of kind (1); tameness facts: true
+SmallGroup(5^7,33970): direct factors of orders [ 5, 5, 3125 ]; Z(S) elementary abelian of order 125: true; |W| = |Z(S) meet Phi(S)| = 5; 2 S-classes of candidates
+    candidate 1: order 15625, abelian false, normal true, |N_S(E):E| = 5, kind (2)
+    candidate 2: order 3125, abelian true, normal false, |N_S(E):E| = 5, kind (4): N_S(E) = candidate 1 of kind (2), |R:Z(R)| = 25, R maximal and normal in S: true
+SmallGroup(5^7,33971): direct factors of orders [ 5, 5, 3125 ]; Z(S) elementary abelian of order 125: true; |W| = |Z(S) meet Phi(S)| = 5; 2 S-classes of candidates
+    candidate 1: order 15625, abelian false, normal true, |N_S(E):E| = 5, kind (2)
+    candidate 2: order 3125, abelian true, normal false, |N_S(E):E| = 5, kind (4): N_S(E) = candidate 1 of kind (2), |R:Z(R)| = 25, R maximal and normal in S: true
+SmallGroup(5^7,34047): direct factors of orders [ 5, 125, 125 ]; Z(S) elementary abelian of order 125: true; |W| = |Z(S) meet Phi(S)| = 25; 12 S-classes of candidates
+    candidate 1: order 15625, abelian false, normal true, |N_S(E):E| = 5, kind (2)
+    candidate 2: order 15625, abelian false, normal true, |N_S(E):E| = 5, kind (2)
+    candidate 3: order 15625, abelian false, normal true, |N_S(E):E| = 5, kind (2)
+    candidate 4: order 15625, abelian false, normal true, |N_S(E):E| = 5, kind (2)
+    candidate 5: order 15625, abelian false, normal true, |N_S(E):E| = 5, kind (2)
+    candidate 6: order 15625, abelian false, normal true, |N_S(E):E| = 5, kind (2)
+    candidate 7: order 15625, abelian false, normal true, |N_S(E):E| = 5, kind (2)
+    candidate 8: order 15625, abelian false, normal true, |N_S(E):E| = 5, kind (2)
+    candidate 9: order 15625, abelian false, normal true, |N_S(E):E| = 5, kind (2)
+    candidate 10: order 15625, abelian false, normal true, |N_S(E):E| = 5, kind (2)
+    candidate 11: order 15625, abelian false, normal true, |N_S(E):E| = 5, kind (2)
+    candidate 12: order 15625, abelian false, normal true, |N_S(E):E| = 5, kind (2)
+SmallGroup(5^7,34049): direct factors of orders [ 5, 15625 ]; Z(S) elementary abelian of order 125: true; |W| = |Z(S) meet Phi(S)| = 25; 26 S-classes of candidates
+    candidate 1: order 3125, abelian true, normal true, |N_S(E):E| = 25, kind (3)
+    candidate 2: order 3125, abelian true, normal true, |N_S(E):E| = 25, kind (3)
+    candidate 3: order 3125, abelian true, normal true, |N_S(E):E| = 25, kind (3)
+    candidate 4: order 3125, abelian true, normal true, |N_S(E):E| = 25, kind (3)
+    candidate 5: order 3125, abelian true, normal true, |N_S(E):E| = 25, kind (3)
+    candidate 6: order 3125, abelian true, normal true, |N_S(E):E| = 25, kind (3)
+    candidate 7: order 3125, abelian true, normal true, |N_S(E):E| = 25, kind (3)
+    candidate 8: order 3125, abelian true, normal true, |N_S(E):E| = 25, kind (3)
+    candidate 9: order 3125, abelian true, normal true, |N_S(E):E| = 25, kind (3)
+    candidate 10: order 3125, abelian true, normal true, |N_S(E):E| = 25, kind (3)
+    candidate 11: order 3125, abelian true, normal true, |N_S(E):E| = 25, kind (3)
+    candidate 12: order 3125, abelian true, normal true, |N_S(E):E| = 25, kind (3)
+    candidate 13: order 3125, abelian true, normal true, |N_S(E):E| = 25, kind (3)
+    candidate 14: order 3125, abelian true, normal true, |N_S(E):E| = 25, kind (3)
+    candidate 15: order 3125, abelian true, normal true, |N_S(E):E| = 25, kind (3)
+    candidate 16: order 3125, abelian true, normal true, |N_S(E):E| = 25, kind (3)
+    candidate 17: order 3125, abelian true, normal true, |N_S(E):E| = 25, kind (3)
+    candidate 18: order 3125, abelian true, normal true, |N_S(E):E| = 25, kind (3)
+    candidate 19: order 3125, abelian true, normal true, |N_S(E):E| = 25, kind (3)
+    candidate 20: order 3125, abelian true, normal true, |N_S(E):E| = 25, kind (3)
+    candidate 21: order 3125, abelian true, normal true, |N_S(E):E| = 25, kind (3)
+    candidate 22: order 3125, abelian true, normal true, |N_S(E):E| = 25, kind (3)
+    candidate 23: order 3125, abelian true, normal true, |N_S(E):E| = 25, kind (3)
+    candidate 24: order 3125, abelian true, normal true, |N_S(E):E| = 25, kind (3)
+    candidate 25: order 3125, abelian true, normal true, |N_S(E):E| = 25, kind (3)
+    candidate 26: order 3125, abelian true, normal true, |N_S(E):E| = 25, kind (3)
+SmallGroup(5^7,34057): direct factors of orders [ 5, 125, 125 ]; Z(S) elementary abelian of order 125: true; |W| = |Z(S) meet Phi(S)| = 25; 7 S-classes of candidates
+    candidate 1: order 15625, abelian false, normal true, |N_S(E):E| = 5, kind (2)
+    candidate 2: order 15625, abelian false, normal true, |N_S(E):E| = 5, kind (2)
+    candidate 3: order 15625, abelian false, normal true, |N_S(E):E| = 5, kind (2)
+    candidate 4: order 15625, abelian false, normal true, |N_S(E):E| = 5, kind (2)
+    candidate 5: order 15625, abelian false, normal true, |N_S(E):E| = 5, kind (2)
+    candidate 6: order 15625, abelian false, normal true, |N_S(E):E| = 5, kind (2)
+    candidate 7: order 15625, abelian false, normal true, |N_S(E):E| = 5, kind (2)
+SmallGroup(5^7,34263): direct factors of orders [ 5, 5, 5, 625 ]; Z(S) elementary abelian of order 625: true; |W| = |Z(S) meet Phi(S)| = 5; 11 S-classes of candidates
+    candidate 1: order 15625, abelian true, normal true, |N_S(E):E| = 5, kind (3), Jordan type [ 3, 1, 1, 1 ]
+    candidate 2: order 15625, abelian false, normal true, |N_S(E):E| = 5, kind (1)
+    candidate 3: order 15625, abelian false, normal true, |N_S(E):E| = 5, kind (1)
+    candidate 4: order 15625, abelian false, normal true, |N_S(E):E| = 5, kind (1)
+    candidate 5: order 15625, abelian false, normal true, |N_S(E):E| = 5, kind (1)
+    candidate 6: order 15625, abelian false, normal true, |N_S(E):E| = 5, kind (1)
+    candidate 7: order 3125, abelian true, normal false, |N_S(E):E| = 5, kind (4): N_S(E) = candidate 2 of kind (1); tameness facts: true
+    candidate 8: order 3125, abelian true, normal false, |N_S(E):E| = 5, kind (4): N_S(E) = candidate 3 of kind (1); tameness facts: true
+    candidate 9: order 3125, abelian true, normal false, |N_S(E):E| = 5, kind (4): N_S(E) = candidate 4 of kind (1); tameness facts: true
+    candidate 10: order 3125, abelian true, normal false, |N_S(E):E| = 5, kind (4): N_S(E) = candidate 5 of kind (1); tameness facts: true
+    candidate 11: order 3125, abelian true, normal false, |N_S(E):E| = 5, kind (4): N_S(E) = candidate 6 of kind (1); tameness facts: true
+SmallGroup(5^7,34265): direct factors of orders [ 5, 5, 5, 625 ]; Z(S) elementary abelian of order 625: true; |W| = |Z(S) meet Phi(S)| = 5; 2 S-classes of candidates
+    candidate 1: order 15625, abelian false, normal true, |N_S(E):E| = 5, kind (1)
+    candidate 2: order 3125, abelian true, normal false, |N_S(E):E| = 5, kind (4): N_S(E) = candidate 1 of kind (1); tameness facts: true
+SmallGroup(5^7,34266): direct factors of orders [ 5, 5, 5, 625 ]; Z(S) elementary abelian of order 625: true; |W| = |Z(S) meet Phi(S)| = 5; 2 S-classes of candidates
+    candidate 1: order 15625, abelian false, normal true, |N_S(E):E| = 5, kind (1)
+    candidate 2: order 3125, abelian true, normal false, |N_S(E):E| = 5, kind (4): N_S(E) = candidate 1 of kind (1); tameness facts: true
+SmallGroup(5^7,34268): direct factors of orders [ 5, 5, 3125 ]; Z(S) elementary abelian of order 125: true; |W| = |Z(S) meet Phi(S)| = 5; 10 S-classes of candidates
+    candidate 1: order 15625, abelian false, normal true, |N_S(E):E| = 5, kind (2)
+    candidate 2: order 15625, abelian false, normal true, |N_S(E):E| = 5, kind (2)
+    candidate 3: order 15625, abelian false, normal true, |N_S(E):E| = 5, kind (2)
+    candidate 4: order 15625, abelian false, normal true, |N_S(E):E| = 5, kind (2)
+    candidate 5: order 15625, abelian false, normal true, |N_S(E):E| = 5, kind (2)
+    candidate 6: order 3125, abelian true, normal false, |N_S(E):E| = 5, kind (4): N_S(E) = candidate 1 of kind (2), |R:Z(R)| = 25, R maximal and normal in S: true
+    candidate 7: order 3125, abelian true, normal false, |N_S(E):E| = 5, kind (4): N_S(E) = candidate 2 of kind (2), |R:Z(R)| = 25, R maximal and normal in S: true
+    candidate 8: order 3125, abelian true, normal false, |N_S(E):E| = 5, kind (4): N_S(E) = candidate 3 of kind (2), |R:Z(R)| = 25, R maximal and normal in S: true
+    candidate 9: order 3125, abelian true, normal false, |N_S(E):E| = 5, kind (4): N_S(E) = candidate 4 of kind (2), |R:Z(R)| = 25, R maximal and normal in S: true
+    candidate 10: order 3125, abelian true, normal false, |N_S(E):E| = 5, kind (4): N_S(E) = candidate 5 of kind (2), |R:Z(R)| = 25, R maximal and normal in S: true
+SmallGroup(5^7,34270): direct factors of orders [ 5, 5, 3125 ]; Z(S) elementary abelian of order 125: true; |W| = |Z(S) meet Phi(S)| = 5; 2 S-classes of candidates
+    candidate 1: order 15625, abelian false, normal true, |N_S(E):E| = 5, kind (2)
+    candidate 2: order 3125, abelian true, normal false, |N_S(E):E| = 5, kind (4): N_S(E) = candidate 1 of kind (2), |R:Z(R)| = 25, R maximal and normal in S: true
+SmallGroup(5^7,34271): direct factors of orders [ 5, 5, 3125 ]; Z(S) elementary abelian of order 125: true; |W| = |Z(S) meet Phi(S)| = 5; 2 S-classes of candidates
+    candidate 1: order 15625, abelian false, normal true, |N_S(E):E| = 5, kind (2)
+    candidate 2: order 3125, abelian true, normal false, |N_S(E):E| = 5, kind (4): N_S(E) = candidate 1 of kind (2), |R:Z(R)| = 25, R maximal and normal in S: true
+
+all facts verified: true
