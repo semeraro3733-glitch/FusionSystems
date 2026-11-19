@@ -1,0 +1,126 @@
+(1) |Z(S)| = 25, |Z_2(S)| = 125, abelian maximal subgroups: 1
+Syntax warning: Unbound global variable in scripts/identify_23224.g:36
+  if Size( P ) < 5^6 and not ForAny( Xs, Y -> Y = P ) then Add( Xs, P ); fi;
+                                                  ^
+    essential subgroup of order 
+625: = C_S(x): false, = <x>Z_2(S): true, |Z| = 25, |derived subgroup| = 
+5, exponent 5
+    essential subgroup of order 
+125: = C_S(x): true, = <x>Z_2(S): false, |Z| = 125, |derived subgroup| = 
+1, exponent 5
+    orders of the elements of S - A: [ [ 5, 12500 ], [ 25, 50000 ] ]
+(2) strongly closed subgroups (orders):
+Syntax warning: Unbound global variable in scripts/identify_23224.g:66
+  sc := Filtered( NS, R -> ForAll( autS, a -> Image( a, R ) = R ) and
+                                   ^^^^
+Syntax warning: Unbound global variable in scripts/identify_23224.g:67
+          ForAll( essl, e -> ForAll( e.auts, a -> Image( a, Intersection( R, e\
+.P ) ) = Intersection( R, e.P ) ) ) );
+                  ^^^^
+    1: [ 78125, 1 ]
+    2: [ 78125, 1 ]
+    3: [ 78125, 1 ]
+    4: [ 78125, 1 ]
+    5: [ 78125, 1 ]
+    6: [ 78125, 1 ]
+    7: [ 78125, 1 ]
+    8: [ 78125, 1 ]
+    9: [ 78125, 1 ]
+    10: [ 78125, 1 ]
+    11: [ 78125, 1 ]
+    12: [ 78125, 1 ]
+    13: [ 78125, 1 ]
+    14: [ 78125, 1 ]
+    15: [ 78125, 1 ]
+    16: [ 78125, 1 ]
+    17: [ 78125, 1 ]
+    18: [ 78125, 1 ]
+    19: [ 78125, 1 ]
+    20: [ 78125, 1 ]
+    21: [ 78125, 1 ]
+    22: [ 78125, 1 ]
+    23: [ 78125, 1 ]
+    24: [ 78125, 1 ]
+    25: [ 78125, 1 ]
+    26: [ 78125, 1 ]
+    27: [ 78125, 1 ]
+    28: [ 78125, 1 ]
+    29: [ 78125, 1 ]
+(3) |Gamma| = 480, permutation group of Gamma = Sigma: true
+Syntax warning: Unbound global variable in scripts/identify_23224.g:147
+    names := List( Filtered( CL, c -> c[3] = Size( G ) and IsConjugate( Mp, Gp\
+, c[2] ) ), c -> c[1] );
+                                                   ^
+Syntax warning: Unbound global variable in scripts/identify_23224.g:147
+    names := List( Filtered( CL, c -> c[3] = Size( G ) and IsConjugate( Mp, Gp\
+, c[2] ) ), c -> c[1] );
+                                                                            ^^
+    1: |Out_F(A)| = 3840, monomial, conjugate in G(4,1,6) to [ "W(D6)_Sigma" ]
+    2: |Out_F(A)| = 23040, monomial, conjugate in G(4,1,6) to [ "W(D6)" ]
+    3: |Out_F(A)| = 5040, not monomial; scalars 
+1, reflection subgroup of order 
+5040
+ , G = scalars x reflection subgroup: true, reflection subgroup conjugate to W\
+(A6): true, to W(E6): false
+    4: |Out_F(A)| = 51840, not monomial; scalars 
+1, reflection subgroup of order 
+51840
+ , G = scalars x reflection subgroup: true, reflection subgroup conjugate to W\
+(A6): false, to W(E6): true
+    5: |Out_F(A)| = 7680, monomial, conjugate in G(4,1,6) to 
+[ "W(D6)<2r>_Sigma" ]
+    6: |Out_F(A)| = 46080, monomial, conjugate in G(4,1,6) to [ "W(D6)<2r>" ]
+    7: |Out_F(A)| = 122880, monomial, conjugate in G(4,1,6) to 
+[ "G(4,4,6)_Sigma" ]
+    8: |Out_F(A)| = 737280, monomial, conjugate in G(4,1,6) to [ "G(4,4,6)" ]
+    9: |Out_F(A)| = 7680, monomial, conjugate in G(4,1,6) to [ "W(B6)_Sigma" ]
+    10: |Out_F(A)| = 10080, not monomial; scalars 
+2, reflection subgroup of order 
+5040
+ , G = scalars x reflection subgroup: true, reflection subgroup conjugate to W\
+(A6): true, to W(E6): false
+    11: |Out_F(A)| = 46080, monomial, conjugate in G(4,1,6) to [ "W(B6)" ]
+    12: |Out_F(A)| = 103680, not monomial; scalars 
+2, reflection subgroup of order 
+51840
+ , G = scalars x reflection subgroup: true, reflection subgroup conjugate to W\
+(A6): false, to W(E6): true
+    13: |Out_F(A)| = 480, monomial, conjugate in G(4,1,6) to [ "Gamma" ]
+    14: |Out_F(A)| = 7680, monomial, conjugate in G(4,1,6) to [ "2^5 Gamma" ]
+    15: |Out_F(A)| = 7680, monomial, conjugate in G(4,1,6) to 
+[ "Z W(D6)_Sigma" ]
+    16: |Out_F(A)| = 46080, monomial, conjugate in G(4,1,6) to [ "Z W(D6)" ]
+    17: |Out_F(A)| = 15360, monomial, conjugate in G(4,1,6) to 
+[ "Z W(B6)_Sigma" ]
+    18: |Out_F(A)| = 20160, not monomial; scalars 
+4, reflection subgroup of order 
+5040
+ , G = scalars x reflection subgroup: true, reflection subgroup conjugate to W\
+(A6): true, to W(E6): false
+    19: |Out_F(A)| = 92160, monomial, conjugate in G(4,1,6) to [ "Z W(B6)" ]
+    20: |Out_F(A)| = 207360, not monomial; scalars 
+4, reflection subgroup of order 
+51840
+ , G = scalars x reflection subgroup: true, reflection subgroup conjugate to W\
+(A6): false, to W(E6): true
+    21: |Out_F(A)| = 245760, monomial, conjugate in G(4,1,6) to 
+[ "G(4,2,6)_Sigma" ]
+    22: |Out_F(A)| = 1474560, monomial, conjugate in G(4,1,6) to 
+[ "G(4,2,6)" ]
+    23: |Out_F(A)| = 15360, monomial, conjugate in G(4,1,6) to [ "2^6 Gamma" ]
+    24: |Out_F(A)| = 245760, monomial, conjugate in G(4,1,6) to 
+[ "G(4,1,6)^+_Sigma" ]
+    25: |Out_F(A)| = 1474560, monomial, conjugate in G(4,1,6) to 
+[ "G(4,1,6)^+" ]
+    26: |Out_F(A)| = 491520, monomial, conjugate in G(4,1,6) to 
+[ "G(4,1,6)_Sigma" ]
+    27: |Out_F(A)| = 2949120, monomial, conjugate in G(4,1,6) to 
+[ "G(4,1,6)" ]
+    28: |Out_F(A)| = 491520, monomial, conjugate in G(4,1,6) to 
+[ "G(4,1,6)_Sigma" ]
+    29: |Out_F(A)| = 2949120, monomial, conjugate in G(4,1,6) to 
+[ "G(4,1,6)" ]
+(4) |N_G(4,1,6)(W(D6))| = 92160, |N_G(4,1,6)(W(B6))| = 92160, |Z W(B6)| = 
+92160
+    W(A6): |Out| = 1, absolutely irreducible: true
+    W(E6): |Out| = 1, absolutely irreducible: true

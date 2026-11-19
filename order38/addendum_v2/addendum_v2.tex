@@ -241,6 +241,9 @@
 
 \DeclareMathOperator{\dist}{dist} % The distance.
 
+% CPU time of the computation for the groups of order 5^7 (hours)
+\newcommand{\CPUfive}{\red{??}}
+
 
 
 %%
@@ -255,7 +258,7 @@
 \begin{document}
 
 
-\title[Saturated fusion systems on groups of order $3^8$]{Saturated fusion systems on groups of order $3^8$: an addendum to ``Algorithms for fusion systems with applications to $p$-groups of small order''}
+\title[Saturated fusion systems on groups of order $3^8$ and $5^7$]{Saturated fusion systems on groups of order $3^8$ and $5^7$: an addendum to ``Algorithms for fusion systems with applications to $p$-groups of small order''}
 
 \author{Chris Parker}
 \address{
@@ -273,7 +276,7 @@ Birmingham B15 2TT\\ United Kingdom
 
 
 \begin{abstract}
-In \emph{Algorithms for fusion systems with applications to $p$-groups of small order} we described algorithms which determine the saturated fusion systems $\F$ with $O_p(\F)=1$ and $O^p(\F)=\F$ on a given $p$-group, and listed these systems for, among others, the groups of order $3^n$ with $n\le 7$. In this addendum we extend the list to the $1\,396\,077$ groups of order $3^8$. Exactly $16$ of them support such a fusion system, and there are $305$ systems up to isomorphism, of which $101$ are realized by finite groups and $204$ are exotic. The computations were carried out in GAP. Possible automizers of elementary abelian subgroups are read off from tables of subgroups of $\GL_n(3)$, and saturation is tested on the subgroups of the essential subgroups only.
+In \emph{Algorithms for fusion systems with applications to $p$-groups of small order} we described algorithms which determine the saturated fusion systems $\F$ with $O_p(\F)=1$ and $O^p(\F)=\F$ on a given $p$-group, and listed these systems for, among others, the groups of order $3^n$ with $n\le 7$. In this addendum we extend the list to the $1\,396\,077$ groups of order $3^8$ and to the $34\,297$ groups of order $5^7$. Exactly $16$ of the groups of order $3^8$ support such a fusion system, and there are $305$ systems up to isomorphism, of which $101$ are realized by finite groups and $204$ are exotic. Exactly $8$ of the groups of order $5^7$ support such a fusion system, with $40$ systems up to isomorphism, of which $15$ are realized by finite groups and $25$ are exotic; $29$ of them, $14$ of them exotic, are on a Sylow $5$-subgroup of $\Alt(30)$. The computations were carried out in GAP. Possible automizers of elementary abelian subgroups are read off from tables of subgroups of $\GL_n(p)$, and saturation is tested on the subgroups of the essential subgroups only.
 \end{abstract}
 
 
@@ -283,7 +286,7 @@ In \emph{Algorithms for fusion systems with applications to $p$-groups of small 
 \maketitle
 \section{Introduction}
 
-Let $p$ be a prime and $S$ be a finite $p$-group. In \cite{PS} we described algorithms which, for a given $S$, determine all saturated fusion systems $\F$ on $S$ with $O_p(\F)=1$ and $O^p(\F)=\F$, and we applied a {\sc Magma} implementation of them to the $p$-groups of small order, in particular to all groups of order $3^n$ with $n\le 7$. Using a GAP implementation written by Claude (Anthropic), this addendum treats the $1\,396\,077$ groups of order $3^8$. We use the terminology and notation of \cite{PS} without further comment.
+Let $p$ be a prime and $S$ be a finite $p$-group. In \cite{PS} we described algorithms which, for a given $S$, determine all saturated fusion systems $\F$ on $S$ with $O_p(\F)=1$ and $O^p(\F)=\F$, and we applied a {\sc Magma} implementation of them to the $p$-groups of small order, in particular to all groups of order $3^n$ with $n\le 7$. Using a GAP implementation written by Claude (Anthropic), this addendum treats the $1\,396\,077$ groups of order $3^8$ and, in Sections~\ref{s:5^7} and~\ref{s:compendium57}, the $34\,297$ groups of order $5^7$. We use the terminology and notation of \cite{PS} without further comment.
 
 The fusion systems which arise are of the following kinds.
 \begin{itemize}
@@ -329,6 +332,34 @@ $704148$ & $4$ & no & $5$ & \ref{3^8.704148} & $-$ & \cite{GautamvanBeek} \\
 $704154$ & $4$ & no & $3$ & \ref{3^8.704154} & $-$ & \cite{GautamvanBeek} \\
 $798624$ & $4$ & no & $30$ & \ref{3^8.798624} & $\PSL_3(3)\times\PGL_3(19)$ & $-$ \\
 $1387745$ & $6$ & no & $44$ & \ref{3^8.1387745} & $\PSL_3(3)\times\Alt(12)$ & $-$ \\
+\hline
+\end{tabular}
+\end{table}
+\end{Thm}
+
+The fusion systems on the groups of order $5^7$ are of the following kinds.
+\begin{itemize}
+\item Eleven fusion systems on seven groups of maximal class, all exotic, each with an essential pearl in the sense of Grazian \cite{Grazian2018}. Five of them are on the group $B(5,7;0,0,0,0)$, which has an abelian subgroup of index $5$; each of the other six groups, which are not metabelian with abelian $\gamma_1$, supports exactly one, in which the only essential subgroup is a pearl $5^2$ with automizer $\SL_2(5)$. Their presentations are given in Section~\ref{notation57}.
+\item Twenty-nine fusion systems on $(5\wr 5)\times 5$, a Sylow $5$-subgroup of $\Alt(30)$, which has an abelian subgroup $A\cong 5^6$ of index $5$. Fifteen of them are realizable: by $\Alt(30)$ and $\Sym(30)$, and by $\PSL_7(q)$, $\mathrm E_6(q)$, $\mathrm P\Omega_{12}^+(q)$, $\PSp_{12}(q)$, $\mathrm P\Omega^+_{24}(q)$, $\PSL_{24}(q)$ and their extensions by field and graph automorphisms. In thirteen of the fourteen exotic ones the automizer of $A$ permutes six lines of $A$ through a transitive subgroup $\Sigma\cong\Sym(5)$ of $\Sym(6)$ rather than through $\Sym(6)$, and in the fourteenth it is the reflection group $G(4,4,6)$ (Proposition~\ref{p:23224}).
+\end{itemize}
+The finite simple groups with a non-abelian Sylow $5$-subgroup of order $5^7$ are listed in Proposition~\ref{p:simple5}; all their Sylow $5$-subgroups are isomorphic to $(5\wr 5)\times 5$. The table in the next theorem has the same headings as that of Theorem~\ref{Thmp^8}, the group numbers referring to the library of groups of order $5^7$ \cite{OBrienVaughanLee2005}.
+
+\begin{Thm}\label{Thmp^7} Suppose that $\F$ is a saturated fusion system on a $5$-group of order $5^7$ with $O_5(\F)=1$ and $\F= O^5(\F)$. There are a total of $40$ fusion systems up to isomorphism, on the eight groups listed in the following table. Of these, $15$ are fusion systems of finite groups and $25$ are exotic.
+\red{[Draft: the last step of the computation is still running for a few groups of order $5^7$.]}
+
+\begin{table}[H]
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+group \# & rank & ab. ind. $p$? & \# s.f.s & reference & type  & citation(s) \\ \hline
+$1287$ & $4$ & yes & $5$ & \ref{5^7.1287} & $B(5,7;0,0,0,0)$ & \cite{Oliver2014},\cite{GrazianParker} \\
+$1297$ & $4$ & no & $1$ & \ref{5^7.1297} & $\mathcal M'$ & \cite{Grazian2018},\cite{GrazianParker} \\
+$1321$ & $4$ & no & $1$ & \ref{5^7.1297} & $\mathcal M_0$ & \cite{Grazian2018},\cite{GrazianParker} \\
+$1360$ & $4$ & no & $1$ & \ref{5^7.1297} & $\mathcal M_1$ & \cite{Grazian2018},\cite{GrazianParker} \\
+$1363$ & $4$ & no & $1$ & \ref{5^7.1297} & $\mathcal M_2$ & \cite{Grazian2018},\cite{GrazianParker} \\
+$1374$ & $4$ & no & $1$ & \ref{5^7.1297} & $\mathcal M_3$ & \cite{Grazian2018},\cite{GrazianParker} \\
+$1384$ & $4$ & no & $1$ & \ref{5^7.1297} & $\mathcal M_4$ & \cite{Grazian2018},\cite{GrazianParker} \\
+$23224$ & $6$ & yes & $29$ & \ref{5^7.23224} & $\Alt(30)$, $(5\wr 5)\times 5$ & \cite{craven2017reduced} \\
 \hline
 \end{tabular}
 \end{table}
@@ -621,6 +652,10 @@ $ 3$ & $-$ & $\SL_2(3)$ & $2$ & $-$ \\ \hline
 \input{tables/prod_798624.tex}
 
 \input{tables/prod_1387745.tex}
+
+\clearpage
+
+\input{order57}
 
 \clearpage
 

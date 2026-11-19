@@ -71,6 +71,25 @@ wrapper /usr/local/bin/gap).
   the Stage 2 sweep (two processes) started at 18:55; row (4,1,1) done
   at 19:13 (9 closures, 14 minutes).
 
+* 19 Nov 08:50: Stage 2 146 of 193 done; 30092 exceeded the three attempts
+  (listed in logs/stage2_timeout.txt; separate longer run to do).  Systems so
+  far on 8 groups (40 systems): the seven groups of maximal class 1287 (5),
+  1297, 1321, 1360, 1363, 1374, 1384 (1 each) and 23224 (29; the official
+  run agrees with the test run, scripts/compare_signatures.py).
+* The rule (R0) of stage1b.g ("Aut(S) is a p-group", (R5) of the addendum)
+  is no longer needed: `scripts/check_r0.g` (FS57_UseR0 := false) repeats
+  Stage 1b for the 252 groups it rejected; all are rejected by (R6) (185)
+  or (R7) (67) (`data/stage1b/r0check.txt`).
+* Identification (addendum_v2, order38/addendum_v2/order57.tex):
+  `scripts/maxclass.g` (Blackburn-type presentations of the maximal class
+  groups: 1287 = B(5,7;0,0,0,0), 1297 = M', 1321/1360/1363/1374/1384 = M_f,
+  f = 0..4), `scripts/identify_23224.g` (`logs/identify_23224.txt`: Q, E,
+  strongly closed subgroups (only 1 and S), Out_F(A) up to conjugacy).  On
+  23224: 15 realizable (j = 2,3,4,6,10,11,12,16,18,19,20,22,25,27,29; W(A6),
+  W(E6), W(D6)-family, G(4,2,6), G(4,1,6) with Q; G(4,1,6)^+ = Alt(30),
+  G(4,1,6) = Sym(30) with E), 14 exotic (G(4,4,6) and the 13 systems whose
+  Out_F(A) permutes the six lines through Sigma = PGL(2,5) < Sym(6)).
+
 ## To do
 
 1. When the campaign has finished: groups in `logs/stage2_timeout.txt`

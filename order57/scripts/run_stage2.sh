@@ -11,7 +11,7 @@
 #          PART="r m": only the Borel subgroups number i with (i-1) mod m = r (needs PERSIST=true; a part
 #          with r > 0 waits for the list written by the part 0; then scripts/merge_parts.py and a run without PART))
 DIR=$(cd "$(dirname "$0")/.." && pwd)
-P=${P:-5}; N=${N:-7}; FSDIR=${FSDIR:-$DIR}; MEM=${MEM:-6g}; DIV=${DIV:-1}; FILTER=${FILTER:-false}; LAZY=${LAZY:-false}; BOREL=${BOREL:-auto}; PERSIST=${PERSIST:-false}; PART=${PART:-0 1}
+P=${P:-5}; N=${N:-7}; FSDIR=${FSDIR:-$DIR}; MEM=${MEM:-6g}; DIV=${DIV:-1}; FILTER=${FILTER:-true}; LAZY=${LAZY:-true}; BOREL=${BOREL:-auto}; PERSIST=${PERSIST:-false}; PART=${PART:-0 1}
 PR=${PART% *}; PM=${PART#* }
 mkdir -p "$FSDIR/logs" "$FSDIR/data/systems"
 for id in "$@"; do

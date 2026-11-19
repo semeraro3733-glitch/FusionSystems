@@ -204,6 +204,14 @@ n <= 5).
   T = 5^2 has T as Sylow 5-subgroup and a strongly 5-embedded subgroup.
   The two methods for the closures agree for n <= 4 (see above).
 
+* **The rule "Aut(S) is a 5-group"** ((R0) in `scripts/stage1b.g`, (R5) in
+  the addendum) is not needed for the result: `scripts/check_r0.g` repeats
+  Stage 1b without it for the 252 groups it rejects, and all of them are
+  rejected by the other rules (`data/stage1b/r0check.txt`).
+* **Identification of the systems**: `scripts/maxclass.g` (presentations of
+  the groups of maximal class) and `scripts/identify_23224.g`
+  (`logs/identify_23224.txt`), used in `../order38/addendum_v2/order57.tex`.
+
 ## Files
 
 * `data/gl<n>_c5_table.g`, `data/gl<n>_5x5_table.g`  the look-up tables.
