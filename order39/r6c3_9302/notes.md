@@ -1,0 +1,59 @@
+# r6c3: the 49 815 descendants of 2187#9302 (working notes, 19 November 2026)
+
+These are the groups S of order 3^9, rank 6 and p-class 3 with S/P_2(S) = Q = 3^{1+2}_+ x 3^4
+(Q = SmallGroup(2187, 9302)) and |P_2(S)| = 9.  anupq dies on them (also with workspace 2*10^8),
+and they are among the parents whose descendants GRPS39 does not contain.
+
+## Why anupq fails
+
+`PqPCover(Q)` has order 3^29: multiplicator M of rank 22, nucleus N = P_2(Q*) of rank 2.  The
+descendants of step size 2 correspond to the allowable subgroups U of codimension 2 with
+U + N = M, i.e. the complements of N in M: an affine space of 3^40 points.  The descendants are
+the orbits of Aut(Q) (order about 5.6 * 10^15) on it, 49 815 of them, mostly regular.
+
+## An explicit presentation (`r6c3_9302/sample.g`)
+
+Every such S has generators a, b, x1, .., x4 lifting standard generators of Q, c = [b, a], and
+P_2(S) = <p1, p2> central with p1 = [c, a], p2 = [c, b].  Forced: [c, x_i] = 1 (Hall-Witt) and
+c^3 = 1 ([a^3, b] = [a, b]^3 in class 3, with a^3 central).  The remaining relations take values
+in P_2: a^3, b^3, x_i^3, [x_i, a], [x_i, b] and [x_j, x_i], that is 2 + 4 + 8 + 6 = 20 values in
+GF(3)^2, so 40 parameters (the 3^40 complements).  `FS39_9302PcGroup(par)` builds S with a
+single collector; every parameter choice is consistent, and gamma (c^3) <> 0 or kappa
+([x_i, c]) <> 0 is not.
+
+The subgroup H = <a, b> has order 3^5, class 3 and Z(H) = P_2; X = <x_1, .., x_4> P_2 has
+X', X^3 <= P_2, and [H, X] <= P_2.  Z~ = the preimage of Z(Q) = <c> x 3^4 (order 3^7) has class
+at most 2: commutator form mu on Z~/P_2 and cube map q : Z~/P_2 -> P_2, and S acts on Z~ by
+z -> z Phi(z, s) with Phi : Z~/P_2 x S/Z~ -> P_2 bilinear.
+
+## The analogous family at order 3^8 (`order38` data)
+
+The descendants of step size 2 of 729#498 = 3^{1+2}_+ x 3^3 (6 597 groups, from the library):
+54 survive Stage 1a and Stage 1b, and Stage 2 finds 0 systems on all 54.  Their invariants
+(scratchpad an54.g): the cube map q vanishes on Z~ for all 54; the commutator form mu on Z~/P_2
+is 0 (15 groups, |Z(S)| = 27, 81, 243) or spans a line with radical of dimension 2 (39 groups,
+|Z(S)| = 9, 27); rank Phi is 1, 2 or 3.
+
+## Random sample at order 3^9
+
+`r6c3_9302/run_sample.g`, seed 1: Stage 1a on random parameter choices (output `work/r6c3_9302/sample1a_seed1.txt`, copied here when done).  After
+117 groups: 86 "no candidate", 31 "characteristic subgroup in all candidates", no survivor.
+Random choices have q <> 0 and small automorphism groups, so they say little about the
+survivors.
+
+## Possible routes
+
+1. Restrict the 3^40 parameters by provable necessary conditions, and enumerate orbits on what
+   is left.
+   * A 3'-automorphism of S maps injectively to Aut(Q).  The kernel of Aut(S) -> Aut(Q) is a
+     3-group: it acts trivially on S/P_2, hence on P_2 = <[c,a], [c,b]>.
+   * Every 3'-element of Aut(Q) is conjugate into GL_2(3) x GL_4(3).
+   * So the groups with Aut(S) not a 3-group are the fixed points of elements g of prime order
+     r in {2, 5, 13} of GL_2(3) x GL_4(3).  These fixed points form affine subspaces of the
+     parameter space, and are taken up to C(g).
+   * This needs a theorem that Aut(S) a 3-group forces F = F_S(S).  The 5^7 part of the
+     addendum cites [DGMP, Corollary 6.2] for this (p = 5, with a cross-check).  Check the
+     statement for p = 3 before relying on it.
+2. Theory: show that every essential subgroup is of a special kind (index 3 containing Z~,
+   ...), and use the U-argument of r7c3_notes.md or (R3).
+3. Leave the family open in the write-up, with the evidence above.
