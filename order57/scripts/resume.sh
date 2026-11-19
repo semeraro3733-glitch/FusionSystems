@@ -17,15 +17,22 @@ fi
 # the validation run on the groups of order 5^6 (Stage 2): the 15 groups with
 # reference systems first; the other survivors of Stage 1b when the campaign
 # for the order 5^7 is finished (the two cores are needed for it)
-if [ ! -s validation/5_6/logs/pipeline_done.txt ] && ! running "scripts/validation56.sh"; then
+if [ ! -e logs/pause_validation56 ] && [ ! -s validation/5_6/logs/pipeline_done.txt ] && ! running "scripts/validation56.sh"; then
   if [ ! -s validation/5_6/logs/ps_groups_done.txt ] || [ -s logs/campaign_done.txt ]; then
     start validation_5_6 sh scripts/validation56.sh
   fi
 fi
-# groups which exceeded the limits of the sweep: long runs, one at a time
-if [ -s logs/stage2_timeout.txt ] && ! running "scripts/run_stage2_long.sh"; then
+# groups which exceeded the limits of the sweep: long runs (one worker while
+# the sweep runs, two when it has finished; each worker claims a group)
+nlong=$(pgrep -f -- "scripts/run_stage2_long.sh" | wc -l)
+want=1; running "scripts/run_stage2_sweep.sh" || want=2
+if [ -s logs/stage2_timeout.txt ] && [ "$nlong" -lt "$want" ]; then
   for id in $(cat logs/stage2_timeout.txt); do
-    if [ ! -s logs/stage2_${id}_result.log ]; then start stage2_long sh scripts/run_stage2_long.sh; break; fi
+    if [ ! -s logs/stage2_${id}_result.log ]; then
+      start stage2_long_$nlong sh scripts/run_stage2_long.sh; sleep 5
+      [ $((nlong + 1)) -lt "$want" ] && start stage2_long_$((nlong + 1)) sh scripts/run_stage2_long.sh
+      break
+    fi
   done
 fi
 # rows of the table of t-closures of GL_6(5) (types in data/gl6_types.txt)
