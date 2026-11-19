@@ -1,0 +1,997 @@
+# a = 2: 5 pairs (P, N~): [ 469, 470, 471, 472, 473 ]
+a2;469;2;1;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);542
+a2;470;2;1;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);493
+a2;471;2;1;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);539
+a2;472;2;1;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);417
+a2;473;2;1;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);363
+a2;469;31;1;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);388
+a2;470;31;1;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);483
+a2;471;31;1;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);386
+a2;472;31;1;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);520
+a2;473;31;1;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);389
+a2;469;31;2;1;reject;characteristic subgroup of order 3 in all candidates (automorphisms);3679
+a2;470;31;2;1;reject;characteristic subgroup of order 3 in all candidates (automorphisms);3720
+a2;470;31;2;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);961
+a2;470;31;2;3;reject;characteristic subgroup of order 729 in all candidates (automorphisms);994
+a2;471;31;2;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1035
+a2;471;31;2;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1146
+a2;472;31;2;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1065
+a2;473;31;2;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);971
+a2;469;32;1;1;survive;[[2187,9,true,true,7],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6]];1106
+a2;470;32;1;1;survive;[[2187,9,true,true,7],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6]];984
+a2;470;32;1;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);503
+a2;470;32;1;3;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);410
+a2;471;32;1;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);516
+a2;471;32;1;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);510
+a2;472;32;1;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);508
+a2;473;32;1;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);412
+a2;469;32;2;1;survive;[[6561,3,false,false,6],[2187,9,true,true,7],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6]];4018
+a2;470;32;2;1;survive;[[6561,3,false,false,6],[2187,9,true,true,7],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6]];4424
+a2;470;32;2;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);1510
+a2;470;32;2;3;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);1646
+a2;471;32;2;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);1516
+a2;471;32;2;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);1643
+a2;472;32;2;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);1506
+a2;473;32;2;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);1617
+a2;469;32;3;1;survive;[[2187,9,false,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6]];3597
+a2;470;32;3;1;reject;a single candidate essential subgroup, normal in S;1351
+a2;470;32;3;2;reject;a single candidate essential subgroup, normal in S;1464
+a2;470;32;3;3;reject;a single candidate essential subgroup, normal in S;1566
+a2;471;32;3;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1016
+a2;471;32;3;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);951
+a2;472;32;3;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1016
+a2;473;32;3;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);991
+a2;469;33;1;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);847
+a2;470;33;1;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);755
+a2;470;33;1;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);492
+a2;470;33;1;3;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);394
+a2;471;33;1;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);405
+a2;471;33;1;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);583
+a2;472;33;1;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);403
+a2;473;33;1;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);506
+a2;469;33;2;1;reject;characteristic subgroup of order 3 in all candidates;3377
+a2;470;33;2;1;reject;characteristic subgroup of order 3 in all candidates;3583
+a2;470;33;2;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);891
+a2;470;33;2;3;reject;characteristic subgroup of order 729 in all candidates (automorphisms);891
+a2;471;33;2;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);884
+a2;471;33;2;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);971
+a2;472;33;2;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);909
+a2;473;33;2;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);805
+a2;469;33;3;1;reject;a single candidate essential subgroup, normal in S;3944
+a2;470;33;3;1;reject;a single candidate essential subgroup, normal in S;1503
+a2;470;33;3;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1322
+a2;470;33;3;3;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1293
+a2;471;33;3;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1221
+a2;471;33;3;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);982
+a2;472;33;3;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1102
+a2;473;33;3;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1070
+a2;469;34;1;1;reject;characteristic subgroup of order 3 in all candidates;1237
+a2;470;34;1;1;reject;characteristic subgroup of order 3 in all candidates;1336
+a2;470;34;1;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);992
+a2;470;34;1;3;reject;characteristic subgroup of order 729 in all candidates (automorphisms);920
+a2;471;34;1;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);871
+a2;471;34;1;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);878
+a2;472;34;1;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1110
+a2;473;34;1;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);942
+a2;469;34;2;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);793
+a2;470;34;2;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);696
+a2;470;34;2;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);397
+a2;470;34;2;3;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);279
+a2;471;34;2;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);265
+a2;471;34;2;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);473
+a2;472;34;2;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);293
+a2;473;34;2;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);330
+a2;469;34;3;1;reject;characteristic subgroup of order 3 in all candidates;1331
+a2;470;34;3;1;reject;characteristic subgroup of order 3 in all candidates;1570
+a2;470;34;3;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);873
+a2;470;34;3;3;reject;characteristic subgroup of order 729 in all candidates (automorphisms);885
+a2;471;34;3;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);928
+a2;471;34;3;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);944
+a2;472;34;3;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);911
+a2;473;34;3;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);967
+a2;469;34;4;1;reject;a single candidate essential subgroup, normal in S;1479
+a2;469;34;4;2;reject;a single candidate essential subgroup, normal in S;1655
+a2;470;34;4;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1262
+a2;470;34;4;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1348
+a2;470;34;4;3;reject;a single candidate essential subgroup, normal in S;1352
+a2;470;34;4;4;reject;a single candidate essential subgroup, normal in S;1408
+a2;470;34;4;5;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1260
+a2;470;34;4;6;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1399
+a2;470;34;4;7;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1388
+a2;471;34;4;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);983
+a2;471;34;4;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1016
+a2;471;34;4;3;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1001
+a2;471;34;4;4;reject;characteristic subgroup of order 729 in all candidates (automorphisms);962
+a2;471;34;4;5;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1069
+a2;471;34;4;6;reject;characteristic subgroup of order 729 in all candidates (automorphisms);908
+a2;472;34;4;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1090
+a2;472;34;4;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1010
+a2;473;34;4;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);955
+a2;473;34;4;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);934
+a2;469;35;1;1;reject;characteristic subgroup of order 3 in all candidates;1835
+a2;470;35;1;1;reject;characteristic subgroup of order 3 in all candidates (automorphisms);1583
+a2;471;35;1;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1296
+a2;472;35;1;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1255
+a2;473;35;1;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1150
+a2;469;35;2;1;survive;[[6561,3,false,false,5],[2187,9,true,true,7]];1434
+a2;469;35;2;2;survive;[[6561,3,false,false,5],[2187,9,true,true,7]];1447
+a2;470;35;2;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);718
+a2;470;35;2;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);846
+a2;470;35;2;3;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);746
+a2;470;35;2;4;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);851
+a2;470;35;2;5;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);742
+a2;470;35;2;6;survive;[[6561,3,false,false,5],[2187,9,true,true,7]];1467
+a2;470;35;2;7;survive;[[6561,3,false,false,5],[2187,9,true,true,7]];1519
+a2;471;35;2;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);779
+a2;471;35;2;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);903
+a2;471;35;2;3;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);851
+a2;471;35;2;4;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);974
+a2;471;35;2;5;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);773
+a2;471;35;2;6;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);868
+a2;472;35;2;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);927
+a2;472;35;2;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);903
+a2;473;35;2;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);882
+a2;473;35;2;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);949
+a2;469;35;3;1;reject;characteristic subgroup of order 3 in all candidates;1727
+a2;470;35;3;1;reject;a single candidate essential subgroup, normal in S;1496
+a2;470;35;3;2;reject;a single candidate essential subgroup, normal in S;1353
+a2;470;35;3;3;reject;a single candidate essential subgroup, normal in S;1402
+a2;471;35;3;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1025
+a2;471;35;3;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1067
+a2;472;35;3;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1043
+a2;473;35;3;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);967
+a2;469;36;1;1;reject;characteristic subgroup of order 3 in all candidates (automorphisms);1619
+a2;470;36;1;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1308
+a2;470;36;1;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1281
+a2;470;36;1;3;reject;characteristic subgroup of order 3 in all candidates (automorphisms);1404
+a2;471;36;1;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1034
+a2;471;36;1;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1143
+a2;472;36;1;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1031
+a2;473;36;1;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1014
+a2;469;36;2;1;reject;characteristic subgroup of order 3 in all candidates;1433
+a2;469;36;2;2;reject;characteristic subgroup of order 3 in all candidates;1377
+a2;470;36;2;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);913
+a2;470;36;2;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);938
+a2;470;36;2;3;reject;characteristic subgroup of order 729 in all candidates (automorphisms);771
+a2;470;36;2;4;reject;characteristic subgroup of order 729 in all candidates (automorphisms);915
+a2;470;36;2;5;reject;characteristic subgroup of order 729 in all candidates (automorphisms);921
+a2;470;36;2;6;reject;characteristic subgroup of order 3 in all candidates;1294
+a2;470;36;2;7;reject;characteristic subgroup of order 3 in all candidates;1545
+a2;471;36;2;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1144
+a2;471;36;2;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1063
+a2;471;36;2;3;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1046
+a2;471;36;2;4;reject;characteristic subgroup of order 729 in all candidates (automorphisms);988
+a2;471;36;2;5;reject;characteristic subgroup of order 729 in all candidates (automorphisms);828
+a2;471;36;2;6;reject;characteristic subgroup of order 729 in all candidates (automorphisms);936
+a2;472;36;2;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1150
+a2;472;36;2;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);978
+a2;473;36;2;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);906
+a2;473;36;2;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);942
+a2;469;36;3;1;reject;a single candidate essential subgroup, normal in S;1758
+a2;469;36;3;2;reject;a single candidate essential subgroup, normal in S;1694
+a2;470;36;3;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1447
+a2;470;36;3;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1290
+a2;470;36;3;3;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1315
+a2;470;36;3;4;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1316
+a2;470;36;3;5;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1425
+a2;470;36;3;6;reject;a single candidate essential subgroup, normal in S;1499
+a2;470;36;3;7;reject;a single candidate essential subgroup, normal in S;1578
+a2;471;36;3;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1027
+a2;471;36;3;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1014
+a2;471;36;3;3;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1013
+a2;471;36;3;4;reject;characteristic subgroup of order 729 in all candidates (automorphisms);879
+a2;471;36;3;5;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1101
+a2;471;36;3;6;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1020
+a2;472;36;3;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1013
+a2;472;36;3;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1082
+a2;473;36;3;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1094
+a2;473;36;3;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1268
+a2;469;36;4;1;reject;a single candidate essential subgroup, normal in S;1663
+a2;470;36;4;1;reject;a single candidate essential subgroup, normal in S;1428
+a2;470;36;4;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1359
+a2;470;36;4;3;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1386
+a2;471;36;4;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1061
+a2;471;36;4;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1032
+a2;472;36;4;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1032
+a2;473;36;4;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);928
+a2;469;36;5;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);1322
+a2;469;36;5;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);1166
+a2;470;36;5;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);730
+a2;470;36;5;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);871
+a2;470;36;5;3;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);1181
+a2;470;36;5;4;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);1309
+a2;470;36;5;5;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);748
+a2;470;36;5;6;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);874
+a2;470;36;5;7;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);728
+a2;471;36;5;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);929
+a2;471;36;5;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);733
+a2;471;36;5;3;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);883
+a2;471;36;5;4;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);754
+a2;471;36;5;5;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);1012
+a2;471;36;5;6;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);758
+a2;472;36;5;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);875
+a2;472;36;5;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);851
+a2;473;36;5;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);867
+a2;473;36;5;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);739
+a2;469;37;1;1;survive;[[6561,3,false,false,6],[2187,9,true,true,7],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6]];2802
+a2;470;37;1;1;survive;[[6561,3,false,false,6],[2187,9,true,true,7],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6]];2189
+a2;470;37;1;2;survive;[[6561,3,false,false,6],[2187,9,true,true,7]];2155
+a2;470;37;1;3;survive;[[6561,3,false,false,6],[2187,9,true,true,7]];2408
+a2;471;37;1;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);1868
+a2;471;37;1;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);1939
+a2;472;37;1;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);1785
+a2;473;37;1;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);1911
+a2;469;37;2;1;survive;[[2187,9,true,true,7],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6]];1562
+a2;470;37;2;1;reject;a single candidate essential subgroup, normal in S;1076
+a2;471;37;2;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);481
+a2;472;37;2;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);455
+a2;473;37;2;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);558
+a2;469;38;1;1;survive;[[6561,3,false,false,6],[2187,9,true,true,7],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6]];2659
+a2;470;38;1;1;survive;[[6561,3,false,false,6],[2187,9,true,true,7],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6]];2273
+a2;470;38;1;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);2027
+a2;470;38;1;3;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);2097
+a2;471;38;1;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);1579
+a2;471;38;1;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);1681
+a2;472;38;1;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);1640
+a2;473;38;1;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);1751
+a2;469;38;2;1;survive;[[6561,3,false,false,6],[2187,9,true,true,7],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6]];2343
+a2;470;38;2;1;survive;[[6561,3,false,false,6],[2187,9,true,true,7],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6]];2262
+a2;470;38;2;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);2279
+a2;470;38;2;3;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);2240
+a2;471;38;2;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);1808
+a2;471;38;2;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);1677
+a2;472;38;2;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);1901
+a2;473;38;2;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);1656
+a2;469;38;3;1;survive;[[2187,9,false,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6]];1859
+a2;470;38;3;1;reject;a single candidate essential subgroup, normal in S;1397
+a2;470;38;3;2;reject;a single candidate essential subgroup, normal in S;1372
+a2;470;38;3;3;reject;a single candidate essential subgroup, normal in S;1409
+a2;471;38;3;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);864
+a2;471;38;3;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);983
+a2;472;38;3;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1010
+a2;473;38;3;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1018
+a2;469;39;1;1;survive;[[6561,3,false,false,5],[2187,9,true,true,7]];1607
+a2;469;39;1;2;survive;[[6561,3,false,false,5],[2187,9,true,true,7]];1380
+a2;470;39;1;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);1275
+a2;470;39;1;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);1270
+a2;470;39;1;3;survive;[[6561,3,false,false,5],[2187,9,true,true,7]];1466
+a2;470;39;1;4;survive;[[6561,3,false,false,5],[2187,9,true,true,7]];1329
+a2;470;39;1;5;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);1458
+a2;470;39;1;6;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);1233
+a2;470;39;1;7;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);1438
+a2;471;39;1;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);796
+a2;471;39;1;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);919
+a2;471;39;1;3;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);813
+a2;471;39;1;4;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);931
+a2;471;39;1;5;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);945
+a2;471;39;1;6;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);814
+a2;472;39;1;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);986
+a2;472;39;1;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);918
+a2;473;39;1;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);924
+a2;473;39;1;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);818
+a2;469;39;2;1;reject;characteristic subgroup of order 3 in all candidates;1838
+a2;470;39;2;1;reject;a single candidate essential subgroup, normal in S;1523
+a2;470;39;2;2;reject;a single candidate essential subgroup, normal in S;1650
+a2;470;39;2;3;reject;a single candidate essential subgroup, normal in S;1627
+a2;471;39;2;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1281
+a2;471;39;2;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1125
+a2;472;39;2;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1031
+a2;473;39;2;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1180
+a2;469;39;3;1;reject;characteristic subgroup of order 3 in all candidates;1823
+a2;470;39;3;1;reject;a single candidate essential subgroup, normal in S;1503
+a2;470;39;3;2;reject;a single candidate essential subgroup, normal in S;1633
+a2;470;39;3;3;reject;a single candidate essential subgroup, normal in S;1658
+a2;471;39;3;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1032
+a2;471;39;3;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1004
+a2;472;39;3;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);916
+a2;473;39;3;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1037
+a2;469;39;4;1;reject;a single candidate essential subgroup, normal in S;1192
+a2;469;39;4;2;reject;a single candidate essential subgroup, normal in S;1074
+a2;470;39;4;1;reject;a single candidate essential subgroup, normal in S;906
+a2;470;39;4;2;reject;a single candidate essential subgroup, normal in S;986
+a2;470;39;4;3;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);821
+a2;470;39;4;4;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);979
+a2;470;39;4;5;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);803
+a2;470;39;4;6;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);889
+a2;470;39;4;7;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);847
+a2;471;39;4;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);401
+a2;471;39;4;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);388
+a2;471;39;4;3;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);380
+a2;471;39;4;4;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);511
+a2;471;39;4;5;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);422
+a2;471;39;4;6;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);416
+a2;472;39;4;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);548
+a2;472;39;4;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);421
+a2;473;39;4;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);393
+a2;473;39;4;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);381
+a2;469;39;5;1;reject;characteristic subgroup of order 3 in all candidates;1654
+a2;469;39;5;2;reject;characteristic subgroup of order 3 in all candidates;1877
+a2;470;39;5;1;reject;a single candidate essential subgroup, normal in S;1406
+a2;470;39;5;2;reject;a single candidate essential subgroup, normal in S;1438
+a2;470;39;5;3;reject;a single candidate essential subgroup, normal in S;1504
+a2;470;39;5;4;reject;a single candidate essential subgroup, normal in S;1459
+a2;470;39;5;5;reject;a single candidate essential subgroup, normal in S;1512
+a2;470;39;5;6;reject;a single candidate essential subgroup, normal in S;1467
+a2;470;39;5;7;reject;a single candidate essential subgroup, normal in S;1373
+a2;471;39;5;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1006
+a2;471;39;5;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1027
+a2;471;39;5;3;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1112
+a2;471;39;5;4;reject;characteristic subgroup of order 729 in all candidates (automorphisms);939
+a2;471;39;5;5;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1032
+a2;471;39;5;6;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1034
+a2;472;39;5;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1126
+a2;472;39;5;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);875
+a2;473;39;5;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1170
+a2;473;39;5;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1072
+a2;469;40;1;1;reject;characteristic subgroup of order 3 in all candidates;1784
+a2;470;40;1;1;reject;a single candidate essential subgroup, normal in S;1465
+a2;470;40;1;2;reject;a single candidate essential subgroup, normal in S;1459
+a2;470;40;1;3;reject;a single candidate essential subgroup, normal in S;1511
+a2;471;40;1;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1069
+a2;471;40;1;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);970
+a2;472;40;1;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1073
+a2;473;40;1;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1104
+a2;469;40;2;1;reject;a single candidate essential subgroup, normal in S;1376
+a2;469;40;2;2;reject;a single candidate essential subgroup, normal in S;1257
+a2;470;40;2;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);887
+a2;470;40;2;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);979
+a2;470;40;2;3;reject;a single candidate essential subgroup, normal in S;1082
+a2;470;40;2;4;reject;a single candidate essential subgroup, normal in S;1200
+a2;470;40;2;5;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);864
+a2;470;40;2;6;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);969
+a2;470;40;2;7;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);1053
+a2;471;40;2;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);462
+a2;471;40;2;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);477
+a2;471;40;2;3;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);633
+a2;471;40;2;4;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);508
+a2;471;40;2;5;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);493
+a2;471;40;2;6;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);495
+a2;472;40;2;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);615
+a2;472;40;2;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);480
+a2;473;40;2;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);494
+a2;473;40;2;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);523
+a2;469;40;3;1;reject;a single candidate essential subgroup, normal in S;1264
+a2;470;40;3;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);777
+a2;470;40;3;2;reject;a single candidate essential subgroup, normal in S;1011
+a2;470;40;3;3;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);754
+a2;471;40;3;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);368
+a2;471;40;3;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);490
+a2;472;40;3;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);375
+a2;473;40;3;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);390
+a2;469;40;4;1;reject;characteristic subgroup of order 3 in all candidates;1936
+a2;470;40;4;1;reject;a single candidate essential subgroup, normal in S;1461
+a2;470;40;4;2;reject;a single candidate essential subgroup, normal in S;1568
+a2;470;40;4;3;reject;a single candidate essential subgroup, normal in S;1484
+a2;471;40;4;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1180
+a2;471;40;4;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);963
+a2;472;40;4;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);910
+a2;473;40;4;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1028
+a2;469;41;1;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);1714
+a2;469;41;1;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);1381
+a2;470;41;1;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);1400
+a2;470;41;1;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);1237
+a2;470;41;1;3;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);1369
+a2;470;41;1;4;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);1447
+a2;470;41;1;5;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);1422
+a2;470;41;1;6;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);1303
+a2;470;41;1;7;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);1394
+a2;471;41;1;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);858
+a2;471;41;1;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);1110
+a2;471;41;1;3;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);877
+a2;471;41;1;4;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);859
+a2;471;41;1;5;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);959
+a2;471;41;1;6;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);849
+a2;472;41;1;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);1060
+a2;472;41;1;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);934
+a2;473;41;1;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);836
+a2;473;41;1;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);936
+a2;469;41;2;1;reject;a single candidate essential subgroup, normal in S;1560
+a2;470;41;2;1;reject;a single candidate essential subgroup, normal in S;1487
+a2;470;41;2;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1330
+a2;470;41;2;3;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1376
+a2;470;41;2;4;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1255
+a2;471;41;2;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);995
+a2;471;41;2;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1194
+a2;471;41;2;3;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1025
+a2;471;41;2;4;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1112
+a2;472;41;2;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1041
+a2;473;41;2;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1077
+a2;469;41;3;1;reject;a single candidate essential subgroup, normal in S;1662
+a2;470;41;3;1;reject;a single candidate essential subgroup, normal in S;1429
+a2;470;41;3;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1321
+a2;470;41;3;3;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1306
+a2;470;41;3;4;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1389
+a2;471;41;3;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1042
+a2;471;41;3;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1151
+a2;471;41;3;3;reject;characteristic subgroup of order 729 in all candidates (automorphisms);997
+a2;471;41;3;4;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1080
+a2;472;41;3;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1097
+a2;473;41;3;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1115
+a2;469;41;4;1;reject;a single candidate essential subgroup, normal in S;1663
+a2;469;41;4;2;reject;a single candidate essential subgroup, normal in S;1488
+a2;470;41;4;1;reject;a single candidate essential subgroup, normal in S;1371
+a2;470;41;4;2;reject;a single candidate essential subgroup, normal in S;1444
+a2;470;41;4;3;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1335
+a2;470;41;4;4;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1334
+a2;470;41;4;5;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1352
+a2;470;41;4;6;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1480
+a2;470;41;4;7;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1177
+a2;471;41;4;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);999
+a2;471;41;4;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1040
+a2;471;41;4;3;reject;characteristic subgroup of order 729 in all candidates (automorphisms);920
+a2;471;41;4;4;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1075
+a2;471;41;4;5;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1114
+a2;471;41;4;6;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1082
+a2;472;41;4;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);923
+a2;472;41;4;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1092
+a2;473;41;4;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1043
+a2;473;41;4;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1059
+a2;469;41;5;1;reject;a single candidate essential subgroup, normal in S;1598
+a2;469;41;5;2;reject;a single candidate essential subgroup, normal in S;1652
+a2;469;41;5;3;reject;a single candidate essential subgroup, normal in S;1720
+a2;470;41;5;1;reject;a single candidate essential subgroup, normal in S;1587
+a2;470;41;5;2;reject;a single candidate essential subgroup, normal in S;1558
+a2;470;41;5;3;reject;a single candidate essential subgroup, normal in S;1509
+a2;470;41;5;4;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1169
+a2;470;41;5;5;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1389
+a2;470;41;5;6;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1313
+a2;470;41;5;7;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1390
+a2;470;41;5;8;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1326
+a2;470;41;5;9;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1570
+a2;470;41;5;10;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1362
+a2;470;41;5;11;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1360
+a2;470;41;5;12;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1328
+a2;471;41;5;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);990
+a2;471;41;5;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);943
+a2;471;41;5;3;reject;characteristic subgroup of order 729 in all candidates (automorphisms);982
+a2;471;41;5;4;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1021
+a2;471;41;5;5;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1011
+a2;471;41;5;6;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1032
+a2;471;41;5;7;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1070
+a2;471;41;5;8;reject;characteristic subgroup of order 729 in all candidates (automorphisms);907
+a2;471;41;5;9;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1000
+a2;471;41;5;10;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1041
+a2;471;41;5;11;reject;characteristic subgroup of order 729 in all candidates (automorphisms);863
+a2;471;41;5;12;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1009
+a2;472;41;5;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);975
+a2;472;41;5;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);992
+a2;472;41;5;3;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1105
+a2;473;41;5;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1060
+a2;473;41;5;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1160
+a2;473;41;5;3;reject;characteristic subgroup of order 729 in all candidates (automorphisms);990
+a2;469;42;1;1;reject;a single candidate essential subgroup, normal in S;1840
+a2;470;42;1;1;reject;a single candidate essential subgroup, normal in S;1551
+a2;470;42;1;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1417
+a2;470;42;1;3;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1387
+a2;470;42;1;4;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1373
+a2;471;42;1;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1014
+a2;471;42;1;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1182
+a2;471;42;1;3;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1072
+a2;471;42;1;4;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1020
+a2;472;42;1;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);907
+a2;473;42;1;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1066
+a2;469;42;2;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);1134
+a2;470;42;2;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);773
+a2;470;42;2;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);934
+a2;470;42;2;3;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);1047
+a2;471;42;2;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);404
+a2;471;42;2;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);405
+a2;472;42;2;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);518
+a2;473;42;2;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);388
+a2;469;42;3;1;reject;a single candidate essential subgroup, normal in S;1707
+a2;469;42;3;2;reject;a single candidate essential subgroup, normal in S;1602
+a2;470;42;3;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1321
+a2;470;42;3;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1227
+a2;470;42;3;3;reject;a single candidate essential subgroup, normal in S;1627
+a2;470;42;3;4;reject;a single candidate essential subgroup, normal in S;1435
+a2;470;42;3;5;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1229
+a2;470;42;3;6;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1269
+a2;470;42;3;7;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1200
+a2;471;42;3;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1010
+a2;471;42;3;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);994
+a2;471;42;3;3;reject;characteristic subgroup of order 729 in all candidates (automorphisms);989
+a2;471;42;3;4;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1009
+a2;471;42;3;5;reject;characteristic subgroup of order 729 in all candidates (automorphisms);945
+a2;471;42;3;6;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1026
+a2;472;42;3;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);992
+a2;472;42;3;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);918
+a2;473;42;3;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);993
+a2;473;42;3;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);997
+a2;469;43;1;1;reject;a single candidate essential subgroup, normal in S;1559
+a2;469;43;1;2;reject;a single candidate essential subgroup, normal in S;1609
+a2;470;43;1;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1374
+a2;470;43;1;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1298
+a2;470;43;1;3;reject;a single candidate essential subgroup, normal in S;1688
+a2;470;43;1;4;reject;a single candidate essential subgroup, normal in S;1419
+a2;470;43;1;5;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1415
+a2;470;43;1;6;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1300
+a2;470;43;1;7;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1350
+a2;471;43;1;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);935
+a2;471;43;1;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);957
+a2;471;43;1;3;reject;characteristic subgroup of order 729 in all candidates (automorphisms);825
+a2;471;43;1;4;reject;characteristic subgroup of order 729 in all candidates (automorphisms);976
+a2;471;43;1;5;reject;characteristic subgroup of order 729 in all candidates (automorphisms);911
+a2;471;43;1;6;reject;characteristic subgroup of order 729 in all candidates (automorphisms);820
+a2;472;43;1;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);969
+a2;472;43;1;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);975
+a2;473;43;1;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);882
+a2;473;43;1;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1004
+a2;469;43;2;1;reject;a single candidate essential subgroup, normal in S;1803
+a2;469;43;2;2;reject;a single candidate essential subgroup, normal in S;1815
+a2;470;43;2;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1456
+a2;470;43;2;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1241
+a2;470;43;2;3;reject;a single candidate essential subgroup, normal in S;1593
+a2;470;43;2;4;reject;a single candidate essential subgroup, normal in S;1674
+a2;470;43;2;5;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1416
+a2;470;43;2;6;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1319
+a2;470;43;2;7;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1633
+a2;471;43;2;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1066
+a2;471;43;2;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);951
+a2;471;43;2;3;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1073
+a2;471;43;2;4;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1156
+a2;471;43;2;5;reject;characteristic subgroup of order 729 in all candidates (automorphisms);954
+a2;471;43;2;6;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1173
+a2;472;43;2;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1061
+a2;472;43;2;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);962
+a2;473;43;2;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1113
+a2;473;43;2;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1165
+a2;469;43;3;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);1070
+a2;469;43;3;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);1143
+a2;470;43;3;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);795
+a2;470;43;3;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);805
+a2;470;43;3;3;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);891
+a2;470;43;3;4;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);982
+a2;471;43;3;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);450
+a2;471;43;3;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);510
+a2;471;43;3;3;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);448
+a2;471;43;3;4;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);568
+a2;472;43;3;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);422
+a2;472;43;3;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);450
+a2;473;43;3;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);450
+a2;473;43;3;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);570
+a2;469;43;4;1;reject;a single candidate essential subgroup, normal in S;1817
+a2;469;43;4;2;reject;a single candidate essential subgroup, normal in S;1673
+a2;470;43;4;1;reject;a single candidate essential subgroup, normal in S;1489
+a2;470;43;4;2;reject;a single candidate essential subgroup, normal in S;1490
+a2;470;43;4;3;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1424
+a2;470;43;4;4;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1358
+a2;470;43;4;5;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1442
+a2;470;43;4;6;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1398
+a2;470;43;4;7;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1252
+a2;471;43;4;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1053
+a2;471;43;4;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1137
+a2;471;43;4;3;reject;characteristic subgroup of order 729 in all candidates (automorphisms);894
+a2;471;43;4;4;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1061
+a2;471;43;4;5;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1108
+a2;471;43;4;6;reject;characteristic subgroup of order 729 in all candidates (automorphisms);979
+a2;472;43;4;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1082
+a2;472;43;4;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);977
+a2;473;43;4;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);885
+a2;473;43;4;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1028
+a2;469;43;5;1;reject;a single candidate essential subgroup, normal in S;2051
+a2;469;43;5;2;reject;a single candidate essential subgroup, normal in S;1868
+a2;470;43;5;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1230
+a2;470;43;5;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1368
+a2;470;43;5;3;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1472
+a2;470;43;5;4;reject;a single candidate essential subgroup, normal in S;1594
+a2;470;43;5;5;reject;a single candidate essential subgroup, normal in S;1572
+a2;470;43;5;6;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1277
+a2;470;43;5;7;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1485
+a2;471;43;5;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1100
+a2;471;43;5;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);940
+a2;471;43;5;3;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1055
+a2;471;43;5;4;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1018
+a2;471;43;5;5;reject;characteristic subgroup of order 729 in all candidates (automorphisms);955
+a2;471;43;5;6;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1156
+a2;472;43;5;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1060
+a2;472;43;5;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1022
+a2;473;43;5;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1094
+a2;473;43;5;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1079
+a2;469;44;1;1;reject;a single candidate essential subgroup, normal in S;1828
+a2;469;44;1;2;reject;a single candidate essential subgroup, normal in S;1686
+a2;470;44;1;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1406
+a2;470;44;1;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1330
+a2;470;44;1;3;reject;a single candidate essential subgroup, normal in S;1480
+a2;470;44;1;4;reject;a single candidate essential subgroup, normal in S;1348
+a2;470;44;1;5;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1494
+a2;470;44;1;6;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1383
+a2;470;44;1;7;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1536
+a2;471;44;1;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);931
+a2;471;44;1;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1011
+a2;471;44;1;3;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1028
+a2;471;44;1;4;reject;characteristic subgroup of order 729 in all candidates (automorphisms);888
+a2;471;44;1;5;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1233
+a2;471;44;1;6;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1000
+a2;472;44;1;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1216
+a2;472;44;1;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1195
+a2;473;44;1;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);987
+a2;473;44;1;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1170
+a2;469;44;2;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);1261
+a2;469;44;2;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);1153
+a2;470;44;2;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);773
+a2;470;44;2;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);771
+a2;470;44;2;3;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);972
+a2;471;44;2;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);393
+a2;471;44;2;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);371
+a2;471;44;2;3;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);370
+a2;471;44;2;4;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);376
+a2;472;44;2;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);509
+a2;472;44;2;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);348
+a2;473;44;2;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);405
+a2;473;44;2;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);372
+a2;469;44;3;1;reject;a single candidate essential subgroup, normal in S;1910
+a2;469;44;3;2;reject;a single candidate essential subgroup, normal in S;1719
+a2;469;44;3;3;reject;a single candidate essential subgroup, normal in S;1851
+a2;470;44;3;1;reject;a single candidate essential subgroup, normal in S;1651
+a2;470;44;3;2;reject;a single candidate essential subgroup, normal in S;1395
+a2;470;44;3;3;reject;a single candidate essential subgroup, normal in S;1639
+a2;470;44;3;4;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1357
+a2;470;44;3;5;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1385
+a2;470;44;3;6;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1253
+a2;470;44;3;7;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1469
+a2;470;44;3;8;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1491
+a2;470;44;3;9;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1215
+a2;470;44;3;10;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1558
+a2;470;44;3;11;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1352
+a2;470;44;3;12;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1347
+a2;471;44;3;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);925
+a2;471;44;3;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1093
+a2;471;44;3;3;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1030
+a2;471;44;3;4;reject;characteristic subgroup of order 729 in all candidates (automorphisms);896
+a2;471;44;3;5;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1074
+a2;471;44;3;6;reject;characteristic subgroup of order 729 in all candidates (automorphisms);994
+a2;471;44;3;7;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1040
+a2;471;44;3;8;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1010
+a2;471;44;3;9;reject;characteristic subgroup of order 729 in all candidates (automorphisms);976
+a2;471;44;3;10;reject;characteristic subgroup of order 729 in all candidates (automorphisms);957
+a2;471;44;3;11;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1118
+a2;471;44;3;12;reject;characteristic subgroup of order 729 in all candidates (automorphisms);851
+a2;472;44;3;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1107
+a2;472;44;3;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);922
+a2;472;44;3;3;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1008
+a2;473;44;3;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1020
+a2;473;44;3;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1028
+a2;473;44;3;3;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1021
+a2;469;45;1;1;reject;a single candidate essential subgroup, normal in S;1914
+a2;469;45;1;2;reject;a single candidate essential subgroup, normal in S;1927
+a2;470;45;1;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1243
+a2;470;45;1;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1348
+a2;470;45;1;3;reject;a single candidate essential subgroup, normal in S;1521
+a2;470;45;1;4;reject;a single candidate essential subgroup, normal in S;1517
+a2;470;45;1;5;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1280
+a2;470;45;1;6;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1389
+a2;470;45;1;7;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1332
+a2;471;45;1;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);897
+a2;471;45;1;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1118
+a2;471;45;1;3;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1030
+a2;471;45;1;4;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1047
+a2;471;45;1;5;reject;characteristic subgroup of order 729 in all candidates (automorphisms);992
+a2;471;45;1;6;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1028
+a2;472;45;1;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);963
+a2;472;45;1;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1054
+a2;473;45;1;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1044
+a2;473;45;1;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);919
+a2;469;45;2;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);1115
+a2;469;45;2;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);1061
+a2;470;45;2;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);833
+a2;470;45;2;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);902
+a2;471;45;2;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);373
+a2;471;45;2;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);376
+a2;471;45;2;3;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);373
+a2;472;45;2;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);459
+a2;472;45;2;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);531
+a2;473;45;2;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);358
+a2;473;45;2;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);447
+a2;469;45;3;1;reject;a single candidate essential subgroup, normal in S;1765
+a2;469;45;3;2;reject;a single candidate essential subgroup, normal in S;1827
+a2;470;45;3;1;reject;a single candidate essential subgroup, normal in S;1556
+a2;470;45;3;2;reject;a single candidate essential subgroup, normal in S;1562
+a2;470;45;3;3;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1361
+a2;470;45;3;4;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1471
+a2;470;45;3;5;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1522
+a2;470;45;3;6;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1241
+a2;470;45;3;7;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1327
+a2;471;45;3;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1063
+a2;471;45;3;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);908
+a2;471;45;3;3;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1035
+a2;471;45;3;4;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1005
+a2;471;45;3;5;reject;characteristic subgroup of order 729 in all candidates (automorphisms);879
+a2;471;45;3;6;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1116
+a2;472;45;3;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);893
+a2;472;45;3;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1062
+a2;473;45;3;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1074
+a2;473;45;3;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);972
+a2;469;46;1;1;reject;a single candidate essential subgroup, normal in S;1882
+a2;469;46;1;2;reject;a single candidate essential subgroup, normal in S;1865
+a2;470;46;1;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1329
+a2;470;46;1;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1390
+a2;470;46;1;3;reject;a single candidate essential subgroup, normal in S;1562
+a2;470;46;1;4;reject;a single candidate essential subgroup, normal in S;1531
+a2;470;46;1;5;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1381
+a2;470;46;1;6;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1372
+a2;470;46;1;7;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1371
+a2;471;46;1;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1032
+a2;471;46;1;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);986
+a2;471;46;1;3;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1051
+a2;471;46;1;4;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1242
+a2;471;46;1;5;reject;characteristic subgroup of order 729 in all candidates (automorphisms);947
+a2;471;46;1;6;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1068
+a2;472;46;1;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1016
+a2;472;46;1;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);917
+a2;473;46;1;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1100
+a2;473;46;1;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1079
+a2;469;46;2;1;reject;a single candidate essential subgroup, normal in S;1707
+a2;469;46;2;2;reject;a single candidate essential subgroup, normal in S;1763
+a2;470;46;2;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1384
+a2;470;46;2;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1500
+a2;470;46;2;3;reject;a single candidate essential subgroup, normal in S;1628
+a2;470;46;2;4;reject;a single candidate essential subgroup, normal in S;1420
+a2;470;46;2;5;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1433
+a2;470;46;2;6;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1367
+a2;470;46;2;7;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1581
+a2;471;46;2;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1003
+a2;471;46;2;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1071
+a2;471;46;2;3;reject;characteristic subgroup of order 729 in all candidates (automorphisms);950
+a2;471;46;2;4;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1179
+a2;471;46;2;5;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1140
+a2;471;46;2;6;reject;characteristic subgroup of order 729 in all candidates (automorphisms);987
+a2;472;46;2;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1096
+a2;472;46;2;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1224
+a2;473;46;2;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);943
+a2;473;46;2;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1213
+a2;469;46;3;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);1037
+a2;470;46;3;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);921
+a2;470;46;3;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);870
+a2;470;46;3;3;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);919
+a2;470;46;3;4;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);968
+a2;471;46;3;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);468
+a2;471;46;3;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);408
+a2;471;46;3;3;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);396
+a2;471;46;3;4;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);401
+a2;472;46;3;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);603
+a2;473;46;3;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);409
+a2;469;46;4;1;reject;a single candidate essential subgroup, normal in S;1724
+a2;469;46;4;2;reject;a single candidate essential subgroup, normal in S;1835
+a2;469;46;4;3;reject;a single candidate essential subgroup, normal in S;1613
+a2;470;46;4;1;reject;a single candidate essential subgroup, normal in S;1497
+a2;470;46;4;2;reject;a single candidate essential subgroup, normal in S;1624
+a2;470;46;4;3;reject;a single candidate essential subgroup, normal in S;1670
+a2;470;46;4;4;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1369
+a2;470;46;4;5;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1383
+a2;470;46;4;6;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1374
+a2;470;46;4;7;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1500
+a2;470;46;4;8;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1345
+a2;470;46;4;9;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1732
+a2;470;46;4;10;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1394
+a2;470;46;4;11;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1370
+a2;470;46;4;12;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1490
+a2;471;46;4;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1134
+a2;471;46;4;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1041
+a2;471;46;4;3;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1067
+a2;471;46;4;4;reject;characteristic subgroup of order 729 in all candidates (automorphisms);971
+a2;471;46;4;5;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1049
+a2;471;46;4;6;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1082
+a2;471;46;4;7;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1015
+a2;471;46;4;8;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1157
+a2;471;46;4;9;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1234
+a2;471;46;4;10;reject;characteristic subgroup of order 729 in all candidates (automorphisms);867
+a2;471;46;4;11;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1047
+a2;471;46;4;12;reject;characteristic subgroup of order 729 in all candidates (automorphisms);938
+a2;472;46;4;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);914
+a2;472;46;4;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);985
+a2;472;46;4;3;reject;characteristic subgroup of order 729 in all candidates (automorphisms);899
+a2;473;46;4;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1128
+a2;473;46;4;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1051
+a2;473;46;4;3;reject;characteristic subgroup of order 729 in all candidates (automorphisms);937
+a2;469;46;5;1;reject;a single candidate essential subgroup, normal in S;1712
+a2;470;46;5;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1398
+a2;470;46;5;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1548
+a2;470;46;5;3;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1285
+a2;470;46;5;4;reject;a single candidate essential subgroup, normal in S;1523
+a2;471;46;5;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1158
+a2;471;46;5;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);983
+a2;471;46;5;3;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1111
+a2;471;46;5;4;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1086
+a2;472;46;5;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);951
+a2;473;46;5;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1222
+a2;469;47;1;1;reject;a single candidate essential subgroup, normal in S;1625
+a2;469;47;1;2;reject;a single candidate essential subgroup, normal in S;1646
+a2;470;47;1;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1247
+a2;470;47;1;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1339
+a2;470;47;1;3;reject;a single candidate essential subgroup, normal in S;1397
+a2;470;47;1;4;reject;a single candidate essential subgroup, normal in S;1439
+a2;470;47;1;5;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1345
+a2;470;47;1;6;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1544
+a2;470;47;1;7;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1385
+a2;471;47;1;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);949
+a2;471;47;1;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1139
+a2;471;47;1;3;reject;characteristic subgroup of order 729 in all candidates (automorphisms);904
+a2;471;47;1;4;reject;characteristic subgroup of order 729 in all candidates (automorphisms);974
+a2;471;47;1;5;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1023
+a2;471;47;1;6;reject;characteristic subgroup of order 729 in all candidates (automorphisms);962
+a2;472;47;1;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1030
+a2;472;47;1;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1044
+a2;473;47;1;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);900
+a2;473;47;1;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1071
+a2;469;47;2;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);1097
+a2;470;47;2;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);960
+a2;471;47;2;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);527
+a2;472;47;2;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);472
+a2;473;47;2;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);493
+a2;469;47;3;1;reject;a single candidate essential subgroup, normal in S;1642
+a2;470;47;3;1;reject;a single candidate essential subgroup, normal in S;1447
+a2;470;47;3;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1323
+a2;470;47;3;3;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1540
+a2;471;47;3;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);925
+a2;471;47;3;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1053
+a2;472;47;3;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);831
+a2;473;47;3;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1037
+a2;469;61;1;1;survive;[[2187,9,false,true,6],[2187,9,true,true,7],[2187,9,false,true,6],[2187,9,false,true,6],[2187,9,false,true,6],[2187,9,false,true,6],[2187,9,false,true,6],[2187,9,false,true,6],[2187,9,false,true,6],[2187,9,false,true,6]];6916
+a2;470;61;1;1;survive;[[2187,9,true,true,7],[2187,9,false,true,6],[2187,9,false,true,6],[2187,9,false,true,6],[2187,9,false,true,6],[2187,9,false,true,6],[2187,9,false,true,6],[2187,9,false,true,6],[2187,9,false,true,6],[2187,9,false,true,6]];6501
+a2;470;61;1;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);642
+a2;470;61;1;3;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);491
+a2;471;61;1;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);568
+a2;471;61;1;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);790
+a2;472;61;1;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);617
+a2;473;61;1;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);544
+a2;469;61;2;1;reject;characteristic subgroup of order 3 in all candidates;6859
+a2;470;61;2;1;reject;characteristic subgroup of order 3 in all candidates (automorphisms);1443
+a2;471;61;2;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1189
+a2;472;61;2;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1169
+a2;473;61;2;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1294
+a2;469;62;1;1;survive;[[2187,9,true,true,7],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6]];1794
+a2;470;62;1;1;survive;[[2187,9,true,true,7],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6]];1291
+a2;471;62;1;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);743
+a2;472;62;1;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);827
+a2;473;62;1;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);777
+a2;469;62;2;1;survive;[[6561,3,false,false,6],[2187,9,false,false,6],[2187,9,true,true,7],[2187,9,false,false,6],[2187,9,false,false,6],[2187,9,false,false,6],[2187,9,false,false,6],[2187,9,false,false,6],[2187,9,false,false,6],[2187,9,false,false,6],[2187,9,false,false,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6]];12248
+a2;470;62;2;1;survive;[[6561,3,false,false,6],[2187,9,true,true,7],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6]];2514
+a2;470;62;2;2;survive;[[6561,3,false,false,6],[2187,9,true,true,7]];2574
+a2;470;62;2;3;survive;[[6561,3,false,false,6],[2187,9,true,true,7]];2409
+a2;471;62;2;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);2056
+a2;471;62;2;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);1839
+a2;472;62;2;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);1890
+a2;473;62;2;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);1869
+a2;469;62;3;1;survive;[[2187,9,false,false,6],[2187,9,false,false,6],[2187,9,false,false,6],[2187,9,false,false,6],[2187,9,false,false,6],[2187,9,false,false,6],[2187,9,false,false,6],[2187,9,false,false,6],[2187,9,false,false,6],[2187,9,false,false,6],[6561,3,false,false,6],[6561,3,false,false,6],[6561,3,false,false,6],[6561,3,false,false,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6]];16131
+a2;470;62;3;1;survive;[[2187,9,false,false,6],[6561,3,false,false,6],[6561,3,false,false,6],[6561,3,false,false,6],[6561,3,false,false,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6]];6008
+a2;471;62;3;1;survive;[[2187,9,false,false,6],[6561,3,false,false,6],[6561,3,false,false,6],[6561,3,false,false,6],[6561,3,false,false,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6]];6804
+a2;472;62;3;1;survive;[[2187,9,false,false,6],[6561,3,false,false,6],[6561,3,false,false,6],[6561,3,false,false,6],[6561,3,false,false,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6]];7238
+a2;473;62;3;1;survive;[[2187,9,false,false,6],[6561,3,false,false,6],[6561,3,false,false,6],[6561,3,false,false,6],[6561,3,false,false,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6]];7418
+a2;469;63;1;1;survive;[[2187,9,true,true,7],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6]];1480
+a2;470;63;1;1;survive;[[2187,9,true,true,7],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6]];1271
+a2;470;63;1;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);933
+a2;470;63;1;3;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);997
+a2;471;63;1;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);761
+a2;471;63;1;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);753
+a2;472;63;1;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);824
+a2;473;63;1;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);648
+a2;469;63;2;1;survive;[[6561,3,false,false,6],[2187,9,false,false,6],[2187,9,true,true,7],[2187,9,false,false,6],[2187,9,false,false,6],[2187,9,false,false,6],[2187,9,false,false,6],[2187,9,false,false,6],[2187,9,false,false,6],[2187,9,false,false,6],[2187,9,false,false,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6]];10450
+a2;470;63;2;1;survive;[[6561,3,false,false,6],[2187,9,true,true,7],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6]];2450
+a2;470;63;2;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);2305
+a2;470;63;2;3;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);2224
+a2;471;63;2;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);1853
+a2;471;63;2;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);2093
+a2;472;63;2;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);1827
+a2;473;63;2;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);1836
+a2;469;63;3;1;survive;[[2187,9,false,false,6],[2187,9,false,true,6],[2187,9,false,false,6],[2187,9,false,false,6],[2187,9,false,false,6],[2187,9,false,false,6],[2187,9,false,false,6],[2187,9,false,false,6],[2187,9,false,false,6],[2187,9,false,false,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6]];8912
+a2;470;63;3;1;reject;a single candidate essential subgroup, normal in S;1504
+a2;470;63;3;2;reject;a single candidate essential subgroup, normal in S;1775
+a2;470;63;3;3;reject;a single candidate essential subgroup, normal in S;1751
+a2;471;63;3;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1211
+a2;471;63;3;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1229
+a2;472;63;3;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1113
+a2;473;63;3;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1243
+a2;469;63;4;1;survive;[[2187,9,false,false,6],[2187,9,false,false,6],[2187,9,false,false,6],[2187,9,false,false,6],[2187,9,false,false,6],[2187,9,false,false,6],[2187,9,false,false,6],[2187,9,false,false,6],[2187,9,false,false,6],[2187,9,false,false,6],[6561,3,false,false,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6]];10120
+a2;470;63;4;1;survive;[[2187,9,false,false,6],[6561,3,false,false,6],[729,27,true,true,6]];2698
+a2;471;63;4;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);2707
+a2;472;63;4;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);2968
+a2;473;63;4;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);2771
+a2;469;64;1;1;reject;characteristic subgroup of order 3 in all candidates;2135
+a2;470;64;1;1;reject;characteristic subgroup of order 3 in all candidates (automorphisms);1544
+a2;471;64;1;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1202
+a2;472;64;1;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1457
+a2;473;64;1;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1233
+a2;469;64;2;1;reject;a single candidate essential subgroup, normal in S;1406
+a2;469;64;2;2;reject;a single candidate essential subgroup, normal in S;1681
+a2;470;64;2;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);891
+a2;470;64;2;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);985
+a2;470;64;2;3;reject;a single candidate essential subgroup, normal in S;1082
+a2;470;64;2;4;reject;a single candidate essential subgroup, normal in S;1473
+a2;470;64;2;5;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);901
+a2;470;64;2;6;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);1210
+a2;470;64;2;7;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);940
+a2;471;64;2;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);591
+a2;471;64;2;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);741
+a2;471;64;2;3;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);599
+a2;471;64;2;4;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);568
+a2;471;64;2;5;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);716
+a2;471;64;2;6;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);582
+a2;472;64;2;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);701
+a2;472;64;2;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);651
+a2;473;64;2;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);578
+a2;473;64;2;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);829
+a2;469;64;3;1;reject;characteristic subgroup of order 3 in all candidates;7815
+a2;470;64;3;1;reject;characteristic subgroup of order 3 in all candidates (automorphisms);1835
+a2;470;64;3;2;reject;characteristic subgroup of order 3 in all candidates (automorphisms);1972
+a2;470;64;3;3;reject;characteristic subgroup of order 3 in all candidates (automorphisms);1940
+a2;471;64;3;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1551
+a2;471;64;3;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1412
+a2;472;64;3;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1402
+a2;473;64;3;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1514
+a2;469;64;4;1;reject;characteristic subgroup of order 3 in all candidates;2039
+a2;470;64;4;1;reject;a single candidate essential subgroup, normal in S;1489
+a2;470;64;4;2;reject;a single candidate essential subgroup, normal in S;1586
+a2;470;64;4;3;reject;a single candidate essential subgroup, normal in S;1541
+a2;471;64;4;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1239
+a2;471;64;4;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1134
+a2;472;64;4;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1232
+a2;473;64;4;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1185
+a2;469;64;5;1;survive;[[2187,9,false,false,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6]];7569
+a2;470;64;5;1;survive;[[2187,9,false,false,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6]];2282
+a2;470;64;5;2;survive;[[2187,9,false,false,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6]];2089
+a2;470;64;5;3;survive;[[2187,9,false,false,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6]];1896
+a2;471;64;5;1;survive;[[2187,9,false,false,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6]];1711
+a2;471;64;5;2;survive;[[2187,9,false,false,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6]];1663
+a2;472;64;5;1;survive;[[2187,9,false,false,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6]];1687
+a2;473;64;5;1;survive;[[2187,9,false,false,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6]];1624
+a2;469;64;6;1;survive;[[2187,9,false,false,6],[729,27,true,true,6]];7660
+a2;470;64;6;1;survive;[[2187,9,false,false,6],[729,27,true,true,6]];1753
+a2;470;64;6;2;survive;[[2187,9,false,false,6],[729,27,true,true,6]];1969
+a2;470;64;6;3;survive;[[2187,9,false,false,6],[729,27,true,true,6]];1789
+a2;471;64;6;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1437
+a2;471;64;6;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1356
+a2;472;64;6;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1398
+a2;473;64;6;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1450
+a2;469;65;1;1;reject;a single candidate essential subgroup, normal in S;3355
+a2;470;65;1;1;reject;a single candidate essential subgroup, normal in S;1335
+a2;471;65;1;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);722
+a2;472;65;1;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);591
+a2;473;65;1;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);735
+a2;469;65;2;1;survive;[[2187,9,false,false,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6]];3899
+a2;470;65;2;1;survive;[[2187,9,false,false,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6]];2427
+a2;471;65;2;1;survive;[[2187,9,false,false,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6]];1755
+a2;472;65;2;1;survive;[[2187,9,false,false,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6]];1711
+a2;473;65;2;1;survive;[[2187,9,false,false,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6]];1750
+a2;469;66;1;1;reject;a single candidate essential subgroup, normal in S;1659
+a2;470;66;1;1;reject;a single candidate essential subgroup, normal in S;1306
+a2;470;66;1;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);980
+a2;470;66;1;3;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);950
+a2;471;66;1;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);820
+a2;471;66;1;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);603
+a2;472;66;1;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);612
+a2;473;66;1;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);886
+a2;469;66;2;1;survive;[[2187,9,false,false,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6]];2825
+a2;470;66;2;1;survive;[[2187,9,false,false,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6]];2800
+a2;470;66;2;2;survive;[[2187,9,false,false,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6]];2043
+a2;470;66;2;3;survive;[[2187,9,false,false,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6]];1977
+a2;471;66;2;1;survive;[[2187,9,false,false,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6]];1692
+a2;471;66;2;2;survive;[[2187,9,false,false,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6]];1548
+a2;472;66;2;1;survive;[[2187,9,false,false,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6]];1704
+a2;473;66;2;1;survive;[[2187,9,false,false,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6],[729,27,true,true,6]];1783
+a2;469;66;3;1;survive;[[2187,9,false,false,6],[729,27,true,true,6]];2666
+a2;470;66;3;1;survive;[[2187,9,false,false,6],[729,27,true,true,6]];1761
+a2;471;66;3;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1438
+a2;472;66;3;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1367
+a2;473;66;3;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1475
+a2;469;66;4;1;reject;characteristic subgroup of order 3 in all candidates;2500
+a2;470;66;4;1;reject;a single candidate essential subgroup, normal in S;1705
+a2;470;66;4;2;reject;a single candidate essential subgroup, normal in S;1994
+a2;470;66;4;3;reject;a single candidate essential subgroup, normal in S;1796
+a2;471;66;4;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1235
+a2;471;66;4;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1080
+a2;472;66;4;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1088
+a2;473;66;4;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1249
+a2;469;66;5;1;survive;[[2187,9,false,false,6],[729,27,true,true,6]];2672
+a2;470;66;5;1;survive;[[2187,9,false,false,6],[729,27,true,true,6]];1906
+a2;470;66;5;2;survive;[[2187,9,false,false,6],[729,27,true,true,6]];1935
+a2;470;66;5;3;survive;[[2187,9,false,false,6],[729,27,true,true,6]];1771
+a2;471;66;5;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1453
+a2;471;66;5;2;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1396
+a2;472;66;5;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1207
+a2;473;66;5;1;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1465
+a2;469;67;1;1;survive;[[2187,9,true,true,7],[2187,9,true,true,7],[2187,9,true,true,7],[2187,9,true,true,7],[2187,9,true,true,7],[2187,9,true,true,7],[2187,9,true,true,7],[2187,9,true,true,7],[2187,9,true,true,7],[2187,9,true,true,7]];1969
+a2;470;67;1;1;reject;a single candidate essential subgroup, normal in S;1495
+a2;471;67;1;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);978
+a2;472;67;1;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);1173
+a2;473;67;1;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);1316
+# done: 995 fibre products, 75 survive Stage 1a

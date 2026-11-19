@@ -7,7 +7,7 @@
 #   usage: sh scripts/import_helpers.sh
 DIR=$(cd "$(dirname "$0")/.." && pwd)
 cd "$DIR/.."
-for fam in r3c4 r5c4; do
+for fam in r3c4 r5c4 r3c5 r4c4 r6c3; do
   git fetch -q --depth 1 origin "claude/order39-helper-$fam" 2>/dev/null || continue
   mkdir -p "order39/data/stage1a/$fam"
   n=0; same=0; diff=0
@@ -35,15 +35,24 @@ for fam in r3c4 r5c4; do
     else
       out="order39/data/stage1b/$fam.txt"
       { [ -f "$out" ] && cat "$out"; git show "FETCH_HEAD:order39/data/stage1b/${fam}_helper.txt"; } | sort -t';' -k1,1n -u > "$out.tmp" && mv "$out.tmp" "$out"
-      git show "FETCH_HEAD:order39/data/stage1b/${fam}_helper.txt" > "order39/data/stage1b/${fam}_helper.txt"
+      # (the helper's own file data/stage1b/<fam>_helper.txt is not copied into this tree: it keeps
+      # growing on the helper branch and reaches this branch through the default branch, so a copy
+      # here would conflict with it)
       echo "$fam: Stage 1b lines merged, $(wc -l < "$out") lines in $out"
     fi
   fi
   # Stage 2 logs and systems of the helper (local files are never overwritten)
+  # (not for the groups redone here, scripts/rerun_incomplete.sh: their old files are in logs/superseded)
   before=$(ls order39/logs/stage2_$fam.*_result.log 2>/dev/null | wc -l)
-  git archive FETCH_HEAD order39/logs 2>/dev/null | tar -x --skip-old-files --wildcards "order39/logs/stage2_$fam.*" 2>/dev/null
+  EXCL=$(mktemp)
+  for f in order39/logs/superseded/stage2_$fam.*_result.log; do
+    [ -e "$f" ] || continue
+    L=$(basename "$f" _result.log); echo "order39/logs/$L.*" >> "$EXCL"; echo "order39/logs/${L}_*" >> "$EXCL"
+  done
+  git archive FETCH_HEAD order39/logs 2>/dev/null | tar -x --skip-old-files --wildcards -X "$EXCL" "order39/logs/stage2_$fam.*" 2>/dev/null
+  rm -f "$EXCL"
   git archive FETCH_HEAD order39/data/systems 2>/dev/null | tar -x --skip-old-files --wildcards "order39/data/systems/$fam.*" 2>/dev/null
-  git archive FETCH_HEAD order39/logs 2>/dev/null | tar -x --skip-old-files --wildcards "order39/logs/snapshot_helper*" 2>/dev/null
+  # (logs/snapshot_helper/ is owned by the helpers and reaches this branch through the default branch)
   after=$(ls order39/logs/stage2_$fam.*_result.log 2>/dev/null | wc -l)
   echo "$fam: $((after - before)) Stage 2 results imported ($after in all)"
 done

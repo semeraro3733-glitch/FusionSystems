@@ -1,1 +1,48 @@
 known.4;stopped: no tables for two of the candidates, 3^12 automizer assignments for one Borel subgroup (see README.md)
+r3c4.2771772;rc=143;# 3 candidate essential subgroups from Stage 1a, orders [ 6561, 2187, 2187 ]
+pc2fibre.3;rc=1;# pattern32.g: the candidates of orders [ 2187 ] are excluded by the fusion-pattern test; 10 candidates are left
+pc2fibre.4;rc=1;# pattern32.g: the candidates of orders [ 2187 ] are excluded by the fusion-pattern test; 10 candidates are left
+pc2fibre.75;rc=1;# (p-class 2: the candidates of Stage 1a are restricted by Lemmas 1, 4, 9 of pclass2/notes.md, scripts/pclass2_filter.g)
+pc2fibre.98;rc=1;# (p-class 2: the candidates of Stage 1a are restricted by Lemmas 1, 4, 9 of pclass2/notes.md, scripts/pclass2_filter.g)
+pc2fibre.110;rc=0;# Borel 7/1579 (|Out_F(S)| = 2): 0 systems (43 ms)
+pc2fibre.111;rc=0;# pattern32.g: the candidates of orders [ 2187, 2187, 2187 ] are excluded by the fusion-pattern test; 3 candidates are l
+pc2fibre.117;rc=0;# pattern32.g: the candidates of orders [ 2187, 2187, 2187 ] are excluded by the fusion-pattern test; 3 candidates are l
+pc2fibre.155;rc=0;# (p-class 2: the candidates of Stage 1a are restricted by Lemmas 1, 4, 9 of pclass2/notes.md, scripts/pclass2_filter.g)
+pc2fibre.156;rc=0;# (p-class 2: the candidates of Stage 1a are restricted by Lemmas 1, 4, 9 of pclass2/notes.md, scripts/pclass2_filter.g)
+pc2fibre.157;rc=0;# pattern32.g: the candidates of orders [ 2187, 2187, 2187 ] are excluded by the fusion-pattern test; 3 candidates are l
+pc2fibre.158;rc=0;# pattern32.g: the candidates of orders [ 2187, 2187, 2187 ] are excluded by the fusion-pattern test; 3 candidates are l
+pc2fibre.163;rc=0;# pattern32.g: the candidates of orders [ 2187, 2187, 2187 ] are excluded by the fusion-pattern test; 3 candidates are l
+pc2fibre.164;rc=0;# pattern32.g: the candidates of orders [ 2187, 2187, 2187 ] are excluded by the fusion-pattern test; 3 candidates are l
+pc2fibre.165;rc=0;# pattern32.g: the candidates of orders [ 2187, 2187, 2187 ] are excluded by the fusion-pattern test; 3 candidates are l
+pc2fibre.166;rc=0;# pattern32.g: the candidates of orders [ 2187, 2187, 2187 ] are excluded by the fusion-pattern test; 3 candidates are l
+pc2fibre.167;rc=0;# pattern32.g: the candidates of orders [ 2187, 2187, 2187 ] are excluded by the fusion-pattern test; 3 candidates are l
+pc2fibre.168;rc=0;# pattern32.g: the candidates of orders [ 2187, 2187, 2187 ] are excluded by the fusion-pattern test; 3 candidates are l
+pc2fibre.169;rc=0;# (p-class 2: the candidates of Stage 1a are restricted by Lemmas 1, 4, 9 of pclass2/notes.md, scripts/pclass2_filter.g)
+pc2fibre.172;rc=0;# (p-class 2: the candidates of Stage 1a are restricted by Lemmas 1, 4, 9 of pclass2/notes.md, scripts/pclass2_filter.g)
+pc2fibre.174;rc=0;# (p-class 2: the candidates of Stage 1a are restricted by Lemmas 1, 4, 9 of pclass2/notes.md, scripts/pclass2_filter.g)
+pc2fibre.175;rc=0;# (p-class 2: the candidates of Stage 1a are restricted by Lemmas 1, 4, 9 of pclass2/notes.md, scripts/pclass2_filter.g)
+pc2fibre.176;rc=0;# (p-class 2: the candidates of Stage 1a are restricted by Lemmas 1, 4, 9 of pclass2/notes.md, scripts/pclass2_filter.g)
+pc2fibre.177;rc=0;# (p-class 2: the candidates of Stage 1a are restricted by Lemmas 1, 4, 9 of pclass2/notes.md, scripts/pclass2_filter.g)
+pc2fibre.75;deferred run rc=143;# (p-class 2: the candidates of Stage 1a are restricted by Lemmas 1, 4, 9 of pclass2/notes.md, scripts/pclass2_filter.g)
+pc2fibre.178;rc=0;# (p-class 2: the candidates of Stage 1a are restricted by Lemmas 1, 4, 9 of pclass2/notes.md, scripts/pclass2_filter.g)
+pc2fibre.179;rc=0;# (p-class 2: the candidates of Stage 1a are restricted by Lemmas 1, 4, 9 of pclass2/notes.md, scripts/pclass2_filter.g)
+pc2fibre.98;deferred run rc=0;# (p-class 2: the candidates of Stage 1a are restricted by Lemmas 1, 4, 9 of pclass2/notes.md, scripts/pclass2_filter.g)
+pc2fibre.185;rc=0;# Borel 13/12280 (|Out_F(S)| = 2): 0 systems (43 ms)
+pc2fibre.183;rc=137;# (p-class 2: the candidates of Stage 1a are restricted by Lemmas 1, 4, 9 of pclass2/notes.md, scripts/pclass2_filter.g)
+pc2fibre.182;rc=137;# (p-class 2: the candidates of Stage 1a are restricted by Lemmas 1, 4, 9 of pclass2/notes.md, scripts/pclass2_filter.g)
+pc2fibre.110;deferred run rc=0;# 1579 Borel subgroups, 7 of them in the checkpoint (setup 411401 ms)
+pc2fibre.187;rc=137;# pattern32.g: the candidates of orders [ 2187, 2187, 2187 ] are excluded by the fusion-pattern test; 3 candidates are l
+pc2fibre.188;rc=0;# pattern32.g: the candidates of orders [ 2187, 2187, 2187 ] are excluded by the fusion-pattern test; 3 candidates are l
+pc2fibre.189;rc=0;# pattern32.g: the candidates of orders [ 2187, 2187, 2187, 2187, 2187, 2187 ] are excluded by the fusion-pattern test; 
+pc2fibre.190;rc=0;# pattern32.g: the candidates of orders [ 2187, 2187, 2187, 2187, 2187, 2187 ] are excluded by the fusion-pattern test; 
+pc2fibre.111;deferred run rc=0;# pattern32.g: the candidates of orders [ 2187, 2187, 2187 ] are excluded by the fusion-pattern test; 3 candidates are l
+pc2fibre.117;deferred run rc=143;# pattern32.g: the candidates of orders [ 2187, 2187, 2187 ] are excluded by the fusion-pattern test; 3 candidates are l
+pc2fibre.110;rc=143;# 1579 Borel subgroups, 7 of them in the checkpoint (setup 117402 ms)
+pc2fibre.111;rc=143;# pattern32.g: the candidates of orders [ 2187, 2187, 2187 ] are excluded by the fusion-pattern test; 3 candidates are l
+pc2fibre.117;rc=143;# pattern32.g: the candidates of orders [ 2187, 2187, 2187 ] are excluded by the fusion-pattern test; 3 candidates are l
+pc2fibre.191;rc=143;# pattern32.g: the candidates of orders [ 2187, 2187, 2187 ] are excluded by the fusion-pattern test; 3 candidates are l
+pc2fibre.192;rc=143;# pattern32.g: the candidates of orders [ 2187, 2187, 2187 ] are excluded by the fusion-pattern test; 3 candidates are l
+pc2fibre.110;rc=143;# pattern32.g: the candidates of orders [ 2187, 2187, 2187, 2187 ] are excluded by the fusion-pattern test; 5 candidates
+pc2fibre.193;rc=143;# pattern32.g: the candidates of orders [ 2187, 2187, 2187, 2187 ] are excluded by the fusion-pattern test; 5 candidates
+pc2fibre.110;rc=0;# Borel 7/1579 (|Out_F(S)| = 2): 0 systems (29 ms)
+pc2fibre.110;deferred run rc=0;# 1579 Borel subgroups, 7 of them in the checkpoint (setup 80230 ms)

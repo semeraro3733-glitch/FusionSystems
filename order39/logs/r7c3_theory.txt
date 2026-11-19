@@ -1,0 +1,64 @@
+# scripts/r7c3_theory.g: the facts used in r7c3_notes.md
+r7c3.7: |S| = 3^9, Z(S) elementary abelian of rank 6 (true), 3 S-classes of candidates
+    |E| = 3^8, normal in S true, N_S(E) normal in S true, |C_E(t)| = 3^6: A
+    |E| = 3^8, normal in S true, N_S(E) normal in S true, |C_E(t)| = 3^7: E2 (Z(E) = Z(S))
+    |E| = 3^7, normal in S false, N_S(E) normal in S true, |C_E(t)| = 3^6: E3
+    A is a candidate: if A is not essential, rank U >= 6 - 1 > 0; otherwise r7c3_notes.md, step 3
+r7c3.8: |S| = 3^9, Z(S) elementary abelian of rank 6 (true), 2 S-classes of candidates
+    |E| = 3^8, normal in S true, N_S(E) normal in S true, |C_E(t)| = 3^7: E2 (Z(E) = Z(S))
+    |E| = 3^7, normal in S false, N_S(E) normal in S true, |C_E(t)| = 3^6: E3
+    rank U >= rank Z(S) - (number of E3 classes) = 6 - 1 = 5
+r7c3.9: |S| = 3^9, Z(S) elementary abelian of rank 6 (true), 6 S-classes of candidates
+    |E| = 3^8, normal in S true, N_S(E) normal in S true, |C_E(t)| = 3^7: E2 (Z(E) = Z(S))
+    |E| = 3^8, normal in S true, N_S(E) normal in S true, |C_E(t)| = 3^6: E2 (Z(E) = Z(S))
+    |E| = 3^8, normal in S true, N_S(E) normal in S true, |C_E(t)| = 3^6: E2 (Z(E) = Z(S))
+    |E| = 3^7, normal in S false, N_S(E) normal in S true, |C_E(t)| = 3^6: E3
+    |E| = 3^7, normal in S false, N_S(E) normal in S true, |C_E(t)| = 3^6: E3
+    |E| = 3^7, normal in S false, N_S(E) normal in S true, |C_E(t)| = 3^6: E3
+    rank U >= rank Z(S) - (number of E3 classes) = 6 - 3 = 3
+r7c3.12: |S| = 3^9, Z(S) elementary abelian of rank 5 (true), 6 S-classes of candidates
+    |E| = 3^8, normal in S true, N_S(E) normal in S true, |C_E(t)| = 3^6: E2 (E' of order 3 = [Z(E), t])
+    |E| = 3^7, normal in S true, N_S(E) normal in S true, |C_E(t)| = 3^5: X
+    |E| = 3^7, normal in S true, N_S(E) normal in S true, |C_E(t)| = 3^5: X
+    |E| = 3^7, normal in S true, N_S(E) normal in S true, |C_E(t)| = 3^5: X
+    |E| = 3^7, normal in S false, N_S(E) normal in S true, |C_E(t)| = 3^6: E3
+    |E| = 3^7, normal in S true, N_S(E) normal in S true, |C_E(t)| = 3^6: X
+    rank U >= rank Z(S) - (number of E3 classes) = 5 - 1 = 4
+r7c3.13: |S| = 3^9, Z(S) elementary abelian of rank 5 (true), 3 S-classes of candidates
+    |E| = 3^8, normal in S true, N_S(E) normal in S true, |C_E(t)| = 3^6: E2 (E' of order 3 = [Z(E), t])
+    |E| = 3^7, normal in S false, N_S(E) normal in S true, |C_E(t)| = 3^6: E3
+    |E| = 3^7, normal in S true, N_S(E) normal in S true, |C_E(t)| = 3^6: X
+    rank U >= rank Z(S) - (number of E3 classes) = 5 - 1 = 4
+r7c3.14: |S| = 3^9, Z(S) elementary abelian of rank 5 (true), 7 S-classes of candidates
+    |E| = 3^8, normal in S true, N_S(E) normal in S true, |C_E(t)| = 3^6: E2 (E' of order 3 = [Z(E), t])
+    |E| = 3^8, normal in S true, N_S(E) normal in S true, |C_E(t)| = 3^6: E2 (E' of order 3 = [Z(E), t])
+    |E| = 3^8, normal in S true, N_S(E) normal in S true, |C_E(t)| = 3^6: E2 (E' of order 3 = [Z(E), t])
+    |E| = 3^7, normal in S false, N_S(E) normal in S true, |C_E(t)| = 3^6: E3
+    |E| = 3^7, normal in S false, N_S(E) normal in S true, |C_E(t)| = 3^6: E3
+    |E| = 3^7, normal in S false, N_S(E) normal in S true, |C_E(t)| = 3^6: E3
+    |E| = 3^7, normal in S true, N_S(E) normal in S true, |C_E(t)| = 3^6: X
+    rank U >= rank Z(S) - (number of E3 classes) = 5 - 3 = 2
+simple L2(q) (q <= 10^6), L3(q), U3(q) (q <= 10^4) with |L|_3 = 3 and |L| dividing 3 |GL_8(3)|_3': [ "L3(2)", "L2(4)", "U3(4)", "L2(5)", "L2(7)", "L2(11)", "L2(13)", "L2(25)", "L2(41)" ]
+Suzuki groups Sz(2^(2m+1)), m <= 10, of order dividing |GL_8(3)|: m in [ 1 ]
+A5: 3-modular irreducible degrees [ [ 1, 1 ], [ 3, 2 ], [ 4, 1 ] ]
+2.A5: 3-modular irreducible degrees [ [ 1, 1 ], [ 2, 2 ], [ 3, 2 ], [ 4, 1 ], [ 6, 1 ] ]
+L2(7): 3-modular irreducible degrees [ [ 1, 1 ], [ 3, 2 ], [ 6, 1 ], [ 7, 1 ] ]
+    ordinary character of degree 7, values on elements of order 3: [ 1 ]
+2.L2(7): 3-modular irreducible degrees [ [ 1, 1 ], [ 3, 2 ], [ 4, 2 ], [ 6, 3 ], [ 7, 1 ] ]
+    ordinary character of degree 7, values on elements of order 3: [ 1 ]
+L2(11): 3-modular irreducible degrees [ [ 1, 1 ], [ 5, 2 ], [ 10, 1 ], [ 12, 2 ] ]
+2.L2(11): 3-modular irreducible degrees [ [ 1, 1 ], [ 5, 2 ], [ 6, 2 ], [ 10, 2 ], [ 12, 4 ] ]
+L2(13): 3-modular irreducible degrees [ [ 1, 1 ], [ 7, 2 ], [ 12, 3 ], [ 13, 1 ] ]
+    ordinary character of degree 7, values on elements of order 3: [ 1 ]
+    ordinary character of degree 7, values on elements of order 3: [ 1 ]
+2.L2(13): 3-modular irreducible degrees [ [ 1, 1 ], [ 6, 2 ], [ 7, 2 ], [ 12, 6 ], [ 13, 1 ], [ 14, 1 ] ]
+    ordinary character of degree 7, values on elements of order 3: [ 1 ]
+    ordinary character of degree 7, values on elements of order 3: [ 1 ]
+L2(25): 3-modular irreducible degrees [ [ 1, 1 ], [ 13, 2 ], [ 24, 6 ], [ 25, 1 ], [ 26, 1 ] ]
+2.L2(25): 3-modular irreducible degrees [ [ 1, 1 ], [ 12, 2 ], [ 13, 2 ], [ 24, 12 ], [ 25, 1 ], [ 26, 3 ] ]
+L2(41): 3-modular irreducible degrees [ [ 1, 1 ], [ 21, 2 ], [ 40, 4 ], [ 42, 9 ] ]
+U3(4): 3-modular irreducible degrees [ [ 1, 1 ], [ 12, 1 ], [ 13, 4 ], [ 39, 2 ], [ 52, 4 ], [ 64, 1 ], [ 75, 4 ] ]
+Sz(8): 3-modular irreducible degrees [ [ 1, 1 ], [ 14, 2 ], [ 35, 3 ], [ 64, 1 ], [ 65, 3 ], [ 91, 1 ] ]
+2.Sz(8): 3-modular irreducible degrees [ [ 1, 1 ], [ 14, 2 ], [ 35, 3 ], [ 40, 3 ], [ 56, 3 ], [ 64, 2 ], [ 65, 3 ], [ 91, 1 ], [ 104, 1 ] ]
+2^2.Sz(8): 3-modular irreducible degrees [ [ 1, 1 ], [ 14, 2 ], [ 35, 3 ], [ 40, 9 ], [ 56, 9 ], [ 64, 4 ], [ 65, 3 ], [ 91, 1 ], [ 104, 3 ] ]
+result: true

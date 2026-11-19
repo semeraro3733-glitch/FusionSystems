@@ -24,10 +24,24 @@ def nlines(path):
     except OSError:
         return 0
 
+def helper_records(d, fam):
+    """the records of the helper sessions for the family (HELPERS.md), by type"""
+    recs = {'A': [], 'B': [], 'S': [], 'D': [], 'I': []}
+    f = os.path.join(d, 'data', 'helpers', fam + '.txt')
+    if os.path.exists(f):
+        for line in open(f):
+            w = line.split()
+            if w and w[0] in recs: recs[w[0]].append(w)
+    return recs
+
 def stage1a_counts(d, fam):
     """(treated, survive, errors) for the family so far"""
     treated = surv = err = 0
     udir = os.path.join(d, 'data', 'stage1a', fam)
+    # the units reported by the helper sessions which have no file here
+    for w in helper_records(d, fam)['A']:
+        if not os.path.exists(os.path.join(udir, 'u%s.txt.gz' % w[1])):
+            treated += int(w[2]); surv += int(w[3]); err += int(w[4])
     if os.path.isdir(udir):
         # the finished units (computed here or imported from the helper sessions), counted
         # from the files themselves; the counts are cached by file name and size
@@ -59,8 +73,11 @@ def stage1a_counts(d, fam):
                     if len(w) > 1 and w[1] == 'error': err += 1
         return treated, surv, err
     files = glob.glob(os.path.join(d, 'data', 'stage1a', fam + '_part*of*.txt'))
-    if not files and os.path.exists(os.path.join(d, 'data', 'stage1a', fam + '.txt')):
-        files = [os.path.join(d, 'data', 'stage1a', fam + '.txt')]
+    full = os.path.join(d, 'data', 'stage1a', fam + '.txt')
+    # the assembled family file, once it exists, supersedes the part files (which may be stale:
+    # r7c3_part1of1.txt has 42 lines, r7c3.txt the final 47)
+    if os.path.exists(full) and nlines(full) >= sum(nlines(f) for f in files):
+        files = [full]
     for f in files:
         for line in open(f):
             w = line.split(';')
@@ -71,13 +88,20 @@ def stage1a_counts(d, fam):
 
 def stage1b_counts(d, fam):
     f = os.path.join(d, 'data', 'stage1b', fam + '.txt')
-    n = s = 0
+    n = s = 0; here = set()
     for g in [f] + glob.glob(os.path.join(d, 'data', 'stage1b', fam + '_part*of*.txt')):
         if os.path.exists(g):
             for line in open(g):
                 w = line.split(';')
                 n += 1
+                if w[0].isdigit(): here.add(int(w[0]))
                 if len(w) > 1 and w[1] == 'survive': s += 1
+    # the units of the helper sessions whose Stage 1b lines are not here
+    hr = helper_records(d, fam)
+    surv = {w[1]: ([] if w[6] == '-' else [int(x) for x in w[6].split(',')]) for w in hr['A']}
+    for w in hr['B']:
+        if not any(x in here for x in surv.get(w[1], [])):
+            n += int(w[2]); s += 0 if w[4] == '-' else len(w[4].split(','))
     return n, s
 
 def stage2_counts(d, fam):
@@ -89,6 +113,17 @@ def stage2_counts(d, fam):
         done += 1; systems += int(w[1])
         if int(w[1]) > 0: withsys.append(w[0])
         if line.endswith(';INCOMPLETE'): inc += 1
+    # the Stage 2 results of the helper sessions which are not here
+    hr = helper_records(d, fam); covered = set()
+    for w in hr['S']:
+        for p in w[2].split(','):
+            num, k = p.split(':'); covered.add(num)
+            if not os.path.exists(os.path.join(d, 'logs', 'stage2_%s.%s_result.log' % (fam, num))):
+                done += 1; systems += int(k)
+                if int(k) > 0: withsys.append('%s.%s' % (fam, num))
+    for w in hr['I']:
+        if w[2] == '2' and w[1] not in covered and not os.path.exists(os.path.join(d, 'logs', 'stage2_%s.%s_result.log' % (fam, w[1]))):
+            inc += 1
     return done, systems, sorted(withsys), inc
 
 def main():
@@ -100,6 +135,22 @@ def main():
         w = line.split()
         if len(w) == 3 and w[0] in ('small', 'units'):
             queue.append((w[0], int(w[1]), int(w[2])))
+    # families worked on only by the helper sessions (no line in the queue)
+    cands = [f for f in glob.glob(os.path.join(d, 'data', 'stage1a', 'r*c*')) if os.path.isdir(f)]
+    cands += [f[:-4] for f in glob.glob(os.path.join(d, 'data', 'helpers', 'r*c*.txt'))]
+    for f in sorted(cands):
+        m = re.match(r'r(\d+)c(\d+)$', os.path.basename(f))
+        if m and not any(q[1:] == (int(m.group(1)), int(m.group(2))) for q in queue):
+            queue.append(('helpers', int(m.group(1)), int(m.group(2))))
+    # families with a group file written down directly and run by hand (e.g. r7c3,
+    # scripts/generate_r7c3.g), which are neither in the queue nor of the first campaign
+    first = {(1, 9), (2, 3), (2, 4), (2, 5), (2, 6), (2, 7), (2, 8), (3, 2), (3, 6), (3, 7), (4, 6), (5, 5), (6, 4), (8, 2), (9, 1)}
+    for f in sorted(glob.glob(os.path.join(d, 'data', 'groups', 'r*c*.txt'))):
+        m = re.match(r'r(\d+)c(\d+)\.txt$', os.path.basename(f))
+        if m:
+            rc = (int(m.group(1)), int(m.group(2)))
+            if rc not in first and not any(q[1:] == rc for q in queue):
+                queue.append(('direct',) + rc)
     excluded = {}
     ex = os.path.join(d, 'scripts', 'excluded_parents.txt')
     if os.path.exists(ex):
@@ -121,7 +172,13 @@ def main():
         t1, s1, e1 = stage1a_counts(d, fam)
         n1b, s1b = stage1b_counts(d, fam)
         d2, sy, withsys, inc = stage2_counts(d, fam)
-        if '2 ' + fam in done: state = 'finished'
+        if kind == 'direct':
+            if t1 < n: state = 'Stage 1a running (%.1f%%)' % (100.0 * t1 / n)
+            elif n1b < s1: state = 'Stage 1b running'
+            elif d2 < s1b: state = 'Stage 2 running'
+            else: state = 'finished'
+            state += ' (groups written down directly)'
+        elif '2 ' + fam in done: state = 'finished'
         elif '1a ' + fam in done: state = 'Stage 1b/2 running'
         elif t1 > 0: state = 'Stage 1a running (%.1f%%)' % (100.0 * t1 / (n - nex))
         else: state = 'queued'
@@ -142,6 +199,38 @@ def main():
         nb = sum(1 for l in open(ck) if l.startswith('E '))
         tot = re.match(r'H (\d+)', open(ck).readline())
         out.append('`r6c4.8` (undecided in the first campaign): Stage 2 running, %d of %s Borel subgroups done.' % (nb, tot.group(1) if tot else '?'))
+    # the fibre products of p-class 2 (pclass2/notes.md, Lemma 8)
+    fd = os.path.join(d, 'pclass2', 'fibre')
+    if os.path.isdir(fd):
+        def chunk_stats(pattern):
+            done = tot = nall = nsurv = 0; rs = set()
+            for f in glob.glob(os.path.join(fd, pattern)):
+                if f.endswith('_groups.txt'): continue
+                tot += 1
+                lines = open(f).read().rstrip('\n').split('\n')
+                if lines and lines[-1].startswith('# done'): done += 1
+                for l in lines:
+                    if l and not l.startswith('#'):
+                        w = l.split(';'); nall += 1
+                        # (for |N~| = 9 only P = SmallGroup(27, 3) with eps = 1 is needed, Lemma 10)
+                        if len(w) > 5 and w[5] == 'survive' and (w[0] != '2' or (w[1] == '3' and w[4] == '1')): nsurv += 1
+                        if len(w) > 2: rs.add(w[2])
+            return done, tot, nall, nsurv, len(rs)
+        n2 = chunk_stats('n2_[0-9]*.txt'); n36 = [chunk_stats('n%d_[0-9]*.txt' % n) for n in (3, 4, 5, 6)]
+        doneflags = open(os.path.join(fd, 'done.txt')).read() if os.path.exists(os.path.join(fd, 'done.txt')) else ''
+        fam = os.path.join(d, 'data', 'groups', 'pc2fibre.txt')
+        ngr = nlines(fam)
+        nex = nlines(os.path.join(fd, 'pc2fibre_excluded.txt')); niso = nlines(os.path.join(fd, 'pc2fibre_isomorphic.txt'))
+        s1b = [l.split(';') for l in open(os.path.join(fd, 'pc2fibre_stage1b.txt'))] if os.path.exists(os.path.join(fd, 'pc2fibre_stage1b.txt')) else []
+        ns1b = sum(1 for w in s1b if len(w) > 1 and w[1] == 'survive')
+        d2, sy, withsys, inc = stage2_counts(d, 'pc2fibre')
+        out.append('')
+        out.append('p-class 2 (`pclass2/notes.md`, fibre products of Lemma 8): |N~| = 9: %s of 1566 groups R treated (%d fibre products, %d needed survivors of Stage 1a)%s; '
+                   '|N~| = 27 .. 729: %s.  Family `pc2fibre`: %d groups collected (%d not needed by Lemma 10, %d isomorphic to `known.5`/`known.6`), '
+                   '%d survive Stage 1b, %d Stage 2 results, %s.'
+                   % (n2[4], n2[2], n2[3], ', finished' if 'fibre n = 2 done' in doneflags else '',
+                      ', '.join('n = %d %s' % (n, 'finished' if 'fibre n = %d done' % n in doneflags else ('running' if glob.glob(os.path.join(fd, 'n%d_[0-9]*.txt' % n)) else 'queued')) for n in (3, 4, 5, 6)),
+                      ngr, nex, niso, ns1b, d2, ('systems on ' + ', '.join(withsys)) if sy else 'no systems'))
     text = '\n'.join(out)
     if '--update-readme' in sys.argv:
         p = os.path.join(d, 'README.md')

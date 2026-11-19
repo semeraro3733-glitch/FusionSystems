@@ -3,8 +3,9 @@
 # processes are git-ignored (see ../.gitignore); this script commits the finished results (Stage 2
 # groups with a result line: result, log and checkpoint; finished units of Stage 1a; new files in
 # data/), snapshots of the campaign logs (logs/snapshot/), and the progress table of README.md,
-# then pushes the work branch.  With --ff-default the default branch is fast-forwarded as well
-# (at milestones).
+# merges the default branch into the work branch (so that pull requests merge without
+# conflicts) and pushes the work branch.  With --ff-default the default branch is fast-forwarded
+# as well (not used: the default branch receives the work branch through pull requests).
 #   usage: sh scripts/publish.sh [--ff-default] [message]
 DIR=$(cd "$(dirname "$0")/.." && pwd)
 cd "$DIR/.."
@@ -21,20 +22,82 @@ done
 for f in order39/data/stage1a/*/u*.txt.gz order39/data/stage1a/*/u*_codes.txt; do
   [ -f "$f" ] && git add -f "$f"
 done
+# Stage 1b files of new families are ignored while Stage 1b runs; add them once it is done
+if [ -f order39/logs/stage1b_done.txt ]; then
+  for fam in $(sed -n 's/^\(r[0-9]*c[0-9]*\): Stage 1b done.*/\1/p' order39/logs/stage1b_done.txt); do
+    [ -f "order39/data/stage1b/$fam.txt" ] && git add -f "order39/data/stage1b/$fam.txt"
+  done
+fi
 mkdir -p order39/logs/snapshot
 for f in campaign3.log campaign3_done.txt family_runs.txt stage1a_done.txt stage1b_done.txt stage2_done.txt stage2_unfinished.txt follow_done.txt; do
   [ -f "order39/logs/$f" ] && cp "order39/logs/$f" order39/logs/snapshot/
 done
 for f in order39/logs/units_*.log; do [ -f "$f" ] && cp "$f" order39/logs/snapshot/; done
 python3 order39/scripts/progress.py --update-readme > /dev/null
-for f in order39/logs/imported_units.txt order39/logs/verify_units.txt; do [ -f "$f" ] && git add "$f"; done
-[ -d order39/logs/snapshot_helper ] && git add order39/logs/snapshot_helper
-git add order39/README.md order39/logs/snapshot order39/data order39/scripts .gitignore
+for f in order39/logs/imported_units.txt order39/logs/verify_units.txt order39/logs/verify_reported.txt order39/logs/rerun_incomplete.txt; do [ -f "$f" ] && git add -f "$f"; done
+# the results replaced by a rerun (scripts/rerun_incomplete.sh), and the checks
+[ -d order39/logs/superseded ] && git add order39/logs/superseded
+[ -d order39/validation ] && git add order39/validation
+# (logs/snapshot_helper/ and data/stage1b/*_helper.txt belong to the helper sessions: they reach
+# this branch through the default branch and are not added here)
+# the research notes, and the test data of finished runs (the running ones are ignored)
+[ -d order39/pclass2 ] && git add order39/pclass2
+for f in order39/pclass2/*.txt; do [ -f "$f" ] && tail -1 "$f" | grep -q "^# done" && git add -f "$f"; done
+# the finished chunks of the fibre products (pclass2/run_fibre.sh)
+for f in order39/pclass2/fibre/n*_[0-9]*.txt; do
+  case "$f" in *_groups.txt) continue;; esac
+  [ -f "$f" ] && tail -1 "$f" | grep -q "^# done" || continue
+  git add -f "$f"; g="${f%.txt}_groups.txt"; [ -f "$g" ] && git add -f "$g"
+done
+# the state files of the p-class 2 runs change all the time: they are not tracked themselves,
+# a copy is kept in logs/snapshot/pclass2/ (updated here); the finished chunk outputs are tracked
+mkdir -p order39/logs/snapshot/pclass2
+for f in done.txt pc2fibre_index.txt pc2fibre_stage1b.txt pc2fibre_runs.txt pc2fibre_excluded.txt pc2fibre_isomorphic.txt \
+         pc2fibre_deferred.txt pc2fibre_deferred_failed.txt pc2fibre_rerun_later.txt; do
+  [ -f "order39/pclass2/fibre/$f" ] && cp "order39/pclass2/fibre/$f" order39/logs/snapshot/pclass2/
+done
+for f in order39/pclass2/fibre/a2.txt order39/pclass2/fibre/a2_groups.txt order39/pclass2/fibre/n7_direct.txt order39/pclass2/fibre/n7_direct_groups.txt \
+         order39/pclass2/fibre/n8_direct.txt order39/pclass2/fibre/n8_direct_groups.txt; do
+  [ -f "$f" ] && git add -f "$f"
+done
+git add order39/README.md order39/RESULTS.md order39/HELPERS.md order39/logs/snapshot order39/data order39/scripts .gitignore
+# changes and deletions of tracked files (e.g. results moved to logs/superseded/ for a rerun)
+git add -u order39
 if git diff --cached --quiet; then echo "nothing to commit"; else
   git commit -q -m "$MSG
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01N9s5qv14VYYxxEfano5Ev5"
+fi
+# keep the branch mergeable on GitHub: the default branch (which receives the pull requests of
+# this branch and of the helper branches) is merged into the work branch before every push, so
+# that a pull request of the work branch always merges without conflicts; on a conflict nothing
+# is pushed and the merge is left to be resolved by hand
+git fetch -q origin "$DEF"
+# (a shallow clone may lack the common history: deepen it until a merge base exists)
+for k in 1 2 3; do git merge-base HEAD FETCH_HEAD > /dev/null 2>&1 && break; git fetch -q --deepen=300 origin "$DEF" "$BR"; git fetch -q origin "$DEF"; done
+if ! git merge-base --is-ancestor FETCH_HEAD HEAD; then
+  MSG2="Merge the default branch $DEF into $BR (keeps the branch mergeable)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01N9s5qv14VYYxxEfano5Ev5"
+  if git merge -q --no-ff -m "$MSG2" FETCH_HEAD; then
+    echo "merged the default branch into $BR"
+  else
+    # conflicts in files owned by a helper session (its growing Stage 1b file and its logs in
+    # logs/snapshot_helper/, of which this branch holds imported copies) are resolved with the
+    # version of the default branch, which has the helper's newer state; any other conflict
+    # stops the push
+    bad=$(git diff --name-only --diff-filter=U | grep -v -E '^order39/data/stage1b/r[0-9]+c[0-9]+_helper\.txt$|^order39/logs/snapshot_helper/' || true)
+    if [ -z "$bad" ]; then
+      for f in $(git diff --name-only --diff-filter=U); do git checkout --theirs -- "$f" && git add -- "$f"; done
+      git commit -q -m "$MSG2" && echo "merged the default branch into $BR (helper files taken from the default branch)"
+    else
+      git merge --abort
+      echo "CONFLICT between $BR and the default branch in: $bad -- nothing pushed, to be resolved by hand"
+      exit 1
+    fi
+  fi
 fi
 for i in 1 2 3 4; do
   git push -q origin "$BR" 2>&1 | grep -v "^remote:"
@@ -42,6 +105,7 @@ for i in 1 2 3 4; do
   sleep $((2 * i))
 done
 if [ "$FF" = 1 ]; then
+  # (not used any more: the default branch receives this branch through pull requests)
   git fetch -q origin "$DEF"
   if git merge-base --is-ancestor "origin/$DEF" HEAD; then
     git push -q origin "HEAD:$DEF" 2>&1 | grep -v "^remote:"

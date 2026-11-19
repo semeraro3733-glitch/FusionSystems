@@ -188,8 +188,11 @@ InstallGlobalFunction( FS_CyclicClosures, function( G, p, t )
     status := rec( ok := true );
     T := Group( t );
     R := PCore( G, p );
+    # every closure K = <t^K> lies in the subnormal closure of <t> in G, so the
+    # descent starts there (the same closures, without the subgroup lattice or
+    # the maximal subgroups of G itself)
     if Size( R ) = 1 then
-        res := FS_ClosuresDescent( G, t, G, status );
+        res := FS_ClosuresDescent( FS_SubnormalClosure( G, T ), t, G, status );
         if not status.ok then return fail; fi;
         res := FS_DedupConjugates( Concatenation( [ T ], res ), Centralizer( G, t ) );
         Info( InfoFusionSystems, 2, "FS_CyclicClosures: |G| = ", Size( G ), ", O_p(G) = 1: ", Length( res ), " closures (", Runtime() - t0, " ms)" );
@@ -199,7 +202,7 @@ InstallGlobalFunction( FS_CyclicClosures, function( G, p, t )
     Gbar := Image( nat );
     x := ImageElm( nat, t );
     if IsOne( x ) then return [ T ]; fi;
-    Kbars := FS_ClosuresDescent( Gbar, x, Gbar, status );
+    Kbars := FS_ClosuresDescent( FS_SubnormalClosure( Gbar, Group( x ) ), x, Gbar, status );
     if not status.ok then return fail; fi;
     Kbars := FS_DedupConjugates( Kbars, Centralizer( Gbar, x ) );
     res := FS_LiftClosures( G, R, nat, Kbars, t );

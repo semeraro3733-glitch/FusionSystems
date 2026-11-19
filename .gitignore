@@ -57,3 +57,7 @@ order39/logs/stage2_unfinished.txt
 order39/logs/follow_done.txt
 *.fdb_latexmk
 *.fls
+order39/pclass2/*.txt
+order39/data/stage1b/*.txt
+order39/pclass2/fibre/
+order39/logs/locks/
