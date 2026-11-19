@@ -1,0 +1,6 @@
+reference system 1: group 3, signature [ 16, [ [ 25, 480 ], [ 25, 480 ] ] ], reduced [ 16, [ [ 25, 480 ], [ 25, 480 ] ] ]
+reference system 2: group 3, signature [ 32, [ [ 25, 480 ] ] ], reduced [ 32, [ [ 25, 480 ] ] ]
+reference system 3: group 3, signature [ 96, [ [ 25, 480 ] ] ], reduced [ 96, [ [ 25, 480 ] ] ]
+group 3: 3 reference systems, 3 systems of the pipeline, full signatures equal: true
+reference systems whose signature is not determined (an automizer of a non-abelian subgroup): [  ]
+systems compared with full signatures: 3, with reduced signatures: 0; all equal: true

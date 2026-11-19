@@ -1,0 +1,133 @@
+reference system 1: group 240, signature fail, reduced [ 256, [ [ 3125, 0 ], [ 3125, 0 ], [ 3125, 0 ], [ 3125, 0 ] ] ]
+reference system 2: group 240, signature fail, reduced [ 512, [ [ 3125, 0 ], [ 3125, 0 ] ] ]
+reference system 3: group 240, signature fail, reduced [ 512, [ [ 3125, 0 ], [ 3125, 0 ] ] ]
+reference system 4: group 240, signature [ 512, [ [ 3125, 7680 ], [ 3125, 15360 ], [ 3125, 15360 ] ] ], reduced [ 512, [ [ 3125, 0 ], [ 3125, 0 ], [ 3125, 0 ] ] ]
+reference system 5: group 240, signature [ 1024, [ [ 3125, 15360 ], [ 3125, 15360 ] ] ], reduced [ 1024, [ [ 3125, 0 ], [ 3125, 0 ] ] ]
+reference system 6: group 240, signature [ 1024, [ [ 3125, 7680 ] ] ], reduced [ 1024, [ [ 3125, 0 ] ] ]
+reference system 7: group 240, signature [ 1024, [ [ 3125, 7680 ] ] ], reduced [ 1024, [ [ 3125, 0 ] ] ]
+reference system 8: group 240, signature [ 1536, [ [ 3125, 7680 ], [ 3125, 46080 ], [ 3125, 46080 ] ] ], reduced [ 1536, [ [ 3125, 0 ], [ 3125, 0 ], [ 3125, 0 ] ] ]
+reference system 9: group 240, signature [ 2048, [ [ 3125, 15360 ] ] ], reduced [ 2048, [ [ 3125, 0 ] ] ]
+reference system 10: group 240, signature [ 3072, [ [ 3125, 15360 ], [ 3125, 46080 ] ] ], reduced [ 3072, [ [ 3125, 0 ], [ 3125, 0 ] ] ]
+reference system 11: group 240, signature fail, reduced [ 9216, [ [ 3125, 0 ], [ 3125, 0 ] ] ]
+reference system 12: group 240, signature [ 18432, [ [ 3125, 46080 ] ] ], reduced [ 18432, [ [ 3125, 0 ] ] ]
+reference system 13: group 276, signature [ 192, [ [ 625, 124800 ], [ 625, 124800 ] ] ], reduced [ 192, [ [ 625, 124800 ], [ 625, 124800 ] ] ]
+reference system 14: group 276, signature [ 384, [ [ 625, 124800 ] ] ], reduced [ 384, [ [ 625, 124800 ] ] ]
+reference system 15: group 276, signature [ 384, [ [ 625, 124800 ] ] ], reduced [ 384, [ [ 625, 124800 ] ] ]
+reference system 16: group 276, signature [ 384, [ [ 625, 249600 ], [ 625, 249600 ] ] ], reduced [ 384, [ [ 625, 249600 ], [ 625, 249600 ] ] ]
+reference system 17: group 276, signature [ 576, [ [ 625, 374400 ], [ 625, 374400 ] ] ], reduced [ 576, [ [ 625, 374400 ], [ 625, 374400 ] ] ]
+reference system 18: group 276, signature [ 768, [ [ 625, 249600 ] ] ], reduced [ 768, [ [ 625, 249600 ] ] ]
+reference system 19: group 276, signature [ 1152, [ [ 625, 748800 ], [ 625, 748800 ] ] ], reduced [ 1152, [ [ 625, 748800 ], [ 625, 748800 ] ] ]
+reference system 20: group 276, signature [ 1152, [ [ 625, 374400 ] ] ], reduced [ 1152, [ [ 625, 374400 ] ] ]
+reference system 21: group 276, signature [ 1152, [ [ 625, 374400 ] ] ], reduced [ 1152, [ [ 625, 374400 ] ] ]
+reference system 22: group 276, signature [ 2304, [ [ 625, 748800 ] ] ], reduced [ 2304, [ [ 625, 748800 ] ] ]
+reference system 23: group 609, signature fail, reduced [ 16, [ [ 3125, 0 ], [ 3125, 0 ], [ 3125, 0 ] ] ]
+reference system 24: group 609, signature fail, reduced [ 32, [ [ 3125, 0 ], [ 3125, 0 ], [ 3125, 0 ] ] ]
+reference system 25: group 609, signature [ 32, [ [ 3125, 480 ], [ 3125, 960 ] ] ], reduced [ 32, [ [ 3125, 0 ], [ 3125, 0 ] ] ]
+reference system 26: group 609, signature [ 32, [ [ 3125, 480 ], [ 3125, 960 ] ] ], reduced [ 32, [ [ 3125, 0 ], [ 3125, 0 ] ] ]
+reference system 27: group 609, signature fail, reduced [ 64, [ [ 3125, 0 ], [ 3125, 0 ], [ 3125, 0 ] ] ]
+reference system 28: group 609, signature [ 64, [ [ 3125, 960 ], [ 3125, 1920 ] ] ], reduced [ 64, [ [ 3125, 0 ], [ 3125, 0 ] ] ]
+reference system 29: group 609, signature fail, reduced [ 64, [ [ 3125, 0 ], [ 3125, 0 ] ] ]
+reference system 30: group 609, signature [ 128, [ [ 3125, 1920 ], [ 3125, 3840 ] ] ], reduced [ 128, [ [ 3125, 0 ], [ 3125, 0 ] ] ]
+reference system 31: group 616, signature [ 48, [ [ 625, 31200 ], [ 3125, 1440 ] ] ], reduced [ 48, [ [ 625, 31200 ], [ 3125, 0 ] ] ]
+reference system 32: group 616, signature [ 96, [ [ 625, 62400 ], [ 3125, 2880 ] ] ], reduced [ 96, [ [ 625, 62400 ], [ 3125, 0 ] ] ]
+reference system 33: group 616, signature [ 96, [ [ 625, 62400 ], [ 3125, 2880 ] ] ], reduced [ 96, [ [ 625, 62400 ], [ 3125, 0 ] ] ]
+reference system 34: group 616, signature [ 96, [ [ 625, 62400 ], [ 3125, 2880 ] ] ], reduced [ 96, [ [ 625, 62400 ], [ 3125, 0 ] ] ]
+reference system 35: group 616, signature [ 192, [ [ 625, 124800 ], [ 3125, 5760 ] ] ], reduced [ 192, [ [ 625, 124800 ], [ 3125, 0 ] ] ]
+reference system 36: group 630, signature [ 4, [ [ 25, 120 ] ] ], reduced [ 4, [ [ 25, 120 ] ] ]
+reference system 37: group 630, signature fail, reduced [ 8, [ [ 25, 240 ], [ 3125, 0 ] ] ]
+reference system 38: group 630, signature [ 8, [ [ 25, 240 ] ] ], reduced [ 8, [ [ 25, 240 ] ] ]
+reference system 39: group 630, signature [ 16, [ [ 25, 480 ], [ 3125, 480 ] ] ], reduced [ 16, [ [ 25, 480 ], [ 3125, 0 ] ] ]
+reference system 40: group 630, signature [ 16, [ [ 25, 480 ] ] ], reduced [ 16, [ [ 25, 480 ] ] ]
+reference system 41: group 631, signature [ 4, [ [ 25, 120 ], [ 3125, 5120 ] ] ], reduced [ 4, [ [ 25, 120 ], [ 3125, 5120 ] ] ]
+reference system 42: group 631, signature [ 4, [ [ 25, 120 ], [ 3125, 320 ] ] ], reduced [ 4, [ [ 25, 120 ], [ 3125, 320 ] ] ]
+reference system 43: group 631, signature [ 4, [ [ 25, 120 ] ] ], reduced [ 4, [ [ 25, 120 ] ] ]
+reference system 44: group 631, signature [ 4, [ [ 125, 120 ], [ 3125, 120 ] ] ], reduced [ 4, [ [ 125, 0 ], [ 3125, 120 ] ] ]
+reference system 45: group 631, signature [ 4, [ [ 125, 120 ], [ 3125, 5120 ] ] ], reduced [ 4, [ [ 125, 0 ], [ 3125, 5120 ] ] ]
+reference system 46: group 631, signature [ 4, [ [ 125, 120 ], [ 3125, 30720 ] ] ], reduced [ 4, [ [ 125, 0 ], [ 3125, 30720 ] ] ]
+reference system 47: group 631, signature [ 4, [ [ 125, 120 ], [ 3125, 1920 ] ] ], reduced [ 4, [ [ 125, 0 ], [ 3125, 1920 ] ] ]
+reference system 48: group 631, signature [ 4, [ [ 125, 120 ], [ 3125, 720 ] ] ], reduced [ 4, [ [ 125, 0 ], [ 3125, 720 ] ] ]
+reference system 49: group 631, signature [ 4, [ [ 125, 120 ], [ 3125, 320 ] ] ], reduced [ 4, [ [ 125, 0 ], [ 3125, 320 ] ] ]
+reference system 50: group 631, signature [ 8, [ [ 25, 240 ], [ 3125, 240 ] ] ], reduced [ 8, [ [ 25, 240 ], [ 3125, 240 ] ] ]
+reference system 51: group 631, signature [ 8, [ [ 25, 240 ], [ 3125, 240 ] ] ], reduced [ 8, [ [ 25, 240 ], [ 3125, 240 ] ] ]
+reference system 52: group 631, signature [ 8, [ [ 25, 240 ], [ 3125, 10240 ] ] ], reduced [ 8, [ [ 25, 240 ], [ 3125, 10240 ] ] ]
+reference system 53: group 631, signature [ 8, [ [ 25, 240 ], [ 3125, 61440 ] ] ], reduced [ 8, [ [ 25, 240 ], [ 3125, 61440 ] ] ]
+reference system 54: group 631, signature [ 8, [ [ 25, 240 ], [ 3125, 3840 ] ] ], reduced [ 8, [ [ 25, 240 ], [ 3125, 3840 ] ] ]
+reference system 55: group 631, signature [ 8, [ [ 25, 240 ], [ 3125, 1440 ] ] ], reduced [ 8, [ [ 25, 240 ], [ 3125, 1440 ] ] ]
+reference system 56: group 631, signature [ 8, [ [ 25, 240 ], [ 3125, 640 ] ] ], reduced [ 8, [ [ 25, 240 ], [ 3125, 640 ] ] ]
+reference system 57: group 631, signature [ 8, [ [ 25, 240 ] ] ], reduced [ 8, [ [ 25, 240 ] ] ]
+reference system 58: group 631, signature [ 8, [ [ 125, 240 ], [ 3125, 240 ] ] ], reduced [ 8, [ [ 125, 0 ], [ 3125, 240 ] ] ]
+reference system 59: group 631, signature [ 8, [ [ 125, 240 ], [ 3125, 10240 ] ] ], reduced [ 8, [ [ 125, 0 ], [ 3125, 10240 ] ] ]
+reference system 60: group 631, signature [ 8, [ [ 125, 240 ], [ 3125, 61440 ] ] ], reduced [ 8, [ [ 125, 0 ], [ 3125, 61440 ] ] ]
+reference system 61: group 631, signature [ 8, [ [ 125, 240 ], [ 3125, 3840 ] ] ], reduced [ 8, [ [ 125, 0 ], [ 3125, 3840 ] ] ]
+reference system 62: group 631, signature [ 8, [ [ 125, 240 ], [ 3125, 1440 ] ] ], reduced [ 8, [ [ 125, 0 ], [ 3125, 1440 ] ] ]
+reference system 63: group 631, signature [ 8, [ [ 125, 240 ], [ 3125, 640 ] ] ], reduced [ 8, [ [ 125, 0 ], [ 3125, 640 ] ] ]
+reference system 64: group 631, signature [ 16, [ [ 25, 480 ], [ 3125, 480 ] ] ], reduced [ 16, [ [ 25, 480 ], [ 3125, 480 ] ] ]
+reference system 65: group 631, signature [ 16, [ [ 25, 480 ], [ 3125, 480 ] ] ], reduced [ 16, [ [ 25, 480 ], [ 3125, 480 ] ] ]
+reference system 66: group 631, signature [ 16, [ [ 25, 480 ], [ 3125, 20480 ] ] ], reduced [ 16, [ [ 25, 480 ], [ 3125, 20480 ] ] ]
+reference system 67: group 631, signature [ 16, [ [ 25, 480 ], [ 3125, 122880 ] ] ], reduced [ 16, [ [ 25, 480 ], [ 3125, 122880 ] ] ]
+reference system 68: group 631, signature [ 16, [ [ 25, 480 ], [ 3125, 7680 ] ] ], reduced [ 16, [ [ 25, 480 ], [ 3125, 7680 ] ] ]
+reference system 69: group 631, signature [ 16, [ [ 25, 480 ], [ 3125, 2880 ] ] ], reduced [ 16, [ [ 25, 480 ], [ 3125, 2880 ] ] ]
+reference system 70: group 631, signature [ 16, [ [ 25, 480 ], [ 3125, 1280 ] ] ], reduced [ 16, [ [ 25, 480 ], [ 3125, 1280 ] ] ]
+reference system 71: group 631, signature [ 16, [ [ 125, 480 ], [ 3125, 480 ] ] ], reduced [ 16, [ [ 125, 0 ], [ 3125, 480 ] ] ]
+reference system 72: group 631, signature [ 16, [ [ 125, 480 ], [ 3125, 20480 ] ] ], reduced [ 16, [ [ 125, 0 ], [ 3125, 20480 ] ] ]
+reference system 73: group 631, signature [ 16, [ [ 125, 480 ], [ 3125, 122880 ] ] ], reduced [ 16, [ [ 125, 0 ], [ 3125, 122880 ] ] ]
+reference system 74: group 631, signature [ 16, [ [ 125, 480 ], [ 3125, 7680 ] ] ], reduced [ 16, [ [ 125, 0 ], [ 3125, 7680 ] ] ]
+reference system 75: group 631, signature [ 16, [ [ 125, 480 ], [ 3125, 2880 ] ] ], reduced [ 16, [ [ 125, 0 ], [ 3125, 2880 ] ] ]
+reference system 76: group 631, signature [ 16, [ [ 125, 480 ], [ 3125, 1280 ] ] ], reduced [ 16, [ [ 125, 0 ], [ 3125, 1280 ] ] ]
+reference system 77: group 631, signature [ 16, [ [ 25, 480 ] ] ], reduced [ 16, [ [ 25, 480 ] ] ]
+    (group identified by isomorphism tests among the candidates [ 632, 633, 634 ]: [ 632 ])
+reference system 78: group 632, signature [ 4, [ [ 25, 120 ] ] ], reduced [ 4, [ [ 25, 120 ] ] ]
+    (group identified by isomorphism tests among the candidates [ 632, 633, 634 ]: [ 632 ])
+reference system 79: group 632, signature [ 8, [ [ 25, 240 ], [ 3125, 240 ] ] ], reduced [ 8, [ [ 25, 240 ], [ 3125, 0 ] ] ]
+reference system 80: group 632, signature [ 8, [ [ 25, 240 ] ] ], reduced [ 8, [ [ 25, 240 ] ] ]
+    (group identified by isomorphism tests among the candidates [ 632, 633, 634 ]: [ 632 ])
+reference system 81: group 632, signature [ 16, [ [ 25, 480 ], [ 3125, 480 ] ] ], reduced [ 16, [ [ 25, 480 ], [ 3125, 0 ] ] ]
+    (group identified by isomorphism tests among the candidates [ 632, 633, 634 ]: [ 632 ])
+reference system 82: group 632, signature [ 16, [ [ 25, 480 ] ] ], reduced [ 16, [ [ 25, 480 ] ] ]
+    (group identified by isomorphism tests among the candidates [ 632, 633, 634 ]: [ 633 ])
+reference system 83: group 633, signature [ 4, [ [ 25, 120 ] ] ], reduced [ 4, [ [ 25, 120 ] ] ]
+    (group identified by isomorphism tests among the candidates [ 632, 633, 634 ]: [ 633 ])
+reference system 84: group 633, signature [ 8, [ [ 25, 240 ], [ 3125, 240 ] ] ], reduced [ 8, [ [ 25, 240 ], [ 3125, 0 ] ] ]
+reference system 85: group 633, signature [ 8, [ [ 25, 240 ] ] ], reduced [ 8, [ [ 25, 240 ] ] ]
+    (group identified by isomorphism tests among the candidates [ 632, 633, 634 ]: [ 633 ])
+reference system 86: group 633, signature [ 16, [ [ 25, 480 ], [ 3125, 480 ] ] ], reduced [ 16, [ [ 25, 480 ], [ 3125, 0 ] ] ]
+    (group identified by isomorphism tests among the candidates [ 632, 633, 634 ]: [ 633 ])
+reference system 87: group 633, signature [ 16, [ [ 25, 480 ] ] ], reduced [ 16, [ [ 25, 480 ] ] ]
+    (group identified by isomorphism tests among the candidates [ 632, 633, 634 ]: [ 634 ])
+reference system 88: group 634, signature [ 4, [ [ 25, 120 ] ] ], reduced [ 4, [ [ 25, 120 ] ] ]
+    (group identified by isomorphism tests among the candidates [ 632, 633, 634 ]: [ 634 ])
+reference system 89: group 634, signature [ 8, [ [ 25, 240 ], [ 3125, 240 ] ] ], reduced [ 8, [ [ 25, 240 ], [ 3125, 0 ] ] ]
+reference system 90: group 634, signature [ 8, [ [ 25, 240 ] ] ], reduced [ 8, [ [ 25, 240 ] ] ]
+    (group identified by isomorphism tests among the candidates [ 632, 633, 634 ]: [ 634 ])
+reference system 91: group 634, signature [ 16, [ [ 25, 480 ], [ 3125, 480 ] ] ], reduced [ 16, [ [ 25, 480 ], [ 3125, 0 ] ] ]
+reference system 92: group 634, signature [ 16, [ [ 25, 480 ] ] ], reduced [ 16, [ [ 25, 480 ] ] ]
+reference system 93: group 636, signature [ 4, [ [ 25, 120 ] ] ], reduced [ 4, [ [ 25, 120 ] ] ]
+reference system 94: group 639, signature [ 4, [ [ 25, 120 ] ] ], reduced [ 4, [ [ 25, 120 ] ] ]
+    (group identified by isomorphism tests among the candidates [ 640, 641, 642 ]: [ 640 ])
+reference system 95: group 640, signature [ 4, [ [ 25, 120 ] ] ], reduced [ 4, [ [ 25, 120 ] ] ]
+    (group identified by isomorphism tests among the candidates [ 640, 641, 642 ]: [ 641 ])
+reference system 96: group 641, signature [ 4, [ [ 25, 120 ] ] ], reduced [ 4, [ [ 25, 120 ] ] ]
+    (group identified by isomorphism tests among the candidates [ 640, 641, 642 ]: [ 642 ])
+reference system 97: group 642, signature [ 4, [ [ 25, 120 ] ] ], reduced [ 4, [ [ 25, 120 ] ] ]
+reference system 98: group 643, signature fail, reduced [ 8, [ [ 3125, 0 ], [ 3125, 0 ] ] ]
+reference system 99: group 643, signature fail, reduced [ 16, [ [ 3125, 0 ], [ 3125, 0 ] ] ]
+reference system 100: group 643, signature fail, reduced [ 16, [ [ 3125, 0 ], [ 3125, 0 ] ] ]
+reference system 101: group 643, signature fail, reduced [ 16, [ [ 3125, 0 ], [ 3125, 0 ] ] ]
+reference system 102: group 643, signature fail, reduced [ 16, [ [ 3125, 0 ], [ 3125, 0 ] ] ]
+group 240: 12 reference systems, 12 systems of the pipeline, reduced signatures equal: true
+group 276: 10 reference systems, 10 systems of the pipeline, full signatures equal: true
+group 609: 8 reference systems, 8 systems of the pipeline, reduced signatures equal: true
+group 616: 5 reference systems, 5 systems of the pipeline, full signatures equal: true
+group 630: 5 reference systems, 5 systems of the pipeline, reduced signatures equal: true
+group 631: 37 reference systems, 37 systems of the pipeline, full signatures equal: true
+group 632: 5 reference systems, 5 systems of the pipeline, full signatures equal: true
+group 633: 5 reference systems, 5 systems of the pipeline, full signatures equal: true
+group 634: 5 reference systems, 5 systems of the pipeline, full signatures equal: true
+group 636: 1 reference systems, 1 systems of the pipeline, full signatures equal: true
+group 639: 1 reference systems, 1 systems of the pipeline, full signatures equal: true
+group 640: 1 reference systems, 1 systems of the pipeline, full signatures equal: true
+group 641: 1 reference systems, 1 systems of the pipeline, full signatures equal: true
+group 642: 1 reference systems, 1 systems of the pipeline, full signatures equal: true
+group 643: 5 reference systems, 5 systems of the pipeline, reduced signatures equal: true
+reference systems whose signature is not determined (an automizer of a non-abelian subgroup): [ 1, 2, 3, 11, 23, 24, 27, 29, 37, 98, 99, 100, 101, 102 ]
+systems compared with full signatures: 72, with reduced signatures: 30; all equal: true

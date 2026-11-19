@@ -122,14 +122,21 @@ wrapper /usr/local/bin/gap).
 
 ## To do
 
-1. Validation of order 5^6: the signature comparison with PS
-   (`scripts/compare56_fg.sh`, 6 GB, started 19 Nov 17:28 ->
-   validation/5_6/compare_ps.txt), then Stage 2 of the other 79 survivors of
-   Stage 1b of order 5^6 (`scripts/validation56.sh`; remove
-   logs/pause_validation56); adjust the validation sentence of Section 5 of
-   the addendum to what has been checked.
-2. `RESULTS.md`, `README.md` (final numbers).
-3. Commit and push regularly (branch claude/order57), PR + merge via the API.
+* 19 Nov 18:24: validation of order 5^6 complete: Stage 2 on all 94
+  survivors of Stage 1b (1.1 h): systems exactly on the 15 groups of PS, 102
+  systems.  Signatures (`scripts/compare56_full.g`, 18:40): equal for all
+  groups of order 5^3, 5^4, 5^5 (full) and 5^6 (full for 72 systems,
+  reduced for 30 on 240, 609, 630, 643); the groups of the reference systems
+  on 632-634 and 640-642 identified by isomorphism tests.  compare_ps.g:
+  automizer orders now via permutations of the elements of E (the groups of
+  mappings exceeded 6 GB).  Section 5 of the addendum says exactly this.
+
+## To do
+
+1. Nothing for the classification.  Possible: full signatures for the 30
+   reference systems of order 5^6 whose non-abelian automizers are not read
+   off (the stored generators of E are not a pc sequence in a known order).
+2. Commit and push regularly (branch claude/order57), PR + merge via the API.
 
 ## Stage 2: notes (18 Nov)
 
