@@ -1,0 +1,16 @@
+FS_LIFT_COMPARE := true;
+T0 := Runtime();
+pr := function( arg ) Print( "#C ", Runtime() - T0, " ms, live ", GasmanStatistics().full.livekb, " kB: " ); CallFuncList( Print, arg ); Print( "\n" ); end;
+S := PcGroupCode( 7801237662396669783671835945569648969607872040687393, 3^9 );
+cheap := FS38_Cheap( S );
+P := First( List( cheap.cands, c -> c.E ), E -> Size( E ) = 6561 );
+h := FS_AutHandle( P );
+outd := FS_OutData( P );
+Mbar := outd.Mbar;
+T := FS_AutSubgroup( h, FS_AutomizerGenerators( S, P ) );
+Tbar := Image( outd.q, T );
+tb := First( GeneratorsOfGroup( Tbar ), g -> not IsOne( g ) );
+pr( "Out(P) of order ", Size( Mbar ) );
+res := FS_CyclicClosures( Mbar, 3, tb );
+pr( "FS_CyclicClosures: ", Length( res ), " closures, orders ", List( res, Size ), "; ", FS_LIFT_STATS );
+QUIT;

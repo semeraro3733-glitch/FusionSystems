@@ -68,9 +68,22 @@ worker() {
     mkdir "$LK" 2>/dev/null || continue
     echo $$ > "$LK/pid"
     if pgrep -f "FS39_RunStage2\\( \"pc2fibre\", 0, $i \\)" > /dev/null || [ -s "logs/stage2_${L}_result.log" ]; then rm -rf "$LK"; continue; fi
-    timeout "$TLIMIT" gap -q -b -o "$MEM" -l ";$DIR/../gap" scripts/stage2.g \
-        -c 'SetInfoLevel( InfoFusionSystems, 1 ); FS39_RunStage2( "pc2fibre", 0, '"$i"' ); QUIT;' > "logs/stage2_${L}.run" 2>&1 < /dev/null
-    rc=$?
+    # (a run that ends without a result but got further in its Borel loop, i.e. wrote more
+    # checkpoint entries, because it reached the memory limit after many Borel subgroups or the
+    # time limit, is started again at once: it continues from its checkpoint; 19 November 2026)
+    while :; do
+      before=$(grep -c '^E ' "logs/stage2_${L}_ckpt.txt" 2>/dev/null); before=${before:-0}
+      timeout "$TLIMIT" gap -q -b -o "$MEM" -l ";$DIR/../gap" scripts/stage2.g \
+          -c 'SetInfoLevel( InfoFusionSystems, 1 ); FS39_RunStage2( "pc2fibre", 0, '"$i"' ); QUIT;' > "logs/stage2_${L}.run" 2>&1 < /dev/null
+      rc=$?
+      [ -s "logs/stage2_${L}_result.log" ] && break
+      after=$(grep -c '^E ' "logs/stage2_${L}_ckpt.txt" 2>/dev/null); after=${after:-0}
+      if [ "$after" -ge $((before + 20)) ] && { [ $rc = 124 ] || grep -q "reached the pre-set memory limit" "logs/stage2_${L}.run" 2>/dev/null; }; then
+        echo "$L;rc=$rc;resumed from the checkpoint ($before -> $after Borel subgroups) $(date -u)" >> logs/stage2_resumed.txt
+        continue
+      fi
+      break
+    done
     if [ ! -s "logs/stage2_${L}_result.log" ]; then
       echo "$L;rc=$rc;$(tail -n 1 "logs/stage2_${L}.log" 2>/dev/null | cut -c1-120)" >> logs/stage2_unfinished.txt
       # deferred (10g) if GAP reached its own memory limit, or if the process was killed from
