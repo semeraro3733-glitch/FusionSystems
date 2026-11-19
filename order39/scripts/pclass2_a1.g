@@ -45,10 +45,13 @@
 ##  (From 19 November 2026.)
 ##
 
+# used by FS39_Stage2Candidates (scripts/tables27.g) when true
+if not IsBound( FS39_USE_A1 ) then FS39_USE_A1 := true; fi;
+
 # the t-closures of the matrix tm in GL(m, 3) (one per C(tm)-class), as lists of matrices
 # containing tm, from the tables of ../order38; [] if there is none, fail if not tabulated
 FS39_ClosuresInGL := function( tm )
-    local m, F, one, row, g, gmat, res, H, K, Tp, Tm;
+    local m, F, one, row, g, gmat, res, H, K, Tp, Tm, n, Ctp, reps;
     F := GF( 3 ); m := Length( tm ); one := IdentityMat( m, F );
     if m < 2 or m > 6 or not IsBound( FS38_GLTables[m] ) then return fail; fi;
     Tm := Group( [ tm ], one );
@@ -71,7 +74,18 @@ FS39_ClosuresInGL := function( tm )
             K := NormalClosure( H, Tm );
             if not ForAny( res, L -> Size( L ) = Size( K ) and L = K ) then Add( res, K ); fi;
         od;
-        return List( res, K -> Concatenation( [ tm ], GeneratorsOfGroup( K ) ) );
+        # the tables list the candidates up to N(T)-conjugacy: with an element n inverting tm, the
+        # closures up to C(tm)-conjugacy are the K and K^n, up to C(tm)-conjugacy
+        n := RepresentativeAction( FS38_GLGroups[m], ImageElm( FS38_GLIso[m], tm ), ImageElm( FS38_GLIso[m], tm^-1 ) );
+        if n = fail then Error( "FS39_ClosuresInGL: no element inverting t" ); fi;
+        n := PreImagesRepresentative( FS38_GLIso[m], n );
+        Ctp := Centralizer( FS38_GLGroups[m], ImageElm( FS38_GLIso[m], tm ) );
+        res := Concatenation( res, List( res, K -> K^n ) );
+        reps := [];
+        for K in res do
+            if not ForAny( reps, L -> Size( L ) = Size( K ) and IsConjugate( Ctp, Image( FS38_GLIso[m], L ), Image( FS38_GLIso[m], K ) ) ) then Add( reps, K ); fi;
+        od;
+        return List( reps, K -> Concatenation( [ tm ], GeneratorsOfGroup( K ) ) );
     od;
     if m <= 4 then return []; fi;     # (complete tables: T is not admissible)
     return fail;
@@ -80,7 +94,7 @@ end;
 FS39_PClass2A1Closures := function( S, P )
     local F, h, outd, pcS, t, Om, pcOm, m, phiP, phiRows, f, tm, one, K0s, iso, Ct, ctgens, PhiSp, orb, reps, i, j, x, y, g,
           Y, K0, CK, K1s, K1, key, pcV, comp, cs, r, gensP, imgsOf, mkAut, Ugens, U, Kt, G, Ubar, Gbar, tP, tb, comps, Kc, tc,
-          u, res, w, v, k, a, cnt, HO, K1p, u0, KG, iso1, rels, ns, zw, Z1, B1, B1b, H1, im, coeffs, zs, vs, ok;
+          u, res, w, v, k, a, cnt, HO, K1p, Ctm, GPhi, u0, KG, iso1, rels, ns, zw, Z1, B1, B1b, H1, im, coeffs, zs, vs, ok;
     if PClassPGroup( S ) <> 2 or Size( S ) / Size( P ) <> 3 or not IsNormal( S, P ) then return fail; fi;
     if IsElementaryAbelian( P ) then return fail; fi;
     F := GF( 3 );
@@ -125,46 +139,50 @@ FS39_PClass2A1Closures := function( S, P )
         od;
     fi;
     Info( InfoFusionSystems, 2, "pclass2_a1.g: orbit of Phi(P) under C(t) of length ", Length( orb ) );
-    # K_1 = g K_0 g^-1 for the g with PhiSp g <= C_Omega(K_0) (row convention: then K_1 fixes PhiSp pointwise)
+    h := FS_AutHandle( P );
+    outd := FS_OutData( P );
+    Info( InfoFusionSystems, 2, "pclass2_a1.g: |Out(P)| = ", Size( outd.Mbar ) );
+    tP := FS_AutSubgroup( h, [ ConjugatorAutomorphismNC( P, t ) ] );
+    tP := First( GeneratorsOfGroup( tP ), x -> not IsOne( x ) );
+    # G_Phi = the stabilizer of Phi(P) in C(tm), and H = the restriction to Omega of C_{Aut(P)}(t),
+    # a subgroup of G_Phi.  The t-closures on Omega fixing Phi(P) pointwise are the g K_0 g^-1 (row
+    # convention) with g in C(tm) and PhiSp g <= C_Omega(K_0); with the transversal element r of the
+    # orbit point Y = PhiSp g, g lies in G_Phi r, so they are the G_Phi-conjugates of the K_1 = r K_0
+    # r^-1 for the orbit points Y <= C_Omega(K_0).  Up to conjugation by H (conjugate closures on
+    # Omega give closures conjugate under C_{Aut(P)}(t)) they are the s K_1 s^-1 for s in a set of
+    # representatives of the double cosets H \ G_Phi / N_{G_Phi}(K_1), K_1 up to G_Phi-conjugacy.
+    Ctm := Group( ctgens, one );
+    if f > 0 then GPhi := Stabilizer( Ctm, PhiSp, OnSubspacesByCanonicalBasis ); else GPhi := Ctm; fi;
+    HO := Group( List( GeneratorsOfGroup( Centralizer( h.model, tP ) ), x -> ImmutableMatrix( F,
+              List( pcOm, w -> ExponentsOfPcElement( pcOm, ImagesRepresentative( h.from( x ), w ) ) ) * One( F ) ) ), one );
+    if not IsSubgroup( GPhi, HO ) then Error( "pclass2_a1.g: the restriction of C_Aut(P)(t) is not in G_Phi" ); fi;
+    Info( InfoFusionSystems, 2, "pclass2_a1.g: |G_Phi| = ", Size( GPhi ), ", |H| = ", Size( HO ) );
     K1s := [];
     for K0 in K0s do
         CK := NullspaceMat( TransposedMat( Concatenation( List( K0, M -> TransposedMat( M - one ) ) ) ) );
         CK := List( CK, ShallowCopy );
+        K1p := [];      # the K_1 for this K_0, up to G_Phi-conjugacy
         for j in [ 1 .. Length( orb ) ] do
             if f > 0 and RankMat( Concatenation( CK, orb[j] ) ) > Length( CK ) then continue; fi;
             g := reps[j];
             K1 := List( K0, M -> ImmutableMatrix( F, g * M * g^-1 ) );
             if K1[1] <> tm then Error( "pclass2_a1.g: t is not the first generator" ); fi;
-            if f > 0 and ForAny( K1, M -> PhiSp * M <> PhiSp ) then Error( "pclass2_a1.g: Phi(P) is not fixed" ); fi;
             if ForAny( K1, M -> f > 0 and ForAny( PhiSp, v -> v * M <> v ) ) then Error( "pclass2_a1.g: Phi(P) is not fixed pointwise" ); fi;
-            if not ForAny( K1s, L -> Group( L ) = Group( K1 ) ) then Add( K1s, K1 ); fi;
+            if not ForAny( K1p, L -> IsConjugate( GPhi, Group( L, one ), Group( K1, one ) ) ) then Add( K1p, K1 ); fi;
+        od;
+        for K1 in K1p do
+            for x in DoubleCosetRepsAndSizes( GPhi, HO, Normalizer( GPhi, Group( K1, one ) ) ) do
+                g := x[1];
+                Add( K1s, List( K1, M -> ImmutableMatrix( F, g * M * g^-1 ) ) );
+            od;
         od;
     od;
     if Length( K1s ) = 0 then
         Info( InfoFusionSystems, 1, "pclass2_a1.g: no t-closure on Omega fixes Phi(P) pointwise: P is not essential" );
         return [];
     fi;
+    Info( InfoFusionSystems, 2, "pclass2_a1.g: ", Length( K1s ), " closures on Omega fixing Phi(P) pointwise, up to C_Aut(P)(t)" );
     # lifting to Aut(P): generators Omega (pcOm) and representatives c_j of a basis of P/Omega
-    Info( InfoFusionSystems, 2, "pclass2_a1.g: ", Length( K1s ), " closures on Omega fixing Phi(P) pointwise" );
-    h := FS_AutHandle( P );
-    outd := FS_OutData( P );
-    Info( InfoFusionSystems, 2, "pclass2_a1.g: |Out(P)| = ", Size( outd.Mbar ) );
-    tP := FS_AutSubgroup( h, [ ConjugatorAutomorphismNC( P, t ) ] );
-    tP := First( GeneratorsOfGroup( tP ), x -> not IsOne( x ) );
-    # the K_1 up to conjugation by the restriction to Omega of C_{Aut(P)}(t) (conjugate K_1 give
-    # closures conjugate under C_{Aut(P)}(t), so one of each class suffices)
-    if Length( K1s ) > 1 then
-        HO := List( GeneratorsOfGroup( Centralizer( h.model, tP ) ), x -> ImmutableMatrix( F,
-                  List( pcOm, w -> ExponentsOfPcElement( pcOm, ImagesRepresentative( h.from( x ), w ) ) ) * One( F ) ) );
-        HO := Image( iso, Group( HO, one ) );
-        K1p := List( K1s, K1 -> Image( iso, Group( K1, one ) ) );
-        reps := [];
-        for i in [ 1 .. Length( K1s ) ] do
-            if not ForAny( reps, j -> Size( K1p[j] ) = Size( K1p[i] ) and IsConjugate( HO, K1p[j], K1p[i] ) ) then Add( reps, i ); fi;
-        od;
-        K1s := K1s{ reps };
-        Info( InfoFusionSystems, 2, "pclass2_a1.g: ", Length( K1s ), " of them up to C_Aut(P)(t)" );
-    fi;
     pcV := InducedPcgs( Pcgs( S ), P ) mod InducedPcgs( Pcgs( S ), Om );
     cs := AsList( pcV );
     r := Length( cs );
