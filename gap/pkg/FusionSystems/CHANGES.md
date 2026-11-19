@@ -1,5 +1,39 @@
 # Changes of the GAP package FusionSystems
 
+## 1.2.3 (19 November 2026)
+
+* **Closure candidates without the subgroup lattice of a Hall subgroup.**
+  For a closure K whose normalizer R in W = N_{Aut(P)}(T) has more than
+  `FS_Options.closureCosetBound` cosets in W,
+  `FS_MaxenoughClosureCandidates` gave up for all closures, and
+  `FS_CandidatesFromClosures` then computed all classes of subgroups of a
+  Hall p'-subgroup of R in the permutation model of Aut(P).  For the group
+  `pc2fibre.298` of `order39` (order 3^9) a closure with 1594323 cosets and
+  a Hall subgroup of order 2^10 in degree 6558 filled 4 GB at the 24th of
+  746 Borel subgroups, although only the 35 classes of subgroups of order 2
+  were needed, and the closure gives no candidate at all.  Two changes:
+  `FS_MaxenoughClosureCandidates` skips such a closure when no
+  W-conjugate of N_K(T) lies in Aut_B(P) (`FS_ClosureMeetsAutB`; a
+  candidate A = K^w Y has N_A(T) >= N_K(T)^w), and `FS_HallClassesOfSizes`
+  computes the classes of subgroups of the Hall subgroup only for the
+  orders needed, size by size in an isomorphic pc group
+  (`SubgroupsSolvableGroup` with `ExactSizeConsiderFunction`).  The
+  candidates are the same.  Checked by computing every call of
+  `FS_BorelCompatibleCandidates` with closure candidates with both versions
+  (old and new code, closure caches cleared before each) and comparing the
+  candidate lists as sets: SmallGroup(7^6,794) (122 calls; the 79 systems
+  have the same descriptions as before) and SmallGroup(7^6,780) (269 calls;
+  8 systems, each isomorphic to one of the 8 stored ones, although
+  `StructureDescription` names some automizers differently from run to
+  run); and with `FS_Options.closureCosetBound` lowered to 100, so that both
+  versions leave the coset method much more often: SmallGroup(7^6,794) (122
+  calls; the old version took the fallback 30 times, the new one 11 times,
+  the other 19 closures being skipped by `FS_ClosureMeetsAutB`; the same 79
+  systems) and the first 23 Borel subgroups of `pc2fibre.298` (85 calls).
+  No list differed.  `FS_HallClassesOfSizes` was also compared with the
+  whole lattice, size by size, for seven soluble groups.  `pc2fibre.298`
+  now finishes its 746 Borel subgroups in 14 minutes in less than 1 GB.
+
 ## 1.2.2 (18 November 2026)
 
 * **t-closures from the subnormal closure of t.**  `FS_CyclicClosures`

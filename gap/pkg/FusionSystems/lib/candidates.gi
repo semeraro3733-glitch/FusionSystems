@@ -1014,11 +1014,10 @@ InstallGlobalFunction( FS_CandidatesFromClosures, function( arg )
                 od;
             else
                 if IsSolvableGroup( R ) then
-                    if not IsBound( d.hall ) then
-                        d.hall := HallSubgroup( R, Difference( PrimeDivisors( Size( R ) ), [ p ] ) );
-                        d.hallcls := List( ConjugacyClassesSubgroups( d.hall ), Representative );
-                    fi;
-                    lat := d.hallcls;
+                    # (the subgroups of a Hall p'-subgroup of the orders allowed
+                    # by some Res, FS_HallClassesOfSizes)
+                    lat := FS_HallClassesOfSizes( d, p, Filtered( DivisorsInt( Size( R ) ),
+                               n -> n mod p <> 0 and ForAny( restr, Res -> Size( Res ) mod ( Size( T ) * n ) = 0 ) ) );
                 else
                     lat := List( ConjugacyClassesSubgroups( LatticeByCyclicExtension( R, function( U ) return Size( U ) mod p <> 0
                                and ForAny( restr, Res -> Size( Res ) mod ( Size( T ) * Size( U ) ) = 0 ); end ) ), Representative );
@@ -1036,17 +1035,14 @@ InstallGlobalFunction( FS_CandidatesFromClosures, function( arg )
             if IsSolvableGroup( R ) then
                 # every p'-subgroup lies in a Hall p'-subgroup (all conjugate):
                 # the subgroups of one Hall p'-subgroup suffice (up to
-                # conjugacy in R; W-conjugates are considered by the caller)
-                if not IsBound( d.hall ) then
-                    d.hall := HallSubgroup( R, Difference( PrimeDivisors( Size( R ) ), [ p ] ) );
-                    d.hallcls := List( ConjugacyClassesSubgroups( d.hall ), Representative );
-                fi;
+                # conjugacy in R; W-conjugates are considered by the caller),
+                # and only those of the orders needed (FS_HallClassesOfSizes)
                 if maxenough then
-                    Qs := Filtered( d.hallcls, Q -> Size( Q ) = m );
+                    Qs := FS_HallClassesOfSizes( d, p, [ m ] );
                 elif bound <> fail then
-                    Qs := Filtered( d.hallcls, Q -> Size( Q ) <= bound );
+                    Qs := FS_HallClassesOfSizes( d, p, Filtered( DivisorsInt( Size( R ) ), n -> n mod p <> 0 and n <= bound ) );
                 else
-                    Qs := d.hallcls;
+                    Qs := FS_HallClassesOfSizes( d, p, Filtered( DivisorsInt( Size( R ) ), n -> n mod p <> 0 ) );
                 fi;
             elif maxenough and m = 1 then
                 Qs := [ TrivialSubgroup( R ) ];
@@ -1173,7 +1169,7 @@ end );
 ##  FS_Options.closureCosetBound.
 ##
 InstallGlobalFunction( FS_MaxenoughClosureCandidates, function( F0, P, closures )
-    local p, h, M, T, AutB, W, res, K, d, imgs, i, w, A;
+    local p, h, M, T, AutB, W, res, K, d, imgs, i, w, A, skip;
     p := F0!.p;
     h := FS_AutHandle( P );
     M := h.model;
@@ -1185,6 +1181,14 @@ InstallGlobalFunction( FS_MaxenoughClosureCandidates, function( F0, P, closures 
         W := Normalizer( M, T );
         h.closureNT := rec( T := T, W := W );
     fi;
+    # (closures with too many cosets for the coset action: if N_K(T) has no
+    # W-conjugate in Aut_B(P), then K gives no candidate, since N_A(T)
+    # contains N_K(T)^w for A = K^w Y, and K is skipped; otherwise fail is
+    # returned as before.  Without this test, a closure with 1594323 cosets
+    # and no candidate (a group of order 3^9, pc2fibre.298 of ../order39)
+    # went to FS_CandidatesFromClosures, where the subgroup lattice of a
+    # Hall subgroup filled the memory.)
+    skip := [];
     for K in closures do
         if Size( K ) = Size( T ) then continue; fi;
         if not IsSubset( K, T ) then Error( "FS_MaxenoughClosureCandidates: T is not contained in the closure" ); fi;
@@ -1195,7 +1199,11 @@ InstallGlobalFunction( FS_MaxenoughClosureCandidates, function( F0, P, closures 
             SetFSClosureData( K, d );
         fi;
         if not IsBound( d.NKT ) then d.NKT := Normalizer( K, T ); fi;
-        if Index( W, d.R ) > FS_Options.closureCosetBound then return fail; fi;
+        if Index( W, d.R ) > FS_Options.closureCosetBound then
+            if FS_ClosureMeetsAutB( h, d.NKT, T, AutB ) then return fail; fi;
+            Add( skip, K );
+            continue;
+        fi;
         if not IsBound( d.cosets ) then
             d.cosets := rec( tr := RightTransversal( W, d.R ) );
             d.cosets.hom := ActionHomomorphism( W, d.cosets.tr, OnRight );
@@ -1205,6 +1213,7 @@ InstallGlobalFunction( FS_MaxenoughClosureCandidates, function( F0, P, closures 
     res := [];
     for K in closures do
         if Size( K ) = Size( T ) then continue; fi;
+        if ForAny( skip, X -> IsIdenticalObj( X, K ) ) then continue; fi;
         d := FSClosureData( K );
         if Size( AutB ) mod Size( d.NKT ) <> 0 then continue; fi;
         imgs := List( GeneratorsOfGroup( AutB ), g -> ImagesRepresentative( d.cosets.hom, g ) );
@@ -1235,6 +1244,80 @@ InstallGlobalFunction( FS_MaxenoughClosureCandidates, function( F0, P, closures 
         od;
     od;
     Info( InfoFusionSystems, 2, "FS_MaxenoughClosureCandidates: ", Length( closures ), " closures, ", Length( res ), " candidates with N_A(T) = Aut_B(P)" );
+    return res;
+end );
+
+#############################################################################
+##
+#F  FS_ClosureMeetsAutB( <h>, <NKT>, <T>, <AutB> )
+##
+##  h the handle of Aut(P) with h.closureNT = rec( T, W ), W = N_{Aut(P)}(T);
+##  NKT = N_K(T) for a closure K; AutB = Aut_B(P) (T is normal in AutB).
+##  Whether some W-conjugate of NKT lies in AutB: a necessary condition for
+##  a candidate A with O^{p'}(A) = K^w (w in W) and N_A(T) = AutB, since
+##  N_A(T) contains N_{K^w}(T) = NKT^w.  The subgroups Z of AutB with
+##  T <= Z and |Z| = |NKT| are taken up to AutB-conjugacy (AutB <= W), from
+##  the subgroups of AutB/T.
+##
+InstallGlobalFunction( FS_ClosureMeetsAutB, function( h, NKT, T, AutB )
+    local W, Zs, hom, Z, inv;
+    W := h.closureNT.W;
+    if Size( AutB ) mod Size( NKT ) <> 0 then return false; fi;
+    if Size( NKT ) = Size( T ) then return true; fi;
+    if Size( NKT ) = Size( AutB ) then
+        Zs := [ AutB ];
+    else
+        hom := NaturalHomomorphismByNormalSubgroup( AutB, T );
+        Zs := Filtered( List( ConjugacyClassesSubgroups( Image( hom ) ), Representative ), U -> Size( U ) = Size( NKT ) / Size( T ) );
+        Zs := List( Zs, U -> PreImage( hom, U ) );
+    fi;
+    inv := FS_ConjugacyInvariant( NKT );
+    for Z in Zs do
+        if FS_ConjugacyInvariant( Z ) <> inv then continue; fi;
+        if RepresentativeAction( W, NKT, Z ) <> fail then return true; fi;
+    od;
+    return false;
+end );
+
+#############################################################################
+##
+#F  FS_HallClassesOfSizes( <d>, <p>, <sizes> )
+##
+##  d the closure data of a closure K (FSClosureData) with R = d.R = N_W(K)
+##  soluble.  Representatives of the classes, under conjugation in a Hall
+##  p'-subgroup H = d.hall of R, of the subgroups of H whose orders lie in
+##  the list sizes.  They are computed size by size in a pc group isomorphic
+##  to H (SubgroupsSolvableGroup with ExactSizeConsiderFunction) and kept in
+##  d.  This replaces the whole subgroup lattice of H in the permutation
+##  model (d.hallcls), which can be far too large: for a Hall subgroup of
+##  order 2^10 in degree 6558 it filled 4 GB, where 35 classes of subgroups
+##  of order 2 were needed.  Up to the choice of the representatives and
+##  their order, the result is that of the lattice, filtered by the orders.
+##
+InstallGlobalFunction( FS_HallClassesOfSizes, function( d, p, sizes )
+    local res, n, key, L;
+    if not IsBound( d.hall ) then
+        d.hall := HallSubgroup( d.R, Difference( PrimeDivisors( Size( d.R ) ), [ p ] ) );
+    fi;
+    if not IsBound( d.hallBySize ) then d.hallBySize := rec(); fi;
+    res := [];
+    for n in Set( sizes ) do
+        if not IsPosInt( n ) or Size( d.hall ) mod n <> 0 then continue; fi;
+        key := Concatenation( "s", String( n ) );
+        if not IsBound( d.hallBySize.( key ) ) then
+            if n = 1 then
+                L := [ TrivialSubgroup( d.hall ) ];
+            elif n = Size( d.hall ) then
+                L := [ d.hall ];
+            else
+                if not IsBound( d.hallPc ) then d.hallPc := IsomorphismPcGroup( d.hall ); fi;
+                L := Filtered( SubgroupsSolvableGroup( Image( d.hallPc ), rec( consider := ExactSizeConsiderFunction( n ) ) ), U -> Size( U ) = n );
+                L := List( L, U -> PreImage( d.hallPc, U ) );
+            fi;
+            d.hallBySize.( key ) := L;
+        fi;
+        Append( res, d.hallBySize.( key ) );
+    od;
     return res;
 end );
 

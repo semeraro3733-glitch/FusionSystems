@@ -19,6 +19,8 @@ DeclareGlobalFunction( "FS_BorelCompatibleCandidates" );
 DeclareGlobalFunction( "FS_CandidatesFromClosures" );
 DeclareGlobalFunction( "FS_RestrictedClosureCandidates" );
 DeclareGlobalFunction( "FS_MaxenoughClosureCandidates" );
+DeclareGlobalFunction( "FS_ClosureMeetsAutB" );
+DeclareGlobalFunction( "FS_HallClassesOfSizes" );
 DeclareGlobalFunction( "FS_OvergroupRestrictions" );
 DeclareGlobalFunction( "FS_CoreCompatible" );
 DeclareGlobalFunction( "FS_TransportCandidate" );
