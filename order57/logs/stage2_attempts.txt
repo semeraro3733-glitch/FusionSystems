@@ -99,3 +99,8 @@
 34047 long run started 2026-11-19T12:00:12Z
 34049 long run started 2026-11-19T12:03:19Z
 # 19 Nov 12:20: 33964 and 33969 reached the memory limit 3g in their long runs (see .run): passed to logs/stage2_bigmem.txt
+33964 bigmem run started (MEM 5g) 2026-11-19T14:55:44Z
+34047 long run started (MEM 2500m) 2026-11-19T14:55:44Z
+# 19 Nov 14:58: the machine was restarted at about 14:50 (all jobs lost; 34047 and 34049 had run 2 h 15 min without finishing the set-up, at 2.4 GB); limits now 3g (normal) and 4500m (bigmem)
+33964 bigmem run started (MEM 4500m) 2026-11-19T14:56:19Z
+34047 long run started (MEM 3g) 2026-11-19T14:56:19Z

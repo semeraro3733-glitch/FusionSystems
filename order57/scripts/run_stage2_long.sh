@@ -15,8 +15,8 @@
 #   usage: [MODE=bigmem] sh scripts/run_stage2_long.sh        (resumable)
 DIR=$(cd "$(dirname "$0")/.." && pwd)
 TLONG=${TLONG:-14400}; MODE=${1:-${MODE:-normal}}
-if [ "$MODE" = bigmem ]; then LIST="$DIR/logs/stage2_bigmem.txt"; MEM=${MEM:-5g}; TAG="bigmem run"
-else LIST="$DIR/logs/stage2_timeout.txt"; MEM=${MEM:-2500m}; TAG="long run"; fi
+if [ "$MODE" = bigmem ]; then LIST="$DIR/logs/stage2_bigmem.txt"; MEM=${MEM:-4500m}; TAG="bigmem run"
+else LIST="$DIR/logs/stage2_timeout.txt"; MEM=${MEM:-3g}; TAG="long run"; fi
 mkdir -p "$DIR/logs/locks"
 while :; do
   id=""
