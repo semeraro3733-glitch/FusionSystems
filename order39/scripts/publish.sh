@@ -4,8 +4,9 @@
 # groups with a result line: result, log and checkpoint; finished units of Stage 1a; new files in
 # data/), snapshots of the campaign logs (logs/snapshot/), and the progress table of README.md,
 # merges the default branch into the work branch (so that pull requests merge without
-# conflicts) and pushes the work branch.  With --ff-default the default branch is fast-forwarded
-# as well (not used: the default branch receives the work branch through pull requests).
+# conflicts), pushes the work branch, and merges it into the default branch through the GitHub REST
+# API (a pull request opened and merged at once; from 19 November 2026, as asked by the user; set
+# NOMERGE=1 to skip).  --ff-default (fast-forward of the default branch by a push) is not used.
 #   usage: sh scripts/publish.sh [--ff-default] [message]
 DIR=$(cd "$(dirname "$0")/.." && pwd)
 cd "$DIR/.."
@@ -76,7 +77,11 @@ fi
 git fetch -q origin "$DEF"
 # (a shallow clone may lack the common history: deepen it until a merge base exists)
 for k in 1 2 3; do git merge-base HEAD FETCH_HEAD > /dev/null 2>&1 && break; git fetch -q --deepen=300 origin "$DEF" "$BR"; git fetch -q origin "$DEF"; done
-if ! git merge-base --is-ancestor FETCH_HEAD HEAD; then
+if git merge-base --is-ancestor HEAD FETCH_HEAD; then
+  # the default branch already contains this branch (the merge of the previous publish): fast-forward,
+  # without a merge commit
+  git merge -q --ff-only FETCH_HEAD
+elif ! git merge-base --is-ancestor FETCH_HEAD HEAD; then
   MSG2="Merge the default branch $DEF into $BR (keeps the branch mergeable)
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
@@ -99,11 +104,54 @@ Claude-Session: https://claude.ai/code/session_01N9s5qv14VYYxxEfano5Ev5"
     fi
   fi
 fi
+pushed=0
 for i in 1 2 3 4; do
   git push -q origin "$BR" 2>&1 | grep -v "^remote:"
-  git ls-remote origin "refs/heads/$BR" | grep -q "$(git rev-parse HEAD)" && { echo "pushed $BR at $(git rev-parse --short HEAD)"; break; }
+  git ls-remote origin "refs/heads/$BR" | grep -q "$(git rev-parse HEAD)" && { echo "pushed $BR at $(git rev-parse --short HEAD)"; pushed=1; break; }
   sleep $((2 * i))
 done
+# Merge the work branch into the default branch through the GitHub REST API (asked for by the user
+# on 19 November 2026, "merge to github yourself through the API from now on").  The proxy of this
+# environment refuses POST /merges but allows the pull request endpoints, so: open a pull request
+# (or take the open one of this branch), merge it, and fast-forward the work branch to the merge
+# commit, so that both branches are level until the next publish (one merge commit per publish).
+if [ "$pushed" = 1 ] && [ "$NOMERGE" != 1 ]; then
+  REPO=$(git remote get-url origin | sed -E 's#.*github.com[:/]##; s#\.git$##')
+  ahead=$(gh api "repos/$REPO/compare/$DEF...$BR" --jq '.ahead_by' 2>/dev/null)
+  if [ "${ahead:-0}" -gt 0 ] 2>/dev/null; then
+    num=$(gh api "repos/$REPO/pulls?state=open&base=$DEF&head=${REPO%%/*}:$BR" --jq '.[0].number // empty' 2>/dev/null)
+    if [ -z "$num" ]; then
+      TITLE=$(printf '%s\n' "$MSG" | head -1 | cut -c1-200)
+      BODY="Merged by the publish step of the main session of the order 3^9 campaign (order39/scripts/publish.sh); the log of the campaign is in order39/README.md.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+https://claude.ai/code/session_01N9s5qv14VYYxxEfano5Ev5"
+      num=$(gh api -X POST "repos/$REPO/pulls" -f base="$DEF" -f head="$BR" -f title="$TITLE" -f body="$BODY" --jq '.number' 2>&1) || { echo "opening the pull request failed: $num"; num=""; }
+    fi
+    if [ -n "$num" ]; then
+      CMSG="$MSG
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01N9s5qv14VYYxxEfano5Ev5"
+      merged=0
+      for i in 1 2 3 4 5 6; do
+        # (GitHub may still be computing the mergeability of a new pull request: retry)
+        if res=$(gh api -X PUT "repos/$REPO/pulls/$num/merge" -f merge_method=merge -f sha="$(git rev-parse HEAD)" -f commit_message="$CMSG" --jq '.sha' 2>&1); then
+          echo "merged pull request $num of $BR into $DEF (https://github.com/$REPO/pull/$num) at $(echo "$res" | cut -c1-7)"; merged=1; break
+        fi
+        sleep $((5 * i))
+      done
+      [ "$merged" = 1 ] || echo "MERGE FAILED for pull request $num (https://github.com/$REPO/pull/$num): $res"
+      if [ "$merged" = 1 ]; then
+        git fetch -q origin "$DEF" && git merge -q --ff-only FETCH_HEAD && git push -q origin "$BR" 2>&1 | grep -v "^remote:"
+        echo "$BR fast-forwarded to $(git rev-parse --short HEAD) (level with $DEF)"
+      fi
+    fi
+  else
+    echo "$DEF already contains $BR: nothing to merge"
+  fi
+fi
 if [ "$FF" = 1 ]; then
   # (not used any more: the default branch receives this branch through pull requests)
   git fetch -q origin "$DEF"
