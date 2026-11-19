@@ -234,6 +234,19 @@ index 27 (elementary abelian of order 3^6), and are now rejected in Stage 1a.  S
 isomorphic to `known.5` or `known.6` are recognised by their direct factors
 (`iso_known.g`), and their Stage 2 is the one of the known group.  `pc2fibre.32` is `known.5`.
 
+*Closures for candidates of index 3* (from 19 November 2026, `../scripts/pclass2_a1.g`).  For an
+essential `P` of index 3 which is not elementary abelian, Lemma 7 gives that `K = O^{3'}(Out_F(P))`
+acts trivially on `P/Omega` and on `Phi(P)`, where `Omega = Omega_1(Z(P)) Phi(P)` (an elementary
+abelian characteristic subgroup in `Z(P)`, whose image in `V_P` is `R`).  The automorphisms trivial
+on `Omega` and `P/Omega` form an elementary abelian 3-group `U = Hom(P/Omega, Omega)`, so `K` acts
+faithfully on `Omega`, and `K_Omega` is a `t`-closure in `GL(Omega)` fixing `Phi(P)` pointwise.
+Every such element of `GL(Omega)` lifts to automorphisms trivial on `P/Omega` (the relations of
+`P` only involve `Phi(P)`), the lifts fixing chosen representatives of `P/Omega` form a complement
+`K~` to `U`, and `K` is a complement to `U` in `U K~` containing `t` up to `U`-conjugacy: the
+classes come from `H^1(K_Omega, Omega)^r`, `r = dim P/Omega`.  The closures in `GL(Omega)` are read
+from the tables of `../order38` (`dim Omega <= 6`); the method is checked on `UT_3(3)^2` (21
+systems, as without it) and on `known.6` (the same closure as the package's search).
+
 *Incomplete automizer enumerations* (from 19 November 2026).  An elementary abelian candidate of
 order 3^8 has its automizer candidates in GL_8(3), whose enumeration is out of reach (`pc2fibre.151`:
 `|N~| = 3^7`, two Jordan blocks, `R = C3 x C3`; also `pc2fibre.170`, `.171`, `n = 3`, with a

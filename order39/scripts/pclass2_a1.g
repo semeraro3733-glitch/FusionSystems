@@ -80,7 +80,7 @@ end;
 FS39_PClass2A1Closures := function( S, P )
     local F, h, outd, pcS, t, Om, pcOm, m, phiP, phiRows, f, tm, one, K0s, iso, Ct, ctgens, PhiSp, orb, reps, i, j, x, y, g,
           Y, K0, CK, K1s, K1, key, pcV, comp, cs, r, gensP, imgsOf, mkAut, Ugens, U, Kt, G, Ubar, Gbar, tP, tb, comps, Kc, tc,
-          u, res, w, v, k, a, cnt;
+          u, res, w, v, k, a, cnt, HO, K1p, u0, KG, iso1, rels, ns, zw, Z1, B1, B1b, H1, im, coeffs, zs, vs, ok;
     if PClassPGroup( S ) <> 2 or Size( S ) / Size( P ) <> 3 or not IsNormal( S, P ) then return fail; fi;
     if IsElementaryAbelian( P ) then return fail; fi;
     F := GF( 3 );
@@ -149,6 +149,22 @@ FS39_PClass2A1Closures := function( S, P )
     h := FS_AutHandle( P );
     outd := FS_OutData( P );
     Info( InfoFusionSystems, 2, "pclass2_a1.g: |Out(P)| = ", Size( outd.Mbar ) );
+    tP := FS_AutSubgroup( h, [ ConjugatorAutomorphismNC( P, t ) ] );
+    tP := First( GeneratorsOfGroup( tP ), x -> not IsOne( x ) );
+    # the K_1 up to conjugation by the restriction to Omega of C_{Aut(P)}(t) (conjugate K_1 give
+    # closures conjugate under C_{Aut(P)}(t), so one of each class suffices)
+    if Length( K1s ) > 1 then
+        HO := List( GeneratorsOfGroup( Centralizer( h.model, tP ) ), x -> ImmutableMatrix( F,
+                  List( pcOm, w -> ExponentsOfPcElement( pcOm, ImagesRepresentative( h.from( x ), w ) ) ) * One( F ) ) );
+        HO := Image( iso, Group( HO, one ) );
+        K1p := List( K1s, K1 -> Image( iso, Group( K1, one ) ) );
+        reps := [];
+        for i in [ 1 .. Length( K1s ) ] do
+            if not ForAny( reps, j -> Size( K1p[j] ) = Size( K1p[i] ) and IsConjugate( HO, K1p[j], K1p[i] ) ) then Add( reps, i ); fi;
+        od;
+        K1s := K1s{ reps };
+        Info( InfoFusionSystems, 2, "pclass2_a1.g: ", Length( K1s ), " of them up to C_Aut(P)(t)" );
+    fi;
     pcV := InducedPcgs( Pcgs( S ), P ) mod InducedPcgs( Pcgs( S ), Om );
     cs := AsList( pcV );
     r := Length( cs );
@@ -163,37 +179,79 @@ FS39_PClass2A1Closures := function( S, P )
         if a = fail or not IsBijective( a ) then Error( "pclass2_a1.g: the lift is not an automorphism" ); fi;
         return a;
     end;
-    Ugens := [];
-    for j in [ 1 .. r ] do
-        for x in pcOm do
-            Add( Ugens, mkAut( one, List( [ 1 .. r ], l -> function() if l = j then return x; else return One( P ); fi; end() ) ) );
-        od;
-    od;
-    U := FS_AutSubgroup( h, Ugens );
-    if not IsSubset( U, h.inn ) then Error( "pclass2_a1.g: Inn(P) is not in U" ); fi;
-    tP := FS_AutSubgroup( h, [ ConjugatorAutomorphismNC( P, t ) ] );
-    tP := First( GeneratorsOfGroup( tP ), x -> not IsOne( x ) );
-    Ubar := Image( outd.q, U );
-    tb := ImageElm( outd.q, tP );
+    # The automorphisms A(u, k) (k on Omega, c_j -> c_j w_j for u = (w_1, .., w_r) in Omega^r) satisfy
+    # A(u, k) * A(u', k') = A(u k' + u', k k') (maps composed left to right, u k' = (w_j k')_j), so
+    # they form a split extension U K_1 of U = { A(u, 1) } = Omega^r by K_1 = { A(0, k) }.  Its
+    # complements are { A(z(k), k) } for the 1-cocycles z: K_1 -> Omega^r (z(ab) = z(a) b + z(b)),
+    # up to U-conjugacy the classes in H^1(K_1, Omega)^r; conjugation by A(v, 1) changes z by the
+    # coboundary k -> v - v k.  t acts on P as A(u_0, tm) with u_0 = (c_j^-1 c_j^t)_j, and the
+    # complement of z contains a U-conjugate of it iff z(tm) - u_0 lies in the image of 1 - tm
+    # (componentwise); the cocycles are computed from a presentation of K_1 (linear algebra over
+    # GF(3), no large group is needed).
+    u0 := List( cs, c -> ExponentsOfPcElement( pcOm, c^-1 * c^t ) * One( F ) );
+    if ForAny( cs, c -> not c^-1 * c^t in Om ) then Error( "pclass2_a1.g: [P,t] is not in Omega" ); fi;
+    if mkAut( tm, List( cs, c -> c^-1 * c^t ) ) <> ConjugatorAutomorphismNC( P, t ) then Error( "pclass2_a1.g: wrong model of t" ); fi;
     res := []; cnt := 0;
     for K1 in K1s do
-        Kt := FS_AutSubgroup( h, List( K1, k -> mkAut( k, List( [ 1 .. r ], l -> One( P ) ) ) ) );
-        G := ClosureGroup( U, Kt );
-        if Size( G ) <> Size( U ) * Size( Group( K1 ) ) then Error( "pclass2_a1.g: |U K| is wrong" ); fi;
-        if not tP in G then Error( "pclass2_a1.g: t is not in U K" ); fi;
-        Gbar := Image( outd.q, G );
-        comps := ComplementClassesRepresentatives( Gbar, Ubar );
-        for Kc in comps do
-            tc := First( AsList( Kc ), x -> x * tb^-1 in Ubar );
-            if tc = fail then Error( "pclass2_a1.g: no element over t" ); fi;
-            u := RepresentativeAction( Ubar, tc, tb );
-            if u = fail then continue; fi;
-            Kc := Kc^u;
-            if not tb in Kc then Error( "pclass2_a1.g: conjugation failed" ); fi;
-            Add( res, Kc );
+        KG := Group( K1, one );
+        iso1 := IsomorphismFpGroupByGenerators( KG, K1 );
+        rels := List( RelatorsOfFpGroup( Range( iso1 ) ), LetterRepAssocWord );
+        ns := Length( K1 );
+        # the linear map z -> z(w) (z given by its values z_1, .., z_ns on the generators, a row of length
+        # ns * m) for a word w (letter representation), as an (ns m) x m matrix
+        zw := function( w )
+            local A, l, i, g, Mi;
+            A := NullMat( ns * m, m, F );
+            for l in [ 1 .. Length( w ) ] do
+                i := AbsInt( w[l] );
+                # the product of the matrices of the letters after position l
+                g := one;
+                for Mi in w{[ l + 1 .. Length( w ) ]} do
+                    if Mi > 0 then g := g * K1[Mi]; else g := g * K1[-Mi]^-1; fi;
+                od;
+                if w[l] > 0 then
+                    A{[ (i-1)*m+1 .. i*m ]} := A{[ (i-1)*m+1 .. i*m ]} + g;
+                else
+                    A{[ (i-1)*m+1 .. i*m ]} := A{[ (i-1)*m+1 .. i*m ]} - K1[i]^-1 * g;
+                fi;
+            od;
+            return A;
+        end;
+        # Z^1(K_1, Omega): rows z (length ns m) with z * zw( rel ) = 0 for all relators
+        if Length( rels ) = 0 then
+            Z1 := IdentityMat( ns * m, F );
+        else
+            Z1 := NullspaceMat( TransposedMat( Concatenation( List( rels, r -> TransposedMat( zw( r ) ) ) ) ) );
+        fi;
+        # B^1: the coboundaries of the basis vectors of Omega (generator i -> v - v K1[i])
+        B1 := List( one, v -> Concatenation( List( K1, k -> v - v * k ) ) );
+        B1b := List( B1, ShallowCopy ); if Length( B1b ) > 0 then TriangulizeMat( B1b ); fi;
+        B1b := Filtered( B1b, v -> not IsZero( v ) );
+        H1 := BaseSteinitzVectors( List( Z1, ShallowCopy ), B1b ).factorspace;     # representatives of Z^1 / B^1
+        # the classes for Omega^r: a tuple of r elements of the span of H1 (coefficients in GF(3))
+        im := List( one, v -> v - v * tm );                                       # 1 - tm on Omega (rows)
+        for coeffs in Tuples( AsList( F ), Length( H1 ) * r ) do
+            zs := List( [ 1 .. r ], j -> Sum( [ 1 .. Length( H1 ) ], l -> coeffs[(j-1)*Length( H1 )+l] * H1[l], Zero( F ) * [ 1 .. ns * m ] ) );
+            # t is generator 1: the complement contains a conjugate of A(u_0, tm) iff z_j(tm) - u0_j lies in Omega (1 - tm)
+            vs := [];
+            ok := true;
+            for j in [ 1 .. r ] do
+                v := SolutionMat( im, u0[j] - zs[j]{[ 1 .. m ]} );
+                if v = fail then ok := false; break; fi;
+                Add( vs, v );
+            od;
+            if not ok then continue; fi;
+            # conjugate by A(v, 1): z(k) -> z(k) + v - v k, so that z(tm) = u_0
+            zs := List( [ 1 .. r ], j -> zs[j] + Concatenation( List( K1, k -> vs[j] - vs[j] * k ) ) );
+            if ForAny( [ 1 .. r ], j -> zs[j]{[ 1 .. m ]} <> u0[j] ) then Error( "pclass2_a1.g: wrong conjugation" ); fi;
+            a := List( [ 1 .. ns ], i -> mkAut( K1[i], List( [ 1 .. r ], j -> PcElementByExponentsNC( pcOm, List( zs[j]{[ (i-1)*m+1 .. i*m ]}, IntFFE ) ) ) ) );
+            if a[1] <> ConjugatorAutomorphismNC( P, t ) then Error( "pclass2_a1.g: the first generator is not t" ); fi;
+            Add( res, Image( outd.q, ClosureGroup( h.inn, FS_AutSubgroup( h, a ) ) ) );
             cnt := cnt + 1;
         od;
     od;
+    tb := ImageElm( outd.q, tP );
+    if ForAny( res, K -> not tb in K ) then Error( "pclass2_a1.g: t is not in a closure" ); fi;
     # (the conjugates of K_0 fixing Phi(P) pointwise give conjugate closures in Out(P) more often
     # than not: one per C_{Out(P)}(t)-class is kept)
     res := FS_DedupConjugates( res, Centralizer( outd.Mbar, tb ) );
