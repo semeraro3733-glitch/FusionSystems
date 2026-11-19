@@ -4,9 +4,10 @@
 # are dealt out to W workers, which write part files; these are appended to the
 # output at the end.
 #   usage: sh scripts/run_stage1b_par.sh rank pclass [W]      (MEM default 4g, CHUNK default 40)
+#          sh scripts/run_stage1b_par.sh name 0 [W]           (a family given by its name, e.g. q9302)
 DIR=$(cd "$(dirname "$0")/.." && pwd)
 R=$1; C=$2; W=${3:-3}; MEM=${MEM:-4g}; CHUNK=${CHUNK:-40}
-FAM="r${R}c${C}"
+case "$R" in *[!0-9]*) FAM="$R"; RG="\"$R\""; C=0 ;; *) FAM="r${R}c${C}"; RG="$R" ;; esac
 IN="$DIR/data/stage1a/$FAM.txt"; OUT="$DIR/data/stage1b/$FAM.txt"
 mkdir -p "$DIR/data/stage1b" "$DIR/logs"
 touch "$OUT"
@@ -20,7 +21,7 @@ worker() {
     [ -z "$IDS" ] && break
     before=$(wc -l < "$PART")
     gap -q -b -o $MEM -l ";$DIR/../gap" "$DIR/scripts/stage1b.g" \
-        -c 'FS39_RunStage1b( '"$R"', '"$C"', [ '"$IDS"' ], "'"$PART"'" ); QUIT;' >> "$DIR/logs/stage1b_${FAM}_part${k}.run" 2>&1 < /dev/null
+        -c 'FS39_RunStage1b( '"$RG"', '"$C"', [ '"$IDS"' ], "'"$PART"'" ); QUIT;' >> "$DIR/logs/stage1b_${FAM}_part${k}.run" 2>&1 < /dev/null
     after=$(wc -l < "$PART")
     if [ "$after" -le "$before" ]; then
       first=${IDS%%,*}

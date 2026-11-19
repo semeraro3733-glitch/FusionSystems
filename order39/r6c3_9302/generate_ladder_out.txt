@@ -1,0 +1,100 @@
+#P composition series dims [ 0, 4, 10, 12, 20 ]
+#P N invariant: true
+#P block lower triangular: true
+#P action check: true
+#P homomorphism check: true true
+#P level 1: 3 orbits (1810 ms); stabilizer orders 
+[ [ 892616806656, 1 ], [ 17406027729792, 1 ], [ 5569928873533440, 1 ] ]
+#P level 2: 67 orbits (273424 ms); stabilizer orders 
+[ [ 9565938, 3 ], [ 14348907, 1 ], [ 28697814, 3 ], [ 57395628, 1 ], 
+  [ 86093442, 3 ], [ 172186884, 9 ], [ 229582512, 1 ], [ 344373768, 2 ], 
+  [ 516560652, 4 ], [ 688747536, 4 ], [ 774840978, 1 ], [ 1033121304, 1 ], 
+  [ 1377495072, 3 ], [ 1549681956, 4 ], [ 2066242608, 2 ], [ 3099363912, 2 ], 
+  [ 4132485216, 1 ], [ 4649045868, 2 ], [ 9298091736, 2 ], [ 12397455648, 2 ],
+  [ 22039921152, 1 ], [ 24794911296, 1 ], [ 27894275208, 1 ], 
+  [ 37192366944, 2 ], [ 55099802880, 1 ], [ 74384733888, 1 ], 
+  [ 111577100832, 1 ], [ 223154201664, 2 ], [ 669462604992, 1 ], 
+  [ 892616806656, 1 ], [ 2975389355520, 1 ], [ 5355700839936, 1 ], 
+  [ 17406027729792, 1 ], [ 5569928873533440, 1 ] ]
+#P level 3: 261 orbits (34347 ms); stabilizer orders 
+[ [ 118098, 3 ], [ 177147, 1 ], [ 354294, 3 ], [ 708588, 1 ], [ 1062882, 3 ], 
+  [ 2125764, 5 ], [ 2834352, 1 ], [ 4251528, 2 ], [ 6377292, 3 ], 
+  [ 8503056, 3 ], [ 9565938, 13 ], [ 17006112, 1 ], [ 19131876, 17 ], 
+  [ 25509168, 2 ], [ 28697814, 1 ], [ 38263752, 3 ], [ 51018336, 1 ], 
+  [ 57395628, 3 ], [ 76527504, 15 ], [ 86093442, 3 ], [ 114791256, 2 ], 
+  [ 153055008, 7 ], [ 172186884, 8 ], [ 258280326, 1 ], [ 344373768, 5 ], 
+  [ 516560652, 2 ], [ 688747536, 3 ], [ 1033121304, 3 ], [ 1377495072, 9 ], 
+  [ 1549681956, 1 ], [ 2066242608, 1 ], [ 2754990144, 5 ], [ 3099363912, 1 ], 
+  [ 4132485216, 2 ], [ 5509980288, 15 ], [ 6198727824, 9 ], [ 6887475360, 6 ],
+  [ 8264970432, 1 ], [ 9298091736, 1 ], [ 11019960576, 10 ], 
+  [ 12397455648, 12 ], [ 13774950720, 7 ], [ 18596183472, 4 ], 
+  [ 22039921152, 3 ], [ 24794911296, 5 ], [ 27549901440, 2 ], 
+  [ 37192366944, 2 ], [ 55099802880, 1 ], [ 74384733888, 2 ], 
+  [ 495898225920, 9 ], [ 644667693696, 2 ], [ 892616806656, 9 ], 
+  [ 967001540544, 1 ], [ 991796451840, 9 ], [ 1785233613312, 9 ], 
+  [ 1934003081088, 1 ], [ 232080369730560, 1 ], [ 464160739461120, 4 ], 
+  [ 928321478922240, 1 ], [ 1856642957844480, 1 ] ]
+#P affine check: true
+Syntax warning: Unbound global variable in ladder3.g:126
+    piv := Filtered( [ 1 .. F4 ], c -> ech.heads[c] <> 0 );
+                                       ^^^
+Syntax warning: Unbound global variable in ladder3.g:127
+    free := Filtered( [ 1 .. F4 ], c -> ech.heads[c] = 0 );
+                                        ^^^
+Syntax warning: Unbound global variable in ladder3.g:128
+    reduce := function( y ) local c; y := ShallowCopy( y ); for c in piv do if\
+ not IsZero( y[c] ) then y := y - y[c] * ech.vectors[ ech.heads[c] ]; fi; od; \
+return y; end;
+                                                                     ^^^
+Syntax warning: Unbound global variable in ladder3.g:128
+    reduce := function( y ) local c; y := ShallowCopy( y ); for c in piv do if\
+ not IsZero( y[c] ) then y := y - y[c] * ech.vectors[ ech.heads[c] ]; fi; od; \
+return y; end;
+                                                                              \
+                                         ^^^
+Syntax warning: Unbound global variable in ladder3.g:128
+    reduce := function( y ) local c; y := ShallowCopy( y ); for c in piv do if\
+ not IsZero( y[c] ) then y := y - y[c] * ech.vectors[ ech.heads[c] ]; fi; od; \
+return y; end;
+                                                                              \
+                                                      ^^^
+Syntax warning: Unbound global variable in ladder3.g:134
+        Mq := List( free, i -> reduce( Mg[i] ){ free } );
+                               ^^^^^^
+Syntax warning: Unbound global variable in ladder3.g:134
+        Mq := List( free, i -> reduce( Mg[i] ){ free } );
+                                       ^^
+Syntax warning: Unbound global variable in ladder3.g:134
+        Mq := List( free, i -> reduce( Mg[i] ){ free } );
+                                                ^^^^
+#P level 4: 20 of 261 representatives, 502 orbits so far (71353 ms)
+#P level 4: 40 of 261 representatives, 1084 orbits so far (77305 ms)
+#P level 4: 60 of 261 representatives, 1134 orbits so far (81521 ms)
+#P level 4: 80 of 261 representatives, 1203 orbits so far (85497 ms)
+#P level 4: 100 of 261 representatives, 1267 orbits so far (89999 ms)
+#P level 4: 120 of 261 representatives, 2018 orbits so far (109974 ms)
+#P level 4: 140 of 261 representatives, 6244 orbits so far (119355 ms)
+#P level 4: 160 of 261 representatives, 7631 orbits so far (124345 ms)
+#P level 4: 180 of 261 representatives, 8847 orbits so far (128641 ms)
+#P level 4: 200 of 261 representatives, 10999 orbits so far (133062 ms)
+#P level 4: 220 of 261 representatives, 13192 orbits so far (137312 ms)
+#P level 4: 240 of 261 representatives, 22905 orbits so far (152665 ms)
+#P level 4: 260 of 261 representatives, 46494 orbits so far (159868 ms)
+#P level 4: 49815 orbits in total (8636301 quotient points, 160442 ms)
+#P parameters written
+Syntax warning: Unbound global variable in ladder3.g:168
+    rows := List( [ 1 .. 20 ], i -> Concatenation( h[i], IdentityMat( 20, F3 )\
+[i] ) * Pb );
+                                                   ^
+#P groups: 5000 (32715 ms)
+#P groups: 10000 (74292 ms)
+#P groups: 15000 (110269 ms)
+#P groups: 20000 (149284 ms)
+#P groups: 25000 (184988 ms)
+#P groups: 30000 (224656 ms)
+#P groups: 35000 (261771 ms)
+#P groups: 40000 (297975 ms)
+#P groups: 45000 (334866 ms)
+#P groups: 49815, failing the checks: 0 (368357 ms)
+#P written
+rc=0
