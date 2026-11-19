@@ -37,10 +37,12 @@ FS_Options.autHandleHook := function( X )
     return FS39_AutHandleHookExtraspecial( X );
 end;
 
-# the U-test (scripts/utest.g) between the automizer candidates and the Borel subgroups; off until
-# it is checked on the groups with systems (set FS39_USE_UTEST := true to use it)
+# the U-test (scripts/utest.g) between the automizer candidates and the Borel subgroups; on since
+# 19 November 2026, 11:55 UTC, after the checks of work/utest_check*.txt (it rejects none of the 19
+# groups with systems tried, of orders 3^8 and 3^9, and holds for r7c3.12 and r7c3.14, as proved in
+# r7c3_notes.md); set FS39_USE_UTEST := false before reading this file to switch it off
 Read( FS39_Path( "scripts/utest.g" ) );
-if not IsBound( FS39_USE_UTEST ) then FS39_USE_UTEST := false; fi;
+if not IsBound( FS39_USE_UTEST ) then FS39_USE_UTEST := true; fi;
 if not IsBound( FS39_UResult ) then FS39_UResult := fail; fi;
 
 # For the check of incomplete results in FS39_Stage2: the automizer candidates
