@@ -1,0 +1,10 @@
+# Checks of FusionSystems 1.2.5 (FS_LayerInvariant / FS_SameLayerInvariant, closureListCache), 19 November 2026
+# Stage 2 with the old package (1.2.4) and with the new one (a copy of the package with -l), InfoLevel 2; the lines
+# 'proto-essential of order ...: N compatible automizer candidates' and the systems compared.
+## SmallGroup(7^6,794) (run76.g): old #R 79 systems, incomplete false / new #R 79 systems, incomplete false; candidate-count lines: 215 / 215, identical: yes; time (161389 ms) / (166791 ms)
+## r2c8.3 (run39.g): old #R 7 systems, incomplete false / new #R 7 systems, incomplete false; candidate-count lines identical: yes (29 lines)
+## known.3 (run39.g): old #R 2 systems, incomplete false / new #R 2 systems, incomplete false; time (132974 ms) / (129590 ms); candidate systems tested 2 / 2; 'skipped (normal, O_p(F) = 1)' 38 / 41 and counts '1' 6 / 3 (three classes reached in a different order)
+## pc2fibre.294, Borel subgroup 167 (b167.g, checkpoint with Borel subgroups 1..166): old: 530 of the 640 groups K Q tested after 47 minutes, stopped; new: Borel 167/1579 (|Out_F(S)| = 8): 0 systems (121415 ms)
+##   candidate counts of the four classes, new:  0  1  0  3 
+## pc2fibre.294, Borel subgroups 167-226 with 1.2.5 (mem294.g): live memory after a full collection (kB), every fifth:
+#   171: 605935 #   176: 617418 #   181: 617664 #   186: 617649 #   191: 618168 #   196: 618152 #   201: 618331 #   206: 621268 #   211: 625159 #   216: 625506 #   221: 625491 #   226: 625475 

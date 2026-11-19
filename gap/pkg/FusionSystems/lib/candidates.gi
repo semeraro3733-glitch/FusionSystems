@@ -1124,9 +1124,15 @@ InstallGlobalFunction( FS_CandidatesFromClosures, function( arg )
                 fi;
                 Add( As, A );
             od;
-            Add( d.As.keys, key ); Add( d.As.lists, As );
-            if Length( d.As.keys ) > FS_Options.closureKeyCache then
-                Remove( d.As.keys, 1 ); Remove( d.As.lists, 1 );
+            # (long lists are not kept: the 640 groups K Q, with their stabilizer
+            # chains in degree 6558, of one key of pc2fibre.294 held 2 GB, and
+            # the lists of several keys filled the memory of the Borel loop;
+            # they are formed again when needed)
+            if Length( As ) <= FS_Options.closureListCache then
+                Add( d.As.keys, key ); Add( d.As.lists, As );
+                if Length( d.As.keys ) > FS_Options.closureKeyCache then
+                    Remove( d.As.keys, 1 ); Remove( d.As.lists, 1 );
+                fi;
             fi;
         else
             As := d.As.lists[pos];
@@ -1271,9 +1277,8 @@ InstallGlobalFunction( FS_ClosureMeetsAutB, function( h, NKT, T, AutB )
         Zs := Filtered( List( ConjugacyClassesSubgroups( Image( hom ) ), Representative ), U -> Size( U ) = Size( NKT ) / Size( T ) );
         Zs := List( Zs, U -> PreImage( hom, U ) );
     fi;
-    inv := FS_ConjugacyInvariant( NKT );
     for Z in Zs do
-        if FS_ConjugacyInvariant( Z ) <> inv then continue; fi;
+        if not FS_SameLayerInvariant( h, NKT, Z ) then continue; fi;
         if RepresentativeAction( W, NKT, Z ) <> fail then return true; fi;
     od;
     return false;
@@ -1411,6 +1416,90 @@ end );
 
 #############################################################################
 ##
+#F  FS_LayerInvariant( <h>, <Y> )
+##
+##  h the handle of Aut(P) (h.X = P), Y a subgroup of its model.  The pair
+##  [ FS_ConjugacyInvariant( Y ), m ], m the multiset of
+##  [ order, rank of g - 1 on P/Phi(P), rank of g - 1 on Phi(P)/Phi(Phi(P)) ]
+##  over the elements g of the image of Y in the automorphism groups of these
+##  two characteristic layers.  It is equal for subgroups conjugate in the
+##  model of Aut(P), and far finer than FS_ConjugacyInvariant alone.  For the
+##  640 closure candidates A = K Q of a Borel subgroup of pc2fibre.294
+##  (../order39), the groups N_A(T) = T Q of order 216 all had the same
+##  FS_ConjugacyInvariant.  They were sorted into W-classes by conjugacy tests
+##  of seconds each in a group W of order 10^13, which took most of 40
+##  minutes and of 3 GB.  The value is kept in the attribute FSLayerInvariant
+##  of Y; it depends on the handle, but Y lies in the model of a single handle.
+##
+InstallGlobalFunction( FS_LayerInvariant, function( h, Y )
+    local X, F, d, mats, y, a, m1, m2, k1, k2, G, inv, rk, c, key, pos;
+    if HasFSLayerInvariant( Y ) then return FSLayerInvariant( Y ); fi;
+    X := h.X; F := GF( h.p );
+    if not IsBound( h.layerData ) then
+        d := rec( Phi := FrattiniSubgroup( X ) );
+        d.n1 := NaturalHomomorphismByNormalSubgroup( X, d.Phi );
+        d.pcgs1 := Pcgs( Image( d.n1 ) );
+        d.Phi2 := FrattiniSubgroup( d.Phi );
+        d.n2 := NaturalHomomorphismByNormalSubgroup( d.Phi, d.Phi2 );
+        d.pcgs2 := Pcgs( Image( d.n2 ) );
+        h.layerData := d;
+    fi;
+    d := h.layerData;
+    k1 := Length( d.pcgs1 ); k2 := Length( d.pcgs2 );
+    mats := [];
+    for y in GeneratorsOfGroup( Y ) do
+        a := h.from( y );
+        m1 := List( d.pcgs1, v -> ExponentsOfPcElement( d.pcgs1, ImageElm( d.n1, ImagesRepresentative( a, PreImagesRepresentative( d.n1, v ) ) ) ) * One( F ) );
+        if k2 > 0 then
+            m2 := List( d.pcgs2, v -> ExponentsOfPcElement( d.pcgs2, ImageElm( d.n2, ImagesRepresentative( a, PreImagesRepresentative( d.n2, v ) ) ) ) * One( F ) );
+            Add( mats, ImmutableMatrix( F, DirectSumMat( m1, m2 ) ) );
+        else
+            Add( mats, ImmutableMatrix( F, m1 ) );
+        fi;
+    od;
+    if Length( mats ) = 0 then
+        inv := [];
+    else
+        G := Group( mats );
+        rk := function( g )
+            local r2;
+            r2 := 0;
+            if k2 > 0 then r2 := RankMat( g{[ k1 + 1 .. k1 + k2 ]}{[ k1 + 1 .. k1 + k2 ]} - IdentityMat( k2, F ) ); fi;
+            return [ Order( g ), RankMat( g{[ 1 .. k1 ]}{[ 1 .. k1 ]} - IdentityMat( k1, F ) ), r2 ];
+        end;
+        # (the classes of G with their sizes carry the same information as all
+        # elements: the result is Collected( List( AsList( G ), rk ) ))
+        inv := [];
+        for c in ConjugacyClasses( G ) do
+            key := rk( Representative( c ) );
+            pos := PositionProperty( inv, x -> x[1] = key );
+            if pos = fail then Add( inv, [ key, Size( c ) ] ); else inv[pos][2] := inv[pos][2] + Size( c ); fi;
+        od;
+        Sort( inv );
+    fi;
+    SetFSLayerInvariant( Y, inv );
+    return inv;
+end );
+
+#############################################################################
+##
+#F  FS_SameLayerInvariant( <h>, <Y1>, <Y2> )
+##
+##  Whether Y1 and Y2 (subgroups of the model of Aut(P)) have the same order,
+##  the same FS_ConjugacyInvariant and the same FS_LayerInvariant: false if
+##  they cannot be conjugate in the model.  The finer layer invariant is
+##  computed only when the cheaper ones agree; all are kept in attributes.
+##
+InstallGlobalFunction( FS_SameLayerInvariant, function( h, Y1, Y2 )
+    if Size( Y1 ) <> Size( Y2 ) then return false; fi;
+    if not HasFSCoarseInvariant( Y1 ) then SetFSCoarseInvariant( Y1, FS_ConjugacyInvariant( Y1 ) ); fi;
+    if not HasFSCoarseInvariant( Y2 ) then SetFSCoarseInvariant( Y2, FS_ConjugacyInvariant( Y2 ) ); fi;
+    if FSCoarseInvariant( Y1 ) <> FSCoarseInvariant( Y2 ) then return false; fi;
+    return FS_LayerInvariant( h, Y1 ) = FS_LayerInvariant( h, Y2 );
+end );
+
+#############################################################################
+##
 #F  FS_SylowNormalizerClass( <h>, <A>, <NA> )
 ##
 ##  h the handle of Aut(P), with h.closureNT = rec( T, W ), W = N_{Aut(P)}(T);
@@ -1452,15 +1541,15 @@ InstallGlobalFunction( FS_SylowNormalizerClass, function( h, A, NA )
     l := FSSylowNormalizerClasses( A );
     pos := PositionProperty( l, v -> IsIdenticalObj( v.reg, reg ) );
     if pos <> fail then return l[pos]; fi;
-    inv := FS_ConjugacyInvariant( NA );
+    inv := fail;
     val := fail;
     for c in [ 1 .. Length( reg.reps ) ] do
-        if Size( reg.reps[c] ) <> Size( NA ) or reg.invs[c] <> inv then continue; fi;
+        if not FS_SameLayerInvariant( h, reg.reps[c], NA ) then continue; fi;
         w := RepresentativeAction( h.closureNT.W, NA, reg.reps[c] );
         if w <> fail then val := rec( reg := reg, c := c, w := w ); break; fi;
     od;
     if val = fail then
-        Add( reg.reps, NA ); Add( reg.invs, inv );
+        Add( reg.reps, NA ); Add( reg.invs, inv );     # (inv = fail: FS_SameLayerInvariant compares the groups themselves)
         val := rec( reg := reg, c := Length( reg.reps ), w := One( h.closureNT.W ) );
     fi;
     # the classes in registers no longer kept are dropped (l is the
@@ -1612,14 +1701,17 @@ InstallGlobalFunction( FS_BorelCompatibleCandidates, function( arg )
         Info( InfoFusionSystems, 3, "FS_BorelCompatibleCandidates: |A| = ", Size( A ), ", |N_A(T)| = ", Size( NA ), ", ", Length( subs ), " subgroups of N_A(T) of order |Aut_B(P)| = ", Size( AutB ), ", |W| = ", Size( W ) );
         for sw in subs do
             if maxenough then
+                # (a group N_A(T) whose invariant differs from that of Aut_B(P)
+                # is not W-conjugate to it: it is skipped without the conjugacy
+                # tests of the registry, FS_LayerInvariant)
+                if not FS_SameLayerInvariant( h, sw, AutB ) then continue; fi;
                 # sw = N_A(T): its W-class is registered once for A
                 # (FS_SylowNormalizerClass), so that one conjugacy test per
                 # class and Borel subgroup suffices (instead of one per
                 # candidate: hundreds of candidates, all Borel subgroups)
                 c := FS_SylowNormalizerClass( h, A, sw );
                 if not IsBound( wcs[ c.c ] ) then
-                    if invB = fail then invB := FS_ConjugacyInvariant( AutB ); fi;
-                    if Size( c.reg.reps[ c.c ] ) <> Size( AutB ) or c.reg.invs[ c.c ] <> invB then
+                    if not FS_SameLayerInvariant( h, c.reg.reps[ c.c ], AutB ) then
                         wcs[ c.c ] := fail;
                     else
                         wcs[ c.c ] := RepresentativeAction( W, c.reg.reps[ c.c ], AutB );

@@ -1,5 +1,40 @@
 # Changes of the GAP package FusionSystems
 
+## 1.2.5 (19 November 2026)
+
+* **Cheaper tests of N_A(T) against Aut_B(P), and no cache for long
+  candidate lists.**  For a Borel subgroup of pc2fibre.294 of `order39`
+  (Borel subgroup 167; P of order 3^8, W = N_{Aut(P)}(T) of order 10^13), one
+  closure was beyond the coset method, and the fallback formed 640 groups
+  A = K Q.  Their groups N_A(T), all of order 216, had the same
+  `FS_ConjugacyInvariant`.  `FS_SylowNormalizerClass` sorted them into
+  W-classes by conjugacy tests of seconds each against a growing register:
+  530 of the 640 after 47 minutes.  The run had not finished when it was
+  stopped.  Then the 640 groups, with their stabilizer chains, stayed in
+  the closure cache (2 GB for one key, and up to four keys are kept), and
+  the groups of this kind ran out of 4 GB after a few hundred of their 1579
+  Borel subgroups.
+  * `FS_LayerInvariant(h, Y)`: the element orders with the ranks of g - 1 on
+    P/Phi(P) and on Phi(P)/Phi(Phi(P)), over the image of Y, computed from
+    its conjugacy classes.  `FS_SameLayerInvariant` compares two subgroups by
+    order, `FS_ConjugacyInvariant` and this invariant, the finer ones only
+    when the cheaper ones agree, and keeps them in attributes.
+  * In the maxenough case `FS_BorelCompatibleCandidates` skips a candidate
+    whose N_A(T) does not have the invariants of Aut_B(P) before it reaches
+    the register.  The register and `FS_ClosureMeetsAutB` use the same
+    comparison.  A skipped group cannot be W-conjugate to Aut_B(P), so the
+    candidates are the same.
+  * `FS_CandidatesFromClosures` keeps a list of groups K Q in the closure
+    data only if it has at most `FS_Options.closureListCache` (64) members.
+  * Borel subgroup 167 of pc2fibre.294 now takes 2 minutes, with the same
+    candidate counts, and the live memory after it is 0.6 GB instead of
+    2.1 GB.  Checked by computing Stage 2 with the old and the new version:
+    SmallGroup(7^6,794) (the same 215 candidate counts and 79 systems),
+    r2c8.3 (29 counts, 7 systems), known.3 (2 systems, the same 2 candidate
+    systems tested; three classes are reached in a different order, so that
+    three counts "1" become "skipped (normal, O_p(F) = 1)", as they may when
+    all other classes have no candidate).
+
 ## 1.2.4 (19 November 2026)
 
 * **Lifting closures through the p'-core.**  `FS_LiftClosures` found the
