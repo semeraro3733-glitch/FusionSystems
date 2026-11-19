@@ -91,3 +91,11 @@
 34271 attempt 2 (seed 2, 900 s) not finished 2026-11-19T10:50:44Z
 34271 attempt 3 (seed 3, 1800 s) not finished 2026-11-19T10:50:44Z
 33968 long run started 2026-11-19T10:55:11Z
+33964 long run started 2026-11-19T11:13:32Z
+33964 long run (14400 s) not finished 2026-11-19T11:47:26Z
+33969 long run started 2026-11-19T11:47:26Z
+33972 long run started 2026-11-19T11:47:39Z
+33969 long run (14400 s) not finished 2026-11-19T12:00:12Z
+34047 long run started 2026-11-19T12:00:12Z
+34049 long run started 2026-11-19T12:03:19Z
+# 19 Nov 12:20: 33964 and 33969 reached the memory limit 3g in their long runs (see .run): passed to logs/stage2_bigmem.txt
