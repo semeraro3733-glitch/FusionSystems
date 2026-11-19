@@ -478,6 +478,11 @@ of Aut(S) has degree 117 600.
   group; `FS76_LoadSystems( id )` in `scripts/reference_systems.g` rebuilds
   them as fusion systems of the package).
 * `data/gl*_table.g`  the look-up tables.
+* `data/addendum_data.txt`  the data for the tables of the groups of order 7^6
+  in `../order38/addendum_v2` (`scripts/addendum_data.g`): the S-classes of the
+  essential subgroups with respect to fixed names, the constructions of the
+  systems on SmallGroup(7^6,262) from the systems on the factors, and the
+  groups realizing the systems on 773 and 780.
 * `logs/`             logs of all runs (`stage2_<id>.log`: per Borel subgroup;
   `stage2_<id>_borels.g`: the lists of Borel subgroups kept for the groups
   65 and 262; `logs/old`: interrupted runs).
@@ -500,6 +505,7 @@ of Aut(S) has degree 117 600.
 | `run_pipeline.sh`, `small_orders.g`, `run_regression.sh`, `compare_stage2_runs.py` | validation runs on other orders, comparison of two runs |
 | `recheck_38.sh`, `recheck_38_compare.py` | Stage 2 of `../order38` with the present package |
 | `make_dist.sh` | the patch of the package and an archive of this directory |
+| `addendum_data.g`, `addendum_tables.py` | the tables of the addendum (`../order38/addendum_v2/order76.tex`, `tables76/`): `gap -q -b -o 1g scripts/addendum_data.g -c 'FS76_AddendumData(); QUIT;'`, then `python3 -I scripts/addendum_tables.py` |
 
 ## Reproducing the computation
 
