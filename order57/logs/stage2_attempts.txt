@@ -104,3 +104,7 @@
 # 19 Nov 14:58: the machine was restarted at about 14:50 (all jobs lost; 34047 and 34049 had run 2 h 15 min without finishing the set-up, at 2.4 GB); limits now 3g (normal) and 4500m (bigmem)
 33964 bigmem run started (MEM 4500m) 2026-11-19T14:56:19Z
 34047 long run started (MEM 3g) 2026-11-19T14:56:19Z
+33964 bigmem run (14400 s) not finished 2026-11-19T15:23:18Z
+33969 bigmem run started (MEM 4500m) 2026-11-19T15:23:18Z
+34049 long run started (MEM 3g) 2026-11-19T15:44:40Z
+# 19 Nov 17:10: the twelve direct products with an elementary abelian factor (33964 33970 33971 34047 34049 34057 34263 34265 34266 34268 34270 34271) are decided by Proposition p:abfactor of the addendum (scripts/abelian_factor.g); removed from stage2_timeout.txt and stage2_bigmem.txt, the long runs of 34047 and 34049 stopped 2026-11-19T17:09:22Z

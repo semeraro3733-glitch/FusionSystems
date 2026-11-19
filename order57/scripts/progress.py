@@ -31,6 +31,12 @@ for f in glob.glob(os.path.join(d, 'logs', 'stage2_*_result.log')):
         w = l.split(';')
         res[int(w[0])] = w
 tmo = [int(x) for x in open(os.path.join(d, 'logs', 'stage2_timeout.txt')).read().split()] if os.path.exists(os.path.join(d, 'logs', 'stage2_timeout.txt')) else []
+theory = {}
+for l in lines('data/stage2_theory.txt'):
+    w = l.split(';')
+    theory[int(w[0])] = w
+for i, w in theory.items():
+    res.setdefault(i, w)
 withsys = sorted((i, int(w[1])) for i, w in res.items() if int(w[1]) > 0)
 inc = sorted(i for i, w in res.items() if w[-1] == 'INCOMPLETE')
 print('Stage 1a, first pass: %d of %d groups (%.1f%%); survive %d, errors %d' % (len(p1), TOTAL, 100.0 * len(p1) / TOTAL, len(surv1), len(err1)))
@@ -39,6 +45,7 @@ print('Stage 1a second pass + Stage 1b: %d of %d survivors treated; rejected by 
 print('Stage 2: %d of %d done; time limit exceeded %d; incomplete %d; groups with systems %d, systems %d'
       % (len([i for i in surv1b if i in res]), len(surv1b), len([i for i in tmo if i not in res]), len(inc), len(withsys), sum(n for i, n in withsys)))
 if withsys: print('  groups with systems: ' + ', '.join('%d (%d)' % x for x in withsys))
+if theory: print('  decided without Stage 2 (data/stage2_theory.txt, Proposition p:abfactor): %d groups' % len(theory))
 if '-v' in sys.argv:
     c = collections.Counter(re.sub(r'\d+', 'N', w[2]) if w[1] == 'reject' else w[1] for w in p1.values())
     print('first pass:'); [print('  %6d %s' % (n, k)) for k, n in c.most_common()]

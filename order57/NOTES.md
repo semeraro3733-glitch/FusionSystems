@@ -97,14 +97,39 @@ wrapper /usr/local/bin/gap).
   if the PR is not mergeable (other sessions push to it; PR #20 needed a
   .gitignore resolution).
 
+* 19 Nov 17:10: Stage 2 complete.  181 of the 193 survivors of Stage 1b by
+  the algorithm (32953: 107 systems, see the products section of the
+  addendum); the other twelve, direct products S = Z_0 x X with Z_0 <> 1
+  elementary abelian (33964, 33970, 33971, 34047, 34049, 34057, 34263,
+  34265, 34266, 34268, 34270, 34271; the Borel enumeration of 34047 and 34049
+  ran > 2 h twice without finishing, 33964 needed > 4.5 GB for its 2639 Borel
+  groups), are decided theoretically: Lemma l:centre5 / Proposition
+  p:abfactor of order57.tex.  With V = Z(S), W = Z(S) meet Phi(S) < V and
+  K_E = O^{5'}(Aut_F(E)): U = V meet (C_E(K_E), E essential) is normal in
+  F; the image of Aut_F(S) on V is a 5'-group; every essential E either has
+  K_E centralizing V, or a 5'-element d in N_{Aut_F(E)}(Aut_S(E)) extending
+  to Aut_F(S) on V ("tame" N_S(E)) with [V,d] <= W and C_V(d) <= C_V(K_E);
+  then C_V(<d's>) <> 1 lies in U.  `scripts/abelian_factor.g`
+  (`logs/abelian_factor.txt`, "all facts verified: true") checks the four
+  kinds of candidates and the closures of the rows (4,1,1), (3,1,1,1) of
+  GL_6(5) and the 142 + 71 groups H of GL_5(5) with T = 5^2.  The same check
+  fails for most closures of the row (5,1) (as it must: 23224 has systems).
+  They are recorded in `data/stage2_theory.txt` (assemble.py adds them to
+  data/stage2.txt, progress.py counts them).  `scripts/identify_34049.g`:
+  34049 = 5 x UT_3(25).
+* CPU time (`scripts/cputime.py`, long runs now counted with their actual
+  duration): 58 h (\CPUfive in addendum_v2.tex).
+
 ## To do
 
-1. When the campaign has finished: groups in `logs/stage2_timeout.txt`
-   (separate runs with more time), INCOMPLETE results, errors of Stage 1b.
-2. `python3 -I scripts/assemble.py`, `RESULTS.md` (../order76/scripts/summary.py),
-   update `README.md` (rules N5, R7, table route, GL_6(5), results);
-   identification of the systems found.
-3. Commit and push regularly (branch claude/order57).
+1. Validation of order 5^6: the signature comparison with PS
+   (`scripts/compare56_fg.sh`, 6 GB, started 19 Nov 17:28 ->
+   validation/5_6/compare_ps.txt), then Stage 2 of the other 79 survivors of
+   Stage 1b of order 5^6 (`scripts/validation56.sh`; remove
+   logs/pause_validation56); adjust the validation sentence of Section 5 of
+   the addendum to what has been checked.
+2. `RESULTS.md`, `README.md` (final numbers).
+3. Commit and push regularly (branch claude/order57), PR + merge via the API.
 
 ## Stage 2: notes (18 Nov)
 
