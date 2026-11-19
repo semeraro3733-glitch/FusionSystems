@@ -1,0 +1,23 @@
+# Checks of FusionSystems 1.2.3 (FS_ClosureMeetsAutB, FS_HallClassesOfSizes), 19 November 2026
+# harness.g: every FS_BorelCompatibleCandidates call with closure candidates computed with the new and the
+# old (old_closure_funcs.g = HEAD versions) FS_MaxenoughClosureCandidates / FS_CandidatesFromClosures,
+# closure caches cleared before each, lists compared as sets; harness2.g: coset bound lowered (and a cap on
+# the number of Borel subgroups).  The #CMP lines of the runs:
+## run76_794.txt
+#CMP 7^6 #794: 79 systems, incomplete false; rec( calls := 122, cands := 84, cfcNew := 1, cfcOld := 1, depth := 0, hallSizes := 0, mismatches := 0, newMCC := 118, newMCCfail := 0, oldMCCfail := 0 )
+mismatch lines: 0
+## run76_780.txt
+#CMP 7^6 #780: 8 systems, incomplete false; rec( calls := 269, cands := 76, cfcNew := 0, cfcOld := 0, depth := 0, hallSizes := 0, mismatches := 0, newMCC := 269, newMCCfail := 0, oldMCCfail := 0 )
+mismatch lines: 0
+## run3_76_794.txt
+#CMP 7^6 #794: 79 systems, incomplete false; rec( calls := 122, cands := 84, cfcNew := 11, cfcOld := 30, depth := 0, hallSizes := 0, mismatches := 0, newMCC := 118, newMCCfail := 10, oldMCCfail := 29 )
+mismatch lines: 0
+## run2_pc2fibre.298.txt
+#CMP pc2fibre.298: 0 systems, incomplete false; rec( calls := 85, cands := 0, cfcNew := 0, cfcOld := 85, depth := 0, hallSizes := 0, mismatches := 0, newMCC := 85, newMCCfail := 0, oldMCCfail := 85 )
+mismatch lines: 0
+## run76_794.txt: coset bound 200000 (default); run3_76_794.txt: coset bound 100; run2_pc2fibre.298.txt: coset bound 100, Borel subgroups 1..23
+## 7^6 #794: the 79 descriptions equal those of order76/logs/stage2_794.log (both runs)
+## 7^6 #780 (iso780.g, new run without the harness against data/systems/780.g of order76):
+#ISO 8 stored, 8 new; #ISO result: true (matching [ 1, 4, 3, 2, 7, 6, 5, 8 ])
+## hall_classes_check.g (SubgroupsSolvableGroup + ExactSizeConsiderFunction against ConjugacyClassesSubgroups, 7 groups): esc_test: true
+## pc2fibre.298 with 1.2.3 from its checkpoint (Borel subgroups 24..746): 0 systems, complete, 839539 ms, -o 4g
