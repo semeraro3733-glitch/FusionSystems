@@ -39,7 +39,11 @@ is 0 (15 groups, |Z(S)| = 27, 81, 243) or spans a line with radical of dimension
 `r6c3_9302/run_sample.g`, seed 1: Stage 1a on random parameter choices (output `work/r6c3_9302/sample1a_seed1.txt`, copied here when done).  After
 117 groups: 86 "no candidate", 31 "characteristic subgroup in all candidates", no survivor.
 Random choices have q <> 0 and small automorphism groups, so they say little about the
-survivors.
+survivors.  Group 206 of the sample survives Stage 1a.  Its candidates are E of order 3^8
+(index 3, rank 6) and an abelian E = 9 x 3^4 with Out_S(E) = 3^2.  It has q <> 0 and
+|Aut(S)| = 3^17, and Stage 1b rejects it (characteristic subgroup in all proto-essential
+subgroups) (`run_survivor.g`).  At 295 groups the sample has 203 "no candidate", 91 "characteristic
+subgroup" and this one survivor.
 
 ## Possible routes
 
@@ -52,8 +56,23 @@ survivors.
      r in {2, 5, 13} of GL_2(3) x GL_4(3).  These fixed points form affine subspaces of the
      parameter space, and are taken up to C(g).
    * This needs a theorem that Aut(S) a 3-group forces F = F_S(S).  The 5^7 part of the
-     addendum cites [DGMP, Corollary 6.2] for this (p = 5, with a cross-check).  Check the
-     statement for p = 3 before relying on it.
+     addendum cites [DGMP, Corollary 6.2] for this (p = 5, with a cross-check).  It is not used
+     here: the statement could not be checked, and the obvious argument only shows the
+     following.  For a largest essential E, N_{Out_F(E)}(Out_S(E)) consists of restrictions of
+     elements of Aut_F(S), so Out_S(E) is self-normalizing in Out_F(E).  That leaves
+     Frobenius-type automizers such as 13:3, so it gives no contradiction.
 2. Theory: show that every essential subgroup is of a special kind (index 3 containing Z~,
    ...), and use the U-argument of r7c3_notes.md or (R3).
 3. Leave the family open in the write-up, with the evidence above.
+
+## Why Stage 2 gives 0 for the analogues of order 3^8
+
+Stage 2 again for 6561#1386062 with detailed output (19 November, 36 s):
+* 4 Aut(S)-classes of proto-essential subgroups, of orders 3^7 (one, index 3) and 3^6 (three);
+* automizer candidates exist for the class of order 3^7 (one t-closure in Out(P) of order
+  544 195 584) and for one class of order 3^6 (two closures from the table for GL_3(3) x GL_2(3));
+* of the 30 Borel groups, some are skipped because the focal subgroup cannot be S, and for the
+  others no automizer candidate is compatible with the Borel group (N_A(T) = Aut_B(P) fails).
+
+So the obstruction is the interplay of the Borel group with the closures, and no simple
+property of S (like the cube map) explains it.  This route was not followed further.
