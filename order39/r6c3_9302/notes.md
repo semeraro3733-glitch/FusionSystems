@@ -76,3 +76,37 @@ Stage 2 again for 6561#1386062 with detailed output (19 November, 36 s):
 
 So the obstruction is the interplay of the Borel group with the closures, and no simple
 property of S (like the cube map) explains it.  This route was not followed further.
+
+## Generation of all 49 815 groups (19 November 2026): `generate_ladder.g`
+
+anupq has to find the orbits of Aut(Q) on the 3^40 complements of N in M in one go.  Our guess
+is that it fails because 3^40 (about 1.2 * 10^19) does not fit its integer labels (2^63 is about
+9.2 * 10^18).  The orbits are computed here level by level.
+
+* Q* = PqPCover(Q) (order 3^29), M = the last 22 pc generators (central, elementary abelian),
+  N = P_2(Q*) (order 3^2, inside M).  Each generator of Aut(Q) (autpgrp, 22 generators) is
+  lifted to Q* through the images of the 6 defining generators.  Its matrix on M is computed in a
+  basis with N first.
+* As an Aut(Q)-module, M/N has composition factors of dimensions 4, 6, 2, 8.  These are the
+  relation slots x_i^3; [x_j, x_i]; a^3, b^3; [x_i, a], [x_i, b].  N is irreducible.  In a basis
+  adapted to a composition series 0 < W1 < W2 < W3 < M/N (dimensions 4, 10, 12, 20; MeatAxe), the
+  matrices are block lower triangular.
+* A complement is U_h = rowspace [h | I] with h in Hom(M/N, N) (a 20 x 2 matrix).  A matrix
+  g = [[B, 0], [C, A]] maps h to A^-1 (h B + C).  Restricting h to W_k commutes with this action,
+  so the orbits are found level by level: the orbits of the stabilizers of the level-k
+  representatives on the fibres.  The fibres have 3^8, 3^12, 3^4 and 3^16 points.
+* Levels 1, 2, 3 give 3, 67 and 261 orbits.  On the last fibre, the elements of the stabilizer
+  whose linear part (A44, B) is +-(I, I) act by translations.  Their span (dimension 4 to 12) is
+  divided out, and the stabilizer acts affinely on the quotient: 8 636 301 points in all, instead
+  of 261 * 3^16.
+* Result: **49 815 orbits, the number of these descendants in the metadata of GRPS39.**  The
+  groups S = Q*/U_h all have order 3^9, rank 6, p-class 3 and |P_2(S)| = 9 (checked for each).
+  S/P_2(S) = Q*/M = Q by construction.  Run time about 10 minutes (levels 1-3: 5 minutes,
+  level 4: 3 minutes, the pc codes: 6 minutes).
+* Files: `../data/groups/q9302.txt` (the family `q9302`, the same format as the other group
+  files: index;2187;9302;0;PcGroupCode); `q9302_params.txt` (the parameters h, in the adapted
+  basis `q9302_basis.g`); `generate_ladder_out.txt` (the output of the run).
+
+Stage 1a on `q9302` (`scripts/run_stage1a_named.sh q9302 2`, at nice 10 next to the pc2fibre
+Stage 2 workers) started at 17:10 UTC.  About 5 s per group.  The first groups, which come from
+the most symmetric parameters, often survive Stage 1a.

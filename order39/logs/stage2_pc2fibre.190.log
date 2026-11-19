@@ -1,0 +1,13 @@
+# Stage 2 for the group pc2fibre.190 of order 3^9
+# 9 candidate essential subgroups from Stage 1a, orders [ 6561, 6561, 2187, 2187, 2187, 2187, 2187, 2187, 2187 ]
+# (p-class 2: the candidates of Stage 1a are restricted by Lemmas 1, 4, 9 of pclass2/notes.md, scripts/pclass2_filter.g)
+# pattern32.g: the candidates of orders [ 2187, 2187, 2187, 2187, 2187, 2187 ] are excluded by the fusion-pattern test; 3 candidates are left
+# U-test (scripts/utest.g): log_3 |Z(S)| > the sum of the bounds c over the S-classes of proto-essential subgroups (rec(
+classes := [ [ 6561, 2, 1 ] ],
+logPhiMeet := 0,
+logZ := 5,
+ok := true,
+reason := "log_3 |Z(S)| > the sum of the bounds c over the S-classes of proto-essential subgroups",
+total := 2 )): U <> 1 for every saturated F on S, so O_3(F) <> 1
+# 0 fusion systems (194146 ms)
+DONE
