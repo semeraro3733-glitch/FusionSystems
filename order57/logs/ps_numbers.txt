@@ -1,0 +1,108 @@
+Syntax warning: Unbound global variable in /home/claude/fusionsystems/order57/\
+../order76/scripts/known_groups.g:172
+    r := First( GLTABLE_7x7_4, r -> PositionSublist( r.residuum, "Omega" ) <> \
+fail );
+                ^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/claude/fusionsystems/order57/\
+../order76/scripts/known_groups.g:179
+    r := First( GLTABLE_7x7_4, r -> PositionSublist( r.residuum, "SL(2,49)" ) \
+<> fail );
+                ^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in scripts/ps_numbers.g:36
+    m := Filtered( [ 1 .. Length( P ) ], k -> P[k] <> fail and IdGroup( Underl\
+yingGroup( P[k] ) ) = c[3] and IsIsomorphicFusionSystems( P[k], M[i] ) );
+                                              ^
+Syntax warning: Unbound global variable in scripts/ps_numbers.g:36
+    m := Filtered( [ 1 .. Length( P ) ], k -> P[k] <> fail and IdGroup( Underl\
+yingGroup( P[k] ) ) = c[3] and IsIsomorphicFusionSystems( P[k], M[i] ) );
+                                                                              \
+           ^
+Syntax warning: Unbound global variable in scripts/ps_numbers.g:36
+    m := Filtered( [ 1 .. Length( P ) ], k -> P[k] <> fail and IdGroup( Underl\
+yingGroup( P[k] ) ) = c[3] and IsIsomorphicFusionSystems( P[k], M[i] ) );
+                                                                              \
+                                                          ^
+Syntax warning: Unbound global variable in scripts/ps_numbers.g:36
+    m := Filtered( [ 1 .. Length( P ) ], k -> P[k] <> fail and IdGroup( Underl\
+yingGroup( P[k] ) ) = c[3] and IsIsomorphicFusionSystems( P[k], M[i] ) );
+                                                                              \
+                                                                ^
+Syntax warning: Unbound global variable in scripts/ps_numbers.g:38
+    Print( "  ", i, " ", sg, " -> reference by isomorphism ", m, ", by signatu\
+re ", Filtered( [ 1 .. Length( G ) ], k -> G[k].sig = sg ), "\n" );
+                                                                              \
+                                           ^
+Syntax warning: Unbound global variable in scripts/ps_numbers.g:38
+    Print( "  ", i, " ", sg, " -> reference by isomorphism ", m, ", by signatu\
+re ", Filtered( [ 1 .. Length( G ) ], k -> G[k].sig = sg ), "\n" );
+                                                                              \
+                                                      ^^
+PS_5to3: 3 reference systems, 3 systems on SmallGroup[ 125, 3 ]
+  1 [ 16, [ [ 25, 480 ], [ 25, 480 ] ] ] -> reference by isomorphism 
+[ 1 ], by signature [ 1 ]
+  2 [ 32, [ [ 25, 480 ] ] ] -> reference by isomorphism [ 2 ], by signature 
+[ 2 ]
+  3 [ 96, [ [ 25, 480 ] ] ] -> reference by isomorphism [ 3 ], by signature 
+[ 3 ]
+PS_5to4: 30 reference systems, 30 systems on SmallGroup[ 625, 7 ]
+  1 
+[ 4, [ [ 25, 120 ], [ 25, 120 ], [ 25, 120 ], [ 25, 120 ], [ 25, 120 ], 
+      [ 125, 120 ] ] ] -> reference by isomorphism [  ], by signature [ 1 ]
+  2 [ 4, [ [ 25, 120 ], [ 25, 120 ], [ 25, 120 ], [ 25, 120 ], [ 125, 120 ] ] 
+ ] -> reference by isomorphism [  ], by signature [ 2 ]
+  3 [ 4, [ [ 25, 120 ], [ 25, 120 ], [ 25, 120 ], [ 25, 120 ], [ 25, 120 ] ] 
+ ] -> reference by isomorphism [  ], by signature [ 3 ]
+  4 [ 4, [ [ 25, 120 ], [ 25, 120 ], [ 25, 120 ], [ 125, 120 ] ] 
+ ] -> reference by isomorphism [  ], by signature [ 4 ]
+  5 [ 4, [ [ 25, 120 ], [ 25, 120 ], [ 25, 120 ], [ 25, 120 ] ] 
+ ] -> reference by isomorphism [  ], by signature [ 5 ]
+  6 [ 4, [ [ 25, 120 ], [ 25, 120 ], [ 125, 120 ] ] 
+ ] -> reference by isomorphism [  ], by signature [ 6 ]
+  7 [ 4, [ [ 25, 120 ], [ 25, 120 ], [ 25, 120 ] ] 
+ ] -> reference by isomorphism [  ], by signature [ 7 ]
+  8 [ 4, [ [ 25, 120 ], [ 125, 120 ] ] ] -> reference by isomorphism 
+[  ], by signature [ 9 ]
+  9 [ 4, [ [ 25, 120 ], [ 25, 120 ] ] ] -> reference by isomorphism 
+[  ], by signature [ 8 ]
+  10 [ 4, [ [ 25, 120 ] ] ] -> reference by isomorphism [  ], by signature 
+[ 10 ]
+  11 [ 8, [ [ 25, 120 ], [ 25, 120 ], [ 25, 240 ], [ 125, 240 ] ] 
+ ] -> reference by isomorphism [  ], by signature [ 11 ]
+  12 [ 8, [ [ 25, 120 ], [ 25, 240 ], [ 125, 240 ] ] 
+ ] -> reference by isomorphism [  ], by signature [ 13 ]
+  13 [ 8, [ [ 25, 120 ], [ 25, 120 ], [ 125, 240 ] ] 
+ ] -> reference by isomorphism [  ], by signature [ 14 ]
+  14 [ 8, [ [ 25, 120 ], [ 25, 120 ], [ 25, 240 ] ] 
+ ] -> reference by isomorphism [  ], by signature [ 12 ]
+  15 [ 8, [ [ 25, 240 ], [ 125, 240 ] ] ] -> reference by isomorphism 
+[  ], by signature [ 16 ]
+  16 [ 8, [ [ 25, 120 ], [ 125, 240 ] ] ] -> reference by isomorphism 
+[  ], by signature [ 17 ]
+  17 [ 8, [ [ 25, 120 ], [ 25, 240 ] ] ] -> reference by isomorphism 
+[  ], by signature [ 15 ]
+  18 [ 8, [ [ 25, 120 ], [ 25, 120 ] ] ] -> reference by isomorphism 
+[  ], by signature [ 18 ]
+  19 [ 8, [ [ 25, 240 ] ] ] -> reference by isomorphism [  ], by signature 
+[ 20 ]
+  20 [ 8, [ [ 25, 120 ] ] ] -> reference by isomorphism [  ], by signature 
+[ 19 ]
+  21 [ 8, [ [ 125, 240 ], [ 125, 240 ] ] ] -> reference by isomorphism 
+[  ], by signature [ 21 ]
+  22 [ 16, [ [ 25, 120 ], [ 125, 480 ], [ 125, 480 ] ] 
+ ] -> reference by isomorphism [  ], by signature [ 22 ]
+  23 [ 16, [ [ 25, 120 ], [ 25, 480 ], [ 125, 480 ] ] 
+ ] -> reference by isomorphism [  ], by signature [ 23 ]
+  24 [ 16, [ [ 125, 480 ], [ 125, 480 ] ] ] -> reference by isomorphism 
+[  ], by signature [ 26 ]
+  25 [ 16, [ [ 25, 120 ], [ 125, 480 ] ] ] -> reference by isomorphism 
+[  ], by signature [ 27, 28 ]
+  26 [ 16, [ [ 25, 480 ], [ 125, 480 ] ] ] -> reference by isomorphism 
+[  ], by signature [ 25 ]
+  27 [ 16, [ [ 25, 120 ], [ 125, 480 ] ] ] -> reference by isomorphism 
+[  ], by signature [ 27, 28 ]
+  28 [ 16, [ [ 25, 120 ], [ 25, 480 ] ] ] -> reference by isomorphism 
+[  ], by signature [ 24 ]
+  29 [ 16, [ [ 25, 480 ] ] ] -> reference by isomorphism [  ], by signature 
+[ 30 ]
+  30 [ 16, [ [ 25, 120 ] ] ] -> reference by isomorphism [  ], by signature 
+[ 29 ]

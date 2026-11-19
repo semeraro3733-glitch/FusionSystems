@@ -1,0 +1,8 @@
+# The fusion systems on SmallGroup(625,7) (a Sylow 5-subgroup of PSp_4(5)) in the order of AllFusionSystems
+# (B_i in logs/products_<id>.log) and their numbers j in the reference list of Parker and Semeraro
+# (../order76/validation/ps/All5to4.g, F(5^4,7,j)), matched by the signatures [ |Out_F(S)|, [ |E|, |Out_F(E)| ] ]
+# (scripts/ps_numbers.g, logs/ps_numbers.txt) and, for B25 and B27 (same signature), by the isomorphism type of the
+# essential subgroup of order 125 (extraspecial for B25 and F(5^4,7,27), elementary abelian for B27 and F(5^4,7,28)).
+# The systems on SmallGroup(125,3) = 5^{1+2}_+ are A_i = F(5^3,3,i), i = 1, 2, 3 (by isomorphism).
+B 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30
+j 1 2 3 4 5 6 7 9 8 10 11 13 14 12 16 17 15 18 20 19 21 22 23 26 27 25 28 24 30 29
