@@ -1,5 +1,24 @@
 # Changes of the GAP package FusionSystems
 
+## 1.2.4 (19 November 2026)
+
+* **Lifting closures through the p'-core.**  `FS_LiftClosures` found the
+  closures of Out(P) above a closure Kbar of Out(P)/O_p from the complements
+  of R = O_p(Out(P)) in its preimage (`ComplementClassesRepresentatives`).
+  For the group r5c4.340077 of `order39` (order 3^9), P has order 3^8,
+  |R| = 3^16 and Kbar = SL_2(3).  There this computation ran out of 3 GB in
+  the pipeline, and helper B's runs ran out of 10 GB at the same step.  A
+  standalone run of the same call took 15 seconds, so its cost depends on
+  the state of the session.  Now `FS_ComplementsThroughPPrimeCore` is used:
+  if D = O_{p'}(Kbar) <> 1, the complements of R up to R-conjugacy are the
+  complements of C_R(Dt) in N(Dt), up to C_R(Dt)-conjugacy, for a fixed
+  complement Dt of R over D.  D is a 2-group here, so C_R(Dt) is small.
+  Checked by computing every call of `FS_LiftClosures` with both versions
+  and comparing the closures up to conjugacy under C(t): 20 groups of order
+  3^9 whose Stage 2 uses the layer closures (all with 0 systems, as before),
+  r4c5.23620 (the same 10 systems), and the closures of P in r5c4.340077
+  (orders 3 and 24 with both versions).  `FS_RadicalCandidates` is unchanged.
+
 ## 1.2.3 (19 November 2026)
 
 * **Closure candidates without the subgroup lattice of a Hall subgroup.**

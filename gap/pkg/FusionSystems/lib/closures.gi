@@ -136,6 +136,40 @@ end );
 
 #############################################################################
 ##
+#F  FS_ComplementsThroughPPrimeCore( <OK>, <R>, <nat>, <Kbar>, <p> )
+##
+##  Representatives of the R-classes of complements of the normal
+##  p-subgroup R in OK, where nat maps OK onto Kbar with kernel R.  If
+##  D = O_{p'}(Kbar) is not trivial, a complement K meets the preimage OD of
+##  D in a complement of R in OD; these are all R-conjugate
+##  (Schur-Zassenhaus), so up to R-conjugacy K contains a fixed one, Dt, as
+##  a normal subgroup, and K is a complement of C = N_R(Dt) = C_R(Dt) in
+##  N = N_OK(Dt) (N/C = Kbar, since OK = R N by the Frattini argument).
+##  Two such complements are R-conjugate if and only if they are
+##  C-conjugate (an r in R conjugating one into the other maps Dt to the
+##  normal p'-Hall subgroup Dt of the other, so r lies in C).  So the
+##  complements of C in N are returned; C is usually far smaller than R.
+##  (For a closure SL_2(3) over an R of order 3^16, the complements of R
+##  in OK filled 10 GB in Stage 2 for a group of order 3^9, r5c4.340077 of
+##  ../order39.)  Otherwise the complements of R in OK.
+##
+InstallGlobalFunction( FS_ComplementsThroughPPrimeCore, function( OK, R, nat, Kbar, p )
+    local Ds, D, OD, Dt, N, C;
+    Ds := Filtered( NormalSubgroups( Kbar ), X -> Size( X ) mod p <> 0 );
+    D := Ds[ PositionMaximum( List( Ds, Size ) ) ];
+    if Size( D ) = 1 then return ComplementClassesRepresentatives( OK, R ); fi;
+    OD := PreImage( nat, D );
+    Dt := ComplementClassesRepresentatives( OD, R );
+    if Length( Dt ) <> 1 then Error( "FS_ComplementsThroughPPrimeCore: the complements of R in the preimage of O_p'(Kbar) are not conjugate" ); fi;
+    Dt := Dt[1];
+    N := Normalizer( OK, Dt );
+    C := Intersection( N, R );
+    if Size( N ) / Size( C ) <> Size( Kbar ) then Error( "FS_ComplementsThroughPPrimeCore: |N_OK(D) : C_R(D)| <> |Kbar|" ); fi;
+    return ComplementClassesRepresentatives( N, C );
+end );
+
+#############################################################################
+##
 #F  FS_LiftClosures( <G>, <R>, <nat>, <Kbars>, <t> )
 ##
 ##  R = O_p(G), nat: G -> G/R, Kbars closures of the image x of t in G/R.
@@ -159,7 +193,7 @@ InstallGlobalFunction( FS_LiftClosures, function( G, R, nat, Kbars, t )
     for Kbar in Kbars do
         if Size( Kbar ) = p then continue; fi;
         OK := PreImage( nat, Kbar );
-        comps := ComplementClassesRepresentatives( OK, R );
+        comps := FS_ComplementsThroughPPrimeCore( OK, R, nat, Kbar, p );
         for Kc in comps do
             rm := RestrictedMapping( nat, Kc );
             tc := PreImagesRepresentative( rm, x );
