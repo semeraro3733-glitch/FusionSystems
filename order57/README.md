@@ -52,21 +52,27 @@ than for p = 7: the closures K <> T of GL_n(5) are
 | 5 | (4,1) | the nine closures of the type (4), acting as 4 + 1 |
 | 5 | (5) | 11 : 5, 71 : 5, 781 : 5 (four classes under C(t) each), 2^4 : 5, 4^4 : 5, A_5 (on L(4), and 1/3/1), A_6, L_2(11) (two classes), 2^4 : A_5, 4^4 : A_5 |
 | 6 | (5,1) | 33 closures: the reducible ones (those of the type (5) on 5 + 1, the Frobenius groups also on 1 + 5; SL_2(5) on non-split extensions of L(1) and L(3); A_5 on 3 + 3 and 1/3/1 + 1; L_2(11) on 1 + 5) and the irreducible ones 2^5 : A_5 (two classes), 2^5 : A_6, 4^5 : A_5, 4^5 : A_6, SL_2(11) (two classes), A_7, U_4(2) |
+| 6 | (4,1,1) | 9 closures, all reducible (dimensions of the composition factors in brackets): A_5 (1,3,1,1 and 3,1,1,1), SL_2(5) (2,2,1,1 and 4,1,1), 2^{1+4} : 5, SL_2(9) and 2^{1+4} . A_5 (4,1,1), and two groups of orders 3840 and 23040 (1,4,1) |
+| 6 | (3,1,1,1) | A_5 (1,3,1,1) |
 
 (`data/gl<n>_c5_table.g`, with generators; `logs/check_tables.txt`).  In
 particular N_K(T) = T occurs (the Frobenius groups for the type (5)), but
 |N_K(T)| is even for every closure of the other types with n <= 5, and
 divisible by 4 for the types whose only closure is SL_2(5); this is used in
-(N3) and (R7).  For GL_6(5) only the row (5,1) was computed: it is the only
-Jordan type which occurs for an elementary abelian proto-essential subgroup
-of order 5^6 of a group which reaches Stage 2 (see "State").
+(N3) and (R7).  For GL_6(5) only the rows of the Jordan types which occur
+for an elementary abelian proto-essential subgroup of order 5^6 of a group
+which reaches Stage 2 were computed (`data/gl6_types.txt`): (5,1) for
+SmallGroup(5^7,23224), (4,1,1) for 33964 and (3,1,1,1) for 34263.  The
+other groups of the first pass with such a candidate are rejected in
+Stage 1b: 24936 (type (2,2,2); the candidate is the unique abelian
+subgroup of index 5, normal in S) and 34046 (type (2,2,1,1)), by (R5).
 
 **The tables.**
 
 * *t-closures of GL_n(5), n = 2, 3, 4*: `scripts/run_closure_tables.sh`, the
   recursive Aschbacher analysis of `../order38/scripts/cyclic_closures.g` in
   the permutation representation on the non-zero vectors.
-* *n = 5 and the row (5,1) of n = 6*: `scripts/closures5.g`
+* *n = 5 and the rows of n = 6*: `scripts/closures5.g`
   (`scripts/run_gl6.sh`): the matrix method of
   `../order76/scripts/closure_tables_matrix.g` (reducible closures by linear
   algebra), and for the closures inside a subgroup X, where the scripts of
@@ -86,8 +92,8 @@ of order 5^6 of a group which reaches Stage 2 (see "State").
   GammaL_2(125), Sp_6(5), Omega_6^+-(5), SL_2(5) o SL_3(5), SL_2(11) and
   SL_3(5) (on the symmetric square) of SL_6(5) and, for the classical
   groups, in their maximal subgroups from the package ClassicalMaximals,
-  all of which (orders up to 4.5 * 10^7) are treated directly; the row took
-  35 minutes.
+  all of which (orders up to 4.5 * 10^7) are treated directly; the rows
+  took 35, 14 and 9 minutes.
 * *T = 5^2 in GL_4(5) and GL_5(5)* (`data/gl<n>_5x5_table.g`,
   `scripts/noncyclic_tables.g`).  The argument of `../order76` for GL_4(7)
   uses that 7 is not a Fermat prime.  For p = 5 the header of the script
@@ -197,6 +203,14 @@ n <= 5).
   and has the stored order and normalizer order; every candidate for
   T = 5^2 has T as Sylow 5-subgroup and a strongly 5-embedded subgroup.
   The two methods for the closures agree for n <= 4 (see above).
+
+* **The rule "Aut(S) is a 5-group"** ((R0) in `scripts/stage1b.g`, (R5) in
+  the addendum) is not needed for the result: `scripts/check_r0.g` repeats
+  Stage 1b without it for the 252 groups it rejects, and all of them are
+  rejected by the other rules (`data/stage1b/r0check.txt`).
+* **Identification of the systems**: `scripts/maxclass.g` (presentations of
+  the groups of maximal class) and `scripts/identify_23224.g`
+  (`logs/identify_23224.txt`), used in `../order38/addendum_v2/order57.tex`.
 
 ## Files
 

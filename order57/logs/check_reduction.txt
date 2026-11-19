@@ -1,0 +1,19 @@
+# Stage 2 of the 15 groups of order 5^6 with reference systems, rerun on 18 Nov 2026 with
+# the closure coset actions in small degree and the reduction of FS57_MaxenoughClosureCandidates
+# (scripts/stage2.g), compared by signatures with validation/5_6/logs (scripts/compare_signatures.py).
+# 'reduction': number of calls of the reduced candidate function, fixed cosets, candidates kept.
+240: 12 12 same signatures; reduction: calls 0 fixed 0 kept 0; time 598 s
+276: 10 10 same signatures; reduction: calls 0 fixed 0 kept 0; time 230 s
+609: 8 8 same signatures; reduction: calls 4 fixed 0 kept 0; time 94 s
+616: 5 5 same signatures; reduction: calls 4 fixed 0 kept 0; time 39 s
+630: 5 5 same signatures; reduction: calls 1 fixed 1 kept 1; time 18 s
+631: 37 37 same signatures; reduction: calls 3 fixed 7785 kept 25; time 49 s
+632: 5 5 same signatures; reduction: calls 4 fixed 40 kept 2; time 13 s
+633: 5 5 same signatures; reduction: calls 4 fixed 40 kept 2; time 14 s
+634: 5 5 same signatures; reduction: calls 4 fixed 40 kept 2; time 12 s
+636: 1 1 same signatures; reduction: calls 2 fixed 0 kept 0; time 6 s
+639: 1 1 same signatures; reduction: calls 0 fixed 0 kept 0; time 5 s
+640: 1 1 same signatures; reduction: calls 2 fixed 0 kept 0; time 5 s
+641: 1 1 same signatures; reduction: calls 2 fixed 0 kept 0; time 5 s
+642: 1 1 same signatures; reduction: calls 2 fixed 0 kept 0; time 5 s
+643: 5 5 same signatures; reduction: calls 4 fixed 12 kept 2; time 332 s

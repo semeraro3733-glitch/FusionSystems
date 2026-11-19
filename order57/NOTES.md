@@ -71,6 +71,25 @@ wrapper /usr/local/bin/gap).
   the Stage 2 sweep (two processes) started at 18:55; row (4,1,1) done
   at 19:13 (9 closures, 14 minutes).
 
+* 19 Nov 08:50: Stage 2 146 of 193 done; 30092 exceeded the three attempts
+  (listed in logs/stage2_timeout.txt; separate longer run to do).  Systems so
+  far on 8 groups (40 systems): the seven groups of maximal class 1287 (5),
+  1297, 1321, 1360, 1363, 1374, 1384 (1 each) and 23224 (29; the official
+  run agrees with the test run, scripts/compare_signatures.py).
+* The rule (R0) of stage1b.g ("Aut(S) is a p-group", (R5) of the addendum)
+  is no longer needed: `scripts/check_r0.g` (FS57_UseR0 := false) repeats
+  Stage 1b for the 252 groups it rejected; all are rejected by (R6) (185)
+  or (R7) (67) (`data/stage1b/r0check.txt`).
+* Identification (addendum_v2, order38/addendum_v2/order57.tex):
+  `scripts/maxclass.g` (Blackburn-type presentations of the maximal class
+  groups: 1287 = B(5,7;0,0,0,0), 1297 = M', 1321/1360/1363/1374/1384 = M_f,
+  f = 0..4), `scripts/identify_23224.g` (`logs/identify_23224.txt`: Q, E,
+  strongly closed subgroups (only 1 and S), Out_F(A) up to conjugacy).  On
+  23224: 15 realizable (j = 2,3,4,6,10,11,12,16,18,19,20,22,25,27,29; W(A6),
+  W(E6), W(D6)-family, G(4,2,6), G(4,1,6) with Q; G(4,1,6)^+ = Alt(30),
+  G(4,1,6) = Sym(30) with E), 14 exotic (G(4,4,6) and the 13 systems whose
+  Out_F(A) permutes the six lines through Sigma = PGL(2,5) < Sym(6)).
+
 ## To do
 
 1. When the campaign has finished: groups in `logs/stage2_timeout.txt`
@@ -80,13 +99,31 @@ wrapper /usr/local/bin/gap).
    identification of the systems found.
 3. Commit and push regularly (branch claude/order57).
 
-## Stage 2: separate runs (18 Nov)
+## Stage 2: notes (18 Nov)
 
-* 13432 needs more than 3 GB (GAP: "reached the pre-set memory limit" in
-  TryPcgsPermGroup after the proto-essential subgroups, attempts 2 and 3);
-  it is in logs/stage2_timeout.txt and runs separately since 19:40:
-  `MEM=4500m SEED=1 timeout 14400 sh scripts/run_stage2.sh 13432`
-  (not restarted by resume.sh).  Meanwhile `logs/sweep_nproc` (= 1) limits
-  the sweep to one process (remove the file when 13432 is done).
-* The sweep now drops duplicate ids (13432 had two "survive" lines) and
+* 13432 exceeded 3 GB and then 4.5 GB in the quotient Aut(P) -> Out(P) of
+  the package for P = UT_3(25) (handle of ../order76/scripts/aut_heisenberg.g).
+  Fix (19:55): `FS57_HeisenbergOutData` in stage2.g builds Out(P) from the
+  action on the Inn(P)-classes of complements of Z(P) in the 26 abelian
+  subgroups of order 5^4 (650 points) and on P/Z(P) - 0 (624 points); 7 s,
+  and the closures agree with the earlier run of 13414 (1 closure of
+  Out/O_5, 2 of Out(P)).  13414 and 13432 run again in the sweep.
+* `logs/sweep_nproc` (if present) limits the number of processes of the
+  sweep; the sweep drops duplicate ids (13432 had two "survive" lines);
   run_stage2.sh keeps the log of the previous attempt (`.run.prev`).
+* Killing an attempt's `sh -c` (child of xargs) stops xargs from starting
+  new groups; kill only the gap process of an attempt.
+* 23224 (= C5 wr C5 x C5, abelian A = 5^6 of index 5, row (5,1) with 33
+  closures): the coset actions of the package (FS_MaxenoughClosureCandidates)
+  took 15 minutes and more than 3 GB, and for Borel subgroups whose
+  restriction to A contains scalars every coset is fixed (about 10^5
+  candidates).  Fix (stage2.g, 18 Nov 22:50): (1) coset actions in a small
+  faithful representation of W = N_{Aut(P)}(T); (2) for a characteristic
+  proto-essential P (one class per Borel, and not if P contains N_S(Q) for
+  another proto-essential Q) only one fixed coset per orbit of the
+  normalizer of Aut_F(S) in Aut(S) (argument in the header).  Regression:
+  the 15 groups of order 5^6 with reference systems give the same
+  signatures (logs/check_reduction.txt, validation/5_6_reduction/).  A test
+  run of 23224 found 29 systems in 16 minutes; the official run started at
+  22:50 (`MEM=4g SEED=1 timeout 10800 sh scripts/run_stage2.sh 23224`, not
+  restarted by resume.sh; if it is lost, remove nothing, just run it again).

@@ -185,6 +185,8 @@ FS57_R7Remaining := function( S, proto, h )
 end;
 
 if not IsBound( FS57_UseR7 ) then FS57_UseR7 := true; fi;
+# (R0) = rule (R5) of the addendum; FS57_UseR0 := false is used by scripts/check_r0.g
+if not IsBound( FS57_UseR0 ) then FS57_UseR0 := true; fi;
 FS57_Stage1bOriginal := FS76_Stage1b;
 FS76_Stage1b := function( S )
     local p, h, proto, r, O, x, auts, t, cheap, rem, sreps;
@@ -198,7 +200,7 @@ FS76_Stage1b := function( S )
     FS76_PrepareGroup( S );
     h := FS_AutHandle( S );
     r.autorder := Size( h.model );
-    if p >= 5 and IsPrimePowerInt( r.autorder ) and r.autorder mod p = 0 then
+    if FS57_UseR0 and p >= 5 and IsPrimePowerInt( r.autorder ) and r.autorder mod p = 0 then
         r.status := "reject"; r.reason := "Aut(S) is a p-group (R0)"; r.time := Runtime() - t; return r;
     fi;
     proto := ProtoEssentialSubgroups( S, rec( candidates := List( cheap.cands, c -> c.E ), test := FS76_IsCandidate ) );
