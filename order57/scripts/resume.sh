@@ -22,6 +22,12 @@ if [ ! -s validation/5_6/logs/pipeline_done.txt ] && ! running "scripts/validati
     start validation_5_6 sh scripts/validation56.sh
   fi
 fi
+# groups which exceeded the limits of the sweep: long runs, one at a time
+if [ -s logs/stage2_timeout.txt ] && ! running "scripts/run_stage2_long.sh"; then
+  for id in $(cat logs/stage2_timeout.txt); do
+    if [ ! -s logs/stage2_${id}_result.log ]; then start stage2_long sh scripts/run_stage2_long.sh; break; fi
+  done
+fi
 # rows of the table of t-closures of GL_6(5) (types in data/gl6_types.txt)
 if [ -s data/gl6_types.txt ] && ! grep -qF "$(cat data/gl6_types.txt)" logs/gl6_done.txt 2>/dev/null && ! running "FS76_MakeClosureRows. 6,"; then
   start gl6 sh scripts/run_gl6.sh
