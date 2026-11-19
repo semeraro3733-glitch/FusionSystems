@@ -163,3 +163,20 @@ of exponent 9 for .8 and .9).  So they are also within the scope of the classifi
 
 [AKO] M. Aschbacher, R. Kessar, B. Oliver, *Fusion systems in algebra and topology*, Cambridge
 University Press, 2011.
+
+## A check by computer (19 November 2026)
+
+The general form of this argument is now a test of Stage 2 (`scripts/utest.g`).  It runs after
+the automizer candidates of the package and before the Borel subgroups, which are out of reach
+for these groups.  For each S-class of proto-essential subgroups P it bounds
+log_3 |C_{Z(P)}(T) : C_{Z(P)}(H)| over the automizer candidates H, with T = Aut_S(P).  For two
+of the six groups it gives the bound of the proof above:
+
+* r7c3.14: classes of order 3^8 (3 S-classes, bound 0) and 3^7 (3 S-classes, bound 1); the
+  classes X have no automizer candidate; log_3 |Z(S)| = 5 > 3.
+* r7c3.12: classes of order 3^8 (1 S-class, bound 0) and 3^7 (1 S-class, bound 1);
+  5 > 1.
+
+(The setup took about 15 minutes each, `work/utest_check.txt`.)  For r7c3.7 the
+enumeration of the automizer candidates of A (in GL_8(3)) is not complete, so the test does not
+apply there.  For r7c3.8, .9 and .13 it was not run.
