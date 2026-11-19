@@ -218,8 +218,12 @@ size 2 and `t^3` in one of the three orbits of `C(u)` on `C_N(u)`), `FB_RunA2` f
 (`P` among `SmallGroup(729, 469..473)`, `R` of order 3^5, the identifications up to double
 cosets in `GL_2(3)`).  Outputs in `fibre/`; the survivors of Stage 1a are collected into the
 family `pc2fibre` (`fibre_collect.py`) and run through Stage 1b and Stage 2
-(`run_pc2fibre.sh`).  Done so far: `a = 2` (995 fibre products, 75 survive Stage 1a; 27 of
-them with `P = UT_3(9)`, the others not needed by Lemma 10), `n = 7, 8` (36 + 11, 6 survive).
+(`run_pc2fibre.sh`).  The enumeration is complete (19 November 2026, 04:40 UTC): `a = 2` (995
+fibre products, 75 survive Stage 1a; 27 of them with `P = UT_3(9)`, the others not needed by
+Lemma 10), `n = 2` (47 360 fibre products in the chunk files `fibre/n2_*.txt`, the early chunks
+still with both groups `P` and both identifications; 3239 survive Stage 1a), `n = 3 .. 6` (3480,
+780, 192, 96 fibre products; 354, 92, 34, 6 survive), `n = 7, 8` (36 + 11, 6 survive).  The
+survivors are collected in `pc2fibre` (2006 groups); Stage 1b and Stage 2 are running.
 
 *Filters* (from 18 November 2026).  Stage 1a of the fibre products (`FB_Cheap`), Stage 1b and
 Stage 2 drop the candidates which cannot be essential by Lemmas 1, 4 and 9 (not normal in `S`,
