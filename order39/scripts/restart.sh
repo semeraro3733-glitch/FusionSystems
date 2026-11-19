@@ -51,7 +51,8 @@ if ! pgrep -f 'pclass2/follow_pc2fibre.sh' > /dev/null && ! grep -q "pc2fibre fo
   echo "restarted the Stage 1b/2 follow-up of the fibre products (pclass2/follow_pc2fibre.sh)"
 fi
 # the deferred Stage 2 runs of pc2fibre (out of memory with the default limit), after the known groups
-if ! pgrep -f 'pclass2/run_deferred.sh' > /dev/null && ! grep -q "deferred pc2fibre runs finished" pclass2/fibre/done.txt 2>/dev/null; then
+# (not while pclass2/fibre/run_deferred.paused exists: the 10g runs can cause OOM kills of the workers)
+if ! pgrep -f 'pclass2/run_deferred.sh' > /dev/null && ! grep -q "deferred pc2fibre runs finished" pclass2/fibre/done.txt 2>/dev/null && [ ! -f pclass2/fibre/run_deferred.paused ]; then
   nohup sh pclass2/run_deferred.sh >> pclass2/fibre/run_deferred.out 2>&1 &
   echo "restarted the deferred pc2fibre runs (pclass2/run_deferred.sh)"
 fi

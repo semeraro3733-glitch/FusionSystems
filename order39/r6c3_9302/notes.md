@@ -42,8 +42,8 @@ Random choices have q <> 0 and small automorphism groups, so they say little abo
 survivors.  Group 206 of the sample survives Stage 1a.  Its candidates are E of order 3^8
 (index 3, rank 6) and an abelian E = 9 x 3^4 with Out_S(E) = 3^2.  It has q <> 0 and
 |Aut(S)| = 3^17, and Stage 1b rejects it (characteristic subgroup in all proto-essential
-subgroups) (`run_survivor.g`).  At 295 groups the sample has 203 "no candidate", 91 "characteristic
-subgroup" and this one survivor.
+subgroups) (`run_survivor.g`).  The complete sample (600 groups, `sample1a_seed1.txt`): 406 "no candidate", 193 "characteristic subgroup
+in all candidates", and this one survivor.
 
 ## Possible routes
 
