@@ -73,8 +73,15 @@ worker() {
     rc=$?
     if [ ! -s "logs/stage2_${L}_result.log" ]; then
       echo "$L;rc=$rc;$(tail -n 1 "logs/stage2_${L}.log" 2>/dev/null | cut -c1-120)" >> logs/stage2_unfinished.txt
-      if grep -q "reached the pre-set memory limit" "logs/stage2_${L}.run" 2>/dev/null || [ $rc = 137 ]; then
+      # deferred (10g) if GAP reached its own memory limit, or if the process was killed from
+      # outside (rc 137, e.g. by the memory cgroup when other processes use the memory) three times
+      if grep -q "reached the pre-set memory limit" "logs/stage2_${L}.run" 2>/dev/null; then
         echo "$i;out of memory with $MEM ($(date -u))" >> "$DEF"
+      elif [ $rc = 137 ]; then
+        echo "$i" >> logs/stage2_pc2fibre_killed.txt
+        if [ "$(grep -c "^$i\$" logs/stage2_pc2fibre_killed.txt)" -ge 3 ]; then
+          echo "$i;killed three times with $MEM ($(date -u))" >> "$DEF"
+        fi
       fi
     fi
     rm -rf "$LK"

@@ -1730,3 +1730,277 @@
 1730;reject;|Aut(S)|=not computed;Stage 1a: characteristic subgroup of order 9 in all candidates;;1168
 1731;reject;|Aut(S)|=not computed;Stage 1a: characteristic subgroup of order 9 in all candidates;;1368
 1732;reject;|Aut(S)|=not computed;Stage 1a: characteristic subgroup of order 9 in all candidates;;1673
+1733;survive;|Aut(S)|=83682825624;|Aut:O^3|=9;[6561,3,false,false,5,1][2187,9,false,false,6,1];4301
+1734;survive;|Aut(S)|=41841412812;|Aut:O^3|=729;[6561,3,false,false,5,1][2187,9,false,false,6,1];4554
+1735;survive;|Aut(S)|=41841412812;|Aut:O^3|=81;[6561,3,false,false,5,1][2187,9,false,false,6,1];4462
+1736;survive;|Aut(S)|=20920706406;|Aut:O^3|=59049;[6561,3,false,false,5,1][2187,9,false,false,6,1];4287
+1737;survive;|Aut(S)|=6025163444928;|Aut:O^3|=1;[6561,3,false,false,5,1][2187,9,false,false,6,1];4992
+1738;survive;|Aut(S)|=753145430616;|Aut:O^3|=1;[6561,3,false,false,5,1][2187,9,false,false,6,1];4662
+1739;survive;|Aut(S)|=753145430616;|Aut:O^3|=9;[6561,3,false,false,5,1][2187,9,false,false,6,1];4882
+1740;survive;|Aut(S)|=376572715308;|Aut:O^3|=9;[6561,3,false,false,5,1][2187,9,false,false,6,1];4602
+1741;survive;|Aut(S)|=1506290861232;|Aut:O^3|=1;[6561,3,false,false,5,1][2187,9,false,false,6,1];3917
+1742;survive;|Aut(S)|=1506290861232;|Aut:O^3|=1;[6561,3,false,false,5,1][2187,9,false,false,6,1];4086
+1743;survive;|Aut(S)|=753145430616;|Aut:O^3|=3;[6561,3,false,false,5,1][2187,9,false,false,6,1];3670
+1744;survive;|Aut(S)|=753145430616;|Aut:O^3|=3;[6561,3,false,false,5,1][2187,9,false,false,6,1];3971
+1745;survive;|Aut(S)|=376572715308;|Aut:O^3|=9;[6561,3,false,false,5,1][2187,9,false,false,6,1];4003
+1746;survive;|Aut(S)|=3012581722464;|Aut:O^3|=3;[6561,3,false,false,5,1][2187,9,false,false,6,1];3973
+1747;survive;|Aut(S)|=3012581722464;|Aut:O^3|=1;[6561,3,false,false,5,1][2187,9,false,false,6,1];4092
+1748;survive;|Aut(S)|=1506290861232;|Aut:O^3|=3;[6561,3,false,false,5,1][2187,9,false,false,6,1];4296
+1749;survive;|Aut(S)|=70277506421640192;|Aut:O^3|=1;[6561,3,false,false,6,4][6561,3,false,false,7,1][2187,9,true,true,7,4];25158
+1750;survive;|Aut(S)|=6166851188498926848;|Aut:O^3|=1;[6561,3,false,true,7,1][2187,9,true,true,7,3];11146
+1751;survive;|Aut(S)|=70277506421640192;|Aut:O^3|=1;[6561,3,false,false,7,1][6561,3,false,false,6,4][2187,9,true,true,7,4];51420
+1752;survive;|Aut(S)|=17569376605410048;|Aut:O^3|=1;[6561,3,false,false,6,2][2187,9,false,true,6,9][2187,9,true,true,7,1];29501
+1753;survive;|Aut(S)|=2928229434235008;|Aut:O^3|=1;[6561,3,false,true,6,1][2187,9,false,true,6,3];6408
+1754;survive;|Aut(S)|=1464114717117504;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,9,false,true,6,3];6002
+1755;survive;|Aut(S)|=7808611824626688;|Aut:O^3|=1;[6561,3,false,false,6,4][6561,3,false,false,7,1][2187,9,true,true,7,4][2187,9,false,false,6,9];35169
+1756;survive;|Aut(S)|=316248778897380864;|Aut:O^3|=1;[6561,3,false,false,7,2][2187,9,true,true,7,6][2187,9,true,true,7,1];17361
+1757;survive;|Aut(S)|=257073640316928;|Aut:O^3|=1;[6561,3,false,false,6,12][2187,9,false,false,6,48];111634
+1758;survive;|Aut(S)|=488038239039168;|Aut:O^3|=1;[6561,3,false,false,6,3][2187,9,false,false,6,27][2187,9,true,true,7,1];47744
+1759;survive;|Aut(S)|=7808611824626688;|Aut:O^3|=1;[6561,3,false,false,7,1][6561,3,false,false,6,4][2187,9,true,true,7,4][2187,9,false,false,6,9];39752
+1760;survive;|Aut(S)|=144603922678272;|Aut:O^3|=1;[6561,3,false,false,6,4][2187,9,false,false,6,12];23158
+1761;survive;|Aut(S)|=244019119519584;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,9,true,true,7,1][2187,9,false,false,6,9];16197
+1762;survive;|Aut(S)|=214228033597440;|Aut:O^3|=1;[6561,3,false,false,6,4][2187,9,false,false,6,10];22083
+1763;survive;|Aut(S)|=325358826026112;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,9,true,true,7,1][2187,9,false,false,6,9];17046
+1764;reject;|Aut(S)|=54226471004352;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,2][2187,9,true,true,7,1];12323
+1765;reject;|Aut(S)|=108452942008704;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,7,1][2187,9,false,false,6,3];14721
+1766;survive;|Aut(S)|=4518872583696;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,9,false,false,6,3][2187,9,false,false,6,3];14371
+1767;survive;|Aut(S)|=2677850419968;|Aut:O^3|=1;[6561,3,false,false,6,2][2187,9,false,false,6,6][2187,9,false,false,6,8][2187,9,false,false,6,1];27411
+1768;survive;|Aut(S)|=502096953744;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,9,false,false,6,1];7113
+1769;survive;|Aut(S)|=334731302496;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,9,false,false,6,2][2187,9,false,false,6,6][2187,9,false,false,6,1];18815
+1770;survive;|Aut(S)|=669462604992;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,9,false,false,6,1];8367
+1771;survive;|Aut(S)|=976076478078336;|Aut:O^3|=1;[6561,3,false,false,6,4][6561,3,false,false,7,1][2187,9,true,true,7,4];22612
+1772;survive;|Aut(S)|=79062194724345216;|Aut:O^3|=1;[6561,3,false,false,7,1][6561,3,false,false,7,1][2187,9,true,true,7,3][2187,9,true,true,7,1];15939
+1773;survive;|Aut(S)|=8784688302705024;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,9,true,true,7,3][6561,3,false,false,7,1][2187,9,true,true,7,1];17512
+1774;survive;|Aut(S)|=108452942008704;|Aut:O^3|=1;[6561,3,false,false,6,4][6561,3,false,false,6,1][2187,9,false,false,6,3][2187,9,false,true,6,4];19110
+1775;survive;|Aut(S)|=8784688302705024;|Aut:O^3|=1;[6561,3,false,false,7,1][6561,3,false,false,6,1][2187,9,true,true,7,3][2187,9,true,true,7,1];16920
+1776;reject;|Aut(S)|=8784688302705024;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,2][2187,9,true,true,7,1];22657
+1777;survive;|Aut(S)|=325358826026112;|Aut:O^3|=1;[6561,3,false,false,6,4][2187,9,false,false,6,3];12047
+1778;survive;|Aut(S)|=79062194724345216;|Aut:O^3|=1;[6561,3,false,false,7,1][2187,9,true,true,7,3][2187,9,true,true,7,1];12090
+1779;reject;|Aut(S)|=39531097362172608;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,7,1][2187,9,true,true,7,1];9649
+1780;reject;|Aut(S)|=244019119519584;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][6561,3,false,false,6,1][2187,9,true,true,7,1];11008
+1781;survive;|Aut(S)|=5355700839936;|Aut:O^3|=1;[6561,3,false,false,6,4][6561,3,false,false,6,1][2187,9,false,false,6,4][2187,9,false,false,6,4];22932
+1782;reject;|Aut(S)|=40669853253264;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,true,true,7,1][6561,3,false,false,6,1];13188
+1783;survive;|Aut(S)|=13556617751088;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,9,false,false,6,3][2187,9,false,false,6,3];11360
+1784;reject;|Aut(S)|=244019119519584;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][6561,3,false,false,6,1][2187,9,true,true,7,1];13621
+1785;survive;|Aut(S)|=10711401679872;|Aut:O^3|=1;[6561,3,false,false,6,8][6561,3,false,false,6,1][2187,9,false,false,6,8][2187,9,false,false,6,16];45606
+1786;survive;|Aut(S)|=27113235502176;|Aut:O^3|=1;[6561,3,false,false,6,2][2187,9,false,false,6,6][2187,9,false,false,6,9][2187,9,false,true,6,1];21162
+1787;survive;|Aut(S)|=976076478078336;|Aut:O^3|=1;[6561,3,false,false,7,1][6561,3,false,false,6,1][2187,9,true,true,7,1][2187,9,false,false,6,9];19407
+1788;survive;|Aut(S)|=976076478078336;|Aut:O^3|=1;[6561,3,false,false,7,1][6561,3,false,false,6,4][2187,9,true,true,7,4];49417
+1789;survive;|Aut(S)|=81339706506528;|Aut:O^3|=1;[6561,3,false,false,6,2][6561,3,false,false,6,1][2187,9,true,true,7,1][2187,9,false,false,6,9];24261
+1790;survive;|Aut(S)|=108452942008704;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,9,false,false,6,3][6561,3,false,false,6,4][2187,9,false,true,6,4];25908
+1791;survive;|Aut(S)|=669462604992;|Aut:O^3|=1;[6561,3,false,false,6,4][6561,3,false,false,6,1][2187,9,false,false,6,1][2187,9,false,false,6,4];15584
+1792;survive;|Aut(S)|=2259436291848;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,9,false,true,6,1][2187,9,false,false,6,1][2187,9,false,false,6,3];9152
+1793;reject;|Aut(S)|=40669853253264;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,true,true,7,1][6561,3,false,false,6,1];20779
+1794;survive;|Aut(S)|=2677850419968;|Aut:O^3|=1;[6561,3,false,false,6,4][6561,3,false,false,6,1][2187,9,false,false,6,4][2187,9,false,false,6,4];21897
+1795;reject;|Aut(S)|=20334926626632;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,true,true,7,1][6561,3,false,false,6,1];12509
+1796;survive;|Aut(S)|=54226471004352;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,9,false,true,6,4][2187,9,false,false,6,3];12268
+1797;survive;|Aut(S)|=6778308875544;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,9,false,true,6,1][2187,9,false,false,6,3][2187,9,false,false,6,3];11339
+1798;reject;|Aut(S)|=122009559759792;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][6561,3,false,false,6,1][2187,9,true,true,7,1];14127
+1799;survive;|Aut(S)|=669462604992;|Aut:O^3|=1;[6561,3,false,false,6,4][2187,9,false,false,6,1];7894
+1800;survive;|Aut(S)|=4518872583696;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,9,false,false,6,1];5056
+1801;survive;|Aut(S)|=4518872583696;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,9,false,true,6,1][2187,9,false,false,6,1];6398
+1802;survive;|Aut(S)|=5355700839936;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,9,false,false,6,4][6561,3,false,false,6,4][2187,9,false,false,6,4];23231
+1803;survive;|Aut(S)|=669462604992;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,9,false,false,6,1][6561,3,false,false,6,4][2187,9,false,false,6,4];16224
+1804;survive;|Aut(S)|=5355700839936;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,9,false,false,6,8];16496
+1805;reject;|Aut(S)|=334731302496;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,false,6,1];7196
+1806;reject;|Aut(S)|=40669853253264;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,true,true,7,1];7272
+1807;reject;|Aut(S)|=40669853253264;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,true,true,7,1];7941
+1808;reject;|Aut(S)|=20334926626632;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,true,true,7,1];6693
+1809;reject;|Aut(S)|=122009559759792;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,true,true,7,1];7621
+1810;reject;|Aut(S)|=122009559759792;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,true,true,7,1];7931
+1811;reject;|Aut(S)|=61004779879896;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,true,true,7,1];7568
+1812;survive;|Aut(S)|=669462604992;|Aut:O^3|=1;[6561,3,false,false,6,4][2187,9,false,false,6,1];9142
+1813;survive;|Aut(S)|=4518872583696;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,9,false,true,6,1][2187,9,false,false,6,1];6676
+1814;survive;|Aut(S)|=4518872583696;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,9,false,false,6,1];5706
+1815;survive;|Aut(S)|=2259436291848;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,9,false,true,6,1][2187,9,false,false,6,1];6560
+1816;survive;|Aut(S)|=669462604992;|Aut:O^3|=3;[6561,3,false,false,6,1][2187,9,false,false,6,4][6561,3,false,false,6,1][2187,9,false,false,6,3][2187,9,false,false,6,1];18493
+1817;survive;|Aut(S)|=669462604992;|Aut:O^3|=3;[6561,3,false,false,6,1][2187,9,false,false,6,4][2187,9,false,false,6,3][2187,9,false,false,6,1];15870
+1818;reject;|Aut(S)|=111577100832;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,false,6,1];7845
+1819;survive;|Aut(S)|=334731302496;|Aut:O^3|=9;[6561,3,false,false,6,1][2187,9,false,false,6,4][2187,9,false,false,6,1];11376
+1820;survive;|Aut(S)|=111577100832;|Aut:O^3|=9;[6561,3,false,false,6,1][2187,9,false,false,6,4][2187,9,false,false,6,1];11603
+1821;survive;|Aut(S)|=334731302496;|Aut:O^3|=9;[6561,3,false,false,6,1][2187,9,false,false,6,4][2187,9,false,false,6,1][2187,9,false,false,6,3];18133
+1822;reject;|Aut(S)|=111577100832;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,false,6,1];7701
+1823;reject;|Aut(S)|=167365651248;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,false,6,1];8089
+1824;reject;|Aut(S)|=13556617751088;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][6561,3,false,false,6,1][2187,9,true,true,7,1];10278
+1825;reject;|Aut(S)|=13556617751088;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,2][2187,9,true,true,7,1];11778
+1826;reject;|Aut(S)|=4518872583696;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,true,true,7,1];8221
+1827;reject;|Aut(S)|=2259436291848;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,true,true,7,1];6364
+1828;survive;|Aut(S)|=223154201664;|Aut:O^3|=3;[6561,3,false,false,6,1][2187,9,false,false,6,4][2187,9,false,false,6,1];10553
+1829;reject;|Aut(S)|=111577100832;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,false,6,1];7394
+1830;reject;|Aut(S)|=13556617751088;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][6561,3,false,false,6,1][2187,9,true,true,7,1];9524
+1831;survive;|Aut(S)|=669462604992;|Aut:O^3|=3;[6561,3,false,false,6,1][2187,9,false,false,6,3][6561,3,false,false,6,1][2187,9,false,false,6,4][2187,9,false,false,6,1];17959
+1832;reject;|Aut(S)|=4518872583696;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][6561,3,false,false,6,1][2187,9,true,true,7,1];10431
+1833;reject;|Aut(S)|=6025163444928;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,false,6,3];9676
+1834;survive;|Aut(S)|=753145430616;|Aut:O^3|=3;[6561,3,false,false,6,1][2187,9,false,false,6,3][2187,9,false,false,6,3];12477
+1835;survive;|Aut(S)|=669462604992;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,9,false,false,6,3][2187,9,false,false,6,4][6561,3,false,false,6,1][2187,9,false,false,6,4][2187,9,false,false,6,1];22762
+1836;survive;|Aut(S)|=334731302496;|Aut:O^3|=3;[6561,3,false,false,6,1][6561,3,false,false,6,1][2187,9,false,false,6,3][2187,9,false,false,6,1][2187,9,false,false,6,4];18760
+1837;survive;|Aut(S)|=83682825624;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,9,false,false,6,1];5559
+1838;survive;|Aut(S)|=83682825624;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,9,false,false,6,1];5274
+1839;survive;|Aut(S)|=83682825624;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,9,false,false,6,1];4901
+1840;survive;|Aut(S)|=83682825624;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,9,false,false,6,1];4768
+1841;survive;|Aut(S)|=83682825624;|Aut:O^3|=3;[6561,3,false,false,6,1][2187,9,false,false,6,1][2187,9,false,false,6,1];7137
+1842;survive;|Aut(S)|=41841412812;|Aut:O^3|=3;[6561,3,false,false,6,1][2187,9,false,false,6,1][2187,9,false,false,6,1];6981
+1843;survive;|Aut(S)|=41841412812;|Aut:O^3|=3;[6561,3,false,false,6,1][2187,9,false,false,6,1][2187,9,false,false,6,1];6527
+1844;survive;|Aut(S)|=41841412812;|Aut:O^3|=3;[6561,3,false,false,6,1][2187,9,false,false,6,1];4589
+1845;survive;|Aut(S)|=41841412812;|Aut:O^3|=3;[6561,3,false,false,6,1][2187,9,false,false,6,1];5024
+1846;survive;|Aut(S)|=83682825624;|Aut:O^3|=3;[6561,3,false,false,6,1][2187,9,false,false,6,1];5039
+1847;survive;|Aut(S)|=251048476872;|Aut:O^3|=3;[6561,3,false,false,6,1][2187,9,false,false,6,1];5231
+1848;survive;|Aut(S)|=83682825624;|Aut:O^3|=3;[6561,3,false,false,6,1][2187,9,false,false,6,1];4561
+1849;survive;|Aut(S)|=83682825624;|Aut:O^3|=3;[6561,3,false,false,6,1][2187,9,false,false,6,1];5132
+1850;survive;|Aut(S)|=83682825624;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,9,false,false,6,1][2187,9,false,false,6,1][2187,9,false,false,6,3][2187,9,false,false,6,1];11108
+1851;reject;|Aut(S)|=54226471004352;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,4][6561,3,false,false,6,1][2187,9,false,true,6,4];17271
+1852;reject;|Aut(S)|=1464114717117504;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,true,6,3];7787
+1853;survive;|Aut(S)|=732057358558752;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,9,false,true,6,3];6597
+1854;survive;|Aut(S)|=433811768034816;|Aut:O^3|=1;[6561,3,false,false,6,4][2187,9,false,false,6,1];9928
+1855;survive;|Aut(S)|=72301961339136;|Aut:O^3|=1;[6561,3,false,false,6,4][2187,9,false,false,6,1];9769
+1856;survive;|Aut(S)|=54226471004352;|Aut:O^3|=3;[6561,3,false,false,6,4][2187,9,false,false,6,1];9163
+1857;survive;|Aut(S)|=144603922678272;|Aut:O^3|=1;[6561,3,false,false,6,4][2187,9,false,false,6,1];9573
+1858;survive;|Aut(S)|=72301961339136;|Aut:O^3|=1;[6561,3,false,false,6,4][2187,9,false,false,6,1];9876
+1859;reject;|Aut(S)|=6778308875544;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][6561,3,false,false,6,1][2187,9,false,true,6,3][2187,9,false,true,6,1];9403
+1860;reject;|Aut(S)|=20334926626632;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,true,6,3];6074
+1861;reject;|Aut(S)|=13556617751088;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,true,6,1];10311
+1862;reject;|Aut(S)|=6778308875544;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,true,6,1];10434
+1863;reject;|Aut(S)|=6778308875544;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,true,6,1];10635
+1864;reject;|Aut(S)|=3389154437772;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,true,6,1];9484
+1865;reject;|Aut(S)|=1129718145924;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,true,6,1];10084
+1866;reject;|Aut(S)|=1129718145924;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,true,6,1];4204
+1867;reject;|Aut(S)|=1129718145924;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,true,6,1];10325
+1868;reject;|Aut(S)|=3389154437772;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,true,6,1];9882
+1869;reject;|Aut(S)|=3389154437772;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,true,6,1];9527
+1870;reject;|Aut(S)|=3389154437772;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,true,6,1];9811
+1871;reject;|Aut(S)|=3389154437772;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,true,6,1];10656
+1872;reject;|Aut(S)|=1129718145924;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,true,6,1];11013
+1873;reject;|Aut(S)|=6778308875544;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,true,6,3][2187,9,false,true,6,1];8935
+1874;reject;|Aut(S)|=6778308875544;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,true,6,1];9911
+1875;reject;|Aut(S)|=54226471004352;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,true,6,4];9261
+1876;reject;|Aut(S)|=6778308875544;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,true,6,1];10832
+1877;reject;|Aut(S)|=2259436291848;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,true,6,1];4875
+1878;reject;|Aut(S)|=1129718145924;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,true,6,1];4656
+1879;reject;|Aut(S)|=6778308875544;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,true,6,1];9696
+1880;reject;|Aut(S)|=6778308875544;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,true,6,1];10163
+1881;survive;|Aut(S)|=669462604992;|Aut:O^3|=1;[6561,3,false,false,6,4][2187,9,false,false,6,1];7659
+1882;survive;|Aut(S)|=4518872583696;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,9,false,false,6,1];5207
+1883;survive;|Aut(S)|=4518872583696;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,9,false,false,6,1];5078
+1884;survive;|Aut(S)|=334731302496;|Aut:O^3|=1;[6561,3,false,false,6,4][6561,3,false,false,6,1][2187,9,false,false,6,1][2187,9,false,false,6,4];16839
+1885;reject;|Aut(S)|=3389154437772;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][6561,3,false,false,6,1][2187,9,false,true,6,1];13711
+1886;survive;|Aut(S)|=6778308875544;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,9,false,true,6,1][2187,9,false,false,6,3];7233
+1887;survive;|Aut(S)|=2259436291848;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,9,false,false,6,1][2187,9,false,false,6,3];7539
+1888;survive;|Aut(S)|=2259436291848;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,9,false,false,6,1][2187,9,false,false,6,3];8445
+1889;survive;|Aut(S)|=3389154437772;|Aut:O^3|=3;[6561,3,false,false,6,1][2187,9,false,true,6,1][2187,9,false,false,6,3];7623
+1890;reject;|Aut(S)|=6778308875544;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][6561,3,false,false,6,1][2187,9,false,true,6,1];16072
+1891;survive;|Aut(S)|=334731302496;|Aut:O^3|=1;[6561,3,false,false,6,4][2187,9,false,false,6,1];8875
+1892;survive;|Aut(S)|=2259436291848;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,9,false,false,6,1];6061
+1893;survive;|Aut(S)|=2259436291848;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,9,false,false,6,1];5825
+1894;survive;|Aut(S)|=1338925209984;|Aut:O^3|=1;[6561,3,false,false,6,4][2187,9,false,false,6,1];8524
+1895;survive;|Aut(S)|=9037745167392;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,9,false,false,6,1];5785
+1896;survive;|Aut(S)|=9037745167392;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,9,false,false,6,1];5295
+1897;survive;|Aut(S)|=1338925209984;|Aut:O^3|=1;[6561,3,false,false,6,4][6561,3,false,false,6,2][2187,9,false,false,6,8][2187,9,false,false,6,1];21874
+1898;survive;|Aut(S)|=6778308875544;|Aut:O^3|=3;[6561,3,false,false,6,1][2187,9,false,false,6,3][6561,3,false,false,6,1][2187,9,false,true,6,1];11185
+1899;survive;|Aut(S)|=13556617751088;|Aut:O^3|=1;[6561,3,false,false,6,1][6561,3,false,false,6,1][2187,9,false,true,6,1][2187,9,false,false,6,3];8976
+1900;survive;|Aut(S)|=9037745167392;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,9,false,false,6,6][2187,9,false,false,6,1];10327
+1901;survive;|Aut(S)|=9037745167392;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,9,false,false,6,6][2187,9,false,false,6,1];10257
+1902;survive;|Aut(S)|=669462604992;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,9,false,false,6,4][6561,3,false,false,6,1][2187,9,false,false,6,1];12233
+1903;reject;|Aut(S)|=41841412812;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][6561,3,false,false,6,1][2187,9,false,false,6,1];7957
+1904;reject;|Aut(S)|=83682825624;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,false,6,1][6561,3,false,false,6,1][2187,9,false,false,6,1];9144
+1905;reject;|Aut(S)|=83682825624;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,false,6,1];5022
+1906;reject;|Aut(S)|=41841412812;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,false,6,1];5316
+1907;survive;|Aut(S)|=334731302496;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,9,false,false,6,4][2187,9,false,false,6,1];10872
+1908;reject;|Aut(S)|=41841412812;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,false,6,1];5789
+1909;reject;|Aut(S)|=41841412812;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,false,6,1];5064
+1910;reject;|Aut(S)|=41841412812;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,false,6,1];6336
+1911;reject;|Aut(S)|=83682825624;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,false,6,2];7509
+1912;reject;|Aut(S)|=2259436291848;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,true,6,1];5083
+1913;reject;|Aut(S)|=2259436291848;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,true,6,1];5081
+1914;reject;|Aut(S)|=1129718145924;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,true,6,1];4729
+1915;survive;|Aut(S)|=2677850419968;|Aut:O^3|=1;[6561,3,false,false,6,4][2187,9,false,false,6,1];11493
+1916;survive;|Aut(S)|=18075490334784;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,9,false,false,6,1];5643
+1917;survive;|Aut(S)|=18075490334784;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,9,false,false,6,1];5749
+1918;survive;|Aut(S)|=9037745167392;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,9,false,false,6,1];5220
+1919;survive;|Aut(S)|=2677850419968;|Aut:O^3|=1;[6561,3,false,false,6,4][2187,9,false,false,6,1];11155
+1920;survive;|Aut(S)|=9037745167392;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,9,false,false,6,1];5529
+1921;survive;|Aut(S)|=9037745167392;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,9,false,false,6,1];5579
+1922;survive;|Aut(S)|=669462604992;|Aut:O^3|=1;[6561,3,false,false,6,4][2187,9,false,false,6,1];10971
+1923;survive;|Aut(S)|=2259436291848;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,9,false,false,6,1];5250
+1924;survive;|Aut(S)|=4518872583696;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,9,false,false,6,1];5464
+1925;survive;|Aut(S)|=4518872583696;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,9,false,false,6,1];5206
+1926;reject;|Aut(S)|=251048476872;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,true,6,1];11045
+1927;reject;|Aut(S)|=125524238436;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,true,6,1];10721
+1928;reject;|Aut(S)|=125524238436;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,true,6,1];11873
+1929;reject;|Aut(S)|=62762119218;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,true,6,1];12188
+1930;reject;|Aut(S)|=251048476872;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][6561,3,false,false,6,1][2187,9,false,true,6,1];12716
+1931;reject;|Aut(S)|=753145430616;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,false,6,3];8134
+1932;survive;|Aut(S)|=251048476872;|Aut:O^3|=3;[6561,3,false,false,6,1][2187,9,false,false,6,3][2187,9,false,false,6,1];8630
+1933;survive;|Aut(S)|=251048476872;|Aut:O^3|=3;[6561,3,false,false,6,1][2187,9,false,false,6,3][2187,9,false,false,6,1];8620
+1934;reject;|Aut(S)|=376572715308;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,false,6,3];7740
+1935;survive;|Aut(S)|=83682825624;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,9,false,false,6,3][2187,9,false,false,6,1][6561,3,false,false,6,1][2187,9,false,false,6,1][2187,9,false,false,6,1];12638
+1936;survive;|Aut(S)|=41841412812;|Aut:O^3|=3;[6561,3,false,false,6,1][2187,9,false,false,6,3][6561,3,false,false,6,1][2187,9,false,false,6,1][2187,9,false,false,6,1];13139
+1937;reject;|Aut(S)|=125524238436;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,true,6,1];10847
+1938;reject;|Aut(S)|=27894275208;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,false,6,1][2187,9,false,false,6,1];6003
+1939;reject;|Aut(S)|=13947137604;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,false,6,1];5548
+1940;reject;|Aut(S)|=27894275208;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,false,6,1][2187,9,false,false,6,1];5877
+1941;reject;|Aut(S)|=27894275208;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,false,6,1][2187,9,false,false,6,1];5949
+1942;reject;|Aut(S)|=13947137604;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,false,6,1];6031
+1943;reject;|Aut(S)|=251048476872;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,true,6,1];10304
+1944;reject;|Aut(S)|=41841412812;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,true,6,1];10565
+1945;reject;|Aut(S)|=251048476872;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][6561,3,false,false,6,1][2187,9,false,true,6,1];12330
+1946;reject;|Aut(S)|=41841412812;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,false,6,1][6561,3,false,false,6,1][2187,9,false,false,6,1];8004
+1947;reject;|Aut(S)|=41841412812;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,true,6,1][6561,3,false,false,6,1];13029
+1948;reject;|Aut(S)|=20920706406;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][6561,3,false,false,6,1][2187,9,false,false,6,1];6966
+1949;reject;|Aut(S)|=125524238436;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,true,6,1];9581
+1950;reject;|Aut(S)|=41841412812;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,true,6,1];10895
+1951;reject;|Aut(S)|=41841412812;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,true,6,1];10921
+1952;reject;|Aut(S)|=13947137604;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,false,6,1];5840
+1953;survive;|Aut(S)|=83682825624;|Aut:O^3|=3;[6561,3,false,false,6,1][2187,9,false,false,6,1][2187,9,false,false,6,3][2187,9,false,false,6,1];9196
+1954;reject;|Aut(S)|=13947137604;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,false,6,1];5610
+1955;reject;|Aut(S)|=41841412812;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,false,6,1][2187,9,false,false,6,1];5988
+1956;reject;|Aut(S)|=41841412812;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,false,6,1];4664
+1957;reject;|Aut(S)|=20920706406;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,false,6,1];5025
+1958;reject;|Aut(S)|=13947137604;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,false,6,1][2187,9,false,false,6,1];6106
+1959;survive;|Aut(S)|=41841412812;|Aut:O^3|=9;[6561,3,false,false,6,1][2187,9,false,false,6,1][2187,9,false,false,6,1][2187,9,false,false,6,3];9777
+1960;reject;|Aut(S)|=13947137604;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,false,6,1];5470
+1961;reject;|Aut(S)|=20920706406;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,false,6,1];5719
+1962;reject;|Aut(S)|=20920706406;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,false,6,1];5167
+1963;reject;|Aut(S)|=20920706406;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,false,6,1][2187,9,false,false,6,1];7388
+1964;reject;|Aut(S)|=20920706406;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,false,6,1];5985
+1965;reject;|Aut(S)|=27894275208;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,false,6,1];6267
+1966;reject;|Aut(S)|=13947137604;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,false,6,1][2187,9,false,false,6,1];7029
+1967;reject;|Aut(S)|=27894275208;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,false,6,1];5980
+1968;reject;|Aut(S)|=13947137604;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,false,6,1];5696
+1969;reject;|Aut(S)|=13947137604;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,false,6,1];6280
+1970;reject;|Aut(S)|=13947137604;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,false,6,1];6060
+1971;reject;|Aut(S)|=13947137604;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,false,6,1];6079
+1972;reject;|Aut(S)|=13947137604;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,false,6,1];6148
+1973;reject;|Aut(S)|=13947137604;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,false,6,1];6273
+1974;reject;|Aut(S)|=13947137604;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,6,1][2187,9,false,false,6,1][2187,9,false,false,6,1];7374
+1975;survive;|Aut(S)|=251048476872;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,9,false,false,6,1];4854
+1976;survive;|Aut(S)|=167365651248;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,9,false,false,6,1];4787
+1977;survive;|Aut(S)|=334731302496;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,9,false,false,6,1];5951
+1978;survive;|Aut(S)|=83682825624;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,9,false,false,6,1];4724
+1979;survive;|Aut(S)|=167365651248;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,9,false,false,6,2][2187,9,false,false,6,1];8084
+1980;survive;|Aut(S)|=167365651248;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,9,false,false,6,1];5472
+1981;survive;|Aut(S)|=167365651248;|Aut:O^3|=3;[6561,3,false,false,6,1][2187,9,false,false,6,1];4557
+1982;survive;|Aut(S)|=41841412812;|Aut:O^3|=3;[6561,3,false,false,6,1][2187,9,false,false,6,1];4443
+1983;survive;|Aut(S)|=83682825624;|Aut:O^3|=3;[6561,3,false,false,6,1][2187,9,false,false,6,1];5360
+1984;survive;|Aut(S)|=83682825624;|Aut:O^3|=3;[6561,3,false,false,6,1][2187,9,false,false,6,1];5038
+1985;survive;|Aut(S)|=125524238436;|Aut:O^3|=9;[6561,3,false,false,6,1][2187,9,false,false,6,1];4301
+1986;survive;|Aut(S)|=41841412812;|Aut:O^3|=3;[6561,3,false,false,6,1][2187,9,false,false,6,1];4924
+1987;survive;|Aut(S)|=41841412812;|Aut:O^3|=3;[6561,3,false,false,6,1][2187,9,false,false,6,1][2187,9,false,false,6,1];6460
+1988;survive;|Aut(S)|=41841412812;|Aut:O^3|=3;[6561,3,false,false,6,1][2187,9,false,false,6,1];5829
+1989;survive;|Aut(S)|=41841412812;|Aut:O^3|=3;[6561,3,false,false,6,1][2187,9,false,false,6,1];4915
+1990;survive;|Aut(S)|=83682825624;|Aut:O^3|=3;[6561,3,false,false,6,1][2187,9,false,false,6,1];4465
+1991;survive;|Aut(S)|=167365651248;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,9,false,false,6,2][2187,9,false,false,6,1];7816
+1992;survive;|Aut(S)|=334731302496;|Aut:O^3|=3;[6561,3,false,false,6,1][2187,9,false,false,6,1];5469
+1993;survive;|Aut(S)|=83682825624;|Aut:O^3|=3;[6561,3,false,false,6,1][2187,9,false,false,6,1];4513
+1994;survive;|Aut(S)|=167365651248;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,9,false,false,6,1];5466
+1995;survive;|Aut(S)|=41841412812;|Aut:O^3|=3;[6561,3,false,false,6,1][2187,9,false,false,6,1];4297
+1996;survive;|Aut(S)|=41841412812;|Aut:O^3|=3;[6561,3,false,false,6,1][2187,9,false,false,6,1][2187,9,false,false,6,1];6819
+1997;survive;|Aut(S)|=83682825624;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,9,false,false,6,1];5597
+1998;survive;|Aut(S)|=83682825624;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,9,false,false,6,1];4617
+1999;survive;|Aut(S)|=167365651248;|Aut:O^3|=3;[6561,3,false,false,6,1][2187,9,false,false,6,1];5951
+2000;survive;|Aut(S)|=131559492021310439424;|Aut:O^3|=1;[6561,3,false,false,7,8][2187,9,true,true,7,16];85878
+2001;survive;|Aut(S)|=53281594268630727966720;|Aut:O^3|=1;[6561,3,true,true,8,1][2187,9,true,true,7,9];20310
+2002;survive;|Aut(S)|=8222468251331902464;|Aut:O^3|=1;[6561,3,false,false,7,4][6561,3,false,false,7,1][2187,9,true,true,7,4];30555
+2003;survive;|Aut(S)|=740022142619871221760;|Aut:O^3|=1;[6561,3,false,true,7,1][2187,9,true,true,7,3];9934
+2004;survive;|Aut(S)|=8222468251331902464;|Aut:O^3|=1;[6561,3,false,false,7,1][2187,9,true,true,7,4];11311
+2005;reject;|Aut(S)|=1027808531416487808;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,7,1][2187,9,true,true,7,1];10165
+2006;reject;|Aut(S)|=34704941442785280;characteristic subgroup in all proto-essentials (R5);[6561,3,false,false,7,4];24146
