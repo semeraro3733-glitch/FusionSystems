@@ -94,9 +94,10 @@ end;
 FS39_PClass2A1Closures := function( S, P )
     local F, h, outd, pcS, t, Om, pcOm, m, phiP, phiRows, f, tm, one, K0s, iso, Ct, ctgens, PhiSp, orb, reps, i, j, x, y, g,
           Y, K0, CK, K1s, K1, key, pcV, comp, cs, r, gensP, imgsOf, mkAut, Ugens, U, Kt, G, Ubar, Gbar, tP, tb, comps, Kc, tc,
-          u, res, w, v, k, a, cnt, HO, K1p, Ctm, GPhi, u0, KG, iso1, rels, ns, zw, Z1, B1, B1b, H1, im, coeffs, zs, vs, ok;
+          u, res, w, v, k, a, cnt, HO, K1p, Ctm, GPhi, t00, u0, KG, iso1, rels, ns, zw, Z1, B1, B1b, H1, im, coeffs, zs, vs, ok;
     if PClassPGroup( S ) <> 2 or Size( S ) / Size( P ) <> 3 or not IsNormal( S, P ) then return fail; fi;
     if IsElementaryAbelian( P ) then return fail; fi;
+    t00 := Runtime();
     F := GF( 3 );
     Om := ClosureGroup( Omega( Centre( P ), 3 ), FrattiniSubgroup( P ) );
     if not IsElementaryAbelian( Om ) or not IsSubset( Centre( P ), Om ) then return fail; fi;
@@ -170,7 +171,9 @@ FS39_PClass2A1Closures := function( S, P )
             if ForAny( K1, M -> f > 0 and ForAny( PhiSp, v -> v * M <> v ) ) then Error( "pclass2_a1.g: Phi(P) is not fixed pointwise" ); fi;
             if not ForAny( K1p, L -> IsConjugate( GPhi, Group( L, one ), Group( K1, one ) ) ) then Add( K1p, K1 ); fi;
         od;
+        Info( InfoFusionSystems, 2, "pclass2_a1.g: ", Length( K1p ), " closures up to G_Phi-conjugacy for a closure of order ", Size( Group( K0, one ) ), " (", Runtime() - t00, " ms)" );
         for K1 in K1p do
+            if Size( HO ) = Size( GPhi ) then Add( K1s, K1 ); continue; fi;
             for x in DoubleCosetRepsAndSizes( GPhi, HO, Normalizer( GPhi, Group( K1, one ) ) ) do
                 g := x[1];
                 Add( K1s, List( K1, M -> ImmutableMatrix( F, g * M * g^-1 ) ) );
@@ -272,7 +275,9 @@ FS39_PClass2A1Closures := function( S, P )
     if ForAny( res, K -> not tb in K ) then Error( "pclass2_a1.g: t is not in a closure" ); fi;
     # (the conjugates of K_0 fixing Phi(P) pointwise give conjugate closures in Out(P) more often
     # than not: one per C_{Out(P)}(t)-class is kept)
+    Info( InfoFusionSystems, 2, "pclass2_a1.g: ", cnt, " lifts (", Runtime() - t00, " ms)" );
     res := FS_DedupConjugates( res, Centralizer( outd.Mbar, tb ) );
+    Info( InfoFusionSystems, 2, "pclass2_a1.g: ", Length( res ), " closures after the conjugacy test in Out(P) (", Runtime() - t00, " ms)" );
     res := List( res, Kc -> PreImage( outd.q, Kc ) );
     Info( InfoFusionSystems, 1, "pclass2_a1.g: |P| = ", Size( P ), ", Omega = Omega_1(Z(P))Phi(P) of rank ", m, ", |Phi(P)| = 3^", f,
           ": ", Length( K0s ), " t-closures in GL(", m, ",3), ", Length( K1s ), " fixing Phi(P) pointwise, ", cnt, " lifts, ", Length( res ), " closures in Out(P) up to conjugacy" );
