@@ -27,7 +27,7 @@ if ! pgrep -f 'run_known_chain.sh' > /dev/null && ! pgrep -f 'FS39_RunStage2\( "
 fi
 # interrupted reruns of incomplete Stage 2 results (scripts/rerun_incomplete.sh)
 if ! pgrep -f 'rerun_incomplete.sh' > /dev/null; then
-  for f in logs/superseded/stage2_*_result.log; do
+  for f in logs/superseded/stage2_r*c*.*_result.log; do
     [ -e "$f" ] || continue
     L=$(basename "$f" _result.log)
     if [ ! -s "logs/${L}_result.log" ]; then

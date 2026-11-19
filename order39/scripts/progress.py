@@ -73,8 +73,11 @@ def stage1a_counts(d, fam):
                     if len(w) > 1 and w[1] == 'error': err += 1
         return treated, surv, err
     files = glob.glob(os.path.join(d, 'data', 'stage1a', fam + '_part*of*.txt'))
-    if not files and os.path.exists(os.path.join(d, 'data', 'stage1a', fam + '.txt')):
-        files = [os.path.join(d, 'data', 'stage1a', fam + '.txt')]
+    full = os.path.join(d, 'data', 'stage1a', fam + '.txt')
+    # the assembled family file, once it exists, supersedes the part files (which may be stale:
+    # r7c3_part1of1.txt has 42 lines, r7c3.txt the final 47)
+    if os.path.exists(full) and nlines(full) >= sum(nlines(f) for f in files):
+        files = [full]
     for f in files:
         for line in open(f):
             w = line.split(';')

@@ -9,3 +9,17 @@ u8: done (3000 groups, 56 survive) Wed Nov 18 07:54:11 UTC 2026
 u7: done (3000 groups, 66 survive) Wed Nov 18 08:29:37 UTC 2026
 u10: done (3000 groups, 189 survive) Wed Nov 18 09:28:49 UTC 2026
 u11: done (3000 groups, 119 survive) Wed Nov 18 19:17:20 UTC 2026
+u12: done (3000 groups, 110 survive) Wed Nov 18 20:00:41 UTC 2026
+u13: done (3000 groups, 0 survive) Wed Nov 18 21:47:59 UTC 2026
+u15: done (3000 groups, 69 survive) Wed Nov 18 23:19:50 UTC 2026
+u14: done (3000 groups, 3 survive) Wed Nov 18 23:28:32 UTC 2026
+u16: done (3000 groups, 102 survive) Thu Nov 19 00:25:22 UTC 2026
+u17: done (3000 groups, 0 survive) Thu Nov 19 01:10:27 UTC 2026
+u18: done (3000 groups, 0 survive) Thu Nov 19 01:44:03 UTC 2026
+u19: done (3000 groups, 81 survive) Thu Nov 19 02:27:39 UTC 2026
+u20: done (3000 groups, 19 survive) Thu Nov 19 02:40:29 UTC 2026
+u21: done (3000 groups, 117 survive) Thu Nov 19 03:07:35 UTC 2026
+u23: done (3000 groups, 0 survive) Thu Nov 19 03:48:32 UTC 2026
+u22: timeout at index 65212 Thu Nov 19 04:18:14 UTC 2026
+u22: no result for index 65226 Thu Nov 19 05:26:49 UTC 2026
+r3c5 units paused on 19 November 2026, 05:57 UTC (memory for the p-class 2 Stage 2 runs); restart with: nohup sh scripts/run_units.sh 3 5 > /dev/null 2>&1 &

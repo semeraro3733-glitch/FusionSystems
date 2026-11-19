@@ -30,6 +30,12 @@ while :; do
     rc=$?
     if [ ! -s "logs/stage2_${L}_result.log" ]; then
       echo "$L;deferred run rc=$rc;$(tail -n 1 "logs/stage2_${L}.log" 2>/dev/null | cut -c1-120)" >> logs/stage2_unfinished.txt
+      # (a run killed from outside, rc 137 without the memory message of GAP, e.g. by the memory
+      # cgroup, is tried again, at most three times)
+      if [ $rc = 137 ] && ! grep -q "reached the pre-set memory limit" "logs/stage2_${L}.run" 2>/dev/null; then
+        echo "$i" >> logs/stage2_pc2fibre_killed_deferred.txt
+        [ "$(grep -c "^$i\$" logs/stage2_pc2fibre_killed_deferred.txt)" -lt 3 ] && continue
+      fi
       echo "$i;deferred run with $MEM ended without a result, rc=$rc ($(date -u))" >> "$FAILED"
     fi
   done

@@ -29,7 +29,7 @@ Evidence (`small_orders.g`, `small_order_3_<n>.txt`; all groups of p-class 2):
 | 3^6 | 103 | 3 | SmallGroup(729,453) = `UT_3(3)^2` (21 systems), SmallGroup(729,469) = `UT_3(9)` (5 systems) |
 | 3^7 | 1565 | 7 | none |
 | 3^8 | (all groups, `order38`) | | none of the 16 groups with systems has p-class 2 |
-| 3^9 | rank 8 (12 groups), rank 3 (1 group): none | | `UT_3(27)`: 2 systems (`known.3`); `UT_3(3) x UT_3(9)`, `UT_3(3)^3`: `known.5`, `known.6` (Stage 2 queued) |
+| 3^9 | rank 8 (12 groups), rank 3 (1 group): none | | `UT_3(27)`: 2 systems (`known.3`); `UT_3(3) x UT_3(9)`: 32 systems (`known.5`, 18 November 2026); `UT_3(3)^3`: 100 systems (`known.6`, 18 November 2026) |
 
 (Orders 3^7 and 3^8 are not multiples of 3, as the conjecture requires, and 3^4, 3^5 neither.)
 
@@ -218,8 +218,12 @@ size 2 and `t^3` in one of the three orbits of `C(u)` on `C_N(u)`), `FB_RunA2` f
 (`P` among `SmallGroup(729, 469..473)`, `R` of order 3^5, the identifications up to double
 cosets in `GL_2(3)`).  Outputs in `fibre/`; the survivors of Stage 1a are collected into the
 family `pc2fibre` (`fibre_collect.py`) and run through Stage 1b and Stage 2
-(`run_pc2fibre.sh`).  Done so far: `a = 2` (995 fibre products, 75 survive Stage 1a; 27 of
-them with `P = UT_3(9)`, the others not needed by Lemma 10), `n = 7, 8` (36 + 11, 6 survive).
+(`run_pc2fibre.sh`).  The enumeration is complete (19 November 2026, 04:40 UTC): `a = 2` (995
+fibre products, 75 survive Stage 1a; 27 of them with `P = UT_3(9)`, the others not needed by
+Lemma 10), `n = 2` (47 360 fibre products in the chunk files `fibre/n2_*.txt`, the early chunks
+still with both groups `P` and both identifications; 3239 survive Stage 1a), `n = 3 .. 6` (3480,
+780, 192, 96 fibre products; 354, 92, 34, 6 survive), `n = 7, 8` (36 + 11, 6 survive).  The
+survivors are collected in `pc2fibre` (2006 groups); Stage 1b and Stage 2 are running.
 
 *Filters* (from 18 November 2026).  Stage 1a of the fibre products (`FB_Cheap`), Stage 1b and
 Stage 2 drop the candidates which cannot be essential by Lemmas 1, 4 and 9 (not normal in `S`,
@@ -229,6 +233,30 @@ remaining candidates (`../scripts/pclass2_filter.g`).  Most fibre products had c
 index 27 (elementary abelian of order 3^6), and are now rejected in Stage 1a.  Survivors
 isomorphic to `known.5` or `known.6` are recognised by their direct factors
 (`iso_known.g`), and their Stage 2 is the one of the known group.  `pc2fibre.32` is `known.5`.
+
+*Closures for candidates of index 3* (from 19 November 2026, `../scripts/pclass2_a1.g`).  For an
+essential `P` of index 3 which is not elementary abelian, Lemma 7 gives that `K = O^{3'}(Out_F(P))`
+acts trivially on `P/Omega` and on `Phi(P)`, where `Omega = Omega_1(Z(P)) Phi(P)` (an elementary
+abelian characteristic subgroup in `Z(P)`, whose image in `V_P` is `R`).  The automorphisms trivial
+on `Omega` and `P/Omega` form an elementary abelian 3-group `U = Hom(P/Omega, Omega)`, so `K` acts
+faithfully on `Omega`, and `K_Omega` is a `t`-closure in `GL(Omega)` fixing `Phi(P)` pointwise.
+Every such element of `GL(Omega)` lifts to automorphisms trivial on `P/Omega` (the relations of
+`P` only involve `Phi(P)`), the lifts fixing chosen representatives of `P/Omega` form a complement
+`K~` to `U`, and `K` is a complement to `U` in `U K~` containing `t` up to `U`-conjugacy: the
+classes come from `H^1(K_Omega, Omega)^r`, `r = dim P/Omega`.  The closures in `GL(Omega)` are read
+from the tables of `../order38` (`dim Omega <= 6`); the method is checked on `UT_3(3)^2` (21
+systems, as without it) and on `known.6` (the same closure as the package's search).
+
+*Incomplete automizer enumerations* (from 19 November 2026).  An elementary abelian candidate of
+order 3^8 has its automizer candidates in GL_8(3), whose enumeration is out of reach (`pc2fibre.151`:
+`|N~| = 3^7`, two Jordan blocks, `R = C3 x C3`; also `pc2fibre.170`, `.171`, `n = 3`, with a
+candidate of order 3^8).  This does not matter when (R3) holds for the candidates which can still
+be essential, i.e. those whose automizer enumeration is incomplete or non-empty: there the only
+such candidate is a normal subgroup of index 3, the only proto-essential subgroup of its order
+(so characteristic in `S`), and it is normal in every saturated `F` (Alperin-Goldschmidt).  The
+check is now part of Stage 2 (`../scripts/stage2.g`, after the run).  A direct argument for
+`pc2fibre.151` (via the decomposition of Lemma 8 and the quadratic action: the homogeneous
+components of `D` on `N~` are `K`-invariant, `t` acts non-trivially on each, ...) is not needed.
 
 ## Lemma 9 (proved): index 27 gives only `UT_3(27)`
 
