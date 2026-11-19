@@ -59,6 +59,28 @@ if not IsBound( FS39_PECOriginal ) then
     MakeReadOnlyGlobal( "ProtoEssentialAutomizerCandidates" );
 fi;
 
+# Is there a non-trivial subgroup W, characteristic in S, inside every member of protos and
+# characteristic in each?  (The test of FS_CharacteristicSubgroupTest, which first lists all
+# Aut(S)-invariant subgroups of the largest Aut(S)-invariant subgroup C inside the intersection:
+# far too many when C is large and Aut(S) acts on it with a small image.)  Here the obvious
+# characteristic subgroups of S inside C are tried first (C, Z(C), C', Phi(C), Omega_1(Z(C)) and
+# the intersections of C with Z(S), Phi(S), S'); the full test only if |C| <= 3^5.  Returns
+# true or false (false also when undecided).
+FS39_PostCharTest := function( protos, S )
+    local Q, P, C, W;
+    Q := S;
+    for P in protos do Q := Intersection( Q, P ); od;
+    if Size( Q ) = 1 then return false; fi;
+    C := FS_LargestInvariantSubgroup( Core( S, Q ), GeneratorsOfGroup( FS_AutHandle( S ).group ) );
+    if Size( C ) = 1 then return false; fi;
+    for W in [ C, Centre( C ), DerivedSubgroup( C ), FrattiniSubgroup( C ), Omega( Centre( C ), PrimePGroup( S ) ),
+               Intersection( C, Centre( S ) ), Intersection( C, FrattiniSubgroup( S ) ), Intersection( C, DerivedSubgroup( S ) ) ] do
+        if Size( W ) > 1 and ForAll( protos, P -> FS_IsCharacteristicIn( P, W ) ) then return true; fi;
+    od;
+    if Size( C ) <= PrimePGroup( S )^5 then return FS_CharacteristicSubgroupTest( protos, S ); fi;
+    return false;
+end;
+
 # the fusion system F on S as a record of integers (exponent vectors with
 # respect to the pcgs of S): autS = the images of Pcgs(S) under generators
 # of a complement of Inn(S) in Aut_F(S); ess = for the stored essential
@@ -275,7 +297,7 @@ FS39_Stage2 := function( S, name, logfile, ckfile )
     # (The case of a single possible class, normal and Aut(S)-invariant, is (R3a).)
     if inc and Length( pec ) > 0 then
         pf := List( Filtered( pec, x -> x.incomplete or x.count > 0 ), x -> x.P );
-        if Length( pf ) = 0 or FS_CharacteristicSubgroupTest( pf, S ) then
+        if Length( pf ) = 0 or FS39_PostCharTest( pf, S ) then
             if Length( descs ) > 0 then Error( "FS39_Stage2: systems found although (R3) holds for the possible proto-essential classes" ); fi;
             log( "# the enumeration of automizer candidates was incomplete for the proto-essential subgroups of orders ",
                  List( Filtered( pec, x -> x.incomplete ), x -> Size( x.P ) ), " (",
