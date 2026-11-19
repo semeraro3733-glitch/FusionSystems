@@ -1,0 +1,21 @@
+# Survivors of Stage 1b decided without the algorithm of Stage 2: the twelve
+# direct products S = Z_0 x X with Z_0 <> 1 elementary abelian, for which the
+# enumeration of the Borel groups did not finish (34047, 34049: more than two
+# hours) or the treatment of the Borel groups exceeded 4.5 GB (33964).  None
+# of them supports a saturated fusion system F with O_5(F) = 1: Lemma
+# l:centre5 and Proposition p:abfactor of the addendum
+# (order38/addendum_v2/order57.tex), with the facts checked by
+# scripts/abelian_factor.g (logs/abelian_factor.txt).
+# format: id;number of systems;CPU ms (0: not run);reason
+33964;0;0;Proposition p:abfactor (5^2 x SmallGroup(5^5,30))
+33970;0;0;Proposition p:abfactor (5^2 x SmallGroup(5^5,35))
+33971;0;0;Proposition p:abfactor (5^2 x SmallGroup(5^5,37))
+34047;0;0;Proposition p:abfactor (5 x 5^{1+2}_+ x 5^{1+2}_+)
+34049;0;0;Proposition p:abfactor (5 x UT_3(25))
+34057;0;0;Proposition p:abfactor (5 x 5^{1+2}_- x 5^{1+2}_+)
+34263;0;0;Proposition p:abfactor (5^3 x SmallGroup(5^4,7))
+34265;0;0;Proposition p:abfactor (5^3 x SmallGroup(5^4,9))
+34266;0;0;Proposition p:abfactor (5^3 x SmallGroup(5^4,10))
+34268;0;0;Proposition p:abfactor (5^2 x SmallGroup(5^5,66))
+34270;0;0;Proposition p:abfactor (5^2 x SmallGroup(5^5,68))
+34271;0;0;Proposition p:abfactor (5^2 x SmallGroup(5^5,69))

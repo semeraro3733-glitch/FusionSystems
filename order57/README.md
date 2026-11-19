@@ -9,13 +9,27 @@ scripts do not depend on the prime): a cheap reduction over all groups
 enumeration of Parker and Semeraro (Stage 2), with look-up tables for the
 automizers of the essential subgroups.
 
-**The computation is running.**  The state is in the next section; the
-working notes are in `NOTES.md`.
+**Result.**  Exactly 9 of the 34 297 groups support such a fusion system,
+with 147 systems up to isomorphism, 36 of them realizable and 111 exotic:
+the seven groups of maximal class 1287 (5 systems), 1297, 1321, 1360,
+1363, 1374, 1384 (1 each), 23224 = (5 wr 5) x 5 (29) and
+32953 = 5^{1+2}_+ x SmallGroup(5^4,7) (107).  Of the 193 survivors of
+Stage 1b, 181 were treated by Stage 2; the other twelve, direct products
+with an elementary abelian factor, are decided by Proposition p:abfactor of
+the addendum (`../order38/addendum_v2/order57.tex`), whose computational
+facts are checked by `scripts/abelian_factor.g`.  The write-up is in the
+addendum; the working notes are in `NOTES.md`.
 
 ## State
 
 <!-- progress:begin -->
-(not yet written)
+```
+Stage 1a, first pass: 34297 of 34297 groups (100.0%); survive 1129, errors 0
+Stage 1a second pass + Stage 1b: 1129 of 1129 survivors treated; rejected by Stage 1a (final tests) 266, by Stage 1b 670, survive 193, errors 0
+Stage 2: 193 of 193 done; time limit exceeded 0; incomplete 0; groups with systems 9, systems 147
+  groups with systems: 1287 (5), 1297 (1), 1321 (1), 1360 (1), 1363 (1), 1374 (1), 1384 (1), 23224 (29), 32953 (107)
+  decided without Stage 2 (data/stage2_theory.txt, Proposition p:abfactor): 12 groups
+```
 <!-- progress:end -->
 
 ## Method
@@ -211,6 +225,19 @@ n <= 5).
 * **Identification of the systems**: `scripts/maxclass.g` (presentations of
   the groups of maximal class) and `scripts/identify_23224.g`
   (`logs/identify_23224.txt`), used in `../order38/addendum_v2/order57.tex`.
+* **The twelve direct products with an elementary abelian factor** (33964,
+  33970, 33971, 34047, 34049, 34057, 34263, 34265, 34266, 34268, 34270,
+  34271), for which Stage 2 did not finish (the enumeration of the Borel
+  groups, or memory): `scripts/abelian_factor.g` (`logs/abelian_factor.txt`)
+  checks the facts used in the proof of Proposition p:abfactor (the kinds of
+  the candidates, and conditions (i)/(ii) of Lemma l:centre5 for all
+  closures of the rows (4,1,1), (3,1,1,1) of GL_6(5) and the 142 + 71
+  automizer candidates of GL_5(5) with T = 5^2); the results are in
+  `data/stage2_theory.txt`.  `scripts/identify_34049.g`: 34049 = 5 x UT_3(25).
+* **Products**: `scripts/projections57.g` (`logs/projections_32953.log`):
+  the decomposition of the 107 systems on 32953 into strongly closed factors
+  and their projections; `scripts/ps_numbers.g` (`data/ps_numbers_5to4.txt`):
+  the numbering of [PS, Table 4] on SmallGroup(5^4,7).
 
 ## Files
 
@@ -221,6 +248,9 @@ n <= 5).
   of the first pass.
 * `logs/stage2_<id>.log`, `logs/stage2_<id>_result.log`,
   `data/systems/<id>.g`  Stage 2 (formats of `../order76`).
+* `data/stage2_theory.txt`  the twelve survivors of Stage 1b decided by
+  Proposition p:abfactor instead of Stage 2.
+* `data/stage2.txt`  all 193 survivors of Stage 1b (`scripts/assemble.py`).
 * `validation/`  the runs on the orders 5^3, ..., 5^6 and the reference data.
 * `scripts/`:
 
@@ -234,6 +264,9 @@ n <= 5).
 | `campaign.sh`, `resume.sh`, `progress.py`, `assemble.py` | the order of the runs, restart, state, collecting the results |
 | `run_closure_tables.sh`, `closures5.g`, `run_gl6.sh`, `noncyclic_tables.g`, `check_tables.g` | the look-up tables |
 | `run_pipeline.sh`, `validation56.sh`, `compare_ps.g` | validation on smaller orders |
+| `abelian_factor.g`, `identify_34049.g` | the twelve direct products decided by Proposition p:abfactor |
+| `maxclass.g`, `identify_23224.g`, `projections57.g`, `ps_numbers.g`, `addendum_tables.py` | identification of the systems, tables of the addendum |
+| `cputime.py` | the CPU time of the campaign |
 
 ## Reproducing
 
