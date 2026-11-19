@@ -90,6 +90,13 @@ wrapper /usr/local/bin/gap).
   G(4,1,6) = Sym(30) with E), 14 exotic (G(4,4,6) and the 13 systems whose
   Out_F(A) permutes the six lines through Sigma = PGL(2,5) < Sym(6)).
 
+* Workflow (user's request, 19 Nov 09:46): after pushing claude/order57,
+  open a PR to claude/magma-fusion-systems-fast-5tza3s and merge it through
+  the REST API (`gh api -X PUT repos/semeraro3733-glitch/FusionSystems/pulls/<n>/merge
+  -f merge_method=merge`); first merge the default branch into claude/order57
+  if the PR is not mergeable (other sessions push to it; PR #20 needed a
+  .gitignore resolution).
+
 ## To do
 
 1. When the campaign has finished: groups in `logs/stage2_timeout.txt`
