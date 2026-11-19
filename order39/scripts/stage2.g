@@ -37,6 +37,12 @@ FS_Options.autHandleHook := function( X )
     return FS39_AutHandleHookExtraspecial( X );
 end;
 
+# the U-test (scripts/utest.g) between the automizer candidates and the Borel subgroups; off until
+# it is checked on the groups with systems (set FS39_USE_UTEST := true to use it)
+Read( FS39_Path( "scripts/utest.g" ) );
+if not IsBound( FS39_USE_UTEST ) then FS39_USE_UTEST := false; fi;
+if not IsBound( FS39_UResult ) then FS39_UResult := fail; fi;
+
 # For the check of incomplete results in FS39_Stage2: the automizer candidates
 # of each Aut(S)-class of proto-essential subgroups (one call of
 # ProtoEssentialAutomizerCandidates per class in FS_AllFusionSystemsSetup) are
@@ -186,7 +192,7 @@ end;
 if not IsBound( FS39_SEED ) then FS39_SEED := 1; fi;
 
 FS39_Stage2 := function( S, name, logfile, ckfile )
-    local log, t, cheap, opts, d, inc, msgs, descs, data, keys, hdr, done, ck, i, k, b, tb, res, di, ms, nb, rej, pf, pec;
+    local log, t, cheap, opts, d, inc, msgs, descs, data, keys, hdr, done, ck, i, k, b, tb, res, di, ms, nb, rej, pf, pec, uold, ures;
     log := function( arg )
         local out;
         out := OutputTextFile( logfile, true ); SetPrintFormattingStatus( out, false );
@@ -235,7 +241,37 @@ FS39_Stage2 := function( S, name, logfile, ckfile )
     Reset( GlobalMersenneTwister, FS39_SEED ); Reset( GlobalRandomSource, FS39_SEED );
     if FS39_SEED <> 1 then log( "# random seed ", FS39_SEED ); fi;
     FS39_PECRecord := [];
-    d := FS_AllFusionSystemsSetup( S, opts );
+    if FS39_USE_UTEST then
+        # the U-test of scripts/utest.g, after the automizer candidates and before the Borel
+        # subgroups (through the borelFilter hook of the setup): if it holds, no saturated F on S
+        # has O_3(F) = 1, and the setup is stopped (by the error FS39_UTEST_OK, caught here); if
+        # the setup fails for another reason, it is repeated without the hook, so that the error
+        # appears as before
+        FS39_UResult := fail;
+        opts.borelFilter := function( S, proto, classcands )
+            FS39_UResult := FS39_UTest( S, rec( proto := proto, classcands := classcands ), FS39_PECRecord );
+            if FS39_UResult <> fail and FS39_UResult.ok then Error( "FS39_UTEST_OK" ); fi;
+            return fail;
+        end;
+        uold := BreakOnError; BreakOnError := false;
+        ures := CALL_WITH_CATCH( FS_AllFusionSystemsSetup, [ S, opts ] );
+        BreakOnError := uold;
+        Unbind( opts.borelFilter );
+        if ures[1] then
+            d := ures[2];
+        elif FS39_UResult <> fail and FS39_UResult.ok then
+            log( "# U-test (scripts/utest.g): ", FS39_UResult.reason, " (", FS39_UResult, "): U <> 1 for every saturated F on S, so O_3(F) <> 1" );
+            log( "# 0 fusion systems (", Runtime() - t, " ms)\nDONE" );
+            return rec( incomplete := false, descriptions := [], data := [], time := Runtime() - t, nborel := 0, rejectedByCompleteTest := 0 );
+        else
+            FS_Diagnostics.incomplete := false; FS_Diagnostics.messages := [];
+            Reset( GlobalMersenneTwister, FS39_SEED ); Reset( GlobalRandomSource, FS39_SEED );
+            FS39_PECRecord := [];
+            d := FS_AllFusionSystemsSetup( S, opts );
+        fi;
+    else
+        d := FS_AllFusionSystemsSetup( S, opts );
+    fi;
     pec := ShallowCopy( FS39_PECRecord );
     inc := FS_Diagnostics.incomplete; msgs := ShallowCopy( FS_Diagnostics.messages );
     descs := []; data := [];
