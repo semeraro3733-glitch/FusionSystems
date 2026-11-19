@@ -20,6 +20,12 @@ for f in $(grep -l INCOMPLETE logs/stage2_pc2fibre.*_result.log 2>/dev/null); do
 done
 OUT=pclass2/fibre/pc2fibre_stage1b.txt
 touch "$OUT"
+# the lines of a Stage 1b run interrupted earlier (e.g. by a restart of the container) are kept:
+# complete lines (ending with the time) of groups without a line in $OUT
+if [ -f "$OUT.part" ]; then
+  awk -F';' 'FILENAME == ARGV[1] { done[$1] = 1; next } !($1 in done) && $NF ~ /^[0-9]+$/ { print; done[$1] = 1 }' "$OUT" "$OUT.part" >> "$OUT"
+  rm -f "$OUT.part"
+fi
 # the groups not needed by Lemma 10 of pclass2/notes.md (written by fibre_collect.py), and the
 # groups shown to be isomorphic to a group treated elsewhere (pc2fibre_isomorphic.txt, by hand:
 # index;group;reason), are skipped
@@ -31,8 +37,8 @@ DEF=pclass2/fibre/pc2fibre_deferred.txt
 touch "$EXCL" "$ISO" "$DEF"
 todo=$(awk -F';' 'FILENAME == ARGV[1] || FILENAME == ARGV[2] || FILENAME == ARGV[3] { done[$1] = 1; next } !($1 in done) { print $1 }' "$OUT" "$EXCL" "$ISO" data/groups/pc2fibre.txt | tr '\n' ',' | sed 's/,$//')
 if [ -n "$todo" ]; then
-  # (written to a part file, appended to the output when the process ends)
-  rm -f "$OUT.part"
+  # (written to a part file, appended to the output when the process ends; see above for an
+  # interrupted run)
   gap -q -b -o "$MEM" -l ";$DIR/../gap" scripts/stage1b.g -c 'FS39_RunStage1b( "pc2fibre", 0, [ '"$todo"' ], "'"$OUT.part"'" ); QUIT;' > pclass2/fibre/pc2fibre_stage1b.run 2>&1 < /dev/null
   [ -f "$OUT.part" ] && cat "$OUT.part" >> "$OUT" && rm -f "$OUT.part"
 fi
