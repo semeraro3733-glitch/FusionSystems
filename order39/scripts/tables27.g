@@ -13,6 +13,7 @@ Read( FS39_Path( "scripts/pattern32.g" ) );
 Read( FS39_Path( "scripts/pclass2_a2.g" ) );
 Read( FS39_Path( "scripts/transvection.g" ) );
 Read( FS39_Path( "scripts/pclass2_a1.g" ) );
+Read( FS39_Path( "scripts/closures32.g" ) );
 FS39_Tables27 := List( GLTABLE39_27_6, r -> rec( Ttype := r.Ttype,
     Tmats := List( r.Tmats, m -> ImmutableMatrix( GF( 3 ), m * One( GF( 3 ) ) ) ),
     cands := List( r.cands, c -> List( c.gens, m -> ImmutableMatrix( GF( 3 ), m * One( GF( 3 ) ) ) ) ),
@@ -162,5 +163,9 @@ FS39_Stage2Candidates := function( S, P )
         Info( InfoFusionSystems, 1, "3^{1+6}_+: Out_S(P) is not conjugate in GL_6(3) to the Sylow 3-subgroup of a group with a strongly 3-embedded subgroup (tables): no automizer candidate" );
         return [];
     fi;
-    return FS38_Stage2Candidates( S, P );
+    r := FS38_Stage2Candidates( S, P );
+    if r <> fail then return r; fi;
+    # a non-abelian P with Out_S(P) = 3^2 and a large Out(P): the closures O^{3'}(A) instead of all
+    # candidates A (closures32.g; only if FS39_USE_CLOSURES32 is true, otherwise fail)
+    return FS39_Closures32( S, P );
 end;
