@@ -56,5 +56,17 @@ if ! pgrep -f 'pclass2/run_deferred.sh' > /dev/null && ! grep -q "deferred pc2fi
   nohup sh pclass2/run_deferred.sh >> pclass2/fibre/run_deferred.out 2>&1 &
   echo "restarted the deferred pc2fibre runs (pclass2/run_deferred.sh)"
 fi
+# one more single-worker pc2fibre Stage 2 runner next to the two workers of run_pc2fibre.sh
+# (they share the lock directories), while groups without a result are left
+if ! pgrep -f 'pclass2/run_pc2fibre_s2.sh' > /dev/null && ! grep -q "pc2fibre follow-up finished" pclass2/fibre/done.txt 2>/dev/null; then
+  nohup sh pclass2/run_pc2fibre_s2.sh > /dev/null 2>&1 &
+  echo "restarted a single-worker pc2fibre Stage 2 runner (pclass2/run_pc2fibre_s2.sh)"
+fi
+# Stage 1a of the family q9302 (the descendants of 2187#9302), at nice 10, until it is assembled
+if [ -f data/groups/q9302.txt ] && [ ! -f data/stage1a/q9302.txt ] && ! pgrep -f 'run_stage1a_named.sh q9302' > /dev/null; then
+  nohup nice -n 10 sh scripts/run_stage1a_named.sh q9302 2 > /dev/null 2>&1 &
+  echo "restarted Stage 1a of q9302 (scripts/run_stage1a_named.sh, nice 10)"
+fi
 # the OOM killer should choose other processes before the Stage 2 runs of the known groups
 sleep 5; sh scripts/oom_protect.sh
+for p in $(pgrep -f 'run_stage1a_named.sh|run_pc2fibre_s2.sh'); do echo 1000 > /proc/$p/oom_score_adj 2>/dev/null; done
