@@ -1,0 +1,8 @@
+# Audit of the FS_RadicalCandidates lifting bug by helper C (r4c4), finished 20 November 2026, 04:37 UTC
+# (audit_helper.g with FusionSystems 1.2.9 from the default branch at 362be0c).  199 groups (the r4c4 Stage 1b
+#  survivors there with a non-elementary-abelian candidate of index >= 9 and a Stage 2 result from
+#  FusionSystems 1.2.1), one #A entry per group plus "#A done" (200 lines, SHA-256 491eefafd1e7d853...):
+#   141 entries: the 3^9 candidates function gives 0 candidates (proven empty by a lemma)
+#    58 entries: radical path, |Out(P)| = 618880985948160, abars = old = new = 0
+#     0 DIFFERENT, 0 ERROR.
+# The helper's 1.2.1 Stage 2 results stand.  Its Stage 1b/2 loop runs on 1.2.9 since 03:53 UTC.
