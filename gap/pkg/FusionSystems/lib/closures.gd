@@ -12,6 +12,7 @@ DeclareGlobalFunction( "FS_SubnormalClosure" );
 DeclareGlobalFunction( "FS_ClosuresLattice" );
 DeclareGlobalFunction( "FS_ClosuresDescent" );
 DeclareGlobalFunction( "FS_ComplementsThroughPPrimeCore" );
+DeclareGlobalFunction( "FS_ClosuresOverKbarDirect" );
 DeclareGlobalFunction( "FS_LiftClosures" );
 DeclareGlobalFunction( "FS_CyclicClosures" );
 DeclareGlobalFunction( "FS_DedupConjugates" );
