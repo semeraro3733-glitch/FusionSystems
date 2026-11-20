@@ -1,5 +1,29 @@
 # Changes of the GAP package FusionSystems
 
+## 1.2.9 (20 November 2026)
+
+* **Bug fix: lost candidates in `FS_RadicalCandidates`.**  This function
+  lifts the automizer candidates Abar of Out(P)/O_p(Out(P)) to Out(P).  For
+  each complement Kc of R = O_p(Out(P)) it took TK = `SylowSubgroup( Kc, p )`
+  and kept Kc only if TK was R-conjugate to a lift of Tbar (the image of
+  Out_S(P)).  Kc maps isomorphically onto Abar, but TK may map onto a Sylow
+  p-subgroup of Abar other than Tbar.  No lift of Tbar is then R-conjugate
+  to it, and the complement was lost.  TK is now the Sylow subgroup of Kc
+  over Tbar, `Intersection( Kc, PreImage( nat, Tbar ) )`.
+  * On 3^4 : SL_2(9), the version before found no candidate in each of five
+    runs, and the fixed one finds SL_2(9).  On 3^4 : GL_2(9) the counts are
+    0 and 4 (`order39/validation/radical_lift/`).
+  * The function has existed since 30 October 2026.  It is used for a
+    proto-essential P with these properties: P is not elementary abelian;
+    Out_S(P) is not cyclic of order p, or the t-closures failed;
+    |Out(P)| > `FS_Options.perfectBound`; the lattice is infeasible; and
+    the caller's candidates function gives no answer.  Results computed
+    through it may lack automizer candidates.  The affected Stage 2 runs of
+    `order38` and `order39` are being checked
+    (`order39/validation/radical_lift/`).
+  * `FS_LiftClosures` (cyclic Tbar) takes the preimage of the generator in
+    the complement, so it was correct.
+
 ## 1.2.8 (20 November 2026)
 
 * **The extensions H = Y M in `FS_PerfectCandidates` through L/Y.**  For each

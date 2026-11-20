@@ -334,7 +334,14 @@ InstallGlobalFunction( FS_RadicalCandidates, function( G, p, T, opts )
         OK := PreImage( nat, Abar );
         comps := ComplementClassesRepresentatives( OK, R );
         for Kc in comps do
-            TK := SylowSubgroup( Kc, p );
+            # the Sylow p-subgroup of Kc over Tbar (Kc maps isomorphically onto
+            # Abar, which contains Tbar).  Up to version 1.2.8 this was
+            # SylowSubgroup( Kc, p ), which may map onto another Sylow
+            # p-subgroup of Abar; then no lift of Tbar is R-conjugate to it and
+            # the complement was lost (on 3^4 : SL_2(9) the candidate SL_2(9)
+            # was missed in every run).
+            TK := Intersection( Kc, PreImage( nat, Tbar ) );
+            if Size( TK ) <> Size( T ) then Error( "FS_RadicalCandidates: no Sylow subgroup of the complement over Tbar" ); fi;
             for j in [ 1 .. Length( reps ) ] do
                 y := RepresentativeAction( R, TK, reps[j] );
                 if y = fail then continue; fi;
