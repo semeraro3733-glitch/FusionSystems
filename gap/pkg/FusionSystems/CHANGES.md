@@ -1,5 +1,32 @@
 # Changes of the GAP package FusionSystems
 
+## 1.2.7 (20 November 2026)
+
+* **Perfect subgroups through the perfect residuum.**  `FS_PerfectCandidates`
+  now applies `RepresentativesPerfectSubgroups` to the perfect residuum D of
+  G, which contains every perfect subgroup of G, instead of to G.  Classes
+  of perfect subgroups under D-conjugacy cover those under G-conjugacy;
+  several of them may fuse in G, which only costs time, since the
+  candidates are collected up to N_G(T)-conjugacy as before.
+  * For r5c4.374659 of `order39`, the candidate P = 3^{1+2}_+ x 3^4 has
+    Out(P)/O_3(Out(P)) = GL_2(3) x GL_4(3).  GAP did not finish the
+    perfect subgroups of this group within 20 minutes here, and helper B's
+    run was stuck there for more than a day.  For D = SL_4(3) it takes 17
+    seconds.
+* **Parent of a conjugated intersection.**  In the same function,
+  R0 = (N_G(Y) meet N_G(U))^n was formed with `ConjugateSubgroup`.  The
+  intersection can be its own parent, which does not contain its conjugate
+  by n, and `IntermediateSubgroups( R0, T )` then failed.  Callers caught
+  the error and reported an INCOMPLETE enumeration, so no result was wrong,
+  but some could be needlessly incomplete.  `ConjugateGroup` is used now.
+* Checked (`order39/validation/perfect_1.2.7/`) by comparing the candidates
+  of this and the previous version, up to N_G(T)-conjugacy, on direct
+  products of soluble groups with A6, S6, M10, PGL_2(9), PGammaL_2(9),
+  L3(4), M11 and others, for T the Sylow 3-subgroup and its subgroups of
+  order 3 and 9.  No differences in the 122 cases compared before the
+  parent fix.  The eight cases where both versions failed were those of
+  the parent bug.
+
 ## 1.2.6 (20 November 2026)
 
 * **Closures Kbar = O_{p'}(Kbar) <x> lifted directly.**  For r5c4.338424 of

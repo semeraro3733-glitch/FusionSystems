@@ -76,10 +76,19 @@ end );
 ##  |Y|_p <= |T|, their conjugates whose Sylow p-subgroup lies in T and
 ##  which are normalized by T, and the subgroups M of R containing T.
 ##
+##  Every perfect subgroup of G lies in the perfect residuum D of G, so the
+##  classes of perfect subgroups of D under D-conjugacy (several of which
+##  may fuse in G) cover those of G.  RepresentativesPerfectSubgroups is
+##  applied to D (from version 1.2.7): for G with a large soluble part this
+##  is much faster (G = GL_2(3) x GL_4(3), D = SL_4(3): 17 seconds instead
+##  of not finished after a day).  The repetitions only cost time, as the
+##  candidates are collected up to N_G(T)-conjugacy.
+##
 BindGlobal( "FS_PerfectCandidates", function( G, p, T )
-    local perf, res, W, Y0, TY, subsU, U, g, Y, NU, NY, tr, n, Yn, NYn, R0, ints, M, H, pp;
+    local perf, res, W, Y0, TY, subsU, U, g, Y, NU, NY, tr, n, Yn, NYn, R0, ints, M, H, pp, D;
     pp := Size( T );
-    perf := Filtered( RepresentativesPerfectSubgroups( G ), Y -> Size( Y ) mod p = 0 and FS_PPart( Size( Y ), p ) <= pp );
+    D := PerfectResiduum( G );
+    perf := Filtered( RepresentativesPerfectSubgroups( D ), Y -> Size( Y ) mod p = 0 and FS_PPart( Size( Y ), p ) <= pp );
     W := Normalizer( G, T );
     res := [];
     for Y0 in perf do
@@ -101,7 +110,10 @@ BindGlobal( "FS_PerfectCandidates", function( G, p, T )
                 # T must normalize Y^n, i.e. T^(n^-1) <= N(Y)
                 if not IsSubset( NY, ConjugateSubgroup( T, n^-1 ) ) then continue; fi;
                 Yn := ConjugateSubgroup( Y, n );
-                R0 := ConjugateSubgroup( Intersection( NY, NU ), n );
+                # (ConjugateGroup, not ConjugateSubgroup: the intersection may be its
+                # own parent, which does not contain its conjugate by n; then
+                # IntermediateSubgroups below failed, before version 1.2.7)
+                R0 := ConjugateGroup( Intersection( NY, NU ), n );
                 if not IsSubset( R0, T ) then continue; fi;
                 if Size( R0 ) = Size( T ) then
                     ints := [ T ];
