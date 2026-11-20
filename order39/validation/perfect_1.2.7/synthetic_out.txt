@@ -1,0 +1,151 @@
+Syntax warning: Unbound global variable in synthetic.g:26
+    Ts := Filtered( List( ConjugacyClassesSubgroups( P ), Representative ), U \
+-> Size( U ) in [ 3, 9 ] and Size( U ) <= Size( P ) );
+                                                                              \
+                                                ^
+#P GL-type 48 x 360: |G| = 17280, |D| = 360, |T| = 3: 0 candidates (new, 
+50 ms), 0 (old, 1833 ms), same: true
+#P GL-type 48 x 360: |G| = 17280, |D| = 360, |T| = 3: 0 candidates (new, 
+8 ms), 0 (old, 6 ms), same: true
+#P GL-type 48 x 360: |G| = 17280, |D| = 360, |T| = 3: 9 candidates (new, 
+1004 ms), 9 (old, 894 ms), same: true
+#P GL-type 48 x 360: |G| = 17280, |D| = 360, |T| = 3: 0 candidates (new, 
+10 ms), 0 (old, 10 ms), same: true
+#P GL-type 48 x 360: |G| = 17280, |D| = 360, |T| = 3: 0 candidates (new, 
+8 ms), 0 (old, 13 ms), same: true
+#P GL-type 48 x 360: |G| = 17280, |D| = 360, |T| = 3: 0 candidates (new, 
+7 ms), 0 (old, 11 ms), same: true
+#P GL-type 48 x 360: |G| = 17280, |D| = 360, |T| = 3: 0 candidates (new, 
+8 ms), 0 (old, 12 ms), same: true
+#P GL-type 48 x 360: |G| = 17280, |D| = 360, |T| = 3: 9 candidates (new, 
+1246 ms), 9 (old, 1115 ms), same: true
+#P GL-type 48 x 360: |G| = 17280, |D| = 360, |T| = 3: 9 candidates (new, 
+1270 ms), 9 (old, 1161 ms), same: true
+#P GL-type 48 x 360: |G| = 17280, |D| = 360, |T| = 3: 0 candidates (new, 
+14 ms), 0 (old, 6 ms), same: true
+#P GL-type 48 x 360: |G| = 17280, |D| = 360, |T| = 3: 0 candidates (new, 
+10 ms), 0 (old, 8 ms), same: true
+#P GL-type 48 x 360: |G| = 17280, |D| = 360, |T| = 3: 9 candidates (new, 
+1023 ms), 9 (old, 895 ms), same: true
+#P GL-type 48 x 360: |G| = 17280, |D| = 360, |T| = 3: 0 candidates (new, 
+15 ms), 0 (old, 7 ms), same: true
+#P GL-type 48 x 360: |G| = 17280, |D| = 360, |T| = 9: 0 candidates (new, 
+28 ms), 0 (old, 21 ms), same: true
+#P GL-type 48 x 360: |G| = 17280, |D| = 360, |T| = 9: 0 candidates (new, 
+794 ms), 0 (old, 932 ms), same: true
+#P GL-type 48 x 360: |G| = 17280, |D| = 360, |T| = 9: 0 candidates (new, 
+34 ms), 0 (old, 13 ms), same: true
+#P GL-type 48 x 360: |G| = 17280, |D| = 360, |T| = 9: 0 candidates (new, 
+20 ms), 0 (old, 14 ms), same: true
+#P GL-type 48 x 360: |G| = 17280, |D| = 360, |T| = 9: 0 candidates (new, 
+808 ms), 0 (old, 738 ms), same: true
+#P GL-type 48 x 360: |G| = 17280, |D| = 360, |T| = 9: 0 candidates (new, 
+25 ms), 0 (old, 31 ms), same: true
+#P GL-type 48 x 360: |G| = 17280, |D| = 360, |T| = 9: 0 candidates (new, 
+853 ms), 0 (old, 828 ms), same: true
+#P GL-type 48 x 360: |G| = 17280, |D| = 360, |T| = 9: 0 candidates (new, 
+851 ms), 0 (old, 896 ms), same: true
+#P GL-type 48 x 360: |G| = 17280, |D| = 360, |T| = 9: 0 candidates (new, 
+36 ms), 0 (old, 38 ms), same: true
+#P GL-type 48 x 360: |G| = 17280, |D| = 360, |T| = 9: 0 candidates (new, 
+25 ms), 0 (old, 21 ms), same: true
+#P GL-type 48 x 360: |G| = 17280, |D| = 360, |T| = 9: 0 candidates (new, 
+32 ms), 0 (old, 21 ms), same: true
+#P GL-type 48 x 360: |G| = 17280, |D| = 360, |T| = 9: 0 candidates (new, 
+28 ms), 0 (old, 18 ms), same: true
+#P GL-type 48 x 360: |G| = 17280, |D| = 360, |T| = 9: 9 candidates (new, 
+5583 ms), 9 (old, 5904 ms), same: true
+#P GL-type 48 x 360: |G| = 17280, |D| = 360, |T| = 27: 0 candidates (new, 
+1199 ms), 0 (old, 1185 ms), same: true
+#P GL-type 24 x 360: |G| = 8640, |D| = 360, |T| = 3: 0 candidates (new, 
+32 ms), 0 (old, 427 ms), same: true
+#P GL-type 24 x 360: |G| = 8640, |D| = 360, |T| = 3: 0 candidates (new, 
+6 ms), 0 (old, 6 ms), same: true
+#P GL-type 24 x 360: |G| = 8640, |D| = 360, |T| = 3: 7 candidates (new, 
+413 ms), 7 (old, 394 ms), same: true
+#P GL-type 24 x 360: |G| = 8640, |D| = 360, |T| = 3: 0 candidates (new, 
+10 ms), 0 (old, 11 ms), same: true
+#P GL-type 24 x 360: |G| = 8640, |D| = 360, |T| = 3: 0 candidates (new, 
+14 ms), 0 (old, 8 ms), same: true
+#P GL-type 24 x 360: |G| = 8640, |D| = 360, |T| = 3: 0 candidates (new, 
+8 ms), 0 (old, 7 ms), same: true
+#P GL-type 24 x 360: |G| = 8640, |D| = 360, |T| = 3: 0 candidates (new, 
+10 ms), 0 (old, 7 ms), same: true
+#P GL-type 24 x 360: |G| = 8640, |D| = 360, |T| = 3: 7 candidates (new, 
+588 ms), 7 (old, 470 ms), same: true
+#P GL-type 24 x 360: |G| = 8640, |D| = 360, |T| = 3: 7 candidates (new, 
+466 ms), 7 (old, 543 ms), same: true
+#P GL-type 24 x 360: |G| = 8640, |D| = 360, |T| = 3: 0 candidates (new, 
+9 ms), 0 (old, 10 ms), same: true
+#P GL-type 24 x 360: |G| = 8640, |D| = 360, |T| = 3: 0 candidates (new, 
+9 ms), 0 (old, 6 ms), same: true
+#P GL-type 24 x 360: |G| = 8640, |D| = 360, |T| = 3: 7 candidates (new, 
+546 ms), 7 (old, 543 ms), same: true
+#P GL-type 24 x 360: |G| = 8640, |D| = 360, |T| = 3: 0 candidates (new, 
+9 ms), 0 (old, 8 ms), same: true
+#P GL-type 24 x 360: |G| = 8640, |D| = 360, |T| = 9: 0 candidates (new, 
+40 ms), 0 (old, 25 ms), same: true
+#P GL-type 24 x 360: |G| = 8640, |D| = 360, |T| = 9: 0 candidates (new, 
+428 ms), 0 (old, 449 ms), same: true
+#P GL-type 24 x 360: |G| = 8640, |D| = 360, |T| = 9: 0 candidates (new, 
+34 ms), 0 (old, 36 ms), same: true
+#P GL-type 24 x 360: |G| = 8640, |D| = 360, |T| = 9: 0 candidates (new, 
+32 ms), 0 (old, 28 ms), same: true
+#P GL-type 24 x 360: |G| = 8640, |D| = 360, |T| = 9: 0 candidates (new, 
+466 ms), 0 (old, 452 ms), same: true
+#P GL-type 24 x 360: |G| = 8640, |D| = 360, |T| = 9: 0 candidates (new, 
+41 ms), 0 (old, 36 ms), same: true
+#P GL-type 24 x 360: |G| = 8640, |D| = 360, |T| = 9: 0 candidates (new, 
+543 ms), 0 (old, 746 ms), same: true
+#P GL-type 24 x 360: |G| = 8640, |D| = 360, |T| = 9: 0 candidates (new, 
+507 ms), 0 (old, 524 ms), same: true
+#P GL-type 24 x 360: |G| = 8640, |D| = 360, |T| = 9: 0 candidates (new, 
+39 ms), 0 (old, 29 ms), same: true
+#P GL-type 24 x 360: |G| = 8640, |D| = 360, |T| = 9: 0 candidates (new, 
+35 ms), 0 (old, 29 ms), same: true
+#P GL-type 24 x 360: |G| = 8640, |D| = 360, |T| = 9: 0 candidates (new, 
+33 ms), 0 (old, 35 ms), same: true
+#P GL-type 24 x 360: |G| = 8640, |D| = 360, |T| = 9: 0 candidates (new, 
+26 ms), 0 (old, 24 ms), same: true
+#P GL-type 24 x 360: |G| = 8640, |D| = 360, |T| = 9: 7 candidates (new, 
+1283 ms), 7 (old, 1282 ms), same: true
+#P GL-type 24 x 360: |G| = 8640, |D| = 360, |T| = 27: 0 candidates (new, 
+723 ms), 0 (old, 653 ms), same: true
+#P GL-type 8 x 360: |G| = 2880, |D| = 360, |T| = 3: 4 candidates (new, 
+107 ms), 4 (old, 363 ms), same: true
+#P GL-type 8 x 360: |G| = 2880, |D| = 360, |T| = 3: 4 candidates (new, 
+73 ms), 4 (old, 71 ms), same: true
+#P GL-type 8 x 360: |G| = 2880, |D| = 360, |T| = 3: 4 candidates (new, 
+81 ms), 4 (old, 78 ms), same: true
+#P GL-type 8 x 360: |G| = 2880, |D| = 360, |T| = 3: 4 candidates (new, 
+76 ms), 4 (old, 73 ms), same: true
+#P GL-type 8 x 360: |G| = 2880, |D| = 360, |T| = 9: 4 candidates (new, 
+213 ms), 4 (old, 340 ms), same: true
+#P GL-type 8 x 360: |G| = 2880, |D| = 360, |T| = 9: 4 candidates (new, 
+220 ms), 4 (old, 209 ms), same: true
+#P GL-type 16 x 360: |G| = 5760, |D| = 360, |T| = 3: 11 candidates (new, 
+502 ms), 11 (old, 1102 ms), same: true
+#P GL-type 16 x 360: |G| = 5760, |D| = 360, |T| = 3: 11 candidates (new, 
+410 ms), 11 (old, 421 ms), same: true
+#P GL-type 16 x 360: |G| = 5760, |D| = 360, |T| = 3: 11 candidates (new, 
+464 ms), 11 (old, 458 ms), same: true
+#P GL-type 16 x 360: |G| = 5760, |D| = 360, |T| = 3: 11 candidates (new, 
+614 ms), 11 (old, 449 ms), same: true
+#P GL-type 16 x 360: |G| = 5760, |D| = 360, |T| = 9: 11 candidates (new, 
+952 ms), 11 (old, 922 ms), same: true
+#P GL-type 16 x 360: |G| = 5760, |D| = 360, |T| = 9: 11 candidates (new, 
+917 ms), 11 (old, 867 ms), same: true
+#P GL-type 48 x 720: |G| = 34560, |D| = 360, |T| = 3: 0 candidates (new, 
+31 ms), 0 (old, 959 ms), same: true
+#P GL-type 48 x 720: |G| = 34560, |D| = 360, |T| = 3: 0 candidates (new, 
+7 ms), 0 (old, 6 ms), same: true
+#P GL-type 48 x 720: |G| = 34560, |D| = 360, |T| = 3: 30 candidates (new, 
+12616 ms), 30 (old, 12286 ms), same: true
+#P GL-type 48 x 720: |G| = 34560, |D| = 360, |T| = 3: 0 candidates (new, 
+9 ms), 0 (old, 8 ms), same: true
+#P GL-type 48 x 720: |G| = 34560, |D| = 360, |T| = 3: 0 candidates (new, 
+9 ms), 0 (old, 8 ms), same: true
+#P GL-type 48 x 720: |G| = 34560, |D| = 360, |T| = 3: 0 candidates (new, 
+8 ms), 0 (old, 6 ms), same: true
+#P GL-type 48 x 720: |G| = 34560, |D| = 360, |T| = 3: 0 candidates (new, 
+18 ms), 0 (old, 8 ms), same: true
