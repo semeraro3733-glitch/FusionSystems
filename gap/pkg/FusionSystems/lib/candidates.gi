@@ -1213,7 +1213,7 @@ end );
 ##  FS_Options.closureCosetBound.
 ##
 InstallGlobalFunction( FS_MaxenoughClosureCandidates, function( F0, P, closures )
-    local p, h, M, T, AutB, W, res, K, d, imgs, i, w, A, skip;
+    local p, h, M, T, AutB, W, res, K, d, imgs, i, w, A, skip, coprime, cop;
     p := F0!.p;
     h := FS_AutHandle( P );
     M := h.model;
@@ -1232,7 +1232,7 @@ InstallGlobalFunction( FS_MaxenoughClosureCandidates, function( F0, P, closures 
     # and no candidate (a group of order 3^9, pc2fibre.298 of ../order39)
     # went to FS_CandidatesFromClosures, where the subgroup lattice of a
     # Hall subgroup filled the memory.)
-    skip := [];
+    skip := []; coprime := [];
     for K in closures do
         if Size( K ) = Size( T ) then continue; fi;
         if not IsSubset( K, T ) then Error( "FS_MaxenoughClosureCandidates: T is not contained in the closure" ); fi;
@@ -1244,7 +1244,12 @@ InstallGlobalFunction( FS_MaxenoughClosureCandidates, function( F0, P, closures 
         fi;
         if not IsBound( d.NKT ) then d.NKT := Normalizer( K, T ); fi;
         if Index( W, d.R ) > FS_Options.closureCosetBound then
-            if FS_ClosureMeetsAutB( h, d.NKT, T, AutB ) then return fail; fi;
+            if FS_ClosureMeetsAutB( h, d.NKT, T, AutB ) then
+                # (from version 1.2.10) the fixed cosets by coprime action, see
+                # FS_MaxenoughCoprimeCandidates, instead of giving up
+                if FS_Options.coprimeFixedCosets then Add( coprime, K ); continue; fi;
+                return fail;
+            fi;
             Add( skip, K );
             continue;
         fi;
@@ -1260,6 +1265,16 @@ InstallGlobalFunction( FS_MaxenoughClosureCandidates, function( F0, P, closures 
         if ForAny( skip, X -> IsIdenticalObj( X, K ) ) then continue; fi;
         d := FSClosureData( K );
         if Size( AutB ) mod Size( d.NKT ) <> 0 then continue; fi;
+        if ForAny( coprime, X -> IsIdenticalObj( X, K ) ) then
+            cop := FS_MaxenoughCoprimeCandidates( K, d, T, AutB, W, p );
+            if cop = fail then return fail; fi;
+            for A in cop do
+                if ForAny( res, X -> Size( X ) = Size( A ) and X = A ) then continue; fi;
+                if not HasFSSylowNormalizer( A ) then SetFSSylowNormalizer( A, AutB ); fi;
+                Add( res, A );
+            od;
+            continue;
+        fi;
         imgs := List( GeneratorsOfGroup( AutB ), g -> ImagesRepresentative( d.cosets.hom, g ) );
         for i in [ 1 .. Length( d.cosets.tr ) ] do
             if not ForAll( imgs, g -> i^g = i ) then continue; fi;
@@ -1288,6 +1303,86 @@ InstallGlobalFunction( FS_MaxenoughClosureCandidates, function( F0, P, closures 
         od;
     od;
     Info( InfoFusionSystems, 2, "FS_MaxenoughClosureCandidates: ", Length( closures ), " closures, ", Length( res ), " candidates with N_A(T) = Aut_B(P)" );
+    return res;
+end );
+
+#############################################################################
+##
+#F  FS_MaxenoughCoprimeCandidates( <K>, <d>, <T>, <AutB>, <W>, <p> )
+##
+##  The candidates A = K^w AutB of FS_MaxenoughClosureCandidates for one
+##  closure K (d = FSClosureData( K ), R = d.R = N_W(K), d.NKT = N_K(T)),
+##  without the action of W on the cosets of R, which is too large when
+##  |W : R| exceeds FS_Options.closureCosetBound.  (From version 1.2.10.)
+##
+##  The cosets R w with AutB <= R^w are wanted, and then those with
+##  N_K(T)^w <= AutB.  T is normal in W and lies in R, so AutB <= R^w if and
+##  only if Q0 <= R^w, for a complement Q0 of T in AutB (T is a normal Sylow
+##  p-subgroup of AutB).  Let U = O_p(W).  The orbits of U (by right
+##  multiplication) on the cosets of R are the sets R U w, one for each coset
+##  of RU, and Q0 permutes them.
+##   - The orbit R U w is Q0-invariant if and only if Q0 <= (RU)^w = R^w U.
+##   - Then a complement C of U in U Q0 lies in R^w (a complement of
+##     U meet R^w in Y = R^w meet U Q0, which maps onto U Q0 / U), and
+##     C = Q0^g for some g in U Q0 (Schur-Zassenhaus).  So Q0 <= R^v with
+##     v = w g^-1, and R v is a Q0-fixed coset in this orbit.
+##   - By Glauberman's lemma (Q0 acts coprimely on U, compatibly with the
+##     transitive action of U on the orbit), C_U(Q0) acts transitively on the
+##     Q0-fixed cosets of the orbit: they are R v c, c in C_U(Q0).
+##  The number of orbits is |W : RU|; fail is returned if it exceeds
+##  FS_Options.coprimeOrbitBound, or if AutB is not of the form T Q0.
+##
+InstallGlobalFunction( FS_MaxenoughCoprimeCandidates, function( K, d, T, AutB, W, p )
+    local R, U, RU, Q0, UQ0, CU, w, Y, C, g, v0, Stab, c, v, res, A;
+    R := d.R;
+    if not IsBound( d.coprime ) then
+        U := PCore( W, p );
+        RU := ClosureGroup( R, U );
+        if Index( W, RU ) > FS_Options.coprimeOrbitBound then
+            Info( InfoFusionSystems, 2, "FS_MaxenoughCoprimeCandidates: ", Index( W, RU ), " orbits of O_p(W)" );
+            d.coprime := fail;
+        else
+            d.coprime := rec( U := U, RU := RU, tr := RightTransversal( W, RU ) );
+        fi;
+    fi;
+    if d.coprime = fail then return fail; fi;
+    U := d.coprime.U; RU := d.coprime.RU;
+    if not IsSubset( R, T ) or not IsNormal( AutB, T ) or Gcd( Size( AutB ) / Size( T ), p ) <> 1 then return fail; fi;
+    if Size( AutB ) = Size( T ) then
+        Q0 := TrivialSubgroup( W );
+    else
+        Q0 := ComplementClassesRepresentatives( AutB, T );
+        if Length( Q0 ) = 0 then return fail; fi;
+        Q0 := Q0[1];
+    fi;
+    UQ0 := ClosureGroup( U, Q0 );
+    CU := Centralizer( U, Q0 );
+    res := [];
+    for w in d.coprime.tr do
+        if not ForAll( GeneratorsOfGroup( Q0 ), q -> w * q * w^-1 in RU ) then continue; fi;
+        Y := Intersection( ConjugateGroup( R, w ), UQ0 );
+        if Size( Q0 ) = 1 then
+            C := TrivialSubgroup( W );
+        else
+            C := ComplementClassesRepresentatives( Y, Intersection( Y, U ) );
+            if Length( C ) = 0 then Error( "FS_MaxenoughCoprimeCandidates: no complement of U in U Q0 inside R^w" ); fi;
+            C := C[1];
+        fi;
+        g := RepresentativeAction( UQ0, Q0, C );
+        if g = fail then Error( "FS_MaxenoughCoprimeCandidates: complements of U in U Q0 not conjugate" ); fi;
+        v0 := w * g^-1;
+        if not ForAll( GeneratorsOfGroup( Q0 ), q -> v0 * q * v0^-1 in R ) then Error( "FS_MaxenoughCoprimeCandidates: the coset is not fixed" ); fi;
+        Stab := Intersection( CU, ConjugateGroup( R, v0 ) );
+        for c in RightTransversal( CU, Stab ) do
+            v := v0 * c;
+            if not ForAll( GeneratorsOfGroup( d.NKT ), x -> x^v in AutB ) then continue; fi;
+            A := ClosureGroup( ConjugateGroup( K, v ), AutB );
+            if Size( A ) * Size( d.NKT ) <> Size( K ) * Size( AutB ) then
+                Error( "FS_MaxenoughCoprimeCandidates: |K^v Aut_B(P)| is not |K| |Aut_B(P)| / |N_K(T)|" );
+            fi;
+            if not ForAny( res, X -> Size( X ) = Size( A ) and X = A ) then Add( res, A ); fi;
+        od;
+    od;
     return res;
 end );
 
