@@ -1,5 +1,27 @@
 # Changes of the GAP package FusionSystems
 
+## 1.2.8 (20 November 2026)
+
+* **The extensions H = Y M in `FS_PerfectCandidates` through L/Y.**  For each
+  conjugate Y of a perfect subgroup normalized by T, the candidates are
+  the groups H = Y M with T <= M <= R0 (R0 = N_G(Y) meet N_G(U), U = T meet
+  Y) and |H|_p = |T|.  Up to version 1.2.7 all the subgroups M between T
+  and R0 were listed with `IntermediateSubgroups( R0, T )`.  For
+  r5c4.374659 of `order39` this means |R0| = 55296 over |T| = 9, which
+  did not finish.
+  * Now the subgroups of Lb = L/Y, with L = Y R0, which contain the image
+    of T as a Sylow p-subgroup are taken, one per conjugacy class of Lb.
+    Every such subgroup is the image of some H (H = Y (H meet R0), by
+    Dedekind's law).  Two of them that are conjugate in Lb are conjugate
+    under the image of N_L(T) <= N_G(T), by a Frattini argument.  Here
+    |Lb| = 768, with 311 classes of 3'-subgroups.
+  * When Lb is soluble, every such H has perfect residuum Y.  The groups H
+    from different classes of Lb are then not N_G(T)-conjugate (a
+    conjugating element normalizes Y and U, so it lies in R0), and they
+    are only compared with the candidates found before.
+  * The result is the same set of candidates up to N_G(T)-conjugacy.
+    Checks: `order39/validation/perfect_1.2.7/` (in progress).
+
 ## 1.2.7 (20 November 2026)
 
 * **Perfect subgroups through the perfect residuum.**  `FS_PerfectCandidates`
