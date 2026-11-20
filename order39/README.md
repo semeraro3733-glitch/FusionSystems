@@ -58,7 +58,7 @@ p-class 2 (`pclass2/notes.md`, fibre products of Lemma 8): |N~| = 9: 1566 of 156
 
 Log (most recent first):
 
-* 20 November, 04:45 UTC.  **Audit of the `FS_RadicalCandidates` bug: state.**
+* 20 November, 04:43 UTC.  **Audit of the `FS_RadicalCandidates` bug: state.**
   * 3^9, here (233 groups, 231 candidate classes): finished, no difference.  218 classes are
     proven empty by a lemma, 11 take the radical path with no candidate in
     Out(P)/O_3(Out(P)), and 1 does not take it (`validation/radical_lift/audit39_final.txt`).
