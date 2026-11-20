@@ -64,3 +64,5 @@ order39/logs/locks/
 # live outputs of the running audits (the final versions are committed as *_final.txt)
 order39/validation/radical_lift/audit38_out.txt
 order39/validation/radical_lift/audit39_out.txt
+order39/validation/radical_lift/reruns.txt
+order39/validation/radical_lift/rerun_38_*.log
