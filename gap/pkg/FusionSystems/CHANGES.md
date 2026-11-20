@@ -1,5 +1,31 @@
 # Changes of the GAP package FusionSystems
 
+## 1.2.6 (20 November 2026)
+
+* **Closures Kbar = O_{p'}(Kbar) <x> lifted directly.**  For r5c4.338424 of
+  `order39` (order 3^9), the layer closures of a subgroup of order 3^8 gave
+  Kbar = SL_2(3) over R = O_3(Out(P)) of order 3^15, with 11664 conjugates
+  t_j of t to try.  1.2.4 had made this feasible by passing to the
+  complements of C = C_R(Q_8) (order 3^9) in N(Q_8), but there are up to
+  |H^1(C_3, C)| classes of those complements, each tested against every
+  t_j.  This was not finished after half an hour, and helper B's runs
+  without 1.2.4 had run out of 10 GB.
+  * When Kbar = D <x> with D = O_{p'}(Kbar) <> 1,
+    `FS_ClosuresOverKbarDirect` lists all complements containing t_j as
+    Dt^r <t_j>: r runs over a transversal of C in R (|R : C| = 729 here),
+    and t_j must normalize Dt^r.
+  * For r5c4.338424 none of the 11664 x 729 pairs passes, so the SL_2(3)
+    closure does not lift.  This takes 2 minutes.
+  * Otherwise, or if |R : C| times the number of t_j exceeds
+    `FS_Options.liftDirectBound` (10^8), the complements are used as
+    before.
+  * The final closures are the same: every complement containing t_j is
+    found, and the deduplication up to C_G(t) follows as before.
+  * Checked by computing every call of `FS_LiftClosures` with this and the
+    previous version and comparing the closures up to C_G(t)-conjugacy: the
+    20 groups of 1.2.4 (0 systems), r4c5.23620 (the same 10 systems), and
+    the closures of r5c4.340077 (orders 3 and 24).  No differences.
+
 ## 1.2.5 (19 November 2026)
 
 * **Cheaper tests of N_A(T) against Aut_B(P), and no cache for long

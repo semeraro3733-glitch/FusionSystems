@@ -1,0 +1,32 @@
+# Checks of FusionSystems 1.2.6 (FS_ClosuresOverKbarDirect in FS_LiftClosures), 20 November 2026
+# lift_new2.g: the direct method (test version, the same logic as the package) and a wrapper comparing it with 1.2.4/1.2.5 on every call (closures up to C_G(t)-conjugacy).
+## the 20 groups of validation/lift_1.2.4/lift_test_groups.txt:
+#V r3c6.1135: 0 systems (stored 0), incomplete false
+#V r3c6.1159: 0 systems (stored 0), incomplete false
+#V r3c6.1125: 0 systems (stored 0), incomplete false
+#V r3c6.1146: 0 systems (stored 0), incomplete false
+#V r3c6.1102: 0 systems (stored 0), incomplete false
+#V r3c6.1091: 0 systems (stored 0), incomplete false
+#V r3c6.2956: 0 systems (stored 0), incomplete false
+#V r3c6.795: 0 systems (stored 0), incomplete false
+#V r3c6.1130: 0 systems (stored 0), incomplete false
+#V r3c6.2973: 0 systems (stored 0), incomplete false
+#V r3c6.1097: 0 systems (stored 0), incomplete false
+#V r3c6.808: 0 systems (stored 0), incomplete false
+#V r3c6.803: 0 systems (stored 0), incomplete false
+#V r3c6.781: 0 systems (stored 0), incomplete false
+#V r2c6.2534: 0 systems (stored 0), incomplete false
+#V r3c6.2940: 0 systems (stored 0), incomplete false
+#V r3c6.774: 0 systems (stored 0), incomplete false
+#V r3c6.3646: 0 systems (stored 0), incomplete false
+#V r3c6.1153: 0 systems (stored 0), incomplete false
+#V r3c6.788: 0 systems (stored 0), incomplete false
+#V done rec(
+#V done rec( calls := 20, mismatches := 0, newms := 789, oldms := 678 )
+## r4c5.23620 (10 systems stored; descriptions identical up to the names of the automizers):
+#V r4c5.23620: 10 systems (stored 10), incomplete false
+#V done rec( calls := 2, mismatches := 0, newms := 81, oldms := 61 )
+## the closures of the subgroup of order 3^8 of r5c4.340077 (cc340077_new.g of validation/lift_1.2.4):
+#C 218521 ms, live 457989 kB: FS_CyclicClosures: 2 closures, orders [ 3, 24 ]; rec( calls := 1, mismatches := 0,
+## r5c4.338424 (count_338424.g, a diagnostic copy that counts and stops): Kbar = SL_2(3), |R| = 3^15, |C_R(Q_8)| = 3^9, |R : C| = 729, 11664 conjugates t_j of t; normalizing conjugates of Q_8 per t_j:
+#     11664 0

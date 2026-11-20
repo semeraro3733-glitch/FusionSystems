@@ -170,6 +170,52 @@ end );
 
 #############################################################################
 ##
+#F  FS_ClosuresOverKbarDirect( <OK>, <R>, <nat>, <Kbar>, <p>, <reps>, <aj>, <t> )
+##
+##  For a closure Kbar = D <x> with D = O_{p'}(Kbar) <> 1 (so |Kbar| = |D| p):
+##  the closures K of FS_LiftClosures with image Kbar, without the classes
+##  of complements of R in OK.  A complement K of R in OK containing the
+##  conjugate t_j = reps[j] of t meets the preimage OD of D in a complement
+##  of R in OD.  These complements are the conjugates Dt^r, r in a
+##  transversal of C = C_R(Dt) in R, of one of them, Dt, and K = Dt^r <t_j>
+##  with t_j normalizing Dt^r, i.e. t_j^(r^-1) in N = N_OK(Dt).
+##  Conversely each such Dt^r <t_j> is a complement.  So all complements
+##  containing t_j are found by |R : C| membership tests, and K^(aj[j]^-1)
+##  contains t.  (The classes of complements of C in N can be very many,
+##  up to |H^1(C_p, C)|, and each was tested against every t_j: for the
+##  group r5c4.338424 of ../order39, 11664 conjugates t_j, |C| = 3^9 and no
+##  closure at all, which took hours.  The direct test takes 2 minutes.)
+##  Returns fail if Kbar is not of this form or if |R : C| times the number
+##  of the t_j exceeds FS_Options.liftDirectBound.
+##
+InstallGlobalFunction( FS_ClosuresOverKbarDirect, function( OK, R, nat, Kbar, p, reps, aj, t )
+    local Ds, D, OD, Dt, N, C, trRC, res, j, r, K;
+    Ds := Filtered( NormalSubgroups( Kbar ), X -> Size( X ) mod p <> 0 );
+    D := Ds[ PositionMaximum( List( Ds, Size ) ) ];
+    if Size( D ) = 1 or Size( Kbar ) <> Size( D ) * p then return fail; fi;
+    OD := PreImage( nat, D );
+    Dt := ComplementClassesRepresentatives( OD, R );
+    if Length( Dt ) <> 1 then Error( "FS_ClosuresOverKbarDirect: the complements of R in the preimage of O_p'(Kbar) are not conjugate" ); fi;
+    Dt := Dt[1];
+    N := Normalizer( OK, Dt );
+    C := Intersection( N, R );
+    if Size( N ) / Size( C ) <> Size( Kbar ) then Error( "FS_ClosuresOverKbarDirect: |N_OK(D) : C_R(D)| <> |Kbar|" ); fi;
+    if Index( R, C ) * Length( reps ) > FS_Options.liftDirectBound then return fail; fi;
+    trRC := RightTransversal( R, C );
+    res := [];
+    for j in [ 1 .. Length( reps ) ] do
+        for r in trRC do
+            if not reps[j]^( r^-1 ) in N then continue; fi;
+            K := ( ClosureGroup( Dt^r, reps[j] ) )^( aj[j]^-1 );
+            if not t in K then Error( "FS_ClosuresOverKbarDirect: t not in the lifted closure" ); fi;
+            if FS_PPart( Size( K ), p ) = p and Size( NormalClosure( K, Group( t ) ) ) = Size( K ) then Add( res, K ); fi;
+        od;
+    od;
+    return res;
+end );
+
+#############################################################################
+##
 #F  FS_LiftClosures( <G>, <R>, <nat>, <Kbars>, <t> )
 ##
 ##  R = O_p(G), nat: G -> G/R, Kbars closures of the image x of t in G/R.
@@ -193,6 +239,9 @@ InstallGlobalFunction( FS_LiftClosures, function( G, R, nat, Kbars, t )
     for Kbar in Kbars do
         if Size( Kbar ) = p then continue; fi;
         OK := PreImage( nat, Kbar );
+        # Kbar = O_p'(Kbar) <x>: all complements containing a conjugate of t directly
+        K := FS_ClosuresOverKbarDirect( OK, R, nat, Kbar, p, reps, aj, t );
+        if K <> fail then Append( res, K ); continue; fi;
         comps := FS_ComplementsThroughPPrimeCore( OK, R, nat, Kbar, p );
         for Kc in comps do
             rm := RestrictedMapping( nat, Kc );
