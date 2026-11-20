@@ -157,6 +157,7 @@ FS39_Stage2Candidates := function( S, P )
     r := FS39_TransvectionClosures( S, P );
     if r <> fail then return r; fi;
     if FS39_Transvection32Excluded( S, P ) then return []; fi;
+    if FS39_TransvectionCyclicExcluded( S, P ) then return []; fi;
     if FS39_ExtraspecialExcluded( S, P ) then
         Info( InfoFusionSystems, 1, "3^{1+6}_+: Out_S(P) is not conjugate in GL_6(3) to the Sylow 3-subgroup of a group with a strongly 3-embedded subgroup (tables): no automizer candidate" );
         return [];
