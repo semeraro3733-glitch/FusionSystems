@@ -4,7 +4,6 @@
 FS_MaxenoughCoprime := function( K, R, NKT, T, AutB, W, p )
     local U, primes, Q0, UQ0, CU, RU, tr, w, Y, C, g, v0, Stab, c, v, res, A;
     U := PCore( W, p );
-    if Gcd( Size( W ) / Size( U ), p ) <> 1 then return fail; fi;
     if not IsSubset( R, T ) or not IsNormal( W, T ) then return fail; fi;
     if Size( AutB ) mod Size( NKT ) <> 0 then return []; fi;
     primes := Filtered( PrimeDivisors( Size( AutB ) ), q -> q <> p );
@@ -17,6 +16,7 @@ FS_MaxenoughCoprime := function( K, R, NKT, T, AutB, W, p )
     UQ0 := ClosureGroup( U, Q0 );
     CU := Centralizer( U, Q0 );
     RU := ClosureGroup( R, U );
+    if Index( W, RU ) > 10^5 then return fail; fi;
     tr := RightTransversal( W, RU );
     res := [];
     for w in tr do
@@ -77,6 +77,7 @@ for cc in cheap.cands do
     K := ClosureGroup( h.inn, K );
     R := Normalizer( W, K ); NKT := Normalizer( K, T );
     if Index( W, R ) > 200000 then continue; fi;
+    Print( "#T   |O_3(W)| = ", Size( PCore( W, 3 ) ), ", |W : N_W(K) O_3(W)| = ", Index( W, ClosureGroup( R, PCore( W, 3 ) ) ), "\n" );
     t := Runtime(); tr := RightTransversal( W, R ); hom := ActionHomomorphism( W, tr, OnRight );
     Print( "#T closure |K| = ", Size( K ), ", |W:R| = ", Index( W, R ), ": coset action ", Runtime() - t, " ms\n" );
     nsame := 0; ndiff := 0; nfail := 0; tc := 0; to := 0; nonempty := 0;
