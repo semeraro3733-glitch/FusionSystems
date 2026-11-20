@@ -55,7 +55,10 @@ fi
 W2=${W2:-2}
 mkdir -p logs/locks
 worker() {
-  for i in $(awk -F';' 'FILENAME == ARGV[1] || FILENAME == ARGV[2] || FILENAME == ARGV[3] { ex[$1] = 1; next } $2 == "survive" && !($1 in ex) { print $1 }' "$EXCL" "$ISO" "$DEF" "$OUT"); do
+  # (the groups which already ran out of time or memory once, logs/stage2_unfinished.txt, come last,
+  # so that the many quick groups are not held up by a few that take days; 20 November 2026)
+  touch logs/stage2_unfinished.txt
+  for i in $(awk -F';' 'FILENAME == ARGV[1] || FILENAME == ARGV[2] || FILENAME == ARGV[3] { ex[$1] = 1; next } FILENAME == ARGV[4] { split($1, a, "."); heavy[a[2]] = 1; next } $2 == "survive" && !($1 in ex) { if ($1 in heavy) h = h " " $1; else print $1 } END { n = split(h, b, " "); for (k = 1; k <= n; k++) print b[k] }' "$EXCL" "$ISO" "$DEF" logs/stage2_unfinished.txt "$OUT"); do
     L="pc2fibre.$i"
     [ -s "logs/stage2_${L}_result.log" ] && continue
     grep -q "^$i;" "$DEF" 2>/dev/null && continue
