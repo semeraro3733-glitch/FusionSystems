@@ -1,0 +1,7 @@
+# Checks of scripts/closures32.g (the closures O^{3'}(A) for a non-abelian P with Out_S(P) = 3^2 and a large Out(P))
+## r5c4.374659 (test_374659.g, FS39_USE_CLOSURES32 := true, FusionSystems 1.2.9), 20 November 2026, 04:59 UTC:
+#  P = 3^{1+2}_+ x 3^4 of order 3^7, Out(P)/O_3(Out(P)) = GL_2(3) x GL_4(3): 311 candidates there, all with the closure
+#  O^{3'} = 2.A6 (one class, order 720); it has no complement over O_3(Out(P)) (of order 3^12) containing Out_S(P),
+#  so the class has no automizer candidate; the three classes 3^6 have none (tables): 0 systems, complete, 180 s.
+#  (Any candidate A would contain a complement O^{3'}(A) of that kind, so the full enumeration must give 0 as well;
+#  the official run with the full enumeration, FusionSystems 1.2.9, is the reference.)
