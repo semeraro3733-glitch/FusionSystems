@@ -1,0 +1,81 @@
+Syntax warning: Unbound global variable in compare_known5.g:17
+    A := List( A, H -> function() if IsGroup( H ) and IsSubset( h.model, H ) t\
+hen return Image( outd.q, H ); fi;
+                                                                ^
+Syntax warning: Unbound global variable in compare_known5.g:17
+    A := List( A, H -> function() if IsGroup( H ) and IsSubset( h.model, H ) t\
+hen return Image( outd.q, H ); fi;
+                                                                              \
+                  ^^^^
+Syntax warning: Unbound global variable in compare_known5.g:18
+                                    if IsGroup( H ) then H := GeneratorsOfGrou\
+p( H ); fi; return Image( outd.q, FS_AutSubgroup( h, H ) ); end() );
+                                                                              \
+                          ^^^^
+Syntax warning: Unbound global variable in compare_known5.g:18
+                                    if IsGroup( H ) then H := GeneratorsOfGrou\
+p( H ); fi; return Image( outd.q, FS_AutSubgroup( h, H ) ); end() );
+                                                                              \
+                                                  ^
+Syntax warning: Unbound global variable in compare_known5.g:19
+    A := Filtered( A, H -> FS_PPart( Size( H ), 3 ) = Size( Tbar ) and IsSubse\
+t( H, Tbar ) and HasStronglyPEmbeddedSubgroup( H, 3 ) );
+                                                            ^^^^
+Syntax warning: Unbound global variable in compare_known5.g:19
+    A := Filtered( A, H -> FS_PPart( Size( H ), 3 ) = Size( Tbar ) and IsSubse\
+t( H, Tbar ) and HasStronglyPEmbeddedSubgroup( H, 3 ) );
+                                                                              \
+      ^^^^
+Syntax warning: Unbound global variable in compare_known5.g:23
+        if not ForAny( K1, L -> Size( L ) = Size( K ) and RepresentativeAction\
+( W, L, K ) <> fail ) then Add( K1, K ); fi;
+                                                  ^
+Syntax warning: Unbound global variable in compare_known5.g:23
+        if not ForAny( K1, L -> Size( L ) = Size( K ) and RepresentativeAction\
+( W, L, K ) <> fail ) then Add( K1, K ); fi;
+                                                                              \
+  ^
+Syntax warning: Unbound global variable in compare_known5.g:23
+        if not ForAny( K1, L -> Size( L ) = Size( K ) and RepresentativeAction\
+( W, L, K ) <> fail ) then Add( K1, K ); fi;
+                                                                              \
+        ^
+Syntax warning: Unbound global variable in compare_known5.g:27
+    K2 := List( r.closures, K -> Image( outd.q, K ) );
+                                        ^^^^
+Syntax warning: Unbound global variable in compare_known5.g:30
+    same := Length( K1 ) = Length( K2 ) and ForAll( K1, K -> ForAny( K2, L -> \
+Size( L ) = Size( K ) and RepresentativeAction( W, L, K ) <> fail ) );
+                                                                     ^^
+Syntax warning: Unbound global variable in compare_known5.g:30
+    same := Length( K1 ) = Length( K2 ) and ForAll( K1, K -> ForAny( K2, L -> \
+Size( L ) = Size( K ) and RepresentativeAction( W, L, K ) <> fail ) );
+                                                                              \
+                                                ^
+#K |P| = 2187, |Z(P)| = 243: pclass2_a2.g gives 311 candidates (6715 ms)
+#K   311 candidates with a strongly 3-embedded subgroup, 
+1 closures O^{3'} of orders [ 720 ]; closures32.g: 1 closures of orders 
+[ 720 ] (59539 ms)
+#K   same up to N(Out_S(P))-conjugacy: true
+#K |P| = 2187, |Z(P)| = 243: pclass2_a2.g gives 311 candidates (5586 ms)
+#K   311 candidates with a strongly 3-embedded subgroup, 
+1 closures O^{3'} of orders [ 720 ]; closures32.g: 1 closures of orders 
+[ 720 ] (56220 ms)
+#K   same up to N(Out_S(P))-conjugacy: true
+#K |P| = 2187, |Z(P)| = 243: pclass2_a2.g gives 311 candidates (5887 ms)
+#K   311 candidates with a strongly 3-embedded subgroup, 
+1 closures O^{3'} of orders [ 720 ]; closures32.g: 1 closures of orders 
+[ 720 ] (57476 ms)
+#K   same up to N(Out_S(P))-conjugacy: true
+#K |P| = 2187, |Z(P)| = 243: pclass2_a2.g gives 311 candidates (5622 ms)
+#K   311 candidates with a strongly 3-embedded subgroup, 
+1 closures O^{3'} of orders [ 720 ]; closures32.g: 1 closures of orders 
+[ 720 ] (56076 ms)
+#K   same up to N(Out_S(P))-conjugacy: true
+#K |P| = 2187, |Z(P)| = 243: pclass2_a2.g gives 311 candidates (5964 ms)
+#K   311 candidates with a strongly 3-embedded subgroup, 
+1 closures O^{3'} of orders [ 720 ]; closures32.g: 1 closures of orders 
+[ 720 ] (65086 ms)
+#K   same up to N(Out_S(P))-conjugacy: true
+#K |P| = 2187, |Z(P)| = 243: pclass2_a2.g gives 311 candidates (5742 ms)
+# (cut off by the container restart at about 05:48 UTC after 5 of the 10 S-classes of the 3^7 candidates, all agreeing; the 10 classes form one Aut(S)-class, so the others are Aut(S)-conjugate to these)
