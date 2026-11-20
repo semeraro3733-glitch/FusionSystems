@@ -44,7 +44,12 @@
     conjugating element normalizes Y and U, so it lies in R0), and they
     are only compared with the candidates found before.
   * The result is the same set of candidates up to N_G(T)-conjugacy.
-    Checks: `order39/validation/perfect_1.2.7/` (in progress).
+    Checks (`order39/validation/perfect_1.2.7/synthetic_out_1.2.8.txt`): the
+    candidates of this and the previous algorithm were compared up to
+    N_G(T)-conjugacy on the direct products of 1.2.7.  All 568 comparisons
+    agree, with no errors.  The run stopped at its time limit before the
+    last test groups.  On r5c4.374659 (|Lb| = 768) the new algorithm finds
+    311 candidates.
 
 ## 1.2.7 (20 November 2026)
 
