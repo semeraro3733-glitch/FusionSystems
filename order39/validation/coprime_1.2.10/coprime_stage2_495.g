@@ -87,11 +87,9 @@ BindGlobal( "FS_MaxenoughClosureCandidates", function( F0, P, closures )
             FS39CP.same := FS39CP.same + 1;
         else
             FS39CP.different := FS39CP.different + 1;
-            Print( "#D DIFFERENT: |K| = ", Size( K ), ", |AutB| = ", Size( AutB ), ": coprime ", Length( a ), ", cosets ", Length( b ), "
-" );
+            Print( "#D DIFFERENT: |K| = ", Size( K ), ", |AutB| = ", Size( AutB ), ": coprime ", Length( a ), ", cosets ", Length( b ), "\n" );
         fi;
-        if FS39CP.compared mod 50 = 0 then Print( "#S ", FS39CP, "
-" ); fi;
+        if FS39CP.compared mod 50 = 0 then Print( "#S ", FS39CP, "\n" ); fi;
     od;
     return res;
 end );
@@ -99,6 +97,5 @@ S := PcGroupCode( 15843359495416011575864695202561, 3^9 );
 D := "/home/user/fusionsystems/order39/validation/coprime_1.2.10";
 SetInfoLevel( InfoFusionSystems, 1 );
 res := FS39_Stage2( S, "pc2fibre.495 (coprime check)", Concatenation( D, "/stage2_495_check.log" ), Concatenation( D, "/stage2_495_check_ckpt.txt" ) );
-Print( "#S final ", FS39CP, "
-" );
+Print( "#S final ", FS39CP, "\n" );
 QUIT;
