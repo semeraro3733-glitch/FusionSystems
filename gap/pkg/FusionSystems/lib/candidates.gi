@@ -85,7 +85,7 @@ end );
 ##  candidates are collected up to N_G(T)-conjugacy.
 ##
 BindGlobal( "FS_PerfectCandidates", function( G, p, T )
-    local perf, res, W, Y0, TY, subsU, U, g, Y, NU, NY, tr, n, Yn, NYn, R0, ints, M, H, pp, D;
+    local perf, res, W, Y0, TY, subsU, U, g, Y, NU, NY, tr, n, Yn, NYn, R0, M, H, pp, D, L, nat, Lb, Tb, cls, X, gb, old;
     pp := Size( T );
     D := PerfectResiduum( G );
     perf := Filtered( RepresentativesPerfectSubgroups( D ), Y -> Size( Y ) mod p = 0 and FS_PPart( Size( Y ), p ) <= pp );
@@ -115,15 +115,41 @@ BindGlobal( "FS_PerfectCandidates", function( G, p, T )
                 # IntermediateSubgroups below failed, before version 1.2.7)
                 R0 := ConjugateGroup( Intersection( NY, NU ), n );
                 if not IsSubset( R0, T ) then continue; fi;
-                if Size( R0 ) = Size( T ) then
-                    ints := [ T ];
+                # The groups H = Yn M with T <= M <= R0 and |H|_p = |T|.  R0 normalizes
+                # Yn; in Lb = L/Yn, L = Yn R0, the image of such an H contains the image
+                # Tb of T as a Sylow p-subgroup, and every subgroup of Lb with Tb as a
+                # Sylow p-subgroup is such an image (H = Yn (H meet R0) by Dedekind's
+                # law).  Two of them which are conjugate in Lb are conjugate under
+                # N_Lb(Tb), the image of N_L(T) <= N_G(T) (Frattini argument), so up to
+                # N_G(T)-conjugacy one per class of subgroups of Lb suffices.  (Before
+                # version 1.2.8 all subgroups M between T and R0 were listed with
+                # IntermediateSubgroups( R0, T ), which did not finish for |R0| = 55296
+                # in r5c4.374659 of order39.)
+                L := ClosureGroup( Yn, R0 );
+                nat := NaturalHomomorphismByNormalSubgroup( L, Yn );
+                Lb := Image( nat );
+                Tb := Image( nat, T );
+                if Size( Lb ) = 1 then
+                    cls := [ Lb ];
                 else
-                    ints := Concatenation( [ T, R0 ], IntermediateSubgroups( R0, T ).subgroups );
+                    cls := FS_SubgroupClassesWithPPart( Lb, p, Size( Tb ) );
                 fi;
-                for M in ints do
-                    H := ClosureGroup( Yn, M );
-                    if FS_PPart( Size( H ), p ) <> pp then continue; fi;
-                    if ForAny( res, K -> Size( K ) = Size( H ) and RepresentativeAction( W, K, H ) <> fail ) then continue; fi;
+                # If Lb is soluble, every such H has perfect residuum Yn, and an
+                # element of N_G(T) conjugating one into another normalizes Yn and
+                # U = T meet Yn, so it lies in R0 <= L, and their images are conjugate
+                # in Lb.  So the H from different classes of Lb are not N_G(T)-
+                # conjugate and are only compared with the earlier candidates.
+                if IsSolvableGroup( Lb ) then old := res{[ 1 .. Length( res ) ]}; else old := fail; fi;
+                for X in cls do
+                    if Size( Tb ) > 1 then
+                        gb := RepresentativeAction( Lb, SylowSubgroup( X, p ), Tb );
+                        if gb = fail then continue; fi;
+                        X := X^gb;
+                    fi;
+                    H := PreImage( nat, X );
+                    if FS_PPart( Size( H ), p ) <> pp or not IsSubset( H, T ) then Error( "FS_PerfectCandidates: wrong lift" ); fi;
+                    if ForAny( function() if old = fail then return res; else return old; fi; end(),
+                               K -> Size( K ) = Size( H ) and RepresentativeAction( W, K, H ) <> fail ) then continue; fi;
                     if HasStronglyPEmbeddedSubgroup( H, p ) then Add( res, H ); fi;
                 od;
             od;
