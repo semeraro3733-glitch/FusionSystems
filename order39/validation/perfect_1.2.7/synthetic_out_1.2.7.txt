@@ -659,3 +659,6 @@ Syntax warning: Unbound global variable in synthetic.g:26
 5891 ms), 38 (old, 3663 ms), same: true
 #P GL-type 16 x 1440: |G| = 23040, |D| = 360, |T| = 3: 38 candidates (new, 
 6120 ms), 38 (old, 3690 ms), same: true
+#P GL-type 16 x 1440: |G| = 23040, |D| = 360, |T| = 9: 169 candidates (new, 
+75673 ms), 169 (old, 81060 ms), same: true
+# (stopped by hand at 03:26 UTC after 329 comparisons, all agreeing, no errors: 1.2.7 was superseded by 1.2.8, which is checked in synthetic_out_1.2.8.txt)
