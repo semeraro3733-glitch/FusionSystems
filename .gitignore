@@ -61,3 +61,6 @@ order39/pclass2/*.txt
 order39/data/stage1b/*.txt
 order39/pclass2/fibre/
 order39/logs/locks/
+# live outputs of the running audits (the final versions are committed as *_final.txt)
+order39/validation/radical_lift/audit38_out.txt
+order39/validation/radical_lift/audit39_out.txt
