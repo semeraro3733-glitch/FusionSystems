@@ -5,7 +5,7 @@
 #   usage: sh pclass2/run_pc2fibre_s2.sh
 DIR=$(cd "$(dirname "$0")/.." && pwd)
 cd "$DIR"
-MEM=${MEM:-4g}; TLIMIT=${TLIMIT:-7200}
+MEM=${MEM:-4g}; TLIMIT=${TLIMIT:-14400}
 OUT=pclass2/fibre/pc2fibre_stage1b.txt
 EXCL=pclass2/fibre/pc2fibre_excluded.txt
 ISO=pclass2/fibre/pc2fibre_isomorphic.txt

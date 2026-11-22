@@ -49,7 +49,9 @@
 if not IsBound( FS39_USE_A1 ) then FS39_USE_A1 := true; fi;
 # (22 November 2026) the K_1 up to G_Phi-conjugacy from the orbits of N_{C(t)}(K_0) instead of pairwise
 # conjugacy tests; false gives the earlier method (for the comparison in validation/pclass2_a1_norbits/)
-if not IsBound( FS39_A1_NORBITS ) then FS39_A1_NORBITS := false; fi;
+# (switched on by default on 22 November 2026 after the comparisons in validation/pclass2_a1_norbits/:
+# 36 candidates of 7 groups with the same closures; pc2fibre.509 and 510 in seconds instead of > 2 hours)
+if not IsBound( FS39_A1_NORBITS ) then FS39_A1_NORBITS := true; fi;
 
 # the t-closures of the matrix tm in GL(m, 3) (one per C(tm)-class), as lists of matrices
 # containing tm, from the tables of ../order38; [] if there is none, fail if not tabulated
