@@ -58,7 +58,7 @@ p-class 2 (`pclass2/notes.md`, fibre products of Lemma 8): |N~| = 9: 1566 of 156
 
 Log (most recent first):
 
-* 22 November, 06:40 UTC.  **closures32 is validated and switched on; r5c4.374659 has 0 systems.**
+* 22 November, 06:20 UTC.  **closures32 is validated and switched on; r5c4.374659 has 0 systems.**
   * The Stage 2 test of known.5 with `scripts/closures32.g` (the closures O^{3'}(A) instead of all
     candidates A) gave 32 systems, the same number as the run with the candidates of
     `pclass2_a2.g`.
