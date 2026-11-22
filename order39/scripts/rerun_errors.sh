@@ -20,10 +20,12 @@ for idx in $(for f in data/stage1a/$FAM/u*.txt.gz; do zcat "$f" | awk -F';' '$2 
   pid=$!
   sleep 2; for p in $(pgrep -P $pid) $pid; do echo 1000 > /proc/$p/oom_score_adj 2>/dev/null; done
   wait $pid; rc=$?
-  if [ -s "work/recompute/${L}_1a.txt" ]; then
+  if [ -s "work/recompute/${L}_1a.txt" ] && ! head -n 1 "work/recompute/${L}_1a.txt" | grep -q ";error;"; then
     head -n 1 "work/recompute/${L}_1a.txt" >> "$OUT"
     echo "$L rc=$rc $(head -n 1 "work/recompute/${L}_1a.txt" | cut -c1-80) $(cat logs/stage2_${L}_result.log 2>/dev/null | cut -c1-60) $(date -u) (rerun of a Stage 1a error with $MEM)" >> work/recompute/done.txt
   else
-    echo "$L rc=$rc no Stage 1a line with $MEM $(date -u)" >> work/recompute/done.txt
+    # (an error again, e.g. the memory limit inside FS38_Cheap: not recorded as a result, so the
+    # group is tried again by a later run with more memory)
+    echo "$L rc=$rc no Stage 1a result with $MEM: $(head -n 1 "work/recompute/${L}_1a.txt" 2>/dev/null | cut -c1-60) $(date -u)" >> work/recompute/done.txt
   fi
 done
