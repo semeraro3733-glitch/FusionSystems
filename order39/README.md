@@ -58,6 +58,34 @@ p-class 2 (`pclass2/notes.md`, fibre products of Lemma 8): |N~| = 9: 1566 of 156
 
 Log (most recent first):
 
+* 22 November, 19:36 UTC.  **r3c5: the 12 Stage 1a error groups of u22 are decided (all rejected).**
+  * They are descendants of 3^8 #239230 and #239231: r3c5.65210, 65212, 65213 and 65220-65228.
+    FS38_Cheap ran out of memory in AutomorphismGroupPGroup (autpgrp, the stabilizer step in
+    matrstab.gi): 2-3 GB in the unit, 9.3 GB in the last rerun.  The subgroup was one candidate
+    E of order 3^8 and rank 6, with |Phi(E)| = 9.
+    * The same kind of candidate takes a few seconds in the neighbouring groups.  The memory use
+      depends on autpgrp's random choices: r3c5.65211 took 3.7 s in its unit and hit 4 GB in a
+      check today.
+  * New script `scripts/cheap_defer.g` (FS39_CheapDefer( S, rmax )): FS38_Cheap without Aut(E)
+    for the candidates of order > 3^6 and rank >= rmax.
+    * Such a candidate is kept, so the candidate list is a superset of the true one.  The
+      rejection rules (R3), (R3') and (R3a) only get harder to satisfy for a superset, so a
+      rejection stands as it is.
+    * A group that survives with such candidates stays an error.
+    * `scripts/rerun_errors.sh` takes rmax as a fourth argument.
+  * With rmax = 6 all 12 groups are rejected by (R3), 30 s in all.  For 11 of them the common
+    characteristic subgroup has order 9, for one order 3.  The lines are in
+    `data/stage1a/r3c5_reruns.txt`, with the note "[Aut(E) not computed ...]".
+    `scripts/finish_units.sh` and `scripts/progress.py` use that file.
+  * Check against FS38_Cheap on the 98 other groups of r3c5.65150-65260
+    (`validation/cheap_defer/results.txt`), with rmax = 4, 5 and 6:
+    * 294 runs, 150 of them with a skipped candidate.
+    * All 150 still reject the group, and no rejection is unsound.
+  * q9302: 1073 (a Stage 1a timeout) is rejected in the same way, with 4 candidates skipped.
+    1069 still survives with 1 candidate of order 3^8 and rank 7 skipped, so FS38_Cheap is
+    running on it without a time limit.
+  * r3c5: 36 of 43 units are done; u34-u40 are left.
+
 * 22 November, 16:40 UTC.  Ninth round of helper reports (seq=9), all accepted (dry run first).
   * r3c4 (helper A): u778-u789 (12 units, no survivor); 151 units of its range done.
     * Helper A's cross-check of the new defaults (`flag_closures.g`, closures32.g) on 12 r3c4
