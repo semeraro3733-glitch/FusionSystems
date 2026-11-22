@@ -1,0 +1,383 @@
+Syntax warning: Unbound global variable in scripts/unit1a.g:54
+        if IsBound( FS39_UnitCurFile ) then PrintTo( FS39_UnitCurFile, "G ", o\
+ffsets[k] + seg[2], "\n" ); fi;
+                                                     ^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in scripts/unit1a.g:59
+            if IsBound( FS39_UnitCurFile ) then PrintTo( FS39_UnitCurFile, "S \
+", idx, "\n" ); fi;
+                                                         ^^^^^^^^^^^^^^^^
+Error, reached the pre-set memory limit
+(change it with the -o command line option)
+65211 FS38_Cheap 106142 ms: error
+65214 FS38_Cheap 2747 ms: 65214;reject;no candidate essential subgroup
+  rmax 4 
+1400
+  ms: 65214;reject;characteristic subgroup of order 9 in all candidates [Aut(E\
+) not computed for the candidate(s) of order and rank 6561/6, kept as candidat\
+es]
+  rmax 5 
+1701
+  ms: 65214;reject;characteristic subgroup of order 9 in all candidates [Aut(E\
+) not computed for the candidate(s) of order and rank 6561/6, kept as candidat\
+es]
+  rmax 6 
+1568
+  ms: 65214;reject;characteristic subgroup of order 9 in all candidates [Aut(E\
+) not computed for the candidate(s) of order and rank 6561/6, kept as candidat\
+es]
+65215 FS38_Cheap 2307 ms: 65215;reject;no candidate essential subgroup
+  rmax 4 
+1363
+  ms: 65215;reject;characteristic subgroup of order 9 in all candidates [Aut(E\
+) not computed for the candidate(s) of order and rank 6561/6, kept as candidat\
+es]
+  rmax 5 
+1542
+  ms: 65215;reject;characteristic subgroup of order 9 in all candidates [Aut(E\
+) not computed for the candidate(s) of order and rank 6561/6, kept as candidat\
+es]
+  rmax 6 
+1578
+  ms: 65215;reject;characteristic subgroup of order 9 in all candidates [Aut(E\
+) not computed for the candidate(s) of order and rank 6561/6, kept as candidat\
+es]
+65216 FS38_Cheap 2092 ms: 65216;reject;no candidate essential subgroup
+  rmax 4 
+1401
+  ms: 65216;reject;characteristic subgroup of order 9 in all candidates [Aut(E\
+) not computed for the candidate(s) of order and rank 6561/6, kept as candidat\
+es]
+  rmax 5 
+1542
+  ms: 65216;reject;characteristic subgroup of order 9 in all candidates [Aut(E\
+) not computed for the candidate(s) of order and rank 6561/6, kept as candidat\
+es]
+  rmax 6 
+1548
+  ms: 65216;reject;characteristic subgroup of order 9 in all candidates [Aut(E\
+) not computed for the candidate(s) of order and rank 6561/6, kept as candidat\
+es]
+65217 FS38_Cheap 2114 ms: 65217;reject;no candidate essential subgroup
+  rmax 4 
+1563
+  ms: 65217;reject;characteristic subgroup of order 9 in all candidates [Aut(E\
+) not computed for the candidate(s) of order and rank 6561/6, kept as candidat\
+es]
+  rmax 5 
+1469
+  ms: 65217;reject;characteristic subgroup of order 9 in all candidates [Aut(E\
+) not computed for the candidate(s) of order and rank 6561/6, kept as candidat\
+es]
+  rmax 6 
+1649
+  ms: 65217;reject;characteristic subgroup of order 9 in all candidates [Aut(E\
+) not computed for the candidate(s) of order and rank 6561/6, kept as candidat\
+es]
+65218 FS38_Cheap 2170 ms: 65218;reject;no candidate essential subgroup
+  rmax 4 
+1589
+  ms: 65218;reject;characteristic subgroup of order 9 in all candidates [Aut(E\
+) not computed for the candidate(s) of order and rank 6561/6, kept as candidat\
+es]
+  rmax 5 
+1562
+  ms: 65218;reject;characteristic subgroup of order 9 in all candidates [Aut(E\
+) not computed for the candidate(s) of order and rank 6561/6, kept as candidat\
+es]
+  rmax 6 
+1471
+  ms: 65218;reject;characteristic subgroup of order 9 in all candidates [Aut(E\
+) not computed for the candidate(s) of order and rank 6561/6, kept as candidat\
+es]
+65219 FS38_Cheap 2176 ms: 65219;reject;no candidate essential subgroup
+  rmax 4 
+1712
+  ms: 65219;reject;characteristic subgroup of order 9 in all candidates [Aut(E\
+) not computed for the candidate(s) of order and rank 6561/6, kept as candidat\
+es]
+  rmax 5 
+1548
+  ms: 65219;reject;characteristic subgroup of order 9 in all candidates [Aut(E\
+) not computed for the candidate(s) of order and rank 6561/6, kept as candidat\
+es]
+  rmax 6 
+1587
+  ms: 65219;reject;characteristic subgroup of order 9 in all candidates [Aut(E\
+) not computed for the candidate(s) of order and rank 6561/6, kept as candidat\
+es]
+65229 FS38_Cheap 
+1316
+  ms: 65229;reject;characteristic subgroup of order 2187 in all candidates (au\
+tomorphisms)
+  rmax 4 
+382
+  ms: 65229;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 6561/5, \
+kept as candidates]
+  rmax 5 
+522
+  ms: 65229;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 6561/5, \
+kept as candidates]
+  rmax 6 
+788
+  ms: 65229;reject;characteristic subgroup of order 2187 in all candidates (au\
+tomorphisms)
+65230 FS38_Cheap 
+1320
+  ms: 65230;reject;characteristic subgroup of order 2187 in all candidates (au\
+tomorphisms)
+  rmax 4 
+382
+  ms: 65230;reject;characteristic subgroup of order 243 in all candidates (aut\
+omorphisms) [Aut(E) not computed for the candidate(s) of order and rank 6561/5\
+, kept as candidates]
+  rmax 5 
+526
+  ms: 65230;reject;characteristic subgroup of order 243 in all candidates (aut\
+omorphisms) [Aut(E) not computed for the candidate(s) of order and rank 6561/5\
+, kept as candidates]
+  rmax 6 
+805
+  ms: 65230;reject;characteristic subgroup of order 2187 in all candidates (au\
+tomorphisms)
+65231 FS38_Cheap 
+1425
+  ms: 65231;reject;characteristic subgroup of order 2187 in all candidates (au\
+tomorphisms)
+  rmax 4 
+607
+  ms: 65231;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 6561/5, \
+kept as candidates]
+  rmax 5 
+399
+  ms: 65231;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 6561/5, \
+kept as candidates]
+  rmax 6 
+893
+  ms: 65231;reject;characteristic subgroup of order 2187 in all candidates (au\
+tomorphisms)
+65232 FS38_Cheap 
+1391
+  ms: 65232;reject;characteristic subgroup of order 2187 in all candidates (au\
+tomorphisms)
+  rmax 4 
+406
+  ms: 65232;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 6561/5, \
+kept as candidates]
+  rmax 5 
+427
+  ms: 65232;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 6561/5, \
+kept as candidates]
+  rmax 6 
+869
+  ms: 65232;reject;characteristic subgroup of order 2187 in all candidates (au\
+tomorphisms)
+65233 FS38_Cheap 
+1193 ms: 65233;reject;characteristic subgroup of order 729 in all candidates
+  rmax 4 
+427
+  ms: 65233;reject;characteristic subgroup of order 729 in all candidates [Aut\
+(E) not computed for the candidate(s) of order and rank 6561/5, kept as candid\
+ates]
+  rmax 5 
+568
+  ms: 65233;reject;characteristic subgroup of order 729 in all candidates [Aut\
+(E) not computed for the candidate(s) of order and rank 6561/5, kept as candid\
+ates]
+  rmax 6 
+839 ms: 65233;reject;characteristic subgroup of order 729 in all candidates
+65234 FS38_Cheap 
+1071 ms: 65234;reject;characteristic subgroup of order 729 in all candidates
+  rmax 4 
+410
+  ms: 65234;reject;characteristic subgroup of order 729 in all candidates [Aut\
+(E) not computed for the candidate(s) of order and rank 6561/5, kept as candid\
+ates]
+  rmax 5 
+415
+  ms: 65234;reject;characteristic subgroup of order 729 in all candidates [Aut\
+(E) not computed for the candidate(s) of order and rank 6561/5, kept as candid\
+ates]
+  rmax 6 
+924 ms: 65234;reject;characteristic subgroup of order 729 in all candidates
+65235 FS38_Cheap 
+1091 ms: 65235;reject;characteristic subgroup of order 729 in all candidates
+  rmax 4 
+508
+  ms: 65235;reject;characteristic subgroup of order 729 in all candidates [Aut\
+(E) not computed for the candidate(s) of order and rank 6561/5, kept as candid\
+ates]
+  rmax 5 
+392
+  ms: 65235;reject;characteristic subgroup of order 729 in all candidates [Aut\
+(E) not computed for the candidate(s) of order and rank 6561/5, kept as candid\
+ates]
+  rmax 6 
+855 ms: 65235;reject;characteristic subgroup of order 729 in all candidates
+65236 FS38_Cheap 
+1000 ms: 65236;reject;characteristic subgroup of order 729 in all candidates
+  rmax 4 
+418
+  ms: 65236;reject;characteristic subgroup of order 729 in all candidates [Aut\
+(E) not computed for the candidate(s) of order and rank 6561/5, kept as candid\
+ates]
+  rmax 5 
+508
+  ms: 65236;reject;characteristic subgroup of order 729 in all candidates [Aut\
+(E) not computed for the candidate(s) of order and rank 6561/5, kept as candid\
+ates]
+  rmax 6 
+935 ms: 65236;reject;characteristic subgroup of order 729 in all candidates
+65237 FS38_Cheap 
+1023 ms: 65237;reject;characteristic subgroup of order 81 in all candidates
+  rmax 4 
+436
+  ms: 65237;reject;characteristic subgroup of order 81 in all candidates [Aut(\
+E) not computed for the candidate(s) of order and rank 6561/5, kept as candida\
+tes]
+  rmax 5 
+520
+  ms: 65237;reject;characteristic subgroup of order 81 in all candidates [Aut(\
+E) not computed for the candidate(s) of order and rank 6561/5, kept as candida\
+tes]
+  rmax 6 
+676 ms: 65237;reject;characteristic subgroup of order 81 in all candidates
+65238 FS38_Cheap 
+997 ms: 65238;reject;characteristic subgroup of order 81 in all candidates
+  rmax 4 
+531
+  ms: 65238;reject;characteristic subgroup of order 81 in all candidates [Aut(\
+E) not computed for the candidate(s) of order and rank 6561/5, kept as candida\
+tes]
+  rmax 5 
+398
+  ms: 65238;reject;characteristic subgroup of order 81 in all candidates [Aut(\
+E) not computed for the candidate(s) of order and rank 6561/5, kept as candida\
+tes]
+  rmax 6 
+881 ms: 65238;reject;characteristic subgroup of order 81 in all candidates
+65239 FS38_Cheap 
+987 ms: 65239;reject;characteristic subgroup of order 81 in all candidates
+  rmax 4 
+546
+  ms: 65239;reject;characteristic subgroup of order 81 in all candidates [Aut(\
+E) not computed for the candidate(s) of order and rank 6561/5, kept as candida\
+tes]
+  rmax 5 
+403
+  ms: 65239;reject;characteristic subgroup of order 81 in all candidates [Aut(\
+E) not computed for the candidate(s) of order and rank 6561/5, kept as candida\
+tes]
+  rmax 6 
+758 ms: 65239;reject;characteristic subgroup of order 81 in all candidates
+65240 FS38_Cheap 
+1054 ms: 65240;reject;characteristic subgroup of order 81 in all candidates
+  rmax 4 
+441
+  ms: 65240;reject;characteristic subgroup of order 81 in all candidates [Aut(\
+E) not computed for the candidate(s) of order and rank 6561/5, kept as candida\
+tes]
+  rmax 5 
+526
+  ms: 65240;reject;characteristic subgroup of order 81 in all candidates [Aut(\
+E) not computed for the candidate(s) of order and rank 6561/5, kept as candida\
+tes]
+  rmax 6 
+802 ms: 65240;reject;characteristic subgroup of order 81 in all candidates
+65241 FS38_Cheap 
+996 ms: 65241;reject;characteristic subgroup of order 81 in all candidates
+  rmax 4 
+525
+  ms: 65241;reject;characteristic subgroup of order 81 in all candidates [Aut(\
+E) not computed for the candidate(s) of order and rank 6561/5, kept as candida\
+tes]
+  rmax 5 
+427
+  ms: 65241;reject;characteristic subgroup of order 81 in all candidates [Aut(\
+E) not computed for the candidate(s) of order and rank 6561/5, kept as candida\
+tes]
+  rmax 6 
+823 ms: 65241;reject;characteristic subgroup of order 81 in all candidates
+65242 FS38_Cheap 1086 ms: 65242;reject;no candidate essential subgroup
+  rmax 4 
+435
+  ms: 65242;reject;characteristic subgroup of order 81 in all candidates [Aut(\
+E) not computed for the candidate(s) of order and rank 6561/5, kept as candida\
+tes]
+  rmax 5 
+505
+  ms: 65242;reject;characteristic subgroup of order 81 in all candidates [Aut(\
+E) not computed for the candidate(s) of order and rank 6561/5, kept as candida\
+tes]
+  rmax 6 838 ms: 65242;reject;no candidate essential subgroup
+65243 FS38_Cheap 1087 ms: 65243;reject;no candidate essential subgroup
+  rmax 4 
+562
+  ms: 65243;reject;characteristic subgroup of order 81 in all candidates [Aut(\
+E) not computed for the candidate(s) of order and rank 6561/5, kept as candida\
+tes]
+  rmax 5 
+438
+  ms: 65243;reject;characteristic subgroup of order 81 in all candidates [Aut(\
+E) not computed for the candidate(s) of order and rank 6561/5, kept as candida\
+tes]
+  rmax 6 920 ms: 65243;reject;no candidate essential subgroup
+65244 FS38_Cheap 1069 ms: 65244;reject;no candidate essential subgroup
+  rmax 4 
+511
+  ms: 65244;reject;characteristic subgroup of order 81 in all candidates [Aut(\
+E) not computed for the candidate(s) of order and rank 6561/5, kept as candida\
+tes]
+  rmax 5 
+502
+  ms: 65244;reject;characteristic subgroup of order 81 in all candidates [Aut(\
+E) not computed for the candidate(s) of order and rank 6561/5, kept as candida\
+tes]
+  rmax 6 843 ms: 65244;reject;no candidate essential subgroup
+65245 FS38_Cheap 1045 ms: 65245;reject;no candidate essential subgroup
+  rmax 4 
+475
+  ms: 65245;reject;characteristic subgroup of order 81 in all candidates [Aut(\
+E) not computed for the candidate(s) of order and rank 6561/5, kept as candida\
+tes]
+  rmax 5 
+449
+  ms: 65245;reject;characteristic subgroup of order 81 in all candidates [Aut(\
+E) not computed for the candidate(s) of order and rank 6561/5, kept as candida\
+tes]
+  rmax 6 843 ms: 65245;reject;no candidate essential subgroup
+65246 FS38_Cheap 
+1055 ms: 65246;reject;characteristic subgroup of order 81 in all candidates
+  rmax 4 
+501
+  ms: 65246;reject;characteristic subgroup of order 81 in all candidates [Aut(\
+E) not computed for the candidate(s) of order and rank 6561/5, kept as candida\
+tes]
+  rmax 5 
+488
+  ms: 65246;reject;characteristic subgroup of order 81 in all candidates [Aut(\
+E) not computed for the candidate(s) of order and rank 6561/5, kept as candida\
+tes]
+  rmax 6 
+841 ms: 65246;reject;characteristic subgroup of order 81 in all candidates
+65247 FS38_Cheap 
+1074 ms: 65247;reject;characteristic subgroup of order 81 in all candidates
+  rmax 4 
+461
+  ms: 65247;reject;characteristic subgroup of order 81 in all candidates [Aut(\
+E) not computed for the candidate(s) of order and rank 6561/5, kept as candida\
+tes]
+  rmax 5 
+466
+  ms: 65247;reject;characteristic subgroup of order 81 in all candidates [Aut(\
+E) not computed for the candidate(s) of order and rank 6561/5, kept as candida\
+tes]
+  rmax 6 
+879 ms: 65247;reject;characteristic subgroup of order 81 in all candidates
+65248 FS38_Cheap 
+1099 ms: 65248;reject;characteristic subgroup of order 81 in all candidates
