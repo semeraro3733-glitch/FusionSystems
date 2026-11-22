@@ -166,6 +166,7 @@ FS39_PClass2A1Closures := function( S, P )
         CK := NullspaceMat( TransposedMat( Concatenation( List( K0, M -> TransposedMat( M - one ) ) ) ) );
         CK := List( CK, ShallowCopy );
         K1p := [];      # the K_1 for this K_0, up to G_Phi-conjugacy
+        Info( InfoFusionSystems, 3, "pclass2_a1.g: K_0 of order ", Size( Group( K0, one ) ), " (", Runtime() - t00, " ms)" );
         if FS39_A1_NORBITS then
             # (22 November 2026) K1_j = r_j K_0 r_j^-1 (r_j = reps[j], Y_j = orb[j] = PhiSp r_j) and K1_k are
             # G_Phi-conjugate if and only if Y_j and Y_k lie in one orbit of N = N_{C(tm)}(K_0) acting on
@@ -176,6 +177,7 @@ FS39_PClass2A1Closures := function( S, P )
             # an hour for pc2fibre.509 (orbit of length 36).
             valid := Filtered( [ 1 .. Length( orb ) ], j -> f = 0 or RankMat( Concatenation( CK, orb[j] ) ) = Length( CK ) );
             NK := Normalizer( Ct, Group( List( K0, M -> ImageElm( iso, M ) ) ) );
+            Info( InfoFusionSystems, 3, "pclass2_a1.g: N_{C(t)}(K_0) of order ", Size( NK ), ", ", Length( valid ), " points Y <= C_Omega(K_0) (", Runtime() - t00, " ms)" );
             nkgens := List( GeneratorsOfGroup( NK ), c -> PreImagesRepresentative( iso, c ) );
             todo := ShallowCopy( valid );
             while Length( todo ) > 0 do
@@ -212,6 +214,7 @@ FS39_PClass2A1Closures := function( S, P )
         Info( InfoFusionSystems, 2, "pclass2_a1.g: ", Length( K1p ), " closures up to G_Phi-conjugacy for a closure of order ", Size( Group( K0, one ) ), " (", Runtime() - t00, " ms)" );
         for K1 in K1p do
             if Size( HO ) = Size( GPhi ) then Add( K1s, K1 ); continue; fi;
+            Info( InfoFusionSystems, 3, "pclass2_a1.g: double cosets H \\ G_Phi / N(K_1) for |K_1| = ", Size( Group( K1, one ) ), " (", Runtime() - t00, " ms)" );
             for x in DoubleCosetRepsAndSizes( GPhi, HO, Normalizer( GPhi, Group( K1, one ) ) ) do
                 g := x[1];
                 Add( K1s, List( K1, M -> ImmutableMatrix( F, g * M * g^-1 ) ) );
