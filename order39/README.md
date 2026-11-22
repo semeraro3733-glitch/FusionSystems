@@ -80,8 +80,8 @@ Log (most recent first):
   * The r3c5 error groups of u22 need more than 7 GB in Stage 1a (65210 failed again after 56
     minutes with 7 GB).  They are rerun later with more memory (`scripts/rerun_errors.sh`, which
     records only real results).
-  * pc2fibre since the restart with 1.2.10 at 00:50 UTC: 19 more groups finished, all with 0
-    systems (259 results now).
+  * pc2fibre since the restart with 1.2.10 at 00:50 UTC: 21 more groups finished, all with 0
+    systems (261 results now).
 
 * 22 November, 07:30 UTC.  Eighth round of helper reports (seq=8), all accepted (dry run first).
   * r3c4 (helper A): u790-u801 (12 units, no survivor).
