@@ -58,6 +58,25 @@ p-class 2 (`pclass2/notes.md`, fibre products of Lemma 8): |N~| = 9: 1566 of 156
 
 Log (most recent first):
 
+* 22 November, 06:40 UTC.  **closures32 is validated and switched on; r5c4.374659 has 0 systems.**
+  * The Stage 2 test of known.5 with `scripts/closures32.g` (the closures O^{3'}(A) instead of all
+    candidates A) gave 32 systems, the same number as the run with the candidates of
+    `pclass2_a2.g`.
+    * The descriptions agree as multisets once the name of Out_F(S) is masked.  GAP's
+      `StructureDescription` does not give canonical names for groups of order 1024.
+    * The Borel subgroups came in a different order, so the systems appeared at other positions.
+    * Record: `validation/closures32/results.txt`, log `known5_closures32_final.log`.
+  * closures32.g is now on by default (`FS39_USE_CLOSURES32`), and so is `flag_closures.g`
+    (`FS39_USE_FLAG`, 26 of 26 candidates checked).
+  * **r5c4.374659** (taken over from helper B on 19 November; every earlier run got stuck in its
+    setup): complete, 0 systems, 137 seconds.
+    * The class of P = 3^{1+2}_+ x 3^4 (Out_S(P) = 3^2) has 311 candidates in Out(P)/O_3, all
+      with the same closure O^{3'} = 2.A6, which has no lift containing Out_S(P).
+    * The three classes of order 3^6 have no candidates.
+    * So the setup already gives 0 systems.
+  * The r3c5 units are running again with one worker (`scripts/run_units.sh 3 5 1`, resumed by
+    `scripts/restart.sh`): about 15 units left.
+
 * 22 November, 03:50 UTC.  **r4c4: the groups of u4688 that stopped in the t-closures of a
   candidate 3^8 are decided by a new method; r4c4.14062291 has 0 systems.**
   * Helper C reported that 14062831, 14062836, 14062843 and 14062848 (u4688) stop where 14062291

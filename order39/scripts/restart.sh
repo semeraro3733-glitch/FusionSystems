@@ -67,6 +67,12 @@ if [ -f data/groups/q9302.txt ] && [ ! -f data/stage1a/q9302.txt ] && ! pgrep -f
   nohup nice -n 10 sh scripts/run_stage1a_named.sh q9302 2 > /dev/null 2>&1 &
   echo "restarted Stage 1a of q9302 (scripts/run_stage1a_named.sh, nice 10)"
 fi
+# the units of r3c5 (resumed with one worker on 22 November 2026; work/r3c5/resume is removed when
+# the family is done)
+if [ -f work/r3c5/resume ] && ! pgrep -f 'run_units.sh 3 5' > /dev/null; then
+  nohup sh scripts/run_units.sh 3 5 1 > /dev/null 2>&1 &
+  echo "restarted the r3c5 units with one worker (scripts/run_units.sh 3 5 1)"
+fi
 # the temporary directories of finished GAP processes (scripts/tmpclean.sh)
 if ! pgrep -f 'scripts/tmpclean.sh' > /dev/null; then
   nohup sh scripts/tmpclean.sh > /dev/null 2>&1 &
