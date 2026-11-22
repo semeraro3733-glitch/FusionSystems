@@ -1,0 +1,135 @@
+#############################################################################
+##
+##  flag_closures.g   t-closures of Out(P) for a non-abelian proto-essential
+##                    subgroup P with |Out_S(P)| = 3, through the action of
+##                    Out(P) on the layers of the fixed-point flag of
+##                    R = O_3(Out(P)) on V = P/Phi(P).        (22 November 2026)
+##
+##  Lemma.  Let 0 = V_0 < V_1 < ... < V_m = V be an Out(P)-invariant flag
+##  of V = P/Phi(P).  The kernel of the action of Out(P) on its layers
+##  V_i/V_{i-1} is a 3-group.  (An automorphism acting trivially on every
+##  layer acts unipotently on V, so some 3-power of it acts trivially on V,
+##  and the automorphisms of P acting trivially on P/Phi(P) form a 3-group
+##  (Burnside).)
+##
+##  The flag of fixed points of R (V_1 = C_V(R), V_i/V_{i-1} = C_{V/V_{i-1}}(R))
+##  is Out(P)-invariant since R is normal in Out(P), and R acts trivially on
+##  its layers.  So the kernel of the action psi on its layers is a normal
+##  3-subgroup of Out(P) containing R, i.e. it is R, and psi maps Out(P)/R
+##  isomorphically onto a group of block-diagonal matrices over GF(3).
+##
+##  FS38_LayerClosures (../order38/scripts/layer_closures.g) uses only the
+##  two layers Z(P)Phi(P)/Phi(P) and V/(Z(P)Phi(P)/Phi(P)); it gives up when
+##  R acts non-trivially on them, as for the candidates 3^8 of several groups
+##  of r4c4 (unit 4688, e.g. r4c4.14062291: the image of Out(P) on the two
+##  layers has order 1213056, |Out(P)/R| = 44928), and the package's
+##  FS_CyclicClosures then works in the factor group Out(P)/R as given by
+##  NaturalHomomorphismByNormalSubgroup, in which the descent did not finish
+##  within two hours or 4 GB.  Here the t-closures of psi(t) are found by the
+##  package's descent (FS_ClosuresDescent) in the matrix group psi(Out(P)),
+##  and lifted through R by FS_LiftClosures with psi in place of the natural
+##  homomorphism (it only needs a homomorphism with kernel R).
+##
+##  Returns fail when the conditions do not hold (then the other methods are
+##  used as before).
+##
+FS39_FlagClosures := function( S, P )
+    local t0, F, h, outd, Mbar, T, Tbar, tb, R, Phi0, nphi, V, pcgsV, n, matOf, Rmats, cur, flag, Bfull, Binv, X, nxt,
+          B, dims, starts, k, blockOf, gens, imgs, Gm, psi, x, status, Kbars, cls, res, i, m, j, s, e;
+    t0 := Runtime();
+    if IsAbelian( P ) then return fail; fi;
+    if Size( Normalizer( S, P ) ) / Size( P ) <> 3 then return fail; fi;
+    F := GF( 3 );
+    h := FS_AutHandle( P );
+    outd := FS_OutData( P );
+    Mbar := outd.Mbar;
+    if FS_LatticeFeasible( Mbar, 3, 3 ) then return fail; fi;
+    T := FS_AutSubgroup( h, FS_AutomizerGenerators( S, P ) );
+    Tbar := Image( outd.q, T );
+    if Size( Tbar ) <> 3 then return fail; fi;
+    tb := First( GeneratorsOfGroup( Tbar ), g -> not IsOne( g ) );
+    R := PCore( Mbar, 3 );
+    if tb in R then return rec( kind := "closures", closures := [ T ], extra := [] ); fi;
+    # V = P/Phi(P) and the matrix of an element of Out(P) on V (rows: images of the basis vectors;
+    # inner automorphisms act trivially on V)
+    Phi0 := FrattiniSubgroup( P );
+    nphi := NaturalHomomorphismByNormalSubgroup( P, Phi0 );
+    V := Image( nphi );
+    pcgsV := Pcgs( V );
+    n := Length( pcgsV );
+    matOf := function( xx )
+        local aut;
+        aut := h.from( PreImagesRepresentative( outd.q, xx ) );
+        return ImmutableMatrix( F, List( pcgsV, v -> ExponentsOfPcElement( pcgsV,
+                   ImageElm( nphi, ImagesRepresentative( aut, PreImagesRepresentative( nphi, v ) ) ) ) * One( F ) ) );
+    end;
+    # the fixed-point flag of R: V_{i+1} = { v : v (r - 1) in V_i for all generators r of R }
+    Rmats := List( GeneratorsOfGroup( R ), r -> matOf( r ) - IdentityMat( n, F ) );
+    cur := [];
+    flag := [];
+    while Length( cur ) < n do
+        if Length( cur ) = 0 then
+            Bfull := IdentityMat( n, F );
+        else
+            Bfull := Concatenation( cur, BaseSteinitzVectors( IdentityMat( n, F ), cur ).factorspace );
+        fi;
+        Binv := Bfull^-1;
+        # v (r - 1) in V_i iff the coordinates of v (r - 1) outside V_i vanish
+        X := List( Rmats, A -> List( A * Binv, row -> row{[ Length( cur ) + 1 .. n ]} ) );
+        X := List( [ 1 .. n ], i -> Concatenation( List( X, A -> A[i] ) ) );
+        if Length( X[1] ) = 0 then nxt := IdentityMat( n, F ); else nxt := NullspaceMat( X ); fi;
+        nxt := List( nxt, ShallowCopy ); TriangulizeMat( nxt );
+        if Length( nxt ) <= Length( cur ) then Error( "FS39_FlagClosures: the fixed-point flag does not grow" ); fi;
+        Add( flag, nxt );
+        cur := nxt;
+    od;
+    # a basis adapted to the flag: V_1 first, then a complement of V_1 in V_2, ...
+    B := ShallowCopy( flag[1] );
+    dims := [ Length( flag[1] ) ];
+    for i in [ 2 .. Length( flag ) ] do
+        Append( B, BaseSteinitzVectors( flag[i], flag[i - 1] ).factorspace );
+        Add( dims, Length( flag[i] ) - Length( flag[i - 1] ) );
+    od;
+    B := ImmutableMatrix( F, B );
+    Binv := B^-1;
+    starts := List( [ 1 .. Length( dims ) ], i -> Sum( dims{[ 1 .. i - 1 ]} ) + 1 );
+    # the block-diagonal matrix of the action on the layers
+    blockOf := function( xx )
+        local mm, r;
+        mm := B * matOf( xx ) * Binv;
+        r := NullMat( n, n, F );
+        for k in [ 1 .. Length( dims ) ] do
+            s := starts[k]; e := starts[k] + dims[k] - 1;
+            if not IsZero( mm{[ s .. e ]}{[ e + 1 .. n ]} ) then Error( "FS39_FlagClosures: the flag is not invariant" ); fi;
+            r{[ s .. e ]}{[ s .. e ]} := mm{[ s .. e ]}{[ s .. e ]};
+        od;
+        return ImmutableMatrix( F, r );
+    end;
+    gens := GeneratorsOfGroup( Mbar );
+    imgs := List( gens, blockOf );
+    Gm := Group( imgs, IdentityMat( n, F ) );
+    # the lemma: |psi(Out(P))| = |Out(P) : R|
+    if Size( Gm ) * Size( R ) <> Size( Mbar ) then
+        Info( InfoFusionSystems, 1, "FS39_FlagClosures: the action on the layers of the fixed-point flag has kernel larger than O_3 (",
+              Size( Mbar ) / Size( Gm ), " vs ", Size( R ), ")" );
+        return fail;
+    fi;
+    psi := GroupHomomorphismByImagesNC( Mbar, Gm, gens, imgs );
+    SetKernelOfMultiplicativeGeneralMapping( psi, R );
+    x := blockOf( tb );
+    if ImageElm( psi, tb ) <> x then Error( "FS39_FlagClosures: psi(t) is not the matrix of t" ); fi;
+    status := rec( ok := true );
+    Kbars := FS_ClosuresDescent( FS_SubnormalClosure( Gm, Group( x ) ), x, Gm, status );
+    if not status.ok then
+        Info( InfoFusionSystems, 1, "FS39_FlagClosures: the descent in the image of order ", Size( Gm ), " failed" );
+        return fail;
+    fi;
+    Kbars := FS_DedupConjugates( Kbars, Centralizer( Gm, x ) );
+    cls := FS_LiftClosures( Mbar, R, psi, Kbars, tb );
+    cls := FS_DedupConjugates( Concatenation( [ Group( tb ) ], cls ), Centralizer( Mbar, tb ) );
+    Info( InfoFusionSystems, 1, "FS39_FlagClosures: |Out(P)| = ", Size( Mbar ), ", |O_3| = ", Size( R ), ", layers of dimensions ", dims,
+          ", |Out(P)/O_3| = ", Size( Gm ), ": ", Length( Kbars ), " closures of Out(P)/O_3 of orders ", List( Kbars, Size ), ", ",
+          Length( cls ), " closures of Out(P) (", Runtime() - t0, " ms)" );
+    res := rec( kind := "closures", closures := List( cls, K -> PreImage( outd.q, K ) ), extra := [] );
+    return res;
+end;
