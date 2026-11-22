@@ -3,8 +3,11 @@
 ##  closures32.g   The closures O^{3'}(A) of the automizer candidates A of a
 ##                 proto-essential subgroup P which is not abelian, with
 ##                 Out_S(P) elementary abelian of order 9 and Out(P) beyond
-##                 the lattice bound (20 November 2026; not used in Stage 2
-##                 unless FS39_USE_CLOSURES32 is true).
+##                 the lattice bound (20 November 2026; used in Stage 2 when
+##                 FS39_USE_CLOSURES32 is true, the default since 22 November
+##                 2026, after the check on known.5: the same 32 systems as
+##                 with the candidates of pclass2_a2.g,
+##                 validation/closures32/results.txt).
 ##
 ##  The package enumerates the candidates A themselves (FS_RadicalCandidates:
 ##  the candidates of Gbar = Out(P)/O_3(Out(P)) lifted through O_3(Out(P))).
@@ -29,6 +32,8 @@
 ##  so has Kbar = O^{3'}(Abar), and conversely the groups K Q with a strongly
 ##  3-embedded subgroup are tested by the package.)
 ##
+if not IsBound( FS39_USE_CLOSURES32 ) then FS39_USE_CLOSURES32 := true; fi;
+
 FS39_Closures32 := function( S, P )
     local p, h, outd, Mbar, T, Tbar, R, nat, Gbar, Tb, Abars, Wb, Kbars, Abar, Kb, A, CA, tr, aj, reps,
           WM, lifted, OK, comps, Kc, TK, j, y, K, t0;

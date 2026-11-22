@@ -23,3 +23,7 @@ u23: done (3000 groups, 0 survive) Thu Nov 19 03:48:32 UTC 2026
 u22: timeout at index 65212 Thu Nov 19 04:18:14 UTC 2026
 u22: no result for index 65226 Thu Nov 19 05:26:49 UTC 2026
 r3c5 units paused on 19 November 2026, 05:57 UTC (memory for the p-class 2 Stage 2 runs); restart with: nohup sh scripts/run_units.sh 3 5 > /dev/null 2>&1 &
+r3c5 units resumed with one worker on 22 November 2026, 06:21 UTC (closures32 test finished)
+u22: done (3000 groups, 0 survive) Sun Nov 22 06:36:51 UTC 2026
+u24: done (3000 groups, 101 survive) Sun Nov 22 06:39:21 UTC 2026
+u25: done (3000 groups, 75 survive) Sun Nov 22 07:24:53 UTC 2026
