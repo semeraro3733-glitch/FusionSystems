@@ -58,6 +58,31 @@ p-class 2 (`pclass2/notes.md`, fibre products of Lemma 8): |N~| = 9: 1566 of 156
 
 Log (most recent first):
 
+* 22 November, 13:40 UTC.  **pc2fibre: the slow step in `pclass2_a1.g` is fixed.**
+  * 499, 500 and 501 (12280 Borel subgroups each) finished with 0 systems.
+  * 509-512 then did not get through their setup in 2 hours.  The step that hung was the list of
+    t-closures K_1 on Omega up to G_Phi-conjugacy.
+  * |Out(P)| = 3.3 x 10^20 there.  For each closure K_0 the code made pairwise conjugacy tests
+    in G_Phi (orbit of Phi(P) of length 36), and then the double cosets H \\ G_Phi / N(K_1) with
+    the normalizer N(K_1) in G_Phi, which took minutes per K_1.
+  * `FS39_A1_NORBITS` (on since 13:00 UTC; proofs in the file):
+    * The classes of the K_1 are now read off from the orbits of N_{C(t)}(K_0) on the orbit points.
+    * For |G_Phi : H| <= 24, the right coset representatives of H in G_Phi are used instead of the
+      double cosets.  They may give some conjugates twice; the conjugacy test in Out(P) removes
+      these.
+  * Checks (`validation/pclass2_a1_norbits/results.txt`): 36 comparisons with the earlier method
+    on candidates 3^8 of pc2fibre 155, 156, 163, 172, 174, 495 and 497.  The closures agree in
+    all 36, up to C_{Out(P)}(t)-conjugacy.
+  * 509 and 510 now need 13-26 seconds per candidate.  509-512 finished in under a minute each,
+    all with 0 systems.
+  * The pc2fibre runners now allow 4 hours per run instead of 2 (with checkpoints).  Each restart
+    of a group with 12280 Borel subgroups cost about 6 minutes of setup.
+  * The r3c5 error groups of u22 need more than 7 GB in Stage 1a (65210 failed again after 56
+    minutes with 7 GB).  They are rerun later with more memory (`scripts/rerun_errors.sh`, which
+    records only real results).
+  * pc2fibre since the restart with 1.2.10 at 00:50 UTC: 19 more groups finished, all with 0
+    systems (259 results now).
+
 * 22 November, 07:30 UTC.  Eighth round of helper reports (seq=8), all accepted (dry run first).
   * r3c4 (helper A): u790-u801 (12 units, no survivor).
     * Helper A also reruns 12 r3c4 groups which reach the new defaults (`flag_closures.g`,
