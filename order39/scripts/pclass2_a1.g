@@ -47,6 +47,9 @@
 
 # used by FS39_Stage2Candidates (scripts/tables27.g) when true
 if not IsBound( FS39_USE_A1 ) then FS39_USE_A1 := true; fi;
+# (22 November 2026) the K_1 up to G_Phi-conjugacy from the orbits of N_{C(t)}(K_0) instead of pairwise
+# conjugacy tests; false gives the earlier method (for the comparison in validation/pclass2_a1_norbits/)
+if not IsBound( FS39_A1_NORBITS ) then FS39_A1_NORBITS := false; fi;
 
 # the t-closures of the matrix tm in GL(m, 3) (one per C(tm)-class), as lists of matrices
 # containing tm, from the tables of ../order38; [] if there is none, fail if not tabulated
@@ -92,7 +95,7 @@ FS39_ClosuresInGL := function( tm )
 end;
 
 FS39_PClass2A1Closures := function( S, P )
-    local F, h, outd, pcS, t, Om, pcOm, m, phiP, phiRows, f, tm, one, K0s, iso, Ct, ctgens, PhiSp, orb, reps, i, j, x, y, g,
+    local F, h, outd, pcS, t, Om, pcOm, m, phiP, phiRows, f, tm, one, K0s, iso, Ct, ctgens, PhiSp, orb, reps, i, j, x, y, g, valid, NK, nkgens, todo, oi, kk,
           Y, K0, CK, K1s, K1, key, pcV, comp, cs, r, gensP, imgsOf, mkAut, Ugens, U, Kt, G, Ubar, Gbar, tP, tb, comps, Kc, tc,
           u, res, w, v, k, a, cnt, HO, K1p, Ctm, GPhi, t00, u0, KG, iso1, rels, ns, zw, Z1, B1, B1b, H1, im, coeffs, zs, vs, ok;
     if PClassPGroup( S ) <> 2 or Size( S ) / Size( P ) <> 3 or not IsNormal( S, P ) then return fail; fi;
@@ -163,6 +166,40 @@ FS39_PClass2A1Closures := function( S, P )
         CK := NullspaceMat( TransposedMat( Concatenation( List( K0, M -> TransposedMat( M - one ) ) ) ) );
         CK := List( CK, ShallowCopy );
         K1p := [];      # the K_1 for this K_0, up to G_Phi-conjugacy
+        if FS39_A1_NORBITS then
+            # (22 November 2026) K1_j = r_j K_0 r_j^-1 (r_j = reps[j], Y_j = orb[j] = PhiSp r_j) and K1_k are
+            # G_Phi-conjugate if and only if Y_j and Y_k lie in one orbit of N = N_{C(tm)}(K_0) acting on
+            # subspaces from the right: (K1_j)^g = K1_k (g in G_Phi) means r_j^-1 g r_k in N, and then
+            # Y_j n = PhiSp g r_k = Y_k for n = r_j^-1 g r_k; conversely Y_j n = Y_k (n in N) gives
+            # g = r_j n r_k^-1 with PhiSp g = PhiSp, i.e. g in G_Phi.  N maps the points Y <= C_Omega(K_0)
+            # among themselves.  This replaces the pairwise conjugacy tests in G_Phi, which took more than
+            # an hour for pc2fibre.509 (orbit of length 36).
+            valid := Filtered( [ 1 .. Length( orb ) ], j -> f = 0 or RankMat( Concatenation( CK, orb[j] ) ) = Length( CK ) );
+            NK := Normalizer( Ct, Group( List( K0, M -> ImageElm( iso, M ) ) ) );
+            nkgens := List( GeneratorsOfGroup( NK ), c -> PreImagesRepresentative( iso, c ) );
+            todo := ShallowCopy( valid );
+            while Length( todo ) > 0 do
+                j := todo[1];
+                # the N-orbit of Y_j (as indices into orb)
+                oi := [ j ]; i := 1;
+                while i <= Length( oi ) do
+                    for g in nkgens do
+                        y := List( orb[oi[i]] * g, ShallowCopy ); if Length( y ) > 0 then TriangulizeMat( y ); fi;
+                        kk := Position( orb, y );
+                        if kk = fail then Error( "pclass2_a1.g: N_{C(t)}(K_0) leaves the orbit of Phi(P)" ); fi;
+                        if not kk in oi then Add( oi, kk ); fi;
+                    od;
+                    i := i + 1;
+                od;
+                if not IsSubset( valid, oi ) then Error( "pclass2_a1.g: N_{C(t)}(K_0) does not keep C_Omega(K_0)" ); fi;
+                SubtractSet( todo, oi );
+                g := reps[j];
+                K1 := List( K0, M -> ImmutableMatrix( F, g * M * g^-1 ) );
+                if K1[1] <> tm then Error( "pclass2_a1.g: t is not the first generator" ); fi;
+                if ForAny( K1, M -> f > 0 and ForAny( PhiSp, v -> v * M <> v ) ) then Error( "pclass2_a1.g: Phi(P) is not fixed pointwise" ); fi;
+                Add( K1p, K1 );
+            od;
+        else
         for j in [ 1 .. Length( orb ) ] do
             if f > 0 and RankMat( Concatenation( CK, orb[j] ) ) > Length( CK ) then continue; fi;
             g := reps[j];
@@ -171,6 +208,7 @@ FS39_PClass2A1Closures := function( S, P )
             if ForAny( K1, M -> f > 0 and ForAny( PhiSp, v -> v * M <> v ) ) then Error( "pclass2_a1.g: Phi(P) is not fixed pointwise" ); fi;
             if not ForAny( K1p, L -> IsConjugate( GPhi, Group( L, one ), Group( K1, one ) ) ) then Add( K1p, K1 ); fi;
         od;
+        fi;
         Info( InfoFusionSystems, 2, "pclass2_a1.g: ", Length( K1p ), " closures up to G_Phi-conjugacy for a closure of order ", Size( Group( K0, one ) ), " (", Runtime() - t00, " ms)" );
         for K1 in K1p do
             if Size( HO ) = Size( GPhi ) then Add( K1s, K1 ); continue; fi;
