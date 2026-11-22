@@ -251,6 +251,8 @@ FS39_PClass2A1Closures := function( S, P )
         H1 := BaseSteinitzVectors( List( Z1, ShallowCopy ), B1b ).factorspace;     # representatives of Z^1 / B^1
         # the classes for Omega^r: a tuple of r elements of the span of H1 (coefficients in GF(3))
         im := List( one, v -> v - v * tm );                                       # 1 - tm on Omega (rows)
+        Info( InfoFusionSystems, 2, "pclass2_a1.g: K_1 of order ", Size( KG ), ": dim H^1(K_1, Omega) = ", Length( H1 ), ", r = ", r,
+              ", ", 3^( Length( H1 ) * r ), " coefficient tuples (", Runtime() - t00, " ms)" );
         for coeffs in Tuples( AsList( F ), Length( H1 ) * r ) do
             zs := List( [ 1 .. r ], j -> Sum( [ 1 .. Length( H1 ) ], l -> coeffs[(j-1)*Length( H1 )+l] * H1[l], Zero( F ) * [ 1 .. ns * m ] ) );
             # t is generator 1: the complement contains a conjugate of A(u_0, tm) iff z_j(tm) - u0_j lies in Omega (1 - tm)
