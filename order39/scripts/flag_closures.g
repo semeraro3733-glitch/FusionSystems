@@ -33,11 +33,78 @@
 ##  Returns fail when the conditions do not hold (then the other methods are
 ##  used as before).
 ##
+#############################################################################
+##
+##  FS39_FlagLift( <G>, <R>, <psi>, <Kbars>, <t> )
+##
+##  The closures K of t in G (K meets R = O_3(G) trivially, KR/R = Kbar for
+##  some Kbar in Kbars, t in K), like FS_LiftClosures( G, R, psi, Kbars, t )
+##  of the package (psi: G -> G/R with kernel R), up to conjugation under
+##  C_G(t), for the closures Kbar = D <x> with D = O_3'(Kbar) <> 1 and
+##  |Kbar| = 3 |D|; the other Kbar are passed to FS_LiftClosures.
+##
+##  As in FS_ClosuresOverKbarDirect (package, closures.gi): a complement K
+##  containing the conjugate t_j = t^(a_j) of t (the a_j as in
+##  FS_LiftClosures) meets the preimage OD of D in a complement of R in OD;
+##  these are the conjugates Dt^r, r in a transversal of C = C_R(Dt) =
+##  N_R(Dt) in R, of a Hall subgroup Dt (Schur-Zassenhaus), and K = Dt^r <t_j>
+##  with t_j normalizing Dt^r, i.e. t_j^(r^-1) in N = N_OK(Dt).  The package
+##  forms K for every such coset C r and dedups at the end; when there are
+##  thousands of them (r4c4.14062291: |R : C| = 6561 and 8 conjugates t_j),
+##  the subgroups of G, a permutation group of degree 78732, filled 7 GB.
+##  Here C_R(t_j) acts on the cosets C r by right multiplication; it keeps
+##  the condition (t_j^((rc)^-1) = t_j^(r^-1) for c in C_R(t_j)) and maps
+##  Dt^r <t_j> to its conjugate under c.  So one coset of each orbit is
+##  tested, and the complements found are, up to C_R(t_j)-conjugacy (inside
+##  C_G(t) after conjugating back), all of them.
+##
+FS39_FlagLift := function( G, R, psi, Kbars, t )
+    local p, Gm, x, A, CA, tr, aj, reps, res, other, Kbar, Ds, D, OK, OD, primes, Dt, N, C, trRC, j, CRt, act, o, r, K;
+    p := 3;
+    Gm := Range( psi );
+    x := ImageElm( psi, t );
+    A := PreImage( psi, Centralizer( Gm, x ) );
+    CA := Centralizer( A, t );
+    tr := RightTransversal( A, ClosureGroup( CA, R ) );
+    aj := List( tr, a -> a );
+    reps := List( aj, a -> t^a );
+    res := []; other := [];
+    for Kbar in Kbars do
+        if Size( Kbar ) = p then continue; fi;
+        Ds := Filtered( NormalSubgroups( Kbar ), X -> Size( X ) mod p <> 0 );
+        D := Ds[ PositionMaximum( List( Ds, Size ) ) ];
+        if Size( D ) = 1 or Size( Kbar ) <> Size( D ) * p then Add( other, Kbar ); continue; fi;
+        OK := PreImage( psi, Kbar );
+        OD := PreImage( psi, D );
+        primes := PrimeDivisors( Size( D ) );
+        if Length( primes ) = 1 then Dt := SylowSubgroup( OD, primes[1] ); else Dt := HallSubgroup( OD, primes ); fi;
+        if Dt = fail or Size( Dt ) <> Size( D ) then Error( "FS39_FlagLift: no complement of R over O_3'(Kbar)" ); fi;
+        N := Normalizer( OK, Dt );
+        C := Intersection( N, R );
+        if Size( N ) / Size( C ) <> Size( Kbar ) then Error( "FS39_FlagLift: |N_OK(Dt) : C_R(Dt)| <> |Kbar|" ); fi;
+        trRC := RightTransversal( R, C );
+        for j in [ 1 .. Length( reps ) ] do
+            CRt := Centralizer( R, reps[j] );
+            act := function( i, c ) return PositionCanonical( trRC, trRC[i] * c ); end;
+            for o in Orbits( CRt, [ 1 .. Length( trRC ) ], act ) do
+                r := trRC[ o[1] ];
+                if not reps[j]^( r^-1 ) in N then continue; fi;
+                K := ( ClosureGroup( Dt^r, reps[j] ) )^( aj[j]^-1 );
+                if not t in K then Error( "FS39_FlagLift: t not in the lifted closure" ); fi;
+                if FS_PPart( Size( K ), p ) = p and Size( NormalClosure( K, Group( t ) ) ) = Size( K ) then Add( res, K ); fi;
+            od;
+        od;
+    od;
+    if Length( other ) > 0 then Append( res, FS_LiftClosures( G, R, psi, other, t ) ); fi;
+    return res;
+end;
+
 # (progress lines with time and resident memory when FS39_FLAG_DEBUG is true)
 FS39_FlagStep := function( t0, s )
     local st, l;
     if not ( IsBound( FS39_FLAG_DEBUG ) and FS39_FLAG_DEBUG ) then return; fi;
-    st := Filtered( SplitString( StringFile( "/proc/self/status" ), "\n" ), l -> StartsWith( l, "VmRSS" ) );
+    st := InputTextFile( "/proc/self/status" ); l := ReadAll( st ); CloseStream( st );
+    st := Filtered( SplitString( l, "\n" ), l -> StartsWith( l, "VmRSS" ) );
     Print( "#FLAG ", s, " (", Runtime() - t0, " ms, ", st, ")\n" );
 end;
 
@@ -140,7 +207,7 @@ FS39_FlagClosures := function( S, P )
     fi;
     Kbars := FS_DedupConjugates( Kbars, Centralizer( Gm, x ) );
     FS39_FlagStep( t0, Concatenation( "closures of the image of orders ", String( List( Kbars, Size ) ) ) );
-    cls := FS_LiftClosures( Mbar, R, psi, Kbars, tb );
+    cls := FS39_FlagLift( Mbar, R, psi, Kbars, tb );
     FS39_FlagStep( t0, Concatenation( "lifted: ", String( Length( cls ) ) ) );
     cls := FS_DedupConjugates( Concatenation( [ Group( tb ) ], cls ), Centralizer( Mbar, tb ) );
     Info( InfoFusionSystems, 1, "FS39_FlagClosures: |Out(P)| = ", Size( Mbar ), ", |O_3| = ", Size( R ), ", layers of dimensions ", dims,
