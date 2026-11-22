@@ -33,6 +33,14 @@
 ##  Returns fail when the conditions do not hold (then the other methods are
 ##  used as before).
 ##
+# (progress lines with time and resident memory when FS39_FLAG_DEBUG is true)
+FS39_FlagStep := function( t0, s )
+    local st, l;
+    if not ( IsBound( FS39_FLAG_DEBUG ) and FS39_FLAG_DEBUG ) then return; fi;
+    st := Filtered( SplitString( StringFile( "/proc/self/status" ), "\n" ), l -> StartsWith( l, "VmRSS" ) );
+    Print( "#FLAG ", s, " (", Runtime() - t0, " ms, ", st, ")\n" );
+end;
+
 FS39_FlagClosures := function( S, P )
     local t0, F, h, outd, Mbar, T, Tbar, tb, R, Phi0, nphi, V, pcgsV, n, matOf, Rmats, cur, flag, Bfull, Binv, X, nxt,
           B, dims, starts, k, blockOf, gens, imgs, Gm, psi, x, status, Kbars, cls, res, i, m, j, s, e;
@@ -49,6 +57,7 @@ FS39_FlagClosures := function( S, P )
     if Size( Tbar ) <> 3 then return fail; fi;
     tb := First( GeneratorsOfGroup( Tbar ), g -> not IsOne( g ) );
     R := PCore( Mbar, 3 );
+    FS39_FlagStep( t0, Concatenation( "PCore, ", String( Length( GeneratorsOfGroup( R ) ) ), " generators" ) );
     if tb in R then return rec( kind := "closures", closures := [ T ], extra := [] ); fi;
     # V = P/Phi(P) and the matrix of an element of Out(P) on V (rows: images of the basis vectors;
     # inner automorphisms act trivially on V)
@@ -65,6 +74,7 @@ FS39_FlagClosures := function( S, P )
     end;
     # the fixed-point flag of R: V_{i+1} = { v : v (r - 1) in V_i for all generators r of R }
     Rmats := List( GeneratorsOfGroup( R ), r -> matOf( r ) - IdentityMat( n, F ) );
+    FS39_FlagStep( t0, "matrices of R" );
     cur := [];
     flag := [];
     while Length( cur ) < n do
@@ -92,6 +102,7 @@ FS39_FlagClosures := function( S, P )
     od;
     B := ImmutableMatrix( F, B );
     Binv := B^-1;
+    FS39_FlagStep( t0, Concatenation( "flag of dimensions ", String( dims ) ) );
     starts := List( [ 1 .. Length( dims ) ], i -> Sum( dims{[ 1 .. i - 1 ]} ) + 1 );
     # the block-diagonal matrix of the action on the layers
     blockOf := function( xx )
@@ -108,6 +119,7 @@ FS39_FlagClosures := function( S, P )
     gens := GeneratorsOfGroup( Mbar );
     imgs := List( gens, blockOf );
     Gm := Group( imgs, IdentityMat( n, F ) );
+    FS39_FlagStep( t0, Concatenation( "image of order ", String( Size( Gm ) ) ) );
     # the lemma: |psi(Out(P))| = |Out(P) : R|
     if Size( Gm ) * Size( R ) <> Size( Mbar ) then
         Info( InfoFusionSystems, 1, "FS39_FlagClosures: the action on the layers of the fixed-point flag has kernel larger than O_3 (",
@@ -116,8 +128,10 @@ FS39_FlagClosures := function( S, P )
     fi;
     psi := GroupHomomorphismByImagesNC( Mbar, Gm, gens, imgs );
     SetKernelOfMultiplicativeGeneralMapping( psi, R );
+    FS39_FlagStep( t0, "psi" );
     x := blockOf( tb );
     if ImageElm( psi, tb ) <> x then Error( "FS39_FlagClosures: psi(t) is not the matrix of t" ); fi;
+    FS39_FlagStep( t0, "ImageElm( psi, t )" );
     status := rec( ok := true );
     Kbars := FS_ClosuresDescent( FS_SubnormalClosure( Gm, Group( x ) ), x, Gm, status );
     if not status.ok then
@@ -125,7 +139,9 @@ FS39_FlagClosures := function( S, P )
         return fail;
     fi;
     Kbars := FS_DedupConjugates( Kbars, Centralizer( Gm, x ) );
+    FS39_FlagStep( t0, Concatenation( "closures of the image of orders ", String( List( Kbars, Size ) ) ) );
     cls := FS_LiftClosures( Mbar, R, psi, Kbars, tb );
+    FS39_FlagStep( t0, Concatenation( "lifted: ", String( Length( cls ) ) ) );
     cls := FS_DedupConjugates( Concatenation( [ Group( tb ) ], cls ), Centralizer( Mbar, tb ) );
     Info( InfoFusionSystems, 1, "FS39_FlagClosures: |Out(P)| = ", Size( Mbar ), ", |O_3| = ", Size( R ), ", layers of dimensions ", dims,
           ", |Out(P)/O_3| = ", Size( Gm ), ": ", Length( Kbars ), " closures of Out(P)/O_3 of orders ", List( Kbars, Size ), ", ",
