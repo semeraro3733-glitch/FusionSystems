@@ -1,0 +1,283 @@
+#I  FS38_LayerClosures: the layer action is not faithful on Out(P)/O_3 (576 vs 192)
+#I  FS39_FlagClosures: |Out(P)| = 3779136, |O_3| = 19683, layers of dimensions [ 1, 3 ], |Out(P)/O_3| = 192: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (263 ms)
+#F r4c5.17736 |P| = 729, |Out(P)| = 3779136: flag [ 3, 24 ] (263 ms), package 
+[ 3, 24 ] (125 ms): true
+#S rec(
+  cands := 1,
+  different := 0,
+  flagfail := 0,
+  groups := 1,
+  reffail := 0,
+  same := 1,
+  tflag := 263,
+  tref := 125 )
+#I  FS38_LayerClosures: the layer action is not faithful on Out(P)/O_3 (864 vs 96)
+#I  FS39_FlagClosures: |Out(P)| = 153055008, |O_3| = 1594323, layers of dimensions [ 1, 4 ], |Out(P)/O_3| = 96: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (5472 ms)
+#F r4c5.885 |P| = 6561, |Out(P)| = 153055008: flag [ 3, 24 ] (
+5472 ms), package [ 3, 24 ] (35406 ms): true
+#I  FS38_LayerClosures: the layer action is not the full product GL(3,3) x GL(2,3)
+#I  FS39_FlagClosures: |Out(P)| = 306110016, |O_3| = 1594323, layers of dimensions [ 1, 3, 1 ], |Out(P)/O_3| = 192: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 1 closures of Out(P) (224 ms)
+#F r4c5.885 |P| = 2187, |Out(P)| = 306110016: flag [ 3 ] (224 ms), package 
+[ 3 ] (76 ms): true
+#S rec(
+  cands := 3,
+  different := 0,
+  flagfail := 0,
+  groups := 2,
+  reffail := 0,
+  same := 3,
+  tflag := 5959,
+  tref := 35607 )
+#I  FS38_LayerClosures: the layer action is not faithful on Out(P)/O_3 (5184 vs 192)
+#I  FS39_FlagClosures: |Out(P)| = 306110016, |O_3| = 1594323, layers of dimensions [ 2, 1, 1, 1 ], |Out(P)/O_3| = 192: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 1 closures of Out(P) (550 ms)
+#F r4c5.1282 |P| = 6561, |Out(P)| = 306110016: flag [ 3 ] (550 ms), package 
+[ 3 ] (459 ms): true
+GL(2,3), t of type [ 1 ]false
+GL(2,3), type [ 1 ]: 2 closures (lattice), orders [ [ 3, 1 ], [ 24, 1 ] ]
+#I  FS38_LayerClosures: |Out(P)| = 10611813888, |O_3| = 19683, Out/O_3 = GL(3,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (4232 ms)
+#S rec(
+  cands := 4,
+  different := 0,
+  flagfail := 0,
+  groups := 3,
+  reffail := 0,
+  same := 4,
+  tflag := 6509,
+  tref := 36066 )
+#I  FS38_LayerClosures: the layer action is not faithful on Out(P)/O_3 (5184 vs 192)
+#I  FS39_FlagClosures: |Out(P)| = 306110016, |O_3| = 1594323, layers of dimensions [ 2, 1, 1, 1 ], |Out(P)/O_3| = 192: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (1563 ms)
+#F r4c5.18990 |P| = 6561, |Out(P)| = 306110016: flag [ 3, 24 ] (
+1563 ms), package [ 3, 24 ] (49771 ms): true
+#I  FS38_LayerClosures: |Out(P)| = 10611813888, |O_3| = 19683, Out/O_3 = GL(3,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (4556 ms)
+#S rec(
+  cands := 5,
+  different := 0,
+  flagfail := 0,
+  groups := 4,
+  reffail := 0,
+  same := 5,
+  tflag := 8072,
+  tref := 85837 )
+#I  FS38_LayerClosures: |Out(P)| = 10611813888, |O_3| = 19683, Out/O_3 = GL(3,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (4151 ms)
+#I  FS38_LayerClosures: the layer action is not faithful on Out(P)/O_3 (20736 vs 2304)
+#I  FS39_FlagClosures: |Out(P)| = 45349632, |O_3| = 19683, layers of dimensions [ 2, 3 ], |Out(P)/O_3| = 2304: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (205 ms)
+#F r4c5.211 |P| = 729, |Out(P)| = 45349632: flag [ 3, 24 ] (205 ms), package 
+[ 3, 24 ] (92 ms): true
+#S rec(
+  cands := 6,
+  different := 0,
+  flagfail := 0,
+  groups := 5,
+  reffail := 0,
+  same := 6,
+  tflag := 8277,
+  tref := 85929 )
+#I  FS38_LayerClosures: the layer action is not faithful on Out(P)/O_3 (864 vs 96)
+#I  FS39_FlagClosures: |Out(P)| = 153055008, |O_3| = 1594323, layers of dimensions [ 1, 4 ], |Out(P)/O_3| = 96: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (9389 ms)
+#F r4c5.883 |P| = 6561, |Out(P)| = 153055008: flag [ 3, 24 ] (
+9390 ms), package [ 3, 24 ] (37501 ms): true
+#I  FS38_LayerClosures: the layer action is not faithful on Out(P)/O_3 (5184 vs 192)
+#I  FS39_FlagClosures: |Out(P)| = 11337408, |O_3| = 59049, layers of dimensions [ 1, 3, 1 ], |Out(P)/O_3| = 192: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 1 closures of Out(P) (233 ms)
+#F r4c5.883 |P| = 6561, |Out(P)| = 11337408: flag [ 3 ] (233 ms), package 
+[ 3 ] (92 ms): true
+#I  FS38_LayerClosures: the layer action is not faithful on Out(P)/O_3 (1728 vs 192)
+#I  FS39_FlagClosures: |Out(P)| = 306110016, |O_3| = 1594323, layers of dimensions [ 1, 3, 1 ], |Out(P)/O_3| = 192: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 1 closures of Out(P) (218 ms)
+#F r4c5.883 |P| = 2187, |Out(P)| = 306110016: flag [ 3 ] (218 ms), package 
+[ 3 ] (76 ms): true
+#I  FS38_LayerClosures: the layer action is not the full product GL(1,3) x GL(4,3)
+#I  FS39_FlagClosures: |Out(P)| = 50388480, |O_3| = 243, layers of dimensions [ 1, 4 ], |Out(P)/O_3| = 207360: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (12557 ms)
+#F r4c5.883 |P| = 729, |Out(P)| = 50388480: flag [ 3, 24 ] (
+12561 ms), package [ 3, 24 ] (6178 ms): true
+#S rec(
+  cands := 10,
+  different := 0,
+  flagfail := 0,
+  groups := 6,
+  reffail := 0,
+  same := 10,
+  tflag := 30679,
+  tref := 129776 )
+#I  FS38_LayerClosures: the layer action is not faithful on Out(P)/O_3 (134784 vs 44928)
+#I  FS39_FlagClosures: |Out(P)| = 23876581248, |O_3| = 531441, layers of dimensions [ 3, 1, 1 ], |Out(P)/O_3| = 44928: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 1 closures of Out(P) (1434 ms)
+#F r4c5.18167 |P| = 6561, |Out(P)| = 23876581248: flag [ 3 ] (
+1441 ms), package [ 3 ] (948 ms): true
+#I  FS38_LayerClosures: |Out(P)| = 10611813888, |O_3| = 19683, Out/O_3 = GL(3,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (4185 ms)
+#S rec(
+  cands := 11,
+  different := 0,
+  flagfail := 0,
+  groups := 7,
+  reffail := 0,
+  same := 11,
+  tflag := 32120,
+  tref := 130724 )
+#I  FS38_LayerClosures: the layer action is not faithful on Out(P)/O_3 (134784 vs 44928)
+#I  FS39_FlagClosures: |Out(P)| = 23876581248, |O_3| = 531441, layers of dimensions [ 3, 1, 1 ], |Out(P)/O_3| = 44928: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (1235 ms)
+#F r4c5.18074 |P| = 6561, |Out(P)| = 23876581248: flag [ 3, 24 ] (
+1250 ms), package [ 3, 24 ] (3342 ms): true
+#I  FS38_LayerClosures: |Out(P)| = 10611813888, |O_3| = 19683, Out/O_3 = GL(3,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (4361 ms)
+#S rec(
+  cands := 12,
+  different := 0,
+  flagfail := 0,
+  groups := 8,
+  reffail := 0,
+  same := 12,
+  tflag := 33370,
+  tref := 134066 )
+#I  FS38_LayerClosures: the layer action is not the full product GL(3,3) x GL(3,3)
+#I  FS39_FlagClosures: |Out(P)| = 208872332757504, |O_3| = 387420489, layers of dimensions [ 3, 3 ], |Out(P)/O_3| = 539136: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 1 closures of Out(P) (2598 ms)
+#F r6c4.70 |P| = 6561, |Out(P)| = 208872332757504: flag [ 3 ] (
+2601 ms), package [ 3 ] (1675 ms): true
+#I  FS38_LayerClosures: the layer action is not faithful on Out(P)/O_3 (62208 vs 2304)
+#I  FS39_FlagClosures: |Out(P)| = 3673320192, |O_3| = 1594323, layers of dimensions [ 2, 1, 2, 1 ], |Out(P)/O_3| = 2304: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (431 ms)
+#F r6c4.70 |P| = 2187, |Out(P)| = 3673320192: flag [ 3, 24 ] (
+431 ms), package [ 3, 24 ] (1650 ms): true
+#I  FS38_LayerClosures: the layer action is not faithful on Out(P)/O_3 (62208 vs 2304)
+#I  FS39_FlagClosures: |Out(P)| = 3673320192, |O_3| = 1594323, layers of dimensions [ 2, 1, 2, 1 ], |Out(P)/O_3| = 2304: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (761 ms)
+#F r6c4.70 |P| = 2187, |Out(P)| = 3673320192: flag [ 3, 24 ] (
+762 ms), package [ 3, 24 ] (4500 ms): true
+#I  FS38_LayerClosures: the layer action is not faithful on Out(P)/O_3 (62208 vs 2304)
+#I  FS39_FlagClosures: |Out(P)| = 3673320192, |O_3| = 1594323, layers of dimensions [ 2, 1, 2, 1 ], |Out(P)/O_3| = 2304: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (389 ms)
+#F r6c4.70 |P| = 2187, |Out(P)| = 3673320192: flag [ 3, 24 ] (
+389 ms), package [ 3, 24 ] (2385 ms): true
+#S rec(
+  cands := 16,
+  different := 0,
+  flagfail := 0,
+  groups := 9,
+  reffail := 0,
+  same := 16,
+  tflag := 37553,
+  tref := 144276 )
+#I  FS38_LayerClosures: the layer action is not faithful on Out(P)/O_3 (9704448 vs 1078272)
+#I  FS39_FlagClosures: |Out(P)| = 3759701989635072, |O_3| = 3486784401, layers of dimensions [ 3, 2, 1 ], |Out(P)/O_3| = 1078272: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (7599 ms)
+#F pc2fibre.4 |P| = 6561, |Out(P)| = 3759701989635072: flag [ 3, 24 ] (
+7618 ms), package [ 3, 24 ] (116689 ms): true
+#S rec(
+  cands := 17,
+  different := 0,
+  flagfail := 0,
+  groups := 10,
+  reffail := 0,
+  same := 17,
+  tflag := 45171,
+  tref := 260965 )
+#I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(3,3)
+#I  FS39_FlagClosures: |Out(P)| = 1338925209984, |O_3| = 3486784401, layers of dimensions [ 2, 1, 2 ], |Out(P)/O_3| = 384: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (8756 ms)
+#F pc2fibre.113 |P| = 6561, |Out(P)| = 1338925209984: flag [ 3, 24 ] (
+8757 ms), package [ 3, 24 ] (597129 ms): true
+#I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(3,3)
+#I  FS39_FlagClosures: |Out(P)| = 1338925209984, |O_3| = 3486784401, layers of dimensions [ 2, 1, 2 ], |Out(P)/O_3| = 384: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (5538 ms)
+#F pc2fibre.113 |P| = 6561, |Out(P)| = 1338925209984: flag [ 3, 24 ] (
+5539 ms), package [ 3, 24 ] (628470 ms): true
+#I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(3,3)
+#I  FS39_FlagClosures: |Out(P)| = 1338925209984, |O_3| = 3486784401, layers of dimensions [ 2, 1, 2 ], |Out(P)/O_3| = 384: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (5379 ms)
+#F pc2fibre.113 |P| = 6561, |Out(P)| = 1338925209984: flag [ 3, 24 ] (
+5379 ms), package [ 3, 24 ] (679177 ms): true
+#I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(3,3)
+#I  FS39_FlagClosures: |Out(P)| = 1338925209984, |O_3| = 3486784401, layers of dimensions [ 2, 1, 2 ], |Out(P)/O_3| = 384: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (7459 ms)
+#F pc2fibre.113 |P| = 6561, |Out(P)| = 1338925209984: flag [ 3, 24 ] (
+7459 ms), package [ 3, 24 ] (587056 ms): true
+#I  FS38_LayerClosures: the layer action is not faithful on Out(P)/O_3 (29113344 vs 1078272)
+#I  FS39_FlagClosures: |Out(P)| = 1253233996545024, |O_3| = 1162261467, layers of dimensions [ 3, 3 ], |Out(P)/O_3| = 1078272: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (4027 ms)
+#F pc2fibre.113 |P| = 6561, |Out(P)| = 1253233996545024: flag [ 3, 24 ] (
+4034 ms), package [ 3, 24 ] (44668 ms): true
+#S rec(
+  cands := 22,
+  different := 0,
+  flagfail := 0,
+  groups := 11,
+  reffail := 0,
+  same := 22,
+  tflag := 76339,
+  tref := 2797465 )
+#I  FS38_LayerClosures: |Out(P)| = 618880985948160, |O_3| = 531441, Out/O_3 = GL(4,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (106887 ms)
+#I  FS38_LayerClosures: the layer action is not faithful on Out(P)/O_3 (14556672 vs 539136)
+#I  FS39_FlagClosures: |Out(P)| = 859556924928, |O_3| = 1594323, layers of dimensions [ 3, 3 ], |Out(P)/O_3| = 539136: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (432 ms)
+#F r6c4.64 |P| = 2187, |Out(P)| = 859556924928: flag [ 3, 24 ] (
+436 ms), package [ 3, 24 ] (770 ms): true
+#I  FS38_LayerClosures: the layer action is not faithful on Out(P)/O_3 (14556672 vs 539136)
+#I  FS39_FlagClosures: |Out(P)| = 859556924928, |O_3| = 1594323, layers of dimensions [ 3, 3 ], |Out(P)/O_3| = 539136: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (453 ms)
+#F r6c4.64 |P| = 2187, |Out(P)| = 859556924928: flag [ 3, 24 ] (
+457 ms), package [ 3, 24 ] (624 ms): true
+#S rec(
+  cands := 24,
+  different := 0,
+  flagfail := 0,
+  groups := 12,
+  reffail := 0,
+  same := 24,
+  tflag := 77232,
+  tref := 2798859 )
+#I  FS38_LayerClosures: the layer action is not the full product GL(4,3) x GL(2,3)
+#I  FS39_FlagClosures: |Out(P)| = 56395529844526080, |O_3| = 1162261467, layers of dimensions [ 4, 1, 1 ], |Out(P)/O_3| = 48522240: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (117825 ms)
+#F pc2fibre.180 |P| = 6561, |Out(P)| = 56395529844526080: flag [ 3, 24 ] (
+117838 ms), package [ 3, 24 ] (131688 ms): true
+#S rec(
+  cands := 25,
+  different := 0,
+  flagfail := 0,
+  groups := 13,
+  reffail := 0,
+  same := 25,
+  tflag := 195070,
+  tref := 2930547 )
+#I  FS38_LayerClosures: the layer action is not faithful on Out(P)/O_3 (291133440 vs 97044480)
+#I  FS39_FlagClosures: |Out(P)| = 112791059689052160, |O_3| = 1162261467, layers of dimensions [ 4, 1, 1 ], |Out(P)/O_3| = 97044480: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (146885 ms)
+#F pc2fibre.111 |P| = 6561, |Out(P)| = 112791059689052160: flag [ 3, 24 ] (
+146900 ms), package [ 3, 24 ] (173172 ms): true
+GL(5,3), t of type [ 1 ]false
+  394 invariant subspaces in 10 orbits
+  GL(4,3), t of type [ 1 ]false
+    48 invariant subspaces in 7 orbits
+    GL(3,3), t of type [ 1 ]false
+    GL(3,3), type [ 1 ]: 2 closures (lattice), orders [ [ 3, 1 ], [ 24, 1 ] ]
+    subspace of dimension 1: 2 closures
+    subspace of dimension 1: 0 closures
+    subspace of dimension 2: 0 closures
+    subspace of dimension 2: 2 closures
+    subspace of dimension 3: 0 closures
+    subspace of dimension 2: 2 closures
+    subspace of dimension 3: 2 closures
+    GL(1,3) wr S4: 0 closures
+    GammaL(2,9): 0 closures
+    Sp: 4 closures
+    Omega+: 0 closures
+    Omega-: 0 closures
+  GL(4,3), type [ 1 ]: 2 closures, orders [ [ 3, 1 ], [ 24, 1 ] ]
+  subspace of dimension 1: 2 closures
+  subspace of dimension 2: 2 closures
+  subspace of dimension 1: 0 closures
+  subspace of dimension 2: 0 closures
+  subspace of dimension 3: 0 closures
+  subspace of dimension 3: 2 closures
+  subspace of dimension 4: 0 closures
+  subspace of dimension 2: 2 closures
+  subspace of dimension 3: 2 closures
+  subspace of dimension 4: 2 closures
+  GL(1,3) wr S5: 0 closures
+  GammaL(1,243): 0 closures
+  Omega: 0 closures
+  class C9 no. 1 of order 7920: 0 closures
+  class C9 no. 2 of order 7920: 0 closures
+GL(5,3), type [ 1 ]: 2 closures, orders [ [ 3, 1 ], [ 24, 1 ] ]
+#I  FS38_LayerClosures: |Out(P)| = 327545237337007472640, |O_3| = 14348907, Out/O_3 = GL(5,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (215494 ms)
+#S rec(
+  cands := 26,
+  different := 0,
+  flagfail := 0,
+  groups := 14,
+  reffail := 0,
+  same := 26,
+  tflag := 341970,
+  tref := 3103719 )
+#S final rec(
+  cands := 26,
+  different := 0,
+  flagfail := 0,
+  groups := 14,
+  reffail := 0,
+  same := 26,
+  tflag := 341970,
+  tref := 3103719 )

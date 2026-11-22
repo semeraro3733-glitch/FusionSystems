@@ -1,0 +1,12 @@
+r5c4.338435 rc=0 r5c4.338435;0;516674; Thu Nov 19 08:24:52 UTC 2026
+r5c4.345861 rc=0 r5c4.345861;0;3642; Thu Nov 19 08:25:08 UTC 2026
+r5c4.340077 rc=0 r5c4.340077;0;1390197; Thu Nov 19 21:40:26 UTC 2026 (FusionSystems 1.2.4/1.2.5; helper B's runs ran out of 10 GB)
+r5c4.338424 rc=0 r5c4.338424;0;212656;;INCOMPLETE Fri Nov 20 01:32:21 UTC 2026 (FusionSystems 1.2.6; INCOMPLETE: two classes of 3^7 with Out(P) = GL_7(3), frame method; helper B's runs ran out of 10 GB)
+r5c4.338424 rc=0 r5c4.338424;0;206059; Fri Nov 20 01:43:24 UTC 2026 (FusionSystems 1.2.6 and the cyclic transvection lemma, scripts/transvection.g: complete, 0 systems; supersedes the INCOMPLETE line above)
+pc2fibre radical-lift reruns (1.2.9): 170 171 476 477 489 490 all 0 systems, as with 1.2.8 Fri Nov 20 04:06:21 UTC 2026
+r4c4.14062291: Stage 2 here (1.2.9, -o 6g) killed by the OOM killer at about 08:30 UTC in the t-closure computation of its candidate 3^8 (FS38_LayerClosures not faithful, then the package's descent), using more than 4 GB while the machine was full; to be retried with more memory when the tests are done (taken over from helper C, whose 3g run failed at the same point)
+r4c4.14062291 rc=0 r4c4.14062291;0;559560; Sun Nov 22 03:47:00 UTC 2026 (scripts/flag_closures.g, FS39_USE_FLAG; supersedes the OOM-killed run above)
+r4c4.14062831 rc=0 r4c4.14062831;0;385257; Sun Nov 22 03:56:14 UTC 2026 (flag_closures.g)
+r4c4.14062836 rc=0 r4c4.14062836;0;550143; Sun Nov 22 04:08:22 UTC 2026 (flag_closures.g)
+r4c4.14062843 rc=0 r4c4.14062843;0;862589; Sun Nov 22 04:27:15 UTC 2026 (flag_closures.g)
+r4c4.14062848 rc=0 r4c4.14062848;0;1866275; Sun Nov 22 05:05:45 UTC 2026 (flag_closures.g)
