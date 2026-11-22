@@ -34,7 +34,9 @@
 ##  used as before).
 ##
 # switches: FS39_USE_FLAG (used by FS39_Stage2Candidates, scripts/tables27.g) and FS39_FLAG_DEBUG
-if not IsBound( FS39_USE_FLAG ) then FS39_USE_FLAG := false; fi;
+# (switched on by default on 22 November 2026, after the checks of validation/flag_closures/results.txt:
+# 26 of 26 candidates with the same t-closures as the package's FS_CyclicClosures)
+if not IsBound( FS39_USE_FLAG ) then FS39_USE_FLAG := true; fi;
 if not IsBound( FS39_FLAG_DEBUG ) then FS39_FLAG_DEBUG := false; fi;
 
 #############################################################################

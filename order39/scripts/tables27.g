@@ -168,7 +168,8 @@ FS39_Stage2Candidates := function( S, P )
     if r <> fail then return r; fi;
     # a non-abelian P with |Out_S(P)| = 3 for which FS38_LayerClosures gives up: the t-closures
     # through the fixed-point flag of O_3(Out(P)) on P/Phi(P) (flag_closures.g; only if
-    # FS39_USE_FLAG is true, otherwise the package's FS_CyclicClosures as before)
+    # FS39_USE_FLAG is true, the default since 22 November 2026; otherwise the package's
+    # FS_CyclicClosures as before)
     if IsBound( FS39_USE_FLAG ) and FS39_USE_FLAG = true then
         r := FS39_FlagClosures( S, P );
         if r <> fail then return r; fi;
