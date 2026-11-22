@@ -215,10 +215,21 @@ FS39_PClass2A1Closures := function( S, P )
         for K1 in K1p do
             if Size( HO ) = Size( GPhi ) then Add( K1s, K1 ); continue; fi;
             Info( InfoFusionSystems, 3, "pclass2_a1.g: double cosets H \\ G_Phi / N(K_1) for |K_1| = ", Size( Group( K1, one ) ), " (", Runtime() - t00, " ms)" );
+            if FS39_A1_NORBITS and Index( GPhi, HO ) <= 24 then
+                # (22 November 2026) the representatives of the right cosets H s of H in G_Phi meet every
+                # double coset H s N(K_1) (h s n K_1 n^-1 s^-1 h^-1 = h (s K_1 s^-1) h^-1), so they give
+                # every class of conjugates s K_1 s^-1 under H, possibly more than once (only more
+                # closures, which the conjugacy test in Out(P) below removes); the normalizer N_{G_Phi}(K_1)
+                # in G_Phi took minutes for pc2fibre.510 (|G_Phi : H| = 3)
+                for g in RightTransversal( GPhi, HO ) do
+                    Add( K1s, List( K1, M -> ImmutableMatrix( F, g * M * g^-1 ) ) );
+                od;
+            else
             for x in DoubleCosetRepsAndSizes( GPhi, HO, Normalizer( GPhi, Group( K1, one ) ) ) do
                 g := x[1];
                 Add( K1s, List( K1, M -> ImmutableMatrix( F, g * M * g^-1 ) ) );
             od;
+            fi;
         od;
     od;
     if Length( K1s ) = 0 then

@@ -37,7 +37,7 @@ FS39N_Check := function( idx, doOld )
         Print( "#N   equal: ", ok, "\n" );
     od;
 end;
-SetInfoLevel( InfoFusionSystems, 2 );
+SetInfoLevel( InfoFusionSystems, 3 );
 for idx in FS39N_GROUPS do FS39N_Check( idx, true ); Print( "#S ", FS39N, "\n" ); od;
 for idx in FS39N_NEWONLY do FS39N_Check( idx, false ); od;
 Print( "#S final ", FS39N, "\n" );
