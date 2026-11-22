@@ -14,6 +14,7 @@ Read( FS39_Path( "scripts/pclass2_a2.g" ) );
 Read( FS39_Path( "scripts/transvection.g" ) );
 Read( FS39_Path( "scripts/pclass2_a1.g" ) );
 Read( FS39_Path( "scripts/closures32.g" ) );
+Read( FS39_Path( "scripts/flag_closures.g" ) );
 FS39_Tables27 := List( GLTABLE39_27_6, r -> rec( Ttype := r.Ttype,
     Tmats := List( r.Tmats, m -> ImmutableMatrix( GF( 3 ), m * One( GF( 3 ) ) ) ),
     cands := List( r.cands, c -> List( c.gens, m -> ImmutableMatrix( GF( 3 ), m * One( GF( 3 ) ) ) ) ),
@@ -165,6 +166,13 @@ FS39_Stage2Candidates := function( S, P )
     fi;
     r := FS38_Stage2Candidates( S, P );
     if r <> fail then return r; fi;
+    # a non-abelian P with |Out_S(P)| = 3 for which FS38_LayerClosures gives up: the t-closures
+    # through the fixed-point flag of O_3(Out(P)) on P/Phi(P) (flag_closures.g; only if
+    # FS39_USE_FLAG is true, otherwise the package's FS_CyclicClosures as before)
+    if IsBound( FS39_USE_FLAG ) and FS39_USE_FLAG = true then
+        r := FS39_FlagClosures( S, P );
+        if r <> fail then return r; fi;
+    fi;
     # a non-abelian P with Out_S(P) = 3^2 and a large Out(P): the closures O^{3'}(A) instead of all
     # candidates A (closures32.g; only if FS39_USE_CLOSURES32 is true, otherwise fail)
     return FS39_Closures32( S, P );

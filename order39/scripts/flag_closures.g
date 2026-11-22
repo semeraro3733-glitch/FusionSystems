@@ -33,6 +33,10 @@
 ##  Returns fail when the conditions do not hold (then the other methods are
 ##  used as before).
 ##
+# switches: FS39_USE_FLAG (used by FS39_Stage2Candidates, scripts/tables27.g) and FS39_FLAG_DEBUG
+if not IsBound( FS39_USE_FLAG ) then FS39_USE_FLAG := false; fi;
+if not IsBound( FS39_FLAG_DEBUG ) then FS39_FLAG_DEBUG := false; fi;
+
 #############################################################################
 ##
 ##  FS39_FlagLift( <G>, <R>, <psi>, <Kbars>, <t> )
