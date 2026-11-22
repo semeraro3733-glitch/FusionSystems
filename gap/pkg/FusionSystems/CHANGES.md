@@ -1,5 +1,58 @@
 # Changes of the GAP package FusionSystems
 
+## 1.2.10 (22 November 2026)
+
+* **Maxenough closure candidates by coprime action.**  For a closure K whose
+  normalizer R = N_W(K) has more than `FS_Options.closureCosetBound` cosets
+  in W = N_{Aut(P)}(T), while N_K(T) has a W-conjugate in Aut_B(P),
+  `FS_MaxenoughClosureCandidates` returned fail, and
+  `FS_BorelCompatibleCandidates` fell back to `FS_CandidatesFromClosures`
+  (all W-conjugates of the candidates from the closures, then the Borel
+  test).  For p-class 2 groups of `order39` with closures of 1.6 or 3.2
+  million cosets this meant about 2000 candidates and about 240 seconds for
+  each Borel subgroup.  Now the cosets R w fixed by Aut_B(P) are found by
+  `FS_MaxenoughCoprimeCandidates` (`FS_Options.coprimeFixedCosets`, true by
+  default):
+  * T is a normal Sylow p-subgroup of Aut_B(P) and lies in R, so R w is
+    fixed by Aut_B(P) if and only if it is fixed by a complement Q0 of T.
+  * U = O_p(W) permutes the cosets of R; its orbits are the sets R U w, one
+    for each coset of RU, and Q0 permutes the orbits.  R U w is
+    Q0-invariant if and only if Q0 <= (RU)^w.
+  * In a Q0-invariant orbit, R^w meet U Q0 maps onto U Q0 / U, so it
+    contains a complement C of U in U Q0, and C = Q0^g with g in U Q0
+    (Schur-Zassenhaus); then R w g^-1 is fixed by Q0.  By Glauberman's lemma
+    C_U(Q0) is transitive on the Q0-fixed cosets of the orbit.
+  * So |W : RU| orbit tests are needed (at most
+    `FS_Options.coprimeOrbitBound`, default 10^5; otherwise fail is returned
+    as before), and a transversal of C_U(Q0) over its stabilizer, instead of
+    the action on the cosets of R.
+* Checks (`order39/validation/coprime_1.2.10/`):
+  * Against the fallback which it replaces (`coprime_vs_fallback_497.g`):
+    in a Stage 2 run of pc2fibre.497 (from Borel 471 to 542 of 1579), every
+    call for which version 1.2.9 returns fail was computed both ways, and
+    the candidate lists were compared as sets.  15 calls, all equal, all
+    with candidates (43 in all).  The coprime method took 129 seconds for
+    the first call (which builds the transversal of RU) and about 4 seconds
+    for each of the others; the fallback took about 235 seconds per call.
+  * Against the coset action (`coprime_vs_cosets_76.g`): in Stage 2 of
+    SmallGroup(7^6,794) and SmallGroup(7^6,780) of `order76`, every call was
+    made with the coset action (bound 200000, method off) and with the
+    coset bound lowered to 100 and the method on, and the latter list was
+    used.  118 and 269 calls, all equal; in 794 there were 20 calls of
+    `FS_MaxenoughCoprimeCandidates`, with 68 candidates.  The result is the
+    same 79 systems for 794 (identical descriptions) and 8 systems for 780.
+    For 780 the descriptions differ only in the names that
+    `StructureDescription` gives to the same automizers, as noted for 1.2.3;
+    780 did not reach the new method.
+  * The method in a copy inside a test script, before it was moved into
+    the package (`coprime_stage2_495.g`, `coprime_test.g`): 950 calls in a
+    Stage 2 run of pc2fibre.495 with fewer than 200000 cosets, compared with
+    the coset action, all equal (61 with candidates); and 62 random
+    2-subgroups as Aut_B(P) for one closure, all equal.
+  * End to end: pc2fibre.174 with the method on (resumed at Borel 8431 of
+    12280) gives 0 systems as before, with the same record (|Out_F(S)|,
+    numbers of candidates, systems) for each of the 12280 Borel subgroups.
+
 ## 1.2.9 (20 November 2026)
 
 * **Bug fix: lost candidates in `FS_RadicalCandidates`.**  This function

@@ -1,0 +1,428 @@
+#I  3 Aut(S)-classes and 15 S-classes of proto-essential subgroups (13993 ms)
+#I  3 Aut(S)-classes of proto-essential subgroups of orders [ 16807, 343, 49 ] (14166 ms)
+#I  proto-essential of order 16807: 2 classes of automizer candidates (15864 ms)
+#I  proto-essential of order 343: 4 classes of automizer candidates (16876 ms)
+#I  proto-essential of order 49: 1 classes of automizer candidates (16891 ms)
+#I  30 Borel subgroups, |Out_F(S)| in [ 1, 2, 2, 2, 3, 3, 3, 3, 4, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 9, 12, 12, 12, 12, 18, 18, 18, 36 ] (17039 ms)
+#I  Borel with Aut_F(S) = Inn(S) skipped (p >= 5, O^p(F) < F)
+#I  Borel with |Out_F(S)| = 2: 15 B-classes of proto-essential subgroups of orders [ 16807, 343, 343, 343, 343, 343, 343, 343, 49, 49, 49, 49, 49, 49, 49 ]
+#I  Borel with |Out_F(S)| = 2: 9 B-classes of proto-essential subgroups of orders [ 16807, 343, 343, 343, 343, 49, 49, 49, 49 ]
+#I  Borel with |Out_F(S)| = 2: 9 B-classes of proto-essential subgroups of orders [ 16807, 343, 343, 343, 343, 49, 49, 49, 49 ]
+#I  Borel with |Out_F(S)| = 3: 7 B-classes of proto-essential subgroups of orders [ 16807, 343, 343, 343, 49, 49, 49 ]
+#I  Borel with |Out_F(S)| = 3: 7 B-classes of proto-essential subgroups of orders [ 16807, 343, 343, 343, 49, 49, 49 ]
+#I  Borel with |Out_F(S)| = 3: 7 B-classes of proto-essential subgroups of orders [ 16807, 343, 343, 343, 49, 49, 49 ]
+#I  Borel with |Out_F(S)| = 3: 15 B-classes of proto-essential subgroups of orders [ 16807, 343, 343, 343, 343, 343, 343, 343, 49, 49, 49, 49, 49, 49, 49 ]
+#I  Borel with |Out_F(S)| = 4: 9 B-classes of proto-essential subgroups of orders [ 16807, 343, 343, 343, 343, 49, 49, 49, 49 ]
+#I  Borel with |Out_F(S)| = 6: 5 B-classes of proto-essential subgroups of orders [ 16807, 343, 343, 49, 49 ]
+#I  Borel with |Out_F(S)| = 6: 5 B-classes of proto-essential subgroups of orders [ 16807, 343, 343, 49, 49 ]
+#I  Borel with |Out_F(S)| = 6: 9 B-classes of proto-essential subgroups of orders [ 16807, 343, 343, 343, 343, 49, 49, 49, 49 ]
+#I  Borel with |Out_F(S)| = 6: 7 B-classes of proto-essential subgroups of orders [ 16807, 343, 343, 343, 49, 49, 49 ]
+#I  Borel with |Out_F(S)| = 6: 7 B-classes of proto-essential subgroups of orders [ 16807, 343, 343, 343, 49, 49, 49 ]
+#I  Borel with |Out_F(S)| = 6: 7 B-classes of proto-essential subgroups of orders [ 16807, 343, 343, 343, 49, 49, 49 ]
+#I  Borel with |Out_F(S)| = 6: 9 B-classes of proto-essential subgroups of orders [ 16807, 343, 343, 343, 343, 49, 49, 49, 49 ]
+#I  Borel with |Out_F(S)| = 6: 5 B-classes of proto-essential subgroups of orders [ 16807, 343, 343, 49, 49 ]
+#I  Borel with |Out_F(S)| = 6: 5 B-classes of proto-essential subgroups of orders [ 16807, 343, 343, 49, 49 ]
+#I  Borel with |Out_F(S)| = 6: 5 B-classes of proto-essential subgroups of orders [ 16807, 343, 343, 49, 49 ]
+#I    a subgroup of order 7 is normal in every system with these candidates: Borel skipped
+#I  Borel with |Out_F(S)| = 6: 15 B-classes of proto-essential subgroups of orders [ 16807, 343, 343, 343, 343, 343, 343, 343, 49, 49, 49, 49, 49, 49, 49 ]
+#I    essentials of orders [ 16807, 49, 49, 49, 49, 49, 49, 49 ]: 2 automizer assignments (of 2)
+#I    essentials of orders [ 16807, 49, 49, 49, 49, 49, 49 ]: 2 automizer assignments (of 2)
+#I    essentials of orders [ 49, 49, 49, 49, 49, 49, 49 ]: 1 automizer assignments (of 1)
+#I    essentials of orders [ 16807, 49, 49, 49, 49, 49 ]: 2 automizer assignments (of 2)
+#I    essentials of orders [ 49, 49, 49, 49, 49, 49 ]: 1 automizer assignments (of 1)
+#I    essentials of orders [ 16807, 49, 49, 49, 49 ]: 2 automizer assignments (of 2)
+#I    essentials of orders [ 16807, 49, 49, 49, 49 ]: 2 automizer assignments (of 2)
+#I    essentials of orders [ 49, 49, 49, 49, 49 ]: 1 automizer assignments (of 1)
+#I    essentials of orders [ 16807, 49, 49, 49 ]: 2 automizer assignments (of 2)
+#I    essentials of orders [ 16807, 49, 49, 49 ]: 2 automizer assignments (of 2)
+#I    essentials of orders [ 49, 49, 49, 49 ]: 1 automizer assignments (of 1)
+#I    essentials of orders [ 49, 49, 49, 49 ]: 1 automizer assignments (of 1)
+#I    essentials of orders [ 16807, 49, 49 ]: 2 automizer assignments (of 2)
+#I    essentials of orders [ 49, 49, 49 ]: 1 automizer assignments (of 1)
+#I    essentials of orders [ 49, 49, 49 ]: 1 automizer assignments (of 1)
+#I    essentials of orders [ 16807, 49 ]: 2 automizer assignments (of 2)
+#I    essentials of orders [ 49, 49 ]: 1 automizer assignments (of 1)
+#I    essentials of orders [ 49 ]: 1 automizer assignments (of 1)
+#I    27 candidate systems tested, 27 saturated
+#I    27 isomorphism classes
+#I  Borel with |Out_F(S)| = 6: 5 B-classes of proto-essential subgroups of orders [ 16807, 343, 343, 49, 49 ]
+#I  Borel with |Out_F(S)| = 9: 7 B-classes of proto-essential subgroups of orders [ 16807, 343, 343, 343, 49, 49, 49 ]
+#I  Borel with |Out_F(S)| = 12: 9 B-classes of proto-essential subgroups of orders [ 16807, 343, 343, 343, 343, 49, 49, 49, 49 ]
+#I    essentials of orders [ 16807, 49, 49, 49, 49 ]: 2 automizer assignments (of 2)
+#I    essentials of orders [ 16807, 49, 49, 49 ]: 2 automizer assignments (of 2)
+#I    essentials of orders [ 16807, 49, 49, 49 ]: 2 automizer assignments (of 2)
+#I    essentials of orders [ 49, 49, 49, 49 ]: 1 automizer assignments (of 1)
+#I    essentials of orders [ 16807, 49, 49 ]: 2 automizer assignments (of 2)
+#I    essentials of orders [ 16807, 49, 49 ]: 2 automizer assignments (of 2)
+#I    essentials of orders [ 49, 49, 49 ]: 1 automizer assignments (of 1)
+#I    essentials of orders [ 49, 49, 49 ]: 1 automizer assignments (of 1)
+#I    essentials of orders [ 16807, 49 ]: 2 automizer assignments (of 2)
+#I    essentials of orders [ 16807, 49 ]: 2 automizer assignments (of 2)
+#I    essentials of orders [ 49, 49 ]: 1 automizer assignments (of 1)
+#I    essentials of orders [ 49, 49 ]: 1 automizer assignments (of 1)
+#I    essentials of orders [ 49 ]: 1 automizer assignments (of 1)
+#I    essentials of orders [ 49 ]: 1 automizer assignments (of 1)
+#I    21 candidate systems tested, 21 saturated
+#I    21 isomorphism classes
+#I  Borel with |Out_F(S)| = 12: 5 B-classes of proto-essential subgroups of orders [ 16807, 343, 343, 49, 49 ]
+#I  Borel with |Out_F(S)| = 12: 5 B-classes of proto-essential subgroups of orders [ 16807, 343, 343, 49, 49 ]
+#I  Borel with |Out_F(S)| = 12: 5 B-classes of proto-essential subgroups of orders [ 16807, 343, 343, 49, 49 ]
+#I    a subgroup of order 7 is normal in every system with these candidates: Borel skipped
+#I  Borel with |Out_F(S)| = 18: 5 B-classes of proto-essential subgroups of orders [ 16807, 343, 343, 49, 49 ]
+#I  Borel with |Out_F(S)| = 18: 5 B-classes of proto-essential subgroups of orders [ 16807, 343, 343, 49, 49 ]
+#I    essentials of orders [ 16807, 343 ]: 2 automizer assignments (of 2)
+#I    essentials of orders [ 343 ]: 1 automizer assignments (of 1)
+#I    3 candidate systems tested, 2 saturated
+#I    2 isomorphism classes
+#I  Borel with |Out_F(S)| = 18: 7 B-classes of proto-essential subgroups of orders [ 16807, 343, 343, 343, 49, 49, 49 ]
+#I    essentials of orders [ 16807, 49, 49, 49 ]: 2 automizer assignments (of 2)
+#I    essentials of orders [ 16807, 49, 49 ]: 2 automizer assignments (of 2)
+#I    essentials of orders [ 16807, 49, 49 ]: 2 automizer assignments (of 2)
+#I    essentials of orders [ 49, 49, 49 ]: 1 automizer assignments (of 1)
+#I    essentials of orders [ 16807, 49 ]: 2 automizer assignments (of 2)
+#I    essentials of orders [ 16807, 49 ]: 2 automizer assignments (of 2)
+#I    essentials of orders [ 49, 49 ]: 1 automizer assignments (of 1)
+#I    essentials of orders [ 49, 49 ]: 1 automizer assignments (of 1)
+#I    essentials of orders [ 49 ]: 1 automizer assignments (of 1)
+#I    essentials of orders [ 49 ]: 1 automizer assignments (of 1)
+#I    15 candidate systems tested, 15 saturated
+#I    15 isomorphism classes
+#I  Borel with |Out_F(S)| = 36: 5 B-classes of proto-essential subgroups of orders [ 16807, 343, 343, 49, 49 ]
+#I    essentials of orders [ 16807, 343, 49, 49 ]: 2 automizer assignments (of 2)
+#I    essentials of orders [ 16807, 343, 49 ]: 2 automizer assignments (of 2)
+#I    essentials of orders [ 16807, 343, 49 ]: 2 automizer assignments (of 2)
+#I    essentials of orders [ 16807, 49, 49 ]: 2 automizer assignments (of 2)
+#I    essentials of orders [ 343, 49, 49 ]: 1 automizer assignments (of 1)
+#I    essentials of orders [ 16807, 343 ]: 2 automizer assignments (of 2)
+#I    essentials of orders [ 16807, 49 ]: 2 automizer assignments (of 2)
+#I    essentials of orders [ 16807, 49 ]: 2 automizer assignments (of 2)
+#I    essentials of orders [ 343, 49 ]: 1 automizer assignments (of 1)
+#I    essentials of orders [ 343, 49 ]: 1 automizer assignments (of 1)
+#I    essentials of orders [ 49, 49 ]: 1 automizer assignments (of 1)
+#I    essentials of orders [ 343 ]: 1 automizer assignments (of 1)
+#I    essentials of orders [ 49 ]: 1 automizer assignments (of 1)
+#I    essentials of orders [ 49 ]: 1 automizer assignments (of 1)
+#I    21 candidate systems tested, 14 saturated
+#I    14 isomorphism classes
+#C 7^6 #794: 79 systems, incomplete false; rec(
+  calls := 118,
+  cands := 83,
+  compared := 118,
+  coprimeCalls := 20,
+  coprimeCands := 68,
+  coprimeFail := 0,
+  different := 0,
+  reffail := 0,
+  same := 118,
+  testfail := 0 )
+#I  2 Aut(S)-classes and 2 S-classes of proto-essential subgroups (1457 ms)
+#I  2 Aut(S)-classes of proto-essential subgroups of orders [ 16807, 2401 ] (1657 ms)
+#I  FS76_NonabelianClosures: |P| = 16807, |Out(P)| = 1659571200, |O_p| = 1, |Out/O_p| = 1659571200: 1 closures of Out/O_p of orders [ 336 ], 2 closures of Out(P) (542 ms)
+#I  proto-essential of order 16807: 2 classes of automizer candidates (6222 ms)
+#I  proto-essential of order 2401: 16 classes of automizer candidates (13014 ms)
+#I  270 Borel subgroups, |Out_F(S)| in [ 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 9, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 18, 18, 18, 18, 18, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 32, 32, 32, 32, 32, 32, 32, 36, 36, 36, 36, 36, 36, 36, 36, 36, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 64, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 144, 144, 144, 144, 144, 144, 144, 144, 144, 144, 144, 192, 192, 192, 192, 288, 288, 288, 288, 288, 288, 288, 576 ] (20324 ms)
+#I  Borel with Aut_F(S) = Inn(S) skipped (p >= 5, O^p(F) < F)
+#I  Borel with |Out_F(S)| = 2: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 2: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 2: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 2: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 2: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 3: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 3: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 3: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 3: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 4: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 4: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 4: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 4: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 4: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 4: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 4: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 4: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 4: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 6: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 6: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 6: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 6: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 6: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 6: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 6: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 6: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 6: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 6: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 6: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 6: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 6: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 6: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 6: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 6: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 6: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 6: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 6: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 6: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 8: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 8: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 8: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 8: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 8: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 8: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 8: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 8: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 8: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 8: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 8: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 9: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 12: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 12: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 12: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 12: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 12: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 12: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 12: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 12: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 12: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 12: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 12: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 12: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 12: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 12: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 12: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 12: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 12: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 12: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 12: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 12: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 12: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 12: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 12: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 12: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 12: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 12: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 12: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 12: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 12: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 12: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 12: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 12: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 12: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 12: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 12: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 12: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 18: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 18: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 18: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 18: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 18: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 24: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 24: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 24: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 24: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 24: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 24: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 24: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 24: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 24: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 24: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 24: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 24: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 24: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 24: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 24: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 24: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 24: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 24: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 24: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 24: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 24: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 24: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 24: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 24: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 24: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 24: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 24: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 24: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 24: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 24: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 24: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 24: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 24: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 24: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 24: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 24: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 24: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 24: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 24: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 24: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 24: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 24: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 24: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 24: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 36: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 36: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 36: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 36: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 36: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 36: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 36: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 36: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 36: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 48: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 48: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 48: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 48: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 48: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 48: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 48: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 48: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 48: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 48: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 48: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 48: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 48: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 48: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 48: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 48: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 48: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 48: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 48: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 48: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 48: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 48: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 48: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 48: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 48: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 48: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 48: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 48: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 48: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 48: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 48: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 48: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 48: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 48: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 48: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 48: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 48: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 48: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 48: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 48: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 48: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 48: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 48: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 48: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 64: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 72: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 72: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 72: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 72: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 72: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 72: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 72: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 72: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 72: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I    essentials of orders [ 16807, 2401 ]: 1 automizer assignments (of 1)
+#I    1 candidate systems tested, 1 saturated
+#I    1 isomorphism classes
+#I  Borel with |Out_F(S)| = 72: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 72: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 96: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 96: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 96: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 96: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 96: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 96: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 96: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 96: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 96: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 96: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 96: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 96: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 96: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 96: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 96: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 96: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 96: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 96: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 96: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 96: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 96: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 96: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 96: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 96: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 96: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 96: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 96: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 96: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 144: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 144: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 144: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 144: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 144: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 144: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I    essentials of orders [ 16807, 2401 ]: 1 automizer assignments (of 1)
+#I    1 candidate systems tested, 1 saturated
+#I    1 isomorphism classes
+#I  Borel with |Out_F(S)| = 144: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 144: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I    essentials of orders [ 16807, 2401 ]: 1 automizer assignments (of 1)
+#I    1 candidate systems tested, 1 saturated
+#I    1 isomorphism classes
+#I  Borel with |Out_F(S)| = 144: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 144: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I    essentials of orders [ 16807, 2401 ]: 1 automizer assignments (of 1)
+#I    1 candidate systems tested, 1 saturated
+#I    1 isomorphism classes
+#I  Borel with |Out_F(S)| = 144: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 192: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 192: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 192: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 192: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 288: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I    essentials of orders [ 16807, 2401 ]: 1 automizer assignments (of 1)
+#I    1 candidate systems tested, 1 saturated
+#I    1 isomorphism classes
+#I  Borel with |Out_F(S)| = 288: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 288: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 288: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I    essentials of orders [ 16807, 2401 ]: 1 automizer assignments (of 1)
+#I    1 candidate systems tested, 1 saturated
+#I    1 isomorphism classes
+#I  Borel with |Out_F(S)| = 288: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I    essentials of orders [ 16807, 2401 ]: 1 automizer assignments (of 1)
+#I    1 candidate systems tested, 1 saturated
+#I    1 isomorphism classes
+#I  Borel with |Out_F(S)| = 288: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 288: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I  Borel with |Out_F(S)| = 576: 2 B-classes of proto-essential subgroups of orders [ 16807, 2401 ]
+#I    essentials of orders [ 16807, 2401 ]: 1 automizer assignments (of 1)
+#I    1 candidate systems tested, 1 saturated
+#I    1 isomorphism classes
+#C 7^6 #780: 8 systems, incomplete false; rec(
+  calls := 387,
+  cands := 159,
+  compared := 387,
+  coprimeCalls := 20,
+  coprimeCands := 68,
+  coprimeFail := 0,
+  different := 0,
+  reffail := 0,
+  same := 387,
+  testfail := 0 )
