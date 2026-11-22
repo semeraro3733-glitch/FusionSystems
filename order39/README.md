@@ -58,6 +58,69 @@ p-class 2 (`pclass2/notes.md`, fibre products of Lemma 8): |N~| = 9: 1566 of 156
 
 Log (most recent first):
 
+* 22 November, 21:13 UTC.  **A sharper U-test for essential subgroups of index 3 ("reflections");
+  pc2fibre.552, .110 and .294 are decided (0 systems).**
+  * pc2fibre.552 ran out of memory (6.7 GB) while the Borel subgroups were listed.
+    * Only one class of candidate essential subgroups is left there: 8 normal subgroups of index
+      3, each isomorphic to 3^{1+2}_+ x 3^5.
+    * S = 3^{1+2}_+ x 3^{1+2}_+ x 3^3, of exponent 3 with |Z(S)| = 3^5.  Aut(S)/O_3(Aut(S)) is
+      2 x (PSL(3,3) x (GL(2,3) x GL(2,3)):2).
+    * The U-test gives c = 1 for each of the 8 classes; the total 8 is more than 5, so it does
+      not apply.
+  * New lemma (proof in `scripts/utest.g`).  The setting: E is essential and normal of index 3
+    in S, t is in S \ E, and O^{3'}(Aut_F(E)) contains an involution tau that commutes with t
+    and acts on Z(S) as a reflection with -1-eigenspace [Z(E), t].
+    * By a Frattini argument and the extension axiom, such a tau extends to Aut_F(S).
+    * Two such reflections with the same line multiply to a unipotent element of the 3'-group
+      induced by Out_F(S) on Z(S), so they are equal.
+    * So the essential subgroups with the same line contribute a single hyperplane to
+      U = Z(S) ∩ ⋂ C_E(O^{3'}(Aut_F(E))).
+  * The refined bound: log_3|Z(S)| > (number of distinct lines) + (sum of c over the other
+    S-classes).
+    * 552: 2 lines (Z(X_1) and Z(X_2), as found by hand) against log_3|Z(S)| = 5.
+    * 110 and 294 (two of the groups whose Borel loops ran out of memory): 1 line plus 2 for
+      the other class, against 4.
+  * Check (`validation/utest_refl/results.txt`): the refined test holds for none of 17 groups
+    with systems.
+    * known.6 = (3^{1+2}_+)^3 (100 systems) is the sharp case: 12 classes of reflection type with
+      exactly 3 lines, against log_3|Z(S)| = 3.
+    * The other controls are known.1/2/3/5, the five r4c5 groups with systems, r2c8.3 and six
+      groups of order 3^8 with systems.
+  * `FS39_USE_UREFL` is on by default since 21:10 UTC: every new Stage 2 run uses the refinement.
+  * `pclass2/run_pc2fibre_utest.sh` (with `pclass2/utest_only.g`) runs the setup and the U-test
+    alone, without the Borel subgroups, over the pc2fibre groups that have no result yet.
+    * It started with the 19 heavy groups, then takes the other 424 from the end of the queue.
+    * A group it decides gets its result file as usual.  The others are left to the workers.
+    * Outcomes: `logs/stage2_utest_only.txt` (snapshot in `logs/snapshot/`).
+
+* 22 November, 19:36 UTC.  **r3c5: the 12 Stage 1a error groups of u22 are decided (all rejected).**
+  * They are descendants of 3^8 #239230 and #239231: r3c5.65210, 65212, 65213 and 65220-65228.
+    FS38_Cheap ran out of memory in AutomorphismGroupPGroup (autpgrp, the stabilizer step in
+    matrstab.gi): 2-3 GB in the unit, 9.3 GB in the last rerun.  The subgroup was one candidate
+    E of order 3^8 and rank 6, with |Phi(E)| = 9.
+    * The same kind of candidate takes a few seconds in the neighbouring groups.  The memory use
+      depends on autpgrp's random choices: r3c5.65211 took 3.7 s in its unit and hit 4 GB in a
+      check today.
+  * New script `scripts/cheap_defer.g` (FS39_CheapDefer( S, rmax )): FS38_Cheap without Aut(E)
+    for the candidates of order > 3^6 and rank >= rmax.
+    * Such a candidate is kept, so the candidate list is a superset of the true one.  The
+      rejection rules (R3), (R3') and (R3a) only get harder to satisfy for a superset, so a
+      rejection stands as it is.
+    * A group that survives with such candidates stays an error.
+    * `scripts/rerun_errors.sh` takes rmax as a fourth argument.
+  * With rmax = 6 all 12 groups are rejected by (R3), 30 s in all.  For 11 of them the common
+    characteristic subgroup has order 9, for one order 3.  The lines are in
+    `data/stage1a/r3c5_reruns.txt`, with the note "[Aut(E) not computed ...]".
+    `scripts/finish_units.sh` and `scripts/progress.py` use that file.
+  * Check against FS38_Cheap on the 98 other groups of r3c5.65150-65260
+    (`validation/cheap_defer/results.txt`), with rmax = 4, 5 and 6:
+    * 294 runs, 150 of them with a skipped candidate.
+    * All 150 still reject the group, and no rejection is unsound.
+  * q9302: 1073 (a Stage 1a timeout) is rejected in the same way, with 4 candidates skipped.
+    1069 still survives with 1 candidate of order 3^8 and rank 7 skipped, so FS38_Cheap is
+    running on it without a time limit.
+  * r3c5: 36 of 43 units are done; u34-u40 are left.
+
 * 22 November, 16:40 UTC.  Ninth round of helper reports (seq=9), all accepted (dry run first).
   * r3c4 (helper A): u778-u789 (12 units, no survivor); 151 units of its range done.
     * Helper A's cross-check of the new defaults (`flag_closures.g`, closures32.g) on 12 r3c4

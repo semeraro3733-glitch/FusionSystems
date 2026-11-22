@@ -71,6 +71,15 @@ def stage1a_counts(d, fam):
                     treated += 1
                     if len(w) > 1 and w[1] == 'survive': surv += 1
                     if len(w) > 1 and w[1] == 'error': err += 1
+        # the error groups decided by a rerun (scripts/rerun_errors.sh): their lines in
+        # data/stage1a/<family>_reruns.txt replace the error lines of the units
+        rf = os.path.join(d, 'data', 'stage1a', fam + '_reruns.txt')
+        if os.path.exists(rf):
+            for line in open(rf):
+                w = line.split(';')
+                if len(w) > 1 and w[1] in ('reject', 'survive'):
+                    err -= 1
+                    if w[1] == 'survive': surv += 1
         return treated, surv, err
     files = glob.glob(os.path.join(d, 'data', 'stage1a', fam + '_part*of*.txt'))
     full = os.path.join(d, 'data', 'stage1a', fam + '.txt')

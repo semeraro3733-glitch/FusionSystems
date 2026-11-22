@@ -1,0 +1,30 @@
+FS39_CheapDefer (scripts/cheap_defer.g) against FS38_Cheap, 22 November 2026
+==============================================================================
+
+Groups: r3c5.65150 .. r3c5.65260 (descendants of 3^8 parents around #239230, #239231, unit u22),
+without the 12 error groups of u22 (65210, 65212, 65213, 65220 .. 65228).  For each group
+FS38_Cheap( S ) and FS39_CheapDefer( S, rmax ) for rmax = 4, 5, 6 (rmax = 6 is the value used for
+the reruns; with 4 and 5 more candidates are deferred, so the comparison exercises the deferral
+more often).  Script: defer_validate.g; logs: defer_validate_65150_65209.log (the process
+stopped at 65211, see below) and defer_validate_65211_65260.log.
+
+  groups compared                     98   (99, one with an error of FS38_Cheap itself)
+  runs of FS39_CheapDefer            294
+  runs with a deferred candidate     150   (all of them still reject the group)
+  survivors with deferred candidates   0
+  rejections where FS38_Cheap does not reject (unsound):  0
+
+The rejection reason can change (e.g. FS38_Cheap: "no candidate essential subgroup", deferred:
+"characteristic subgroup of order 3 in all candidates"): the deferred candidate is kept, and the
+group is then rejected by (R3) instead.
+
+r3c5.65211: FS38_Cheap exceeded the 4 GB limit after 106 s here (in the first run, which stopped
+there, and in the second, where the error is caught), while it took 3.7 s in its unit.  The
+memory use of AutomorphismGroupPGroup on these candidates (order 3^8, rank 6) depends on the
+random choices of autpgrp, which is why only some of the groups of u22 ran out of memory.
+
+The 12 error groups of u22 (rerun with rmax = 6, scripts/rerun_errors.sh 3 5 4g 6): all rejected
+by (R3), 30 s in all (data/stage1a/r3c5_reruns.txt).  q9302.1073 (a Stage 1a timeout): rejected
+by (R3) with 4 deferred candidates (data/stage1a/q9302_reruns.txt).  q9302.1069: survives with
+5 deferred candidates (rmax = 6) and with 1 (rmax = 7, a candidate of order 3^8 and rank 7);
+FS38_Cheap is run on it without a time limit (work/recompute/q9302_full_1069.*).

@@ -1,0 +1,524 @@
+Syntax warning: Unbound global variable in scripts/unit1a.g:54
+        if IsBound( FS39_UnitCurFile ) then PrintTo( FS39_UnitCurFile, "G ", o\
+ffsets[k] + seg[2], "\n" ); fi;
+                                                     ^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in scripts/unit1a.g:59
+            if IsBound( FS39_UnitCurFile ) then PrintTo( FS39_UnitCurFile, "S \
+", idx, "\n" ); fi;
+                                                         ^^^^^^^^^^^^^^^^
+65150 FS38_Cheap 1009 ms: 65150;reject;no candidate essential subgroup
+  rmax 4 
+1291
+  ms: 65150;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 2187/4, \
+kept as candidates]
+  rmax 5 956 ms: 65150;reject;no candidate essential subgroup
+  rmax 6 1049 ms: 65150;reject;no candidate essential subgroup
+65151 FS38_Cheap 1115 ms: 65151;reject;no candidate essential subgroup
+  rmax 4 
+1137
+  ms: 65151;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 2187/4, \
+kept as candidates]
+  rmax 5 992 ms: 65151;reject;no candidate essential subgroup
+  rmax 6 883 ms: 65151;reject;no candidate essential subgroup
+65152 FS38_Cheap 939 ms: 65152;reject;no candidate essential subgroup
+  rmax 4 
+1086
+  ms: 65152;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 2187/4, \
+kept as candidates]
+  rmax 5 1013 ms: 65152;reject;no candidate essential subgroup
+  rmax 6 932 ms: 65152;reject;no candidate essential subgroup
+65153 FS38_Cheap 887 ms: 65153;reject;no candidate essential subgroup
+  rmax 4 
+1182
+  ms: 65153;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 2187/4, \
+kept as candidates]
+  rmax 5 832 ms: 65153;reject;no candidate essential subgroup
+  rmax 6 863 ms: 65153;reject;no candidate essential subgroup
+65154 FS38_Cheap 1006 ms: 65154;reject;no candidate essential subgroup
+  rmax 4 
+1238
+  ms: 65154;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 2187/4, \
+kept as candidates]
+  rmax 5 841 ms: 65154;reject;no candidate essential subgroup
+  rmax 6 935 ms: 65154;reject;no candidate essential subgroup
+65155 FS38_Cheap 874 ms: 65155;reject;no candidate essential subgroup
+  rmax 4 
+1117
+  ms: 65155;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 2187/4, \
+kept as candidates]
+  rmax 5 929 ms: 65155;reject;no candidate essential subgroup
+  rmax 6 929 ms: 65155;reject;no candidate essential subgroup
+65156 FS38_Cheap 946 ms: 65156;reject;no candidate essential subgroup
+  rmax 4 
+1226
+  ms: 65156;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 2187/4, \
+kept as candidates]
+  rmax 5 849 ms: 65156;reject;no candidate essential subgroup
+  rmax 6 868 ms: 65156;reject;no candidate essential subgroup
+65157 FS38_Cheap 932 ms: 65157;reject;no candidate essential subgroup
+  rmax 4 
+1169
+  ms: 65157;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 2187/4, \
+kept as candidates]
+  rmax 5 959 ms: 65157;reject;no candidate essential subgroup
+  rmax 6 892 ms: 65157;reject;no candidate essential subgroup
+65158 FS38_Cheap 1004 ms: 65158;reject;no candidate essential subgroup
+  rmax 4 
+1108
+  ms: 65158;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 2187/4, \
+kept as candidates]
+  rmax 5 898 ms: 65158;reject;no candidate essential subgroup
+  rmax 6 994 ms: 65158;reject;no candidate essential subgroup
+65159 FS38_Cheap 964 ms: 65159;reject;no candidate essential subgroup
+  rmax 4 
+1209
+  ms: 65159;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 2187/4, \
+kept as candidates]
+  rmax 5 967 ms: 65159;reject;no candidate essential subgroup
+  rmax 6 882 ms: 65159;reject;no candidate essential subgroup
+65160 FS38_Cheap 927 ms: 65160;reject;no candidate essential subgroup
+  rmax 4 
+1108
+  ms: 65160;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 2187/4, \
+kept as candidates]
+  rmax 5 955 ms: 65160;reject;no candidate essential subgroup
+  rmax 6 857 ms: 65160;reject;no candidate essential subgroup
+65161 FS38_Cheap 865 ms: 65161;reject;no candidate essential subgroup
+  rmax 4 
+1240
+  ms: 65161;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 2187/4, \
+kept as candidates]
+  rmax 5 833 ms: 65161;reject;no candidate essential subgroup
+  rmax 6 868 ms: 65161;reject;no candidate essential subgroup
+65162 FS38_Cheap 972 ms: 65162;reject;no candidate essential subgroup
+  rmax 4 
+1125
+  ms: 65162;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 2187/4, \
+kept as candidates]
+  rmax 5 883 ms: 65162;reject;no candidate essential subgroup
+  rmax 6 941 ms: 65162;reject;no candidate essential subgroup
+65163 FS38_Cheap 886 ms: 65163;reject;no candidate essential subgroup
+  rmax 4 
+1111
+  ms: 65163;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 2187/4, \
+kept as candidates]
+  rmax 5 945 ms: 65163;reject;no candidate essential subgroup
+  rmax 6 852 ms: 65163;reject;no candidate essential subgroup
+65164 FS38_Cheap 786 ms: 65164;reject;no candidate essential subgroup
+  rmax 4 
+1033
+  ms: 65164;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 2187/4, \
+kept as candidates]
+  rmax 5 801 ms: 65164;reject;no candidate essential subgroup
+  rmax 6 756 ms: 65164;reject;no candidate essential subgroup
+65165 FS38_Cheap 913 ms: 65165;reject;no candidate essential subgroup
+  rmax 4 
+1024
+  ms: 65165;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 2187/4, \
+kept as candidates]
+  rmax 5 749 ms: 65165;reject;no candidate essential subgroup
+  rmax 6 736 ms: 65165;reject;no candidate essential subgroup
+65166 FS38_Cheap 866 ms: 65166;reject;no candidate essential subgroup
+  rmax 4 
+956
+  ms: 65166;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 2187/4, \
+kept as candidates]
+  rmax 5 771 ms: 65166;reject;no candidate essential subgroup
+  rmax 6 718 ms: 65166;reject;no candidate essential subgroup
+65167 FS38_Cheap 848 ms: 65167;reject;no candidate essential subgroup
+  rmax 4 
+949
+  ms: 65167;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 2187/4, \
+kept as candidates]
+  rmax 5 739 ms: 65167;reject;no candidate essential subgroup
+  rmax 6 882 ms: 65167;reject;no candidate essential subgroup
+65168 FS38_Cheap 872 ms: 65168;reject;no candidate essential subgroup
+  rmax 4 
+951
+  ms: 65168;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 2187/4, \
+kept as candidates]
+  rmax 5 752 ms: 65168;reject;no candidate essential subgroup
+  rmax 6 822 ms: 65168;reject;no candidate essential subgroup
+65169 FS38_Cheap 756 ms: 65169;reject;no candidate essential subgroup
+  rmax 4 
+898
+  ms: 65169;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 2187/4, \
+kept as candidates]
+  rmax 5 826 ms: 65169;reject;no candidate essential subgroup
+  rmax 6 749 ms: 65169;reject;no candidate essential subgroup
+65170 FS38_Cheap 855 ms: 65170;reject;no candidate essential subgroup
+  rmax 4 
+947
+  ms: 65170;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 2187/4, \
+kept as candidates]
+  rmax 5 861 ms: 65170;reject;no candidate essential subgroup
+  rmax 6 753 ms: 65170;reject;no candidate essential subgroup
+65171 FS38_Cheap 773 ms: 65171;reject;no candidate essential subgroup
+  rmax 4 
+955
+  ms: 65171;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 2187/4, \
+kept as candidates]
+  rmax 5 870 ms: 65171;reject;no candidate essential subgroup
+  rmax 6 795 ms: 65171;reject;no candidate essential subgroup
+65172 FS38_Cheap 796 ms: 65172;reject;no candidate essential subgroup
+  rmax 4 
+1053
+  ms: 65172;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 2187/4, \
+kept as candidates]
+  rmax 5 902 ms: 65172;reject;no candidate essential subgroup
+  rmax 6 812 ms: 65172;reject;no candidate essential subgroup
+65173 FS38_Cheap 836 ms: 65173;reject;no candidate essential subgroup
+  rmax 4 
+1092
+  ms: 65173;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 2187/4, \
+kept as candidates]
+  rmax 5 737 ms: 65173;reject;no candidate essential subgroup
+  rmax 6 743 ms: 65173;reject;no candidate essential subgroup
+65174 FS38_Cheap 725 ms: 65174;reject;no candidate essential subgroup
+  rmax 4 
+987
+  ms: 65174;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 2187/4, \
+kept as candidates]
+  rmax 5 769 ms: 65174;reject;no candidate essential subgroup
+  rmax 6 776 ms: 65174;reject;no candidate essential subgroup
+65175 FS38_Cheap 886 ms: 65175;reject;no candidate essential subgroup
+  rmax 4 
+941
+  ms: 65175;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 2187/4, \
+kept as candidates]
+  rmax 5 706 ms: 65175;reject;no candidate essential subgroup
+  rmax 6 780 ms: 65175;reject;no candidate essential subgroup
+65176 FS38_Cheap 832 ms: 65176;reject;no candidate essential subgroup
+  rmax 4 
+920
+  ms: 65176;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 2187/4, \
+kept as candidates]
+  rmax 5 767 ms: 65176;reject;no candidate essential subgroup
+  rmax 6 873 ms: 65176;reject;no candidate essential subgroup
+65177 FS38_Cheap 864 ms: 65177;reject;no candidate essential subgroup
+  rmax 4 
+935
+  ms: 65177;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 2187/4, \
+kept as candidates]
+  rmax 5 748 ms: 65177;reject;no candidate essential subgroup
+  rmax 6 837 ms: 65177;reject;no candidate essential subgroup
+65178 FS38_Cheap 776 ms: 65178;reject;no candidate essential subgroup
+  rmax 4 
+922
+  ms: 65178;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 2187/4, \
+kept as candidates]
+  rmax 5 758 ms: 65178;reject;no candidate essential subgroup
+  rmax 6 874 ms: 65178;reject;no candidate essential subgroup
+65179 FS38_Cheap 823 ms: 65179;reject;no candidate essential subgroup
+  rmax 4 
+935
+  ms: 65179;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 2187/4, \
+kept as candidates]
+  rmax 5 769 ms: 65179;reject;no candidate essential subgroup
+  rmax 6 890 ms: 65179;reject;no candidate essential subgroup
+65180 FS38_Cheap 847 ms: 65180;reject;no candidate essential subgroup
+  rmax 4 
+1087
+  ms: 65180;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 2187/4, \
+kept as candidates]
+  rmax 5 965 ms: 65180;reject;no candidate essential subgroup
+  rmax 6 866 ms: 65180;reject;no candidate essential subgroup
+65181 FS38_Cheap 780 ms: 65181;reject;no candidate essential subgroup
+  rmax 4 
+892
+  ms: 65181;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 2187/4, \
+kept as candidates]
+  rmax 5 822 ms: 65181;reject;no candidate essential subgroup
+  rmax 6 757 ms: 65181;reject;no candidate essential subgroup
+65182 FS38_Cheap 754 ms: 65182;reject;no candidate essential subgroup
+  rmax 4 
+979
+  ms: 65182;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 2187/4, \
+kept as candidates]
+  rmax 5 862 ms: 65182;reject;no candidate essential subgroup
+  rmax 6 760 ms: 65182;reject;no candidate essential subgroup
+65183 FS38_Cheap 820 ms: 65183;reject;no candidate essential subgroup
+  rmax 4 
+994
+  ms: 65183;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 2187/4, \
+kept as candidates]
+  rmax 5 886 ms: 65183;reject;no candidate essential subgroup
+  rmax 6 858 ms: 65183;reject;no candidate essential subgroup
+65184 FS38_Cheap 826 ms: 65184;reject;no candidate essential subgroup
+  rmax 4 
+933
+  ms: 65184;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 2187/4, \
+kept as candidates]
+  rmax 5 820 ms: 65184;reject;no candidate essential subgroup
+  rmax 6 773 ms: 65184;reject;no candidate essential subgroup
+65185 FS38_Cheap 799 ms: 65185;reject;no candidate essential subgroup
+  rmax 4 
+1058
+  ms: 65185;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 2187/4, \
+kept as candidates]
+  rmax 5 759 ms: 65185;reject;no candidate essential subgroup
+  rmax 6 750 ms: 65185;reject;no candidate essential subgroup
+65186 FS38_Cheap 803 ms: 65186;reject;no candidate essential subgroup
+  rmax 4 
+1083
+  ms: 65186;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 2187/4, \
+kept as candidates]
+  rmax 5 764 ms: 65186;reject;no candidate essential subgroup
+  rmax 6 835 ms: 65186;reject;no candidate essential subgroup
+65187 FS38_Cheap 845 ms: 65187;reject;no candidate essential subgroup
+  rmax 4 
+1084
+  ms: 65187;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 2187/4, \
+kept as candidates]
+  rmax 5 783 ms: 65187;reject;no candidate essential subgroup
+  rmax 6 819 ms: 65187;reject;no candidate essential subgroup
+65188 FS38_Cheap 791 ms: 65188;reject;no candidate essential subgroup
+  rmax 4 
+1045
+  ms: 65188;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 2187/4, \
+kept as candidates]
+  rmax 5 809 ms: 65188;reject;no candidate essential subgroup
+  rmax 6 762 ms: 65188;reject;no candidate essential subgroup
+65189 FS38_Cheap 807 ms: 65189;reject;no candidate essential subgroup
+  rmax 4 
+1186
+  ms: 65189;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 2187/4, \
+kept as candidates]
+  rmax 5 808 ms: 65189;reject;no candidate essential subgroup
+  rmax 6 849 ms: 65189;reject;no candidate essential subgroup
+65190 FS38_Cheap 963 ms: 65190;reject;no candidate essential subgroup
+  rmax 4 
+974
+  ms: 65190;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 2187/4, \
+kept as candidates]
+  rmax 5 781 ms: 65190;reject;no candidate essential subgroup
+  rmax 6 733 ms: 65190;reject;no candidate essential subgroup
+65191 FS38_Cheap 911 ms: 65191;reject;no candidate essential subgroup
+  rmax 4 
+941
+  ms: 65191;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 2187/4, \
+kept as candidates]
+  rmax 5 800 ms: 65191;reject;no candidate essential subgroup
+  rmax 6 713 ms: 65191;reject;no candidate essential subgroup
+65192 FS38_Cheap 909 ms: 65192;reject;no candidate essential subgroup
+  rmax 4 
+1025
+  ms: 65192;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 2187/4, \
+kept as candidates]
+  rmax 5 769 ms: 65192;reject;no candidate essential subgroup
+  rmax 6 784 ms: 65192;reject;no candidate essential subgroup
+65193 FS38_Cheap 875 ms: 65193;reject;no candidate essential subgroup
+  rmax 4 
+957
+  ms: 65193;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 2187/4, \
+kept as candidates]
+  rmax 5 801 ms: 65193;reject;no candidate essential subgroup
+  rmax 6 869 ms: 65193;reject;no candidate essential subgroup
+65194 FS38_Cheap 778 ms: 65194;reject;no candidate essential subgroup
+  rmax 4 
+940
+  ms: 65194;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 2187/4, \
+kept as candidates]
+  rmax 5 747 ms: 65194;reject;no candidate essential subgroup
+  rmax 6 875 ms: 65194;reject;no candidate essential subgroup
+65195 FS38_Cheap 807 ms: 65195;reject;no candidate essential subgroup
+  rmax 4 
+1006
+  ms: 65195;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 2187/4, \
+kept as candidates]
+  rmax 5 815 ms: 65195;reject;no candidate essential subgroup
+  rmax 6 881 ms: 65195;reject;no candidate essential subgroup
+65196 FS38_Cheap 855 ms: 65196;reject;no candidate essential subgroup
+  rmax 4 
+992
+  ms: 65196;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 2187/4, \
+kept as candidates]
+  rmax 5 890 ms: 65196;reject;no candidate essential subgroup
+  rmax 6 787 ms: 65196;reject;no candidate essential subgroup
+65197 FS38_Cheap 866 ms: 65197;reject;no candidate essential subgroup
+  rmax 4 
+978
+  ms: 65197;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 2187/4, \
+kept as candidates]
+  rmax 5 854 ms: 65197;reject;no candidate essential subgroup
+  rmax 6 764 ms: 65197;reject;no candidate essential subgroup
+65198 FS38_Cheap 850 ms: 65198;reject;no candidate essential subgroup
+  rmax 4 
+974
+  ms: 65198;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 2187/4, \
+kept as candidates]
+  rmax 5 846 ms: 65198;reject;no candidate essential subgroup
+  rmax 6 753 ms: 65198;reject;no candidate essential subgroup
+65199 FS38_Cheap 853 ms: 65199;reject;no candidate essential subgroup
+  rmax 4 
+994
+  ms: 65199;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 2187/4, \
+kept as candidates]
+  rmax 5 877 ms: 65199;reject;no candidate essential subgroup
+  rmax 6 811 ms: 65199;reject;no candidate essential subgroup
+65200 FS38_Cheap 852 ms: 65200;reject;no candidate essential subgroup
+  rmax 4 
+992
+  ms: 65200;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 2187/4, \
+kept as candidates]
+  rmax 5 881 ms: 65200;reject;no candidate essential subgroup
+  rmax 6 765 ms: 65200;reject;no candidate essential subgroup
+65201 FS38_Cheap 790 ms: 65201;reject;no candidate essential subgroup
+  rmax 4 
+960
+  ms: 65201;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 2187/4, \
+kept as candidates]
+  rmax 5 904 ms: 65201;reject;no candidate essential subgroup
+  rmax 6 869 ms: 65201;reject;no candidate essential subgroup
+65202 FS38_Cheap 885 ms: 65202;reject;no candidate essential subgroup
+  rmax 4 
+974
+  ms: 65202;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 2187/4, \
+kept as candidates]
+  rmax 5 838 ms: 65202;reject;no candidate essential subgroup
+  rmax 6 743 ms: 65202;reject;no candidate essential subgroup
+65203 FS38_Cheap 803 ms: 65203;reject;no candidate essential subgroup
+  rmax 4 
+1043
+  ms: 65203;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 2187/4, \
+kept as candidates]
+  rmax 5 981 ms: 65203;reject;no candidate essential subgroup
+  rmax 6 768 ms: 65203;reject;no candidate essential subgroup
+65204 FS38_Cheap 830 ms: 65204;reject;no candidate essential subgroup
+  rmax 4 
+952
+  ms: 65204;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 2187/4, \
+kept as candidates]
+  rmax 5 911 ms: 65204;reject;no candidate essential subgroup
+  rmax 6 845 ms: 65204;reject;no candidate essential subgroup
+65205 FS38_Cheap 798 ms: 65205;reject;no candidate essential subgroup
+  rmax 4 
+940
+  ms: 65205;reject;characteristic subgroup of order 9 in all candidates (autom\
+orphisms) [Aut(E) not computed for the candidate(s) of order and rank 2187/4, \
+kept as candidates]
+  rmax 5 848 ms: 65205;reject;no candidate essential subgroup
+  rmax 6 774 ms: 65205;reject;no candidate essential subgroup
+65206 FS38_Cheap 
+5301 ms: 65206;reject;characteristic subgroup of order 9 in all candidates
+  rmax 4 
+2972
+  ms: 65206;reject;characteristic subgroup of order 9 in all candidates [Aut(E\
+) not computed for the candidate(s) of order and rank 6561/6, kept as candidat\
+es]
+  rmax 5 
+2923
+  ms: 65206;reject;characteristic subgroup of order 9 in all candidates [Aut(E\
+) not computed for the candidate(s) of order and rank 6561/6, kept as candidat\
+es]
+  rmax 6 
+2938
+  ms: 65206;reject;characteristic subgroup of order 9 in all candidates [Aut(E\
+) not computed for the candidate(s) of order and rank 6561/6, kept as candidat\
+es]
+65207 FS38_Cheap 3504 ms: 65207;reject;no candidate essential subgroup
+  rmax 4 
+2737
+  ms: 65207;reject;characteristic subgroup of order 3 in all candidates [Aut(E\
+) not computed for the candidate(s) of order and rank 6561/6, kept as candidat\
+es]
+  rmax 5 
+2723
+  ms: 65207;reject;characteristic subgroup of order 3 in all candidates [Aut(E\
+) not computed for the candidate(s) of order and rank 6561/6, kept as candidat\
+es]
+  rmax 6 
+2604
+  ms: 65207;reject;characteristic subgroup of order 3 in all candidates [Aut(E\
+) not computed for the candidate(s) of order and rank 6561/6, kept as candidat\
+es]
+65208 FS38_Cheap 
+4842 ms: 65208;reject;characteristic subgroup of order 9 in all candidates
+  rmax 4 
+2922
+  ms: 65208;reject;characteristic subgroup of order 9 in all candidates [Aut(E\
+) not computed for the candidate(s) of order and rank 6561/6, kept as candidat\
+es]
+  rmax 5 
+2825
+  ms: 65208;reject;characteristic subgroup of order 9 in all candidates [Aut(E\
+) not computed for the candidate(s) of order and rank 6561/6, kept as candidat\
+es]
+  rmax 6 
+2987
+  ms: 65208;reject;characteristic subgroup of order 9 in all candidates [Aut(E\
+) not computed for the candidate(s) of order and rank 6561/6, kept as candidat\
+es]
+65209 FS38_Cheap 3629 ms: 65209;reject;no candidate essential subgroup
+  rmax 4 
+2654
+  ms: 65209;reject;characteristic subgroup of order 3 in all candidates [Aut(E\
+) not computed for the candidate(s) of order and rank 6561/6, kept as candidat\
+es]
+  rmax 5 
+2656
+  ms: 65209;reject;characteristic subgroup of order 3 in all candidates [Aut(E\
+) not computed for the candidate(s) of order and rank 6561/6, kept as candidat\
+es]
+  rmax 6 
+2676
+  ms: 65209;reject;characteristic subgroup of order 3 in all candidates [Aut(E\
+) not computed for the candidate(s) of order and rank 6561/6, kept as candidat\
+es]
+Error, reached the pre-set memory limit
+(change it with the -o command line option)
