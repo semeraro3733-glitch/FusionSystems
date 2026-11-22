@@ -175,6 +175,7 @@ FS39_Stage2Candidates := function( S, P )
         if r <> fail then return r; fi;
     fi;
     # a non-abelian P with Out_S(P) = 3^2 and a large Out(P): the closures O^{3'}(A) instead of all
-    # candidates A (closures32.g; only if FS39_USE_CLOSURES32 is true, otherwise fail)
+    # candidates A (closures32.g; only if FS39_USE_CLOSURES32 is true, the default since 22 November
+    # 2026, otherwise fail)
     return FS39_Closures32( S, P );
 end;

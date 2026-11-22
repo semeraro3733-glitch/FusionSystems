@@ -5,3 +5,9 @@
 #  so the class has no automizer candidate; the three classes 3^6 have none (tables): 0 systems, complete, 180 s.
 #  (Any candidate A would contain a complement O^{3'}(A) of that kind, so the full enumeration must give 0 as well;
 #  the official run with the full enumeration, FusionSystems 1.2.9, is the reference.)
+## known.5 = UT_3(3) x UT_3(9) (known5_closures32.g: pclass2_a2.g switched off, closures32.g on for the 10 classes P = 3^{1+2}_+ x 3^4), 22 November 2026, 06:15 UTC:
+#  # 32 fusion systems (21810819 ms); systems rejected only by the complete saturation test in this run: 0
+#  The reference logs/stage2_known.5.log (candidates of pclass2_a2.g) has 32 systems.  The descriptions agree as multisets once
+#  the name of Out_F(S) is masked (StructureDescription of groups of order 1024 is not canonical): identical.
+#  The Borel subgroups came in another order (the checkpoint of the first attempt was discarded at a restart); the system of
+#  the original Borel 10217 is at 10577 here (4509 s against 1556 s).  Log: known5_closures32_final.log.
