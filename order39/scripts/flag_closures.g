@@ -58,12 +58,14 @@ if not IsBound( FS39_FLAG_DEBUG ) then FS39_FLAG_DEBUG := false; fi;
 ##  the subgroups of G, a permutation group of degree 78732, filled 7 GB.
 ##  Here C_R(t_j) acts on the cosets C r by right multiplication; it keeps
 ##  the condition (t_j^((rc)^-1) = t_j^(r^-1) for c in C_R(t_j)) and maps
-##  Dt^r <t_j> to its conjugate under c.  So one coset of each orbit is
-##  tested, and the complements found are, up to C_R(t_j)-conjugacy (inside
-##  C_G(t) after conjugating back), all of them.
+##  Dt^r <t_j> to its conjugate under c.  So every coset is tested (|R : C|
+##  membership tests, as in the package, with the same bound
+##  FS_Options.liftDirectBound), but when one passes its whole orbit is
+##  marked, and one complement is formed per orbit: up to C_R(t_j)-conjugacy
+##  (inside C_G(t) after conjugating back) these are all of them.
 ##
 FS39_FlagLift := function( G, R, psi, Kbars, t )
-    local p, Gm, x, A, CA, tr, aj, reps, res, other, Kbar, Ds, D, OK, OD, primes, Dt, N, C, trRC, j, CRt, act, o, r, K;
+    local p, Gm, x, A, CA, tr, aj, reps, res, other, Kbar, Ds, D, OK, OD, primes, Dt, N, C, trRC, j, CRt, act, o, r, K, covered, i;
     p := 3;
     Gm := Range( psi );
     x := ImageElm( psi, t );
@@ -86,13 +88,19 @@ FS39_FlagLift := function( G, R, psi, Kbars, t )
         N := Normalizer( OK, Dt );
         C := Intersection( N, R );
         if Size( N ) / Size( C ) <> Size( Kbar ) then Error( "FS39_FlagLift: |N_OK(Dt) : C_R(Dt)| <> |Kbar|" ); fi;
+        if Index( R, C ) * Length( reps ) > FS_Options.liftDirectBound then Add( other, Kbar ); continue; fi;
         trRC := RightTransversal( R, C );
+        act := function( i, c ) return PositionCanonical( trRC, trRC[i] * c ); end;
         for j in [ 1 .. Length( reps ) ] do
+            # every coset C r is tested (as in the package), but when one passes, its whole
+            # C_R(t_j)-orbit is marked, so that one complement is formed per orbit
             CRt := Centralizer( R, reps[j] );
-            act := function( i, c ) return PositionCanonical( trRC, trRC[i] * c ); end;
-            for o in Orbits( CRt, [ 1 .. Length( trRC ) ], act ) do
-                r := trRC[ o[1] ];
+            covered := BlistList( [ 1 .. Length( trRC ) ], [] );
+            for i in [ 1 .. Length( trRC ) ] do
+                if covered[i] then continue; fi;
+                r := trRC[i];
                 if not reps[j]^( r^-1 ) in N then continue; fi;
+                for o in Orbit( CRt, i, act ) do covered[o] := true; od;
                 K := ( ClosureGroup( Dt^r, reps[j] ) )^( aj[j]^-1 );
                 if not t in K then Error( "FS39_FlagLift: t not in the lifted closure" ); fi;
                 if FS_PPart( Size( K ), p ) = p and Size( NormalClosure( K, Group( t ) ) ) = Size( K ) then Add( res, K ); fi;
