@@ -1209,8 +1209,11 @@ end );
 ##  the coset action, which is computed once for K (with the conjugates of
 ##  N_K(T)), instead of running through all cosets with membership tests and
 ##  forming K^w Q for each (most of the time of a Borel subgroup for the
-##  groups of order 7^6).  Returns fail if some |W:R| exceeds
-##  FS_Options.closureCosetBound.
+##  groups of order 7^6).  For a closure with more than
+##  FS_Options.closureCosetBound cosets, the fixed cosets are found by coprime
+##  action, FS_MaxenoughCoprimeCandidates (from version 1.2.10, when
+##  FS_Options.coprimeFixedCosets is true, the default).  Returns fail if
+##  that option is false or FS_MaxenoughCoprimeCandidates gives fail.
 ##
 InstallGlobalFunction( FS_MaxenoughClosureCandidates, function( F0, P, closures )
     local p, h, M, T, AutB, W, res, K, d, imgs, i, w, A, skip, coprime, cop;

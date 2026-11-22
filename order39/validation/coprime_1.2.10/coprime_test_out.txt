@@ -1,0 +1,18 @@
+Syntax warning: Unbound global variable in coprime_test.g:74
+  for k in [ 1 .. 30 ] do Add( Q0s, Subgroup( S2, List( [ 1 .. 1 + ( k mod 3 )\
+ ], j -> PseudoRandom( S2 ) ) ) ); od;
+                                                                              \
+                       ^^
+Syntax warning: Unbound global variable in coprime_test.g:92
+        if Length( a ) = Length( b ) and ForAll( a, X -> ForAny( b, Y -> Size(\
+ Y ) = Size( X ) and X = Y ) ) then nsame := nsame + 1; else ndiff := ndiff + \
+1; Print( "#T   DIFFERENT for |Q0| = ", Size( Q ), ": ", Length( a ), " vs ", \
+Length( b ), "\n" ); fi;
+                                                                 ^
+#T |W| = 10711401679872, |Sylow_2| = 1024, 31 random 2-subgroups of orders 
+[ [ 1, 1 ], [ 4, 5 ], [ 8, 5 ], [ 16, 7 ], [ 32, 2 ], [ 64, 6 ], [ 128, 5 ] ]
+#T   |O_3(W)| = 1162261467, |W : N_W(K) O_3(W)| = 12
+#T closure |K| = 216, |W:R| = 26244: coset action 15 ms
+#T   62 same, 0 different, 0 not applicable; 0 with candidates; coprime 
+88874 ms, cosets 133253 ms
+rc=0

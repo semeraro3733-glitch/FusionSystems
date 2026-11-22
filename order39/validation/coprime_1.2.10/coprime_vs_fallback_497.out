@@ -1,0 +1,271 @@
+#I  candidate of order 2187 with Out_S(P) = 3^2: the Jordan types [ [ 5, 1, 0 ], [ 1, 3, 0 ], [ 3, 2, 0 ], [ 1, 3, 0 ] ] on P/Phi(P) of the subgroups of order 3 of Out_S(P) admit no group with a strongly 3-embedded subgroup (pattern32.g): no automizer candidate
+#I  candidate of order 2187 with Out_S(P) = 3^2: the Jordan types [ [ 3, 2, 0 ], [ 5, 1, 0 ], [ 1, 3, 0 ], [ 1, 3, 0 ] ] on P/Phi(P) of the subgroups of order 3 of Out_S(P) admit no group with a strongly 3-embedded subgroup (pattern32.g): no automizer candidate
+#I  candidate of order 2187 with Out_S(P) = 3^2: the Jordan types [ [ 5, 1, 0 ], [ 1, 3, 0 ], [ 3, 2, 0 ], [ 1, 3, 0 ] ] on P/Phi(P) of the subgroups of order 3 of Out_S(P) admit no group with a strongly 3-embedded subgroup (pattern32.g): no automizer candidate
+#I  candidate of order 2187 with Out_S(P) = 3^2: the Jordan types [ [ 5, 1, 0 ], [ 1, 3, 0 ], [ 3, 2, 0 ], [ 1, 3, 0 ] ] on P/Phi(P) of the subgroups of order 3 of Out_S(P) admit no group with a strongly 3-embedded subgroup (pattern32.g): no automizer candidate
+#I  2 Aut(S)-classes and 5 S-classes of proto-essential subgroups (3069 ms)
+#I  2 Aut(S)-classes of proto-essential subgroups of orders [ 6561, 6561 ] (3817 ms)
+#I  pclass2_a1.g: |P| = 6561, Omega = Omega_1(Z(P))Phi(P) of rank 6, |Phi(P)| = 3^1: 5 t-closures in GL(6,3), 5 fixing Phi(P) pointwise, 3 lifts, 3 closures in Out(P) up to conjugacy
+#I  proto-essential of order 6561: 3 classes of automizer candidates (64591 ms)
+#I  pclass2_a1.g: |P| = 6561, Omega = Omega_1(Z(P))Phi(P) of rank 5, |Phi(P)| = 3^3: 1 t-closures in GL(5,3), 1 fixing Phi(P) pointwise, 1 lifts, 1 closures in Out(P) up to conjugacy
+#I  proto-essential of order 6561: 1 classes of automizer candidates (67269 ms)
+#I  1579 Borel subgroups, |Out_F(S)| in [ 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 512 ] (95736 ms)
+#I  Borel with |Out_F(S)| = 16: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+#V rec(
+  calls := 4,
+  compared := 1,
+  different := 0,
+  failed129 := 1,
+  ncand := 3,
+  nonempty := 1,
+  notappl := 0,
+  same := 1,
+  tcop := 121702,
+  tfb := 285833 )
+#I    a subgroup of order 2187 is normal in every system with these candidates: Borel skipped
+#I  Borel with |Out_F(S)| = 16: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+#V rec(
+  calls := 8,
+  compared := 2,
+  different := 0,
+  failed129 := 2,
+  ncand := 7,
+  nonempty := 2,
+  notappl := 0,
+  same := 2,
+  tcop := 129013,
+  tfb := 528406 )
+#I    a subgroup of order 2187 is normal in every system with these candidates: Borel skipped
+#I  Borel with |Out_F(S)| = 16: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+#V rec(
+  calls := 12,
+  compared := 3,
+  different := 0,
+  failed129 := 3,
+  ncand := 8,
+  nonempty := 3,
+  notappl := 0,
+  same := 3,
+  tcop := 133178,
+  tfb := 764049 )
+#I    a subgroup of order 2187 is normal in every system with these candidates: Borel skipped
+#I  Borel with |Out_F(S)| = 16: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+#V rec(
+  calls := 16,
+  compared := 4,
+  different := 0,
+  failed129 := 4,
+  ncand := 10,
+  nonempty := 4,
+  notappl := 0,
+  same := 4,
+  tcop := 138237,
+  tfb := 992470 )
+#I    a subgroup of order 2187 is normal in every system with these candidates: Borel skipped
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I  Borel with |Out_F(S)| = 16: 5 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561, 6561 ]
+#I  Borel with |Out_F(S)| = 16: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+#V rec(
+  calls := 25,
+  compared := 5,
+  different := 0,
+  failed129 := 5,
+  ncand := 11,
+  nonempty := 5,
+  notappl := 0,
+  same := 5,
+  tcop := 143258,
+  tfb := 1229698 )
+#I    a subgroup of order 2187 is normal in every system with these candidates: Borel skipped
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I  Borel with |Out_F(S)| = 16: 5 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561, 6561 ]
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I  Borel with |Out_F(S)| = 16: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+#V rec(
+  calls := 35,
+  compared := 6,
+  different := 0,
+  failed129 := 6,
+  ncand := 12,
+  nonempty := 6,
+  notappl := 0,
+  same := 6,
+  tcop := 147955,
+  tfb := 1467575 )
+#I    a subgroup of order 2187 is normal in every system with these candidates: Borel skipped
+#I  Borel with |Out_F(S)| = 16: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+#V rec(
+  calls := 39,
+  compared := 7,
+  different := 0,
+  failed129 := 7,
+  ncand := 15,
+  nonempty := 7,
+  notappl := 0,
+  same := 7,
+  tcop := 153445,
+  tfb := 1703570 )
+#I    a subgroup of order 2187 is normal in every system with these candidates: Borel skipped
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+#I  Borel with |Out_F(S)| = 16: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+#I  Borel with |Out_F(S)| = 16: 5 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561, 6561 ]
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+#V rec(
+  calls := 51,
+  compared := 8,
+  different := 0,
+  failed129 := 8,
+  ncand := 18,
+  nonempty := 8,
+  notappl := 0,
+  same := 8,
+  tcop := 157237,
+  tfb := 1938012 )
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+#V rec(
+  calls := 54,
+  compared := 9,
+  different := 0,
+  failed129 := 9,
+  ncand := 21,
+  nonempty := 9,
+  notappl := 0,
+  same := 9,
+  tcop := 161249,
+  tfb := 2173714 )
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+#I  Borel with |Out_F(S)| = 16: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+#I  Borel with |Out_F(S)| = 16: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+#I  Borel with |Out_F(S)| = 16: 5 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561, 6561 ]
+#I  Borel with |Out_F(S)| = 16: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+#I  Borel with |Out_F(S)| = 16: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+#V rec(
+  calls := 73,
+  compared := 10,
+  different := 0,
+  failed129 := 10,
+  ncand := 27,
+  nonempty := 10,
+  notappl := 0,
+  same := 10,
+  tcop := 168127,
+  tfb := 2399621 )
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+#I  Borel with |Out_F(S)| = 16: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+#I    a subgroup of order 729 is normal in every system with these candidates: Borel skipped
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+#I    a subgroup of order 729 is normal in every system with these candidates: Borel skipped
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I  Borel with |Out_F(S)| = 16: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I  Borel with |Out_F(S)| = 16: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+#I  Borel with |Out_F(S)| = 16: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+#V rec(
+  calls := 123,
+  compared := 11,
+  different := 0,
+  failed129 := 11,
+  ncand := 28,
+  nonempty := 11,
+  notappl := 0,
+  same := 11,
+  tcop := 172659,
+  tfb := 2626492 )
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+#I  Borel with |Out_F(S)| = 16: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I    a subgroup of order 729 is normal in every system with these candidates: Borel skipped
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I  Borel with |Out_F(S)| = 16: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+#I  Borel with |Out_F(S)| = 16: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+#I  Borel with |Out_F(S)| = 16: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+#I  Borel with |Out_F(S)| = 16: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I  Borel with |Out_F(S)| = 16: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+#I    a subgroup of order 2187 is normal in every system with these candidates: Borel skipped
+#I  Borel with |Out_F(S)| = 16: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+#I    a subgroup of order 2187 is normal in every system with these candidates: Borel skipped
+#I  Borel with |Out_F(S)| = 16: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+#V rec(
+  calls := 156,
+  compared := 12,
+  different := 0,
+  failed129 := 12,
+  ncand := 32,
+  nonempty := 12,
+  notappl := 0,
+  same := 12,
+  tcop := 178508,
+  tfb := 2853015 )
+#I    a subgroup of order 2187 is normal in every system with these candidates: Borel skipped
+#I  Borel with |Out_F(S)| = 16: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+#I  Borel with |Out_F(S)| = 16: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+#V rec(
+  calls := 163,
+  compared := 13,
+  different := 0,
+  failed129 := 13,
+  ncand := 33,
+  nonempty := 13,
+  notappl := 0,
+  same := 13,
+  tcop := 182143,
+  tfb := 3078157 )
+#I    a subgroup of order 2187 is normal in every system with these candidates: Borel skipped
+#I  Borel with |Out_F(S)| = 16: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+#V rec(
+  calls := 167,
+  compared := 14,
+  different := 0,
+  failed129 := 14,
+  ncand := 34,
+  nonempty := 14,
+  notappl := 0,
+  same := 14,
+  tcop := 185633,
+  tfb := 3298041 )
+#I    a subgroup of order 2187 is normal in every system with these candidates: Borel skipped
+#I  Borel with |Out_F(S)| = 16: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+#V rec(
+  calls := 171,
+  compared := 15,
+  different := 0,
+  failed129 := 15,
+  ncand := 43,
+  nonempty := 15,
+  notappl := 0,
+  same := 15,
+  tcop := 189921,
+  tfb := 3524098 )
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I  Borel with |Out_F(S)| = 16: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]

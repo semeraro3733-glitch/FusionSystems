@@ -1,0 +1,28 @@
+# Checks of FusionSystems 1.2.10 (FS_MaxenoughCoprimeCandidates, FS_Options.coprimeFixedCosets), 20-22 November 2026
+#
+# 1. coprime_test.g (copy of the method in the script): one closure of pc2fibre.495 (|W:R| = 26244),
+#    62 random 2-subgroups Q0 as Aut_B(P) = T Q0, coprime method against the coset action:
+#    62 same, 0 different (coprime_test_out.txt).
+# 2. coprime_stage2_495.g (copy of the method in the script): Stage 2 run of pc2fibre.495, every call
+#    of FS_MaxenoughClosureCandidates also computed per closure (fewer than 200000 cosets) by the
+#    coset action and by the coprime method: 950 compared, 950 same, 61 with candidates
+#    (coprime_stage2_495_out.txt, stage2_495_check.log).
+# 3. coprime_vs_fallback_497.g (the package function): Stage 2 run of pc2fibre.497 from a copy of its
+#    checkpoint (Borel 471 to 542 of 1579), every call for which 1.2.9 returns fail computed by the
+#    coprime method (filtered by FS_CoreCompatible) and by the 1.2.9 fallback
+#    FS_BorelCompatibleCandidates( F0, P, FS_CandidatesFromClosures( ... ), true ):
+#      calls 171, failed129 15, compared 15, same 15, different 0, nonempty 15, candidates 43,
+#      time coprime 189.9 s (first call 129 s, then about 4 s each), fallback 3524.1 s (about 235 s each)
+#    (stopped by hand at 00:46 UTC on 22 November; coprime_vs_fallback_497.out, stage2_497_check.log).
+# 4. coprime_vs_cosets_76.g (the package function): Stage 2 of SmallGroup(7^6,794) and (7^6,780),
+#    every call computed with the coset action (bound 200000, method off) and with bound 100 and the
+#    method on (this list used):
+#      794: 79 systems, calls 118, compared 118, same 118; 20 calls of FS_MaxenoughCoprimeCandidates,
+#           68 candidates; the 79 descriptions identical to ../../../order76/logs/stage2_794.log
+#      780: 8 systems, calls 269, compared 269, same 269; no call of FS_MaxenoughCoprimeCandidates;
+#           descriptions differ from ../../../order76/logs/stage2_780.log only in the names
+#           StructureDescription gives to the same automizers (same orders; as noted for 1.2.3)
+#    (coprime_vs_cosets_76.out, 76_794_check.log, 76_780_check.log).
+# 5. stage2_174_coprime.g (end to end, method on): pc2fibre.174 resumed at Borel 8431 of 12280:
+#      0 systems, complete; all 12280 checkpoint records equal to those of the 1.2.9 run
+#      (../../logs/stage2_pc2fibre.174_ckpt.txt) except the times (stage2_174_coprime.log).
