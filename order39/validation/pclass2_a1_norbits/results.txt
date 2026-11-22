@@ -1,0 +1,52 @@
+# Checks of the changes to scripts/pclass2_a1.g of 22 November 2026 (FS39_A1_NORBITS, on by default since 13:00 UTC):
+#  (a) the t-closures K_1 on Omega up to G_Phi-conjugacy from the orbits of N_{C(t)}(K_0) on the orbit points Y <= C_Omega(K_0)
+#      (instead of pairwise IsConjugate in G_Phi);
+#  (b) for |G_Phi : H| <= 24, the right coset representatives of H in G_Phi instead of the double cosets H \\ G_Phi / N(K_1)
+#      (no normalizer in G_Phi; more conjugates possible, removed by the conjugacy test in Out(P)); this step took
+#      minutes per K_1 for pc2fibre.509/510, whose setup did not finish within 2 hours.
+# compare.g: FS39_PClass2A1Closures with the method off and on, the closures in Out(P) compared up to C_{Out(P)}(t)-conjugacy.
+#
+# run 1 (change (a) only; stopped during the new-only run of 509, which still met the slow double cosets):
+#   #N pc2fibre.155 |P| = 6561: old 21629 ms, new 12904 ms, closures [ 1, 1 ] equal: true
+#   #N pc2fibre.156 |P| = 6561: old 21001 ms, new 13577 ms, closures [ 1, 1 ] equal: true
+#   #N pc2fibre.163 |P| = 6561: old 209237 ms, new 213505 ms, closures [ 1, 1 ] equal: true
+#   #N pc2fibre.163 |P| = 6561: old 15092 ms, new 41160 ms, closures [ 1, 1 ] equal: true
+#   #N pc2fibre.172 |P| = 6561: old 18737 ms, new 28937 ms, closures [ 1, 1 ] equal: true
+#   #N pc2fibre.172 |P| = 6561: old 19780 ms, new 26122 ms, closures [ 1, 1 ] equal: true
+#   #N pc2fibre.174 |P| = 6561: old 4160 ms, new 10882 ms, closures [ 1, 1 ] equal: true
+#   #N pc2fibre.174 |P| = 6561: old 14613 ms, new 39998 ms, closures [ 1, 1 ] equal: true
+#   #N pc2fibre.174 |P| = 6561: old 18465 ms, new 27392 ms, closures [ 1, 1 ] equal: true
+#   #N pc2fibre.174 |P| = 6561: old 15677 ms, new 42523 ms, closures [ 1, 1 ] equal: true
+#   #N pc2fibre.174 |P| = 6561: old 14424 ms, new 38828 ms, closures [ 1, 1 ] equal: true
+#   #N pc2fibre.495 |P| = 6561: old 49317 ms, new 12108 ms, closures [ 3, 3 ] equal: true
+#   #N pc2fibre.495 |P| = 6561: old 1357 ms, new 3065 ms, closures [ 1, 1 ] equal: true
+#   #N pc2fibre.495 |P| = 6561: old 1705 ms, new 3591 ms, closures [ 1, 1 ] equal: true
+#   #N pc2fibre.495 |P| = 6561: old 1389 ms, new 3468 ms, closures [ 1, 1 ] equal: true
+#   #N pc2fibre.495 |P| = 6561: old 1407 ms, new 3166 ms, closures [ 1, 1 ] equal: true
+#   #N pc2fibre.497 |P| = 6561: old 51688 ms, new 13350 ms, closures [ 3, 3 ] equal: true
+#   #N pc2fibre.497 |P| = 6561: old 1345 ms, new 3157 ms, closures [ 1, 1 ] equal: true
+#   #N pc2fibre.497 |P| = 6561: old 1462 ms, new 3122 ms, closures [ 1, 1 ] equal: true
+#   #N pc2fibre.497 |P| = 6561: old 1339 ms, new 3122 ms, closures [ 1, 1 ] equal: true
+#   #N pc2fibre.497 |P| = 6561: old 1461 ms, new 3016 ms, closures [ 1, 1 ] equal: true
+#
+# run 2 (changes (a) and (b)):
+#   #N pc2fibre.155 |P| = 6561: old 21690 ms, new 15430 ms, closures [ 1, 1 ] equal: true
+#   #N pc2fibre.163 |P| = 6561: old 203083 ms, new 196104 ms, closures [ 1, 1 ] equal: true
+#   #N pc2fibre.163 |P| = 6561: old 15783 ms, new 46987 ms, closures [ 1, 1 ] equal: true
+#   #N pc2fibre.495 |P| = 6561: old 52045 ms, new 12180 ms, closures [ 3, 3 ] equal: true
+#   #N pc2fibre.495 |P| = 6561: old 1655 ms, new 3947 ms, closures [ 1, 1 ] equal: true
+#   #N pc2fibre.495 |P| = 6561: old 1866 ms, new 3595 ms, closures [ 1, 1 ] equal: true
+#   #N pc2fibre.495 |P| = 6561: old 1534 ms, new 4453 ms, closures [ 1, 1 ] equal: true
+#   #N pc2fibre.495 |P| = 6561: old 2035 ms, new 3987 ms, closures [ 1, 1 ] equal: true
+#   #N pc2fibre.497 |P| = 6561: old 60762 ms, new 15260 ms, closures [ 3, 3 ] equal: true
+#   #N pc2fibre.497 |P| = 6561: old 1374 ms, new 3164 ms, closures [ 1, 1 ] equal: true
+#   #N pc2fibre.497 |P| = 6561: old 1460 ms, new 2811 ms, closures [ 1, 1 ] equal: true
+#   #N pc2fibre.497 |P| = 6561: old 1448 ms, new 3418 ms, closures [ 1, 1 ] equal: true
+#   #N pc2fibre.497 |P| = 6561: old 1356 ms, new 3285 ms, closures [ 1, 1 ] equal: true
+#   #N pc2fibre.172 |P| = 6561: old 18605 ms, new 23823 ms, closures [ 1, 1 ] equal: true
+#   #N pc2fibre.172 |P| = 6561: old 18969 ms, new 26727 ms, closures [ 1, 1 ] equal: true
+#   #N pc2fibre.509 new only: 3 closures (16008 ms)
+#   #N pc2fibre.509 new only: 1 closures (26123 ms)
+#   #N pc2fibre.510 new only: 3 closures (13540 ms)
+#   #N pc2fibre.510 new only: 1 closures (24813 ms)
+#   #S final rec( cands := 15, different := 0, same := 15, tnew := 365171, told := 403665 )

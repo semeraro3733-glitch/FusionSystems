@@ -7,7 +7,7 @@
 #   usage: sh pclass2/run_pc2fibre.sh
 DIR=$(cd "$(dirname "$0")/.." && pwd)
 cd "$DIR"
-MEM=${MEM:-4g}; TLIMIT=${TLIMIT:-7200}
+MEM=${MEM:-4g}; TLIMIT=${TLIMIT:-14400}
 python3 pclass2/fibre_collect.py
 # results which ended INCOMPLETE because a candidate search was too large (before
 # scripts/pclass2_a2.g) are redone once; the old files go to logs/superseded/

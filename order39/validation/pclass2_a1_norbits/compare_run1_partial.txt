@@ -1,0 +1,542 @@
+#I  pclass2_a1.g: 1 t-closures of t on Omega (rank 6)
+#I  pclass2_a1.g: orbit of Phi(P) under C(t) of length 1170
+#I  pclass2_a1.g: |Out(P)| = 4060478148805877760
+#I  pclass2_a1.g: |G_Phi| = 816293376, |H| = 2834352
+#I  pclass2_a1.g: 1 closures up to G_Phi-conjugacy for a closure of order 24 (4067 ms)
+#I  pclass2_a1.g: 1 closures on Omega fixing Phi(P) pointwise, up to C_Aut(P)(t)
+#I  pclass2_a1.g: K_1 of order 24: dim H^1(K_1, Omega) = 4, r = 2, 6561 coefficient tuples (11945 ms)
+#I  pclass2_a1.g: 1 lifts (12433 ms)
+#I  pclass2_a1.g: 1 closures after the conjugacy test in Out(P) (12904 ms)
+#I  pclass2_a1.g: |P| = 6561, Omega = Omega_1(Z(P))Phi(P) of rank 6, |Phi(P)| = 3^2: 1 t-closures in GL(6,3), 1 fixing Phi(P) pointwise, 1 lifts, 1 closures in Out(P) up to conjugacy
+#I  pclass2_a1.g: 1 t-closures of t on Omega (rank 6)
+#I  pclass2_a1.g: orbit of Phi(P) under C(t) of length 1170
+#I  pclass2_a1.g: |Out(P)| = 4060478148805877760
+#I  pclass2_a1.g: |G_Phi| = 816293376, |H| = 2834352
+#I  pclass2_a1.g: 1 closures up to G_Phi-conjugacy for a closure of order 24 (12328 ms)
+#I  pclass2_a1.g: 1 closures on Omega fixing Phi(P) pointwise, up to C_Aut(P)(t)
+#I  pclass2_a1.g: K_1 of order 24: dim H^1(K_1, Omega) = 4, r = 2, 6561 coefficient tuples (20493 ms)
+#I  pclass2_a1.g: 1 lifts (21009 ms)
+#I  pclass2_a1.g: 1 closures after the conjugacy test in Out(P) (21629 ms)
+#I  pclass2_a1.g: |P| = 6561, Omega = Omega_1(Z(P))Phi(P) of rank 6, |Phi(P)| = 3^2: 1 t-closures in GL(6,3), 1 fixing Phi(P) pointwise, 1 lifts, 1 closures in Out(P) up to conjugacy
+#N pc2fibre.155 |P| = 6561: old 21629 ms, new 12904 ms, closures [ 1, 1 ]
+#N   equal: true
+#S rec(
+  cands := 1,
+  different := 0,
+  same := 1,
+  tnew := 12904,
+  told := 21629 )
+#I  pclass2_a1.g: 1 t-closures of t on Omega (rank 6)
+#I  pclass2_a1.g: orbit of Phi(P) under C(t) of length 1170
+#I  pclass2_a1.g: |Out(P)| = 4060478148805877760
+#I  pclass2_a1.g: |G_Phi| = 816293376, |H| = 2834352
+#I  pclass2_a1.g: 1 closures up to G_Phi-conjugacy for a closure of order 24 (4460 ms)
+#I  pclass2_a1.g: 1 closures on Omega fixing Phi(P) pointwise, up to C_Aut(P)(t)
+#I  pclass2_a1.g: K_1 of order 24: dim H^1(K_1, Omega) = 4, r = 2, 6561 coefficient tuples (12778 ms)
+#I  pclass2_a1.g: 1 lifts (13147 ms)
+#I  pclass2_a1.g: 1 closures after the conjugacy test in Out(P) (13577 ms)
+#I  pclass2_a1.g: |P| = 6561, Omega = Omega_1(Z(P))Phi(P) of rank 6, |Phi(P)| = 3^2: 1 t-closures in GL(6,3), 1 fixing Phi(P) pointwise, 1 lifts, 1 closures in Out(P) up to conjugacy
+#I  pclass2_a1.g: 1 t-closures of t on Omega (rank 6)
+#I  pclass2_a1.g: orbit of Phi(P) under C(t) of length 1170
+#I  pclass2_a1.g: |Out(P)| = 4060478148805877760
+#I  pclass2_a1.g: |G_Phi| = 816293376, |H| = 2834352
+#I  pclass2_a1.g: 1 closures up to G_Phi-conjugacy for a closure of order 24 (11376 ms)
+#I  pclass2_a1.g: 1 closures on Omega fixing Phi(P) pointwise, up to C_Aut(P)(t)
+#I  pclass2_a1.g: K_1 of order 24: dim H^1(K_1, Omega) = 4, r = 2, 6561 coefficient tuples (20237 ms)
+#I  pclass2_a1.g: 1 lifts (20590 ms)
+#I  pclass2_a1.g: 1 closures after the conjugacy test in Out(P) (21001 ms)
+#I  pclass2_a1.g: |P| = 6561, Omega = Omega_1(Z(P))Phi(P) of rank 6, |Phi(P)| = 3^2: 1 t-closures in GL(6,3), 1 fixing Phi(P) pointwise, 1 lifts, 1 closures in Out(P) up to conjugacy
+#N pc2fibre.156 |P| = 6561: old 21001 ms, new 13577 ms, closures [ 1, 1 ]
+#N   equal: true
+#S rec(
+  cands := 2,
+  different := 0,
+  same := 2,
+  tnew := 26481,
+  told := 42630 )
+#I  pclass2_a1.g: 1 t-closures of t on Omega (rank 6)
+#I  pclass2_a1.g: orbit of Phi(P) under C(t) of length 120
+#I  pclass2_a1.g: |Out(P)| = 327545237337007472640
+#I  pclass2_a1.g: |G_Phi| = 7958860416, |H| = 306110016
+#I  pclass2_a1.g: 1 closures up to G_Phi-conjugacy for a closure of order 24 (12647 ms)
+#I  pclass2_a1.g: 1 closures on Omega fixing Phi(P) pointwise, up to C_Aut(P)(t)
+#I  pclass2_a1.g: K_1 of order 24: dim H^1(K_1, Omega) = 4, r = 2, 6561 coefficient tuples (212775 ms)
+#I  pclass2_a1.g: 1 lifts (213248 ms)
+#I  pclass2_a1.g: 1 closures after the conjugacy test in Out(P) (213484 ms)
+#I  pclass2_a1.g: |P| = 6561, Omega = Omega_1(Z(P))Phi(P) of rank 6, |Phi(P)| = 3^1: 1 t-closures in GL(6,3), 1 fixing Phi(P) pointwise, 1 lifts, 1 closures in Out(P) up to conjugacy
+#I  pclass2_a1.g: 1 t-closures of t on Omega (rank 6)
+#I  pclass2_a1.g: orbit of Phi(P) under C(t) of length 120
+#I  pclass2_a1.g: |Out(P)| = 327545237337007472640
+#I  pclass2_a1.g: |G_Phi| = 7958860416, |H| = 306110016
+#I  pclass2_a1.g: 1 closures up to G_Phi-conjugacy for a closure of order 24 (4210 ms)
+#I  pclass2_a1.g: 1 closures on Omega fixing Phi(P) pointwise, up to C_Aut(P)(t)
+#I  pclass2_a1.g: K_1 of order 24: dim H^1(K_1, Omega) = 4, r = 2, 6561 coefficient tuples (208834 ms)
+#I  pclass2_a1.g: 1 lifts (209190 ms)
+#I  pclass2_a1.g: 1 closures after the conjugacy test in Out(P) (209227 ms)
+#I  pclass2_a1.g: |P| = 6561, Omega = Omega_1(Z(P))Phi(P) of rank 6, |Phi(P)| = 3^1: 1 t-closures in GL(6,3), 1 fixing Phi(P) pointwise, 1 lifts, 1 closures in Out(P) up to conjugacy
+#N pc2fibre.163 |P| = 6561: old 209237 ms, new 213505 ms, closures [ 1, 1 ]
+#N   equal: true
+#I  pclass2_a1.g: 1 t-closures of t on Omega (rank 6)
+#I  pclass2_a1.g: orbit of Phi(P) under C(t) of length 1170
+#I  pclass2_a1.g: |Out(P)| = 112791059689052160
+#I  pclass2_a1.g: |G_Phi| = 816293376, |H| = 1417176
+#I  pclass2_a1.g: 1 closures up to G_Phi-conjugacy for a closure of order 24 (34627 ms)
+#I  pclass2_a1.g: 1 closures on Omega fixing Phi(P) pointwise, up to C_Aut(P)(t)
+#I  pclass2_a1.g: K_1 of order 24: dim H^1(K_1, Omega) = 4, r = 2, 6561 coefficient tuples (40678 ms)
+#I  pclass2_a1.g: 1 lifts (41093 ms)
+#I  pclass2_a1.g: 1 closures after the conjugacy test in Out(P) (41150 ms)
+#I  pclass2_a1.g: |P| = 6561, Omega = Omega_1(Z(P))Phi(P) of rank 6, |Phi(P)| = 3^2: 1 t-closures in GL(6,3), 1 fixing Phi(P) pointwise, 1 lifts, 1 closures in Out(P) up to conjugacy
+#I  pclass2_a1.g: 1 t-closures of t on Omega (rank 6)
+#I  pclass2_a1.g: orbit of Phi(P) under C(t) of length 1170
+#I  pclass2_a1.g: |Out(P)| = 112791059689052160
+#I  pclass2_a1.g: |G_Phi| = 816293376, |H| = 1417176
+#I  pclass2_a1.g: 1 closures up to G_Phi-conjugacy for a closure of order 24 (8091 ms)
+#I  pclass2_a1.g: 1 closures on Omega fixing Phi(P) pointwise, up to C_Aut(P)(t)
+#I  pclass2_a1.g: K_1 of order 24: dim H^1(K_1, Omega) = 4, r = 2, 6561 coefficient tuples (14477 ms)
+#I  pclass2_a1.g: 1 lifts (15042 ms)
+#I  pclass2_a1.g: 1 closures after the conjugacy test in Out(P) (15085 ms)
+#I  pclass2_a1.g: |P| = 6561, Omega = Omega_1(Z(P))Phi(P) of rank 6, |Phi(P)| = 3^2: 1 t-closures in GL(6,3), 1 fixing Phi(P) pointwise, 1 lifts, 1 closures in Out(P) up to conjugacy
+#N pc2fibre.163 |P| = 6561: old 15092 ms, new 41160 ms, closures [ 1, 1 ]
+#N   equal: true
+#S rec(
+  cands := 4,
+  different := 0,
+  same := 4,
+  tnew := 281146,
+  told := 266959 )
+#I  pclass2_a1.g: 1 t-closures of t on Omega (rank 6)
+#I  pclass2_a1.g: orbit of Phi(P) under C(t) of length 1170
+#I  pclass2_a1.g: |Out(P)| = 112791059689052160
+#I  pclass2_a1.g: |G_Phi| = 816293376, |H| = 68024448
+#I  pclass2_a1.g: 1 closures up to G_Phi-conjugacy for a closure of order 24 (19307 ms)
+#I  pclass2_a1.g: 1 closures on Omega fixing Phi(P) pointwise, up to C_Aut(P)(t)
+#I  pclass2_a1.g: K_1 of order 24: dim H^1(K_1, Omega) = 4, r = 2, 6561 coefficient tuples (28442 ms)
+#I  pclass2_a1.g: 1 lifts (28872 ms)
+#I  pclass2_a1.g: 1 closures after the conjugacy test in Out(P) (28927 ms)
+#I  pclass2_a1.g: |P| = 6561, Omega = Omega_1(Z(P))Phi(P) of rank 6, |Phi(P)| = 3^2: 1 t-closures in GL(6,3), 1 fixing Phi(P) pointwise, 1 lifts, 1 closures in Out(P) up to conjugacy
+#I  pclass2_a1.g: 1 t-closures of t on Omega (rank 6)
+#I  pclass2_a1.g: orbit of Phi(P) under C(t) of length 1170
+#I  pclass2_a1.g: |Out(P)| = 112791059689052160
+#I  pclass2_a1.g: |G_Phi| = 816293376, |H| = 68024448
+#I  pclass2_a1.g: 1 closures up to G_Phi-conjugacy for a closure of order 24 (11130 ms)
+#I  pclass2_a1.g: 1 closures on Omega fixing Phi(P) pointwise, up to C_Aut(P)(t)
+#I  pclass2_a1.g: K_1 of order 24: dim H^1(K_1, Omega) = 4, r = 2, 6561 coefficient tuples (18324 ms)
+#I  pclass2_a1.g: 1 lifts (18689 ms)
+#I  pclass2_a1.g: 1 closures after the conjugacy test in Out(P) (18730 ms)
+#I  pclass2_a1.g: |P| = 6561, Omega = Omega_1(Z(P))Phi(P) of rank 6, |Phi(P)| = 3^2: 1 t-closures in GL(6,3), 1 fixing Phi(P) pointwise, 1 lifts, 1 closures in Out(P) up to conjugacy
+#N pc2fibre.172 |P| = 6561: old 18737 ms, new 28937 ms, closures [ 1, 1 ]
+#N   equal: true
+#I  pclass2_a1.g: 1 t-closures of t on Omega (rank 6)
+#I  pclass2_a1.g: orbit of Phi(P) under C(t) of length 1170
+#I  pclass2_a1.g: |Out(P)| = 112791059689052160
+#I  pclass2_a1.g: |G_Phi| = 816293376, |H| = 68024448
+#I  pclass2_a1.g: 1 closures up to G_Phi-conjugacy for a closure of order 24 (18338 ms)
+#I  pclass2_a1.g: 1 closures on Omega fixing Phi(P) pointwise, up to C_Aut(P)(t)
+#I  pclass2_a1.g: K_1 of order 24: dim H^1(K_1, Omega) = 4, r = 2, 6561 coefficient tuples (25619 ms)
+#I  pclass2_a1.g: 1 lifts (26047 ms)
+#I  pclass2_a1.g: 1 closures after the conjugacy test in Out(P) (26115 ms)
+#I  pclass2_a1.g: |P| = 6561, Omega = Omega_1(Z(P))Phi(P) of rank 6, |Phi(P)| = 3^2: 1 t-closures in GL(6,3), 1 fixing Phi(P) pointwise, 1 lifts, 1 closures in Out(P) up to conjugacy
+#I  pclass2_a1.g: 1 t-closures of t on Omega (rank 6)
+#I  pclass2_a1.g: orbit of Phi(P) under C(t) of length 1170
+#I  pclass2_a1.g: |Out(P)| = 112791059689052160
+#I  pclass2_a1.g: |G_Phi| = 816293376, |H| = 68024448
+#I  pclass2_a1.g: 1 closures up to G_Phi-conjugacy for a closure of order 24 (10657 ms)
+#I  pclass2_a1.g: 1 closures on Omega fixing Phi(P) pointwise, up to C_Aut(P)(t)
+#I  pclass2_a1.g: K_1 of order 24: dim H^1(K_1, Omega) = 4, r = 2, 6561 coefficient tuples (19291 ms)
+#I  pclass2_a1.g: 1 lifts (19727 ms)
+#I  pclass2_a1.g: 1 closures after the conjugacy test in Out(P) (19768 ms)
+#I  pclass2_a1.g: |P| = 6561, Omega = Omega_1(Z(P))Phi(P) of rank 6, |Phi(P)| = 3^2: 1 t-closures in GL(6,3), 1 fixing Phi(P) pointwise, 1 lifts, 1 closures in Out(P) up to conjugacy
+#N pc2fibre.172 |P| = 6561: old 19780 ms, new 26122 ms, closures [ 1, 1 ]
+#N   equal: true
+#S rec(
+  cands := 6,
+  different := 0,
+  same := 6,
+  tnew := 336205,
+  told := 305476 )
+#I  pclass2_a1.g: 1 t-closures of t on Omega (rank 6)
+#I  pclass2_a1.g: orbit of Phi(P) under C(t) of length 120
+#I  pclass2_a1.g: |Out(P)| = 327545237337007472640
+#I  pclass2_a1.g: |G_Phi| = 7958860416, |H| = 7958860416
+#I  pclass2_a1.g: 1 closures up to G_Phi-conjugacy for a closure of order 24 (10233 ms)
+#I  pclass2_a1.g: 1 closures on Omega fixing Phi(P) pointwise, up to C_Aut(P)(t)
+#I  pclass2_a1.g: K_1 of order 24: dim H^1(K_1, Omega) = 4, r = 2, 6561 coefficient tuples (10252 ms)
+#I  pclass2_a1.g: 1 lifts (10816 ms)
+#I  pclass2_a1.g: 1 closures after the conjugacy test in Out(P) (10868 ms)
+#I  pclass2_a1.g: |P| = 6561, Omega = Omega_1(Z(P))Phi(P) of rank 6, |Phi(P)| = 3^1: 1 t-closures in GL(6,3), 1 fixing Phi(P) pointwise, 1 lifts, 1 closures in Out(P) up to conjugacy
+#I  pclass2_a1.g: 1 t-closures of t on Omega (rank 6)
+#I  pclass2_a1.g: orbit of Phi(P) under C(t) of length 120
+#I  pclass2_a1.g: |Out(P)| = 327545237337007472640
+#I  pclass2_a1.g: |G_Phi| = 7958860416, |H| = 7958860416
+#I  pclass2_a1.g: 1 closures up to G_Phi-conjugacy for a closure of order 24 (3615 ms)
+#I  pclass2_a1.g: 1 closures on Omega fixing Phi(P) pointwise, up to C_Aut(P)(t)
+#I  pclass2_a1.g: K_1 of order 24: dim H^1(K_1, Omega) = 4, r = 2, 6561 coefficient tuples (3634 ms)
+#I  pclass2_a1.g: 1 lifts (4108 ms)
+#I  pclass2_a1.g: 1 closures after the conjugacy test in Out(P) (4147 ms)
+#I  pclass2_a1.g: |P| = 6561, Omega = Omega_1(Z(P))Phi(P) of rank 6, |Phi(P)| = 3^1: 1 t-closures in GL(6,3), 1 fixing Phi(P) pointwise, 1 lifts, 1 closures in Out(P) up to conjugacy
+#N pc2fibre.174 |P| = 6561: old 4160 ms, new 10882 ms, closures [ 1, 1 ]
+#N   equal: true
+#I  pclass2_a1.g: 1 t-closures of t on Omega (rank 6)
+#I  pclass2_a1.g: orbit of Phi(P) under C(t) of length 1170
+#I  pclass2_a1.g: |Out(P)| = 112791059689052160
+#I  pclass2_a1.g: |G_Phi| = 816293376, |H| = 34012224
+#I  pclass2_a1.g: 1 closures up to G_Phi-conjugacy for a closure of order 24 (34045 ms)
+#I  pclass2_a1.g: 1 closures on Omega fixing Phi(P) pointwise, up to C_Aut(P)(t)
+#I  pclass2_a1.g: K_1 of order 24: dim H^1(K_1, Omega) = 4, r = 2, 6561 coefficient tuples (39363 ms)
+#I  pclass2_a1.g: 1 lifts (39929 ms)
+#I  pclass2_a1.g: 1 closures after the conjugacy test in Out(P) (39990 ms)
+#I  pclass2_a1.g: |P| = 6561, Omega = Omega_1(Z(P))Phi(P) of rank 6, |Phi(P)| = 3^2: 1 t-closures in GL(6,3), 1 fixing Phi(P) pointwise, 1 lifts, 1 closures in Out(P) up to conjugacy
+#I  pclass2_a1.g: 1 t-closures of t on Omega (rank 6)
+#I  pclass2_a1.g: orbit of Phi(P) under C(t) of length 1170
+#I  pclass2_a1.g: |Out(P)| = 112791059689052160
+#I  pclass2_a1.g: |G_Phi| = 816293376, |H| = 34012224
+#I  pclass2_a1.g: 1 closures up to G_Phi-conjugacy for a closure of order 24 (8362 ms)
+#I  pclass2_a1.g: 1 closures on Omega fixing Phi(P) pointwise, up to C_Aut(P)(t)
+#I  pclass2_a1.g: K_1 of order 24: dim H^1(K_1, Omega) = 4, r = 2, 6561 coefficient tuples (14185 ms)
+#I  pclass2_a1.g: 1 lifts (14567 ms)
+#I  pclass2_a1.g: 1 closures after the conjugacy test in Out(P) (14606 ms)
+#I  pclass2_a1.g: |P| = 6561, Omega = Omega_1(Z(P))Phi(P) of rank 6, |Phi(P)| = 3^2: 1 t-closures in GL(6,3), 1 fixing Phi(P) pointwise, 1 lifts, 1 closures in Out(P) up to conjugacy
+#N pc2fibre.174 |P| = 6561: old 14613 ms, new 39998 ms, closures [ 1, 1 ]
+#N   equal: true
+#I  pclass2_a1.g: 1 t-closures of t on Omega (rank 6)
+#I  pclass2_a1.g: orbit of Phi(P) under C(t) of length 1170
+#I  pclass2_a1.g: |Out(P)| = 112791059689052160
+#I  pclass2_a1.g: |G_Phi| = 816293376, |H| = 68024448
+#I  pclass2_a1.g: 1 closures up to G_Phi-conjugacy for a closure of order 24 (20819 ms)
+#I  pclass2_a1.g: 1 closures on Omega fixing Phi(P) pointwise, up to C_Aut(P)(t)
+#I  pclass2_a1.g: K_1 of order 24: dim H^1(K_1, Omega) = 4, r = 2, 6561 coefficient tuples (26919 ms)
+#I  pclass2_a1.g: 1 lifts (27329 ms)
+#I  pclass2_a1.g: 1 closures after the conjugacy test in Out(P) (27385 ms)
+#I  pclass2_a1.g: |P| = 6561, Omega = Omega_1(Z(P))Phi(P) of rank 6, |Phi(P)| = 3^2: 1 t-closures in GL(6,3), 1 fixing Phi(P) pointwise, 1 lifts, 1 closures in Out(P) up to conjugacy
+#I  pclass2_a1.g: 1 t-closures of t on Omega (rank 6)
+#I  pclass2_a1.g: orbit of Phi(P) under C(t) of length 1170
+#I  pclass2_a1.g: |Out(P)| = 112791059689052160
+#I  pclass2_a1.g: |G_Phi| = 816293376, |H| = 68024448
+#I  pclass2_a1.g: 1 closures up to G_Phi-conjugacy for a closure of order 24 (7960 ms)
+#I  pclass2_a1.g: 1 closures on Omega fixing Phi(P) pointwise, up to C_Aut(P)(t)
+#I  pclass2_a1.g: K_1 of order 24: dim H^1(K_1, Omega) = 4, r = 2, 6561 coefficient tuples (17955 ms)
+#I  pclass2_a1.g: 1 lifts (18406 ms)
+#I  pclass2_a1.g: 1 closures after the conjugacy test in Out(P) (18454 ms)
+#I  pclass2_a1.g: |P| = 6561, Omega = Omega_1(Z(P))Phi(P) of rank 6, |Phi(P)| = 3^2: 1 t-closures in GL(6,3), 1 fixing Phi(P) pointwise, 1 lifts, 1 closures in Out(P) up to conjugacy
+#N pc2fibre.174 |P| = 6561: old 18465 ms, new 27392 ms, closures [ 1, 1 ]
+#N   equal: true
+#I  pclass2_a1.g: 1 t-closures of t on Omega (rank 6)
+#I  pclass2_a1.g: orbit of Phi(P) under C(t) of length 1170
+#I  pclass2_a1.g: |Out(P)| = 112791059689052160
+#I  pclass2_a1.g: |G_Phi| = 816293376, |H| = 34012224
+#I  pclass2_a1.g: 1 closures up to G_Phi-conjugacy for a closure of order 24 (34067 ms)
+#I  pclass2_a1.g: 1 closures on Omega fixing Phi(P) pointwise, up to C_Aut(P)(t)
+#I  pclass2_a1.g: K_1 of order 24: dim H^1(K_1, Omega) = 4, r = 2, 6561 coefficient tuples (42038 ms)
+#I  pclass2_a1.g: 1 lifts (42437 ms)
+#I  pclass2_a1.g: 1 closures after the conjugacy test in Out(P) (42512 ms)
+#I  pclass2_a1.g: |P| = 6561, Omega = Omega_1(Z(P))Phi(P) of rank 6, |Phi(P)| = 3^2: 1 t-closures in GL(6,3), 1 fixing Phi(P) pointwise, 1 lifts, 1 closures in Out(P) up to conjugacy
+#I  pclass2_a1.g: 1 t-closures of t on Omega (rank 6)
+#I  pclass2_a1.g: orbit of Phi(P) under C(t) of length 1170
+#I  pclass2_a1.g: |Out(P)| = 112791059689052160
+#I  pclass2_a1.g: |G_Phi| = 816293376, |H| = 34012224
+#I  pclass2_a1.g: 1 closures up to G_Phi-conjugacy for a closure of order 24 (8679 ms)
+#I  pclass2_a1.g: 1 closures on Omega fixing Phi(P) pointwise, up to C_Aut(P)(t)
+#I  pclass2_a1.g: K_1 of order 24: dim H^1(K_1, Omega) = 4, r = 2, 6561 coefficient tuples (15091 ms)
+#I  pclass2_a1.g: 1 lifts (15609 ms)
+#I  pclass2_a1.g: 1 closures after the conjugacy test in Out(P) (15669 ms)
+#I  pclass2_a1.g: |P| = 6561, Omega = Omega_1(Z(P))Phi(P) of rank 6, |Phi(P)| = 3^2: 1 t-closures in GL(6,3), 1 fixing Phi(P) pointwise, 1 lifts, 1 closures in Out(P) up to conjugacy
+#N pc2fibre.174 |P| = 6561: old 15677 ms, new 42523 ms, closures [ 1, 1 ]
+#N   equal: true
+#I  pclass2_a1.g: 1 t-closures of t on Omega (rank 6)
+#I  pclass2_a1.g: orbit of Phi(P) under C(t) of length 1170
+#I  pclass2_a1.g: |Out(P)| = 112791059689052160
+#I  pclass2_a1.g: |G_Phi| = 816293376, |H| = 34012224
+#I  pclass2_a1.g: 1 closures up to G_Phi-conjugacy for a closure of order 24 (32700 ms)
+#I  pclass2_a1.g: 1 closures on Omega fixing Phi(P) pointwise, up to C_Aut(P)(t)
+#I  pclass2_a1.g: K_1 of order 24: dim H^1(K_1, Omega) = 4, r = 2, 6561 coefficient tuples (38351 ms)
+#I  pclass2_a1.g: 1 lifts (38761 ms)
+#I  pclass2_a1.g: 1 closures after the conjugacy test in Out(P) (38817 ms)
+#I  pclass2_a1.g: |P| = 6561, Omega = Omega_1(Z(P))Phi(P) of rank 6, |Phi(P)| = 3^2: 1 t-closures in GL(6,3), 1 fixing Phi(P) pointwise, 1 lifts, 1 closures in Out(P) up to conjugacy
+#I  pclass2_a1.g: 1 t-closures of t on Omega (rank 6)
+#I  pclass2_a1.g: orbit of Phi(P) under C(t) of length 1170
+#I  pclass2_a1.g: |Out(P)| = 112791059689052160
+#I  pclass2_a1.g: |G_Phi| = 816293376, |H| = 34012224
+#I  pclass2_a1.g: 1 closures up to G_Phi-conjugacy for a closure of order 24 (7780 ms)
+#I  pclass2_a1.g: 1 closures on Omega fixing Phi(P) pointwise, up to C_Aut(P)(t)
+#I  pclass2_a1.g: K_1 of order 24: dim H^1(K_1, Omega) = 4, r = 2, 6561 coefficient tuples (14034 ms)
+#I  pclass2_a1.g: 1 lifts (14387 ms)
+#I  pclass2_a1.g: 1 closures after the conjugacy test in Out(P) (14418 ms)
+#I  pclass2_a1.g: |P| = 6561, Omega = Omega_1(Z(P))Phi(P) of rank 6, |Phi(P)| = 3^2: 1 t-closures in GL(6,3), 1 fixing Phi(P) pointwise, 1 lifts, 1 closures in Out(P) up to conjugacy
+#N pc2fibre.174 |P| = 6561: old 14424 ms, new 38828 ms, closures [ 1, 1 ]
+#N   equal: true
+#S rec(
+  cands := 11,
+  different := 0,
+  same := 11,
+  tnew := 495828,
+  told := 372815 )
+#I  pclass2_a1.g: 5 t-closures of t on Omega (rank 6)
+#I  pclass2_a1.g: orbit of Phi(P) under C(t) of length 36
+#I  pclass2_a1.g: |Out(P)| = 327545237337007472640
+#I  pclass2_a1.g: |G_Phi| = 34012224, |H| = 34012224
+#I  pclass2_a1.g: 1 closures up to G_Phi-conjugacy for a closure of order 24 (11242 ms)
+#I  pclass2_a1.g: 1 closures up to G_Phi-conjugacy for a closure of order 24 (11267 ms)
+#I  pclass2_a1.g: 1 closures up to G_Phi-conjugacy for a closure of order 120 (11414 ms)
+#I  pclass2_a1.g: 1 closures up to G_Phi-conjugacy for a closure of order 192 (11451 ms)
+#I  pclass2_a1.g: 1 closures up to G_Phi-conjugacy for a closure of order 1920 (11473 ms)
+#I  pclass2_a1.g: 5 closures on Omega fixing Phi(P) pointwise, up to C_Aut(P)(t)
+#I  pclass2_a1.g: K_1 of order 24: dim H^1(K_1, Omega) = 3, r = 2, 729 coefficient tuples (11490 ms)
+#I  pclass2_a1.g: K_1 of order 24: dim H^1(K_1, Omega) = 2, r = 2, 81 coefficient tuples (11635 ms)
+#I  pclass2_a1.g: K_1 of order 120: dim H^1(K_1, Omega) = 0, r = 2, 1 coefficient tuples (11666 ms)
+#I  pclass2_a1.g: K_1 of order 192: dim H^1(K_1, Omega) = 2, r = 2, 81 coefficient tuples (11696 ms)
+#I  pclass2_a1.g: K_1 of order 1920: dim H^1(K_1, Omega) = 0, r = 2, 1 coefficient tuples (11789 ms)
+#I  pclass2_a1.g: 3 lifts (11789 ms)
+#I  pclass2_a1.g: 3 closures after the conjugacy test in Out(P) (12071 ms)
+#I  pclass2_a1.g: |P| = 6561, Omega = Omega_1(Z(P))Phi(P) of rank 6, |Phi(P)| = 3^1: 5 t-closures in GL(6,3), 5 fixing Phi(P) pointwise, 3 lifts, 3 closures in Out(P) up to conjugacy
+#I  pclass2_a1.g: 5 t-closures of t on Omega (rank 6)
+#I  pclass2_a1.g: orbit of Phi(P) under C(t) of length 36
+#I  pclass2_a1.g: |Out(P)| = 327545237337007472640
+#I  pclass2_a1.g: |G_Phi| = 34012224, |H| = 34012224
+#I  pclass2_a1.g: 1 closures up to G_Phi-conjugacy for a closure of order 24 (2485 ms)
+#I  pclass2_a1.g: 1 closures up to G_Phi-conjugacy for a closure of order 24 (2741 ms)
+#I  pclass2_a1.g: 1 closures up to G_Phi-conjugacy for a closure of order 120 (48160 ms)
+#I  pclass2_a1.g: 1 closures up to G_Phi-conjugacy for a closure of order 192 (48399 ms)
+#I  pclass2_a1.g: 1 closures up to G_Phi-conjugacy for a closure of order 1920 (48726 ms)
+#I  pclass2_a1.g: 5 closures on Omega fixing Phi(P) pointwise, up to C_Aut(P)(t)
+#I  pclass2_a1.g: K_1 of order 24: dim H^1(K_1, Omega) = 3, r = 2, 729 coefficient tuples (48746 ms)
+#I  pclass2_a1.g: K_1 of order 24: dim H^1(K_1, Omega) = 2, r = 2, 81 coefficient tuples (48819 ms)
+#I  pclass2_a1.g: K_1 of order 120: dim H^1(K_1, Omega) = 0, r = 2, 1 coefficient tuples (49000 ms)
+#I  pclass2_a1.g: K_1 of order 192: dim H^1(K_1, Omega) = 2, r = 2, 81 coefficient tuples (49029 ms)
+#I  pclass2_a1.g: K_1 of order 1920: dim H^1(K_1, Omega) = 0, r = 2, 1 coefficient tuples (49133 ms)
+#I  pclass2_a1.g: 3 lifts (49134 ms)
+#I  pclass2_a1.g: 3 closures after the conjugacy test in Out(P) (49282 ms)
+#I  pclass2_a1.g: |P| = 6561, Omega = Omega_1(Z(P))Phi(P) of rank 6, |Phi(P)| = 3^1: 5 t-closures in GL(6,3), 5 fixing Phi(P) pointwise, 3 lifts, 3 closures in Out(P) up to conjugacy
+#N pc2fibre.495 |P| = 6561: old 49317 ms, new 12108 ms, closures [ 3, 3 ]
+#N   equal: true
+#I  pclass2_a1.g: 1 t-closures of t on Omega (rank 5)
+#I  pclass2_a1.g: orbit of Phi(P) under C(t) of length 27
+#I  pclass2_a1.g: |Out(P)| = 16067102519808
+#I  pclass2_a1.g: |G_Phi| = 1819584, |H| = 7776
+#I  pclass2_a1.g: 1 closures up to G_Phi-conjugacy for a closure of order 24 (1698 ms)
+#I  pclass2_a1.g: 1 closures on Omega fixing Phi(P) pointwise, up to C_Aut(P)(t)
+#I  pclass2_a1.g: K_1 of order 24: dim H^1(K_1, Omega) = 3, r = 3, 19683 coefficient tuples (1939 ms)
+#I  pclass2_a1.g: 1 lifts (3055 ms)
+#I  pclass2_a1.g: 1 closures after the conjugacy test in Out(P) (3064 ms)
+#I  pclass2_a1.g: |P| = 6561, Omega = Omega_1(Z(P))Phi(P) of rank 5, |Phi(P)| = 3^3: 1 t-closures in GL(5,3), 1 fixing Phi(P) pointwise, 1 lifts, 1 closures in Out(P) up to conjugacy
+#I  pclass2_a1.g: 1 t-closures of t on Omega (rank 5)
+#I  pclass2_a1.g: orbit of Phi(P) under C(t) of length 27
+#I  pclass2_a1.g: |Out(P)| = 16067102519808
+#I  pclass2_a1.g: |G_Phi| = 1819584, |H| = 7776
+#I  pclass2_a1.g: 1 closures up to G_Phi-conjugacy for a closure of order 24 (100 ms)
+#I  pclass2_a1.g: 1 closures on Omega fixing Phi(P) pointwise, up to C_Aut(P)(t)
+#I  pclass2_a1.g: K_1 of order 24: dim H^1(K_1, Omega) = 3, r = 3, 19683 coefficient tuples (254 ms)
+#I  pclass2_a1.g: 1 lifts (1349 ms)
+#I  pclass2_a1.g: 1 closures after the conjugacy test in Out(P) (1357 ms)
+#I  pclass2_a1.g: |P| = 6561, Omega = Omega_1(Z(P))Phi(P) of rank 5, |Phi(P)| = 3^3: 1 t-closures in GL(5,3), 1 fixing Phi(P) pointwise, 1 lifts, 1 closures in Out(P) up to conjugacy
+#N pc2fibre.495 |P| = 6561: old 1357 ms, new 3065 ms, closures [ 1, 1 ]
+#N   equal: true
+#I  pclass2_a1.g: 1 t-closures of t on Omega (rank 5)
+#I  pclass2_a1.g: orbit of Phi(P) under C(t) of length 27
+#I  pclass2_a1.g: |Out(P)| = 16067102519808
+#I  pclass2_a1.g: |G_Phi| = 1819584, |H| = 15552
+#I  pclass2_a1.g: 1 closures up to G_Phi-conjugacy for a closure of order 24 (2193 ms)
+#I  pclass2_a1.g: 1 closures on Omega fixing Phi(P) pointwise, up to C_Aut(P)(t)
+#I  pclass2_a1.g: K_1 of order 24: dim H^1(K_1, Omega) = 3, r = 3, 19683 coefficient tuples (2347 ms)
+#I  pclass2_a1.g: 1 lifts (3581 ms)
+#I  pclass2_a1.g: 1 closures after the conjugacy test in Out(P) (3591 ms)
+#I  pclass2_a1.g: |P| = 6561, Omega = Omega_1(Z(P))Phi(P) of rank 5, |Phi(P)| = 3^3: 1 t-closures in GL(5,3), 1 fixing Phi(P) pointwise, 1 lifts, 1 closures in Out(P) up to conjugacy
+#I  pclass2_a1.g: 1 t-closures of t on Omega (rank 5)
+#I  pclass2_a1.g: orbit of Phi(P) under C(t) of length 27
+#I  pclass2_a1.g: |Out(P)| = 16067102519808
+#I  pclass2_a1.g: |G_Phi| = 1819584, |H| = 15552
+#I  pclass2_a1.g: 1 closures up to G_Phi-conjugacy for a closure of order 24 (96 ms)
+#I  pclass2_a1.g: 1 closures on Omega fixing Phi(P) pointwise, up to C_Aut(P)(t)
+#I  pclass2_a1.g: K_1 of order 24: dim H^1(K_1, Omega) = 3, r = 3, 19683 coefficient tuples (290 ms)
+#I  pclass2_a1.g: 1 lifts (1696 ms)
+#I  pclass2_a1.g: 1 closures after the conjugacy test in Out(P) (1705 ms)
+#I  pclass2_a1.g: |P| = 6561, Omega = Omega_1(Z(P))Phi(P) of rank 5, |Phi(P)| = 3^3: 1 t-closures in GL(5,3), 1 fixing Phi(P) pointwise, 1 lifts, 1 closures in Out(P) up to conjugacy
+#N pc2fibre.495 |P| = 6561: old 1705 ms, new 3591 ms, closures [ 1, 1 ]
+#N   equal: true
+#I  pclass2_a1.g: 1 t-closures of t on Omega (rank 5)
+#I  pclass2_a1.g: orbit of Phi(P) under C(t) of length 27
+#I  pclass2_a1.g: |Out(P)| = 16067102519808
+#I  pclass2_a1.g: |G_Phi| = 1819584, |H| = 7776
+#I  pclass2_a1.g: 1 closures up to G_Phi-conjugacy for a closure of order 24 (1974 ms)
+#I  pclass2_a1.g: 1 closures on Omega fixing Phi(P) pointwise, up to C_Aut(P)(t)
+#I  pclass2_a1.g: K_1 of order 24: dim H^1(K_1, Omega) = 3, r = 3, 19683 coefficient tuples (2144 ms)
+#I  pclass2_a1.g: 1 lifts (3457 ms)
+#I  pclass2_a1.g: 1 closures after the conjugacy test in Out(P) (3468 ms)
+#I  pclass2_a1.g: |P| = 6561, Omega = Omega_1(Z(P))Phi(P) of rank 5, |Phi(P)| = 3^3: 1 t-closures in GL(5,3), 1 fixing Phi(P) pointwise, 1 lifts, 1 closures in Out(P) up to conjugacy
+#I  pclass2_a1.g: 1 t-closures of t on Omega (rank 5)
+#I  pclass2_a1.g: orbit of Phi(P) under C(t) of length 27
+#I  pclass2_a1.g: |Out(P)| = 16067102519808
+#I  pclass2_a1.g: |G_Phi| = 1819584, |H| = 7776
+#I  pclass2_a1.g: 1 closures up to G_Phi-conjugacy for a closure of order 24 (98 ms)
+#I  pclass2_a1.g: 1 closures on Omega fixing Phi(P) pointwise, up to C_Aut(P)(t)
+#I  pclass2_a1.g: K_1 of order 24: dim H^1(K_1, Omega) = 3, r = 3, 19683 coefficient tuples (248 ms)
+#I  pclass2_a1.g: 1 lifts (1381 ms)
+#I  pclass2_a1.g: 1 closures after the conjugacy test in Out(P) (1388 ms)
+#I  pclass2_a1.g: |P| = 6561, Omega = Omega_1(Z(P))Phi(P) of rank 5, |Phi(P)| = 3^3: 1 t-closures in GL(5,3), 1 fixing Phi(P) pointwise, 1 lifts, 1 closures in Out(P) up to conjugacy
+#N pc2fibre.495 |P| = 6561: old 1389 ms, new 3468 ms, closures [ 1, 1 ]
+#N   equal: true
+#I  pclass2_a1.g: 1 t-closures of t on Omega (rank 5)
+#I  pclass2_a1.g: orbit of Phi(P) under C(t) of length 27
+#I  pclass2_a1.g: |Out(P)| = 16067102519808
+#I  pclass2_a1.g: |G_Phi| = 1819584, |H| = 7776
+#I  pclass2_a1.g: 1 closures up to G_Phi-conjugacy for a closure of order 24 (1808 ms)
+#I  pclass2_a1.g: 1 closures on Omega fixing Phi(P) pointwise, up to C_Aut(P)(t)
+#I  pclass2_a1.g: K_1 of order 24: dim H^1(K_1, Omega) = 3, r = 3, 19683 coefficient tuples (2030 ms)
+#I  pclass2_a1.g: 1 lifts (3154 ms)
+#I  pclass2_a1.g: 1 closures after the conjugacy test in Out(P) (3166 ms)
+#I  pclass2_a1.g: |P| = 6561, Omega = Omega_1(Z(P))Phi(P) of rank 5, |Phi(P)| = 3^3: 1 t-closures in GL(5,3), 1 fixing Phi(P) pointwise, 1 lifts, 1 closures in Out(P) up to conjugacy
+#I  pclass2_a1.g: 1 t-closures of t on Omega (rank 5)
+#I  pclass2_a1.g: orbit of Phi(P) under C(t) of length 27
+#I  pclass2_a1.g: |Out(P)| = 16067102519808
+#I  pclass2_a1.g: |G_Phi| = 1819584, |H| = 7776
+#I  pclass2_a1.g: 1 closures up to G_Phi-conjugacy for a closure of order 24 (106 ms)
+#I  pclass2_a1.g: 1 closures on Omega fixing Phi(P) pointwise, up to C_Aut(P)(t)
+#I  pclass2_a1.g: K_1 of order 24: dim H^1(K_1, Omega) = 3, r = 3, 19683 coefficient tuples (263 ms)
+#I  pclass2_a1.g: 1 lifts (1398 ms)
+#I  pclass2_a1.g: 1 closures after the conjugacy test in Out(P) (1407 ms)
+#I  pclass2_a1.g: |P| = 6561, Omega = Omega_1(Z(P))Phi(P) of rank 5, |Phi(P)| = 3^3: 1 t-closures in GL(5,3), 1 fixing Phi(P) pointwise, 1 lifts, 1 closures in Out(P) up to conjugacy
+#N pc2fibre.495 |P| = 6561: old 1407 ms, new 3166 ms, closures [ 1, 1 ]
+#N   equal: true
+#S rec(
+  cands := 16,
+  different := 0,
+  same := 16,
+  tnew := 521226,
+  told := 427990 )
+#I  pclass2_a1.g: 5 t-closures of t on Omega (rank 6)
+#I  pclass2_a1.g: orbit of Phi(P) under C(t) of length 36
+#I  pclass2_a1.g: |Out(P)| = 327545237337007472640
+#I  pclass2_a1.g: |G_Phi| = 34012224, |H| = 34012224
+#I  pclass2_a1.g: 1 closures up to G_Phi-conjugacy for a closure of order 24 (12221 ms)
+#I  pclass2_a1.g: 1 closures up to G_Phi-conjugacy for a closure of order 24 (12249 ms)
+#I  pclass2_a1.g: 1 closures up to G_Phi-conjugacy for a closure of order 120 (12291 ms)
+#I  pclass2_a1.g: 1 closures up to G_Phi-conjugacy for a closure of order 192 (12330 ms)
+#I  pclass2_a1.g: 1 closures up to G_Phi-conjugacy for a closure of order 1920 (12357 ms)
+#I  pclass2_a1.g: 5 closures on Omega fixing Phi(P) pointwise, up to C_Aut(P)(t)
+#I  pclass2_a1.g: K_1 of order 24: dim H^1(K_1, Omega) = 3, r = 2, 729 coefficient tuples (12390 ms)
+#I  pclass2_a1.g: K_1 of order 24: dim H^1(K_1, Omega) = 2, r = 2, 81 coefficient tuples (12774 ms)
+#I  pclass2_a1.g: K_1 of order 120: dim H^1(K_1, Omega) = 0, r = 2, 1 coefficient tuples (12820 ms)
+#I  pclass2_a1.g: K_1 of order 192: dim H^1(K_1, Omega) = 2, r = 2, 81 coefficient tuples (12876 ms)
+#I  pclass2_a1.g: K_1 of order 1920: dim H^1(K_1, Omega) = 0, r = 2, 1 coefficient tuples (13027 ms)
+#I  pclass2_a1.g: 3 lifts (13028 ms)
+#I  pclass2_a1.g: 3 closures after the conjugacy test in Out(P) (13297 ms)
+#I  pclass2_a1.g: |P| = 6561, Omega = Omega_1(Z(P))Phi(P) of rank 6, |Phi(P)| = 3^1: 5 t-closures in GL(6,3), 5 fixing Phi(P) pointwise, 3 lifts, 3 closures in Out(P) up to conjugacy
+#I  pclass2_a1.g: 5 t-closures of t on Omega (rank 6)
+#I  pclass2_a1.g: orbit of Phi(P) under C(t) of length 36
+#I  pclass2_a1.g: |Out(P)| = 327545237337007472640
+#I  pclass2_a1.g: |G_Phi| = 34012224, |H| = 34012224
+#I  pclass2_a1.g: 1 closures up to G_Phi-conjugacy for a closure of order 24 (3907 ms)
+#I  pclass2_a1.g: 1 closures up to G_Phi-conjugacy for a closure of order 24 (4161 ms)
+#I  pclass2_a1.g: 1 closures up to G_Phi-conjugacy for a closure of order 120 (50428 ms)
+#I  pclass2_a1.g: 1 closures up to G_Phi-conjugacy for a closure of order 192 (50673 ms)
+#I  pclass2_a1.g: 1 closures up to G_Phi-conjugacy for a closure of order 1920 (51017 ms)
+#I  pclass2_a1.g: 5 closures on Omega fixing Phi(P) pointwise, up to C_Aut(P)(t)
+#I  pclass2_a1.g: K_1 of order 24: dim H^1(K_1, Omega) = 3, r = 2, 729 coefficient tuples (51036 ms)
+#I  pclass2_a1.g: K_1 of order 24: dim H^1(K_1, Omega) = 2, r = 2, 81 coefficient tuples (51098 ms)
+#I  pclass2_a1.g: K_1 of order 120: dim H^1(K_1, Omega) = 0, r = 2, 1 coefficient tuples (51129 ms)
+#I  pclass2_a1.g: K_1 of order 192: dim H^1(K_1, Omega) = 2, r = 2, 81 coefficient tuples (51157 ms)
+#I  pclass2_a1.g: K_1 of order 1920: dim H^1(K_1, Omega) = 0, r = 2, 1 coefficient tuples (51252 ms)
+#I  pclass2_a1.g: 3 lifts (51254 ms)
+#I  pclass2_a1.g: 3 closures after the conjugacy test in Out(P) (51650 ms)
+#I  pclass2_a1.g: |P| = 6561, Omega = Omega_1(Z(P))Phi(P) of rank 6, |Phi(P)| = 3^1: 5 t-closures in GL(6,3), 5 fixing Phi(P) pointwise, 3 lifts, 3 closures in Out(P) up to conjugacy
+#N pc2fibre.497 |P| = 6561: old 51688 ms, new 13350 ms, closures [ 3, 3 ]
+#N   equal: true
+#I  pclass2_a1.g: 1 t-closures of t on Omega (rank 5)
+#I  pclass2_a1.g: orbit of Phi(P) under C(t) of length 27
+#I  pclass2_a1.g: |Out(P)| = 16067102519808
+#I  pclass2_a1.g: |G_Phi| = 1819584, |H| = 7776
+#I  pclass2_a1.g: 1 closures up to G_Phi-conjugacy for a closure of order 24 (1923 ms)
+#I  pclass2_a1.g: 1 closures on Omega fixing Phi(P) pointwise, up to C_Aut(P)(t)
+#I  pclass2_a1.g: K_1 of order 24: dim H^1(K_1, Omega) = 3, r = 3, 19683 coefficient tuples (2082 ms)
+#I  pclass2_a1.g: 1 lifts (3147 ms)
+#I  pclass2_a1.g: 1 closures after the conjugacy test in Out(P) (3156 ms)
+#I  pclass2_a1.g: |P| = 6561, Omega = Omega_1(Z(P))Phi(P) of rank 5, |Phi(P)| = 3^3: 1 t-closures in GL(5,3), 1 fixing Phi(P) pointwise, 1 lifts, 1 closures in Out(P) up to conjugacy
+#I  pclass2_a1.g: 1 t-closures of t on Omega (rank 5)
+#I  pclass2_a1.g: orbit of Phi(P) under C(t) of length 27
+#I  pclass2_a1.g: |Out(P)| = 16067102519808
+#I  pclass2_a1.g: |G_Phi| = 1819584, |H| = 7776
+#I  pclass2_a1.g: 1 closures up to G_Phi-conjugacy for a closure of order 24 (96 ms)
+#I  pclass2_a1.g: 1 closures on Omega fixing Phi(P) pointwise, up to C_Aut(P)(t)
+#I  pclass2_a1.g: K_1 of order 24: dim H^1(K_1, Omega) = 3, r = 3, 19683 coefficient tuples (254 ms)
+#I  pclass2_a1.g: 1 lifts (1336 ms)
+#I  pclass2_a1.g: 1 closures after the conjugacy test in Out(P) (1344 ms)
+#I  pclass2_a1.g: |P| = 6561, Omega = Omega_1(Z(P))Phi(P) of rank 5, |Phi(P)| = 3^3: 1 t-closures in GL(5,3), 1 fixing Phi(P) pointwise, 1 lifts, 1 closures in Out(P) up to conjugacy
+#N pc2fibre.497 |P| = 6561: old 1345 ms, new 3157 ms, closures [ 1, 1 ]
+#N   equal: true
+#I  pclass2_a1.g: 1 t-closures of t on Omega (rank 5)
+#I  pclass2_a1.g: orbit of Phi(P) under C(t) of length 27
+#I  pclass2_a1.g: |Out(P)| = 16067102519808
+#I  pclass2_a1.g: |G_Phi| = 1819584, |H| = 15552
+#I  pclass2_a1.g: 1 closures up to G_Phi-conjugacy for a closure of order 24 (1921 ms)
+#I  pclass2_a1.g: 1 closures on Omega fixing Phi(P) pointwise, up to C_Aut(P)(t)
+#I  pclass2_a1.g: K_1 of order 24: dim H^1(K_1, Omega) = 3, r = 3, 19683 coefficient tuples (2066 ms)
+#I  pclass2_a1.g: 1 lifts (3111 ms)
+#I  pclass2_a1.g: 1 closures after the conjugacy test in Out(P) (3122 ms)
+#I  pclass2_a1.g: |P| = 6561, Omega = Omega_1(Z(P))Phi(P) of rank 5, |Phi(P)| = 3^3: 1 t-closures in GL(5,3), 1 fixing Phi(P) pointwise, 1 lifts, 1 closures in Out(P) up to conjugacy
+#I  pclass2_a1.g: 1 t-closures of t on Omega (rank 5)
+#I  pclass2_a1.g: orbit of Phi(P) under C(t) of length 27
+#I  pclass2_a1.g: |Out(P)| = 16067102519808
+#I  pclass2_a1.g: |G_Phi| = 1819584, |H| = 15552
+#I  pclass2_a1.g: 1 closures up to G_Phi-conjugacy for a closure of order 24 (89 ms)
+#I  pclass2_a1.g: 1 closures on Omega fixing Phi(P) pointwise, up to C_Aut(P)(t)
+#I  pclass2_a1.g: K_1 of order 24: dim H^1(K_1, Omega) = 3, r = 3, 19683 coefficient tuples (371 ms)
+#I  pclass2_a1.g: 1 lifts (1454 ms)
+#I  pclass2_a1.g: 1 closures after the conjugacy test in Out(P) (1462 ms)
+#I  pclass2_a1.g: |P| = 6561, Omega = Omega_1(Z(P))Phi(P) of rank 5, |Phi(P)| = 3^3: 1 t-closures in GL(5,3), 1 fixing Phi(P) pointwise, 1 lifts, 1 closures in Out(P) up to conjugacy
+#N pc2fibre.497 |P| = 6561: old 1462 ms, new 3122 ms, closures [ 1, 1 ]
+#N   equal: true
+#I  pclass2_a1.g: 1 t-closures of t on Omega (rank 5)
+#I  pclass2_a1.g: orbit of Phi(P) under C(t) of length 27
+#I  pclass2_a1.g: |Out(P)| = 16067102519808
+#I  pclass2_a1.g: |G_Phi| = 1819584, |H| = 7776
+#I  pclass2_a1.g: 1 closures up to G_Phi-conjugacy for a closure of order 24 (1874 ms)
+#I  pclass2_a1.g: 1 closures on Omega fixing Phi(P) pointwise, up to C_Aut(P)(t)
+#I  pclass2_a1.g: K_1 of order 24: dim H^1(K_1, Omega) = 3, r = 3, 19683 coefficient tuples (2028 ms)
+#I  pclass2_a1.g: 1 lifts (3112 ms)
+#I  pclass2_a1.g: 1 closures after the conjugacy test in Out(P) (3122 ms)
+#I  pclass2_a1.g: |P| = 6561, Omega = Omega_1(Z(P))Phi(P) of rank 5, |Phi(P)| = 3^3: 1 t-closures in GL(5,3), 1 fixing Phi(P) pointwise, 1 lifts, 1 closures in Out(P) up to conjugacy
+#I  pclass2_a1.g: 1 t-closures of t on Omega (rank 5)
+#I  pclass2_a1.g: orbit of Phi(P) under C(t) of length 27
+#I  pclass2_a1.g: |Out(P)| = 16067102519808
+#I  pclass2_a1.g: |G_Phi| = 1819584, |H| = 7776
+#I  pclass2_a1.g: 1 closures up to G_Phi-conjugacy for a closure of order 24 (92 ms)
+#I  pclass2_a1.g: 1 closures on Omega fixing Phi(P) pointwise, up to C_Aut(P)(t)
+#I  pclass2_a1.g: K_1 of order 24: dim H^1(K_1, Omega) = 3, r = 3, 19683 coefficient tuples (245 ms)
+#I  pclass2_a1.g: 1 lifts (1330 ms)
+#I  pclass2_a1.g: 1 closures after the conjugacy test in Out(P) (1339 ms)
+#I  pclass2_a1.g: |P| = 6561, Omega = Omega_1(Z(P))Phi(P) of rank 5, |Phi(P)| = 3^3: 1 t-closures in GL(5,3), 1 fixing Phi(P) pointwise, 1 lifts, 1 closures in Out(P) up to conjugacy
+#N pc2fibre.497 |P| = 6561: old 1339 ms, new 3122 ms, closures [ 1, 1 ]
+#N   equal: true
+#I  pclass2_a1.g: 1 t-closures of t on Omega (rank 5)
+#I  pclass2_a1.g: orbit of Phi(P) under C(t) of length 27
+#I  pclass2_a1.g: |Out(P)| = 16067102519808
+#I  pclass2_a1.g: |G_Phi| = 1819584, |H| = 7776
+#I  pclass2_a1.g: 1 closures up to G_Phi-conjugacy for a closure of order 24 (1788 ms)
+#I  pclass2_a1.g: 1 closures on Omega fixing Phi(P) pointwise, up to C_Aut(P)(t)
+#I  pclass2_a1.g: K_1 of order 24: dim H^1(K_1, Omega) = 3, r = 3, 19683 coefficient tuples (1932 ms)
+#I  pclass2_a1.g: 1 lifts (3005 ms)
+#I  pclass2_a1.g: 1 closures after the conjugacy test in Out(P) (3016 ms)
+#I  pclass2_a1.g: |P| = 6561, Omega = Omega_1(Z(P))Phi(P) of rank 5, |Phi(P)| = 3^3: 1 t-closures in GL(5,3), 1 fixing Phi(P) pointwise, 1 lifts, 1 closures in Out(P) up to conjugacy
+#I  pclass2_a1.g: 1 t-closures of t on Omega (rank 5)
+#I  pclass2_a1.g: orbit of Phi(P) under C(t) of length 27
+#I  pclass2_a1.g: |Out(P)| = 16067102519808
+#I  pclass2_a1.g: |G_Phi| = 1819584, |H| = 7776
+#I  pclass2_a1.g: 1 closures up to G_Phi-conjugacy for a closure of order 24 (95 ms)
+#I  pclass2_a1.g: 1 closures on Omega fixing Phi(P) pointwise, up to C_Aut(P)(t)
+#I  pclass2_a1.g: K_1 of order 24: dim H^1(K_1, Omega) = 3, r = 3, 19683 coefficient tuples (369 ms)
+#I  pclass2_a1.g: 1 lifts (1453 ms)
+#I  pclass2_a1.g: 1 closures after the conjugacy test in Out(P) (1460 ms)
+#I  pclass2_a1.g: |P| = 6561, Omega = Omega_1(Z(P))Phi(P) of rank 5, |Phi(P)| = 3^3: 1 t-closures in GL(5,3), 1 fixing Phi(P) pointwise, 1 lifts, 1 closures in Out(P) up to conjugacy
+#N pc2fibre.497 |P| = 6561: old 1461 ms, new 3016 ms, closures [ 1, 1 ]
+#N   equal: true
+#S rec(
+  cands := 21,
+  different := 0,
+  same := 21,
+  tnew := 546993,
+  told := 485285 )
+#I  pclass2_a1.g: 5 t-closures of t on Omega (rank 6)
+#I  pclass2_a1.g: orbit of Phi(P) under C(t) of length 36
+#I  pclass2_a1.g: |Out(P)| = 327545237337007472640
+#I  pclass2_a1.g: |G_Phi| = 34012224, |H| = 11337408
+#I  pclass2_a1.g: 1 closures up to G_Phi-conjugacy for a closure of order 24 (10299 ms)
+#I  pclass2_a1.g: 1 closures up to G_Phi-conjugacy for a closure of order 24 (89482 ms)

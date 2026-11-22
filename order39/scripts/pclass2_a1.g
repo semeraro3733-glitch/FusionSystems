@@ -47,6 +47,11 @@
 
 # used by FS39_Stage2Candidates (scripts/tables27.g) when true
 if not IsBound( FS39_USE_A1 ) then FS39_USE_A1 := true; fi;
+# (22 November 2026) the K_1 up to G_Phi-conjugacy from the orbits of N_{C(t)}(K_0) instead of pairwise
+# conjugacy tests; false gives the earlier method (for the comparison in validation/pclass2_a1_norbits/)
+# (switched on by default on 22 November 2026 after the comparisons in validation/pclass2_a1_norbits/:
+# 36 candidates of 7 groups with the same closures; pc2fibre.509 and 510 in seconds instead of > 2 hours)
+if not IsBound( FS39_A1_NORBITS ) then FS39_A1_NORBITS := true; fi;
 
 # the t-closures of the matrix tm in GL(m, 3) (one per C(tm)-class), as lists of matrices
 # containing tm, from the tables of ../order38; [] if there is none, fail if not tabulated
@@ -92,7 +97,7 @@ FS39_ClosuresInGL := function( tm )
 end;
 
 FS39_PClass2A1Closures := function( S, P )
-    local F, h, outd, pcS, t, Om, pcOm, m, phiP, phiRows, f, tm, one, K0s, iso, Ct, ctgens, PhiSp, orb, reps, i, j, x, y, g,
+    local F, h, outd, pcS, t, Om, pcOm, m, phiP, phiRows, f, tm, one, K0s, iso, Ct, ctgens, PhiSp, orb, reps, i, j, x, y, g, valid, NK, nkgens, todo, oi, kk,
           Y, K0, CK, K1s, K1, key, pcV, comp, cs, r, gensP, imgsOf, mkAut, Ugens, U, Kt, G, Ubar, Gbar, tP, tb, comps, Kc, tc,
           u, res, w, v, k, a, cnt, HO, K1p, Ctm, GPhi, t00, u0, KG, iso1, rels, ns, zw, Z1, B1, B1b, H1, im, coeffs, zs, vs, ok;
     if PClassPGroup( S ) <> 2 or Size( S ) / Size( P ) <> 3 or not IsNormal( S, P ) then return fail; fi;
@@ -163,6 +168,42 @@ FS39_PClass2A1Closures := function( S, P )
         CK := NullspaceMat( TransposedMat( Concatenation( List( K0, M -> TransposedMat( M - one ) ) ) ) );
         CK := List( CK, ShallowCopy );
         K1p := [];      # the K_1 for this K_0, up to G_Phi-conjugacy
+        Info( InfoFusionSystems, 3, "pclass2_a1.g: K_0 of order ", Size( Group( K0, one ) ), " (", Runtime() - t00, " ms)" );
+        if FS39_A1_NORBITS then
+            # (22 November 2026) K1_j = r_j K_0 r_j^-1 (r_j = reps[j], Y_j = orb[j] = PhiSp r_j) and K1_k are
+            # G_Phi-conjugate if and only if Y_j and Y_k lie in one orbit of N = N_{C(tm)}(K_0) acting on
+            # subspaces from the right: (K1_j)^g = K1_k (g in G_Phi) means r_j^-1 g r_k in N, and then
+            # Y_j n = PhiSp g r_k = Y_k for n = r_j^-1 g r_k; conversely Y_j n = Y_k (n in N) gives
+            # g = r_j n r_k^-1 with PhiSp g = PhiSp, i.e. g in G_Phi.  N maps the points Y <= C_Omega(K_0)
+            # among themselves.  This replaces the pairwise conjugacy tests in G_Phi, which took more than
+            # an hour for pc2fibre.509 (orbit of length 36).
+            valid := Filtered( [ 1 .. Length( orb ) ], j -> f = 0 or RankMat( Concatenation( CK, orb[j] ) ) = Length( CK ) );
+            NK := Normalizer( Ct, Group( List( K0, M -> ImageElm( iso, M ) ) ) );
+            Info( InfoFusionSystems, 3, "pclass2_a1.g: N_{C(t)}(K_0) of order ", Size( NK ), ", ", Length( valid ), " points Y <= C_Omega(K_0) (", Runtime() - t00, " ms)" );
+            nkgens := List( GeneratorsOfGroup( NK ), c -> PreImagesRepresentative( iso, c ) );
+            todo := ShallowCopy( valid );
+            while Length( todo ) > 0 do
+                j := todo[1];
+                # the N-orbit of Y_j (as indices into orb)
+                oi := [ j ]; i := 1;
+                while i <= Length( oi ) do
+                    for g in nkgens do
+                        y := List( orb[oi[i]] * g, ShallowCopy ); if Length( y ) > 0 then TriangulizeMat( y ); fi;
+                        kk := Position( orb, y );
+                        if kk = fail then Error( "pclass2_a1.g: N_{C(t)}(K_0) leaves the orbit of Phi(P)" ); fi;
+                        if not kk in oi then Add( oi, kk ); fi;
+                    od;
+                    i := i + 1;
+                od;
+                if not IsSubset( valid, oi ) then Error( "pclass2_a1.g: N_{C(t)}(K_0) does not keep C_Omega(K_0)" ); fi;
+                SubtractSet( todo, oi );
+                g := reps[j];
+                K1 := List( K0, M -> ImmutableMatrix( F, g * M * g^-1 ) );
+                if K1[1] <> tm then Error( "pclass2_a1.g: t is not the first generator" ); fi;
+                if ForAny( K1, M -> f > 0 and ForAny( PhiSp, v -> v * M <> v ) ) then Error( "pclass2_a1.g: Phi(P) is not fixed pointwise" ); fi;
+                Add( K1p, K1 );
+            od;
+        else
         for j in [ 1 .. Length( orb ) ] do
             if f > 0 and RankMat( Concatenation( CK, orb[j] ) ) > Length( CK ) then continue; fi;
             g := reps[j];
@@ -171,13 +212,26 @@ FS39_PClass2A1Closures := function( S, P )
             if ForAny( K1, M -> f > 0 and ForAny( PhiSp, v -> v * M <> v ) ) then Error( "pclass2_a1.g: Phi(P) is not fixed pointwise" ); fi;
             if not ForAny( K1p, L -> IsConjugate( GPhi, Group( L, one ), Group( K1, one ) ) ) then Add( K1p, K1 ); fi;
         od;
+        fi;
         Info( InfoFusionSystems, 2, "pclass2_a1.g: ", Length( K1p ), " closures up to G_Phi-conjugacy for a closure of order ", Size( Group( K0, one ) ), " (", Runtime() - t00, " ms)" );
         for K1 in K1p do
             if Size( HO ) = Size( GPhi ) then Add( K1s, K1 ); continue; fi;
+            Info( InfoFusionSystems, 3, "pclass2_a1.g: double cosets H \\ G_Phi / N(K_1) for |K_1| = ", Size( Group( K1, one ) ), " (", Runtime() - t00, " ms)" );
+            if FS39_A1_NORBITS and Index( GPhi, HO ) <= 24 then
+                # (22 November 2026) the representatives of the right cosets H s of H in G_Phi meet every
+                # double coset H s N(K_1) (h s n K_1 n^-1 s^-1 h^-1 = h (s K_1 s^-1) h^-1), so they give
+                # every class of conjugates s K_1 s^-1 under H, possibly more than once (only more
+                # closures, which the conjugacy test in Out(P) below removes); the normalizer N_{G_Phi}(K_1)
+                # in G_Phi took minutes for pc2fibre.510 (|G_Phi : H| = 3)
+                for g in RightTransversal( GPhi, HO ) do
+                    Add( K1s, List( K1, M -> ImmutableMatrix( F, g * M * g^-1 ) ) );
+                od;
+            else
             for x in DoubleCosetRepsAndSizes( GPhi, HO, Normalizer( GPhi, Group( K1, one ) ) ) do
                 g := x[1];
                 Add( K1s, List( K1, M -> ImmutableMatrix( F, g * M * g^-1 ) ) );
             od;
+            fi;
         od;
     od;
     if Length( K1s ) = 0 then
@@ -251,6 +305,8 @@ FS39_PClass2A1Closures := function( S, P )
         H1 := BaseSteinitzVectors( List( Z1, ShallowCopy ), B1b ).factorspace;     # representatives of Z^1 / B^1
         # the classes for Omega^r: a tuple of r elements of the span of H1 (coefficients in GF(3))
         im := List( one, v -> v - v * tm );                                       # 1 - tm on Omega (rows)
+        Info( InfoFusionSystems, 2, "pclass2_a1.g: K_1 of order ", Size( KG ), ": dim H^1(K_1, Omega) = ", Length( H1 ), ", r = ", r,
+              ", ", 3^( Length( H1 ) * r ), " coefficient tuples (", Runtime() - t00, " ms)" );
         for coeffs in Tuples( AsList( F ), Length( H1 ) * r ) do
             zs := List( [ 1 .. r ], j -> Sum( [ 1 .. Length( H1 ) ], l -> coeffs[(j-1)*Length( H1 )+l] * H1[l], Zero( F ) * [ 1 .. ns * m ] ) );
             # t is generator 1: the complement contains a conjugate of A(u_0, tm) iff z_j(tm) - u0_j lies in Omega (1 - tm)
