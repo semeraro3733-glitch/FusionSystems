@@ -1,0 +1,58 @@
+# Checks of scripts/flag_closures.g (FS39_FlagClosures, FS39_FlagLift), 22 November 2026
+# flag_check.g: for every Stage 1a candidate P (non-abelian, |N_S(P):P| = 3, lattice infeasible) on which FS38_LayerClosures gives fail
+# ("the layer action is not faithful"), the t-closures of FS39_FlagClosures against FS_CyclicClosures( Out(P), 3, t ) of the package,
+# compared up to conjugacy under C_{Out(P)}(t).  Groups: run1.g/run2.g (one or two groups for each 'vs' pattern of the logs).
+#
+# run 1 (lifting by the package's FS_LiftClosures; stopped after 17 candidates when the lifting was changed):
+#   #F r4c5.17736 |P| = 729, |Out(P)| = 3779136: flag [ 3, 24 ] (246 ms), package [ 3, 24 ] (130 ms): true
+#   #F r4c5.885 |P| = 6561, |Out(P)| = 153055008: flag [ 3, 24 ] (37166 ms), package [ 3, 24 ] (38612 ms): true
+#   #F r4c5.885 |P| = 2187, |Out(P)| = 306110016: flag [ 3 ] (230 ms), package [ 3 ] (78 ms): true
+#   #F r4c5.1282 |P| = 6561, |Out(P)| = 306110016: flag [ 3 ] (582 ms), package [ 3 ] (705 ms): true
+#   #F r4c5.18990 |P| = 6561, |Out(P)| = 306110016: flag [ 3, 24 ] (59007 ms), package [ 3, 24 ] (47771 ms): true
+#   #F r4c5.211 |P| = 729, |Out(P)| = 45349632: flag [ 3, 24 ] (259 ms), package [ 3, 24 ] (100 ms): true
+#   #F r4c5.883 |P| = 6561, |Out(P)| = 153055008: flag [ 3, 24 ] (37731 ms), package [ 3, 24 ] (39700 ms): true
+#   #F r4c5.883 |P| = 6561, |Out(P)| = 11337408: flag [ 3 ] (245 ms), package [ 3 ] (91 ms): true
+#   #F r4c5.883 |P| = 2187, |Out(P)| = 306110016: flag [ 3 ] (231 ms), package [ 3 ] (76 ms): true
+#   #F r4c5.883 |P| = 729, |Out(P)| = 50388480: flag [ 3, 24 ] (13986 ms), package [ 3, 24 ] (6404 ms): true
+#   #F r4c5.18167 |P| = 6561, |Out(P)| = 23876581248: flag [ 3 ] (1571 ms), package [ 3 ] (749 ms): true
+#   #F r4c5.18074 |P| = 6561, |Out(P)| = 23876581248: flag [ 3, 24 ] (3203 ms), package [ 3, 24 ] (2425 ms): true
+#   #F r6c4.70 |P| = 6561, |Out(P)| = 208872332757504: flag [ 3 ] (2210 ms), package [ 3 ] (1607 ms): true
+#   #F r6c4.70 |P| = 2187, |Out(P)| = 3673320192: flag [ 3, 24 ] (3994 ms), package [ 3, 24 ] (4286 ms): true
+#   #F r6c4.70 |P| = 2187, |Out(P)| = 3673320192: flag [ 3, 24 ] (2182 ms), package [ 3, 24 ] (1395 ms): true
+#   #F r6c4.70 |P| = 2187, |Out(P)| = 3673320192: flag [ 3, 24 ] (3891 ms), package [ 3, 24 ] (2148 ms): true
+#   #F pc2fibre.4 |P| = 6561, |Out(P)| = 3759701989635072: flag [ 3, 24 ] (115570 ms), package [ 3, 24 ] (113917 ms): true
+#
+# run 2 (final lifting FS39_FlagLift):
+#   #F r4c5.17736 |P| = 729, |Out(P)| = 3779136: flag [ 3, 24 ] (263 ms), package [ 3, 24 ] (125 ms): true
+#   #F r4c5.885 |P| = 6561, |Out(P)| = 153055008: flag [ 3, 24 ] (5472 ms), package [ 3, 24 ] (35406 ms): true
+#   #F r4c5.885 |P| = 2187, |Out(P)| = 306110016: flag [ 3 ] (224 ms), package [ 3 ] (76 ms): true
+#   #F r4c5.1282 |P| = 6561, |Out(P)| = 306110016: flag [ 3 ] (550 ms), package [ 3 ] (459 ms): true
+#   #F r4c5.18990 |P| = 6561, |Out(P)| = 306110016: flag [ 3, 24 ] (1563 ms), package [ 3, 24 ] (49771 ms): true
+#   #F r4c5.211 |P| = 729, |Out(P)| = 45349632: flag [ 3, 24 ] (205 ms), package [ 3, 24 ] (92 ms): true
+#   #F r4c5.883 |P| = 6561, |Out(P)| = 153055008: flag [ 3, 24 ] (9390 ms), package [ 3, 24 ] (37501 ms): true
+#   #F r4c5.883 |P| = 6561, |Out(P)| = 11337408: flag [ 3 ] (233 ms), package [ 3 ] (92 ms): true
+#   #F r4c5.883 |P| = 2187, |Out(P)| = 306110016: flag [ 3 ] (218 ms), package [ 3 ] (76 ms): true
+#   #F r4c5.883 |P| = 729, |Out(P)| = 50388480: flag [ 3, 24 ] (12561 ms), package [ 3, 24 ] (6178 ms): true
+#   #F r4c5.18167 |P| = 6561, |Out(P)| = 23876581248: flag [ 3 ] (1441 ms), package [ 3 ] (948 ms): true
+#   #F r4c5.18074 |P| = 6561, |Out(P)| = 23876581248: flag [ 3, 24 ] (1250 ms), package [ 3, 24 ] (3342 ms): true
+#   #F r6c4.70 |P| = 6561, |Out(P)| = 208872332757504: flag [ 3 ] (2601 ms), package [ 3 ] (1675 ms): true
+#   #F r6c4.70 |P| = 2187, |Out(P)| = 3673320192: flag [ 3, 24 ] (431 ms), package [ 3, 24 ] (1650 ms): true
+#   #F r6c4.70 |P| = 2187, |Out(P)| = 3673320192: flag [ 3, 24 ] (762 ms), package [ 3, 24 ] (4500 ms): true
+#   #F r6c4.70 |P| = 2187, |Out(P)| = 3673320192: flag [ 3, 24 ] (389 ms), package [ 3, 24 ] (2385 ms): true
+#   #F pc2fibre.4 |P| = 6561, |Out(P)| = 3759701989635072: flag [ 3, 24 ] (7618 ms), package [ 3, 24 ] (116689 ms): true
+#   #F pc2fibre.113 |P| = 6561, |Out(P)| = 1338925209984: flag [ 3, 24 ] (8757 ms), package [ 3, 24 ] (597129 ms): true
+#   #F pc2fibre.113 |P| = 6561, |Out(P)| = 1338925209984: flag [ 3, 24 ] (5539 ms), package [ 3, 24 ] (628470 ms): true
+#   #F pc2fibre.113 |P| = 6561, |Out(P)| = 1338925209984: flag [ 3, 24 ] (5379 ms), package [ 3, 24 ] (679177 ms): true
+#   #F pc2fibre.113 |P| = 6561, |Out(P)| = 1338925209984: flag [ 3, 24 ] (7459 ms), package [ 3, 24 ] (587056 ms): true
+#   #F pc2fibre.113 |P| = 6561, |Out(P)| = 1253233996545024: flag [ 3, 24 ] (4034 ms), package [ 3, 24 ] (44668 ms): true
+#   #F r6c4.64 |P| = 2187, |Out(P)| = 859556924928: flag [ 3, 24 ] (436 ms), package [ 3, 24 ] (770 ms): true
+#   #F r6c4.64 |P| = 2187, |Out(P)| = 859556924928: flag [ 3, 24 ] (457 ms), package [ 3, 24 ] (624 ms): true
+#   #F pc2fibre.180 |P| = 6561, |Out(P)| = 56395529844526080: flag [ 3, 24 ] (117838 ms), package [ 3, 24 ] (131688 ms): true
+#   #F pc2fibre.111 |P| = 6561, |Out(P)| = 112791059689052160: flag [ 3, 24 ] (146900 ms), package [ 3, 24 ] (173172 ms): true
+#   final: #S final rec( cands := 26, different := 0, flagfail := 0, groups := 14, reffail := 0, same := 26, tflag := 341970, tref := 3103719 )
+#
+# Target cases (official Stage 2 runs here with FS39_USE_FLAG = true, scripts/recompute_group.g; logs/stage2_r4c4.<idx>.log):
+#   r4c4.14062291 rc=0 r4c4.14062291;0;559560; Sun Nov 22 03:47:00 UTC 2026 (scripts/flag_closures.g, FS39_USE_FLAG; supersedes the OOM-killed run above)
+#   r4c4.14062831 rc=0 r4c4.14062831;0;385257; Sun Nov 22 03:56:14 UTC 2026 (flag_closures.g)
+#   r4c4.14062836 rc=0 r4c4.14062836;0;550143; Sun Nov 22 04:08:22 UTC 2026 (flag_closures.g)
+#   r4c4.14062843 rc=0 r4c4.14062843;0;862589; Sun Nov 22 04:27:15 UTC 2026 (flag_closures.g)
