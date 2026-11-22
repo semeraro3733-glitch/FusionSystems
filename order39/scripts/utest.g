@@ -207,9 +207,11 @@ FS39_UReflTest := function( S, d, pec )
                 reason := "reflections (scripts/utest.g, the lemma on reflection classes): log_3 |Z(S)| > the number of lines plus the sum of c over the other S-classes" );
 end;
 
-# the reflection refinement below is used by FS39_UTest when the plain bound fails; set
-# FS39_USE_UREFL := false before reading this file to switch it off
-if not IsBound( FS39_USE_UREFL ) then FS39_USE_UREFL := false; fi;
+# the reflection refinement above is used by FS39_UTest when the plain bound fails (on since
+# 22 November 2026, 21:10 UTC, after the check of validation/utest_refl/: it holds for none of 17
+# groups with systems, and decides pc2fibre.552, .110 and .294); set FS39_USE_UREFL := false
+# before reading this file to switch it off
+if not IsBound( FS39_USE_UREFL ) then FS39_USE_UREFL := true; fi;
 
 ##  For S of p-class 2 (Phi(S) <= Z(S), Phi(S) elementary abelian) there is a sharper
 ##  bound: K_E centralizes Phi(E) for every essential E.  Proof (pclass2/notes.md,

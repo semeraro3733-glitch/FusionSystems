@@ -1,0 +1,49 @@
+The reflection refinement of the U-test (scripts/utest.g, FS39_UReflTest), 22 November 2026
+=============================================================================================
+
+The lemma (proof in scripts/utest.g): if E_1, E_2 are essential subgroups, normal of index 3 in S,
+and for each i some involution tau_i in the image of O^{3'}(Aut_F(E_i)) on Z(E_i), commuting with
+t_i in S \ E_i, acts on Z = Z(S) (elementary abelian) as a reflection with -1-eigenspace
+L_i = [Z(E_i), t_i] and with C_Z(tau_i) = C_Z(O^{3'}(Aut_F(E_i))), then L_1 = L_2 implies
+C_Z(O^{3'}(Aut_F(E_1))) = C_Z(O^{3'}(Aut_F(E_2))) (the extensions of tau_1, tau_2 to Aut_F(S) act
+on Z as reflections with the same line; their product is unipotent and lies in the 3'-group
+induced by Out_F(S), hence trivial).  Bound: log_3 |U| >= log_3 |Z| - (number of distinct lines)
+- (sum of c over the other S-classes); U <> 1 forces O_3(F) <> 1.
+
+Check (refl_check.g, the setup of Stage 2 stopped before the Borel subgroups; check1.txt): groups
+with systems, for which the refined test must not hold.
+
+  group          plain U-test   refined: reflection classes   lines  other  log_3|Z|  holds
+  known.6        12 > 3         12 S-classes of order 3^8         3      0      3        no
+  known.5        31 > 3         4 S-classes of order 3^8          1     30      3        no
+  known.1        5 > 1          none                              0      5      1        no
+  known.2        5 > 1          none                              0      5      1        no
+  known.3        84 > 3         none                              0     84      3        no
+  r4c5.23618     13 > 2         none                              0     13      2        no
+  r4c5.23620     7 > 2          none                              0      7      2        no
+  r4c5.23622     7 > 2          none                              0      7      2        no
+  r4c5.23638     7 > 2          none                              0      7      2        no
+  r4c5.23640     10 > 2         none                              0     10      2        no
+  r2c8.3         7 > 1          none                              0      7      1        no
+  6561#2221      6 > 1          none                              0      6      1        no
+  6561#528387    12 > 2         none                              0     12      2        no
+  6561#528472    18 > 2         none                              0     18      2        no
+  6561#704128    6 > 2          none                              0      6      2        no
+  6561#704148    12 > 2         none                              0     12      2        no
+  6561#798624    14 > 2         none                              0     14      2        no
+
+known.6 = (3^{1+2}_+)^3 (100 systems) is the sharp case: its 12 classes of essential subgroups
+E = X_i x X_j x M_k (M_k maximal in X_k) are of reflection type, with the three lines Z(X_1),
+Z(X_2), Z(X_3), and 3 = log_3 |Z(S)|: the test correctly does not hold (a miscount of the lines
+would have rejected it).  6561#1387745 (the last group with systems of the list) had not finished
+its setup when the targets were run.
+
+Targets (check1_targets.txt):
+
+  pc2fibre.552   8 > 5 (fails)  8 S-classes of order 3^8          2      0      5        yes
+  pc2fibre.110   6 > 4 (fails)  4 S-classes of order 3^8          1      2      4        yes
+  pc2fibre.294   6 > 4 (fails)  4 S-classes of order 3^8          1      2      4        yes
+
+pc2fibre.552 is 3^{1+2}_+ x 3^{1+2}_+ x 3^3 (exponent 3, |Z(S)| = 3^5); its 8 candidate classes are
+X_i x M x 3^3 with M maximal in the other factor, and the two lines are Z(X_1) and Z(X_2), as found
+by hand.  The refinement is on by default since 22 November, 21:10 UTC (FS39_USE_UREFL).
