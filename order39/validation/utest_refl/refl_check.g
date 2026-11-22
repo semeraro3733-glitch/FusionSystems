@@ -32,18 +32,24 @@ FS39_ReflCheckGroup := function( S, label, out )
         FS39_AppendLine( out, Concatenation( label, ": U-test ", String( u1 ), "; reflections ", String( u2 ), " (", String( Runtime() - t ), " ms)" ) );
     fi;
 end;
-FS39_ReflBatch := function( out )
-    local x;
+FS39_ReflBatch := function( arg )
+    local out, skip, x;
+    out := arg[1];
+    # an optional list of labels which are skipped (already done)
+    if Length( arg ) > 1 then skip := arg[2]; else skip := []; fi;
     # groups with systems first (the test must not hold for them), then the targets
     for x in [ [ "known", 0, 6 ], [ "known", 0, 5 ], [ "known", 0, 1 ], [ "known", 0, 2 ], [ "known", 0, 3 ],
                [ 4, 5, 23618 ], [ 4, 5, 23620 ], [ 4, 5, 23622 ], [ 4, 5, 23638 ], [ 4, 5, 23640 ], [ 2, 8, 3 ] ] do
+        if FS39_Label( x[1], x[2], x[3] ) in skip then continue; fi;
         FS39_ReflCheckGroup( FS39_Group( x[1], x[2], x[3] ), FS39_Label( x[1], x[2], x[3] ), out );
     od;
     LoadPackage( "sglppow" );
     for x in [ 2221, 528387, 528472, 704128, 704148, 798624, 1387745 ] do
+        if Concatenation( "6561#", String( x ) ) in skip then continue; fi;
         FS39_ReflCheckGroup( SmallGroup( 6561, x ), Concatenation( "6561#", String( x ) ), out );
     od;
     for x in [ 552, 110, 294 ] do
+        if FS39_Label( "pc2fibre", 0, x ) in skip then continue; fi;
         FS39_ReflCheckGroup( FS39_Group( "pc2fibre", 0, x ), FS39_Label( "pc2fibre", 0, x ), out );
     od;
 end;
