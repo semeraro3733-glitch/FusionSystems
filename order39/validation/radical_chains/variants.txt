@@ -1,0 +1,25 @@
+# variants V1, V2, V3 and staged V2 -> V3 (variants.g); the staged one is scripts/radical_chains.g
+r4c4 u1 parent 1: 10 groups, 50 candidates at the Aut step (
+40 radical rejections), aut+radical 21694 ms
+   V1 (Omega, Agemo, Z(E/K), no closure): 9 caught, 1705 ms
+   V2 (V1 closed once): 29 caught, 1315 ms
+   V3 (V2 with Omega(E)): 35 caught, 3934 ms
+   staged V2 then V3: 35 caught, 1535 ms;  caught but kept (must be 0): 0
+r4c4 u2345 parent 17848: 6 groups, 114 candidates at the Aut step (
+22 radical rejections), aut+radical 12857 ms
+   V1 (Omega, Agemo, Z(E/K), no closure): 24 caught, 2448 ms
+   V2 (V1 closed once): 24 caught, 2219 ms
+   V3 (V2 with Omega(E)): 89 caught, 4353 ms
+   staged V2 then V3: 89 caught, 3218 ms;  caught but kept (must be 0): 0
+r3c4 u734 parent 14404: 10 groups, 30 candidates at the Aut step (
+10 radical rejections), aut+radical 3871 ms
+   V1 (Omega, Agemo, Z(E/K), no closure): 30 caught, 1490 ms
+   V2 (V1 closed once): 30 caught, 912 ms
+   V3 (V2 with Omega(E)): 30 caught, 1807 ms
+   staged V2 then V3: 30 caught, 830 ms;  caught but kept (must be 0): 0
+r3c4 u20 parent 57: 10 groups, 83 candidates at the Aut step (
+20 radical rejections), aut+radical 12814 ms
+   V1 (Omega, Agemo, Z(E/K), no closure): 64 caught, 2264 ms
+   V2 (V1 closed once): 67 caught, 2411 ms
+   V3 (V2 with Omega(E)): 67 caught, 3808 ms
+   staged V2 then V3: 67 caught, 1914 ms;  caught but kept (must be 0): 0

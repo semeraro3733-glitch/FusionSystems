@@ -1,0 +1,62 @@
+# A further radical test in Stage 1a before Aut(E) (23 November 2026)
+
+Script: `scripts/radical_chains.g` (the hook `FS38_ExtraRadicalTest` of `FS38_Cheap` in
+`../order38/scripts/reduce.g`; read by `scripts/stage1a.g`).
+
+## Why
+
+The two large families r4c4 and r3c4 are computed by Stage 1a at about 1-2.5 s per group.
+A full timer profile of `FS38_Cheap` on samples of r4c4 (`full_profile.g`, `full_profile.txt`)
+shows that at the start of helper B's range (unit u1) the automorphism groups of the candidates
+(autpgrp) take 57% of the time, and almost all candidates that reach Aut(E) are then rejected by
+the radical test (Aut_S(E) meets O_3(Aut(E)) in more than Inn(E)): 60 of 75 in 15 groups
+(`autcands.txt`).
+
+## The test
+
+For a candidate E (not elementary abelian) that passes the existing chain test, before Aut(E):
+the characteristic subgroups of `FS38_CharList( E )`, together with Omega_1(X), Agemo_1(X) and the
+preimage of Z(E/X) for each X of that list, closed once under intersections and products; for each
+maximal chain 1 < E_1 < ... < E < of this poset, the elements of N_S(E) acting trivially on all
+factors.  If some n in N_S(E) \ E does, the candidate is rejected.  If not, Omega_1(E) is added
+(with its intersections and products with the subgroups before the closure) and the chains are
+searched again.
+
+Soundness: the automorphisms of a p-group acting trivially on all factors of a series of
+characteristic subgroups form a normal p-subgroup of Aut(E), so c_n lies in O_3(Aut(E)) and is
+not inner (E is centric).
+
+Same outcome: such a candidate also fails the radical test of `FS38_Cheap` (N_S(E)/E acts
+faithfully on E/Phi(E), tested before, so the image of c_n in GL(E/Phi(E)) is non-trivial and lies
+in O_3 of the image of Aut(E)).  So the kept candidates, and the line of every group, are the
+same with and without the test; only fewer automorphism groups are computed.
+
+## Files
+
+* `analysis_funcs.g`: the functions of the analysis (collecting the candidates that reach Aut(E),
+  their outcome, the lattice and chain versions of the test).
+* `autcands.txt`: the lattice version with a larger list on r4c4 u1, u100, u2345.
+* `whichextra.g`, `whichextra.txt`: which single kind of extra subgroup catches the radical
+  rejections (Omega, Agemo, Z(E/K) matter; centralisers, [X,E], centres do not).
+* `chains.txt`: maximal chains instead of the lattice of all covering pairs.
+* `variants.g`, `variants.txt`: variants V1 (no closure), V2 (closed once), V3 (with Omega_1(E))
+  and the staged V2 -> V3 that `scripts/radical_chains.g` uses, on r4c4 u1, u2345 and r3c4 u734,
+  u20: caught 35 of 50, 89 of 114, 30 of 30, 67 of 83 candidates that reach Aut(E), never a kept
+  one.
+* `ab_test.g`, `compare_ab.py`, `ab_false.txt`, `ab_true.txt`: the A/B test of Stage 1a itself
+  (`FS38_Cheap` with the (R3a) wrapper, as in the units) with the test switched off and on, on the
+  first groups of five parents of r4c4 and r3c4: the lines are compared without the time field.
+
+## A/B results (23 November 2026, about 21:00 UTC; `ab_summary.txt`)
+
+Main session under load (8-10 processes on 4 cores), so the times vary by about 10% between
+periods; the "off" and "on" runs were partly concurrent.
+
+* With the test restricted to |E| > 3^6 and |N_S(E):E| = 3 (`ab_true.txt`): r4c4 u1 region
+  -30%, u2345 region -11%, u100 and r3c4 u734 region within the noise (+7%, +9%; the restricted
+  test is rarely invoked there).  0 lines different.
+* The first, unrestricted version (`ab_true_v1.txt`, 194 groups): also 0 lines different, but
+  +4% at u2345: it bypassed the cache of |Aut(E)| for |E| <= 3^6 (`byshape.txt`).
+* Rank 6 (q9302, r6c3; `ab6_*.txt`): no effect (+2%, noise), 0 lines different.
+
+Deployed in `scripts/stage1a.g` on 23 November 2026, about 21:00 UTC.

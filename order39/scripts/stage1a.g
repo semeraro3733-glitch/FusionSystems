@@ -23,6 +23,11 @@ if FS38_FingerprintSets = fail or ForAny( [ 2 .. 6 ], n -> not IsBound( FS38_GLT
     Error( "Stage 1a: the look-up tables of order38/data were not read; the path /home/user/FusionSystems must exist (see scripts/restart.sh)" );
 fi;
 
+# a further radical test before Aut(E) for candidates of order > 3^6 with |N_S(E):E| = 3
+# (scripts/radical_chains.g, from 23 November 2026, about 21:00 UTC): the same outcome, fewer
+# automorphism groups (validation/radical_chains/)
+Read( FS39_Path( "scripts/radical_chains.g" ) );
+
 # rule (R3a) with the characteristic check (scripts/r3a_rule.g, from 23 November 2026)
 Read( FS39_Path( "scripts/r3a_rule.g" ) );
 

@@ -519,6 +519,9 @@ FS38_IsCharUnderAut := function( a, W )
     return ForAll( Concatenation( a.glAutos, a.agAutos ), f -> ForAll( GeneratorsOfGroup( W ), w -> ImagesRepresentative( f, w ) in W ) );
 end;
 
+# the hook for a further test of a candidate before Aut(E) (see FS38_Cheap; set by
+# ../order39/scripts/radical_chains.g); false: none
+if not IsBound( FS38_ExtraRadicalTest ) then FS38_ExtraRadicalTest := false; fi;
 FS38_Cheap := function( S )
     local Z, cands, seen, seenkeys, pcgsS, g, E, N, q, Q, type, Phi, pairs, C, res, charsE,
           charS, W, result, pre, a, t, elab, n, T, idx, t1, ok, asize, idE, key, rt;
@@ -637,6 +640,15 @@ FS38_Cheap := function( S )
         C := FS38_StabilityKernel( N, pairs, E );
         FS38_Timers.chain := FS38_Timers.chain + Runtime() - t; t := Runtime();
         if not IsSubset( E, C ) then continue; fi;
+        # an optional further test of the same kind before the automorphism group is computed
+        # (order 3^9, from 23 November 2026: FS38_ExtraRadicalTest of ../order39/scripts/
+        # radical_chains.g, the stability groups of more characteristic series of E).  It only
+        # rejects candidates which the radical test below rejects as well, so the outcome is the
+        # same; it saves the automorphism group of most of them.  Unbound here: no change.
+        if FS38_ExtraRadicalTest <> false then
+            if FS38_ExtraRadicalTest( N, E, charsE ) then FS38_Timers.chain := FS38_Timers.chain + Runtime() - t; continue; fi;
+            FS38_Timers.chain := FS38_Timers.chain + Runtime() - t; t := Runtime();
+        fi;
         FS38_Counts.chain := FS38_Counts.chain + 1;
         # (R2e) Aut(E) is not a 3-group (autpgrp), and the simple section
         # forced by a non-cyclic Out_S(E) must fit into Out(E).  |Aut(E)|

@@ -1,0 +1,13 @@
+# maximal chains vs lattice (chains in analysis_funcs.g)
+u1 parent 1: 10 groups, 50 candidates at the Aut step; outcomes rec(
+  kept := 10,
+  radical := 40 ); chains with the base list catch 0 (
+796 ms), with the extended list 35 (4604 ms); aut+radical 
+22546 ms; caught but kept (must be 0): 0
+u2345 parent 17848: 8 groups, 152 candidates at the Aut step; outcomes rec(
+  ("aut 3-group") := 5,
+  divisor := 112,
+  kept := 5,
+  radical := 30 ); chains with the base list catch 0 (
+2362 ms), with the extended list 118 (7966 ms); aut+radical 
+17459 ms; caught but kept (must be 0): 0

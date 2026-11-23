@@ -1,0 +1,13 @@
+r4c4.p1         120 groups: off 2.58 s, on 1.81 s per group (-30%)
+r4c4.p17848      60 groups: off 3.90 s, on 3.46 s per group (-11%)
+r4c4.p1083       60 groups: off 1.87 s, on 2.00 s per group (+7%)
+r3c4.p14404     120 groups: off 2.60 s, on 2.77 s per group (+6%)
+all 360 groups: off 2.69 s, on 2.44 s per group (-9%); 0 lines different
+v1 (unrestricted): r4c4.p1         120 groups: off 2.58 s, on 1.92 s per group (-26%)
+v1 (unrestricted): r4c4.p17848      60 groups: off 3.90 s, on 4.07 s per group (+4%)
+v1 (unrestricted): r4c4.p1083       20 groups: off 1.93 s, on 2.35 s per group (+22%)
+v1 (unrestricted): all 200 groups: off 2.91 s, on 2.61 s per group (-10%); 0 lines different
+rank 6: q9302            20 groups: off 5.64 s, on 5.78 s per group (+3%)
+rank 6: r6c3.p36         20 groups: off 4.10 s, on 4.14 s per group (+1%)
+rank 6: r6c3.p46          1 groups: off 5.87 s, on 6.77 s per group (+15%)
+rank 6: all 41 groups: off 4.89 s, on 5.01 s per group (+2%); 0 lines different

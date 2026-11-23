@@ -20,9 +20,13 @@ for j in $(seq 1 "$NU"); do
   fi
 done
 if [ $((ND + NH)) -ne "$NU" ]; then echo "$FAM: only $ND + $NH (helper) of $NU units done"; exit 1; fi
-cat "$OUTD"/u*_codes.txt | sort -u | sort -t';' -k1,1n > "$DIR/data/groups/$FAM.txt.tmp" && mv "$DIR/data/groups/$FAM.txt.tmp" "$DIR/data/groups/$FAM.txt"
-# the survivors of a rerun need their codes too (not produced by the reruns): stop if there are any
-if awk -F';' '$2 == "survive"' "$RER" | grep -q .; then echo "$FAM: survivors in $RER, add their codes by hand"; exit 1; fi
+# the survivors of a rerun need their codes too (not produced by the reruns): they are taken from
+# data/stage1a/<family>_reruns_codes.txt (same format as the u<j>_codes.txt files, written by hand);
+# stop if one is missing
+RERC="$DIR/data/stage1a/${FAM}_reruns_codes.txt"; touch "$RERC"
+cat "$OUTD"/u*_codes.txt "$RERC" | sort -u | sort -t';' -k1,1n > "$DIR/data/groups/$FAM.txt.tmp" && mv "$DIR/data/groups/$FAM.txt.tmp" "$DIR/data/groups/$FAM.txt"
+miss=$(awk -F';' 'FILENAME == ARGV[1] { c[$1] = 1; next } $2 == "survive" && !($1 in c) { print $1 }' "$DIR/data/groups/$FAM.txt" "$RER")
+if [ -n "$miss" ]; then echo "$FAM: survivors in $RER without a code (add them to $RERC): $miss"; exit 1; fi
 zcat "$OUTD"/u*.txt.gz | awk -F';' 'FILENAME == ARGV[1] { rer[$1] = $0; next } $2 == "error" && ($1 in rer) { $0 = rer[$1] } $2 != "reject"' "$RER" - \
   | sort -t';' -k1,1n > "$DIR/data/stage1a/$FAM.txt.tmp" && mv "$DIR/data/stage1a/$FAM.txt.tmp" "$DIR/data/stage1a/$FAM.txt"
 NG=$(zcat "$OUTD"/u*.txt.gz | wc -l)
