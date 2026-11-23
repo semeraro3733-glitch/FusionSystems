@@ -58,6 +58,33 @@ p-class 2 (`pclass2/notes.md`, fibre products of Lemma 8): |N~| = 9: 1566 of 156
 
 Log (most recent first):
 
+* 23 November, 14:55 UTC.  **A new exclusion in Stage 2 for cyclic Out_S(P) of order 9; the failed
+  groups retried.**
+  * r3c5.3034 and .3076 had stopped at the 3 GB limit of Stage 2.  A retry of 3034 with 7 GB ran out
+    as well, in the automizer candidates of its class of order 3^7, P = 3^{1+4}_+ x 3^2, with
+    Out_S(P) cyclic of order 9.
+  * Lemma l:c9 of the addendum: a subgroup of GL_n(3), n <= 6, with a cyclic Sylow 3-subgroup of
+    order 9 and a strongly 3-embedded subgroup has n = 6, and the generator is a single Jordan
+    block.  Out_F(P) acts faithfully on P/Phi(P), so a non-abelian candidate whose Out_S(P) is
+    cyclic of order 9 and does not act on P/Phi(P) (dimension <= 6) as a single block J_6 is not
+    essential.
+    * Here the generator acts as J_5 + J_1, so the class is excluded.
+    * Stage 2 now applies this (`FS39_CyclicJordanExcluded` in `scripts/transvection.g`, switch
+      `FS39_USE_CYCLIC9`, on by default since 14:50 UTC).
+    * On the 18 groups with fusion systems no candidate has this type, so nothing changes there
+      (`validation/cyclic9/`).
+  * Result: r3c5.3034 and .3076 have 0 systems, 32 s each.
+  * r6c3.51039 (Stage 1a error at the memory limit) and .51133 (Stage 1a timeout after 2400 s):
+    * Deferring Aut(E) of the large candidates gives no decision: both survive with deferred
+      candidates.
+    * They now run with the full Stage 1a and 7 GB, then Stage 2 if they survive.  q9302.1069 needed
+      764 s in the same situation.
+  * r5c4.37381 (a fifth Stage 2 timeout of helper B, the same shape as 43390): 0 systems, 112 s here.
+  * Publishing: every push is now followed by the merge through the API (`scripts/publish.sh`), as
+    asked.  The only open pull requests are #11 and #12, from the old helper branches of 18 November.
+    Their contents were imported then, so they are superseded; closing them needs the user (the
+    permission system refused it here).
+
 * 23 November, 13:55 UTC.  **The check of the earlier (R3a) rejections is finished here: none has
   to be undone** (`validation/r3a_char/results.txt`).
   * 4735 groups held here: the fibre enumeration (4127), Stage 1b of pc2fibre (353), the starts of
