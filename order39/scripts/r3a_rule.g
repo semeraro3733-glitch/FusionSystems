@@ -14,7 +14,7 @@
 ##  goes on with this candidate (to Stage 1b and Stage 2, which close the
 ##  candidates under Aut(S)).  The line of a group is unchanged when E is
 ##  characteristic.  The rejections by (R3a) made before (from 23 November
-##  2026, 10:45 UTC on, this file is read) are checked by scripts/r3a_check.g.
+##  2026, about 10:00 UTC on, this file is read) are checked by scripts/r3a_check.g.
 ##
 ##  This file is read after reduce.g by scripts/stage1a.g, scripts/stage2.g,
 ##  scripts/stage1b.g, and by scripts/pattern32.g and scripts/pclass2_filter.g.

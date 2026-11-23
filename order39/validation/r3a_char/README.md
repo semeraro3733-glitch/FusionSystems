@@ -1,7 +1,7 @@
 # Rule (R3a) for the order 3^9: is the single candidate characteristic?
 
 Started 23 November 2026, 09:45 UTC.  Scripts: `scripts/r3a_check.g` (the check),
-`scripts/r3a_rule.g` (the rule as applied from 23 November 2026, 10:45 UTC on),
+`scripts/r3a_rule.g` (the rule as applied from 23 November 2026, about 10:00 UTC on),
 `scripts/r3a_scan.py` and `scripts/r3a_units.sh` (the check for the units of a family).
 
 ## The question
@@ -27,20 +27,25 @@ Aut(S) and the automorphism groups of the proto-essential overgroups (`FS_Gautam
 ## Files
 
 One line per group: `label;R3a;characteristic|NOT characteristic;|E|;|S:E|;rule;ms` (rule: `1a`,
-`pattern32` or `pclass2`; the lines written by the first version, before 10:30 UTC, have no rule
+`pattern32` or `pclass2`; the lines written by the first version, before 09:50 UTC, have no rule
 field and are all of rule `1a`), or `label;not R3a now;<status>;<reason>;ms` when the outcome
 recomputed now is different (for old lines of the fibre enumeration, from before the candidate
 restriction of 18 November, the group is now rejected earlier by (R3)).
 
 * `test.txt`, `fibre_test.txt`: first tests (q9302, r6c3, r3c4; fibre products n = 2 .. 5).
-* `q9302.txt`, `r3c4.txt`: the groups rejected by (R3a) in Stage 1a (q9302 parts so far; the 38
-  units of r3c4 held here).
-* `stage2_pc2fibre.txt`, `stage2_r3c4.txt`, `stage2_r4c5.txt`: groups rejected by (R3a) at the start
-  of Stage 2 (`logs/stage2_*.log`).
+* `q9302.txt`: the groups of q9302 rejected by (R3a) in Stage 1a (the parts done so far).
+* `r3c4_1a.txt`, `r3c4_2.txt`, `r4c5_2.txt`: groups of r3c4 rejected by (R3a) in Stage 1a (the 38
+  units held here) and at the start of Stage 2, and the one group of r4c5 (start of Stage 2), in
+  the naming of `scripts/r3a_units.sh` (`<family>_1a.txt`, `<family>_2.txt`).
+* `stage2_pc2fibre.txt`: groups of pc2fibre rejected by (R3a) at the start of Stage 2
+  (`logs/stage2_*.log`).
 * `stage1b_pc2fibre.txt`: groups of `pc2fibre` rejected by (R3a) in the filters of Stage 1b
   (`pclass2/fibre/pc2fibre_stage1b.txt`).
 * `fibre.txt`: the fibre products rejected by (R3a) in `pclass2/fibre/n*.txt` (labels
   `n:P:R:M:eps:m`, `fibre_specs.py`, `fibre_specs.g`, `run_fibre.g`).
-* `<family>_1a.txt`, `<family>_2.txt`: written by `scripts/r3a_units.sh` (helpers and later runs).
+* `helper_<family>_<date>.txt`: the results the helper sessions sent (they run
+  `scripts/r3a_units.sh` on their units).
+* `unique_check.g`, `unique_check.log`: a check of the cheap test of `scripts/r3a_rule.g`
+  (`FS39_UniqueByInvariants`) against the automorphism group, on groups of order 3^6 and 3^7.
 
 The summary is in `results.txt` when the checks are finished.

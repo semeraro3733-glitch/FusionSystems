@@ -58,7 +58,7 @@ p-class 2 (`pclass2/notes.md`, fibre products of Lemma 8): |N~| = 9: 1566 of 156
 
 Log (most recent first):
 
-* 23 November, 10:55 UTC.  **Rule (R3a) now needs a characteristic candidate; the earlier
+* 23 November, 10:07 UTC.  **Rule (R3a) now needs a characteristic candidate; the earlier
   rejections by (R3a) are being checked.**
   * The rule.  Stage 1a rejects a group whose only candidate essential subgroup E is normal in S
     (rule (R3a)).  The filters of `scripts/pattern32.g` and `scripts/pclass2_filter.g` (fibre
@@ -70,7 +70,7 @@ Log (most recent first):
     * For the order 3^9 this had not been checked.
   * The fix.  If E is characteristic in S, the rejection is rule (R3) with W = E, which needs no
     closure.
-    * From 10:45 UTC the rule keeps a rejection only then (`scripts/r3a_rule.g`, read by
+    * From about 10:00 UTC the rule keeps a rejection only then (`scripts/r3a_rule.g`, read by
       `stage1a.g`, `stage1b.g`, `stage2.g` and the filters).  Otherwise the group goes on to
       Stage 1b and Stage 2.
     * The lines of groups with a characteristic E are unchanged.
