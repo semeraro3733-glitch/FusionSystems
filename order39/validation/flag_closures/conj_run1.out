@@ -1,0 +1,13 @@
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/scripts/r3a_rule.g:86
+        r := FS39_CheapPlain( S );
+             ^^^^^^^^^^^^^^^
+#I  outdata_smaller.g: Out(P) through a representation of degree 2187 instead of 6309 (|Out(P)| = 1934003081088)
+#I  FS38_LayerClosures: the layer action is not faithful on Out(P)/O_3 (1213056 vs 44928)
+#I  FS39_FlagClosures: |Out(P)| = 1934003081088, |O_3| = 43046721, layers of dimensions [ 3, 1, 1, 1 ], |Out(P)/O_3| = 44928: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (2863 ms)
+#I  FS39_FlagClosures: |Out(P)| = 1934003081088, |O_3| = 43046721, layers of dimensions [ 3, 1, 1, 1 ], |Out(P)/O_3| = 44928: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (3331 ms)
+#C r4c4.14062291 |P| = 6561, |Out(P)| = 1934003081088: cosets [ 3, 24 ] (
+2884 ms), elements [ 3, 24 ] (3350 ms): true
+#I  outdata_smaller.g: Out(P) through a representation of degree 972 instead of 2184 (|Out(P)| = 618880985948160)
+GL(2,3), t of type [ 1 ]false
+GL(2,3), type [ 1 ]: 2 closures (lattice), orders [ [ 3, 1 ], [ 24, 1 ] ]
