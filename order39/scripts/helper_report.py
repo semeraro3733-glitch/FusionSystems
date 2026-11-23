@@ -12,7 +12,8 @@ checks and records it (scripts/ingest_report.py, data/helpers/<family>.txt) and 
 
 A report holds the records of the finished work of the family (from the files of this checkout)
 which were not in a report numbered <= k (the main session passes the number of the last report it
-has recorded, so a lost report is sent again), at most MAXBYTES bytes (environment, default 30000):
+has recorded, so a lost report is sent again), at most MAXBYTES bytes (environment, default 30000;
+the report stops at the first record that does not fit, the rest follows in the next report):
 
   A <j> <n> <nsurv> <nerr> <h1a> <survivors>  unit j (scripts/units.py) finished in Stage 1a:
                                               n groups, nsurv lines "survive", nerr lines "error",
@@ -125,7 +126,9 @@ def main():
     body = []; keys = []; size = len(head) + 80; pending = 0
     for k, l in records(d, fam):
         if k in known: continue
-        if size + len(l) + 1 > maxbytes:
+        # stop at the first record that does not fit: the records of a unit come in the order A, B,
+        # S, and a B or S record must not be sent before the A record of its unit (23 November 2026)
+        if pending or size + len(l) + 1 > maxbytes:
             pending += 1; continue
         body.append(l); keys.append(k); size += len(l) + 1
     if pending:
