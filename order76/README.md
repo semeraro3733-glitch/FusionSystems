@@ -59,14 +59,18 @@ computation):
   subgroups are A (in 54 of the 79 systems; O^{7'}(Aut_F(A)) is A_7 on its
   5-dimensional module in 27 of them and L_2(7) on the 5-dimensional
   module L(4) in the other 27) and subgroups of order 7^2 or 7^{1+2}_+ not
-  contained in A, with O^{7'}(Out_F(E)) = SL_2(7).  The systems nos. 25,
-  42, 57, 73 of `RESULTS.md` (Aut_F(A) = C_k x S_7 for k = 1, 2, 3, 6 and one
-  S-class of essential subgroups of order 7^2 with Out_F(E) = SL_2(7).k)
-  have the shape of the systems of PSL_7(q), 7 || q - 1, and of its
-  extensions by field and graph automorphisms.  The list was not compared
-  with the classifications of Craven, Oliver and Semeraro (an abelian
-  subgroup of index p) and of Grazian and Parker (maximal class), to which
-  these systems belong, and the groups were not constructed.
+  contained in A, with O^{7'}(Out_F(E)) = SL_2(7).  Realizability (settled for the addendum, Proposition 5.1 there): the
+  Sylow 7-subgroup of PSL_7(8) is this group, and for every u in S \ A the
+  preimage of <u, Z(S)> in SL_7(8) is extraspecial (`scripts/psl78_sylow.g`,
+  `data/psl78_sylow.txt`), so all seven S-classes of subgroups V = <u>Z(S)
+  are essential in PSL_7(8) (class C_6 normalizers 7^2:SL_2(7)).  Hence the
+  fusion systems of PSL_7(8).k, k = 1, 2, 3, 6, are nos. 2, 29, 50, 69 of
+  `RESULTS.md` (Aut_F(A) = C_k x S_7 and all seven V-classes essential; the
+  earlier guess nos. 25, 42, 57, 73, with a single V-class, was wrong).  The
+  strongly closed subgroups of all 79 systems (`scripts/strongly_closed_794.g`,
+  `data/strongly_closed_794.txt`) are 1 and S, except in nos. 27, 47, 62, 78
+  (a non-abelian maximal subgroup of S as well); with the simple groups with
+  such Sylow 7-subgroups this shows that the other 75 systems are exotic.
 * **262** (7^{1+2}_+ x 7^{1+2}_+ = S_1 x S_2): every essential subgroup is of
   the form E x S_2 or S_1 x E with E of order 7^2 (isomorphic to
   7^2 x 7^{1+2}_+), and O^{7'}(Out_F(E x S_2)) = SL_2(7).  The 13 systems
