@@ -1,8 +1,9 @@
 #############################################################################
 ##
 ##  outdata_smaller.g   Out(P) through a smaller permutation representation of
-##                      the model of Aut(P) (23 November 2026; not a default,
-##                      read after scripts/stage2.g for single groups).
+##                      the model of Aut(P) (23 November 2026; read by
+##                      scripts/stage2.g, on by default since 23 November 2026,
+##                      05:00 UTC, FS39_USE_OUTDATA_SMALLER).
 ##
 ##  FS_OutData( P ) (package FusionSystems, lib/candidates.gi) forms Out(P) as
 ##  the image of NaturalHomomorphismByNormalSubgroup( model, Inn(P) ).  For the
@@ -21,7 +22,8 @@
 ##  representation of Mbar, so the results of Stage 2 do not change.
 ##
 if not IsBound( FS39_OUTDATA_DEGREE ) then FS39_OUTDATA_DEGREE := 1000; fi;
-FS39_OutDataPackage := FS_OutData;
+# (the package version is kept once, so that reading this file twice does not wrap the override in itself)
+if not IsBound( FS39_OutDataPackage ) then FS39_OutDataPackage := FS_OutData; fi;
 MakeReadWriteGlobal( "FS_OutData" );
 FS_OutData := function( P )
     local h, iso, M2, q2, gens, q;

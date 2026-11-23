@@ -43,6 +43,12 @@ end;
 # r7c3_notes.md); set FS39_USE_UTEST := false before reading this file to switch it off
 Read( FS39_Path( "scripts/utest.g" ) );
 if not IsBound( FS39_USE_UTEST ) then FS39_USE_UTEST := true; fi;
+# Out(P) through a smaller permutation representation of the model of Aut(P) when the model has
+# degree above 1000 (scripts/outdata_smaller.g; the package's natural homomorphism did not finish
+# for pc2fibre.235, .1750, .1855, .1920); on by default since 23 November 2026, 05:00 UTC; set
+# FS39_USE_OUTDATA_SMALLER := false before reading this file to switch it off
+if not IsBound( FS39_USE_OUTDATA_SMALLER ) then FS39_USE_OUTDATA_SMALLER := true; fi;
+if FS39_USE_OUTDATA_SMALLER then Read( FS39_Path( "scripts/outdata_smaller.g" ) ); fi;
 if not IsBound( FS39_UResult ) then FS39_UResult := fail; fi;
 
 # For the check of incomplete results in FS39_Stage2: the automizer candidates
