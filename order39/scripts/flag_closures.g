@@ -30,6 +30,13 @@
 ##  and lifted through R by FS_LiftClosures with psi in place of the natural
 ##  homomorphism (it only needs a homomorphism with kernel R).
 ##
+##  Lift by elements (23 November 2026, FS39_FLAG_CONJ, see FS39_FlagLift):
+##  when |R : C_R(Dt)| is huge (r5c4.189: 3^15 cosets for each of two
+##  conjugates of t) and C_R(Dt) small, the complements are found from the
+##  elements of the coset n0 C_R(Dt) over psi(t) instead of the cosets
+##  (validation/flag_closures/results.txt: the same closures on 17 candidates;
+##  r5c4.189 in 53 s instead of 65 minutes).
+##
 ##  Returns fail when the conditions do not hold (then the other methods are
 ##  used as before).
 ##
@@ -40,7 +47,7 @@ if not IsBound( FS39_USE_FLAG ) then FS39_USE_FLAG := true; fi;
 if not IsBound( FS39_FLAG_DEBUG ) then FS39_FLAG_DEBUG := false; fi;
 # the lift by elements (FS39_FlagLift, 23 November 2026): used when the coset method would test more
 # than FS39_FLAG_CONJ_MINCOSETS cosets and C = C_R(Dt) has at most FS39_FLAG_CONJ_MAXC elements
-if not IsBound( FS39_FLAG_CONJ ) then FS39_FLAG_CONJ := false; fi;   # (off until validated)
+if not IsBound( FS39_FLAG_CONJ ) then FS39_FLAG_CONJ := true; fi;   # (on since 23 November 2026, about 23:45 UTC: validation/flag_closures/conj_run1.out)
 if not IsBound( FS39_FLAG_CONJ_MINCOSETS ) then FS39_FLAG_CONJ_MINCOSETS := 20000; fi;
 if not IsBound( FS39_FLAG_CONJ_MAXC ) then FS39_FLAG_CONJ_MAXC := 100000; fi;
 if not IsBound( FS39_FLAG_CONJ_MAXORBIT ) then FS39_FLAG_CONJ_MAXORBIT := 2000000; fi;

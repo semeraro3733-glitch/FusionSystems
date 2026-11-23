@@ -56,3 +56,20 @@
 #   r4c4.14062831 rc=0 r4c4.14062831;0;385257; Sun Nov 22 03:56:14 UTC 2026 (flag_closures.g)
 #   r4c4.14062836 rc=0 r4c4.14062836;0;550143; Sun Nov 22 04:08:22 UTC 2026 (flag_closures.g)
 #   r4c4.14062843 rc=0 r4c4.14062843;0;862589; Sun Nov 22 04:27:15 UTC 2026 (flag_closures.g)
+
+# The lift by elements (FS39_FlagLift, switch FS39_FLAG_CONJ; 23 November 2026)
+# A coset C r (C = C_R(Dt)) passes the coset test iff n = t_j^(r^-1) lies in N = N_OK(Dt); such n lie in
+# the coset n0 C of C in N over psi(t_j), and two of them give the same C_R(t_j)-orbit of cosets iff they
+# are conjugate under C.  So the C-orbits on n0 C are tested for R-conjugacy to t_j, by a look-up in the
+# class of t_j under R (enumerated breadth first with conjugating elements).  Used when the coset method
+# would test more than FS39_FLAG_CONJ_MINCOSETS = 20000 cosets and |C| <= FS39_FLAG_CONJ_MAXC = 10^5.
+# conj_check.g / conj_run1.g, output conj_run1.out (both methods on every candidate where the flag method
+# applies, the element method forced with FS39_FLAG_CONJ_MINCOSETS := 0; closures compared up to
+# conjugacy under C_{Out(P)}(t)):
+#   17 candidates in 10 groups (r4c4.14062291, r4c5.17736, .885, .1282, .18990, .211, .883, .18167, .18074,
+#   r6c4.70): the same closures in all 17 (coset method 45.5 s in all, element method 30.3 s; r4c5.885 and
+#   .883, candidates 3^8: 10 s -> 0.3-0.5 s).
+#   r5c4.189 (candidate 3^8, |O_3(Out(P))| = 3^20, |R : C| = 3^15, |C| = 3^5, 51 C-orbits): element method
+#   27 s for the closures; Stage 2 end to end 53 s, 0 systems (stage2_r5c4.189new*.log/txt here), as the
+#   coset method (3926 s, logs/stage2_r5c4.189*).
+# Switched on by default on 23 November 2026, about 23:45 UTC.
