@@ -1,0 +1,20 @@
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/r3a_rule.g:86
+        r := FS39_CheapPlain( S );
+             ^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in validation/r3a_char/unique_check.g:\
+17
+                                                   v -> PcElementByExponents( \
+Pcgs( V ), List( v, IntFFE ) ) ) ) );
+                                                                              \
+      ^
+Syntax warning: Unbound global variable in validation/r3a_char/unique_check.g:\
+19
+            c := ForAll( GeneratorsOfGroup( A ), a -> Image( a, N ) = N );
+                                                                ^
+Syntax warning: Unbound global variable in validation/r3a_char/unique_check.g:\
+19
+            c := ForAll( GeneratorsOfGroup( A ), a -> Image( a, N ) = N );
+                                                                      ^
+unique & char 598, unique & NOT char (must be 0) 0, inconclusive & char 
+2459, inconclusive & not char 11674
