@@ -70,6 +70,10 @@ about 21:00 UTC; the helpers were told to take the files for their next units.
 * Helper B took the files at 21:17 UTC (units started afterwards use the new code) and checked
   independently against its stored lines: r5c4 u1, indices 1-42: 0 of 42 lines differ, CPU 184.6 s
   -> 125.3 s (-32%); r4c4 u2, indices 3001-3040: 0 of 40 lines differ, 92.1 s -> 65.2 s (-29%).
+* Helper C took the files at 21:24 UTC (its checkout has `scripts/r3a_rule.g`), after its own A/B
+  test on 297 groups of its range (u4499, u4517, u4519, u4525, u4526): 0 lines differ; the test was
+  called 441 times and rejected 239 candidates; CPU per group 1.07 s -> 0.97 s (-10%; per unit +1%
+  to -18%).  Its first unit with the new code is u4489.
 * Helper A stays on its current code (outcome identical; the gain near r3c4 u734 is negligible,
   and its workers run from a clone that must stay unchanged).
 * Note: the new `scripts/stage1a.g` also reads `scripts/r3a_rule.g` (the (R3a) rule with the
