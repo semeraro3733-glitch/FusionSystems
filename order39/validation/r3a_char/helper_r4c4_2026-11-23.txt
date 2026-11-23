@@ -11,3 +11,8 @@
 14064972;R3a;characteristic;729;27;pattern32*;4428
 14140746;R3a;characteristic;729;27;pattern32*;3315
 14140758;R3a;characteristic;729;27;pattern32*;3080
+# Round 12 (helper C, 19:39 UTC, before report seq=12): scripts/r3a_units.sh 4 4, units u4497-u4950:
+r4c4: (R3a) in Stage 1a 0 groups (0 to check), at the start of Stage 2 8 groups (0 to check)
+validation/r3a_char/r4c4_2.txt: 8 characteristic, 0 NOT characteristic, 0 not R3a now (0 survive), 0 errors
+# Helper B (r4c4 from u1 since 18:03 UTC, no unit finished yet), 19:39 UTC:
+r4c4: (R3a) in Stage 1a 0 groups (0 to check), at the start of Stage 2 0 groups (0 to check)

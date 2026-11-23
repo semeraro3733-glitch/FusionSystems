@@ -11,3 +11,8 @@ seq=10 since=9 helper=B time=2026-11-23T01:37Z lines=22 sha=242f5ba98174bedf rec
 seq=11 since=10 helper=B time=2026-11-23T10:13Z lines=39 sha=2fa5f0c0438b8b8c records=36 new=36 compared=2 recorded=2026-11-23T10:32Z
   P S 28: Stage 2 result of 82787 (k = 0) computed by the main session (timeout here, see the I record); the other 14 Stage 1b survivors of u28 computed here
   P S 23: Stage 2 result of 68635 (k = 0) computed by the main session (timeout here, see the I record); the other 3 Stage 1b survivors of u23 computed here
+seq=12 since=11 helper=B time=2026-11-23T19:39Z lines=38 sha=e667c2a4bbaa19e5 records=33 new=33 compared=7 recorded=2026-11-23T19:47Z
+  P S 15: Stage 2 result of 43390 (k = 0) computed by the main session (timeout here, see the I record); the other 6 Stage 1b survivors of u15 computed here
+  P S 12: Stage 2 result of 33263 (k = 0) computed by the main session (timeout here, see the I record); the other 3 Stage 1b survivors of u12 computed here
+  P S 11: Stage 2 results of 32065 and 32660 (k = 0, 0) computed by the main session (timeouts here, see the I records); the other 9 Stage 1b survivors of u11 computed here
+  P S 13: Stage 2 results of 37381, 37414 and 37454 (k = 0, 0, 0) computed by the main session (timeouts here, see the I records); the other 11 Stage 1b survivors of u13 computed here
