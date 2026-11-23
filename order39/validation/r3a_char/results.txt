@@ -1,0 +1,50 @@
+Rule (R3a) for the order 3^9: the check of the earlier rejections, 23 November 2026
+==================================================================================
+
+(Background and file formats: README.md in this directory.)  For every group rejected by (R3a)
+("a single candidate essential subgroup, normal in S" in Stage 1a; "a single candidate is left,
+normal in S (R3a)" in the filters of pattern32.g / pclass2_filter.g) the outcome was recomputed
+without the new check (FS39_R3aFinal) and the remaining candidate E tested for being characteristic
+in S (scripts/r3a_rule.g: first the invariant test, then generators of Aut(S) from AutPGrp).
+
+Held here (finished 23 November 2026, 13:51 UTC):
+
+  source                                          groups   E charact.   now rejected     NOT char. / survive
+                                                                         earlier by (R3)
+  fibre enumeration, pclass2/fibre/n*.txt          4127      1442          2685              0 / 0
+     (fibre.txt 4119 + fibre_test.txt 8; E of order 6561 = index 3 in all 1442; rule pattern32 1419+8,
+      Stage 1a 15)
+  Stage 1b of pc2fibre (filters)                    353       353             0              0 / 0
+  starts of Stage 2 (logs/stage2_*.log)              33        33             0              0 / 0
+     (pc2fibre 9: stage2_pc2fibre.txt; r3c4 23: r3c4_2.txt; r4c5 1: r4c5_2.txt)
+  Stage 1a, r3c4 (the 38 units held here)           179       179             0              0 / 0
+     (r3c4_1a.txt, E of order 729 = index 27)
+  Stage 1a, q9302 (the parts done by 09:45 UTC)      42        42             0              0 / 0
+     (q9302.txt 39 + test.txt 3; q9302.842 and .846 stopped at 4 GB in AutPGrp and were settled by
+      the invariant test; the old error line of 842 is followed by its result)
+  Stage 1a, r6c3 (54133, test.txt)                    1         1             0              0 / 0
+  total here                                       4735      2050          2685              0 / 0
+
+  The "now rejected earlier" lines are old lines of the fibre enumeration (from before the restriction
+  of the candidates of 18 November): Stage 1a now rejects these groups by (R3) or (R3') (a
+  characteristic subgroup of order 3, 9, 2187 or 6561 in all candidates), which needs no closure.
+
+Helper sessions (scripts/r3a_units.sh in their checkouts; helper_<family>_2026-11-23.txt):
+
+  r3c4 (A): Stage 1a 217, start of Stage 2 29: all characteristic
+  r4c4 (C): Stage 1a 0 (424 units), start of Stage 2 8: all characteristic
+  r5c4 (B): none (164 units)
+
+So no rejection by (R3a) found so far needs to be undone: in every case the single candidate is
+characteristic in S, and the rejection is rule (R3) with W = E.
+
+Still to be checked: the (R3a) rejections written by processes started before the rule change
+(about 10:00 UTC): the q9302 Stage 1a workers (data/stage1a/q9302_part*.txt, lines after the 42
+above) and the r6c3 units u1, u2 (work/r6c3/u*.txt) -- to be done when they finish (scripts/
+r3a_units.sh 6 3; FS39_R3aCheckNamed for q9302); and the helpers' future units (they run
+scripts/r3a_units.sh before each report).  Processes started after the change apply the rule with
+the check themselves (scripts/r3a_rule.g).
+
+The invariant test (FS39_UniqueByInvariants) was checked against Aut(S) on groups of order 3^6 and
+3^7 (unique_check.g, unique_check.log): 598 subgroups found unique are all characteristic, 0 false
+positives; 14133 inconclusive (then AutPGrp decides).
