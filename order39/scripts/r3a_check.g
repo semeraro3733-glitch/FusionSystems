@@ -75,9 +75,14 @@ FS39_R3aFinalPlain := function( S )
         if r.reason = FS39_R3aReason then return rec( status := "reject", reason := r.reason, r3a := true, rule := "1a", E := r.cands[1].E ); fi;
         return rec( status := "reject", reason := r.reason, r3a := false );
     fi;
-    if IsBound( FS39_Pattern32Filter ) and IsBound( FS39_PClass2Filter ) then
-        filts := [ FS39_Pattern32Filter, FS39_PClass2Filter ]; names := [ "pattern32", "pclass2" ];
-        for i in [ 1, 2 ] do
+    # each filter that is loaded (a helper checkout may have scripts/pattern32.g without
+    # scripts/pclass2_filter.g; the families of the helpers have p-class 4, where the second one
+    # does nothing)
+    filts := []; names := [ "pattern32", "pclass2" ];
+    if IsBound( FS39_Pattern32Filter ) then filts[1] := FS39_Pattern32Filter; fi;
+    if IsBound( FS39_PClass2Filter ) then filts[2] := FS39_PClass2Filter; fi;
+    if Length( filts ) > 0 then
+        for i in Filtered( [ 1, 2 ], j -> IsBound( filts[j] ) ) do
             f := filts[i]( S, r );
             if f <> fail then
                 if f.status = "reject" then
@@ -141,11 +146,42 @@ FS39_R3aCheckFamily := function( r, c, idxs, outfile )
     BreakOnError := old;
 end;
 
+# the codes of the Stage 1a survivors of a family run in units: the files
+# data/stage1a/<family>/u*_codes.txt (index;order of the parent;number of the parent;age;code).
+# (FS39_ReadFamily prefers data/groups/<family>.txt, which in a helper checkout is a working file of
+# the Stage 1b/2 follow-up with the groups of its current step only.)
+FS39_R3aUnitCodes := function( r, c )
+    local name, dir, res, f, line, w;
+    name := FS39_FamilyName( r, c );
+    dir := FS39_Path( "data/stage1a/", name );
+    res := [];
+    if not IsDirectoryPath( dir ) then return res; fi;
+    for f in Filtered( DirectoryContents( dir ), f -> Length( f ) > 10 and f{[ Length( f ) - 9 .. Length( f ) ]} = "_codes.txt" ) do
+        for line in SplitString( StringFile( Concatenation( dir, "/", f ) ), "\n" ) do
+            w := SplitString( line, ";" );
+            if Length( w ) >= 5 and Int( w[1] ) <> fail then
+                res[ Int( w[1] ) ] := rec( idx := Int( w[1] ), code := Int( w[5] ) );
+            fi;
+        od;
+    od;
+    return res;
+end;
+
 FS39_R3aCheckNamed := function( name, idxs, outfile )
     local fam, idx, S, old;
-    if IsList( name ) and not IsString( name ) then fam := FS39_ReadFamily( name[1], name[2] ); else fam := FS39_ReadFamily( name, 0 ); fi;
+    if IsList( name ) and not IsString( name ) then
+        fam := FS39_R3aUnitCodes( name[1], name[2] );
+        # a family without unit files (run in one piece): its family file
+        if Length( fam ) = 0 then fam := FS39_ReadFamily( name[1], name[2] ); fi;
+    else
+        fam := FS39_ReadFamily( name, 0 );
+    fi;
     old := BreakOnError; BreakOnError := false;
     for idx in idxs do
+        if not IsBound( fam[ idx ] ) then
+            FS39_AppendLine( outfile, Concatenation( String( idx ), ";error;no code for this group" ) );
+            continue;
+        fi;
         S := PcGroupCode( fam[ idx ].code, FS39_ORDER );
         FS39_R3aCheckOne( String( idx ), S, outfile );
     od;
