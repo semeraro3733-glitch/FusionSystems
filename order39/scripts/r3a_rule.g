@@ -27,9 +27,51 @@ if not IsBound( FS39_R3A_CHECK ) then FS39_R3A_CHECK := true; fi;
 # the automorphism group of autpgrp, kept here so that a later replacement of the global
 # (scripts/cheap_defer.g defers Aut(E) of large candidates) cannot reach this test
 if not IsBound( FS39_AutPGroupOriginal ) then FS39_AutPGroupOriginal := AutomorphismGroupPGroup; fi;
+# A cheap sufficient condition, tried first (AutomorphismGroupPGroup needs more than 4 GB for some
+# groups of rank 6): if E contains Phi(S), with |S:E| <= 9, and no other subgroup M of S containing
+# Phi(S) with |S:M| = |S:E| has the same values of the invariants below (all defined by S and M
+# alone, so preserved by Aut(S)), then Aut(S) fixes E.  Returns true, or fail if it does not apply.
+FS39_PairInvariants := [
+    function( S, M ) return Size( Centre( M ) ); end,
+    function( S, M ) return Size( DerivedSubgroup( M ) ); end,
+    function( S, M ) return Size( Intersection( Centre( M ), Centre( S ) ) ); end,
+    function( S, M ) return Size( FrattiniSubgroup( M ) ); end,
+    function( S, M ) return Exponent( M ); end,
+    function( S, M ) return NilpotencyClassOfGroup( M ); end,
+    function( S, M ) return Size( Centralizer( S, M ) ); end,
+    function( S, M ) return Size( Agemo( M, 3 ) ); end,
+    function( S, M ) return Size( Omega( M, 3 ) ); end,
+    function( S, M ) return Size( Centre( DerivedSubgroup( M ) ) ); end,
+    function( S, M ) return Collected( List( ConjugacyClasses( M ), c -> [ Order( Representative( c ) ), Size( c ) ] ) ); end ];
+FS39_UniqueByInvariants := function( S, E )
+    local P, hom, V, pcgs, d, k, F, vE, subs, inv, U, M, i, val, same, n;
+    P := FrattiniSubgroup( S );
+    if not IsSubset( E, P ) then return fail; fi;
+    k := LogInt( Index( S, E ), 3 );
+    if k < 1 or k > 2 then return fail; fi;
+    hom := NaturalHomomorphismByNormalSubgroup( S, P );
+    V := Image( hom ); pcgs := Pcgs( V ); d := Length( pcgs ); F := GF( 3 );
+    # the subspaces of codimension k of V = GF(3)^d, as kernels of k-dimensional row spaces of functionals
+    n := Size( Subspaces( F^d, k ) );
+    if n > 15000 then return fail; fi;
+    inv := [];
+    for U in Subspaces( F^d, k ) do
+        M := PreImage( hom, Subgroup( V, List( NullspaceMat( TransposedMat( BasisVectors( Basis( U ) ) ) ),
+                                               v -> PcElementByExponents( pcgs, List( v, IntFFE ) ) ) ) );
+        if M = E then continue; fi;
+        same := true;
+        for i in [ 1 .. Length( FS39_PairInvariants ) ] do
+            if not IsBound( inv[i] ) then inv[i] := FS39_PairInvariants[i]( S, E ); fi;
+            if FS39_PairInvariants[i]( S, M ) <> inv[i] then same := false; break; fi;
+        od;
+        if same then return fail; fi;
+    od;
+    return true;
+end;
 if not IsBound( FS39_IsCharacteristicPGroup ) then
     FS39_IsCharacteristicPGroup := function( S, E )
         local a, f;
+        if FS39_UniqueByInvariants( S, E ) = true then return true; fi;
         a := FS39_AutPGroupOriginal( S );
         if IsBound( a.deferred ) then Error( "FS39_IsCharacteristicPGroup: no automorphism group" ); fi;
         for f in Concatenation( a.glAutos, a.agAutos ) do
