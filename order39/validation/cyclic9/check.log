@@ -1,0 +1,9 @@
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/r3a_rule.g:86
+        r := FS39_CheapPlain( S );
+             ^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/tables27.g:165
+    if IsBound( FS39_USE_CYCLIC9 ) and FS39_USE_CYCLIC9 and FS39_CyclicJordanE\
+xcluded( S, P ) then return []; fi;
+                                       ^^^^^^^^^^^^^^^^

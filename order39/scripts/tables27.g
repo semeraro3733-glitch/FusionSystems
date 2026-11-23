@@ -12,6 +12,7 @@ Read( FS39_Path( "data/gl6_27_table.g" ) );
 Read( FS39_Path( "scripts/pattern32.g" ) );
 Read( FS39_Path( "scripts/pclass2_a2.g" ) );
 Read( FS39_Path( "scripts/transvection.g" ) );
+if not IsBound( FS39_USE_CYCLIC9 ) then FS39_USE_CYCLIC9 := true; fi;
 Read( FS39_Path( "scripts/pclass2_a1.g" ) );
 Read( FS39_Path( "scripts/closures32.g" ) );
 Read( FS39_Path( "scripts/flag_closures.g" ) );
@@ -160,6 +161,10 @@ FS39_Stage2Candidates := function( S, P )
     if r <> fail then return r; fi;
     if FS39_Transvection32Excluded( S, P ) then return []; fi;
     if FS39_TransvectionCyclicExcluded( S, P ) then return []; fi;
+    # a non-abelian P with Out_S(P) cyclic of order 9 on P/Phi(P) of dimension <= 6 not acting as a single
+    # Jordan block of size 6 (transvection.g, Lemma l:c9 of the addendum; on by default since 23 November
+    # 2026, 14:50 UTC, after validation/cyclic9/check.txt; FS39_USE_CYCLIC9 := false switches it off)
+    if IsBound( FS39_USE_CYCLIC9 ) and FS39_USE_CYCLIC9 and FS39_CyclicJordanExcluded( S, P ) then return []; fi;
     if FS39_ExtraspecialExcluded( S, P ) then
         Info( InfoFusionSystems, 1, "3^{1+6}_+: Out_S(P) is not conjugate in GL_6(3) to the Sylow 3-subgroup of a group with a strongly 3-embedded subgroup (tables): no automizer candidate" );
         return [];

@@ -165,3 +165,43 @@ FS39_TransvectionCyclicExcluded := function( S, P )
     Info( InfoFusionSystems, 1, "transvection.g: |P| = 3^", n, ", Out_S(P) cyclic of order ", Size( Tmat ), " with a transvection of order 3: no automizer candidate" );
     return true;
 end;
+
+#############################################################################
+##
+##  A cyclic Out_S(P) of order 9 on P/Phi(P) (23 November 2026).
+##
+##  Lemma ([addendum, Lemma l:c9]).  Let H <= GL_n(3), n <= 6, have a cyclic Sylow
+##  3-subgroup T = <t> of order 9 and a strongly 3-embedded subgroup.  Then n = 6 and t is a
+##  single Jordan block.
+##
+##  For a candidate P which is not elementary abelian, with Out_S(P) cyclic of order 9 and
+##  V = P/Phi(P) of dimension n <= 6: if P is essential, Out_F(P) acts faithfully on V (the
+##  kernel of Aut(P) -> GL(V) is a 3-group, so its intersection with Out_F(P) lies in
+##  O_3(Out_F(P)) = 1), with the image of Out_S(P) as a Sylow 3-subgroup, cyclic of order 9.
+##  So P is not essential unless n = 6 and a generator of Out_S(P) acts on V as a single
+##  Jordan block.  (For elementary abelian P the same test is made in Stage 1a.)  This
+##  settles the class of order 3^7 of r3c5.3034 and r3c5.3076 (P = 3^{1+4}_+ x 3^2, Out_S(P)
+##  acting on V as J_5 + J_1), whose automizer candidates exceeded 7 GB.
+##
+##  FS39_CyclicJordanExcluded( S, P ) is true if P is excluded in this way.
+##
+FS39_CyclicJordanExcluded := function( S, P )
+    local N, q, g, Fr, hom, pc, mat, n;
+    if IsElementaryAbelian( P ) then return false; fi;
+    N := Normalizer( S, P );
+    if Index( N, P ) <> 9 then return false; fi;
+    q := NaturalHomomorphismByNormalSubgroup( N, P );
+    if not IsCyclic( Image( q ) ) then return false; fi;
+    Fr := FrattiniSubgroup( P );
+    hom := NaturalHomomorphismByNormalSubgroup( P, Fr );
+    pc := Pcgs( Image( hom ) );
+    n := Length( pc );
+    if n > 6 then return false; fi;
+    # the generators of N map onto the cyclic group N/P, so one of them maps to a generator
+    g := First( GeneratorsOfGroup( N ), y -> Order( Image( q, y ) ) = 9 );
+    mat := List( pc, b -> ExponentsOfPcElement( pc, Image( hom, PreImagesRepresentative( hom, b )^g ) ) ) * One( GF( 3 ) );
+    if n = 6 and FS38_JordanSig( mat ) = [ 5, 4, 3, 2, 1, 0 ] then return false; fi;
+    Info( InfoFusionSystems, 1, "transvection.g: |P| = 3^", LogInt( Size( P ), 3 ), ", Out_S(P) cyclic of order 9, acting on P/Phi(P) (dimension ", n,
+          ") with (t-1)^k of ranks ", FS38_JordanSig( mat ), ", not a single Jordan block of size 6: no automizer candidate" );
+    return true;
+end;
