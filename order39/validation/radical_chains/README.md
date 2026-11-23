@@ -47,16 +47,20 @@ same with and without the test; only fewer automorphism groups are computed.
   (`FS38_Cheap` with the (R3a) wrapper, as in the units) with the test switched off and on, on the
   first groups of five parents of r4c4 and r3c4: the lines are compared without the time field.
 
-## A/B results (23 November 2026, about 21:00 UTC; `ab_summary.txt`)
+## A/B results (23 November 2026, 20:15-21:30 UTC; `ab_summary.txt`)
 
-Main session under load (8-10 processes on 4 cores), so the times vary by about 10% between
-periods; the "off" and "on" runs were partly concurrent.
+Main session under load (8-10 processes on 4 cores), so the times of runs made at different
+moments vary by up to about 10%; the "concurrent" runs (`abc_*.txt`) had the "off" and "on"
+processes started together.
 
-* With the test restricted to |E| > 3^6 and |N_S(E):E| = 3 (`ab_true.txt`): r4c4 u1 region
-  -30%, u2345 region -11%, u100 and r3c4 u734 region within the noise (+7%, +9%; the restricted
-  test is rarely invoked there).  0 lines different.
-* The first, unrestricted version (`ab_true_v1.txt`, 194 groups): also 0 lines different, but
+* With the test restricted to |E| > 3^6 and |N_S(E):E| = 3 (`ab_true.txt`, 480 groups): r4c4
+  u1 region -30%, u2345 region -11%, r3c4 u20 region (parent 57) -20%; r4c4 u100 region and r3c4
+  u734 region +7% and +6%, which the concurrent runs show to be load noise (0% and -2%; parent 57
+  -12% there).  All 480 groups: -12%.  0 lines different.  The test was called 1028 times and
+  rejected 806 candidates (667 in the first stage, 139 after adding Omega_1(E)).
+* The first, unrestricted version (`ab_true_v1.txt`, 200 groups): also 0 lines different, but
   +4% at u2345: it bypassed the cache of |Aut(E)| for |E| <= 3^6 (`byshape.txt`).
-* Rank 6 (q9302, r6c3; `ab6_*.txt`): no effect (+2%, noise), 0 lines different.
+* Rank 6 (q9302, r6c3; `ab6_*.txt`, 41 groups): no effect (+2%, noise), 0 lines different.
 
-Deployed in `scripts/stage1a.g` on 23 November 2026, about 21:00 UTC.
+In all, 861 groups with identical lines.  Deployed in `scripts/stage1a.g` on 23 November 2026,
+about 21:00 UTC; the helpers were told to take the files for their next units.
