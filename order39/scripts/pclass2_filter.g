@@ -26,6 +26,8 @@
 ##  status ("reject" or "survive"), log (a line for the log file) and, for
 ##  "survive", cheap (the result of FS38_Cheap with the remaining candidates).
 ##
+# rule (R3a) with the characteristic check (scripts/r3a_rule.g, from 23 November 2026)
+Read( FS39_Path( "scripts/r3a_rule.g" ) );
 
 # can S be UT_3(27)?  (necessary conditions)
 FS39_MayBeUT327 := function( S )
@@ -58,8 +60,14 @@ FS39_PClass2Filter := function( S, cheap )
     if Length( keep ) = 0 then
         return rec( status := "reject", log := Concatenation( out, "; no candidate is left" ) );
     fi;
+    # (R3a) only if the candidate is characteristic in S (FS39_R3A_CHECK, scripts/stage1a.g; from
+    # 23 November 2026, 10:30 UTC): then it is (R3) with W = E; otherwise the group goes on with it
     if Length( keep ) = 1 and IsNormal( S, keep[1].E ) then
-        return rec( status := "reject", log := Concatenation( out, "; a single candidate is left, normal in S (R3a)" ) );
+        if not FS39_R3A_CHECK then
+            return rec( status := "reject", log := Concatenation( out, "; a single candidate is left, normal in S (R3a)" ), keep := keep );
+        elif FS39_IsCharacteristicPGroup( S, keep[1].E ) then
+            return rec( status := "reject", log := Concatenation( out, "; a single candidate is left, normal and characteristic in S (R3a)" ), keep := keep );
+        fi;
     fi;
     charS := FS38_CharList( S );
     for W in charS do

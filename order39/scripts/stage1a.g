@@ -23,6 +23,9 @@ if FS38_FingerprintSets = fail or ForAny( [ 2 .. 6 ], n -> not IsBound( FS38_GLT
     Error( "Stage 1a: the look-up tables of order38/data were not read; the path /home/user/FusionSystems must exist (see scripts/restart.sh)" );
 fi;
 
+# rule (R3a) with the characteristic check (scripts/r3a_rule.g, from 23 November 2026)
+Read( FS39_Path( "scripts/r3a_rule.g" ) );
+
 FS39_RunStage1a := function( r, c, a, step, b, file )
     local fam, idx, S, res, t, line, old;
     fam := FS39_ReadFamily( r, c );

@@ -50,6 +50,9 @@ if not IsBound( FS39_USE_UTEST ) then FS39_USE_UTEST := true; fi;
 if not IsBound( FS39_USE_OUTDATA_SMALLER ) then FS39_USE_OUTDATA_SMALLER := true; fi;
 if FS39_USE_OUTDATA_SMALLER then Read( FS39_Path( "scripts/outdata_smaller.g" ) ); fi;
 if not IsBound( FS39_UResult ) then FS39_UResult := fail; fi;
+# rule (R3a) of Stage 1a and of the filters only with the characteristic check (scripts/r3a_rule.g,
+# from 23 November 2026, 10:45 UTC; read last, after every file which reads reduce.g)
+Read( FS39_Path( "scripts/r3a_rule.g" ) );
 
 # For the check of incomplete results in FS39_Stage2: the automizer candidates
 # of each Aut(S)-class of proto-essential subgroups (one call of
