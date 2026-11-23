@@ -1,0 +1,11 @@
+# Stage 2 for the group r3c5.27620 of order 3^9
+# 4 candidate essential subgroups from Stage 1a, orders [ 729, 729, 243, 243 ]
+# U-test (scripts/utest.g): log_3 |Z(S)| > the sum of the bounds c over the S-classes of proto-essential subgroups (rec(
+classes := [ [ 729, 2, 0 ], [ 243, 2, 1 ] ],
+logPhiMeet := 0,
+logZ := 3,
+ok := true,
+reason := "log_3 |Z(S)| > the sum of the bounds c over the S-classes of proto-essential subgroups",
+total := 2 )): U <> 1 for every saturated F on S, so O_3(F) <> 1
+# 0 fusion systems (4692 ms)
+DONE
