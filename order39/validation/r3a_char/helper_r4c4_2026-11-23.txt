@@ -1,0 +1,13 @@
+# Helper C, r4c4, 23 November 2026, 10:16 UTC (cross-session message): scripts/r3a_units.sh 4 4.
+# Stage 1a: no (R3a) line in the 1 272 000 groups of the 424 units u4527-u4950.
+# Start of Stage 2: 8 groups rejected by the pattern32 filter with (R3a); checked with a local
+# variant of the first r3a_check.g (codes from work/r4c4/codes_all.txt, older pattern32.g, the
+# remaining candidate found again): all characteristic.
+13595203;R3a;characteristic;6561;3;pattern32*;2720
+13614123;R3a;characteristic;6561;3;pattern32*;4051
+13614129;R3a;characteristic;6561;3;pattern32*;3541
+14062955;R3a;characteristic;729;27;pattern32*;3820
+14062956;R3a;characteristic;729;27;pattern32*;3420
+14064972;R3a;characteristic;729;27;pattern32*;4428
+14140746;R3a;characteristic;729;27;pattern32*;3315
+14140758;R3a;characteristic;729;27;pattern32*;3080
