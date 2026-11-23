@@ -58,6 +58,42 @@ p-class 2 (`pclass2/notes.md`, fibre products of Lemma 8): |N~| = 9: 1566 of 156
 
 Log (most recent first):
 
+* 23 November, 04:36 UTC.  **pc2fibre is down to one group (75); r6c3 started; Out(P) faster.**
+  * pc2fibre: 730 results, all with 0 systems.  The U-test pass is finished: it decided 227 groups
+    and left 4 to the workers, which finished 1915, 1919 and 1922 with small Borel loops.
+    * The heavy groups 470-496 (Borel loops of up to 12280 subgroups that had run out of time)
+      are decided by the reflection refinement.
+    * Only pc2fibre.75 is left.  Its single candidate class has index 9 and 1586 automizer
+      candidates, and it is in the Borel step.
+  * New: `scripts/outdata_smaller.g`, on by default in Stage 2 since about 05:00 UTC.
+    * Four groups never got past their setup: pc2fibre.235, .1750, .1855 and .1920.  The step was
+      FS_OutData, Out(P) as the image of the natural homomorphism from the model of Aut(P),
+      a permutation group of degree 1692 or 2184.  It did not finish in an hour.
+    * The action on the orbits of Inn(P) is not enough: its kernel has order 3|Inn(P)| (a
+      class-preserving outer automorphism).
+    * Through SmallerDegreePermutationRepresentation of the model (degree 652 or 972) the same
+      homomorphism takes about a minute.  The override does this for models of degree above
+      1000.  It gives the same Out(P) with another permutation representation.
+    * All four groups now take 2-4 min (0 systems).
+    * On known.6 the override gives the same counts of automizer candidates as before.  (The old
+      run counted 2 closures for the class of order 3^8, one of them T itself, which never
+      gives an essential subgroup.)
+  * r5c4.82787 (helper B, u28: Stage 2 timeout after 7200 s): computed here from helper B's code,
+    0 systems in 159 s.
+    * closures32.g finds no closures for the class of order 2187 with Out_S(P) = 3^2, and the
+      GL(6,3) table finds none for the classes of order 729.
+    * helper B runs older scripts without closures32.g and keeps handing such groups over.
+    * The code is being checked against a fresh generation of the descendants of the parent.
+  * OOM incident at about 02:35 UTC, caused by a check run here: IsIsomorphicPGroup (ANUPQ's
+    standard presentation) grew to 11.9 GB.
+    * The kernel killed ten GAP processes, among them pc2fibre runs, q9302.24067 and .24902 and
+    r3c5.109896.
+    * The two q9302 groups were rerun and rejected; 109896 will be rerun when u37 is done.  The
+    pc2fibre groups were redone.
+    * Lesson: no pq-based isomorphism tests of groups of order 3^8 here.
+  * r6c3 (the 63206 groups not under 2187#9302): Stage 1a units started (22 units, one worker
+    for now).
+
 * 23 November, 01:42 UTC.  Tenth round of helper reports (seq=10), all accepted (dry run first).
   * r3c4 (helper A): u764-u777 (14 units, no survivor); 165 units of its range done.
   * r5c4 (helper B): u25-u39 (15 units).
