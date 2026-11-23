@@ -25,6 +25,11 @@ Held here (finished 23 November 2026, 13:51 UTC):
   Stage 1a, r6c3 (54133, test.txt)                    1         1             0              0 / 0
   total here                                       4735      2050          2685              0 / 0
 
+  later (23 November, 20:05 UTC): r6c3 units u1 and u2 (started before the rule change), sh scripts/
+  r3a_units.sh 6 3: 12 more groups, all characteristic (r6c3_1a.txt, 13 lines with 54133; E of order
+  729 = index 27).  q9302: the 42 (R3a) lines of data/stage1a/q9302_part*.txt are still all checked
+  (no new one since 09:45 UTC).
+
   The "now rejected earlier" lines are old lines of the fibre enumeration (from before the restriction
   of the candidates of 18 November): Stage 1a now rejects these groups by (R3) or (R3') (a
   characteristic subgroup of order 3, 9, 2187 or 6561 in all candidates), which needs no closure.
@@ -42,9 +47,9 @@ characteristic in S, and the rejection is rule (R3) with W = E.
 
 Still to be checked: the (R3a) rejections written by processes started before the rule change
 (about 10:00 UTC): the q9302 Stage 1a workers (data/stage1a/q9302_part*.txt, lines after the 42
-above) and the r6c3 units u1, u2 (work/r6c3/u*.txt) -- to be done when they finish (scripts/
-r3a_units.sh 6 3; FS39_R3aCheckNamed for q9302); and the helpers' future units (they run
-scripts/r3a_units.sh before each report).  Processes started after the change apply the rule with
+above) -- to be done when they finish (FS39_R3aCheckNamed); and the helpers' future units (they
+run scripts/r3a_units.sh before each report).  (r6c3: u1 and u2 done, see above; u3 and the later
+units were started after the change and apply the check themselves.)  Processes started after the change apply the rule with
 the check themselves (scripts/r3a_rule.g).
 
 The invariant test (FS39_UniqueByInvariants) was checked against Aut(S) on groups of order 3^6 and
