@@ -58,6 +58,24 @@ p-class 2 (`pclass2/notes.md`, fibre products of Lemma 8): |N~| = 9: 1566 of 156
 
 Log (most recent first):
 
+* 23 November, 13:55 UTC.  **The check of the earlier (R3a) rejections is finished here: none has
+  to be undone** (`validation/r3a_char/results.txt`).
+  * 4735 groups held here: the fibre enumeration (4127), Stage 1b of pc2fibre (353), the starts of
+    Stage 2 (33), and Stage 1a of r3c4 (179), q9302 (42) and r6c3 (1).
+    * In 2050 of them the single candidate is characteristic in S, so the rejection is rule (R3)
+      with W = E.
+    * The other 2685 are old lines of the fibre enumeration, from before the restriction of the
+      candidates of 18 November.  Stage 1a now rejects them earlier, by (R3) or (R3').
+  * At the helpers: 254 groups (r3c4 246, r4c4 8), all characteristic.  r5c4 has none.
+  * The invariant test was checked against Aut(S) on groups of order 3^6 and 3^7: no false
+    positives (598 unique and characteristic, 14133 inconclusive).
+  * Still to come: the (R3a) lines written since by processes started before the change (the
+    q9302 Stage 1a workers, r6c3 units u1 and u2), checked when they finish; and the helpers'
+    future units, which they check before each report.  New processes apply the rule with the
+    check themselves.
+  * r3c5 Stage 2: 20 results (0 systems).  r3c5.3034 and .3076 stopped at the 3 GB limit; they
+    will be rerun with more memory.
+
 * 23 November, 11:40 UTC.  Two more Stage 2 timeouts of helper B, both decided here.
   * r5c4.43390 (u15) and r5c4.33263 (u12): 0 systems, 106 s and 108 s, computed from helper B's
     codes ("the setup gives the answer").  A fresh generation confirms both codes: descendant 34 of
