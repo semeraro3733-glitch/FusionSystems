@@ -1,0 +1,13 @@
+Experiments on the AutPGrp step of Stage 1a (FS38_Cheap), r4c4 parent 17849 (unit u2345), first 30 descendants,
+23 November 2026 (main session, under load):
+
+1. Initialisation of AutomorphismGroupPGroup (aut_init.g): default ("Over" for these ranks) 1201 ms per group in the
+   aut timer, "Char" 1597 ms; identical outcomes.  The default stays.
+2. Step 1 alone (aut_step1.g, InitAutomorphismGroupOver): 23.4 s of the 33.2 s of the full computations (234 calls);
+   the step-1 group is never a 3-group, and Aut(E) is a 3-group in only 12 of the 234 cases.
+3. A bound of the 3'-part of |Aut(E)| by the characteristic flag on E/Phi(E) (flag_bound.g; the images of
+   FS38_CharList(E), closed under sums and intersections, a maximal chain; a prime q of FS38_RequiredDivisor divides
+   |Aut(E)| only if some factor has dimension >= ord_q(3)): sound (never rejects a candidate that passes the order
+   test), but weak: of the 84 calls for type 3^2 (all failing the order test: 5 does not divide |Aut(E)|) it decides
+   16; the 150 calls for type C3 need Aut(E) for the radical test anyway (12 fail the order test).  Saving about 2%
+   of Stage 1a: not deployed.  A finer list of characteristic subgroups might make it worthwhile.

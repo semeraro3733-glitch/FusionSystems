@@ -1,0 +1,20 @@
+x := GRPS39_CLASS_MATRIX[4][4][17849];
+desc := PqDescendants( SmallGroup( x[1], x[2] ) : StepSize := 9 - LogInt( x[1], 3 ) );
+Es := [];
+orig := AutomorphismGroupPGroup;
+MakeReadWriteGlobal( "AutomorphismGroupPGroup" );
+AutomorphismGroupPGroup := function( arg ) Add( Es, arg[1] ); return CallFuncList( orig, arg ); end;
+MakeReadOnlyGlobal( "AutomorphismGroupPGroup" );
+for i in [ 1 .. 30 ] do FS39_CheapPlain( Image( IsomorphismPcGroup( desc[i] ) ) ); od;
+MakeReadWriteGlobal( "AutomorphismGroupPGroup" ); AutomorphismGroupPGroup := orig; MakeReadOnlyGlobal( "AutomorphismGroupPGroup" );
+Print( Length( Es ), " calls of AutomorphismGroupPGroup (candidates and others)\n" );
+tfull := 0; tinit := 0; n3 := 0; ninit3 := 0; agree := true;
+for candgrp in Es do
+    t := Runtime(); A := orig( candgrp ); tfull := tfull + Runtime() - t;
+    t := Runtime(); I := InitAutomorphismGroupOver( candgrp ); tinit := tinit + Runtime() - t;
+    s := A.size; si := I.size;
+    if s = 3^LogInt( s, 3 ) then n3 := n3 + 1; fi;
+    if si = 3^LogInt( si, 3 ) then ninit3 := ninit3 + 1; if s <> 3^LogInt( s, 3 ) then agree := false; fi; fi;
+od;
+Print( "full: ", tfull, " ms; step 1 (Over) only: ", tinit, " ms; Aut(E) a 3-group in ", n3, " cases; step-1 group a 3-group in ", ninit3, " (consistent: ", agree, ")\n" );
+QUIT;
