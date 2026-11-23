@@ -11,3 +11,105 @@ Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
 #I  outdata_smaller.g: Out(P) through a representation of degree 972 instead of 2184 (|Out(P)| = 618880985948160)
 GL(2,3), t of type [ 1 ]false
 GL(2,3), type [ 1 ]: 2 closures (lattice), orders [ [ 3, 1 ], [ 24, 1 ] ]
+#I  FS38_LayerClosures: |Out(P)| = 618880985948160, |O_3| = 531441, Out/O_3 = GL(4,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (89729 ms)
+#S rec(
+  cands := 1,
+  different := 0,
+  fail := 0,
+  groups := 1,
+  same := 1,
+  tcos := 2884,
+  tel := 3350 )
+#I  FS38_LayerClosures: the layer action is not faithful on Out(P)/O_3 (576 vs 192)
+#I  FS39_FlagClosures: |Out(P)| = 3779136, |O_3| = 19683, layers of dimensions [ 1, 3 ], |Out(P)/O_3| = 192: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (182 ms)
+#I  FS39_FlagClosures: |Out(P)| = 3779136, |O_3| = 19683, layers of dimensions [ 1, 3 ], |Out(P)/O_3| = 192: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (176 ms)
+#C r4c5.17736 |P| = 729, |Out(P)| = 3779136: cosets [ 3, 24 ] (
+182 ms), elements [ 3, 24 ] (176 ms): true
+#S rec(
+  cands := 2,
+  different := 0,
+  fail := 0,
+  groups := 2,
+  same := 2,
+  tcos := 3066,
+  tel := 3526 )
+#I  FS38_LayerClosures: the layer action is not faithful on Out(P)/O_3 (864 vs 96)
+#I  FS39_FlagClosures: |Out(P)| = 153055008, |O_3| = 1594323, layers of dimensions [ 1, 4 ], |Out(P)/O_3| = 96: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (10166 ms)
+#I  FS39_FlagClosures: |Out(P)| = 153055008, |O_3| = 1594323, layers of dimensions [ 1, 4 ], |Out(P)/O_3| = 96: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (261 ms)
+#C r4c5.885 |P| = 6561, |Out(P)| = 153055008: cosets [ 3, 24 ] (
+10166 ms), elements [ 3, 24 ] (261 ms): true
+#I  FS38_LayerClosures: the layer action is not the full product GL(3,3) x GL(2,3)
+#I  FS39_FlagClosures: |Out(P)| = 306110016, |O_3| = 1594323, layers of dimensions [ 1, 3, 1 ], |Out(P)/O_3| = 192: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 1 closures of Out(P) (337 ms)
+#I  You are calculating `Orbits' with a large set of seeds.
+#I  If you gave a domain and not seeds consider `OrbitsDomain' instead.
+#I  FS39_FlagClosures: |Out(P)| = 306110016, |O_3| = 1594323, layers of dimensions [ 1, 3, 1 ], |Out(P)/O_3| = 192: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 1 closures of Out(P) (327 ms)
+#C r4c5.885 |P| = 2187, |Out(P)| = 306110016: cosets [ 3 ] (337 ms), elements 
+[ 3 ] (327 ms): true
+#S rec(
+  cands := 4,
+  different := 0,
+  fail := 0,
+  groups := 3,
+  same := 4,
+  tcos := 13569,
+  tel := 4114 )
+#I  FS38_LayerClosures: the layer action is not faithful on Out(P)/O_3 (5184 vs 192)
+#I  FS39_FlagClosures: |Out(P)| = 306110016, |O_3| = 1594323, layers of dimensions [ 2, 1, 1, 1 ], |Out(P)/O_3| = 192: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 1 closures of Out(P) (432 ms)
+#I  FS39_FlagClosures: |Out(P)| = 306110016, |O_3| = 1594323, layers of dimensions [ 2, 1, 1, 1 ], |Out(P)/O_3| = 192: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 1 closures of Out(P) (371 ms)
+#C r4c5.1282 |P| = 6561, |Out(P)| = 306110016: cosets [ 3 ] (
+432 ms), elements [ 3 ] (371 ms): true
+#I  FS38_LayerClosures: |Out(P)| = 10611813888, |O_3| = 19683, Out/O_3 = GL(3,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (4286 ms)
+#S rec(
+  cands := 5,
+  different := 0,
+  fail := 0,
+  groups := 4,
+  same := 5,
+  tcos := 14001,
+  tel := 4485 )
+#I  FS38_LayerClosures: the layer action is not faithful on Out(P)/O_3 (5184 vs 192)
+#I  FS39_FlagClosures: |Out(P)| = 306110016, |O_3| = 1594323, layers of dimensions [ 2, 1, 1, 1 ], |Out(P)/O_3| = 192: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (1000 ms)
+#I  FS39_FlagClosures: |Out(P)| = 306110016, |O_3| = 1594323, layers of dimensions [ 2, 1, 1, 1 ], |Out(P)/O_3| = 192: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (352 ms)
+#C r4c5.18990 |P| = 6561, |Out(P)| = 306110016: cosets [ 3, 24 ] (
+1000 ms), elements [ 3, 24 ] (352 ms): true
+#I  FS38_LayerClosures: |Out(P)| = 10611813888, |O_3| = 19683, Out/O_3 = GL(3,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (4843 ms)
+#S rec(
+  cands := 6,
+  different := 0,
+  fail := 0,
+  groups := 5,
+  same := 6,
+  tcos := 15001,
+  tel := 4837 )
+#I  FS38_LayerClosures: |Out(P)| = 10611813888, |O_3| = 19683, Out/O_3 = GL(3,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (4107 ms)
+#I  FS38_LayerClosures: the layer action is not faithful on Out(P)/O_3 (20736 vs 2304)
+#I  FS39_FlagClosures: |Out(P)| = 45349632, |O_3| = 19683, layers of dimensions [ 2, 3 ], |Out(P)/O_3| = 2304: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (237 ms)
+#I  FS39_FlagClosures: |Out(P)| = 45349632, |O_3| = 19683, layers of dimensions [ 2, 3 ], |Out(P)/O_3| = 2304: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (367 ms)
+#C r4c5.211 |P| = 729, |Out(P)| = 45349632: cosets [ 3, 24 ] (
+237 ms), elements [ 3, 24 ] (367 ms): true
+#S rec(
+  cands := 7,
+  different := 0,
+  fail := 0,
+  groups := 6,
+  same := 7,
+  tcos := 15238,
+  tel := 5204 )
+#I  FS38_LayerClosures: the layer action is not faithful on Out(P)/O_3 (864 vs 96)
+#I  FS39_FlagClosures: |Out(P)| = 153055008, |O_3| = 1594323, layers of dimensions [ 1, 4 ], |Out(P)/O_3| = 96: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (10478 ms)
+#I  FS39_FlagClosures: |Out(P)| = 153055008, |O_3| = 1594323, layers of dimensions [ 1, 4 ], |Out(P)/O_3| = 96: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (504 ms)
+#C r4c5.883 |P| = 6561, |Out(P)| = 153055008: cosets [ 3, 24 ] (
+10478 ms), elements [ 3, 24 ] (504 ms): true
+#I  FS38_LayerClosures: the layer action is not faithful on Out(P)/O_3 (5184 vs 192)
+#I  FS39_FlagClosures: |Out(P)| = 11337408, |O_3| = 59049, layers of dimensions [ 1, 3, 1 ], |Out(P)/O_3| = 192: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 1 closures of Out(P) (235 ms)
+#I  FS39_FlagClosures: |Out(P)| = 11337408, |O_3| = 59049, layers of dimensions [ 1, 3, 1 ], |Out(P)/O_3| = 192: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 1 closures of Out(P) (220 ms)
+#C r4c5.883 |P| = 6561, |Out(P)| = 11337408: cosets [ 3 ] (235 ms), elements 
+[ 3 ] (220 ms): true
+#I  FS38_LayerClosures: the layer action is not faithful on Out(P)/O_3 (576 vs 192)
+#I  FS39_FlagClosures: |Out(P)| = 306110016, |O_3| = 1594323, layers of dimensions [ 1, 3, 1 ], |Out(P)/O_3| = 192: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 1 closures of Out(P) (243 ms)
+#I  You are calculating `Orbits' with a large set of seeds.
+#I  If you gave a domain and not seeds consider `OrbitsDomain' instead.
+#I  FS39_FlagClosures: |Out(P)| = 306110016, |O_3| = 1594323, layers of dimensions [ 1, 3, 1 ], |Out(P)/O_3| = 192: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 1 closures of Out(P) (361 ms)
+#C r4c5.883 |P| = 2187, |Out(P)| = 306110016: cosets [ 3 ] (243 ms), elements 
+[ 3 ] (361 ms): true
+#I  FS38_LayerClosures: the layer action is not the full product GL(1,3) x GL(4,3)
