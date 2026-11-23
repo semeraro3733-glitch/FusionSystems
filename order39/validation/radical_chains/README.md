@@ -64,3 +64,14 @@ processes started together.
 
 In all, 880 groups with identical lines.  Deployed in `scripts/stage1a.g` on 23 November 2026,
 about 21:00 UTC; the helpers were told to take the files for their next units.
+
+## At the helpers (23 November 2026, 21:20 UTC)
+
+* Helper B took the files at 21:17 UTC (units started afterwards use the new code) and checked
+  independently against its stored lines: r5c4 u1, indices 1-42: 0 of 42 lines differ, CPU 184.6 s
+  -> 125.3 s (-32%); r4c4 u2, indices 3001-3040: 0 of 40 lines differ, 92.1 s -> 65.2 s (-29%).
+* Helper A stays on its current code (outcome identical; the gain near r3c4 u734 is negligible,
+  and its workers run from a clone that must stay unchanged).
+* Note: the new `scripts/stage1a.g` also reads `scripts/r3a_rule.g` (the (R3a) rule with the
+  characteristic check), so a checkout taking the new stage1a.g needs that file too (pointed out by
+  helper A; helper C was told).
