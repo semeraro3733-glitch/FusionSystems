@@ -26,5 +26,10 @@ if awk -F';' '$2 == "survive"' "$RER" | grep -q .; then echo "$FAM: survivors in
 zcat "$OUTD"/u*.txt.gz | awk -F';' 'FILENAME == ARGV[1] { rer[$1] = $0; next } $2 == "error" && ($1 in rer) { $0 = rer[$1] } $2 != "reject"' "$RER" - \
   | sort -t';' -k1,1n > "$DIR/data/stage1a/$FAM.txt.tmp" && mv "$DIR/data/stage1a/$FAM.txt.tmp" "$DIR/data/stage1a/$FAM.txt"
 NG=$(zcat "$OUTD"/u*.txt.gz | wc -l)
-NGH=$( [ -f "$HREC" ] && awk '$1 == "A" { s += $3 } END { print s + 0 }' "$HREC" || echo 0)
+NGH=0
+for j in $(seq 1 "$NU"); do
+  if [ ! -f "$OUTD/u$j.txt.gz" ] && [ -f "$HREC" ]; then
+    NGH=$((NGH + $(awk -v j="$j" '$1 == "A" && $2 == j { print $3 }' "$HREC" | head -1)))
+  fi
+done
 echo "$FAM: $NG groups in $ND units here and $NGH in $NH helper units, $(grep -c ';survive;' "$DIR/data/stage1a/$FAM.txt") survive here, $(grep -c ';error;' "$DIR/data/stage1a/$FAM.txt") errors ($(grep -c . "$RER") decided by reruns)" >> "$DIR/logs/stage1a_done.txt"
