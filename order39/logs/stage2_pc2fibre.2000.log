@@ -1,0 +1,13 @@
+# Stage 2 for the group pc2fibre.2000 of order 3^9
+# 24 candidate essential subgroups from Stage 1a, orders [ 6561, 6561, 6561, 6561, 6561, 6561, 6561, 6561, 2187, 2187, 2187, 2187, 2187, 2187, 2187, 2187, 2187, 2187, 2187, 2187, 2187, 2187, 2187, 2187 ]
+# (p-class 2: the candidates of Stage 1a are restricted by Lemmas 1, 4, 9 of pclass2/notes.md, scripts/pclass2_filter.g)
+# U-test (scripts/utest.g): reflections (scripts/utest.g, the lemma on reflection classes): log_3 |Z(S)| > the number of lines plus the sum of c over the other S-classes (rec(
+classes := [ [ 6561, 8, 1, "reflection" ] ],
+lines := 2,
+logZ := 5,
+ok := true,
+other := 0,
+reason := "reflections (scripts/utest.g, the lemma on reflection classes): log_3 |Z(S)| > the number of lines plus the sum of c over the other S-classes",
+total := 2 )): U <> 1 for every saturated F on S, so O_3(F) <> 1
+# 0 fusion systems (133380 ms)
+DONE

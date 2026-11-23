@@ -1,0 +1,7 @@
+# Stage 2 for the group r4c4.13798609 of order 3^9 (parent 6561;737060, age 2)
+# 3 candidate essential subgroups from Stage 1a, orders [ 6561, 729, 729 ]
+# the setup gives the answer: 0 systems (43740 ms)
+# 0 fusion systems (43740 ms); systems rejected only by the complete saturation test in this run: 0
+# the enumeration of automizer candidates was incomplete for the proto-essential subgroups of orders [ 729 ] (|G| = 48522240: p-soluble automizer candidates incomplete; |G| = 48522240: p-soluble automizer candidates incomplete)
+# but a non-trivial subgroup characteristic in S lies in each of the 2 Aut(S)-classes of proto-essential subgroups which have automizer candidates or an incomplete enumeration (orders [ 6561, 729 ]) and is characteristic in it (R3 after the automizer enumeration): O_3(F) <> 1 for every saturated F on S, so the result 0 is complete
+DONE

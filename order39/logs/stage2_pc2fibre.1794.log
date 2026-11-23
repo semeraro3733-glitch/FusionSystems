@@ -1,0 +1,10 @@
+# Stage 2 for the group pc2fibre.1794 of order 3^9
+# 13 candidate essential subgroups from Stage 1a, orders [ 6561, 6561, 6561, 6561, 6561, 2187, 2187, 2187, 2187, 2187, 2187, 2187, 2187 ]
+# (p-class 2: the candidates of Stage 1a are restricted by Lemmas 1, 4, 9 of pclass2/notes.md, scripts/pclass2_filter.g)
+# U-test (scripts/utest.g): p-class 2: the Frattini subgroups of the proto-essential subgroups meet non-trivially (rec(
+logPhiMeet := 1,
+logZ := 3,
+ok := true,
+reason := "p-class 2: the Frattini subgroups of the proto-essential subgroups meet non-trivially" )): U <> 1 for every saturated F on S, so O_3(F) <> 1
+# 0 fusion systems (46577 ms)
+DONE
