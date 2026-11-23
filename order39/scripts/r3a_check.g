@@ -37,7 +37,9 @@
 ##      label;R3a;characteristic|NOT characteristic;|E|;|S:E|;rule;ms
 ##      label;not R3a now;status;reason;ms      (another outcome now)
 ##      label;error;message
-##  rule: "1a" (FS38_Cheap), "pattern32" or "pclass2" (the filters).
+##  rule: "1a" (FS38_Cheap), "pattern32" or "pclass2" (the filters; "pattern32*", "pclass2*" when
+##  an older version of the filter, without the field keep, was read and the remaining candidate
+##  was found again with the exclusion tests of the filter).
 ##
 ##  FS39_R3aCheckFamily( r, c, idxs, outfile ): groups of a family generated
 ##      by anupq (index = position in the family; needs scripts/unit1a.g)
@@ -67,7 +69,7 @@ FS39_R3aFinal := function( S )
 end;
 
 FS39_R3aFinalPlain := function( S )
-    local r, i, f, filts, names;
+    local r, i, f, filts, names, keep, P;
     r := FS38_Cheap( S );
     if r.status = "reject" then
         if r.reason = FS39_R3aReason then return rec( status := "reject", reason := r.reason, r3a := true, rule := "1a", E := r.cands[1].E ); fi;
@@ -80,6 +82,21 @@ FS39_R3aFinalPlain := function( S )
             if f <> fail then
                 if f.status = "reject" then
                     if IsBound( f.keep ) then return rec( status := "reject", reason := f.log, r3a := true, rule := names[i], E := f.keep[1].E ); fi;
+                    # an older version of the filter (helper checkouts) does not return the remaining
+                    # candidate: it is found again with the exclusion tests of the filter
+                    if PositionSublist( f.log, "a single candidate is left, normal in S (R3a)" ) <> fail then
+                        if i = 1 then
+                            keep := Filtered( r.cands, c -> FS39_Pattern32Candidates( S, c.E ) <> [] );
+                        else
+                            P := FrattiniSubgroup( S );
+                            keep := Filtered( r.cands, c -> IsNormal( S, c.E ) and IsSubset( c.E, P ) and
+                                       ( Index( S, c.E ) < 27 or ( Index( S, c.E ) = 27 and FS39_MayBeUT327( S ) ) ) );
+                        fi;
+                        if Length( keep ) = 1 and IsNormal( S, keep[1].E ) then
+                            return rec( status := "reject", reason := f.log, r3a := true, rule := Concatenation( names[i], "*" ), E := keep[1].E );
+                        fi;
+                        Error( "FS39_R3aFinal: the remaining candidate of the filter is not found again" );
+                    fi;
                     return rec( status := "reject", reason := f.log, r3a := false );
                 fi;
                 r := f.cheap;
