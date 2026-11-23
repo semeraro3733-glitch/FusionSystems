@@ -37,6 +37,8 @@
 ##  and p-class 4, for which the enumeration of the package does not finish
 ##  (|GL_7(3)| and |C2 x GL_5(3)| are beyond its bounds).
 ##
+# rule (R3a) with the characteristic check (scripts/r3a_rule.g, from 23 November 2026)
+Read( FS39_Path( "scripts/r3a_rule.g" ) );
 
 # the numbers of Jordan blocks of size 1, 2, 3 of a matrix t of order 3 over GF(3)
 FS39_JordanType := function( t )
@@ -111,8 +113,14 @@ FS39_Pattern32Filter := function( S, cheap )
     if Length( keep ) = 0 then
         return rec( status := "reject", log := Concatenation( out, "; no candidate is left" ) );
     fi;
+    # (R3a) only if the candidate is characteristic in S (FS39_R3A_CHECK, scripts/stage1a.g; from
+    # 23 November 2026, 10:30 UTC): then it is (R3) with W = E; otherwise the group goes on with it
     if Length( keep ) = 1 and IsNormal( S, keep[1].E ) then
-        return rec( status := "reject", log := Concatenation( out, "; a single candidate is left, normal in S (R3a)" ) );
+        if not FS39_R3A_CHECK then
+            return rec( status := "reject", log := Concatenation( out, "; a single candidate is left, normal in S (R3a)" ), keep := keep );
+        elif FS39_IsCharacteristicPGroup( S, keep[1].E ) then
+            return rec( status := "reject", log := Concatenation( out, "; a single candidate is left, normal and characteristic in S (R3a)" ), keep := keep );
+        fi;
     fi;
     charS := FS38_CharList( S );
     for W in charS do

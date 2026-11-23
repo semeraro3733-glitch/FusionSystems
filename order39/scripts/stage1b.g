@@ -13,6 +13,8 @@ Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../o
 Read( Concatenation( FS39_REPO, "/order38/scripts/stage1b.g" ) );
 Read( FS39_Path( "scripts/pattern32.g" ) );
 Read( FS39_Path( "scripts/pclass2_filter.g" ) );
+# rule (R3a) only with the characteristic check (scripts/r3a_rule.g, from 23 November 2026)
+Read( FS39_Path( "scripts/r3a_rule.g" ) );
 
 # For a group of p-class 2: Stage 1a with the filters of Stage 2 (the fusion-pattern test,
 # scripts/pattern32.g, and Lemmas 1, 4, 9 of pclass2/notes.md, scripts/pclass2_filter.g) before

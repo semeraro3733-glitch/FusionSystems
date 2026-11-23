@@ -1,0 +1,8 @@
+Syntax warning: Unbound global variable in scripts/unit1a.g:54
+        if IsBound( FS39_UnitCurFile ) then PrintTo( FS39_UnitCurFile, "G ", o\
+ffsets[k] + seg[2], "\n" ); fi;
+                                                     ^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in scripts/unit1a.g:59
+            if IsBound( FS39_UnitCurFile ) then PrintTo( FS39_UnitCurFile, "S \
+", idx, "\n" ); fi;
+                                                         ^^^^^^^^^^^^^^^^

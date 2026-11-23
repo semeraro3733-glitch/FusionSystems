@@ -1,0 +1,17 @@
+Syntax warning: Unbound global variable in scripts/r3a_check.g:110
+    plist := GRPS39_CLASS_MATRIX[r][c];
+             ^^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in scripts/r3a_check.g:117
+        desc := FS39_ParentDescendants( x );
+                ^^^^^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in scripts/r3a_check.g:140
+        if not IsBound( pairs.( String( s[1] ) ) ) then pairs.( String( s[1] )\
+ ) := FB_PairsP( s[1] ); fi;
+                                                                              \
+      ^^^^^^^^^
+Syntax warning: Unbound global variable in scripts/r3a_check.g:144
+            Ms := FB_MaximalClasses( R, U -> true );
+                  ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in scripts/r3a_check.g:147
+        S := FB_FibreProducts( x[2], x[3], R, Ms[ s[4] ] )[ s[5] ];
+             ^^^^^^^^^^^^^^^^
