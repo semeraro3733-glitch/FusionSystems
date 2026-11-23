@@ -38,6 +38,12 @@
 # 26 of 26 candidates with the same t-closures as the package's FS_CyclicClosures)
 if not IsBound( FS39_USE_FLAG ) then FS39_USE_FLAG := true; fi;
 if not IsBound( FS39_FLAG_DEBUG ) then FS39_FLAG_DEBUG := false; fi;
+# the lift by elements (FS39_FlagLift, 23 November 2026): used when the coset method would test more
+# than FS39_FLAG_CONJ_MINCOSETS cosets and C = C_R(Dt) has at most FS39_FLAG_CONJ_MAXC elements
+if not IsBound( FS39_FLAG_CONJ ) then FS39_FLAG_CONJ := false; fi;   # (off until validated)
+if not IsBound( FS39_FLAG_CONJ_MINCOSETS ) then FS39_FLAG_CONJ_MINCOSETS := 20000; fi;
+if not IsBound( FS39_FLAG_CONJ_MAXC ) then FS39_FLAG_CONJ_MAXC := 100000; fi;
+if not IsBound( FS39_FLAG_CONJ_MAXORBIT ) then FS39_FLAG_CONJ_MAXORBIT := 2000000; fi;
 
 #############################################################################
 ##
@@ -67,7 +73,7 @@ if not IsBound( FS39_FLAG_DEBUG ) then FS39_FLAG_DEBUG := false; fi;
 ##  (inside C_G(t) after conjugating back) these are all of them.
 ##
 FS39_FlagLift := function( G, R, psi, Kbars, t )
-    local p, Gm, x, A, CA, tr, aj, reps, res, other, Kbar, Ds, D, OK, OD, primes, Dt, N, C, trRC, j, CRt, act, o, r, K, covered, i;
+    local p, Gm, x, A, CA, tr, aj, reps, res, other, Kbar, Ds, D, OK, OD, primes, Dt, N, C, trRC, j, CRt, act, o, r, K, covered, i, n0, orbs, u, orb, conj, dict, rgens, big, g, y, k;
     p := 3;
     Gm := Range( psi );
     x := ImageElm( psi, t );
@@ -76,6 +82,9 @@ FS39_FlagLift := function( G, R, psi, Kbars, t )
     tr := RightTransversal( A, ClosureGroup( CA, R ) );
     aj := List( tr, a -> a );
     reps := List( aj, a -> t^a );
+    if IsBound( FS39_FLAG_DEBUG ) and FS39_FLAG_DEBUG then
+        Print( "#FLAG lift: |A| = ", Size( A ), ", |C_A(t)| = ", Size( CA ), ", ", Length( reps ), " conjugates t_j, |R| = ", Size( R ), "\n" );
+    fi;
     res := []; other := [];
     for Kbar in Kbars do
         if Size( Kbar ) = p then continue; fi;
@@ -90,6 +99,58 @@ FS39_FlagLift := function( G, R, psi, Kbars, t )
         N := Normalizer( OK, Dt );
         C := Intersection( N, R );
         if Size( N ) / Size( C ) <> Size( Kbar ) then Error( "FS39_FlagLift: |N_OK(Dt) : C_R(Dt)| <> |Kbar|" ); fi;
+        if IsBound( FS39_FLAG_DEBUG ) and FS39_FLAG_DEBUG then
+            Print( "#FLAG lift: Kbar of order ", Size( Kbar ), ", |D| = ", Size( D ), ", |R : C_R(Dt)| = ", Index( R, C ), ", bound ", FS_Options.liftDirectBound, "\n" );
+        fi;
+        if FS39_FLAG_CONJ and Index( R, C ) * Length( reps ) > FS39_FLAG_CONJ_MINCOSETS and Size( C ) <= FS39_FLAG_CONJ_MAXC then
+            # the same complements through the elements instead of the cosets: a coset C r passes iff
+            # n = t_j^(r^-1) lies in N; such n lie in the coset n0 C of C in N mapping to psi(t_j) = x,
+            # and two of them belong to the same C_R(t_j)-orbit of cosets iff they are conjugate under C.
+            # So: the orbits of C on n0 C (conjugation), and for a representative n the test whether
+            # n = t_j^u with u in R; then Dt^(u^-1) <t_j> = ( Dt <n> )^(u^-1) is the complement of that
+            # orbit.  |C| elements instead of |R : C| cosets (r5c4.189: 3^6 against 3^15).
+            n0 := First( RightTransversal( N, C ), y -> ImageElm( psi, y ) = x );
+            if n0 = fail then Error( "FS39_FlagLift: no element of N_OK(Dt) over psi(t)" ); fi;
+            orbs := Orbits( C, List( AsList( C ), c -> n0 * c ), OnPoints );
+            if IsBound( FS39_FLAG_DEBUG ) and FS39_FLAG_DEBUG then
+                Print( "#FLAG lift by elements: |C| = ", Size( C ), ", ", Length( orbs ), " C-orbits on n0 C\n" );
+            fi;
+            for j in [ 1 .. Length( reps ) ] do
+                # the class of t_j under R, with a conjugating element for each member (breadth first,
+                # |R : C_R(t_j)| elements); then each test is a look-up.  If the class is larger than
+                # FS39_FLAG_CONJ_MAXORBIT, RepresentativeAction is used instead.
+                orb := [ reps[j] ]; conj := [ One( R ) ];
+                dict := NewDictionary( reps[j], true ); AddDictionary( dict, reps[j], 1 );
+                rgens := GeneratorsOfGroup( R ); i := 1; big := false;
+                while i <= Length( orb ) and not big do
+                    for g in rgens do
+                        y := orb[i]^g;
+                        if LookupDictionary( dict, y ) = fail then
+                            Add( orb, y ); Add( conj, conj[i] * g ); AddDictionary( dict, y, Length( orb ) );
+                        fi;
+                    od;
+                    if Length( orb ) > FS39_FLAG_CONJ_MAXORBIT then big := true; fi;
+                    i := i + 1;
+                od;
+                if IsBound( FS39_FLAG_DEBUG ) and FS39_FLAG_DEBUG then
+                    Print( "#FLAG lift by elements: class of t_", j, " under R: ", Length( orb ), " elements (too large: ", big, ")\n" );
+                fi;
+                for o in orbs do
+                    if big then
+                        u := RepresentativeAction( R, reps[j], o[1], OnPoints );
+                    else
+                        k := LookupDictionary( dict, o[1] );
+                        if k = fail then u := fail; else u := conj[k]; fi;
+                    fi;
+                    if u = fail then continue; fi;
+                    if reps[j]^u <> o[1] then Error( "FS39_FlagLift: wrong conjugating element" ); fi;
+                    K := ( ClosureGroup( Dt, o[1] )^( u^-1 ) )^( aj[j]^-1 );
+                    if not t in K then Error( "FS39_FlagLift: t not in the lifted closure (elements)" ); fi;
+                    if FS_PPart( Size( K ), p ) = p and Size( NormalClosure( K, Group( t ) ) ) = Size( K ) then Add( res, K ); fi;
+                od;
+            od;
+            continue;
+        fi;
         if Index( R, C ) * Length( reps ) > FS_Options.liftDirectBound then Add( other, Kbar ); continue; fi;
         trRC := RightTransversal( R, C );
         act := function( i, c ) return PositionCanonical( trRC, trRC[i] * c ); end;
@@ -109,6 +170,9 @@ FS39_FlagLift := function( G, R, psi, Kbars, t )
             od;
         od;
     od;
+    if IsBound( FS39_FLAG_DEBUG ) and FS39_FLAG_DEBUG then
+        Print( "#FLAG lift: ", Length( res ), " complements by the coset method, ", Length( other ), " closures passed to FS_LiftClosures\n" );
+    fi;
     if Length( other ) > 0 then Append( res, FS_LiftClosures( G, R, psi, other, t ) ); fi;
     return res;
 end;
