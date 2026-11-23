@@ -60,7 +60,7 @@ processes started together.
   rejected 806 candidates (667 in the first stage, 139 after adding Omega_1(E)).
 * The first, unrestricted version (`ab_true_v1.txt`, 200 groups): also 0 lines different, but
   +4% at u2345: it bypassed the cache of |Aut(E)| for |E| <= 3^6 (`byshape.txt`).
-* Rank 6 (q9302, r6c3; `ab6_*.txt`, 41 groups): no effect (+2%, noise), 0 lines different.
+* Rank 6 (q9302, r6c3; `ab6_*.txt`, 60 groups): no effect (+1%, noise), 0 lines different.
 
-In all, 861 groups with identical lines.  Deployed in `scripts/stage1a.g` on 23 November 2026,
+In all, 880 groups with identical lines.  Deployed in `scripts/stage1a.g` on 23 November 2026,
 about 21:00 UTC; the helpers were told to take the files for their next units.
