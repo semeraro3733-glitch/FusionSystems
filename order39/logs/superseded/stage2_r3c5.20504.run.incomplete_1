@@ -1,0 +1,14 @@
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/scripts/r3a_rule.g:86
+        r := FS39_CheapPlain( S );
+             ^^^^^^^^^^^^^^^
+#I  candidate of order 2187 with Out_S(P) = 3^2: the Jordan types [ [ 2, 2, 0 ], [ 3, 0, 1 ], [ 1, 1, 1 ], [ 1, 1, 1 ] ] on P/Phi(P) of the subgroups of order 3 of Out_S(P) admit no group with a strongly 3-embedded subgroup (pattern32.g): no automizer candidate
+#I  3 Aut(S)-classes and 3 S-classes of proto-essential subgroups (2642 ms)
+#I  3 Aut(S)-classes of proto-essential subgroups of orders [ 6561, 2187, 729 ] (2865 ms)
+#I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(2,3)
+#I  FS39_FlagClosures: |Out(P)| = 11337408, |O_3| = 59049, layers of dimensions [ 2, 1, 1 ], |Out(P)/O_3| = 192: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 1 closures of Out(P) (403 ms)
+#I  proto-essential of order 6561: 1 classes of automizer candidates (3468 ms)
+#I  outdata_smaller.g: Out(P) through a representation of degree 972 instead of 2184 (|Out(P)| = 618880985948160)
+#I  |G| = 1164533760: the p-soluble automizer candidates are not enumerated completely
+#I  proto-essential of order 2187: 0 classes of automizer candidates (58686 ms)
+#I  proto-essential of order 729: 0 classes of automizer candidates (58910 ms)
