@@ -58,6 +58,22 @@ p-class 2 (`pclass2/notes.md`, fibre products of Lemma 8): |N~| = 9: 1566 of 156
 
 Log (most recent first):
 
+* 23 November, 11:40 UTC.  Two more Stage 2 timeouts of helper B, both decided here.
+  * r5c4.43390 (u15) and r5c4.33263 (u12): 0 systems, 106 s and 108 s, computed from helper B's
+    codes ("the setup gives the answer").  A fresh generation confirms both codes: descendant 34 of
+    6561#1381229 and descendant 42 of 6561#1381142.  B's next report carries the I, S and P
+    records.
+  * All four of B's timeouts (82787, 68635, 43390, 33263) have a class of order 2187 with
+    Out_S(P) = 3^2.  `scripts/closures32.g` decides such classes quickly here, but B's older
+    Stage 2 scripts do not have it.  For r4c4, helper B runs Stage 2 with a time limit of 1800 s
+    and hands over what exceeds it.
+  * (R3a) checks here: finished for Stage 1b of pc2fibre (353), q9302 (39), r3c4 (179) and the
+    starts of Stage 2 (33), all characteristic.  The fibre enumeration is at 2151 of 4119: 485
+    characteristic, 1666 now rejected earlier by (R3), none survives.
+  * Stage 1a profile of r3c4 (parent 14374, the region of u700, under load): about 2.4 s per
+    group.  The stability-kernel step of the chain test takes 25%, Aut(E) 21%, the Frattini tests
+    20% and the list of characteristic subgroups 15%.  No single step dominates.
+
 * 23 November, 10:40 UTC.  Eleventh round of helper reports (seq=11), all accepted (dry run first).
   * r3c4 (helper A): u752-u763 (12 units, no survivor).  177 units of its range are done
     (u752-u928); u748-u751 are running, u1-u747 are left.
