@@ -17,7 +17,10 @@ WORK="$DIR/work/$FAM"; OUTD="$DIR/data/stage1a/$FAM"
 mkdir -p "$WORK/locks" "$OUTD" "$DIR/logs"
 [ -f "$WORK/units.txt" ] || python3 "$DIR/scripts/units.py" "$R" "$C" "$U" >> "$DIR/logs/units_$FAM.log"
 rm -rf "$WORK/locks"; mkdir -p "$WORK/locks"
-lines() { if [ -f "$1" ]; then wc -l < "$1"; else echo 0; fi; }
+# the number of groups with a line (distinct indices, so that a line written twice, e.g. by two
+# processes on the same unit after an unclean restart, cannot make a unit look complete; as in
+# scripts/run_units_helper.sh, from 23 November 2026)
+lines() { if [ -f "$1" ]; then cut -d';' -f1 "$1" | sort -u | wc -l; else echo 0; fi; }
 run_unit() {
   j=$1; n=$2; segs=$3
   TMP="$WORK/u$j.txt"; CODES="$WORK/u${j}_codes.txt"; CUR="$WORK/u$j.cur"
