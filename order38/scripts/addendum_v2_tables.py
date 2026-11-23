@@ -429,7 +429,33 @@ def products(stage2):
               798624: (30, 10), 1387745: (44, 30), 528387: (45, 27)}
     assert counts == expect, counts
     COMPACT[0] = False
+    further_528387()
     return counts
+
+
+def further_528387():
+    """the six fusion systems on W x W (a Sylow 3-subgroup of Alt(18)) which
+    are not built from the factors, with all automizers"""
+    names = col_names(528387)
+    COMPACT[0] = True
+
+    def stacked(ex):
+        parts = ex.split(", ")
+        if len(parts) <= 2:
+            return ex
+        return "\\begin{tabular}{@{}c@{}}%s,\\\\ %s\\end{tabular}" % (", ".join(parts[:2]), ", ".join(parts[2:]))
+    rows = []
+    for k, r in enumerate([r for r in rows_of("sys_528387.tex") if r[9] == "--"], 1):
+        e = ps_entries(r[2:9], names)
+        # in all six, E_0^(1) ~ E_0^(2), A^(1) ~ A^(2) and V_0^(1) ~ V_0^(2) when essential
+        for i in (1, 3, 5):
+            assert (e[i - 1] == "$-$") == (e[i] == "$-$") and (e[i] == "$-$" or "\\sim_\\F" in e[i]), e
+        rows.append([num(k), e[0], e[2], e[4], e[6], ps_cell(r[1]), stacked(A18_EXAMPLES[39 + k])])
+    COMPACT[0] = False
+    assert len(rows) == 6
+    heads = ["$\\F$"] + ["$\\Out_\\F(%s)$" % names[i] for i in (0, 2, 4, 6)] + ["$\\Out_\\F(S)$", "Example(s)"]
+    table("sys_528387_further.tex", "The fusion systems on a Sylow $3$-subgroup of $\\Alt(18)$ which are not built from the factors",
+          "528387.t6", heads, rows, size="small", stretch="1.4", placement="ht")
 
 
 # ---------------------------------------------------------------- Alt(18), PSp_4(9), the Gautam groups
@@ -481,7 +507,7 @@ def psp49():
     assert nreal == 5
     table("sys_704128.tex", "Saturated fusion systems on a Sylow $3$-subgroup of $\\PSp_4(9)$", "704128.t",
           ["$\\F$", "$\\Out_\\F(E_1)$", "$\\Out_\\F(E_2)$", "$\\Out_\\F(E_3)$", "$\\Out_\\F(S)$", "Example(s)"], out,
-          placement="H")
+          placement="ht")
 
 
 def gautam():
@@ -497,7 +523,7 @@ def gautam():
             assert real.startswith("exotic")
             rows.append([num(int(j)), ps_cell(aut), ps_cell(out), "$-$"])
         table("sys_%d.tex" % n, "Saturated fusion systems on the group $\\sg(3^8,%d)$" % n, "%d.t" % n,
-              ["$\\F$", "$\\Out_\\F(E)$", "$\\Out_\\F(S)$", "Example(s)"], rows)
+              ["$\\F$", "$\\Out_\\F(E)$", "$\\Out_\\F(S)$", "Example(s)"], rows, placement="ht")
 
 
 def main():
