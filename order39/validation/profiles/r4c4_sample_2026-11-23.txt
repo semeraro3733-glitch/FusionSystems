@@ -1,0 +1,23 @@
+# Stage 1a cost across r4c4, 23 November 2026, 16:00-16:47 UTC: the first 10 descendants of the first parent of
+# units u100 ... u4300 (r4c4_sample.g with the picks of the units table), CPU time (Runtime) per group on the
+# main session machine under load (about 7 processes on 4 cores); timers of FS38_Cheap in ms per group.
+u100 parent 1083 (6561#290127, 3294 descendants): 1891 ms per group; aut 
+352, chain 509, frattini 468
+u500 parent 2206 (6561#328468, 1314 descendants): 2495 ms per group; aut 
+367, chain 857, frattini 588
+u1000 parent 8197 (6561#423324, 405 descendants): 1141 ms per group; aut 
+264, chain 114, frattini 87
+u1500 parent 13308 (6561#463567, 729 descendants): 904 ms per group; aut 
+139, chain 242, frattini 183
+u2000 parent 17265 (6561#507524, 729 descendants): 788 ms per group; aut 
+165, chain 140, frattini 157
+u2345 parent 17848 (6561#528920, 1107 descendants): 3918 ms per group; aut 
+1643, chain 1108, frattini 559
+u2800 parent 20168 (6561#563974, 729 descendants): 1175 ms per group; aut 
+161, chain 566, frattini 167
+u3300 parent 22875 (6561#607825, 729 descendants): 815 ms per group; aut 
+141, chain 168, frattini 125
+u3800 parent 25143 (6561#649269, 729 descendants): 996 ms per group; aut 
+163, chain 285, frattini 189
+u4300 parent 27276 (6561#691023, 729 descendants): 820 ms per group; aut 
+162, chain 170, frattini 135
