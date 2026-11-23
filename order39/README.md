@@ -58,6 +58,23 @@ p-class 2 (`pclass2/notes.md`, fibre products of Lemma 8): |N~| = 9: 1566 of 156
 
 Log (most recent first):
 
+* 23 November, 18:30 UTC.  **r3c5.39817 supports 6 saturated fusion systems with O_3(F) = 1** (the
+  first result with systems in r3c5).
+  * S has rank 3, nilpotency class 5, exponent 9 and |Z(S)| = 3.  It has no abelian maximal subgroup
+    (the largest abelian normal subgroup has order 3^5).  Parent 6561#225997, descendant 1.
+  * The essential subgroups are of index 3, in five S-classes, with Out_F(E) = GL(2,3) or C2 x S4.
+    Out_F(S) is C2 x C2 or C2 x C2 x C2.
+  * The run took 30 minutes, almost all of it in two of the 16 Borel subgroups.  The systems are in
+    `data/systems/r3c5.39817.g`.
+  * A rerun with another random seed is running as a check.  Identification (realisable or
+    exotic) is left for the write-up.
+  * r3c5 Stage 2 so far: 198 of 614 groups, this one with systems, all others 0.
+  * Helper B: r5c4 Stage 1a is finished (all 173 units, 17:09 UTC).  Its Stage 2 timeouts 37414 and
+    37454 were computed here: 0 systems.
+  * r4c4 split: B's range (u1-u2345) costs about twice C's per group, and its first units (u2342-u2345)
+    4.4 s.  So B now runs the ascending runner from u1 and finishes u2342-u2345 last, from their
+    partial files.  `scripts/run_units.sh` now counts distinct indices, as the helper runner does.
+
 * 23 November, 14:55 UTC.  **A new exclusion in Stage 2 for cyclic Out_S(P) of order 9; the failed
   groups retried.**
   * r3c5.3034 and .3076 had stopped at the 3 GB limit of Stage 2.  A retry of 3034 with 7 GB ran out
