@@ -61,7 +61,7 @@ FS39_PClass2Filter := function( S, cheap )
         return rec( status := "reject", log := Concatenation( out, "; no candidate is left" ) );
     fi;
     # (R3a) only if the candidate is characteristic in S (FS39_R3A_CHECK, scripts/stage1a.g; from
-    # 23 November 2026, 10:30 UTC): then it is (R3) with W = E; otherwise the group goes on with it
+    # 23 November 2026, about 10:00 UTC): then it is (R3) with W = E; otherwise the group goes on with it
     if Length( keep ) = 1 and IsNormal( S, keep[1].E ) then
         if not FS39_R3A_CHECK then
             return rec( status := "reject", log := Concatenation( out, "; a single candidate is left, normal in S (R3a)" ), keep := keep );

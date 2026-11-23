@@ -2,7 +2,7 @@
 # every subgroup N containing Phi(S) of index 3 or 9, "true" must imply that N is characteristic
 # (IsCharacteristicSubgroup, through the automorphism group); counts of true / fail per group.
 res := [ 0, 0, 0, 0 ];   # unique and char, unique and NOT char (bug), fail and char, fail and not char
-for spec in Concatenation( List( [ 1, 7 .. 499 ], i -> [ 729, i ] ), List( [ 3, 97 .. 9300 ], i -> [ 2187, i ] ) ) do
+for spec in Concatenation( List( [ 1, 7 .. 499 ], i -> [ 729, i ] ), List( [ 3, 97 .. 9309 ], i -> [ 2187, i ] ) ) do
     S := SmallGroup( spec[1], spec[2] );
     if IsAbelian( S ) then continue; fi;
     P := FrattiniSubgroup( S );

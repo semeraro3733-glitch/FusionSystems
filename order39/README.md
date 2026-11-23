@@ -58,7 +58,57 @@ p-class 2 (`pclass2/notes.md`, fibre products of Lemma 8): |N~| = 9: 1566 of 156
 
 Log (most recent first):
 
-* 23 November, 10:55 UTC.  **Rule (R3a) now needs a characteristic candidate; the earlier
+* 23 November, 11:40 UTC.  Two more Stage 2 timeouts of helper B, both decided here.
+  * r5c4.43390 (u15) and r5c4.33263 (u12): 0 systems, 106 s and 108 s, computed from helper B's
+    codes ("the setup gives the answer").  A fresh generation confirms both codes: descendant 34 of
+    6561#1381229 and descendant 42 of 6561#1381142.  B's next report carries the I, S and P
+    records.
+  * All four of B's timeouts (82787, 68635, 43390, 33263) have a class of order 2187 with
+    Out_S(P) = 3^2.  `scripts/closures32.g` decides such classes quickly here, but B's older
+    Stage 2 scripts do not have it.  For r4c4, helper B runs Stage 2 with a time limit of 1800 s
+    and hands over what exceeds it.
+  * (R3a) checks here: finished for Stage 1b of pc2fibre (353), q9302 (39), r3c4 (179) and the
+    starts of Stage 2 (33), all characteristic.  The fibre enumeration is at 2151 of 4119: 485
+    characteristic, 1666 now rejected earlier by (R3), none survives.
+  * Stage 1a profile of r3c4 (parent 14374, the region of u700, under load): about 2.4 s per
+    group.  The stability-kernel step of the chain test takes 25%, Aut(E) 21%, the Frattini tests
+    20% and the list of characteristic subgroups 15%.  No single step dominates.
+
+* 23 November, 10:40 UTC.  Eleventh round of helper reports (seq=11), all accepted (dry run first).
+  * r3c4 (helper A): u752-u763 (12 units, no survivor).  177 units of its range are done
+    (u752-u928); u748-u751 are running, u1-u747 are left.
+  * r5c4 (helper B): u10-u24 (15 units).
+    * Stage 2 for u16-u20: S all:0.  u11 has no B record yet, u12-u15 no S yet.
+    * The hand records for 82787 and 68635 (I, S 28/S 23 all:0, P) are recorded.
+    * 9 units of its range are left (u1-u9).
+  * r4c4 (helper C): u4527-u4558 (32 units).  Stage 1b survivors in u4532, u4537, u4539, u4556 and
+    u4557, all with 0 systems; none in u4558.  424 units done (u4527-u4950).
+  * Spot checks (`scripts/verify_reported.py 3`): r3c4 u837, r4c4 u4671 and r5c4 u12, all as
+    reported.
+  * r4c4 split: helper C's floor is u2346 (set at 10:18 UTC, 2181 units left).  Helper B takes
+    u2345 downward when its r5c4 units are done (expected this afternoon); its r4c4 unit table is
+    cut at u2345, so its runner starts there.
+  * (R3a) at the helpers:
+    * r5c4 (B): none in the 164 finished units or in the Stage 2 logs.
+    * r4c4 (C): none in Stage 1a (424 units, 1 272 000 groups).  8 groups were rejected by
+      (R3a) at the start of Stage 2, and E is characteristic in all of them.
+    * r3c4 (A): running.
+    * Helper C found two problems of `scripts/r3a_check.g` in helper checkouts, both fixed.  The
+      script now applies each filter that is loaded, and reads the codes of Stage 2 groups from the
+      unit files.
+  * Rates since report 10 (8.5 hours): A 12 units, B 15, C 32.  r3c4 has about 22 days left with
+    helper A alone.  For r4c4, B and C together give about 3.5 weeks (C: 1.3 s per group per
+    worker).  This session joins one of them when its own families are done.
+  * (R3a) check here, 10:38 UTC:
+    * Stage 1b of pc2fibre: finished, 353 of 353 characteristic.
+    * Fibre enumeration: 841 of 4127.  183 are characteristic; the other 658 are now rejected
+      earlier by (R3).  None survives.
+    * q9302: 36 characteristic, among them 842 and 846 by the cheap test.  The cheap test (in
+      `scripts/r3a_rule.g`) checks uniqueness by invariants among the subgroups above Phi(S) of the
+      same index; AutPGrp needs more than 4 GB for these groups of rank 6.
+    * r3c4 (the 179 groups of the units held here): queued after q9302.
+
+* 23 November, 10:07 UTC.  **Rule (R3a) now needs a characteristic candidate; the earlier
   rejections by (R3a) are being checked.**
   * The rule.  Stage 1a rejects a group whose only candidate essential subgroup E is normal in S
     (rule (R3a)).  The filters of `scripts/pattern32.g` and `scripts/pclass2_filter.g` (fibre
@@ -70,7 +120,7 @@ Log (most recent first):
     * For the order 3^9 this had not been checked.
   * The fix.  If E is characteristic in S, the rejection is rule (R3) with W = E, which needs no
     closure.
-    * From 10:45 UTC the rule keeps a rejection only then (`scripts/r3a_rule.g`, read by
+    * From about 10:00 UTC the rule keeps a rejection only then (`scripts/r3a_rule.g`, read by
       `stage1a.g`, `stage1b.g`, `stage2.g` and the filters).  Otherwise the group goes on to
       Stage 1b and Stage 2.
     * The lines of groups with a characteristic E are unchanged.
