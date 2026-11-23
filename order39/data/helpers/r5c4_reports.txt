@@ -8,3 +8,6 @@ seq=7 since=6 helper=B time=2026-11-21T23:04Z lines=32 sha=269d2f60fa723792 reco
 seq=8 since=7 helper=B time=2026-11-22T07:00Z lines=24 sha=749177340d91bfe7 records=23 new=23 compared=0 recorded=2026-11-22T07:02Z
 seq=9 since=8 helper=B time=2026-11-22T16:33Z lines=28 sha=4f42bb359c3eaa20 records=27 new=27 compared=0 recorded=2026-11-22T16:34Z
 seq=10 since=9 helper=B time=2026-11-23T01:37Z lines=22 sha=242f5ba98174bedf records=21 new=21 compared=0 recorded=2026-11-23T01:38Z
+seq=11 since=10 helper=B time=2026-11-23T10:13Z lines=39 sha=2fa5f0c0438b8b8c records=36 new=36 compared=2 recorded=2026-11-23T10:32Z
+  P S 28: Stage 2 result of 82787 (k = 0) computed by the main session (timeout here, see the I record); the other 14 Stage 1b survivors of u28 computed here
+  P S 23: Stage 2 result of 68635 (k = 0) computed by the main session (timeout here, see the I record); the other 3 Stage 1b survivors of u23 computed here
