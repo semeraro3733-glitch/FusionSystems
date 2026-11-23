@@ -1,0 +1,28 @@
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/r3a_rule.g:86
+        r := FS39_CheapPlain( S );
+             ^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in validation/r3a_char/unique_check.g:\
+17
+                                                   v -> PcElementByExponents( \
+Pcgs( V ), List( v, IntFFE ) ) ) ) );
+                                                                              \
+      ^
+Syntax warning: Unbound global variable in validation/r3a_char/unique_check.g:\
+19
+            c := ForAll( GeneratorsOfGroup( A ), a -> Image( a, N ) = N );
+                                                                ^
+Syntax warning: Unbound global variable in validation/r3a_char/unique_check.g:\
+19
+            c := ForAll( GeneratorsOfGroup( A ), a -> Image( a, N ) = N );
+                                                                      ^
+Error, Range: <last>-<first> (9297) must be divisible by <inc> (94)
+Stack trace:
+*[1] List( [ 1, 7 .. 499 ], function ( i )
+      return [ 729, i ];
+  end )
+   @ validation/r3a_char/unique_check.g:5
+<function "unknown">( <arguments> )
+ called from read-eval loop at validation/r3a_char/unique_check.g:26
+type 'quit;' to quit to outer loop
+[1m[34m[0m[31m
