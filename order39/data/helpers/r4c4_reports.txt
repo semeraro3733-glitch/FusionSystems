@@ -11,3 +11,4 @@ seq=9 since=8 helper=C time=2026-11-22T16:34Z lines=37 sha=0cda4c27b31b1fed reco
 seq=10 since=9 helper=C time=2026-11-23T01:38Z lines=57 sha=4cdcc2de8e2d9856 records=54 new=54 compared=3 recorded=2026-11-23T01:39Z
   P S 4600: Stage 2 results of 13798608 and 13798609 computed by the main session (INCOMPLETE here, see the I records); they are the only Stage 1b survivors of u4600
   P S 4603: Stage 2 result of 13807536 computed by the main session (INCOMPLETE here, see the I record); it is the only Stage 1b survivor of u4603
+seq=11 since=10 helper=C time=2026-11-23T10:13Z lines=44 sha=3253aebb6c4a353f records=43 new=43 compared=0 recorded=2026-11-23T10:32Z
