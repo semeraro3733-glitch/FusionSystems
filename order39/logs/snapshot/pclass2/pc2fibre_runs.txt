@@ -2,3 +2,4 @@ pc2fibre: 168 groups (86 not needed by Lemma 10, 1 isomorphic to groups treated 
 Thu Nov 19 07:40:31 UTC 2026: the deferred groups except 75 and 117 were returned to the normal queue (Stage 2 with scripts/pclass2_a1.g); the list before is in work/pc2fibre_deferred_before_a1.txt
 Thu Nov 19 07:56:47 UTC 2026: scripts/pclass2_a1.g corrected (double cosets H \ G_Phi / N(K_1), closures for dim <= 4 up to C(t)); the held groups are released
 Thu Nov 19 10:36:07 UTC 2026: run_deferred.sh paused by hand (10g runs of the 1579-Borel groups 110, 294, 295 failed; the runs caused OOM kills of the workers); the groups are to be retried with the U-test (scripts/utest.g)
+pc2fibre: 2247 groups (86 not needed by Lemma 10, 3 isomorphic to groups treated elsewhere, 1 deferred), 784 survive Stage 1b, 730 Stage 2 results, systems on:  Mon Nov 23 07:37:57 UTC 2026
