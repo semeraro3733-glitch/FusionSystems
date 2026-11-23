@@ -1,0 +1,28 @@
+# which single kind of extra characteristic subgroup catches the radical rejections (whichextra.g)
+u1 parent 1: 6 groups, 24 radical rejections; shapes 
+[ [ [ 2187, 5, "C3" ], 12 ], [ [ 6561, 4, "C3" ], 12 ] ]
+   Omega(E): catches 5, 1673 ms
+   C_E(X): catches 0, 1332 ms
+   [X,E]: catches 0, 427 ms
+   Omega(X): catches 0, 429 ms
+   Agemo(X): catches 12, 1001 ms
+   Z(X): catches 0, 402 ms
+   Z(E/K): catches 5, 666 ms
+u100 parent 1083: 6 groups, 4 radical rejections; shapes 
+[ [ [ 6561, 5, "C3" ], 4 ] ]
+   Omega(E): catches 0, 30 ms
+   C_E(X): catches 0, 27 ms
+   [X,E]: catches 0, 12 ms
+   Omega(X): catches 0, 26 ms
+   Agemo(X): catches 0, 12 ms
+   Z(X): catches 0, 10 ms
+   Z(E/K): catches 0, 12 ms
+u2345 parent 17848: 4 groups, 14 radical rejections; shapes 
+[ [ [ 2187, 4, "C3" ], 12 ], [ [ 6561, 4, "C3" ], 2 ] ]
+   Omega(E): catches 13, 1313 ms
+   C_E(X): catches 0, 630 ms
+   [X,E]: catches 0, 240 ms
+   Omega(X): catches 14, 462 ms
+   Agemo(X): catches 0, 315 ms
+   Z(X): catches 0, 281 ms
+   Z(E/K): catches 0, 300 ms

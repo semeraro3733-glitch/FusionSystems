@@ -1,0 +1,17 @@
+# validation/radical_chains/full_profile.g on r4c4 samples, 23 November 2026 ~20:00 UTC (main session, load ~7 on 4 cores)
+u1 parent 1 (2187#7227, 673 descendants, generation 1298 ms): 
+2751 ms per group over 25; survive 0
+  timers per group: type=22 radical=354 chain=282 classes=4 aut=1558 cands=350 pre=0 frattini=115 charS=61
+  counts per group: type=9.800000000000001 radical=0. chain=4.7 classes=8.200000000000001 aut=4.7 cands=9.800000000000001 pre=9.800000000000001 fingerprint=0. frattini=7.600000000000001 elab=0.6000000000000001 kept=0.7000000000000001
+u700 parent 3398 (6561#398321, 98 descendants, generation 1401 ms): 
+816 ms per group over 25; survive 0
+  timers per group: type=57 radical=15 chain=207 classes=1 aut=123 cands=272 pre=1 frattini=136 charS=0
+  counts per group: type=18.9 radical=0. chain=1. classes=5.600000000000001 aut=1. cands=20.7 pre=20.7 fingerprint=0. frattini=5.600000000000001 elab=0. kept=0.
+u1500 parent 13309 (6561#463568, 729 descendants, generation 1206 ms): 
+911 ms per group over 25; survive 0
+  timers per group: type=109 radical=14 chain=139 classes=1 aut=142 cands=285 pre=2 frattini=214 charS=0
+  counts per group: type=37.1 radical=0. chain=1. classes=3.6 aut=1. cands=37.1 pre=37.1 fingerprint=0. frattini=3.6 elab=0. kept=0.
+u4400 parent 27706 (6561#699060, 729 descendants, generation 1662 ms): 
+793 ms per group over 25; survive 0
+  timers per group: type=162 radical=0 chain=90 classes=0 aut=158 cands=255 pre=2 frattini=119 charS=0
+  counts per group: type=40.6 radical=0. chain=1. classes=3. aut=0.1 cands=40.6 pre=40.6 fingerprint=0. frattini=3. elab=0. kept=0.

@@ -1,0 +1,34 @@
+# per candidate shape |E|_d(E)_type: the cost of Aut(E) + radical test and of the extra test (the first version, without the restriction), and how often it rejects; 23 November 2026 ~20:45 UTC, main session under load
+r4c4 u1: 8 groups
+   6561_4_C3: 16 candidates, Aut+radical 253 ms each, extra test 
+46 ms each, caught 16, radical rejections 16
+   2187_5_C3: 16 candidates, Aut+radical 451 ms each, extra test 
+26 ms each, caught 11, radical rejections 16
+   2187_6_3^2: 8 candidates, Aut+radical 705 ms each, extra test 
+15 ms each, caught 0, radical rejections 0
+r4c4 u2345: 6 groups
+   6561_4_C3: 12 candidates, Aut+radical 202 ms each, extra test 
+109 ms each, caught 6, radical rejections 4
+   2187_5_3^2: 6 candidates, Aut+radical 330 ms each, extra test 
+24 ms each, caught 0, radical rejections 0
+   2187_4_3^2: 18 candidates, Aut+radical 97 ms each, extra test 
+52 ms each, caught 12, radical rejections 0
+   2187_4_C3: 18 candidates, Aut+radical 123 ms each, extra test 
+54 ms each, caught 18, radical rejections 18
+   729_4_3^2: 60 candidates, Aut+radical 70 ms each, extra test 
+29 ms each, caught 53, radical rejections 0
+r4c4 u100: 8 groups
+   729_4_3^2: 72 candidates, Aut+radical 130 ms each, extra test 
+34 ms each, caught 45, radical rejections 0
+   6561_5_C3: 8 candidates, Aut+radical 226 ms each, extra test 
+10 ms each, caught 0, radical rejections 6
+r3c4 u20: 8 groups
+   6561_4_C3: 8 candidates, Aut+radical 224 ms each, extra test 
+75 ms each, caught 5, radical rejections 8
+   2187_6_3^2: 3 candidates, Aut+radical 661 ms each, extra test 
+16 ms each, caught 0, radical rejections 0
+   729_4_3^2: 48 candidates, Aut+radical 102 ms each, extra test 
+22 ms each, caught 40, radical rejections 0
+   6561_3_C3: 8 candidates, Aut+radical 187 ms each, extra test 
+44 ms each, caught 8, radical rejections 8
+# In production the candidates of order <= 729 are mostly rejected before the chain test by the cached |Aut(E)|; the extra test would bypass the cache (A/B: +4% at r4c4 u2345), so it is now used only for |E| > 729 and |N_S(E):E| = 3.
