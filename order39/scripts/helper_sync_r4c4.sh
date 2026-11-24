@@ -20,12 +20,18 @@ top=$(git ls-tree -r --name-only FETCH_HEAD "order39/data/stage1a/$FAM/" 2>/dev/
       | while read -r j; do [ -f "$DIR/data/stage1a/$FAM/u$j.txt.gz" ] || echo "$j"; done | sort -n | tail -1)
 n=$(git ls-tree -r --name-only FETCH_HEAD "order39/data/stage1a/$FAM/" 2>/dev/null | grep -c '\.txt\.gz$')
 old=$(cat "$DIR/work/$FAM/floor" 2>/dev/null); old=${old:-1}
-if [ -n "$top" ]; then
+# a floor set by the first machine: order39/scripts/helper_floor_<family>.txt on its branch
+# (one number; the helper starts no unit below it; a number above the last unit stops the helper).
+# From 24 November 2026 this floor, when the file exists, is the floor: it replaces the rule
+# below and may also lower the floor.  (The rule assumes a first machine ascending towards the
+# helper; the main session's block of r4c4 descends from u2345, away from helper C, so the rule
+# would keep C's floor at 2360 and leave u2346-u2359 to nobody.)
+set=$(git show "FETCH_HEAD:order39/scripts/helper_floor_$FAM.txt" 2>/dev/null | tr -dc '0-9')
+if [ -n "$set" ]; then
+  [ "$set" != "$old" ] && echo "$set" > "$DIR/work/$FAM/floor"
+  old=$set
+elif [ -n "$top" ]; then
   new=$((top + MARGIN))
   [ "$new" -gt "$old" ] && { echo "$new" > "$DIR/work/$FAM/floor"; old=$new; }
 fi
-# a floor set by the first machine: order39/scripts/helper_floor_<family>.txt on its branch
-# (one number; the helper starts no unit below it; a number above the last unit stops the helper)
-set=$(git show "FETCH_HEAD:order39/scripts/helper_floor_$FAM.txt" 2>/dev/null | tr -dc '0-9')
-if [ -n "$set" ] && [ "$set" -gt "$old" ]; then echo "$set" > "$DIR/work/$FAM/floor"; old=$set; fi
 echo "first machine: $n units of $FAM published (highest not computed here ${top:-none}); floor set there ${set:-none}; helper floor $old $(date -u)"

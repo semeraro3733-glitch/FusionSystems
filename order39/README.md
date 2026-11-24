@@ -58,6 +58,17 @@ p-class 2 (`pclass2/notes.md`, fibre products of Lemma 8): |N~| = 9: 1566 of 156
 
 Log (most recent first):
 
+* 24 November, 14:47 UTC.  **The floor of helper C in r4c4 is 2346 again.** C's sync script had raised it to
+  2360: it took this session's unit u2345 (descending, away from C) for a runner ascending towards C and
+  added its margin of 15, which would have left u2346-u2359 to nobody. Changes:
+  * `scripts/helper_sync_r4c4.sh`: an explicit floor file on the main branch
+    (`scripts/helper_floor_r4c4.txt`), when it exists, now sets the floor exactly, also downwards.
+  * `scripts/helper_floor_r4c4.txt`: 2346.
+  * Also: r4c4.13362118 (C, u4455), a Stage 2 group still on the code from before 2936ff5, was stopped
+    after 3619 s. In C's test run with the new code it was complete in 1039 s with 0 systems (U-test);
+    C's loop computes it again with that code. A typical r4c4 group of the old units here
+    (r4c4.14820101) takes 11 s in Stage 2 with the current code, against 120 s before.
+
 * 24 November, 14:42 UTC.  **All three helpers run the Stage 1a items 4 and 5 (fcb6abc).**
   * Each helper ran its own A/B first, with 0 lines different:
     * C (14:24 UTC): 180 groups, -15%.
