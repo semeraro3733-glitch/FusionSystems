@@ -552,10 +552,14 @@ FS38_Cheap := function( S )
         N := Normalizer( S, E );
         if N = E then FS38_Timers.type := FS38_Timers.type + Runtime() - t; continue; fi;
         idx := Index( N, E );
-        # (order 3^9, from 24 November 2026, with FS38_TYPE_LATE: the Frattini index test below is
-        # made first, as it only needs idx, and for idx = 9 the type is read off the generators of
-        # N; both tests reject, so the outcome is the same with fewer quotients N/E)
-        if FS38_TYPE_LATE and idx > 3 and Index( E, FrattiniSubgroup( E ) ) < idx^2 then
+        # (order 3^9, from 24 November 2026, with FS38_TYPE_LATE: as |E : Phi(E)| <= |E|, the
+        # Frattini index test below cannot pass when |E| < idx^2, which for |S| = 3^9 excludes every
+        # idx >= 81 and leaves only |E| = 729 for idx = 27; such candidates are rejected here,
+        # before the quotient N/E is formed.  For idx = 9 the type is read off the generators of N.
+        # All these tests only reject, so the outcome is the same with fewer quotients N/E.  (From
+        # 09:45 UTC; between 06:45 and 09:45 UTC the full Frattini index test was made here for
+        # every idx > 3, which also costs Phi(E) for candidates the type test rejects.)
+        if FS38_TYPE_LATE and idx > 3 and Size( E ) < idx^2 then
             FS38_Timers.type := FS38_Timers.type + Runtime() - t; continue;
         fi;
         # the Sylow type of N/E: for |N:E| <= 9 every type is admissible

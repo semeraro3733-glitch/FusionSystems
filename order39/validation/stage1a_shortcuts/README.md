@@ -139,3 +139,9 @@ With the shortcuts on:
   * u25-u32 (previous code, with the radical-chain test): 1251 ms (units 1196-1327).
   * u33-u39 (the shortcuts): 996 ms (units 947-1052).
   * -20% overall; -22% for u29-u32 against u33-u36.
+* Helper B took FS38_TYPE_LATE at 08:55:13 UTC (u44 on). Its check on 120 groups (descendants 1-60
+  of r4c4 parents 1 and 10): 0 lines differ in 7 runs, but no clear gain there. Back to back, old
+  against new: parent 1 +3.3% / +5.5%, parent 10 -4.7% / -3.7% (repeat runs vary by about 4%).
+  B's explanation: a candidate of index 27 or more that the type test rejected before now also
+  pays for Phi(E). B reports the production means in round 14. A refinement to try: the type from
+  the generators for index 9 only, with the type test first for larger indices.

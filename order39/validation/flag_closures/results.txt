@@ -89,3 +89,6 @@ oneclass_check.g / oneclass_run1.out: the same 10 groups as conj_check.g, 17 can
 closures with one class per t_j and with one class of t compared up to conjugacy under
 C_{Out(P)}(t): 17 the same, 0 different, 0 failures (r6c4.70: 8.1 s -> 0.9 s).  On by default
 since about 09:00 UTC.
+r3c5.115750 (follow loop with the old lift: 909 s, 892 s in FS39_FlagClosures; layers [ 2, 2, 2 ],
+|O_3(Out(P))| = 3^20, 4 conjugates t_j): with the one-class lift and the progress lines
+(r3c5_115750/): FS39_FlagClosures 53.5 s, the same 2 closures of Out(P), result 0 systems, 69106 ms.
