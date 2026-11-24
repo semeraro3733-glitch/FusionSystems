@@ -45,10 +45,10 @@ Helper sessions (scripts/r3a_units.sh in their checkouts; helper_<family>_2026-1
 So no rejection by (R3a) found so far needs to be undone: in every case the single candidate is
 characteristic in S, and the rejection is rule (R3) with W = E.
 
-Still to be checked: the (R3a) rejections written by processes started before the rule change
-(about 10:00 UTC): the q9302 Stage 1a workers (data/stage1a/q9302_part*.txt, lines after the 42
-above) -- to be done when they finish (FS39_R3aCheckNamed); and the helpers' future units (they
-run scripts/r3a_units.sh before each report).  (r6c3: u1 and u2 done, see above; u3 and the later
+The q9302 Stage 1a workers started before the rule change ran until the restart of the container
+(24 November 2026, 00:31 UTC); their (R3a) lines are the 42 above, all checked (no new one after
+09:45 UTC).  The workers started at 00:31 UTC apply the check themselves.  So nothing written here
+remains to be checked; the helpers check their own units before each report (scripts/r3a_units.sh).  (r6c3: u1 and u2 done, see above; u3 and the later
 units were started after the change and apply the check themselves.)  Processes started after the change apply the rule with
 the check themselves (scripts/r3a_rule.g).
 
