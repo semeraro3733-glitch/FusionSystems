@@ -236,3 +236,11 @@ Two changes with the same outcome followed (`scripts/stage1a_shortcuts.g`, items
     and u4461 compared 2936ff5, fcb6abc and its stored lines: 0 lines differ. 0.63 -> 0.53 s per
     group (-15%; per unit -13%, -18%, -16%). The early order test was called 234 times and rejected
     224 candidates. u4427 is its first unit on fcb6abc.
+  * Helper A switched r3c4 to fcb6abc (reduce.g, stage1a_shortcuts.g and radical_chains.g in its working
+    copy; stage1a.g and r3a_rule.g unchanged) at about 14:28 UTC; the runner was stopped at 14:27:51
+    UTC, shells first, with clean partial units. Lines on 839f63c: u685 1-663, u686 1-971, u687 1-1735,
+    u688 1-2190; the rest of these units and every unit from u684 down use fcb6abc. A's own A/B, run in
+    a separate test copy on the same 240 groups as before: 0 lines differ (from the stored lines and
+    from the 839f63c run), survivor codes identical. Time per group, 839f63c -> fcb6abc: u737 1.19 ->
+    0.81 s (-32%), u721 0.88 -> 0.59 s (-33%), u896 1.26 -> 1.13 s (-10%), u905 2.16 -> 2.27 s (+5%,
+    dominated by the (R3a) characteristic check). Against the original code: -72%, -68%, -20%, +41%.
