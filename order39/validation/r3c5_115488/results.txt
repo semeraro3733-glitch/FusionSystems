@@ -13,3 +13,6 @@ the torus, and Aut_G(A) is the Weyl group (A contains regular elements), or W(A4
 graph automorphism.  The orders 120, 240, 192, 384 of Out_F(A) = Aut_F(A) found by Stage 2 are those of W(A4),
 W(A4) x C2, W(D4) and W(B4).  So the four systems are presumably the 3-fusion systems of SL_5(q), SL_5(q):2 (graph
 automorphism), Spin_8^+(q) and Sp_8(q) for such q: realizable, not new.
+
+Stage 2 again with the random seed 2 (seed2.g), 24 November 2026, 06:31-06:59 UTC: 4 systems, the same descriptions as the
+first run (seed 1) as multisets (seed2.log, seed2_result.txt).
