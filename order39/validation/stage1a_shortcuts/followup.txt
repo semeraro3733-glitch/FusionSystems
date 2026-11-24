@@ -1,0 +1,151 @@
+# Follow-up measurements, 24 November 2026, 06:15-06:25 UTC (main session under load), with the shortcuts of scripts/stage1a_shortcuts.g on.
+# 1. profile.g on helper B's next units (timers of FS38_Cheap per group):
+r4c4 u25 parent 12 (2187#7426, 15930 descendants, generation 
+13816 ms), descendants 1-25: 579 ms per group over 25; survive 0
+  timers per group: type=80 radical=0 chain=263 classes=6 aut=0 cands=139 pre=1 frattini=30 charS=55
+  counts per group: type=44.40000000000001 radical=0. chain=0. classes=17.9 aut=0. cands=44.40000000000001 pre=44.40000000000001 fingerprint=0. frattini=17. elab=0.8 kept=0.2
+r4c4 u40 parent 14 (2187#7467, 31914 descendants, generation 
+27815 ms), descendants 20874-20898: 508 ms per group over 25; survive 0
+  timers per group: type=79 radical=0 chain=228 classes=3 aut=0 cands=144 pre=1 frattini=51 charS=0
+  counts per group: type=40.6 radical=0. chain=0. classes=15.3 aut=0. cands=41.3 pre=41.3 fingerprint=0. frattini=15.3 elab=0. kept=0.
+r4c4 u100 parent 1083 (6561#290127, 3294 descendants, generation 
+3669 ms), descendants 589-613: 829 ms per group over 25; survive 0
+  timers per group: type=122 radical=2 chain=244 classes=5 aut=220 cands=194 pre=1 frattini=37 charS=0
+  counts per group: type=61.2 radical=0. chain=1.1 classes=25. aut=0.3 cands=61.2 pre=61.2 fingerprint=0. frattini=25. elab=0. kept=0.
+r4c4 u300 parent 1772 (6561#305368, 1947 descendants, generation 
+1935 ms), descendants 1-25: 699 ms per group over 25; survive 0
+  timers per group: type=61 radical=0 chain=423 classes=5 aut=0 cands=178 pre=2 frattini=27 charS=0
+  counts per group: type=32.8 radical=0. chain=0. classes=21.9 aut=0. cands=32.8 pre=32.8 fingerprint=0. frattini=21.6 elab=0.3 kept=0.
+
+# 2. cands.g: the parts of FS38_Candidates (ms per group; the conjugacy classes of the quotients dominate) and a variant with canonical keys for the duplicate tests (same list, no gain):
+r4c4 u4479 parent 28972 descendants 1115-1134: FS38_Candidates (instrumented) 
+208 ms/group, key variant 203 ms/group, same list (same order) for 20 of 20
+  t_ser 2.9
+  t_nat 2.1
+  t_classes 139.8
+  n_classes 1115.
+  t_cent 25.9
+  t_seenQ 11.6
+  t_pre 2.3
+  t_incands 20.6
+  n_cands 133.6
+r4c4 u4480 parent 28975 descendants 1-20: FS38_Candidates (instrumented) 
+180 ms/group, key variant 188 ms/group, same list (same order) for 20 of 20
+  t_ser 2.7
+  t_nat 2.4
+  t_classes 117.7
+  n_classes 1068.6
+  t_cent 24.4
+  t_seenQ 16.6
+  t_pre 2.8
+  t_incands 11.8
+  n_cands 101.
+r3c4 u737 parent 14407 descendants 723-742: FS38_Candidates (instrumented) 
+120 ms/group, key variant 130 ms/group, same list (same order) for 20 of 20
+  t_ser 2.7
+  t_nat 3.
+  t_classes 67.7
+  n_classes 716.
+  t_cent 20.2
+  t_seenQ 4.600000000000001
+  t_pre 11.8
+  t_incands 8.300000000000001
+  n_cands 55.6
+r4c4 u1 parent 1 descendants 1-20: FS38_Candidates (instrumented) 
+211 ms/group, key variant 230 ms/group, same list (same order) for 20 of 20
+  t_ser 2.7
+  t_nat 2.1
+  t_classes 165.8
+  n_classes 1755.
+  t_cent 31.7
+  t_seenQ 4.2
+  t_pre 0.6000000000000001
+  t_incands 1.4
+  n_cands 9.700000000000001
+
+# 3. micro.g: candidates normal in S (IsNormal against Normalizer, totals in ms over 10 groups) and the type of N/E for |N:E| = 9 from the generators of N against FS38_SylowType of the quotient:
+r4c4 u4479 parent 28972 descendants 1115-1124: rec(
+  idx9 := 298,
+  idx_big := 559,
+  n := 1277,
+  normal := 498,
+  t_isnormal := 107,
+  t_normalizer := 1141,
+  t_normalizer_nonnormal := 761,
+  t_type_gens := 6,
+  t_type_nat := 269,
+  type_differs := 0 )
+r3c4 u737 parent 14407 descendants 723-732: rec(
+  idx9 := 411,
+  idx_big := 0,
+  n := 541,
+  normal := 260,
+  t_isnormal := 59,
+  t_normalizer := 525,
+  t_normalizer_nonnormal := 317,
+  t_type_gens := 6,
+  t_type_nat := 383,
+  type_differs := 0 )
+r4c4 u25 parent 12 descendants 1-10: rec(
+  idx9 := 269,
+  idx_big := 35,
+  n := 444,
+  normal := 115,
+  t_isnormal := 36,
+  t_normalizer := 477,
+  t_normalizer_nonnormal := 377,
+  t_type_gens := 3,
+  t_type_nat := 253,
+  type_differs := 0 )
+
+# 4. charlist.g: the parts of FS38_CharList (ms over 150 candidates of order > 3^6, fresh copies): the base subgroups dominate; keys for the membership test give no gain:
+r4c4 u4479 parent 28972: rec(
+  n := 150,
+  npairs := 1989,
+  same := 150,
+  t_base := 1577,
+  t_clo := 128,
+  t_in := 41,
+  t_int := 42,
+  t_keys := 1546,
+  t_plain := 1419 )
+r3c4 u737 parent 14407: rec(
+  n := 150,
+  npairs := 1814,
+  same := 150,
+  t_base := 1352,
+  t_clo := 302,
+  t_in := 29,
+  t_int := 59,
+  t_keys := 1640,
+  t_plain := 1570 )
+
+# 5. kernel.g: the stability kernel with the natural homomorphisms on N (reused by the pool of N) against <C, D'>: same results, time mixed (+15%, -34%, -22%, +9%), not used:
+r4c4 u25 parent 12 descendants 1-15: rec(
+  differ := 0,
+  n := 95,
+  npairs := 585,
+  rej := 65,
+  t_new := 1049,
+  t_old := 909 )
+r4c4 u300 parent 1772 descendants 1-15: rec(
+  differ := 0,
+  n := 105,
+  npairs := 950,
+  rej := 75,
+  t_new := 1313,
+  t_old := 1996 )
+r4c4 u4479 parent 28972 descendants 1115-1124: rec(
+  differ := 0,
+  n := 120,
+  npairs := 875,
+  rej := 90,
+  t_new := 1338,
+  t_old := 1706 )
+r3c4 u737 parent 14407 descendants 723-732: rec(
+  differ := 0,
+  n := 130,
+  npairs := 790,
+  rej := 130,
+  t_new := 1766,
+  t_old := 1616 )

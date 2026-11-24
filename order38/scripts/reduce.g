@@ -529,6 +529,10 @@ if not IsBound( FS38_ExtraOrderTest ) then FS38_ExtraOrderTest := false; fi;
 # others it is implied by the faithful test, see FS38_Cheap; set by
 # ../order39/scripts/stage1a_shortcuts.g); false: for all E, as before
 if not IsBound( FS38_CENTRIC_BY_FAITHFUL ) then FS38_CENTRIC_BY_FAITHFUL := false; fi;
+# true: the Frattini index test of a candidate before the type of N_S(E)/E, and the type for
+# |N_S(E):E| = 9 from the generators of N_S(E) (see FS38_Cheap; set by
+# ../order39/scripts/stage1a_shortcuts.g); false: as before
+if not IsBound( FS38_TYPE_LATE ) then FS38_TYPE_LATE := false; fi;
 FS38_Cheap := function( S )
     local Z, cands, seen, seenkeys, pcgsS, g, E, N, q, Q, type, Phi, pairs, C, res, charsE,
           charS, W, result, pre, a, t, elab, n, T, idx, t1, ok, asize, idE, key, rt;
@@ -548,10 +552,21 @@ FS38_Cheap := function( S )
         N := Normalizer( S, E );
         if N = E then FS38_Timers.type := FS38_Timers.type + Runtime() - t; continue; fi;
         idx := Index( N, E );
+        # (order 3^9, from 24 November 2026, with FS38_TYPE_LATE: the Frattini index test below is
+        # made first, as it only needs idx, and for idx = 9 the type is read off the generators of
+        # N; both tests reject, so the outcome is the same with fewer quotients N/E)
+        if FS38_TYPE_LATE and idx > 3 and Index( E, FrattiniSubgroup( E ) ) < idx^2 then
+            FS38_Timers.type := FS38_Timers.type + Runtime() - t; continue;
+        fi;
         # the Sylow type of N/E: for |N:E| <= 9 every type is admissible
         # (C3, C9, 3^2), so the quotient is only formed for larger index
         if idx = 3 then
             type := "C3"; Q := fail;
+        elif FS38_TYPE_LATE and idx = 9 then
+            # N/E has order 9, so it is abelian, and cyclic iff the cube of some generator of N
+            # lies outside E
+            Q := fail;
+            if ForAny( GeneratorsOfGroup( N ), g -> not g^3 in E ) then type := "C9"; else type := "3^2"; fi;
         else
             q := NaturalHomomorphismByNormalSubgroup( N, E );
             Q := Image( q );
@@ -689,7 +704,8 @@ FS38_Cheap := function( S )
         if a = fail then a := AutomorphismGroupPGroup( E ); fi;
         rt := FS38_RadicalTestGL( E, N, Phi, a );
         if not rt[1] then FS38_Timers.radical := FS38_Timers.radical + Runtime() - t; continue; fi;
-        if type <> "C3" and not IsCyclic( Q ) and IsSolvableGroup( rt[2] ) then FS38_Timers.radical := FS38_Timers.radical + Runtime() - t; continue; fi;
+        # (N/E is cyclic iff its type, from FS38_SylowType or from the generators, starts with C)
+        if type <> "C3" and type[1] <> 'C' and IsSolvableGroup( rt[2] ) then FS38_Timers.radical := FS38_Timers.radical + Runtime() - t; continue; fi;
         FS38_Timers.radical := FS38_Timers.radical + Runtime() - t;
         FS38_Counts.kept := FS38_Counts.kept + 1;
         Add( res, rec( E := E, order := Size( E ), index := idx, type := type, autorder := asize,

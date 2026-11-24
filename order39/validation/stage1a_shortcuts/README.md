@@ -80,3 +80,25 @@ Results (`ab_summary.txt`; the two runs concurrent, main session under load 6-8 
 Deployed in `scripts/stage1a.g` on 24 November 2026, about 06:20 UTC. New Stage 1a processes here
 use it (the r6c3 units and q9302 workers started from then on); the helpers were told to take the
 files for their next units.
+
+## Follow-up measurements (24 November 2026, 06:15-06:25 UTC; `followup.txt`)
+
+With the shortcuts on:
+
+* **Helper B's next units** (u25, u40, u100, u300) cost 0.5-0.8 s per group. The chain step takes
+  230-420 ms of that (no candidate passes it there), the candidates 140-190 ms, and the type of
+  N_S(E)/E 60-120 ms.
+* **The candidates.** The conjugacy classes of the quotients S/A take about 70% of
+  `FS38_Candidates`. Canonical keys instead of list membership for the duplicates give the same
+  list and no gain (`cands.g`).
+* **`FS38_CharList`.** The base subgroups (centre, Frattini subgroup, the central series,
+  C_E(E'), ...) take about 10 ms per candidate. The closure under intersections and products and
+  the membership tests are cheap (`charlist.g`).
+* **The stability kernel with the natural homomorphisms on N_S(E)**, reused for pairs with the same
+  lower term: the same kernels, time mixed (+15%, -34%, -22%, +9%). Not used (`kernel.g`).
+* **The type of N_S(E)/E.** For |N_S(E):E| = 9 the quotient took 25-38 ms per group. Reading the
+  type off the generators of N_S(E) (the quotient is abelian of order 9; it is cyclic iff some
+  generator has its cube outside E) takes 0.3-0.6 ms. In all 978 cases the type was the same
+  (`micro.g`). Also, the Frattini index test |E:Phi(E)| >= |N_S(E):E|^2 needs only the index, and
+  rejects many candidates of larger index before the quotient is formed. Both are in
+  `FS38_TYPE_LATE` (`reduce.g`); A/B test below.
