@@ -64,6 +64,10 @@ def main():
                    % (fam, n, len(s1), len(surv1), len(err1), t1 / 3.6e6, len(s1b), len(surv1b), len(err1b), len(done2), len(surv1b), len(inc), nsys, len(withsys),
                       ['%s.%d' % (fam, i) for i in withsys] if withsys else '', status))
         tot['groups'] += n; tot['s1'] += len(s1); tot['surv1'] += len(surv1); tot['surv1b'] += len(surv1b); tot['done2'] += len(done2); tot['sys'] += nsys; tot['withsys'] += len(withsys)
+        if os.path.isdir(os.path.join(d, 'data', 'stage1a', fam)):
+            # a large family treated in units (scripts/run_units.sh): its family file holds only the
+            # survivors of Stage 1a (scripts/finish_units.sh); the whole family is in README.md
+            out.append('    (treated in units: the family file holds the %d survivors of Stage 1a; the numbers for the whole family are in README.md)' % n)
         if reasons:
             out.append('    Stage 1a rejections: ' + '; '.join('%s: %d' % (k, v) for k, v in reasons.most_common()))
     # the Sylow 3-subgroups of known groups (data/groups/known.txt), outside the families
