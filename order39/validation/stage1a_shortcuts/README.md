@@ -145,3 +145,20 @@ With the shortcuts on:
   B's explanation: a candidate of index 27 or more that the type test rejected before now also
   pays for Phi(E). B reports the production means in round 14. A refinement to try: the type from
   the generators for index 9 only, with the type test first for larger indices.
+
+## The refined FS38_TYPE_LATE (24 November 2026, 09:45 UTC)
+
+The version of 06:45 UTC made the full Frattini index test |E:Phi(E)| >= idx^2 before the type
+for every idx > 3. That also pays for Phi(E) for candidates which the type test would have
+rejected first, and helper B saw no gain at r4c4 parents 1 and 10. Now there is only a free size
+test |E| < idx^2 before the type, since |E:Phi(E)| <= |E|.
+* With |E| <= |S|/idx, this rejects every idx >= 81, and for idx = 27 every E except those of
+  order 729.
+* The type is still read off the generators for idx = 9.
+* The full Frattini index test comes after the type, as before.
+
+A/B test against FS38_TYPE_LATE off (`ab_picks4.g`, `ab4_off.txt`, `ab4_on.txt`): 270 groups (61
+survivors, the known groups and the r4c5 groups with systems), **0 lines differ**, -3%.
+* Parents 1 and 10: -1% and 0% (no longer slower).
+* Parents 14, 1772, 28972: -5%, -4%, -5%.
+* r3c4 parent 14392: -8%; r4c5 groups with systems: -5%.
