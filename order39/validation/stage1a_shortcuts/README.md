@@ -101,7 +101,14 @@ With the shortcuts on:
   generator has its cube outside E) takes 0.3-0.6 ms. In all 978 cases the type was the same
   (`micro.g`). Also, the Frattini index test |E:Phi(E)| >= |N_S(E):E|^2 needs only the index, and
   rejects many candidates of larger index before the quotient is formed. Both are in
-  `FS38_TYPE_LATE` (`reduce.g`); A/B test below.
+  `FS38_TYPE_LATE` (`reduce.g`).
+  * A/B test (`ab_picks3.g`, `ab3_off.txt`, `ab3_on.txt`; both runs with shortcuts 1 and 2):
+    431 groups (102 survivors, the known groups and the r4c5 groups with systems), **0 lines
+    differ**.
+  * Time -3% overall. B's next units -3% to -6%; C's range -7%; r4c5 -8%; r3c4 and the samples of
+    survivors -3% to +2% (noise).
+  * Switched on in `scripts/stage1a_shortcuts.g` at about 06:45 UTC (item 3). The helpers get it
+    with the request of round 14.
 
 ## At the helpers
 
