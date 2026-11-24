@@ -53,3 +53,22 @@ r4c5sys          23 groups: off 3.02 s, on 2.87 s per group (-5%)
 r3c5surv         41 groups: off 1.64 s, on 1.62 s per group (-1%)
 all 270 groups: off 1.67 s, on 1.63 s per group (-3%); 0 lines different
 # lines with status survive: 61
+# A/B test of FS39_KERNEL_CM (item 4: the centralizing part of a stability kernel through commutators of generators and
+# CentralizerModulo instead of quotient groups) against FS39_KERNEL_CM off, all other shortcuts on, 24 November 2026,
+# 13:29-14:03 UTC (ab_picks5_off.g, ab_picks5_on.g; under full load):
+r4c4.1           40 groups: off 1.96 s, on 1.69 s per group (-14%)
+r4c4.10          40 groups: off 1.33 s, on 1.23 s per group (-7%)
+r4c4.14          30 groups: off 0.89 s, on 0.88 s per group (-0%)
+r4c4.1772        30 groups: off 0.97 s, on 0.80 s per group (-18%)
+r4c4.28972       30 groups: off 1.89 s, on 1.59 s per group (-16%)
+r3c4.14392       30 groups: off 0.86 s, on 0.75 s per group (-12%)
+r4c4.15          30 groups: off 0.92 s, on 0.82 s per group (-11%)
+r4c4.108         30 groups: off 2.60 s, on 2.31 s per group (-11%)
+r4c4.17845       30 groups: off 2.74 s, on 2.22 s per group (-19%)
+r4c4.28597       30 groups: off 1.34 s, on 1.12 s per group (-16%)
+r3c4.14363       30 groups: off 1.58 s, on 1.25 s per group (-21%)
+known             6 groups: off 20.34 s, on 21.02 s per group (+3%)
+r4c5sys          23 groups: off 3.25 s, on 2.98 s per group (-8%)
+r3c5surv         41 groups: off 1.68 s, on 1.54 s per group (-8%)
+all 420 groups: off 1.93 s, on 1.73 s per group (-10%); 0 lines different
+# lines with status survive: 70; FS39_KC_Counts (on run): 28899 steps, 25960 of them without CentralizerModulo

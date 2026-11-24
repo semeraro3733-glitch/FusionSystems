@@ -203,6 +203,11 @@ Two changes with the same outcome followed (`scripts/stage1a_shortcuts.g`, items
   * `chain_profile/kernel2.g` computed both on every kernel of the five samples: 810 of 810 kernels
     equal, 15.2 s -> 1.3 s. 707 of 767 pair steps at u44, and all 1280 at r3c4 u690, need no
     CentralizerModulo at all.
+  * A/B test (`ab_picks5_off.g`, `ab_picks5_on.g`, `ab5_off.txt`, `ab5_on.txt`, `ab_summary.txt`): the
+    pick list of the earlier tests plus the five profile samples, 420 groups with 70 survivors, the
+    known groups and the r4c5 groups with systems. **0 lines differ.** -10% overall, -7% to -21% on the
+    r4c4 and r3c4 samples. Of the 28899 kernel steps of the "on" run, 25960 needed no CentralizerModulo.
+  * On by default since about 14:05 UTC on 24 November 2026.
 * **Item 5, FS39_EARLY_ORDER.** The lemma of item 2 holds for any chain of characteristic subgroups, not
   only for chains through the covering pairs of FS38_CharList( E ). So before FS38_CharList, a chain with
   factors of Frattini rank below ord_r(3) is sought among a few cheap characteristic subgroups: the

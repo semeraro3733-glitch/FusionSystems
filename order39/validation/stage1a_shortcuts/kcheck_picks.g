@@ -1,9 +1,4 @@
-# A/B test of FS39_KERNEL_CM (scripts/stage1a_shortcuts.g, item 4: the centralizing part of a stability kernel through
-# commutators of generators and CentralizerModulo instead of quotient groups), 24 November 2026; the "off" run has
-# FS39_KERNEL_CM := false, all other shortcuts on in both runs
+# step check of FS39_KERNEL_CM (kcheck.g): samples where the radical-chain search is used most (chain_profile/fine3.txt)
 FS39_KERNEL_CM := true;
 FS39_AB_OUT := "validation/stage1a_shortcuts/kcheck_lines.txt";
-FS39_AB_PICKS := [ [ 4, 4, 1, 40, "r4c4.1" ], [ 4, 4, 10, 40, "r4c4.10" ], [ 4, 4, 14, 30, "r4c4.14" ], [ 4, 4, 1772, 30, "r4c4.1772" ],
-  [ 4, 4, 28972, 30, "r4c4.28972" ], [ 3, 4, 14392, 30, "r3c4.14392" ], [ 4, 4, 15, 30, "r4c4.15" ], [ 4, 4, 108, 30, "r4c4.108" ],
-  [ 4, 4, 17845, 30, "r4c4.17845" ], [ 4, 4, 28597, 30, "r4c4.28597" ], [ 3, 4, 14363, 30, "r3c4.14363" ],
-  [ "known", 1, 6, 1, "known" ], [ "r4c5", 23618, 23640, 1, "r4c5sys" ], [ "r3c5", 1, 126766, 50, "r3c5surv" ] ];
+FS39_AB_PICKS := [ [ 4, 4, 108, 30, "r4c4.108" ], [ 4, 4, 17845, 30, "r4c4.17845" ], [ 4, 4, 15, 30, "r4c4.15" ], [ "r4c5", 23618, 23640, 1, "r4c5sys" ] ];
