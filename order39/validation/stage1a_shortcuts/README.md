@@ -59,4 +59,24 @@ wrapper as in the units, with the shortcuts off and on. The two runs were concur
 * samples of the survivors of r3c5, r5c4, r4c4 and r3c4;
 * samples of r4c5 and q9302.
 
-Results: see below.
+Results (`ab_summary.txt`; the two runs concurrent, main session under load 6-8 on 4 cores):
+
+* **535 groups, 0 lines different.** 107 of the lines are survivors with their kept candidates:
+  20 in part 1 and 87 in part 2.
+* **Part 1** (`ab_picks1.g`; 348 groups): -28% overall. The run stopped after the r4c5 groups
+  with systems, at a bug of the harness for survivor files.
+  * C's range (parents 28972, 28975, 28977): -36%, -28%, -22%.
+  * B's range: parent 1 -3%; parent 7 (B's units u9-u12) -24%.
+  * Middle of r4c4 (13309, 27706): -22%, -14%.
+  * r3c4: parent 14407 (A's u737) -49%, parent 14392 (A's u721) -54%, parent 57 -29%.
+  * Known groups -8%; r4c5 groups with systems -34%.
+* **Part 2** (`ab_picks2.g`; 187 groups): -23% overall.
+  * Survivors of r3c5 -14%, r3c4 -25%.
+  * Survivors of r5c4 and r4c4: only 3 and 2 groups, because the files of survivors there hold
+    only the codes of units computed in the main session.
+  * Sample of r4c5 -23%; sample of q9302 -25%.
+* The order test was called 579 times in part 2 and rejected 505 candidates.
+
+Deployed in `scripts/stage1a.g` on 24 November 2026, about 06:20 UTC. New Stage 1a processes here
+use it (the r6c3 units and q9302 workers started from then on); the helpers were told to take the
+files for their next units.

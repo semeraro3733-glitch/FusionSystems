@@ -1,0 +1,26 @@
+# A/B test of scripts/stage1a_shortcuts.g, 24 November 2026, 05:47-06:13 UTC (main session, load 6-8 on 4 cores; the off and on runs concurrent)
+# part 1 (ab_picks1.g; ab_off.txt, ab_on.txt; the run stopped after the r4c5 groups with systems at a bug of the harness for survivor files, fixed for part 2):
+r4c4.28972       40 groups: off 2.00 s, on 1.29 s per group (-36%)
+r4c4.28975       40 groups: off 1.67 s, on 1.21 s per group (-28%)
+r4c4.28977       30 groups: off 1.91 s, on 1.50 s per group (-22%)
+r4c4.1           30 groups: off 1.16 s, on 1.12 s per group (-3%)
+r4c4.7           30 groups: off 1.14 s, on 0.87 s per group (-24%)
+r4c4.13309       30 groups: off 0.53 s, on 0.41 s per group (-22%)
+r4c4.27706       30 groups: off 0.42 s, on 0.36 s per group (-14%)
+r3c4.14407       40 groups: off 1.77 s, on 0.91 s per group (-49%)
+r3c4.14392       30 groups: off 1.43 s, on 0.65 s per group (-54%)
+r3c4.57          30 groups: off 1.19 s, on 0.84 s per group (-29%)
+known             6 groups: off 15.02 s, on 13.79 s per group (-8%)
+r4c5sys          12 groups: off 4.32 s, on 2.87 s per group (-34%)
+all 348 groups: off 1.70 s, on 1.22 s per group (-28%); 0 lines different
+# part 2 (ab_picks2.g; ab2_off.txt, ab2_on.txt; the survivor files of r5c4, r4c4 and r3c4 hold only the codes of units computed here):
+r3c5surv         41 groups: off 1.52 s, on 1.31 s per group (-14%)
+r5c4surv          3 groups: off 2.00 s, on 1.33 s per group (-33%)
+r4c4surv          2 groups: off 1.55 s, on 1.35 s per group (-13%)
+r3c4surv         34 groups: off 1.57 s, on 1.17 s per group (-25%)
+r4c5             56 groups: off 1.08 s, on 0.83 s per group (-23%)
+q9302            51 groups: off 3.47 s, on 2.60 s per group (-25%)
+all 187 groups: off 1.94 s, on 1.49 s per group (-23%); 0 lines different
+# FS39_RC_Counts rec( budget := 0, calls := 364, rejected1 := 26, rejected2 := 72 )
+# FS39_OC_Counts rec( calls := 579, rejected := 505 ) FS38_CENTRIC_BY_FAITHFUL true
+# lines with status survive: part 1 20, part 2 87

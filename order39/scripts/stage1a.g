@@ -28,6 +28,12 @@ fi;
 # automorphism groups (validation/radical_chains/)
 Read( FS39_Path( "scripts/radical_chains.g" ) );
 
+# two more shortcuts with the same outcome (scripts/stage1a_shortcuts.g, from 24 November 2026,
+# about 06:20 UTC): the centralizer test only for elementary abelian candidates (implied by the
+# faithful test otherwise), and the order of Aut(E) through characteristic series before the
+# stability kernel and Aut(E) (validation/stage1a_shortcuts/)
+Read( FS39_Path( "scripts/stage1a_shortcuts.g" ) );
+
 # rule (R3a) with the characteristic check (scripts/r3a_rule.g, from 23 November 2026)
 Read( FS39_Path( "scripts/r3a_rule.g" ) );
 
