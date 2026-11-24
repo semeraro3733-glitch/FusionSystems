@@ -12,7 +12,7 @@ if ! pgrep -f 'sh scripts/campaign3.sh' > /dev/null; then
   fi
 fi
 if ! pgrep -f 'sh scripts/follow3.sh' > /dev/null; then
-  nohup sh scripts/follow3.sh >> logs/follow3.out 2>&1 &
+  W=2 nohup sh scripts/follow3.sh >> logs/follow3.out 2>&1 &
   echo "restarted follow3"
 fi
 # Stage 2 of r6c4.8 (first campaign), until it has a result
