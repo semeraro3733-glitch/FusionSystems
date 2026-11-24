@@ -101,7 +101,14 @@ With the shortcuts on:
   generator has its cube outside E) takes 0.3-0.6 ms. In all 978 cases the type was the same
   (`micro.g`). Also, the Frattini index test |E:Phi(E)| >= |N_S(E):E|^2 needs only the index, and
   rejects many candidates of larger index before the quotient is formed. Both are in
-  `FS38_TYPE_LATE` (`reduce.g`); A/B test below.
+  `FS38_TYPE_LATE` (`reduce.g`).
+  * A/B test (`ab_picks3.g`, `ab3_off.txt`, `ab3_on.txt`; both runs with shortcuts 1 and 2):
+    431 groups (102 survivors, the known groups and the r4c5 groups with systems), **0 lines
+    differ**.
+  * Time -3% overall. B's next units -3% to -6%; C's range -7%; r4c5 -8%; r3c4 and the samples of
+    survivors -3% to +2% (noise).
+  * Switched on in `scripts/stage1a_shortcuts.g` at about 06:45 UTC (item 3). The helpers get it
+    with the request of round 14.
 
 ## At the helpers
 
@@ -110,3 +117,20 @@ With the shortcuts on:
 * Before installing, C ran its own A/B test on 240 groups of its latest units (u4477, u4478,
   u4481, u4486): 0 lines differ, 1.75 -> 1.25 s per group (-28%; per unit -25%, -25%, -7%, -50%).
   The order test was called 2512 times and rejected 2275 candidates.
+* Helper B installed the shortcuts at 06:17:01 UTC (839f63c; reduce.g, stage1a.g and
+  stage1a_shortcuts.g written atomically). u29-u32 finish on the previous code; u33 and later use
+  the new code.
+  * B's own A/B test (06:18-06:25 UTC, 120 groups: descendants 1-60 of parents 1 and 10 of
+    r4c4): 0 lines differ, also against its stored lines.
+  * Time per group: parent 1 1783 -> 1733 ms (-3%), parent 10 1641 -> 1182 ms (-28%).
+  * The order test was called 780 times and rejected 711 candidates.
+* Helper A switched r3c4 to the new code at 06:26 UTC. It uses a separate working copy (not git)
+  with the five files of 839f63c (reduce.g, stage1a.g, stage1a_shortcuts.g, radical_chains.g,
+  r3a_rule.g); its other Stage 1a files equal those here. The partial units u716-u719 were
+  resumed on the new code; u715 and below use it throughout.
+  * A's own A/B test: 240 groups, 0 lines differ (10 survivors with identical codes, 25 (R3a)
+    groups unchanged).
+  * Time per group: u737 2.96 -> 1.19 s (-60%); u721 1.87 -> 0.88 s (-53%); u896 (10 survivors)
+    -11%.
+  * u905 +34%: its 25 (R3a) groups now get the characteristic check inside Stage 1a
+    (r3a_rule.g, new in A's checkout), which A previously made after the fact.

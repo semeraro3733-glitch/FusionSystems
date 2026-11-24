@@ -46,11 +46,22 @@
 ##     255 of 277, 420 of 420 and 42 of 43 candidates of type 3^2 reaching the
 ##     chain step, none of them kept, at about 2-3 ms per group.)
 ##
-##  FS39_USE_STAGE1A_SHORTCUTS := false (before this file is read) switches both
-##  off.
+##  3. The type of N_S(E)/E (FS38_TYPE_LATE, added at 06:45 UTC on 24 November
+##     2026).  The Frattini index test |E:Phi(E)| >= |N_S(E):E|^2 is made before
+##     the quotient N_S(E)/E is formed, since it only needs the index.  For
+##     |N_S(E):E| = 9 the type is read off the generators of N_S(E): the quotient
+##     is abelian of order 9, and cyclic iff the cube of some generator lies
+##     outside E.  Both tests reject, so the kept candidates are the same; in
+##     the samples the type was the same in all 978 cases
+##     (validation/stage1a_shortcuts/micro.g).  The radical test now reads "N/E
+##     cyclic" from the type, which starts with C exactly for the cyclic types.
+##
+##  FS39_USE_STAGE1A_SHORTCUTS := false (before this file is read) switches all
+##  three off.
 ##
 if not IsBound( FS39_USE_STAGE1A_SHORTCUTS ) then FS39_USE_STAGE1A_SHORTCUTS := true; fi;
 FS38_CENTRIC_BY_FAITHFUL := FS39_USE_STAGE1A_SHORTCUTS;
+FS38_TYPE_LATE := FS39_USE_STAGE1A_SHORTCUTS;
 FS39_OC_Counts := rec( calls := 0, rejected := 0 );
 
 # the multiplicative order of 3 modulo the prime r <> 3

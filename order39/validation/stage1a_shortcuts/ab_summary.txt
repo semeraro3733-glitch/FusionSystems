@@ -24,3 +24,20 @@ all 187 groups: off 1.94 s, on 1.49 s per group (-23%); 0 lines different
 # FS39_RC_Counts rec( budget := 0, calls := 364, rejected1 := 26, rejected2 := 72 )
 # FS39_OC_Counts rec( calls := 579, rejected := 505 ) FS38_CENTRIC_BY_FAITHFUL true
 # lines with status survive: part 1 20, part 2 87
+# A/B test of FS38_TYPE_LATE, 24 November 2026, 06:23-06:43 UTC (both runs with shortcuts 1 and 2; concurrent):
+r4c4.12          30 groups: off 0.62 s, on 0.58 s per group (-6%)
+r4c4.14          30 groups: off 0.67 s, on 0.65 s per group (-3%)
+r4c4.1083        30 groups: off 0.80 s, on 0.77 s per group (-4%)
+r4c4.1772        30 groups: off 0.66 s, on 0.63 s per group (-4%)
+r4c4.28972       30 groups: off 1.29 s, on 1.20 s per group (-7%)
+r4c4.7           20 groups: off 0.85 s, on 0.83 s per group (-2%)
+r3c4.14407       30 groups: off 0.91 s, on 0.88 s per group (-3%)
+r3c4.57          20 groups: off 0.77 s, on 0.79 s per group (+2%)
+known             6 groups: off 13.89 s, on 13.65 s per group (-2%)
+r4c5sys          23 groups: off 2.49 s, on 2.38 s per group (-5%)
+r3c5surv         41 groups: off 1.37 s, on 1.39 s per group (+1%)
+r3c4surv         34 groups: off 1.27 s, on 1.28 s per group (+1%)
+r4c5             56 groups: off 0.97 s, on 0.89 s per group (-8%)
+q9302            51 groups: off 2.81 s, on 2.74 s per group (-3%)
+all 431 groups: off 1.44 s, on 1.39 s per group (-3%); 0 lines different
+# lines with status survive: 102
