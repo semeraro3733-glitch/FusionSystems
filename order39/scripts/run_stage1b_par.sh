@@ -11,6 +11,14 @@ case "$R" in *[!0-9]*) FAM="$R"; RG="\"$R\""; C=0 ;; *) FAM="r${R}c${C}"; RG="$R
 IN="$DIR/data/stage1a/$FAM.txt"; OUT="$DIR/data/stage1b/$FAM.txt"
 mkdir -p "$DIR/data/stage1b" "$DIR/logs"
 touch "$OUT"
+# part files left by an interrupted run, with any number of workers, are merged first (one line per
+# index; 24 November 2026), so that a run with another number of workers neither computes their
+# groups again nor merges them a second time later
+if ls "$DIR"/data/stage1b/${FAM}_part*of*.txt > /dev/null 2>&1; then
+  cat "$DIR"/data/stage1b/${FAM}_part*of*.txt >> "$OUT"
+  sort -s -t';' -k1,1n -u -o "$OUT" "$OUT"
+  rm -f "$DIR"/data/stage1b/${FAM}_part*of*.txt
+fi
 worker() {
   k=$1
   PART="$DIR/data/stage1b/${FAM}_part${k}of${W}.txt"
@@ -32,6 +40,6 @@ worker() {
 for k in $(seq 1 "$W"); do worker "$k" & done
 wait
 cat "$DIR"/data/stage1b/${FAM}_part*of${W}.txt >> "$OUT"
-sort -t';' -k1,1n -o "$OUT" "$OUT"
+sort -s -t';' -k1,1n -u -o "$OUT" "$OUT"
 rm -f "$DIR"/data/stage1b/${FAM}_part*of${W}.txt
 echo "$FAM: Stage 1b done, $(grep -c ';survive;' "$OUT") survivors of $(grep -c ';survive;' "$IN")" >> "$DIR/logs/stage1b_done.txt"

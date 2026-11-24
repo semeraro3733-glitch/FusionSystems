@@ -58,6 +58,13 @@ p-class 2 (`pclass2/notes.md`, fibre products of Lemma 8): |N~| = 9: 1566 of 156
 
 Log (most recent first):
 
+* 24 November, 14:50 UTC.  `scripts/run_stage1b_par.sh` now merges part files left by an interrupted
+  run first, whatever their number of workers, keeping one line per index. Before, a run with another
+  number of workers computed their groups again, and a later run could merge them a second time (helper
+  B pointed this out while switching its follow loop to W1B=2, W2=2). Tested with a stub GAP: a leftover
+  part of a run with one worker, then a run with two workers. Each index once, and the leftover groups
+  were not computed again.
+
 * 24 November, 14:47 UTC.  **The floor of helper C in r4c4 is 2346 again.** C's sync script had raised it to
   2360: it took this session's unit u2345 (descending, away from C) for a runner ascending towards C and
   added its margin of 15, which would have left u2346-u2359 to nobody. Changes:
