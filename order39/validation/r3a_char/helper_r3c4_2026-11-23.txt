@@ -14,3 +14,9 @@ r3c4: (R3a) in Stage 1a 217 groups (0 to check), at the start of Stage 2 29 grou
 validation/r3a_char/r3c4_1a.txt: 217 characteristic, 0 NOT characteristic, 0 not R3a now (0 survive), 0 errors
 validation/r3a_char/r3c4_2.txt: 29 characteristic, 0 NOT characteristic, 0 not R3a now (0 survive), 0 errors
 # No new (R3a) group since the first check (u738-u751 have none); no line other than ";R3a;characteristic;".
+# Round 13 (helper A, 24 November 2026, 05:21 UTC, before report seq=13): all finished units u721-u928 (208)
+# and all 559 Stage 2 logs:
+r3c4: (R3a) in Stage 1a 217 groups (0 to check), at the start of Stage 2 29 groups (0 to check)
+validation/r3a_char/r3c4_1a.txt: 217 characteristic, 0 NOT characteristic, 0 not R3a now (0 survive), 0 errors
+validation/r3a_char/r3c4_2.txt: 29 characteristic, 0 NOT characteristic, 0 not R3a now (0 survive), 0 errors
+# No new (R3a) group (u721-u751 have none).
