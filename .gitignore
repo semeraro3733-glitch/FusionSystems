@@ -80,3 +80,8 @@ order39/logs/stage2_pc2fibre_killed.txt
 order39/logs/stage2_utest_only.txt
 order39/validation/pclass2_a1_norbits/compare_run1.out
 order39/validation/pclass2_a1_norbits/compare_run2.out
+# working files of the main session's part of r4c4 (scripts/helper_follow.sh r4c4, from 24 November
+# 2026): the family file and the Stage 1a lines of the survivors of the units done so far; the real
+# ones are written by scripts/finish_units.sh at the end of the family (then added with git add -f)
+order39/data/groups/r4c4.txt
+order39/data/stage1a/r4c4.txt
