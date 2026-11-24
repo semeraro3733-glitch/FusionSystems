@@ -1,0 +1,65 @@
+# validation/stage1a_shortcuts/fine.g (fine timers inside the Frattini, chain and Aut steps; the cache of |Aut(E)| is not filled here, so t_aut is too high), 24 November 2026 ~06:00 UTC
+r4c4 u4479 parent 28972 descendants 1115-1134: 2746 ms per group (this loop)
+  n 1. per group
+  lens [ [ 2, 122 ], [ 3, 53 ], [ 4, 55 ], [ 5, 105 ], [ 6, 155 ], [ 7, 40 ], 
+  [ 8, 25 ], [ 9, 50 ] ]
+  t_norm 158 ms/group
+  t_type 93 ms/group
+  t_phi 79 ms/group
+  t_centric 403 ms/group
+  t_faith 5 ms/group
+  t_key 5 ms/group
+  t_idg 29 ms/group
+  t_charlist 274 ms/group
+  t_pairs 6 ms/group
+  t_kernel 403 ms/group
+  t_extra 74 ms/group
+  t_aut 937 ms/group
+  t_rad 79 ms/group
+  n_type 133.5 per group
+  n_phi 77.7 per group
+  n_centric 77.7 per group
+  n_faith 32.4 per group
+  n_class 30.2 per group
+  n_cached 0. per group
+  n_cacherej 0. per group
+  n_chain 30.2 per group
+  n_chainrej 22.9 per group
+  n_extrarej 1.2 per group
+  n_aut 6.100000000000001 per group
+  n_autrej 4.100000000000001 per group
+  n_kept 1.7 per group
+  sizes_chain [ [ 6, 120 ], [ 7, 280 ], [ 8, 205 ] ]
+  idx_chain [ [ 3, 225 ], [ 9, 380 ] ]
+r4c4 u4480 parent 28975 descendants 1-20: 1862 ms per group (this loop)
+  n 1. per group
+  lens [ [ 2, 66 ], [ 3, 86 ], [ 4, 20 ], [ 5, 108 ], [ 6, 18 ], [ 7, 114 ], 
+  [ 8, 16 ], [ 10, 24 ], [ 11, 4 ] ]
+  t_norm 95 ms/group
+  t_type 86 ms/group
+  t_phi 65 ms/group
+  t_centric 190 ms/group
+  t_faith 2 ms/group
+  t_key 3 ms/group
+  t_idg 15 ms/group
+  t_charlist 215 ms/group
+  t_pairs 3 ms/group
+  t_kernel 301 ms/group
+  t_extra 57 ms/group
+  t_aut 612 ms/group
+  t_rad 28 ms/group
+  n_type 101. per group
+  n_phi 35.4 per group
+  n_centric 35.4 per group
+  n_faith 25.7 per group
+  n_class 23.3 per group
+  n_cached 0. per group
+  n_cacherej 0. per group
+  n_chain 22.8 per group
+  n_chainrej 18.3 per group
+  n_extrarej 0.7000000000000001 per group
+  n_aut 3.8 per group
+  n_autrej 3.1 per group
+  n_kept 0.7000000000000001 per group
+  sizes_chain [ [ 6, 60 ], [ 7, 260 ], [ 8, 136 ] ]
+  idx_chain [ [ 3, 136 ], [ 9, 320 ] ]

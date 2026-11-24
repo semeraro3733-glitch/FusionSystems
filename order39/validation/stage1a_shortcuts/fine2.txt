@@ -1,0 +1,89 @@
+# validation/stage1a_shortcuts/fine2.g (the centric test after the faithful test; the divisor test through characteristic series before the stability kernel, with the outcome of the later tests; totals over 20 groups per sample; the sample labelled u9 is r4c4 parent 4, descendants 1407-1426, i.e. unit u5), 24 November 2026 ~06:15 UTC
+r4c4 u4479 parent 28972 descendants 1115-1134 (totals over the groups):
+  n 20
+  types [ [ "3^2", 293 ], [ "C3", 225 ] ]
+  n_centricfail_faithpass 0
+  n_centricfail 0
+  n_chain 518
+  n_div_applicable 293
+  n_div_reject 229
+  t_div 53
+  n_div_reject_then_chainrej 228
+  n_div_reject_then_extrarej 0
+  n_div_reject_then_autrej 1
+  n_div_reject_then_kept 0
+  n_div_reject_cached 0
+  n_chainrej 436
+  n_extrarej 24
+  n_autcomp 39
+  n_autrej 17
+  n_kept 35
+  t_kernel 8014
+  t_extra 1513
+  t_aut 5907
+r4c4 u4480 parent 28975 descendants 1-20 (totals over the groups):
+  n 20
+  types [ [ "3^2", 277 ], [ "C3", 136 ] ]
+  n_centricfail_faithpass 0
+  n_centricfail 0
+  n_chain 413
+  n_div_applicable 277
+  n_div_reject 255
+  t_div 40
+  n_div_reject_then_chainrej 254
+  n_div_reject_then_extrarej 0
+  n_div_reject_then_autrej 1
+  n_div_reject_then_kept 0
+  n_div_reject_cached 0
+  n_chainrej 366
+  n_extrarej 14
+  n_autcomp 29
+  n_autrej 19
+  n_kept 14
+  t_kernel 6142
+  t_extra 1306
+  t_aut 5416
+r3c4 u737 parent 14407 descendants 723-742 (totals over the groups):
+  n 20
+  types [ [ "3^2", 420 ], [ "C3", 260 ] ]
+  n_centricfail_faithpass 0
+  n_centricfail 0
+  n_chain 680
+  n_div_applicable 420
+  n_div_reject 420
+  t_div 66
+  n_div_reject_then_chainrej 340
+  n_div_reject_then_extrarej 0
+  n_div_reject_then_autrej 80
+  n_div_reject_then_kept 0
+  n_div_reject_cached 0
+  n_chainrej 600
+  n_extrarej 0
+  n_autcomp 80
+  n_autrej 80
+  n_kept 0
+  t_kernel 9535
+  t_extra 3
+  t_aut 6371
+r4c4 u9 parent 4 descendants 1407-1426 (totals over the groups):
+  n 20
+  types [ [ "3^2", 43 ], [ "C3", 140 ] ]
+  n_centricfail_faithpass 0
+  n_centricfail 0
+  n_chain 183
+  n_div_applicable 43
+  n_div_reject 42
+  t_div 2
+  n_div_reject_then_chainrej 38
+  n_div_reject_then_extrarej 0
+  n_div_reject_then_autrej 4
+  n_div_reject_then_kept 0
+  n_div_reject_cached 0
+  n_chainrej 158
+  n_extrarej 20
+  n_autcomp 5
+  n_autrej 4
+  n_kept 1
+  t_kernel 2512
+  t_extra 674
+  t_aut 693
