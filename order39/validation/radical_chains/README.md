@@ -82,3 +82,10 @@ about 21:00 UTC; the helpers were told to take the files for their next units.
 * Helper B's first r4c4 units (report of 24 November, 05:22 UTC): u1-u8 on the old code 2040 ms per
   group (mean), u9-u24 on the new code 1271 ms (-38% on the means; the neighbouring units u5-u8 against
   u9-u12: 1853 against 1513 ms, -18%; the units differ in cost, the clean comparison is the A/B test).
+* Helper C (report of 24 November, 05:21 UTC): its first unit with the new code, u4489, started at
+  21:28 UTC on 23 November; u4477-u4489 (13 units, 39000 lines) finished normally with 0 error lines,
+  and their Stage 1b and Stage 2 went as usual (0 systems).  The unit means rise as the unit numbers
+  fall whatever the code (new code, u4477-u4489: 1.89 s per group; old code, u4490-u4502: 1.39 s), so
+  C timed the same groups both ways: 297 groups of u4499-u4526, 1.07 -> 0.97 s (-10%); 120 groups of
+  u4479 and u4480 recomputed with `FS39_USE_RADICAL_CHAINS := false`, 2.54 -> 2.25 s (-11%), 0 lines
+  differ.  So about -10% in C's range.
