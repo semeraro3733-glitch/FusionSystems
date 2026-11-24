@@ -79,3 +79,6 @@ about 21:00 UTC; the helpers were told to take the files for their next units.
 * Note: the new `scripts/stage1a.g` also reads `scripts/r3a_rule.g` (the (R3a) rule with the
   characteristic check), so a checkout taking the new stage1a.g needs that file too (pointed out by
   helper A; helper C was told).
+* Helper B's first r4c4 units (report of 24 November, 05:22 UTC): u1-u8 on the old code 2040 ms per
+  group (mean), u9-u24 on the new code 1271 ms (-38% on the means; the neighbouring units u5-u8 against
+  u9-u12: 1853 against 1513 ms, -18%; the units differ in cost, the clean comparison is the A/B test).

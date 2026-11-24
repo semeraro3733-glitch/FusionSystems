@@ -1,0 +1,12 @@
+FS39-REPORT v1 r5c4 seq=13 since=12 helper=B 2026-11-24T05:22Z
+I 189 2 TIMEOUT (1800 s, rc=124); Stage 2 computed by the main session
+I 223 2 TIMEOUT (1800 s, rc=124); Stage 2 computed by the main session
+I 1109 2 TIMEOUT (1800 s, rc=124); Stage 2 computed by the main session
+I 2417 2 TIMEOUT (1800 s, rc=124); Stage 2 computed by the main session
+S 1 all:0
+P S 1: Stage 2 results of 189, 223, 1109 and 2417 (k = 0, 0, 0, 0) computed by the main session (timeouts here, see the I records); the other 109 Stage 1b survivors of u1 computed here
+S 14 all:0
+P S 14: Stage 2 result of 39153 (k = 0) computed by the main session (timeout here, see the I record in report 12); the other 4 Stage 1b survivors of u14 computed here
+I 3626 2 TIMEOUT (1800 s, rc=124); Stage 2 computed by the main session
+I 3763 2 TIMEOUT (1800 s, rc=124); Stage 2 computed by the main session
+END r5c4 seq=13 lines=11 sha=a89bd09abd92b19b
