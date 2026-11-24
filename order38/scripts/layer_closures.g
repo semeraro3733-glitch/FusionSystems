@@ -91,7 +91,15 @@ FS38_LayerClosures := function( S, P )
         if not xb in Kb then Error( "xbar not in the closure" ); fi;
         Add( Kbars, Kb );
     od;
-    cls := FS_LiftClosures( Mbar, R, nat, Kbars, tb );
+    # (order 3^9, from 24 November 2026: with FS39_LAYER_FLAGLIFT the lift of ../order39/scripts/
+    # flag_closures.g, FS39_FlagLift, which replaces FS_LiftClosures for the closures D<x> with
+    # D = O_3'(Kbar) by the lift by elements and passes the others to FS_LiftClosures; the same
+    # closures up to conjugation under C_Out(P)(t))
+    if IsBound( FS39_LAYER_FLAGLIFT ) and FS39_LAYER_FLAGLIFT = true and IsBound( FS39_FlagLift ) then
+        cls := FS39_FlagLift( Mbar, R, nat, Kbars, tb );
+    else
+        cls := FS_LiftClosures( Mbar, R, nat, Kbars, tb );
+    fi;
     cls := FS_DedupConjugates( Concatenation( [ Tbar ], cls ), Centralizer( Mbar, tb ) );
     Info( InfoFusionSystems, 1, "FS38_LayerClosures: |Out(P)| = ", Size( Mbar ), ", |O_3| = ", Size( R ), ", Out/O_3 = GL(", k, ",3) x GL(", n - k, ",3): ",
           Length( Kbars ), " closures of the product, ", Length( cls ), " closures of Out(P) (", Runtime() - t0, " ms)" );
