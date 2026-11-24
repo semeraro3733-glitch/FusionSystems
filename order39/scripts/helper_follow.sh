@@ -14,12 +14,15 @@
 # more than many of the groups); it is a working file and is not committed (scripts/finish_units.sh
 # of the first machine writes the real one).
 #   usage: nohup sh scripts/helper_follow.sh [family] >> logs/helper_follow.log 2>&1 &
+# W1B (default 1): the number of Stage 1b workers; W2 (default 1): the number of Stage 2 groups computed
+# at the same time (24 November 2026, for regions of r4c4 with many survivors; with the defaults the
+# loop works as before).
 DIR=$(cd "$(dirname "$0")/.." && pwd)
 FAM=${1:-r3c4}
 R=$(echo "$FAM" | sed 's/r\([0-9]*\)c.*/\1/'); C=$(echo "$FAM" | sed 's/.*c\([0-9]*\)/\1/')
 OUTD="$DIR/data/stage1a/$FAM"; S1A="$DIR/data/stage1a/$FAM.txt"; S1B="$DIR/data/stage1b/$FAM.txt"
 GRP="$DIR/data/groups/$FAM.txt"; UNF="$DIR/logs/stage2_unfinished.txt"
-MEM2=${MEM2:-3g}; TLIMIT=${TLIMIT:-7200}
+MEM2=${MEM2:-3g}; TLIMIT=${TLIMIT:-7200}; W1B=${W1B:-1}; W2=${W2:-1}
 mkdir -p "$DIR/data/stage1b" "$DIR/data/systems" "$DIR/logs"; touch "$S1B" "$UNF"
 cd "$DIR"
 while :; do
@@ -32,7 +35,7 @@ while :; do
   n1=$(wc -l < "$GRP")
   if [ "$n1" -gt 0 ]; then
     echo "1b: $n1 groups $(date -u)"
-    MEM=4g CHUNK=40 sh scripts/run_stage1b_par.sh "$R" "$C" 1
+    MEM=4g CHUNK=40 sh scripts/run_stage1b_par.sh "$R" "$C" "$W1B"
   fi
   # Stage 2
   awk -F';' '$2 == "survive" { print $1 }' "$S1B" | while read -r i; do
@@ -45,17 +48,23 @@ while :; do
   if [ "$n2" -gt 0 ]; then
     echo "2: $n2 groups $(date -u)"
     awk -F';' 'FILENAME == ARGV[1] { want[$1] = 1; next } ($1 in want)' "$DIR/work/$FAM/stage2_todo.txt" "$DIR/work/$FAM/codes_all.txt" > "$GRP"
-    while read -r i; do
-      L="$FAM.$i"
-      timeout "$TLIMIT" gap -q -b -o "$MEM2" -l ";$DIR/../gap" "$DIR/scripts/stage2.g" \
-          -c 'SetInfoLevel( InfoFusionSystems, 1 ); FS39_RunStage2( '"$R"', '"$C"', '"$i"' ); QUIT;' > "$DIR/logs/stage2_${L}.run" 2>&1 < /dev/null
-      rc=$?
-      if [ -s "logs/stage2_${L}_result.log" ]; then
-        rm -f "$DIR/logs/stage2_${L}.run"
-      else
-        echo "$L;rc=$rc;$(tail -n 1 "$DIR/logs/stage2_${L}.log" 2>/dev/null | cut -c1-120)" >> "$UNF"
-      fi
-    done < "$DIR/work/$FAM/stage2_todo.txt"
+    # W2 workers, each taking every W2-th group of the list (as in scripts/run_stage2_par.sh)
+    k=1
+    while [ "$k" -le "$W2" ]; do
+      awk -v k="$k" -v w="$W2" '(NR % w) + 1 == k' "$DIR/work/$FAM/stage2_todo.txt" | while read -r i; do
+        L="$FAM.$i"
+        timeout "$TLIMIT" gap -q -b -o "$MEM2" -l ";$DIR/../gap" "$DIR/scripts/stage2.g" \
+            -c 'SetInfoLevel( InfoFusionSystems, 1 ); FS39_RunStage2( '"$R"', '"$C"', '"$i"' ); QUIT;' > "$DIR/logs/stage2_${L}.run" 2>&1 < /dev/null
+        rc=$?
+        if [ -s "logs/stage2_${L}_result.log" ]; then
+          rm -f "$DIR/logs/stage2_${L}.run"
+        else
+          echo "$L;rc=$rc;$(tail -n 1 "$DIR/logs/stage2_${L}.log" 2>/dev/null | cut -c1-120)" >> "$UNF"
+        fi
+      done &
+      k=$((k + 1))
+    done
+    wait
   fi
   [ "$n1" -eq 0 ] && [ "$n2" -eq 0 ] && sleep 600
 done

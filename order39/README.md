@@ -58,6 +58,18 @@ p-class 2 (`pclass2/notes.md`, fibre products of Lemma 8): |N~| = 9: 1566 of 156
 
 Log (most recent first):
 
+* 24 November, 14:42 UTC.  **All three helpers run the Stage 1a items 4 and 5 (fcb6abc).**
+  * Each helper ran its own A/B first, with 0 lines different:
+    * C (14:24 UTC): 180 groups, -15%.
+    * A (14:28 UTC): 240 groups, -32% and -33% on regular r3c4 units.
+    * B (14:39 UTC): 254 groups with 27 survivors, -10%.
+  * Helper B's region of r4c4 now has many survivors (u57: 240, u58: 102, u59: 163). Its single-core
+    Stage 1b/2 loop falls behind there, since a unit costs about as much CPU in Stage 1b/2 as in
+    Stage 1a.
+  * `scripts/helper_follow.sh` therefore takes W1B (Stage 1b workers) and W2 (Stage 2 groups at the
+    same time); the defaults of 1 keep the old behaviour. Tested with a stub GAP: 7 groups, each once,
+    at most 3 at a time with W2=3.
+
 * 24 November, 14:24 UTC.  Spot check of helper units with the new Stage 1a code (items 4 and 5 on):
   r4c4 u4515 (C, 10 groups, 5 of them survivors) and r3c4 u726 (A, 5 groups), recomputed here, as
   reported. `scripts/assemble_named.py` assembles the Stage 1a parts of q9302 when they are complete
