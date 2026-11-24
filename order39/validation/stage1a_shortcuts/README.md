@@ -231,3 +231,8 @@ Two changes with the same outcome followed (`scripts/stage1a_shortcuts.g`, items
     went on to FS38_CharList, which rejected 471 of them.
   * On by default since about 14:17 UTC on 24 November 2026 (it helps r3c4 and costs r4c4 nothing
     measurable).
+* At the helpers (items 4 and 5, fcb6abc):
+  * Helper C installed fcb6abc at 14:24:31 UTC. Its side-by-side test on 180 groups of u4455, u4459
+    and u4461 compared 2936ff5, fcb6abc and its stored lines: 0 lines differ. 0.63 -> 0.53 s per
+    group (-15%; per unit -13%, -18%, -16%). The early order test was called 234 times and rejected
+    224 candidates. u4427 is its first unit on fcb6abc.
