@@ -15,3 +15,6 @@ seq=11 since=10 helper=C time=2026-11-23T10:13Z lines=44 sha=3253aebb6c4a353f re
 seq=12 since=11 helper=C time=2026-11-23T19:39Z lines=56 sha=9bf43d9a7acb078a records=55 new=55 compared=0 recorded=2026-11-23T19:47Z
 seq=13 since=12 helper=B time=2026-11-24T05:22Z lines=25 sha=5e4907fba78c5a6d records=24 new=24 compared=0 recorded=2026-11-24T05:25Z
 seq=13 since=12 helper=C time=2026-11-24T05:21Z lines=55 sha=9c878c19ff2a9d9b records=54 new=54 compared=0 recorded=2026-11-24T05:31Z
+seq=14 since=13 helper=B time=2026-11-24T13:35Z lines=38 sha=f5b3f47f9f336952 records=37 new=37 compared=0 recorded=2026-11-24T13:38Z
+seq=14 since=13 helper=C time=2026-11-24T13:36Z lines=73 sha=d339d2909b82b37b records=71 new=71 compared=1 recorded=2026-11-24T13:39Z
+  P S 4473: Stage 2 result of 13418235 (k = 0) computed by the main session; INCOMPLETE here, see the I record

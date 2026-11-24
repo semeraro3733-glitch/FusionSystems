@@ -81,9 +81,15 @@ FS39_RC_ChainsReject := function( N, E, chars )
             steps := steps + 1;
             if steps > FS39_RC_MAXSTEPS then return false; fi;
             # the elements of C centralising L[j]/L[i] (both normal in N), in <C, L[j]>
-            H := ClosureGroup( C, L[j] );
-            q := NaturalHomomorphismByNormalSubgroup( H, L[i] );
-            C2 := Intersection( C, PreImage( q, Centralizer( Image( q, C ), Image( q, L[j] ) ) ) );
+            # (with FS39_KERNEL_CM of scripts/stage1a_shortcuts.g, from 24 November 2026: the
+            # same subgroup through commutators of generators and CentralizerModulo)
+            if IsBound( FS39_KERNEL_CM ) and FS39_KERNEL_CM = true then
+                C2 := FS39_CentralizingPart( N, C, L[i], L[j] );
+            else
+                H := ClosureGroup( C, L[j] );
+                q := NaturalHomomorphismByNormalSubgroup( H, L[i] );
+                C2 := Intersection( C, PreImage( q, Centralizer( Image( q, C ), Image( q, L[j] ) ) ) );
+            fi;
             if IsSubset( E, C2 ) then continue; fi;     # no rejection along this branch
             if dfs( j, C2 ) then return true; fi;
         od;

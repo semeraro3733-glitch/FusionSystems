@@ -19,3 +19,9 @@ seq=12 since=11 helper=B time=2026-11-23T19:39Z lines=38 sha=e667c2a4bbaa19e5 re
 seq=13 since=12 helper=B time=2026-11-24T05:22Z lines=11 sha=a89bd09abd92b19b records=8 new=8 compared=5 recorded=2026-11-24T05:25Z
   P S 1: Stage 2 results of 189, 223, 1109 and 2417 (k = 0, 0, 0, 0) computed by the main session (timeouts here, see the I records); the other 109 Stage 1b survivors of u1 computed here
   P S 14: Stage 2 result of 39153 (k = 0) computed by the main session (timeout here, see the I record in report 12); the other 4 Stage 1b survivors of u14 computed here
+seq=14 since=13 helper=B time=2026-11-24T13:34Z lines=15 sha=ad285d4de563a1bf records=9 new=9 compared=7 recorded=2026-11-24T13:38Z
+  P S 2: Stage 2 results of 3626 and 3763 (k = 0, 0) computed by the main session (timeouts here, see the I records in report 13); the other 56 Stage 1b survivors of u2 computed here
+  P S 113: Stage 2 results of 338424 (k = 0, 20 Nov 01:43 UTC, transvection lemma; memory limit here, see the I record) and 338435 (k = 0, 19 Nov 08:24 UTC; INCOMPLETE here, see the I record in report 4) computed by the main session; the other 24 Stage 1b survivors of u113 computed here
+  P S 114: Stage 2 result of 340077 (k = 0, 19 Nov 21:40 UTC) computed by the main session (memory limit here, see the I record); the other 81 Stage 1b survivors of u114 computed here
+  P S 116: Stage 2 result of 345861 (k = 0, 19 Nov 08:25 UTC) computed by the main session (INCOMPLETE here, see the I record in report 4); the other 11 Stage 1b survivors of u116 computed here
+  P S 125: Stage 2 result of 374659 (k = 0, 22 Nov 06:20 UTC, closures32) computed by the main session (timeout here, see the I record); the other 16 Stage 1b survivors of u125 computed here
