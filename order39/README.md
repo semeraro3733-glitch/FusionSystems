@@ -58,6 +58,16 @@ p-class 2 (`pclass2/notes.md`, fibre products of Lemma 8): |N~| = 9: 1566 of 156
 
 Log (most recent first):
 
+* 24 November, 18:12 UTC.  **q9302 (the 49815 descendants of 2187#9302 in r6c3): Stage 1a is complete.**
+  * 971 groups survive. The 4 error groups were decided by reruns (`data/stage1a/q9302_reruns.txt`),
+    and none is left.
+  * `data/stage1a/q9302.txt` was assembled by `scripts/assemble_named.py`: every index once, the error
+    lines replaced by the reruns.
+  * Stage 1b and Stage 2 are running now, each with two workers.
+  * r6c3: u18-u20 and u22 are done (52, 18, 2 and 3 survivors); u21 runs.
+  * Helper B's follow loop with W1B=2 and W2=2 cleared its r4c4 backlog by 17:57 UTC. Stage 2 there
+    now runs at about 190 groups per hour, against 46 before with one group at a time and older code.
+
 * 24 November, 14:50 UTC.  `scripts/run_stage1b_par.sh` now merges part files left by an interrupted
   run first, whatever their number of workers, keeping one line per index. Before, a run with another
   number of workers computed their groups again, and a later run could merge them a second time (helper
