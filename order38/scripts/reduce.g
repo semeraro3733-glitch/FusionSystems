@@ -522,6 +522,13 @@ end;
 # the hook for a further test of a candidate before Aut(E) (see FS38_Cheap; set by
 # ../order39/scripts/radical_chains.g); false: none
 if not IsBound( FS38_ExtraRadicalTest ) then FS38_ExtraRadicalTest := false; fi;
+# the hook for a test of the order of Aut(E) before the stability kernel (see FS38_Cheap; set by
+# ../order39/scripts/stage1a_shortcuts.g); false: none
+if not IsBound( FS38_ExtraOrderTest ) then FS38_ExtraOrderTest := false; fi;
+# true: the centralizer test of a candidate E is made only for elementary abelian E (for the
+# others it is implied by the faithful test, see FS38_Cheap; set by
+# ../order39/scripts/stage1a_shortcuts.g); false: for all E, as before
+if not IsBound( FS38_CENTRIC_BY_FAITHFUL ) then FS38_CENTRIC_BY_FAITHFUL := false; fi;
 FS38_Cheap := function( S )
     local Z, cands, seen, seenkeys, pcgsS, g, E, N, q, Q, type, Phi, pairs, C, res, charsE,
           charS, W, result, pre, a, t, elab, n, T, idx, t1, ok, asize, idE, key, rt;
@@ -555,7 +562,11 @@ FS38_Cheap := function( S )
         FS38_Counts.type := FS38_Counts.type + 1;
         Phi := FrattiniSubgroup( E );
         if Index( E, Phi ) < idx^2 then FS38_Timers.frattini := FS38_Timers.frattini + Runtime() - t; continue; fi;
-        if not IsSubset( E, Centralizer( S, E ) ) then FS38_Timers.frattini := FS38_Timers.frattini + Runtime() - t; continue; fi;
+        # E must be S-centric.  If E is not elementary abelian, this follows from the faithful test
+        # below: C_S(E) lies in N, and an element of C_S(E) outside E would act trivially on
+        # E/Phi(E).  So with FS38_CENTRIC_BY_FAITHFUL (order 3^9, from 24 November 2026) the
+        # centralizer is only computed for elementary abelian E; the outcome is the same.
+        if ( elab or not FS38_CENTRIC_BY_FAITHFUL ) and not IsSubset( E, Centralizer( S, E ) ) then FS38_Timers.frattini := FS38_Timers.frattini + Runtime() - t; continue; fi;
         if not elab then
             # the Frattini quotient test before the class test (cheap, selective)
             if not FS38_FaithfulOnFrattiniQuotient( N, E, Phi ) then FS38_Timers.frattini := FS38_Timers.frattini + Runtime() - t; continue; fi;
@@ -637,6 +648,14 @@ FS38_Cheap := function( S )
         # the finer chain of characteristic subgroups
         charsE := FS38_CharList( E );
         pairs := FS38_CoveringPairs( E, charsE );
+        # an optional test of the order of Aut(E) through the factors of characteristic series, before
+        # the stability kernel (order 3^9, from 24 November 2026: FS38_ExtraOrderTest of ../order39/
+        # scripts/stage1a_shortcuts.g).  It only rejects candidates for which |Aut(E)| is not divisible
+        # by FS38_RequiredDivisor( type ), which the order test below rejects as well, so the outcome is
+        # the same.  Unbound here: no change.
+        if FS38_ExtraOrderTest <> false and FS38_ExtraOrderTest( E, pairs, type ) then
+            FS38_Timers.chain := FS38_Timers.chain + Runtime() - t; continue;
+        fi;
         C := FS38_StabilityKernel( N, pairs, E );
         FS38_Timers.chain := FS38_Timers.chain + Runtime() - t; t := Runtime();
         if not IsSubset( E, C ) then continue; fi;

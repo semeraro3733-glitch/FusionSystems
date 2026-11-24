@@ -189,6 +189,7 @@ def main():
             state += ' (groups written down directly)'
         elif '2 ' + fam in done: state = 'finished'
         elif '1a ' + fam in done: state = 'Stage 1b/2 running'
+        elif t1 > 0 and t1 >= n - nex: state = 'Stage 1a done (all units), Stage 1b/2 running'
         elif t1 > 0: state = 'Stage 1a running (%.1f%%)' % (100.0 * t1 / (n - nex))
         else: state = 'queued'
         if nex and fam == 'r6c3' and os.path.exists(os.path.join(d, 'data', 'groups', 'q9302.txt')):
