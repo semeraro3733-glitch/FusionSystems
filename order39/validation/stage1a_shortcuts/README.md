@@ -102,3 +102,11 @@ With the shortcuts on:
   (`micro.g`). Also, the Frattini index test |E:Phi(E)| >= |N_S(E):E|^2 needs only the index, and
   rejects many candidates of larger index before the quotient is formed. Both are in
   `FS38_TYPE_LATE` (`reduce.g`); A/B test below.
+
+## At the helpers
+
+* Helper C installed the shortcuts at 06:22:41 UTC on 24 November (839f63c). Its first unit with
+  the new code is u4469.
+* Before installing, C ran its own A/B test on 240 groups of its latest units (u4477, u4478,
+  u4481, u4486): 0 lines differ, 1.75 -> 1.25 s per group (-28%; per unit -25%, -25%, -7%, -50%).
+  The order test was called 2512 times and rejected 2275 candidates.
