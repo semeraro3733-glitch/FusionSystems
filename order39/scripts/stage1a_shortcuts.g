@@ -165,9 +165,11 @@ end;
 ##     all have Frattini rank below ord_r(3) for a prime r dividing FS38_RequiredDivisor( type ).
 ##     Such a chain shows that r does not divide |Aut(E)|, so the order test after Aut(E) would
 ##     reject E (if nothing rejects it before); the outcome is the same.  In samples of r3c4 it
-##     caught all 440 candidates of type 3^2 at about half the cost of FS38_CharList
-##     (validation/stage1a_shortcuts/).
-if not IsBound( FS39_EARLY_ORDER ) then FS39_EARLY_ORDER := false; fi;   # (off until its A/B test is complete)
+##     caught all 440 candidates of type 3^2 at about half the cost of FS38_CharList; in the A/B
+##     test it decided 4396 of 5137 order tests (validation/stage1a_shortcuts/).
+# (on since 24 November 2026, about 14:17 UTC: A/B ab6_ref.txt/ab6_on.txt, 420 groups, 0 lines different;
+# -8% to -13% on the r3c4 samples, about 0 on r4c4; 4396 of 5137 order tests decided here)
+if not IsBound( FS39_EARLY_ORDER ) then FS39_EARLY_ORDER := FS39_USE_STAGE1A_SHORTCUTS; fi;
 FS39_EO_Counts := rec( calls := 0, rejected := 0 );
 
 # the cheap characteristic subgroups of X (see above), without 1 and X

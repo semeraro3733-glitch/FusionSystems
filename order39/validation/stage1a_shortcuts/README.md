@@ -207,6 +207,10 @@ Two changes with the same outcome followed (`scripts/stage1a_shortcuts.g`, items
     pick list of the earlier tests plus the five profile samples, 420 groups with 70 survivors, the
     known groups and the r4c5 groups with systems. **0 lines differ.** -10% overall, -7% to -21% on the
     r4c4 and r3c4 samples. Of the 28899 kernel steps of the "on" run, 25960 needed no CentralizerModulo.
+  * Step check (`kcheck.g`, `kcheck_picks.g`, `kcheck_lines.txt`; 113 groups of the r4c4 parents 108,
+    17845 and 15 and the r4c5 groups with systems, where the radical-chain search is used most):
+    every call of the new step, in the kernel and in the chain search, compared with the quotient
+    computation. 10276 of 10276 subgroups equal; the 113 lines equal those of the "off" run.
   * On by default since about 14:05 UTC on 24 November 2026.
 * **Item 5, FS39_EARLY_ORDER.** The lemma of item 2 holds for any chain of characteristic subgroups, not
   only for chains through the covering pairs of FS38_CharList( E ). So before FS38_CharList, a chain with
@@ -220,3 +224,10 @@ Two changes with the same outcome followed (`scripts/stage1a_shortcuts.g`, items
     * the cheap list finds the chain for 163 of 163 at u44, for 440 of 440 at r3c4 u690, for 24 of
       24 at u4469, and for 289 of the 469 that the current test rejects at u2343;
     * it costs about half of FS38_CharList: 6.9 against 12.9 ms per candidate at r3c4 u690.
+  * A/B test (`ab_picks6_ref.g`, `ab_picks6_on.g`, `ab6_ref.txt`, `ab6_on.txt`, `ab_summary.txt`; both runs
+    with item 4 on): the same 420 groups. **0 lines differ.** The time is the same overall (-0%):
+    -13% and -8% on the r3c4 samples, -8% on the r4c5 groups with systems, between -6% and +4% (mean
+    about 0) on the r4c4 samples. The early test decided 4396 of the 5137 order tests; the other 741
+    went on to FS38_CharList, which rejected 471 of them.
+  * On by default since about 14:17 UTC on 24 November 2026 (it helps r3c4 and costs r4c4 nothing
+    measurable).
