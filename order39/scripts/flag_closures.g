@@ -142,20 +142,31 @@ FS39_FlagLift := function( G, R, psi, Kbars, t )
                 fi;
             fi;
             if FS39_FLAG_ONECLASS and cls = fail then
-                # the class of t under R with conjugating elements (breadth first), once
-                cls := rec( orb := [ t ], conj := [ One( R ) ], dict := NewDictionary( t, true ), big := false );
+                # the class of t under R (breadth first), once, with a Schreier vector (the parent
+                # and the generator of each member) instead of a conjugating element per member
+                rgens := GeneratorsOfGroup( R );
+                cls := rec( orb := [ t ], parent := [ 0 ], gen := [ 0 ], dict := NewDictionary( t, true ), big := false );
                 AddDictionary( cls.dict, t, 1 );
-                rgens := GeneratorsOfGroup( R ); i := 1;
+                i := 1;
                 while i <= Length( cls.orb ) and not cls.big do
-                    for g in rgens do
-                        y := cls.orb[i]^g;
+                    for k in [ 1 .. Length( rgens ) ] do
+                        y := cls.orb[i]^rgens[k];
                         if LookupDictionary( cls.dict, y ) = fail then
-                            Add( cls.orb, y ); Add( cls.conj, cls.conj[i] * g ); AddDictionary( cls.dict, y, Length( cls.orb ) );
+                            Add( cls.orb, y ); Add( cls.parent, i ); Add( cls.gen, k ); AddDictionary( cls.dict, y, Length( cls.orb ) );
                         fi;
                     od;
                     if Length( cls.orb ) > FS39_FLAG_CONJ_MAXORBIT then cls.big := true; fi;
                     i := i + 1;
                 od;
+                # the conjugating element of member k: t^(conj(k)) = orb[k]
+                cls.conj := function( k )
+                    local path, u, g;
+                    path := [];
+                    while k > 1 do Add( path, cls.gen[k] ); k := cls.parent[k]; od;
+                    u := One( R );
+                    for g in Reversed( path ) do u := u * rgens[g]; od;
+                    return u;
+                end;
                 if IsBound( FS39_FLAG_DEBUG ) and FS39_FLAG_DEBUG then
                     Print( "#FLAG lift by elements: class of t under R: ", Length( cls.orb ), " elements (too large: ", cls.big, ")\n" );
                 fi;
@@ -168,7 +179,7 @@ FS39_FlagLift := function( G, R, psi, Kbars, t )
                         m := o[1]^( aj[j]^-1 );
                         k := LookupDictionary( cls.dict, m );
                         if k = fail then continue; fi;
-                        u := cls.conj[k]^aj[j];
+                        u := cls.conj( k )^aj[j];
                         if reps[j]^u <> o[1] then Error( "FS39_FlagLift: wrong conjugating element (one class)" ); fi;
                         K := ( ClosureGroup( Dt, o[1] )^( u^-1 ) )^( aj[j]^-1 );
                         if not t in K then Error( "FS39_FlagLift: t not in the lifted closure (elements, one class)" ); fi;
