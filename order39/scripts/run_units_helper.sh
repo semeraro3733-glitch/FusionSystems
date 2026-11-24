@@ -10,6 +10,8 @@
 # the log is logs/units_<family>_helper.log.  Everything else (watchdog, resumption of
 # interrupted units from work/<family>/u<j>.txt) is as in scripts/run_units.sh.
 #   usage: sh scripts/run_units_helper.sh rank pclass [W]     (MEM default 3g, U default 3000)
+# UNITS=<file> (default work/<family>/units.txt) takes the units from another list in the same
+# format, e.g. a block of units in the middle of the family (the main session's part of r4c4).
 DIR=$(cd "$(dirname "$0")/.." && pwd)
 R=$1; C=$2; W=${3:-3}; MEM=${MEM:-3g}; U=${U:-3000}; STALL=${STALL:-2400}
 FAM="r${R}c${C}"
@@ -77,7 +79,7 @@ floor() { f=$(cat "$WORK/floor" 2>/dev/null); case "$f" in ''|*[!0-9]*) echo 1;;
 active() { f=$(cat "$WORK/workers" 2>/dev/null); case "$f" in ''|*[!0-9]*) echo "$W";; *) echo "$f";; esac; }
 worker() {
   k=$1
-  tac "$WORK/units.txt" | while IFS=';' read -r j first n segs; do
+  tac "${UNITS:-$WORK/units.txt}" | while IFS=';' read -r j first n segs; do
     [ "$j" -lt "$(floor)" ] && break
     [ "$k" -gt "$(active)" ] && break
     [ -f "$OUTD/u$j.txt.gz" ] && continue
