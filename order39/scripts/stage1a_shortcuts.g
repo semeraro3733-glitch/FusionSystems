@@ -122,7 +122,9 @@ end;
 ##     A centralizer of a set of elements is a subgroup, so the generators suffice.  The
 ##     subgroups are equal, so the outcome is the same.  FS39_KERNEL_CM := false (before
 ##     this file is read) switches it off.
-if not IsBound( FS39_KERNEL_CM ) then FS39_KERNEL_CM := false; fi;   # (off until its A/B test is complete)
+# (on since 24 November 2026, about 14:05 UTC: 810 of 810 kernels equal in validation/stage1a_shortcuts/
+# chain_profile/kernel2.txt; A/B ab5_off.txt/ab5_on.txt: 420 groups, 0 lines different, -10%)
+if not IsBound( FS39_KERNEL_CM ) then FS39_KERNEL_CM := FS39_USE_STAGE1A_SHORTCUTS; fi;
 FS39_KC_Counts := rec( steps := 0, skipped := 0 );
 
 # { c in C : [D2, c] <= D }, for subgroups C <= N and D <= D2 of N with D normal in N

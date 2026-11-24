@@ -58,6 +58,16 @@ p-class 2 (`pclass2/notes.md`, fibre products of Lemma 8): |N~| = 9: 1566 of 156
 
 Log (most recent first):
 
+* 24 November, 14:05 UTC.  **Stage 1a: the stability kernel without quotient groups is on (item 4 of
+  `scripts/stage1a_shortcuts.g`, FS39_KERNEL_CM).**
+  * The change: the stability kernel and the radical-chain search compute { c in C : [D', c] <= D } from
+    commutators of generators and CentralizerModulo instead of a quotient group. It is the same
+    subgroup.
+  * The checks: 810 of 810 kernels equal on five samples. A/B on 420 groups (70 survivors, the known
+    groups, the r4c5 groups with systems): 0 lines differ, -10% (-7% to -21% on r4c4 and r3c4).
+  * r5c4 is marked finished in the progress table (helper B's records are complete).
+  * Item 5 (the order test through cheap characteristic subgroups first) is still in its A/B test.
+
 * 24 November, 13:42 UTC.  **Helper round 14.  r5c4 is complete at helper B.**
   * Reports ingested (0 differences where files exist here):
     * A, r3c4 seq 14: 29 units u692-u720, no survivors. A has done 237 units (u692-u928).
