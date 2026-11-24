@@ -51,6 +51,10 @@ if not IsBound( FS39_FLAG_CONJ ) then FS39_FLAG_CONJ := true; fi;   # (on since 
 if not IsBound( FS39_FLAG_CONJ_MINCOSETS ) then FS39_FLAG_CONJ_MINCOSETS := 20000; fi;
 if not IsBound( FS39_FLAG_CONJ_MAXC ) then FS39_FLAG_CONJ_MAXC := 100000; fi;
 if not IsBound( FS39_FLAG_CONJ_MAXORBIT ) then FS39_FLAG_CONJ_MAXORBIT := 2000000; fi;
+# the R-conjugacy test of the lift by elements in a pc image of <R, t> (a 3-group) instead of the
+# breadth-first class of t_j in R or RepresentativeAction in R (24 November 2026; r3c5.115604:
+# |R| = 3^20, 36 conjugates t_j, the classes too large for the breadth-first search)
+if not IsBound( FS39_FLAG_PCCONJ ) then FS39_FLAG_PCCONJ := false; fi;
 
 #############################################################################
 ##
@@ -80,7 +84,8 @@ if not IsBound( FS39_FLAG_CONJ_MAXORBIT ) then FS39_FLAG_CONJ_MAXORBIT := 200000
 ##  (inside C_G(t) after conjugating back) these are all of them.
 ##
 FS39_FlagLift := function( G, R, psi, Kbars, t )
-    local p, Gm, x, A, CA, tr, aj, reps, res, other, Kbar, Ds, D, OK, OD, primes, Dt, N, C, trRC, j, CRt, act, o, r, K, covered, i, n0, orbs, u, orb, conj, dict, rgens, big, g, y, k;
+    local p, Gm, x, A, CA, tr, aj, reps, res, other, Kbar, Ds, D, OK, OD, primes, Dt, N, C, trRC, j, CRt, act, o, r, K, covered, i, n0, orbs, u, orb, conj, dict, rgens, big, g, y, k,
+          Q, isoQ, Rpc, tpc, m, u0;
     p := 3;
     Gm := Range( psi );
     x := ImageElm( psi, t );
@@ -93,6 +98,7 @@ FS39_FlagLift := function( G, R, psi, Kbars, t )
         Print( "#FLAG lift: |A| = ", Size( A ), ", |C_A(t)| = ", Size( CA ), ", ", Length( reps ), " conjugates t_j, |R| = ", Size( R ), "\n" );
     fi;
     res := []; other := [];
+    Q := fail;
     for Kbar in Kbars do
         if Size( Kbar ) = p then continue; fi;
         Ds := Filtered( NormalSubgroups( Kbar ), X -> Size( X ) mod p <> 0 );
@@ -122,7 +128,33 @@ FS39_FlagLift := function( G, R, psi, Kbars, t )
             if IsBound( FS39_FLAG_DEBUG ) and FS39_FLAG_DEBUG then
                 Print( "#FLAG lift by elements: |C| = ", Size( C ), ", ", Length( orbs ), " C-orbits on n0 C\n" );
             fi;
+            if FS39_FLAG_PCCONJ and Q = fail then
+                # <R, t> is a 3-group (R = O_3(G) is normal, t has order 3): its pc image, where
+                # RepresentativeAction works down a pc series; the conjugates t_j = t^(a_j) are
+                # treated through n^(a_j^-1), as R^(a_j) = R
+                Q := ClosureGroup( R, t ); isoQ := IsomorphismPcGroup( Q );
+                Rpc := Image( isoQ, R ); tpc := ImageElm( isoQ, t );
+                if IsBound( FS39_FLAG_DEBUG ) and FS39_FLAG_DEBUG then
+                    Print( "#FLAG lift by elements: pc image of <R, t> of order ", Size( Q ), "\n" );
+                fi;
+            fi;
             for j in [ 1 .. Length( reps ) ] do
+                if FS39_FLAG_PCCONJ then
+                    # n = o[1] is R-conjugate to t_j = t^(a_j) iff m = n^(a_j^-1) is R-conjugate to t
+                    # (then m lies in Q); for t^(u0) = m, u = u0^(a_j) has t_j^u = n
+                    for o in orbs do
+                        m := o[1]^( aj[j]^-1 );
+                        if not m in Q then continue; fi;
+                        u0 := RepresentativeAction( Rpc, tpc, ImageElm( isoQ, m ), OnPoints );
+                        if u0 = fail then continue; fi;
+                        u := PreImagesRepresentative( isoQ, u0 )^aj[j];
+                        if reps[j]^u <> o[1] then Error( "FS39_FlagLift: wrong conjugating element (pc)" ); fi;
+                        K := ( ClosureGroup( Dt, o[1] )^( u^-1 ) )^( aj[j]^-1 );
+                        if not t in K then Error( "FS39_FlagLift: t not in the lifted closure (elements, pc)" ); fi;
+                        if FS_PPart( Size( K ), p ) = p and Size( NormalClosure( K, Group( t ) ) ) = Size( K ) then Add( res, K ); fi;
+                    od;
+                    continue;
+                fi;
                 # the class of t_j under R, with a conjugating element for each member (breadth first,
                 # |R : C_R(t_j)| elements); then each test is a look-up.  If the class is larger than
                 # FS39_FLAG_CONJ_MAXORBIT, RepresentativeAction is used instead.
