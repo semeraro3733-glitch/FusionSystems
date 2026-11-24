@@ -57,7 +57,9 @@ if not IsBound( FS39_FLAG_CONJ_MAXORBIT ) then FS39_FLAG_CONJ_MAXORBIT := 200000
 if not IsBound( FS39_FLAG_PCCONJ ) then FS39_FLAG_PCCONJ := false; fi;
 # one breadth-first class of t under R for the whole lift (all Kbar and all t_j): the class of
 # t_j = t^(a_j) under R is the class of t conjugated by a_j, as R is normal (24 November 2026)
-if not IsBound( FS39_FLAG_ONECLASS ) then FS39_FLAG_ONECLASS := false; fi;
+# (on since 24 November 2026, about 09:00 UTC: the same closures as one class per t_j for all 17
+# candidates of validation/flag_closures/oneclass_run1.out, and r3c5.115604 in 260 s instead of 6323 s)
+if not IsBound( FS39_FLAG_ONECLASS ) then FS39_FLAG_ONECLASS := true; fi;
 
 #############################################################################
 ##
