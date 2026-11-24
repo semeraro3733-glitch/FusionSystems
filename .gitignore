@@ -85,3 +85,5 @@ order39/validation/pclass2_a1_norbits/compare_run2.out
 # ones are written by scripts/finish_units.sh at the end of the family (then added with git add -f)
 order39/data/groups/r4c4.txt
 order39/data/stage1a/r4c4.txt
+# the running log of the main session's r4c4 follow loop (scripts/helper_follow.sh r4c4)
+order39/logs/helper_follow_r4c4.log
