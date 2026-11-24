@@ -60,6 +60,12 @@ if not IsBound( FS39_FLAG_PCCONJ ) then FS39_FLAG_PCCONJ := false; fi;
 # (on since 24 November 2026, about 09:00 UTC: the same closures as one class per t_j for all 17
 # candidates of validation/flag_closures/oneclass_run1.out, and r3c5.115604 in 260 s instead of 6323 s)
 if not IsBound( FS39_FLAG_ONECLASS ) then FS39_FLAG_ONECLASS := true; fi;
+# FS38_LayerClosures (../order38/scripts/layer_closures.g) lifts the closures of the layers with
+# FS39_FlagLift instead of the package's FS_LiftClosures (24 November 2026; r4c4.141158 from helper
+# B: 1092 s in FS_LiftClosures, |O_3(Out(P))| = 3^19, 38 s with FS39_FlagLift).  On by default since
+# about 13:15 UTC on 24 November 2026: the same closures for all 21 candidates of
+# validation/flag_closures/layer_run1.out (20 groups).
+if not IsBound( FS39_LAYER_FLAGLIFT ) then FS39_LAYER_FLAGLIFT := true; fi;
 
 #############################################################################
 ##

@@ -58,6 +58,18 @@ p-class 2 (`pclass2/notes.md`, fibre products of Lemma 8): |N~| = 9: 1566 of 156
 
 Log (most recent first):
 
+* 24 November, 13:16 UTC.  **The fast flag lift is now also used inside the layer closures.**
+  * The problem: r4c4.141158 (from helper B) spent 1092 s in the package's FS_LiftClosures,
+    called from FS38_LayerClosures (|O_3(Out(P))| = 3^19).
+  * The fix: FS38_LayerClosures now calls FS39_FlagLift, the lift by elements with one class of
+    t (09:00 UTC entry). r4c4.141158 takes 38 s.
+  * The check (`validation/flag_closures/layer_check.g`, `layer_run1.out`): the closures of both
+    lifts compared up to conjugacy under C(t) on 20 groups (17 of r4c5, r5c4.189, r5c4.223,
+    r4c4.141158). 21 candidates, 21 the same. Package lift 1099 s in all; FS39_FlagLift 50 s.
+  * On by default since about 13:15 UTC (`FS39_LAYER_FLAGLIFT` in `scripts/flag_closures.g`).
+  * Elsewhere: r6c3 has 18 of 22 units done (u18 and u19 running); q9302 Stage 1a is at 42338
+    of 49815 groups.
+
 * 24 November, 09:37 UTC.  **r3c5 is finished: 126766 groups, 13 systems on 3 groups, all
   realizable.**
   * Stage 1a: 2041 survivors. Stage 1b: 614. Stage 2: all 614 complete (0 INCOMPLETE) at 09:36 UTC.

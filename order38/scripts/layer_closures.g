@@ -94,7 +94,9 @@ FS38_LayerClosures := function( S, P )
     # (order 3^9, from 24 November 2026: with FS39_LAYER_FLAGLIFT the lift of ../order39/scripts/
     # flag_closures.g, FS39_FlagLift, which replaces FS_LiftClosures for the closures D<x> with
     # D = O_3'(Kbar) by the lift by elements and passes the others to FS_LiftClosures; the same
-    # closures up to conjugation under C_Out(P)(t))
+    # closures up to conjugation under C_Out(P)(t), ../order39/validation/flag_closures/layer_run1.out;
+    # on by default in ../order39/scripts/flag_closures.g since 24 November 2026, about 13:15 UTC;
+    # unbound, as in the order 3^8 scripts, it is off)
     if IsBound( FS39_LAYER_FLAGLIFT ) and FS39_LAYER_FLAGLIFT = true and IsBound( FS39_FlagLift ) then
         cls := FS39_FlagLift( Mbar, R, nat, Kbars, tb );
     else
