@@ -249,3 +249,9 @@ Two changes with the same outcome followed (`scripts/stage1a_shortcuts.g`, items
     27 survivors): 0 lines differ between the runs and from the stored lines (u1, u21, u48). Time per
     group 2019 -> 1822 ms (-9.8%): parent 1 -3.3%, parent 10 -15.3%, parent 108 -10.7%. u64 is its
     first unit on fcb6abc.
+  * Helper B's production means by code (message of 17:57 UTC; r4c4, mean Stage 1a time per group):
+    u44-u60 (2d44b77d) 1078 ms, u61-u63 (2936ff5) 937 ms, u64-u72 (fcb6abc) 787 ms (the units from u46
+    on hold many small parents with survivors). About 4.2 units per hour against 3.1 before. With
+    W1B=2 and W2=2 its follow loop cleared the backlog by 17:57 UTC: Stage 1b for 1017 groups (mean
+    3.9 s) and Stage 2 for 245 groups (about 190 per hour, against about 46 with one group at a time on
+    the code from before 2936ff5), with no new timeouts.
