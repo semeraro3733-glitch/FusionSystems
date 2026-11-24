@@ -23,6 +23,40 @@ rank 2, p-class 8; descendant number 1 of SmallGroup(6561,2221)
 | 6 | 4 (C2 x C2) | 81x81: GL(2,3) [48]; 3^{1+2}_+: GL(2,3) [48] |
 | 7 | 4 (C2 x C2) | 3^2: GL(2,3) [48] |
 
+### r3c5.39817: 6 systems
+
+rank 3, p-class 5; descendant number 1 of SmallGroup(6561,225997)
+
+| no. | Out_F(S) | essential subgroups E (number of S-classes): Out_F(E) [order] |
+|-----|----------|------------------|
+| 1 | 4 (C2 x C2) | 3^8 (|Z|=3, cl 3, exp 9): C2 x S4 [48]; 3^8 (|Z|=9, cl 3, exp 9): GL(2,3) [48]; 3^8 (|Z|=3, cl 4, exp 9): GL(2,3) [48]; 3^8 (|Z|=3, cl 4, exp 9): GL(2,3) [48]; 3^8 (|Z|=3, cl 4, exp 9): GL(2,3) [48] |
+| 2 | 4 (C2 x C2) | 3^8 (|Z|=3, cl 3, exp 9): C2 x S4 [48]; 3^8 (|Z|=9, cl 3, exp 9): GL(2,3) [48]; 3^8 (|Z|=3, cl 4, exp 9): GL(2,3) [48]; 3^8 (|Z|=3, cl 4, exp 9): GL(2,3) [48] |
+| 3 | 4 (C2 x C2) | 3^8 (|Z|=3, cl 3, exp 9): C2 x S4 [48]; 3^8 (|Z|=9, cl 3, exp 9): GL(2,3) [48]; 3^8 (|Z|=3, cl 4, exp 9): GL(2,3) [48] |
+| 4 | 8 (C2 x C2 x C2) | 3^8 (|Z|=3, cl 3, exp 9): C2 x C2 x S4 [96]; 3^8 (|Z|=9, cl 3, exp 9): C2 x GL(2,3) [96]; 3^8 (|Z|=3, cl 4, exp 9): C2 x GL(2,3) [96]; 3^8 (|Z|=3, cl 4, exp 9) (x2): GL(2,3) [48] |
+| 5 | 8 (C2 x C2 x C2) | 3^8 (|Z|=3, cl 3, exp 9): C2 x C2 x S4 [96]; 3^8 (|Z|=9, cl 3, exp 9): C2 x GL(2,3) [96]; 3^8 (|Z|=3, cl 4, exp 9): C2 x GL(2,3) [96] |
+| 6 | 8 (C2 x C2 x C2) | 3^8 (|Z|=3, cl 3, exp 9): C2 x C2 x S4 [96]; 3^8 (|Z|=9, cl 3, exp 9): C2 x GL(2,3) [96]; 3^8 (|Z|=3, cl 4, exp 9) (x2): GL(2,3) [48] |
+
+### r3c5.61011: 3 systems
+
+rank 3, p-class 5; descendant number 18 of SmallGroup(6561,236111)
+
+| no. | Out_F(S) | essential subgroups E (number of S-classes): Out_F(E) [order] |
+|-----|----------|------------------|
+| 1 | 4 (C2 x C2) | 3^8 (|Z|=3, cl 4, exp 9): C2 x SL(2,3) [48]; 3^8 (|Z|=3, cl 3, exp 9): GL(2,3) [48]; 3^8 (|Z|=27, cl 3, exp 9): GL(2,3) [48] |
+| 2 | 8 (C2 x C2 x C2) | 3^8 (|Z|=3, cl 4, exp 9): C2 x GL(2,3) [96]; 3^8 (|Z|=3, cl 3, exp 9): C2 x GL(2,3) [96]; 3^8 (|Z|=27, cl 3, exp 9): C2 x GL(2,3) [96]; 3^7 (|Z|=9, cl 3, exp 9) (x2): C2 x SL(2,3) [48] |
+| 3 | 8 (C2 x C2 x C2) | 3^8 (|Z|=3, cl 4, exp 9): C2 x GL(2,3) [96]; 3^8 (|Z|=3, cl 3, exp 9): C2 x GL(2,3) [96]; 3^8 (|Z|=27, cl 3, exp 9): C2 x GL(2,3) [96] |
+
+### r3c5.115488: 4 systems
+
+rank 3, p-class 5; descendant number 1 of SmallGroup(6561,255991)
+
+| no. | Out_F(S) | essential subgroups E (number of S-classes): Out_F(E) [order] |
+|-----|----------|------------------|
+| 1 | 4 (C2 x C2) | 9x9x9x9: (((C2 x C2 x C2) : (C2 x C2)) : C3) : C2 [192]; 3^6 (|Z|=81, cl 2, exp 9) #421: GL(2,3) [48] |
+| 2 | 4 (C2 x C2) | 9x9x9x9: S5 [120]; 3^6 (|Z|=81, cl 2, exp 9) #421: C2 x SL(2,3) [48] |
+| 3 | 8 (C2 x C2 x C2) | 9x9x9x9: C2 x S5 [240]; 3^6 (|Z|=81, cl 2, exp 9) #421: C2 x GL(2,3) [96] |
+| 4 | 8 (C2 x C2 x C2) | 9x9x9x9: ((((C2 x C2 x C2 x C2) : C2) : C2) : C3) : C2 [384]; 3^6 (|Z|=81, cl 2, exp 9) #421: C2 x GL(2,3) [96] |
+
 ### r4c5.23618: 34 systems
 
 rank 4, p-class 5; descendant number 1 of SmallGroup(6561,798624)
@@ -128,7 +162,7 @@ rank 4, p-class 5; descendant number 23 of SmallGroup(6561,798624)
 | 11 | 32 (C2 x QD16) | 3^8 (|Z|=27, cl 5, exp 27) (x4): C2 x GL(2,3) [96]; 3^5 (|Z|=27, cl 2, exp 3) #62: QD16 x SL(2,3) [384] |
 | 12 | 32 (C2 x QD16) | 3^8 (|Z|=27, cl 5, exp 27) (x4): C2 x GL(2,3) [96]; 3^5 (|Z|=27, cl 2, exp 3) #62: QD16 x SL(2,3) [384] |
 
-Total: 77 systems on 6 groups of the families treated (see `README.md`).
+Total: 90 systems on 9 groups of the families treated (see `README.md`).
 
 ## Sylow 3-subgroups of known groups (outside these families)
 

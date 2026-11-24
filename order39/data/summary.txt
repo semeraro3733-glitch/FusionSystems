@@ -14,6 +14,8 @@ r2c8: 8 groups; Stage 1a: 8 treated, 4 survive, 0 errors (0.0 h); Stage 1b: 4 tr
     Stage 1a rejections: |S:Z(S)| <= 9: 2; characteristic subgroup of order * in all candidates: 1; no candidate essential subgroup: 1
 r3c2: 1 groups; Stage 1a: 1 treated, 0 survive, 0 errors (0.0 h); Stage 1b: 0 treated, 0 survive, 0 errors; Stage 2: 0 of 0 done, 0 incomplete; 0 systems on 0 groups ; complete
     Stage 1a rejections: no candidate essential subgroup: 1
+r3c5: 2041 groups; Stage 1a: 2041 treated, 2041 survive, 0 errors (1.2 h); Stage 1b: 2041 treated, 614 survive, 0 errors; Stage 2: 614 of 614 done, 0 incomplete; 13 systems on 3 groups ['r3c5.39817', 'r3c5.61011', 'r3c5.115488']; complete
+    (treated in units: the family file holds the 2041 survivors of Stage 1a; the numbers for the whole family are in README.md)
 r3c6: 3990 groups; Stage 1a: 3990 treated, 300 survive, 0 errors (1.6 h); Stage 1b: 300 treated, 132 survive, 0 errors; Stage 2: 132 of 132 done, 0 incomplete; 0 systems on 0 groups ; complete
     Stage 1a rejections: no candidate essential subgroup: 3061; characteristic subgroup of order * in all candidates: 607; characteristic subgroup of order * in all candidates (automorphisms): 13; |S:Z(S)| <= 9: 9
 r3c7: 25 groups; Stage 1a: 25 treated, 12 survive, 0 errors (0.0 h); Stage 1b: 12 treated, 12 survive, 0 errors; Stage 2: 12 of 12 done, 0 incomplete; 0 systems on 0 groups ; complete
@@ -38,4 +40,4 @@ known.3: Stage 2 done, 2 systems
 known.4: Stage 2 not done
 known.5: Stage 2 done, 32 systems
 known.6: Stage 2 done, 100 systems
-total: 49522 groups in the family files; Stage 1a: 49522 treated, 1705 survive; Stage 1b: 594 survive; Stage 2 done for 594; 77 systems on 6 groups
+total: 51563 groups in the family files; Stage 1a: 51563 treated, 3746 survive; Stage 1b: 1208 survive; Stage 2 done for 1208; 90 systems on 9 groups
