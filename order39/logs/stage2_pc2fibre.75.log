@@ -1,0 +1,5 @@
+# Stage 2 for the group pc2fibre.75 of order 3^9 = UT_3(9) x 3^3
+# The Stage 2 runs (18, 19 and 23 November 2026, 10 GB) did not get past the classes of 3'-subgroups of Aut(S)/O_3(Aut(S)) = 2 x PSL(3,3) x (SL(2,9):QD16) (order 129392640), the last one stopped after 17 hours by a restart of the container; the run of 24 November was stopped after the decision below.
+# Decided by Lemma 11 of pclass2/notes.md (Lemma l:pc2equal of the addendum draft, 24 November 2026): the essential subgroups are elementary abelian of index 9, E = N x C with N a natural SL_2(9)-module and C = C_E(K_E) of order 27, Z(S) = [S,S] x C; a torus element of order 8 of N_{K_E}(Aut_S(E)) extends to Aut_F(S), fixes C and acts fixed-point-freely on [S,S]; as the image of Aut_F(S) in Aut(Z(S)) is a 3'-group, all C_E(K_E) coincide, and C is normal in F (Lemma l:U).
+# 0 fusion systems
+DONE
