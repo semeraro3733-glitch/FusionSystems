@@ -134,3 +134,8 @@ With the shortcuts on:
     -11%.
   * u905 +34%: its 25 (R3a) groups now get the characteristic check inside Stage 1a
     (r3a_rule.g, new in A's checkout), which A previously made after the fact.
+* Helper B's first r4c4 units on the new code (message of 24 November, 08:51 UTC; mean Stage 1a CPU
+  time per group):
+  * u25-u32 (previous code, with the radical-chain test): 1251 ms (units 1196-1327).
+  * u33-u39 (the shortcuts): 996 ms (units 947-1052).
+  * -20% overall; -22% for u29-u32 against u33-u36.
