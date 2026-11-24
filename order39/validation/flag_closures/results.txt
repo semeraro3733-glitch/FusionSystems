@@ -73,3 +73,19 @@
 #   27 s for the closures; Stage 2 end to end 53 s, 0 systems (stage2_r5c4.189new*.log/txt here), as the
 #   coset method (3926 s, logs/stage2_r5c4.189*).
 # Switched on by default on 23 November 2026, about 23:45 UTC.
+
+24 November 2026: one class of t under R for the whole lift by elements (FS39_FLAG_ONECLASS).
+r3c5.115604 (Stage 2 of the follow loop: 6323 s, 6179 s of it in FS39_FlagClosures for the
+proto-essential subgroup of order 3^8 with |Out(P)| = 3.76e15, |R| = |O_3(Out(P))| = 3^20, 36
+conjugates t_j): the lift by elements built the class of each t_j under R (177147 elements, breadth
+first, by permutations of degree 2187) again for every t_j and every Kbar, 4 x 36 times.  The class
+of t_j = t^(a_j) under R is that of t conjugated by a_j (R is normal), so one class of t suffices,
+with the test n^(a_j^-1) in the class of t.  With a Schreier vector instead of a conjugating
+element per member: r3c5.115604 in 260 s (FS39_FlagClosures 90 s, 1.9 GB), the same result (0
+systems, the same 2 closures of Out(P) and 2 classes of automizer candidates; r3c5_115604/).  A
+variant with the R-conjugacy test in a pc image of <R, t> (FS39_FLAG_PCCONJ) was slower (more
+than 11 minutes for the first Kbar) and is left off.
+oneclass_check.g / oneclass_run1.out: the same 10 groups as conj_check.g, 17 candidates, the
+closures with one class per t_j and with one class of t compared up to conjugacy under
+C_{Out(P)}(t): 17 the same, 0 different, 0 failures (r6c4.70: 8.1 s -> 0.9 s).  On by default
+since about 09:00 UTC.
