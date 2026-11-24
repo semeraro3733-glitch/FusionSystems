@@ -92,3 +92,21 @@ since about 09:00 UTC.
 r3c5.115750 (follow loop with the old lift: 909 s, 892 s in FS39_FlagClosures; layers [ 2, 2, 2 ],
 |O_3(Out(P))| = 3^20, 4 conjugates t_j): with the one-class lift and the progress lines
 (r3c5_115750/): FS39_FlagClosures 53.5 s, the same 2 closures of Out(P), result 0 systems, 69106 ms.
+
+24 November 2026: FS39_FlagLift in FS38_LayerClosures (FS39_LAYER_FLAGLIFT).
+r4c4.141158 (helper B, Stage 2 slow): FS38_LayerClosures for the proto-essential subgroup of order
+3^8 with |Out(P)| = 6.27e14, |O_3(Out(P))| = 3^19, Out/O_3 = GL(3,3) x GL(2,3) spent about 1300 s
+in the package's FS_LiftClosures (the coset method over all cosets of C_R(Dt) in R).
+FS38_LayerClosures (../order38/scripts/layer_closures.g) now calls FS39_FlagLift (the lift by
+elements with one class of t, scripts/flag_closures.g) when FS39_LAYER_FLAGLIFT is true.
+layer_check.g / layer_run1.g, output layer_run1.out: every candidate on which FS38_LayerClosures
+succeeds (non-abelian, |N_S(P):P| = 3, not lattice-feasible, |Out_S(P)| = 3), its closures with
+FS39_FlagLift and with FS_LiftClosures compared up to conjugacy under C_{Out(P)}(t).  20 groups
+(12 groups of r4c5 from the logs, the 5 groups of r4c5 with systems 23618, 23620, 23622, 23638,
+23640, r5c4.189, r5c4.223, r4c4.141158), 21 candidates: 21 the same, 0 different (r5c4.189 and
+.223 have no candidate on which FS38_LayerClosures succeeds).  Times: package 1099.3 s in all,
+FS39_FlagLift 50.2 s; r4c4.141158: 1092.1 s against 38.2 s.  In layer_check.g FS39_FlagLift runs
+first and pays for the setup that FS38_LayerClosures caches for the second run (the three r4c5
+candidates of order 729: 3.3-3.6 s against 0.3-0.5 s); in the other order (layer_order1001.g /
+.out, r4c5.1001): package 5902 ms, then FS39_FlagLift 268 ms.
+Switched on by default (scripts/flag_closures.g) on 24 November 2026, about 13:15 UTC.

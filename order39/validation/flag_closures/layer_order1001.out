@@ -1,0 +1,48 @@
+GL(2,3), t of type [ 1 ]false
+GL(2,3), type [ 1 ]: 2 closures (lattice), orders [ [ 3, 1 ], [ 24, 1 ] ]
+#P package total 5902 ms
+#FLAG lift: |A| = 1326476736, |C_A(t)| = 49128768, 1 conjugates t_j, |R| = 
+19683
+#FLAG lift: Kbar of order 24, |D| = 8, |R : C_R(Dt)| = 729, bound 100000000
+#FLAG lift: 1 complements by the coset method, 
+0 closures passed to FS_LiftClosures
+#P flaglift total 268 ms
+  count  self/ms  chld/ms  stor/kb  chld/kb  package  function              
+  10664        1        0        0        0           =: for two 8 bit vect*
+  20485        0        1        0        0  (oprt.)  Position              
+  20199        2        0        0        0           =: for two families: *
+  19359        5        0        0        0           LargestMovedPoint: fo*
+  19047        4        0        0        0  GAP      IsOne: for a multipli*
+  19597        3        2     1852       10  (oprt.)  ShallowCopy           
+  19070        2        4        0        0  (oprt.)  IsOne                 
+  84754       15        0        0        0           <: for two 8 bit vect*
+  10659       14        0      333        0           *: 8 bit vector * 8 b*
+  10659        4       15        0      333  (oprt.)  *                     
+  21248        5       15        0       18  (oprt.)  LargestMovedPoint     
+  11593       14       14        0        0           PositionSortedOp: for*
+ 169663       26        3        0       14  (oprt.)  Length                
+   1009        2       28      182     6052  GAP      in: for a permutation*
+    251        0       37        0      410  (oprt.)  ImageElm              
+  11418        8       32        0        0  GAP      PositionCanonical: in*
+     22        0       42        0     8310  GAP      StabChainMutable: cal*
+  11635        3       41        0      319  (oprt.)  PositionCanonical     
+ 217317       42        6     7027        1  (oprt.)  Add                   
+     43        0       62        0      705  (oprt.)  PermutationOp         
+     43        0       62        5      705  GAP      ImagesRepresentative:*
+     43        3       59      378      326  GAP      PermutationOp: object*
+      1        0       63        0     2259  GAP      GroupGeneralMappingBy*
+     71        0       64        0     2273  (oprt.)  RestrictedInverseGene*
+   1156        1       63        0    11481  (oprt.)  StabChainMutable      
+      1        0       64        0     2266  GAP      RestrictedInverseGene*
+    491        1       67        0     5966  (oprt.)  ImagesRepresentative  
+      4        0       68        0     9712  (oprt.)  CentralizerOp         
+      4        0       68        0     9712  (oprt.)  Centralizer           
+      4        6       62     1783     7928  GAP      CentralizerOp: perm g*
+      4        0       68        0     9712  GAP      Centralizer: try to e*
+     24        0       75        0     3090  (oprt.)  GroupGeneralMappingBy*
+      5        0       91        0     7198  GAP      PreImagesRepresentati*
+     69        0      102        0    15158  (oprt.)  StabChainOp           
+     45       41       61    10192     4954  GAP      StabChainOp: group an*
+    196        0      103        0     8377  (oprt.)  PreImagesRepresentati*
+             135             22908                    OTHER                 
+             337             44668                    TOTAL                 

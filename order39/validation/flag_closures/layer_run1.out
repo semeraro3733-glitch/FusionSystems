@@ -1,0 +1,300 @@
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+ripts/layer_closures.g:98
+    if IsBound( FS39_LAYER_FLAGLIFT ) and FS39_LAYER_FLAGLIFT = true and IsBou\
+nd( FS39_FlagLift ) then
+                                          ^^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+ripts/layer_closures.g:99
+        cls := FS39_FlagLift( Mbar, R, nat, Kbars, tb );
+               ^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/r3a_rule.g:86
+        r := FS39_CheapPlain( S );
+             ^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in scripts/unit1a.g:54
+        if IsBound( FS39_UnitCurFile ) then PrintTo( FS39_UnitCurFile, "G ", o\
+ffsets[k] + seg[2], "\n" ); fi;
+                                                     ^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in scripts/unit1a.g:59
+            if IsBound( FS39_UnitCurFile ) then PrintTo( FS39_UnitCurFile, "S \
+", idx, "\n" ); fi;
+                                                         ^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in validation/flag_closures/layer_chec\
+k.g:20
+        FS39_LAYER_FLAGLIFT := true;
+        ^^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in validation/flag_closures/layer_chec\
+k.g:23
+        FS39_LAYER_FLAGLIFT := false;
+        ^^^^^^^^^^^^^^^^^^^
+GL(2,3), t of type [ 1 ]false
+GL(2,3), type [ 1 ]: 2 closures (lattice), orders [ [ 3, 1 ], [ 24, 1 ] ]
+#I  FS38_LayerClosures: |Out(P)| = 1679616, |O_3| = 729, Out/O_3 = GL(2,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (171 ms)
+#I  FS38_LayerClosures: |Out(P)| = 1679616, |O_3| = 729, Out/O_3 = GL(2,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (314 ms)
+#L r4c5.10008 |P| = 243, |Out(P)| = 1679616: package lift [ 3, 24 ] (
+314 ms), FS39_FlagLift [ 3, 24 ] (171 ms): true
+#S rec(
+  cands := 1,
+  different := 0,
+  groups := 1,
+  same := 1,
+  tflag := 171,
+  tpkg := 314 )
+#I  outdata_smaller.g: Out(P) through a representation of degree 2187 instead of 5910 (|Out(P)| = 23876581248)
+#I  FS38_LayerClosures: the layer action is not faithful on Out(P)/O_3 (134784 vs 44928)
+#I  FS38_LayerClosures: |Out(P)| = 10611813888, |O_3| = 19683, Out/O_3 = GL(3,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (3330 ms)
+#I  FS38_LayerClosures: |Out(P)| = 10611813888, |O_3| = 19683, Out/O_3 = GL(3,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (283 ms)
+#L r4c5.1001 |P| = 729, |Out(P)| = 10611813888: package lift [ 3, 24 ] (
+285 ms), FS39_FlagLift [ 3, 24 ] (3331 ms): true
+#S rec(
+  cands := 2,
+  different := 0,
+  groups := 2,
+  same := 2,
+  tflag := 3502,
+  tpkg := 599 )
+#I  FS38_LayerClosures: |Out(P)| = 1679616, |O_3| = 729, Out/O_3 = GL(2,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (108 ms)
+#I  FS38_LayerClosures: |Out(P)| = 1679616, |O_3| = 729, Out/O_3 = GL(2,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (303 ms)
+#L r4c5.10020 |P| = 243, |Out(P)| = 1679616: package lift [ 3, 24 ] (
+304 ms), FS39_FlagLift [ 3, 24 ] (108 ms): true
+#S rec(
+  cands := 3,
+  different := 0,
+  groups := 3,
+  same := 3,
+  tflag := 3610,
+  tpkg := 903 )
+#I  outdata_smaller.g: Out(P) through a representation of degree 2187 instead of 5910 (|Out(P)| = 23876581248)
+#I  FS38_LayerClosures: the layer action is not faithful on Out(P)/O_3 (134784 vs 44928)
+#I  FS38_LayerClosures: |Out(P)| = 10611813888, |O_3| = 19683, Out/O_3 = GL(3,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (3591 ms)
+#I  FS38_LayerClosures: |Out(P)| = 10611813888, |O_3| = 19683, Out/O_3 = GL(3,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (495 ms)
+#L r4c5.1003 |P| = 729, |Out(P)| = 10611813888: package lift [ 3, 24 ] (
+498 ms), FS39_FlagLift [ 3, 24 ] (3594 ms): true
+#S rec(
+  cands := 4,
+  different := 0,
+  groups := 4,
+  same := 4,
+  tflag := 7204,
+  tpkg := 1401 )
+#I  FS38_LayerClosures: |Out(P)| = 1679616, |O_3| = 729, Out/O_3 = GL(2,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (61 ms)
+#I  FS38_LayerClosures: |Out(P)| = 1679616, |O_3| = 729, Out/O_3 = GL(2,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (266 ms)
+#L r4c5.10032 |P| = 243, |Out(P)| = 1679616: package lift [ 3, 24 ] (
+267 ms), FS39_FlagLift [ 3, 24 ] (62 ms): true
+#S rec(
+  cands := 5,
+  different := 0,
+  groups := 5,
+  same := 5,
+  tflag := 7266,
+  tpkg := 1668 )
+#I  FS38_LayerClosures: |Out(P)| = 1679616, |O_3| = 729, Out/O_3 = GL(2,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (65 ms)
+#I  FS38_LayerClosures: |Out(P)| = 1679616, |O_3| = 729, Out/O_3 = GL(2,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (271 ms)
+#L r4c5.10039 |P| = 243, |Out(P)| = 1679616: package lift [ 3, 24 ] (
+272 ms), FS39_FlagLift [ 3, 24 ] (65 ms): true
+#S rec(
+  cands := 6,
+  different := 0,
+  groups := 6,
+  same := 6,
+  tflag := 7331,
+  tpkg := 1940 )
+#I  FS38_LayerClosures: |Out(P)| = 1679616, |O_3| = 729, Out/O_3 = GL(2,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (66 ms)
+#I  FS38_LayerClosures: |Out(P)| = 1679616, |O_3| = 729, Out/O_3 = GL(2,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (302 ms)
+#L r4c5.10046 |P| = 243, |Out(P)| = 1679616: package lift [ 3, 24 ] (
+302 ms), FS39_FlagLift [ 3, 24 ] (66 ms): true
+#S rec(
+  cands := 7,
+  different := 0,
+  groups := 7,
+  same := 7,
+  tflag := 7397,
+  tpkg := 2242 )
+#I  FS38_LayerClosures: |Out(P)| = 1679616, |O_3| = 729, Out/O_3 = GL(2,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (64 ms)
+#I  FS38_LayerClosures: |Out(P)| = 1679616, |O_3| = 729, Out/O_3 = GL(2,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (289 ms)
+#L r4c5.10053 |P| = 243, |Out(P)| = 1679616: package lift [ 3, 24 ] (
+289 ms), FS39_FlagLift [ 3, 24 ] (64 ms): true
+#S rec(
+  cands := 8,
+  different := 0,
+  groups := 8,
+  same := 8,
+  tflag := 7461,
+  tpkg := 2531 )
+#I  FS38_LayerClosures: |Out(P)| = 1679616, |O_3| = 729, Out/O_3 = GL(2,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (64 ms)
+#I  FS38_LayerClosures: |Out(P)| = 1679616, |O_3| = 729, Out/O_3 = GL(2,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (299 ms)
+#L r4c5.10065 |P| = 243, |Out(P)| = 1679616: package lift [ 3, 24 ] (
+299 ms), FS39_FlagLift [ 3, 24 ] (64 ms): true
+#S rec(
+  cands := 9,
+  different := 0,
+  groups := 9,
+  same := 9,
+  tflag := 7525,
+  tpkg := 2830 )
+#I  outdata_smaller.g: Out(P) through a representation of degree 2187 instead of 5910 (|Out(P)| = 23876581248)
+#I  FS38_LayerClosures: the layer action is not the full product GL(3,3) x GL(2,3)
+#I  FS38_LayerClosures: |Out(P)| = 10611813888, |O_3| = 19683, Out/O_3 = GL(3,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (3559 ms)
+#I  FS38_LayerClosures: |Out(P)| = 10611813888, |O_3| = 19683, Out/O_3 = GL(3,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (475 ms)
+#L r4c5.1007 |P| = 729, |Out(P)| = 10611813888: package lift [ 3, 24 ] (
+477 ms), FS39_FlagLift [ 3, 24 ] (3561 ms): true
+#S rec(
+  cands := 10,
+  different := 0,
+  groups := 10,
+  same := 10,
+  tflag := 11086,
+  tpkg := 3307 )
+#I  FS38_LayerClosures: |Out(P)| = 1679616, |O_3| = 729, Out/O_3 = GL(2,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (100 ms)
+#I  FS38_LayerClosures: |Out(P)| = 1679616, |O_3| = 729, Out/O_3 = GL(2,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (474 ms)
+#L r4c5.10077 |P| = 243, |Out(P)| = 1679616: package lift [ 3, 24 ] (
+474 ms), FS39_FlagLift [ 3, 24 ] (100 ms): true
+#S rec(
+  cands := 11,
+  different := 0,
+  groups := 11,
+  same := 11,
+  tflag := 11186,
+  tpkg := 3781 )
+#I  FS38_LayerClosures: |Out(P)| = 1679616, |O_3| = 729, Out/O_3 = GL(2,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (93 ms)
+#I  FS38_LayerClosures: |Out(P)| = 1679616, |O_3| = 729, Out/O_3 = GL(2,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (466 ms)
+#L r4c5.10089 |P| = 243, |Out(P)| = 1679616: package lift [ 3, 24 ] (
+466 ms), FS39_FlagLift [ 3, 24 ] (93 ms): true
+#S rec(
+  cands := 12,
+  different := 0,
+  groups := 12,
+  same := 12,
+  tflag := 11279,
+  tpkg := 4247 )
+#I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(2,3)
+#I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(2,3)
+#I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(2,3)
+#I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(2,3)
+#I  FS38_LayerClosures: |Out(P)| = 1679616, |O_3| = 729, Out/O_3 = GL(2,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (54 ms)
+#I  FS38_LayerClosures: |Out(P)| = 1679616, |O_3| = 729, Out/O_3 = GL(2,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (351 ms)
+#L r4c5.23618 |P| = 243, |Out(P)| = 1679616: package lift [ 3, 24 ] (
+352 ms), FS39_FlagLift [ 3, 24 ] (54 ms): true
+#I  FS38_LayerClosures: |Out(P)| = 1679616, |O_3| = 729, Out/O_3 = GL(2,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (109 ms)
+#I  FS38_LayerClosures: |Out(P)| = 1679616, |O_3| = 729, Out/O_3 = GL(2,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (507 ms)
+#L r4c5.23618 |P| = 243, |Out(P)| = 1679616: package lift [ 3, 24 ] (
+507 ms), FS39_FlagLift [ 3, 24 ] (110 ms): true
+#I  FS38_LayerClosures: |Out(P)| = 1679616, |O_3| = 729, Out/O_3 = GL(2,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (65 ms)
+#I  FS38_LayerClosures: |Out(P)| = 1679616, |O_3| = 729, Out/O_3 = GL(2,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (322 ms)
+#L r4c5.23618 |P| = 243, |Out(P)| = 1679616: package lift [ 3, 24 ] (
+322 ms), FS39_FlagLift [ 3, 24 ] (65 ms): true
+#S rec(
+  cands := 15,
+  different := 0,
+  groups := 13,
+  same := 15,
+  tflag := 11508,
+  tpkg := 5428 )
+#I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(2,3)
+#I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(2,3)
+#I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(2,3)
+#I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(2,3)
+#I  FS38_LayerClosures: |Out(P)| = 1679616, |O_3| = 729, Out/O_3 = GL(2,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (68 ms)
+#I  FS38_LayerClosures: |Out(P)| = 1679616, |O_3| = 729, Out/O_3 = GL(2,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (315 ms)
+#L r4c5.23620 |P| = 243, |Out(P)| = 1679616: package lift [ 3, 24 ] (
+316 ms), FS39_FlagLift [ 3, 24 ] (68 ms): true
+#S rec(
+  cands := 16,
+  different := 0,
+  groups := 14,
+  same := 16,
+  tflag := 11576,
+  tpkg := 5744 )
+#I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(2,3)
+#I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(2,3)
+#I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(2,3)
+#I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(2,3)
+#I  FS38_LayerClosures: |Out(P)| = 1679616, |O_3| = 729, Out/O_3 = GL(2,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (55 ms)
+#I  FS38_LayerClosures: |Out(P)| = 1679616, |O_3| = 729, Out/O_3 = GL(2,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (381 ms)
+#L r4c5.23622 |P| = 243, |Out(P)| = 1679616: package lift [ 3, 24 ] (
+381 ms), FS39_FlagLift [ 3, 24 ] (55 ms): true
+#S rec(
+  cands := 17,
+  different := 0,
+  groups := 15,
+  same := 17,
+  tflag := 11631,
+  tpkg := 6125 )
+#I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(2,3)
+#I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(2,3)
+#I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(2,3)
+#I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(2,3)
+#I  FS38_LayerClosures: |Out(P)| = 1679616, |O_3| = 729, Out/O_3 = GL(2,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (103 ms)
+#I  FS38_LayerClosures: |Out(P)| = 1679616, |O_3| = 729, Out/O_3 = GL(2,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (476 ms)
+#L r4c5.23638 |P| = 243, |Out(P)| = 1679616: package lift [ 3, 24 ] (
+476 ms), FS39_FlagLift [ 3, 24 ] (103 ms): true
+#S rec(
+  cands := 18,
+  different := 0,
+  groups := 16,
+  same := 18,
+  tflag := 11734,
+  tpkg := 6601 )
+#I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(2,3)
+#I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(2,3)
+#I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(2,3)
+#I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(2,3)
+#I  FS38_LayerClosures: |Out(P)| = 1679616, |O_3| = 729, Out/O_3 = GL(2,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (200 ms)
+#I  FS38_LayerClosures: |Out(P)| = 1679616, |O_3| = 729, Out/O_3 = GL(2,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (303 ms)
+#L r4c5.23640 |P| = 243, |Out(P)| = 1679616: package lift [ 3, 24 ] (
+303 ms), FS39_FlagLift [ 3, 24 ] (200 ms): true
+#I  FS38_LayerClosures: |Out(P)| = 1679616, |O_3| = 729, Out/O_3 = GL(2,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (64 ms)
+#I  FS38_LayerClosures: |Out(P)| = 1679616, |O_3| = 729, Out/O_3 = GL(2,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (285 ms)
+#L r4c5.23640 |P| = 243, |Out(P)| = 1679616: package lift [ 3, 24 ] (
+285 ms), FS39_FlagLift [ 3, 24 ] (64 ms): true
+#S rec(
+  cands := 20,
+  different := 0,
+  groups := 17,
+  same := 20,
+  tflag := 11998,
+  tpkg := 7189 )
+#I  FS38_LayerClosures: the layer action is not faithful on Out(P)/O_3 (373248 vs 4608)
+#I  FS38_LayerClosures: the layer action is not faithful on Out(P)/O_3 (373248 vs 4608)
+#S rec(
+  cands := 20,
+  different := 0,
+  groups := 18,
+  same := 20,
+  tflag := 11998,
+  tpkg := 7189 )
+#I  FS38_LayerClosures: the layer action is not faithful on Out(P)/O_3 (20736 vs 2304)
+#I  outdata_smaller.g: Out(P) through a representation of degree 407 instead of 2184 (|Out(P)| = 859556924928)
+#I  FS38_LayerClosures: the layer action is not faithful on Out(P)/O_3 (14556672 vs 539136)
+#I  FS38_LayerClosures: the layer action is not faithful on Out(P)/O_3 (14556672 vs 539136)
+#S rec(
+  cands := 20,
+  different := 0,
+  groups := 19,
+  same := 20,
+  tflag := 11998,
+  tpkg := 7189 )
+#I  outdata_smaller.g: Out(P) through a representation of degree 1944 instead of 6534 (|Out(P)| = 626616998272512)
+GL(3,3), t of type [ 1 ]false
+GL(3,3), type [ 1 ]: 2 closures (lattice), orders [ [ 3, 1 ], [ 24, 1 ] ]
+#I  You are calculating `Orbits' with a large set of seeds.
+#I  If you gave a domain and not seeds consider `OrbitsDomain' instead.
+#I  FS38_LayerClosures: |Out(P)| = 626616998272512, |O_3| = 1162261467, Out/O_3 = GL(3,3) x GL(2,3): 6 closures of the product, 2 closures of Out(P) (38221 ms)
+#I  FS38_LayerClosures: |Out(P)| = 626616998272512, |O_3| = 1162261467, Out/O_3 = GL(3,3) x GL(2,3): 6 closures of the product, 2 closures of Out(P) (1092072 ms)
+#L r4c4.141158 |P| = 6561, |Out(P)| = 626616998272512: package lift 
+[ 3, 24 ] (1092090 ms), FS39_FlagLift [ 3, 24 ] (38233 ms): true
+#I  FS38_LayerClosures: the layer action is not faithful on Out(P)/O_3 (14556672 vs 539136)
+#S rec(
+  cands := 21,
+  different := 0,
+  groups := 20,
+  same := 21,
+  tflag := 50231,
+  tpkg := 1099279 )
+#S final rec(
+  cands := 21,
+  different := 0,
+  groups := 20,
+  same := 21,
+  tflag := 50231,
+  tpkg := 1099279 )
