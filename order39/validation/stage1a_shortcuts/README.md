@@ -244,3 +244,8 @@ Two changes with the same outcome followed (`scripts/stage1a_shortcuts.g`, items
     from the 839f63c run), survivor codes identical. Time per group, 839f63c -> fcb6abc: u737 1.19 ->
     0.81 s (-32%), u721 0.88 -> 0.59 s (-33%), u896 1.26 -> 1.13 s (-10%), u905 2.16 -> 2.27 s (+5%,
     dominated by the (R3a) characteristic check). Against the original code: -72%, -68%, -20%, +41%.
+  * Helper B installed fcb6abc at 14:39:30 UTC (`git checkout FETCH_HEAD` of the three files, the shells
+    that start GAP paused for under a second). Its A/B on 254 groups (parents 1, 10 and 108 of r4c4,
+    27 survivors): 0 lines differ between the runs and from the stored lines (u1, u21, u48). Time per
+    group 2019 -> 1822 ms (-9.8%): parent 1 -3.3%, parent 10 -15.3%, parent 108 -10.7%. u64 is its
+    first unit on fcb6abc.
