@@ -58,6 +58,14 @@ p-class 2 (`pclass2/notes.md`, fibre products of Lemma 8): |N~| = 9: 1566 of 156
 
 Log (most recent first):
 
+* 24 November, 18:19 UTC.  **r6c3: Stage 1a is complete.**
+  * 22 units, 63206 groups, 2414 survivors (u21: 23 survivors, done at 18:16 UTC). The 3 error groups
+    were decided by reruns and none is left (`scripts/finish_units.sh 6 3`).
+  * Together with q9302 (the 49815 descendants of 2187#9302, generated separately; 971 survivors),
+    Stage 1a has now covered all 113021 groups of rank 6 and 3-class 3.
+  * Stage 1b and Stage 2 of r6c3 now run in `scripts/follow3.sh` with two workers, next to those of
+    q9302.
+
 * 24 November, 18:12 UTC.  **q9302 (the 49815 descendants of 2187#9302 in r6c3): Stage 1a is complete.**
   * 971 groups survive. The 4 error groups were decided by reruns (`data/stage1a/q9302_reruns.txt`),
     and none is left.
