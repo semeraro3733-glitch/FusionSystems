@@ -146,6 +146,22 @@ With the shortcuts on:
   pays for Phi(E). B reports the production means in round 14. A refinement to try: the type from
   the generators for index 9 only, with the type test first for larger indices.
 
+* Helper A's production means (report 14, 24 November, 13:34 UTC; Stage 1a CPU time per group):
+  old code 2.32 s (11177 groups: u720 and the old-code parts of u716-u719), new code 1.21 s (75823
+  groups: u692-u715 and the new-code parts of u716-u719), -48%. The round-13 units u721-u737 (old
+  code) took 2.73 s.
+
+* Helper B's production means (report 14, 24 November, 13:35 UTC; Stage 1a CPU time per group):
+  u25-u32 (with the radical-chain test) 1251 ms, u33-u43 (the shortcuts) 1006 ms, u44-u56
+  (FS38_TYPE_LATE of 06:45 UTC) 1042 ms. On comparable units FS38_TYPE_LATE is a wash: u44-u45
+  (parent 15) 1020 ms against 1023 ms for u40-u43 (parents 14 and 15). From u46 on the units hold
+  many small parents with survivors (per-unit means 812-1332 ms), a different population.
+
+* Helper C's production means (report 14, 24 November, 13:36 UTC; Stage 1a time per group): the
+  31 units u4439-u4469 on the shortcuts 0.67 s (0.47-1.38 s), the 7 units u4470-u4476 just before
+  1.29 s; u4460-u4469 0.71 s against u4470-u4479 1.51 s, partly the region (u4439-u4453 have no
+  survivors); on the same groups C's A/B gave -28%.
+
 ## The refined FS38_TYPE_LATE (24 November 2026, 09:45 UTC)
 
 The version of 06:45 UTC made the full Frattini index test |E:Phi(E)| >= idx^2 before the type
@@ -162,3 +178,40 @@ survivors, the known groups and the r4c5 groups with systems), **0 lines differ*
 * Parents 1 and 10: -1% and 0% (no longer slower).
 * Parents 14, 1772, 28972: -5%, -4%, -5%.
 * r3c4 parent 14392: -8%; r4c5 groups with systems: -5%.
+
+## The chain step without quotient groups, and the order test first (24 November 2026, from 13:15 UTC)
+
+A finer profile of the chain step of `FS38_Cheap` (`chain_profile/fine3.g`, `fine3.txt`; 20 groups each of
+helper B's u44 and u48, this session's u2343, helper C's u4469 and helper A's r3c4 u690; times under full
+load) split it into FS38_CharList, the stability kernel and the radical-chain test. Per group:
+
+| sample | total | CharList | kernel | radical chains | Aut(E) |
+|---|---:|---:|---:|---:|---:|
+| B u44 (parent 15) | 1021 ms | 225 | 146 | 118 | 0 |
+| B u48 (parent 108) | 2866 ms | 72 | 81 | 200 | 1331 |
+| u2343 (parent 17845) | 2259 ms | 446 | 248 | 323 | 646 |
+| C u4469 (parent 28597) | 993 ms | 86 | 110 | 15 | 329 |
+| A r3c4 u690 (parent 14363) | 944 ms | 326 | 210 | 0 | 0 |
+
+Two changes with the same outcome followed (`scripts/stage1a_shortcuts.g`, items 4 and 5).
+
+* **Item 4, FS39_KERNEL_CM.** `FS38_StabilityKernel` and the chain search of `FS38_ExtraRadicalTest`
+  replace a subgroup C of N = N_S(E) by { c in C : [D', c] <= D } for characteristic subgroups D < D' of
+  E, computed in the quotient of <C, D'> by D. The same subgroup is C itself when the commutators of the
+  generators of C and D' lie in D, and otherwise C meets CentralizerModulo( N, D, x ) for the failing
+  generators x of D'. Neither needs a quotient group.
+  * `chain_profile/kernel2.g` computed both on every kernel of the five samples: 810 of 810 kernels
+    equal, 15.2 s -> 1.3 s. 707 of 767 pair steps at u44, and all 1280 at r3c4 u690, need no
+    CentralizerModulo at all.
+* **Item 5, FS39_EARLY_ORDER.** The lemma of item 2 holds for any chain of characteristic subgroups, not
+  only for chains through the covering pairs of FS38_CharList( E ). So before FS38_CharList, a chain with
+  factors of Frattini rank below ord_r(3) is sought among a few cheap characteristic subgroups: the
+  centre, Phi, the derived subgroup, Agemo_1, the lower central and lower exponent-3 central series,
+  Omega_1(Z), Z(Phi), and their pairwise intersections and products. Any two members may be
+  consecutive. If such a chain exists, r does not divide |Aut(E)| and the order test after Aut(E) would
+  reject E.
+  * `chain_profile/ocdag.g` (candidates reaching the order test, fresh copies of E so that nothing
+    is cached):
+    * the cheap list finds the chain for 163 of 163 at u44, for 440 of 440 at r3c4 u690, for 24 of
+      24 at u4469, and for 289 of the 469 that the current test rejects at u2343;
+    * it costs about half of FS38_CharList: 6.9 against 12.9 ms per candidate at r3c4 u690.

@@ -525,6 +525,9 @@ if not IsBound( FS38_ExtraRadicalTest ) then FS38_ExtraRadicalTest := false; fi;
 # the hook for a test of the order of Aut(E) before the stability kernel (see FS38_Cheap; set by
 # ../order39/scripts/stage1a_shortcuts.g); false: none
 if not IsBound( FS38_ExtraOrderTest ) then FS38_ExtraOrderTest := false; fi;
+# the hook for a test of the order of Aut(E) through a few cheap characteristic subgroups, before
+# FS38_CharList (see FS38_Cheap; set by ../order39/scripts/stage1a_shortcuts.g); false: none
+if not IsBound( FS38_ExtraEarlyOrderTest ) then FS38_ExtraEarlyOrderTest := false; fi;
 # true: the centralizer test of a candidate E is made only for elementary abelian E (for the
 # others it is implied by the faithful test, see FS38_Cheap; set by
 # ../order39/scripts/stage1a_shortcuts.g); false: for all E, as before
@@ -663,6 +666,14 @@ FS38_Cheap := function( S )
                 if asize = 3^LogInt( asize, 3 ) then FS38_Timers.aut := FS38_Timers.aut + Runtime() - t; continue; fi;
                 if asize mod FS38_RequiredDivisor( type ) <> 0 then FS38_Timers.aut := FS38_Timers.aut + Runtime() - t; continue; fi;
             fi;
+        fi;
+        # an optional test of the order of Aut(E) through a few cheap characteristic subgroups, before
+        # FS38_CharList (order 3^9, from 24 November 2026: FS38_ExtraEarlyOrderTest of ../order39/scripts/
+        # stage1a_shortcuts.g).  It only rejects candidates for which |Aut(E)| is not divisible by
+        # FS38_RequiredDivisor( type ), which the order test below rejects as well, so the outcome is
+        # the same.  Unbound here: no change.
+        if FS38_ExtraEarlyOrderTest <> false and FS38_ExtraEarlyOrderTest( E, type ) then
+            FS38_Timers.chain := FS38_Timers.chain + Runtime() - t; continue;
         fi;
         # the finer chain of characteristic subgroups
         charsE := FS38_CharList( E );

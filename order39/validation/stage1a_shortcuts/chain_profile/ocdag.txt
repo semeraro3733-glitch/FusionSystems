@@ -1,0 +1,56 @@
+r4c4 u44 parent 15 descendants 2000-2019: rec(
+  k_cheap := 437,
+  k_full := 437,
+  n := 163,
+  rej_cheapdag := 163,
+  rej_cur := 163,
+  rej_fulldag := 163,
+  rej_union_dag := 163,
+  t_cheapdag := 71,
+  t_cheaplist := 782,
+  t_fulllist := 1518 )
+r4c4 u48 parent 108 descendants 1-20: rec(
+  k_cheap := 42,
+  k_full := 42,
+  n := 20,
+  rej_cheapdag := 2,
+  rej_cur := 2,
+  rej_fulldag := 2,
+  rej_union_dag := 2,
+  t_cheapdag := 16,
+  t_cheaplist := 86,
+  t_fulllist := 93 )
+r4c4 u2343 parent 17845 descendants 900-919: rec(
+  cur_not_cheap := 180,
+  k_cheap := 1860,
+  k_full := 2427,
+  n := 536,
+  rej_cheapdag := 289,
+  rej_cur := 469,
+  rej_fulldag := 469,
+  rej_union_dag := 469,
+  t_cheapdag := 266,
+  t_cheaplist := 2667,
+  t_fulllist := 6145 )
+r4c4 u4469 parent 28597 descendants 1-20: rec(
+  k_cheap := 130,
+  k_full := 142,
+  n := 38,
+  rej_cheapdag := 24,
+  rej_cur := 24,
+  rej_fulldag := 24,
+  rej_union_dag := 24,
+  t_cheapdag := 35,
+  t_cheaplist := 254,
+  t_fulllist := 343 )
+r3c4 u690 parent 14363 descendants 800-819: rec(
+  k_cheap := 1780,
+  k_full := 2160,
+  n := 440,
+  rej_cheapdag := 440,
+  rej_cur := 440,
+  rej_fulldag := 440,
+  rej_union_dag := 440,
+  t_cheapdag := 622,
+  t_cheaplist := 2404,
+  t_fulllist := 5657 )

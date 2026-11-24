@@ -1,0 +1,16 @@
+FS39-REPORT v1 r5c4 seq=14 since=13 helper=B 2026-11-24T13:34Z
+S 3 all:0
+S 2 all:0
+P S 2: Stage 2 results of 3626 and 3763 (k = 0, 0) computed by the main session (timeouts here, see the I records in report 13); the other 56 Stage 1b survivors of u2 computed here
+I 338424 2 MEMORY (-o 3g, then -o 10g: reached the pre-set memory limit); Stage 2 computed by the main session
+I 340077 2 MEMORY (-o 3g, then -o 10g: reached the pre-set memory limit); Stage 2 computed by the main session
+S 113 all:0
+P S 113: Stage 2 results of 338424 (k = 0, 20 Nov 01:43 UTC, transvection lemma; memory limit here, see the I record) and 338435 (k = 0, 19 Nov 08:24 UTC; INCOMPLETE here, see the I record in report 4) computed by the main session; the other 24 Stage 1b survivors of u113 computed here
+S 114 all:0
+P S 114: Stage 2 result of 340077 (k = 0, 19 Nov 21:40 UTC) computed by the main session (memory limit here, see the I record); the other 81 Stage 1b survivors of u114 computed here
+S 116 all:0
+P S 116: Stage 2 result of 345861 (k = 0, 19 Nov 08:25 UTC) computed by the main session (INCOMPLETE here, see the I record in report 4); the other 11 Stage 1b survivors of u116 computed here
+I 374659 2 TIMEOUT (7200 s, rc=124; a rerun with -o 6g ran 24 h here until a container restart, without a result); Stage 2 computed by the main session
+S 125 all:0
+P S 125: Stage 2 result of 374659 (k = 0, 22 Nov 06:20 UTC, closures32) computed by the main session (timeout here, see the I record); the other 16 Stage 1b survivors of u125 computed here
+END r5c4 seq=14 lines=15 sha=ad285d4de563a1bf

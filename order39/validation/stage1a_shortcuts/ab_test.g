@@ -30,4 +30,7 @@ for p in FS39_AB_PICKS do
 od;
 FS39_AppendLine( FS39_AB_OUT, Concatenation( "# FS39_RC_Counts ", String( FS39_RC_Counts ) ) );
 if IsBound( FS39_OC_Counts ) then FS39_AppendLine( FS39_AB_OUT, Concatenation( "# FS39_OC_Counts ", String( FS39_OC_Counts ), " FS38_CENTRIC_BY_FAITHFUL ", String( FS38_CENTRIC_BY_FAITHFUL ) ) ); fi;
+if IsBound( FS39_KC_Counts ) then FS39_AppendLine( FS39_AB_OUT, Concatenation( "# FS39_KC_Counts ", String( FS39_KC_Counts ), " FS39_KERNEL_CM ", String( FS39_KERNEL_CM ) ) ); fi;
+if IsBound( FS39_EO_Counts ) then FS39_AppendLine( FS39_AB_OUT, Concatenation( "# FS39_EO_Counts ", String( FS39_EO_Counts ), " FS39_EARLY_ORDER ", String( FS39_EARLY_ORDER ) ) ); fi;
+if IsBound( FS39_KC ) then FS39_AppendLine( FS39_AB_OUT, Concatenation( "# FS39_KC (step check) ", String( FS39_KC ) ) ); fi;
 QUIT;

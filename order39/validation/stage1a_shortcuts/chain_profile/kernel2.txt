@@ -1,0 +1,45 @@
+r4c4 u44 parent 15 descendants 2000-2019: rec(
+  calls := 163,
+  computed := 60,
+  different := 0,
+  npairs := 927,
+  same := 163,
+  skipped := 707,
+  t_new := 265,
+  t_old := 2120 )
+r4c4 u48 parent 108 descendants 1-20: rec(
+  calls := 86,
+  computed := 70,
+  different := 0,
+  npairs := 557,
+  same := 86,
+  skipped := 390,
+  t_new := 324,
+  t_old := 1634 )
+r4c4 u2343 parent 17845 descendants 900-919: rec(
+  calls := 287,
+  computed := 207,
+  different := 0,
+  npairs := 1978,
+  same := 287,
+  skipped := 1551,
+  t_new := 570,
+  t_old := 5409 )
+r4c4 u4469 parent 28597 descendants 1-20: rec(
+  calls := 94,
+  computed := 21,
+  different := 0,
+  npairs := 923,
+  same := 94,
+  skipped := 853,
+  t_new := 108,
+  t_old := 2433 )
+r3c4 u690 parent 14363 descendants 800-819: rec(
+  calls := 180,
+  computed := 0,
+  different := 0,
+  npairs := 1280,
+  same := 180,
+  skipped := 1280,
+  t_new := 73,
+  t_old := 3585 )

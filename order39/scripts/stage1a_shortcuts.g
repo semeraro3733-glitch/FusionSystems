@@ -1,13 +1,13 @@
 #############################################################################
 ##
-##  stage1a_shortcuts.g   Two shortcuts in Stage 1a with the same outcome
+##  stage1a_shortcuts.g   Shortcuts in Stage 1a with the same outcome
 ##                        (24 November 2026).  Read after reduce.g and
 ##                        radical_chains.g (scripts/stage1a.g).
 ##
 ##  A timer profile of FS38_Cheap on the slow parts of r4c4 (helper C's units
 ##  u4479-u4481, 1.6-2.1 s per group) and of r3c4 (u737, 1.85 s per group)
 ##  showed two steps whose work can be saved without changing any outcome
-##  (validation/stage1a_shortcuts/).
+##  (validation/stage1a_shortcuts/).  Items 3 and 4 came from later profiles.
 ##
 ##  1. The centralizer test.  FS38_Cheap tests C_S(E) <= E for every candidate E
 ##     that passes the Frattini index test, and then, for E not elementary
@@ -57,7 +57,7 @@
 ##     cyclic" from the type, which starts with C exactly for the cyclic types.
 ##
 ##  FS39_USE_STAGE1A_SHORTCUTS := false (before this file is read) switches all
-##  three off.
+##  of them off (items 1-3 here, item 4 below).
 ##
 if not IsBound( FS39_USE_STAGE1A_SHORTCUTS ) then FS39_USE_STAGE1A_SHORTCUTS := true; fi;
 FS38_CENTRIC_BY_FAITHFUL := FS39_USE_STAGE1A_SHORTCUTS;
@@ -103,6 +103,119 @@ FS38_ExtraOrderTest := function( E, pairs, type )
     for r in Set( Factors( m ) ) do
         if FS39_OC_SmallChain( E, pairs, FS39_OC_Ord3( r ) ) then
             FS39_OC_Counts.rejected := FS39_OC_Counts.rejected + 1;
+            return true;
+        fi;
+    od;
+    return false;
+end;
+
+##  4. The centralizing part of a stability kernel (FS39_KERNEL_CM, added on 24 November
+##     2026).  FS38_StabilityKernel (reduce.g) and the chain search of
+##     FS38_ExtraRadicalTest (radical_chains.g) both replace a subgroup C of N = N_S(E) by
+##     its part centralizing a factor D'/D of two characteristic subgroups D < D' of E
+##     (both normal in N), { c in C : [D', c] <= D }, which they compute in the quotient of
+##     <C, D'> by D.  The same subgroup is
+##        C,  if [x, c] lies in D for all generators x of D' and c of C (no quotient);
+##        else C meets the preimages of the centralizers of xD in N/D for the generators x
+##        of D' failing this test, CentralizerModulo( N, D, x ) (computed down the pc
+##        series, again without a quotient group).
+##     A centralizer of a set of elements is a subgroup, so the generators suffice.  The
+##     subgroups are equal, so the outcome is the same.  FS39_KERNEL_CM := false (before
+##     this file is read) switches it off.
+if not IsBound( FS39_KERNEL_CM ) then FS39_KERNEL_CM := false; fi;   # (off until its A/B test is complete)
+FS39_KC_Counts := rec( steps := 0, skipped := 0 );
+
+# { c in C : [D2, c] <= D }, for subgroups C <= N and D <= D2 of N with D normal in N
+FS39_CentralizingPart := function( N, C, D, D2 )
+    local gC, fails, x;
+    FS39_KC_Counts.steps := FS39_KC_Counts.steps + 1;
+    gC := GeneratorsOfGroup( C );
+    fails := Filtered( GeneratorsOfGroup( D2 ), x -> ForAny( gC, c -> not Comm( x, c ) in D ) );
+    if Length( fails ) = 0 then FS39_KC_Counts.skipped := FS39_KC_Counts.skipped + 1; return C; fi;
+    for x in fails do C := Intersection( C, CentralizerModulo( N, D, x ) ); od;
+    return C;
+end;
+
+# FS38_StabilityKernel of reduce.g with this step (the same loop, the same early exits); the
+# version of reduce.g is kept as FS39_StabilityKernelQuotients and used when FS39_KERNEL_CM is
+# false at the time of the call (the guard keeps it when this file is read twice)
+if not IsBound( FS39_StabilityKernelQuotients ) then FS39_StabilityKernelQuotients := FS38_StabilityKernel; fi;
+FS38_StabilityKernel := function( N, pairs, E... )
+    local C, pr;
+    if not FS39_KERNEL_CM then return CallFuncList( FS39_StabilityKernelQuotients, Concatenation( [ N, pairs ], E ) ); fi;
+    C := N;
+    for pr in pairs do
+        if Length( E ) > 0 and IsSubset( E[1], C ) then break; fi;
+        C := FS39_CentralizingPart( N, C, pr[1], pr[2] );
+        if Size( C ) = 1 then break; fi;
+    od;
+    return C;
+end;
+
+##  5. The order test through cheap characteristic subgroups first (FS39_EARLY_ORDER, added on
+##     24 November 2026).  The lemma of item 2 holds for every chain of characteristic subgroups,
+##     not only for chains through the covering pairs of FS38_CharList( E ).  Before
+##     FS38_CharList is computed, FS38_ExtraEarlyOrderTest looks for a chain 1 < ... < E through
+##     a few cheap characteristic subgroups (the centre, the Frattini subgroup, the derived
+##     subgroup, Agemo_1, the lower central series, the lower exponent-3 central series,
+##     Omega_1 of the centre, the centre of the Frattini subgroup, and their pairwise
+##     intersections and products), with any two members as consecutive terms, whose factors
+##     all have Frattini rank below ord_r(3) for a prime r dividing FS38_RequiredDivisor( type ).
+##     Such a chain shows that r does not divide |Aut(E)|, so the order test after Aut(E) would
+##     reject E (if nothing rejects it before); the outcome is the same.  In samples of r3c4 it
+##     caught all 440 candidates of type 3^2 at about half the cost of FS38_CharList
+##     (validation/stage1a_shortcuts/).
+if not IsBound( FS39_EARLY_ORDER ) then FS39_EARLY_ORDER := false; fi;   # (off until its A/B test is complete)
+FS39_EO_Counts := rec( calls := 0, rejected := 0 );
+
+# the cheap characteristic subgroups of X (see above), without 1 and X
+FS39_CheapCharList := function( X )
+    local base, L, i, j, n, add, out;
+    n := Size( X );
+    base := [ Center( X ), FrattiniSubgroup( X ), DerivedSubgroup( X ), Agemo( X, 3 ) ];
+    L := LowerCentralSeriesOfGroup( X ); Append( base, L{[ 3 .. Length( L ) ]} );
+    Append( base, PCentralSeries( X, 3 ) );
+    Add( base, Omega( Center( X ), 3 ) );
+    Add( base, Center( FrattiniSubgroup( X ) ) );
+    base := Filtered( DuplicateFreeList( base ), U -> Size( U ) > 1 and Size( U ) < n );
+    out := ShallowCopy( base );
+    add := function( U ) if Size( U ) > 1 and Size( U ) < n and not U in out then Add( out, U ); fi; end;
+    for i in [ 1 .. Length( base ) ] do
+        for j in [ i + 1 .. Length( base ) ] do
+            add( Intersection( base[i], base[j] ) ); add( ClosureGroup( base[i], base[j] ) );
+        od;
+    od;
+    return out;
+end;
+
+# is there a chain 1 = M_0 < M_1 < ... < M_k = E of members of L (with 1 and E) whose factors
+# M_i/M_(i-1) all have Frattini rank log_3 |M_i : Phi(M_i) M_(i-1)| below d0?
+FS39_DagSmallChain := function( E, L, d0 )
+    local M, n, reach, i, j;
+    M := Concatenation( [ TrivialSubgroup( E ) ], L, [ E ] );
+    SortBy( M, Size ); n := Length( M );
+    reach := List( M, x -> false ); reach[1] := true;
+    for j in [ 2 .. n ] do
+        for i in [ 1 .. j - 1 ] do
+            if not reach[i] or Size( M[i] ) >= Size( M[j] ) or not IsSubset( M[j], M[i] ) then continue; fi;
+            if Size( M[j] ) / Size( M[i] ) < 3^d0 or Size( M[j] ) / Size( ClosureGroup( FrattiniSubgroup( M[j] ), M[i] ) ) < 3^d0 then
+                reach[j] := true; break;
+            fi;
+        od;
+    od;
+    return reach[n];
+end;
+
+FS38_ExtraEarlyOrderTest := function( E, type )
+    local m, L0, r;
+    if not FS39_EARLY_ORDER then return false; fi;
+    m := FS38_RequiredDivisor( type );
+    if m = 1 then return false; fi;
+    FS39_EO_Counts.calls := FS39_EO_Counts.calls + 1;
+    L0 := FS39_CheapCharList( E );
+    for r in Set( Factors( m ) ) do
+        if FS39_DagSmallChain( E, L0, FS39_OC_Ord3( r ) ) then
+            FS39_EO_Counts.rejected := FS39_EO_Counts.rejected + 1;
             return true;
         fi;
     od;
