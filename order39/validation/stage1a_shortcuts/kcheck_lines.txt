@@ -82,3 +82,37 @@ r4c4.15.21;21;reject;no candidate essential subgroup;1187
 r4c4.15.22;22;reject;no candidate essential subgroup;725
 r4c4.15.23;23;reject;no candidate essential subgroup;819
 r4c4.15.24;24;reject;no candidate essential subgroup;1171
+r4c4.15.25;25;reject;no candidate essential subgroup;626
+r4c4.15.26;26;reject;no candidate essential subgroup;681
+r4c4.15.27;27;reject;no candidate essential subgroup;637
+r4c4.15.28;28;reject;no candidate essential subgroup;692
+r4c4.15.29;29;reject;no candidate essential subgroup;628
+r4c4.15.30;30;reject;no candidate essential subgroup;668
+r4c5sys.1;1;survive;[ 9, 5, 4, 27, 243, 243 ];[6561,3,C3,false,false,4,2754990144][6561,3,C3,false,false,4,2754990144][6561,3,C3,false,false,4,2754990144][6561,3,C3,false,false,4,2754990144][729,3,C3,false,false,4,30233088][729,3,C3,false,false,4,30233088][729,3,C3,false,false,4,30233088][243,3,C3,false,false,4,15116544][243,3,C3,false,false,4,15116544][243,3,C3,false,false,4,15116544];4260
+r4c5sys.2;2;reject;characteristic subgroup of order 3 in all candidates;2807
+r4c5sys.3;3;survive;[ 9, 5, 4, 27, 243, 243 ];[6561,3,C3,false,false,4,918330048][6561,3,C3,false,false,4,918330048][6561,3,C3,false,false,4,918330048][6561,3,C3,false,false,4,918330048][729,3,C3,false,false,4,30233088][243,3,C3,false,false,4,15116544];3571
+r4c5sys.4;4;reject;characteristic subgroup of order 3 in all candidates;2718
+r4c5sys.5;5;survive;[ 9, 5, 4, 27, 243, 243 ];[6561,3,C3,false,false,4,918330048][6561,3,C3,false,false,4,918330048][6561,3,C3,false,false,4,918330048][6561,3,C3,false,false,4,918330048][729,3,C3,false,false,4,30233088][243,3,C3,false,false,4,15116544];3675
+r4c5sys.6;6;reject;characteristic subgroup of order 3 in all candidates;2872
+r4c5sys.7;7;reject;characteristic subgroup of order 27 in all candidates;2317
+r4c5sys.8;8;reject;characteristic subgroup of order 27 in all candidates;3184
+r4c5sys.9;9;survive;[ 9, 5, 4, 27, 243, 243 ];[6561,3,C3,false,false,4,2754990144][729,3,C3,false,false,4,30233088][729,3,C3,false,false,4,30233088][729,3,C3,false,false,4,30233088][243,3,C3,false,false,4,15116544][243,3,C3,false,false,4,15116544][243,3,C3,false,false,4,15116544];3071
+r4c5sys.10;10;reject;characteristic subgroup of order 9 in all candidates;1689
+r4c5sys.11;11;survive;[ 9, 5, 4, 27, 243, 243 ];[6561,3,C3,false,false,4,918330048][729,3,C3,false,false,4,30233088][243,3,C3,false,false,4,15116544];3090
+r4c5sys.12;12;reject;characteristic subgroup of order 9 in all candidates;1732
+r4c5sys.13;13;survive;[ 9, 5, 4, 27, 243, 243 ];[6561,3,C3,false,false,4,918330048][729,3,C3,false,false,4,30233088][243,3,C3,false,false,4,15116544];2817
+r4c5sys.14;14;reject;characteristic subgroup of order 9 in all candidates;2413
+r4c5sys.15;15;reject;characteristic subgroup of order 3 in all candidates;2040
+r4c5sys.16;16;reject;characteristic subgroup of order 3 in all candidates;2162
+r4c5sys.17;17;reject;characteristic subgroup of order 3 in all candidates;2272
+r4c5sys.18;18;reject;no candidate essential subgroup;2339
+r4c5sys.19;19;reject;characteristic subgroup of order 27 in all candidates;2309
+r4c5sys.20;20;reject;characteristic subgroup of order 27 in all candidates;2282
+r4c5sys.21;21;survive;[ 9, 5, 4, 27, 243, 243 ];[6561,3,C3,false,false,4,459165024][6561,3,C3,false,false,4,459165024][6561,3,C3,false,false,4,459165024][6561,3,C3,false,false,4,459165024][729,3,C3,false,false,4,30233088][243,3,C3,false,false,4,15116544];4486
+r4c5sys.22;22;reject;characteristic subgroup of order 3 in all candidates;2282
+r4c5sys.23;23;survive;[ 9, 5, 4, 27, 243, 243 ];[6561,3,C3,false,false,4,459165024][6561,3,C3,false,false,4,459165024][6561,3,C3,false,false,4,459165024][6561,3,C3,false,false,4,459165024][729,3,C3,false,false,4,30233088][729,3,C3,false,false,4,30233088][243,3,C3,false,false,4,15116544][243,3,C3,false,false,4,15116544];3760
+# FS39_RC_Counts rec( budget := 0, calls := 363, rejected1 := 147, rejected2 := 55 )
+# FS39_OC_Counts rec( calls := 1850, rejected := 1755 ) FS38_CENTRIC_BY_FAITHFUL true
+# FS39_KC_Counts rec( skipped := 8698, steps := 10276 ) FS39_KERNEL_CM true
+# FS39_EO_Counts rec( calls := 0, rejected := 0 ) FS39_EARLY_ORDER false
+# FS39_KC (step check) rec( calls := 10276, different := 0, same := 10276 )

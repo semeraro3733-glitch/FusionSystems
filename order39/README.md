@@ -58,6 +58,23 @@ p-class 2 (`pclass2/notes.md`, fibre products of Lemma 8): |N~| = 9: 1566 of 156
 
 Log (most recent first):
 
+* 24 November, 14:18 UTC.  **Stage 1a: item 5 is on too: the order test through cheap characteristic
+  subgroups, before FS38_CharList (FS39_EARLY_ORDER).**
+  * The lemma behind the order test holds for any chain of characteristic subgroups. A chain is now
+    sought first among a few standard ones: centre, Phi, the derived subgroup, Agemo_1, the lower
+    central and lower exponent-3 central series, Omega_1(Z), Z(Phi), and their pairwise intersections
+    and products.
+  * A/B on the same 420 groups, both runs with item 4 on: **0 lines differ**. The time is the same
+    overall: -13% and -8% on the r3c4 samples, -8% on the r4c5 groups with systems, within noise on
+    r4c4. It decided 4396 of the 5137 order tests.
+  * The step check of item 4 is complete too: 10276 of 10276 centralizing steps (kernel and
+    radical-chain search) equal, and the 113 lines equal.
+  * The addendum draft (`order38/addendum_v2/order39.tex`) now says that the series is sought
+    first among these standard subgroups.
+  * Next: the update to the helpers. Three files: `order38/scripts/reduce.g` (with the refined
+    FS38_TYPE_LATE and the new hook), `order39/scripts/stage1a_shortcuts.g` and
+    `order39/scripts/radical_chains.g`.
+
 * 24 November, 14:05 UTC.  **Stage 1a: the stability kernel without quotient groups is on (item 4 of
   `scripts/stage1a_shortcuts.g`, FS39_KERNEL_CM).**
   * The change: the stability kernel and the radical-chain search compute { c in C : [D', c] <= D } from

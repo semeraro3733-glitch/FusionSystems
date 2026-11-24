@@ -72,3 +72,22 @@ r4c5sys          23 groups: off 3.25 s, on 2.98 s per group (-8%)
 r3c5surv         41 groups: off 1.68 s, on 1.54 s per group (-8%)
 all 420 groups: off 1.93 s, on 1.73 s per group (-10%); 0 lines different
 # lines with status survive: 70; FS39_KC_Counts (on run): 28899 steps, 25960 of them without CentralizerModulo
+# A/B test of FS39_EARLY_ORDER (item 5: the order test through cheap characteristic subgroups before FS38_CharList)
+# against FS39_EARLY_ORDER off, both with FS39_KERNEL_CM on, 24 November 2026, 13:47-14:16 UTC (ab_picks6_ref.g,
+# ab_picks6_on.g; under full load):
+r4c4.1           40 groups: ref 1.57 s, on 1.60 s per group (+2%)
+r4c4.10          40 groups: ref 1.09 s, on 1.03 s per group (-6%)
+r4c4.14          30 groups: ref 0.79 s, on 0.83 s per group (+4%)
+r4c4.1772        30 groups: ref 0.72 s, on 0.69 s per group (-4%)
+r4c4.28972       30 groups: ref 1.52 s, on 1.51 s per group (-1%)
+r3c4.14392       30 groups: ref 0.70 s, on 0.60 s per group (-13%)
+r4c4.15          30 groups: ref 0.80 s, on 0.80 s per group (-0%)
+r4c4.108         30 groups: ref 2.29 s, on 2.37 s per group (+3%)
+r4c4.17845       30 groups: ref 2.04 s, on 2.07 s per group (+2%)
+r4c4.28597       30 groups: ref 0.93 s, on 0.97 s per group (+4%)
+r3c4.14363       30 groups: ref 0.96 s, on 0.89 s per group (-8%)
+known             6 groups: ref 16.18 s, on 17.16 s per group (+6%)
+r4c5sys          23 groups: ref 2.48 s, on 2.27 s per group (-8%)
+r3c5surv         41 groups: ref 1.42 s, on 1.42 s per group (-0%)
+all 420 groups: ref 1.53 s, on 1.52 s per group (-0%); 0 lines different
+# FS39_EO_Counts (on run): 5137 calls, 4396 rejected; FS39_OC_Counts: ref 5137 calls / 4867 rejected, on 741 / 471
