@@ -55,6 +55,9 @@ if not IsBound( FS39_FLAG_CONJ_MAXORBIT ) then FS39_FLAG_CONJ_MAXORBIT := 200000
 # breadth-first class of t_j in R or RepresentativeAction in R (24 November 2026; r3c5.115604:
 # |R| = 3^20, 36 conjugates t_j, the classes too large for the breadth-first search)
 if not IsBound( FS39_FLAG_PCCONJ ) then FS39_FLAG_PCCONJ := false; fi;
+# one breadth-first class of t under R for the whole lift (all Kbar and all t_j): the class of
+# t_j = t^(a_j) under R is the class of t conjugated by a_j, as R is normal (24 November 2026)
+if not IsBound( FS39_FLAG_ONECLASS ) then FS39_FLAG_ONECLASS := false; fi;
 
 #############################################################################
 ##
@@ -85,7 +88,7 @@ if not IsBound( FS39_FLAG_PCCONJ ) then FS39_FLAG_PCCONJ := false; fi;
 ##
 FS39_FlagLift := function( G, R, psi, Kbars, t )
     local p, Gm, x, A, CA, tr, aj, reps, res, other, Kbar, Ds, D, OK, OD, primes, Dt, N, C, trRC, j, CRt, act, o, r, K, covered, i, n0, orbs, u, orb, conj, dict, rgens, big, g, y, k,
-          Q, isoQ, Rpc, tpc, m, u0;
+          Q, isoQ, Rpc, tpc, m, u0, cls;
     p := 3;
     Gm := Range( psi );
     x := ImageElm( psi, t );
@@ -98,7 +101,7 @@ FS39_FlagLift := function( G, R, psi, Kbars, t )
         Print( "#FLAG lift: |A| = ", Size( A ), ", |C_A(t)| = ", Size( CA ), ", ", Length( reps ), " conjugates t_j, |R| = ", Size( R ), "\n" );
     fi;
     res := []; other := [];
-    Q := fail;
+    Q := fail; cls := fail;
     for Kbar in Kbars do
         if Size( Kbar ) = p then continue; fi;
         Ds := Filtered( NormalSubgroups( Kbar ), X -> Size( X ) mod p <> 0 );
@@ -138,7 +141,41 @@ FS39_FlagLift := function( G, R, psi, Kbars, t )
                     Print( "#FLAG lift by elements: pc image of <R, t> of order ", Size( Q ), "\n" );
                 fi;
             fi;
+            if FS39_FLAG_ONECLASS and cls = fail then
+                # the class of t under R with conjugating elements (breadth first), once
+                cls := rec( orb := [ t ], conj := [ One( R ) ], dict := NewDictionary( t, true ), big := false );
+                AddDictionary( cls.dict, t, 1 );
+                rgens := GeneratorsOfGroup( R ); i := 1;
+                while i <= Length( cls.orb ) and not cls.big do
+                    for g in rgens do
+                        y := cls.orb[i]^g;
+                        if LookupDictionary( cls.dict, y ) = fail then
+                            Add( cls.orb, y ); Add( cls.conj, cls.conj[i] * g ); AddDictionary( cls.dict, y, Length( cls.orb ) );
+                        fi;
+                    od;
+                    if Length( cls.orb ) > FS39_FLAG_CONJ_MAXORBIT then cls.big := true; fi;
+                    i := i + 1;
+                od;
+                if IsBound( FS39_FLAG_DEBUG ) and FS39_FLAG_DEBUG then
+                    Print( "#FLAG lift by elements: class of t under R: ", Length( cls.orb ), " elements (too large: ", cls.big, ")\n" );
+                fi;
+            fi;
             for j in [ 1 .. Length( reps ) ] do
+                if FS39_FLAG_ONECLASS and not cls.big then
+                    # n = o[1] is R-conjugate to t_j = t^(a_j) iff m = n^(a_j^-1) is in the class of t;
+                    # if t^c = m (c = cls.conj[k] in R), then t_j^(c^(a_j)) = n
+                    for o in orbs do
+                        m := o[1]^( aj[j]^-1 );
+                        k := LookupDictionary( cls.dict, m );
+                        if k = fail then continue; fi;
+                        u := cls.conj[k]^aj[j];
+                        if reps[j]^u <> o[1] then Error( "FS39_FlagLift: wrong conjugating element (one class)" ); fi;
+                        K := ( ClosureGroup( Dt, o[1] )^( u^-1 ) )^( aj[j]^-1 );
+                        if not t in K then Error( "FS39_FlagLift: t not in the lifted closure (elements, one class)" ); fi;
+                        if FS_PPart( Size( K ), p ) = p and Size( NormalClosure( K, Group( t ) ) ) = Size( K ) then Add( res, K ); fi;
+                    od;
+                    continue;
+                fi;
                 if FS39_FLAG_PCCONJ then
                     # n = o[1] is R-conjugate to t_j = t^(a_j) iff m = n^(a_j^-1) is R-conjugate to t
                     # (then m lies in Q); for t^(u0) = m, u = u0^(a_j) has t_j^u = n
