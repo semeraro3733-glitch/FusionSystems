@@ -255,3 +255,7 @@ Two changes with the same outcome followed (`scripts/stage1a_shortcuts.g`, items
     W1B=2 and W2=2 its follow loop cleared the backlog by 17:57 UTC: Stage 1b for 1017 groups (mean
     3.9 s) and Stage 2 for 245 groups (about 190 per hour, against about 46 with one group at a time on
     the code from before 2936ff5), with no new timeouts.
+  * Helper C's production means (report 15, 28 November; r4c4 units without survivors, so the stretches
+    are comparable): fcb6abc (u4427 down to u4372, 56 units) 0.41 s per group (0.36-0.46), 2936ff5
+    (u4428-u4431) 0.47 s, the shortcuts of 839f63c (u4432-u4438) 0.55 s. Stage 2 since report 14: 223
+    results, mean 31 s, all complete, 0 systems.
