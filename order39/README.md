@@ -58,6 +58,18 @@ p-class 2 (`pclass2/notes.md`, fibre products of Lemma 8): |N~| = 9: 1566 of 156
 
 Log (most recent first):
 
+* 28 November, 22:52 UTC.  **An outage of about four days: from about 18:53 UTC on 24 November to 22:49 UTC on
+  28 November**, this session and its container were down. The helpers were down too.
+  * All files survived: the Stage 1a units, the partial unit u2339 of r4c4 (clean, 1061 lines) and the
+    part files of the interrupted Stage 1b runs of q9302 and r6c3.
+  * Restarted at 22:50 UTC:
+    * Stage 1b of r6c3 (follow3.sh, two workers) and of q9302 (two workers). Both first merged the part
+      files of the interrupted runs (140 and 20 lines), as `run_stage1b_par.sh` now does.
+    * This session's r4c4 block (u2339 resumed) and its follow loop.
+  * `scripts/restart.sh` now also restarts this session's r4c4 block, its follow loop, and Stage 1b/2 of
+    q9302.
+  * Before the outage: r4c4 u2340 was done (21 survivors of Stage 1a, all rejected in Stage 1b).
+
 * 24 November, 18:19 UTC.  **r6c3: Stage 1a is complete.**
   * 22 units, 63206 groups, 2414 survivors (u21: 23 survivors, done at 18:16 UTC). The 3 error groups
     were decided by reruns and none is left (`scripts/finish_units.sh 6 3`).
