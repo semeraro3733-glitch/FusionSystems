@@ -262,3 +262,9 @@ Two changes with the same outcome followed (`scripts/stage1a_shortcuts.g`, items
   * Helper B's production means (report 15, 28 November): u64-u77 (fcb6abc, 14 units, 42000 groups)
     861 ms per group, against u44-u60 (2d44b77d) 1078 ms and u61-u63 (2936ff5) 937 ms (the units from
     u46 on hold many small parents with survivors).
+  * Helper A's production means (report 15, 28 November; r3c4):
+    * fcb6abc on u661-u684: 72000 groups, 0.76 s per group (per unit 0.63-1.16 s).
+    * 839f63c on u689-u715: 81000 groups, 1.22 s.
+    * On the same units with both codes (u685-u688): 839f63c parts 1.26 s, fcb6abc parts 0.77 s (-39%).
+    * Against the original code (cdc67e8) on u720-u737: 2.70 s, so -72% in all.
+    * About 6 units per hour with 4 workers.

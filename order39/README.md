@@ -58,6 +58,27 @@ p-class 2 (`pclass2/notes.md`, fibre products of Lemma 8): |N~| = 9: 1566 of 156
 
 Log (most recent first):
 
+* 28 November, 23:02 UTC.  **Helper round 15 (after the outage).** All three helpers were down too: A from
+  about 19:05 UTC on 24 November, B from 19:29, C from 20:22, each until 22:49 UTC on 28 November. All
+  their files survived, and each restarted at 22:50-22:53 UTC.
+  * Reports ingested (0 differences where files exist here):
+    * A, r3c4 seq 15: 31 units u661-u691. The 3 Stage 1a survivors of u679 were rejected in Stage 1b.
+      A has done 268 units (u661-u928).
+    * B, r4c4 seq 15: 21 units u57-u77 (Stage 1a survivors: u57 240, u58 102, u59 163, u62 123, u66
+      92, u67 243, u68 74, u69 201, u70 121, u74 221, u76 129, u77 77). B and S records for the units
+      before, all with k = 0. S 48 records the main session's results for 141158 and 141182. u76 and
+      u77 are in Stage 2.
+    * C, r4c4 seq 15: 67 units u4372-u4438, without Stage 1a survivors. S records for u4454-u4462, all
+      with k = 0. r4c4.13362118 was redone by C's loop with the new code: complete, 0 systems.
+  * Spot check (`scripts/verify_reported.py 3`): r3c4 u745, r4c4 u4719 and r5c4 u55 recomputed here, as
+    reported.
+  * R3a checks: every flagged candidate was characteristic. r3c4: 232 in Stage 1a and 29 in Stage 2.
+    r4c4 at C: 11 and 22. B: none.
+  * Stage 1a with all shortcuts (fcb6abc), per group in production:
+    * A: 0.76 s against 1.22 s before (-39% on the same units, -72% against the original code).
+    * B: 861 ms (1078 ms on the code before 2936ff5).
+    * C: 0.41 s (0.55 s before).
+
 * 28 November, 22:52 UTC.  **An outage of about four days: from about 18:53 UTC on 24 November to 22:49 UTC on
   28 November**, this session and its container were down. The helpers were down too.
   * All files survived: the Stage 1a units, the partial unit u2339 of r4c4 (clean, 1061 lines) and the
