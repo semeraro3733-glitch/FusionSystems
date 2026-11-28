@@ -73,6 +73,24 @@ if [ -f work/r3c5/resume ] && ! pgrep -f 'run_units.sh 3 5' > /dev/null; then
   nohup sh scripts/run_units.sh 3 5 1 > /dev/null 2>&1 &
   echo "restarted the r3c5 units with one worker (scripts/run_units.sh 3 5 1)"
 fi
+# Stage 1b and Stage 2 of the family q9302 (two workers each), once its Stage 1a is assembled, until
+# done (24 November 2026; run_stage1b_par.sh merges part files left by an interrupted run first)
+if [ -f data/stage1a/q9302.txt ] && ! grep -q "q9302 Stage 1b/2 done" logs/campaign3.log 2>/dev/null \
+   && ! pgrep -f 'run_stage1b_par.sh q9302' > /dev/null && ! pgrep -f 'run_stage2_par.sh 2 q9302' > /dev/null; then
+  nohup sh -c 'MEM=4g CHUNK=40 sh scripts/run_stage1b_par.sh q9302 0 2; sh scripts/run_stage2_par.sh 2 q9302:0; echo "q9302 Stage 1b/2 done $(date -u)" >> logs/campaign3.log' >> logs/q9302_follow.out 2>&1 < /dev/null &
+  echo "restarted Stage 1b/2 of q9302"
+fi
+# this session's block of r4c4 (u2001-u2345, descending; W from work/r4c4/main_workers, default 1)
+# and its Stage 1b/2 loop (24 November 2026)
+if [ -f work/r4c4/units_main.txt ] && ! pgrep -f 'run_units_helper.sh 4 4' > /dev/null; then
+  W4=$(cat work/r4c4/main_workers 2>/dev/null); W4=${W4:-1}
+  UNITS=work/r4c4/units_main.txt nohup sh scripts/run_units_helper.sh 4 4 "$W4" > /dev/null 2>&1 < /dev/null &
+  echo "restarted this session's r4c4 block with $W4 worker(s)"
+fi
+if [ -f work/r4c4/units_main.txt ] && ! pgrep -f 'helper_follow.sh r4c4' > /dev/null; then
+  nohup sh scripts/helper_follow.sh r4c4 >> logs/helper_follow_r4c4.log 2>&1 < /dev/null &
+  echo "restarted the r4c4 follow loop (scripts/helper_follow.sh r4c4)"
+fi
 # the temporary directories of finished GAP processes (scripts/tmpclean.sh)
 if ! pgrep -f 'scripts/tmpclean.sh' > /dev/null; then
   nohup sh scripts/tmpclean.sh > /dev/null 2>&1 &
