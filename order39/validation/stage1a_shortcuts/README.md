@@ -259,3 +259,6 @@ Two changes with the same outcome followed (`scripts/stage1a_shortcuts.g`, items
     are comparable): fcb6abc (u4427 down to u4372, 56 units) 0.41 s per group (0.36-0.46), 2936ff5
     (u4428-u4431) 0.47 s, the shortcuts of 839f63c (u4432-u4438) 0.55 s. Stage 2 since report 14: 223
     results, mean 31 s, all complete, 0 systems.
+  * Helper B's production means (report 15, 28 November): u64-u77 (fcb6abc, 14 units, 42000 groups)
+    861 ms per group, against u44-u60 (2d44b77d) 1078 ms and u61-u63 (2936ff5) 937 ms (the units from
+    u46 on hold many small parents with survivors).
