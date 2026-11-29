@@ -3,8 +3,9 @@
 # the default state of the random sources (FS39_SEED = 1, scripts/stage2.g) leads a randomised
 # routine for permutation groups into a very long computation, while another seed finishes in a few
 # minutes (r6c3.50979: no progress after 30 minutes with the seed 1, twice; 266 s with the seed 2).
-#  * A Stage 2 process of one of the families running with the seed 1 for more than T1 seconds is
-#    stopped; its runner (scripts/run_stage2_par.sh) then records it in logs/stage2_unfinished.txt.
+#  * A Stage 2 process of one of the families running with the seed 1 for more than T1 seconds, and
+#    still in its setup (no Borel subgroup in its checkpoint), is stopped; its runner
+#    (scripts/run_stage2_par.sh) then records it in logs/stage2_unfinished.txt.
 #  * Every group of these families in logs/stage2_unfinished.txt without a result is run again with
 #    FS39_SEED := 2 (after its checkpoint is moved to logs/superseded/, since the Borel subgroups may
 #    come in another order), at most once; the attempts are listed in logs/stage2_reseed.txt.
@@ -36,6 +37,8 @@ while :; do
       [ -n "$et" ] && [ "$et" -gt "$T1" ] || continue
       idx=$(echo "$cmd" | sed "s/.*FS39_RunStage2( $P\([0-9]*\) ).*/\1/")
       [ -s "logs/stage2_$FAM.${idx}_result.log" ] && continue
+      # a run already in its Borel loop (B lines in its checkpoint) is making progress: not stopped
+      grep -q "^B " "logs/stage2_$FAM.${idx}_ckpt.txt" 2>/dev/null && continue
       echo "$FAM.$idx: seed 1 stopped after $et s $(date -u)" >> logs/stage2_reseed.txt
       kill "$pid"
     done

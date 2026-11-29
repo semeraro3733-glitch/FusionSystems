@@ -85,6 +85,8 @@ if not IsBound( FS39_ProtoOriginal ) then
     ProtoEssentialSubgroups := function( arg )
         local r;
         r := CallFuncList( FS39_ProtoOriginal, arg );
+        if not IsBound( FS39_ProtoRecords ) or not IsList( FS39_ProtoRecords ) then FS39_ProtoRecords := []; fi;
+        Add( FS39_ProtoRecords, r );
         FS39_ProtoRecord := r;
         return r;
     end;
@@ -266,7 +268,7 @@ FS39_Stage2 := function( S, name, logfile, ckfile )
     FS_Diagnostics.rejectedByCompleteTest := 0;
     Reset( GlobalMersenneTwister, FS39_SEED ); Reset( GlobalRandomSource, FS39_SEED );
     if FS39_SEED <> 1 then log( "# random seed ", FS39_SEED ); fi;
-    FS39_PECRecord := []; FS39_ProtoRecord := fail;
+    FS39_PECRecord := []; FS39_ProtoRecord := fail; FS39_ProtoRecords := [];
     if FS39_USE_UTEST then
         # the U-test of scripts/utest.g, after the automizer candidates and before the Borel
         # subgroups (through the borelFilter hook of the setup): if it holds, no saturated F on S
@@ -292,7 +294,7 @@ FS39_Stage2 := function( S, name, logfile, ckfile )
         else
             FS_Diagnostics.incomplete := false; FS_Diagnostics.messages := [];
             Reset( GlobalMersenneTwister, FS39_SEED ); Reset( GlobalRandomSource, FS39_SEED );
-            FS39_PECRecord := []; FS39_ProtoRecord := fail;
+            FS39_PECRecord := []; FS39_ProtoRecord := fail; FS39_ProtoRecords := [];
             d := FS_AllFusionSystemsSetup( S, opts );
         fi;
     else
@@ -373,6 +375,12 @@ FS39_Stage2 := function( S, name, logfile, ckfile )
     # The U-test with the bound of FS39_UBoundIncomplete (scripts/utest.g) for the classes whose
     # enumeration is incomplete, on the classes of the setup (FS39_ProtoRecord) and their candidates
     # (FS39_PECRecord), when FS39_U_INCOMPLETE is true (29 November 2026)
+    # (the record of the setup's call: the one whose class representatives are exactly the subgroups of
+    # FS39_PECRecord, as later calls, e.g. in the Borel loop, may have replaced FS39_ProtoRecord)
+    if IsBound( FS39_ProtoRecords ) and IsList( FS39_ProtoRecords ) then
+        FS39_ProtoRecord := First( Reversed( FS39_ProtoRecords ), r -> Length( r.autreps ) = Length( pec ) and
+            ForAll( pec, x -> ForAny( r.autreps, P -> IsIdenticalObj( x.P, P ) ) ) );
+    fi;
     if inc and FS39_U_INCOMPLETE and FS39_ProtoRecord <> fail and Length( pec ) > 0 then
         ur := List( FS39_ProtoRecord.autreps, P -> First( pec, x -> IsIdenticalObj( x.P, P ) or x.P = P ) );
         if ForAll( ur, x -> x <> fail ) then
