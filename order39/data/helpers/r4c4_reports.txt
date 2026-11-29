@@ -24,3 +24,11 @@ seq=15 since=14 helper=B time=2026-11-28T22:56Z lines=55 sha=986f69c9b9f1250c re
 seq=16 since=15 helper=B time=2026-11-29T07:00Z lines=60 sha=303cafa3f6e61cc0 records=58 new=58 compared=1 recorded=2026-11-29T07:10Z
   P S 78: Stage 2 result of 233157 (k = 0, 29 Nov 00:58 UTC) computed by the main session (memory limit here, see the I record); the other 117 Stage 1b survivors of u78 computed here
 seq=16 since=15 helper=C time=2026-11-29T07:00Z lines=78 sha=2a2db309c08a1d97 records=77 new=77 compared=0 recorded=2026-11-29T07:36Z
+seq=17 since=16 helper=B time=2026-11-29T14:55Z lines=81 sha=ead7538b289179d6 records=79 new=79 compared=0 recorded=2026-11-29T15:09Z
+  P A 117: Stage 1a caches of 1eb079b6 from u117 on (installed 10:12:33 UTC on 29 Nov; u113-u116 on the previous code); Stage 1a CPU per group (unit means): previous code u102-u116 943-1307 ms (mean 1096 ms), new code u117-u152 350-1193 ms (mean 502 ms; u146, 66 survivors, 1193 ms; the others 350-720 ms); parent 1192: 1046 ms (u115, u116) -> 431 ms (u117)
+seq=17 since=16 helper=C time=2026-11-29T14:55Z lines=117 sha=7f32cbb12723986f records=111 new=111 compared=0 recorded=2026-11-29T15:10Z
+  P Stage 1a cache 1eb079b6 (stage1a_cache.g, Read in stage1a.g) installed 2026-11-29T10:06:16Z with the drivers paused; u4267-u4270 (started 09:45-09:54) finished on the old code; first unit on the new code u4266 (started 10:18:25, done 10:30:57), then u4265 and every unit below.
+  P Stage 1a time per group: new code u4184-u4266 (83 units) 0.232 s (unit means 0.188-0.277); old code, the units just before, u4267-u4294 (28 units) 0.540 s (0.489-0.600); -57%. About 19 units/h on the new code (about 9 before).
+  P A/B before that install, 120 groups (27153:1-60, 27150:1-60), 4 variants (old; new with both caches off; new; new with FS39_EC_VERIFY): 0 lines different between the variants and against the stored lines of u4271/u4272; 507 decisions from the stores recomputed, no difference; CPU -52%.
+  P Stage 2: no work here since 24 Nov. e92bc72 stage2.g tested on 3 groups (13418235, 13374289, 13798608: same results), not installed; the Stage 2 parts of 1eb079b6 and c890a5e4 not installed so far.
+  P Unfinished Stage 2 groups here: only the known four (14062291, 14062831, 14062843, 14063307); 1692 Stage 1b survivors, 1688 with a Stage 2 result here.

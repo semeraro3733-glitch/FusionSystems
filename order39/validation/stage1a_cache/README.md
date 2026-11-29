@@ -163,6 +163,20 @@ two files.
 * This session: unit u2332 (parents 17825-17826, from 09:55 UTC) averaged 816 ms per group over its
   first 547 groups, against 1635 ms for u2333 (parents 17826-17828, old code), under a load of 9-15.
 
+* Round 17 (reports of 14:55-14:58 UTC on 29 November):
+  * B (r4c4): units u117-u152 on the new code 350-1193 ms per group (mean 502 ms over 108000 groups;
+    u146 with 66 Stage 1a survivors 1193 ms, the others 350-720 ms), against 943-1307 ms (mean 1096 ms)
+    for u102-u116 on the old code; parent 1192: 1046 -> 431 ms. About 9.4 units per hour, before 4.5.
+  * A (r3c4): installed at 10:07:20 UTC after its own A/B (240 groups, 0 lines different, -41%; caches
+    on/off on 105 groups of u570, 0 lines different, -24%); u573 (from 10:09:14 UTC) is the first unit on
+    the new code. New-code units u538-u573: 0.440 s per group (36 units), against 0.612 s for u574-u598
+    (old code). Its throughput fell to about 4 units per hour from 14:00 UTC while its follow loop ran
+    Stage 1b/2 of survivor-rich units on the same cores.
+  * C (r4c4): installed at 10:06:16 UTC after its own A/B (120 groups, 4 variants, 0 lines different,
+    507 decisions verified, CPU -52%); u4266 (from 10:18:25 UTC) is the first unit on the new code.
+    New-code units u4184-u4266: 0.232 s per group (83 units), against 0.540 s for u4267-u4294 (old
+    code), -57%. About 19 units per hour, before 9.
+
 ## Item 3: kept candidates are not tested again (scripts/stage1a_keep.g, 29 November 2026)
 
 A timer profile of the code with items 1 and 2 (450 groups of r4c4 parents 17815, 17822 and 1083;
