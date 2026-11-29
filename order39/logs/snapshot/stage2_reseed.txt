@@ -190,3 +190,11 @@ r6c3.52915: seed 1 stopped after 1525 s of CPU time Sun Nov 29 15:02:19 UTC 2026
 r6c3.52915: seed 2 started Sun Nov 29 15:02:49 UTC 2026
 r6c3.58234: rerun with the bound for ranks <= 3 (FS39_U_INCOMPLETE3, part 4; the INCOMPLETE result kept in logs/superseded/) started Sun Nov 29 15:15:27 UTC 2026
 r6c3.58234: rerun done: r6c3.58234;0;142837; Sun Nov 29 15:19:13 UTC 2026
+r4c4.436690 (helper B handover): r4c4.436690;0;457763;
+r4c4.436690: r4c4.436690;0;457763; Sun Nov 29 16:00:16 UTC 2026
+r6c3.52310: stopped at Borel 1085 of 12280 to resume with FS_Options.subsystemBound := 256 (its Borel steps: median 0.13 s, 46 above 10 s, max 590 s) Sun Nov 29 16:27:18 UTC 2026
+r6c3.52310: resumed from its checkpoint (1101 Borel subgroups done; -o 8g, subsystemBound 256) Sun Nov 29 16:27:18 UTC 2026
+r4c4.436691 (helper B handover): r4c4.436691;0;1044821;
+r4c4.436691: r4c4.436691;0;1044821; Sun Nov 29 16:31:54 UTC 2026
+r4c4.436700 (helper B handover): r4c4.436700;0;475783;
+r4c4.436700: r4c4.436700;0;475783; Sun Nov 29 16:46:20 UTC 2026
