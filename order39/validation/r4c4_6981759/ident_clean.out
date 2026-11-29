@@ -1,0 +1,37 @@
+stored systems: 15
+direct factors: [ [ 81, 8 ], [ 243, 26 ] ]
+systems on 81#8: 2, on 243#26: 7
+  81#8:   |Out_F(S)| = 2 (C2); essentials: 3^2 [1 S-class(es), N:E=3, Out_F(E) = SL(2,3) of order 24]
+  81#8:   |Out_F(S)| = 4 (C2 x C2); essentials: 3^2 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]
+  243#26: |Out_F(S)| = 4 (C2 x C2); essentials: 9x9 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; 3^{1+2}_+ [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; 3^{1+2}_+ [2 S-class(es), N:E=3, Out_F(E) = SL(2,3) of order 24]
+  243#26: |Out_F(S)| = 4 (C2 x C2); essentials: 9x9 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; 3^{1+2}_+ [2 S-class(es), N:E=3, Out_F(E) = SL(2,3) of order 24]; 3^2 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]
+  243#26: |Out_F(S)| = 4 (C2 x C2); essentials: 9x9 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; 3^2 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]
+  243#26: |Out_F(S)| = 4 (C2 x C2); essentials: 9x9 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; 3^{1+2}_+ [2 S-class(es), N:E=3, Out_F(E) = SL(2,3) of order 24]
+  243#26: |Out_F(S)| = 4 (C2 x C2); essentials: 9x9 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; 3^{1+2}_+ [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]
+  243#26: |Out_F(S)| = 4 (C2 x C2); essentials: 3^{1+2}_+ [2 S-class(es), N:E=3, Out_F(E) = SL(2,3) of order 24]; 3^2 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]
+  243#26: |Out_F(S)| = 4 (C2 x C2); essentials: 3^2 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]
+product of system 1 on 81#8 and system 1 on 243#26: isomorphic to the stored system(s) [ 2 ]
+product of system 1 on 81#8 and system 2 on 243#26: isomorphic to the stored system(s) [ 1 ]
+product of system 1 on 81#8 and system 3 on 243#26: isomorphic to the stored system(s) [ 4 ]
+product of system 1 on 81#8 and system 4 on 243#26: isomorphic to the stored system(s) [ 3 ]
+product of system 1 on 81#8 and system 5 on 243#26: isomorphic to the stored system(s) [ 6 ]
+product of system 1 on 81#8 and system 6 on 243#26: isomorphic to the stored system(s) [ 5 ]
+product of system 1 on 81#8 and system 7 on 243#26: isomorphic to the stored system(s) [ 7 ]
+product of system 2 on 81#8 and system 1 on 243#26: isomorphic to the stored system(s) [ 9 ]
+product of system 2 on 81#8 and system 2 on 243#26: isomorphic to the stored system(s) [ 10 ]
+product of system 2 on 81#8 and system 3 on 243#26: isomorphic to the stored system(s) [ 12 ]
+product of system 2 on 81#8 and system 4 on 243#26: isomorphic to the stored system(s) [ 13 ]
+product of system 2 on 81#8 and system 5 on 243#26: isomorphic to the stored system(s) [ 14 ]
+product of system 2 on 81#8 and system 6 on 243#26: isomorphic to the stored system(s) [ 11 ]
+product of system 2 on 81#8 and system 7 on 243#26: isomorphic to the stored system(s) [ 15 ]
+stored systems matched by products: 14 (each once: true); not products: [ 8 ]
+G1: |Out_F(S)| = 4 (C2 x C2); essentials: 3^2 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]
+G2: |Out_F(S)| = 4 (C2 x C2); essentials: 3^2 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]
+Aut_G1(E1): order 48, GL(2,3); Aut_G2(V): order 48, GL(2,3)
+determinant 1: 24 and 24 elements; O^{3'}: 24 and 24
+determinants of the generators of Aut_G1(S1) and Aut_G2(S2): [ Z(3), Z(3)^0, Z(3)^0, Z(3) ]
+diagonal subsystem: |Out_F(S)| = 8 (C2 x C2 x C2); essentials: 3^7 (|Z|=27, cl 4, exp 9) [1 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]; 3^6 (|Z|=27, cl 3, exp 9) #480 [1 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]
+G1 x G2: |Out_F(S)| = 16 (C2 x C2 x C2 x C2); essentials: 3^7 (|Z|=27, cl 4, exp 9) [1 S-class(es), N:E=3, Out_F(E) = C2 x C2 x GL(2,3) of order 192]; 3^6 (|Z|=27, cl 3, exp 9) #480 [1 S-class(es), N:E=3, Out_F(E) = C2 x C2 x GL(2,3) of order 192]
+|Out_F(S)|: diagonal 8, G1 x G2 16; diagonal contained in G1 x G2: true
+the diagonal subsystem is isomorphic to the stored system(s) [ 8 ]
+subsystem of index 2 of G: |Out_F(S)| = 2 (C2); essentials: 3^2 [1 S-class(es), N:E=3, Out_F(E) = SL(2,3) of order 24]; O^3(F) = F: false; isomorphic to one of the 7: false
