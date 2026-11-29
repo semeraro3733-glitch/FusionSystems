@@ -3,7 +3,7 @@
 # (run_stage2.sh is sequential): the groups without logs/stage2_<label>_result.log are
 # dealt out to the workers, each group in its own GAP process as in run_stage2.sh.
 #   usage: sh scripts/run_stage2_par.sh W rank:pclass [rank:pclass ...]     (MEM default 3g, TLIMIT default 7200)
-#          (a family given by its name: name:0, e.g. q9302:0)
+#          (a family given by its name: name:0, e.g. q9302:0; REVERSE=1 takes the groups in the opposite order)
 DIR=$(cd "$(dirname "$0")/.." && pwd)
 W=$1; shift
 MEM=${MEM:-3g}; TLIMIT=${TLIMIT:-7200}
@@ -16,6 +16,9 @@ for x in "$@"; do
     [ -s "$DIR/logs/stage2_${FAM}.${i}_result.log" ] || echo "$R $C $i" >> "$TASKS"
   done
 done
+# REVERSE=1: the groups in the opposite order, for a second instance next to a running one on the
+# same family (the two meet in the middle; a group already done is skipped; 29 November 2026)
+if [ "${REVERSE:-0}" = 1 ]; then tac "$TASKS" > "$TASKS.r" && mv "$TASKS.r" "$TASKS"; fi
 worker() {
   k=$1
   awk -v k="$k" -v w="$W" '(NR % w) + 1 == k' "$TASKS" | while read R C i; do

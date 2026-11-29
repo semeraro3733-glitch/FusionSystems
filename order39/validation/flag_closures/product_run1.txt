@@ -1,0 +1,20 @@
+# FS39_FlagProductClosures (x non-trivial on two blocks, Gm the direct product of its projections) against the descent (check mode), 29 November 2026
+== r3c5.115629
+#FLAG table closures: false (19 ms, [ "VmRSS:\t  207400 kB" ])
+#FLAG product closures: true (421 ms, [ "VmRSS:\t  207400 kB" ])
+#I  FS39_FlagClosures: table closures checked against the descent: the same 5 closures of orders [ 3, 24, 24, 24, 192 ]
+#I  FS39_FlagClosures: |Out(P)| = 7346640384, |O_3| = 1594323, layers of dimensions [ 2, 3, 1 ], |Out(P)/O_3| = 4608: 5 closures of Out(P)/O_3 of orders [ 3, 24, 24, 24, 192 ], 2 closures of Out(P) (4810 ms)
+== r3c5.115604
+#FLAG table closures: false (28 ms, [ "VmRSS:\t  473500 kB" ])
+#FLAG product closures: true (1404 ms, [ "VmRSS:\t  473500 kB" ])
+#I  FS39_FlagClosures: table closures checked against the descent: the same 5 closures of orders [ 3, 24, 24, 24, 192 ]
+== r6c3.51017 (image GL(3,3) x GSp(4,3) of order 1164533760, beyond the check bound; the descent had not finished after 30 minutes, twice)
+#P order 6561 abelian false invariants [ 3, 3, 3, 3, 3, 3, 3 ] |N_S(P)/P| 3
+#FLAG product closures: true (11237 ms, [ "VmRSS:\t  355824 kB" ])
+#FLAG closures of the image of orders [ 3, 24, 24, 192, 24 ] (11237 ms, 
+#I  FS39_FlagClosures: |Out(P)| = 16709786620600320, |O_3| = 14348907, layers of dimensions [ 3, 4 ], |Out(P)/O_3| = 1164533760: 5 closures of Out(P)/O_3 of orders [ 3, 24, 24, 192, 24 ], 5 closures of Out(P) (12685 ms)
+#P   5 candidates, incomplete false (66380 ms)
+#P order 2187 abelian false invariants [ 3, 3, 3, 3, 3, 3 ] |N_S(P)/P| 9
+#P   0 candidates, incomplete false (35475 ms)
+#P order 729 abelian true invariants [ 3, 3, 3, 3, 3, 3 ] |N_S(P)/P| 27
+#P   0 candidates, incomplete false (95 ms)
