@@ -37,6 +37,13 @@ Read( FS39_Path( "scripts/stage1a_shortcuts.g" ) );
 # rule (R3a) with the characteristic check (scripts/r3a_rule.g, from 23 November 2026)
 Read( FS39_Path( "scripts/r3a_rule.g" ) );
 
+# the work shared by the descendants of one parent (scripts/stage1a_cache.g, from 29 November 2026,
+# about 09:55 UTC): the candidates of the proper quotients S/ser[i] and their normalizers, cached by
+# the presentation of the quotient, and the decisions of the order tests, the stability kernel and
+# Aut(E) of a candidate, cached by the presentation of the candidate and of the action of N_S(E); the
+# same lines (validation/stage1a_cache/).  Read after r3a_rule.g, which keeps autpgrp for its test.
+Read( FS39_Path( "scripts/stage1a_cache.g" ) );
+
 FS39_RunStage1a := function( r, c, a, step, b, file )
     local fam, idx, S, res, t, line, old;
     fam := FS39_ReadFamily( r, c );

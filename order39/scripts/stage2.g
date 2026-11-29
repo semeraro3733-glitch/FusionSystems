@@ -43,6 +43,9 @@ end;
 # r7c3_notes.md); set FS39_USE_UTEST := false before reading this file to switch it off
 Read( FS39_Path( "scripts/utest.g" ) );
 if not IsBound( FS39_USE_UTEST ) then FS39_USE_UTEST := true; fi;
+# the U-test with the bound for incomplete classes already before the Borel loop (see the borelFilter
+# hook in FS39_Stage2; 29 November 2026, about 09:00 UTC)
+if not IsBound( FS39_U_EARLY ) then FS39_U_EARLY := true; fi;
 # Out(P) through a smaller permutation representation of the model of Aut(P) when the model has
 # degree above 1000 (scripts/outdata_smaller.g; the package's natural homomorphism did not finish
 # for pc2fibre.235, .1750, .1855, .1920); on by default since 23 November 2026, 05:00 UTC; set
@@ -277,7 +280,24 @@ FS39_Stage2 := function( S, name, logfile, ckfile )
         # appears as before
         FS39_UResult := fail;
         opts.borelFilter := function( S, proto, classcands )
+            local pr, ur;
             FS39_UResult := FS39_UTest( S, rec( proto := proto, classcands := classcands ), FS39_PECRecord );
+            # (29 November 2026, FS39_U_EARLY) a class whose enumeration is incomplete is not among the
+            # classes of proto, which the setup keeps for the Borel loop; the U-test with the bound of
+            # FS39_UBoundIncomplete is then made here with the record of the setup's call whose class
+            # representatives are the subgroups of FS39_PECRecord, as after the Borel loop below
+            if ( FS39_UResult = fail or not FS39_UResult.ok ) and FS39_U_INCOMPLETE and FS39_U_EARLY
+               and ForAny( FS39_PECRecord, x -> x.incomplete ) and IsList( FS39_ProtoRecords ) then
+                pr := First( Reversed( FS39_ProtoRecords ), r -> Length( r.autreps ) = Length( FS39_PECRecord ) and
+                        ForAll( FS39_PECRecord, x -> ForAny( r.autreps, P -> IsIdenticalObj( x.P, P ) ) ) );
+                if pr <> fail then
+                    ur := List( pr.autreps, P -> First( FS39_PECRecord, x -> IsIdenticalObj( x.P, P ) or x.P = P ) );
+                    if ForAll( ur, x -> x <> fail ) then
+                        ur := FS39_UTest( S, rec( proto := pr, classcands := List( ur, x -> x.cands ) ), FS39_PECRecord );
+                        if ur <> fail and ur.ok then FS39_UResult := ur; fi;
+                    fi;
+                fi;
+            fi;
             if FS39_UResult <> fail and FS39_UResult.ok then Error( "FS39_UTEST_OK" ); fi;
             return fail;
         end;
@@ -394,7 +414,7 @@ FS39_Stage2 := function( S, name, logfile, ckfile )
             log( "# the enumeration of automizer candidates was incomplete for the proto-essential subgroups of orders ",
                  List( Filtered( pec, x -> x.incomplete ), x -> Size( x.P ) ), " (",
                  JoinStringsWithSeparator( Concatenation( msgs, FS_Diagnostics.messages ), "; " ), ")" );
-            log( "# but the U-test with the bound dim C_E(T) - 1 for these classes holds (", ur, "): U <> 1 for every saturated F on S, so O_3(F) <> 1, and the result 0 is complete" );
+            log( "# but the U-test with the bound of FS39_UBoundIncomplete for these classes holds (", ur, "): U <> 1 for every saturated F on S, so O_3(F) <> 1, and the result 0 is complete" );
             inc := false;
         fi;
     fi;

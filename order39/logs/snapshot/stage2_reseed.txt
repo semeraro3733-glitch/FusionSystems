@@ -17,3 +17,14 @@ r6c3.51067: seed 2 started Sun Nov 29 06:42:49 UTC 2026
 r6c3.51243: seed 1 stopped after 1555 s Sun Nov 29 06:50:11 UTC 2026
 r6c3.83518: seed 1 stopped after 1535 s Sun Nov 29 07:07:14 UTC 2026
 r6c3.51243: seed 2 skipped (it was in its Borel loop; resumed with the seed 1 from its checkpoint) Sun Nov 29 07:10:25 UTC 2026
+r6c3.52310: seed 1 stopped after 1509 s Sun Nov 29 07:57:29 UTC 2026
+r6c3.51067: seed 2 FAILED (rc=137) Sun Nov 29 08:00:52 UTC 2026
+r6c3.51067: the seed-2 run (pid 29527) continues without the time limit: the setup is slow for a real reason (flag closures on a layer of dimension 6, CSp(6,3) x GL(1,3): 2470 s), not a seed stall Sun Nov 29 08:00:55 UTC 2026
+r6c3.52310: seed 2 started Sun Nov 29 08:01:52 UTC 2026
+r6c3.79036: seed 1 stopped after 1545 s Sun Nov 29 08:27:31 UTC 2026
+r6c3.51050: seed 2 result INCOMPLETE (U-test with the bound dim C_E(T) - 1: total 5 = log_3 |Z(S)| + 1); rerun with the sharper bound of FS39_UBoundIncomplete (FS39_U_INCOMPLETE2) Sun Nov 29 08:35:06 UTC 2026
+r6c3.51067: seed 2 done without the time limit: r6c3.51067;0;3631540; (the setup gives the answer) Sun Nov 29 08:39:44 UTC 2026
+r6c3.51050: the rerun of 08:35 was stopped in its Borel loop (66 of 9440 done) at Sun Nov 29 08:54:04 UTC 2026: the U-test with the bound now runs before the Borel loop (FS39_U_EARLY); rerun again
+r6c3.52314: seed 1 stopped after 1534 s Sun Nov 29 09:10:36 UTC 2026
+r6c3.51050: done with the sharper bound, before the Borel loop: r6c3.51050;0;323806; (U-test total 3 < log_3 |Z(S)| = 4) Sun Nov 29 09:10:36 UTC 2026
+r6c3.52333: seed 1 stopped after 1535 s Sun Nov 29 09:36:39 UTC 2026

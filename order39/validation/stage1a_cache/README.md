@@ -1,0 +1,150 @@
+# Stage 1a: work shared by the descendants of one parent (29 November 2026)
+
+`scripts/stage1a_cache.g` saves work in Stage 1a (FS38_Cheap) that repeats among the
+descendants of one parent. The units (`scripts/unit1a.g`) treat these descendants one after the
+other. The outcome of FS38_Cheap is unchanged. There are two items, each with its own switch.
+
+## The profile
+
+Helper B's ascending r4c4 range is the slowest part of the remaining Stage 1a work (about 1.1 s
+per group in production). A timer profile of FS38_Cheap on 120 descendants of parent 1083 of r4c4
+(6561#290127, in B's range; `profile` below) gave 777 ms per group, split as follows:
+
+| step | ms per group |
+|---|---:|
+| candidates | 225 |
+| Aut(E) | 219 |
+| chain | 193 |
+| type of N_S(E)/E | 85 |
+| Frattini | 40 |
+
+* **Candidates.** The conjugacy classes and centralizers of the quotients S/ser[i] (refined lower
+  central series) took 201 ms per group. Of these, 134 ms were for the proper quotients. For all 40
+  descendants sampled, each proper quotient had one and the same presentation (one CodePcgs per i).
+* **Type.** The normalizers of the candidates from the proper quotients took 63 of the 85 ms.
+* **Aut(E).** One candidate of order 3^8 per group reached Aut(E) (autpgrp, about 150 ms):
+  * Aut(E) was a 3-group 87 times;
+  * otherwise its 3'-part was 2, and the radical test rejected E (33 of 35).
+* **Chain.** The candidates of order 3^7 (type 3^2, 9 per group) were all rejected by the order
+  test through FS38_CharList (about 10 ms each, early test included). The early test through
+  cheap characteristic subgroups never rejected them.
+* **Repetitions.** At the order tests, the candidates had few presentations (canonical pcgs relative
+  to the family pcgs of S):
+
+  | parent (80 descendants) | order 3^7 | order 3^8 |
+  |---|---|---|
+  | r4c4 1083 | 78 in 720 | 306 in 560 |
+  | r4c4 27277 | 18 in 160 | 54 in 160 |
+
+  Of the 80 candidates of order 3^8 that reached Aut(E), 54 (1083) and 27 (27277) presentations
+  were distinct.
+* A quotient E/K of order at most 3^6 never showed that Aut(E) is a 3-group (27 cases), so that
+  idea was dropped.
+
+## Item 1: the candidates of the proper quotients (FS39_CAND_CACHE)
+
+For each presentation of a quotient Q = S/ser[i], i < n (key: |Q| and CodePcgs( Pcgs( Q ) )), the
+file keeps:
+
+* the list of the distinct centralizers C_Q(x), computed as in FS38_Candidates;
+* their normalizers in Q;
+
+both as exponent vectors. For a new S the candidates are built from this list (the same
+subgroups, in the same order), and N_S(C) is stored with C as NormalizerInParent. FS38_Cheap then
+reads it with Normalizer( S, C ). The last term (Q = S) is computed as before.
+
+* Unit test (`cc_unit` in the notes below), 100 groups of r4c4 (parents 1083, 27277) and r3c4
+  (parents 100, 2000): the same candidates in the same order, and 2725 stored normalizers equal
+  to the computed ones. FS38_Candidates went from 175 to 91 ms per group (r4c4) and from 104 to
+  46 ms (r3c4).
+
+## Item 2: the order tests, the stability kernel and Aut(E) (FS39_CHAIN_CACHE)
+
+After the class step, a candidate E of order > 3^6 that is not elementary abelian goes through two
+parts:
+
+* **(a) the order tests.** These depend on E and the type of N/E only.
+* **(b) the stability kernel, the further radical test and the automorphism step.** These depend on
+  the pair (E, Aut_N(E)) and the type.
+
+E is centric, since it passed the faithful test. So an element of N lies outside E if and only if
+it induces an automorphism of E that is not inner.
+
+The keys are:
+
+* key1 = (|E|, type, CodePcgs( c )), where c is the canonical pcgs of E;
+* key2 = key1 and the action of the elements of the canonical pcgs of N outside E on c.
+
+Equal keys give an isomorphism c -> c' which carries one action to the other. The wrapper of
+FS38_ExtraEarlyOrderTest:
+
+* for a new key, makes (a) and (b) as FS38_Cheap does and records whether they reject E;
+* for a known key, answers from the record.
+
+A kept candidate is computed again by FS38_Cheap. CharList and Aut(E) come from one-place memories,
+so they are not computed twice.
+
+* **Verification** (`verify_chain.g`, `verify_chain.txt`): 250 groups (r4c4 parents 1083, 27277,
+  10, 28972; r3c4 parents 100, 2000), run with FS39_EC_VERIFY. Every decision taken from the
+  records is computed again without them. 1787 decisions were checked, with no difference.
+
+## A/B tests
+
+Stage 1a with the (R3a) wrapper and all earlier shortcuts, on 580 groups: the picks of
+`../stage1a_shortcuts/ab_picks6_on.g` and four more parents.
+
+* `ab_picks_off.g` / `ab_picks_on.g`: FS39_CAND_CACHE off / on.
+* `ab2_picks_off.g` / `ab2_picks_on.g`: FS39_CAND_CACHE on in both, FS39_CHAIN_CACHE off / on.
+
+### Results (29 November 2026, 07:55-09:45 UTC, under a load of 8-15 on four cores)
+
+* **Item 1** (`ab_off.txt`, `ab_on.txt`, `ab_summary1.txt`): 580 groups, 70 of them survivors,
+  **0 lines different**. Time -11% overall, -8% to -26% on the parents. The separate survivors
+  (`known`, `r3c5surv`) are +5% and +7%: no parent shares their quotients, so they get only the
+  overhead.
+* **Item 2** on top of item 1 (`ab2_off.txt`, `ab2_on.txt`, `ab_summary2.txt`): 580 groups,
+  **0 lines different**. Time -10% overall, -14% to -52% on most parents.
+  * `known` is +24%: their candidates are kept, and for a new key the wrapper makes the order tests,
+    the stability kernel and the radical tests which FS38_Cheap then makes again.
+  * r4c4 parents 108 and 28597 are +6% and +8%.
+* **Both items** against neither (`ab_summary_both.txt`, two runs at different times):
+
+| pick | off (s per group) | on (s per group) | change |
+|---|---:|---:|---:|
+| r4c4 1083 (B's range) | 0.84 | 0.50 | -41% |
+| r4c4 27277 (C's range) | 0.40 | 0.26 | -36% |
+| r3c4 100, 2000 | 0.49, 0.73 | 0.20, 0.32 | -58%, -56% |
+| r3c4 14392, 14363 | 0.55, 1.07 | 0.28, 0.58 | -49%, -46% |
+| r4c4 1, 10, 14, 15 | 1.33, 0.87, 0.72, 0.80 | 1.03, 0.67, 0.44, 0.52 | -22% to -39% |
+| r4c4 1772, 17845, 28972 | 0.60, 2.26, 1.34 | 0.31, 1.22, 1.05 | -49%, -46%, -21% |
+| r4c4 108, 28597 | 2.49, 1.00 | 2.40, 0.86 | -4%, -14% |
+| known (6 survivors) | 18.35 | 20.69 | +13% |
+| r4c5 groups with systems (23) | 2.57 | 1.85 | -28% |
+| r3c5 survivors (41) | 1.40 | 1.44 | +3% |
+| all 580 | 1.28 | 1.00 | -22% |
+
+In production a unit runs through all descendants of its parents (often thousands), so the hit rates
+are higher than in these samples of 30 to 80 descendants.
+
+### A bug found by the A/B test
+
+The first version of item 2 used the keys themselves as record names. For the candidates of the
+`known` groups the key has more than 1023 characters, which GAP refuses ("Record names must consist
+of at most 1023 characters"): the "on" run stopped at `known.1`.
+
+The stores now use short hashes as record names:
+* key1 gives |E|, the type and CodePcgs mod a prime;
+* key2 adds a hash of the action.
+
+Each record holds the pairs [key, decision] with that hash, and a lookup compares the full keys.
+
+The verification and the A/B test of item 2 were repeated with this version:
+* `verify_chain2.g`, `verify_chain2.txt`: 320 groups, including `known`, the r4c5 groups with systems
+  and 41 r3c5 survivors; 3731 calls, 2124 decisions computed again without the cache, no difference;
+* `ab2_on.txt`: the run above.
+
+## Deployment
+
+On in `scripts/stage1a.g` from 29 November 2026, about 09:55 UTC (`stage1a_cache.g` is read after
+`r3a_rule.g`, and both switches default to true). New units here use it; the helpers were offered the
+two files.
