@@ -1,0 +1,17 @@
+#C3 trivial: 0 (expected 1; trivial action: the group is trivial as a matrix group, so use C3 on GF(3)^2 by a Jordan block instead)
+#C3 on J2: 1 (expected: ker N = all (N = 1+J+J^2 = 0 for J2 in char 3 since (J-1)^2 = 0 and 1+J+J^2 = (J-1)^2), im(J-1) = 1-dim, so 2 - 1 = 1)
+#C3 on J3 (free): 0 (expected 0)
+#SL(2,4) natural over GF(2): 2 (expected 2)
+#SL(2,8) natural over GF(2): 3 (expected 3)
+#SL(2,5) natural: 0 (expected 0)
+#SL(2,9) other generators: |G| = 720, H^1 = 0
+#Omega-(4,3) other generators: |G| = 360, H^1 = 2
+#A6 = Omega-(4,3): |G| = 360, dim 4, |T| = 9, ranks of t-1 on T#: [ [ 2, 8 ] ], dim C_M(T) = 1, dim H^1(G, M) = 2, dim H^1(G, M^*) = 2
+#SL(2,9) on GF(9)^2: |G| = 720, dim 4, |T| = 9, ranks of t-1 on T#: [ [ 2, 8 ] ], dim C_M(T) = 2, dim H^1(G, M) = 0, dim H^1(G, M^*) = 0
+#M11 dimension 5: |G| = 7920, dim 5, |T| = 9, ranks of t-1 on T#: [ [ 3, 8 ] ], dim C_M(T) = 2, dim H^1(G, M) = 0, dim H^1(G, M^*) = 1
+#M11 dimension 5: |G| = 7920, dim 5, |T| = 9, ranks of t-1 on T#: [ [ 3, 8 ] ], dim C_M(T) = 1, dim H^1(G, M) = 1, dim H^1(G, M^*) = 0
+#A6 dimension 4 (MeatAxe): |G| = 360, dim 4, |T| = 9, ranks of t-1 on T#: [ [ 2, 8 ] ], dim C_M(T) = 1, dim H^1(G, M) = 2, dim H^1(G, M^*) = 2
+#A6 dimension 6 (MeatAxe): |G| = 360, dim 6, |T| = 9, ranks of t-1 on T#: [ [ 4, 8 ] ], dim C_M(T) = 2, dim H^1(G, M) = 0, dim H^1(G, M^*) = 0
+#SL(2,9) dimension 4 (MeatAxe): |G| = 720, dim 4, |T| = 9, ranks of t-1 on T#: [ [ 2, 8 ] ], dim C_M(T) = 2, dim H^1(G, M) = 0, dim H^1(G, M^*) = 0
+#SL(2,9) dimension 4 (MeatAxe): |G| = 360, dim 4, |T| = 9, ranks of t-1 on T#: [ [ 2, 8 ] ], dim C_M(T) = 1, dim H^1(G, M) = 2, dim H^1(G, M^*) = 2
+#SL(2,9) dimension 6 (MeatAxe): |G| = 360, dim 6, |T| = 9, ranks of t-1 on T#: [ [ 4, 8 ] ], dim C_M(T) = 2, dim H^1(G, M) = 0, dim H^1(G, M^*) = 0

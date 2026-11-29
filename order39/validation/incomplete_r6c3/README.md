@@ -118,3 +118,90 @@ so U <> 1 and O_3(F) <> 1 for every saturated F. The results 0 are complete.
 * `scripts/stage2.g` applies the test after the setup, on the classes of the setup
   (FS39_ProtoRecord) and their candidates (FS39_PECRecord).
 * The incomplete results are kept in `logs/superseded/stage2_r6c3.*_result_incomplete.log`.
+
+## Part 2: a sharper bound (29 November 2026, about 09:30 UTC)
+
+r6c3.51050 (seed 2; 4 candidates from Stage 1a, of orders 3^8, 3^8, 3^7, 3^8) has the same kind
+of incomplete class E = 3^7. With the bound above the U-test failed by one: the classes gave
+c = 0, 1 (two S-classes) and 3, so the total was 5 against log_3 |Z(S)| = 4.
+
+### Lemma (sharper form)
+
+Let V = GF(3)^n with 4 <= n <= 7, and T <= GL(V) elementary abelian of order 9, with
+rank(t-1) <= 2 for every t in T#. Let A <= GL(V) have T as a Sylow 3-subgroup, a strongly
+3-embedded subgroup, and O_3(A) = 1, and let K = O^{3'}(A). Then
+
+    dim C_V(T) - dim C_V(K) <= max( 1, min( 2, dim C_V(T) - n + 4 ) ).
+
+### Proof
+
+By Steps 1 and 2 above, V has exactly one non-trivial composition factor M for K. K is perfect.
+
+*The possible M.* The ranks of the elements of T# on M are at most 2. By Step 5 above (whose
+case analysis does not use dim C_V(T)), dim M is not 6 or 7. The image of K on M is a perfect
+group L or a perfect central extension of L by a 3'-group, with L in {A6, L3(4), M11}; or, if
+O_{3'}(K) does not act by scalars, SL(2,9) on GF(9)^2 (the last part of Step 5).
+
+* A6 does not embed in GL(3,3), and |GL(4,3)| = 2^9 3^6 5 13 rules out L3(4) and M11 in
+  dimension 4. |GL(5,3)| is not divisible by 7, which rules out L3(4) in dimension 5.
+* The irreducible GF(3)-modules of dimension 2 to 7 (`h1_modules.g`, `h1_modules.txt`) are:
+  * M11: two of dimension 5, where the elements of order 3 have rank 3 (excluded);
+  * A6: dimension 4 (rank 2) and 6 (rank 4, excluded);
+  * SL(2,9) = 2.A6: the natural module GF(9)^2 of dimension 4 (rank 2), and the modules of A6.
+  * The covers of L3(4) were treated in Step 5 (dimension 6 with rank 4, or at least 8).
+
+So (K/C_K(M), M) is (A6, the module of dimension 4) or (SL(2,9), GF(9)^2). The kernel C_K(M) is
+a 3'-group (T acts faithfully on M), so H^1(K, M) = H^1(K/C_K(M), M).
+
+*Fixed points.* Put V0 = C_V(K) and V' = V/V0.
+
+* C_{V'}(K) = 0: a K-fixed vector of V' would give a homomorphism from K to V0, which is trivial
+  since K is perfect.
+* So the socle of V' is M, and V'/M is a trivial module. By the argument of Step 3,
+  C_{V'}(T) = C_M(T).
+* The map v -> (the class of k -> (k-1)v) embeds V'/M in H^1(K, M).
+
+C_V(T)/V0 embeds in C_{V'}(T) = C_M(T), so
+
+    dim C_V(T) - dim V0 <= dim C_M(T).
+
+* For A6 on its module of dimension 4: dim C_M(T) = 1. The bound is 1.
+* For SL(2,9) on GF(9)^2: H^1 = 0, so V' = M and dim V0 = n - 4. The difference is
+  dim C_V(T) - n + 4, which is at most dim C_M(T) = 2.
+
+[]
+
+### The computation
+
+`h1_modules.g` computes H^1(G, M) for a matrix group G by Fox calculus, from a presentation
+(IsomorphismFpGroupByGenerators). It reproduces known values:
+
+| group and module | H^1 |
+|---|---:|
+| C3 on the Jordan blocks of size 2 and 3 | 1, 0 |
+| SL(2,4) on GF(4)^2 | GF(4) (dimension 2) |
+| SL(2,8) on GF(8)^2 | GF(8) (dimension 3) |
+| SL(2,5) on GF(5)^2 | 0 |
+
+The values for SL(2,9) and Omega^-(4,3) are the same for a second, random generating set.
+
+The data of the modules:
+
+| group | dim M | ranks of t-1 (t in T#) | dim C_M(T) | dim H^1(G, M) |
+|---|---:|---|---:|---:|
+| A6 = Omega^-(4,3) | 4 | 2 (all 8) | 1 | 2 |
+| SL(2,9) on GF(9)^2 | 4 | 2 (all 8) | 2 | 0 |
+| M11 (two modules) | 5 | 3 (all 8) | 2, 1 | 0, 1 |
+| A6 | 6 | 4 (all 8) | 2 | 0 |
+
+### Use
+
+`scripts/utest.g`: with FS39_U_INCOMPLETE2 (on from 29 November 2026, about 09:30 UTC)
+FS39_UBoundIncomplete returns max(1, min(2, dim C_E(T) - n + 4)) for these classes. The condition
+dim C_E(T) >= 4 is no longer needed, only 4 <= n <= 7.
+
+* r6c3.51050: n = 7 and dim C_E(T) = 4, so c(E) <= 1. The total is 0 + 2 * 1 + 1 = 3, less than
+  log_3 |Z(S)| = 4. So O_3(F) <> 1 for every saturated F on S: the result 0 is complete.
+* r6c3.51055, .51120 and .51121 are also decided by this bound (total 1 instead of 3).
+* The INCOMPLETE result of r6c3.51050 is kept in
+  `logs/superseded/stage2_r6c3.51050_result_incomplete.log`.

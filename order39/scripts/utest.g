@@ -235,9 +235,21 @@ if not IsBound( FS39_USE_UREFL ) then FS39_USE_UREFL := true; fi;
 # Returns that bound, or fail when the hypotheses do not hold.  On from 29 November 2026, about 06:50
 # UTC: r6c3.51055, .51120 and .51121 (incomplete for a class 3^7 with Out_S = 3^2) are complete with
 # it (total 3 < log_3 |Z(S)| = 4).
+#
+# The sharper bound (29 November 2026, about 09:30 UTC; validation/incomplete_r6c3/README.md, part 2):
+#   With E, T as above (rank n with 4 <= n <= 7, ranks <= 2, without the condition on dim C_E(T)),
+#   V = E has exactly one non-trivial composition factor M for K, and the image of K on M is A6 on
+#   its module of dimension 4 (dim C_M(T) = 1) or SL(2,9) on GF(9)^2 (H^1(SL(2,9), M) = 0); the
+#   modules of dimension 5 of M11 are excluded since their elements of order 3 have rank 3.  Put
+#   V0 = C_V(K).  Then C_{V/V0}(T) = C_M(T), so dim C_E(T) - dim C_E(K) <= dim C_M(T) = 1 for A6,
+#   and V/V0 = M for SL(2,9), so dim C_E(T) - dim C_E(K) = dim C_E(T) - n + 4 <= 2.  Hence
+#     c(E) <= max( 1, min( 2, dim C_E(T) - n + 4 ) ).
+# With FS39_U_INCOMPLETE2 := true (the default) FS39_UBoundIncomplete returns this bound.  It decides
+# r6c3.51050 (total 3 < 4; the bound dim C_E(T) - 1 gave 5).
 if not IsBound( FS39_U_INCOMPLETE ) then FS39_U_INCOMPLETE := true; fi;
+if not IsBound( FS39_U_INCOMPLETE2 ) then FS39_U_INCOMPLETE2 := true; fi;
 FS39_UBoundIncomplete := function( S, P )
-    local N, T, CT, d;
+    local N, T, CT, d, n;
     if not IsElementaryAbelian( P ) or Size( P ) > 3^7 then return fail; fi;
     N := Normalizer( S, P );
     if Index( N, P ) <> 9 then return fail; fi;
@@ -246,6 +258,11 @@ FS39_UBoundIncomplete := function( S, P )
     if ForAny( Filtered( AsList( T ), g -> not IsOne( g ) ), g -> RankMat( g - One( g ) ) > 2 ) then return fail; fi;
     CT := Intersection( P, Centralizer( S, N ) );
     d := LogInt( Size( CT ), 3 );
+    if FS39_U_INCOMPLETE2 then
+        n := LogInt( Size( P ), 3 );
+        if n < 4 then return fail; fi;
+        return Maximum( 1, Minimum( 2, d - n + 4 ) );
+    fi;
     if d < 4 then return fail; fi;
     return d - 1;
 end;
@@ -285,7 +302,7 @@ FS39_UTest := function( S, d, pec )
     od;
     if true in inc then
         res := rec( logZ := z, total := total, classes := cs, logPhiMeet := w, ok := z > total,
-                    reason := "log_3 |Z(S)| > the sum of the bounds c over the S-classes of proto-essential subgroups, with the bound dim C_E(T) - 1 of FS39_UBoundIncomplete for the classes with an incomplete enumeration" );
+                    reason := "log_3 |Z(S)| > the sum of the bounds c over the S-classes of proto-essential subgroups, with the bound of FS39_UBoundIncomplete (validation/incomplete_r6c3/) for the classes with an incomplete enumeration" );
         return res;
     fi;
     res := rec( logZ := z, total := total, classes := cs, logPhiMeet := w, ok := z > total,
