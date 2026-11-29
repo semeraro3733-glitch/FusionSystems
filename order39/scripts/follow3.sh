@@ -14,6 +14,14 @@ while :; do
   while ! grep -q "^1a $FAM\$" "$DIR/logs/campaign3_done.txt"; do sleep 120; done
   sh "$DIR/scripts/run_stage1b_par.sh" "$R" "$C" "$W"
   sh "$DIR/scripts/run_stage2_par.sh" "$W" "$R:$C"
+  # (29 November 2026) a pass whose workers were killed (out of memory) also returns; so the family is
+  # recorded as done only when every Stage 1b survivor has a result, after at most three more passes
+  for pass in 1 2 3; do
+    missing=$(awk -F';' '$2=="survive" { print $1 }' "$DIR/data/stage1b/$FAM.txt" | while read i; do [ -s "$DIR/logs/stage2_${FAM}.${i}_result.log" ] || echo "$i"; done | wc -l)
+    [ "$missing" -eq 0 ] && break
+    echo "$FAM: $missing Stage 1b survivors without a Stage 2 result after the pass; pass $pass again $(date -u)" >> "$DIR/logs/campaign3.log"
+    sh "$DIR/scripts/run_stage2_par.sh" "$W" "$R:$C"
+  done
   echo "2 $FAM" >> "$DIR/logs/campaign3_done.txt"
   echo "2-done $FAM $(date -u)" >> "$DIR/logs/campaign3.log"
 done
