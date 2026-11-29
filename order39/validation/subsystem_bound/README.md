@@ -26,8 +26,20 @@ changes.
 * Used for the other handover groups and in the heavy runs; the validation on the groups with systems
   (below) decides whether it becomes the default.
 
-## Validation (running)
+## Validation
 
-Stage 2 with FS_Options.subsystemBound := 256 and Info level 2 for the nine groups with systems
-(r4c5.23618, 23620, 23622, 23638, 23640; r2c8.3; r3c5.39817, 61011, 115488; 90 systems), in a scratch
-directory (production files untouched); the numbers of systems must equal those of production.
+Stage 2 with FS_Options.subsystemBound := 256 and Info level 2 for the nine groups with systems, in a
+scratch directory with its own data/systems and data/borels (production files untouched;
+`validation_summary.txt`): r4c5.23638 4, 23620 10, 23622 10, 23640 12, 23618 34, r2c8.3 7, r3c5.61011 3,
+39817 6, 115488 4 systems, **the same 90 systems as in production**. None of the nine reaches
+FS_SubsystemRestrictions (0 lines of it at Info level 2), so for them the bound makes no difference, and
+the run is a regression check of the Stage 2 code of 29 November (layer_matrix.g, the flag class bound,
+the U-test bounds for incomplete classes, Stage 1a item 3). r3c5.115488 took 475 s against 1946 s on
+23 November, and r3c5.39817 1353 s against 1794 s.
+
+## Use
+
+The four handover groups: r4c4.436690 0 (458 s), 436691 0 (1045 s), 436699 0 (316 s), 436700 0 (476 s).
+From 29 November, about 17:30 UTC, `scripts/stage2.g` sets FS_Options.subsystemBound := 256
+(FS39_SUBSYSTEM_BOUND). r6c3.52310 runs with it since 16:27 UTC (its Borel steps had a heavy tail: median
+0.13 s, but 46 of the first 1085 above 10 s and one 590 s).
