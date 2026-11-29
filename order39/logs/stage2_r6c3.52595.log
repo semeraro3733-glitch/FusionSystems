@@ -1,0 +1,7 @@
+# Stage 2 for the group r6c3.52595 of order 3^9
+# 3 candidate essential subgroups from Stage 1a, orders [ 2187, 729, 729 ]
+# the setup gives the answer: 0 systems (18647 ms)
+# 0 fusion systems (18647 ms); systems rejected only by the complete saturation test in this run: 0
+# the enumeration of automizer candidates was incomplete for the proto-essential subgroups of orders [ 2187 ] (|G| = 951132948480: too large for the enumeration of automizer candidates; |G| = 951132948480: too large for the enumeration of automizer candidates)
+# but a non-trivial subgroup characteristic in S lies in each of the 1 Aut(S)-classes of proto-essential subgroups which have automizer candidates or an incomplete enumeration (orders [ 2187 ]) and is characteristic in it (R3 after the automizer enumeration): O_3(F) <> 1 for every saturated F on S, so the result 0 is complete
+DONE

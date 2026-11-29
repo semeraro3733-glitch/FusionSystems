@@ -247,6 +247,11 @@ end;
 if IsBound( CC ) and IsRecord( CC ) and IsBound( CC.cache ) and IsExistingFile( FS39_Path( "data/cc_cache_gl234.g" ) ) then
     Read( FS39_Path( "data/cc_cache_gl234.g" ) );
 fi;
+# and of GL(5,3) (29 November 2026, scripts/make_cc_cache5.g, 2.5 minutes for the four types; for
+# CC_ProductClosures in the class of r6c3.52310 with Out(P)/O_3 = GL(5,3) x GL(2,3))
+if IsBound( CC ) and IsRecord( CC ) and IsBound( CC.cache ) and IsExistingFile( FS39_Path( "data/cc_cache_gl5.g" ) ) then
+    Read( FS39_Path( "data/cc_cache_gl5.g" ) );
+fi;
 
 #############################################################################
 ##
