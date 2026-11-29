@@ -144,3 +144,62 @@ r4c5sys.7;7;reject;characteristic subgroup of order 27 in all candidates;1291
 r4c5sys.8;8;reject;characteristic subgroup of order 27 in all candidates;1852
 r4c5sys.9;9;survive;[ 9, 5, 4, 27, 243, 243 ];[6561,3,C3,false,false,4,2754990144][729,3,C3,false,false,4,30233088][729,3,C3,false,false,4,30233088][729,3,C3,false,false,4,30233088][243,3,C3,false,false,4,15116544][243,3,C3,false,false,4,15116544][243,3,C3,false,false,4,15116544];2425
 r4c5sys.10;10;reject;characteristic subgroup of order 9 in all candidates;983
+r4c5sys.11;11;survive;[ 9, 5, 4, 27, 243, 243 ];[6561,3,C3,false,false,4,918330048][729,3,C3,false,false,4,30233088][243,3,C3,false,false,4,15116544];1836
+r4c5sys.12;12;reject;characteristic subgroup of order 9 in all candidates;827
+r4c5sys.13;13;survive;[ 9, 5, 4, 27, 243, 243 ];[6561,3,C3,false,false,4,918330048][729,3,C3,false,false,4,30233088][243,3,C3,false,false,4,15116544];1579
+r4c5sys.14;14;reject;characteristic subgroup of order 9 in all candidates;882
+r4c5sys.15;15;reject;characteristic subgroup of order 3 in all candidates;1015
+r4c5sys.16;16;reject;characteristic subgroup of order 3 in all candidates;1211
+r4c5sys.17;17;reject;characteristic subgroup of order 3 in all candidates;907
+r4c5sys.18;18;reject;no candidate essential subgroup;777
+r4c5sys.19;19;reject;characteristic subgroup of order 27 in all candidates;1073
+r4c5sys.20;20;reject;characteristic subgroup of order 27 in all candidates;824
+r4c5sys.21;21;survive;[ 9, 5, 4, 27, 243, 243 ];[6561,3,C3,false,false,4,459165024][6561,3,C3,false,false,4,459165024][6561,3,C3,false,false,4,459165024][6561,3,C3,false,false,4,459165024][729,3,C3,false,false,4,30233088][243,3,C3,false,false,4,15116544];3155
+r4c5sys.22;22;reject;characteristic subgroup of order 3 in all candidates;1149
+r4c5sys.23;23;survive;[ 9, 5, 4, 27, 243, 243 ];[6561,3,C3,false,false,4,459165024][6561,3,C3,false,false,4,459165024][6561,3,C3,false,false,4,459165024][6561,3,C3,false,false,4,459165024][729,3,C3,false,false,4,30233088][729,3,C3,false,false,4,30233088][243,3,C3,false,false,4,15116544][243,3,C3,false,false,4,15116544];2881
+r3c5surv.1;1;survive;[ 27, 5, 3, 27, 729, 729 ];[729,3,C3,false,false,4,34012224][729,3,C3,false,false,4,34012224][243,3,C3,false,true,4,49128768][243,3,C3,false,true,4,49128768];2154
+r3c5surv.2;2;survive;[ 9, 5, 3, 27, 243, 729 ];[729,3,C3,false,false,4,34012224][243,3,C3,false,true,4,49128768];922
+r3c5surv.3;3;survive;[ 27, 5, 3, 27, 243, 729 ];[729,3,C3,false,false,5,95506324992][243,3,C3,true,true,5,475566474240];977
+r3c5surv.4;4;survive;[ 9, 5, 3, 9, 243, 729 ];[2187,9,3^2,false,false,6,5569928873533440][6561,3,C3,false,false,4,2754990144][729,27,3^{1+2}_+,true,true,6,84129611558952960];2169
+r3c5surv.5;5;survive;[ 9, 5, 3, 27, 243, 729 ];[729,3,C3,false,false,4,34012224][243,3,C3,false,true,4,49128768];875
+r3c5surv.6;6;survive;[ 9, 5, 3, 27, 243, 729 ];[729,3,C3,false,false,4,34012224][729,3,C3,false,false,4,34012224][243,3,C3,false,true,4,49128768][243,3,C3,false,true,4,49128768];1338
+r3c5surv.7;7;survive;[ 27, 5, 3, 27, 243, 729 ];[729,3,C3,false,false,4,34012224][243,3,C3,false,true,4,49128768];980
+r3c5surv.8;8;survive;[ 9, 5, 3, 27, 243, 729 ];[729,3,C3,false,false,4,34012224][243,3,C3,false,true,4,49128768];718
+r3c5surv.9;9;survive;[ 9, 5, 3, 27, 243, 729 ];[729,3,C3,false,false,3,209952][243,3,C3,false,true,3,69984];729
+r3c5surv.10;10;survive;[ 3, 5, 3, 9, 729, 729 ];[729,27,3^{1+2}_+,true,true,6,84129611558952960][729,9,3^2,false,false,5,4081466880];2280
+r3c5surv.11;11;survive;[ 9, 5, 3, 9, 729, 729 ];[6561,3,C3,false,false,4,1377495072][2187,9,3^2,false,false,6,5569928873533440][729,27,3^{1+2}_+,true,true,6,84129611558952960];2313
+r3c5surv.12;12;survive;[ 9, 5, 3, 27, 729, 729 ];[729,3,C3,false,false,4,34012224][243,3,C3,false,true,4,49128768];818
+r3c5surv.13;13;survive;[ 9, 5, 3, 27, 729, 729 ];[729,3,C3,false,false,4,34012224][243,3,C3,false,true,4,49128768];843
+r3c5surv.14;14;survive;[ 9, 5, 3, 27, 729, 729 ];[729,3,C3,false,false,4,34012224][243,3,C3,false,true,4,49128768];1007
+r3c5surv.15;15;survive;[ 9, 5, 3, 27, 729, 729 ];[729,3,C3,false,false,4,34012224][243,3,C3,false,true,4,49128768];726
+r3c5surv.16;16;survive;[ 9, 5, 3, 27, 729, 729 ];[729,3,C3,false,false,4,34012224][243,3,C3,false,true,4,49128768];680
+r3c5surv.17;17;survive;[ 9, 5, 3, 27, 729, 729 ];[6561,3,C3,false,false,4,306110016][2187,3,C3,false,false,4,306110016][729,3,C3,false,false,4,30233088][243,3,C3,false,false,4,15116544];1557
+r3c5surv.18;18;survive;[ 9, 5, 3, 27, 729, 729 ];[729,3,C3,false,false,4,30233088][243,3,C3,false,false,4,15116544];1428
+r3c5surv.19;19;survive;[ 9, 5, 3, 27, 729, 729 ];[729,3,C3,false,false,4,1889568][243,3,C3,false,false,4,1889568];1150
+r3c5surv.20;20;survive;[ 9, 5, 3, 27, 729, 729 ];[729,3,C3,false,false,4,1889568][243,3,C3,false,false,4,1889568];833
+r3c5surv.21;21;survive;[ 3, 5, 3, 9, 729, 729 ];[6561,3,C3,false,false,3,17006112][6561,3,C3,false,false,5,51018336][6561,3,C3,false,false,3,51018336][729,27,3^{1+2}_+,true,true,6,84129611558952960][2187,3,C3,false,false,3,51018336][2187,3,C3,false,false,3,51018336];3207
+r3c5surv.22;22;survive;[ 9, 5, 3, 27, 729, 729 ];[729,3,C3,false,false,4,1889568][243,3,C3,false,false,4,1889568];1147
+r3c5surv.23;23;survive;[ 9, 5, 3, 27, 729, 729 ];[729,3,C3,false,false,4,1889568][243,3,C3,false,false,4,1889568];779
+r3c5surv.24;24;survive;[ 9, 5, 3, 27, 729, 729 ];[729,3,C3,false,false,4,30233088][243,3,C3,false,false,4,15116544];1219
+r3c5surv.25;25;survive;[ 9, 5, 3, 27, 729, 729 ];[729,3,C3,false,false,4,1889568][243,3,C3,false,false,4,1889568];978
+r3c5surv.26;26;survive;[ 9, 5, 3, 27, 729, 729 ];[729,3,C3,false,false,4,1889568][243,3,C3,false,false,4,1889568];941
+r3c5surv.27;27;survive;[ 9, 5, 3, 27, 729, 729 ];[729,3,C3,false,false,4,1889568][243,3,C3,false,false,4,1889568];1017
+r3c5surv.28;28;survive;[ 9, 5, 3, 27, 729, 729 ];[729,3,C3,false,false,4,1889568][243,3,C3,false,false,4,1889568];1393
+r3c5surv.29;29;survive;[ 27, 5, 3, 27, 729, 729 ];[6561,3,C3,false,false,5,1934003081088][729,3,C3,false,false,5,95506324992][243,3,C3,true,true,5,475566474240];1621
+r3c5surv.30;30;survive;[ 27, 5, 3, 27, 729, 729 ];[6561,3,C3,false,false,5,1934003081088][729,3,C3,false,false,5,95506324992][243,3,C3,true,true,5,475566474240];1500
+r3c5surv.31;31;survive;[ 9, 5, 3, 27, 729, 729 ];[729,3,C3,false,false,4,34012224][243,3,C3,false,true,4,49128768];735
+r3c5surv.32;32;survive;[ 27, 5, 3, 27, 729, 729 ];[729,3,C3,false,false,4,34012224][243,3,C3,false,true,4,49128768];990
+r3c5surv.33;33;survive;[ 27, 5, 3, 27, 729, 729 ];[729,3,C3,false,false,4,34012224][243,3,C3,false,true,4,49128768];1150
+r3c5surv.34;34;survive;[ 27, 5, 3, 27, 729, 729 ];[729,3,C3,false,false,4,34012224][243,3,C3,false,true,4,49128768];881
+r3c5surv.35;35;survive;[ 9, 5, 3, 27, 729, 729 ];[729,3,C3,false,false,4,34012224][243,3,C3,false,true,4,49128768];905
+r3c5surv.36;36;survive;[ 9, 5, 3, 27, 729, 729 ];[729,3,C3,false,false,4,34012224][243,3,C3,false,true,4,49128768];901
+r3c5surv.37;37;survive;[ 9, 5, 3, 9, 729, 729 ];[6561,3,C3,false,false,4,1377495072][2187,9,3^2,false,false,6,5569928873533440][729,27,3^{1+2}_+,true,true,6,84129611558952960];3271
+r3c5surv.38;38;survive;[ 9, 5, 3, 9, 729, 729 ];[6561,3,C3,false,false,4,1377495072][2187,9,3^2,false,false,6,5569928873533440][729,27,3^{1+2}_+,true,true,6,84129611558952960];2256
+r3c5surv.39;39;survive;[ 27, 5, 3, 27, 243, 729 ];[729,3,C3,false,false,4,34012224][243,3,C3,false,true,4,49128768];783
+r3c5surv.40;40;survive;[ 9, 5, 3, 27, 243, 729 ];[729,3,C3,false,false,4,34012224][243,3,C3,false,true,4,49128768];985
+r3c5surv.41;41;survive;[ 27, 5, 3, 27, 243, 729 ];[729,3,C3,false,false,4,34012224][243,3,C3,false,true,4,49128768];822
+# FS39_RC_Counts rec( budget := 0, calls := 399, rejected1 := 174, rejected2 := 6 )
+# FS39_OC_Counts rec( calls := 463, rejected := 383 ) FS38_CENTRIC_BY_FAITHFUL true
+# FS39_KC_Counts rec( skipped := 12060, steps := 14000 ) FS39_KERNEL_CM true
+# FS39_EO_Counts rec( calls := 1960, rejected := 1497 ) FS39_EARLY_ORDER true
+# FS39_KC (step check) rec( ec := rec( calls := 4081, hits1 := 2348, hits2 := 605, rejected := 3859, verified := 0 ), kc3 := rec( completed := 1, kept := 180, lazy := 42 ) )

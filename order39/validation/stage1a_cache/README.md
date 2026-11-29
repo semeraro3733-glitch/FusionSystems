@@ -188,8 +188,8 @@ The candidate list, the reasons and the orders |Aut(E)| in the lines are the sam
   groups with systems and 41 r3c5 survivors; 61 survivors in all. **0 lines different**. Time per
   group 1062 -> 959 ms (-10%): 17815 -14%, 17822 -6%, 1083 -3%, 27277 0%, r3c4 -10% and -5%, `known`
   -19%, r4c5 -13%, r3c5 survivors +8%.
-* The production file itself (`ab3_picks_prod.g`, `ab3_prod.txt`): 135 groups, 0 lines different from
-  `ab3_off.txt`.
+* The production file itself (`ab3_picks_prod.g`, `ab3_prod.txt`): 200 groups (57 survivors), 0 lines
+  different from `ab3_off.txt`.
 * With FS39_EC_VERIFY (`verify3.g`, `verify3.txt`; 274 groups, 33 survivors): every decision read from
   the stores of item 2 computed again (2824), no difference, and the same 274 lines as `ab3_off.txt`.
   83 kept candidates were recorded by the wrapper and 56 read from the store; for 3 of these (R3')
