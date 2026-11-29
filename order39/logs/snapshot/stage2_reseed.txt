@@ -201,3 +201,7 @@ r4c4.436700: r4c4.436700;0;475783; Sun Nov 29 16:46:20 UTC 2026
 r6c3.52915: seed 2 FAILED (rc=124) Sun Nov 29 17:02:49 UTC 2026
 r6c3.52915: deferred to the heavy runner (alone, -o 12g, no time limit; seed 1 stopped after 1525 s, seed 2 at the 2-hour limit, both in the flag closures of its class with layers GL(5,3) x GL(2,3), not the full product) Sun Nov 29 17:04:02 UTC 2026
 r6c3.83518: ordinary run stopped by the guard (memory-heavy, deferred) Sun Nov 29 17:26:49 UTC 2026
+r6c3.79036: ordinary run stopped by the guard (memory-heavy, deferred) Sun Nov 29 17:44:31 UTC 2026
+r6c3.52915: ordinary run stopped by the guard (memory-heavy, deferred) Sun Nov 29 17:47:00 UTC 2026
+r6c3.52333: ordinary run stopped by the guard (memory-heavy, deferred) Sun Nov 29 17:47:12 UTC 2026
+r6c3.52310: ordinary run stopped by the guard (memory-heavy, deferred) Sun Nov 29 17:47:20 UTC 2026
