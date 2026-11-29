@@ -75,3 +75,28 @@ r6c3.52377: seed 2 done (rc=0): r6c3.52377;0;87008; Sun Nov 29 11:55:02 UTC 2026
 r6c3.52379: seed 2 started Sun Nov 29 11:55:02 UTC 2026
 r6c3.52379: seed 2 done (rc=0): r6c3.52379;0;40607; Sun Nov 29 11:56:13 UTC 2026
 r6c3.52382: seed 2 started Sun Nov 29 11:56:13 UTC 2026
+r6c3.52333: ordinary run stopped by the guard (memory-heavy, deferred) Sun Nov 29 12:00:08 UTC 2026
+r6c3.52310: ordinary run stopped by the guard (memory-heavy, deferred) Sun Nov 29 12:00:08 UTC 2026
+r6c3.52314: ordinary run stopped by the guard (memory-heavy, deferred) Sun Nov 29 12:00:08 UTC 2026
+r6c3.52314: ordinary run stopped by the guard (memory-heavy, deferred) Sun Nov 29 12:00:08 UTC 2026
+r6c3.52310: seed 1 rerun with layer_matrix.g done: FAILED Sun Nov 29 12:00:08 UTC 2026
+r6c3.52314: seed 1 rerun without a time limit done: FAILED Sun Nov 29 12:00:08 UTC 2026
+r6c3.52314, r6c3.52310: the reruns were stopped by mistake at Sun Nov 29 12:00:29 UTC 2026 by the guard of the heavy groups (52314 at Borel subgroup 2951 of 12280, resumed from the checkpoint; 52310 started again)
+r6c3.52382: seed 2 done (rc=0): r6c3.52382;0;185887; Sun Nov 29 12:00:57 UTC 2026
+r6c3.52397: seed 2 started Sun Nov 29 12:00:57 UTC 2026
+r6c3.52397: seed 2 done (rc=0): r6c3.52397;0;22872; Sun Nov 29 12:01:35 UTC 2026
+r6c3.52405: seed 2 started Sun Nov 29 12:01:35 UTC 2026
+r6c3.52405: seed 2 done (rc=0): r6c3.52405;0;14428; Sun Nov 29 12:02:02 UTC 2026
+r6c3.52409: seed 2 started Sun Nov 29 12:02:02 UTC 2026
+r6c3.52409: seed 2 done (rc=0): r6c3.52409;0;58382; Sun Nov 29 12:03:37 UTC 2026
+r6c3.52428: seed 2 started Sun Nov 29 12:03:37 UTC 2026
+r6c3.52428: seed 2 done (rc=0): r6c3.52428;0;146753; Sun Nov 29 12:07:27 UTC 2026
+r6c3.52449: seed 2 started Sun Nov 29 12:07:27 UTC 2026
+r6c3.52449: seed 2 done (rc=0): r6c3.52449;0;637371; Sun Nov 29 12:24:30 UTC 2026
+r6c3.52463: seed 2 started Sun Nov 29 12:24:30 UTC 2026
+r6c3.52310: rerun (seed 1, layer_matrix.g, marked FS39_HEAVY) done: FAILED Sun Nov 29 12:25:42 UTC 2026
+r6c3.52310: restarted at Sun Nov 29 12:25:44 UTC 2026 with FS39_LAYER_MATRIX_FULL (its class with Out(P)/O_3 = GL(2,3) x GL(5,3) stalled in the abstract quotient of the original)
+r6c3.52463: seed 2 done (rc=0): r6c3.52463;0;277671;;INCOMPLETE Sun Nov 29 12:31:58 UTC 2026
+r6c3.52480: seed 2 started Sun Nov 29 12:31:58 UTC 2026
+r6c3.52480: seed 2 done (rc=0): r6c3.52480;0;21656; Sun Nov 29 12:32:39 UTC 2026
+r6c3.52485: seed 2 started Sun Nov 29 12:32:39 UTC 2026
