@@ -110,3 +110,38 @@ is that it fails because 3^40 (about 1.2 * 10^19) does not fit its integer label
 Stage 1a on `q9302` (`scripts/run_stage1a_named.sh q9302 2`, at nice 10 next to the pc2fibre
 Stage 2 workers) started at 17:10 UTC.  About 5 s per group.  The first groups, which come from
 the most symmetric parameters, often survive Stage 1a.
+
+## Aut(S) for Stage 1b and Stage 2 (29 November 2026)
+
+autpgrp (`AutomorphismGroupPGroup( S, "Over" )`) is very slow on some of these groups: 1010 s of
+the 1024 s of Stage 1b for q9302.142, 1188 s for q9302.145, and more than 2.6 hours for q9302.148
+and q9302.155. Its orbit computations are on the allowable subgroups under Aut(Q), and when Aut(S)
+is small these orbits are huge (about 10^9 for 142). The ladder avoids them.
+
+* For S = Q*/U the kernel of Aut(S) -> Aut(S/P_2(S)) = Aut(Q) is Hom(S/Phi(S), P_2(S)) = 3^12
+  (x -> x f(x); P_2(S) is central and lies in Phi(S)). The image is the stabiliser of U in
+  Aut(Q), where an automorphism of Q acts on Q* through a lift. This is the description of the
+  automorphism group of a descendant in the p-group generation algorithm.
+* `aut_ladder.g` computes Stab_{Aut(Q)}(U) level by level on the prefixes of h, in the stored
+  adapted basis `q9302_basis.g`. On the top fibre it goes through the quotient by the
+  translations of Kp, with an orbit of the stored length checked. The stabiliser of the point
+  itself is then obtained by correcting each generator with an element of Kp, and adding the
+  kernel K0 of Kp -> translations. The order is checked against |Stab(q)| / 3^rank. No orbit is
+  larger than a fibre.
+* Each generator of the stabiliser is lifted to Q*. It is checked that the lift fixes U, and
+  that the induced map on G = PcGroupCode( code ) is an automorphism; G is the group of
+  `../data/groups/q9302.txt`, whose code is checked. The 12 central automorphisms are added.
+  The record of AutomorphismGroupPGroup format is then built:
+  * Aut(S) soluble: glAutos is empty and agAutos is a layered pcgs along S/Phi(S), C2/C3 and C3.
+    C2 is the kernel of the action on S/Phi(S), and C3 consists of the central automorphisms.
+  * otherwise: glAutos are the lifts, glOrder is the order of the image in GL(6,3), and agAutos
+    is the layered pcgs of the 3-group C2.
+  The record is checked through FS_AutHandle on a fresh copy of G: the model has the expected
+  order, and every generator is recognised. It is stored in `../data/aut/q9302.txt`.
+* `../scripts/common.g` (FS39_PresetAut, called by FS39_Group and by the Stage 1b runner) sets
+  the record as the attribute FSAutRec of S. FS_AutHandle and FS_FrattiniActionData then use it
+  instead of autpgrp.
+* Check: |Aut(S)| agrees with autpgrp for q9302.1, 9, 142 and 145. Group 1 has an insoluble
+  Aut(S), with glOrder 1273417666560. The builder takes 1.6-9 s per group. Stage 1b with the
+  stored records gives the same lines as with autpgrp (|Aut(S)|, |Aut:O^3| and the proto-essential
+  classes), in 14-21 s instead of 15-1188 s.
