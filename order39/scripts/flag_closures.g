@@ -78,6 +78,21 @@ fi;
 # breadth-first class of t_j in R or RepresentativeAction in R (24 November 2026; r3c5.115604:
 # |R| = 3^20, 36 conjugates t_j, the classes too large for the breadth-first search)
 if not IsBound( FS39_FLAG_PCCONJ ) then FS39_FLAG_PCCONJ := false; fi;
+# (29 November 2026) In the pc image, R-conjugacy of t and m (t outside R, Q = R<t>, R normal in Q) is decided as
+# Q-conjugacy: t^Q = t^R, since t^(t^k r) = t^r.  RepresentativeAction( Q, t, m ) uses the method for solvable groups
+# (both elements lie in Q), and for t^v = m with v in t^k R the element t^-k v of R conjugates t to m as well.
+# RepresentativeAction( R, t, m ) with t outside R falls back to the orbit of t under R, up to |R : C_R(t)| elements
+# for every pair: r6c3.83518 (|R| = 3^16, a class of up to 531441 elements, 8 x 81 pairs) spent hours there.
+if not IsBound( FS39_FLAG_PC_QCONJ ) then FS39_FLAG_PC_QCONJ := true; fi;
+FS39_RConjInQ := function( Qpc, Rpc, tpc, mpc )
+    local v, k;
+    v := RepresentativeAction( Qpc, tpc, mpc, OnPoints );
+    if v = fail then return fail; fi;
+    for k in [ 0 .. Order( tpc ) - 1 ] do
+        if tpc^-k * v in Rpc then return tpc^-k * v; fi;
+    od;
+    Error( "FS39_RConjInQ: no element of R in the coset" );
+end;
 # one breadth-first class of t under R for the whole lift (all Kbar and all t_j): the class of
 # t_j = t^(a_j) under R is the class of t conjugated by a_j, as R is normal (24 November 2026)
 # (on since 24 November 2026, about 09:00 UTC: the same closures as one class per t_j for all 17
@@ -305,7 +320,7 @@ fi;
 ##
 FS39_FlagLift := function( G, R, psi, Kbars, t )
     local p, Gm, x, A, CA, tr, aj, reps, res, other, Kbar, Ds, D, OK, OD, primes, Dt, N, C, trRC, j, CRt, act, o, r, K, covered, i, n0, orbs, u, orb, conj, dict, rgens, big, g, y, k,
-          Q, isoQ, Rpc, tpc, m, u0, cls, maxorb, usepc;
+          Q, isoQ, Rpc, tpc, m, u0, cls, maxorb, usepc, Qpc;
     p := 3;
     Gm := Range( psi );
     x := ImageElm( psi, t );
@@ -355,7 +370,7 @@ FS39_FlagLift := function( G, R, psi, Kbars, t )
                 # <R, t> is a 3-group (R = O_3(G) is normal, t has order 3): its pc image, where
                 # RepresentativeAction works down a pc series; the conjugates t_j = t^(a_j) are
                 # treated through n^(a_j^-1), as R^(a_j) = R
-                Q := ClosureGroup( R, t ); isoQ := IsomorphismPcGroup( Q );
+                Q := ClosureGroup( R, t ); isoQ := IsomorphismPcGroup( Q ); Qpc := Image( isoQ );
                 Rpc := Image( isoQ, R ); tpc := ImageElm( isoQ, t );
                 if IsBound( FS39_FLAG_DEBUG ) and FS39_FLAG_DEBUG then
                     Print( "#FLAG lift by elements: pc image of <R, t> of order ", Size( Q ), "\n" );
@@ -398,7 +413,7 @@ FS39_FlagLift := function( G, R, psi, Kbars, t )
                 Info( InfoFusionSystems, 2, "FS39_FlagLift: the class of t under R has more than ", maxorb, " elements; R-conjugacy in the pc image of <R, t>" );
             fi;
             if usepc and Q = fail then
-                Q := ClosureGroup( R, t ); isoQ := IsomorphismPcGroup( Q );
+                Q := ClosureGroup( R, t ); isoQ := IsomorphismPcGroup( Q ); Qpc := Image( isoQ );
                 Rpc := Image( isoQ, R ); tpc := ImageElm( isoQ, t );
                 if IsBound( FS39_FLAG_DEBUG ) and FS39_FLAG_DEBUG then
                     Print( "#FLAG lift by elements: pc image of <R, t> of order ", Size( Q ), " (after the class)\n" );
@@ -426,7 +441,11 @@ FS39_FlagLift := function( G, R, psi, Kbars, t )
                     for o in orbs do
                         m := o[1]^( aj[j]^-1 );
                         if not m in Q then continue; fi;
-                        u0 := RepresentativeAction( Rpc, tpc, ImageElm( isoQ, m ), OnPoints );
+                        if FS39_FLAG_PC_QCONJ then
+                            u0 := FS39_RConjInQ( Qpc, Rpc, tpc, ImageElm( isoQ, m ) );
+                        else
+                            u0 := RepresentativeAction( Rpc, tpc, ImageElm( isoQ, m ), OnPoints );
+                        fi;
                         if u0 = fail then continue; fi;
                         u := PreImagesRepresentative( isoQ, u0 )^aj[j];
                         if reps[j]^u <> o[1] then Error( "FS39_FlagLift: wrong conjugating element (pc)" ); fi;
