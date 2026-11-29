@@ -268,3 +268,9 @@ Two changes with the same outcome followed (`scripts/stage1a_shortcuts.g`, items
     * On the same units with both codes (u685-u688): 839f63c parts 1.26 s, fcb6abc parts 0.77 s (-39%).
     * Against the original code (cdc67e8) on u720-u737: 2.70 s, so -72% in all.
     * About 6 units per hour with 4 workers.
+  * Round 16 (29 November, reports of 07:00-07:01 UTC):
+    * Helper A (r3c4, fcb6abc): u599-u660, 62 units (186000 groups), 0.61 s per group (0.44-1.74 s per
+      unit), about 7.7 units per hour.
+    * Helper B (r4c4, fcb6abc): u78-u101, 24 units (72000 groups), 1128 ms per group against 861 ms
+      for u64-u77 with the same code (other parents), about 3.0 units per hour (the follow loop's
+      Stage 1b and 6 GB Stage 2 groups share the cores).
