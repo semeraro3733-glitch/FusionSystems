@@ -66,3 +66,15 @@ the outcome in the README log.
 The first reports (seq=1, since=0) cover all the finished work of each helper.  So for the units
 imported before 18 November they repeat the imported files, which tests the protocol: their
 records must agree with these files.
+
+## A pitfall: absolute paths in the Stage 2 scripts
+
+(29 November 2026, found by helper A.)  `order38/scripts/stage2.g` reads `reduce.g`, `known_groups.g` and
+`layer_closures.g` through the absolute path `/home/user/FusionSystems/order38/...`, and
+`order39/scripts/stage2_ckpt.g` reads `stage2.g` the same way.  In the main session's container that path is a
+link to the live clone at the head of the branch.  On a helper machine it may point to an older clone, whose
+`reduce.g` (Stage 1a hooks) and `layer_closures.g` (no FS39_LAYER_FLAGLIFT) differ from the branch head.  These
+differences change speed, not results.  A Stage 2 working copy should therefore either update that path's
+order38 files, or replace the path in its own copy of the `.g` files.  Helper A replaced 184 occurrences in 81
+files of its copy `/home/user/fs2main`, with nothing else changed, and checked with strace that no file of the
+live clone is opened.
