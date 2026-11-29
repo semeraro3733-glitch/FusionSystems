@@ -74,7 +74,7 @@ if not IsBound( FS39_LAYER_FLAGLIFT ) then FS39_LAYER_FLAGLIFT := true; fi;
 # C_image(psi(t)) acts on them through C_GL(d,3)(t_block).  FS39_FLAG_TABLES_CHECK computes both and
 # compares them up to conjugation under the centraliser (the closures of the descent are used, and a
 # difference stops the group with an error).  The check is on by default from 29 November 2026, about
-# 02:40 UTC, for the Stage 2 runs of this session (the same closures so far for r6c3.52932 (twice),
+# 02:25 UTC, for the Stage 2 runs of this session (the same closures so far for r6c3.52932 (twice),
 # r3c5.115605 and r3c5.104660: validation/flag_closures/tables_*.txt); FS39_FLAG_TABLES stays off
 # until enough cases agree.
 if not IsBound( FS39_FLAG_TABLES ) then FS39_FLAG_TABLES := false; fi;
@@ -105,6 +105,12 @@ FS39_FlagTableClosures := function( Gm, x, dims, starts, n )
     od;
     return res;
 end;
+# the closures of GL(n,3), n = 2, 3, 4, for every Jordan type of order 3, computed in advance by
+# scripts/make_cc_cache.g (the records CC_ClosuresGL stores in CC.cache), instead of about 10 s per
+# Stage 2 process for GL(4,3)
+if IsBound( CC ) and IsRecord( CC ) and IsBound( CC.cache ) and IsExistingFile( FS39_Path( "data/cc_cache_gl234.g" ) ) then
+    Read( FS39_Path( "data/cc_cache_gl234.g" ) );
+fi;
 
 #############################################################################
 ##

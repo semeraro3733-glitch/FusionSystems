@@ -18,3 +18,7 @@
 #I  FS39_FlagClosures: |Out(P)| = 7346640384, |O_3| = 1594323, layers of dimensions [ 2, 3, 1 ], |Out(P)/O_3| = 4608: 5 closures of Out(P)/O_3 of orders [ 3, 24, 24, 24, 192 ], 2 closures of Out(P) (3941 ms)
 == 115543
 #I  FS39_FlagClosures: |Out(P)| = 3779136, |O_3| = 19683, layers of dimensions [ 1, 3 ], |Out(P)/O_3| = 192: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (167 ms)
+== 115605 (with data/cc_cache_gl234.g)
+#FLAG table closures: true (28 ms, [ "VmRSS:\t  236008 kB" ])
+#I  FS39_FlagClosures: table closures checked against the descent: the same 2 closures of orders [ 3, 24 ]
+#I  FS39_FlagClosures: |Out(P)| = 156654249568128, |O_3| = 3486784401, layers of dimensions [ 3, 1, 2 ], |Out(P)/O_3| = 44928: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (7468 ms)
