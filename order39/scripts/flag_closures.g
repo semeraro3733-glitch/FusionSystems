@@ -137,6 +137,21 @@ if not IsBound( FS39_FLAG_TRANSVECTION ) then FS39_FLAG_TRANSVECTION := true; fi
 # package's method for the 5 abelian, not elementary abelian candidates of index 3 of r3c5.27537 (2),
 # r4c5.74 and r3c5.17668 (2), validation/flag_closures/abelian_run1.txt)
 if not IsBound( FS39_FLAG_ABELIAN ) then FS39_FLAG_ABELIAN := true; fi;
+# (29 November 2026) The table route also for a block of dimension 5, when the closures of GL(5,3) for the Jordan type
+# of the block are in the cache (data/cc_cache_gl5.g, the four Jordan types of order 3, made for r6c3.52310), so that
+# CC_ClosuresGL needs no computation.  The lemma of the table route does not depend on d.  r6c3.52915: a class of
+# order 3^8 with the flag [5,1,1] and image GL(5,3) x GL(1,3)^2 of order 951132948480, where the table route stopped
+# at d > 4 and the descent in the image took more than 45 minutes (as for r6c3.50980).
+if not IsBound( FS39_FLAG_TABLES5 ) then FS39_FLAG_TABLES5 := true; fi;
+# (29 November 2026) After the flag lift the conjugates under C_Out(P)(t) are removed only among the lifts of the same
+# closure of the image (FS39_FlagLiftOrigin, set by FS39_FlagLift): r6c3.52915 had two closures of order 39 from two
+# non-conjugate closures of the image, and FS_DedupConjugates spent a long time proving them not conjugate.
+if not IsBound( FS39_FLAG_DEDUP_ORIGIN ) then FS39_FLAG_DEDUP_ORIGIN := true; fi;
+FS39_FlagLiftOrigin := fail;
+FS39_HaveCacheGL5 := function( xk )
+    return IsBound( CC ) and IsRecord( CC ) and IsBound( CC.cache )
+           and IsBound( CC.cache.( Concatenation( "c5_3_", String( CC_JordanType( ImmutableMatrix( GF( 3 ), xk ) ) ), "_false" ) ) );
+end;
 
 # the closures of the block-diagonal x in Gm from the GL(d,3) tables, or fail when the conditions do
 # not hold (dims, starts: the layers; n = Sum( dims ))
@@ -150,7 +165,7 @@ FS39_FlagTableClosures := function( Gm, x, dims, starts, n )
     k := nontriv[1]; d := dims[k]; s := starts[k]; e := s + d - 1;
     xk := blk( x, k );
     istr := RankMat( xk - IdentityMat( d, F ) ) = 1;
-    if d < 2 or ( d > 4 and not ( FS39_FLAG_TRANSVECTION and istr ) ) then return fail; fi;
+    if d < 2 or ( d > 4 and not ( FS39_FLAG_TRANSVECTION and istr ) and not ( d = 5 and FS39_FLAG_TABLES5 and FS39_HaveCacheGL5( xk ) ) ) then return fail; fi;
     proj := Group( List( GeneratorsOfGroup( Gm ), m -> blk( m, k ) ), IdentityMat( d, F ) );
     if Size( proj ) <> Size( GL( d, 3 ) ) then return fail; fi;
     emb := function( m ) local r; r := MutableCopyMat( IdentityMat( n, F ) ); r{[ s .. e ]}{[ s .. e ]} := m; return ImmutableMatrix( F, r ); end;
@@ -320,7 +335,7 @@ fi;
 ##
 FS39_FlagLift := function( G, R, psi, Kbars, t )
     local p, Gm, x, A, CA, tr, aj, reps, res, other, Kbar, Ds, D, OK, OD, primes, Dt, N, C, trRC, j, CRt, act, o, r, K, covered, i, n0, orbs, u, orb, conj, dict, rgens, big, g, y, k,
-          Q, isoQ, Rpc, tpc, m, u0, cls, maxorb, usepc, Qpc;
+          Q, isoQ, Rpc, tpc, m, u0, cls, maxorb, usepc, Qpc, ki, origin;
     p := 3;
     Gm := Range( psi );
     x := ImageElm( psi, t );
@@ -335,13 +350,14 @@ FS39_FlagLift := function( G, R, psi, Kbars, t )
     if IsBound( FS39_FLAG_DEBUG ) and FS39_FLAG_DEBUG then
         Print( "#FLAG lift: |A| = ", Size( A ), ", |C_A(t)| = ", Size( CA ), ", ", Length( reps ), " conjugates t_j, |R| = ", Size( R ), "\n" );
     fi;
-    res := []; other := [];
+    res := []; other := []; origin := [];
     Q := fail; cls := fail;
-    for Kbar in Kbars do
+    for ki in [ 1 .. Length( Kbars ) ] do
+        Kbar := Kbars[ki];
         if Size( Kbar ) = p then continue; fi;
         Ds := Filtered( NormalSubgroups( Kbar ), X -> Size( X ) mod p <> 0 );
         D := Ds[ PositionMaximum( List( Ds, Size ) ) ];
-        if Size( D ) = 1 or Size( Kbar ) <> Size( D ) * p then Add( other, Kbar ); continue; fi;
+        if Size( D ) = 1 or Size( Kbar ) <> Size( D ) * p then Add( other, [ Kbar, ki ] ); continue; fi;
         OK := PreImage( psi, Kbar );
         OD := PreImage( psi, D );
         primes := PrimeDivisors( Size( D ) );
@@ -431,7 +447,7 @@ FS39_FlagLift := function( G, R, psi, Kbars, t )
                         if reps[j]^u <> o[1] then Error( "FS39_FlagLift: wrong conjugating element (one class)" ); fi;
                         K := ( ClosureGroup( Dt, o[1] )^( u^-1 ) )^( aj[j]^-1 );
                         if not t in K then Error( "FS39_FlagLift: t not in the lifted closure (elements, one class)" ); fi;
-                        if FS_PPart( Size( K ), p ) = p and Size( NormalClosure( K, Group( t ) ) ) = Size( K ) then Add( res, K ); fi;
+                        if FS_PPart( Size( K ), p ) = p and Size( NormalClosure( K, Group( t ) ) ) = Size( K ) then Add( res, K ); Add( origin, ki ); fi;
                     od;
                     continue;
                 fi;
@@ -451,7 +467,7 @@ FS39_FlagLift := function( G, R, psi, Kbars, t )
                         if reps[j]^u <> o[1] then Error( "FS39_FlagLift: wrong conjugating element (pc)" ); fi;
                         K := ( ClosureGroup( Dt, o[1] )^( u^-1 ) )^( aj[j]^-1 );
                         if not t in K then Error( "FS39_FlagLift: t not in the lifted closure (elements, pc)" ); fi;
-                        if FS_PPart( Size( K ), p ) = p and Size( NormalClosure( K, Group( t ) ) ) = Size( K ) then Add( res, K ); fi;
+                        if FS_PPart( Size( K ), p ) = p and Size( NormalClosure( K, Group( t ) ) ) = Size( K ) then Add( res, K ); Add( origin, ki ); fi;
                     od;
                     continue;
                 fi;
@@ -485,12 +501,12 @@ FS39_FlagLift := function( G, R, psi, Kbars, t )
                     if reps[j]^u <> o[1] then Error( "FS39_FlagLift: wrong conjugating element" ); fi;
                     K := ( ClosureGroup( Dt, o[1] )^( u^-1 ) )^( aj[j]^-1 );
                     if not t in K then Error( "FS39_FlagLift: t not in the lifted closure (elements)" ); fi;
-                    if FS_PPart( Size( K ), p ) = p and Size( NormalClosure( K, Group( t ) ) ) = Size( K ) then Add( res, K ); fi;
+                    if FS_PPart( Size( K ), p ) = p and Size( NormalClosure( K, Group( t ) ) ) = Size( K ) then Add( res, K ); Add( origin, ki ); fi;
                 od;
             od;
             continue;
         fi;
-        if Index( R, C ) * Length( reps ) > FS_Options.liftDirectBound then Add( other, Kbar ); continue; fi;
+        if Index( R, C ) * Length( reps ) > FS_Options.liftDirectBound then Add( other, [ Kbar, ki ] ); continue; fi;
         trRC := RightTransversal( R, C );
         act := function( i, c ) return PositionCanonical( trRC, trRC[i] * c ); end;
         for j in [ 1 .. Length( reps ) ] do
@@ -505,14 +521,19 @@ FS39_FlagLift := function( G, R, psi, Kbars, t )
                 for o in Orbit( CRt, i, act ) do covered[o] := true; od;
                 K := ( ClosureGroup( Dt^r, reps[j] ) )^( aj[j]^-1 );
                 if not t in K then Error( "FS39_FlagLift: t not in the lifted closure" ); fi;
-                if FS_PPart( Size( K ), p ) = p and Size( NormalClosure( K, Group( t ) ) ) = Size( K ) then Add( res, K ); fi;
+                if FS_PPart( Size( K ), p ) = p and Size( NormalClosure( K, Group( t ) ) ) = Size( K ) then Add( res, K ); Add( origin, ki ); fi;
             od;
         od;
     od;
     if IsBound( FS39_FLAG_DEBUG ) and FS39_FLAG_DEBUG then
         Print( "#FLAG lift: ", Length( res ), " complements by the coset method, ", Length( other ), " closures passed to FS_LiftClosures\n" );
     fi;
-    if Length( other ) > 0 then Append( res, FS_LiftClosures( G, R, psi, other, t ) ); fi;
+    # (the closures passed to the package one at a time, so that the origin of each lift is known)
+    for o in other do
+        K := FS_LiftClosures( G, R, psi, [ o[1] ], t );
+        Append( res, K ); Append( origin, ListWithIdenticalEntries( Length( K ), o[2] ) );
+    od;
+    FS39_FlagLiftOrigin := origin;
     return res;
 end;
 
@@ -654,7 +675,21 @@ FS39_FlagClosures := function( S, P )
     FS39_FlagStep( t0, Concatenation( "closures of the image of orders ", String( List( Kbars, Size ) ) ) );
     cls := FS39_FlagLift( Mbar, R, psi, Kbars, tb );
     FS39_FlagStep( t0, Concatenation( "lifted: ", String( Length( cls ) ) ) );
-    cls := FS_DedupConjugates( Concatenation( [ Group( tb ) ], cls ), Centralizer( Mbar, tb ) );
+    j := Centralizer( Mbar, tb );
+    FS39_FlagStep( t0, "centralizer of t in Out(P)" );
+    if FS39_FLAG_DEDUP_ORIGIN and IsList( FS39_FlagLiftOrigin ) and Length( FS39_FlagLiftOrigin ) = Length( cls ) then
+        # lifts of different closures of the image are not conjugate under C_Out(P)(t) (their images are not
+        # conjugate under C_image(psi(t))), and <t> is the only closure of order 3: so the conjugates are removed
+        # among the lifts of each closure of the image only
+        m := [ Group( tb ) ];
+        for k in Set( FS39_FlagLiftOrigin ) do
+            Append( m, FS_DedupConjugates( cls{ Filtered( [ 1 .. Length( cls ) ], i -> FS39_FlagLiftOrigin[i] = k ) }, j ) );
+        od;
+        cls := m;
+    else
+        cls := FS_DedupConjugates( Concatenation( [ Group( tb ) ], cls ), j );
+    fi;
+    FS39_FlagStep( t0, "conjugates removed" );
     Info( InfoFusionSystems, 1, "FS39_FlagClosures: |Out(P)| = ", Size( Mbar ), ", |O_3| = ", Size( R ), ", layers of dimensions ", dims,
           ", |Out(P)/O_3| = ", Size( Gm ), ": ", Length( Kbars ), " closures of Out(P)/O_3 of orders ", List( Kbars, Size ), ", ",
           Length( cls ), " closures of Out(P) (", Runtime() - t0, " ms)" );
