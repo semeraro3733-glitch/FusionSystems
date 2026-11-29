@@ -274,3 +274,8 @@ Two changes with the same outcome followed (`scripts/stage1a_shortcuts.g`, items
     * Helper B (r4c4, fcb6abc): u78-u101, 24 units (72000 groups), 1128 ms per group against 861 ms
       for u64-u77 with the same code (other parents), about 3.0 units per hour (the follow loop's
       Stage 1b and 6 GB Stage 2 groups share the cores).
+    * Helper C (r4c4, fcb6abc): u4295-u4371, 77 units, 0.47 s per group (0.36-0.53 per unit), about
+      9.5 units per hour.
+    * B and C installed the Stage 2 update 19a4d93c after old-versus-new tests (B: 5 groups, the same
+      results and logs, r4c4.299753 725 s -> 380 s; C: 14 groups, the same results and logs, 16 checks
+      of the table route against the descent, all the same).
