@@ -1,0 +1,20 @@
+# FS39_FlagTableClosures (GL(d,3) tables) against the descent, check mode (FS39_FLAG_TABLES_CHECK), 29 November 2026
+== 52932_chk
+#FLAG table closures: true (9826 ms, [ "VmRSS:\t  372664 kB" ])
+#I  FS39_FlagClosures: table closures checked against the descent: the same 2 closures of orders [ 3, 24 ]
+#I  FS39_FlagClosures: |Out(P)| = 464160739461120, |O_3| = 4782969, layers of dimensions [ 4, 1, 1 ], |Out(P)/O_3| = 97044480: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (108807 ms)
+#FLAG table closures: false (21 ms, [ "VmRSS:\t  372732 kB" ])
+#I  FS39_FlagClosures: |Out(P)| = 595077871104, |O_3| = 129140163, layers of dimensions [ 2, 3, 1 ], |Out(P)/O_3| = 4608: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (261 ms)
+#FLAG table closures: true (29 ms, [ "VmRSS:\t  372732 kB" ])
+#I  FS39_FlagClosures: table closures checked against the descent: the same 2 closures of orders [ 3, 24 ]
+#I  FS39_FlagClosures: |Out(P)| = 77360123243520, |O_3| = 1594323, layers of dimensions [ 4, 1, 1 ], |Out(P)/O_3| = 48522240: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (85049 ms)
+== 115605
+#I  FS39_FlagClosures: table closures checked against the descent: the same 2 closures of orders [ 3, 24 ]
+#I  FS39_FlagClosures: |Out(P)| = 156654249568128, |O_3| = 3486784401, layers of dimensions [ 3, 1, 2 ], |Out(P)/O_3| = 44928: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (8915 ms)
+== 104660
+#I  FS39_FlagClosures: table closures checked against the descent: the same 2 closures of orders [ 3, 24 ]
+#I  FS39_FlagClosures: |Out(P)| = 74384733888, |O_3| = 387420489, layers of dimensions [ 1, 2, 1 ], |Out(P)/O_3| = 192: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 1 closures of Out(P) (15750 ms)
+== 115629
+#I  FS39_FlagClosures: |Out(P)| = 7346640384, |O_3| = 1594323, layers of dimensions [ 2, 3, 1 ], |Out(P)/O_3| = 4608: 5 closures of Out(P)/O_3 of orders [ 3, 24, 24, 24, 192 ], 2 closures of Out(P) (3941 ms)
+== 115543
+#I  FS39_FlagClosures: |Out(P)| = 3779136, |O_3| = 19683, layers of dimensions [ 1, 3 ], |Out(P)/O_3| = 192: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (167 ms)
