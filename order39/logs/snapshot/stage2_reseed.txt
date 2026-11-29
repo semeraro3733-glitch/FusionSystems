@@ -151,3 +151,38 @@ r6c3.52669: seed 2 done (rc=0): r6c3.52669;0;21055; Sun Nov 29 13:11:31 UTC 2026
 r6c3.52678: seed 2 started Sun Nov 29 13:11:31 UTC 2026
 r6c3.52678: seed 2 done (rc=0): r6c3.52678;0;43638; Sun Nov 29 13:12:47 UTC 2026
 r6c3.52695: seed 2 started Sun Nov 29 13:12:47 UTC 2026
+r6c3.52695: seed 2 done (rc=0): r6c3.52695;0;53858; Sun Nov 29 13:14:17 UTC 2026
+r6c3.52730: seed 2 started Sun Nov 29 13:14:17 UTC 2026
+r6c3.52730: seed 2 done (rc=0): r6c3.52730;0;71962; Sun Nov 29 13:16:13 UTC 2026
+r6c3.52732: seed 2 started Sun Nov 29 13:16:13 UTC 2026
+r6c3.52732: seed 2 done (rc=0): r6c3.52732;0;155028; Sun Nov 29 13:20:15 UTC 2026
+r6c3.52734: seed 2 started Sun Nov 29 13:20:15 UTC 2026
+r6c3.52734: seed 2 done (rc=0): r6c3.52734;0;5549; Sun Nov 29 13:20:31 UTC 2026
+r6c3.52744: seed 2 started Sun Nov 29 13:20:31 UTC 2026
+r6c3.52744: seed 2 done (rc=0): r6c3.52744;0;122359; Sun Nov 29 13:23:48 UTC 2026
+r6c3.52746: seed 2 started Sun Nov 29 13:23:48 UTC 2026
+r6c3.52746: seed 2 done (rc=0): r6c3.52746;0;3606; Sun Nov 29 13:23:59 UTC 2026
+r6c3.52768: seed 2 started Sun Nov 29 13:23:59 UTC 2026
+r6c3.52768: seed 2 done (rc=0): r6c3.52768;0;118013; Sun Nov 29 13:27:05 UTC 2026
+r6c3.52770: seed 2 started Sun Nov 29 13:27:05 UTC 2026
+r6c3.52770: seed 2 done (rc=0): r6c3.52770;0;111967; Sun Nov 29 13:30:01 UTC 2026
+r6c3.52784: seed 2 started Sun Nov 29 13:30:01 UTC 2026
+r6c3.52784: seed 2 done (rc=0): r6c3.52784;0;4301; Sun Nov 29 13:30:13 UTC 2026
+r6c3.52916: seed 2 started Sun Nov 29 13:30:13 UTC 2026
+r6c3.52916: seed 2 done (rc=0): r6c3.52916;0;371688; Sun Nov 29 13:39:50 UTC 2026
+r6c3.52919: seed 2 started Sun Nov 29 13:39:50 UTC 2026
+r6c3.83518: heavy trial started (-o 6g, FS39_OUTDATA_SMALLER2, next to the r6c3 pass) Sun Nov 29 13:47:13 UTC 2026
+r6c3.52919: seed 2 done (rc=0): r6c3.52919;0;488705; Sun Nov 29 13:53:54 UTC 2026
+r6c3.52929: seed 2 started Sun Nov 29 13:53:54 UTC 2026
+r6c3.52929: seed 2 done (rc=0): r6c3.52929;0;6594; Sun Nov 29 13:54:14 UTC 2026
+r6c3.52941: seed 2 started Sun Nov 29 13:54:14 UTC 2026
+r6c3.52941: seed 2 done (rc=0): r6c3.52941;0;164593; Sun Nov 29 13:59:55 UTC 2026
+r6c3.52310: rerun with the GL(5,3) cache done: FAILED Sun Nov 29 14:00:01 UTC 2026
+r6c3.83518: heavy trial done: FAILED Sun Nov 29 14:05:57 UTC 2026
+r6c3.83518: heavy trial stopped by hand (reached -o 6g in the flag lift of the class of order 3^8 with |Out(P)| = 2^12 3^19 5, after Out(P) of degree 38880 and the table closures [ 3, 24 ]); deferred to the heavy runner (alone, -o 12g) Sun Nov 29 14:05:59 UTC 2026
+r6c3.52314: rerun (seed 1, layer_matrix.g, marked FS39_HEAVY) done: r6c3.52314;0;5184326; Sun Nov 29 14:10:45 UTC 2026
+r6c3.52310: resumed from its checkpoint (14 Borel subgroups done; -o 8g, try 1) Sun Nov 29 14:11:20 UTC 2026
+r6c3.58302: seed 2 started Sun Nov 29 14:24:56 UTC 2026
+r6c3.58302: seed 2 done (rc=0): r6c3.58302;0;60589; Sun Nov 29 14:26:47 UTC 2026
+r6c3.52463: rerun with FS39_U_INCOMPLETE3 (the INCOMPLETE result of 12:41 UTC kept in logs/superseded/) started Sun Nov 29 14:38:30 UTC 2026
+r6c3.52463: rerun with FS39_U_INCOMPLETE3 done: r6c3.52463;0;266330; Sun Nov 29 14:46:24 UTC 2026

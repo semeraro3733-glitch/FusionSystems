@@ -51,6 +51,29 @@ if not IsBound( FS39_FLAG_CONJ ) then FS39_FLAG_CONJ := true; fi;   # (on since 
 if not IsBound( FS39_FLAG_CONJ_MINCOSETS ) then FS39_FLAG_CONJ_MINCOSETS := 20000; fi;
 if not IsBound( FS39_FLAG_CONJ_MAXC ) then FS39_FLAG_CONJ_MAXC := 100000; fi;
 if not IsBound( FS39_FLAG_CONJ_MAXORBIT ) then FS39_FLAG_CONJ_MAXORBIT := 2000000; fi;
+# (29 November 2026) the breadth-first classes of the lift by elements are also bounded by memory: at most
+# FS39_FLAG_CLASS_MAXBYTES bytes of elements.  For the class of order 3^8 of r6c3.83518, t lies in Out(P) of
+# degree 26244 to 77760 (78 KB per element at degree 38880), its class under R (|R| = 3^16) has up to
+# |R : C_R(t)| elements, and the search filled 6 GB.  When the one class of t (FS39_FLAG_ONECLASS) exceeds
+# the bound, the R-conjugacy tests are made in the pc image of <R, t> instead (the route of FS39_FLAG_PCCONJ);
+# both give the same complements.
+# The default is a third of the memory limit of the process (-o; 1 GB for the 3 GB of a Stage 2 worker,
+# 4 GB at -o 12g), or 1 GB if the limit cannot be read.
+FS39_FlagMemoryLimit := function()
+    local o, u, n;
+    if not IsBound( GAPInfo.CommandLineOptions.o ) or not IsString( GAPInfo.CommandLineOptions.o ) then return fail; fi;
+    o := LowercaseString( GAPInfo.CommandLineOptions.o );
+    if Length( o ) = 0 then return fail; fi;
+    u := o[ Length( o ) ];
+    if u in "kmgt" then n := Int( o{[ 1 .. Length( o ) - 1 ]} ); else n := Int( o ); u := ' '; fi;
+    if n = fail then return fail; fi;
+    if u = 'k' then return n * 2^10; elif u = 'm' then return n * 2^20; elif u = 'g' then return n * 2^30; elif u = 't' then return n * 2^40; fi;
+    return n;
+end;
+if not IsBound( FS39_FLAG_CLASS_MAXBYTES ) then
+    FS39_FLAG_CLASS_MAXBYTES := FS39_FlagMemoryLimit();
+    if FS39_FLAG_CLASS_MAXBYTES = fail then FS39_FLAG_CLASS_MAXBYTES := 10^9; else FS39_FLAG_CLASS_MAXBYTES := Int( FS39_FLAG_CLASS_MAXBYTES / 3 ); fi;
+fi;
 # the R-conjugacy test of the lift by elements in a pc image of <R, t> (a 3-group) instead of the
 # breadth-first class of t_j in R or RepresentativeAction in R (24 November 2026; r3c5.115604:
 # |R| = 3^20, 36 conjugates t_j, the classes too large for the breadth-first search)
@@ -282,7 +305,7 @@ fi;
 ##
 FS39_FlagLift := function( G, R, psi, Kbars, t )
     local p, Gm, x, A, CA, tr, aj, reps, res, other, Kbar, Ds, D, OK, OD, primes, Dt, N, C, trRC, j, CRt, act, o, r, K, covered, i, n0, orbs, u, orb, conj, dict, rgens, big, g, y, k,
-          Q, isoQ, Rpc, tpc, m, u0, cls;
+          Q, isoQ, Rpc, tpc, m, u0, cls, maxorb, usepc;
     p := 3;
     Gm := Range( psi );
     x := ImageElm( psi, t );
@@ -291,6 +314,9 @@ FS39_FlagLift := function( G, R, psi, Kbars, t )
     tr := RightTransversal( A, ClosureGroup( CA, R ) );
     aj := List( tr, a -> a );
     reps := List( aj, a -> t^a );
+    # the largest class kept by the breadth-first searches (FS39_FLAG_CLASS_MAXBYTES)
+    maxorb := Minimum( FS39_FLAG_CONJ_MAXORBIT, Int( FS39_FLAG_CLASS_MAXBYTES / ( MemoryUsage( t ) + 64 ) ) );
+    usepc := FS39_FLAG_PCCONJ;
     if IsBound( FS39_FLAG_DEBUG ) and FS39_FLAG_DEBUG then
         Print( "#FLAG lift: |A| = ", Size( A ), ", |C_A(t)| = ", Size( CA ), ", ", Length( reps ), " conjugates t_j, |R| = ", Size( R ), "\n" );
     fi;
@@ -349,7 +375,7 @@ FS39_FlagLift := function( G, R, psi, Kbars, t )
                             Add( cls.orb, y ); Add( cls.parent, i ); Add( cls.gen, k ); AddDictionary( cls.dict, y, Length( cls.orb ) );
                         fi;
                     od;
-                    if Length( cls.orb ) > FS39_FLAG_CONJ_MAXORBIT then cls.big := true; fi;
+                    if Length( cls.orb ) > maxorb then cls.big := true; fi;
                     i := i + 1;
                 od;
                 # the conjugating element of member k: t^(conj(k)) = orb[k]
@@ -363,6 +389,19 @@ FS39_FlagLift := function( G, R, psi, Kbars, t )
                 end;
                 if IsBound( FS39_FLAG_DEBUG ) and FS39_FLAG_DEBUG then
                     Print( "#FLAG lift by elements: class of t under R: ", Length( cls.orb ), " elements (too large: ", cls.big, ")\n" );
+                fi;
+                # a class above the bound: its elements are not kept, and the tests go to the pc image
+                if cls.big then cls.orb := []; cls.parent := []; cls.gen := []; cls.dict := fail; fi;
+            fi;
+            if FS39_FLAG_ONECLASS and cls.big and not usepc then
+                usepc := true;
+                Info( InfoFusionSystems, 2, "FS39_FlagLift: the class of t under R has more than ", maxorb, " elements; R-conjugacy in the pc image of <R, t>" );
+            fi;
+            if usepc and Q = fail then
+                Q := ClosureGroup( R, t ); isoQ := IsomorphismPcGroup( Q );
+                Rpc := Image( isoQ, R ); tpc := ImageElm( isoQ, t );
+                if IsBound( FS39_FLAG_DEBUG ) and FS39_FLAG_DEBUG then
+                    Print( "#FLAG lift by elements: pc image of <R, t> of order ", Size( Q ), " (after the class)\n" );
                 fi;
             fi;
             for j in [ 1 .. Length( reps ) ] do
@@ -381,7 +420,7 @@ FS39_FlagLift := function( G, R, psi, Kbars, t )
                     od;
                     continue;
                 fi;
-                if FS39_FLAG_PCCONJ then
+                if usepc then
                     # n = o[1] is R-conjugate to t_j = t^(a_j) iff m = n^(a_j^-1) is R-conjugate to t
                     # (then m lies in Q); for t^(u0) = m, u = u0^(a_j) has t_j^u = n
                     for o in orbs do
@@ -410,7 +449,7 @@ FS39_FlagLift := function( G, R, psi, Kbars, t )
                             Add( orb, y ); Add( conj, conj[i] * g ); AddDictionary( dict, y, Length( orb ) );
                         fi;
                     od;
-                    if Length( orb ) > FS39_FLAG_CONJ_MAXORBIT then big := true; fi;
+                    if Length( orb ) > maxorb then big := true; fi;
                     i := i + 1;
                 od;
                 if IsBound( FS39_FLAG_DEBUG ) and FS39_FLAG_DEBUG then

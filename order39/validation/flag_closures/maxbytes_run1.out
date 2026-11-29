@@ -1,0 +1,256 @@
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+ripts/layer_closures.g:100
+    if IsBound( FS39_LAYER_FLAGLIFT ) and FS39_LAYER_FLAGLIFT = true and IsBou\
+nd( FS39_FlagLift ) then
+                                          ^^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+ripts/layer_closures.g:101
+        cls := FS39_FlagLift( Mbar, R, nat, Kbars, tb );
+               ^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/scripts/r3a_rule.g:86
+        r := FS39_CheapPlain( S );
+             ^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in scripts/stage2.g:94
+        if not IsBound( FS39_ProtoRecords ) or not IsList( FS39_ProtoRecords )\
+ then FS39_ProtoRecords := []; fi;
+                                                           ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in scripts/stage2.g:94
+        if not IsBound( FS39_ProtoRecords ) or not IsList( FS39_ProtoRecords )\
+ then FS39_ProtoRecords := []; fi;
+                                                                              \
+      ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in scripts/stage2.g:95
+        Add( FS39_ProtoRecords, r );
+             ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in scripts/stage2.g:277
+    FS39_PECRecord := []; FS39_ProtoRecord := fail; FS39_ProtoRecords := [];
+                                                    ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in scripts/stage2.g:293
+               and ForAny( FS39_PECRecord, x -> x.incomplete ) and IsList( FS3\
+9_ProtoRecords ) then
+                                                                           ^^^\
+^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in scripts/stage2.g:294
+                pr := First( Reversed( FS39_ProtoRecords ), r -> Length( r.aut\
+reps ) = Length( FS39_PECRecord ) and
+                                       ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in scripts/stage2.g:320
+            FS39_PECRecord := []; FS39_ProtoRecord := fail; FS39_ProtoRecords \
+:= [];
+                                                            ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in scripts/stage2.g:403
+    if IsBound( FS39_ProtoRecords ) and IsList( FS39_ProtoRecords ) then
+                                                ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in scripts/stage2.g:404
+        FS39_ProtoRecord := First( Reversed( FS39_ProtoRecords ), r -> Length(\
+ r.autreps ) = Length( pec ) and
+                                             ^^^^^^^^^^^^^^^^^
+#I  outdata_smaller.g: Out(P) through a representation of degree 2187 instead of 6309 (|Out(P)| = 1934003081088)
+#I  FS38_LayerClosures: the layer action is not the full product GL(3,3) x GL(3,3) (layer_matrix.g, without Out(P)/O_3)
+#I  FS39_FlagClosures: table closures checked against the descent: the same 2 closures of orders [ 3, 24 ]
+#I  FS39_FlagClosures: |Out(P)| = 1934003081088, |O_3| = 43046721, layers of dimensions [ 3, 1, 1, 1 ], |Out(P)/O_3| = 44928: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (2157 ms)
+#I  FS39_FlagClosures: table closures checked against the descent: the same 2 closures of orders [ 3, 24 ]
+#I  FS39_FlagClosures: |Out(P)| = 1934003081088, |O_3| = 43046721, layers of dimensions [ 3, 1, 1, 1 ], |Out(P)/O_3| = 44928: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (502716 ms)
+#C r4c4.14062291 |P| = 6561, |Out(P)| = 1934003081088: one class [ 3, 24 ] (
+2173 ms), pc image [ 3, 24 ] (502732 ms): true
+#I  outdata_smaller.g: Out(P) through a representation of degree 972 instead of 2184 (|Out(P)| = 618880985948160)
+#I  FS38_LayerClosures: |Out(P)| = 618880985948160, |O_3| = 531441, Out/O_3 = GL(4,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (layer_matrix.g)
+#S rec(
+  cands := 1,
+  different := 0,
+  fail := 0,
+  groups := 1,
+  same := 1,
+  tcos := 2173,
+  tel := 502732 )
+#I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(2,3) (layer_matrix.g, without Out(P)/O_3)
+#I  FS39_FlagClosures: |Out(P)| = 3779136, |O_3| = 19683, layers of dimensions [ 1, 3 ], |Out(P)/O_3| = 192: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (147 ms)
+#I  FS39_FlagClosures: |Out(P)| = 3779136, |O_3| = 19683, layers of dimensions [ 1, 3 ], |Out(P)/O_3| = 192: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (142 ms)
+#C r4c5.17736 |P| = 729, |Out(P)| = 3779136: one class [ 3, 24 ] (
+147 ms), pc image [ 3, 24 ] (142 ms): true
+#S rec(
+  cands := 2,
+  different := 0,
+  fail := 0,
+  groups := 2,
+  same := 2,
+  tcos := 2320,
+  tel := 502874 )
+#I  FS38_LayerClosures: the layer action is not the full product GL(3,3) x GL(2,3) (layer_matrix.g, without Out(P)/O_3)
+#I  FS39_FlagClosures: |Out(P)| = 153055008, |O_3| = 1594323, layers of dimensions [ 1, 4 ], |Out(P)/O_3| = 96: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (386 ms)
+#I  FS39_FlagClosures: |Out(P)| = 153055008, |O_3| = 1594323, layers of dimensions [ 1, 4 ], |Out(P)/O_3| = 96: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (344 ms)
+#C r4c5.885 |P| = 6561, |Out(P)| = 153055008: one class [ 3, 24 ] (
+386 ms), pc image [ 3, 24 ] (345 ms): true
+#I  FS38_LayerClosures: the layer action is not the full product GL(3,3) x GL(2,3) (layer_matrix.g, without Out(P)/O_3)
+#I  You are calculating `Orbits' with a large set of seeds.
+#I  If you gave a domain and not seeds consider `OrbitsDomain' instead.
+#I  FS39_FlagClosures: |Out(P)| = 306110016, |O_3| = 1594323, layers of dimensions [ 1, 3, 1 ], |Out(P)/O_3| = 192: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 1 closures of Out(P) (314 ms)
+#I  You are calculating `Orbits' with a large set of seeds.
+#I  If you gave a domain and not seeds consider `OrbitsDomain' instead.
+#I  FS39_FlagClosures: |Out(P)| = 306110016, |O_3| = 1594323, layers of dimensions [ 1, 3, 1 ], |Out(P)/O_3| = 192: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 1 closures of Out(P) (379 ms)
+#C r4c5.885 |P| = 2187, |Out(P)| = 306110016: one class [ 3 ] (
+314 ms), pc image [ 3 ] (379 ms): true
+#S rec(
+  cands := 4,
+  different := 0,
+  fail := 0,
+  groups := 3,
+  same := 4,
+  tcos := 3020,
+  tel := 503598 )
+#I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(3,3) (layer_matrix.g, without Out(P)/O_3)
+#I  FS39_FlagClosures: table closures checked against the descent: the same 2 closures of orders [ 3, 24 ]
+#I  FS39_FlagClosures: |Out(P)| = 306110016, |O_3| = 1594323, layers of dimensions [ 2, 1, 1, 1 ], |Out(P)/O_3| = 192: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 1 closures of Out(P) (235 ms)
+#I  FS39_FlagClosures: table closures checked against the descent: the same 2 closures of orders [ 3, 24 ]
+#I  FS39_FlagClosures: |Out(P)| = 306110016, |O_3| = 1594323, layers of dimensions [ 2, 1, 1, 1 ], |Out(P)/O_3| = 192: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 1 closures of Out(P) (4649 ms)
+#C r4c5.1282 |P| = 6561, |Out(P)| = 306110016: one class [ 3 ] (
+236 ms), pc image [ 3 ] (4649 ms): true
+#I  FS38_LayerClosures: |Out(P)| = 10611813888, |O_3| = 19683, Out/O_3 = GL(3,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (layer_matrix.g)
+#S rec(
+  cands := 5,
+  different := 0,
+  fail := 0,
+  groups := 4,
+  same := 5,
+  tcos := 3256,
+  tel := 508247 )
+#I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(3,3) (layer_matrix.g, without Out(P)/O_3)
+#I  FS39_FlagClosures: table closures checked against the descent: the same 2 closures of orders [ 3, 24 ]
+#I  FS39_FlagClosures: |Out(P)| = 306110016, |O_3| = 1594323, layers of dimensions [ 2, 1, 1, 1 ], |Out(P)/O_3| = 192: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (222 ms)
+#I  FS39_FlagClosures: table closures checked against the descent: the same 2 closures of orders [ 3, 24 ]
+#I  FS39_FlagClosures: |Out(P)| = 306110016, |O_3| = 1594323, layers of dimensions [ 2, 1, 1, 1 ], |Out(P)/O_3| = 192: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (3701 ms)
+#C r4c5.18990 |P| = 6561, |Out(P)| = 306110016: one class [ 3, 24 ] (
+222 ms), pc image [ 3, 24 ] (3701 ms): true
+#I  FS38_LayerClosures: |Out(P)| = 10611813888, |O_3| = 19683, Out/O_3 = GL(3,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (layer_matrix.g)
+#S rec(
+  cands := 6,
+  different := 0,
+  fail := 0,
+  groups := 5,
+  same := 6,
+  tcos := 3478,
+  tel := 511948 )
+#I  FS38_LayerClosures: |Out(P)| = 10611813888, |O_3| = 19683, Out/O_3 = GL(3,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (layer_matrix.g)
+#I  FS38_LayerClosures: the layer action is not the full product GL(3,3) x GL(2,3) (layer_matrix.g, without Out(P)/O_3)
+#I  FS39_FlagClosures: |Out(P)| = 45349632, |O_3| = 19683, layers of dimensions [ 2, 3 ], |Out(P)/O_3| = 2304: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (186 ms)
+#I  FS39_FlagClosures: |Out(P)| = 45349632, |O_3| = 19683, layers of dimensions [ 2, 3 ], |Out(P)/O_3| = 2304: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (189 ms)
+#C r4c5.211 |P| = 729, |Out(P)| = 45349632: one class [ 3, 24 ] (
+186 ms), pc image [ 3, 24 ] (189 ms): true
+#S rec(
+  cands := 7,
+  different := 0,
+  fail := 0,
+  groups := 6,
+  same := 7,
+  tcos := 3664,
+  tel := 512137 )
+#I  FS38_LayerClosures: the layer action is not the full product GL(3,3) x GL(2,3) (layer_matrix.g, without Out(P)/O_3)
+#I  FS39_FlagClosures: |Out(P)| = 153055008, |O_3| = 1594323, layers of dimensions [ 1, 4 ], |Out(P)/O_3| = 96: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (240 ms)
+#I  FS39_FlagClosures: |Out(P)| = 153055008, |O_3| = 1594323, layers of dimensions [ 1, 4 ], |Out(P)/O_3| = 96: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (320 ms)
+#C r4c5.883 |P| = 6561, |Out(P)| = 153055008: one class [ 3, 24 ] (
+240 ms), pc image [ 3, 24 ] (320 ms): true
+#I  FS38_LayerClosures: the layer action is not the full product GL(1,3) x GL(4,3) (layer_matrix.g, without Out(P)/O_3)
+#I  FS39_FlagClosures: |Out(P)| = 11337408, |O_3| = 59049, layers of dimensions [ 1, 3, 1 ], |Out(P)/O_3| = 192: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 1 closures of Out(P) (203 ms)
+#I  FS39_FlagClosures: |Out(P)| = 11337408, |O_3| = 59049, layers of dimensions [ 1, 3, 1 ], |Out(P)/O_3| = 192: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 1 closures of Out(P) (361 ms)
+#C r4c5.883 |P| = 6561, |Out(P)| = 11337408: one class [ 3 ] (
+203 ms), pc image [ 3 ] (362 ms): true
+#I  FS38_LayerClosures: the layer action is not the full product GL(3,3) x GL(2,3) (layer_matrix.g, without Out(P)/O_3)
+#I  You are calculating `Orbits' with a large set of seeds.
+#I  If you gave a domain and not seeds consider `OrbitsDomain' instead.
+#I  FS39_FlagClosures: |Out(P)| = 306110016, |O_3| = 1594323, layers of dimensions [ 1, 3, 1 ], |Out(P)/O_3| = 192: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 1 closures of Out(P) (316 ms)
+#I  You are calculating `Orbits' with a large set of seeds.
+#I  If you gave a domain and not seeds consider `OrbitsDomain' instead.
+#I  FS39_FlagClosures: |Out(P)| = 306110016, |O_3| = 1594323, layers of dimensions [ 1, 3, 1 ], |Out(P)/O_3| = 192: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 1 closures of Out(P) (498 ms)
+#C r4c5.883 |P| = 2187, |Out(P)| = 306110016: one class [ 3 ] (
+316 ms), pc image [ 3 ] (498 ms): true
+#I  FS38_LayerClosures: the layer action is not the full product GL(1,3) x GL(4,3) (layer_matrix.g, without Out(P)/O_3)
+#I  FS39_FlagClosures: |Out(P)| = 50388480, |O_3| = 243, layers of dimensions [ 1, 4 ], |Out(P)/O_3| = 207360: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (12377 ms)
+#I  FS39_FlagClosures: |Out(P)| = 50388480, |O_3| = 243, layers of dimensions [ 1, 4 ], |Out(P)/O_3| = 207360: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (12043 ms)
+#C r4c5.883 |P| = 729, |Out(P)| = 50388480: one class [ 3, 24 ] (
+12388 ms), pc image [ 3, 24 ] (12046 ms): true
+#S rec(
+  cands := 11,
+  different := 0,
+  fail := 0,
+  groups := 7,
+  same := 11,
+  tcos := 16811,
+  tel := 525363 )
+#I  outdata_smaller.g: Out(P) through a representation of degree 2187 instead of 5910 (|Out(P)| = 23876581248)
+#I  FS38_LayerClosures: the layer action is not the full product GL(3,3) x GL(2,3) (layer_matrix.g, without Out(P)/O_3)
+#I  FS39_FlagClosures: table closures checked against the descent: the same 2 closures of orders [ 3, 24 ]
+#I  FS39_FlagClosures: |Out(P)| = 23876581248, |O_3| = 531441, layers of dimensions [ 3, 1, 1 ], |Out(P)/O_3| = 44928: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 1 closures of Out(P) (1124 ms)
+#I  FS39_FlagClosures: table closures checked against the descent: the same 2 closures of orders [ 3, 24 ]
+#I  FS39_FlagClosures: |Out(P)| = 23876581248, |O_3| = 531441, layers of dimensions [ 3, 1, 1 ], |Out(P)/O_3| = 44928: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 1 closures of Out(P) (18838 ms)
+#C r4c5.18167 |P| = 6561, |Out(P)| = 23876581248: one class [ 3 ] (
+1133 ms), pc image [ 3 ] (18844 ms): true
+#I  FS38_LayerClosures: |Out(P)| = 10611813888, |O_3| = 19683, Out/O_3 = GL(3,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (layer_matrix.g)
+#S rec(
+  cands := 12,
+  different := 0,
+  fail := 0,
+  groups := 8,
+  same := 12,
+  tcos := 17944,
+  tel := 544207 )
+#I  outdata_smaller.g: Out(P) through a representation of degree 2187 instead of 5910 (|Out(P)| = 23876581248)
+#I  FS38_LayerClosures: the layer action is not the full product GL(3,3) x GL(2,3) (layer_matrix.g, without Out(P)/O_3)
+#I  FS39_FlagClosures: table closures checked against the descent: the same 2 closures of orders [ 3, 24 ]
+#I  FS39_FlagClosures: |Out(P)| = 23876581248, |O_3| = 531441, layers of dimensions [ 3, 1, 1 ], |Out(P)/O_3| = 44928: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (1035 ms)
+#I  FS39_FlagClosures: table closures checked against the descent: the same 2 closures of orders [ 3, 24 ]
+#I  FS39_FlagClosures: |Out(P)| = 23876581248, |O_3| = 531441, layers of dimensions [ 3, 1, 1 ], |Out(P)/O_3| = 44928: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (1985 ms)
+#C r4c5.18074 |P| = 6561, |Out(P)| = 23876581248: one class [ 3, 24 ] (
+1050 ms), pc image [ 3, 24 ] (1996 ms): true
+#I  FS38_LayerClosures: |Out(P)| = 10611813888, |O_3| = 19683, Out/O_3 = GL(3,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (layer_matrix.g)
+#S rec(
+  cands := 13,
+  different := 0,
+  fail := 0,
+  groups := 9,
+  same := 13,
+  tcos := 18994,
+  tel := 546203 )
+#I  outdata_smaller.g: Out(P) through a representation of degree 1223 instead of 2421 (|Out(P)| = 208872332757504)
+#I  FS38_LayerClosures: the layer action is not the full product GL(3,3) x GL(3,3) (layer_matrix.g, without Out(P)/O_3)
+#I  FS39_FlagClosures: |Out(P)| = 208872332757504, |O_3| = 387420489, layers of dimensions [ 3, 3 ], |Out(P)/O_3| = 539136: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 1 closures of Out(P) (971 ms)
+#I  FS39_FlagClosures: |Out(P)| = 208872332757504, |O_3| = 387420489, layers of dimensions [ 3, 3 ], |Out(P)/O_3| = 539136: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 1 closures of Out(P) (525044 ms)
+#C r6c4.70 |P| = 6561, |Out(P)| = 208872332757504: one class [ 3 ] (
+975 ms), pc image [ 3 ] (525049 ms): true
+#I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(4,3) (layer_matrix.g, without Out(P)/O_3)
+#I  FS39_FlagClosures: table closures checked against the descent: the same 2 closures of orders [ 3, 24 ]
+#I  FS39_FlagClosures: |Out(P)| = 3673320192, |O_3| = 1594323, layers of dimensions [ 2, 1, 2, 1 ], |Out(P)/O_3| = 2304: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (525 ms)
+#I  FS39_FlagClosures: table closures checked against the descent: the same 2 closures of orders [ 3, 24 ]
+#I  FS39_FlagClosures: |Out(P)| = 3673320192, |O_3| = 1594323, layers of dimensions [ 2, 1, 2, 1 ], |Out(P)/O_3| = 2304: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (2393 ms)
+#C r6c4.70 |P| = 2187, |Out(P)| = 3673320192: one class [ 3, 24 ] (
+526 ms), pc image [ 3, 24 ] (2393 ms): true
+#I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(4,3) (layer_matrix.g, without Out(P)/O_3)
+#I  FS39_FlagClosures: table closures checked against the descent: the same 2 closures of orders [ 3, 24 ]
+#I  FS39_FlagClosures: |Out(P)| = 3673320192, |O_3| = 1594323, layers of dimensions [ 2, 1, 2, 1 ], |Out(P)/O_3| = 2304: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (387 ms)
+#I  FS39_FlagClosures: table closures checked against the descent: the same 2 closures of orders [ 3, 24 ]
+#I  FS39_FlagClosures: |Out(P)| = 3673320192, |O_3| = 1594323, layers of dimensions [ 2, 1, 2, 1 ], |Out(P)/O_3| = 2304: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (1592 ms)
+#C r6c4.70 |P| = 2187, |Out(P)| = 3673320192: one class [ 3, 24 ] (
+387 ms), pc image [ 3, 24 ] (1592 ms): true
+#I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(4,3) (layer_matrix.g, without Out(P)/O_3)
+#I  FS39_FlagClosures: table closures checked against the descent: the same 2 closures of orders [ 3, 24 ]
+#I  FS39_FlagClosures: |Out(P)| = 3673320192, |O_3| = 1594323, layers of dimensions [ 2, 1, 2, 1 ], |Out(P)/O_3| = 2304: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (389 ms)
+#I  FS39_FlagClosures: table closures checked against the descent: the same 2 closures of orders [ 3, 24 ]
+#I  FS39_FlagClosures: |Out(P)| = 3673320192, |O_3| = 1594323, layers of dimensions [ 2, 1, 2, 1 ], |Out(P)/O_3| = 2304: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (948 ms)
+#C r6c4.70 |P| = 2187, |Out(P)| = 3673320192: one class [ 3, 24 ] (
+389 ms), pc image [ 3, 24 ] (948 ms): true
+#S rec(
+  cands := 17,
+  different := 0,
+  fail := 0,
+  groups := 10,
+  same := 17,
+  tcos := 21271,
+  tel := 1076185 )
+#S final rec(
+  cands := 17,
+  different := 0,
+  fail := 0,
+  groups := 10,
+  same := 17,
+  tcos := 21271,
+  tel := 1076185 )

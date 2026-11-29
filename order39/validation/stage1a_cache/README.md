@@ -162,3 +162,43 @@ two files.
     code, u117), about -55%. B's units u98-u112 had means of 943-1307 ms.
 * This session: unit u2332 (parents 17825-17826, from 09:55 UTC) averaged 816 ms per group over its
   first 547 groups, against 1635 ms for u2333 (parents 17826-17828, old code), under a load of 9-15.
+
+## Item 3: kept candidates are not tested again (scripts/stage1a_keep.g, 29 November 2026)
+
+A timer profile of the code with items 1 and 2 (450 groups of r4c4 parents 17815, 17822 and 1083;
+789, 737 and 425 ms per group) put about half of the time into the wrapper of item 2 for
+presentations not seen before, and about a quarter into Aut(E). For a candidate E that the wrapper
+keeps, FS38_Cheap then made the same tests again (covering pairs, order test through the series,
+stability kernel, further radical test, the radical test in GL(E/Phi(E))); for a kept candidate read
+from the store of item 2 it also computed Aut(E) again.
+
+`scripts/stage1a_keep.g` (read by `scripts/stage1a.g` after `stage1a_cache.g`, switch FS39_KEEP_CACHE):
+
+* the wrapper records the kept candidate (the same object E);
+* while it is current, the tests of FS38_Cheap return their answers for a kept candidate at once;
+* AutomorphismGroupPGroup( E ) returns the record computed by the wrapper, or, for a candidate read
+  from the store, a record with |Aut(E)| (stored by the presentation of E) whose generators are
+  computed only when (R3') needs them (FS38_IsCharUnderAut).
+
+The candidate list, the reasons and the orders |Aut(E)| in the lines are the same.
+
+* A/B (`ab3_picks_off.g`, `ab3_picks_on.g`; `ab3_off.txt`, `ab3_on.txt`; the on-run used the draft of
+  the file, `keep_cache_draft.g` without the hooks marked (4)): the 430 groups of the picks r4c4 17815
+  (100), 17822 (100), 1083 (60), 27277 (40), r3c4 100 and 2000 (30 each), `known` (6), the 23 r4c5
+  groups with systems and 41 r3c5 survivors; 61 survivors in all. **0 lines different**. Time per
+  group 1062 -> 959 ms (-10%): 17815 -14%, 17822 -6%, 1083 -3%, 27277 0%, r3c4 -10% and -5%, `known`
+  -19%, r4c5 -13%, r3c5 survivors +8%.
+* The production file itself (`ab3_picks_prod.g`, `ab3_prod.txt`): 135 groups, 0 lines different from
+  `ab3_off.txt`.
+* With FS39_EC_VERIFY (`verify3.g`, `verify3.txt`; 274 groups, 33 survivors): every decision read from
+  the stores of item 2 computed again (2824), no difference, and the same 274 lines as `ab3_off.txt`.
+  83 kept candidates were recorded by the wrapper and 56 read from the store; for 3 of these (R3')
+  needed the generators of Aut(E).
+
+### Item 4 (not used)
+
+Aut(E) can be carried over from an earlier candidate with the same presentation (key1 of item 2)
+through the isomorphism of the canonical pcgs (`aut_transport_draft.g`). In `verify3.txt` every one
+of the 32 groups carried over was compared with the computed Aut(E) (order, image in GL(E/Phi(E)),
+the generators being automorphisms): no difference. But only 32 of 305 computations of Aut(E) could be
+saved, and the time on top of item 3 did not change measurably, so item 4 is not used.
