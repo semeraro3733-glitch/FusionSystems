@@ -1,0 +1,27 @@
+Direct products with systems: identification of the stored systems (ident_products.g; README.md), 29 November 2026.
+Notation as in the addendum (order38/addendum_v2, Section "Direct products", Table t:products38) and its factor tables
+(order38/addendum/tables/sys_factors.tex): W = C3 wr C3 = SmallGroup(81,7) with W_1..W_6 (realizable W_1, W_3, W_4, W_5;
+index-2 pairs W_1 < W_5, W_3 < W_4, W_2 < W_6); X = SmallGroup(81,8) with X_1 < X_2 (both exotic); Y = SmallGroup(81,9) with
+Y_1..Y_7 (realizable Y_1, Y_4, Y_5; Y_1 < Y_5 and two exotic pairs); B = SmallGroup(243,26) with B_1..B_7 (realizable B_1 by
+2F4(8), B_7 by PGU_3(8):2; the only inclusion of index 2 is F_B(PGU_3(8)) < B_7, where F_B(PGU_3(8)) does not satisfy
+O^3 = F).  Realizability by Proposition p:products of the addendum: a product or diagonal system is realizable if and only
+if its constituents are.  "#i x #j -> k": the product of the i-th system on the first factor and the j-th on the second
+(in the order of AllFusionSystems, printed in the .out files) is isomorphic to the stored system k (data/systems/<label>.g).
+
+r4c4.6981759 = X x B (parent 6561#528438, descendant 3): 15 systems (run1_6981759.out; also ../r4c4_6981759/).
+  Factor systems: X: #1 = X_1, #2 = X_2 (Gamma_3' of order 2); B: #1 = B_1, #2 = B_2, #3 = B_3, #4 = B_4, #5 = B_6,
+  #6 = B_5, #7 = B_7 (Gamma_3' of order 2 only for B_7).
+  14 products X_i x B_j and the diagonal (X_2 x B_7)_diag = stored 8; no further system.
+  Realizable: none (X_1, X_2 exotic).
+
+r4c4.6980491 = W x B (parent 6561#528391 = PSp_4(3) x PSL_3(19), descendant 3): 45 systems (run1b.out).
+  Factor systems: W: #1..#6 = W_1..W_6 (Gamma_3' of order 2 for W_4, W_5, W_6); B as above.
+  Products: #1 x #1..#7 -> 2, 1, 3, 6, 7, 4, 13; #2 x .. -> 5, 8, 10, 11, 12, 9, 14; #3 x .. -> 16, 15, 19, 17, 20, 18, 21;
+            #4 x .. -> 28, 27, 35, 37, 38, 36, 39; #5 x .. -> 25, 26, 32, 33, 34, 31, 42; #6 x .. -> 29, 30, 40, 43, 44, 41, 45.
+  Diagonals: (W_4 x B_7)_diag = 24, (W_5 x B_7)_diag = 22, (W_6 x B_7)_diag = 23.  No further system.
+  Realizable: the products W_i x B_j with i in {1,3,4,5}, j in {1,7} (stored 2, 13, 16, 21, 28, 39, 25, 42) and the diagonals
+  (W_4 x B_7)_diag, (W_5 x B_7)_diag (24, 22): 10 of 45.
+
+R4C4_6984357
+
+R4C5

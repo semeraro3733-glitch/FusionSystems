@@ -73,6 +73,12 @@ FSP_FactorData := function( G, Q )
 end;
 
 # a sorted list of the pieces of a description (the order of the essential subgroups is not fixed)
+FSP_LineKey := function( line )
+    local pos;
+    pos := PositionSublist( line, "; essentials: " );
+    if pos = fail then return [ line, [] ]; fi;
+    return [ line{ [ 1 .. pos - 1 ] }, SortedList( List( SplitString( line{ [ pos + 14 .. Length( line ) ] }, ";" ), NormalizedWhitespace ) ) ];
+end;
 FSP_DescKey := function( F )
     local line, pos;
     line := FS38_DescLine( FS38_Describe( F ) );
@@ -88,7 +94,8 @@ FSP_Identify := function( label, code )
     Read( Concatenation( "/home/user/fusionsystems/order39/data/systems/", label, ".g" ) );
     stored := List( FS39_SYSTEMS, r -> FS39_SystemFromData( S, r.data ) );
     Print( label, ": ", Length( stored ), " stored systems\n" );
-    keys := List( stored, FSP_DescKey );
+    # the keys of the stored systems from their stored descriptions (FS38_DescLine( FS38_Describe( F ) ) of Stage 2)
+    keys := List( FS39_SYSTEMS, r -> FSP_LineKey( r.desc ) );
     df := ShallowCopy( DirectFactorsOfGroup( S ) );
     SortBy( df, Size );
     Print( "  direct factors: ", List( df, IdGroup ), "\n" );

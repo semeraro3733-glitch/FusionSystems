@@ -1,0 +1,190 @@
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+ripts/layer_closures.g:100
+    if IsBound( FS39_LAYER_FLAGLIFT ) and FS39_LAYER_FLAGLIFT = true and IsBou\
+nd( FS39_FlagLift ) then
+                                          ^^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+ripts/layer_closures.g:101
+        cls := FS39_FlagLift( Mbar, R, nat, Kbars, tb );
+               ^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/scripts/r3a_rule.g:86
+        r := FS39_CheapPlain( S );
+             ^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/stage2.g:94
+        if not IsBound( FS39_ProtoRecords ) or not IsList( FS39_ProtoRecords )\
+ then FS39_ProtoRecords := []; fi;
+                                                           ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/stage2.g:94
+        if not IsBound( FS39_ProtoRecords ) or not IsList( FS39_ProtoRecords )\
+ then FS39_ProtoRecords := []; fi;
+                                                                              \
+      ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/stage2.g:95
+        Add( FS39_ProtoRecords, r );
+             ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/stage2.g:284
+    FS39_PECRecord := []; FS39_ProtoRecord := fail; FS39_ProtoRecords := [];
+                                                    ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/stage2.g:300
+               and ForAny( FS39_PECRecord, x -> x.incomplete ) and IsList( FS3\
+9_ProtoRecords ) then
+                                                                           ^^^\
+^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/stage2.g:301
+                pr := First( Reversed( FS39_ProtoRecords ), r -> Length( r.aut\
+reps ) = Length( FS39_PECRecord ) and
+                                       ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/stage2.g:327
+            FS39_PECRecord := []; FS39_ProtoRecord := fail; FS39_ProtoRecords \
+:= [];
+                                                            ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/stage2.g:410
+    if IsBound( FS39_ProtoRecords ) and IsList( FS39_ProtoRecords ) then
+                                                ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/stage2.g:411
+        FS39_ProtoRecord := First( Reversed( FS39_ProtoRecords ), r -> Length(\
+ r.autreps ) = Length( pec ) and
+                                             ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/r4c4_products/ident_products.g:95
+    stored := List( FS39_SYSTEMS, r -> FS39_SystemFromData( S, r.data ) );
+                    ^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/r4c4_products/ident_products.g:98
+    keys := List( FS39_SYSTEMS, r -> FSP_LineKey( r.desc ) );
+                  ^^^^^^^^^^^^
+r4c5.23618: 34 stored systems
+  direct factors: [ [ 27, 3 ], [ 729, 95 ] ]
+  systems on [ 27, 3 ]: 4, on [ 729, 95 ]: 7
+    [ 27, 3 ] #1: |Out_F(S)| = 4 (C2 x C2); essentials: 3^2 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; 3^2 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; |Gamma_3'| = 1
+    [ 27, 3 ] #2: |Out_F(S)| = 8 (D8); essentials: 3^2 [2 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; 3^2 [2 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; |Gamma_3'| = 1
+    [ 27, 3 ] #3: |Out_F(S)| = 8 (D8); essentials: 3^2 [2 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; |Gamma_3'| = 2
+    [ 27, 3 ] #4: |Out_F(S)| = 16 (QD16); essentials: 3^2 [4 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; |Gamma_3'| = 2
+    [ 729, 95 ] #1: |Out_F(S)| = 2 (C2); essentials: 3^2 [1 S-class(es), N:E=3, Out_F(E) = SL(2,3) of order 24]; 3^2 [1 S-class(es), N:E=3, Out_F(E) = SL(2,3) of order 24]; 3^2 [1 S-class(es), N:E=3, Out_F(E) = SL(2,3) of order 24]; |Gamma_3'| = 1
+    [ 729, 95 ] #2: |Out_F(S)| = 2 (C2); essentials: 3^2 [1 S-class(es), N:E=3, Out_F(E) = SL(2,3) of order 24]; 3^2 [1 S-class(es), N:E=3, Out_F(E) = SL(2,3) of order 24]; |Gamma_3'| = 1
+    [ 729, 95 ] #3: |Out_F(S)| = 2 (C2); essentials: 3^2 [1 S-class(es), N:E=3, Out_F(E) = SL(2,3) of order 24]; |Gamma_3'| = 1
+    [ 729, 95 ] #4: |Out_F(S)| = 4 (C2 x C2); essentials: 3^{1+2}_+ [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; 3^2 [2 S-class(es), N:E=3, Out_F(E) = SL(2,3) of order 24]; |Gamma_3'| = 1
+    [ 729, 95 ] #5: |Out_F(S)| = 4 (C2 x C2); essentials: 3^2 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; 3^2 [2 S-class(es), N:E=3, Out_F(E) = SL(2,3) of order 24]; |Gamma_3'| = 2
+    [ 729, 95 ] #6: |Out_F(S)| = 4 (C2 x C2); essentials: 3^2 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; |Gamma_3'| = 2
+    [ 729, 95 ] #7: |Out_F(S)| = 4 (C2 x C2); essentials: 3^2 [2 S-class(es), N:E=3, Out_F(E) = SL(2,3) of order 24]; |Gamma_3'| = 2
+  product #1 x #1: stored [ 1 ]
+  product #1 x #2: stored [ 2 ]
+  product #1 x #3: stored [ 3 ]
+  product #1 x #4: stored [ 4 ]
+  product #1 x #5: stored [ 5 ]
+  product #1 x #6: stored [ 6 ]
+  product #1 x #7: stored [ 7 ]
+  product #2 x #1: stored [ 11 ]
+  product #2 x #2: stored [ 12 ]
+  product #2 x #3: stored [ 14 ]
+  product #2 x #4: stored [ 20 ]
+  product #2 x #5: stored [  ]
+  product #2 x #6: stored [ 22 ]
+  product #2 x #7: stored [ 23 ]
+  product #3 x #1: stored [ 13 ]
+  product #3 x #2: stored [  ]
+  product #3 x #3: stored [  ]
+  product #3 x #4: stored [ 24 ]
+  product #3 x #5: stored [  ]
+  product #3 x #6: stored [ 26 ]
+  product #3 x #7: stored [ 27 ]
+  product #4 x #1: stored [ 17 ]
+  product #4 x #2: stored [ 18 ]
+  product #4 x #3: stored [  ]
+  product #4 x #4: stored [ 31 ]
+  product #4 x #5: stored [ 32 ]
+  product #4 x #6: stored [  ]
+  product #4 x #7: stored [ 34 ]
+  diagonal (#3 x #5)_diag: |Out_D(S)| = 16, contained in the product: true; stored [ 8 ]
+  diagonal (#3 x #6)_diag: |Out_D(S)| = 16, contained in the product: true; stored [ 9 ]
+  diagonal (#3 x #7)_diag: |Out_D(S)| = 16, contained in the product: true; stored [ 10 ]
+  diagonal (#4 x #5)_diag: |Out_D(S)| = 32, contained in the product: true; stored [ 28 ]
+  diagonal (#4 x #6)_diag: |Out_D(S)| = 32, contained in the product: true; stored [ 29 ]
+  diagonal (#4 x #7)_diag: |Out_D(S)| = 32, contained in the product: true; stored [ 30 ]
+  r4c5.23618: 22 products and 6 diagonal systems among the stored ones; each stored system matched at most once: true; not matched (further): [ 15, 16, 19, 21, 25, 33 ]
+r4c5.23620: 10 stored systems
+  direct factors: [ [ 27, 3 ], [ 729, 97 ] ]
+  systems on [ 27, 3 ]: 4, on [ 729, 97 ]: 2
+    [ 27, 3 ] #1: |Out_F(S)| = 4 (C2 x C2); essentials: 3^2 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; 3^2 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; |Gamma_3'| = 1
+    [ 27, 3 ] #2: |Out_F(S)| = 8 (D8); essentials: 3^2 [2 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; 3^2 [2 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; |Gamma_3'| = 1
+    [ 27, 3 ] #3: |Out_F(S)| = 8 (D8); essentials: 3^2 [2 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; |Gamma_3'| = 2
+    [ 27, 3 ] #4: |Out_F(S)| = 16 (QD16); essentials: 3^2 [4 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; |Gamma_3'| = 2
+    [ 729, 97 ] #1: |Out_F(S)| = 2 (C2); essentials: 3^2 [1 S-class(es), N:E=3, Out_F(E) = SL(2,3) of order 24]; |Gamma_3'| = 1
+    [ 729, 97 ] #2: |Out_F(S)| = 4 (C2 x C2); essentials: 3^2 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; |Gamma_3'| = 2
+  product #1 x #1: stored [ 1 ]
+  product #1 x #2: stored [ 2 ]
+  product #2 x #1: stored [  ]
+  product #2 x #2: stored [ 7 ]
+  product #3 x #1: stored [  ]
+  product #3 x #2: stored [  ]
+  product #4 x #1: stored [ 6 ]
+  product #4 x #2: stored [ 10 ]
+  diagonal (#3 x #2)_diag: |Out_D(S)| = 16, contained in the product: true; stored [ 3 ]
+  diagonal (#4 x #2)_diag: |Out_D(S)| = 32, contained in the product: true; stored [ 9 ]
+  r4c5.23620: 5 products and 2 diagonal systems among the stored ones; each stored system matched at most once: true; not matched (further): [ 4, 5, 8 ]
+r4c5.23622: 10 stored systems
+  direct factors: [ [ 27, 3 ], [ 729, 98 ] ]
+  systems on [ 27, 3 ]: 4, on [ 729, 98 ]: 2
+    [ 27, 3 ] #1: |Out_F(S)| = 4 (C2 x C2); essentials: 3^2 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; 3^2 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; |Gamma_3'| = 1
+    [ 27, 3 ] #2: |Out_F(S)| = 8 (D8); essentials: 3^2 [2 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; 3^2 [2 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; |Gamma_3'| = 1
+    [ 27, 3 ] #3: |Out_F(S)| = 8 (D8); essentials: 3^2 [2 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; |Gamma_3'| = 2
+    [ 27, 3 ] #4: |Out_F(S)| = 16 (QD16); essentials: 3^2 [4 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; |Gamma_3'| = 2
+    [ 729, 98 ] #1: |Out_F(S)| = 2 (C2); essentials: 3^2 [1 S-class(es), N:E=3, Out_F(E) = SL(2,3) of order 24]; |Gamma_3'| = 1
+    [ 729, 98 ] #2: |Out_F(S)| = 4 (C2 x C2); essentials: 3^2 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; |Gamma_3'| = 2
+  product #1 x #1: stored [ 1 ]
+  product #1 x #2: stored [ 2 ]
+  product #2 x #1: stored [ 4 ]
+  product #2 x #2: stored [ 7 ]
+  product #3 x #1: stored [ 5 ]
+  product #3 x #2: stored [  ]
+  product #4 x #1: stored [ 6 ]
+  product #4 x #2: stored [ 10 ]
+  diagonal (#3 x #2)_diag: |Out_D(S)| = 16, contained in the product: true; stored [ 3 ]
+  diagonal (#4 x #2)_diag: |Out_D(S)| = 32, contained in the product: true; stored [ 9 ]
+  r4c5.23622: 7 products and 2 diagonal systems among the stored ones; each stored system matched at most once: true; not matched (further): [ 8 ]
+r4c5.23638: 4 stored systems
+  direct factors: [ [ 27, 3 ], [ 729, 99 ] ]
+  systems on [ 27, 3 ]: 4, on [ 729, 99 ]: 1
+    [ 27, 3 ] #1: |Out_F(S)| = 4 (C2 x C2); essentials: 3^2 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; 3^2 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; |Gamma_3'| = 1
+    [ 27, 3 ] #2: |Out_F(S)| = 8 (D8); essentials: 3^2 [2 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; 3^2 [2 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; |Gamma_3'| = 1
+    [ 27, 3 ] #3: |Out_F(S)| = 8 (D8); essentials: 3^2 [2 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; |Gamma_3'| = 2
+    [ 27, 3 ] #4: |Out_F(S)| = 16 (QD16); essentials: 3^2 [4 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; |Gamma_3'| = 2
+    [ 729, 99 ] #1: |Out_F(S)| = 2 (C2); essentials: 3^2 [1 S-class(es), N:E=3, Out_F(E) = SL(2,3) of order 24]; |Gamma_3'| = 1
+  product #1 x #1: stored [ 1 ]
+  product #2 x #1: stored [  ]
+  product #3 x #1: stored [  ]
+  product #4 x #1: stored [  ]
+  r4c5.23638: 1 products and 0 diagonal systems among the stored ones; each stored system matched at most once: true; not matched (further): [ 2, 3, 4 ]
+r4c5.23640: 12 stored systems
+  direct factors: [ [ 27, 3 ], [ 729, 100 ] ]
+  systems on [ 27, 3 ]: 4, on [ 729, 100 ]: 3
+    [ 27, 3 ] #1: |Out_F(S)| = 4 (C2 x C2); essentials: 3^2 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; 3^2 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; |Gamma_3'| = 1
+    [ 27, 3 ] #2: |Out_F(S)| = 8 (D8); essentials: 3^2 [2 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; 3^2 [2 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; |Gamma_3'| = 1
+    [ 27, 3 ] #3: |Out_F(S)| = 8 (D8); essentials: 3^2 [2 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; |Gamma_3'| = 2
+    [ 27, 3 ] #4: |Out_F(S)| = 16 (QD16); essentials: 3^2 [4 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; |Gamma_3'| = 2
+    [ 729, 100 ] #1: |Out_F(S)| = 2 (C2); essentials: 3^2 [1 S-class(es), N:E=3, Out_F(E) = SL(2,3) of order 24]; 3^2 [1 S-class(es), N:E=3, Out_F(E) = SL(2,3) of order 24]; |Gamma_3'| = 1
+    [ 729, 100 ] #2: |Out_F(S)| = 2 (C2); essentials: 3^2 [1 S-class(es), N:E=3, Out_F(E) = SL(2,3) of order 24]; |Gamma_3'| = 1
+    [ 729, 100 ] #3: |Out_F(S)| = 2 (C2); essentials: 3^2 [1 S-class(es), N:E=3, Out_F(E) = SL(2,3) of order 24]; |Gamma_3'| = 1
+  product #1 x #1: stored [ 1 ]
+  product #1 x #2: stored [ 2 ]
+  product #1 x #3: stored [ 3 ]
+  product #2 x #1: stored [ 4 ]
+  product #2 x #2: stored [ 5 ]
+  product #2 x #3: stored [ 6 ]
+  product #3 x #1: stored [ 7 ]
+  product #3 x #2: stored [  ]
+  product #3 x #3: stored [ 9 ]
+  product #4 x #1: stored [  ]
+  product #4 x #2: stored [ 11 ]
+  product #4 x #3: stored [ 12 ]
+  r4c5.23640: 10 products and 0 diagonal systems among the stored ones; each stored system matched at most once: true; not matched (further): [ 8, 10 ]
