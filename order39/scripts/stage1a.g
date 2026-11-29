@@ -44,6 +44,10 @@ Read( FS39_Path( "scripts/r3a_rule.g" ) );
 # same lines (validation/stage1a_cache/).  Read after r3a_rule.g, which keeps autpgrp for its test.
 Read( FS39_Path( "scripts/stage1a_cache.g" ) );
 
+# item 3 of the caches (29 November 2026, 14:47 UTC): a kept candidate is not tested again
+# (validation/stage1a_cache/README.md); FS39_KEEP_CACHE := false switches it off
+Read( FS39_Path( "scripts/stage1a_keep.g" ) );
+
 FS39_RunStage1a := function( r, c, a, step, b, file )
     local fam, idx, S, res, t, line, old;
     fam := FS39_ReadFamily( r, c );
