@@ -167,6 +167,13 @@ end;
 # of the generators of its image in Aut(S)/O_3(Aut(S)); otherwise the order
 # and the abelian invariants (FS38_BorelKey).
 FS_Options.lazyBorels := true;
+# (29 November 2026) the subsystem restrictions of the Borel loop up to 256 choices of overgroup automizers
+# (package default 64). Above the bound the package skipped them and could fall back to the lattice of all
+# p'-subgroups of a large group: helper B's r4c4.436690, 436691, 436699, 436700 went over 6 GB that way, and
+# took 316-1045 s and about 0.5 GB with the bound 256. The restriction groups are the package's own bound,
+# so only the cost changes; the nine groups with systems give the same 90 systems (validation/subsystem_bound/).
+if not IsBound( FS39_SUBSYSTEM_BOUND ) then FS39_SUBSYSTEM_BOUND := 256; fi;
+FS_Options.subsystemBound := FS39_SUBSYSTEM_BOUND;
 FS39_BorelKey := function( b )
     local hash, a, x, e, G, ai;
     if IsBound( b.fmats ) then
