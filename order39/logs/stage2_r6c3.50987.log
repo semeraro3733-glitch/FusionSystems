@@ -1,0 +1,12 @@
+# Stage 2 for the group r6c3.50987 of order 3^9
+# 12 candidate essential subgroups from Stage 1a, orders [ 6561, 2187, 2187, 729, 729, 729, 729, 729, 729, 729, 729, 729 ]
+# pattern32.g: the candidates of orders [ 2187 ] are excluded by the fusion-pattern test; 11 candidates are left
+# U-test (scripts/utest.g): log_3 |Z(S)| > the sum of the bounds c over the S-classes of proto-essential subgroups (rec(
+classes := [ [ 6561, 1, 1 ], [ 2187, 1, 1 ] ],
+logPhiMeet := 0,
+logZ := 4,
+ok := true,
+reason := "log_3 |Z(S)| > the sum of the bounds c over the S-classes of proto-essential subgroups",
+total := 2 )): U <> 1 for every saturated F on S, so O_3(F) <> 1
+# 0 fusion systems (173562 ms)
+DONE
