@@ -23,3 +23,4 @@ seq=15 since=14 helper=B time=2026-11-28T22:56Z lines=55 sha=986f69c9b9f1250c re
   P S 48: Stage 2 results of 141158 and 141182 (k = 0, 0) computed by the main session; TIMEOUT here, see the I records
 seq=16 since=15 helper=B time=2026-11-29T07:00Z lines=60 sha=303cafa3f6e61cc0 records=58 new=58 compared=1 recorded=2026-11-29T07:10Z
   P S 78: Stage 2 result of 233157 (k = 0, 29 Nov 00:58 UTC) computed by the main session (memory limit here, see the I record); the other 117 Stage 1b survivors of u78 computed here
+seq=16 since=15 helper=C time=2026-11-29T07:00Z lines=78 sha=2a2db309c08a1d97 records=77 new=77 compared=0 recorded=2026-11-29T07:36Z
