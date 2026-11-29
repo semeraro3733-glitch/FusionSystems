@@ -9,7 +9,7 @@ F-class (if more than 1) and Out_F(E) with its order.
 
 usage: summary.py [DIR] > RESULTS.md
 """
-import os, re, sys
+import os, re, sys, glob
 
 def short(e):
     m = re.match(r'\s*(.*?) \[(\d+) S-class\(es\), N:E=(\d+), Out_F\(E\) = (.*) of order (\d+)\]\s*$', e)
@@ -33,14 +33,23 @@ def group_info(d, label):
         for line in open(f):
             w = line.rstrip('\n').split(';')
             names[w[0]] = '; '.join(w[1:])
-    for line in open(os.path.join(d, 'data', 'groups', fam + '.txt')):
-        w = line.rstrip('\n').split(';')
-        if w[0] == idx:
-            if idx in names:
-                return names[idx]
-            m = re.match(r'r(\d+)c(\d+)$', fam)
-            return 'rank %s, p-class %s; descendant number %s of SmallGroup(%s,%s)' % (m.group(1), m.group(2), w[3], w[1], w[2])
-    return ''
+    m = re.match(r'r(\d+)c(\d+)$', fam)
+    fg = os.path.join(d, 'data', 'groups', fam + '.txt')
+    if os.path.exists(fg):
+        for line in open(fg):
+            w = line.rstrip('\n').split(';')
+            if w[0] == idx:
+                if idx in names:
+                    return names[idx]
+                return 'rank %s, p-class %s; descendant number %s of SmallGroup(%s,%s)' % (m.group(1), m.group(2), w[3], w[1], w[2])
+    # a family still running: the code files of its units (index;6561;parent;number;code)
+    if m:
+        for fc in glob.glob(os.path.join(d, 'data', 'stage1a', fam, 'u*_codes.txt')):
+            for line in open(fc):
+                if line.startswith(idx + ';'):
+                    w = line.rstrip('\n').split(';')
+                    return 'rank %s, p-class %s; descendant number %s of SmallGroup(%s,%s)' % (m.group(1), m.group(2), w[3], w[1], w[2])
+    return names.get(idx, '')
 
 def main():
     d = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
@@ -52,7 +61,7 @@ def main():
     print('F-class if it is not 1 ("x2"), the structure of Out_F(E) and its order.  The generators of all')
     print('automizers are in `data/systems/<label>.g`.\n')
     lines = [line.rstrip('\n') for line in open(os.path.join(d, 'data', 'stage2.txt'))]
-    def section(sel):
+    def section(sel, lines=lines):
         total = 0; groups = 0
         for line in lines:
             w = line.split(';', 3)
@@ -77,6 +86,28 @@ def main():
     print('## The families of groups of order 3^9 which were treated\n')
     total, groups = section(lambda label: not label.startswith('known.'))
     print('Total: %d systems on %d groups of the families treated (see `README.md`).\n' % (total, groups))
+    # groups with systems in the families still running: their results go into data/stage2.txt
+    # (scripts/assemble.py) only when the family is finished, so they are taken from the Stage 2 logs here
+    have = set(line.split(';', 1)[0] for line in lines)
+    running = []
+    for f in sorted(glob.glob(os.path.join(d, 'logs', 'stage2_*_result.log'))):
+        if os.path.getsize(f) == 0:
+            continue
+        line = open(f).read().rstrip('\n').replace('\\\n', '')
+        w = line.split(';', 3)
+        if len(w) < 4 or w[0] in have or w[0].startswith('known.') or not re.match(r'(r\d+c\d+|q9302|pc2fibre)\.\d+$', w[0]):
+            continue
+        try:
+            if int(w[1]) == 0:
+                continue
+        except ValueError:
+            continue
+        running.append(line)
+    if running:
+        print('## Groups with systems in families still running\n')
+        print('From the Stage 2 logs (`logs/stage2_<label>_result.log`); these families are not finished yet.\n')
+        total, groups = section(lambda label: True, running)
+        print('Total so far: %d systems on %d groups.\n' % (total, groups))
     print('## Sylow 3-subgroups of known groups (outside these families)\n')
     total, groups = section(lambda label: label.startswith('known.'))
     print('Total: %d systems on %d groups.' % (total, groups))

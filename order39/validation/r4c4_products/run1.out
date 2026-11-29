@@ -1,0 +1,90 @@
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+ripts/layer_closures.g:100
+    if IsBound( FS39_LAYER_FLAGLIFT ) and FS39_LAYER_FLAGLIFT = true and IsBou\
+nd( FS39_FlagLift ) then
+                                          ^^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+ripts/layer_closures.g:101
+        cls := FS39_FlagLift( Mbar, R, nat, Kbars, tb );
+               ^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/scripts/r3a_rule.g:86
+        r := FS39_CheapPlain( S );
+             ^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/stage2.g:94
+        if not IsBound( FS39_ProtoRecords ) or not IsList( FS39_ProtoRecords )\
+ then FS39_ProtoRecords := []; fi;
+                                                           ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/stage2.g:94
+        if not IsBound( FS39_ProtoRecords ) or not IsList( FS39_ProtoRecords )\
+ then FS39_ProtoRecords := []; fi;
+                                                                              \
+      ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/stage2.g:95
+        Add( FS39_ProtoRecords, r );
+             ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/stage2.g:284
+    FS39_PECRecord := []; FS39_ProtoRecord := fail; FS39_ProtoRecords := [];
+                                                    ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/stage2.g:300
+               and ForAny( FS39_PECRecord, x -> x.incomplete ) and IsList( FS3\
+9_ProtoRecords ) then
+                                                                           ^^^\
+^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/stage2.g:301
+                pr := First( Reversed( FS39_ProtoRecords ), r -> Length( r.aut\
+reps ) = Length( FS39_PECRecord ) and
+                                       ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/stage2.g:327
+            FS39_PECRecord := []; FS39_ProtoRecord := fail; FS39_ProtoRecords \
+:= [];
+                                                            ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/stage2.g:410
+    if IsBound( FS39_ProtoRecords ) and IsList( FS39_ProtoRecords ) then
+                                                ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/stage2.g:411
+        FS39_ProtoRecord := First( Reversed( FS39_ProtoRecords ), r -> Length(\
+ r.autreps ) = Length( pec ) and
+                                             ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/r4c4_products/ident_products.g:89
+    stored := List( FS39_SYSTEMS, r -> FS39_SystemFromData( S, r.data ) );
+                    ^^^^^^^^^^^^
+r4c4.6981759: 15 stored systems
+  direct factors: [ [ 81, 8 ], [ 243, 26 ] ]
+  systems on [ 81, 8 ]: 2, on [ 243, 26 ]: 7
+    [ 81, 8 ] #1: |Out_F(S)| = 2 (C2); essentials: 3^2 [1 S-class(es), N:E=3, Out_F(E) = SL(2,3) of order 24]; |Gamma_3'| = 1
+    [ 81, 8 ] #2: |Out_F(S)| = 4 (C2 x C2); essentials: 3^2 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; |Gamma_3'| = 2
+    [ 243, 26 ] #1: |Out_F(S)| = 4 (C2 x C2); essentials: 9x9 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; 3^{1+2}_+ [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; 3^{1+2}_+ [2 S-class(es), N:E=3, Out_F(E) = SL(2,3) of order 24]; |Gamma_3'| = 1
+    [ 243, 26 ] #2: |Out_F(S)| = 4 (C2 x C2); essentials: 9x9 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; 3^{1+2}_+ [2 S-class(es), N:E=3, Out_F(E) = SL(2,3) of order 24]; 3^2 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; |Gamma_3'| = 1
+    [ 243, 26 ] #3: |Out_F(S)| = 4 (C2 x C2); essentials: 9x9 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; 3^2 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; |Gamma_3'| = 1
+    [ 243, 26 ] #4: |Out_F(S)| = 4 (C2 x C2); essentials: 9x9 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; 3^{1+2}_+ [2 S-class(es), N:E=3, Out_F(E) = SL(2,3) of order 24]; |Gamma_3'| = 1
+    [ 243, 26 ] #5: |Out_F(S)| = 4 (C2 x C2); essentials: 9x9 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; 3^{1+2}_+ [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; |Gamma_3'| = 1
+    [ 243, 26 ] #6: |Out_F(S)| = 4 (C2 x C2); essentials: 3^{1+2}_+ [2 S-class(es), N:E=3, Out_F(E) = SL(2,3) of order 24]; 3^2 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; |Gamma_3'| = 1
+    [ 243, 26 ] #7: |Out_F(S)| = 4 (C2 x C2); essentials: 3^2 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; |Gamma_3'| = 2
+  product #1 x #1: stored [ 2 ]
+  product #1 x #2: stored [ 1 ]
+  product #1 x #3: stored [ 4 ]
+  product #1 x #4: stored [ 3 ]
+  product #1 x #5: stored [ 6 ]
+  product #1 x #6: stored [ 5 ]
+  product #1 x #7: stored [ 7 ]
+  product #2 x #1: stored [ 9 ]
+  product #2 x #2: stored [ 10 ]
+  product #2 x #3: stored [ 12 ]
+  product #2 x #4: stored [ 13 ]
+  product #2 x #5: stored [ 14 ]
+  product #2 x #6: stored [ 11 ]
+  product #2 x #7: stored [ 15 ]
+  diagonal (#2 x #7)_diag: |Out_D(S)| = 8, contained in the product: true; stored [ 8 ]
+  r4c4.6981759: 14 products and 1 diagonal systems among the stored ones; each stored system matched at most once: true; not matched (further): [  ]
+r4c4.6980491: 45 stored systems

@@ -164,6 +164,145 @@ rank 4, p-class 5; descendant number 23 of SmallGroup(6561,798624)
 
 Total: 90 systems on 9 groups of the families treated (see `README.md`).
 
+## Groups with systems in families still running
+
+From the Stage 2 logs (`logs/stage2_<label>_result.log`); these families are not finished yet.
+
+### r4c4.6980491: 45 systems
+
+rank 4, p-class 4; descendant number 3 of SmallGroup(6561,528391)
+
+| no. | Out_F(S) | essential subgroups E (number of S-classes): Out_F(E) [order] |
+|-----|----------|------------------|
+| 1 | 8 (C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x GL(2,3) [96]; 3^8 (|Z|=81, cl 4, exp 9): C2 x C2 x S4 [96]; 3^7 (|Z|=9, cl 3, exp 9) (x2): C2 x SL(2,3) [48]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96]; 3^6 (|Z|=27, cl 3, exp 9) #479: C2 x GL(2,3) [96] |
+| 2 | 8 (C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x GL(2,3) [96]; 3^8 (|Z|=81, cl 4, exp 9): C2 x C2 x S4 [96]; 3^7 (|Z|=9, cl 3, exp 9): C2 x GL(2,3) [96]; 3^7 (|Z|=9, cl 3, exp 9) (x2): C2 x SL(2,3) [48]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96] |
+| 3 | 8 (C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x GL(2,3) [96]; 3^8 (|Z|=81, cl 4, exp 9): C2 x C2 x S4 [96]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96]; 3^6 (|Z|=27, cl 3, exp 9) #479: C2 x GL(2,3) [96] |
+| 4 | 8 (C2 x C2 x C2) | 3^8 (|Z|=81, cl 4, exp 9): C2 x C2 x S4 [96]; 3^7 (|Z|=9, cl 3, exp 9) (x2): C2 x SL(2,3) [48]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96]; 3^6 (|Z|=27, cl 3, exp 9) #479: C2 x GL(2,3) [96] |
+| 5 | 8 (C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x GL(2,3) [96]; 3^7 (|Z|=9, cl 3, exp 9): C2 x GL(2,3) [96]; 3^7 (|Z|=9, cl 3, exp 9) (x2): C2 x SL(2,3) [48]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96] |
+| 6 | 8 (C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x GL(2,3) [96]; 3^8 (|Z|=81, cl 4, exp 9): C2 x C2 x S4 [96]; 3^7 (|Z|=9, cl 3, exp 9) (x2): C2 x SL(2,3) [48]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96] |
+| 7 | 8 (C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x GL(2,3) [96]; 3^8 (|Z|=81, cl 4, exp 9): C2 x C2 x S4 [96]; 3^7 (|Z|=9, cl 3, exp 9): C2 x GL(2,3) [96]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96] |
+| 8 | 8 (C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x GL(2,3) [96]; 3^7 (|Z|=9, cl 3, exp 9) (x2): C2 x SL(2,3) [48]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96]; 3^6 (|Z|=27, cl 3, exp 9) #479: C2 x GL(2,3) [96] |
+| 9 | 8 (C2 x C2 x C2) | 3^7 (|Z|=9, cl 3, exp 9) (x2): C2 x SL(2,3) [48]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96]; 3^6 (|Z|=27, cl 3, exp 9) #479: C2 x GL(2,3) [96] |
+| 10 | 8 (C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x GL(2,3) [96]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96]; 3^6 (|Z|=27, cl 3, exp 9) #479: C2 x GL(2,3) [96] |
+| 11 | 8 (C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x GL(2,3) [96]; 3^7 (|Z|=9, cl 3, exp 9) (x2): C2 x SL(2,3) [48]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96] |
+| 12 | 8 (C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x GL(2,3) [96]; 3^7 (|Z|=9, cl 3, exp 9): C2 x GL(2,3) [96]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96] |
+| 13 | 8 (C2 x C2 x C2) | 3^8 (|Z|=81, cl 4, exp 9): C2 x C2 x S4 [96]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96]; 3^6 (|Z|=27, cl 3, exp 9) #479: C2 x GL(2,3) [96] |
+| 14 | 8 (C2 x C2 x C2) | 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96]; 3^6 (|Z|=27, cl 3, exp 9) #479: C2 x GL(2,3) [96] |
+| 15 | 8 (C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x GL(2,3) [96]; 3^8 (|Z|=81, cl 4, exp 9): C2 x C2 x S4 [96]; 3^8 (|Z|=9, cl 4, exp 9): C2 x C2 x SL(2,3) [96]; 3^7 (|Z|=9, cl 3, exp 9) (x2): C2 x SL(2,3) [48]; 3^6 (|Z|=27, cl 3, exp 9) #479: C2 x GL(2,3) [96] |
+| 16 | 8 (C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x GL(2,3) [96]; 3^8 (|Z|=81, cl 4, exp 9): C2 x C2 x S4 [96]; 3^8 (|Z|=9, cl 4, exp 9): C2 x C2 x SL(2,3) [96]; 3^7 (|Z|=9, cl 3, exp 9): C2 x GL(2,3) [96]; 3^7 (|Z|=9, cl 3, exp 9) (x2): C2 x SL(2,3) [48] |
+| 17 | 8 (C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x GL(2,3) [96]; 3^8 (|Z|=81, cl 4, exp 9): C2 x C2 x S4 [96]; 3^8 (|Z|=9, cl 4, exp 9): C2 x C2 x SL(2,3) [96]; 3^7 (|Z|=9, cl 3, exp 9) (x2): C2 x SL(2,3) [48] |
+| 18 | 8 (C2 x C2 x C2) | 3^8 (|Z|=81, cl 4, exp 9): C2 x C2 x S4 [96]; 3^8 (|Z|=9, cl 4, exp 9): C2 x C2 x SL(2,3) [96]; 3^7 (|Z|=9, cl 3, exp 9) (x2): C2 x SL(2,3) [48]; 3^6 (|Z|=27, cl 3, exp 9) #479: C2 x GL(2,3) [96] |
+| 19 | 8 (C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x GL(2,3) [96]; 3^8 (|Z|=81, cl 4, exp 9): C2 x C2 x S4 [96]; 3^8 (|Z|=9, cl 4, exp 9): C2 x C2 x SL(2,3) [96]; 3^6 (|Z|=27, cl 3, exp 9) #479: C2 x GL(2,3) [96] |
+| 20 | 8 (C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x GL(2,3) [96]; 3^8 (|Z|=81, cl 4, exp 9): C2 x C2 x S4 [96]; 3^8 (|Z|=9, cl 4, exp 9): C2 x C2 x SL(2,3) [96]; 3^7 (|Z|=9, cl 3, exp 9): C2 x GL(2,3) [96] |
+| 21 | 8 (C2 x C2 x C2) | 3^8 (|Z|=81, cl 4, exp 9): C2 x C2 x S4 [96]; 3^8 (|Z|=9, cl 4, exp 9): C2 x C2 x SL(2,3) [96]; 3^6 (|Z|=27, cl 3, exp 9) #479: C2 x GL(2,3) [96] |
+| 22 | 8 (C2 x C2 x C2) | 3^8 (|Z|=81, cl 4, exp 9): C2 x C2 x S4 [96]; 3^7 (|Z|=27, cl 4, exp 9): C2 x GL(2,3) [96]; 3^6 (|Z|=27, cl 3, exp 9) #479: C2 x GL(2,3) [96] |
+| 23 | 8 (C2 x C2 x C2) | 3^7 (|Z|=27, cl 4, exp 9): C2 x GL(2,3) [96]; 3^6 (|Z|=27, cl 3, exp 9) #479: C2 x GL(2,3) [96] |
+| 24 | 8 (C2 x C2 x C2) | 3^8 (|Z|=81, cl 4, exp 9): C2 x C2 x S4 [96]; 3^8 (|Z|=9, cl 4, exp 9): C2 x GL(2,3) [96]; 3^6 (|Z|=27, cl 3, exp 9) #479: C2 x GL(2,3) [96] |
+| 25 | 16 (C2 x C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x C2 x GL(2,3) [192]; 3^8 (|Z|=81, cl 4, exp 9): C2 x C2 x C2 x S4 [192]; 3^7 (|Z|=9, cl 3, exp 9): C2 x C2 x GL(2,3) [192]; 3^7 (|Z|=9, cl 3, exp 9) (x2): C2 x C2 x SL(2,3) [96]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x GL(2,3) [192] |
+| 26 | 16 (C2 x C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x C2 x GL(2,3) [192]; 3^8 (|Z|=81, cl 4, exp 9): C2 x C2 x C2 x S4 [192]; 3^7 (|Z|=9, cl 3, exp 9) (x2): C2 x C2 x SL(2,3) [96]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x GL(2,3) [192]; 3^6 (|Z|=27, cl 3, exp 9) #479: C2 x C2 x GL(2,3) [192] |
+| 27 | 16 (C2 x C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x C2 x GL(2,3) [192]; 3^8 (|Z|=81, cl 4, exp 9): C2 x C2 x C2 x S4 [192]; 3^8 (|Z|=9, cl 4, exp 9): C2 x C2 x GL(2,3) [192]; 3^7 (|Z|=9, cl 3, exp 9) (x2): C2 x C2 x SL(2,3) [96]; 3^6 (|Z|=27, cl 3, exp 9) #479: C2 x C2 x GL(2,3) [192] |
+| 28 | 16 (C2 x C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x C2 x GL(2,3) [192]; 3^8 (|Z|=81, cl 4, exp 9): C2 x C2 x C2 x S4 [192]; 3^8 (|Z|=9, cl 4, exp 9): C2 x C2 x GL(2,3) [192]; 3^7 (|Z|=9, cl 3, exp 9): C2 x C2 x GL(2,3) [192]; 3^7 (|Z|=9, cl 3, exp 9) (x2): C2 x C2 x SL(2,3) [96] |
+| 29 | 16 (C2 x C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x C2 x GL(2,3) [192]; 3^7 (|Z|=9, cl 3, exp 9): C2 x C2 x GL(2,3) [192]; 3^7 (|Z|=9, cl 3, exp 9) (x2): C2 x C2 x SL(2,3) [96]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x GL(2,3) [192] |
+| 30 | 16 (C2 x C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x C2 x GL(2,3) [192]; 3^7 (|Z|=9, cl 3, exp 9) (x2): C2 x C2 x SL(2,3) [96]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x GL(2,3) [192]; 3^6 (|Z|=27, cl 3, exp 9) #479: C2 x C2 x GL(2,3) [192] |
+| 31 | 16 (C2 x C2 x C2 x C2) | 3^8 (|Z|=81, cl 4, exp 9): C2 x C2 x C2 x S4 [192]; 3^7 (|Z|=9, cl 3, exp 9) (x2): C2 x C2 x SL(2,3) [96]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x GL(2,3) [192]; 3^6 (|Z|=27, cl 3, exp 9) #479: C2 x C2 x GL(2,3) [192] |
+| 32 | 16 (C2 x C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x C2 x GL(2,3) [192]; 3^8 (|Z|=81, cl 4, exp 9): C2 x C2 x C2 x S4 [192]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x GL(2,3) [192]; 3^6 (|Z|=27, cl 3, exp 9) #479: C2 x C2 x GL(2,3) [192] |
+| 33 | 16 (C2 x C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x C2 x GL(2,3) [192]; 3^8 (|Z|=81, cl 4, exp 9): C2 x C2 x C2 x S4 [192]; 3^7 (|Z|=9, cl 3, exp 9) (x2): C2 x C2 x SL(2,3) [96]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x GL(2,3) [192] |
+| 34 | 16 (C2 x C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x C2 x GL(2,3) [192]; 3^8 (|Z|=81, cl 4, exp 9): C2 x C2 x C2 x S4 [192]; 3^7 (|Z|=9, cl 3, exp 9): C2 x C2 x GL(2,3) [192]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x GL(2,3) [192] |
+| 35 | 16 (C2 x C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x C2 x GL(2,3) [192]; 3^8 (|Z|=81, cl 4, exp 9): C2 x C2 x C2 x S4 [192]; 3^8 (|Z|=9, cl 4, exp 9): C2 x C2 x GL(2,3) [192]; 3^6 (|Z|=27, cl 3, exp 9) #479: C2 x C2 x GL(2,3) [192] |
+| 36 | 16 (C2 x C2 x C2 x C2) | 3^8 (|Z|=81, cl 4, exp 9): C2 x C2 x C2 x S4 [192]; 3^8 (|Z|=9, cl 4, exp 9): C2 x C2 x GL(2,3) [192]; 3^7 (|Z|=9, cl 3, exp 9) (x2): C2 x C2 x SL(2,3) [96]; 3^6 (|Z|=27, cl 3, exp 9) #479: C2 x C2 x GL(2,3) [192] |
+| 37 | 16 (C2 x C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x C2 x GL(2,3) [192]; 3^8 (|Z|=81, cl 4, exp 9): C2 x C2 x C2 x S4 [192]; 3^8 (|Z|=9, cl 4, exp 9): C2 x C2 x GL(2,3) [192]; 3^7 (|Z|=9, cl 3, exp 9) (x2): C2 x C2 x SL(2,3) [96] |
+| 38 | 16 (C2 x C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x C2 x GL(2,3) [192]; 3^8 (|Z|=81, cl 4, exp 9): C2 x C2 x C2 x S4 [192]; 3^8 (|Z|=9, cl 4, exp 9): C2 x C2 x GL(2,3) [192]; 3^7 (|Z|=9, cl 3, exp 9): C2 x C2 x GL(2,3) [192] |
+| 39 | 16 (C2 x C2 x C2 x C2) | 3^8 (|Z|=81, cl 4, exp 9): C2 x C2 x C2 x S4 [192]; 3^8 (|Z|=9, cl 4, exp 9): C2 x C2 x GL(2,3) [192]; 3^6 (|Z|=27, cl 3, exp 9) #479: C2 x C2 x GL(2,3) [192] |
+| 40 | 16 (C2 x C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x C2 x GL(2,3) [192]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x GL(2,3) [192]; 3^6 (|Z|=27, cl 3, exp 9) #479: C2 x C2 x GL(2,3) [192] |
+| 41 | 16 (C2 x C2 x C2 x C2) | 3^7 (|Z|=9, cl 3, exp 9) (x2): C2 x C2 x SL(2,3) [96]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x GL(2,3) [192]; 3^6 (|Z|=27, cl 3, exp 9) #479: C2 x C2 x GL(2,3) [192] |
+| 42 | 16 (C2 x C2 x C2 x C2) | 3^8 (|Z|=81, cl 4, exp 9): C2 x C2 x C2 x S4 [192]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x GL(2,3) [192]; 3^6 (|Z|=27, cl 3, exp 9) #479: C2 x C2 x GL(2,3) [192] |
+| 43 | 16 (C2 x C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x C2 x GL(2,3) [192]; 3^7 (|Z|=9, cl 3, exp 9) (x2): C2 x C2 x SL(2,3) [96]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x GL(2,3) [192] |
+| 44 | 16 (C2 x C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x C2 x GL(2,3) [192]; 3^7 (|Z|=9, cl 3, exp 9): C2 x C2 x GL(2,3) [192]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x GL(2,3) [192] |
+| 45 | 16 (C2 x C2 x C2 x C2) | 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x GL(2,3) [192]; 3^6 (|Z|=27, cl 3, exp 9) #479: C2 x C2 x GL(2,3) [192] |
+
+### r4c4.6981759: 15 systems
+
+rank 4, p-class 4; descendant number 3 of SmallGroup(6561,528438)
+
+| no. | Out_F(S) | essential subgroups E (number of S-classes): Out_F(E) [order] |
+|-----|----------|------------------|
+| 1 | 8 (C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x GL(2,3) [96]; 3^7 (|Z|=9, cl 3, exp 9) (x2): C2 x SL(2,3) [48]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96]; 3^6 (|Z|=27, cl 3, exp 9) #480: C2 x GL(2,3) [96] |
+| 2 | 8 (C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x GL(2,3) [96]; 3^7 (|Z|=9, cl 3, exp 9): C2 x GL(2,3) [96]; 3^7 (|Z|=9, cl 3, exp 9) (x2): C2 x SL(2,3) [48]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96] |
+| 3 | 8 (C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x GL(2,3) [96]; 3^7 (|Z|=9, cl 3, exp 9) (x2): C2 x SL(2,3) [48]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96] |
+| 4 | 8 (C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x GL(2,3) [96]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96]; 3^6 (|Z|=27, cl 3, exp 9) #480: C2 x GL(2,3) [96] |
+| 5 | 8 (C2 x C2 x C2) | 3^7 (|Z|=9, cl 3, exp 9) (x2): C2 x SL(2,3) [48]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96]; 3^6 (|Z|=27, cl 3, exp 9) #480: C2 x GL(2,3) [96] |
+| 6 | 8 (C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x GL(2,3) [96]; 3^7 (|Z|=9, cl 3, exp 9): C2 x GL(2,3) [96]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96] |
+| 7 | 8 (C2 x C2 x C2) | 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96]; 3^6 (|Z|=27, cl 3, exp 9) #480: C2 x GL(2,3) [96] |
+| 8 | 8 (C2 x C2 x C2) | 3^7 (|Z|=27, cl 4, exp 9): C2 x GL(2,3) [96]; 3^6 (|Z|=27, cl 3, exp 9) #480: C2 x GL(2,3) [96] |
+| 9 | 16 (C2 x C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x C2 x GL(2,3) [192]; 3^7 (|Z|=9, cl 3, exp 9): C2 x C2 x GL(2,3) [192]; 3^7 (|Z|=9, cl 3, exp 9) (x2): C2 x C2 x SL(2,3) [96]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x GL(2,3) [192] |
+| 10 | 16 (C2 x C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x C2 x GL(2,3) [192]; 3^7 (|Z|=9, cl 3, exp 9) (x2): C2 x C2 x SL(2,3) [96]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x GL(2,3) [192]; 3^6 (|Z|=27, cl 3, exp 9) #480: C2 x C2 x GL(2,3) [192] |
+| 11 | 16 (C2 x C2 x C2 x C2) | 3^7 (|Z|=9, cl 3, exp 9) (x2): C2 x C2 x SL(2,3) [96]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x GL(2,3) [192]; 3^6 (|Z|=27, cl 3, exp 9) #480: C2 x C2 x GL(2,3) [192] |
+| 12 | 16 (C2 x C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x C2 x GL(2,3) [192]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x GL(2,3) [192]; 3^6 (|Z|=27, cl 3, exp 9) #480: C2 x C2 x GL(2,3) [192] |
+| 13 | 16 (C2 x C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x C2 x GL(2,3) [192]; 3^7 (|Z|=9, cl 3, exp 9) (x2): C2 x C2 x SL(2,3) [96]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x GL(2,3) [192] |
+| 14 | 16 (C2 x C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x C2 x GL(2,3) [192]; 3^7 (|Z|=9, cl 3, exp 9): C2 x C2 x GL(2,3) [192]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x GL(2,3) [192] |
+| 15 | 16 (C2 x C2 x C2 x C2) | 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x GL(2,3) [192]; 3^6 (|Z|=27, cl 3, exp 9) #480: C2 x C2 x GL(2,3) [192] |
+
+### r4c4.6984357: 52 systems
+
+rank 4, p-class 4; descendant number 37 of SmallGroup(6561,528472)
+
+| no. | Out_F(S) | essential subgroups E (number of S-classes): Out_F(E) [order] |
+|-----|----------|------------------|
+| 1 | 8 (C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x GL(2,3) [96]; 3^7 (|Z|=9, cl 3, exp 9): C2 x GL(2,3) [96]; 3^7 (|Z|=9, cl 3, exp 9) (x2): C2 x SL(2,3) [48]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96] |
+| 2 | 8 (C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x GL(2,3) [96]; 3^7 (|Z|=9, cl 3, exp 9) (x2): C2 x SL(2,3) [48]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96]; 3^6 (|Z|=27, cl 3, exp 9) #481: C2 x GL(2,3) [96] |
+| 3 | 8 (C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x GL(2,3) [96]; 3^7 (|Z|=9, cl 3, exp 9): C2 x GL(2,3) [96]; 3^7 (|Z|=9, cl 3, exp 9) (x2): C2 x SL(2,3) [48]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96] |
+| 4 | 8 (C2 x C2 x C2) | 3^7 (|Z|=9, cl 3, exp 9) (x2): C2 x SL(2,3) [48]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96]; 3^6 (|Z|=27, cl 3, exp 9) #481: C2 x GL(2,3) [96] |
+| 5 | 8 (C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x GL(2,3) [96]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96]; 3^6 (|Z|=27, cl 3, exp 9) #481: C2 x GL(2,3) [96] |
+| 6 | 8 (C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x GL(2,3) [96]; 3^7 (|Z|=9, cl 3, exp 9) (x2): C2 x SL(2,3) [48]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96]; 3^6 (|Z|=27, cl 3, exp 9) #481: C2 x GL(2,3) [96] |
+| 7 | 8 (C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x GL(2,3) [96]; 3^7 (|Z|=9, cl 3, exp 9): C2 x GL(2,3) [96]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96] |
+| 8 | 8 (C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x GL(2,3) [96]; 3^7 (|Z|=9, cl 3, exp 9) (x2): C2 x SL(2,3) [48]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96] |
+| 9 | 8 (C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x GL(2,3) [96]; 3^7 (|Z|=9, cl 3, exp 9) (x2): C2 x SL(2,3) [48]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96] |
+| 10 | 8 (C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x GL(2,3) [96]; 3^7 (|Z|=9, cl 3, exp 9): C2 x GL(2,3) [96]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96] |
+| 11 | 8 (C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x GL(2,3) [96]; 3^7 (|Z|=9, cl 3, exp 9) (x2): C2 x SL(2,3) [48]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96]; 3^6 (|Z|=27, cl 3, exp 9) #481: C2 x GL(2,3) [96] |
+| 12 | 8 (C2 x C2 x C2) | 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96]; 3^6 (|Z|=27, cl 3, exp 9) #481: C2 x GL(2,3) [96] |
+| 13 | 8 (C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x GL(2,3) [96]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96]; 3^6 (|Z|=27, cl 3, exp 9) #481: C2 x GL(2,3) [96] |
+| 14 | 8 (C2 x C2 x C2) | 3^7 (|Z|=9, cl 3, exp 9) (x2): C2 x SL(2,3) [48]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96]; 3^6 (|Z|=27, cl 3, exp 9) #481: C2 x GL(2,3) [96] |
+| 15 | 8 (C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x GL(2,3) [96]; 3^7 (|Z|=9, cl 3, exp 9): C2 x GL(2,3) [96]; 3^7 (|Z|=9, cl 3, exp 9) (x2): C2 x SL(2,3) [48]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96] |
+| 16 | 8 (C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x GL(2,3) [96]; 3^7 (|Z|=9, cl 3, exp 9): C2 x GL(2,3) [96]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96] |
+| 17 | 8 (C2 x C2 x C2) | 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96]; 3^6 (|Z|=27, cl 3, exp 9) #481: C2 x GL(2,3) [96] |
+| 18 | 8 (C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x GL(2,3) [96]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96]; 3^6 (|Z|=27, cl 3, exp 9) #481: C2 x GL(2,3) [96] |
+| 19 | 8 (C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x GL(2,3) [96]; 3^7 (|Z|=9, cl 3, exp 9) (x2): C2 x SL(2,3) [48]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96] |
+| 20 | 8 (C2 x C2 x C2) | 3^7 (|Z|=9, cl 3, exp 9) (x2): C2 x SL(2,3) [48]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96]; 3^6 (|Z|=27, cl 3, exp 9) #481: C2 x GL(2,3) [96] |
+| 21 | 8 (C2 x C2 x C2) | 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x SL(2,3) [96]; 3^6 (|Z|=27, cl 3, exp 9) #481: C2 x GL(2,3) [96] |
+| 22 | 8 (C2 x C2 x C2) | 3^7 (|Z|=27, cl 4, exp 9): C2 x GL(2,3) [96]; 3^7 (|Z|=27, cl 4, exp 9) (x2): C2 x SL(2,3) [48]; 3^6 (|Z|=27, cl 3, exp 9) #481: C2 x GL(2,3) [96] |
+| 23 | 8 (C2 x C2 x C2) | 3^7 (|Z|=27, cl 4, exp 9): C2 x GL(2,3) [96]; 3^6 (|Z|=27, cl 3, exp 9) #481: C2 x GL(2,3) [96] |
+| 24 | 8 (C2 x C2 x C2) | 3^7 (|Z|=27, cl 4, exp 9) (x2): C2 x SL(2,3) [48]; 3^6 (|Z|=27, cl 3, exp 9) #481: C2 x GL(2,3) [96] |
+| 25 | 16 (C2 x C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x C2 x GL(2,3) [192]; 3^8 (|Z|=9, cl 4, exp 9): C2 x C2 x GL(2,3) [192]; 3^7 (|Z|=9, cl 3, exp 9): C2 x C2 x GL(2,3) [192]; 3^7 (|Z|=9, cl 3, exp 9) (x2): C2 x C2 x SL(2,3) [96]; 3^7 (|Z|=27, cl 4, exp 9) (x2): C2 x C2 x SL(2,3) [96] |
+| 26 | 16 (C2 x C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x C2 x GL(2,3) [192]; 3^7 (|Z|=9, cl 3, exp 9) (x2): C2 x C2 x SL(2,3) [96]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x GL(2,3) [192]; 3^7 (|Z|=27, cl 4, exp 9) (x2): C2 x C2 x SL(2,3) [96]; 3^6 (|Z|=27, cl 3, exp 9) #481: C2 x C2 x GL(2,3) [192] |
+| 27 | 16 (C2 x C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x C2 x GL(2,3) [192]; 3^8 (|Z|=9, cl 4, exp 9): C2 x C2 x GL(2,3) [192]; 3^7 (|Z|=9, cl 3, exp 9) (x2): C2 x C2 x SL(2,3) [96]; 3^7 (|Z|=27, cl 4, exp 9) (x2): C2 x C2 x SL(2,3) [96]; 3^6 (|Z|=27, cl 3, exp 9) #481: C2 x C2 x GL(2,3) [192] |
+| 28 | 16 (C2 x C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x C2 x GL(2,3) [192]; 3^7 (|Z|=9, cl 3, exp 9): C2 x C2 x GL(2,3) [192]; 3^7 (|Z|=9, cl 3, exp 9) (x2): C2 x C2 x SL(2,3) [96]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x GL(2,3) [192]; 3^7 (|Z|=27, cl 4, exp 9) (x2): C2 x C2 x SL(2,3) [96] |
+| 29 | 16 (C2 x C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x C2 x GL(2,3) [192]; 3^8 (|Z|=9, cl 4, exp 9): C2 x C2 x GL(2,3) [192]; 3^7 (|Z|=9, cl 3, exp 9) (x2): C2 x C2 x SL(2,3) [96]; 3^7 (|Z|=27, cl 4, exp 9) (x2): C2 x C2 x SL(2,3) [96] |
+| 30 | 16 (C2 x C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x C2 x GL(2,3) [192]; 3^7 (|Z|=9, cl 3, exp 9): C2 x C2 x GL(2,3) [192]; 3^7 (|Z|=9, cl 3, exp 9) (x2): C2 x C2 x SL(2,3) [96]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x GL(2,3) [192] |
+| 31 | 16 (C2 x C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x C2 x GL(2,3) [192]; 3^7 (|Z|=9, cl 3, exp 9): C2 x C2 x GL(2,3) [192]; 3^7 (|Z|=9, cl 3, exp 9) (x2): C2 x C2 x SL(2,3) [96]; 3^7 (|Z|=27, cl 4, exp 9) (x2): C2 x C2 x SL(2,3) [96] |
+| 32 | 16 (C2 x C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x C2 x GL(2,3) [192]; 3^7 (|Z|=9, cl 3, exp 9): C2 x C2 x GL(2,3) [192]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x GL(2,3) [192]; 3^7 (|Z|=27, cl 4, exp 9) (x2): C2 x C2 x SL(2,3) [96] |
+| 33 | 16 (C2 x C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x C2 x GL(2,3) [192]; 3^7 (|Z|=9, cl 3, exp 9) (x2): C2 x C2 x SL(2,3) [96]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x GL(2,3) [192]; 3^7 (|Z|=27, cl 4, exp 9) (x2): C2 x C2 x SL(2,3) [96] |
+| 34 | 16 (C2 x C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x C2 x GL(2,3) [192]; 3^8 (|Z|=9, cl 4, exp 9): C2 x C2 x GL(2,3) [192]; 3^7 (|Z|=9, cl 3, exp 9): C2 x C2 x GL(2,3) [192]; 3^7 (|Z|=27, cl 4, exp 9) (x2): C2 x C2 x SL(2,3) [96] |
+| 35 | 16 (C2 x C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x C2 x GL(2,3) [192]; 3^7 (|Z|=9, cl 3, exp 9) (x2): C2 x C2 x SL(2,3) [96]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x GL(2,3) [192]; 3^6 (|Z|=27, cl 3, exp 9) #481: C2 x C2 x GL(2,3) [192] |
+| 36 | 16 (C2 x C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x C2 x GL(2,3) [192]; 3^7 (|Z|=9, cl 3, exp 9) (x2): C2 x C2 x SL(2,3) [96]; 3^7 (|Z|=27, cl 4, exp 9) (x2): C2 x C2 x SL(2,3) [96]; 3^6 (|Z|=27, cl 3, exp 9) #481: C2 x C2 x GL(2,3) [192] |
+| 37 | 16 (C2 x C2 x C2 x C2) | 3^7 (|Z|=9, cl 3, exp 9) (x2): C2 x C2 x SL(2,3) [96]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x GL(2,3) [192]; 3^7 (|Z|=27, cl 4, exp 9) (x2): C2 x C2 x SL(2,3) [96]; 3^6 (|Z|=27, cl 3, exp 9) #481: C2 x C2 x GL(2,3) [192] |
+| 38 | 16 (C2 x C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x C2 x GL(2,3) [192]; 3^8 (|Z|=9, cl 4, exp 9): C2 x C2 x GL(2,3) [192]; 3^7 (|Z|=27, cl 4, exp 9) (x2): C2 x C2 x SL(2,3) [96]; 3^6 (|Z|=27, cl 3, exp 9) #481: C2 x C2 x GL(2,3) [192] |
+| 39 | 16 (C2 x C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x C2 x GL(2,3) [192]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x GL(2,3) [192]; 3^7 (|Z|=27, cl 4, exp 9) (x2): C2 x C2 x SL(2,3) [96]; 3^6 (|Z|=27, cl 3, exp 9) #481: C2 x C2 x GL(2,3) [192] |
+| 40 | 16 (C2 x C2 x C2 x C2) | 3^8 (|Z|=9, cl 4, exp 9): C2 x C2 x GL(2,3) [192]; 3^7 (|Z|=9, cl 3, exp 9) (x2): C2 x C2 x SL(2,3) [96]; 3^7 (|Z|=27, cl 4, exp 9) (x2): C2 x C2 x SL(2,3) [96]; 3^6 (|Z|=27, cl 3, exp 9) #481: C2 x C2 x GL(2,3) [192] |
+| 41 | 16 (C2 x C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x C2 x GL(2,3) [192]; 3^7 (|Z|=9, cl 3, exp 9) (x2): C2 x C2 x SL(2,3) [96]; 3^7 (|Z|=27, cl 4, exp 9) (x2): C2 x C2 x SL(2,3) [96] |
+| 42 | 16 (C2 x C2 x C2 x C2) | 3^8 (|Z|=9, cl 4, exp 9): C2 x C2 x GL(2,3) [192]; 3^7 (|Z|=27, cl 4, exp 9) (x2): C2 x C2 x SL(2,3) [96]; 3^6 (|Z|=27, cl 3, exp 9) #481: C2 x C2 x GL(2,3) [192] |
+| 43 | 16 (C2 x C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x C2 x GL(2,3) [192]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x GL(2,3) [192]; 3^6 (|Z|=27, cl 3, exp 9) #481: C2 x C2 x GL(2,3) [192] |
+| 44 | 16 (C2 x C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x C2 x GL(2,3) [192]; 3^7 (|Z|=9, cl 3, exp 9) (x2): C2 x C2 x SL(2,3) [96]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x GL(2,3) [192] |
+| 45 | 16 (C2 x C2 x C2 x C2) | 3^7 (|Z|=9, cl 3, exp 9) (x2): C2 x C2 x SL(2,3) [96]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x GL(2,3) [192]; 3^6 (|Z|=27, cl 3, exp 9) #481: C2 x C2 x GL(2,3) [192] |
+| 46 | 16 (C2 x C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x C2 x GL(2,3) [192]; 3^7 (|Z|=9, cl 3, exp 9): C2 x C2 x GL(2,3) [192]; 3^7 (|Z|=27, cl 4, exp 9) (x2): C2 x C2 x SL(2,3) [96] |
+| 47 | 16 (C2 x C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x C2 x GL(2,3) [192]; 3^7 (|Z|=9, cl 3, exp 9): C2 x C2 x GL(2,3) [192]; 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x GL(2,3) [192] |
+| 48 | 16 (C2 x C2 x C2 x C2) | 3^7 (|Z|=9, cl 3, exp 9) (x2): C2 x C2 x SL(2,3) [96]; 3^7 (|Z|=27, cl 4, exp 9) (x2): C2 x C2 x SL(2,3) [96]; 3^6 (|Z|=27, cl 3, exp 9) #481: C2 x C2 x GL(2,3) [192] |
+| 49 | 16 (C2 x C2 x C2 x C2) | 3^8 (|Z|=243, cl 3, exp 9): C2 x C2 x GL(2,3) [192]; 3^7 (|Z|=27, cl 4, exp 9) (x2): C2 x C2 x SL(2,3) [96]; 3^6 (|Z|=27, cl 3, exp 9) #481: C2 x C2 x GL(2,3) [192] |
+| 50 | 16 (C2 x C2 x C2 x C2) | 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x GL(2,3) [192]; 3^7 (|Z|=27, cl 4, exp 9) (x2): C2 x C2 x SL(2,3) [96]; 3^6 (|Z|=27, cl 3, exp 9) #481: C2 x C2 x GL(2,3) [192] |
+| 51 | 16 (C2 x C2 x C2 x C2) | 3^7 (|Z|=27, cl 4, exp 9) (x2): C2 x C2 x SL(2,3) [96]; 3^6 (|Z|=27, cl 3, exp 9) #481: C2 x C2 x GL(2,3) [192] |
+| 52 | 16 (C2 x C2 x C2 x C2) | 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x GL(2,3) [192]; 3^6 (|Z|=27, cl 3, exp 9) #481: C2 x C2 x GL(2,3) [192] |
+
+Total so far: 112 systems on 3 groups.
+
 ## Sylow 3-subgroups of known groups (outside these families)
 
 ### known.1: 3 systems

@@ -35,6 +35,8 @@ for f in campaign3.log campaign3_done.txt family_runs.txt stage1a_done.txt stage
 done
 for f in order39/logs/units_*.log; do [ -f "$f" ] && cp "$f" order39/logs/snapshot/; done
 python3 order39/scripts/progress.py --update-readme > /dev/null
+# RESULTS.md (from data/stage2.txt, and for the families still running from the Stage 2 logs)
+python3 order39/scripts/summary.py order39 > order39/RESULTS.md.tmp && mv order39/RESULTS.md.tmp order39/RESULTS.md
 for f in order39/logs/imported_units.txt order39/logs/verify_units.txt order39/logs/verify_reported.txt order39/logs/rerun_incomplete.txt; do [ -f "$f" ] && git add -f "$f"; done
 # the results replaced by a rerun (scripts/rerun_incomplete.sh), and the checks
 [ -d order39/logs/superseded ] && git add order39/logs/superseded
