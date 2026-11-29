@@ -187,7 +187,7 @@ def main():
             elif d2 < s1b: state = 'Stage 2 running'
             else: state = 'finished'
             state += ' (groups written down directly)'
-        elif '2 ' + fam in done: state = 'finished'
+        elif '2 ' + fam in done: state = 'finished' if d2 >= s1b else 'Stage 2: %d of %d groups left' % (s1b - d2, s1b)
         elif '1a ' + fam in done: state = 'Stage 1b/2 running'
         elif t1 > 0 and t1 >= n - nex: state = 'Stage 1a done (all units), Stage 1b/2 running'
         elif t1 > 0: state = 'Stage 1a running (%.1f%%)' % (100.0 * t1 / (n - nex))
