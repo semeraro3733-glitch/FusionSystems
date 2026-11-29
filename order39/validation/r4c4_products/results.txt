@@ -44,16 +44,30 @@ because StructureDescription named some automizers differently, e.g. "SL(2,3) x 
   order 2 for #5, #6, #7.
   M_97, M_98: #1 = V with SL(2,3), Out C2; #2 = V with GL(2,3), Out C2 x C2 (Gamma_3' of order 2).  M_99: one system (V with
   SL(2,3)).  M_100: three systems (V_1, V_2; V_1; V_2, each with SL(2,3), Out C2; Gamma_3' trivial).  These agree with the
-  table of the maximal class groups in the 3^8 report.  For the analogous groups of order 3^8 (6561#2223-2226) the report
-  proves the systems exotic; that M_97, ..., M_100 carry only exotic systems is presumably shown in the same way (to be
-  checked against [PS]).
+  table of the maximal class groups in the 3^8 report.  The systems on M_97, ..., M_100 are exotic, by the argument of the
+  3^8 report for 6561#2223-2226 (paragraph "Exotic systems" of the section on 6561#2221):
+  * A group G realizing such a system, with O_{3'}(G) = 1, is almost simple, L <= G <= Aut(L), with |S : S cap L| <= 3.
+    (S has rank 2, so E(G) has at most two components, and two would force S abelian.)
+  * If S <= L, then L is simple with a non-abelian Sylow 3-subgroup of order 3^6 and rank 2. That leaves PSL_3(q)
+    (3^3 || q - 1), PSU_3(q) (3^3 || q + 1) and 3D4(q) (9 || q^2 - 1), whose Sylow 3-subgroup is M_95, not M_k.
+  * If |S : S cap L| = 3, then S cap L has order 3^5 and rank at most 2. L is G_2(q) (9 || q -+ 1) or 2F4(8)
+    (Sylow 3-subgroup SmallGroup(243,26)); alternating and sporadic groups and groups in characteristic 3 have larger
+    rank, and abelian or cyclic Sylow 3-subgroups do not fit.  Out(L) is cyclic for these L, so O^3(G) = L.  But
+    O^3(F) = F gives S <= O^3(G), a contradiction.
+  (This uses the classification of the finite simple groups, as the 3^8 report does; to be compared with [PS].)
+  So the realizable systems on these five groups are those of r4c5.23618 listed below, and none on the other four.
   r4c5.23618 = UT_3(3) x M_95: 34 = 28 products + 6 diagonals (E_3 and E_4 with #5, #6, #7 = stored 8, 9, 10 and 28, 29, 30).
     Products #1 x #1..#7 -> 1..7; #2 x .. -> 11, 12, 14, 20, 21, 22, 23; #3 x .. -> 13, 15, 16, 24, 25, 26, 27;
     #4 x .. -> 17, 18, 19, 31, 32, 33, 34.
     Realizable: E_i x {#1, #4, #5} (12) and (E_3 x #5)_diag = 8, (E_4 x #5)_diag = 28: 14 of 34.
   r4c5.23620 = UT_3(3) x M_97: 10 = 8 products + 2 diagonals ((E_3 x #2)_diag = 3, (E_4 x #2)_diag = 9).
-    Products #1 x #1, #2 -> 1, 2; #2 x .. -> 4, 7; #3 x .. -> 5, 8; #4 x .. -> 6, 10.  Realizable as the constituents on M_97.
-  r4c5.23622 = UT_3(3) x M_98: 10 = 8 products + 2 diagonals, with the same numbers as for r4c5.23620.
-  r4c5.23638 = UT_3(3) x M_99: 4 products (#i x #1 -> i).
-  r4c5.23640 = UT_3(3) x M_100: 12 products (#i x #j -> 3(i-1) + j).
+    Products #1 x #1, #2 -> 1, 2; #2 x .. -> 4, 7; #3 x .. -> 5, 8; #4 x .. -> 6, 10.  Realizable: none.
+  r4c5.23622 = UT_3(3) x M_98: 10 = 8 products + 2 diagonals, with the same numbers as for r4c5.23620.  Realizable: none.
+  r4c5.23638 = UT_3(3) x M_99: 4 products (#i x #1 -> i).  Realizable: none.
+  r4c5.23640 = UT_3(3) x M_100: 12 products (#i x #j -> 3(i-1) + j).  Realizable: none.
   No further system on any of the five groups.
+
+Summary (products / diagonal / total / realizable): r4c4.6980491 W x B 42/3/45/10, r4c4.6981759 X x B 14/1/15/0,
+r4c4.6984357 Y x B 49/3/52/7; r4c5.23618 UT_3(3) x M_95 28/6/34/14, r4c5.23620 UT_3(3) x M_97 8/2/10/0, r4c5.23622
+UT_3(3) x M_98 8/2/10/0, r4c5.23638 UT_3(3) x M_99 4/0/4/0, r4c5.23640 UT_3(3) x M_100 12/0/12/0.  In all 182 systems,
+31 realizable and 151 exotic; none other than products and diagonal systems.
