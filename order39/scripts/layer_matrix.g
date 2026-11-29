@@ -117,12 +117,14 @@ FS38_LayerClosures := function( S, P )
     if tn <> xb then Error( "FS38_LayerClosures (layer_matrix.g): the image of t is not its matrix" ); fi;
     t1 := ImmutableMatrix( F, tn{[ 1 .. k ]}{[ 1 .. k ]} );
     t2 := ImmutableMatrix( F, tn{[ k + 1 .. n ]}{[ k + 1 .. n ]} );
+    Info( InfoFusionSystems, 2, "layer_matrix.g: full product GL(", k, ",3) x GL(", n - k, ",3), |O_3| = ", Size( R ), "; the closures of the product next" );
     Kbars := [];
     for Kgens in CC_ProductClosures( 3, k, n - k, t1, t2 ) do
         Kb := Group( Kgens, One( Prod ) );
         if not xb in Kb then Error( "xbar not in the closure" ); fi;
         Add( Kbars, Kb );
     od;
+    Info( InfoFusionSystems, 2, "layer_matrix.g: ", Length( Kbars ), " closures of the product of orders ", List( Kbars, Size ), "; the lift next" );
     if IsBound( FS39_LAYER_FLAGLIFT ) and FS39_LAYER_FLAGLIFT = true and IsBound( FS39_FlagLift ) then
         cls := FS39_FlagLift( Mbar, R, nat, Kbars, tb );
     else
