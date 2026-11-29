@@ -1,0 +1,95 @@
+# r6c3.52915 with FS39_FLAG_TABLES5 and FS39_FLAG_DEDUP_ORIGIN (scripts/flag_closures.g as installed at 22:18 UTC on 29 Nov 2026),
+# run in a scratch directory (FS39_DIR with its own logs; data read only), FS39_FLAG_DEBUG, Info level 2, 21:59-22:41 UTC.
+# The production run of 52915 (old code: descent in the image GL(5,3) x GL(1,3)^2) is the check of the dimension-5 closures.
+# Result: r6c3.52915;0;2079072;
+
+#I  candidate of order 2187 with Out_S(P) = 3^2: the Jordan types [ [ 4, 0, 1 ], [ 5, 1, 0 ], [ 2, 1, 1 ], [ 2, 1, 1 ] ] on P/Phi(P) of the subgroups of order 3 of Out_S(P) admit no group with a strongly 3-embedded subgroup (pattern32.g): no automizer candidate
+#I  5 S-classes of S-centric candidates, 5 pass the tests not requiring Aut(P) (8 ms)
+#I  5 S-classes after the closure (6390 ms)
+#I  5 Aut(S)-classes, of which 0 are not closed under Aut(S) (6407 ms)
+#I  5 Aut(S)-classes and 5 S-classes of proto-essential subgroups (6434 ms)
+#I  5 Aut(S)-classes of proto-essential subgroups of orders [ 6561, 6561, 2187, 6561, 2187 ] (7707 ms)
+#I  outdata_smaller.g: Out(P) through a representation of degree 974 instead of 3156 (|Out(P)| = 154720246487040)
+#I  FS38_LayerClosures: the layer action is not the full product GL(4,3) x GL(2,3) (layer_matrix.g, without Out(P)/O_3)
+#FLAG PCore, 17 generators (1 ms, [ "VmRSS:\t  294388 kB" ])
+#FLAG matrices of R (6 ms, [ "VmRSS:\t  294388 kB" ])
+#FLAG flag of dimensions [ 4, 2 ] (7 ms, [ "VmRSS:\t  294388 kB" ])
+#FLAG image of order 97044480 (13 ms, [ "VmRSS:\t  294388 kB" ])
+#FLAG psi (14 ms, [ "VmRSS:\t  294388 kB" ])
+#FLAG ImageElm( psi, t ) (18 ms, [ "VmRSS:\t  294388 kB" ])
+#FLAG table closures: true (23 ms, [ "VmRSS:\t  294388 kB" ])
+#I  FS39_FlagClosures: table closures checked against the descent: the same 2 closures of orders [ 3, 24 ]
+#FLAG closures of the image of orders [ 3, 24 ] (81453 ms, 
+#FLAG lift: |A| = 148769467776, |C_A(t)| = 5509980288, 
+#FLAG lift: Kbar of order 24, |D| = 8, |R : C_R(Dt)| = 729, bound 100000000
+#FLAG lift: 1 complements by the coset method, 
+#FLAG lifted: 1 (81838 ms, [ "VmRSS:\t  322060 kB" ])
+#FLAG centralizer of t in Out(P) (81844 ms, [ "VmRSS:\t  322060 kB" ])
+#FLAG conjugates removed (81845 ms, [ "VmRSS:\t  322060 kB" ])
+#I  FS39_FlagClosures: |Out(P)| = 154720246487040, |O_3| = 1594323, layers of dimensions [ 4, 2 ], |Out(P)/O_3| = 97044480: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (81845 ms)
+#I  automizer candidates for |P| = 6561: 2 closures from the look-up table (82122 ms)
+#I  proto-essential of order 6561: 2 classes of automizer candidates (122533 ms)
+#I  outdata_smaller.g: Out(P) through a representation of degree 2187 instead of 5829 (|Out(P)| = 40943154667125934080)
+#I  FS38_LayerClosures: the layer action is not the full product GL(5,3) x GL(2,3) (layer_matrix.g, without Out(P)/O_3)
+#FLAG PCore, 21 generators (4 ms, [ "VmRSS:\t  369676 kB" ])
+#FLAG matrices of R (14 ms, [ "VmRSS:\t  369676 kB" ])
+#FLAG flag of dimensions [ 5, 1, 1 ] (15 ms, [ "VmRSS:\t  369676 kB" ])
+#FLAG image of order 951132948480 (87 ms, [ "VmRSS:\t  369676 kB" ])
+#FLAG psi (88 ms, [ "VmRSS:\t  369676 kB" ])
+#FLAG ImageElm( psi, t ) (272 ms, [ "VmRSS:\t  369676 kB" ])
+#FLAG table closures: true (360 ms, [ "VmRSS:\t  369676 kB" ])
+#FLAG closures of the image of orders [ 3, 12, 39, 39, 24, 96, 60, 960 ] (
+#FLAG lift: |A| = 6025163444928, |C_A(t)| = 8264970432, 
+#FLAG lift: Kbar of order 12, |D| = 4, |R : C_R(Dt)| = 19683, bound 100000000
+#FLAG lift: Kbar of order 39, |D| = 13, |R : C_R(Dt)| = 19683, bound 100000000
+#FLAG lift: Kbar of order 39, |D| = 13, |R : C_R(Dt)| = 19683, bound 100000000
+#FLAG lift: Kbar of order 24, |D| = 8, |R : C_R(Dt)| = 531441, bound 100000000
+#FLAG lift by elements: |C| = 81, 33 C-orbits on n0 C
+#FLAG lift by elements: class of t under R: 729 elements (too large: false)
+#FLAG lift: Kbar of order 96, |D| = 32, |R : C_R(Dt)| = 531441, bound 
+#FLAG lift by elements: |C| = 81, 33 C-orbits on n0 C
+#FLAG lift: 5 complements by the coset method, 
+#FLAG lifted: 7 (8182 ms, [ "VmRSS:\t  370700 kB" ])
+#FLAG centralizer of t in Out(P) (8195 ms, [ "VmRSS:\t  370700 kB" ])
+#FLAG conjugates removed (8230 ms, [ "VmRSS:\t  370700 kB" ])
+#I  FS39_FlagClosures: |Out(P)| = 40943154667125934080, |O_3| = 43046721, layers of dimensions [ 5, 1, 1 ], |Out(P)/O_3| = 951132948480: 8 closures of Out(P)/O_3 of orders [ 3, 12, 39, 39, 24, 96, 60, 960 ], 8 closures of Out(P) (8230 ms)
+#I  automizer candidates for |P| = 6561: 8 closures from the look-up table (9105 ms)
+#I  proto-essential of order 6561: 8 classes of automizer candidates (165697 ms)
+#I  outdata_smaller.g: Out(P) through a representation of degree 972 instead of 2184 (|Out(P)| = 618880985948160)
+#I  closures32.g: |P| = 2187, Out_S(P) = 3^2, |Out(P)/O_3(Out(P))| = 1164533760: 0 candidates there, 0 closures O^{3'} of orders [  ], 0 closures in Out(P) (24277 ms)
+#I  automizer candidates for |P| = 2187: 0 closures from the look-up table (24281 ms)
+#I  proto-essential of order 2187: 0 classes of automizer candidates (203833 ms)
+#I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(4,3) (layer_matrix.g, without Out(P)/O_3)
+#FLAG PCore, 17 generators (4 ms, [ "VmRSS:\t  370700 kB" ])
+#FLAG matrices of R (7 ms, [ "VmRSS:\t  370700 kB" ])
+#FLAG flag of dimensions [ 2, 3, 1 ] (8 ms, [ "VmRSS:\t  370700 kB" ])
+#FLAG image of order 4608 (20 ms, [ "VmRSS:\t  370700 kB" ])
+#FLAG psi (21 ms, [ "VmRSS:\t  370700 kB" ])
+#FLAG ImageElm( psi, t ) (21 ms, [ "VmRSS:\t  370700 kB" ])
+#FLAG table closures: false (22 ms, [ "VmRSS:\t  370700 kB" ])
+#FLAG product closures: false (22 ms, [ "VmRSS:\t  370700 kB" ])
+#FLAG closures of the image of orders [ 3, 24 ] (339 ms, 
+#FLAG lift: |A| = 74384733888, |C_A(t)| = 2754990144, 1 conjugates t_j, |R| = 
+#FLAG lift: Kbar of order 24, |D| = 8, |R : C_R(Dt)| = 729, bound 100000000
+#FLAG lift: 1 complements by the coset method, 
+#FLAG lifted: 1 (454 ms, [ "VmRSS:\t  370700 kB" ])
+#FLAG centralizer of t in Out(P) (459 ms, [ "VmRSS:\t  370700 kB" ])
+#FLAG conjugates removed (460 ms, [ "VmRSS:\t  370700 kB" ])
+#I  FS39_FlagClosures: |Out(P)| = 595077871104, |O_3| = 129140163, layers of dimensions [ 2, 3, 1 ], |Out(P)/O_3| = 4608: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (460 ms)
+#I  automizer candidates for |P| = 6561: 2 closures from the look-up table (515 ms)
+#I  proto-essential of order 6561: 2 classes of automizer candidates (204376 ms)
+#I  outdata_smaller.g: Out(P) through a representation of degree 729 instead of 2184 (|Out(P)| = 77360123243520)
+#I  FS38_LayerClosures: the layer action is not the full product GL(4,3) x GL(2,3) (layer_matrix.g, without Out(P)/O_3)
+#FLAG PCore, 17 generators (1 ms, [ "VmRSS:\t  370700 kB" ])
+#FLAG matrices of R (6 ms, [ "VmRSS:\t  370700 kB" ])
+#FLAG flag of dimensions [ 4, 1, 1 ] (7 ms, [ "VmRSS:\t  370700 kB" ])
+
+# Stage 2 log:
+# Stage 2 for the group r6c3.52915 of order 3^9
+# 6 candidate essential subgroups from Stage 1a, orders [ 6561, 6561, 2187, 2187, 6561, 2187 ]
+# pattern32.g: the candidates of orders [ 2187 ] are excluded by the fusion-pattern test; 5 candidates are left
+# 4 Aut(S)-classes (4 S-classes) of proto-essential subgroups of orders [ 6561, 6561, 6561, 2187 ]
+# 746 Borel subgroups, 0 of them in the checkpoint (setup 327009 ms)
+# Borel 1/746 (|Out_F(S)| = 1): 0 systems (1561 ms)
+# 0 fusion systems (2079072 ms); systems rejected only by the complete saturation test in this run: 0
+DONE
