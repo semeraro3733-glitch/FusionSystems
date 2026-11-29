@@ -40,6 +40,8 @@ while :; do
       [ -n "$et" ] && [ "$et" -gt "$T1" ] || continue
       idx=$(echo "$cmd" | sed "s/.*FS39_RunStage2( $P\([0-9]*\) ).*/\1/")
       [ -s "logs/stage2_$FAM.${idx}_result.log" ] && continue
+      # groups run deliberately without a limit (one label per line in logs/stage2_nowatch.txt) are not stopped
+      grep -qx "$FAM.$idx" logs/stage2_nowatch.txt 2>/dev/null && continue
       # a run already in its Borel loop (B lines in its checkpoint) is making progress: not stopped
       grep -q "^B " "logs/stage2_$FAM.${idx}_ckpt.txt" 2>/dev/null && continue
       echo "$FAM.$idx: seed 1 stopped after $et s of CPU time $(date -u)" >> logs/stage2_reseed.txt
@@ -50,9 +52,18 @@ while :; do
       [ -s "logs/stage2_${L}_result.log" ] && continue
       grep -q "^$L: seed 2 " logs/stage2_reseed.txt && continue
       idx=${L#*.}
+      case "$FAM" in r[0-9]c[0-9]) RG=$(echo "$P" | sed 's/, $//') ;; *) RG="\"$FAM\", 0" ;; esac
+      # (from 29 November 2026, about 10:05 UTC) a run stopped in its Borel loop (B lines in its checkpoint,
+      # e.g. by the time limit of run_stage2_par.sh) is not a seed stall: it is resumed with the seed 1 from
+      # its checkpoint, without a time limit, in the background
+      if grep -q "^B " "logs/stage2_${L}_ckpt.txt" 2>/dev/null; then
+        echo "$L: seed 2 skipped (stopped in its Borel loop, $(grep -c '^B ' "logs/stage2_${L}_ckpt.txt") Borel subgroups done; resumed with the seed 1 from its checkpoint, without a time limit) $(date -u)" >> logs/stage2_reseed.txt
+        nohup gap -q -b -o 4g -l ";$DIR/../gap" "$DIR/scripts/stage2.g" \
+          -c 'SetInfoLevel( InfoFusionSystems, 1 ); FS39_RunStage2( '"$RG"', '"$idx"' ); QUIT;' > "logs/stage2_${L}.run" 2>&1 < /dev/null &
+        continue
+      fi
       [ -f "logs/stage2_${L}_ckpt.txt" ] && mv "logs/stage2_${L}_ckpt.txt" "logs/superseded/stage2_${L}_ckpt_seed1.txt"
       echo "$L: seed 2 started $(date -u)" >> logs/stage2_reseed.txt
-      case "$FAM" in r[0-9]c[0-9]) RG=$(echo "$P" | sed 's/, $//') ;; *) RG="\"$FAM\", 0" ;; esac
       timeout 7200 gap -q -b -o 4g -l ";$DIR/../gap" "$DIR/scripts/stage2.g" \
         -c 'SetInfoLevel( InfoFusionSystems, 1 ); FS39_SEED := 2; FS39_RunStage2( '"$RG"', '"$idx"' ); QUIT;' > "logs/stage2_${L}.run" 2>&1 < /dev/null
       rc=$?
