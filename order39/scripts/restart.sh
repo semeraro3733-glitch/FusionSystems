@@ -74,11 +74,14 @@ if [ -f work/r3c5/resume ] && ! pgrep -f 'run_units.sh 3 5' > /dev/null; then
   echo "restarted the r3c5 units with one worker (scripts/run_units.sh 3 5 1)"
 fi
 # Stage 1b and Stage 2 of the family q9302 (two workers each), once its Stage 1a is assembled, until
-# done (24 November 2026; run_stage1b_par.sh merges part files left by an interrupted run first)
+# done (24 November 2026; run_stage1b_par.sh merges part files left by an interrupted run first);
+# from 29 November 2026 after the records of Aut(S) in data/aut/q9302.txt (r6c3_9302/run_aut_ladder.sh,
+# resumable, which exits at once when they are complete)
 if [ -f data/stage1a/q9302.txt ] && ! grep -q "q9302 Stage 1b/2 done" logs/campaign3.log 2>/dev/null \
+   && ! pgrep -f 'run_aut_ladder.sh' > /dev/null \
    && ! pgrep -f 'run_stage1b_par.sh q9302' > /dev/null && ! pgrep -f 'run_stage2_par.sh 2 q9302' > /dev/null; then
-  nohup sh -c 'MEM=4g CHUNK=40 sh scripts/run_stage1b_par.sh q9302 0 2; sh scripts/run_stage2_par.sh 2 q9302:0; echo "q9302 Stage 1b/2 done $(date -u)" >> logs/campaign3.log' >> logs/q9302_follow.out 2>&1 < /dev/null &
-  echo "restarted Stage 1b/2 of q9302"
+  nohup sh -c 'sh r6c3_9302/run_aut_ladder.sh 2 >> logs/aut_ladder_q9302.out 2>&1; MEM=4g CHUNK=40 sh scripts/run_stage1b_par.sh q9302 0 2; sh scripts/run_stage2_par.sh 2 q9302:0; echo "q9302 Stage 1b/2 done $(date -u)" >> logs/campaign3.log' >> logs/q9302_follow.out 2>&1 < /dev/null &
+  echo "restarted Stage 1b/2 of q9302 (after the Aut(S) records)"
 fi
 # this session's block of r4c4 (u2001-u2345, descending; W from work/r4c4/main_workers, default 1)
 # and its Stage 1b/2 loop (24 November 2026)

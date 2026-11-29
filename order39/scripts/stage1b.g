@@ -41,6 +41,8 @@ FS39_RunStage1b := function( r, c, indices, file )
     old := BreakOnError; BreakOnError := false;
     for idx in indices do
         S := PcGroupCode( fam[ idx ].code, FS39_ORDER );
+        # Aut(S) from data/aut/<family>.txt if it is there (scripts/common.g, 29 November 2026)
+        FS39_PresetAut( FS39_FamilyName( r, c ), idx, S );
         t := Runtime();
         pre := CALL_WITH_CATCH( FS39_PreFilter1b, [ S ] );
         if pre[1] and pre[2] <> fail then
