@@ -41,11 +41,18 @@
 ##  FS39_LAYER_MATRIX := false switches it off.
 ##
 if not IsBound( FS39_LAYER_MATRIX ) then FS39_LAYER_MATRIX := true; fi;
+# (FS39_LAYER_MATRIX_FULL, 29 November 2026; on from about 12:30 UTC, after validation/layer_matrix/: the same
+# results and closure lines on six groups whose full-product classes went through it) also in the case of the
+# full product, the quotient map is given by the block matrices: there phi(R) is trivial and the kernel of
+# phi is R, so phi is a natural homomorphism onto Out(P)/R (r6c3.52310: Out(P) of order 3.3 * 10^20 with
+# Out(P)/O_3 = GL(2,3) x GL(5,3), where the abstract quotient did not finish)
+if not IsBound( FS39_LAYER_MATRIX_FULL ) then FS39_LAYER_MATRIX_FULL := true; fi;
 # the function of layer_closures.g (the guard keeps it when this file is read twice)
 if not IsBound( FS39_LayerClosuresOriginal ) then FS39_LayerClosuresOriginal := FS38_LayerClosures; fi;
 
 FS38_LayerClosures := function( S, P )
-    local F, h, outd, Mbar, T, Tbar, tb, R, Phi, nphi, V, pcgsV, n, W, Wbasis, k, comp, B, Binv, matOf, gens, imgs, Prod, full, m;
+    local F, h, outd, Mbar, T, Tbar, tb, R, Phi, nphi, V, pcgsV, n, W, Wbasis, k, comp, B, Binv, matOf, gens, imgs, Prod, full, m,
+          nat, xb, tn, t1, t2, Kbars, Kgens, Kb, cls;
     if not FS39_LAYER_MATRIX then return FS39_LayerClosuresOriginal( S, P ); fi;
     F := GF( 3 );
     h := FS_AutHandle( P );
@@ -96,6 +103,33 @@ FS38_LayerClosures := function( S, P )
         Info( InfoFusionSystems, 1, "FS38_LayerClosures: the layer action is not faithful on Out(P)/O_3 (", m, " vs ", Size( Mbar ) / Size( R ), "; layer_matrix.g)" );
         return fail;
     fi;
-    # the full product with kernel R: the original method, unchanged
-    return FS39_LayerClosuresOriginal( S, P );
+    if not FS39_LAYER_MATRIX_FULL then
+        # the full product with kernel R: the original method, unchanged
+        return FS39_LayerClosuresOriginal( S, P );
+    fi;
+    # the full product with kernel R (FS39_LAYER_MATRIX_FULL): the steps of the original, with the
+    # homomorphism Out(P) -> Out(P)/R given by the block matrices (kernel R) instead of the abstract
+    # quotient, so that Gbar = Prod and psi is the identity
+    nat := GroupHomomorphismByImagesNC( Mbar, Prod, gens, imgs );
+    SetKernelOfMultiplicativeGeneralMapping( nat, R );
+    xb := ImageElm( nat, tb );
+    tn := matOf( tb );
+    if tn <> xb then Error( "FS38_LayerClosures (layer_matrix.g): the image of t is not its matrix" ); fi;
+    t1 := ImmutableMatrix( F, tn{[ 1 .. k ]}{[ 1 .. k ]} );
+    t2 := ImmutableMatrix( F, tn{[ k + 1 .. n ]}{[ k + 1 .. n ]} );
+    Kbars := [];
+    for Kgens in CC_ProductClosures( 3, k, n - k, t1, t2 ) do
+        Kb := Group( Kgens, One( Prod ) );
+        if not xb in Kb then Error( "xbar not in the closure" ); fi;
+        Add( Kbars, Kb );
+    od;
+    if IsBound( FS39_LAYER_FLAGLIFT ) and FS39_LAYER_FLAGLIFT = true and IsBound( FS39_FlagLift ) then
+        cls := FS39_FlagLift( Mbar, R, nat, Kbars, tb );
+    else
+        cls := FS_LiftClosures( Mbar, R, nat, Kbars, tb );
+    fi;
+    cls := FS_DedupConjugates( Concatenation( [ Tbar ], cls ), Centralizer( Mbar, tb ) );
+    Info( InfoFusionSystems, 1, "FS38_LayerClosures: |Out(P)| = ", Size( Mbar ), ", |O_3| = ", Size( R ), ", Out/O_3 = GL(", k, ",3) x GL(", n - k, ",3): ",
+          Length( Kbars ), " closures of the product, ", Length( cls ), " closures of Out(P) (layer_matrix.g)" );
+    return rec( kind := "closures", closures := List( cls, K -> PreImage( outd.q, K ) ), extra := [] );
 end;

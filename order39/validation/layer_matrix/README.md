@@ -40,3 +40,20 @@ Six finished r6c3 groups were run again with the override, with the seed 1 as in
 
 On in `scripts/stage2.g` (read after `tables27.g`) from 29 November 2026, about 11:00 UTC.
 FS39_LAYER_MATRIX := false switches it off.
+
+## The full product (FS39_LAYER_MATRIX_FULL)
+
+r6c3.52310 then stalled at a class whose layer action *is* the full product:
+* |Out(P)| = 3.3 * 10^20 and |O_3| = 3^15, with Out(P)/O_3 = GL(2,3) x GL(5,3);
+* the override handed it to the original, which formed the abstract quotient and did not finish.
+
+In that case phi(R) = 1 and ker(phi) = R, so phi itself is a natural homomorphism onto Out(P)/R. With
+FS39_LAYER_MATRIX_FULL the override does the steps of the original with phi in place of the abstract
+quotient:
+* Gbar is the matrix group, and the map psi of the original is the identity;
+* the same CC_ProductClosures, FS39_FlagLift (or FS_LiftClosures) and FS_DedupConjugates are applied,
+  as in FS39_FlagClosures, which has always used the matrices of the layer action.
+
+Check on the same six groups (`results6_full.txt`, `closure_lines_layer_matrix_full.txt`): the same
+results, and the same 18 closure lines. The six full-product lines ("2 closures of the product, 2
+closures of Out(P)") now come from the new branch. On from about 12:30 UTC.
