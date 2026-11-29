@@ -88,22 +88,27 @@ r4c5.23618: 34 stored systems
   product #2 x #2: stored [ 12 ]
   product #2 x #3: stored [ 14 ]
   product #2 x #4: stored [ 20 ]
-  product #2 x #5: stored [  ]
+    (matched only with a different description: constructed [ "|Out_F(S)| = 32 (C2 x C2 x D8)", [ "3^5 (|Z|=27, cl 2, exp 3) #62 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) x D8 of order 384]", "3^5 (|Z|=27, cl 2, exp 3) #62 [2 S-class(es), N:E=3, Out_F(E) = D8 x SL(2,3) of order 192]", "3^8 (|Z|=27, cl 5, exp 27) [2 S-class(es), N:E=3, Out_F(E) = C2 x C2 x GL(2,3) of order 192]", "3^8 (|Z|=27, cl 5, exp 27) [2 S-class(es), N:E=3, Out_F(E) = C2 x C2 x GL(2,3) of order 192]" ] ]; stored [ [ "|Out_F(S)| = 32 (C2 x C2 x D8)", [ "3^5 (|Z|=27, cl 2, exp 3) #62 [1 S-class(es), N:E=3, Out_F(E) = D8 x GL(2,3) of order 384]", "3^5 (|Z|=27, cl 2, exp 3) #62 [2 S-class(es), N:E=3, Out_F(E) = D8 x SL(2,3) of order 192]", "3^8 (|Z|=27, cl 5, exp 27) [2 S-class(es), N:E=3, Out_F(E) = C2 x C2 x GL(2,3) of order 192]", "3^8 (|Z|=27, cl 5, exp 27) [2 S-class(es), N:E=3, Out_F(E) = C2 x C2 x GL(2,3) of order 192]" ] ] ])
+  product #2 x #5: stored [ 21 ]
   product #2 x #6: stored [ 22 ]
   product #2 x #7: stored [ 23 ]
   product #3 x #1: stored [ 13 ]
-  product #3 x #2: stored [  ]
-  product #3 x #3: stored [  ]
+  product #3 x #2: stored [ 15 ]
+    (matched only with a different description: constructed [ "|Out_F(S)| = 16 (C2 x D8)", [ "3^5 (|Z|=27, cl 2, exp 3) #62 [1 S-class(es), N:E=3, Out_F(E) = SL(2,3) x D8 of order 192]", "3^8 (|Z|=27, cl 5, exp 27) [2 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]" ] ]; stored [ [ "|Out_F(S)| = 16 (C2 x D8)", [ "3^5 (|Z|=27, cl 2, exp 3) #62 [1 S-class(es), N:E=3, Out_F(E) = D8 x SL(2,3) of order 192]", "3^8 (|Z|=27, cl 5, exp 27) [2 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]" ] ] ])
+  product #3 x #3: stored [ 16 ]
   product #3 x #4: stored [ 24 ]
-  product #3 x #5: stored [  ]
+  product #3 x #5: stored [ 25 ]
+    (matched only with a different description: constructed [ "|Out_F(S)| = 32 (C2 x C2 x D8)", [ "3^5 (|Z|=27, cl 2, exp 3) #62 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) x D8 of order 384]", "3^8 (|Z|=27, cl 5, exp 27) [2 S-class(es), N:E=3, Out_F(E) = C2 x C2 x GL(2,3) of order 192]" ] ]; stored [ [ "|Out_F(S)| = 32 (C2 x C2 x D8)", [ "3^5 (|Z|=27, cl 2, exp 3) #62 [1 S-class(es), N:E=3, Out_F(E) = D8 x GL(2,3) of order 384]", "3^8 (|Z|=27, cl 5, exp 27) [2 S-class(es), N:E=3, Out_F(E) = C2 x C2 x GL(2,3) of order 192]" ] ] ])
   product #3 x #6: stored [ 26 ]
   product #3 x #7: stored [ 27 ]
   product #4 x #1: stored [ 17 ]
+    (matched only with a different description: constructed [ "|Out_F(S)| = 32 (C2 x QD16)", [ "3^5 (|Z|=27, cl 2, exp 3) #62 [1 S-class(es), N:E=3, Out_F(E) = QD16 x SL(2,3) of order 384]", "3^5 (|Z|=27, cl 2, exp 3) #62 [1 S-class(es), N:E=3, Out_F(E) = SL(2,3) x QD16 of order 384]", "3^8 (|Z|=27, cl 5, exp 27) [4 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]" ] ]; stored [ [ "|Out_F(S)| = 32 (C2 x QD16)", [ "3^5 (|Z|=27, cl 2, exp 3) #62 [1 S-class(es), N:E=3, Out_F(E) = QD16 x SL(2,3) of order 384]", "3^5 (|Z|=27, cl 2, exp 3) #62 [1 S-class(es), N:E=3, Out_F(E) = QD16 x SL(2,3) of order 384]", "3^8 (|Z|=27, cl 5, exp 27) [4 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]" ] ] ])
   product #4 x #2: stored [ 18 ]
-  product #4 x #3: stored [  ]
+  product #4 x #3: stored [ 19 ]
   product #4 x #4: stored [ 31 ]
   product #4 x #5: stored [ 32 ]
-  product #4 x #6: stored [  ]
+    (matched only with a different description: constructed [ "|Out_F(S)| = 64 (C2 x C2 x QD16)", [ "3^5 (|Z|=27, cl 2, exp 3) #62 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) x QD16 of order 768]", "3^8 (|Z|=27, cl 5, exp 27) [4 S-class(es), N:E=3, Out_F(E) = C2 x C2 x GL(2,3) of order 192]" ] ]; stored [ [ "|Out_F(S)| = 64 (C2 x C2 x QD16)", [ "3^5 (|Z|=27, cl 2, exp 3) #62 [1 S-class(es), N:E=3, Out_F(E) = QD16 x GL(2,3) of order 768]", "3^8 (|Z|=27, cl 5, exp 27) [4 S-class(es), N:E=3, Out_F(E) = C2 x C2 x GL(2,3) of order 192]" ] ] ])
+  product #4 x #6: stored [ 33 ]
   product #4 x #7: stored [ 34 ]
   diagonal (#3 x #5)_diag: |Out_D(S)| = 16, contained in the product: true; stored [ 8 ]
   diagonal (#3 x #6)_diag: |Out_D(S)| = 16, contained in the product: true; stored [ 9 ]
@@ -111,7 +116,7 @@ r4c5.23618: 34 stored systems
   diagonal (#4 x #5)_diag: |Out_D(S)| = 32, contained in the product: true; stored [ 28 ]
   diagonal (#4 x #6)_diag: |Out_D(S)| = 32, contained in the product: true; stored [ 29 ]
   diagonal (#4 x #7)_diag: |Out_D(S)| = 32, contained in the product: true; stored [ 30 ]
-  r4c5.23618: 22 products and 6 diagonal systems among the stored ones; each stored system matched at most once: true; not matched (further): [ 15, 16, 19, 21, 25, 33 ]
+  r4c5.23618: 28 products and 6 diagonal systems among the stored ones; each stored system matched at most once: true; not matched (further): [  ]
 r4c5.23620: 10 stored systems
   direct factors: [ [ 27, 3 ], [ 729, 97 ] ]
   systems on [ 27, 3 ]: 4, on [ 729, 97 ]: 2
@@ -123,15 +128,15 @@ r4c5.23620: 10 stored systems
     [ 729, 97 ] #2: |Out_F(S)| = 4 (C2 x C2); essentials: 3^2 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; |Gamma_3'| = 2
   product #1 x #1: stored [ 1 ]
   product #1 x #2: stored [ 2 ]
-  product #2 x #1: stored [  ]
+  product #2 x #1: stored [ 4 ]
   product #2 x #2: stored [ 7 ]
-  product #3 x #1: stored [  ]
-  product #3 x #2: stored [  ]
+  product #3 x #1: stored [ 5 ]
+  product #3 x #2: stored [ 8 ]
   product #4 x #1: stored [ 6 ]
   product #4 x #2: stored [ 10 ]
   diagonal (#3 x #2)_diag: |Out_D(S)| = 16, contained in the product: true; stored [ 3 ]
   diagonal (#4 x #2)_diag: |Out_D(S)| = 32, contained in the product: true; stored [ 9 ]
-  r4c5.23620: 5 products and 2 diagonal systems among the stored ones; each stored system matched at most once: true; not matched (further): [ 4, 5, 8 ]
+  r4c5.23620: 8 products and 2 diagonal systems among the stored ones; each stored system matched at most once: true; not matched (further): [  ]
 r4c5.23622: 10 stored systems
   direct factors: [ [ 27, 3 ], [ 729, 98 ] ]
   systems on [ 27, 3 ]: 4, on [ 729, 98 ]: 2
@@ -146,12 +151,13 @@ r4c5.23622: 10 stored systems
   product #2 x #1: stored [ 4 ]
   product #2 x #2: stored [ 7 ]
   product #3 x #1: stored [ 5 ]
-  product #3 x #2: stored [  ]
+  product #3 x #2: stored [ 8 ]
   product #4 x #1: stored [ 6 ]
+    (matched only with a different description: constructed [ "|Out_F(S)| = 64 (C2 x C2 x QD16)", [ "3^5 (|Z|=27, cl 2, exp 3) #62 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) x QD16 of order 768]", "3^8 (|Z|=27, cl 5, exp 27) [4 S-class(es), N:E=3, Out_F(E) = C2 x C2 x GL(2,3) of order 192]" ] ]; stored [ [ "|Out_F(S)| = 64 (C2 x C2 x QD16)", [ "3^5 (|Z|=27, cl 2, exp 3) #62 [1 S-class(es), N:E=3, Out_F(E) = QD16 x GL(2,3) of order 768]", "3^8 (|Z|=27, cl 5, exp 27) [4 S-class(es), N:E=3, Out_F(E) = C2 x C2 x GL(2,3) of order 192]" ] ] ])
   product #4 x #2: stored [ 10 ]
   diagonal (#3 x #2)_diag: |Out_D(S)| = 16, contained in the product: true; stored [ 3 ]
   diagonal (#4 x #2)_diag: |Out_D(S)| = 32, contained in the product: true; stored [ 9 ]
-  r4c5.23622: 7 products and 2 diagonal systems among the stored ones; each stored system matched at most once: true; not matched (further): [ 8 ]
+  r4c5.23622: 8 products and 2 diagonal systems among the stored ones; each stored system matched at most once: true; not matched (further): [  ]
 r4c5.23638: 4 stored systems
   direct factors: [ [ 27, 3 ], [ 729, 99 ] ]
   systems on [ 27, 3 ]: 4, on [ 729, 99 ]: 1
@@ -161,10 +167,12 @@ r4c5.23638: 4 stored systems
     [ 27, 3 ] #4: |Out_F(S)| = 16 (QD16); essentials: 3^2 [4 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; |Gamma_3'| = 2
     [ 729, 99 ] #1: |Out_F(S)| = 2 (C2); essentials: 3^2 [1 S-class(es), N:E=3, Out_F(E) = SL(2,3) of order 24]; |Gamma_3'| = 1
   product #1 x #1: stored [ 1 ]
-  product #2 x #1: stored [  ]
-  product #3 x #1: stored [  ]
-  product #4 x #1: stored [  ]
-  r4c5.23638: 1 products and 0 diagonal systems among the stored ones; each stored system matched at most once: true; not matched (further): [ 2, 3, 4 ]
+  product #2 x #1: stored [ 2 ]
+    (matched only with a different description: constructed [ "|Out_F(S)| = 16 (C2 x D8)", [ "3^5 (|Z|=27, cl 2, exp 3) #62 [1 S-class(es), N:E=3, Out_F(E) = D8 x SL(2,3) of order 192]", "3^8 (|Z|=27, cl 5, exp 27) [2 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]" ] ]; stored [ [ "|Out_F(S)| = 16 (C2 x D8)", [ "3^5 (|Z|=27, cl 2, exp 3) #62 [1 S-class(es), N:E=3, Out_F(E) = SL(2,3) x D8 of order 192]", "3^8 (|Z|=27, cl 5, exp 27) [2 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]" ] ] ])
+  product #3 x #1: stored [ 3 ]
+    (matched only with a different description: constructed [ "|Out_F(S)| = 32 (C2 x QD16)", [ "3^5 (|Z|=27, cl 2, exp 3) #62 [1 S-class(es), N:E=3, Out_F(E) = QD16 x SL(2,3) of order 384]", "3^8 (|Z|=27, cl 5, exp 27) [4 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]" ] ]; stored [ [ "|Out_F(S)| = 32 (C2 x QD16)", [ "3^5 (|Z|=27, cl 2, exp 3) #62 [1 S-class(es), N:E=3, Out_F(E) = SL(2,3) x QD16 of order 384]", "3^8 (|Z|=27, cl 5, exp 27) [4 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]" ] ] ])
+  product #4 x #1: stored [ 4 ]
+  r4c5.23638: 4 products and 0 diagonal systems among the stored ones; each stored system matched at most once: true; not matched (further): [  ]
 r4c5.23640: 12 stored systems
   direct factors: [ [ 27, 3 ], [ 729, 100 ] ]
   systems on [ 27, 3 ]: 4, on [ 729, 100 ]: 3
@@ -182,9 +190,10 @@ r4c5.23640: 12 stored systems
   product #2 x #2: stored [ 5 ]
   product #2 x #3: stored [ 6 ]
   product #3 x #1: stored [ 7 ]
-  product #3 x #2: stored [  ]
+  product #3 x #2: stored [ 8 ]
   product #3 x #3: stored [ 9 ]
-  product #4 x #1: stored [  ]
+    (matched only with a different description: constructed [ "|Out_F(S)| = 32 (C2 x QD16)", [ "3^5 (|Z|=27, cl 2, exp 3) #62 [1 S-class(es), N:E=3, Out_F(E) = QD16 x SL(2,3) of order 384]", "3^5 (|Z|=27, cl 2, exp 3) #62 [1 S-class(es), N:E=3, Out_F(E) = SL(2,3) x QD16 of order 384]", "3^8 (|Z|=27, cl 5, exp 27) [4 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]" ] ]; stored [ [ "|Out_F(S)| = 32 (C2 x QD16)", [ "3^5 (|Z|=27, cl 2, exp 3) #62 [1 S-class(es), N:E=3, Out_F(E) = QD16 x SL(2,3) of order 384]", "3^5 (|Z|=27, cl 2, exp 3) #62 [1 S-class(es), N:E=3, Out_F(E) = QD16 x SL(2,3) of order 384]", "3^8 (|Z|=27, cl 5, exp 27) [4 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]" ] ] ])
+  product #4 x #1: stored [ 10 ]
   product #4 x #2: stored [ 11 ]
   product #4 x #3: stored [ 12 ]
-  r4c5.23640: 10 products and 0 diagonal systems among the stored ones; each stored system matched at most once: true; not matched (further): [ 8, 10 ]
+  r4c5.23640: 12 products and 0 diagonal systems among the stored ones; each stored system matched at most once: true; not matched (further): [  ]

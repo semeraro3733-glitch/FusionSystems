@@ -146,10 +146,20 @@ FSP_Identify := function( label, code )
         return FusionSystem( S, autS, ess, auts );
     end;
     # the stored systems isomorphic to F (the descriptions first, then IsomorphismFusionSystems)
+    # (the descriptions use StructureDescription, which can name isomorphic groups differently, e.g. for Out_F(E)
+    # of order 96 or 192 computed in different ways; so if no stored system with the same description is isomorphic
+    # to F, all the others are tested, and a match found that way is reported with both descriptions)
     Match := function( F )
-        local key;
+        local key, ks;
         key := FSP_DescKey( F );
-        return Filtered( [ 1 .. Length( stored ) ], k -> keys[k] = key and IsomorphismFusionSystems( F, stored[k] ) <> fail );
+        ks := Filtered( [ 1 .. Length( stored ) ], k -> keys[k] = key and IsomorphismFusionSystems( F, stored[k] ) <> fail );
+        if ks = [] then
+            ks := Filtered( [ 1 .. Length( stored ) ], k -> keys[k] <> key and IsomorphismFusionSystems( F, stored[k] ) <> fail );
+            if ks <> [] then
+                Print( "    (matched only with a different description: constructed ", key, "; stored ", List( ks, k -> keys[k] ), ")\n" );
+            fi;
+        fi;
+        return ks;
     end;
     matched := []; nprod := 0; ndiag := 0;
     for i in [ 1 .. Length( sys1 ) ] do
