@@ -40,3 +40,28 @@ r6c3.79036: seed 1 rerun without a time limit done: FAILED Sun Nov 29 11:12:58 U
 r6c3.52310: seed 1 rerun without a time limit done: FAILED Sun Nov 29 11:14:30 UTC 2026
 r6c3.83518: seed 1 rerun without a time limit done: FAILED Sun Nov 29 11:14:30 UTC 2026
 r6c3.83518, r6c3.52310: the seed-1 reruns (without the override) were stopped at Sun Nov 29 11:14:32 UTC 2026 after about 1500 and 2000 s of CPU in the quotient Out(P)/O_3; rerun with scripts/layer_matrix.g (FS39_LAYER_MATRIX); r6c3.79036: the seed-1 rerun passed the class and then reached the memory limit of 4 GB; rerun with layer_matrix.g and 8 GB
+r6c3.52368: seed 2 started Sun Nov 29 11:35:17 UTC 2026
+r6c3.79036: seed 1 rerun with layer_matrix.g done: FAILED Sun Nov 29 11:40:05 UTC 2026
+r6c3.52368: seed 2 done (rc=0): r6c3.52368;0;140487; Sun Nov 29 11:40:34 UTC 2026
+r6c3.52370: seed 2 started Sun Nov 29 11:40:34 UTC 2026
+r6c3.52370: seed 2 done (rc=0): r6c3.52370;0;35300; Sun Nov 29 11:41:16 UTC 2026
+r6c3.52373: seed 2 started Sun Nov 29 11:41:16 UTC 2026
+r6c3.83518: seed 1 rerun with layer_matrix.g done: FAILED Sun Nov 29 11:41:46 UTC 2026
+r6c3.52373: seed 2 done (rc=0): r6c3.52373;0;107152; Sun Nov 29 11:43:15 UTC 2026
+r6c3.52474: seed 2 started Sun Nov 29 11:43:15 UTC 2026
+r6c3.52333: seed 1 rerun without a time limit done: FAILED Sun Nov 29 11:44:58 UTC 2026
+r6c3.52474: seed 2 done (rc=0): r6c3.52474;0;100607; Sun Nov 29 11:45:07 UTC 2026
+r6c3.52478: seed 2 started Sun Nov 29 11:45:07 UTC 2026
+r6c3.83518: needs more memory (the reruns of 11:15 were stopped by the memory limit or the OOM killer at 6-9 GB, in the setup after the override); to be run alone with a large limit after the Stage 2 pass of r6c3 Sun Nov 29 11:45:17 UTC 2026
+r6c3.79036: needs more memory (the reruns of 11:15 were stopped by the memory limit or the OOM killer at 6-9 GB, in the setup after the override); to be run alone with a large limit after the Stage 2 pass of r6c3 Sun Nov 29 11:45:17 UTC 2026
+r6c3.52333: needs more memory (the reruns of 11:15 were stopped by the memory limit or the OOM killer at 6-9 GB, in the setup after the override); to be run alone with a large limit after the Stage 2 pass of r6c3 Sun Nov 29 11:45:17 UTC 2026
+r6c3.52478: seed 2 done (rc=0): r6c3.52478;0;80355; Sun Nov 29 11:46:55 UTC 2026
+r6c3.52481: seed 2 started Sun Nov 29 11:46:55 UTC 2026
+r6c3.52481: seed 2 done (rc=0): r6c3.52481;0;90494; Sun Nov 29 11:49:06 UTC 2026
+r6c3.66424: seed 2 started Sun Nov 29 11:49:06 UTC 2026
+r6c3.66424: seed 2 done (rc=0): r6c3.66424;0;6026; Sun Nov 29 11:49:19 UTC 2026
+r6c3.66478: seed 2 started Sun Nov 29 11:49:19 UTC 2026
+r6c3.66478: seed 2 done (rc=0): r6c3.66478;0;15192; Sun Nov 29 11:49:45 UTC 2026
+r6c3.66571: seed 2 started Sun Nov 29 11:49:45 UTC 2026
+r6c3.66571: seed 2 done (rc=0): r6c3.66571;0;19848; Sun Nov 29 11:50:19 UTC 2026
+r6c3.70760: seed 2 started Sun Nov 29 11:50:19 UTC 2026
