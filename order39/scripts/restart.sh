@@ -83,6 +83,25 @@ if [ -f data/stage1a/q9302.txt ] && ! grep -q "q9302 Stage 1b/2 done" logs/campa
   nohup sh -c 'sh r6c3_9302/run_aut_ladder.sh 2 >> logs/aut_ladder_q9302.out 2>&1; MEM=4g CHUNK=40 sh scripts/run_stage1b_par.sh q9302 0 2; sh scripts/run_stage2_par.sh 2 q9302:0; echo "q9302 Stage 1b/2 done $(date -u)" >> logs/campaign3.log' >> logs/q9302_follow.out 2>&1 < /dev/null &
   echo "restarted Stage 1b/2 of q9302 (after the Aut(S) records)"
 fi
+# two more Stage 2 workers on r6c3, from the other end of its list, once Stage 1b/2 of q9302 are done
+# (29 November 2026; scripts/stage2_reverse.sh), until follow3.sh records "2-done r6c3"
+if grep -q "q9302 Stage 1b/2 done" logs/campaign3.log 2>/dev/null && ! grep -q "^2-done r6c3" logs/campaign3.log 2>/dev/null \
+   && grep -q "^r6c3: Stage 1b done" logs/stage1b_done.txt 2>/dev/null && ! pgrep -f 'stage2_reverse.sh 6:3' > /dev/null; then
+  nohup sh scripts/stage2_reverse.sh 6:3 2 > /dev/null 2>&1 < /dev/null &
+  echo "restarted the reverse Stage 2 workers of r6c3 (scripts/stage2_reverse.sh 6:3 2)"
+fi
+# the Stage 2 watchdog of r6c3 and q9302 (29 November 2026; scripts/stage2_watchdog.sh: a run with the
+# seed 1 is stopped after 1500 s and redone with the seed 2), until both families are done
+if ! grep -q "^2-done r6c3" logs/campaign3.log 2>/dev/null || ! grep -q "q9302 Stage 1b/2 done" logs/campaign3.log 2>/dev/null; then
+  if ! pgrep -f 'stage2_watchdog.sh stop' > /dev/null; then
+    nohup sh scripts/stage2_watchdog.sh stop 1500 r6c3 q9302 > /dev/null 2>&1 < /dev/null &
+    echo "restarted the Stage 2 watchdog (stop)"
+  fi
+  if ! pgrep -f 'stage2_watchdog.sh retry' > /dev/null; then
+    nohup sh scripts/stage2_watchdog.sh retry r6c3 q9302 > /dev/null 2>&1 < /dev/null &
+    echo "restarted the Stage 2 watchdog (retry)"
+  fi
+fi
 # this session's block of r4c4 (u2001-u2345, descending; W from work/r4c4/main_workers, default 1)
 # and its Stage 1b/2 loop (24 November 2026)
 if [ -f work/r4c4/units_main.txt ] && ! pgrep -f 'run_units_helper.sh 4 4' > /dev/null; then
