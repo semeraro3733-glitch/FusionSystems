@@ -69,11 +69,26 @@ if not IsBound( FS39_PECOriginal ) then
         before := FS_Diagnostics.incomplete;
         FS_Diagnostics.incomplete := false;
         r := CallFuncList( FS39_PECOriginal, arg );
-        Add( FS39_PECRecord, rec( P := arg[2], incomplete := FS_Diagnostics.incomplete, count := FS_CandCount( r ) ) );
+        Add( FS39_PECRecord, rec( P := arg[2], incomplete := FS_Diagnostics.incomplete, count := FS_CandCount( r ), cands := r ) );
         FS_Diagnostics.incomplete := before or FS_Diagnostics.incomplete;
         return r;
     end;
     MakeReadOnlyGlobal( "ProtoEssentialAutomizerCandidates" );
+fi;
+# The last result of ProtoEssentialSubgroups (the Aut(S)-classes of the setup, whose representatives
+# are the subgroups recorded in FS39_PECRecord), for the U-test with incomplete classes after the setup
+# (29 November 2026).  The wrapper changes no computation.
+if not IsBound( FS39_ProtoOriginal ) then
+    FS39_ProtoRecord := fail;
+    FS39_ProtoOriginal := ProtoEssentialSubgroups;
+    MakeReadWriteGlobal( "ProtoEssentialSubgroups" );
+    ProtoEssentialSubgroups := function( arg )
+        local r;
+        r := CallFuncList( FS39_ProtoOriginal, arg );
+        FS39_ProtoRecord := r;
+        return r;
+    end;
+    MakeReadOnlyGlobal( "ProtoEssentialSubgroups" );
 fi;
 
 # Is there a non-trivial subgroup W, characteristic in S, inside every member of protos and
@@ -203,7 +218,7 @@ end;
 if not IsBound( FS39_SEED ) then FS39_SEED := 1; fi;
 
 FS39_Stage2 := function( S, name, logfile, ckfile )
-    local log, t, cheap, opts, d, inc, msgs, descs, data, keys, hdr, done, ck, i, k, b, tb, res, di, ms, nb, rej, pf, pec, uold, ures;
+    local log, t, cheap, opts, d, inc, msgs, descs, data, keys, hdr, done, ck, i, k, b, tb, res, di, ms, nb, rej, pf, pec, uold, ures, ur;
     log := function( arg )
         local out;
         out := OutputTextFile( logfile, true ); SetPrintFormattingStatus( out, false );
@@ -251,7 +266,7 @@ FS39_Stage2 := function( S, name, logfile, ckfile )
     FS_Diagnostics.rejectedByCompleteTest := 0;
     Reset( GlobalMersenneTwister, FS39_SEED ); Reset( GlobalRandomSource, FS39_SEED );
     if FS39_SEED <> 1 then log( "# random seed ", FS39_SEED ); fi;
-    FS39_PECRecord := [];
+    FS39_PECRecord := []; FS39_ProtoRecord := fail;
     if FS39_USE_UTEST then
         # the U-test of scripts/utest.g, after the automizer candidates and before the Borel
         # subgroups (through the borelFilter hook of the setup): if it holds, no saturated F on S
@@ -277,7 +292,7 @@ FS39_Stage2 := function( S, name, logfile, ckfile )
         else
             FS_Diagnostics.incomplete := false; FS_Diagnostics.messages := [];
             Reset( GlobalMersenneTwister, FS39_SEED ); Reset( GlobalRandomSource, FS39_SEED );
-            FS39_PECRecord := [];
+            FS39_PECRecord := []; FS39_ProtoRecord := fail;
             d := FS_AllFusionSystemsSetup( S, opts );
         fi;
     else
@@ -352,6 +367,26 @@ FS39_Stage2 := function( S, name, logfile, ckfile )
             log( "# but a non-trivial subgroup characteristic in S lies in each of the ", Length( pf ),
                  " Aut(S)-classes of proto-essential subgroups which have automizer candidates or an incomplete enumeration (orders ",
                  List( pf, Size ), ") and is characteristic in it (R3 after the automizer enumeration): O_3(F) <> 1 for every saturated F on S, so the result 0 is complete" );
+            inc := false;
+        fi;
+    fi;
+    # The U-test with the bound of FS39_UBoundIncomplete (scripts/utest.g) for the classes whose
+    # enumeration is incomplete, on the classes of the setup (FS39_ProtoRecord) and their candidates
+    # (FS39_PECRecord), when FS39_U_INCOMPLETE is true (29 November 2026)
+    if inc and FS39_U_INCOMPLETE and FS39_ProtoRecord <> fail and Length( pec ) > 0 then
+        ur := List( FS39_ProtoRecord.autreps, P -> First( pec, x -> IsIdenticalObj( x.P, P ) or x.P = P ) );
+        if ForAll( ur, x -> x <> fail ) then
+            ur := FS39_UTest( S, rec( proto := FS39_ProtoRecord, classcands := List( ur, x -> x.cands ) ), pec );
+        else
+            ur := fail;
+        fi;
+        log( "# U-test with the bound for incomplete classes: ", ur );
+        if ur <> fail and ur.ok then
+            if Length( descs ) > 0 then Error( "FS39_Stage2: systems found although the U-test holds" ); fi;
+            log( "# the enumeration of automizer candidates was incomplete for the proto-essential subgroups of orders ",
+                 List( Filtered( pec, x -> x.incomplete ), x -> Size( x.P ) ), " (",
+                 JoinStringsWithSeparator( Concatenation( msgs, FS_Diagnostics.messages ), "; " ), ")" );
+            log( "# but the U-test with the bound dim C_E(T) - 1 for these classes holds (", ur, "): U <> 1 for every saturated F on S, so O_3(F) <> 1, and the result 0 is complete" );
             inc := false;
         fi;
     fi;

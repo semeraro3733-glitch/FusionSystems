@@ -226,13 +226,40 @@ if not IsBound( FS39_USE_UREFL ) then FS39_USE_UREFL := true; fi;
 ##  the same for the S-conjugates of P).  If it is non-trivial, no saturated F on S
 ##  has O_3(F) = 1.
 
+# A bound for an Aut(S)-class P whose enumeration of automizer candidates is incomplete (29 November
+# 2026; validation/incomplete_r6c3/, the lemma in r6c3_9302/notes.md):
+#   Let E be elementary abelian of rank n <= 7, T = Out_S(E) elementary abelian of order 9 with
+#   rank(t-1) <= 2 on E for all t in T#, and dim C_E(T) >= 4.  Then C_E(K) <> 0 for K = O^{3'}(A) of
+#   every automizer candidate A (A with Sylow 3-subgroup T, a strongly 3-embedded subgroup and
+#   O_3(A) = 1), so c(E) <= dim C_E(T) - 1.
+# Returns that bound, or fail when the hypotheses do not hold.  On from 29 November 2026, about 06:50
+# UTC: r6c3.51055, .51120 and .51121 (incomplete for a class 3^7 with Out_S = 3^2) are complete with
+# it (total 3 < log_3 |Z(S)| = 4).
+if not IsBound( FS39_U_INCOMPLETE ) then FS39_U_INCOMPLETE := true; fi;
+FS39_UBoundIncomplete := function( S, P )
+    local N, T, CT, d;
+    if not IsElementaryAbelian( P ) or Size( P ) > 3^7 then return fail; fi;
+    N := Normalizer( S, P );
+    if Index( N, P ) <> 9 then return fail; fi;
+    T := FS38_AutSMatrices( S, P, N );
+    if Size( T ) <> 9 or not IsElementaryAbelian( T ) then return fail; fi;
+    if ForAny( Filtered( AsList( T ), g -> not IsOne( g ) ), g -> RankMat( g - One( g ) ) > 2 ) then return fail; fi;
+    CT := Intersection( P, Centralizer( S, N ) );
+    d := LogInt( Size( CT ), 3 );
+    if d < 4 then return fail; fi;
+    return d - 1;
+end;
+
 # the test for the setup record d of FS_AllFusionSystemsSetup and the records pec of the calls of
 # ProtoEssentialAutomizerCandidates (scripts/stage2.g); returns fail (not applicable) or a record
 # with the bounds
 FS39_UTest := function( S, d, pec )
-    local z, cs, i, P, c, m, total, W, w, res, r2;
+    local z, cs, i, P, c, m, total, W, w, res, r2, inc;
     if not IsBound( d.proto ) or not IsBound( d.classcands ) then return fail; fi;
-    if ForAny( pec, x -> x.incomplete ) then return fail; fi;
+    # the classes with an incomplete enumeration: the bound of FS39_UBoundIncomplete when
+    # FS39_U_INCOMPLETE is true, otherwise the test does not apply
+    inc := List( d.proto.autreps, P -> ForAny( pec, x -> x.incomplete and ( IsIdenticalObj( x.P, P ) or x.P = P ) ) );
+    if ForAny( pec, x -> x.incomplete ) and not ( FS39_U_INCOMPLETE and ForAll( pec, x -> not x.incomplete or ForAny( d.proto.autreps, P -> IsIdenticalObj( x.P, P ) or x.P = P ) ) ) then return fail; fi;
     z := LogInt( Size( Centre( S ) ), 3 );
     # p-class 2: the intersection of the Frattini subgroups of the classes which can be essential
     w := 0;
@@ -246,12 +273,21 @@ FS39_UTest := function( S, d, pec )
     total := 0; cs := [];
     for i in [ 1 .. Length( d.proto.autreps ) ] do
         P := d.proto.autreps[i];
-        c := FS39_UCodim( S, P, d.classcands[i] );
+        if inc[i] then
+            c := FS39_UBoundIncomplete( S, P );
+        else
+            c := FS39_UCodim( S, P, d.classcands[i] );
+        fi;
         if c = fail then return fail; fi;
         m := Number( d.proto.label, l -> l = i );
         Add( cs, [ Size( P ), m, c ] );
         total := total + m * c;
     od;
+    if true in inc then
+        res := rec( logZ := z, total := total, classes := cs, logPhiMeet := w, ok := z > total,
+                    reason := "log_3 |Z(S)| > the sum of the bounds c over the S-classes of proto-essential subgroups, with the bound dim C_E(T) - 1 of FS39_UBoundIncomplete for the classes with an incomplete enumeration" );
+        return res;
+    fi;
     res := rec( logZ := z, total := total, classes := cs, logPhiMeet := w, ok := z > total,
                 reason := "log_3 |Z(S)| > the sum of the bounds c over the S-classes of proto-essential subgroups" );
     if not res.ok and FS39_USE_UREFL then

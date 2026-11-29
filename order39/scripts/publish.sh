@@ -30,7 +30,7 @@ if [ -f order39/logs/stage1b_done.txt ]; then
   done
 fi
 mkdir -p order39/logs/snapshot
-for f in campaign3.log campaign3_done.txt family_runs.txt stage1a_done.txt stage1b_done.txt stage2_done.txt stage2_unfinished.txt stage2_resumed.txt stage2_pc2fibre_killed.txt stage2_utest_only.txt follow_done.txt; do
+for f in campaign3.log campaign3_done.txt family_runs.txt stage1a_done.txt stage1b_done.txt stage2_done.txt stage2_unfinished.txt stage2_resumed.txt stage2_pc2fibre_killed.txt stage2_utest_only.txt stage2_reseed.txt follow_done.txt; do
   [ -f "order39/logs/$f" ] && cp "order39/logs/$f" order39/logs/snapshot/
 done
 for f in order39/logs/units_*.log; do [ -f "$f" ] && cp "$f" order39/logs/snapshot/; done
