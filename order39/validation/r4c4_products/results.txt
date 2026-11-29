@@ -71,3 +71,7 @@ Summary (products / diagonal / total / realizable): r4c4.6980491 W x B 42/3/45/1
 r4c4.6984357 Y x B 49/3/52/7; r4c5.23618 UT_3(3) x M_95 28/6/34/14, r4c5.23620 UT_3(3) x M_97 8/2/10/0, r4c5.23622
 UT_3(3) x M_98 8/2/10/0, r4c5.23638 UT_3(3) x M_99 4/0/4/0, r4c5.23640 UT_3(3) x M_100 12/0/12/0.  In all 182 systems,
 31 realizable and 151 exotic; none other than products and diagonal systems.
+
+Seed-2 recomputations from Stage 1a (seed2_<k>.g, .log, _result.txt; 19:37-20:08 UTC): r4c4.6980491 45 systems,
+r4c4.6984357 52 systems, in both cases the same descriptions as the first run (as multisets, up to the order of the
+essential subgroups).  (r4c4.6981759: ../r4c4_6981759/seed2*, 15 systems, the same.)
