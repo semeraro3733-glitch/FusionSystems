@@ -1,0 +1,7 @@
+# FS39_FLAG_ABELIAN (flag closures for abelian, not elementary abelian P, with the table route and its check) against the package's own method: the closures of t in Out(P) up to C_Out(P)(t)-conjugacy (29 November 2026)
+#AB r3c5.27537 P [ 3, 3, 9, 9 ]: package closures [ 3, 24 ] inc false ( 4405 ms); flag closures [ 3, 24 ] inc false (327 ms): SAME
+#AB r3c5.27537 P [ 3, 3, 3, 9 ]: package closures [ 3, 24 ] inc false ( 1228 ms); flag closures [ 3, 24 ] inc false (1244 ms): SAME 
+#AB r4c5.74 P [ 3, 3, 3, 3, 9 ]: package closures [ 3, 24 ] inc false ( 23987 ms); flag closures [ 3, 24 ] inc false (101728 ms): SAME 
+#AB r3c5.17668 P [ 3, 9, 9, 27 ]: package closures [ 3 ] inc false ( 332852 ms); flag closures [ 3 ] inc false (101503 ms): SAME
+#AB r3c5.17668 P [ 3, 3, 3, 9 ]: package closures [ 3, 24 ] inc false ( 544 ms); flag closures [ 3, 24 ] inc false (957 ms): SAME 
+# r6c3.49862, P = C9 x 3^6 (the package's descent is beyond its bound, |SL(6,3)| about 4.2e16): with the switches on, the flag [6,1], the image GL(6,3) x GL(1,3) of order 168259223117905920, the transvection closures [3, 24] of the image, of which SL(2,3) has no complement through O_3 (3^13): 1 closure (T), complete, 103 s

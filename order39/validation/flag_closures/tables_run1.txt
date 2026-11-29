@@ -22,3 +22,8 @@
 #FLAG table closures: true (28 ms, [ "VmRSS:\t  236008 kB" ])
 #I  FS39_FlagClosures: table closures checked against the descent: the same 2 closures of orders [ 3, 24 ]
 #I  FS39_FlagClosures: |Out(P)| = 156654249568128, |O_3| = 3486784401, layers of dimensions [ 3, 1, 2 ], |Out(P)/O_3| = 44928: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (7468 ms)
+
+# the transvection closures of GL(5,3) and GL(6,3) by cyclic_closures.g (CC_ClosuresGL), 29 November 2026
+#C GL(5,3), transvection: 2 closures of orders [ 3, 24 ] (21622 ms)
+#C GL(6,3), transvection: 2 closures of orders [ 3, 24 ] (1183087 ms)
+# r6c3.50980 (flag [5,1,1], image of order 951132948480, t a transvection on the 5-dimensional layer): the transvection rule gives [3, 24] in 120 ms and 2 closures of Out(P); the descent in the production run had not finished after 45 minutes

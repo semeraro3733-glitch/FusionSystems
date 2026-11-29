@@ -77,28 +77,65 @@ if not IsBound( FS39_LAYER_FLAGLIFT ) then FS39_LAYER_FLAGLIFT := true; fi;
 # 02:25 UTC, for the Stage 2 runs of this session (the same closures so far for r6c3.52932 (twice),
 # r3c5.115605 and r3c5.104660: validation/flag_closures/tables_*.txt); FS39_FLAG_TABLES stays off
 # until enough cases agree.
-if not IsBound( FS39_FLAG_TABLES ) then FS39_FLAG_TABLES := false; fi;
+# From 29 November 2026, about 04:05 UTC, the table route is on (FS39_FLAG_TABLES), and the check
+# compares it with the descent only for images of order at most FS39_FLAG_TABLES_CHECK_MAX (larger ones,
+# such as GL(5,3) x GL(1,3)^2 for r6c3.50980, kept the descent busy for more than 45 minutes).
+if not IsBound( FS39_FLAG_TABLES ) then FS39_FLAG_TABLES := true; fi;
 if not IsBound( FS39_FLAG_TABLES_CHECK ) then FS39_FLAG_TABLES_CHECK := true; fi;
+if not IsBound( FS39_FLAG_TABLES_CHECK_MAX ) then FS39_FLAG_TABLES_CHECK_MAX := 10^8; fi;
 if not IsBound( FS39_FlagTableLog ) then FS39_FlagTableLog := []; fi;
+# Two extensions (29 November 2026), off until validated:
+# FS39_FLAG_TRANSVECTION: in FS39_FlagTableClosures, a block of t which is a transvection, of any
+#   dimension d >= 2, has the two closures <t> and SL(2,3) + 1^(d-2) up to C_GL(d,3)(t) (the lemma of
+#   scripts/transvection.g, which does not use that V is a whole elementary abelian group; the tables
+#   of GL(d,3), d = 2 .. 5, agree: data/cc_cache_gl234.g and validation/flag_closures/tables_run1.txt);
+# FS39_FLAG_ABELIAN: FS39_FlagClosures also for abelian P which are not elementary abelian (the lemma
+#   on the layers holds for every p-group; for P = C9 x 3^6 of r6c3.49862 the package's descent in
+#   Out(P)/O_3 = GL(1,3) x GL(6,3) is beyond its bound).
+# (FS39_FLAG_TRANSVECTION on from 29 November 2026, about 04:05 UTC: the tables of GL(d,3), d = 2 .. 6,
+# give the same two closures for a transvection, validation/flag_closures/tables_run1.txt)
+if not IsBound( FS39_FLAG_TRANSVECTION ) then FS39_FLAG_TRANSVECTION := true; fi;
+# (FS39_FLAG_ABELIAN on from 29 November 2026, about 04:05 UTC: the same closures of Out(P) as the
+# package's method for the 5 abelian, not elementary abelian candidates of index 3 of r3c5.27537 (2),
+# r4c5.74 and r3c5.17668 (2), validation/flag_closures/abelian_run1.txt)
+if not IsBound( FS39_FLAG_ABELIAN ) then FS39_FLAG_ABELIAN := true; fi;
 
 # the closures of the block-diagonal x in Gm from the GL(d,3) tables, or fail when the conditions do
 # not hold (dims, starts: the layers; n = Sum( dims ))
 FS39_FlagTableClosures := function( Gm, x, dims, starts, n )
-    local F, nontriv, k, s, e, d, blk, proj, emb, SLgens, res, Kgens, K;
+    local F, nontriv, k, s, e, d, blk, proj, emb, SLgens, res, Kgens, K, xk, istr, A, w, vv, Cb, B, a, b;
     if not IsBound( CC_ClosuresGL ) then return fail; fi;
     F := GF( 3 );
     blk := function( m, k ) return m{[ starts[k] .. starts[k] + dims[k] - 1 ]}{[ starts[k] .. starts[k] + dims[k] - 1 ]}; end;
     nontriv := Filtered( [ 1 .. Length( dims ) ], k -> not IsOne( blk( x, k ) ) );
     if Length( nontriv ) <> 1 then return fail; fi;
     k := nontriv[1]; d := dims[k]; s := starts[k]; e := s + d - 1;
-    if d < 2 or d > 4 then return fail; fi;
+    xk := blk( x, k );
+    istr := RankMat( xk - IdentityMat( d, F ) ) = 1;
+    if d < 2 or ( d > 4 and not ( FS39_FLAG_TRANSVECTION and istr ) ) then return fail; fi;
     proj := Group( List( GeneratorsOfGroup( Gm ), m -> blk( m, k ) ), IdentityMat( d, F ) );
     if Size( proj ) <> Size( GL( d, 3 ) ) then return fail; fi;
     emb := function( m ) local r; r := MutableCopyMat( IdentityMat( n, F ) ); r{[ s .. e ]}{[ s .. e ]} := m; return ImmutableMatrix( F, r ); end;
     SLgens := List( GeneratorsOfGroup( SL( d, 3 ) ), emb );
     if not ForAll( SLgens, m -> m in Gm ) then return fail; fi;
+    if FS39_FLAG_TRANSVECTION and istr then
+        # the lemma of scripts/transvection.g: <t> and SL(2,3) on <w, w(t-1)> + 1 on a complement in
+        # C(t) (row convention, as there)
+        A := xk - IdentityMat( d, F );
+        w := First( IdentityMat( d, F ), v -> not IsZero( v * A ) );
+        vv := w * A;
+        Cb := BaseSteinitzVectors( NullspaceMat( A ), [ vv ] ).factorspace;
+        B := ImmutableMatrix( F, Concatenation( [ w, vv ], Cb ) );
+        a := MutableCopyMat( IdentityMat( d, F ) ); a[1][2] := One( F );
+        b := MutableCopyMat( IdentityMat( d, F ) ); b[2][1] := One( F );
+        a := B^-1 * a * B; b := B^-1 * b * B;
+        if a <> xk then Error( "FS39_FlagTableClosures: wrong basis for the transvection" ); fi;
+        res := [ Group( [ emb( xk ) ], IdentityMat( n, F ) ), Group( [ emb( a ), emb( b ) ], IdentityMat( n, F ) ) ];
+        if Size( res[2] ) <> 24 then Error( "FS39_FlagTableClosures: the transvection closure is not SL(2,3)" ); fi;
+        return res;
+    fi;
     res := [];
-    for Kgens in CC_ClosuresGL( d, 3, blk( x, k ) ) do
+    for Kgens in CC_ClosuresGL( d, 3, xk ) do
         K := Group( List( Kgens, emb ), IdentityMat( n, F ) );
         if not x in K then Error( "FS39_FlagTableClosures: x is not in a closure" ); fi;
         Add( res, K );
@@ -330,7 +367,7 @@ FS39_FlagClosures := function( S, P )
     local t0, F, h, outd, Mbar, T, Tbar, tb, R, Phi0, nphi, V, pcgsV, n, matOf, Rmats, cur, flag, Bfull, Binv, X, nxt,
           B, dims, starts, k, blockOf, gens, imgs, Gm, psi, x, status, Kbars, cls, res, i, m, j, s, e;
     t0 := Runtime();
-    if IsAbelian( P ) then return fail; fi;
+    if IsAbelian( P ) and ( not FS39_FLAG_ABELIAN or IsElementaryAbelian( P ) ) then return fail; fi;
     if Size( Normalizer( S, P ) ) / Size( P ) <> 3 then return fail; fi;
     F := GF( 3 );
     h := FS_AutHandle( P );
@@ -422,15 +459,21 @@ FS39_FlagClosures := function( S, P )
         Kbars := FS39_FlagTableClosures( Gm, x, dims, starts, n );
         FS39_FlagStep( t0, Concatenation( "table closures: ", String( Kbars <> fail ) ) );
     fi;
-    if Kbars = fail or FS39_FLAG_TABLES_CHECK then
+    if Kbars = fail or ( FS39_FLAG_TABLES_CHECK and Size( Gm ) <= FS39_FLAG_TABLES_CHECK_MAX ) then
         status := rec( ok := true );
         m := FS_ClosuresDescent( FS_SubnormalClosure( Gm, Group( x ) ), x, Gm, status );
-        if not status.ok then
+        if not status.ok and Kbars <> fail and FS39_FLAG_TABLES then
+            # (check mode with the table route on: the descent is beyond its bound, the table closures
+            # are used without the comparison)
+            Info( InfoFusionSystems, 1, "FS39_FlagClosures: the descent in the image of order ", Size( Gm ), " failed; the table closures of orders ", List( Kbars, Size ), " are used unchecked" );
+            m := Kbars;
+        elif not status.ok then
             Info( InfoFusionSystems, 1, "FS39_FlagClosures: the descent in the image of order ", Size( Gm ), " failed" );
             return fail;
+        else
+            m := FS_DedupConjugates( m, Centralizer( Gm, x ) );
         fi;
-        m := FS_DedupConjugates( m, Centralizer( Gm, x ) );
-        if Kbars <> fail then
+        if Kbars <> fail and not IsIdenticalObj( m, Kbars ) then
             # the check: the same closures up to conjugation under C_Gm(x)
             j := Centralizer( Gm, x );
             if Length( m ) <> Length( Kbars ) or not ForAll( Kbars, K -> Number( m, L -> Size( L ) = Size( K ) and IsConjugate( j, L, K ) ) = 1 ) then
