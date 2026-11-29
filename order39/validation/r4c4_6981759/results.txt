@@ -43,5 +43,19 @@ The classification found no other system that is not a product, so no other prod
 subsystem of this kind with O_3 = 1 and O^3 = F.  (This interpretation is not needed for the identification, which rests on
 the isomorphism tests above.)
 
+In the notation of the addendum (order38/addendum_v2, "Direct products" and Table t:products38; [PS, Tables 2 and 6];
+order38/addendum/tables/sys_factors.tex): S1 = X = B(3,4;0,0,2,0), a Sylow 3-subgroup of no finite group, with the exotic
+systems X_1 < X_2 (H1 = X_1, H2 = X_2), and S2 = B = B(3,5;0,0,0,0), a Sylow 3-subgroup of PGL_3(19), with B_1, ..., B_7.
+The seven systems on S2 found here are, in the order of ident_clean.out, B_1 {A,X1,X2}, B_2 {A,X2,V}, B_3 {A,V}, B_4 {A,X2},
+B_6 {A,X1}, B_5 {X2,V} and B_7 {V} (A = gamma_1 = 9x9; X1 = E; X2 = E', E''), so G = B_7, realized by PGU_3(8):2, and
+G0 is the fusion system of PGU_3(8) (equivalently PGL_3(19)), the only inclusion of index 2 on B.  So the stored systems are
+  X_1 x B_j:  B_1 -> 2, B_2 -> 1, B_3 -> 4, B_4 -> 3, B_5 -> 5, B_6 -> 6, B_7 -> 7;
+  X_2 x B_j:  B_1 -> 9, B_2 -> 10, B_3 -> 12, B_4 -> 13, B_5 -> 11, B_6 -> 14, B_7 -> 15;
+  (X_2 x B_7)_diag -> 8 (the diagonal fusion system of the addendum, for X_1 < X_2 and F_B(PGU_3(8)) < B_7).
+All 15 are exotic by Proposition p:products of the addendum (a fusion system built in these ways is realizable if and only
+if its constituents are), as X_1 and X_2 are exotic.  In the format of Table t:products38:
+  r4c4.6981759 | B(3,4;0,0,2,0) x PGL_3(19) | products 14 | diagonal 1 | wreath - | further - | total 15 | realizable 0.
+(Its parent 6561#528438 = PSL_3(19) x B(3,4;0,0,2,0) is in that table with 14 + 3 = 17 systems, none realizable.)
+
 Summary: r4c4.6981759 = 81#8 x 243#26.  It has 15 systems: the 2 x 7 products of the systems on the two factors, and one
-system of index 2 in a product, with the diagonal automizer of S.  That system is not itself a product.
+system of index 2 in a product, with the diagonal automizer of S.  That system is not itself a product.  All 15 are exotic.
