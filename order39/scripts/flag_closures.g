@@ -66,6 +66,45 @@ if not IsBound( FS39_FLAG_ONECLASS ) then FS39_FLAG_ONECLASS := true; fi;
 # about 13:15 UTC on 24 November 2026: the same closures for all 21 candidates of
 # validation/flag_closures/layer_run1.out (20 groups).
 if not IsBound( FS39_LAYER_FLAGLIFT ) then FS39_LAYER_FLAGLIFT := true; fi;
+# The closures of psi(t) in the image from the tables of ../order38/scripts/cyclic_closures.g
+# (CC_ClosuresGL) instead of the descent, when t acts non-trivially on one layer only, of dimension
+# d in [2..4], the image projects onto GL(d,3) on that layer and contains SL(d,3) on it (29 November
+# 2026; r6c3.52932: 97 s of descent in the image GL(4,3) x GL(1,3)^2 for one candidate).  Then every
+# conjugate of psi(t) lies in that block, the closures are those of its block in GL(d,3), and
+# C_image(psi(t)) acts on them through C_GL(d,3)(t_block).  FS39_FLAG_TABLES_CHECK computes both and
+# compares them up to conjugation under the centraliser (the closures of the descent are used, and a
+# difference stops the group with an error).  The check is on by default from 29 November 2026, about
+# 02:40 UTC, for the Stage 2 runs of this session (the same closures so far for r6c3.52932 (twice),
+# r3c5.115605 and r3c5.104660: validation/flag_closures/tables_*.txt); FS39_FLAG_TABLES stays off
+# until enough cases agree.
+if not IsBound( FS39_FLAG_TABLES ) then FS39_FLAG_TABLES := false; fi;
+if not IsBound( FS39_FLAG_TABLES_CHECK ) then FS39_FLAG_TABLES_CHECK := true; fi;
+if not IsBound( FS39_FlagTableLog ) then FS39_FlagTableLog := []; fi;
+
+# the closures of the block-diagonal x in Gm from the GL(d,3) tables, or fail when the conditions do
+# not hold (dims, starts: the layers; n = Sum( dims ))
+FS39_FlagTableClosures := function( Gm, x, dims, starts, n )
+    local F, nontriv, k, s, e, d, blk, proj, emb, SLgens, res, Kgens, K;
+    if not IsBound( CC_ClosuresGL ) then return fail; fi;
+    F := GF( 3 );
+    blk := function( m, k ) return m{[ starts[k] .. starts[k] + dims[k] - 1 ]}{[ starts[k] .. starts[k] + dims[k] - 1 ]}; end;
+    nontriv := Filtered( [ 1 .. Length( dims ) ], k -> not IsOne( blk( x, k ) ) );
+    if Length( nontriv ) <> 1 then return fail; fi;
+    k := nontriv[1]; d := dims[k]; s := starts[k]; e := s + d - 1;
+    if d < 2 or d > 4 then return fail; fi;
+    proj := Group( List( GeneratorsOfGroup( Gm ), m -> blk( m, k ) ), IdentityMat( d, F ) );
+    if Size( proj ) <> Size( GL( d, 3 ) ) then return fail; fi;
+    emb := function( m ) local r; r := MutableCopyMat( IdentityMat( n, F ) ); r{[ s .. e ]}{[ s .. e ]} := m; return ImmutableMatrix( F, r ); end;
+    SLgens := List( GeneratorsOfGroup( SL( d, 3 ) ), emb );
+    if not ForAll( SLgens, m -> m in Gm ) then return fail; fi;
+    res := [];
+    for Kgens in CC_ClosuresGL( d, 3, blk( x, k ) ) do
+        K := Group( List( Kgens, emb ), IdentityMat( n, F ) );
+        if not x in K then Error( "FS39_FlagTableClosures: x is not in a closure" ); fi;
+        Add( res, K );
+    od;
+    return res;
+end;
 
 #############################################################################
 ##
@@ -372,13 +411,30 @@ FS39_FlagClosures := function( S, P )
     x := blockOf( tb );
     if ImageElm( psi, tb ) <> x then Error( "FS39_FlagClosures: psi(t) is not the matrix of t" ); fi;
     FS39_FlagStep( t0, "ImageElm( psi, t )" );
-    status := rec( ok := true );
-    Kbars := FS_ClosuresDescent( FS_SubnormalClosure( Gm, Group( x ) ), x, Gm, status );
-    if not status.ok then
-        Info( InfoFusionSystems, 1, "FS39_FlagClosures: the descent in the image of order ", Size( Gm ), " failed" );
-        return fail;
+    Kbars := fail;
+    if FS39_FLAG_TABLES or FS39_FLAG_TABLES_CHECK then
+        Kbars := FS39_FlagTableClosures( Gm, x, dims, starts, n );
+        FS39_FlagStep( t0, Concatenation( "table closures: ", String( Kbars <> fail ) ) );
     fi;
-    Kbars := FS_DedupConjugates( Kbars, Centralizer( Gm, x ) );
+    if Kbars = fail or FS39_FLAG_TABLES_CHECK then
+        status := rec( ok := true );
+        m := FS_ClosuresDescent( FS_SubnormalClosure( Gm, Group( x ) ), x, Gm, status );
+        if not status.ok then
+            Info( InfoFusionSystems, 1, "FS39_FlagClosures: the descent in the image of order ", Size( Gm ), " failed" );
+            return fail;
+        fi;
+        m := FS_DedupConjugates( m, Centralizer( Gm, x ) );
+        if Kbars <> fail then
+            # the check: the same closures up to conjugation under C_Gm(x)
+            j := Centralizer( Gm, x );
+            if Length( m ) <> Length( Kbars ) or not ForAll( Kbars, K -> Number( m, L -> Size( L ) = Size( K ) and IsConjugate( j, L, K ) ) = 1 ) then
+                Error( "FS39_FlagClosures: the table closures differ from the descent (", List( Kbars, Size ), " vs ", List( m, Size ), ")" );
+            fi;
+            Add( FS39_FlagTableLog, rec( dims := dims, orders := List( Kbars, Size ), same := true ) );
+            Info( InfoFusionSystems, 1, "FS39_FlagClosures: table closures checked against the descent: the same ", Length( m ), " closures of orders ", List( m, Size ) );
+        fi;
+        Kbars := m;
+    fi;
     FS39_FlagStep( t0, Concatenation( "closures of the image of orders ", String( List( Kbars, Size ) ) ) );
     cls := FS39_FlagLift( Mbar, R, psi, Kbars, tb );
     FS39_FlagStep( t0, Concatenation( "lifted: ", String( Length( cls ) ) ) );
