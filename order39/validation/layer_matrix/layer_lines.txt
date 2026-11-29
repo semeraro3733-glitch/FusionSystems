@@ -1,0 +1,50 @@
+# FS38_LayerClosures lines of the six groups: production (old code) against the run with layer_matrix.g
+== r6c3.78504, production
+#I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(4,3)
+#I  FS39_FlagClosures: |Out(P)| = 9521245937664, |O_3| = 43046721, layers of dimensions [ 2, 4 ], |Out(P)/O_3| = 221184: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (662 ms)
+#I  FS38_LayerClosures: |Out(P)| = 618880985948160, |O_3| = 531441, Out/O_3 = GL(4,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (9212 ms)
+== r6c3.78504, layer_matrix.g
+== r6c3.78503, production
+#I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(4,3)
+#I  FS39_FlagClosures: |Out(P)| = 9521245937664, |O_3| = 43046721, layers of dimensions [ 2, 4 ], |Out(P)/O_3| = 221184: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (506 ms)
+#I  FS38_LayerClosures: |Out(P)| = 618880985948160, |O_3| = 531441, Out/O_3 = GL(4,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (9958 ms)
+== r6c3.78503, layer_matrix.g
+== r6c3.78543, production
+#I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(4,3)
+#I  FS39_FlagClosures: |Out(P)| = 9521245937664, |O_3| = 43046721, layers of dimensions [ 2, 4 ], |Out(P)/O_3| = 221184: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (7639 ms)
+#I  FS38_LayerClosures: |Out(P)| = 618880985948160, |O_3| = 531441, Out/O_3 = GL(4,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (11195 ms)
+== r6c3.78543, layer_matrix.g
+== r6c3.78545, production
+#I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(4,3)
+#I  FS39_FlagClosures: |Out(P)| = 9521245937664, |O_3| = 43046721, layers of dimensions [ 2, 4 ], |Out(P)/O_3| = 221184: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (7605 ms)
+#I  FS38_LayerClosures: |Out(P)| = 618880985948160, |O_3| = 531441, Out/O_3 = GL(4,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (10354 ms)
+== r6c3.78545, layer_matrix.g
+== r6c3.78544, production
+#I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(4,3)
+#I  FS39_FlagClosures: |Out(P)| = 9521245937664, |O_3| = 43046721, layers of dimensions [ 2, 4 ], |Out(P)/O_3| = 221184: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (8041 ms)
+#I  FS38_LayerClosures: |Out(P)| = 618880985948160, |O_3| = 531441, Out/O_3 = GL(4,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (10786 ms)
+== r6c3.78544, layer_matrix.g
+== r6c3.78530, production
+#I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(4,3)
+#I  FS39_FlagClosures: |Out(P)| = 9521245937664, |O_3| = 43046721, layers of dimensions [ 2, 4 ], |Out(P)/O_3| = 221184: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (703 ms)
+#I  FS38_LayerClosures: |Out(P)| = 618880985948160, |O_3| = 531441, Out/O_3 = GL(4,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (8729 ms)
+== r6c3.78530, layer_matrix.g
+== the lines of the runs with layer_matrix.g (two processes, three groups each)
+lm_a.out:#I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(4,3) (layer_matrix.g, without Out(P)/O_3)
+lm_a.out:#I  FS39_FlagClosures: |Out(P)| = 9521245937664, |O_3| = 43046721, layers of dimensions [ 2, 4 ], |Out(P)/O_3| = 221184: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (472 ms)
+lm_a.out:#I  FS38_LayerClosures: |Out(P)| = 618880985948160, |O_3| = 531441, Out/O_3 = GL(4,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (11176 ms)
+lm_a.out:#I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(4,3) (layer_matrix.g, without Out(P)/O_3)
+lm_a.out:#I  FS39_FlagClosures: |Out(P)| = 9521245937664, |O_3| = 43046721, layers of dimensions [ 2, 4 ], |Out(P)/O_3| = 221184: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (454 ms)
+lm_a.out:#I  FS38_LayerClosures: |Out(P)| = 618880985948160, |O_3| = 531441, Out/O_3 = GL(4,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (10965 ms)
+lm_a.out:#I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(4,3) (layer_matrix.g, without Out(P)/O_3)
+lm_a.out:#I  FS39_FlagClosures: |Out(P)| = 9521245937664, |O_3| = 43046721, layers of dimensions [ 2, 4 ], |Out(P)/O_3| = 221184: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (7511 ms)
+lm_a.out:#I  FS38_LayerClosures: |Out(P)| = 618880985948160, |O_3| = 531441, Out/O_3 = GL(4,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (9084 ms)
+lm_b.out:#I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(4,3) (layer_matrix.g, without Out(P)/O_3)
+lm_b.out:#I  FS39_FlagClosures: |Out(P)| = 9521245937664, |O_3| = 43046721, layers of dimensions [ 2, 4 ], |Out(P)/O_3| = 221184: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (7453 ms)
+lm_b.out:#I  FS38_LayerClosures: |Out(P)| = 618880985948160, |O_3| = 531441, Out/O_3 = GL(4,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (9555 ms)
+lm_b.out:#I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(4,3) (layer_matrix.g, without Out(P)/O_3)
+lm_b.out:#I  FS39_FlagClosures: |Out(P)| = 9521245937664, |O_3| = 43046721, layers of dimensions [ 2, 4 ], |Out(P)/O_3| = 221184: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (7444 ms)
+lm_b.out:#I  FS38_LayerClosures: |Out(P)| = 618880985948160, |O_3| = 531441, Out/O_3 = GL(4,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (8886 ms)
+lm_b.out:#I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(4,3) (layer_matrix.g, without Out(P)/O_3)
+lm_b.out:#I  FS39_FlagClosures: |Out(P)| = 9521245937664, |O_3| = 43046721, layers of dimensions [ 2, 4 ], |Out(P)/O_3| = 221184: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (653 ms)
+lm_b.out:#I  FS38_LayerClosures: |Out(P)| = 618880985948160, |O_3| = 531441, Out/O_3 = GL(4,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (10719 ms)

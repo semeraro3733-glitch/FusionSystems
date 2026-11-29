@@ -35,3 +35,8 @@ r6c3.52314: seed 2 skipped (the setup needs about 10 minutes of CPU, e.g. Out(P)
 r6c3.52333: seed 2 skipped (the setup needs about 10 minutes of CPU, e.g. Out(P) of degree 26244 and Out(P)/O_3 in 204 s for 83518; the watchdog stopped it at 1500 s of elapsed time under a load of 12-15; rerun with the seed 1 without a time limit) Sun Nov 29 09:59:28 UTC 2026
 r6c3.52310: seed 2 FAILED (rc=124) Sun Nov 29 10:01:52 UTC 2026
 r6c3.52310: rerun with the seed 1 without a time limit (the setup stalls at a class of order 3^8 with |Out(P)| = 3.3*10^20 under both seeds within the limits) Sun Nov 29 10:02:04 UTC 2026
+r6c3.52312: resumed run done (seed 1, from the checkpoint): r6c3.52312;0;2869797; Sun Nov 29 10:26:58 UTC 2026
+r6c3.79036: seed 1 rerun without a time limit done: FAILED Sun Nov 29 11:12:58 UTC 2026
+r6c3.52310: seed 1 rerun without a time limit done: FAILED Sun Nov 29 11:14:30 UTC 2026
+r6c3.83518: seed 1 rerun without a time limit done: FAILED Sun Nov 29 11:14:30 UTC 2026
+r6c3.83518, r6c3.52310: the seed-1 reruns (without the override) were stopped at Sun Nov 29 11:14:32 UTC 2026 after about 1500 and 2000 s of CPU in the quotient Out(P)/O_3; rerun with scripts/layer_matrix.g (FS39_LAYER_MATRIX); r6c3.79036: the seed-1 rerun passed the class and then reached the memory limit of 4 GB; rerun with layer_matrix.g and 8 GB
