@@ -148,3 +148,17 @@ The verification and the A/B test of item 2 were repeated with this version:
 On in `scripts/stage1a.g` from 29 November 2026, about 09:55 UTC (`stage1a_cache.g` is read after
 `r3a_rule.g`, and both switches default to true). New units here use it; the helpers were offered the
 two files.
+
+## At the helpers
+
+* Helper B (r4c4) installed `stage1a_cache.g` and `stage1a.g` of 1eb079b6 at 10:12:33 UTC on
+  29 November (git show and rename, runner shells paused for under a second). Units u113-u116
+  finished on the old code; u117 (from 10:14:44 UTC) is the first on the new code.
+  * B's own check before installing: 120 groups of its next parents (1193, 1194, 1201), all
+    rejected; old code, new code with both switches off, new code with the defaults: **0 lines
+    different**. Stage 1a CPU 141.1 s, 140.3 s, 80.3 s (-43%).
+  * A fourth run with FS39_EC_VERIFY: the same 120 lines, 964 decisions computed again, no error.
+  * In production, on the same parent 1192: 988 ms per group (old code, u116) against 447 ms (new
+    code, u117), about -55%. B's units u98-u112 had means of 943-1307 ms.
+* This session: unit u2332 (parents 17825-17826, from 09:55 UTC) averaged 816 ms per group over its
+  first 547 groups, against 1635 ms for u2333 (parents 17826-17828, old code), under a load of 9-15.

@@ -27,6 +27,9 @@ Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../o
 Read( Concatenation( FS39_REPO, "/order38/scripts/stage2_ckpt.g" ) );
 # (the candidates for elementary abelian subgroups of order 3^6 with |Out_S| = 27)
 Read( FS39_Path( "scripts/tables27.g" ) );
+# the tests of FS38_LayerClosures through the matrices of the layer action, before the quotient
+# Out(P)/O_3(Out(P)) (scripts/layer_matrix.g, 29 November 2026; the same results; FS39_LAYER_MATRIX)
+Read( FS39_Path( "scripts/layer_matrix.g" ) );
 # (Aut(S) for S = UT_3(27), which autpgrp cannot compute)
 Read( FS39_Path( "scripts/aut_heisenberg27.g" ) );
 # candidates which cannot be essential on a group of p-class 2 (pclass2/notes.md)
