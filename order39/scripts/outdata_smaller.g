@@ -22,6 +22,8 @@
 ##  representation of Mbar, so the results of Stage 2 do not change.
 ##
 if not IsBound( FS39_OUTDATA_DEGREE ) then FS39_OUTDATA_DEGREE := 1000; fi;
+if not IsBound( FS39_OUTDATA_SMALLER2 ) then FS39_OUTDATA_SMALLER2 := false; fi;
+if not IsBound( FS39_OUTDATA_DEGREE2 ) then FS39_OUTDATA_DEGREE2 := 10000; fi;
 # (the package version is kept once, so that reading this file twice does not wrap the override in itself)
 if not IsBound( FS39_OutDataPackage ) then FS39_OutDataPackage := FS_OutData; fi;
 MakeReadWriteGlobal( "FS_OutData" );
@@ -40,6 +42,21 @@ FS_OutData := function( P )
             h.out := rec( q := q, Mbar := Image( q2 ) );
             Info( InfoFusionSystems, 1, "outdata_smaller.g: Out(P) through a representation of degree ", NrMovedPoints( M2 ),
                   " instead of ", NrMovedPoints( h.model ), " (|Out(P)| = ", Size( h.out.Mbar ), ")" );
+            # (29 November 2026, FS39_OUTDATA_SMALLER2, off by default) Out(P) itself can come out with a large degree:
+            # 26244 for the class of order 3^8 of r6c3.83518 (|Out(P)| = 2^12 3^19 5), where the later quotient
+            # Out(P)/O_3(Out(P)) took 204 s, against 10 s on a representation of degree 13122.  Then the degree of Out(P)
+            # is reduced in the same way, and q is composed with the new representation.
+            if FS39_OUTDATA_SMALLER2 and NrMovedPoints( h.out.Mbar ) > FS39_OUTDATA_DEGREE2 then
+                iso := SmallerDegreePermutationRepresentation( h.out.Mbar );
+                M2 := Image( iso );
+                if NrMovedPoints( M2 ) < NrMovedPoints( h.out.Mbar ) then
+                    SetSize( M2, Size( h.out.Mbar ) );
+                    q := GroupHomomorphismByImagesNC( h.model, M2, gens, List( gens, g -> ImagesRepresentative( iso, ImagesRepresentative( q, g ) ) ) );
+                    SetKernelOfMultiplicativeGeneralMapping( q, h.inn );
+                    Info( InfoFusionSystems, 1, "outdata_smaller.g: Out(P) moved from degree ", NrMovedPoints( h.out.Mbar ), " to degree ", NrMovedPoints( M2 ) );
+                    h.out := rec( q := q, Mbar := M2 );
+                fi;
+            fi;
             return h.out;
         fi;
     fi;

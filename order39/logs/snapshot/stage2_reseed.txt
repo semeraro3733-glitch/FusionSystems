@@ -28,3 +28,10 @@ r6c3.51050: the rerun of 08:35 was stopped in its Borel loop (66 of 9440 done) a
 r6c3.52314: seed 1 stopped after 1534 s Sun Nov 29 09:10:36 UTC 2026
 r6c3.51050: done with the sharper bound, before the Borel loop: r6c3.51050;0;323806; (U-test total 3 < log_3 |Z(S)| = 4) Sun Nov 29 09:10:36 UTC 2026
 r6c3.52333: seed 1 stopped after 1535 s Sun Nov 29 09:36:39 UTC 2026
+r6c3.52312: seed 2 skipped (time limit reached in its Borel loop, 10355 of 12280 done; resumed with the seed 1 from its checkpoint, without a time limit) Sun Nov 29 09:58:27 UTC 2026
+r6c3.83518: seed 2 skipped (the setup needs about 10 minutes of CPU, e.g. Out(P) of degree 26244 and Out(P)/O_3 in 204 s for 83518; the watchdog stopped it at 1500 s of elapsed time under a load of 12-15; rerun with the seed 1 without a time limit) Sun Nov 29 09:59:28 UTC 2026
+r6c3.79036: seed 2 skipped (the setup needs about 10 minutes of CPU, e.g. Out(P) of degree 26244 and Out(P)/O_3 in 204 s for 83518; the watchdog stopped it at 1500 s of elapsed time under a load of 12-15; rerun with the seed 1 without a time limit) Sun Nov 29 09:59:28 UTC 2026
+r6c3.52314: seed 2 skipped (the setup needs about 10 minutes of CPU, e.g. Out(P) of degree 26244 and Out(P)/O_3 in 204 s for 83518; the watchdog stopped it at 1500 s of elapsed time under a load of 12-15; rerun with the seed 1 without a time limit) Sun Nov 29 09:59:28 UTC 2026
+r6c3.52333: seed 2 skipped (the setup needs about 10 minutes of CPU, e.g. Out(P) of degree 26244 and Out(P)/O_3 in 204 s for 83518; the watchdog stopped it at 1500 s of elapsed time under a load of 12-15; rerun with the seed 1 without a time limit) Sun Nov 29 09:59:28 UTC 2026
+r6c3.52310: seed 2 FAILED (rc=124) Sun Nov 29 10:01:52 UTC 2026
+r6c3.52310: rerun with the seed 1 without a time limit (the setup stalls at a class of order 3^8 with |Out(P)| = 3.3*10^20 under both seeds within the limits) Sun Nov 29 10:02:04 UTC 2026

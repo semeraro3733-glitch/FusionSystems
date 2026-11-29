@@ -63,6 +63,14 @@ Stage 1a, Stage 1b and Stage 2 are those of Section~\ref{s:computation}, with th
 \end{itemize}
 % (order39/scripts/radical_chains.g; order39/validation/radical_chains/.)
 
+\textit{Work shared by the descendants of a parent.} Since 29 November 2026 Stage 1a reuses work between the descendants of one parent, which are treated one after the other.
+\begin{itemize}
+\item The candidates obtained from a proper quotient $S/A$ of the central series of Section~\ref{s:computation} depend only on the presentation of $S/A$, which is the same for all descendants of a parent. They are computed once, together with their normalizers.
+\item For a candidate $E$ of order greater than $3^6$ that is not elementary abelian, the outcome of the tests up to and including those with $\Aut(E)$ depends only on the isomorphism type of the pair $(E,\Aut_{N_S(E)}(E))$. Here $E$ is centric, so an element of $N_S(E)$ lies outside $E$ if and only if it induces an automorphism of $E$ that is not inner. The outcome is recorded under the canonical presentation of $E$ and of the action of $N_S(E)$ on it.
+\end{itemize}
+The results are unchanged (checked on samples), and Stage 1a is $20$--$60\%$ faster on the families of $3$-class $4$.
+% (order39/scripts/stage1a_cache.g; order39/validation/stage1a_cache/.)
+
 \textit{A correction.} During this computation an error was found in one step of the package, used since 30 October 2026, and corrected in version 1.2.9. For a proto-essential subgroup $P$ that is not elementary abelian and with $|\Out(P)|>10^{11}$, the automizer candidates of $\Out(P)/O_3(\Out(P))$ are lifted to complements of $O_3(\Out(P))$. In this lifting, a complement could be discarded when an arbitrarily chosen Sylow $3$-subgroup of it did not map onto the image of $\Out_S(P)$. Every Stage 2 computation that can have used this step was checked again, for the groups of order $3^8$ of Section~\ref{s:computation} and for those of order $3^9$. In most of the affected candidate classes, a lemma of this paper shows that there are no automizer candidates at all; in the others, the old and the corrected lifting give the same candidates. The three groups $\sgb(3^8,704133)$, $\sgb(3^8,713434)$ and $\sgb(3^8,716169)$ are the exceptions: there the corrected lifting gives more candidates for a subgroup $C_9\times 3^4$. Their Stage 2 computations were repeated with the corrected package, and again they support no saturated fusion system with $O_3(\F)=1$. So the results are unchanged.
 % (Records of the check: order39/validation/radical_lift/; finished 20 November 2026, 05:41 UTC.)
 
