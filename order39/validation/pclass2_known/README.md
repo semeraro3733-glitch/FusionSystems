@@ -37,4 +37,29 @@ So all five are realizable, and Gamma_3' has order 1, 2, 2, 2, 4 (C2 x C2 for th
 `ident_general.g` (FSP_IdentifyGeneral): the products of the 4 systems on 3^{1+2}_+ (E_1, ..., E_4 of the addendum,
 Gamma_3' of order 1, 1, 2, 2) with the 5 on UT_3(9), and the diagonal systems for E_3, E_4 with every subgroup of
 index 2 of Gamma_3' of the second constituent (one for the systems 2, 3, 4, three for system 5): 20 + 12 = 32
-constructions. RESULT: see below.
+constructions.
+
+**Result** (`run_known5.out`, 30 November 11:48-17:04 UTC, 16168 s of CPU): every one of the 32 constructions is isomorphic
+to a stored system, each stored system to exactly one construction, and none is left over (20 products, 12 diagonal
+systems). Numbering: E_1, ..., E_4 on 3^{1+2}_+ as in the addendum (#1 PSL_3(3), #2 2F4(2)', #3 Aut(PSL_3(3)), #4 2F4(2));
+the systems 1-5 on UT_3(9) as in the table above.
+
+| | UT_3(9) #1 | #2 | #3 | #4 | #5 |
+|---|---:|---:|---:|---:|---:|
+| E_1 x | 1 | 5 | 7 | 2 | 11 |
+| E_2 x | 8 | 22 | 20 | 18 | 30 |
+| E_3 x | 9 | 23 | 21 | 19 | 31 |
+| E_4 x | 10 | 27 | 28 | 29 | 32 |
+
+Diagonal systems (stored numbers): (E_3 x #2), (E_3 x #3), (E_3 x #4): 4, 6, 3; (E_3 x #5) for the three subgroups of
+index 2 of Gamma_3'(#5) = C2 x C2: 13, 14, 12; (E_4 x #2), (E_4 x #3), (E_4 x #4): 17, 16, 15; (E_4 x #5): 25, 24, 26.
+
+Realizability: all constituents are realizable (E_1, ..., E_4 by PSL_3(3), 2F4(2)', Aut(PSL_3(3)), 2F4(2); the five
+systems on UT_3(9) by PSL_3(9).X). By Proposition p:products of the addendum, **all 32 systems on 3^{1+2}_+ x UT_3(9) are
+realizable** (by subgroups of (PSL_3(3) or 2F4(2)) x PSL_3(9) extended by outer automorphisms).
+
+## known.6 = (3^{1+2}_+)^3 (`run_known6.g`)
+
+S1 = one factor 3^{1+2}_+, S2 = the product of the other two, whose 21 systems (products, diagonal and wreath-type
+systems of E_1, ..., E_4) come from the Stage 2 machinery. Planned: after the seed-2 recheck of r6c3.52310 ends (about
+21:00 UTC on 30 November), so that the r4c4 units are not slowed further.
