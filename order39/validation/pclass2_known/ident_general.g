@@ -13,6 +13,28 @@
 ##  Used for the groups of 3-class 2 with systems (known.5 = 3^{1+2}_+ x UT_3(9), known.6 = (3^{1+2}_+)^3).
 ##
 Read( "/home/user/fusionsystems/order39/validation/r4c4_products/ident_products.g" );
+
+# a key from a description line that keeps only numbers: |Out_F(S)| and, for every class of essential subgroups, its
+# type (the text before "["), the number of S-classes, N:E and the order of Out_F(E).  The structure names in the lines
+# (StructureDescription) can differ between runs and code versions for isomorphic groups, e.g. the stored lines of
+# known.5 (18 November) and the constructed ones here.
+FSP_CoarseKeyLine := function( line )
+    local pos, head, ess, parts, x, a, b, ord, k;
+    pos := PositionSublist( line, "; essentials: " );
+    if pos = fail then head := line; ess := ""; else head := line{ [ 1 .. pos - 1 ] }; ess := line{ [ pos + 14 .. Length( line ) ] }; fi;
+    k := PositionSublist( head, " (" );
+    if k <> fail then head := head{ [ 1 .. k - 1 ] }; fi;
+    parts := [];
+    for x in SplitString( ess, ";" ) do
+        x := NormalizedWhitespace( x );
+        if x = "" then continue; fi;
+        a := PositionSublist( x, "[" );
+        b := PositionSublist( x, "Out_F(E) = " );
+        ord := PositionSublist( x, "of order ", b );
+        Add( parts, Concatenation( x{ [ 1 .. a - 1 ] }, "|", x{ [ a + 1 .. b - 1 ] }, "|", x{ [ ord .. Length( x ) ] } ) );
+    od;
+    return [ head, SortedList( parts ) ];
+end;
 FSP_IdentifyGeneral := function( label, code, id1 )
     local r2, S, stored, keys, df, S1, S2, g1, g2, iso1, iso2, Q1, Q2, sys1, sys2, Lift1, Lift2, Prod, Match, res, i, j,
           P, ks, d1, d2, x0, y0, autS, ess, auts, e, D, matched, built, ndiag, nprod, perm1, perm2, Gam2, Ms, mi, M;
@@ -21,7 +43,7 @@ FSP_IdentifyGeneral := function( label, code, id1 )
     stored := List( FS39_SYSTEMS, r -> FS39_SystemFromData( S, r.data ) );
     Print( label, ": ", Length( stored ), " stored systems\n" );
     # the keys of the stored systems from their stored descriptions (FS38_DescLine( FS38_Describe( F ) ) of Stage 2)
-    keys := List( FS39_SYSTEMS, r -> FSP_LineKey( r.desc ) );
+    keys := List( FS39_SYSTEMS, r -> FSP_CoarseKeyLine( r.desc ) );
     df := ShallowCopy( DirectFactorsOfGroup( S ) );
     SortBy( df, Size );
     Print( "  direct factors: ", List( df, IdGroup ), "\n" );
@@ -89,15 +111,21 @@ FSP_IdentifyGeneral := function( label, code, id1 )
     # of order 96 or 192 computed in different ways; so if no stored system with the same description is isomorphic
     # to F, all the others are tested, and a match found that way is reported with both descriptions)
     Match := function( F )
-        local key, ks;
-        key := FSP_DescKey( F );
-        ks := Filtered( [ 1 .. Length( stored ) ], k -> keys[k] = key and IsomorphismFusionSystems( F, stored[k] ) <> fail );
-        if ks = [] then
-            ks := Filtered( [ 1 .. Length( stored ) ], k -> keys[k] <> key and IsomorphismFusionSystems( F, stored[k] ) <> fail );
-            if ks <> [] then
-                Print( "    (matched only with a different description: constructed ", key, "; stored ", List( ks, k -> keys[k] ), ")\n" );
+        local key, cand, ks, k;
+        key := FSP_CoarseKeyLine( FS38_DescLine( FS38_Describe( F ) ) );
+        cand := Filtered( [ 1 .. Length( stored ) ], k -> keys[k] = key and not k in matched );
+        for k in cand do
+            if IsomorphismFusionSystems( F, stored[k] ) <> fail then return [ k ]; fi;
+        od;
+        cand := Filtered( [ 1 .. Length( stored ) ], k -> keys[k] = key and k in matched );
+        for k in cand do
+            if IsomorphismFusionSystems( F, stored[k] ) <> fail then
+                Print( "    (a duplicate: isomorphic to the stored system ", k, ", matched before)\n" );
+                return [ k ];
             fi;
-        fi;
+        od;
+        ks := Filtered( [ 1 .. Length( stored ) ], k -> keys[k] <> key and IsomorphismFusionSystems( F, stored[k] ) <> fail );
+        if ks <> [] then Print( "    (matched only with a different coarse key: constructed ", key, "; stored ", List( ks, k -> keys[k] ), ")\n" ); fi;
         return ks;
     end;
     matched := []; built := []; nprod := 0; ndiag := 0;
