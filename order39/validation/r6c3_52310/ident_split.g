@@ -9,7 +9,7 @@
 ##
 Read( "/home/user/fusionsystems/order39/validation/r4c4_products/ident_products.g" );
 FSP_IdentifySplit := function( label, code, id1 )
-    local S, stored, keys, df, S1, S2, g1, g2, iso1, iso2, Q1, Q2, sys1, sys2, Lift1, Lift2, Prod, Match, res, i, j,
+    local r2, S, stored, keys, df, S1, S2, g1, g2, iso1, iso2, Q1, Q2, sys1, sys2, Lift1, Lift2, Prod, Match, res, i, j,
           P, ks, d1, d2, x0, y0, autS, ess, auts, e, D, matched, built, ndiag, nprod, perm1, perm2;
     S := PcGroupCode( code, 3^9 );
     Read( Concatenation( "/home/user/fusionsystems/order39/data/systems/", label, ".g" ) );
@@ -29,7 +29,16 @@ FSP_IdentifySplit := function( label, code, id1 )
     g1 := AsList( Pcgs( S1 ) ); g2 := AsList( Pcgs( S2 ) );
     iso1 := IsomorphismPcGroup( S1 ); Q1 := Image( iso1 );
     iso2 := IsomorphismPcGroup( S2 ); Q2 := Image( iso2 );
-    sys1 := AllFusionSystems( Q1 ); sys2 := AllFusionSystems( Q2 );
+    sys1 := AllFusionSystems( Q1 );
+    # (for S2 = SmallGroup(729,479) = Syl_3(Alt(15)) the bare AllFusionSystems has missed the two systems of Alt(15) and
+    # Sym(15), order38/report.tex; the Stage 2 machinery of order38 with the GL(5,3) closure table finds all four)
+    if IsBound( FSP_STAGE2_FOR_S2 ) and FSP_STAGE2_FOR_S2 = true then
+        r2 := FS38_Stage2( Q2, "the factor S2", FSP_STAGE2_LOG, rec() );
+        if r2.incomplete then Print( "  WARNING: the Stage 2 enumeration on S2 reports INCOMPLETE\n" ); fi;
+        sys2 := r2.systems;
+    else
+        sys2 := AllFusionSystems( Q2 );
+    fi;
     Print( "  systems on ", IdGroup( Q1 ), ": ", Length( sys1 ), ", on ", IdGroup( Q2 ), ": ", Length( sys2 ), "\n" );
     d1 := List( sys1, G -> FSP_FactorData( G, Q1 ) );
     d2 := List( sys2, G -> FSP_FactorData( G, Q2 ) );
