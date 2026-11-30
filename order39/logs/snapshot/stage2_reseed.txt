@@ -232,3 +232,4 @@ r6c3.52310: run done (subsystemBound 256): r6c3.52310;20;45307748;|Out_F(S)| = 6
 r6c3: Stage 2 complete with r6c3.52310 (20 systems); watchdogs (stage2_watchdog.sh stop/retry), follow3.sh and the heavy guards stopped Mon Nov 30 05:07:40 UTC 2026
 r6c3.52310: seed-2 recheck started (validation/r6c3_52310/seed2.g; -o 8g) Mon Nov 30 09:25:19 UTC 2026
 r6c3.52310: seed-2 recheck still in the setup at 10:45 UTC (75 CPU minutes; last message: outdata_smaller.g, Out(P) of order 3.3*10^20 through degree 2916); checking again at about 12:00 UTC, seed 3 if it has not reached the Borel loop Mon Nov 30 10:43:02 UTC 2026
+r6c3.52310: seed-2 recheck done: r6c3.52310;20;46040444 Mon Nov 30 22:33:07 UTC 2026

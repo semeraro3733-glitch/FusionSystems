@@ -37,7 +37,8 @@ FSP_CoarseKeyLine := function( line )
 end;
 FSP_IdentifyGeneral := function( label, code, id1 )
     local r2, S, stored, keys, df, S1, S2, g1, g2, iso1, iso2, Q1, Q2, sys1, sys2, Lift1, Lift2, Prod, Match, res, i, j,
-          P, ks, d1, d2, x0, y0, autS, ess, auts, e, D, matched, built, ndiag, nprod, perm1, perm2, Gam2, Ms, mi, M;
+          P, ks, d1, d2, x0, y0, autS, ess, auts, e, D, matched, built, ndiag, nprod, perm1, perm2, Gam2, Ms, mi, M,
+          passes, pass, tc;
     S := PcGroupCode( code, 3^9 );
     Read( Concatenation( "/home/user/fusionsystems/order39/data/systems/", label, ".g" ) );
     stored := List( FS39_SYSTEMS, r -> FS39_SystemFromData( S, r.data ) );
@@ -129,11 +130,20 @@ FSP_IdentifyGeneral := function( label, code, id1 )
         return ks;
     end;
     matched := []; built := []; nprod := 0; ndiag := 0;
+    # the systems on S2 in passes (FSP_SYS2_PASSES( sys2 ), a list of lists of indices; by default one pass with all of
+    # them): the products and then the diagonal systems of one pass before the next pass.  (For known.6 the systems on S2
+    # whose two factors are of the same type come first; they give every stored system, the others only duplicates.)
+    if IsBound( FSP_SYS2_PASSES ) then passes := FSP_SYS2_PASSES( sys2 ); else passes := [ [ 1 .. Length( sys2 ) ] ]; fi;
+    if SortedList( Concatenation( passes ) ) <> [ 1 .. Length( sys2 ) ] then Error( "the passes do not partition the systems on S2" ); fi;
+    for i in Filtered( [ 1 .. Length( sys1 ) ], i -> d1[i].gamma > 2 ) do Print( "  #", i, " on ", IdGroup( Q1 ), ": |Gamma_3'| = ", d1[i].gamma, " > 2, diagonals not formed\n" ); od;
+    for pass in passes do
+    if Length( passes ) > 1 then Print( "  pass with the systems ", pass, " on S2 (", Length( Set( matched ) ), " stored systems matched so far)\n" ); fi;
     for i in [ 1 .. Length( sys1 ) ] do
-        for j in [ 1 .. Length( sys2 ) ] do
+        for j in pass do
+            tc := Runtime();
             P := Prod( sys1[i], sys2[j] );
             ks := Match( P );
-            Print( "  product #", i, " x #", j, ": stored ", ks, "\n" );
+            Print( "  product #", i, " x #", j, ": stored ", ks, " (", Runtime() - tc, " ms)\n" );
             Add( built, [ "prod", i, j, ks ] );
             Append( matched, ks );
             if Length( ks ) > 0 then nprod := nprod + 1; fi;
@@ -141,12 +151,12 @@ FSP_IdentifyGeneral := function( label, code, id1 )
     od;
     # the diagonal systems: F1 with Gamma_3'(F1) of order 2, F2 with Gamma_3'(F2) of even order, one for every subgroup of
     # index 2 of Gamma_3'(F2)
-    for i in Filtered( [ 1 .. Length( sys1 ) ], i -> d1[i].gamma > 2 ) do Print( "  #", i, " on ", IdGroup( Q1 ), ": |Gamma_3'| = ", d1[i].gamma, " > 2, diagonals not formed\n" ); od;
     for i in Filtered( [ 1 .. Length( sys1 ) ], i -> d1[i].gamma = 2 ) do
-        for j in Filtered( [ 1 .. Length( sys2 ) ], j -> d2[j].gamma mod 2 = 0 ) do
+        for j in Filtered( pass, j -> d2[j].gamma mod 2 = 0 ) do
             Gam2 := Image( d2[j].hom );
             Ms := Filtered( MaximalSubgroupClassReps( Gam2 ), M -> Index( Gam2, M ) = 2 );
             for mi in [ 1 .. Length( Ms ) ] do
+                tc := Runtime();
                 M := PreImagesSet( d2[j].hom, Ms[mi] );
                 x0 := First( GeneratorsOfGroup( d1[i].autQ ), x -> not x in d1[i].Aut0 );
                 y0 := First( GeneratorsOfGroup( d2[j].autQ ), y -> not y in M );
@@ -167,12 +177,13 @@ FSP_IdentifyGeneral := function( label, code, id1 )
                 ks := Match( D );
                 Print( "  diagonal (#", i, " x #", j, ")_diag for the subgroup ", mi, " of ", Length( Ms ), " of index 2 of Gamma_3' (|Gamma_3'(F2)| = ",
                        d2[j].gamma, "): |Out_D(S)| = ", OutFSOrder( D ), ", contained in the product: ",
-                       FS_IsContainedIn( D, Prod( sys1[i], sys2[j] ), IdentityMapping( S ) ), "; stored ", ks, "\n" );
+                       FS_IsContainedIn( D, Prod( sys1[i], sys2[j] ), IdentityMapping( S ) ), "; stored ", ks, " (", Runtime() - tc, " ms)\n" );
                 Append( matched, ks );
                 Add( built, [ "diag", i, j, mi, ks ] );
                 if Length( ks ) > 0 then ndiag := ndiag + 1; fi;
             od;
         od;
+    od;
     od;
     Print( "  ", label, ": ", nprod, " products and ", ndiag, " diagonal systems among the stored ones; each stored system matched at most once: ",
            Length( matched ) = Length( Set( matched ) ), "; stored systems matched: ", Length( Set( matched ) ), " of ", Length( stored ), "; not matched (further): ", Difference( [ 1 .. Length( stored ) ], Set( matched ) ), "\n" );

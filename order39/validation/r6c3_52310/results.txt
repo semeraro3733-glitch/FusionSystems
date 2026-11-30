@@ -38,3 +38,11 @@ With E_1..E_4 realizable, all 20 systems on r6c3.52310 are realizable:
 The index-2 pairs behind Gamma_3' are:
   * on 3^{1+2}_+: E_1 < E_3 (PSL_3(3) < Aut(PSL_3(3))) and E_2 < E_4 (2F4(2)' < 2F4(2));
   * on SmallGroup(729,479): F_2 < F_4 (Alt(15) < Sym(15)) and F_1 < F_3 (Omega^-_10(2), of index 2 in O^-_10(2) <= Sp_10(2)).
+
+Recheck with the random seed 2 (seed2.g, seed2.log, seed2_result.txt; Stage 2 from Stage 1a with FS39_SEED := 2, 30 November
+2026, 09:25-22:33 UTC, 46040 s of CPU against 45308 s in the first run): 20 systems.  The same 12280 Borel subgroups (the same
+|Out_F(S)| and B-class pattern at each position), and systems at the same 13 positions with the same numbers (Borel 6597: 1,
+8382: 1, 9796: 2, 9886: 1, 10258: 1, 10897: 2, 11520: 2, 11741: 1, 11755: 4, 11757: 1, 11765: 1, 12183: 1, 12270: 2).  The
+descriptions agree as multisets in all numbers (|Out_F(S)|, the essential subgroups with |Z|, class and exponent, the numbers of
+S-classes, N:E and |Out_F(E)|); they differ only in the names StructureDescription gives to some groups (e.g. "C2 x D8 x GL(2,3)"
+and "C2 x GL(2,3) x D8" for Out_F(E) of order 768, "C2 x QD16 x D8" and "C2 x D8 x QD16" for Out_F(S) of order 256).
