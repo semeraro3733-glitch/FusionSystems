@@ -26,6 +26,15 @@ Diagonal systems (both Gamma_3' of order 2), each contained in the corresponding
 16 products and 4 diagonal systems; each stored system matched exactly once; no further system.
 
 Realizability (Proposition p:products of order38/addendum_v2: a product or diagonal system is realizable if and only if its
-constituents are): E_1..E_4 are realizable. #2 and #4 are realized by Alt(15) and Sym(15). For #1 and #3: realize.g computes the
-fusion systems of Sp(10,2) and Omega^-(10,2), whose Sylow 3-subgroups are 3^5:C3 = SmallGroup(729,479) with the Weyl groups
-2^5:S5 and 2^4:S5 on the torus 3^5 (results in realize.out).
+constituents are). realize.g gives realize.out: the fusion systems of Alt(15), Sym(15), Sp(10,2) and Omega^-(10,2) (each with
+O_3(F) = 1 and O^3(F) = F), compared with the four systems on SmallGroup(729,479) by IsomorphismFusionSystems:
+  #1 = F_S(Omega^-_10(2))   (Out_F(3^5) = 2^4:S5, the Weyl group of type D5)
+  #2 = F_S(Alt(15))         (= F_S(Alt(16)))
+  #3 = F_S(Sp_10(2))        (Out_F(3^5) = 2^5:S5, the Weyl group of type C5)
+  #4 = F_S(Sym(15))         (= F_S(Alt(17)))
+With E_1..E_4 realizable, all 20 systems on r6c3.52310 are realizable:
+  * the products by the direct products, e.g. PSL_3(3) x Omega^-_10(2) or 2F4(2) x Sym(15);
+  * the four diagonal systems (E_i x F_j)_diag, i, j in {3, 4}, since their constituents are realizable.
+The index-2 pairs behind Gamma_3' are:
+  * on 3^{1+2}_+: E_1 < E_3 (PSL_3(3) < Aut(PSL_3(3))) and E_2 < E_4 (2F4(2)' < 2F4(2));
+  * on SmallGroup(729,479): F_2 < F_4 (Alt(15) < Sym(15)) and F_1 < F_3 (Omega^-_10(2), of index 2 in O^-_10(2) <= Sp_10(2)).
