@@ -1,0 +1,51 @@
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/scripts/layer_closures.g:100
+    if IsBound( FS39_LAYER_FLAGLIFT ) and FS39_LAYER_FLAGLIFT = true and IsBound( FS39_FlagLift ) then
+                                          ^^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/scripts/layer_closures.g:101
+        cls := FS39_FlagLift( Mbar, R, nat, Kbars, tb );
+               ^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/scripts/r3a_rule.g:86
+        r := FS39_CheapPlain( S );
+             ^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/scripts/stage2.g:94
+        if not IsBound( FS39_ProtoRecords ) or not IsList( FS39_ProtoRecords ) then FS39_ProtoRecords := []; fi;
+                                                           ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/scripts/stage2.g:94
+        if not IsBound( FS39_ProtoRecords ) or not IsList( FS39_ProtoRecords ) then FS39_ProtoRecords := []; fi;
+                                                                                    ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/scripts/stage2.g:95
+        Add( FS39_ProtoRecords, r );
+             ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/scripts/stage2.g:284
+    FS39_PECRecord := []; FS39_ProtoRecord := fail; FS39_ProtoRecords := [];
+                                                    ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/scripts/stage2.g:300
+               and ForAny( FS39_PECRecord, x -> x.incomplete ) and IsList( FS39_ProtoRecords ) then
+                                                                           ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/scripts/stage2.g:301
+                pr := First( Reversed( FS39_ProtoRecords ), r -> Length( r.autreps ) = Length( FS39_PECRecord ) and
+                                       ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/scripts/stage2.g:327
+            FS39_PECRecord := []; FS39_ProtoRecord := fail; FS39_ProtoRecords := [];
+                                                            ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/scripts/stage2.g:410
+    if IsBound( FS39_ProtoRecords ) and IsList( FS39_ProtoRecords ) then
+                                                ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/scripts/stage2.g:411
+        FS39_ProtoRecord := First( Reversed( FS39_ProtoRecords ), r -> Length( r.autreps ) = Length( pec ) and
+                                             ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/validation/r4c4_products/ident_products.g:95
+    stored := List( FS39_SYSTEMS, r -> FS39_SystemFromData( S, r.data ) );
+                    ^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/validation/r4c4_products/ident_products.g:98
+    keys := List( FS39_SYSTEMS, r -> FSP_LineKey( r.desc ) );
+                  ^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/validation/r6c3_52310/ident_split.g:16
+    stored := List( FS39_SYSTEMS, r -> FS39_SystemFromData( S, r.data ) );
+                    ^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/validation/r6c3_52310/ident_split.g:19
+    keys := List( FS39_SYSTEMS, r -> FSP_LineKey( r.desc ) );
+                  ^^^^^^^^^^^^
+r6c3.52310: 20 stored systems
+  direct factors: [ [ 3, 1 ], [ 3, 1 ], [ 27, 3 ], [ 81, 7 ] ]
+  S = S1 x S2 with S1 = [ 27, 3 ] and S2 = [ 729, 479 ] (C3 x C3 x ((C3 x C3 x C3) : C3))
