@@ -70,3 +70,9 @@ r4c4: (R3a) in Stage 1a 11 groups (0 to check), at the start of Stage 2 22 group
 validation/r3a_char/r4c4_1a.txt: 11 characteristic, 0 NOT characteristic, 0 not R3a now (0 survive), 0 errors
 validation/r3a_char/r4c4_2.txt: 22 characteristic, 0 NOT characteristic, 0 not R3a now (0 survive), 0 errors
 # (lines without ";R3a;characteristic;": none)
+# round 20 (helper C, report seq=21, 19:05 UTC on 30 Nov 2026; scripts/r3a_units.sh 4 4)
+r4c4: (R3a) in Stage 1a 11 groups (0 to check), at the start of Stage 2 22 groups (0 to check)
+validation/r3a_char/r4c4_1a.txt: 11 characteristic, 0 NOT characteristic, 0 not R3a now (0 survive), 0 errors
+validation/r3a_char/r4c4_2.txt: 22 characteristic, 0 NOT characteristic, 0 not R3a now (0 survive), 0 errors
+# (lines without ";R3a;characteristic;": none)
+# round 20 (helper B, report seq=20, 19:05 UTC): r5c4 and r4c4: (R3a) 0 groups in Stage 1a and at the start of Stage 2 (0 to check)
