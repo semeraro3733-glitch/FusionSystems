@@ -1,0 +1,18 @@
+SmallGroup(729,469): 5 systems (incomplete: false)
+  #1: |Out_F(S)| = 64 (C8 x C8); essentials: 3^4 [1 S-class(es), N:E=9, Out_F(E) = order 5760 of order 5760]; 3^4 [1 S-class(es), N:E=9, Out_F(E) = order 5760 of order 5760]
+  #2: |Out_F(S)| = 128 ((C8 . D8 = C4 . (C8 x C2)) : C2); essentials: 3^4 [2 S-class(es), N:E=9, Out_F(E) = order 5760 of order 5760]
+  #3: |Out_F(S)| = 128 ((C8 . D8 = C4 . (C8 x C2)) : C2); essentials: 3^4 [2 S-class(es), N:E=9, Out_F(E) = order 5760 of order 5760]
+  #4: |Out_F(S)| = 128 ((C8 : Q8) : C2); essentials: 3^4 [1 S-class(es), N:E=9, Out_F(E) = order 11520 of order 11520]; 3^4 [1 S-class(es), N:E=9, Out_F(E) = order 11520 of order 11520]
+  #5: |Out_F(S)| = 256 (((C8 . D8 = C4 . (C8 x C2)) : C2) : C2); essentials: 3^4 [2 S-class(es), N:E=9, Out_F(E) = order 11520 of order 11520]
+PSL_3(9) on 182 points, order 42456960; phi and gamma normalize it: true
+PSL_3(9) (order 42456960): S = SmallGroup[ 729, 469 ]; O_3(F) = 1: true, O^3(F) = F: true; |Out_F(S)| = 64 (C8 x C8); essentials: 3^4 [1 S-class(es), N:E=9, Out_F(E) = order 5760 of order 5760]; 3^4 [1 S-class(es), N:E=9, Out_F(E) = order 5760 of order 5760] (1538 ms)
+   isomorphic to the systems #[ 1 ] of SmallGroup(729,469)
+PSL_3(9).2 (field) (order 84913920): S = SmallGroup[ 729, 469 ]; O_3(F) = 1: true, O^3(F) = F: true; |Out_F(S)| = 128 ((C8 : Q8) : C2); essentials: 3^4 [1 S-class(es), N:E=9, Out_F(E) = order 11520 of order 11520]; 3^4 [1 S-class(es), N:E=9, Out_F(E) = order 11520 of order 11520] (2510 ms)
+   isomorphic to the systems #[ 4 ] of SmallGroup(729,469)
+PSL_3(9).2 (graph) (order 84913920): S = SmallGroup[ 729, 469 ]; O_3(F) = 1: true, O^3(F) = F: true; |Out_F(S)| = 128 ((C8 x C8) : C2); essentials: 3^4 [2 S-class(es), N:E=9, Out_F(E) = order 5760 of order 5760] (1707 ms)
+   isomorphic to the systems #[ 2 ] of SmallGroup(729,469)
+PSL_3(9).2 (field x graph) (order 84913920): S = SmallGroup[ 729, 469 ]; O_3(F) = 1: true, O^3(F) = F: true; |Out_F(S)| = 128 ((C8 x C8) : C2); essentials: 3^4 [2 S-class(es), N:E=9, Out_F(E) = order 5760 of order 5760] (1562 ms)
+   isomorphic to the systems #[ 3 ] of SmallGroup(729,469)
+PSL_3(9).2^2 (order 169827840): S = SmallGroup[ 729, 469 ]; O_3(F) = 1: true, O^3(F) = F: true; |Out_F(S)| = 256 (((C8 x C8) : C2) : C2); essentials: 3^4 [2 S-class(es), N:E=9, Out_F(E) = order 11520 of order 11520] (2189 ms)
+   isomorphic to the systems #[ 5 ] of SmallGroup(729,469)
+DONE
