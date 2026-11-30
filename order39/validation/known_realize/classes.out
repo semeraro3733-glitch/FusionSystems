@@ -1,0 +1,16 @@
+r3c5.39817: |S| = 19683, |Z(S)| = 3, exponent 9
+58 normal subgroups
+163 S-classes of elements; of order 3: 126, of order 9: 36
+#1: |Out_F(S)| = 4, 5 stored essential subgroups; F-classes of elements of orders 3, 9: [ 3, 2 ]; proper non-trivial strongly closed subgroups: [  ]
+#2: |Out_F(S)| = 4, 4 stored essential subgroups; F-classes of elements of orders 3, 9: [ 4, 3 ]; proper non-trivial strongly closed subgroups: [  ]
+#3: |Out_F(S)| = 4, 3 stored essential subgroups; F-classes of elements of orders 3, 9: [ 7, 4 ]; proper non-trivial strongly closed subgroups: [  ]
+#4: |Out_F(S)| = 8, 4 stored essential subgroups; F-classes of elements of orders 3, 9: [ 3, 2 ]; proper non-trivial strongly closed subgroups: [  ]
+#5: |Out_F(S)| = 8, 3 stored essential subgroups; F-classes of elements of orders 3, 9: [ 6, 3 ]; proper non-trivial strongly closed subgroups: [  ]
+#6: |Out_F(S)| = 8, 3 stored essential subgroups; F-classes of elements of orders 3, 9: [ 4, 3 ]; proper non-trivial strongly closed subgroups: [  ]
+O7(3): |G|_3 = 3^9, classes of elements of orders 3, 9: [ 7, 4 ] ([ "3a", "3b", "3c", "3d", "3e", "3f", "3g", "9a", "9b", "9c", "9d" ])
+O7(3).2: |G|_3 = 3^9, classes of elements of orders 3, 9: [ 6, 3 ] ([ "3a", "3b", "3c", "3d", "3e", "3f", "9a", "9b", "9c" ])
+Fi22: |G|_3 = 3^9, classes of elements of orders 3, 9: [ 4, 3 ] ([ "3a", "3b", "3c", "3d", "9a", "9b", "9c" ])
+Fi22.2: |G|_3 = 3^9, classes of elements of orders 3, 9: [ 4, 3 ] ([ "3a", "3b", "3c", "3d", "9a", "9b", "9c" ])
+2E6(2): |G|_3 = 3^9, classes of elements of orders 3, 9: [ 3, 2 ] ([ "3a", "3b", "3c", "9a", "9b" ])
+2E6(2).2: |G|_3 = 3^9, classes of elements of orders 3, 9: [ 3, 2 ] ([ "3a", "3b", "3c", "9a", "9b" ])
+DONE
