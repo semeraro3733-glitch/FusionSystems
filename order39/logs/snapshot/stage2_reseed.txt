@@ -223,3 +223,7 @@ r4c4.533475: r4c4.533475;0;174414; Sun Nov 29 21:05:01 UTC 2026
 r6c3.52333: heavy run done (try 1): r6c3.52333;0;1073242;
 #I  proto-essential of order 2187: 0 classes of automizer candidates (1064977 ms) #I  proto-essential of order 729: 0 cl Sun Nov 29 21:12:06 UTC 2026
 r6c3.52915: heavy run started (-o 10g, FS39_OUTDATA_SMALLER2, subsystemBound 256, try 1) Sun Nov 29 21:12:06 UTC 2026
+r6c3.52915: heavy run done (try 1): FAILED
+#I  FS38_LayerClosures: the layer action is not the full product GL(5,3) x GL(2,3) (layer_matrix.g, without Out(P)/O_3)  Mon Nov 30 02:00:52 UTC 2026
+r6c3.52915: the heavy run with the flag code of 21:12 UTC stopped at 02:00 UTC (4 h 48 min in the descent of its class [5,1,1]); production rerun with the current code (FS39_FLAG_TABLES5, product-route correction; -o 10g, FS39_OUTDATA_SMALLER2, subsystemBound 256) started Mon Nov 30 02:01:05 UTC 2026
+r6c3.52915: production rerun done: r6c3.52915;0;2138659; Mon Nov 30 02:37:37 UTC 2026
