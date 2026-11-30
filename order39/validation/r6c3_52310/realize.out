@@ -1,0 +1,13 @@
+SmallGroup(729,479): 4 systems (incomplete: false)
+  #1: |Out_F(S)| = 16 (C2 x D8); essentials: 3^5 (|Z|=27, cl 2, exp 3) #62 [1 S-class(es), N:E=3, Out_F(E) = (SL(2,3) : C4) : C2 of order 192]; 3^5 [1 S-class(es), N:E=3, Out_F(E) = (C2 x C2 x C2 x C2) : S5 of order 1920]
+  #2: |Out_F(S)| = 16 (C2 x D8); essentials: 3^5 [1 S-class(es), N:E=3, Out_F(E) = (C2 x C2 x C2 x C2) : S5 of order 1920]; 3^4 [1 S-class(es), N:E=3, Out_F(E) = (C2 x GL(2,3)) : C2 of order 192]
+  #3: |Out_F(S)| = 32 (C2 x C2 x D8); essentials: 3^5 (|Z|=27, cl 2, exp 3) #62 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) x D8 of order 384]; 3^5 [1 S-class(es), N:E=3, Out_F(E) = order 3840 of order 3840]
+  #4: |Out_F(S)| = 32 (C2 x C2 x D8); essentials: 3^5 [1 S-class(es), N:E=3, Out_F(E) = order 3840 of order 3840]; 3^4 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) x D8 of order 384]
+Alt(15): S = SmallGroup[ 729, 479 ]; O_3(F) = 1: true, O^3(F) = F: true; |Out_F(S)| = 16 (C2 x D8); essentials: 3^5 [1 S-class(es), N:E=3, Out_F(E) = (C2 x C2 x C2 x C2) : S5 of order 1920]; 3^4 [1 S-class(es), N:E=3, Out_F(E) = (C2 x GL(2,3)) : C2 of order 192] (1451 ms)
+   isomorphic to the systems #[ 2 ] of SmallGroup(729,479)
+Sym(15): S = SmallGroup[ 729, 479 ]; O_3(F) = 1: true, O^3(F) = F: true; |Out_F(S)| = 32 (C2 x C2 x D8); essentials: 3^5 [1 S-class(es), N:E=3, Out_F(E) = order 3840 of order 3840]; 3^4 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) x D8 of order 384] (1209 ms)
+   isomorphic to the systems #[ 4 ] of SmallGroup(729,479)
+Sp(10,2): S = SmallGroup[ 729, 479 ]; O_3(F) = 1: true, O^3(F) = F: true; |Out_F(S)| = 32 (C2 x C2 x D8); essentials: 3^5 [1 S-class(es), N:E=3, Out_F(E) = order 3840 of order 3840]; 3^5 (|Z|=27, cl 2, exp 3) #62 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) x D8 of order 384] (6170 ms)
+   isomorphic to the systems #[ 3 ] of SmallGroup(729,479)
+Omega^-(10,2): S = SmallGroup[ 729, 479 ]; O_3(F) = 1: true, O^3(F) = F: true; |Out_F(S)| = 16 (C2 x D8); essentials: 3^5 [1 S-class(es), N:E=3, Out_F(E) = (C2 x C2 x C2 x C2) : S5 of order 1920]; 3^5 (|Z|=27, cl 2, exp 3) #62 [1 S-class(es), N:E=3, Out_F(E) = (C2 x C2 x SL(2,3)) : C2 of order 192] (4254 ms)
+   isomorphic to the systems #[ 1 ] of SmallGroup(729,479)

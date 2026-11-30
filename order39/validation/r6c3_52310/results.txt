@@ -1,0 +1,31 @@
+r6c3.52310: the 20 saturated fusion systems with O_3(F) = 1 and O^3(F) = F (30 November 2026; run2.out).
+
+S = 3^{1+2}_+ x C3 x C3 x (C3 wr C3) = SmallGroup(27,3) x SmallGroup(729,479), where SmallGroup(729,479) = C3^2 x (C3 wr C3) is
+the Sylow 3-subgroup of Alt(15). Parent 6561#1395495, age 14 (DirectFactorsOfGroup: [3,1], [3,1], [27,3], [81,7]).
+
+Factor systems on 3^{1+2}_+ (AllFusionSystems, the same order as in ../r4c4_products/results.txt):
+  #1 = E_1 (PSL_3(3)), #2 = E_2 (2F4(2)'), #3 = E_3 (Aut(PSL_3(3))), #4 = E_4 (2F4(2)); all realizable.
+  Gamma_3' has order 2 for #3 and #4.
+Factor systems on SmallGroup(729,479), from the Stage 2 machinery of order38 (FS38_Stage2, run2_stage2_S2.log). These are the four
+systems of Parker's data (order38/report.tex, "Validation against the data of Parker--Semeraro"):
+  #1: |Out_F(S)| = 16. Essentials: 3^5 with Out_F(E) = 2^4:S5 (order 1920); the non-abelian 3^5 = SmallGroup(243,62) (|Z| = 27)
+      with (SL(2,3):C4):C2 (order 192).
+  #2: |Out_F(S)| = 16. Essentials: 3^5 with 2^4:S5; 3^4 with (C2 x GL(2,3)):C2 (order 192). This is F_S(Alt(15)) = F_S(Alt(16))
+      (order38/report.tex).
+  #3: |Out_F(S)| = 32. Essentials: 3^5 with Out_F(E) of order 3840 (2^5:S5); SmallGroup(243,62) with GL(2,3) x D8.
+  #4: |Out_F(S)| = 32. Essentials: 3^5 with 2^5:S5; 3^4 with GL(2,3) x D8. This is F_S(Sym(15)) = F_S(Alt(17)).
+  Gamma_3' has order 2 for #3 and #4.
+
+Products #i x #j (first factor on 3^{1+2}_+, second on SmallGroup(729,479)) -> stored system:
+  #1 x #1..#4 -> 1, 2, 7, 8
+  #2 x #1..#4 -> 3, 9, 12, 13
+  #3 x #1..#4 -> 4, 10, 14, 15
+  #4 x #1..#4 -> 17, 18, 19, 20
+Diagonal systems (both Gamma_3' of order 2), each contained in the corresponding product:
+  (#3 x #3)_diag -> 5, (#3 x #4)_diag -> 6, (#4 x #3)_diag -> 16, (#4 x #4)_diag -> 11
+16 products and 4 diagonal systems; each stored system matched exactly once; no further system.
+
+Realizability (Proposition p:products of order38/addendum_v2: a product or diagonal system is realizable if and only if its
+constituents are): E_1..E_4 are realizable. #2 and #4 are realized by Alt(15) and Sym(15). For #1 and #3: realize.g computes the
+fusion systems of Sp(10,2) and Omega^-(10,2), whose Sylow 3-subgroups are 3^5:C3 = SmallGroup(729,479) with the Weyl groups
+2^5:S5 and 2^4:S5 on the torus 3^5 (results in realize.out).
