@@ -77,3 +77,18 @@ The argument. Let G = 2E6(2) or 2E6(2).2, and S a Sylow 3-subgroup of Fi22 <= G,
 
 So all six systems on r3c5.39817 are realizable: by O7(3), O7(3).2, Fi22 and Fi22.2 (computed), and by 2E6(2) and
 2E6(2).2.
+
+## r3c5.61011 = Syl_3(PSp_6(3)) = Syl_3(Co1) (`classes61011.g`, `classes61011.out`)
+
+The same counts for the three systems on r3c5.61011:
+
+| stored system | \|Out_F(S)\| | F-classes of elements of orders 3, 9 | strongly closed | group |
+|---|---:|---|---|---|
+| 1 | 4 | 7, 8 | none | PSp_6(3) = S6(3) (3a-3g, 9a-9h), computed |
+| 2 | 8 | 4, 3 | none | Co1 (3a-3d, 9a-9c) |
+| 3 | 8 | 5, 4 | none | PSp_6(3).2 (3a-3e, 9a-9d), computed |
+
+`realize.g` reached its memory limit (6 GB) in the normalizers of the candidates in Co1 (degree 98280); Co1 is computed
+again alone with 9 GB (`realize_co1.g`, a memory watchdog stops it if less than 1.5 GB remain available). If it does
+not finish, system 2 is identified with F_S(Co1) by the counts, once O_3(F_S(Co1)) = 1 is shown (F_S(Co1) is saturated
+with O^3 = F; the counts (4, 3) belong to system 2 only).
