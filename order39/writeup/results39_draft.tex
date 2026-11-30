@@ -1,10 +1,12 @@
-% DRAFT (30 November 2026, 07:10 UTC; r6c3.52310 added) of the Results subsection of order39.tex.  Numbers for r3c4 and r4c4 are
+% DRAFT (30 November 2026, 07:10 UTC; r6c3.52310 added; 12:00 UTC: the three groups of 3-class 2 with systems added,
+% which the first version left out: known.3 = UT_3(27), known.5 = 3^{1+2}_+ x UT_3(9), known.6 = (3^{1+2}_+)^3, from the first
+% campaign; their realizable counts are still to be determined, task 89) of the Results subsection of order39.tex.  Numbers for r3c4 and r4c4 are
 % provisional (Stage 1a of these families is still running); everything else is final.
 \subsection{Results}\label{s:3^9results}
 \begin{Thm}\label{Thmp^9} Suppose that $\F$ is a saturated fusion system with $O_3(\F)=1$ and $\F=O^3(\F)$ on a group $S$
 of order $3^9$ which lies in one of the families of Table~\ref{t:3^9scope} treated by the computation, or has $3$-class $2$.
-Then $S$ is one of the [13] groups in the following table, and there are a total of [222] such fusion systems up to
-isomorphism.  Of these, [66] are fusion systems of finite groups and [156] are exotic.
+Then $S$ is one of the [16] groups in the following table, and there are a total of [356] such fusion systems up to
+isomorphism.  Of these, [?] are fusion systems of finite groups and [?] are exotic.
 
 \begin{table}[H]
 \renewcommand{\arraystretch}{1.4}
@@ -24,6 +26,9 @@ r4c4.6980491 & $5$ & no & $45$ & \ref{3^9.products} & $\PSp_4(3)\times\PGL_3(19)
 r4c4.6981759 & $4$ & no & $15$ & \ref{3^9.products} & $B(3,4;0,0,2,0)\times\PGL_3(19)$ & $-$ \\
 r4c4.6984357 & $4$ & no & $52$ & \ref{3^9.products} & $\PSL_3(19)\times\PGL_3(19)$ & $-$ \\
 r6c3.52310 & $7$ & no & $20$ & \ref{3^9.products} & $\PSL_3(3)\times\Alt(15)$ & $-$ \\
+$\mathrm{UT}_3(27)$ (r6c2) & $6$ & no & $2$ & \ref{3^9.pc2} & $\PSL_3(27)$ & \cite{Oliver2014}? \\
+$3^{1+2}_+\times\mathrm{UT}_3(9)$ (r6c2) & $6$ & no & $32$ & \ref{3^9.pc2} & $\PSL_3(3)\times\PSL_3(9)$ & $-$ \\
+$(3^{1+2}_+)^3$ (r6c2) & $6$ & no & $100$ & \ref{3^9.pc2} & $\PSL_3(3)^3$ & $-$ \\
 \hline
 \end{tabular}
 \end{table}
@@ -32,7 +37,10 @@ r6c3.52310 & $7$ & no & $20$ & \ref{3^9.products} & $\PSL_3(3)\times\Alt(15)$ & 
 % Labels: r<d>c<c>.<i> is the i-th group of rank d and 3-class c in the order of the families (parents in the order of
 % GRPS39, each parent's immediate descendants in the order of PqDescendants); add the parent and descendant number.
 % Realizable counts: r2c8.3 2 (F1 = F(2F4(2^27)), F7 = F(PGL_3(q):2); validation/r2c8_3/README.md), r3c5.39817 6, r3c5.61011 3, r3c5.115488 4,
-% r4c5 14 (all on 23618), r4c4 17 (10 on 6980491, 7 on 6984357), r6c3.52310 20 (all; validation/r6c3_52310/results.txt).
+% r4c5 14 (all on 23618), r4c4 17 (10 on 6980491, 7 on 6984357), r6c3.52310 20 (all; validation/r6c3_52310/results.txt);
+% so far 66 of the 222 systems on the other 13 groups.  UT_3(27): 2 (PSL_3(27), PSL_3(27).2); 3^{1+2}_+ x UT_3(9) and (3^{1+2}_+)^3:
+% to be determined (products, diagonals and, for the cube, wreath-type systems; realizable iff the constituents are).
+% 3-ranks: UT_3(27) 6 (two elementary abelian subgroups of order 3^6), 3^{1+2}_+ x UT_3(9) 2 + 4, (3^{1+2}_+)^3 3 x 2.
 % Subsections to write: 3^9.r2c8.3 (maximal class, the seven systems as for B = 243#26 and 2187#386), 3^9.r3c5.39817,
 % 3^9.r3c5.61011, 3^9.r3c5.115488 (from validation/r3c5_*), 3^9.products (products39_draft.tex).
 % Also: what is not covered (3-class 3 of ranks 3-5; the families r3c3, r4c3, r5c3), CPU time, helpers.
