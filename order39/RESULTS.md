@@ -301,7 +301,34 @@ rank 4, p-class 4; descendant number 37 of SmallGroup(6561,528472)
 | 51 | 16 (C2 x C2 x C2 x C2) | 3^7 (|Z|=27, cl 4, exp 9) (x2): C2 x C2 x SL(2,3) [96]; 3^6 (|Z|=27, cl 3, exp 9) #481: C2 x C2 x GL(2,3) [192] |
 | 52 | 16 (C2 x C2 x C2 x C2) | 3^7 (|Z|=27, cl 4, exp 9): C2 x C2 x GL(2,3) [192]; 3^6 (|Z|=27, cl 3, exp 9) #481: C2 x C2 x GL(2,3) [192] |
 
-Total so far: 112 systems on 3 groups.
+### r6c3.52310: 20 systems
+
+rank 6, p-class 3; descendant number 14 of SmallGroup(6561,1395495)
+
+| no. | Out_F(S) | essential subgroups E (number of S-classes): Out_F(E) [order] |
+|-----|----------|------------------|
+| 1 | 64 (C2 x C2 x C2 x D8) | 3^8 (|Z|=81, cl 2, exp 3): C2 x C2 x ((SL(2,3) : C4) : C2) [768]; 3^8 (|Z|=729, cl 2, exp 3): order 7680 [7680]; 3^8 (|Z|=243, cl 3, exp 9): C2 x GL(2,3) x D8 [768]; 3^8 (|Z|=243, cl 3, exp 9): C2 x D8 x GL(2,3) [768] |
+| 2 | 64 (C2 x C2 x C2 x D8) | 3^8 (|Z|=729, cl 2, exp 3): order 7680 [7680]; 3^8 (|Z|=243, cl 3, exp 9): C2 x GL(2,3) x D8 [768]; 3^8 (|Z|=243, cl 3, exp 9): C2 x D8 x GL(2,3) [768]; 3^7 (|Z|=243, cl 2, exp 3): C2 x C2 x ((C2 x GL(2,3)) : C2) [768] |
+| 3 | 128 (C2 x D8 x D8) | 3^8 (|Z|=81, cl 2, exp 3): D8 x ((SL(2,3) : C4) : C2) [1536]; 3^8 (|Z|=729, cl 2, exp 3): order 15360 [15360]; 3^8 (|Z|=243, cl 3, exp 9) (x2): C2 x GL(2,3) x D8 [768]; 3^8 (|Z|=243, cl 3, exp 9) (x2): C2 x GL(2,3) x D8 [768] |
+| 4 | 128 (C2 x D8 x D8) | 3^8 (|Z|=81, cl 2, exp 3): D8 x ((SL(2,3) : C4) : C2) [1536]; 3^8 (|Z|=729, cl 2, exp 3): order 15360 [15360]; 3^8 (|Z|=243, cl 3, exp 9) (x2): C2 x GL(2,3) x D8 [768] |
+| 5 | 128 (C2 x D8 x D8) | 3^8 (|Z|=81, cl 2, exp 3): (C2 x C2 x ((SL(2,3) : C4) : C2)) : C2 [1536]; 3^8 (|Z|=729, cl 2, exp 3): order 15360 [15360]; 3^8 (|Z|=243, cl 3, exp 9) (x2): C2 x GL(2,3) x D8 [768] |
+| 6 | 128 (C2 x D8 x D8) | 3^8 (|Z|=729, cl 2, exp 3): order 15360 [15360]; 3^8 (|Z|=243, cl 3, exp 9) (x2): C2 x GL(2,3) x D8 [768]; 3^7 (|Z|=243, cl 2, exp 3): (((C2 x C4 x SL(2,3)) : C2) : C2) : C2 [1536] |
+| 7 | 128 (C2 x C2 x C2 x C2 x D8) | 3^8 (|Z|=81, cl 2, exp 3): C2 x C2 x D8 x GL(2,3) [1536]; 3^8 (|Z|=729, cl 2, exp 3): order 15360 [15360]; 3^8 (|Z|=243, cl 3, exp 9): C2 x C2 x GL(2,3) x D8 [1536]; 3^8 (|Z|=243, cl 3, exp 9): C2 x C2 x D8 x GL(2,3) [1536] |
+| 8 | 128 (C2 x C2 x C2 x C2 x D8) | 3^8 (|Z|=729, cl 2, exp 3): order 15360 [15360]; 3^8 (|Z|=243, cl 3, exp 9): C2 x C2 x GL(2,3) x D8 [1536]; 3^8 (|Z|=243, cl 3, exp 9): C2 x C2 x D8 x GL(2,3) [1536]; 3^7 (|Z|=243, cl 2, exp 3): C2 x C2 x D8 x GL(2,3) [1536] |
+| 9 | 128 (C2 x D8 x D8) | 3^8 (|Z|=729, cl 2, exp 3): order 15360 [15360]; 3^8 (|Z|=243, cl 3, exp 9) (x2): C2 x GL(2,3) x D8 [768]; 3^8 (|Z|=243, cl 3, exp 9) (x2): C2 x GL(2,3) x D8 [768]; 3^7 (|Z|=243, cl 2, exp 3): ((C2 x GL(2,3)) : C2) x D8 [1536] |
+| 10 | 128 (C2 x D8 x D8) | 3^8 (|Z|=729, cl 2, exp 3): order 15360 [15360]; 3^8 (|Z|=243, cl 3, exp 9) (x2): C2 x GL(2,3) x D8 [768]; 3^7 (|Z|=243, cl 2, exp 3): ((C2 x GL(2,3)) : C2) x D8 [1536] |
+| 11 | 256 (C2 x QD16 x D8) | 3^8 (|Z|=729, cl 2, exp 3): order 30720 [30720]; 3^8 (|Z|=243, cl 3, exp 9) (x4): C2 x GL(2,3) x D8 [768]; 3^7 (|Z|=243, cl 2, exp 3): order 3072 [3072] |
+| 12 | 256 (C2 x C2 x D8 x D8) | 3^8 (|Z|=81, cl 2, exp 3): order 3072 [3072]; 3^8 (|Z|=729, cl 2, exp 3): order 30720 [30720]; 3^8 (|Z|=243, cl 3, exp 9) (x2): C2 x C2 x GL(2,3) x D8 [1536]; 3^8 (|Z|=243, cl 3, exp 9) (x2): C2 x C2 x GL(2,3) x D8 [1536] |
+| 13 | 256 (C2 x C2 x D8 x D8) | 3^8 (|Z|=729, cl 2, exp 3): order 30720 [30720]; 3^8 (|Z|=243, cl 3, exp 9) (x2): C2 x C2 x GL(2,3) x D8 [1536]; 3^8 (|Z|=243, cl 3, exp 9) (x2): C2 x C2 x GL(2,3) x D8 [1536]; 3^7 (|Z|=243, cl 2, exp 3): order 3072 [3072] |
+| 14 | 256 (C2 x C2 x D8 x D8) | 3^8 (|Z|=81, cl 2, exp 3): order 3072 [3072]; 3^8 (|Z|=729, cl 2, exp 3): order 30720 [30720]; 3^8 (|Z|=243, cl 3, exp 9) (x2): C2 x C2 x GL(2,3) x D8 [1536] |
+| 15 | 256 (C2 x C2 x D8 x D8) | 3^8 (|Z|=729, cl 2, exp 3): order 30720 [30720]; 3^8 (|Z|=243, cl 3, exp 9) (x2): C2 x C2 x GL(2,3) x D8 [1536]; 3^7 (|Z|=243, cl 2, exp 3): order 3072 [3072] |
+| 16 | 256 (C2 x QD16 x D8) | 3^8 (|Z|=81, cl 2, exp 3): order 3072 [3072]; 3^8 (|Z|=729, cl 2, exp 3): order 30720 [30720]; 3^8 (|Z|=243, cl 3, exp 9) (x4): C2 x GL(2,3) x D8 [768] |
+| 17 | 256 (C2 x QD16 x D8) | 3^8 (|Z|=81, cl 2, exp 3): order 3072 [3072]; 3^8 (|Z|=729, cl 2, exp 3): order 30720 [30720]; 3^8 (|Z|=243, cl 3, exp 9) (x4): C2 x GL(2,3) x D8 [768] |
+| 18 | 256 (C2 x QD16 x D8) | 3^8 (|Z|=729, cl 2, exp 3): order 30720 [30720]; 3^8 (|Z|=243, cl 3, exp 9) (x4): C2 x GL(2,3) x D8 [768]; 3^7 (|Z|=243, cl 2, exp 3): order 3072 [3072] |
+| 19 | 512 (C2 x C2 x QD16 x D8) | 3^8 (|Z|=81, cl 2, exp 3): order 6144 [6144]; 3^8 (|Z|=729, cl 2, exp 3): order 61440 [61440]; 3^8 (|Z|=243, cl 3, exp 9) (x4): C2 x C2 x GL(2,3) x D8 [1536] |
+| 20 | 512 (C2 x C2 x QD16 x D8) | 3^8 (|Z|=729, cl 2, exp 3): order 61440 [61440]; 3^8 (|Z|=243, cl 3, exp 9) (x4): C2 x C2 x GL(2,3) x D8 [1536]; 3^7 (|Z|=243, cl 2, exp 3): order 6144 [6144] |
+
+Total so far: 132 systems on 4 groups.
 
 ## Sylow 3-subgroups of known groups (outside these families)
 
