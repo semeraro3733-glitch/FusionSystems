@@ -47,3 +47,8 @@ r3c4: (R3a) in Stage 1a 625 groups (0 to check), at the start of Stage 2 72 grou
 validation/r3a_char/r3c4_1a.txt: 625 characteristic, 0 NOT characteristic, 0 not R3a now (0 survive), 0 errors
 validation/r3a_char/r3c4_2.txt: 72 characteristic, 0 NOT characteristic, 0 not R3a now (0 survive), 0 errors
 # (lines without ";R3a;characteristic;": none)
+# round 18, second report (helper A, report seq=19, 00:50 UTC on 30 Nov 2026)
+r3c4: (R3a) in Stage 1a 625 groups (0 to check), at the start of Stage 2 72 groups (0 to check)
+validation/r3a_char/r3c4_1a.txt: 625 characteristic, 0 NOT characteristic, 0 not R3a now (0 survive), 0 errors
+validation/r3a_char/r3c4_2.txt: 72 characteristic, 0 NOT characteristic, 0 not R3a now (0 survive), 0 errors
+# (lines without ";R3a;characteristic;": none)
