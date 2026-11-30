@@ -196,6 +196,14 @@ two files.
   * A (r3c4): 147 units (u263-u264, u267-u411, 00:50-10:21 UTC, 15.5 per hour), 0.252 s per group (35 units with
     survivors 0.325 s, 112 without 0.229 s).
 
+* Round 20 (reports of 19:05 UTC on 30 November), code unchanged at all three helpers:
+  * B (r4c4): u315-u405 (90 units) 300-877 ms per group, mean 488 ms (units with survivors 447 ms, without 499 ms); about
+    9 units per hour.
+  * C (r4c4): the rest of the survivor block, u3818-u3854, 12.7 units per hour, 0.272 s per group (survivors 1.06 s, the
+    others 0.249 s); after it, u3689-u3817 (no survivors), 18.5 units per hour, 0.231 s per group.
+  * A (r3c4): 125 units (u140-u262, u265, u266; 10:26-18:59 UTC, about 14.5 per hour), 0.271 s per group (32 units with
+    survivors 0.376 s, 93 without 0.235 s).
+
 ## Item 3: kept candidates are not tested again (scripts/stage1a_keep.g, 29 November 2026)
 
 A timer profile of the code with items 1 and 2 (450 groups of r4c4 parents 17815, 17822 and 1083;
