@@ -182,6 +182,11 @@ two files.
     caches of items 1 and 2). Units u158-u238: 260-624 ms per group, mean 458 ms over 243000 groups, against a
     mean of 502 ms for u117-u157 (485 ms without u146). The parents differ, so the comparison is rough. About
     8.8 units per hour (u152-u238, 14:47-00:35 UTC).
+  * A (r3c4): installed at 15:06:19 UTC on 29 November after its own A/B (240 groups, 0 lines different,
+    identical codes, -4%; keep cache off/on on 105 groups of u570, 0 lines different, -2%); u533 (from 15:20:41
+    UTC) is the first unit on it. The 99 units of report 18: 0.249 s per group (36 with Stage 1a survivors
+    0.285 s, 63 without 0.229 s), against 0.444 s for u534-u573 just before; most of that difference is the mix of
+    units, as the A/B on the same groups gave -4%. About 12.9 units per hour (125 units, 15:20-00:38 UTC).
 
 ## Item 3: kept candidates are not tested again (scripts/stage1a_keep.g, 29 November 2026)
 
