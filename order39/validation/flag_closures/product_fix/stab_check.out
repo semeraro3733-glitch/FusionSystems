@@ -1,0 +1,32 @@
+d = 2, Jordan type [ 2 ]: 2 closures of orders [ 3, 24 ]
+d = 3, Jordan type [ 2, 1 ]: 2 closures of orders [ 3, 24 ]
+d = 3, Jordan type [ 3 ]: 4 closures of orders [ 3, 12, 39, 39 ]
+d = 4, Jordan type [ 2, 1, 1 ]: 2 closures of orders [ 3, 24 ]
+d = 4, Jordan type [ 2, 2 ]: 6 closures of orders [ 3, 24, 192, 24, 120, 1920 ]
+  NON-ABELIAN St: |K| = 192, |N| = 4, |Q| = 48, |St| = 180 ((C2 x C2 x C2 x C2) : C3; St GL(2,4))
+  NON-ABELIAN St: |K| = 192, |N| = 2, |Q| = 96, |St| = 36 ((C2 x C2 x Q8) : C3; St C3 x A4)
+  NON-ABELIAN St: |K| = 192, |N| = 2, |Q| = 96, |St| = 18 (((C2 x C2 x C2) : (C2 x C2)) : C3; St C3 x S3)
+  NON-ABELIAN St: |K| = 192, |N| = 2, |Q| = 96, |St| = 36 ((C2 x C2 x Q8) : C3; St C3 x A4)
+  NON-ABELIAN St: |K| = 192, |N| = 1, |Q| = 192, |St| = 18 ((Q8 x Q8) : C3; St C3 x S3)
+  NON-ABELIAN St: |K| = 1920, |N| = 1, |Q| = 1920, |St| = 24 (C2 . ((C2 x C2 x C2 x C2) : A5); St C3 x D8)
+  NON-ABELIAN St: |K| = 1920, |N| = 2, |Q| = 960, |St| = 24 ((C2 x C2 x C2 x C2) : A5; St C3 x D8)
+d = 4, Jordan type [ 3, 1 ]: 7 closures of orders [ 3, 12, 39, 39, 24, 96, 60 ]
+  NON-ABELIAN St: |K| = 96, |N| = 2, |Q| = 48, |St| = 180 ((C2 x C2 x C2 x C2) : C3; St GL(2,4))
+  NON-ABELIAN St: |K| = 96, |N| = 1, |Q| = 96, |St| = 18 (((C2 x C2 x C2) : (C2 x C2)) : C3; St C3 x S3)
+d = 5, Jordan type [ 2, 1, 1, 1 ]: 2 closures of orders [ 3, 24 ]
+d = 5, Jordan type [ 2, 2, 1 ]: 6 closures of orders [ 3, 24, 192, 24, 120, 1920 ]
+  NON-ABELIAN St: |K| = 192, |N| = 4, |Q| = 48, |St| = 180 ((C2 x C2 x C2 x C2) : C3; St GL(2,4))
+  NON-ABELIAN St: |K| = 192, |N| = 2, |Q| = 96, |St| = 36 ((C2 x C2 x Q8) : C3; St C3 x A4)
+  NON-ABELIAN St: |K| = 192, |N| = 2, |Q| = 96, |St| = 18 (((C2 x C2 x C2) : (C2 x C2)) : C3; St C3 x S3)
+  NON-ABELIAN St: |K| = 192, |N| = 2, |Q| = 96, |St| = 36 ((C2 x C2 x Q8) : C3; St C3 x A4)
+  NON-ABELIAN St: |K| = 192, |N| = 1, |Q| = 192, |St| = 18 ((Q8 x Q8) : C3; St C3 x S3)
+  NON-ABELIAN St: |K| = 1920, |N| = 1, |Q| = 1920, |St| = 24 (C2 . ((C2 x C2 x C2 x C2) : A5); St C3 x D8)
+  NON-ABELIAN St: |K| = 1920, |N| = 2, |Q| = 960, |St| = 24 ((C2 x C2 x C2 x C2) : A5; St C3 x D8)
+d = 5, Jordan type [ 3, 1, 1 ]: 8 closures of orders [ 3, 12, 39, 39, 24, 96, 60, 960 ]
+  NON-ABELIAN St: |K| = 96, |N| = 2, |Q| = 48, |St| = 180 ((C2 x C2 x C2 x C2) : C3; St GL(2,4))
+  NON-ABELIAN St: |K| = 96, |N| = 1, |Q| = 96, |St| = 18 (((C2 x C2 x C2) : (C2 x C2)) : C3; St C3 x S3)
+  NON-ABELIAN St: |K| = 960, |N| = 1, |Q| = 960, |St| = 24 ((C2 x C2 x C2 x C2) : A5; St C3 x D8)
+d = 5, Jordan type [ 3, 2 ]: 12 closures of orders [ 3, 12, 39, 39, 60, 24, 96, 24, 312, 312, 60, 660 ]
+  NON-ABELIAN St: |K| = 96, |N| = 2, |Q| = 48, |St| = 180 ((C2 x C2 x C2 x C2) : C3; St GL(2,4))
+  NON-ABELIAN St: |K| = 96, |N| = 1, |Q| = 96, |St| = 36 ((C2 x C2 x Q8) : C3; St C3 x A4)
+non-abelian cases: 21

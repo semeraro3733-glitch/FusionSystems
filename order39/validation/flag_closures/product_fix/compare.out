@@ -1,0 +1,15 @@
+layers [ 2, 4 ], |Gm| = 221184 = |G1| |G2| = 48 * 4608 (G1 = GL(2,3), G2 = (((((Q8 x Q8) : C3) : C2) : C3) : C2) : C2)
+Jordan types of x on the layers: [ [ 1 ], [ 2 ] ]
+|C_Gm(x)| = 432
+descent (stored): 12 closures of orders [ 3, 24, 24, 24, 24, 24, 192, 192, 192, 192, 384, 1536 ]
+descent (recomputed): 12 closures, status true, the same classes as stored: true
+old product route: 15 closures of orders [ 3, 24, 24, 192, 24, 192, 24, 192, 24, 1536, 384, 384, 384, 192, 192 ] (2496 ms)
+  all closures (x in K = <x^K>, |K|_3 = 3): true
+  C_Gm(x)-conjugates within the list: [ [ 11, 12, 13 ], [ 11, 12, 13 ], [ 11, 12, 13 ], [ 14, 15 ], [ 14, 15 ] ]
+  descent closure i is conjugate to the entries: [ [ 1 ], [ 7 ], [ 2 ], [ 3 ], [ 5 ], [ 9 ], [ 6 ], [ 14, 15 ], [ 4 ], [ 8 ], [ 11, 12, 13 ], [ 10 ] ]
+  every descent closure found: true; the same list up to conjugation: false
+corrected product route: 12 closures of orders [ 3, 24, 24, 192, 24, 192, 24, 192, 24, 1536, 384, 192 ] (3167 ms)
+  all closures (x in K = <x^K>, |K|_3 = 3): true
+  C_Gm(x)-conjugates within the list: [  ]
+  descent closure i is conjugate to the entries: [ [ 1 ], [ 7 ], [ 2 ], [ 3 ], [ 5 ], [ 9 ], [ 6 ], [ 12 ], [ 4 ], [ 8 ], [ 11 ], [ 10 ] ]
+  every descent closure found: true; the same list up to conjugation: true

@@ -209,11 +209,19 @@ end;
 # closures of orders 3, 24, 24, 24, 192 each; validation/flag_closures/product_run1.txt), and
 # r6c3.51017 in 13 s; the check against the descent continues for images of order at most
 # FS39_FLAG_TABLES_CHECK_MAX.
+# (30 November 2026) Two corrections, after r3c4.1611815 (helper A: flag [2,4], image of order 221184, the direct
+# product of its projections onto the two layers, 15 product closures against 12 of the descent; validation/flag_closures/product_fix/README.md):
+# the normal subgroups N1, N2 are taken up to N_C1(K1)- and N_C2(K2)-conjugacy (the 15 contained conjugates:
+# 384 three times, 192 twice), and the isomorphisms up to the double cosets A1 g A2 instead of A2 g A1.  The second
+# never lost a closure: the two blocks have dimensions d1 + d2 <= 7 (P is not elementary abelian, |P| <= 3^8), so
+# one has dimension at most 3, and for every closure of GL(2,3) and GL(3,3) and every quotient by a normal
+# 3'-subgroup the stabiliser of the image of t in its automorphism group is abelian (stab_check.out there), so
+# that the two kinds of double cosets coincide.  The earlier product closures were complete, with duplicates.
 if not IsBound( FS39_FLAG_PRODUCT ) then FS39_FLAG_PRODUCT := true; fi;
 FS39_FlagProductClosures := function( Gm, x, dims, starts, n )
     local F, idx, nontriv, i1, i2, irest, gens, G1, G2, Gr, sr, x1, x2, closuresIn, L1, L2, C1, C2, res, emb,
           K1, K2, N1s, N2s, N1, N2, nat1, nat2, Q1, Q2, th0, tb1, tb2, s, Aut1, al, St, induced, A1, A2, dcs, d,
-          th, kg, g, img, lift, K, st;
+          th, kg, g, img, lift, K, st, NC1, NC2, orbitReps;
     F := GF( 3 );
     idx := k -> [ starts[k] .. starts[k] + dims[k] - 1 ];
     nontriv := Filtered( [ 1 .. Length( dims ) ], k -> not IsOne( x{ idx( k ) }{ idx( k ) } ) );
@@ -250,11 +258,24 @@ FS39_FlagProductClosures := function( Gm, x, dims, starts, n )
     induced := function( Q, nat, gensK, NC )
         return List( GeneratorsOfGroup( NC ), c -> GroupHomomorphismByImagesNC( Q, Q, List( gensK, g -> ImageElm( nat, g ) ), List( gensK, g -> ImageElm( nat, g^c ) ) ) );
     end;
+    # one subgroup per orbit of NC (normalising K) on a list of normal subgroups of K
+    orbitReps := function( NC, list )
+        local reps, N;
+        reps := [];
+        for N in list do
+            if not ForAny( reps, M -> Size( M ) = Size( N ) and RepresentativeAction( NC, M, N ) <> fail ) then Add( reps, N ); fi;
+        od;
+        return reps;
+    end;
     res := [];
     for K1 in L1 do
-        N1s := Filtered( NormalSubgroups( K1 ), N -> Size( N ) mod 3 <> 0 );
+        NC1 := Normalizer( C1, K1 );
+        # (30 November 2026) one N1 per N_C1(K1)-orbit, one N2 per N_C2(K2)-orbit: conjugating by (c1, c2) in
+        # N_C1(K1) x N_C2(K2) <= C_Gm(x) maps the fibre product for (N1, N2, th) to one for (N1^c1, N2^c2, .)
+        N1s := orbitReps( NC1, Filtered( NormalSubgroups( K1 ), N -> Size( N ) mod 3 <> 0 ) );
         for K2 in L2 do
-            N2s := Filtered( NormalSubgroups( K2 ), N -> Size( N ) mod 3 <> 0 );
+            NC2 := Normalizer( C2, K2 );
+            N2s := orbitReps( NC2, Filtered( NormalSubgroups( K2 ), N -> Size( N ) mod 3 <> 0 ) );
             for N1 in N1s do
                 for N2 in N2s do
                     if Size( K1 ) / Size( N1 ) <> Size( K2 ) / Size( N2 ) then continue; fi;
@@ -269,10 +290,15 @@ FS39_FlagProductClosures := function( Gm, x, dims, starts, n )
                     if al = fail then continue; fi;
                     th0 := al * th0;
                     St := Stabilizer( Aut1, tb1 );
-                    A1 := Subgroup( Aut1, induced( Q1, nat1, GeneratorsOfGroup( K1 ), Normalizer( Normalizer( C1, K1 ), N1 ) ) );
-                    A2 := induced( Q2, nat2, GeneratorsOfGroup( K2 ), Normalizer( Normalizer( C2, K2 ), N2 ) );
+                    A1 := Subgroup( Aut1, induced( Q1, nat1, GeneratorsOfGroup( K1 ), Normalizer( NC1, N1 ) ) );
+                    A2 := induced( Q2, nat2, GeneratorsOfGroup( K2 ), Normalizer( NC2, N2 ) );
                     A2 := Subgroup( Aut1, List( A2, b -> th0 * b * InverseGeneralMapping( th0 ) ) );
-                    dcs := DoubleCosetRepsAndSizes( St, A2, A1 );
+                    # (30 November 2026) conjugation by (c1, c2) turns th = be * th0 (be in St, first be, then th0) into
+                    # g1^-1 * th * g2 = (g1^-1 * be * (th0 * g2 * th0^-1)) * th0, with g1, g2 the automorphisms induced
+                    # by c1, c2: so be runs over the double cosets A1 be A2, and DoubleCosetRepsAndSizes( G, U, V ) gives
+                    # the double cosets U g V (before: ( St, A2, A1 ), the double cosets A2 g A1, which can give two
+                    # conjugate fibre products and miss others)
+                    dcs := DoubleCosetRepsAndSizes( St, A1, A2 );
                     for d in dcs do
                         th := d[1] * th0;
                         kg := [];
