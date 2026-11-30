@@ -35,6 +35,12 @@ larger), so its system is not computed. Its two systems are identified by the ar
   isomorphic to the stored system **5** of r3c5.39817 (353 s).
 * Fi22: 7 S-classes of proto-essential subgroups, 4 essential; O_3(F) = 1, O^3(F) = F; |Out_F(S)| = 4;
   isomorphic to the stored system **2** of r3c5.39817 (416 s).
+* Fi22:2: 7 S-classes of proto-essential subgroups, 4 essential; O_3(F) = 1, O^3(F) = F; |Out_F(S)| = 8;
+  isomorphic to the stored system **6** of r3c5.39817 (413 s).
+* PSp6(3): 6 S-classes of proto-essential subgroups, 3 essential; O_3(F) = 1, O^3(F) = F; |Out_F(S)| = 4;
+  isomorphic to the stored system **1** of r3c5.61011 (33 s).
+* PSp6(3):2: 6 S-classes of proto-essential subgroups, 3 essential; O_3(F) = 1, O^3(F) = F; |Out_F(S)| = 8;
+  isomorphic to the stored system **3** of r3c5.61011 (35 s).
 
 ## The systems of 2E6(2) and 2E6(2).2 (`classes.g`, `classes.out`, `classes2.g`, `classes2.out`)
 
@@ -51,7 +57,7 @@ these are the F-classes), and from the character table library the numbers of co
 | 3 | 4 | 7, 4 | none | O7(3) (3a-3g, 9a-9d), computed |
 | 4 | 8 | 3, 2 | none | 2E6(2).2 |
 | 5 | 8 | 6, 3 | none | O7(3).2 (3a-3f, 9a-9c), computed |
-| 6 | 8 | 4, 3 | none | Fi22.2 (3a-3d, 9a-9c) |
+| 6 | 8 | 4, 3 | none | Fi22.2 (3a-3d, 9a-9c), computed |
 
 `classes2.g`: the library stores the class fusion Fi22 -> 2E6(2) (Fi22 is a maximal subgroup of 2E6(2)), and
 |2E6(2) : Fi22| = 1185415168 is prime to 3; in O7(3).2, Fi22.2 and 2E6(2).2 the centralizer orders of the classes
