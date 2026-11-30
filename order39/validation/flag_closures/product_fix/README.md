@@ -60,3 +60,12 @@ duplicates in the image could leave conjugate closures of Out(P). That means ext
 The correction removes the duplicates at the source. With it, all routes into FS39_FlagLift (tables, transvection
 lemma, product route, descent followed by FS_DedupConjugates) give pairwise non-conjugate closures of the image,
 which is the assumption of FS39_FLAG_DEDUP_ORIGIN.
+
+## The table route meets the same assumption
+
+`tables_distinct.g` gives `tables_distinct.out`. It covers the tables CC_ClosuresGL for d = 2..5 (every Jordan type
+of order 3), which the table route uses:
+* every entry is a t-closure;
+* no two entries are conjugate under C_GL(d,3)(t).
+
+So the table route also gives pairwise non-conjugate closures of the image.
