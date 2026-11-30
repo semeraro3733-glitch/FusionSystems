@@ -1,0 +1,8 @@
+r3c5.61011: 3 stored systems
+  #1: |Out_F(S)| = 4 (C2 x C2); essentials: 3^8 (|Z|=3, cl 4, exp 9) [1 S-class(es), N:E=3, Out_F(E) = C2 x SL(2,3) of order 48]; 3^8 (|Z|=3, cl 3, exp 9) [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; 3^8 (|Z|=27, cl 3, exp 9) [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]
+  #2: |Out_F(S)| = 8 (C2 x C2 x C2); essentials: 3^8 (|Z|=3, cl 4, exp 9) [1 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]; 3^8 (|Z|=3, cl 3, exp 9) [1 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]; 3^8 (|Z|=27, cl 3, exp 9) [1 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]; 3^7 (|Z|=9, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x SL(2,3) of order 48]
+  #3: |Out_F(S)| = 8 (C2 x C2 x C2); essentials: 3^8 (|Z|=3, cl 4, exp 9) [1 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]; 3^8 (|Z|=3, cl 3, exp 9) [1 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]; 3^8 (|Z|=27, cl 3, exp 9) [1 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]
+Co1 (Co1 on 98280 points, order 4157776806543360000)
+  Sylow subgroup (3570 ms)
+  6 proto-essential S-classes (32914 ms)
+  candidate of order 6561: |N_G(U)| = 629856 (160865 ms), degree 27, essential (165718 ms)
