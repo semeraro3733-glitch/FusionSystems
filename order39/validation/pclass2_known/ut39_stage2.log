@@ -1,0 +1,9 @@
+# Stage 2 for SmallGroup(729,469)
+# 10 candidate essential subgroups from Stage 1a, orders [ 81, 81, 81, 81, 81, 81, 81, 81, 81, 81 ]
+# 5 fusion systems (16667 ms)
+F: |Out_F(S)| = 64 (C8 x C8); essentials: 3^4 [1 S-class(es), N:E=9, Out_F(E) = order 5760 of order 5760]; 3^4 [1 S-class(es), N:E=9, Out_F(E) = order 5760 of order 5760]
+F: |Out_F(S)| = 128 ((C8 . D8 = C4 . (C8 x C2)) : C2); essentials: 3^4 [2 S-class(es), N:E=9, Out_F(E) = order 5760 of order 5760]
+F: |Out_F(S)| = 128 ((C8 . D8 = C4 . (C8 x C2)) : C2); essentials: 3^4 [2 S-class(es), N:E=9, Out_F(E) = order 5760 of order 5760]
+F: |Out_F(S)| = 128 ((C8 : Q8) : C2); essentials: 3^4 [1 S-class(es), N:E=9, Out_F(E) = order 11520 of order 11520]; 3^4 [1 S-class(es), N:E=9, Out_F(E) = order 11520 of order 11520]
+F: |Out_F(S)| = 256 (((C8 . D8 = C4 . (C8 x C2)) : C2) : C2); essentials: 3^4 [2 S-class(es), N:E=9, Out_F(E) = order 11520 of order 11520]
+DONE
