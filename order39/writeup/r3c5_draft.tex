@@ -1,6 +1,6 @@
 % DRAFT (30 November 2026): the three groups of r3c5 with systems, for the Results subsection of order39.tex
 % (sources: validation/r3c5_39817, r3c5_115488, known_realize/realize.out; README entries of 23-24 November).
-% The realization check of validation/known_realize is running; the statements marked [check] wait for it.
+% The realization check of validation/known_realize is running (Fi22:2, PSp6(3), PSp6(3):2, Co1); [check] marks what waits for it.
 \subsubsection*{The groups r3c5.39817, r3c5.61011 and r3c5.115488}\label{3^9.r3c5}
 Three groups of rank $3$ and $3$-class $5$ support systems.  All three are Sylow $3$-subgroups of known groups, and the
 computation reproduces the systems of these groups; they were also found in the first part of the computation, where
@@ -9,14 +9,21 @@ these Sylow subgroups were treated directly (\texttt{known.1}, \texttt{known.2})
 \item[\textbf{r3c5.39817}] is a Sylow $3$-subgroup of $\Omega_7(3)$, $\mathrm{Fi}_{22}$ and ${}^2E_6(2)$ (ANUPQ's isomorphism
 test against the Sylow subgroup of $\Omega_7(3)$).  It supports six systems, all with essential subgroups of order $3^8$
 only, with $\Out_\F(E)\in\{\GL_2(3),\,2\times\Sym(4)\}$ or their products with $C_2$: three with $|\Out_\F(S)|=4$ and
-three, four and five classes of essential subgroups, and three with $|\Out_\F(S)|=8$ containing them with index $2$.
-The fusion systems of $\mathrm O_7(3)$, $\mathrm O_7(3){:}2$, $\mathrm{Fi}_{22}$ and $\mathrm{Fi}_{22}{:}2$, computed from the
-permutation representations of degrees $351$ and $3510$ of \cite{ATLASv3}, are isomorphic to four of them [check], those with
-three and four classes.  The other two are those of ${}^2E_6(2)$ and ${}^2E_6(2){:}2$: as $\mathrm{Fi}_{22}\le{}^2E_6(2)$ has
-index prime to $3$, $\F_S(\mathrm{Fi}_{22})\le\F_S({}^2E_6(2))$, and the two systems differ, as the normalizers of a
-$3$-central element of order $3$ are $3^{1+6}_+{:}2^{3+4}{:}3^2{:}2$ and $3^{1+6}_+.2^{3+6}.3^2.2$ \cite{ATLAS}; so
-$\F_S({}^2E_6(2))$ is one of the two remaining systems with $|\Out_\F(S)|=4$ [check: only one remains with order 4],
-and $\F_S({}^2E_6(2){:}2)$ the remaining one with $|\Out_\F(S)|=8$.  All six are realizable.
+five, four and three classes of essential subgroups, and three with $|\Out_\F(S)|=8$ containing them with index $2$.
+None of them has a proper non-trivial strongly closed subgroup.  The fusion systems of $\mathrm O_7(3)$,
+$\mathrm O_7(3){:}2$, $\mathrm{Fi}_{22}$ and $\mathrm{Fi}_{22}{:}2$, computed from the permutation representations of degrees
+$351$ and $3510$ of \cite{ATLASv3} (with all proto-essential subgroups as candidates), are isomorphic to four of them,
+those with three and four classes of essential subgroups [Fi22:2 to be confirmed].  The other two are the systems of
+${}^2E_6(2)$ and ${}^2E_6(2){:}2$.  For $G$ one of these groups and $S\in\Syl_3(\mathrm{Fi}_{22})\subseteq\Syl_3(G)$
+($\mathrm{Fi}_{22}$ is a maximal subgroup of ${}^2E_6(2)$, of index prime to $3$), $O^3(\F_S(G))=\F_S(G)$ by the
+hyperfocal subgroup theorem, and $O_3(\F_S(G))=1$, since a normal subgroup would be strongly closed in
+$\F_S(\mathrm{Fi}_{22})\le\F_S(G)$ and the whole of $S$ is excluded as $\F_S(\mathrm{Fi}_{22})$ has essential subgroups.
+So $\F_S(G)$ is one of the six systems.  The numbers of $\F$-classes of elements of orders $3$ and $9$ of the six
+systems are $(3,2)$, $(4,3)$, $(7,4)$ for $|\Out_\F(S)|=4$ and $(3,2)$, $(6,3)$, $(4,3)$ for $|\Out_\F(S)|=8$, and ${}^2E_6(2)$
+and ${}^2E_6(2){:}2$ have three classes of elements of order $3$ and two of order $9$ \cite{CTblLib}; no element of
+${}^2E_6(2){:}2$ outside ${}^2E_6(2)$ centralizes $S$ (the $3$-parts of the centralizer orders of these classes are at
+most $3^6$), so $\F_S({}^2E_6(2))\ne\F_S({}^2E_6(2){:}2)$.  Hence these are the two systems with $(3,2)$, with
+$|\Out_\F(S)|=4$ and $8$.  All six systems are realizable.
 \item[\textbf{r3c5.61011}] is a Sylow $3$-subgroup of $\PSp_6(3)$ and $\mathrm{Co}_1$.  Its three systems are those of
 $\PSp_6(3)$, $\PSp_6(3){:}2$ and $\mathrm{Co}_1$ [check; computed from the permutation representations of degrees $364$
 and $98280$], in accordance with \cite{vanBeek}.
