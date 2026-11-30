@@ -49,3 +49,4 @@ Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/vali
 r6c3.52310: 20 stored systems
   direct factors: [ [ 3, 1 ], [ 3, 1 ], [ 27, 3 ], [ 81, 7 ] ]
   S = S1 x S2 with S1 = [ 27, 3 ] and S2 = [ 729, 479 ] (C3 x C3 x ((C3 x C3 x C3) : C3))
+# (stopped at 06:13 UTC after 55 min of CPU in AllFusionSystems( SmallGroup(729,479) ); run2.g takes the systems on that factor from the Stage 2 machinery instead)
