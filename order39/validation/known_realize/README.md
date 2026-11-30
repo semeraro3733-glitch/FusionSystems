@@ -30,3 +30,5 @@ larger), so its system is not computed; see `../../writeup/r3c5_draft.tex` for t
 
 * O7(3): 7 S-classes of proto-essential subgroups, 3 essential in F_S(G); O_3(F) = 1, O^3(F) = F; |Out_F(S)| = 4;
   isomorphic to the stored system **3** of r3c5.39817 (374 s).
+* O7(3):2: 7 S-classes of proto-essential subgroups, 3 essential; O_3(F) = 1, O^3(F) = F; |Out_F(S)| = 8;
+  isomorphic to the stored system **5** of r3c5.39817 (353 s).
