@@ -27,7 +27,7 @@ of essential subgroups has a fully normalized member, which is S-conjugate to on
 larger), so its system is not computed. Its two systems are identified by the argument below, with `classes.g` and
 `classes2.g` (character table library).
 
-## Results (`realize.out`; running)
+## Results (`realize.out`, `realize_co1.out`)
 
 * O7(3): 7 S-classes of proto-essential subgroups, 3 essential in F_S(G); O_3(F) = 1, O^3(F) = F; |Out_F(S)| = 4;
   isomorphic to the stored system **3** of r3c5.39817 (374 s).
@@ -41,6 +41,12 @@ larger), so its system is not computed. Its two systems are identified by the ar
   isomorphic to the stored system **1** of r3c5.61011 (33 s).
 * PSp6(3):2: 6 S-classes of proto-essential subgroups, 3 essential; O_3(F) = 1, O^3(F) = F; |Out_F(S)| = 8;
   isomorphic to the stored system **3** of r3c5.61011 (35 s).
+* Co1 (`realize_co1.g`, `realize_co1.out`; the first two attempts reached the memory limits of 6 and 9 GB after the
+  normalizers in degree 98280, `realize_co1_try1.out`; the third works in a smaller faithful representation of each
+  normalizer (degrees 27-81) and takes N_G(S) inside N_G(Z(S))): 6 S-classes of proto-essential subgroups, 5 essential
+  (three of order 3^8, two of order 3^7; the class of order 3^6 has no strongly 3-embedded subgroup); |N_G(Z(S))| =
+  25194240, |N_G(S)| = 157464; O_3(F) = 1, O^3(F) = F; |Out_F(S)| = 8; isomorphic to the stored system **2** of
+  r3c5.61011 (633 s).
 
 ## The systems of 2E6(2) and 2E6(2).2 (`classes.g`, `classes.out`, `classes2.g`, `classes2.out`)
 
@@ -88,7 +94,11 @@ The same counts for the three systems on r3c5.61011:
 | 2 | 8 | 4, 3 | none | Co1 (3a-3d, 9a-9c) |
 | 3 | 8 | 5, 4 | none | PSp_6(3).2 (3a-3e, 9a-9d), computed |
 
-`realize.g` reached its memory limit (6 GB) in the normalizers of the candidates in Co1 (degree 98280); Co1 is computed
-again alone with 9 GB (`realize_co1.g`, a memory watchdog stops it if less than 1.5 GB remain available). If it does
-not finish, system 2 is identified with F_S(Co1) by the counts, once O_3(F_S(Co1)) = 1 is shown (F_S(Co1) is saturated
-with O^3 = F; the counts (4, 3) belong to system 2 only).
+So the three systems on r3c5.61011 are F_S(PSp_6(3)), F_S(Co1) and F_S(PSp_6(3).2), all computed from the ATLAS
+representations, and the counts agree.
+
+## Summary
+
+All nine systems on r3c5.39817 and r3c5.61011 are realizable: seven are isomorphic to fusion systems computed from
+ATLAS permutation representations (O7(3), O7(3):2, Fi22, Fi22:2; PSp_6(3), PSp_6(3):2, Co1), and the remaining two are
+those of 2E6(2) and 2E6(2).2 by the argument above.
