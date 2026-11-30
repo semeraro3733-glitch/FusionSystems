@@ -1,0 +1,29 @@
+% DRAFT (30 November 2026): the three groups of r3c5 with systems, for the Results subsection of order39.tex
+% (sources: validation/r3c5_39817, r3c5_115488, known_realize/realize.out; README entries of 23-24 November).
+% The realization check of validation/known_realize is running; the statements marked [check] wait for it.
+\subsubsection*{The groups r3c5.39817, r3c5.61011 and r3c5.115488}\label{3^9.r3c5}
+Three groups of rank $3$ and $3$-class $5$ support systems.  All three are Sylow $3$-subgroups of known groups, and the
+computation reproduces the systems of these groups; they were also found in the first part of the computation, where
+these Sylow subgroups were treated directly (\texttt{known.1}, \texttt{known.2}).
+\begin{itemize}
+\item[\textbf{r3c5.39817}] is a Sylow $3$-subgroup of $\Omega_7(3)$, $\mathrm{Fi}_{22}$ and ${}^2E_6(2)$ (ANUPQ's isomorphism
+test against the Sylow subgroup of $\Omega_7(3)$).  It supports six systems, all with essential subgroups of order $3^8$
+only, with $\Out_\F(E)\in\{\GL_2(3),\,2\times\Sym(4)\}$ or their products with $C_2$: three with $|\Out_\F(S)|=4$ and
+three, four and five classes of essential subgroups, and three with $|\Out_\F(S)|=8$ containing them with index $2$.
+The fusion systems of $\mathrm O_7(3)$, $\mathrm O_7(3){:}2$, $\mathrm{Fi}_{22}$ and $\mathrm{Fi}_{22}{:}2$, computed from the
+permutation representations of degrees $351$ and $3510$ of \cite{ATLASv3}, are isomorphic to four of them [check], those with
+three and four classes.  The other two are those of ${}^2E_6(2)$ and ${}^2E_6(2){:}2$: as $\mathrm{Fi}_{22}\le{}^2E_6(2)$ has
+index prime to $3$, $\F_S(\mathrm{Fi}_{22})\le\F_S({}^2E_6(2))$, and the two systems differ, as the normalizers of a
+$3$-central element of order $3$ are $3^{1+6}_+{:}2^{3+4}{:}3^2{:}2$ and $3^{1+6}_+.2^{3+6}.3^2.2$ \cite{ATLAS}; so
+$\F_S({}^2E_6(2))$ is one of the two remaining systems with $|\Out_\F(S)|=4$ [check: only one remains with order 4],
+and $\F_S({}^2E_6(2){:}2)$ the remaining one with $|\Out_\F(S)|=8$.  All six are realizable.
+\item[\textbf{r3c5.61011}] is a Sylow $3$-subgroup of $\PSp_6(3)$ and $\mathrm{Co}_1$.  Its three systems are those of
+$\PSp_6(3)$, $\PSp_6(3){:}2$ and $\mathrm{Co}_1$ [check; computed from the permutation representations of degrees $364$
+and $98280$], in accordance with \cite{vanBeek}.
+\item[\textbf{r3c5.115488}] is $(C_9\wr C_3)\times C_9$, a Sylow $3$-subgroup of $\SL_5(q)$, $\Sp_8(q)$ and
+$\mathrm{Spin}^+_8(q)$ for $3^2\,\|\,q-1$, with the abelian subgroup $A=C_9^4$ of index $3$ (the $3$-part of the maximal
+torus).  Its four systems have the essential subgroups $A$, with $\Aut_\F(A)$ the Weyl group $W(A_4)$,
+$W(A_4)\times C_2$, $W(D_4)$ or $W(B_4)$, and a subgroup of order $3^6$ with $\GL_2(3)$ or $2\times\SL_2(3)$ (times $C_2$);
+they are the fusion systems of $\SL_5(q)$, $\SL_5(q){:}2$ (graph automorphism), $\mathrm{Spin}^+_8(q)$ and $\Sp_8(q)$
+\cite{Oliver2014,craven2017reduced}.
+\end{itemize}
