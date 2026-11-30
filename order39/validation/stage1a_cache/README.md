@@ -177,6 +177,12 @@ two files.
     New-code units u4184-u4266: 0.232 s per group (83 units), against 0.540 s for u4267-u4294 (old
     code), -57%. About 19 units per hour, before 9.
 
+* Round 18 (reports from 00:38 UTC on 30 November), item 3 (`scripts/stage1a_keep.g`):
+  * B (r4c4): installed at 15:17:21 UTC on 29 November; u158 is the first unit on it (u154-u157 finished on the
+    caches of items 1 and 2). Units u158-u238: 260-624 ms per group, mean 458 ms over 243000 groups, against a
+    mean of 502 ms for u117-u157 (485 ms without u146). The parents differ, so the comparison is rough. About
+    8.8 units per hour (u152-u238, 14:47-00:35 UTC).
+
 ## Item 3: kept candidates are not tested again (scripts/stage1a_keep.g, 29 November 2026)
 
 A timer profile of the code with items 1 and 2 (450 groups of r4c4 parents 17815, 17822 and 1083;
