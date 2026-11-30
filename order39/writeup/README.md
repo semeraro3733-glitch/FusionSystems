@@ -21,7 +21,8 @@ Open numbers for the final text:
   `data/stage1a/q9302_reruns.txt`, q9302.1073); none in the r3c4/r4c4 units of this session or in the helper data.
   To be counted again at the end (`grep -c "Aut(E) not computed"` over `data/stage1a` and `data/helpers`, `zcat` for
   the unit files).
-* r2c8.3: the realizable systems among the seven (expected: two, the analogues of F(PGU_3(8):2) and F(2F4(8)) of
-  the 3^5 case, i.e. F(PGL_3(q):2) with 3^4 || q-1 and F(2F4(2^27)); the other five exotic as for 243#26). The
-  paper of Diaz-Ruiz-Viruel cannot be downloaded here (arxiv.org is outside the network policy); the argument has to
-  be written as in the 3^8 report.
+* r2c8.3: settled (`validation/r2c8_3/README.md`, `strongly_closed.g`/`.out`, 30 November): two of the seven
+  systems are realizable, F1 = F(2F4(2^27)) and F7 = F(PGL_3(q):2) with 3^4 || q - 1; F2-F6 are exotic. As in the
+  3^8 report for SmallGroup(243,26): only F7 has a proper non-trivial strongly closed subgroup (order 3^8), so a
+  group realizing F1-F6 is almost simple with Sylow subgroup S, i.e. G_2(q) or 2F4(2^m). It grants Malle's
+  maximal subgroups SU_3(q):2 and (q+1)^2:GL(2,3) of 2F4(q) and the list of simple groups, as the 3^8 report does.
