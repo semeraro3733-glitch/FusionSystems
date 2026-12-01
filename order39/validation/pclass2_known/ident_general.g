@@ -90,8 +90,7 @@ FSP_IdentifyGeneral := function( label, code, id1 )
     stored := List( FS39_SYSTEMS, r -> FS39_SystemFromData( S, r.data ) );
     Print( label, ": ", Length( stored ), " stored systems\n" );
     # the keys of the stored systems from their stored descriptions (FS38_DescLine( FS38_Describe( F ) ) of Stage 2)
-    keys := List( [ 1 .. Length( FS39_SYSTEMS ) ], k -> FSP_Key( FS39_SYSTEMS[k].desc, stored[k] ) );
-    Print( "  ", Length( Set( keys ) ), " distinct keys among the stored systems\n" );
+    keys := List( FS39_SYSTEMS, r -> FSP_CoarseKeyLine( r.desc ) );
     df := ShallowCopy( DirectFactorsOfGroup( S ) );
     SortBy( df, Size );
     Print( "  direct factors: ", List( df, IdGroup ), "\n" );
@@ -131,6 +130,13 @@ FSP_IdentifyGeneral := function( label, code, id1 )
             Error( "FSP_RESUME: the systems on the factors differ from those of the earlier run" );
         fi;
         Print( "  resuming: ", Length( FSP_RESUME.prods ), " products and ", Length( FSP_RESUME.diags ), " diagonal systems from the earlier run\n" );
+    fi;
+    # the finer keys of the stored systems only now, after the systems on the factors: their computation uses random
+    # elements, and before the Stage 2 on S2 it would change the names StructureDescription gives (seen on 1 December),
+    # so that the check of FSP_RESUME above would fail
+    if IsBound( FSP_FINE_KEYS ) and FSP_FINE_KEYS = true then
+        keys := List( [ 1 .. Length( FS39_SYSTEMS ) ], k -> FSP_Key( FS39_SYSTEMS[k].desc, stored[k] ) );
+        Print( "  ", Length( Set( keys ) ), " distinct keys among the stored systems (finer keys)\n" );
     fi;
     # an automorphism a of a subgroup Y of Q1 (Q2) on Y' x S2 (S1 x Y'), the identity on the other factor
     Lift1 := function( Y, a )
