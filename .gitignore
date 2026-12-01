@@ -44,6 +44,9 @@ order39/logs/*.out
 order39/data/stage1a/*_part*of*.txt
 order39/data/stage1b/*_part*of*.txt
 order39/data/stage1a/*/u*
+# descendant codes while they are written (scripts/gen_descendants_stream.g); the finished ones are kept as .txt.gz
+order39/data/descendants/*.txt
+order39/data/descendants/*.tmp
 order39/logs/stage2_*.log
 order39/logs/stage2_*_ckpt.txt
 order39/logs/campaign3.log
