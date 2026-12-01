@@ -12,6 +12,8 @@
 SizeScreen( [ 4096, 24 ] );
 Read( "/home/user/fusionsystems/order39/validation/pclass2_known/ident_general.g" );
 FSP_STAGE2_FOR_S2 := true;
+# the finer matching keys (module of Out_F(S) on S/Phi(S), F-class sizes of elements), from 1 December 2026, 05:35 UTC
+FSP_FINE_KEYS := true;
 FSP_STAGE2_LOG := "/home/user/fusionsystems/order39/validation/pclass2_known/run_known6_stage2_S2.log";
 # the total number of S-classes of essential subgroups in a description line (the numbers before " S-class(es)")
 FSP_SClassTotal := function( line )
