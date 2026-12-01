@@ -11,3 +11,15 @@
 #  the name of Out_F(S) is masked (StructureDescription of groups of order 1024 is not canonical): identical.
 #  The Borel subgroups came in another order (the checkpoint of the first attempt was discarded at a restart); the system of
 #  the original Borel 10217 is at 10577 here (4509 s against 1556 s).  Log: known5_closures32_final.log.
+## The linear R-test (FS39_C32_LINEAR, 1 December 2026; linear_test.g, linear_test.out, linear_test.log; the new code was
+#  closures32_linear_candidate.g, installed as scripts/closures32.g at 16:44 UTC after this check).  When R = O_3(Out(P))
+#  is elementary abelian, the complements of R in R Out_S(P) are compared by their 1-cocycles modulo the coboundaries
+#  (linear algebra over GF(3)) instead of RepresentativeAction( R, TK, reps[j] ); otherwise the old loop, now stopped at
+#  the first R-conjugate rep.
+#  - Old against new code on every class of order 3^7 of the 11 r6c3 groups whose Stage 2 had closures32 candidates
+#    (58234, 58239, 58240, 58242, 58244, 58245, 58253, 58256, 58267, 58271, 78953): 30 classes, the same closures up to
+#    N_Out(P)(Out_S(P))-conjugacy in all (8 classes with 1 closure, 11 with 0, 11 where both return fail); 29 by the
+#    linear test, r6c3.58271 by the fallback.  "all equal: true".
+#  - r4c4.6326339, class P = 3^{1+2}_+ x 3^4 (Kbar = A_6): 729 complement classes, 48 of them over a conjugate of
+#    Out_S(P), 1 closure, 95.6 s.  The old code with an orbit-key prefilter (work/r4c4_6326339/prof32c.g, .out) gave the
+#    same: 48 matches ("dedups 48"), 1 closure, 1878 s; the original code needed 6-12 hours for this step (timed out).

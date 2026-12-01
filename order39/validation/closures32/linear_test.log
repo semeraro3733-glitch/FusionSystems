@@ -1,0 +1,136 @@
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+ripts/layer_closures.g:100
+    if IsBound( FS39_LAYER_FLAGLIFT ) and FS39_LAYER_FLAGLIFT = true and IsBou\
+nd( FS39_FlagLift ) then
+                                          ^^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+ripts/layer_closures.g:101
+        cls := FS39_FlagLift( Mbar, R, nat, Kbars, tb );
+               ^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/scripts/r3a_rule.g:86
+        r := FS39_CheapPlain( S );
+             ^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in scripts/stage2.g:94
+        if not IsBound( FS39_ProtoRecords ) or not IsList( FS39_ProtoRecords )\
+ then FS39_ProtoRecords := []; fi;
+                                                           ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in scripts/stage2.g:94
+        if not IsBound( FS39_ProtoRecords ) or not IsList( FS39_ProtoRecords )\
+ then FS39_ProtoRecords := []; fi;
+                                                                              \
+      ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in scripts/stage2.g:95
+        Add( FS39_ProtoRecords, r );
+             ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in scripts/stage2.g:284
+    FS39_PECRecord := []; FS39_ProtoRecord := fail; FS39_ProtoRecords := [];
+                                                    ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in scripts/stage2.g:300
+               and ForAny( FS39_PECRecord, x -> x.incomplete ) and IsList( FS3\
+9_ProtoRecords ) then
+                                                                           ^^^\
+^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in scripts/stage2.g:301
+                pr := First( Reversed( FS39_ProtoRecords ), r -> Length( r.aut\
+reps ) = Length( FS39_PECRecord ) and
+                                       ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in scripts/stage2.g:327
+            FS39_PECRecord := []; FS39_ProtoRecord := fail; FS39_ProtoRecords \
+:= [];
+                                                            ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in scripts/stage2.g:410
+    if IsBound( FS39_ProtoRecords ) and IsList( FS39_ProtoRecords ) then
+                                                ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in scripts/stage2.g:411
+        FS39_ProtoRecord := First( Reversed( FS39_ProtoRecords ), r -> Length(\
+ r.autreps ) = Length( pec ) and
+                                             ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in validation/closures32/linear_test.g\
+:31
+        K1 := List( r1.closures, K -> Image( outd.q, K ) );
+                                             ^^^^
+Syntax warning: Unbound global variable in validation/closures32/linear_test.g\
+:32
+        K2 := List( r2.closures, K -> Image( outd.q, K ) );
+                                             ^^^^
+Syntax warning: Unbound global variable in validation/closures32/linear_test.g\
+:33
+        same := Length( K1 ) = Length( K2 ) and ForAll( K2, K -> ForAny( K1, L\
+ -> Size( L ) = Size( K ) and RepresentativeAction( WM, L, K ) <> fail ) );
+                                                                         ^^
+Syntax warning: Unbound global variable in validation/closures32/linear_test.g\
+:33
+        same := Length( K1 ) = Length( K2 ) and ForAll( K2, K -> ForAny( K1, L\
+ -> Size( L ) = Size( K ) and RepresentativeAction( WM, L, K ) <> fail ) );
+                                                                              \
+                                                    ^^
+#I  outdata_smaller.g: Out(P) through a representation of degree 1080 instead of 2184 (|Out(P)| = 293865615360)
+#I  closures32.g: |P| = 2187, Out_S(P) = 3^2, |Out(P)/O_3(Out(P))| = 4976640: 130 candidates there, 1 closures O^{3'} of orders [ 720 ], 1 closures in Out(P) (71417 ms)
+#I  closures32.g: |P| = 2187, Out_S(P) = 3^2, |Out(P)/O_3(Out(P))| = 4976640: 130 candidates there, 1 closures O^{3'} of orders [ 720 ], 1 closures in Out(P) (1 complement classes, 1 over a conjugate of Tbar, R-test linear; 28340 ms)
+#I  outdata_smaller.g: Out(P) through a representation of degree 1080 instead of 2184 (|Out(P)| = 293865615360)
+#I  closures32.g: |P| = 2187, Out_S(P) = 3^2, |Out(P)/O_3(Out(P))| = 4976640: 130 candidates there, 1 closures O^{3'} of orders [ 720 ], 1 closures in Out(P) (55103 ms)
+#I  closures32.g: |P| = 2187, Out_S(P) = 3^2, |Out(P)/O_3(Out(P))| = 4976640: 130 candidates there, 1 closures O^{3'} of orders [ 720 ], 1 closures in Out(P) (1 complement classes, 1 over a conjugate of Tbar, R-test linear; 15777 ms)
+#I  outdata_smaller.g: Out(P) through a representation of degree 1080 instead of 2184 (|Out(P)| = 293865615360)
+#I  closures32.g: |P| = 2187, Out_S(P) = 3^2, |Out(P)/O_3(Out(P))| = 4976640: 130 candidates there, 1 closures O^{3'} of orders [ 720 ], 1 closures in Out(P) (68434 ms)
+#I  closures32.g: |P| = 2187, Out_S(P) = 3^2, |Out(P)/O_3(Out(P))| = 4976640: 130 candidates there, 1 closures O^{3'} of orders [ 720 ], 1 closures in Out(P) (1 complement classes, 1 over a conjugate of Tbar, R-test linear; 25655 ms)
+#I  outdata_smaller.g: Out(P) through a representation of degree 1080 instead of 2184 (|Out(P)| = 293865615360)
+#I  closures32.g: |P| = 2187, Out_S(P) = 3^2, |Out(P)/O_3(Out(P))| = 4976640: 130 candidates there, 1 closures O^{3'} of orders [ 720 ], 1 closures in Out(P) (55356 ms)
+#I  closures32.g: |P| = 2187, Out_S(P) = 3^2, |Out(P)/O_3(Out(P))| = 4976640: 130 candidates there, 1 closures O^{3'} of orders [ 720 ], 1 closures in Out(P) (1 complement classes, 1 over a conjugate of Tbar, R-test linear; 14898 ms)
+#I  outdata_smaller.g: Out(P) through a representation of degree 1080 instead of 2184 (|Out(P)| = 293865615360)
+#I  closures32.g: |P| = 2187, Out_S(P) = 3^2, |Out(P)/O_3(Out(P))| = 4976640: 130 candidates there, 1 closures O^{3'} of orders [ 720 ], 1 closures in Out(P) (51959 ms)
+#I  closures32.g: |P| = 2187, Out_S(P) = 3^2, |Out(P)/O_3(Out(P))| = 4976640: 130 candidates there, 1 closures O^{3'} of orders [ 720 ], 1 closures in Out(P) (1 complement classes, 1 over a conjugate of Tbar, R-test linear; 14322 ms)
+#I  outdata_smaller.g: Out(P) through a representation of degree 1080 instead of 2184 (|Out(P)| = 293865615360)
+#I  closures32.g: |P| = 2187, Out_S(P) = 3^2, |Out(P)/O_3(Out(P))| = 4976640: 130 candidates there, 1 closures O^{3'} of orders [ 720 ], 1 closures in Out(P) (48964 ms)
+#I  closures32.g: |P| = 2187, Out_S(P) = 3^2, |Out(P)/O_3(Out(P))| = 4976640: 130 candidates there, 1 closures O^{3'} of orders [ 720 ], 1 closures in Out(P) (1 complement classes, 1 over a conjugate of Tbar, R-test linear; 11413 ms)
+#I  outdata_smaller.g: Out(P) through a representation of degree 1080 instead of 2184 (|Out(P)| = 293865615360)
+#I  closures32.g: |P| = 2187, Out_S(P) = 3^2, |Out(P)/O_3(Out(P))| = 4976640: 130 candidates there, 1 closures O^{3'} of orders [ 720 ], 0 closures in Out(P) (56701 ms)
+#I  closures32.g: |P| = 2187, Out_S(P) = 3^2, |Out(P)/O_3(Out(P))| = 4976640: 130 candidates there, 1 closures O^{3'} of orders [ 720 ], 0 closures in Out(P) (1 complement classes, 0 over a conjugate of Tbar, R-test linear; 16096 ms)
+#I  outdata_smaller.g: Out(P) through a representation of degree 972 instead of 2184 (|Out(P)| = 618880985948160)
+#I  closures32.g: |P| = 2187, Out_S(P) = 3^2, |Out(P)/O_3(Out(P))| = 1164533760: 0 candidates there, 0 closures O^{3'} of orders [  ], 0 closures in Out(P) (48865 ms)
+#I  closures32.g: |P| = 2187, Out_S(P) = 3^2, |Out(P)/O_3(Out(P))| = 1164533760: 0 candidates there, 0 closures O^{3'} of orders [  ], 0 closures in Out(P) (0 complement classes, 0 over a conjugate of Tbar, R-test by RepresentativeAction; 379 ms)
+#I  outdata_smaller.g: Out(P) through a representation of degree 1080 instead of 2184 (|Out(P)| = 293865615360)
+#I  closures32.g: |P| = 2187, Out_S(P) = 3^2, |Out(P)/O_3(Out(P))| = 4976640: 130 candidates there, 1 closures O^{3'} of orders [ 720 ], 0 closures in Out(P) (83774 ms)
+#I  closures32.g: |P| = 2187, Out_S(P) = 3^2, |Out(P)/O_3(Out(P))| = 4976640: 130 candidates there, 1 closures O^{3'} of orders [ 720 ], 0 closures in Out(P) (1 complement classes, 0 over a conjugate of Tbar, R-test linear; 44000 ms)
+#I  outdata_smaller.g: Out(P) through a representation of degree 729 instead of 1941 (|Out(P)| = 77360123243520)
+#I  closures32.g: |P| = 2187, Out_S(P) = 3^2, |Out(P)/O_3(Out(P))| = 48522240: 0 candidates there, 0 closures O^{3'} of orders [  ], 0 closures in Out(P) (30506 ms)
+#I  closures32.g: |P| = 2187, Out_S(P) = 3^2, |Out(P)/O_3(Out(P))| = 48522240: 0 candidates there, 0 closures O^{3'} of orders [  ], 0 closures in Out(P) (0 complement classes, 0 over a conjugate of Tbar, R-test by RepresentativeAction; 393 ms)
+#I  outdata_smaller.g: Out(P) through a representation of degree 1080 instead of 2184 (|Out(P)| = 293865615360)
+#I  closures32.g: |P| = 2187, Out_S(P) = 3^2, |Out(P)/O_3(Out(P))| = 4976640: 130 candidates there, 1 closures O^{3'} of orders [ 720 ], 0 closures in Out(P) (61152 ms)
+#I  closures32.g: |P| = 2187, Out_S(P) = 3^2, |Out(P)/O_3(Out(P))| = 4976640: 130 candidates there, 1 closures O^{3'} of orders [ 720 ], 0 closures in Out(P) (1 complement classes, 0 over a conjugate of Tbar, R-test linear; 15288 ms)
+#I  outdata_smaller.g: Out(P) through a representation of degree 1080 instead of 2184 (|Out(P)| = 293865615360)
+#I  closures32.g: |P| = 2187, Out_S(P) = 3^2, |Out(P)/O_3(Out(P))| = 4976640: 130 candidates there, 1 closures O^{3'} of orders [ 720 ], 0 closures in Out(P) (65431 ms)
+#I  closures32.g: |P| = 2187, Out_S(P) = 3^2, |Out(P)/O_3(Out(P))| = 4976640: 130 candidates there, 1 closures O^{3'} of orders [ 720 ], 0 closures in Out(P) (1 complement classes, 0 over a conjugate of Tbar, R-test linear; 24611 ms)
+#I  outdata_smaller.g: Out(P) through a representation of degree 1080 instead of 2184 (|Out(P)| = 293865615360)
+#I  closures32.g: |P| = 2187, Out_S(P) = 3^2, |Out(P)/O_3(Out(P))| = 4976640: 130 candidates there, 1 closures O^{3'} of orders [ 720 ], 0 closures in Out(P) (48988 ms)
+#I  closures32.g: |P| = 2187, Out_S(P) = 3^2, |Out(P)/O_3(Out(P))| = 4976640: 130 candidates there, 1 closures O^{3'} of orders [ 720 ], 0 closures in Out(P) (1 complement classes, 0 over a conjugate of Tbar, R-test linear; 14340 ms)
+#I  outdata_smaller.g: Out(P) through a representation of degree 972 instead of 2184 (|Out(P)| = 618880985948160)
+#I  closures32.g: |P| = 2187, Out_S(P) = 3^2, |Out(P)/O_3(Out(P))| = 1164533760: 0 candidates there, 0 closures O^{3'} of orders [  ], 0 closures in Out(P) (53492 ms)
+#I  closures32.g: |P| = 2187, Out_S(P) = 3^2, |Out(P)/O_3(Out(P))| = 1164533760: 0 candidates there, 0 closures O^{3'} of orders [  ], 0 closures in Out(P) (0 complement classes, 0 over a conjugate of Tbar, R-test by RepresentativeAction; 407 ms)
+#I  outdata_smaller.g: Out(P) through a representation of degree 1080 instead of 2184 (|Out(P)| = 293865615360)
+#I  closures32.g: |P| = 2187, Out_S(P) = 3^2, |Out(P)/O_3(Out(P))| = 4976640: 130 candidates there, 1 closures O^{3'} of orders [ 720 ], 0 closures in Out(P) (55719 ms)
+#I  closures32.g: |P| = 2187, Out_S(P) = 3^2, |Out(P)/O_3(Out(P))| = 4976640: 130 candidates there, 1 closures O^{3'} of orders [ 720 ], 0 closures in Out(P) (1 complement classes, 0 over a conjugate of Tbar, R-test linear; 22633 ms)
+#I  outdata_smaller.g: Out(P) through a representation of degree 729 instead of 1941 (|Out(P)| = 77360123243520)
+#I  closures32.g: |P| = 2187, Out_S(P) = 3^2, |Out(P)/O_3(Out(P))| = 48522240: 0 candidates there, 0 closures O^{3'} of orders [  ], 0 closures in Out(P) (31850 ms)
+#I  closures32.g: |P| = 2187, Out_S(P) = 3^2, |Out(P)/O_3(Out(P))| = 48522240: 0 candidates there, 0 closures O^{3'} of orders [  ], 0 closures in Out(P) (0 complement classes, 0 over a conjugate of Tbar, R-test by RepresentativeAction; 215 ms)
+#I  outdata_smaller.g: Out(P) through a representation of degree 1092 instead of 2184 (|Out(P)| = 18341406720)
+#I  outdata_smaller.g: Out(P) through a representation of degree 972 instead of 2184 (|Out(P)| = 618880985948160)
+#I  closures32.g: |P| = 2187, Out_S(P) = 3^2, |Out(P)/O_3(Out(P))| = 1164533760: 311 candidates there, 1 closures O^{3'} of orders [ 720 ], 0 closures in Out(P) (64583 ms)
+#I  closures32.g: |P| = 2187, Out_S(P) = 3^2, |Out(P)/O_3(Out(P))| = 1164533760: 311 candidates there, 1 closures O^{3'} of orders [ 720 ], 0 closures in Out(P) (1 complement classes, 0 over a conjugate of Tbar, R-test linear; 24392 ms)
+#I  outdata_smaller.g: Out(P) through a representation of degree 729 instead of 2181 (|Out(P)| = 25194240)
+#I  outdata_smaller.g: Out(P) through a representation of degree 729 instead of 1941 (|Out(P)| = 77360123243520)
+#I  closures32.g: |P| = 2187, Out_S(P) = 3^2, |Out(P)/O_3(Out(P))| = 48522240: 34 candidates there, 1 closures O^{3'} of orders [ 720 ], 0 closures in Out(P) (34763 ms)
+#I  closures32.g: |P| = 2187, Out_S(P) = 3^2, |Out(P)/O_3(Out(P))| = 48522240: 34 candidates there, 1 closures O^{3'} of orders [ 720 ], 0 closures in Out(P) (1 complement classes, 0 over a conjugate of Tbar, R-test by RepresentativeAction; 5131 ms)
+#I  outdata_smaller.g: Out(P) through a representation of degree 729 instead of 2178 (|Out(P)| = 25194240)
+#I  outdata_smaller.g: Out(P) through a representation of degree 729 instead of 2178 (|Out(P)| = 25194240)
+#I  outdata_smaller.g: Out(P) through a representation of degree 729 instead of 2178 (|Out(P)| = 25194240)
+#I  outdata_smaller.g: Out(P) through a representation of degree 729 instead of 2178 (|Out(P)| = 25194240)
+#I  outdata_smaller.g: Out(P) through a representation of degree 729 instead of 2178 (|Out(P)| = 25194240)
+#I  outdata_smaller.g: Out(P) through a representation of degree 729 instead of 2178 (|Out(P)| = 25194240)
+#I  outdata_smaller.g: Out(P) through a representation of degree 729 instead of 2178 (|Out(P)| = 25194240)
+#I  outdata_smaller.g: Out(P) through a representation of degree 729 instead of 2178 (|Out(P)| = 25194240)
+#I  outdata_smaller.g: Out(P) through a representation of degree 972 instead of 2184 (|Out(P)| = 618880985948160)
+#I  closures32.g: |P| = 2187, Out_S(P) = 3^2, |Out(P)/O_3(Out(P))| = 1164533760: 311 candidates there, 1 closures O^{3'} of orders [ 720 ], 0 closures in Out(P) (86488 ms)
+#I  closures32.g: |P| = 2187, Out_S(P) = 3^2, |Out(P)/O_3(Out(P))| = 1164533760: 311 candidates there, 1 closures O^{3'} of orders [ 720 ], 0 closures in Out(P) (1 complement classes, 0 over a conjugate of Tbar, R-test linear; 24426 ms)
+#I  outdata_smaller.g: Out(P) through a representation of degree 972 instead of 2184 (|Out(P)| = 618880985948160)
+#I  closures32.g: |P| = 2187, Out_S(P) = 3^2, |Out(P)/O_3(Out(P))| = 1164533760: 238 candidates there, 1 closures O^{3'} of orders [ 360 ], 1 closures in Out(P) (729 complement classes, 48 over a conjugate of Tbar, R-test linear; 95644 ms)
