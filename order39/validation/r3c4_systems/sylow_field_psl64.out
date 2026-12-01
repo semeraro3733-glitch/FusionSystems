@@ -1,0 +1,48 @@
+points of PG(2,64): 4161
+det(delta) is a cube in GF(64)*: false
+|T| = 3^8
+sigma = (phi^0 delta^0, phi^0 delta^1): |Z| = 9, indecomposable: false, ~ r3c4.124374: false, ~ r3c4.116444: false
+sigma = (phi^0 delta^0, phi^0 delta^2): |Z| = 9, indecomposable: false, ~ r3c4.124374: false, ~ r3c4.116444: false
+sigma = (phi^0 delta^0, phi^1 delta^0): |Z| = 9, indecomposable: false, ~ r3c4.124374: false, ~ r3c4.116444: false
+sigma = (phi^0 delta^0, phi^1 delta^1): |Z| = 9, indecomposable: false, ~ r3c4.124374: false, ~ r3c4.116444: false
+sigma = (phi^0 delta^0, phi^1 delta^2): |Z| = 9, indecomposable: false, ~ r3c4.124374: false, ~ r3c4.116444: false
+sigma = (phi^0 delta^0, phi^2 delta^0): |Z| = 9, indecomposable: false, ~ r3c4.124374: false, ~ r3c4.116444: false
+sigma = (phi^0 delta^0, phi^2 delta^1): |Z| = 9, indecomposable: false, ~ r3c4.124374: false, ~ r3c4.116444: false
+sigma = (phi^0 delta^0, phi^2 delta^2): |Z| = 9, indecomposable: false, ~ r3c4.124374: false, ~ r3c4.116444: false
+sigma = (phi^0 delta^1, phi^0 delta^1): |Z| = 9, indecomposable: true, ~ r3c4.124374: false, ~ r3c4.116444: true
+sigma = (phi^0 delta^1, phi^0 delta^2): |Z| = 9, indecomposable: true, ~ r3c4.124374: false, ~ r3c4.116444: true
+sigma = (phi^0 delta^1, phi^1 delta^0): |Z| = 9, indecomposable: true, ~ r3c4.124374: false, ~ r3c4.116444: false
+sigma = (phi^0 delta^1, phi^1 delta^1): |Z| = 9, indecomposable: true, ~ r3c4.124374: false, ~ r3c4.116444: false
+sigma = (phi^0 delta^1, phi^1 delta^2): |Z| = 9, indecomposable: true, ~ r3c4.124374: false, ~ r3c4.116444: false
+sigma = (phi^0 delta^1, phi^2 delta^0): |Z| = 9, indecomposable: true, ~ r3c4.124374: false, ~ r3c4.116444: false
+sigma = (phi^0 delta^1, phi^2 delta^1): |Z| = 9, indecomposable: true, ~ r3c4.124374: false, ~ r3c4.116444: false
+sigma = (phi^0 delta^1, phi^2 delta^2): |Z| = 9, indecomposable: true, ~ r3c4.124374: false, ~ r3c4.116444: false
+sigma = (phi^0 delta^2, phi^0 delta^2): |Z| = 9, indecomposable: true, ~ r3c4.124374: false, ~ r3c4.116444: true
+sigma = (phi^0 delta^2, phi^1 delta^0): |Z| = 9, indecomposable: true, ~ r3c4.124374: false, ~ r3c4.116444: false
+sigma = (phi^0 delta^2, phi^1 delta^1): |Z| = 9, indecomposable: true, ~ r3c4.124374: false, ~ r3c4.116444: false
+sigma = (phi^0 delta^2, phi^1 delta^2): |Z| = 9, indecomposable: true, ~ r3c4.124374: false, ~ r3c4.116444: false
+sigma = (phi^0 delta^2, phi^2 delta^0): |Z| = 9, indecomposable: true, ~ r3c4.124374: false, ~ r3c4.116444: false
+sigma = (phi^0 delta^2, phi^2 delta^1): |Z| = 9, indecomposable: true, ~ r3c4.124374: false, ~ r3c4.116444: false
+sigma = (phi^0 delta^2, phi^2 delta^2): |Z| = 9, indecomposable: true, ~ r3c4.124374: false, ~ r3c4.116444: false
+sigma = (phi^1 delta^0, phi^1 delta^0): |Z| = 9, indecomposable: true, ~ r3c4.124374: false, ~ r3c4.116444: false
+sigma = (phi^1 delta^0, phi^1 delta^1): |Z| = 9, indecomposable: true, ~ r3c4.124374: false, ~ r3c4.116444: false
+sigma = (phi^1 delta^0, phi^1 delta^2): |Z| = 9, indecomposable: true, ~ r3c4.124374: false, ~ r3c4.116444: false
+sigma = (phi^1 delta^0, phi^2 delta^0): |Z| = 9, indecomposable: true, ~ r3c4.124374: false, ~ r3c4.116444: false
+sigma = (phi^1 delta^0, phi^2 delta^1): |Z| = 9, indecomposable: true, ~ r3c4.124374: false, ~ r3c4.116444: false
+sigma = (phi^1 delta^0, phi^2 delta^2): |Z| = 9, indecomposable: true, ~ r3c4.124374: false, ~ r3c4.116444: false
+sigma = (phi^1 delta^1, phi^1 delta^1): |Z| = 9, indecomposable: true, ~ r3c4.124374: false, ~ r3c4.116444: false
+sigma = (phi^1 delta^1, phi^1 delta^2): |Z| = 9, indecomposable: true, ~ r3c4.124374: false, ~ r3c4.116444: false
+sigma = (phi^1 delta^1, phi^2 delta^0): |Z| = 9, indecomposable: true, ~ r3c4.124374: false, ~ r3c4.116444: false
+sigma = (phi^1 delta^1, phi^2 delta^1): |Z| = 9, indecomposable: true, ~ r3c4.124374: true, ~ r3c4.116444: false
+sigma = (phi^1 delta^1, phi^2 delta^2): |Z| = 9, indecomposable: true, ~ r3c4.124374: true, ~ r3c4.116444: false
+sigma = (phi^1 delta^2, phi^1 delta^2): |Z| = 9, indecomposable: true, ~ r3c4.124374: false, ~ r3c4.116444: false
+sigma = (phi^1 delta^2, phi^2 delta^0): |Z| = 9, indecomposable: true, ~ r3c4.124374: false, ~ r3c4.116444: false
+sigma = (phi^1 delta^2, phi^2 delta^1): |Z| = 9, indecomposable: true, ~ r3c4.124374: true, ~ r3c4.116444: false
+sigma = (phi^1 delta^2, phi^2 delta^2): |Z| = 9, indecomposable: true, ~ r3c4.124374: true, ~ r3c4.116444: false
+sigma = (phi^2 delta^0, phi^2 delta^0): |Z| = 9, indecomposable: true, ~ r3c4.124374: false, ~ r3c4.116444: false
+sigma = (phi^2 delta^0, phi^2 delta^1): |Z| = 9, indecomposable: true, ~ r3c4.124374: false, ~ r3c4.116444: false
+sigma = (phi^2 delta^0, phi^2 delta^2): |Z| = 9, indecomposable: true, ~ r3c4.124374: false, ~ r3c4.116444: false
+sigma = (phi^2 delta^1, phi^2 delta^1): |Z| = 9, indecomposable: true, ~ r3c4.124374: false, ~ r3c4.116444: false
+sigma = (phi^2 delta^1, phi^2 delta^2): |Z| = 9, indecomposable: true, ~ r3c4.124374: false, ~ r3c4.116444: false
+sigma = (phi^2 delta^2, phi^2 delta^2): |Z| = 9, indecomposable: true, ~ r3c4.124374: false, ~ r3c4.116444: false
+DONE

@@ -1,0 +1,5 @@
+|T| = 3^8, |Y1| = 81, |Y2| = 81, IdGroup [ 81, 9 ][ 81, 9 ]
+Y1 meet Y2 = 1: true, [Y1,Y2] = 1: true, Y1 Y2 = T: true
+V1 <= Y1: true, V2 <= Y2: true, V1 = Z(Y1)<c>: true
+a normalizes Y1 and Y2: [ true, true ]; a^3 = f^2 g h i: true
+DONE

@@ -58,6 +58,24 @@ p-class 2 (`pclass2/notes.md`, fibre products of Lemma 8): |N~| = 9: 1566 of 156
 
 Log (most recent first):
 
+* 1 December, 13:20 UTC.  **Correction: the system on r3c4.124374 is realizable, not exotic**
+  (`validation/r3c4_systems/README.md`, section "Correction").
+  * It is the fusion system of G = (L x L)<sigma, t> = (L x L).S3 with L = PSU_3(8) or PSL_3(64), sigma =
+    (phi d, phi^-1 d^-1), phi the field automorphism of order 3 induced by x -> x^4 on GF(64), d a diagonal automorphism
+    of order 3 and t the interchange of the factors; computed on 2 x 513 and on 2 x 4161 points: the Sylow 3-subgroup is
+    r3c4.124374 and F_S(G) is isomorphic to the stored system (`realize_field_psu8.out`, `realize_field_psl64.out`).
+  * The argument of 06:45 assumed that the element of S \ T induces diagonal automorphisms; with the interchange t,
+    O^3(G) = G only forces the field parts on the two factors to be mutually inverse. PSL_3(19) and PSU_3(17) have the
+    same 3-fusion system (Broto-Moller-Oliver) but no field automorphisms of order 3, so the check of
+    `sylow_variants.g` could not find this group. For sigma = (phi^a d^i, phi^b d^j) the Sylow subgroup is r3c4.124374
+    exactly for (phi d^+-1, phi^-1 d^+-1) (`sylow_field_psl64.out`, `sylow_field_psu8.out`).
+  * So r3c4 has 4 systems on two groups, all realizable; the counts of `writeup/results39_draft.tex` become 204
+    realizable and 156 exotic of 360 (if known.6 confirms). `writeup/r3c4_draft.tex` and the working copies are
+    corrected (test build: 24 pages, no errors, no undefined references, no overfull boxes).
+  * Prediction for r5c3 (not treated yet): with sigma = (phi, phi^-1) the Sylow 3-subgroup has rank 5 and 3-class 3, and
+    (PSU_3(8)^2)<sigma, t> gives a realizable system on it (D8, three F-classes of essential subgroups of order 3^7 with
+    Out_F(E) = C2 x SL(2,3); `realize_field_only_psu8.out`).
+
 * 1 December, 08:45 UTC.  **Cost estimate for r3c3 without 3^6#122: about 250 CPU-hours.**
   * The codes of the three large parents are stored (`data/descendants/`, 4.8 + 5.0 + 2.5 MB): 3^7#398 (322 464),
     243#37 (350 652; pq takes seconds), 3^6#115 (149 813; identical to the codes of PqDescendants, all in the same
@@ -153,7 +171,7 @@ Log (most recent first):
     3-subgroup of PSL_3(19). Each of the four systems has a proper strongly closed subgroup of order 3^8 (index 3, with
     abelianization 3^4), so they need not be exotic.
   * **Identified (06:45 UTC; `validation/r3c4_systems/README.md`): the three systems on r3c4.116444 are realizable, the
-    system on r3c4.124374 is exotic.** With L = PSL_3(19), d a diagonal automorphism of order 3, g the graph
+    system on r3c4.124374 is exotic.** (Wrong for r3c4.124374, which is realizable: see the entry of 13:20 UTC.) With L = PSL_3(19), d a diagonal automorphism of order 3, g the graph
     automorphism and t the interchange of the factors, the fusion systems of (L x L).<(d,d)>.<(g,g)t>, .<(g,g)> and
     .<(g,g),t> (computed on 2 x 762 points) are isomorphic to the systems 1, 2, 3 of r3c4.116444. T = Y x Y in both
     groups (Y = SmallGroup(81,9) = Syl_3(PSL_3(19))); the Sylow subgroups of all (PSL_3 or PSU_3)^2.<(d1^+-1, d2^+-1)>
