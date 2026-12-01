@@ -40,9 +40,13 @@ If E = <y> C_Phi(y) (y not in Phi, ad_y <> 0) is F-essential, then y^3 = 1 and |
 Proof.  Each a in Phi normalizes E, fixes C_Phi(y) and maps y to y [y, a].  If y^3 <> 1, then E = C9 x 3^4 and c_a
 acts trivially on Omega_1(E) = C_Phi(y) and on E/Omega_1(E) (order 3): a normal 3-subgroup of Aut(E) again, so c_a = 1
 for all a in Phi, against ad_y <> 0 and C_S(E) <= E.  So E is elementary abelian and the c_a (a in Phi \ C_Phi(y)) are
-transvections in Aut_S(E).  A group with a strongly 3-embedded subgroup, acting faithfully on E, whose Sylow
-3-subgroup contains a transvection has O^{3'} = SL_2(3) and Sylow subgroups of order 3 [CHECK: reference, e.g. the
-transvection lemma used for pearls / McLaughlin].  So |Phi / C_Phi(y)| = |[Phi, y]| = 3.
+transvections in Aut_S(E), with the common axis H = C_Phi(y) and the centres filling L = [Phi, y] (the c_a form a
+group R_0 isomorphic to L).  Let G = Aut_F(E), M a strongly 3-embedded subgroup containing T = Aut_S(E) (E fully
+normalized), and g in G \ M.  No non-trivial element of T commutes with a non-trivial element of T^g: such a pair lies in
+a Sylow subgroup T'' meeting T and T^g non-trivially, so T'' = T^h = T^{g h'} with h in M, h' in M^g, which forces g in M.
+If dim L >= 2, pick c in L meet H^g and c' in L^g meet H, both non-zero (L and L^g have dimension >= 2, H and H^g are
+hyperplanes); the transvections of R_0 with centre c and of R_0^g with centre c' commute (each centre lies in the other
+axis): a contradiction.  So |[Phi, y]| = 3.  (Self-contained; no reference needed.)
 
 ## Lemma 4' (the abelian case does not occur)
 In Lemma 4, |[Phi, y]| = 3, so ad_y has rank 1 on Phi/Z = Lambda^2 V.  The linear map V/<y> -> Z,
@@ -50,10 +54,12 @@ s -> [[y, s], y] = ad_y(y ^ s), has rank at most 1, so some s outside <y> Phi ha
 C_Phi(y) = E meet Phi; such an s normalizes E (also C_Phi(y)^s = C_Phi(y [y, s]) = C_Phi(y)).  Then N_S(E) >= <y, s> Phi
 of order 3^8, |Aut_S(E)| = |N_S(E)/E| >= 9 (taking E fully normalized), against the Sylow 3-subgroups of order 3 of
 Aut_F(E) in Lemma 4.  So no F-essential subgroup is abelian of the form <y> C_Phi(y): every one contains Phi.
-[The order-3 statement of Lemma 4 is the FF-module result for groups with a strongly p-embedded subgroup (Henke,
+[This needs |Aut_S(E)| = 3, which is not shown by the argument of Lemma 4; it follows from the FF-module result for groups with a strongly p-embedded subgroup (Henke,
 "Recognizing SL_2(q) in fusion systems", 2010; Bundy-Hebbinghaus-Stellmacher): R_0 = {c_a : a in Phi} is an offender on E
 (|E/C_E(R_0)| = |E/C_Phi(y)| = 3 <= |R_0|), so O^{3'}(Aut_F(E)) = SL_2(3^n) with [E, O^{3'}] natural, and
-|E/C_E(R_0)| = 3^n gives n = 1.  CHECK the exact statement and reference.]
+|E/C_E(R_0)| = 3^n gives n = 1.  CHECK the exact statement and reference.  The theorem below does not need Lemma 4'
+(Lemma 4 suffices: y is then a good line), and rule T122 keeps every group with a candidate not containing Phi, so
+Lemma 4' is not used.]
 
 ## Lemma 5 (the normal case)
 Let E be F-essential with Phi < E < S, and suppose Phi is not Aut_F(E)-invariant.  Then some x in E \ Phi has
@@ -110,3 +116,46 @@ the 3-dimensional subspace D = {[c, x1] : c in Lambda^2 V} of N (D meet U = D me
 * So the reduction after Stage 1a is rule T122 (r3c3_122/t122.g): keep S only if some Stage 1a candidate is of
   kind A1' (<x> Phi with x good and [[x, s], x] = 1 for all s) or A2 (maximal, containing a good x).  By Lemma 6 a
   group whose plane A is not D' or D has no A1' candidate at <x1>; it needs an A2 candidate (or a second good line).
+
+## Lemma 7 (Q9)
+If E = <x> Phi is F-essential with Phi not Aut_F(E)-invariant and [Phi, x] = <z0> of order 3, then every s in S \ E
+induces an isomorphism C_Phi(x)/Z -> Z/<z0>, c -> [c, s].
+Proof.  By Lemma 6, O^{3'}(Out_F(E)) lies in the GL_4(3) factor (acting on V = Z(E)/E' = C_Phi(x)/<z0>) and is A_6 or
+SL_2(9) (or a 3'-extension of them); it acts faithfully on V, of dimension 4, so V is the natural module of SL_2(9) or the
+orthogonal module of A_6 = Omega_4^-(3).  Each s in S \ E acts on V with [V, s] <= Z/<z0> <= C_V(s), i.e. quadratically;
+elements of order 3 of A_6 act on its 4-dimensional module with a Jordan block of size 3 (u (x) u^sigma on N (x) N^sigma),
+so the group is SL_2(9), whose non-trivial unipotent elements have [V, s] = C_V(s) of dimension 2.  Hence [V, s] =
+Z/<z0> = C_V(s), which is the statement.  (Implemented as FS39_T122Q9 in r3c3_122/t122.g; it is only a further
+restriction of kind A1'.)
+
+## Costs measured on the random sample of the enumeration (1 December 2026, 18:10 UTC)
+* T122 (with kind B kept): 45 of 402 kept (23 of the plane D', all with abelian candidates of kind B; 22 of the
+  12-orbit planes with an A2 candidate); with Q9, 10 of the 23 lose their A1' candidate but are kept for kind B.
+* Stage 1b (FS38_Stage1b) keeps all of the 45 tested so far (8 s per group): it is skipped for q122.
+* Stage 2 (scripts/stage2.g, unchanged): 7.4 s and 5.8 s for one group of each kind, 0 systems.
+* Estimate for all 724 379: Stage 1a + T122 about 140 CPU-hours, Stage 2 on about 81 000 survivors about 160
+  CPU-hours.  r3c3_122/run122.sh does both per unit (Stage 2 in one GAP process per unit, r3c3_122/stage2_122.g,
+  results in data/stage2/q122/u<i>.txt).
+
+## Lemma 8 (<x> Phi = 3^{1+2}_+ x 3^4 is never essential)
+Let x in S \ Phi with x^3 = 1 and |[Phi, x]| = 3, so E = <x> Phi = E0 x A with E0 = <x, a> = 3^{1+2}_+ ([a, x] = z0,
+E' = <z0>) and A = 3^4 a complement of <z0> in Z(E) = C_Phi(x).  Then E is not F-essential, for any saturated F on S.
+Proof.  Suppose it is.  By Lemma 6, S/E acts trivially on E/Z(E), i.e. [x, s] lies in Z(E) for all s.  R = O_3(Out(E))
+is, as a module for the Levi complement L = GL_2(3) x GL_4(3) (the automorphisms preserving E0 and A),
+Hom(E/Z(E), V) + Hom(V, E') with V = Z(E)/E' (shears), and Out_F(E) meets R trivially.  By Lemmas 6 and 7,
+K = O^{3'}(Out_F(E)) maps onto SL_2(9) in the GL_4(3) factor, acting naturally on V.  H^1(SL_2(9), R) = 0 (the central
+involution acts as -1 on V and V*), so K is R-conjugate to the SL_2(9) of L, and its Sylow subgroup Out_S(E) is
+R-conjugate to a Sylow subgroup of L, which acts diagonally on E0 x A.  So the shear component of the action of
+s in S on E, the map E/Z(E) -> V, x -> [x, s] E' (inner automorphisms change it only inside E'), must have the form
+v -> [v, s] E' for some v in V (an R-coboundary), with values in [V, s] <= Z/E' ([Z(E), s] <= [Phi, S] = Z).  But for
+s outside E, [x, s] is congruent to x ^ s <> 0 modulo Z (S/Z is the free group Q), so [x, s] E' does not lie in Z/E':
+a contradiction.  (Stage 2 shows exactly this: for such E, closures32.g finds 1 complement class of R over SL_2(9) and
+0 of them over a conjugate of Out_S(E), r3c3_122 sample, 1 December 2026.)
+Consequences: the kind A1' of rule T122 never occurs, and Stage 2 of q122 may drop such candidates (r3c3_122/stage2_122.g),
+which saves the 70 s of the closures32 computation for each group of the plane D' that satisfies Q9.
+
+## Checks of the Stage 2 step on the sample (1 December 2026, 18:45 UTC)
+* The 45 T122 survivors of the sample through r3c3_122/stage2_122.g with the Lemma 8 filter (sample_stage2_lemma8.txt):
+  45 with 0 systems, none INCOMPLETE, mean 11 s per group (loaded machine).  Without the filter, the first 19 of them
+  (sample_stage2_nolemma8_partial.txt): 0 systems each, 6-100 s (the slow ones are the groups of the plane D' whose
+  <x1> Phi passes to closures32).

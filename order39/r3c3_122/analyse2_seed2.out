@@ -1,0 +1,60 @@
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/scripts/radical_chains.g:86
+            if IsBound( FS39_KERNEL_CM ) and FS39_KERNEL_CM = true then
+                                             ^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/scripts/radical_chains.g:87
+                C2 := FS39_CentralizingPart( N, C, L[i], L[j] );
+                      ^^^^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/scripts/r3a_rule.g:86
+        r := FS39_CheapPlain( S );
+             ^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/scripts/stage1a_keep.g:80
+        if IsBound( FS39_AT_Aut ) then b := FS39_AT_Aut( a.lazyE, a.lazyC, a.l\
+azyKey, a.lazyH ); else b := AutomorphismGroupPGroup( a.lazyE ); fi;
+                                            ^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/scripts/stage1a_keep.g:143
+        if IsBound( FS39_AT_Aut ) then a := FS39_AT_Aut( E, c, key1, h1 ); els\
+e a := AutomorphismGroupPGroup( E ); fi;   # (4)
+                                            ^^^^^^^^^^^
+Syntax warning: Unbound global variable in scripts/unit1a.g:69
+        if IsBound( FS39_UnitCurFile ) then PrintTo( FS39_UnitCurFile, "G ", o\
+ffsets[k] + seg[2], "\n" ); fi;
+                                                     ^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in scripts/unit1a.g:74
+            if IsBound( FS39_UnitCurFile ) then PrintTo( FS39_UnitCurFile, "S \
+", idx, "\n" ); fi;
+                                                         ^^^^^^^^^^^^^^^^
+#I 100 samples, 129852 ms
+#I 200 samples, 284536 ms
+#I 300 samples, 428824 ms
+#I 400 samples, 575393 ms
+#I 500 samples, 725301 ms
+#I 600 samples, 864114 ms
+#I 700 samples, 1002657 ms
+#I 800 samples, 1156599 ms
+#I 900 samples, 1305208 ms
+#I 1000 samples, 1468928 ms
+#I 1100 samples, 1623463 ms
+#I 1200 samples, 1788261 ms
+#I 1300 samples, 1971017 ms
+#I 1400 samples, 2138481 ms
+#I 1500 samples, 2317500 ms
+#I 1600 samples, 2483764 ms
+#I 1700 samples, 2658299 ms
+#I 1800 samples, 2821485 ms
+#I 1900 samples, 2994889 ms
+#I 2000 samples, 3167320 ms
+# 2000 samples (seed 2):
+1956  reject | 729:3^3:true:true:true | characteristic subgroup of order 729 in all candidates
+27  reject | 2187:3^2:true:false:false | 729:3^3:true:true:true | characteristic subgroup of order 729 in all candidates (automorphisms)
+4  reject | 2187:3^2:true:true:true | characteristic subgroup of order 729 in all candidates
+1  reject | no candidate essential subgroup
+8  survive | 2187:3^2:true:false:false | 729:3^3:true:true:true
+1  reject | 6561:C3:true:true:false | 729:3^3:true:true:true | characteristic subgroup of order 729 in all candidates
+1  reject | 2187:3^2:true:false:false | 6561:C3:true:true:false | 729:3^3:true:true:true | characteristic subgroup of order 729 in all candidates (automorphisms)
+1  survive | 6561:C3:true:true:false | 2187:3^2:true:false:false | 729:3^3:true:true:true
+1  survive | 2187:3^2:true:false:false | 729:3^{1+2}_+:false:false:true | 729:3^{1+2}_+:false:false:true | 729:3^{1+2}_+:false:false:true | 729:3^3:true:true:true

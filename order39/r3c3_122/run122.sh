@@ -24,6 +24,18 @@ worker() {
     s=$(grep -c ';survive;' "$WORK/u$i.txt"); t=$(grep -c 'T122' "$WORK/u$i.txt")
     rm -f "$WORK/u$i.txt" "$WORK/u$i.run"
     echo "u$i: done ($n groups, $s survive, $t rejected by T122) $(date -u)" >> "$LOG"
+    # Stage 2 of the survivors (r3c3_122/stage2_122.g), one GAP process per unit, at most 6 hours
+    if [ -s "$OUTD/u${i}_codes.txt" ]; then
+      mkdir -p "$DIR/data/stage2/q122"
+      timeout 21600 gap -q -b -o 6g -l ";$DIR/../gap" "$DIR/scripts/stage2.g" "$DIR/r3c3_122/stage2_122.g" \
+          -c 'FS39_Run122Stage2( '"$i"', "'"$OUTD/u${i}_codes.txt"'", "'"$DIR/data/stage2/q122/u$i.txt"'" ); QUIT;' \
+          > "$WORK/u${i}_s2.run" 2>&1 < /dev/null
+      rc=$?
+      n2=$(wc -l < "$DIR/data/stage2/q122/u$i.txt" 2>/dev/null || echo 0); ns=$(wc -l < "$OUTD/u${i}_codes.txt")
+      k2=$(awk -F';' '$2 != "0" || /INCOMPLETE/' "$DIR/data/stage2/q122/u$i.txt" 2>/dev/null | wc -l)
+      echo "u$i: Stage 2 $n2 of $ns (rc=$rc), $k2 with systems or INCOMPLETE $(date -u)" >> "$LOG"
+      [ "$rc" = 0 ] && [ "$n2" -ge "$ns" ] && rm -f "$WORK/u${i}_s2.run"
+    fi
   done < "$LIST"
 }
 for k in $(seq 1 "$W"); do worker & sleep 3; done
