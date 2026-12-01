@@ -54,8 +54,14 @@
 ##
 FS39_R3aReason := "a single candidate essential subgroup, normal in S";
 
-# FS39_IsCharacteristicPGroup( S, E ) and FS39_R3A_CHECK: scripts/r3a_rule.g
-Read( FS39_Path( "scripts/r3a_rule.g" ) );
+# FS39_IsCharacteristicPGroup( S, E ) and FS39_R3A_CHECK: scripts/r3a_rule.g, but not a second time.
+# scripts/stage1a.g reads it and then wraps FS38_Cheap again (scripts/stage1a_keep.g); a second read
+# installed the wrapper of r3a_rule.g around that one, and the two then called each other until the
+# recursion trap (found by helper B on 1 December 2026: every check after scripts/unit1a.g failed with
+# "recursion depth trap" since stage1a_keep.g, while Stage 1a itself was not affected).
+if not IsBound( FS39_CheapWrapper ) then
+    Read( FS39_Path( "scripts/r3a_rule.g" ) );
+fi;
 
 # the outcome of Stage 1a and the two filters (if loaded); r3a = true with the single candidate E
 FS39_R3aFinal := function( S )

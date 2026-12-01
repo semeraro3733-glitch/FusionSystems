@@ -76,3 +76,22 @@ validation/r3a_char/r4c4_1a.txt: 11 characteristic, 0 NOT characteristic, 0 not 
 validation/r3a_char/r4c4_2.txt: 22 characteristic, 0 NOT characteristic, 0 not R3a now (0 survive), 0 errors
 # (lines without ";R3a;characteristic;": none)
 # round 20 (helper B, report seq=20, 19:05 UTC): r5c4 and r4c4: (R3a) 0 groups in Stage 1a and at the start of Stage 2 (0 to check)
+# round 21 (helper C, report seq=22, 06:50 UTC on 1 Dec 2026; scripts/r3a_units.sh 4 4)
+r4c4: (R3a) in Stage 1a 11 groups (0 to check), at the start of Stage 2 22 groups (0 to check)
+validation/r3a_char/r4c4_1a.txt: 11 characteristic, 0 NOT characteristic, 0 not R3a now (0 survive), 0 errors
+validation/r3a_char/r4c4_2.txt: 22 characteristic, 0 NOT characteristic, 0 not R3a now (0 survive), 0 errors
+# (lines without ";R3a;characteristic;": none)
+# round 21 (helper B, report seq=21, 06:53 UTC on 1 Dec 2026): the first (R3a) rejections in B's range, 43 groups in
+# u496 (6), u497 (16), u498 (14), u503 (4), u507 (3).  scripts/r3a_units.sh 4 4 wrote "<idx>;error;0" for all 43:
+# r3a_check.g read r3a_rule.g a second time after stage1a_keep.g, and the two wrappers of FS38_Cheap called each
+# other until the recursion trap (Stage 1a itself not affected; fixed here in r3a_check.g on 1 Dec 2026).  With a
+# local workaround driver (Stage 1a's chain restored), B finds all 43 "R3a;characteristic;729;27;1a":
+r5c4: (R3a) in Stage 1a 0 groups (0 to check), at the start of Stage 2 0 groups (0 to check)
+r4c4: (R3a) in Stage 1a 43 groups (43 to check), at the start of Stage 2 0 groups (0 to check)
+validation/r3a_char/r4c4_1a.txt: 0 characteristic, 0 NOT characteristic, 0 not R3a now (0 survive), 43 errors
+# B's workaround verdicts: 1486108 1486111 1486112 1486133 1486134 1486135 1488181 1488197 1488199 1488232 1488233
+# 1488894 1488912 1488914 1488921 1488922 1488941 1488942 1488943 1488947 1488948 1488949 1492677 1492678 1492698
+# 1492699 1492715 1492716 1492722 1492723 1492750 1492751 1492752 1492766 1493961 1493967 1506314 1506316 1506322
+# 1506324 1520502 1520508 1520514: all R3a;characteristic;729;27;1a (1.3-4.2 s each).  Rechecked here with the
+# fixed r3a_check.g (groups regenerated from their parents): see the line below.
+# rechecked here (1 Dec 2026, 07:20 UTC, fixed scripts/r3a_check.g, groups regenerated from their parents): all 43 R3a;characteristic;729;27;1a (1.7-7.4 s each under load)
