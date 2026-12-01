@@ -146,7 +146,7 @@ FS39_R3aCheckFamily := function( r, c, idxs, outfile )
         k := First( [ 1 .. Length( plist ) ], j -> offsets[j] < idx and idx <= offsets[j + 1] );
         x := plist[k]; age := idx - offsets[k];
         desc := FS39_ParentDescendants( x );
-        S := PcGroupCode( CodePcGroup( desc[age] ), FS39_ORDER );
+        S := PcGroupCode( FS39_DescCode( desc[age] ), FS39_ORDER );
         FS39_R3aCheckOne( String( idx ), S, outfile );
     od;
     BreakOnError := old;
