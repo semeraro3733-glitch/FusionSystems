@@ -7,6 +7,7 @@
 # Lemma 8 of r3c3_122/notes.md: a candidate E = <x> Phi(S) isomorphic to 3^{1+2}_+ x 3^4 (x^3 = 1, |[Phi(S), x]| = 3)
 # is never essential on a descendant of 3^6#122; it is removed from the Stage 1a candidates that Stage 2 starts from
 # (this saves the closures32 computation, about 70 s, for the groups of the plane D').  Only for this file.
+Read( "r3c3_122/t122.g" );
 FS39_122_CheapOrig := FS38_Cheap;
 FS39_122_DropLemma8 := function( S, c )
     local E, FrS, x;
@@ -23,8 +24,9 @@ FS38_Cheap := function( S )
     r := FS39_122_CheapOrig( S );
     if r.status = "survive" and IsBound( r.cands ) then
         r := ShallowCopy( r );
-        r.cands := Filtered( r.cands, c -> not FS39_122_DropLemma8( S, c ) );
-        if Length( r.cands ) = 0 then r.status := "reject"; r.reason := "no candidate after Lemma 8 (q122)"; fi;
+        # Lemmas 3, 4', 8, 9 of r3c3_122/notes.md (FS39_T122Remaining): only the candidates that can be essential
+        r.cands := FS39_T122Remaining( S, r.cands, FS39_T122Good( S ) );
+        if Length( r.cands ) = 0 then r.status := "reject"; r.reason := "no candidate after Lemmas 4', 8, 9 (q122)"; fi;
     fi;
     return r;
 end;

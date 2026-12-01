@@ -243,3 +243,10 @@ known.6: 100 stored systems
   diagonal (#4 x #20)_diag for the subgroup 1 of 3 of index 2 of Gamma_3' (|Gamma_3'(F2)| = 4): |Out_D(S)| = 2048, contained in the product: true; stored [ 76 ] (834638 ms)
     (a duplicate: isomorphic to the stored system 88, matched before)
   diagonal (#4 x #20)_diag for the subgroup 2 of 3 of index 2 of Gamma_3' (|Gamma_3'(F2)| = 4): |Out_D(S)| = 2048, contained in the product: true; stored [ 88 ] (641346 ms)
+    (a duplicate: isomorphic to the stored system 88, matched before)
+  diagonal (#4 x #20)_diag for the subgroup 3 of 3 of index 2 of Gamma_3' (|Gamma_3'(F2)| = 4): |Out_D(S)| = 2048, contained in the product: true; stored [ 88 ] (626280 ms)
+  diagonal (#4 x #21)_diag for the subgroup 1 of 3 of index 2 of Gamma_3' (|Gamma_3'(F2)| = 8): |Out_D(S)| = 4096, contained in the product: true; stored [ 99 ] (998734 ms)
+  diagonal (#4 x #21)_diag for the subgroup 2 of 3 of index 2 of Gamma_3' (|Gamma_3'(F2)| = 8): |Out_D(S)| = 4096, contained in the product: true; stored [ 94 ] (908725 ms)
+  diagonal (#4 x #21)_diag for the subgroup 3 of 3 of index 2 of Gamma_3' (|Gamma_3'(F2)| = 8): |Out_D(S)| = 4096, contained in the product: true; stored [ 98 ] (1101631 ms)
+  pass with the systems [ 3, 6, 7, 11, 14 ] on S2 (100 stored systems matched so far)
+# stopped by the main session at 19:40 UTC on 1 Dec 2026 during the second pass (S2 of type {1,2}), which can give only duplicates: all 100 stored systems were matched in the first pass

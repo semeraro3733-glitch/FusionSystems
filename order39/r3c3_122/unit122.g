@@ -11,7 +11,7 @@ FS39_122_Bm := Concatenation( Nbasis, cubes ); FS39_122_Binv := FS39_122_Bm^-1;
 FS39_122_Hcg := Group( List( Hmats, Xm -> FS39_122_Bm * Xm * FS39_122_Binv ) );
 FS39_Run122Unit := function( i, outfile, codesfile )
     local z, o, line, w, W, HW, Nfull, R, WR, WRinv, fcode, Uof, parent, find, g, c, c2, r1, r2, reps, done, U, Ug,
-          code, S, t, res, l, old, movers;
+          code, S, t, res, l, old, movers, t122b;
     z := Zero( F3 ); o := One( F3 );
     line := SplitString( StringFile( "r3c3_122/worbits.txt" ), "\n" )[i];
     w := SplitString( line, ";" );
@@ -77,8 +77,13 @@ FS39_Run122Unit := function( i, outfile, codesfile )
                 l := l{[ Position( l, ';' ) + 1 .. Length( l ) ]};
                 if res[2].status = "survive" then
                     # rule T122 (r3c3_122/t122.g): only candidates of kind A1' or A2 can move Phi(S)
-                    movers := FS39_T122Movers( S, res[2].cands );
-                    if Length( movers ) = 0 then
+                    movers := CALL_WITH_CATCH( FS39_T122Movers, [ S, res[2].cands ] );
+                    if movers[1] then movers := movers[2]; else movers := [ [ "T122 error (kept)", 0 ] ]; fi;
+                    t122b := CALL_WITH_CATCH( FS39_T122b, [ S, res[2].cands ] );
+                    if t122b[1] then t122b := t122b[2]; else t122b := fail; fi;
+                    if t122b <> fail then
+                        l := Concatenation( "reject;", t122b );
+                    elif Length( movers ) = 0 then
                         l := "reject;no Stage 1a candidate can move Phi(S) (T122)";
                     else
                         FS39_AppendLine( codesfile, Concatenation( String( i ), ";", String( c ), ";", String( code ), ";",

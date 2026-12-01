@@ -72,7 +72,7 @@ s = replace_once(
 i = s.index('\\subsection{Results}\\label{s:3^9results}')
 results = '\n'.join([draft('results39_draft.tex'), draft('r2c8_draft.tex'), draft('r3c5_draft.tex'),
                      draft('r3c4_draft.tex'), draft('products39_draft.tex'), draft('pc2_known_draft.tex'),
-                     draft('scope39_draft.tex')])
+                     draft('r3c3_draft.tex'), draft('scope39_draft.tex')])
 s = s[:i] + results
 
 open(OUT, 'w').write(s)
