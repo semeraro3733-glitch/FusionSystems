@@ -10,3 +10,4 @@ PGL_3(163) on 53466 points, order 498292543889256816
 PGL_3(163):<tau> (order 996585087778513632)
   7 proto-essential S-classes (61718 ms)
   candidate of order 6561: |N_G(U)| = 314928, no strongly 3-embedded subgroup
+stopped by hand at 00:55 UTC (1 December): the second candidate's normalizer in degree 53466 took more than 25 minutes while the machine was fully loaded; to be rerun when it is idle
