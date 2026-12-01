@@ -1,0 +1,21 @@
+% DRAFT (1 December 2026): the two groups of r3c4 with systems, for the Results subsection of order39.tex
+% (source: validation/r3c4_systems/README.md and the scripts there).
+\subsubsection*{The groups r3c4.116444 and r3c4.124374}\label{3^9.r3c4}
+These are the only groups of rank $3$ and $3$-class $4$ which support systems; they are immediate descendants of
+$\sg(3^7,1286)$, indecomposable, of $3$-rank $4$, nilpotency class $4$ and exponent $9$, with $|Z(S)|=9$.  Let
+$Y=\sg(3^4,9)$, a Sylow $3$-subgroup of $\PSL_3(q)$ for $3^2\,\|\,q-1$.  In both groups every system has a proper
+strongly closed subgroup $T\cong Y\times Y$ of index $3$, and all essential subgroups are isomorphic to
+$C_3\times C_3\times Y$, of index $27$, with $\Out_\F(E)\cong 2\times\SL_2(3)$ or $2\times\GL_2(3)$.
+
+Let $L=\PSL_3(19)$, $d\in\PGL_3(19)\setminus L$ of order $3$ modulo $L$, $g$ the graph automorphism and $t$ the
+interchange of the factors of $L\times L$.  The three systems on r3c4.116444 are the fusion systems of the groups
+$(L\times L).\langle(d,d)\rangle.H$ for $H=\langle(g,g)\rangle$, $\langle(g,g)t\rangle$ and $\langle(g,g),t\rangle$, whose
+Sylow $3$-subgroup is r3c4.116444 (computed: the fusion systems of these groups are isomorphic to the stored ones).
+
+The system on r3c4.124374, with $|\Out_\F(S)|=8$ and one $\F$-class of two $S$-classes of essential subgroups with
+$\Out_\F(E)\cong 2\times\SL_2(3)$, is exotic.  Indeed, if $G$ realizes it with $O_{3'}(G)=1$, then $O_3(G)=1$ and
+$S\cap E(G)$ is $S$ or $T$.  In the first case the indecomposable group $S$ would be a Sylow $3$-subgroup of a simple
+group, but no simple group has such a Sylow subgroup.  In the second case $E(G)=L_1\times L_2$ with Sylow subgroups $Y$,
+so $L_i\cong\PSL_3(q_i)$ or $\PSU_3(q_i)$ with $3^2\,\|\,q_i\mp1$, and, as $O^3(\F)=\F$, an element of $S\setminus T$ induces
+a diagonal automorphism of order $3$ on each $L_i$; but then $S$ is isomorphic to r3c4.116444 (checked by computer for
+$\PSL_3(19)$, $\PSU_3(17)$ and both signs), a contradiction.

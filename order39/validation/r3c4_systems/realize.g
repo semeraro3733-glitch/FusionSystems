@@ -7,6 +7,7 @@
 SizeScreen( [ 4096, 24 ] );
 FS39_DIR := "/home/user/fusionsystems/order39";
 Read( "/home/user/fusionsystems/order39/scripts/stage2.g" );
+LoadPackage( "anupq", false );
 OUT := "/home/user/fusionsystems/order39/validation/r3c4_systems/realize.out";
 Out := function( arg ) CallFuncList( AppendTo, Concatenation( [ OUT ], arg ) ); end;
 PrintTo( OUT, "" );
