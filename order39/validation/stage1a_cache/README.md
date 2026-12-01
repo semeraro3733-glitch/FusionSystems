@@ -207,6 +207,11 @@ two files.
 * Round 21 (reports from 06:08 UTC on 1 December), code unchanged:
   * A (r3c4): the last 139 units (u1-u139; 19:05 UTC on 30 November to 05:54 UTC on 1 December), mean 0.308 s per
     group (unit means 0.122 s for u56 to 1.248 s for u63). r3c4 Stage 1a complete: 928 units.
+  * B (r4c4): u403 and u406-u524 (120 units, 19:03 UTC on 30 November to 06:52 UTC, with a container restart at
+    about 01:55 UTC), unit means 264-783 ms per group, mean 406 ms (report 20: u315-u405, mean 488 ms); about 10
+    units per hour, 13 in the cheap stretch since 03:00 UTC.
+  * C (r4c4): u3453-u3688 (236 units, 19:05 UTC on 30 November to 06:47 UTC, with a container restart at about
+    01:38 UTC), mean 0.216 s per group (max 1.76 s), 20.2 units per hour; no Stage 1a survivor since u3818.
 
 ## Item 3: kept candidates are not tested again (scripts/stage1a_keep.g, 29 November 2026)
 
