@@ -34,6 +34,9 @@ here so that they survive a restart of the session; they are not compiled on the
 * `bib39_draft.bib`: the bibliography entries still missing from `addendum_v2.bib`.
 * `pc2_known_draft.tex`: the three groups of 3-class 2 with systems (UT_3(27), 3^{1+2}_+ x UT_3(9), (3^{1+2}_+)^3),
   their identification and realizability.
+* `r3c3_draft.tex` (1 December, 19:00 UTC): the descendants of 3^6#122 (99% of r3c3): the lemmas of
+  `../r3c3_122/notes.md` and the reduction to 724 379 groups; the result is filled in when `../r3c3_122/run122.sh` ends.
+  Included in `order39_working.tex` by `build_working.py` (before the scope subsection).
 
 Sources of the numbers: `validation/r4c4_products/results.txt`, `validation/r6c3_52310/results.txt`,
 `validation/systems_invariants/invariants.out`, the README progress log.

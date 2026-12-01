@@ -471,8 +471,8 @@ $t_1=t_2=t_3$ and $2\wr 2\times 2\cong \mathrm D_8\times 2$ otherwise.  These gr
 classes of $2$-subgroups, and $23+27+27+23=100$; accordingly the systems have $6$, $8$, $10$ and $12$ $S$-classes of
 essential subgroups (two for a factor of type $1$, four for a factor of type $2$) in the numbers $23$, $27$, $27$, $23$.
 The computation identifies each of them with a product $\mathcal E_i\times\F_2$ or a diagonal system
-$(\mathcal E_i\times\F_2)_\triangle$, $i\in\{3,4\}$, where $\F_2$ runs through the $21$ systems on $(3^{1+2}_+)^2$
-\red{[to be confirmed by run\_known6.out]}; these $21$ are the fusion systems of the groups $(L_1\times L_2).H$ with
+$(\mathcal E_i\times\F_2)_\triangle$, $i\in\{3,4\}$, where $\F_2$ runs through the $21$ systems on $(3^{1+2}_+)^2$ ($60$ of the $100$ are products and $44$ diagonal
+systems, four of them both); these $21$ are the fusion systems of the groups $(L_1\times L_2).H$ with
 $L_i\in\{\PSL_3(3),{}^2F_4(2)'\}$ and $H$ a subgroup of $\Out(L_1\times L_2)$ (that is, of $2\wr2$ or of $2^2$) up to
 conjugacy, one system for each of these $21$ groups (checked by computer).
 \end{itemize}
@@ -480,6 +480,127 @@ All $134$ systems are realizable: the first two by the groups named, the others 
 directly as fusion systems of the groups $(G_1\times G_2\times G_3).H$ with $G_i\in\{\PSL_3(3),{}^2F_4(2)'\}$ and $H$ a
 $2$-subgroup of $\Out(G_1\times G_2\times G_3)$ (and similarly for $3^{1+2}_+\times\mathrm{UT}_3(9)$ with
 $\PSL_3(9)$).
+
+\subsubsection{The descendants of $\sg(3^6,122)$}\label{3^9.r3c3_122}
+The family of groups with $d(S)=3$ and $3$-class $3$ has $88\,957\,516$ groups, and $87\,994\,384$ of them are
+immediate descendants (of step size $3$) of $Q=\sg(3^6,122)$, the free group of exponent $3$ and class $2$ on three
+generators.  These were not enumerated.  Instead we show that only $724\,379$ of them (with repetitions) need to be
+looked at, and these were computed and treated.
+
+Let $S$ be such a group, $\Phi=\Phi(S)$, $Z=P_2(S)$ the third term of the lower exponent-$3$ central series, and
+$V=S/\Phi$, a $3$-dimensional vector space over $\mathbb F_3$.  For $x\in S$ let $\mathrm{ad}_x\colon\Phi\to Z$,
+$a\mapsto[a,x]$.
+
+\begin{Lem}\label{l:122structure}
+$\Phi$ is elementary abelian of order $3^6$, $Z=[\Phi,S]$ is central of order $27$, and $x^3\in Z$ for all $x\in S$.
+The maps $\mathrm{ad}_x$ are homomorphisms, and $\mathrm{ad}_x$ and $x^3$ depend only on $x\Phi$.  For $y\in S\setminus
+\Phi$, $C_S(y)=\langle y\rangle C_\Phi(y)$ is abelian.
+\end{Lem}
+
+\begin{proof}
+Since $[P_1(S),P_1(S)]\le P_3(S)=1$, $\Phi=P_1(S)$ is abelian, and $Z=[P_1(S),S]P_1(S)^3$ is central and elementary
+abelian as $P_3(S)=1$.  As $S/Z\cong Q$ has exponent $3$, $x^3\in Z$.  For a commutator $c=[a,b]$, the group
+$\langle a,c\rangle$ has class at most $2$ with $[c,a]\in Z$, so $a^3=(a^3)^b=(ac)^3=a^3c^3$ and $c^3=1$; hence $\Phi=S'S^3$
+is elementary abelian.  The other statements follow from $[\Phi,S]\le Z\le Z(S)$, and the last one from the fact that two
+elements of $Q$ commute only if they are linearly dependent modulo $\Phi(Q)$.
+\end{proof}
+
+Call $x\in S\setminus\Phi$ \emph{good} if $x^3=1$ and $|[\Phi,x]|\le3$.
+
+\begin{Lem}\label{l:122essential}
+Let $\F$ be a saturated fusion system on $S$ and $E$ an $\F$-essential subgroup.  Then either $\Phi\le E$, or
+$E=\langle y\rangle C_\Phi(y)$ for a good $y$ with $|[\Phi,y]|=3$.
+\end{Lem}
+
+\begin{proof}
+As $E$ is centric, $Z\le Z(S)\le E$, so $\Phi$ normalises $E$ and $[E,\Phi]\le Z\le Z(E)$.  The automorphisms of $E$
+acting trivially on $E/Z(E)$ and on $Z(E)$ form a normal $3$-subgroup $D$ of $\Aut(E)$, so $D\cap\Aut_\F(E)\le
+\Inn(E)$.  For $a\in C_\Phi(Z(E))$, conjugation by $a$ lies in $D$, hence $a\in E$.  If $Z(E)\le\Phi$ this gives $\Phi\le E$.
+Otherwise take $y\in Z(E)\setminus\Phi$; then $E\le C_S(y)=\langle y\rangle C_\Phi(y)$, which is abelian, so
+$E=C_S(y)$ as $E$ is centric.  If $y^3\ne1$, then $E\cong C_9\times3^4$ and each $a\in\Phi$ acts trivially on
+$\Omega_1(E)=C_\Phi(y)$ and on $E/\Omega_1(E)$, so again $a\in E$ and $\mathrm{ad}_y=0$, which means $\Phi\le E$.  So
+$y^3=1$, $E$ is elementary abelian, and the elements of $\Phi$ induce transvections on $E$ with axis $C_\Phi(y)$ and
+centres filling $L=[\Phi,y]$.  Let $M$ be a strongly $3$-embedded subgroup of $\Aut_\F(E)$ containing $T=\Aut_S(E)$ and
+$g\in\Aut_\F(E)\setminus M$.  A non-trivial element of $T$ never commutes with a non-trivial element of $T^g$.  If
+$\dim L\ge2$, there are non-zero $c\in L\cap C_\Phi(y)^g$ and $c'\in L^g\cap C_\Phi(y)$, and the transvections with
+centres $c$ and $c'$ in $T$ and $T^g$ commute.  So $|[\Phi,y]|=3$.
+\end{proof}
+
+\begin{Lem}\label{l:122moves}
+Let $E$ be $\F$-essential with $\Phi<E<S$, and suppose that $\Phi$ is not $\Aut_\F(E)$-invariant.  Then $E$ contains a good
+element.
+\end{Lem}
+
+\begin{proof}
+Let $\alpha\in\Aut_\F(E)$ with $\Phi\alpha\ne\Phi$.  If $|\Phi\cdot\Phi\alpha|=3^7$, any $x\in\Phi\alpha\setminus\Phi$
+is good, as $\Phi\alpha$ is elementary abelian and $C_\Phi(x)\ge\Phi\cap\Phi\alpha$ has order $3^5$.  Otherwise
+$\Phi\cdot\Phi\alpha=E$ has index $3$ in $S$, and two elements of $\Phi\alpha$ mapping onto a basis of $E/\Phi$ would
+commute, although their commutator is congruent modulo $Z$ to the wedge of that basis, which is not zero.
+\end{proof}
+
+\begin{Thm}\label{t:122}
+If $\F$ is a saturated fusion system on $S$ with $O_3(\F)=1$, then $S$ has a good element.
+\end{Thm}
+
+\begin{proof}
+Otherwise, by Lemmas~\ref{l:122essential} and~\ref{l:122moves}, every $\F$-essential subgroup contains $\Phi$ and leaves
+it invariant; as $\Phi$ is characteristic in $S$, $\Phi$ is normal in $\F$.
+\end{proof}
+
+In the $3$-covering group of $Q$ (of order $3^{17}$; multiplicator $M$ of order $3^{11}$, nucleus $N=P_2$ of order
+$3^8$) the descendants are $S=Q^*/U$ for the subspaces $U\le M$ of codimension $3$ with $U+N=M$, and $\GL_3(3)$ acts
+on them through $\Aut(Q)$.  For $x=x_1$ the condition of Theorem~\ref{t:122} says that $x_1^3\in U$ and that
+$U\cap N$ meets the $3$-dimensional subspace $[\Lambda^2V,x_1]$ of $N$ in dimension at least $2$.  Up to the stabiliser
+of $\langle x_1\rangle$ in $\GL_3(3)$ there are $724\,379$ such $U$ (counted with repetitions for groups with two good
+lines), in $1\,216$ orbits of $U\cap N$; this is about $0.8\%$ of the descendants, in accordance with random samples
+(in $2\,000$ random descendants, $17$ have a good element, and all $10$ survivors of Stage~1a among them do).
+
+Three further restrictions cut the work after Stage~1a.  We use Henke's theorem \cite[Theorem~5.6]{Henke2010}
+\red{[check the number and the hypotheses]}: if a finite group $G$ with a strongly $p$-embedded subgroup acts faithfully
+on an elementary abelian $p$-group $W$, and $|W:C_W(A)|\le|A|$ for some non-trivial $p$-subgroup $A$ of $G$, then
+$L=O^{p'}(G)$ satisfies $L/C_L(W)\cong\SL_2(p^n)$ for some $n$, and $W/C_W(O^p(L))$ is a natural $\SL_2(p^n)$-module.
+
+\begin{Lem}\label{l:122more}
+Suppose that $S$ has a good element, and let $\F$ be a saturated fusion system on $S$.  Then every $\F$-essential
+subgroup $E$ satisfies $\Phi<E$, and $E$ is not of the form $\langle x\rangle\Phi$ with $x$ good and $|[\Phi,x]|=3$.
+\end{Lem}
+
+\begin{proof}
+Suppose first that $E=\Phi$ is essential.  Then $C_S(\Phi)=\Phi$, so $A=\Aut_S(\Phi)\cong S/\Phi$ has order $27$, and
+$|\Phi:C_\Phi(A)|\le|\Phi:Z|=27$.  By Henke's theorem (with $|W|=3^6$ and $A$ a Sylow $3$-subgroup of $\Aut_\F(\Phi)$,
+$\Phi$ being normal in $S$), $\Phi$ is the natural module of $\SL_2(27)$, on which every non-trivial $3$-element $t$
+satisfies $|[\Phi,t]|=27$; but a good element $x$ induces such a $t$ with $|[\Phi,x]|\le3$.
+
+Suppose next that $E=\langle y\rangle C_\Phi(y)$ as in Lemma~\ref{l:122essential}, so $E$ is elementary abelian of order
+$3^6$ and $|[\Phi,y]|=3$.  The automorphisms $c_a$ ($a\in\Phi$) form a subgroup $R_0$ of order $3$ of $\Aut_S(E)$ with
+$|E:C_E(R_0)|=|E:C_\Phi(y)|=3$, so by Henke's theorem $O^{3'}(\Aut_\F(E))\cong\SL_2(3^n)$ with a natural module
+$E/C_E(O^3(L))$ on which $c_a$ acts with commutator of order at most $3$; so $n=1$, and the Sylow $3$-subgroups of
+$\Aut_\F(E)$ have order $3$.  On the other hand, $s\mapsto[[y,s],y]$ is a linear map from $S/\langle y\rangle\Phi$ to
+$Z$ of rank at most one (it factors through $\mathrm{ad}_y$ on $\Lambda^2V$, which has rank $\dim[\Phi,y]=1$), so some
+$s\in S\setminus\langle y\rangle\Phi$ satisfies $[y,s]\in C_\Phi(y)$ and normalises $E$; hence
+$|\Aut_S(E)|=|N_S(E):E|\ge|\langle y,s\rangle\Phi:E|=9$, a contradiction.  By Lemma~\ref{l:122essential} every
+essential subgroup therefore contains $\Phi$, and properly by the first part.
+
+Finally let $E=\langle x\rangle\Phi$ with $x$ good and $|[\Phi,x]|=3$, so that $E\cong3^{1+2}_+\times3^4$.  If $E$ were
+essential, then by the structure of its outer automorphism group, $O_3(\Out(E)).(\GL_2(3)\times\GL_4(3))$,
+$O^{3'}(\Out_\F(E))$ would be $\SL_2(9)$ acting naturally on $Z(E)/E'$ (the group $\Alt(6)$ has no quadratic elements
+of order $3$ on its $4$-dimensional module), and since $H^1(\SL_2(9),O_3(\Out(E)))=0$, $\Out_S(E)$ would act diagonally
+on a decomposition $3^{1+2}_+\times3^4$, which is impossible because $[x,s]\notin Z$ for $s\notin E$.
+\end{proof}
+
+So the Stage~1a candidates $\Phi$, those not containing $\Phi$, and those of the form $\langle x\rangle\Phi$ in the
+lemma are removed.  If none remains, $S$ is normal in every saturated fusion system on $S$.  If one remains, $E$, then
+every essential subgroup is $\F$-conjugate to $E$ (the candidates of Stage~1a represent the $\F$-classes of essential
+subgroups \cite[Theorem~3.6]{Gautam}), hence, $E$ being normal in $S$, the image of $E$ under an element of $\Aut_\F(S)$;
+so $E$ is normal in $\F$ when it is characteristic in $S$, which is tested with generators of $\Aut(S)$.  A group is
+also rejected when no remaining candidate can move $\Phi$, that is, when no remaining candidate is a maximal subgroup
+containing a good element or an elementary abelian $\langle x\rangle\Phi$ (Lemma~\ref{l:122moves}).  On a random
+sample of $402$ of the $724\,379$ groups, Stage~1a rejects $3$, no candidate remains for $376$, a single
+characteristic one remains for $22$, and one group is kept, so about $0.25\%$ of the groups reach Stage~2.  (In an
+earlier version of the rules, without Lemma~\ref{l:122more} for $\Phi$ and for the abelian candidates, $45$ of the
+$402$ were kept, and Stage~2 found no fusion system on any of them.)
+
+Result: \red{of the $724\,379$ groups, $N_1$ survive Stage 1a and this rule, and Stage~2 finds $N_2$ fusion systems}.
 
 \subsubsection{What is not covered}\label{3^9.notcovered}
 Theorem~\ref{Thmp^9} says nothing about the $1\,022\,837\,842$ groups $S$ of order $3^9$ and $3$-class $3$ with

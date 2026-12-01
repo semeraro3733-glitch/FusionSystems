@@ -159,3 +159,39 @@ which saves the 70 s of the closures32 computation for each group of the plane D
   45 with 0 systems, none INCOMPLETE, mean 11 s per group (loaded machine).  Without the filter, the first 19 of them
   (sample_stage2_nolemma8_partial.txt): 0 systems each, 6-100 s (the slow ones are the groups of the plane D' whose
   <x1> Phi passes to closures32).
+
+## Lemma 4' and Lemma 9 via Henke's FF-module theorem; rule T122b (1 December 2026, 19:40 UTC)
+Henke's theorem [E. Henke, Recognizing SL_2(q) in fusion systems, J. Group Theory 13 (2010), Theorem 5.6], as it is
+quoted in the literature (e.g. M. van Beek, Rank 2 amalgams and fusion systems; arXiv 2409.18870): if G has a strongly
+p-embedded subgroup (p odd) and W is a faithful FF-module for G (some non-trivial p-subgroup A has |W : C_W(A)| <= |A|),
+then L = O^{p'}(G) satisfies L/C_L(W) = SL_2(p^n), C_L(W) is a p'-group, and W/C_W(O^p(L)) is a natural SL_2(p^n)-module.
+[CHECK the exact hypotheses against Henke's paper; arxiv.org was not reachable from the session.]
+* Lemma 4' (proof completed): in the abelian case <y> C_Phi(y), the transvections R_0 = {c_a} form an offender
+  (|E : C_E(R_0)| = 3 = |R_0|), so L/C_L(E) = SL_2(3^n) on a natural module, and |[W, c_a]| = 3^n for the non-trivial c_a
+  gives n = 1; then the Sylow subgroups of Aut_F(E) have order 3, against |Aut_S(E)| >= 9.  So every essential subgroup
+  contains Phi.
+* Lemma 9: Phi is not essential.  If it were, Aut_S(Phi) = S/Phi = 3^3 (C_S(Phi) = Phi, else Phi is not centric) would be
+  an offender (|Phi : C_Phi(S)| <= |Phi : Z| = 27), so Phi would be the natural SL_2(27)-module, on which every non-trivial
+  element of the Sylow subgroup has |[Phi, t]| = 27; but a good x has |[Phi, x]| <= 3.
+* Rule T122b (r3c3_122/t122.g, FS39_T122b): remove from the Stage 1a candidates Phi (Lemma 9), the candidates not
+  containing Phi (Lemmas 3, 4'), and <x> Phi = 3^{1+2}_+ x 3^4 (Lemma 8).  Every essential subgroup of F is F-conjugate
+  to a Stage 1a candidate [Gautam, Thm 3.6], which is then essential as well, so it is F-conjugate to a remaining one.
+  If none remains, F has no essential subgroups and S is normal in F.  If a single one remains, E (normal in S, as it
+  contains Phi), every essential subgroup is F-conjugate to E and hence, by the extension axiom (E is fully normalized),
+  the image of E under some element of Aut_F(S); so E is normal in F (Alperin) when E is characteristic in S.  The
+  candidate list is only complete up to F-conjugacy (not closed under Aut(S)), so this is tested, with generators of
+  Aut(S) (autpgrp, about 50 ms; FS39_T122IsChar), as for rule (R3a) (validation/r3a_char/README.md); a non-characteristic
+  E keeps the group.  [The first version of FS39_T122b (19:40 UTC) did not test this; it was added at 20:05 UTC, before
+  the run, after checking that the 22 single candidates of the sample are all characteristic
+  (r3c3_122/sample_t122b_char.txt: 21 of index 3 containing the good line, 1 of index 9; |Aut(S)| = 2 . 3^18 for 21 of them).]
+  Stage 2 of the remaining groups starts from the remaining candidates only (r3c3_122/stage2_122.g); the package closes
+  them under Aut(S) and the automizers of the remaining candidates there, which is enough by Alperin's theorem since the
+  removed candidates are never essential.
+* The earlier run of unit 1 with the conservative rules (kind B kept, no T122b) is kept in check_u1_conservative/
+  (198 groups kept, Stage 2 of 48: 0 systems) to compare with the new rules.
+
+## Sample with the rules T122b and T122 (1 December 2026, 19:30 UTC; r3c3_122/sample_t122b.txt)
+402 sampled groups: 3 rejected by Stage 1a, 376 with no candidate left (T122b), 22 with a single characteristic
+candidate left (T122b; r3c3_122/sample_t122b_char.txt), 1 kept (sample 399: remaining candidates of orders 6561 and 2187).
+So about 0.25% of the 724 379 groups (about 1 800) are expected to reach Stage 2.
+

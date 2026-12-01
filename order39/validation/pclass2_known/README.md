@@ -90,3 +90,17 @@ O_3(F) = 1 and O^3(F) = F, and each is isomorphic to exactly one of the 21 syste
 
 So all 21 systems on (3^{1+2}_+)^2 are realizable, and the systems on known.6, once identified as products and diagonal
 systems of E_1, ..., E_4 with these (`run_known6.g`), are realizable by Proposition p:products.
+
+## known.6 = (3^{1+2}_+)^3: the 100 systems identified (`run_known6.g`, `run_known6.out`; 1 December 2026, 19:40 UTC)
+
+All 100 stored systems on known.6 are matched in the first pass (S = S1 x S2 with S1 = 3^{1+2}_+ the factor of the odd
+type or the factor fixed by the transposition, and S2 = (3^{1+2}_+)^2 of the types {1,1} and {2,2}): 60 of them by
+products E_i x F_2 (64 product constructions) and 44 by diagonal systems (E_i x F_2)_diag, i in {3, 4}, for the
+subgroups of index 2 of Gamma_3'(F_2) (52 constructions); the stored systems 4, 21, 72 and 88 are reached both as a
+product and as a diagonal system (isomorphic constructions), and 14 constructions were duplicates of systems matched
+before. 100 distinct stored systems are reached, so every system on known.6 is a product or a diagonal system of the
+4 systems E_i on 3^{1+2}_+ and the 21 systems on (3^{1+2}_+)^2, all of which are realizable (see above); by
+Proposition p:products of the addendum all 100 are realizable. The second pass (S2 of type {1,2}), which by the
+argument in the header of `run_known6.g` can only give duplicates, was stopped at 19:40 UTC after 14 hours of the run.
+So all 134 systems on the three groups of 3-class 2 (2 on UT_3(27), 32 on 3^{1+2}_+ x UT_3(9), 100 on (3^{1+2}_+)^3)
+are realizable.
