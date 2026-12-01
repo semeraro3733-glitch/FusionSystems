@@ -8,7 +8,10 @@
 # is never essential on a descendant of 3^6#122; it is removed from the Stage 1a candidates that Stage 2 starts from
 # (this saves the closures32 computation, about 70 s, for the groups of the plane D').  Only for this file.
 Read( "r3c3_122/t122.g" );
-FS39_122_CheapOrig := FS38_Cheap;
+Read( "r3c3_122/direct122.g" );
+# Stage 1a of Stage 2: FS39_Cheap122 (r3c3_122/direct122.g), the candidates between Phi(S) and S without those of
+# Lemma 8 (from 1 December 2026, 20:05 UTC; before, FS38_Cheap with the candidates of FS39_T122Remaining).  The
+# original FS38_Cheap is kept in FS39_122_Cheap0 (direct122.g), which FS39_Cheap122 calls.
 FS39_122_DropLemma8 := function( S, c )
     local E, FrS, x;
     E := c.E;
@@ -19,17 +22,7 @@ FS39_122_DropLemma8 := function( S, c )
     if x = fail or not IsOne( x^3 ) then return false; fi;   # (x^3 depends only on x Phi)
     return Index( FrS, Centralizer( FrS, x ) ) = 3;
 end;
-FS38_Cheap := function( S )
-    local r;
-    r := FS39_122_CheapOrig( S );
-    if r.status = "survive" and IsBound( r.cands ) then
-        r := ShallowCopy( r );
-        # Lemmas 3, 4', 8, 9 of r3c3_122/notes.md (FS39_T122Remaining): only the candidates that can be essential
-        r.cands := FS39_T122Remaining( S, r.cands, FS39_T122Good( S ) );
-        if Length( r.cands ) = 0 then r.status := "reject"; r.reason := "no candidate after Lemmas 4', 8, 9 (q122)"; fi;
-    fi;
-    return r;
-end;
+FS38_Cheap := FS39_Cheap122;
 FS39_Run122Stage2 := function( i, codesfile, resfile )
     local done, l, w, c, idx, label, S, res, line, f, out, k, logf, ckf;
     if not IsReadableFile( codesfile ) then return 0; fi;
