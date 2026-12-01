@@ -73,3 +73,20 @@ classification gives exactly two systems on UT_3(27), F_S(PSL_3(27)) is system 1
 direct isomorphism test needs IsomorphismGroups between the two pc presentations of UT_3(27), which took more than 20
 minutes and 4 GB and was stopped, `ut327_realize_try1.out`; the field automorphism of order 3 is not used, as it would
 enlarge the Sylow subgroup.) So both systems on UT_3(27) are realizable.
+
+## The 21 systems on (3^{1+2}_+)^2 = SmallGroup(729,453) as group fusion systems (`s2_realize.g`, `.out`; 1 December 2026)
+
+The second factor S2 of known.6 = S1 x S2 carries 21 systems (FS38_Stage2, complete). With L1 = PSL_3(3) < A1 =
+Aut(PSL_3(3)) (points and lines of PG(2,3)) and L2 = 2F4(2)' < A2 = 2F4(2) (ATLAS, 1755 points), the 21 groups are the
+subgroups between L_i x L_i and A_i wr 2 up to conjugacy (8 each, the classes of subgroups of D8) and between L1 x L2
+and A1 x A2 (5, the subgroups of 2^2). Their fusion systems (all proto-essential subgroups as candidates) all have
+O_3(F) = 1 and O^3(F) = F, and each is isomorphic to exactly one of the 21 systems, with every system reached once:
+
+| type | H = G/(L x L') | systems (numbering of this run) |
+|---|---|---|
+| {1,1}: PSL_3(3)^2 | 1, C2 (3 classes), C2^2 (2), C4, D8 | 1; 4, 2, 5; 11, 7; 6; 15 |
+| {2,2}: 2F4(2)'^2 | 1, C2 (3 classes), C2^2 (2), C4, D8 | 9; 16, 13, 14; 18, 19; 20; 21 |
+| {1,2}: PSL_3(3) x 2F4(2)' | 1, C2 (3), C2^2 | 3; 12, 10, 8; 17 |
+
+So all 21 systems on (3^{1+2}_+)^2 are realizable, and the systems on known.6, once identified as products and diagonal
+systems of E_1, ..., E_4 with these (`run_known6.g`), are realizable by Proposition p:products.
