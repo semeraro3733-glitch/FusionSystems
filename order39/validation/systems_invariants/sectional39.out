@@ -1,19 +1,35 @@
-r2c8.3: order 3^9, d(S) = 2, sectional rank 2 (17716 ms)
-r3c5.39817: order 3^9, d(S) = 3, sectional rank 6 (15076 ms)
-r3c5.61011: order 3^9, d(S) = 3, sectional rank 6 (12732 ms)
+IdGroup used up to order 729
+3^{1+2}_+ = 27#3: order 3^3, d(S) = 2, sectional rank 2 (1 isomorphism types visited, 123 ms)
+W = 81#7: order 3^4, d(S) = 2, sectional rank 3 (3 isomorphism types visited, 23 ms)
+X = 81#8: order 3^4, d(S) = 2, sectional rank 2 (4 isomorphism types visited, 19 ms)
+Y = 81#9: order 3^4, d(S) = 2, sectional rank 2 (3 isomorphism types visited, 13 ms)
+B = 243#26: order 3^5, d(S) = 2, sectional rank 2 (5 isomorphism types visited, 29 ms)
+M95 = 729#95: order 3^6, d(S) = 2, sectional rank 2 (9 isomorphism types visited, 57 ms)
+M97 = 729#97: order 3^6, d(S) = 2, sectional rank 2 (12 isomorphism types visited, 68 ms)
+M98 = 729#98: order 3^6, d(S) = 2, sectional rank 2 (12 isomorphism types visited, 76 ms)
+M99 = 729#99: order 3^6, d(S) = 2, sectional rank 2 (12 isomorphism types visited, 77 ms)
+M100 = 729#100: order 3^6, d(S) = 2, sectional rank 2 (12 isomorphism types visited, 78 ms)
+729#479 = 3^2 x (C3 wr C3): order 3^6, d(S) = 4, sectional rank 5 (4 isomorphism types visited, 121 ms)
+UT_3(9): order 3^6, d(S) = 4, sectional rank 4 (2 isomorphism types visited, 152 ms)
+C9 wr C3 (r3c5.115488 = (C9 wr C3) x C9): order 3^7, d(S) = 2, sectional rank 3 (17 isomorphism types visited, 224 ms)
+r2c8.3: order 3^9, d(S) = 2, sectional rank 2 (13 isomorphism types visited, 330 ms)
+r3c5.39817: order 3^9, d(S) = 3, sectional rank 6 (31 isomorphism types visited, 14710 ms)
+r3c5.61011: order 3^9, d(S) = 3, sectional rank 6 (32 isomorphism types visited, 16496 ms)
+r3c4.116444: order 3^9, d(S) = 3, sectional rank 4 (31 isomorphism types visited, 20419 ms)
+r3c4.124374: order 3^9, d(S) = 3, sectional rank 4 (37 isomorphism types visited, 24781 ms)
 Error, reached the pre-set memory limit
 (change it with the -o command line option)
 Stack trace:
-*[1] isgroup := IS_IMPLIED_BY( IsGroup, filt );
-   @ /opt/gapenv/lib/python3.11/site-packages/gap/lib/grp.gi:4819
- [2] MakeGroupyObj( family, IsMagmaWithInverses, gens, fail )
-   @ /opt/gapenv/lib/python3.11/site-packages/gap/lib/magma.gi:713
- [3] MakeMagmaWithInversesByFiniteGenerators( FamilyObj( gens ), gens )
-   @ /opt/gapenv/lib/python3.11/site-packages/gap/lib/magma.gi:724
- [4] MagmaWithInversesByGenerators( gens )
-   @ /opt/gapenv/lib/python3.11/site-packages/gap/lib/magma.gi:621
- [5] SubgroupNC( G, L )
-   @ /opt/gapenv/lib/python3.11/site-packages/gap/lib/maxsub.gi:250
-...  at validation/systems_invariants/sectional39.g:53
+*[1] attl := [ ParentPcgs, pcgs ];
+   @ /opt/gapenv/lib/python3.11/site-packages/gap/lib/pcgsind.gi:150
+ [2] InducedPcgsByPcSequenceNC( pcgN, base )
+   @ /opt/gapenv/lib/python3.11/site-packages/gap/lib/maxsub.gi:37
+ [3] MaxSubmodsByPcgs( oper, pcgsF, field )
+   @ /opt/gapenv/lib/python3.11/site-packages/gap/lib/maxsub.gi:242
+ [4] MaximalSubgroupClassesSol( G )
+   @ /opt/gapenv/lib/python3.11/site-packages/gap/lib/maxsub.gi:853
+ [5] MaximalSubgroupClassReps( G )
+   @ /opt/gapenv/lib/python3.11/site-packages/gap/lib/grplatt.gi:1845
+...  at validation/systems_invariants/sectional39.g:69
 you can 'return;'
 [1m[34m[0m[31m

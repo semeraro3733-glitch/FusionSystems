@@ -17,8 +17,9 @@ no longer exist (s:computation, s:lookup, s:proto, l:reduction, p:three, l:c9). 
 * At the end: fill in the numbers marked `\red` (r4c4, the totals, CPU time), rebuild, test-build, then copy the
   working files over `addendum_v2.tex` and `addendum_v2.bib`, compile the PDF, publish.
 * Open choices for the authors: the title and running head still name 3^8, 5^7 and 7^6 only; the column "rank" of
-  the 3^8 table is the sectional rank, so the 3^9 table uses sectional ranks too (`validation/systems_invariants/
-  sectional39.g`; r3c5.39817 has sectional rank 6 but 3-rank 5); the citation for UT_3(27) is left empty.
+  the 3^8 table is the sectional rank, so the 3^9 table uses sectional ranks too (all computed:
+  `validation/systems_invariants/sectional39_summary.txt`; only r3c5.39817 differs from its 3-rank, 6 against 5);
+  the citation for UT_3(27) is left empty.
 
 These are working drafts of the text that will go into `order38/addendum_v2/order39.tex` when the campaign ends
 (the user asked for the addendum to be amended at the end, with the results of the computation). They are kept
