@@ -63,3 +63,13 @@ realizable** (by subgroups of (PSL_3(3) or 2F4(2)) x PSL_3(9) extended by outer 
 S1 = one factor 3^{1+2}_+, S2 = the product of the other two, whose 21 systems (products, diagonal and wreath-type
 systems of E_1, ..., E_4) come from the Stage 2 machinery. Planned: after the seed-2 recheck of r6c3.52310 ends (about
 21:00 UTC on 30 November), so that the r4c4 units are not slowed further.
+
+## UT_3(27) = known.3 (`ut327_realize.g`, `.out`; 1 December 2026)
+
+The fusion systems of PSL_3(27) and PSL_3(27):2 (graph automorphism), computed on the 757 points and 757 lines of
+PG(2,27) with all proto-essential subgroups as candidates (28 S-classes, 2 essential): both saturated with O_3(F) = 1
+and O^3(F) = F, with |Out_F(S)| = 676 and 1352 and the descriptions of the stored systems 1 and 2. As the
+classification gives exactly two systems on UT_3(27), F_S(PSL_3(27)) is system 1 and F_S(PSL_3(27):2) system 2. (A
+direct isomorphism test needs IsomorphismGroups between the two pc presentations of UT_3(27), which took more than 20
+minutes and 4 GB and was stopped, `ut327_realize_try1.out`; the field automorphism of order 3 is not used, as it would
+enlarge the Sylow subgroup.) So both systems on UT_3(27) are realizable.
