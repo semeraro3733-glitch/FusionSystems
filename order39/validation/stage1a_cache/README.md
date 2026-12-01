@@ -221,6 +221,15 @@ two files.
   * C (r4c4): u3287-u3452 (166 units, 06:51-15:28 UTC), mean 0.223 s per group (max 2.40 s, u3312), 19.1 units per
     hour; the first Stage 1a survivors since u3818 (414 groups in u3307-u3310, children of 6561#608697-608816), all
     rejected in Stage 1b by (R5) (2.57 s per group).
+* Round 23 (reports from 23:31 UTC on 1 December), code unchanged:
+  * A (r4c4): u1666-u1827 (162 units, report 3), mean 0.216 s per group (unit means 0.180-0.278 s), 20.1 units per hour
+    on 4 cores (15:28-23:32 UTC, including the drained restart for the range extension to u1001); no Stage 1a survivor.
+  * B (r4c4): u605-u678, u680-u682 (77 units), unit means 351-1601 ms per group, mean 464 ms (u605 1601 ms, with 148
+    (R3a) rejections; without it mean 449 ms); about 9.5 units per hour; 167 Stage 1a survivors in 8 units, 56 Stage 1b
+    survivors, all k = 0 (Stage 2 2.3-22.9 s).
+  * C (r4c4): u3125-u3286 (162 units, 15:34-23:30 UTC), mean 0.204 s per group (max 2.10 s, u3247), 20.2 units per
+    hour; 1604 Stage 1a survivors in 10 units (u3247-u3262, children of 6561#603591-604317), 1586 rejected in Stage 1b
+    by (R5), 18 to Stage 2, all k = 0 by the U-test (2.7-4.8 s).
 
 ## Item 3: kept candidates are not tested again (scripts/stage1a_keep.g, 29 November 2026)
 

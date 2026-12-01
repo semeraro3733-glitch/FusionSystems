@@ -108,3 +108,17 @@ validation/r3a_char/r4c4_2.txt: 22 characteristic, 0 NOT characteristic, 0 not R
 # later characteristic line.
 # round 22 (helper A, r4c4 report seq=2, 15:31 UTC on 1 Dec 2026): 0 (R3a) lines in all 173 units done (u1828-u2000),
 # no Stage 2 run: nothing to check.
+# round 23 (helper C, r4c4 report seq=24, 23:31 UTC on 1 Dec 2026; r3a_check.g of 2a4dfaa8):
+r4c4: (R3a) in Stage 1a 11 groups (0 to check), at the start of Stage 2 22 groups (0 to check)
+validation/r3a_char/r4c4_1a.txt: 11 characteristic, 0 NOT characteristic, 0 not R3a now (0 survive), 0 errors
+validation/r3a_char/r4c4_2.txt: 22 characteristic, 0 NOT characteristic, 0 not R3a now (0 survive), 0 errors
+# (lines without ";R3a;characteristic;": none)
+# round 23 (helper B, r4c4 report seq=23, 23:31 UTC on 1 Dec 2026; r3a_check.g of 2a4dfaa8):
+r5c4: (R3a) in Stage 1a 0 groups (0 to check), at the start of Stage 2 0 groups (0 to check)
+r4c4: (R3a) in Stage 1a 225 groups (0 to check), at the start of Stage 2 0 groups (0 to check)
+validation/r3a_char/r4c4_1a.txt: 225 characteristic, 0 NOT characteristic, 0 not R3a now (0 survive), 43 errors
+# the 148 new (R3a) rejections of u605 (indices between 1812133 and 1813932) are all "R3a;characteristic;729;27;1a"
+# (checked early, 16:31-16:38 UTC on 1 Dec); none in u606-u682; the 43 "errors" are the old lines of 06:51 UTC, each
+# with a later characteristic line.
+# round 23 (helper A, r4c4 report seq=3, 23:32 UTC on 1 Dec 2026): 0 (R3a) lines in all 335 units done (u1666-u2000),
+# no Stage 2 run: nothing to check.
