@@ -35,6 +35,52 @@ FSP_CoarseKeyLine := function( line )
     od;
     return [ head, SortedList( parts ) ];
 end;
+# finer keys (FSP_FINE_KEYS := true; 1 December 2026, for known.6): with the coarse key, (a) the action of Out_F(S) on
+# S/Phi(S) (Out_F(S) is a 3'-group, so it acts faithfully): the multiset of (order, dimension of the fixed space, trace)
+# over the elements of its image in GL(S/Phi(S)), and (b) the sizes of the F-classes of non-trivial elements (S-classes
+# merged under the stored generators of Aut_F(S) and of the automizers of the essential subgroups).  Both are
+# isomorphism invariants.  On the 100 stored systems of known.6 the coarse key alone has 52 values, with (a) 92.
+FSP_ModInv := function( F )
+    local S, hom, V, B, pre, mats, M;
+    S := F!.S;
+    hom := NaturalHomomorphismByNormalSubgroup( S, FrattiniSubgroup( S ) );
+    V := Image( hom );
+    B := Pcgs( V );
+    pre := List( B, b -> PreImagesRepresentative( hom, b ) );
+    mats := List( F!.autSgens, a -> List( pre, x -> ExponentsOfPcElement( B, ImagesRepresentative( hom, Image( a, x ) ) ) * One( GF( 3 ) ) ) );
+    mats := Filtered( mats, m -> not IsOne( m ) );
+    if mats = [] then return [ [ 1, Length( B ), Length( B ) * One( GF( 3 ) ) ] ]; fi;
+    M := Group( mats );
+    return Collected( List( AsList( M ), m -> [ Order( m ), Length( B ) - RankMat( m - One( m ) ), Trace( m ) ] ) );
+end;
+FSP_ClassData := fail;
+FSP_FClassSizes := function( F )
+    local S, cls, dict, parent, find, union, i, a, x, E, k, roots;
+    S := F!.S;
+    if FSP_ClassData = fail or not IsIdenticalObj( FSP_ClassData.S, S ) then
+        cls := ConjugacyClasses( S );
+        dict := NewDictionary( One( S ), true );
+        for i in [ 1 .. Length( cls ) ] do for x in AsList( cls[i] ) do AddDictionary( dict, x, i ); od; od;
+        FSP_ClassData := rec( S := S, cls := cls, dict := dict );
+    fi;
+    cls := FSP_ClassData.cls; dict := FSP_ClassData.dict;
+    parent := [ 1 .. Length( cls ) ];
+    find := function( i ) while parent[i] <> i do parent[i] := parent[ parent[i] ]; i := parent[i]; od; return i; end;
+    union := function( i, j ) i := find( i ); j := find( j ); if i <> j then parent[ Maximum( i, j ) ] := Minimum( i, j ); fi; end;
+    for a in F!.autSgens do for i in [ 1 .. Length( cls ) ] do union( i, LookupDictionary( dict, Image( a, Representative( cls[i] ) ) ) ); od; od;
+    for k in [ 1 .. Length( F!.ess ) ] do
+        E := F!.ess[k];
+        for x in AsList( E ) do for a in F!.essauts[k] do union( LookupDictionary( dict, x ), LookupDictionary( dict, Image( a, x ) ) ); od; od;
+    od;
+    roots := List( [ 1 .. Length( cls ) ], find );
+    return SortedList( Filtered( List( Set( roots ), r -> Sum( Filtered( [ 1 .. Length( cls ) ], i -> roots[i] = r ), i -> Size( cls[i] ) ) ), s -> s > 1 ) );
+end;
+FSP_Key := function( line, F )
+    if IsBound( FSP_FINE_KEYS ) and FSP_FINE_KEYS = true then
+        return [ FSP_CoarseKeyLine( line ), FSP_ModInv( F ), FSP_FClassSizes( F ) ];
+    fi;
+    return FSP_CoarseKeyLine( line );
+end;
 FSP_IdentifyGeneral := function( label, code, id1 )
     local r2, S, stored, keys, df, S1, S2, g1, g2, iso1, iso2, Q1, Q2, sys1, sys2, Lift1, Lift2, Prod, Match, res, i, j,
           P, ks, d1, d2, x0, y0, autS, ess, auts, e, D, matched, built, ndiag, nprod, perm1, perm2, Gam2, Ms, mi, M,
@@ -44,7 +90,8 @@ FSP_IdentifyGeneral := function( label, code, id1 )
     stored := List( FS39_SYSTEMS, r -> FS39_SystemFromData( S, r.data ) );
     Print( label, ": ", Length( stored ), " stored systems\n" );
     # the keys of the stored systems from their stored descriptions (FS38_DescLine( FS38_Describe( F ) ) of Stage 2)
-    keys := List( FS39_SYSTEMS, r -> FSP_CoarseKeyLine( r.desc ) );
+    keys := List( [ 1 .. Length( FS39_SYSTEMS ) ], k -> FSP_Key( FS39_SYSTEMS[k].desc, stored[k] ) );
+    Print( "  ", Length( Set( keys ) ), " distinct keys among the stored systems\n" );
     df := ShallowCopy( DirectFactorsOfGroup( S ) );
     SortBy( df, Size );
     Print( "  direct factors: ", List( df, IdGroup ), "\n" );
@@ -122,7 +169,7 @@ FSP_IdentifyGeneral := function( label, code, id1 )
     # to F, all the others are tested, and a match found that way is reported with both descriptions)
     Match := function( F )
         local key, cand, ks, k;
-        key := FSP_CoarseKeyLine( FS38_DescLine( FS38_Describe( F ) ) );
+        key := FSP_Key( FS38_DescLine( FS38_Describe( F ) ), F );
         cand := Filtered( [ 1 .. Length( stored ) ], k -> keys[k] = key and not k in matched );
         for k in cand do
             if IsomorphismFusionSystems( F, stored[k] ) <> fail then return [ k ]; fi;
