@@ -47,6 +47,7 @@ for f in order39/logs/imported_units.txt order39/logs/verify_units.txt order39/l
 [ -d order39/pclass2 ] && git add order39/pclass2
 [ -d order39/r6c3_9302 ] && git add order39/r6c3_9302
 [ -d order39/r3c3_122 ] && git add order39/r3c3_122
+[ -d order39/writeup ] && git add order39/writeup
 for f in order39/pclass2/*.txt; do [ -f "$f" ] && tail -1 "$f" | grep -q "^# done" && git add -f "$f"; done
 # the finished chunks of the fibre products (pclass2/run_fibre.sh)
 for f in order39/pclass2/fibre/n*_[0-9]*.txt; do
