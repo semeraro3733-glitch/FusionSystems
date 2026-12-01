@@ -109,7 +109,8 @@ i = src39.index('\\begin{table}[H]', src39.index('\\section{Groups of order $3^9
 j = src39.index('\\end{table}', i) + len('\\end{table}')
 scope_table = src39[i:j]
 section = ['\\section{Groups of order $3^9$}\\label{s:3^9}',
-           'Table~\\ref{t:3^9scope} gives the numbers of groups of order $3^9$ by rank and $3$-class. The families in '
+           'Table~\\ref{t:3^9scope} gives the numbers of groups of order $3^9$ by the number $d(S)$ of generators (the ``rank'' '
+           'of the families, not the sectional rank of the tables) and the $3$-class. The families in '
            'bold face were treated by the computation, and the groups of $3$-class $2$ by the reduction described in '
            'the introduction followed by the computation; Theorem~\\ref{Thmp^9} lists the groups with fusion systems. '
            'The other three families, of $3$-class $3$ and rank $3$, $4$ and $5$, are discussed at the end of this '
