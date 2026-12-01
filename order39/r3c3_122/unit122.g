@@ -7,6 +7,7 @@
 # codesfile lines (Stage 1a survivors):  i;c;code   (PcGroupCode( code, 3^9 ) is the group).
 Read( "r3c3_122/setup.g" );
 Read( "r3c3_122/t122.g" );
+Read( "r3c3_122/direct122.g" );
 FS39_122_Bm := Concatenation( Nbasis, cubes ); FS39_122_Binv := FS39_122_Bm^-1;
 FS39_122_Hcg := Group( List( Hmats, Xm -> FS39_122_Bm * Xm * FS39_122_Binv ) );
 FS39_Run122Unit := function( i, outfile, codesfile )
@@ -71,7 +72,8 @@ FS39_Run122Unit := function( i, outfile, codesfile )
         if RankPGroup( S ) <> 3 or PClassPGroup( S ) <> 3 then
             l := "error;rank or p-class";
         else
-            res := CALL_WITH_CATCH( FS38_Cheap, [ S ] );
+            # Stage 1a from the subgroups between Phi(S) and S (r3c3_122/direct122.g, from 1 December 2026, 20:05 UTC)
+            res := CALL_WITH_CATCH( FS39_Cheap122, [ S ] );
             if res[1] then
                 l := FS38_Line( c, res[2] );
                 l := l{[ Position( l, ';' ) + 1 .. Length( l ) ]};

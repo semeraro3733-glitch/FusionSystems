@@ -181,7 +181,7 @@ then L = O^{p'}(G) satisfies L/C_L(W) = SL_2(p^n), C_L(W) is a p'-group, and W/C
   the image of E under some element of Aut_F(S); so E is normal in F (Alperin) when E is characteristic in S.  The
   candidate list is only complete up to F-conjugacy (not closed under Aut(S)), so this is tested, with generators of
   Aut(S) (autpgrp, about 50 ms; FS39_T122IsChar), as for rule (R3a) (validation/r3a_char/README.md); a non-characteristic
-  E keeps the group.  [The first version of FS39_T122b (19:40 UTC) did not test this; it was added at 20:05 UTC, before
+  E keeps the group.  [The first version of FS39_T122b (19:40 UTC) did not test this; it was added at 19:50 UTC, before
   the run, after checking that the 22 single candidates of the sample are all characteristic
   (r3c3_122/sample_t122b_char.txt: 21 of index 3 containing the good line, 1 of index 9; |Aut(S)| = 2 . 3^18 for 21 of them).]
   Stage 2 of the remaining groups starts from the remaining candidates only (r3c3_122/stage2_122.g); the package closes
@@ -195,3 +195,27 @@ then L = O^{p'}(G) satisfies L/C_L(W) = SL_2(p^n), C_L(W) is a p'-group, and W/C
 candidate left (T122b; r3c3_122/sample_t122b_char.txt), 1 kept (sample 399: remaining candidates of orders 6561 and 2187).
 So about 0.25% of the 724 379 groups (about 1 800) are expected to reach Stage 2.
 
+
+## Stage 1a from the subgroups between Phi and S (r3c3_122/direct122.g; 1 December 2026, 20:05 UTC)
+By Lemmas 4', 9 (and Lemma 4), if S has a good element, every essential subgroup E of every saturated F on S satisfies
+Phi < E < S, and by Lemma 8 E is not <x> Phi with x good and |[Phi, x]| = 3.  So the 26 subgroups between Phi and S
+(13 of index 3, 13 of index 9), without those of Lemma 8, are a complete list of the possible essential subgroups, up to
+equality (not only up to F-conjugacy, as the candidates of [Gautam, Thm 3.6]).  It is Aut(S)-invariant, so the rules
+(R3), (R3'), (R3a) of FS38_Cheap apply to it as they stand, and the characteristic test of T122b is not needed.
+FS39_Cheap122( S ):
+* no good element: reject (Theorem);
+* the tests of FS38_Cheap on the subgroups that could move Phi only (Lemma 5: a maximal subgroup containing a good
+  element, or an elementary abelian <x> Phi with x good; FS39_122MoverCands): if none passes, no essential subgroup
+  moves Phi, Phi is normal in F, reject (T122).  This decides almost all groups, at about 0.2 s per group;
+* otherwise FS38_Cheap on the complete list (FS39_122Cands), with (R3), (R3'), (R3a), then rule T122 on the kept
+  candidates.
+Stage 2 (r3c3_122/stage2_122.g) starts from the same candidates (FS38_Cheap := FS39_Cheap122 there).
+Check on the sample of 402 (work/q122test/direct2_sample.txt, copied to r3c3_122/sample_direct122.txt): all 402
+rejected, 79.5 s in all (0.2 s per group; FS38_Cheap + T122b took about 2 s per group).  Every group rejected by the old
+rules is rejected; the old survivor (sample 399, q122.7288942 of sample_stage2_lemma8.txt, 0 systems in Stage 2) is now
+rejected by (R3') with W = Phi: every candidate between Phi and S that passes the tests has Phi invariant under its
+automorphisms (with the old list, the candidates not containing Phi prevented the rule).
+Unit 1 (the plane D', 198 groups, all kept by the old rules; check_u1_conservative/) with FS39_Cheap122 through
+r3c3_122/unit122.g (check_u1_direct/u1.txt.gz): all 198 rejected (113 by the mover-first test, 59 by (R3') with W of
+order 729, 2187 or 6561, 10 by (R3a), ...), 1.0 s per group (this unit is the heaviest kind; the random sample took
+0.2 s per group).  Estimate for the 724 379 groups: about 60 CPU-hours.

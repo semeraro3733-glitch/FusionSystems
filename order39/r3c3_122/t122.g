@@ -96,6 +96,9 @@ end;
 # Returns fail (keep the group) or the reason of the rejection.
 FS39_T122IsChar := function( S, E )
     local A;
+    # the test of rule (R3a) (scripts/r3a_rule.g: invariants of the subgroups of the same order first, then the
+    # original autpgrp, not the wrappers of the Stage 1a caches) when it is loaded
+    if IsBound( FS39_IsCharacteristicPGroup ) then return FS39_IsCharacteristicPGroup( S, E ); fi;
     A := AutomorphismGroupPGroup( S );
     return ForAll( A.glAutos, a -> Image( a, E ) = E ) and ForAll( A.agAutos, a -> Image( a, E ) = E );
 end;
