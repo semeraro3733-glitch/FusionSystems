@@ -1,0 +1,44 @@
+#I  |stabilizer of <x1> in GL_3(3)| = 864, |its image on M| = 864
+#I  setup checks passed
+#I  level 1: 14 subspaces A, 3 orbits of lengths [ 1, 12, 1 ]
+Syntax warning: Unbound global variable in r3c3_122/enum.g:29
+    lD := Filtered( DM, v -> RankMat( Concatenation( A, [ v ] ) ) > Length( A \
+) );
+                                                     ^
+Syntax warning: Unbound global variable in r3c3_122/enum.g:29
+    lD := Filtered( DM, v -> RankMat( Concatenation( A, [ v ] ) ) > Length( A \
+) );
+                                                                            ^
+Syntax warning: Unbound global variable in r3c3_122/enum.g:61
+                nco := u{[ 1 .. 8 ]} * WRinv;              # coordinates in W,\
+ R
+                                       ^^^^^
+Syntax warning: Unbound global variable in r3c3_122/enum.g:69
+            f2 := d{[ 1 .. 3 ]} * o * R; f3 := d{[ 4 .. 6 ]} * o * R;
+                                      ^
+Syntax warning: Unbound global variable in r3c3_122/enum.g:69
+            f2 := d{[ 1 .. 3 ]} * o * R; f3 := d{[ 4 .. 6 ]} * o * R;
+                                                                   ^
+Syntax warning: Unbound global variable in r3c3_122/enum.g:70
+            return Concatenation( W, [ Concatenation( List( [ 1 .. 8 ], i -> z\
+ ), [ o, z, z ] ),
+                                  ^
+Syntax warning: Unbound global variable in r3c3_122/enum.g:76
+        find := function( a ) while parent[a + 1] <> a do a := parent[a + 1]; \
+od; return a; end;
+                                    ^^^^^^
+Syntax warning: Unbound global variable in r3c3_122/enum.g:76
+        find := function( a ) while parent[a + 1] <> a do a := parent[a + 1]; \
+od; return a; end;
+                                                               ^^^^^^
+Syntax warning: Unbound global variable in r3c3_122/enum.g:84
+        reps := Filtered( [ 0 .. 728 ], c -> find( c ) = c );
+                                             ^^^^
+#I  You are calculating `Orbits' with a large set of seeds.
+#I  If you gave a domain and not seeds consider `OrbitsDomain' instead.
+#I  A of dimension 2 (orbit length 1): 32670 subspaces W, 137 orbits; 56204 groups (with repetitions across lines)
+#I  You are calculating `Orbits' with a large set of seeds.
+#I  If you gave a domain and not seeds consider `OrbitsDomain' instead.
+#I  A of dimension 2 (orbit length 12): 32670 subspaces W, 1063 orbits; 665904 groups (with repetitions across lines)
+#I  A of dimension 3 (orbit length 1): 1210 subspaces W, 16 orbits; 2271 groups (with repetitions across lines)
+#I  total: 1216 orbits of W, 724379 groups

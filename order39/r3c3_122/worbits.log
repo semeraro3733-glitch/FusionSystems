@@ -1,0 +1,15 @@
+#I  |stabilizer of <x1> in GL_3(3)| = 864, |its image on M| = 864
+#I  setup checks passed
+Syntax warning: Unbound global variable in r3c3_122/worbits.g:20
+    lD := Filtered( DM, v -> RankMat( Concatenation( A, [ v ] ) ) > Length( A \
+) ){[ 1 .. 3 - Length( A ) ]};
+                                                     ^
+Syntax warning: Unbound global variable in r3c3_122/worbits.g:20
+    lD := Filtered( DM, v -> RankMat( Concatenation( A, [ v ] ) ) > Length( A \
+) ){[ 1 .. 3 - Length( A ) ]};
+                                                                            ^
+#I  You are calculating `Orbits' with a large set of seeds.
+#I  If you gave a domain and not seeds consider `OrbitsDomain' instead.
+#I  You are calculating `Orbits' with a large set of seeds.
+#I  If you gave a domain and not seeds consider `OrbitsDomain' instead.
+#I  1216 W representatives written
