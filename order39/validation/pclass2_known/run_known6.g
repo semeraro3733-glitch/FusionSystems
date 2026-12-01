@@ -33,6 +33,10 @@ FSP_SYS2_PASSES := function( sys2 )
     Print( "  S-classes of essential subgroups of the systems on S2: ", tot, "\n" );
     return [ Filtered( [ 1 .. Length( sys2 ) ], j -> tot[j] <> 6 ), Filtered( [ 1 .. Length( sys2 ) ], j -> tot[j] = 6 ) ];
 end;
+# resume after the container restart of 1 December 2026, 02:17 UTC (31 products of the first run, run_known6_try1.out)
+if IsExistingFile( "/home/user/fusionsystems/order39/validation/pclass2_known/resume_known6.g" ) then
+    Read( "/home/user/fusionsystems/order39/validation/pclass2_known/resume_known6.g" );
+fi;
 t0 := Runtime();
 res := FSP_IdentifyGeneral( "known.6", 13649870709307318731008, [ 27, 3 ] );
 Print( "result: ", res, " (", Runtime() - t0, " ms)\n" );

@@ -38,7 +38,7 @@ end;
 FSP_IdentifyGeneral := function( label, code, id1 )
     local r2, S, stored, keys, df, S1, S2, g1, g2, iso1, iso2, Q1, Q2, sys1, sys2, Lift1, Lift2, Prod, Match, res, i, j,
           P, ks, d1, d2, x0, y0, autS, ess, auts, e, D, matched, built, ndiag, nprod, perm1, perm2, Gam2, Ms, mi, M,
-          passes, pass, tc;
+          passes, pass, tc, rr;
     S := PcGroupCode( code, 3^9 );
     Read( Concatenation( "/home/user/fusionsystems/order39/data/systems/", label, ".g" ) );
     stored := List( FS39_SYSTEMS, r -> FS39_SystemFromData( S, r.data ) );
@@ -76,6 +76,15 @@ FSP_IdentifyGeneral := function( label, code, id1 )
     for j in [ 1 .. Length( sys2 ) ] do
         Print( "    ", IdGroup( Q2 ), " #", j, ": ", FS38_DescLine( FS38_Describe( sys2[j] ) ), "; |Gamma_3'| = ", d2[j].gamma, "\n" );
     od;
+    # FSP_RESUME (optional, e.g. resume_known6.g): the constructions finished by an earlier run that was interrupted; they
+    # are taken over only if the systems on the factors are the same, in the same order, as in that run
+    if IsBound( FSP_RESUME ) then
+        if List( sys1, G -> FS38_DescLine( FS38_Describe( G ) ) ) <> FSP_RESUME.d1 or
+           List( sys2, G -> FS38_DescLine( FS38_Describe( G ) ) ) <> FSP_RESUME.d2 then
+            Error( "FSP_RESUME: the systems on the factors differ from those of the earlier run" );
+        fi;
+        Print( "  resuming: ", Length( FSP_RESUME.prods ), " products and ", Length( FSP_RESUME.diags ), " diagonal systems from the earlier run\n" );
+    fi;
     # an automorphism a of a subgroup Y of Q1 (Q2) on Y' x S2 (S1 x Y'), the identity on the other factor
     Lift1 := function( Y, a )
         local Yp, Z, gens, imgs;
@@ -140,6 +149,17 @@ FSP_IdentifyGeneral := function( label, code, id1 )
     if Length( passes ) > 1 then Print( "  pass with the systems ", pass, " on S2 (", Length( Set( matched ) ), " stored systems matched so far)\n" ); fi;
     for i in [ 1 .. Length( sys1 ) ] do
         for j in pass do
+            if IsBound( FSP_RESUME ) then
+                rr := First( FSP_RESUME.prods, x -> x[1] = i and x[2] = j );
+                if rr <> fail then
+                    ks := rr[3];
+                    Print( "  product #", i, " x #", j, ": stored ", ks, " (from the earlier run)\n" );
+                    Add( built, [ "prod", i, j, ks ] );
+                    Append( matched, ks );
+                    if Length( ks ) > 0 then nprod := nprod + 1; fi;
+                    continue;
+                fi;
+            fi;
             tc := Runtime();
             P := Prod( sys1[i], sys2[j] );
             ks := Match( P );
@@ -156,6 +176,17 @@ FSP_IdentifyGeneral := function( label, code, id1 )
             Gam2 := Image( d2[j].hom );
             Ms := Filtered( MaximalSubgroupClassReps( Gam2 ), M -> Index( Gam2, M ) = 2 );
             for mi in [ 1 .. Length( Ms ) ] do
+                if IsBound( FSP_RESUME ) then
+                    rr := First( FSP_RESUME.diags, x -> x[1] = i and x[2] = j and x[3] = mi );
+                    if rr <> fail then
+                        ks := rr[4];
+                        Print( "  diagonal (#", i, " x #", j, ")_diag for the subgroup ", mi, " of ", Length( Ms ), ": stored ", ks, " (from the earlier run)\n" );
+                        Append( matched, ks );
+                        Add( built, [ "diag", i, j, mi, ks ] );
+                        if Length( ks ) > 0 then ndiag := ndiag + 1; fi;
+                        continue;
+                    fi;
+                fi;
                 tc := Runtime();
                 M := PreImagesSet( d2[j].hom, Ms[mi] );
                 x0 := First( GeneratorsOfGroup( d1[i].autQ ), x -> not x in d1[i].Aut0 );
