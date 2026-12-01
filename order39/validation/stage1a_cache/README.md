@@ -204,6 +204,10 @@ two files.
   * A (r3c4): 125 units (u140-u262, u265, u266; 10:26-18:59 UTC, about 14.5 per hour), 0.271 s per group (32 units with
     survivors 0.376 s, 93 without 0.235 s).
 
+* Round 21 (reports from 06:08 UTC on 1 December), code unchanged:
+  * A (r3c4): the last 139 units (u1-u139; 19:05 UTC on 30 November to 05:54 UTC on 1 December), mean 0.308 s per
+    group (unit means 0.122 s for u56 to 1.248 s for u63). r3c4 Stage 1a complete: 928 units.
+
 ## Item 3: kept candidates are not tested again (scripts/stage1a_keep.g, 29 November 2026)
 
 A timer profile of the code with items 1 and 2 (450 groups of r4c4 parents 17815, 17822 and 1083;

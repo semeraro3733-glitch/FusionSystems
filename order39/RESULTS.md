@@ -168,6 +168,24 @@ Total: 90 systems on 9 groups of the families treated (see `README.md`).
 
 From the Stage 2 logs (`logs/stage2_<label>_result.log`); these families are not finished yet.
 
+### r3c4.116444: 3 systems
+
+
+
+| no. | Out_F(S) | essential subgroups E (number of S-classes): Out_F(E) [order] |
+|-----|----------|------------------|
+| 1 | 8 (D8) | 3^6 (|Z|=27, cl 3, exp 9) #481 (x2): C2 x SL(2,3) [48] |
+| 2 | 8 (C2 x C2 x C2) | 3^6 (|Z|=27, cl 3, exp 9) #481: C2 x GL(2,3) [96]; 3^6 (|Z|=27, cl 3, exp 9) #481: C2 x GL(2,3) [96] |
+| 3 | 16 (C2 x D8) | 3^6 (|Z|=27, cl 3, exp 9) #481 (x2): C2 x GL(2,3) [96] |
+
+### r3c4.124374: 1 systems
+
+
+
+| no. | Out_F(S) | essential subgroups E (number of S-classes): Out_F(E) [order] |
+|-----|----------|------------------|
+| 1 | 8 (D8) | 3^6 (|Z|=27, cl 3, exp 9) #481 (x2): C2 x SL(2,3) [48] |
+
 ### r4c4.6980491: 45 systems
 
 rank 4, p-class 4; descendant number 3 of SmallGroup(6561,528391)
@@ -328,7 +346,7 @@ rank 6, p-class 3; descendant number 14 of SmallGroup(6561,1395495)
 | 19 | 512 (C2 x C2 x QD16 x D8) | 3^8 (|Z|=81, cl 2, exp 3): order 6144 [6144]; 3^8 (|Z|=729, cl 2, exp 3): order 61440 [61440]; 3^8 (|Z|=243, cl 3, exp 9) (x4): C2 x C2 x GL(2,3) x D8 [1536] |
 | 20 | 512 (C2 x C2 x QD16 x D8) | 3^8 (|Z|=729, cl 2, exp 3): order 61440 [61440]; 3^8 (|Z|=243, cl 3, exp 9) (x4): C2 x C2 x GL(2,3) x D8 [1536]; 3^7 (|Z|=243, cl 2, exp 3): order 6144 [6144] |
 
-Total so far: 132 systems on 4 groups.
+Total so far: 136 systems on 6 groups.
 
 ## Sylow 3-subgroups of known groups (outside these families)
 
