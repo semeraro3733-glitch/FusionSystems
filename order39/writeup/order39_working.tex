@@ -347,8 +347,8 @@ fusion system is $\F_1$.  This agrees with \cite{DiazRuizViruel2007}.
 
 \subsubsection{The groups r3c5.39817, r3c5.61011 and r3c5.115488}\label{3^9.r3c5}\label{3^9.r3c5.39817}\label{3^9.r3c5.61011}\label{3^9.r3c5.115488}
 Three groups of rank $3$ and $3$-class $5$ support systems.  All three are Sylow $3$-subgroups of known groups, and the
-computation reproduces the systems of these groups; they were also found in the first part of the computation, where
-these Sylow subgroups were treated directly, as test cases.
+computation reproduces the systems of these groups; the first two were also found in the first part of the computation,
+where these Sylow subgroups were treated directly, as test cases.
 \begin{itemize}
 \item[\textbf{r3c5.39817}] is a Sylow $3$-subgroup of $\Omega_7(3)$, $\mathrm{Fi}_{22}$ and ${}^2E_6(2)$ (ANUPQ's isomorphism
 test against the Sylow subgroup of $\Omega_7(3)$).  It supports six systems, all with essential subgroups of order $3^8$
@@ -398,7 +398,9 @@ Sylow $3$-subgroup is r3c4.116444 (computed: the fusion systems of these groups 
 The system on r3c4.124374, with $|\Out_\F(S)|=8$ and one $\F$-class of two $S$-classes of essential subgroups with
 $\Out_\F(E)\cong 2\times\SL_2(3)$, is exotic.  Indeed, if $G$ realizes it with $O_{3'}(G)=1$, then $O_3(G)=1$ and
 $S\cap E(G)$ is $S$ or $T$.  In the first case the indecomposable group $S$ would be a Sylow $3$-subgroup of a simple
-group, but no simple group has such a Sylow subgroup.  In the second case $E(G)=L_1\times L_2$ with Sylow subgroups $Y$,
+group, but no simple group has such a Sylow subgroup.  In the second case, as $Y$ is indecomposable and no simple group
+has a Sylow $3$-subgroup isomorphic to $Y\times Y$, $E(G)=L_1\times L_2$ with simple $L_i$ with Sylow subgroups $Y$
+(a component of order prime to $3$ would lie in $O_{3'}(G)=1$),
 so $L_i\cong\PSL_3(q_i)$ or $\PSU_3(q_i)$ with $3^2\,\|\,q_i\mp1$, and, as $O^3(\F)=\F$, an element of $S\setminus T$ induces
 a diagonal automorphism of order $3$ on each $L_i$; but then $S$ is isomorphic to r3c4.116444 (checked by computer for
 $\PSL_3(19)$, $\PSU_3(17)$ and both signs), a contradiction.
@@ -413,7 +415,8 @@ $\sg(3^6,479)=C_3^2\times(C_3\wr C_3)$, a Sylow $3$-subgroup of $\Alt(15)$, whos
 $\Sym(15)$, $\Omega^-_{10}(2)$ and $\Sp_{10}(2)$ (r6c3.52310 $=3^{1+2}_+\times\sg(3^6,479)$).
 In each case the systems are exactly the products $\F_1\times\F_2$ of the systems $\F_i$ on $S_i$ with
 $O_3(\F_i)=1$ and $O^3(\F_i)=\F_i$, and the diagonal systems $(\F_1\times\F_2)_\triangle$ of
-Section~\ref{s:constructions} for the pairs with $|\Out_{\F_i}(S_i):\Out^0_{\F_i}(S_i)|=2$; no further system occurs.
+Section~\ref{s:constructions} with $k=2$, for the pairs in which both $\F_i$ have a normal subsystem of index $2$; no
+further system occurs.
 This was checked by computer: the products and diagonal systems were constructed from the systems on the factors
 and each was found isomorphic to exactly one of the systems found by the classification.  By Proposition~\ref{p:products} a system is realizable if and only
 if its constituents are.
@@ -443,7 +446,9 @@ Exactly three groups of order $3^9$ and $3$-class $2$ support
 saturated fusion systems $\F$ with $O_3(\F)=1$ and $O^3(\F)=\F$: $\mathrm{UT}_3(27)$, $3^{1+2}_+\times\mathrm{UT}_3(9)$
 and $(3^{1+2}_+)^3$.  Write $\mathcal E_1,\dots,\mathcal E_4$ for the fusion systems of $\PSL_3(3)$, ${}^2F_4(2)'$,
 $\Aut(\PSL_3(3))$ and ${}^2F_4(2)$ on $3^{1+2}_+$; then $\mathcal E_1$ and $\mathcal E_2$ are normal of index $2$ in
-$\mathcal E_3$ and $\mathcal E_4$, and $|\Gamma_{3'}(\mathcal E_i)|=1,1,2,2$.
+$\mathcal E_3$ and $\mathcal E_4$, and $|\Gamma_{3'}(\mathcal E_i)|=1,1,2,2$, where $\Gamma_{p'}(\F)$ is the group of
+\cite[Section I.7]{AschbacherKessarOliver2011} whose subgroups correspond to the saturated subsystems of $\F$ of index
+prime to $p$.
 \begin{itemize}
 \item $\mathrm{UT}_3(27)$ supports two systems, with essential subgroups the two elementary abelian subgroups $E$ of
 order $3^6$ and $\Out_\F(E)\cong\GL_2(27)$, and $|\Out_\F(S)|=26^2$ and $2\cdot 26^2$.  The fusion systems of
@@ -459,13 +464,13 @@ $\Gamma_{3'}(\F_j)\cong 2^2$.
 with $t_i\in\{1,2\}$, and $\F$ corresponds to a conjugacy class of $2$-subgroups $H$ of the group induced on it by its
 normalizer in $\Aut(S)$ modulo $\Aut_{O^{3'}(\F)}(S)$, which is $2\wr\Sym(3)\cong 2\times\Sym(4)$ if
 $t_1=t_2=t_3$ and $2\wr 2\times 2\cong \mathrm D_8\times 2$ otherwise.  These groups have $23$ and $27$ conjugacy
-classes of $2$-subgroups, and $23+27+27+23=100$; accordingly the systems have $6$, $8$, $10$ and $12$ classes of
+classes of $2$-subgroups, and $23+27+27+23=100$; accordingly the systems have $6$, $8$, $10$ and $12$ $S$-classes of
 essential subgroups (two for a factor of type $1$, four for a factor of type $2$) in the numbers $23$, $27$, $27$, $23$.
 The computation identifies each of them with a product $\mathcal E_i\times\F_2$ or a diagonal system
 $(\mathcal E_i\times\F_2)_\triangle$, $i\in\{3,4\}$, where $\F_2$ runs through the $21$ systems on $(3^{1+2}_+)^2$
-\red{[to be confirmed by run\_known6.out]}; these $21$ are the fusion systems of the $21$ groups between $L\times L'$ and
-$\Aut(L)\wr2$ or $\Aut(L)\times\Aut(L')$ ($L\ne L'$ in $\{\PSL_3(3),{}^2F_4(2)'\}$), up to conjugacy, each of one
-(checked by computer).
+\red{[to be confirmed by run\_known6.out]}; these $21$ are the fusion systems of the groups $(L_1\times L_2).H$ with
+$L_i\in\{\PSL_3(3),{}^2F_4(2)'\}$ and $H$ a subgroup of $\Out(L_1\times L_2)$ (that is, of $2\wr2$ or of $2^2$) up to
+conjugacy, one system for each of these $21$ groups (checked by computer).
 \end{itemize}
 All $134$ systems are realizable: the first two by the groups named, the others by Proposition~\ref{p:products}, or
 directly as fusion systems of the groups $(G_1\times G_2\times G_3).H$ with $G_i\in\{\PSL_3(3),{}^2F_4(2)'\}$ and $H$ a
@@ -473,10 +478,10 @@ $2$-subgroup of $\Out(G_1\times G_2\times G_3)$ (and similarly for $3^{1+2}_+\ti
 $\PSL_3(9)$).
 
 \subsubsection{What is not covered}\label{3^9.notcovered}
-Theorem~\ref{Thmp^9} says nothing about the $1\,022\,837\,842$ groups of order $3^9$, rank $3$, $4$ or $5$ and
-$3$-class $3$ (Table~\ref{t:3^9scope}).  Their parents are the groups of order at most $3^8$ and $3$-class $2$, and
+Theorem~\ref{Thmp^9} says nothing about the $1\,022\,837\,842$ groups $S$ of order $3^9$ and $3$-class $3$ with
+$d(S)\in\{3,4,5\}$ (Table~\ref{t:3^9scope}).  Their parents are the groups of order at most $3^8$ and $3$-class $2$, and
 the groups themselves would first have to be computed; at the speed of Stage 1a on the families of $3$-class $4$
 (about \red{$0.3$} seconds per group) the tests alone would take about \red{ten} years of CPU time.  These families
 do contain groups which support such fusion systems, for example $(C_3\wr C_3)^2\times C_3$, a Sylow $3$-subgroup of
-$\Alt(21)$, of rank $5$ and $3$-class $3$; so Theorem~\ref{Thmp^9} does not list all groups of order $3^9$ which
+$\Alt(21)$, with $d(S)=5$ and $3$-class $3$; so Theorem~\ref{Thmp^9} does not list all groups of order $3^9$ which
 support saturated fusion systems with $O_3(\F)=1$ and $O^3(\F)=\F$.

@@ -6,7 +6,9 @@ Exactly three groups of order $3^9$ and $3$-class $2$ support
 saturated fusion systems $\F$ with $O_3(\F)=1$ and $O^3(\F)=\F$: $\mathrm{UT}_3(27)$, $3^{1+2}_+\times\mathrm{UT}_3(9)$
 and $(3^{1+2}_+)^3$.  Write $\mathcal E_1,\dots,\mathcal E_4$ for the fusion systems of $\PSL_3(3)$, ${}^2F_4(2)'$,
 $\Aut(\PSL_3(3))$ and ${}^2F_4(2)$ on $3^{1+2}_+$; then $\mathcal E_1$ and $\mathcal E_2$ are normal of index $2$ in
-$\mathcal E_3$ and $\mathcal E_4$, and $|\Gamma_{3'}(\mathcal E_i)|=1,1,2,2$.
+$\mathcal E_3$ and $\mathcal E_4$, and $|\Gamma_{3'}(\mathcal E_i)|=1,1,2,2$, where $\Gamma_{p'}(\F)$ is the group of
+\cite[Section I.7]{AschbacherKessarOliver2011} whose subgroups correspond to the saturated subsystems of $\F$ of index
+prime to $p$.
 \begin{itemize}
 \item $\mathrm{UT}_3(27)$ supports two systems, with essential subgroups the two elementary abelian subgroups $E$ of
 order $3^6$ and $\Out_\F(E)\cong\GL_2(27)$, and $|\Out_\F(S)|=26^2$ and $2\cdot 26^2$.  The fusion systems of
@@ -22,13 +24,13 @@ $\Gamma_{3'}(\F_j)\cong 2^2$.
 with $t_i\in\{1,2\}$, and $\F$ corresponds to a conjugacy class of $2$-subgroups $H$ of the group induced on it by its
 normalizer in $\Aut(S)$ modulo $\Aut_{O^{3'}(\F)}(S)$, which is $2\wr\Sym(3)\cong 2\times\Sym(4)$ if
 $t_1=t_2=t_3$ and $2\wr 2\times 2\cong \mathrm D_8\times 2$ otherwise.  These groups have $23$ and $27$ conjugacy
-classes of $2$-subgroups, and $23+27+27+23=100$; accordingly the systems have $6$, $8$, $10$ and $12$ classes of
+classes of $2$-subgroups, and $23+27+27+23=100$; accordingly the systems have $6$, $8$, $10$ and $12$ $S$-classes of
 essential subgroups (two for a factor of type $1$, four for a factor of type $2$) in the numbers $23$, $27$, $27$, $23$.
 The computation identifies each of them with a product $\mathcal E_i\times\F_2$ or a diagonal system
 $(\mathcal E_i\times\F_2)_\triangle$, $i\in\{3,4\}$, where $\F_2$ runs through the $21$ systems on $(3^{1+2}_+)^2$
-\red{[to be confirmed by run\_known6.out]}; these $21$ are the fusion systems of the $21$ groups between $L\times L'$ and
-$\Aut(L)\wr2$ or $\Aut(L)\times\Aut(L')$ ($L\ne L'$ in $\{\PSL_3(3),{}^2F_4(2)'\}$), up to conjugacy, each of one
-(checked by computer).
+\red{[to be confirmed by run\_known6.out]}; these $21$ are the fusion systems of the groups $(L_1\times L_2).H$ with
+$L_i\in\{\PSL_3(3),{}^2F_4(2)'\}$ and $H$ a subgroup of $\Out(L_1\times L_2)$ (that is, of $2\wr2$ or of $2^2$) up to
+conjugacy, one system for each of these $21$ groups (checked by computer).
 \end{itemize}
 All $134$ systems are realizable: the first two by the groups named, the others by Proposition~\ref{p:products}, or
 directly as fusion systems of the groups $(G_1\times G_2\times G_3).H$ with $G_i\in\{\PSL_3(3),{}^2F_4(2)'\}$ and $H$ a
