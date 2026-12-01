@@ -1,0 +1,72 @@
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+ripts/layer_closures.g:100
+    if IsBound( FS39_LAYER_FLAGLIFT ) and FS39_LAYER_FLAGLIFT = true and IsBou\
+nd( FS39_FlagLift ) then
+                                          ^^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+ripts/layer_closures.g:101
+        cls := FS39_FlagLift( Mbar, R, nat, Kbars, tb );
+               ^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/scripts/r3a_rule.g:86
+        r := FS39_CheapPlain( S );
+             ^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in scripts/stage2.g:94
+        if not IsBound( FS39_ProtoRecords ) or not IsList( FS39_ProtoRecords )\
+ then FS39_ProtoRecords := []; fi;
+                                                           ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in scripts/stage2.g:94
+        if not IsBound( FS39_ProtoRecords ) or not IsList( FS39_ProtoRecords )\
+ then FS39_ProtoRecords := []; fi;
+                                                                              \
+      ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in scripts/stage2.g:95
+        Add( FS39_ProtoRecords, r );
+             ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in scripts/stage2.g:284
+    FS39_PECRecord := []; FS39_ProtoRecord := fail; FS39_ProtoRecords := [];
+                                                    ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in scripts/stage2.g:300
+               and ForAny( FS39_PECRecord, x -> x.incomplete ) and IsList( FS3\
+9_ProtoRecords ) then
+                                                                           ^^^\
+^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in scripts/stage2.g:301
+                pr := First( Reversed( FS39_ProtoRecords ), r -> Length( r.aut\
+reps ) = Length( FS39_PECRecord ) and
+                                       ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in scripts/stage2.g:327
+            FS39_PECRecord := []; FS39_ProtoRecord := fail; FS39_ProtoRecords \
+:= [];
+                                                            ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in scripts/stage2.g:410
+    if IsBound( FS39_ProtoRecords ) and IsList( FS39_ProtoRecords ) then
+                                                ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in scripts/stage2.g:411
+        FS39_ProtoRecord := First( Reversed( FS39_ProtoRecords ), r -> Length(\
+ r.autreps ) = Length( pec ) and
+                                             ^^^^^^^^^^^^^^^^^
+#P Out(P) of order 618880985948160 (18400 ms)
+#P |R| = 531441 (18769 ms)
+#P 238 candidates in Gbar of order 1164533760 (60835 ms)
+#P 1 closures Kbar of orders [ 360 ] (61403 ms)
+#P Kbar of order 360: 729 complement classes, 48 reps (82552 ms)
+#P   lifted so far 1 (298750 ms)
+#P   lifted so far 1 (313068 ms)
+#P   lifted so far 1 (317206 ms)
+#P   lifted so far 1 (344726 ms)
+#P   lifted so far 1 (350801 ms)
+#P   lifted so far 1 (365052 ms)
+#P   lifted so far 1 (408120 ms)
+#P   lifted so far 1 (595040 ms)
+#P   lifted so far 1 (613354 ms)
+#P   lifted so far 1 (721152 ms)
+#P   lifted so far 1 (820380 ms)
+#P   lifted so far 1 (827906 ms)
+#P   lifted so far 1 (851108 ms)
+#P   lifted so far 1 (866765 ms)
+#P   lifted so far 1 (879019 ms)
+#P   lifted so far 1 (894338 ms)
+#P   lifted so far 1 (907953 ms)
+#P   lifted so far 1 (916246 ms)
+#P   lifted so far 1 (965854 ms)
