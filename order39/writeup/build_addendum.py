@@ -1,0 +1,132 @@
+#!/usr/bin/env python3
+"""Build writeup/addendum_v2_working.tex (and .bib): order38/addendum_v2/addendum_v2.tex with the groups of order 3^9.
+
+addendum_v2.tex is a short announcement since 23 November 2026: the theorems are in the introduction, the fusion
+systems are described in words in one section per order, and one paragraph describes the computation.  This script
+puts the 3^9 results into that form, from the drafts of this directory (which stay the sources):
+
+  intro39_draft.tex      the pieces of the introduction (scope, summary sentence, table heading, Theorem Thmp^9,
+                         the paragraph on the computation)
+  results39_draft.tex    the rows of the table of Theorem Thmp^9
+  r2c8_draft.tex, r3c5_draft.tex, r3c4_draft.tex, products39_draft.tex, pc2_known_draft.tex, scope39_draft.tex
+                         the subsections of the new Section s:3^9
+  bib39_draft.bib        the bibliography entries the 3^9 part adds
+
+The long draft order38/addendum_v2/order39.tex (with the method) is not input, as order57.tex and order76.tex.
+At the end of the campaign the working files replace addendum_v2.tex and addendum_v2.bib.
+
+    python3 writeup/build_addendum.py           (from order39/)
+"""
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ADD = os.path.normpath(os.path.join(HERE, '..', '..', 'order38', 'addendum_v2'))
+OUT = os.path.join(HERE, 'addendum_v2_working.tex')
+OUTBIB = os.path.join(HERE, 'addendum_v2_working.bib')
+
+
+def die(msg):
+    sys.exit('build_addendum.py: ' + msg)
+
+
+def read(name):
+    return open(os.path.join(HERE, name)).read()
+
+
+def nocomments(text):
+    keep = [l for l in text.split('\n') if not l.lstrip().startswith('%')]
+    return '\n'.join(keep).strip('\n') + '\n'
+
+
+def pieces(text):
+    """The pieces of intro39_draft.tex, separated by lines '%%% PIECE <name>'."""
+    res, name, buf = {}, None, []
+    for line in text.split('\n'):
+        m = re.match(r'%%% PIECE (\S+)', line)
+        if m:
+            if name:
+                res[name] = '\n'.join(buf).strip('\n')
+            name, buf = m.group(1), []
+        elif name:
+            buf.append(line)
+    if name:
+        res[name] = '\n'.join(buf).strip('\n')
+    return res
+
+
+def replace_once(s, old, new, what):
+    n = s.count(old)
+    if n != 1:
+        die('%s: anchor found %d times' % (what, n))
+    return s.replace(old, new)
+
+
+def table_rows():
+    """The rows of the table in results39_draft.tex (between the heading row and the closing \\hline)."""
+    lines = read('results39_draft.tex').split('\n')
+    i = next(k for k, l in enumerate(lines) if l.startswith('group &'))
+    j = next(k for k in range(i + 1, len(lines)) if lines[k].strip() == '\\hline')
+    rows = [l for l in lines[i + 1:j] if l.strip() and not l.lstrip().startswith('%')]
+    if len(rows) < 18:
+        die('only %d table rows' % len(rows))
+    return '\n'.join(rows)
+
+
+def subsection(name):
+    """A per-group draft as a subsection of Section s:3^9."""
+    t = nocomments(read(name))
+    return t.replace('\\subsubsection{', '\\subsection{')
+
+
+s = open(os.path.join(ADD, 'addendum_v2.tex')).read()
+p = pieces(read('intro39_draft.tex'))
+
+# Macros the 3^9 text needs.
+if '\\newcommand{\\PGU}' not in s:
+    s = replace_once(s, '\\newcommand{\\PGL}{\\operatorname{PGL}}',
+                     '\\newcommand{\\PGL}{\\operatorname{PGL}}\n\\newcommand{\\PGU}{\\operatorname{PGU}}', 'macro PGU')
+
+# The introduction.
+s = replace_once(s, 'Using a GAP implementation written by Claude (Anthropic), this addendum treats the groups of order '
+                    '$3^8$, $5^7$ and $7^6$.', p['scope'], 'scope sentence')
+s = replace_once(s, 'The results are summarized in Theorems~\\ref{Thmp^8}, \\ref{Thmp^7} and~\\ref{Thmp^6} below and '
+                    'described in Sections~\\ref{s:3^8}, \\ref{s:5^7} and~\\ref{s:7^6}.', p['summary'], 'summary sentence')
+i = s.index('\\item \\textit{group $\\#$}:')
+j = s.index('\n', i)
+s = s[:i] + p['groupnumber'] + s[j:]
+theorem = p['theorem'].replace('%%% ROWS', table_rows())
+i = s.index('\\label{Thmp^8}')
+j = s.index('\\end{Thm}', i) + len('\\end{Thm}')
+s = s[:j] + '\n\n' + theorem + s[j:]
+anchor = '\\subsection*{Acknowledgement}'
+s = replace_once(s, anchor, p['computation'] + '\n\n' + anchor, 'computation paragraph')
+
+# The section on the groups of order 3^9, before the one on 5^7.
+src39 = open(os.path.join(ADD, 'order39.tex')).read()
+i = src39.index('\\begin{table}[H]', src39.index('\\section{Groups of order $3^9$}'))
+j = src39.index('\\end{table}', i) + len('\\end{table}')
+scope_table = src39[i:j]
+section = ['\\section{Groups of order $3^9$}\\label{s:3^9}',
+           'Table~\\ref{t:3^9scope} gives the numbers of groups of order $3^9$ by rank and $3$-class. The families in '
+           'bold face were treated by the computation, and the groups of $3$-class $2$ by the reduction described in '
+           'the introduction followed by the computation; Theorem~\\ref{Thmp^9} lists the groups with fusion systems. '
+           'The other three families, of $3$-class $3$ and rank $3$, $4$ and $5$, are discussed at the end of this '
+           'section.',
+           scope_table.replace('bold: treated by the computation; $3$-class $2$: Section~\\ref{s:3^9pc2}',
+                               'bold: treated by the computation')
+                      .replace('\\renewcommand{\\arraystretch}{1.2}',
+                               '\\small\\setlength{\\tabcolsep}{3pt}\\renewcommand{\\arraystretch}{1.2}'),
+           'Table~\\ref{t:3^9groups} gives the parents of the groups of Theorem~\\ref{Thmp^9} and some of their '
+           'invariants.',
+           nocomments(read('parents39_draft.tex')),
+           subsection('r2c8_draft.tex'), subsection('r3c5_draft.tex'), subsection('r3c4_draft.tex'),
+           subsection('products39_draft.tex'), subsection('pc2_known_draft.tex'), subsection('scope39_draft.tex')]
+anchor = '\\section{Groups of order $5^7$}'
+s = replace_once(s, anchor, '\n\n'.join(section) + '\n\n' + anchor, 'section s:3^9')
+
+open(OUT, 'w').write(s)
+bib = open(os.path.join(ADD, 'addendum_v2.bib')).read().rstrip('\n') + '\n\n' + nocomments(read('bib39_draft.bib'))
+open(OUTBIB, 'w').write(bib)
+print('wrote', OUT, '(%d bytes, %d \\red) and' % (len(s), s.count('\\red{')), OUTBIB)
