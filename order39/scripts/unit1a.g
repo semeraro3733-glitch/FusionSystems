@@ -20,13 +20,28 @@ LoadPackage( "anupq", false );
 Read( FS39_Path( "data/grps39_class_matrix.g" ) );
 
 FS39_UnitDescCache := rec( key := fail, desc := fail );
+# The descendants of a parent, by age: the groups from PqDescendants, or, for a parent whose descendants are stored
+# (data/descendants/<order>_<id>.txt.gz, lines age;code, written by scripts/gen_descendants_stream.g for the parents
+# with too many descendants to hold in memory, 1 December 2026), their codes; FS39_DescCode gives the code either way.
+FS39_DescCode := function( g ) if IsInt( g ) then return g; fi; return CodePcGroup( g ); end;
 FS39_ParentDescendants := function( x )
-    local key, P, desc;
+    local key, P, desc, f, line, w;
     key := Concatenation( String( x[1] ), "_", String( x[2] ) );
     if FS39_UnitDescCache.key = key then return FS39_UnitDescCache.desc; fi;
     FS39_UnitDescCache.desc := fail;
-    P := SmallGroup( x[1], x[2] );
-    desc := PqDescendants( P : StepSize := 9 - LogInt( x[1], 3 ) );
+    f := FS39_Path( "data/descendants/", String( x[1] ), "_", String( x[2] ), ".txt.gz" );
+    if IsReadableFile( f ) then
+        desc := [];
+        for line in SplitString( StringFile( f ), "\n" ) do
+            if Length( line ) = 0 or StartsWith( line, "DONE" ) then continue; fi;
+            w := SplitString( line, ";" );
+            desc[ Int( w[1] ) ] := Int( w[2] );
+        od;
+        if not IsDenseList( desc ) then Error( "FS39_ParentDescendants: ", f, " has gaps" ); fi;
+    else
+        P := SmallGroup( x[1], x[2] );
+        desc := PqDescendants( P : StepSize := 9 - LogInt( x[1], 3 ) );
+    fi;
     if Length( desc ) <> x[3] then
         Error( "FS39_ParentDescendants: ", x[1], "#", x[2], " has ", Length( desc ), " descendants of order 3^9, expected ", x[3] );
     fi;
@@ -58,7 +73,7 @@ FS39_RunUnit := function( r, c, segs, outfile, codesfile )
             if idx in done then continue; fi;
             if IsBound( FS39_UnitCurFile ) then PrintTo( FS39_UnitCurFile, "S ", idx, "\n" ); fi;
             G := desc[age];
-            code := CodePcGroup( G );
+            code := FS39_DescCode( G );
             S := PcGroupCode( code, FS39_ORDER );
             t := Runtime();
             ok := Size( S ) = FS39_ORDER and RankPGroup( S ) = r and PClassPGroup( S ) = c;
