@@ -1,0 +1,19 @@
+Sectional ranks of the groups of order 3^9 with systems (1 December 2026), the column "rank" of the table of Theorem
+Thmp^9 (writeup/results39_draft.tex).  Sources: sectional39.out (depth-first search through maximal subgroups,
+IdGroup dedup up to 3^6; the search for UT_3(27) ran out of 3 GB), sectional_ut327.out (UT_3(27) from its
+commutator form), and for direct products the sum over the factors.
+
+r2c8.3          2
+r3c5.39817      6   (3-rank 5)
+r3c5.61011      6
+r3c5.115488     4   = (C9 wr C3) x C9: 3 + 1
+r3c4.116444     4
+r3c4.124374     4
+r4c5.23618..23640   4   = 3^{1+2}_+ x M_k: 2 + 2 (k = 95, 97, 98, 99, 100)
+r4c4.6980491    5   = W x B: 3 + 2
+r4c4.6981759    4   = X x B: 2 + 2
+r4c4.6984357    4   = Y x B: 2 + 2
+r6c3.52310      7   = 3^{1+2}_+ x 729#479: 2 + 5
+UT_3(27)        6
+3^{1+2}_+ x UT_3(9)   6 = 2 + 4
+(3^{1+2}_+)^3   6   = 2 + 2 + 2
