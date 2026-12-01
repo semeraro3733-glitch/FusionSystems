@@ -588,17 +588,17 @@ of order $3$ on its $4$-dimensional module), and since $H^1(\SL_2(9),O_3(\Out(E)
 on a decomposition $3^{1+2}_+\times3^4$, which is impossible because $[x,s]\notin Z$ for $s\notin E$.
 \end{proof}
 
-So the Stage~1a candidates $\Phi$, those not containing $\Phi$, and those of the form $\langle x\rangle\Phi$ in the
-lemma are removed.  If none remains, $S$ is normal in every saturated fusion system on $S$.  If one remains, $E$, then
-every essential subgroup is $\F$-conjugate to $E$ (the candidates of Stage~1a represent the $\F$-classes of essential
-subgroups \cite[Theorem~3.6]{Gautam}), hence, $E$ being normal in $S$, the image of $E$ under an element of $\Aut_\F(S)$;
-so $E$ is normal in $\F$ when it is characteristic in $S$, which is tested with generators of $\Aut(S)$.  A group is
-also rejected when no remaining candidate can move $\Phi$, that is, when no remaining candidate is a maximal subgroup
-containing a good element or an elementary abelian $\langle x\rangle\Phi$ (Lemma~\ref{l:122moves}).  On a random
-sample of $402$ of the $724\,379$ groups, Stage~1a rejects $3$, no candidate remains for $376$, a single
-characteristic one remains for $22$, and one group is kept, so about $0.25\%$ of the groups reach Stage~2.  (In an
-earlier version of the rules, without Lemma~\ref{l:122more} for $\Phi$ and for the abelian candidates, $45$ of the
-$402$ were kept, and Stage~2 found no fusion system on any of them.)
+So every essential subgroup lies strictly between $\Phi$ and $S$, and the $26$ subgroups between them, without those
+of the form $\langle x\rangle\Phi$ in the lemma, form a complete list of candidates, closed under $\Aut(S)$; it replaces
+the candidates of \cite[Theorem~3.6]{Gautam} in Stage~1a, so that the rejection rules of Stage~1a (a characteristic
+subgroup of $S$ contained in every candidate and invariant under its automorphisms; a single candidate) apply to it as
+they stand.  By Lemma~\ref{l:122moves}, an essential subgroup which does not leave $\Phi$ invariant is a maximal
+subgroup containing a good element or an elementary abelian $\langle x\rangle\Phi$ with $x$ good; so these few
+subgroups are tested first, and if none of them passes the tests of Stage~1a, $\Phi$ is normal in every saturated
+fusion system on $S$.  On a random sample of $402$ of the $724\,379$ groups, every group is rejected (at about
+$0.2$ seconds per group), $379$ of them already by this first test.  (With the candidates of Gautam's theorem and the
+rules applied afterwards, $45$ of the $402$ groups were kept in an earlier version, and Stage~2 found no fusion system
+on any of them.)
 
 Result: \red{of the $724\,379$ groups, $N_1$ survive Stage 1a and this rule, and Stage~2 finds $N_2$ fusion systems}.
 
