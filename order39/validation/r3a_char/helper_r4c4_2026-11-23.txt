@@ -95,3 +95,16 @@ validation/r3a_char/r4c4_1a.txt: 0 characteristic, 0 NOT characteristic, 0 not R
 # 1506324 1520502 1520508 1520514: all R3a;characteristic;729;27;1a (1.3-4.2 s each).  Rechecked here with the
 # fixed r3a_check.g (groups regenerated from their parents): see the line below.
 # rechecked here (1 Dec 2026, 07:20 UTC, fixed scripts/r3a_check.g, groups regenerated from their parents): all 43 R3a;characteristic;729;27;1a (1.7-7.4 s each under load)
+# round 22 (helper C, report seq=23, 15:31 UTC on 1 Dec 2026; scripts/r3a_units.sh 4 4 with the fixed r3a_check.g of 2a4dfaa8)
+r4c4: (R3a) in Stage 1a 11 groups (0 to check), at the start of Stage 2 22 groups (0 to check)
+validation/r3a_char/r4c4_1a.txt: 11 characteristic, 0 NOT characteristic, 0 not R3a now (0 survive), 0 errors
+validation/r3a_char/r4c4_2.txt: 22 characteristic, 0 NOT characteristic, 0 not R3a now (0 survive), 0 errors
+# (lines without ";R3a;characteristic;": none)
+# round 22 (helper B, report seq=22, 15:31 UTC on 1 Dec 2026; fixed r3a_check.g of 2a4dfaa8): all 77 groups of B's
+# range rejected by (R3a) in Stage 1a so far are characteristic: the 43 of u496-u507 and the 3 of u530 (checked about
+# 07:30 UTC) and 31 new ones in u531, u533, u534, u535, u537, u539, u547, u548 (checked 15:31-15:33 UTC, 1.3-4.3 s
+# each); 0 NOT characteristic, 0 "not R3a now", no new errors; no (R3a) rejection in u549-u604.  The 43 "<idx>;error;0"
+# lines of 06:51 UTC stay at the top of B's append-only validation/r3a_char/r4c4_1a.txt; each of those indices has a
+# later characteristic line.
+# round 22 (helper A, r4c4 report seq=2, 15:31 UTC on 1 Dec 2026): 0 (R3a) lines in all 173 units done (u1828-u2000),
+# no Stage 2 run: nothing to check.
