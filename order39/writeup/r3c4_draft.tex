@@ -13,11 +13,15 @@ $(L\times L).\langle(d,d)\rangle.H$ for $H=\langle(g,g)\rangle$, $\langle(g,g)t\
 Sylow $3$-subgroup is r3c4.116444 (computed: the fusion systems of these groups are isomorphic to the stored ones).
 
 The system on r3c4.124374, with $|\Out_\F(S)|=8$ and one $\F$-class of two $S$-classes of essential subgroups with
-$\Out_\F(E)\cong 2\times\SL_2(3)$, is exotic.  Indeed, if $G$ realizes it with $O_{3'}(G)=1$, then $O_3(G)=1$ and
-$S\cap E(G)$ is $S$ or $T$.  In the first case the indecomposable group $S$ would be a Sylow $3$-subgroup of a simple
-group, but no simple group has such a Sylow subgroup.  In the second case, as $Y$ is indecomposable and no simple group
-has a Sylow $3$-subgroup isomorphic to $Y\times Y$, $E(G)=L_1\times L_2$ with simple $L_i$ with Sylow subgroups $Y$
-(a component of order prime to $3$ would lie in $O_{3'}(G)=1$),
-so $L_i\cong\PSL_3(q_i)$ or $\PSU_3(q_i)$ with $3^2\,\|\,q_i\mp1$, and, as $O^3(\F)=\F$, an element of $S\setminus T$ induces
-a diagonal automorphism of order $3$ on each $L_i$; but then $S$ is isomorphic to r3c4.116444 (checked by computer for
-$\PSL_3(19)$, $\PSU_3(17)$ and both signs), a contradiction.
+$\Out_\F(E)\cong 2\times\SL_2(3)$, is realizable as well, but not by diagonal automorphisms alone: the Sylow
+$3$-subgroups of all groups $(L_1\times L_2).\langle(d_1,d_2)\rangle$ with $L_i\cong\PSL_3(19)$ or $\PSU_3(17)$ and
+diagonal automorphisms $d_i$ are isomorphic to r3c4.116444.  Let $L=\PSU_3(8)$, so that $3^2\,\|\,8+1$, let $\varphi$
+be the field automorphism of order $3$ induced by $x\mapsto x^4$ on $\mathbb F_{64}$, $d$ a diagonal automorphism of
+order $3$ modulo $\Inn(L)$, and $t$ the interchange of the factors of $L\times L$.  As $\varphi$ is central in
+$\Out(L)$, $t$ inverts $\sigma=(\varphi d,\varphi^{-1}d^{-1})$ modulo $L\times L$, so
+$G=(L\times L)\langle\sigma,t\rangle\cong(L\times L).\Sym(3)$ has $O^3(G)=G$.  The Sylow $3$-subgroup of $G$ is
+r3c4.124374, and its fusion system is isomorphic to the stored one (computed on $2\times 513$ points; the same holds for
+$L=\PSL_3(64)$, on $2\times 4161$ points).  The $3$-fusion systems of $\PSL_3(19)$, $\PSU_3(17)$, $\PSL_3(64)$ and
+$\PSU_3(8)$ are isomorphic \cite{BMO2012}, but only the last two have field automorphisms of order $3$.  As only the
+interchange of the factors inverts $\sigma$, r3c4.124374 supports one system, while on r3c4.116444 the graph
+automorphisms $(g,g)$ also invert $(d,d)$, which gives three.

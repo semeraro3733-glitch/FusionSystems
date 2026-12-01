@@ -1,0 +1,19 @@
+pc generators of S are the images of a..i: true
+transported: saturated true, O_3(F) = 1: true, O^3(F) = F: true
+|Out_F(S)| = 8 (D8); essentials: 3^6 (|Z|=27, cl 3, exp 9) #481 [2 S-class(es), N:E=3, Out_F(E) = C2 x SL(2,3) of order 48]
+Z(S) = <h, i>
+S' = Phi(S) = <d, e, f, g>, Phi(S) = S': true
+lower central series: [ "a,b,c", "d,e,f,g", "f,g,h,i", "h,i", "" ]
+maximal subgroups isomorphic to Y x Y (Y = SmallGroup(81,9)): 1
+  T = <b, c, d, e>; direct factors: [ "ch^2i,eh^2i", "b^2cf^2g,d^2ef^2g" ]
+essential subgroup 1: E = <b, c, i, de^2>, order 3^6, IdGroup [ 729, 481 ], Z(E) = <c, h, i>, E <= T: true, |N_S(E):E| = 3
+   |Aut_F(E)| = 1296 = |Inn(E)| * 48
+   S-conjugates of the other essential subgroups: [ true ]
+F-conjugate essential subgroups: true
+|Aut_F(S)| = |Inn(S)| * 8
+an element outside T: a; order of a: 9; elements of order 3 outside T: 0 of 13122
+DONE
+E2 = <c, i, bc, ef^2> (image of E1 under an element of Aut_F(S)), E1 ~_S E2: false
+E1: |O^{3'}(Aut_F(E)) : Inn(E)| = 24, Q in Syl_2 of it: Q8; V = [E,Q] = <c, h> of order 9, elementary abelian: true; C_E(Q) = <b^2c, d^2eh> = SmallGroup[ 81, 9 ]; E = V x C_E(Q): true
+E2: |O^{3'}(Aut_F(E)) : Inn(E)| = 24, Q in Syl_2 of it: Q8; V = [E,Q] = <b^2c, h^2i> of order 9, elementary abelian: true; C_E(Q) = <c, e> = SmallGroup[ 81, 9 ]; E = V x C_E(Q): true
+DONE2

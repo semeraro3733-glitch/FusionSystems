@@ -1,0 +1,9 @@
+stored systems on r3c4.124374: 1; saturated: [ true ]
+G = (PSU_3(8) x PSU_3(8)).<sigma>.<t> on 1026 points: |G : PSU_3(8)^2| = 6, |G| = 182542709293056
+G/(L x L) = S3 (L x L perfect, so O^3(G) = G iff G/(L x L) has no quotient of order 3)
+|S| = 3^9
+39 S-classes of proto-essential subgroups, 6 essential (61372 ms)
+saturated: true; O_3(F) = 1: true; O^3(F) = F: true
+|Out_F(S)| = 8 (D8); essentials: 3^7 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x SL(2,3) of order 48]; 3^7 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x SL(2,3) of order 48]; 3^7 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x SL(2,3) of order 48]
+S: rank 5, 3-class 3, class 3, exponent 9, |Z| = 9, ~ r3c4.124374: false
+DONE
