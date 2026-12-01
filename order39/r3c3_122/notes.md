@@ -219,3 +219,10 @@ Unit 1 (the plane D', 198 groups, all kept by the old rules; check_u1_conservati
 r3c3_122/unit122.g (check_u1_direct/u1.txt.gz): all 198 rejected (113 by the mover-first test, 59 by (R3') with W of
 order 729, 2187 or 6561, 10 by (R3a), ...), 1.0 s per group (this unit is the heaviest kind; the random sample took
 0.2 s per group).  Estimate for the 724 379 groups: about 60 CPU-hours.
+Cross-checks against the plain pipeline (1 December 2026, 21:30 UTC).  The 45 Stage 2 runs of sample_stage2_lemma8.txt
+(0 systems) used only Lemma 8: their candidates still included Phi and the abelian <y> C_Phi(y), so they do not depend
+on Lemmas 4' and 9.  For a unit with A = D (x1 centralizes Phi; units 1201-1216, 2271 groups, rejected by (R3) or (R3')
+with W of order 3^7) the plain pipeline is too large: on the first group of unit 1207, FS38_Cheap with the candidates of
+[Gautam] keeps [6561, 2187, 729, 729, 729] (pattern32 removes the one of order 2187), and FS39_Stage2 reached the 6 GB
+limit after about 25 minutes (work/q122test/plain_check*); not pursued.  r3c3_122/codes_of_unit.g lists the codes of a
+unit for such checks.
