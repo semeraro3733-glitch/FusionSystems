@@ -1,0 +1,105 @@
+SmallGroup(2187,1286) has 34015 immediate descendants of order 3^9 (anupq)
+
+r3c4.124374 = descendant 7940 of SmallGroup(2187,1286); code 26786984046675549817127557133730070943631723090530747057866296000047078268601253657
+  same code as anupq's descendant 7940: true
+  order 3^9, d(S) = 3, 3-class 4, nilpotency class 4, exponent 9, |Z(S)| = 9, |S'| = 729, S/S' = [ 3, 3, 3 ]
+  relative orders [ 3, 3, 3, 3, 3, 3, 3, 3, 3 ]
+  power relations:
+    a1^3 = a6^2*a7*a8*a9
+    a2^3 = 1
+    a3^3 = 1
+    a4^3 = a9^2
+    a5^3 = a8^2
+    a6^3 = 1
+    a7^3 = 1
+    a8^3 = 1
+    a9^3 = 1
+  non-trivial commutator relations ([x,y] = x^-1 y^-1 x y; all other pairs commute):
+    [a2,a1] = a4
+    [a3,a1] = a5
+    [a4,a1] = a6
+    [a5,a1] = a6*a8^2*a9
+    [a6,a1] = a8
+    [a7,a1] = a8
+    [a4,a2] = a7
+    [a5,a2] = a6*a8*a9
+    [a6,a2] = a8
+    [a7,a2] = a9
+    [a4,a3] = a6*a8*a9
+    [a5,a3] = a6*a8*a9
+    [a6,a3] = a8
+    [a7,a3] = a8
+  Magma:
+    G<a1,a2,a3,a4,a5,a6,a7,a8,a9> := PolycyclicGroup< a1,a2,a3,a4,a5,a6,a7,a8,a9 |
+      a1^3 = a6^2*a7*a8*a9,
+      a4^3 = a9^2,
+      a5^3 = a8^2,
+      a2^a1 = a2*a4,
+      a3^a1 = a3*a5,
+      a4^a1 = a4*a6,
+      a5^a1 = a5*a6*a8^2*a9,
+      a6^a1 = a6*a8,
+      a7^a1 = a7*a8,
+      a4^a2 = a4*a7,
+      a5^a2 = a5*a6*a8*a9,
+      a6^a2 = a6*a8,
+      a7^a2 = a7*a9,
+      a4^a3 = a4*a6*a8*a9,
+      a5^a3 = a5*a6*a8*a9,
+      a6^a3 = a6*a8,
+      a7^a3 = a7*a8 >;
+  GAP:  S := PcGroupCode( 26786984046675549817127557133730070943631723090530747057866296000047078268601253657, 3^9 );
+  check: the printed relations define a group of order 19683 with the same code: true
+
+r3c4.116444 = descendant 10 of SmallGroup(2187,1286); code 26786983954486368319606936568217225296624744899284110052760252910017800918311780121
+  same code as anupq's descendant 10: true
+  order 3^9, d(S) = 3, 3-class 4, nilpotency class 4, exponent 9, |Z(S)| = 9, |S'| = 729, S/S' = [ 3, 3, 3 ]
+  relative orders [ 3, 3, 3, 3, 3, 3, 3, 3, 3 ]
+  power relations:
+    a1^3 = a6^2*a7*a8*a9^2
+    a2^3 = 1
+    a3^3 = 1
+    a4^3 = a9^2
+    a5^3 = a8^2
+    a6^3 = 1
+    a7^3 = 1
+    a8^3 = 1
+    a9^3 = 1
+  non-trivial commutator relations ([x,y] = x^-1 y^-1 x y; all other pairs commute):
+    [a2,a1] = a4
+    [a3,a1] = a5
+    [a4,a1] = a6
+    [a5,a1] = a6
+    [a6,a1] = a8
+    [a7,a1] = a8
+    [a4,a2] = a7
+    [a5,a2] = a6
+    [a6,a2] = a8
+    [a7,a2] = a9
+    [a4,a3] = a6
+    [a5,a3] = a6
+    [a6,a3] = a8
+    [a7,a3] = a8
+  Magma:
+    G<a1,a2,a3,a4,a5,a6,a7,a8,a9> := PolycyclicGroup< a1,a2,a3,a4,a5,a6,a7,a8,a9 |
+      a1^3 = a6^2*a7*a8*a9^2,
+      a4^3 = a9^2,
+      a5^3 = a8^2,
+      a2^a1 = a2*a4,
+      a3^a1 = a3*a5,
+      a4^a1 = a4*a6,
+      a5^a1 = a5*a6,
+      a6^a1 = a6*a8,
+      a7^a1 = a7*a8,
+      a4^a2 = a4*a7,
+      a5^a2 = a5*a6,
+      a6^a2 = a6*a8,
+      a7^a2 = a7*a9,
+      a4^a3 = a4*a6,
+      a5^a3 = a5*a6,
+      a6^a3 = a6*a8,
+      a7^a3 = a7*a8 >;
+  GAP:  S := PcGroupCode( 26786983954486368319606936568217225296624744899284110052760252910017800918311780121, 3^9 );
+  check: the printed relations define a group of order 19683 with the same code: true
+
+DONE

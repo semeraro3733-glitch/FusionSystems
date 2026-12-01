@@ -8,6 +8,13 @@ survivors, 2463 Stage 1b survivors, 2463 Stage 2 results), and these are its onl
   (`logs/stage2_r3c4.116444_result.log`, `logs/stage2_r3c4.124374_result.log`, `data/systems/r3c4.116444.g`, `.124374.g`).
   Again with the random seed 2 (`seed2.g`, `seed2_result.txt`): the same numbers of systems and the same descriptions.
 
+## Presentations (`presentation.g`, `presentation.out`)
+
+Power-commutator presentations of both groups in GAP and Magma syntax (generators a1, a2, a3; a4 = [a2,a1],
+a5 = [a3,a1], a6 = [a4,a1], a7 = [a4,a2], a8 = [a6,a1], a9 = [a7,a2]). The codes agree with a fresh anupq
+generation of the descendants 10 and 7940 of SmallGroup(2187,1286), and the printed relations define the same groups
+(checked by rebuilding them).
+
 ## The systems
 
 All essential subgroups are isomorphic to E = SmallGroup(729,481) = C3 x C3 x Y, where Y = SmallGroup(81,9) is a Sylow
