@@ -226,6 +226,36 @@ def main():
         if inc: txt += ', %d incomplete' % inc
         out.append('')
         out.append(txt + '.')
+    # the reduced descendants of 3^6#122 in r3c3 (r3c3_122/notes.md; r3c3_122/run122.sh, units = the 1216 lines of
+    # r3c3_122/worbits.txt; Stage 1a lines in data/stage1a/q122/u<i>.txt.gz, survivors' codes u<i>_codes.txt, Stage 2
+    # lines q122.<idx>;k;ms;... in data/stage2/q122/u<i>.txt)
+    q1 = os.path.join(d, 'data', 'stage1a', 'q122')
+    if os.path.isdir(q1):
+        import gzip
+        nunits = ngroups = nsurv = nerr = 0
+        for f in glob.glob(os.path.join(q1, 'u*.txt.gz')):
+            nunits += 1
+            for l in gzip.open(f, 'rt'):
+                w = l.rstrip('\n').split(';')
+                if len(w) < 3: continue
+                ngroups += 1
+                if w[2] == 'survive': nsurv += 1
+                elif w[2] == 'error': nerr += 1
+        n2 = k2 = inc2 = 0; withsys2 = []
+        for f in glob.glob(os.path.join(d, 'data', 'stage2', 'q122', 'u*.txt')):
+            for l in open(f):
+                w = l.rstrip('\n').split(';')
+                if len(w) < 2: continue
+                n2 += 1
+                if w[1] != '0': k2 += int(w[1]); withsys2.append(w[0])
+                if l.rstrip('\n').endswith(';INCOMPLETE'): inc2 += 1
+        txt = ('Family `q122` (the 724 379 reduced descendants of 3^6#122 in r3c3, `r3c3_122/notes.md`): Stage 1a %d of 1216 units done '
+               '(%d groups), %d survive' % (nunits, ngroups, nsurv))
+        if nerr: txt += ' (%d errors)' % nerr
+        if n2: txt += '; Stage 2 %d done, %s' % (n2, ('%d systems on %s' % (k2, ', '.join(withsys2))) if k2 else 'no systems')
+        if inc2: txt += ', %d incomplete' % inc2
+        out.append('')
+        out.append(txt + '.')
     # the fibre products of p-class 2 (pclass2/notes.md, Lemma 8)
     fd = os.path.join(d, 'pclass2', 'fibre')
     if os.path.isdir(fd):
