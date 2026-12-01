@@ -37,3 +37,12 @@ Open numbers for the final text:
   (pc2fibre.1757) (`pclass2/fibre/pc2fibre_isomorphic.txt`); 784 - 50 - 3 = 731. The systems of 3-class 2 are
   those of UT_3(27) (2), known.5 (32) and known.6 (100), `validation/pclass2_known/`; draft text in
   `pc2_known_draft.tex`.
+* Bibliography entries the 3^9 section needs and `order38/addendum_v2/addendum_v2.bib` lacks (checked 1 December):
+  GRPS39, OBrien1990, LandazuriSeitz, CTblLib (the GAP character table library, for the class counts of
+  `validation/known_realize/classes*.g`), OliverRuiz, ATLASv3 (the online ATLAS of Group Representations, version 3,
+  for the permutation representations of `validation/known_realize/`; the AtlasRep package), vanBeek (Sylow 3-subgroup
+  of Co_1), Malle (maximal subgroups of 2F4(q), for r2c8.3). Present: Oliver2014, craven2017reduced,
+  DiazRuizViruel2007, ATLAS, PS.
+* Realizability, final state (1 December): every group except (3^{1+2}_+)^3 is settled (`writeup/results39_draft.tex`,
+  comments); for (3^{1+2}_+)^3 the identification `validation/pclass2_known/run_known6.g` is running, and the 21 systems
+  on (3^{1+2}_+)^2 are group fusion systems (`s2_realize.out`), so the 100 are realizable once identified.
