@@ -226,3 +226,13 @@ with W of order 3^7) the plain pipeline is too large: on the first group of unit
 [Gautam] keeps [6561, 2187, 729, 729, 729] (pattern32 removes the one of order 2187), and FS39_Stage2 reached the 6 GB
 limit after about 25 minutes (work/q122test/plain_check*); not pursued.  r3c3_122/codes_of_unit.g lists the codes of a
 unit for such checks.
+
+## Result (2 December 2026, 11:06 UTC; r3c3_122/final_count.out)
+All 1216 units done: 724 379 groups (as enumerated), 144 Stage 1a survivors, 0 errors (Stage 1a 31.9 CPU-hours, about
+11 hours on one to four cores, 1 December 20:24 UTC to 2 December 11:06 UTC); Stage 2 of the 144: 0 systems, none
+incomplete (2226 s in all).  Stage 1a reasons: 680 172 by the mover-first test (T122), 43 222 by (R3)/(R3') with a
+characteristic subgroup of order 3, 9, 729, 2187 or 6561, 1477 by (R3a) (complete candidate list, so no characteristic
+check is needed; the wrapper did it anyway).  (Unit 1216 was run on 1 December, 17:33 UTC, with the old Stage 1a
+(FS38_Cheap and T122): 22 groups, all rejected.)
+Conclusion: none of the 87 994 384 descendants of 3^6#122 of order 3^9 carries a saturated fusion system F with
+O_3(F) = 1 (Theorem: such an S has a good element, so it is among the 724 379 groups up to isomorphism).
