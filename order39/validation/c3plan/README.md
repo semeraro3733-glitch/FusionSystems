@@ -62,6 +62,28 @@ W = U meet N; E an essential subgroup of a saturated fusion system on S (every a
   (P_2(E) < Z, a condition on W only), is not selective: the maximal and index-9 candidates have |P_2(E)| <= 9.
 * `c3pre.g`, `c3pre_test.g`, `c3pre_729_425.out`: a pre-test from (A), (B), (D) and (R3) for the
   subgroups Z and Phi rejects about half of the descendants of 729#425, but costs as much time as Stage 1a itself
-  (0.6-1.0 s per group against 0.5-1.3 s), so it gains nothing and is not used.
+  (0.6-1.0 s per group against 0.5-1.3 s), so it gains nothing and is not used.  `c3pre_r6c3.out` (finished
+  13:26 UTC): on the 2414 Stage 1a survivors of r6c3 it keeps r6c3.52310 (20 systems) and rejects 2 groups, both of
+  them already rejected by Stage 1b (1.2 s per group); consistent with the lemmas, and of no use after Stage 1a.
 So no reduction of the kind found for 3^6#122 is in sight for the large parents with these tools, and r4c3 with
 |P_2(S)| >= 9 and r5c3 stay outside the computation.
+
+## A pre-test for |P_2(S)| = 3 through the subgroup that moves P_2(S) (2 December 2026, 13:44 UTC)
+`zpre.g` (lemma and proof in its header): if |P_2(S)| = 3 and F is saturated on S with O_3(F) = 1, some F-essential
+subgroup E moves Z = P_2(S), so E has 3-class at most 2 (P_2(E) <= Z is characteristic in E) and Z is not
+characteristic in E; both properties are invariant under S-conjugation, so some Stage 1a candidate with them must pass
+the tests for candidates.  FS39_ZMoverPre runs Stage 1a with the candidates restricted in this way and rejects only on
+"no candidate essential subgroup".
+* `zpre_speed.g` MODE "known", `zpre_known.out`: r6c3.52310 (|P_2(S)| = 3, 20 systems) is kept; all 1523 Stage 1b
+  survivors of r6c3 have |P_2(S)| = 3, and none is rejected by the pre-test.
+* `zpre_sample_r5.txt`: 60 random groups of r5c3 with |P_2(S)| = 3 (12 parents of order 3^8 chosen with probability
+  proportional to their number of descendants, all with 78 732 descendants; 5 descendants each, streamed with
+  scripts/gen_descendants_stream.g).  `zpre_full_r5.out`, `zpre_pre_r5.out`: Stage 1a rejects all 60 ("no candidate
+  essential subgroup"), 0.45 s per group; the pre-test also rejects all 60, in the same time (1611 of the 4061
+  candidates have 3-class at most 2).
+* `zpre_prof.g`: the Stage 1a timers on these 60 groups: candidates 39%, tests through characteristic series 37% (164
+  candidates of order > 3^6, all rejected there), Frattini tests 16%, type 7%.  The candidates that reach the
+  expensive tests are those with a large Frattini quotient, which have 3-class at most 2 anyway, so the restriction
+  saves nothing.
+So r5c3 with |P_2(S)| = 3 (100 451 014 groups) would still need about 13 000 CPU-hours of Stage 1a; it stays outside
+the computation.
