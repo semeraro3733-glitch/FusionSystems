@@ -137,9 +137,11 @@ if [ -f work/r3c3/active ] && ! pgrep -f 'run_units.sh 3 3' > /dev/null; then
   nohup sh scripts/run_units.sh 3 3 "$W3" > /dev/null 2>&1 < /dev/null &
   echo "restarted this session's r3c3 units with $W3 worker(s)"
 fi
+# (the numbers of workers W1B and W2 of the follow loop in work/r3c3/follow_workers, e.g. "2 2"; from 2 December 2026)
 if [ -f work/r3c3/active ] && ! pgrep -f 'helper_follow.sh r3c3' > /dev/null; then
-  nohup sh scripts/helper_follow.sh r3c3 >> logs/helper_follow_r3c3.log 2>&1 < /dev/null &
-  echo "restarted the r3c3 follow loop (scripts/helper_follow.sh r3c3)"
+  FW=$(cat work/r3c3/follow_workers 2>/dev/null); F1=$(echo "$FW" | cut -d' ' -f1); F2=$(echo "$FW" | cut -d' ' -f2)
+  W1B=${F1:-1} W2=${F2:-1} nohup sh scripts/helper_follow.sh r3c3 >> logs/helper_follow_r3c3.log 2>&1 < /dev/null &
+  echo "restarted the r3c3 follow loop (scripts/helper_follow.sh r3c3, W1B=${F1:-1}, W2=${F2:-1})"
 fi
 # the temporary directories of finished GAP processes (scripts/tmpclean.sh)
 if ! pgrep -f 'scripts/tmpclean.sh' > /dev/null; then

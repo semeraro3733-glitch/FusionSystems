@@ -1,0 +1,7 @@
+# output of prof1b.g (2 December 2026, about 16:07 UTC, on the loaded machine; times are CPU ms of the GAP process)
+# gap -q -b -o 3g -l ";<repo>/gap" setup.g scripts/common.g validation/stage2_batch/prof1b.g, with FS39_DIR of the
+# validation tree of s2b (family file r3c3.txt = the survivors of Stage 1a of the finished units at 13:43 UTC)
+idx 34117: AutHandle 88 ms, Cheap 3090 ms, Proto 787 ms; Stage1b whole 3747 ms (survive); autpgrp alone 61 ms; |Aut| 28697814 ispc true
+idx 34118: AutHandle 128 ms, Cheap 3876 ms, Proto 1056 ms; Stage1b whole 4260 ms (survive); autpgrp alone 32 ms; |Aut| 28697814 ispc true
+idx 5247: AutHandle 93 ms, Cheap 1995 ms, Proto 2192 ms; Stage1b whole 5339 ms (survive); autpgrp alone 46 ms; |Aut| 86093442 ispc true
+idx 4078: AutHandle 79 ms, Cheap 3730 ms, Proto 1077 ms; Stage1b whole 5166 ms (survive); autpgrp alone 36 ms; |Aut| 86093442 ispc true
