@@ -113,6 +113,34 @@ if [ -f work/r4c4/units_main.txt ] && ! pgrep -f 'helper_follow.sh r4c4' > /dev/
   nohup sh scripts/helper_follow.sh r4c4 >> logs/helper_follow_r4c4.log 2>&1 < /dev/null &
   echo "restarted the r4c4 follow loop (scripts/helper_follow.sh r4c4)"
 fi
+# the reduced descendants of 3^6#122 (r3c3_122/run122.sh; 2 December 2026): while units are left, with the number of
+# workers in work/q122/workers (default 4); stale locks of units without a result are removed first (run122.sh does not)
+if [ -f r3c3_122/run122.sh ] && [ "$(ls data/stage1a/q122/*.txt.gz 2>/dev/null | wc -l)" -lt 1216 ] && ! pgrep -f 'r3c3_122/run12[2].sh' > /dev/null; then
+  for d in work/q122/locks/u*; do [ -d "$d" ] || continue; i=${d##*/u}; [ -f "data/stage1a/q122/u$i.txt.gz" ] || rmdir "$d"; done
+  WQ=$(cat work/q122/workers 2>/dev/null); WQ=${WQ:-4}
+  nohup sh r3c3_122/run122.sh "$WQ" > /dev/null 2>&1 < /dev/null &
+  echo "q122 runner restarted by scripts/restart.sh (W=$WQ) $(date -u)" >> logs/units_q122.log
+  echo "restarted the q122 runner with $WQ worker(s)"
+fi
+# the start of this session's part of r3c3 after q122 (what scratchpad/chain_r3c3.sh does), if a restart lost the chain:
+# while work/r3c3/planned exists, once all 1216 q122 units have a result
+if [ -f work/r3c3/planned ] && [ ! -f work/r3c3/active ] && [ "$(ls data/stage1a/q122/*.txt.gz 2>/dev/null | wc -l)" -ge 1216 ] && ! pgrep -f 'r3c3_122/run12[2].sh' > /dev/null; then
+  head -n 161 data/stage1a/r3c3_units.txt > work/r3c3/units.txt.new && mv work/r3c3/units.txt.new work/r3c3/units.txt
+  echo 4 > work/r3c3/workers; touch work/r3c3/active
+  echo "r3c3 Stage 1a started here by scripts/restart.sh (u1-u161, 4 workers) $(date -u)" >> logs/units_r3c3.log
+  echo "started this session's part of r3c3 (u1-u161)"
+fi
+# this session's part of r3c3 (from 2 December 2026, after q122): run_units.sh 3 3 with work/r3c3/units.txt (this
+# session's units only) and the r3c3 follow loop, while work/r3c3/active exists
+if [ -f work/r3c3/active ] && ! pgrep -f 'run_units.sh 3 3' > /dev/null; then
+  W3=$(cat work/r3c3/workers 2>/dev/null); W3=${W3:-4}
+  nohup sh scripts/run_units.sh 3 3 "$W3" > /dev/null 2>&1 < /dev/null &
+  echo "restarted this session's r3c3 units with $W3 worker(s)"
+fi
+if [ -f work/r3c3/active ] && ! pgrep -f 'helper_follow.sh r3c3' > /dev/null; then
+  nohup sh scripts/helper_follow.sh r3c3 >> logs/helper_follow_r3c3.log 2>&1 < /dev/null &
+  echo "restarted the r3c3 follow loop (scripts/helper_follow.sh r3c3)"
+fi
 # the temporary directories of finished GAP processes (scripts/tmpclean.sh)
 if ! pgrep -f 'scripts/tmpclean.sh' > /dev/null; then
   nohup sh scripts/tmpclean.sh > /dev/null 2>&1 &
