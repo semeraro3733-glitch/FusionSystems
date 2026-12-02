@@ -1,0 +1,23 @@
+# desc_init.g: 6561#263799 (324 descendants) and 6561#263756 (1512 descendants), two seeds of the default
+# initialisation, two of "Char", one of "Full": the times, and the md5 sums of the code lists (the same list in the
+# same order in all five runs for each parent)
+pid 263756 init Char seed 1: 1512 descendants, 2035 ms
+pid 263756 init Char seed 2: 1512 descendants, 2047 ms
+pid 263756 init Full seed 1: 1512 descendants, 2781 ms
+pid 263756 init default seed 3: 1512 descendants, 2170 ms
+pid 263756 init default seed 5: 1512 descendants, 2095 ms
+pid 263799 init Char seed 1: 324 descendants, 840 ms
+pid 263799 init Char seed 2: 324 descendants, 774 ms
+pid 263799 init Full seed 1: 324 descendants, 1968 ms
+pid 263799 init default seed 3: 324 descendants, 761 ms
+pid 263799 init default seed 5: 324 descendants, 750 ms
+fcc5f6e1da41575b231fbae1d3b7aabd  o_263756_Char_1
+fcc5f6e1da41575b231fbae1d3b7aabd  o_263756_Char_2
+fcc5f6e1da41575b231fbae1d3b7aabd  o_263756_Full_1
+fcc5f6e1da41575b231fbae1d3b7aabd  o_263756_default_3
+fcc5f6e1da41575b231fbae1d3b7aabd  o_263756_default_5
+c6bf227fa668777d3e6b75c0f8493640  o_263799_Char_1
+c6bf227fa668777d3e6b75c0f8493640  o_263799_Char_2
+c6bf227fa668777d3e6b75c0f8493640  o_263799_Full_1
+c6bf227fa668777d3e6b75c0f8493640  o_263799_default_3
+c6bf227fa668777d3e6b75c0f8493640  o_263799_default_5

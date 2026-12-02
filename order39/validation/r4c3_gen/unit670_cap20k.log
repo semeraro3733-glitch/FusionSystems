@@ -1,0 +1,7 @@
+unit 670: first index 248989342, 55 groups, 49 segments
+unit 670 done in 39681 ms; generation: rec(
+  autcalls := 49,
+  maxcalls := 6678,
+  parents := 49,
+  retries := 25 )
+(FS39_BOS_CAP = 20000, FS39_AUT_TRIES = 30) results: 55 reject , the same lines (index, outcome, reason) as with FS39_BOS_CAP = 60000; failed tries: 25

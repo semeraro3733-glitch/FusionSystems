@@ -1,0 +1,12 @@
+unit 669: first index 248986342, 3000 groups, 346 segments
+# resumed Wed Dec  2 15:37:25 UTC 2026 with FS39_AUT_TRIES = 20
+unit 669: first index 248986342, 3000 groups, 346 segments
+unit 669 done in 390696 ms; generation: rec(
+  autcalls := 285,
+  maxcalls := 6678,
+  parents := 285,
+  retries := 151 )
+first run (FS39_AUT_TRIES = 6, FS39_BOS_CAP = 60000): 2685 groups (indices 248986342-248989026, parents up to 17145), 24 failed tries (5 of them on 6561#284512); then 6561#284512 (parent 17146): the five capped tries failed and the uncapped sixth grew to 1.4 GB in 5 minutes; stopped by hand at 15:33 UTC
+resumed run (FS39_AUT_TRIES = 20, FS39_BOS_CAP = 60000): the other 315 groups (285 parents) in 390696 ms, 151 failed tries
+results (FS39_RunUnit output): 3000 distinct indices, 3000 reject 
+survivors (codes file): 0
