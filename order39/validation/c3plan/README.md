@@ -36,3 +36,32 @@ theorem gives |N_S(E) : E| = 3 and O^{3'}(Out_F(E)) = SL_2(3).
 `pclass_test.g`, `pclass_test_r5.out`: on 9 descendants of three parents of order 3^8 of r5c3, every group has 4 of
 its 121 maximal subgroups and 157 of its 1210 subgroups of index 9 above Phi(S) of 3-class at most 2 (the same counts
 for all three parents). So the condition does not reduce the number of groups to be treated, and it was not pursued.
+
+## Stage 1a on the large parents, and four lemmas for 3-class 3 (2 December 2026, 12:31 UTC)
+Notation: S of 3-class 3, Phi = Phi(S) (abelian), Z = P_2(S) (central), Q = S/Z the parent, S = Qs/U with
+W = U meet N; E an essential subgroup of a saturated fusion system on S (every a in Phi normalizes E, as
+[E, a] <= Z <= E).
+* `trace_parent.g`, `trace_729_425.out`: on random descendants of 729#425, Stage 1a forms 29-101 candidates per group
+  and 18-28 S-classes of them pass the cheap tests (index and type, Frattini index, centric, faithful on E/Phi(E)):
+  the maximal subgroups and the subgroups of index 9 containing Phi, and subgroups of order 3^5 and 3^6 with
+  |N_S(E):E| = 9 not containing Phi.  All of them are rejected by the tests through characteristic series (order
+  of Aut(E) from the factors, stability kernel); none reaches the computation of Aut(E) (the counters FS38_Counts).
+* Lemmas (proofs in `c3pre.g`): (B) if Phi is not contained in E, Z is not Aut_F(E)-invariant; (A) if
+  Phi <= E, Phi and Z are not both Aut_F(E)-invariant; (D) if Phi is not contained in E and
+  |Z : Z meet Phi(E)| = 3, then |N_S(E):E| = 3 (the image of Phi in Out_F(E) is an offender on E/Phi(E); Henke's
+  theorem); (C) if Z is Aut_F(E)-invariant, no element of N_S(E) outside E induces on E/Z an automorphism in
+  O_3(Aut(E/Z)) (the preimage of O_3(Aut(E/Z)) in C_{Aut_F(E)}(Z) is a normal 3-subgroup).  (C) is a condition on
+  the subgroup E/Z of the parent only.
+* `lemmaC_parent.g`, `lemmaC_pass.g`: for Q = 729#425, (C) fails for 200 of the 210 subgroups of Q above Phi(Q)
+  with N_Q(Ebar) > Ebar; the exceptions are the elementary abelian maximal subgroup and nine elementary abelian
+  subgroups of order 81.
+* `lemmaAB.g`, `lemmaAB_729_425.out` (12 groups): (B), with a list of visibly characteristic subgroups, rejects 117 of
+  the 367 candidates past the cheap tests; the remaining candidates not containing Phi (E/Z elementary abelian of
+  order 27, |N_S(E):E| = 9) are rejected by (D).
+* `zmover.g`, `zmover_729_425.out`: the condition that some essential subgroup moves Z, tested through P_2 alone
+  (P_2(E) < Z, a condition on W only), is not selective: the maximal and index-9 candidates have |P_2(E)| <= 9.
+* `c3pre.g`, `c3pre_test.g`, `c3pre_729_425.out`: a pre-test from (A), (B), (D) and (R3) for the
+  subgroups Z and Phi rejects about half of the descendants of 729#425, but costs as much time as Stage 1a itself
+  (0.6-1.0 s per group against 0.5-1.3 s), so it gains nothing and is not used.
+So no reduction of the kind found for 3^6#122 is in sight for the large parents with these tools, and r4c3 with
+|P_2(S)| >= 9 and r5c3 stay outside the computation.
