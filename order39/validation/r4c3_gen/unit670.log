@@ -1,0 +1,9 @@
+unit 670: first index 248989342, 55 groups, 49 segments
+unit 670 done in 70287 ms; generation: rec(
+  autcalls := 49,
+  maxcalls := 6678,
+  parents := 49,
+  retries := 25 )
+results (FS39_RunUnit output): 55 lines, 55 reject 
+survivors (codes file): 0
+messages of the capped tries on stderr: 25

@@ -1,0 +1,23 @@
+# AutomorphismGroupPGroup by initialisation and seed (aut_init.g); "exit 124" = no result within the timeout (60 s for
+# 284965, 50 s for 284456 and 261727)
+pid 284965 init Char seed 1: 287 ms, |A| = 43046721
+pid 284965 init Char seed 2: 327 ms, |A| = 43046721
+pid 284965 init Char seed 4: 286 ms, |A| = 43046721
+pid 284965 init Full seed 1: 166 ms, |A| = 43046721
+pid 284965 init Full seed 2: 174 ms, |A| = 43046721
+pid 284965 init Full seed 4: 188 ms, |A| = 43046721
+pid 284965 init default seed 1: exit 124
+pid 284965 init default seed 2: 293 ms, |A| = 43046721
+pid 284965 init default seed 4: exit 124
+pid 261727 init Char seed 1: 241 ms, |A| = 1549681956
+pid 261727 init Char seed 2: 295 ms, |A| = 1549681956
+pid 261727 init Full seed 1: 131 ms, |A| = 1549681956
+pid 261727 init Full seed 2: 179 ms, |A| = 1549681956
+pid 261727 init default seed 1: 159 ms, |A| = 1549681956
+pid 261727 init default seed 2: 96 ms, |A| = 1549681956
+pid 284456 init Char seed 1: 360 ms, |A| = 43046721
+pid 284456 init Char seed 2: 239 ms, |A| = 43046721
+pid 284456 init Full seed 1: 265 ms, |A| = 43046721
+pid 284456 init Full seed 2: 280 ms, |A| = 43046721
+pid 284456 init default seed 1: exit 124
+pid 284456 init default seed 2: 365 ms, |A| = 43046721

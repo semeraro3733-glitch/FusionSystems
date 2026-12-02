@@ -1,0 +1,121 @@
+284789;seed 1;default;capped;789 ms;calls 20001
+284789;seed 1;Char;ok;315 ms;|A| = 43046721;max calls 6634
+284789;seed 1;Full;ok;230 ms;|A| = 43046721;max calls 6634
+284789;seed 2;default;ok;342 ms;|A| = 43046721;max calls 6678
+284789;seed 2;Char;ok;285 ms;|A| = 43046721;max calls 6634
+284789;seed 2;Full;ok;267 ms;|A| = 43046721;max calls 6634
+284789;seed 3;default;ok;470 ms;|A| = 43046721;max calls 6678
+284789;seed 3;Char;ok;268 ms;|A| = 43046721;max calls 6634
+284789;seed 3;Full;ok;233 ms;|A| = 43046721;max calls 6634
+284789;seed 4;default;capped;422 ms;calls 20001
+284789;seed 4;Char;ok;209 ms;|A| = 43046721;max calls 6634
+284789;seed 4;Full;ok;275 ms;|A| = 43046721;max calls 6634
+284789;seed 5;default;ok;464 ms;|A| = 43046721;max calls 6678
+284789;seed 5;Char;ok;275 ms;|A| = 43046721;max calls 6634
+284789;seed 5;Full;ok;253 ms;|A| = 43046721;max calls 6634
+284789;seed 6;default;ok;322 ms;|A| = 43046721;max calls 6678
+284789;seed 6;Char;ok;284 ms;|A| = 43046721;max calls 6634
+284789;seed 6;Full;ok;274 ms;|A| = 43046721;max calls 6634
+284789;seed 7;default;ok;457 ms;|A| = 43046721;max calls 6678
+284789;seed 7;Char;capped;600 ms;calls 20001
+284789;seed 7;Full;capped;436 ms;calls 20001
+284789;seed 8;default;ok;209 ms;|A| = 43046721;max calls 6678
+284789;seed 8;Char;ok;169 ms;|A| = 43046721;max calls 6634
+284789;seed 8;Full;ok;282 ms;|A| = 43046721;max calls 6634
+284789;seed 9;default;capped;661 ms;calls 20001
+284789;seed 9;Char;capped;386 ms;calls 20001
+284789;seed 9;Full;capped;728 ms;calls 20001
+284789;seed 10;default;capped;440 ms;calls 20001
+284789;seed 10;Char;ok;185 ms;|A| = 43046721;max calls 6634
+284789;seed 10;Full;ok;181 ms;|A| = 43046721;max calls 6634
+284789;seed 11;default;ok;222 ms;|A| = 43046721;max calls 6678
+284789;seed 11;Char;capped;717 ms;calls 20001
+284789;seed 11;Full;capped;423 ms;calls 20001
+284789;seed 12;default;capped;579 ms;calls 20001
+284789;seed 12;Char;ok;395 ms;|A| = 43046721;max calls 6634
+284789;seed 12;Full;ok;272 ms;|A| = 43046721;max calls 6634
+284789;seed 13;default;ok;336 ms;|A| = 43046721;max calls 6678
+284789;seed 13;Char;ok;268 ms;|A| = 43046721;max calls 6634
+284789;seed 13;Full;ok;219 ms;|A| = 43046721;max calls 6634
+284789;seed 14;default;ok;234 ms;|A| = 43046721;max calls 6678
+284789;seed 14;Char;ok;275 ms;|A| = 43046721;max calls 6634
+284789;seed 14;Full;ok;285 ms;|A| = 43046721;max calls 6634
+284789;seed 15;default;ok;282 ms;|A| = 43046721;max calls 6678
+284789;seed 15;Char;capped;609 ms;calls 20001
+284789;seed 15;Full;capped;609 ms;calls 20001
+284789;seed 16;default;capped;699 ms;calls 20001
+284789;seed 16;Char;capped;612 ms;calls 20001
+284789;seed 16;Full;capped;570 ms;calls 20001
+284789;seed 17;default;ok;466 ms;|A| = 43046721;max calls 6678
+284789;seed 17;Char;ok;266 ms;|A| = 43046721;max calls 6634
+284789;seed 17;Full;ok;278 ms;|A| = 43046721;max calls 6634
+284789;seed 18;default;capped;682 ms;calls 20001
+284789;seed 18;Char;ok;224 ms;|A| = 43046721;max calls 6634
+284789;seed 18;Full;ok;294 ms;|A| = 43046721;max calls 6634
+284789;seed 19;default;ok;349 ms;|A| = 43046721;max calls 6678
+284789;seed 19;Char;capped;628 ms;calls 20001
+284789;seed 19;Full;capped;444 ms;calls 20001
+284789;seed 20;default;capped;751 ms;calls 20001
+284789;seed 20;Char;ok;273 ms;|A| = 43046721;max calls 6634
+284789;seed 20;Full;ok;264 ms;|A| = 43046721;max calls 6634
+284789;seed 21;default;capped;651 ms;calls 20001
+284789;seed 21;Char;ok;169 ms;|A| = 43046721;max calls 6634
+284789;seed 21;Full;ok;337 ms;|A| = 43046721;max calls 6634
+284789;seed 22;default;ok;249 ms;|A| = 43046721;max calls 6678
+284789;seed 22;Char;capped;508 ms;calls 20001
+284789;seed 22;Full;capped;616 ms;calls 20001
+284789;seed 23;default;capped;763 ms;calls 20001
+284789;seed 23;Char;capped;551 ms;calls 20001
+284789;seed 23;Full;capped;640 ms;calls 20001
+284789;seed 24;default;capped;812 ms;calls 20001
+284789;seed 24;Char;ok;287 ms;|A| = 43046721;max calls 6634
+284789;seed 24;Full;ok;278 ms;|A| = 43046721;max calls 6634
+284789;seed 25;default;ok;343 ms;|A| = 43046721;max calls 6678
+284789;seed 25;Char;capped;627 ms;calls 20001
+284789;seed 25;Full;capped;758 ms;calls 20001
+284789;seed 26;default;ok;337 ms;|A| = 43046721;max calls 6678
+284789;seed 26;Char;ok;180 ms;|A| = 43046721;max calls 6634
+284789;seed 26;Full;ok;168 ms;|A| = 43046721;max calls 6634
+284789;seed 27;default;ok;234 ms;|A| = 43046721;max calls 6678
+284789;seed 27;Char;ok;315 ms;|A| = 43046721;max calls 6634
+284789;seed 27;Full;ok;175 ms;|A| = 43046721;max calls 6634
+284789;seed 28;default;ok;218 ms;|A| = 43046721;max calls 6678
+284789;seed 28;Char;ok;166 ms;|A| = 43046721;max calls 6634
+284789;seed 28;Full;ok;177 ms;|A| = 43046721;max calls 6634
+284789;seed 29;default;capped;693 ms;calls 20001
+284789;seed 29;Char;capped;476 ms;calls 20001
+284789;seed 29;Full;capped;474 ms;calls 20001
+284789;seed 30;default;ok;232 ms;|A| = 43046721;max calls 6678
+284789;seed 30;Char;ok;189 ms;|A| = 43046721;max calls 6634
+284789;seed 30;Full;ok;287 ms;|A| = 43046721;max calls 6634
+284789;seed 31;default;capped;523 ms;calls 20001
+284789;seed 31;Char;capped;531 ms;calls 20001
+284789;seed 31;Full;capped;665 ms;calls 20001
+284789;seed 32;default;capped;504 ms;calls 20001
+284789;seed 32;Char;ok;216 ms;|A| = 43046721;max calls 6634
+284789;seed 32;Full;ok;267 ms;|A| = 43046721;max calls 6634
+284789;seed 33;default;capped;680 ms;calls 20001
+284789;seed 33;Char;ok;166 ms;|A| = 43046721;max calls 6634
+284789;seed 33;Full;ok;218 ms;|A| = 43046721;max calls 6634
+284789;seed 34;default;capped;666 ms;calls 20001
+284789;seed 34;Char;capped;756 ms;calls 20001
+284789;seed 34;Full;capped;608 ms;calls 20001
+284789;seed 35;default;capped;658 ms;calls 20001
+284789;seed 35;Char;ok;179 ms;|A| = 43046721;max calls 6634
+284789;seed 35;Full;ok;167 ms;|A| = 43046721;max calls 6634
+284789;seed 36;default;ok;363 ms;|A| = 43046721;max calls 6678
+284789;seed 36;Char;capped;423 ms;calls 20001
+284789;seed 36;Full;capped;589 ms;calls 20001
+284789;seed 37;default;ok;337 ms;|A| = 43046721;max calls 6678
+284789;seed 37;Char;capped;682 ms;calls 20001
+284789;seed 37;Full;capped;467 ms;calls 20001
+284789;seed 38;default;ok;216 ms;|A| = 43046721;max calls 6678
+284789;seed 38;Char;ok;176 ms;|A| = 43046721;max calls 6634
+284789;seed 38;Full;ok;236 ms;|A| = 43046721;max calls 6634
+284789;seed 39;default;capped;795 ms;calls 20001
+284789;seed 39;Char;ok;201 ms;|A| = 43046721;max calls 6634
+284789;seed 39;Full;ok;266 ms;|A| = 43046721;max calls 6634
+284789;seed 40;default;ok;339 ms;|A| = 43046721;max calls 6678
+284789;seed 40;Char;ok;172 ms;|A| = 43046721;max calls 6634
+284789;seed 40;Full;ok;292 ms;|A| = 43046721;max calls 6634
+# 284789: 74 ok, 46 capped (cap 20000)
