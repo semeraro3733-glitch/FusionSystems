@@ -1,0 +1,17 @@
+# parent 729#425, seed 3
+S1: 41 candidates past the cheap tests; killed by (A) 0, by (B) 19; left (A-type: [log|E|, idx, Z char, Phi char]) [ [ [ 7, 9, true, false ], 9 ], [ [ 8, 3, true, false ], 13 ] ] (B-type: [log|E|, idx, E/Z]) [  ]
+S2: 37 candidates past the cheap tests; killed by (A) 0, by (B) 15; left (A-type: [log|E|, idx, Z char, Phi char]) [ [ [ 7, 9, true, false ], 8 ], [ [ 7, 9, false, false ], 1 ], [ [ 8, 3, true, false ], 13 ] ] (B-type: [log|E|, idx, E/Z]) [  ]
+S3: 28 candidates past the cheap tests; killed by (A) 0, by (B) 6; left (A-type: [log|E|, idx, Z char, Phi char]) [ [ [ 7, 9, true, false ], 9 ], [ [ 8, 3, true, false ], 13 ] ] (B-type: [log|E|, idx, E/Z]) [  ]
+S4: 20 candidates past the cheap tests; killed by (A) 0, by (B) 2; left (A-type: [log|E|, idx, Z char, Phi char]) [ [ [ 7, 9, true, false ], 8 ], [ [ 7, 9, false, false ], 1 ], [ [ 8, 3, true, false ], 7 ] ] (B-type: [log|E|, idx, E/Z]) [ [ [ 6, 9, [ 27, 5 ] ], 2 ] ]
+S5: 31 candidates past the cheap tests; killed by (A) 0, by (B) 6; left (A-type: [log|E|, idx, Z char, Phi char]) [ [ [ 7, 9, true, false ], 9 ], [ [ 8, 3, true, false ], 13 ] ] (B-type: [log|E|, idx, E/Z]) [ [ [ 6, 9, [ 27, 5 ] ], 3 ] ]
+S6: 38 candidates past the cheap tests; killed by (A) 0, by (B) 16; left (A-type: [log|E|, idx, Z char, Phi char]) [ [ [ 7, 9, true, false ], 9 ], [ [ 8, 3, true, false ], 13 ] ] (B-type: [log|E|, idx, E/Z]) [  ]
+S7: 30 candidates past the cheap tests; killed by (A) 0, by (B) 5; left (A-type: [log|E|, idx, Z char, Phi char]) [ [ [ 7, 9, true, false ], 9 ], [ [ 8, 3, true, false ], 13 ] ] (B-type: [log|E|, idx, E/Z]) [ [ [ 6, 9, [ 27, 5 ] ], 3 ] ]
+S8: 24 candidates past the cheap tests; killed by (A) 0, by (B) 6; left (A-type: [log|E|, idx, Z char, Phi char]) [ [ [ 7, 9, true, false ], 8 ], [ [ 7, 9, false, false ], 1 ], [ [ 8, 3, true, false ], 7 ] ] (B-type: [log|E|, idx, E/Z]) [ [ [ 6, 9, [ 27, 5 ] ], 2 ] ]
+S9: 25 candidates past the cheap tests; killed by (A) 0, by (B) 9; left (A-type: [log|E|, idx, Z char, Phi char]) [ [ [ 7, 9, true, false ], 9 ], [ [ 8, 3, true, false ], 7 ] ] (B-type: [log|E|, idx, E/Z]) [  ]
+S10: 34 candidates past the cheap tests; killed by (A) 0, by (B) 12; left (A-type: [log|E|, idx, Z char, Phi char]) [ [ [ 7, 9, true, false ], 9 ], [ [ 8, 3, true, false ], 13 ] ] (B-type: [log|E|, idx, E/Z]) [  ]
+S11: 25 candidates past the cheap tests; killed by (A) 0, by (B) 9; left (A-type: [log|E|, idx, Z char, Phi char]) [ [ [ 7, 9, true, false ], 9 ], [ [ 8, 3, true, false ], 7 ] ] (B-type: [log|E|, idx, E/Z]) [  ]
+S12: 34 candidates past the cheap tests; killed by (A) 0, by (B) 12; left (A-type: [log|E|, idx, Z char, Phi char]) [ [ [ 7, 9, true, false ], 9 ], [ [ 8, 3, true, false ], 13 ] ] (B-type: [log|E|, idx, E/Z]) [  ]
+# total rec(
+A := 0,
+B := 117,
+cand := 367 )
