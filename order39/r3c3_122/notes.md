@@ -57,7 +57,7 @@ Aut_F(E) in Lemma 4.  So no F-essential subgroup is abelian of the form <y> C_Ph
 [This needs |Aut_S(E)| = 3, which is not shown by the argument of Lemma 4; it follows from the FF-module result for groups with a strongly p-embedded subgroup (Henke,
 "Recognizing SL_2(q) in fusion systems", 2010; Bundy-Hebbinghaus-Stellmacher): R_0 = {c_a : a in Phi} is an offender on E
 (|E/C_E(R_0)| = |E/C_Phi(y)| = 3 <= |R_0|), so O^{3'}(Aut_F(E)) = SL_2(3^n) with [E, O^{3'}] natural, and
-|E/C_E(R_0)| = 3^n gives n = 1.  CHECK the exact statement and reference.  The theorem below does not need Lemma 4'
+|E/C_E(R_0)| = 3^n gives n = 1 (statement and reference checked: see the section of 1 December below).  The theorem below does not need Lemma 4'
 (Lemma 4 suffices: y is then a good line), and rule T122 keeps every group with a candidate not containing Phi, so
 Lemma 4' is not used.]
 
@@ -162,10 +162,16 @@ which saves the 70 s of the closures32 computation for each group of the plane D
 
 ## Lemma 4' and Lemma 9 via Henke's FF-module theorem; rule T122b (1 December 2026, 19:40 UTC)
 Henke's theorem [E. Henke, Recognizing SL_2(q) in fusion systems, J. Group Theory 13 (2010), Theorem 5.6], as it is
-quoted in the literature (e.g. M. van Beek, Rank 2 amalgams and fusion systems; arXiv 2409.18870): if G has a strongly
-p-embedded subgroup (p odd) and W is a faithful FF-module for G (some non-trivial p-subgroup A has |W : C_W(A)| <= |A|),
+quoted in the literature (e.g. M. van Beek, Rank 2 amalgams and fusion systems; arXiv:2210.01013): if G has a strongly
+p-embedded subgroup (p odd) and W is a faithful FF-module for G (some non-trivial elementary abelian p-subgroup A has |W : C_W(A)| <= |A|),
 then L = O^{p'}(G) satisfies L/C_L(W) = SL_2(p^n), C_L(W) is a p'-group, and W/C_W(O^p(L)) is a natural SL_2(p^n)-module.
-[CHECK the exact hypotheses against Henke's paper; arxiv.org was not reachable from the session.]
+[Checked on 2 December 2026, 11:49 UTC against the statement quoted in M. van Beek, Rank 2 amalgams and fusion
+systems, arXiv:2210.01013, Lemma 2.41 ("Suppose G = O^{p'}(G) has a strongly p-embedded subgroup and V is (dual to) a
+faithful FF-module. Then G = SL_2(p^n) and V/C_V(O^p(G)) is the natural module. Proof. See [Hen10, Theorem 5.6]."),
+with FF-module as in his Definition 2.39 (an offender A has A/C_A(V) elementary abelian, [V, A] <> 1 and
+|V/C_V(A)| <= |A/C_A(V)|); his Theorem 3.22 is the fusion-system form, [Hen10, Theorem 1.2]. The offenders used here
+(Aut_S(Phi) = S/Phi = 3^3 in Lemma 9, R_0 of order 3 in Lemma 4') are elementary abelian, and the theorem is applied to
+L = O^{3'}(G), which has a strongly 3-embedded subgroup and contains the offender.]
 * Lemma 4' (proof completed): in the abelian case <y> C_Phi(y), the transvections R_0 = {c_a} form an offender
   (|E : C_E(R_0)| = 3 = |R_0|), so L/C_L(E) = SL_2(3^n) on a natural module, and |[W, c_a]| = 3^n for the non-trivial c_a
   gives n = 1; then the Sylow subgroups of Aut_F(E) have order 3, against |Aut_S(E)| >= 9.  So every essential subgroup
