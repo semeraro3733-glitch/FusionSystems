@@ -22,3 +22,17 @@ Decision: the next family after r4c4 and r3c3 is r4c3 restricted to the parents 
 3-class 3 and rank 4 with |P_2(S)| = 3 (670 units of 3000 groups, `data/stage1a/r4c3_units.txt`; the other 287 parents
 are listed in `scripts/excluded_parents.txt`). Its Stage 1a should take about 150-200 CPU-hours. The rest of r4c3 and
 all of r5c3 stay outside the computation unless a reduction like the one for 3^6#122 (`r3c3_122/notes.md`) is found.
+
+## A necessary condition for |P_2(S)| = 3 that turned out not to be selective (2 December 2026, 11:45 UTC)
+For every subgroup E of S, P_2(E) <= P_2(S) (the lower exponent-3 central series is monotone). If |P_2(S)| = 3 and F is
+saturated with O_3(F) = 1, then Z = P_2(S) (central, characteristic) is not normal in F, so by Alperin's theorem some
+fully normalized F-essential E has an F-automorphism moving Z; as P_2(E) is characteristic in E and lies in Z, this
+forces P_2(E) = 1, that is, E has 3-class at most 2. With the Frattini bound |E : Phi(E)| >= |N_S(E) : E|^2 this
+leaves, among the subgroups containing Phi(S) (which is abelian; Phi(S) itself is never essential here), the maximal
+subgroups and the subgroups of index 9 with |E : Phi(E)| >= 81; the elementary abelian subgroups of order 3^6 above
+Phi(S) with |S : E| = 27 are excluded (SL_2(27) would need |C_Phi(s)| <= 27, SU_3(3) would need [E, S, S] of order 9).
+For E not containing Phi(S), the transvections induced by Phi(S) form an offender on E/Phi(E), and Henke's FF-module
+theorem gives |N_S(E) : E| = 3 and O^{3'}(Out_F(E)) = SL_2(3).
+`pclass_test.g`, `pclass_test_r5.out`: on 9 descendants of three parents of order 3^8 of r5c3, every group has 4 of
+its 121 maximal subgroups and 157 of its 1210 subgroups of index 9 above Phi(S) of 3-class at most 2 (the same counts
+for all three parents). So the condition does not reduce the number of groups to be treated, and it was not pursued.
