@@ -88,6 +88,9 @@ order39/validation/pclass2_a1_norbits/compare_run2.out
 # ones are written by scripts/finish_units.sh at the end of the family (then added with git add -f)
 order39/data/groups/r4c4.txt
 order39/data/stage1a/r4c4.txt
+# the same for the main session's part of r3c3 (scripts/helper_follow.sh r3c3, from 2 December 2026)
+order39/data/groups/r3c3.txt
+order39/data/stage1a/r3c3.txt
 # the running log of the main session's r4c4 follow loop (scripts/helper_follow.sh r4c4)
 order39/logs/helper_follow_r4c4.log
 order39/logs/helper_follow_r3c3.log
