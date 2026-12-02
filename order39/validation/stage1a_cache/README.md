@@ -230,6 +230,16 @@ two files.
   * C (r4c4): u3125-u3286 (162 units, 15:34-23:30 UTC), mean 0.204 s per group (max 2.10 s, u3247), 20.2 units per
     hour; 1604 Stage 1a survivors in 10 units (u3247-u3262, children of 6561#603591-604317), 1586 rejected in Stage 1b
     by (R5), 18 to Stage 2, all k = 0 by the U-test (2.7-4.8 s).
+* Round 24 (reports from 07:47 UTC on 2 December), code unchanged:
+  * A (r4c4): u1471-u1665 (195 units, report 4), mean 0.188 s per group (unit means 0.137-0.254 s), 23.5 units per hour
+    on 4 cores (23:32-07:50 UTC, with a container restart at about 00:57 UTC); no Stage 1a survivor.
+  * B (r4c4): u679, u683-u723 (42 units), unit means 152-1293 ms per group, mean 413 ms (u679 1293 ms: 4 groups at
+    422-732 s each; without it mean 391 ms); about 10.5 units per hour (6-7 while Stage 1b/2 used two cores, 17-18 in
+    the fast stretch from u725); 2318 Stage 1a survivors in 29 units, 1169 Stage 1b survivors, all k = 0 (Stage 2
+    2.3-435.4 s; r4c4.2088408 by the main session).
+  * C (r4c4): u2958-u3124 (167 units, 23:33-07:42 UTC), mean 0.208 s per group (max 1.98 s, u2995), 20.4 units per
+    hour with a container restart at about 01:47 UTC; 1556 Stage 1a survivors in 11 units (u3068-u3083, children of
+    6561#588120-588846), all rejected in Stage 1b by (R5) (2.13 s per group); no Stage 2.
 
 ## Item 3: kept candidates are not tested again (scripts/stage1a_keep.g, 29 November 2026)
 
