@@ -20,12 +20,34 @@ Read( FS39_Path( "scripts/r3a_rule.g" ) );
 # scripts/pattern32.g, and Lemmas 1, 4, 9 of pclass2/notes.md, scripts/pclass2_filter.g) before
 # Stage 1b, which first computes Aut(S).  Returns the reason of a rejection, or fail.  (From 18
 # November 2026, 11:30 UTC; such a group gets a Stage 1b line without |Aut(S)|.)
+# From 7 December 2026, about 18:10 UTC (validation/stage1b_fast/README.md), also for the groups of
+# p-class > 2 when scripts/e34.g is loaded (as in scripts/stage1b2_batch.g, which reads
+# scripts/stage2.g): the filters of Stage 2 that need no Aut(S), scripts/pattern32.g and
+# scripts/e34.g, each followed by the rules (R3a), (R3), (R3').  They run on a copy of the record of
+# Stage 1a with new subgroup objects for the candidates, so that Stage 1b of a group they keep sees
+# the candidates without the attributes computed by the filters.  FS39_PREFILTER_E34 := false
+# switches this off.
+if not IsBound( FS39_PREFILTER_E34 ) then FS39_PREFILTER_E34 := true; fi;
 FS39_PreFilter1b := function( S )
-    local r, f, filt;
-    if PClassPGroup( S ) <> 2 then return fail; fi;
+    local r, f, filt, filts;
+    if PClassPGroup( S ) = 2 then
+        filts := [ FS39_Pattern32Filter, FS39_PClass2Filter ];
+    elif FS39_PREFILTER_E34 = true and IsBound( FS39_E34Filter ) and IsBound( FS39_USE_E34 ) and FS39_USE_E34 = true then
+        filts := [ FS39_Pattern32Filter, FS39_E34Filter ];
+    else
+        return fail;
+    fi;
     r := FS38_Cheap( S );
     if r.status <> "survive" then return Concatenation( "Stage 1a: ", r.reason ); fi;
-    for filt in [ FS39_Pattern32Filter, FS39_PClass2Filter ] do
+    if PClassPGroup( S ) <> 2 then
+        r := rec( status := r.status, inv := r.inv, cands := List( r.cands, function( c )
+                 local d;
+                 d := ShallowCopy( c );
+                 d.E := SubgroupNC( S, GeneratorsOfGroup( c.E ) );
+                 return d;
+             end ) );
+    fi;
+    for filt in filts do
         f := filt( S, r );
         if f <> fail then
             if f.status = "reject" then return f.log; fi;

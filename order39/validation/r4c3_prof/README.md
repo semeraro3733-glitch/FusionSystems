@@ -61,3 +61,12 @@ and rank 4 with |P_2(S)| = 3 (`data/stage1a/r4c3_units.txt`).
 ## Estimate for r4c3
 About 0.4 s of CPU per group in Stage 1a, that is about 220 CPU-hours for the 2 007 055 groups, plus the generation
 (about 5 CPU-hours). In these samples about 5% of the groups survive Stage 1a.
+
+Stage 1b and Stage 2 (7 December, evening):
+* On the sample of 55 Stage 1a survivors, before the changes of the day, Stage 1b took 5-6.5 s per group and Stage 2
+  36 s per group that reached it (1279 s for 35 groups).
+* With the filters of `scripts/e34.g` (`validation/e34/README.md`), Stage 2 takes 4.9 s for the 35 groups.
+* With the same filters before Stage 1b in the batch runner, and the shortcuts of Stage 1a there
+  (`validation/stage1b_fast/README.md`), every group of the sample is rejected before Stage 1b. Stage 1b and Stage 2
+  together take 123 s for the 55 groups, mostly the candidates of Stage 1a computed again.
+* So about 100 000 Stage 1a survivors need about 60-70 CPU-hours, and r4c3 about 290 CPU-hours in all.

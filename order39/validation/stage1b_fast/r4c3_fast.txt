@@ -1,0 +1,55 @@
+p306_10;1b;0;survive;|Aut(S)|=502096953744;|Aut:O^3|=1;[6561,3,false,true,6,1][729,9,false,true,5,3];6392;2;k=0;1132 ms
+p306_16;1b;0;survive;|Aut(S)|=251048476872;|Aut:O^3|=1;[6561,3,false,false,5,1][729,9,false,true,5,3];4560;2;k=0;1131 ms
+p306_18;1b;0;reject;|Aut(S)|=41841412812;characteristic subgroup in all proto-essentials (R5);[729,9,false,true,5,1];2225
+p306_21;1b;0;reject;|Aut(S)|=20920706406;characteristic subgroup in all proto-essentials (R5);[729,9,false,true,5,1];2284
+p306_22;1b;0;survive;|Aut(S)|=27894275208;|Aut:O^3|=9;[2187,9,false,true,6,1][729,9,false,true,5,3];5146;2;k=0;17 ms
+p306_24;1b;0;reject;|Aut(S)|=4649045868;characteristic subgroup in all proto-essentials (R5);[729,9,false,true,5,1];1992
+p306_42;1b;0;reject;|Aut(S)|=6973568802;characteristic subgroup in all proto-essentials (R5);[729,9,false,true,5,1];2339
+p2121_8;1b;0;survive;|Aut(S)|=13947137604;|Aut:O^3|=9;[2187,9,false,true,6,1][729,27,true,true,6,3][6561,3,false,false,5,1];6114;2;k=0;133 ms
+p2121_9;1b;0;survive;|Aut(S)|=27894275208;|Aut:O^3|=3;[2187,9,false,true,6,1][729,27,true,true,6,3][6561,3,false,false,5,1];6158;2;k=0;215 ms
+p2121_15;1b;0;reject;|Aut(S)|=6973568802;|Aut:O^3|=2187;[S,O^3(Aut(S))] and the proto-essentials do not generate S (R6);[729,27,true,true,6,3][729,27,true,true,6,1];2725
+p2121_16;1b;0;reject;|Aut(S)|=13947137604;|Aut:O^3|=81;[S,O^3(Aut(S))] and the proto-essentials do not generate S (R6);[729,27,true,true,6,3][729,27,true,true,6,1];3049
+p3623_16;1b;0;survive;|Aut(S)|=55788550416;|Aut:O^3|=1;[2187,9,false,false,6,2][729,27,true,true,6,2][729,27,true,true,6,2][729,9,true,true,6,2];10828;2;k=0;63 ms
+p3623_17;1b;0;survive;|Aut(S)|=4649045868;|Aut:O^3|=3;[2187,9,false,false,6,1][729,27,true,true,6,3][729,27,true,true,6,1][729,9,true,true,6,1];7574;2;k=0;40 ms
+p3623_18;1b;0;survive;|Aut(S)|=27894275208;|Aut:O^3|=1;[6561,3,false,false,5,1][2187,9,false,false,6,1][2187,9,false,false,6,1][729,27,true,true,6,9][729,27,true,true,6,2][729,27,true,true,6,1][729,27,true,true,6,1][729,9,true,true,6,1];22990;2;k=0;146 ms
+p3623_19;1b;0;survive;|Aut(S)|=27894275208;|Aut:O^3|=1;[2187,9,false,false,6,1][2187,9,false,false,6,1][729,27,true,true,6,2][729,27,true,true,6,1][729,27,true,true,6,1][729,9,true,true,6,1];10762;2;k=0;60 ms
+p3623_20;1b;0;survive;|Aut(S)|=1549681956;|Aut:O^3|=9;[729,27,true,true,6,2][729,27,true,true,6,1][729,27,true,true,6,1];3907;2;k=0;36 ms
+p3623_21;1b;0;survive;|Aut(S)|=4649045868;|Aut:O^3|=3;[2187,9,false,false,6,1][729,27,true,true,6,3][729,27,true,true,6,1];6351;2;k=0;50 ms
+p3623_22;1b;0;survive;|Aut(S)|=4649045868;|Aut:O^3|=3;[2187,9,false,false,6,1][729,27,true,true,6,3][729,27,true,true,6,1];6370;2;k=0;57 ms
+p3623_23;1b;0;survive;|Aut(S)|=55788550416;|Aut:O^3|=1;[2187,9,false,false,6,2][729,27,true,true,6,2][729,27,true,true,6,2];6896;2;k=0;38 ms
+p3623_24;1b;0;survive;|Aut(S)|=27894275208;|Aut:O^3|=1;[2187,9,false,false,6,1][2187,9,false,false,6,1][729,27,true,true,6,2][729,27,true,true,6,1][729,27,true,true,6,1];7823;2;k=0;35 ms
+p3623_25;1b;0;survive;|Aut(S)|=55788550416;|Aut:O^3|=1;[6561,3,false,false,5,1][2187,9,false,false,6,2][729,27,true,true,6,9][729,27,true,true,6,2][729,27,true,true,6,2];17284;2;k=0;206 ms
+p3623_26;1b;0;survive;|Aut(S)|=6198727824;|Aut:O^3|=1;[2187,9,false,false,6,2][2187,9,false,false,6,1][729,27,true,true,6,1][729,27,true,true,6,1][729,27,true,true,6,2][729,9,true,true,6,2];15806;2;k=0;446 ms
+p3623_27;1b;0;survive;|Aut(S)|=1549681956;|Aut:O^3|=1;[2187,9,false,false,6,1][2187,9,false,false,6,1][2187,9,false,false,6,1][729,27,true,true,6,1][729,27,true,true,6,1][729,27,true,true,6,1][729,27,true,true,6,1][729,9,true,true,6,1];17319;2;k=0;411 ms
+p3623_28;1b;0;survive;|Aut(S)|=3099363912;|Aut:O^3|=1;[2187,9,false,false,6,1][729,27,true,true,6,1][729,9,true,true,6,1];10690;2;k=0;15 ms
+p3623_29;1b;0;survive;|Aut(S)|=1549681956;|Aut:O^3|=1;[2187,9,false,false,6,1][729,27,true,true,6,1][729,9,true,true,6,1];10526;2;k=0;16 ms
+p3623_30;1b;0;survive;|Aut(S)|=3099363912;|Aut:O^3|=1;[2187,9,false,false,6,1][729,27,true,true,6,1][729,9,true,true,6,1];10649;2;k=0;15 ms
+p3623_31;1b;0;survive;|Aut(S)|=1549681956;|Aut:O^3|=1;[2187,9,false,false,6,1][729,27,true,true,6,1][729,9,true,true,6,1];9081;2;k=0;10 ms
+p3623_41;1b;0;survive;|Aut(S)|=1549681956;|Aut:O^3|=1;[2187,9,false,false,6,2][2187,9,false,false,6,1][729,27,true,true,6,1][729,27,true,true,6,1][729,27,true,true,6,2];14657;2;k=0;256 ms
+p3757_1;1b;0;survive;|Aut(S)|=2324522934;|Aut:O^3|=27;[729,27,true,true,6,2][6561,3,false,false,5,1][729,27,true,true,6,1][729,27,true,true,6,1];5847;2;k=0;99 ms
+p3757_2;1b;0;survive;|Aut(S)|=2324522934;|Aut:O^3|=27;[729,27,true,true,6,2][6561,3,false,false,5,1][729,27,true,true,6,1][729,27,true,true,6,1];5705;2;k=0;55 ms
+p3757_3;1b;0;survive;|Aut(S)|=2324522934;|Aut:O^3|=27;[729,27,true,true,6,2][6561,3,false,false,5,1][729,27,true,true,6,1][729,27,true,true,6,1];4848;2;k=0;114 ms
+p3757_10;1b;0;survive;|Aut(S)|=2324522934;|Aut:O^3|=27;[729,27,true,true,6,2][729,27,true,true,6,1][729,27,true,true,6,1];3778;2;k=0;20 ms
+p3757_11;1b;0;survive;|Aut(S)|=2324522934;|Aut:O^3|=27;[729,27,true,true,6,2][729,27,true,true,6,1][729,27,true,true,6,1];3095;2;k=0;36 ms
+p3757_12;1b;0;survive;|Aut(S)|=2324522934;|Aut:O^3|=27;[729,27,true,true,6,2][729,27,true,true,6,1][729,27,true,true,6,1];3718;2;k=0;55 ms
+p3757_19;1b;0;survive;|Aut(S)|=2324522934;|Aut:O^3|=27;[729,27,true,true,6,2][729,27,true,true,6,1][729,27,true,true,6,1];2205;2;k=0;18 ms
+p3757_20;1b;0;survive;|Aut(S)|=2324522934;|Aut:O^3|=27;[729,27,true,true,6,2][729,27,true,true,6,1][729,27,true,true,6,1];2546;2;k=0;35 ms
+p3757_21;1b;0;survive;|Aut(S)|=2324522934;|Aut:O^3|=27;[729,27,true,true,6,2][729,27,true,true,6,1][729,27,true,true,6,1];2700;2;k=0;19 ms
+p3757_37;1b;0;survive;|Aut(S)|=6973568802;|Aut:O^3|=3;[6561,3,false,false,6,1][2187,9,false,true,6,1][729,27,true,true,6,2][729,27,true,true,6,1];5516;2;k=0;102 ms
+p3757_38;1b;0;survive;|Aut(S)|=6973568802;|Aut:O^3|=3;[2187,9,false,true,6,1][729,27,true,true,6,2][729,27,true,true,6,1];4353;2;k=0;29 ms
+p3757_39;1b;0;survive;|Aut(S)|=6973568802;|Aut:O^3|=3;[2187,9,false,true,6,1][729,27,true,true,6,2][729,27,true,true,6,1];3747;2;k=0;41 ms
+p4324_1;1b;0;survive;|Aut(S)|=387420489;|Aut:O^3|=129140163;[6561,3,false,false,5,1][729,9,false,true,5,1];3054;2;k=0;38 ms
+p4324_5;1b;0;reject;|Aut(S)|=387420489;characteristic subgroup in all proto-essentials (R5);[729,9,false,true,5,1];1865
+p4324_9;1b;0;reject;|Aut(S)|=387420489;characteristic subgroup in all proto-essentials (R5);[729,9,false,true,5,1];2168
+p4324_10;1b;0;reject;|Aut(S)|=387420489;characteristic subgroup in all proto-essentials (R5);[729,9,false,true,5,1];2031
+p4324_14;1b;0;reject;|Aut(S)|=387420489;characteristic subgroup in all proto-essentials (R5);[729,9,false,true,5,1];2828
+p4324_18;1b;0;reject;|Aut(S)|=387420489;characteristic subgroup in all proto-essentials (R5);[729,9,false,true,5,1];1675
+p4324_19;1b;0;reject;|Aut(S)|=387420489;characteristic subgroup in all proto-essentials (R5);[729,9,false,true,5,1];1712
+p4324_23;1b;0;reject;|Aut(S)|=387420489;characteristic subgroup in all proto-essentials (R5);[729,9,false,true,5,1];1630
+p4324_27;1b;0;reject;|Aut(S)|=387420489;characteristic subgroup in all proto-essentials (R5);[729,9,false,true,5,1];1609
+p4324_28;1b;0;reject;|Aut(S)|=387420489;characteristic subgroup in all proto-essentials (R5);[729,9,false,true,5,1];1673
+p4324_32;1b;0;reject;|Aut(S)|=387420489;characteristic subgroup in all proto-essentials (R5);[729,9,false,true,5,1];1252
+p4324_36;1b;0;reject;|Aut(S)|=387420489;characteristic subgroup in all proto-essentials (R5);[729,9,false,true,5,1];1784
+p4324_37;1b;0;reject;|Aut(S)|=387420489;characteristic subgroup in all proto-essentials (R5);[729,9,false,true,5,1];1986
+p4324_41;1b;0;reject;|Aut(S)|=387420489;characteristic subgroup in all proto-essentials (R5);[729,9,false,true,5,1];1592
+p4324_45;1b;0;reject;|Aut(S)|=387420489;characteristic subgroup in all proto-essentials (R5);[729,9,false,true,5,1];1684
