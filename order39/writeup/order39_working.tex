@@ -187,6 +187,36 @@ The hypothesis on $\tau_i$ is invariant under conjugation of $K_i$ by elements o
 
 \textit{A test for $\Out_S(E)\cong 3^2$.} If $X$ has a strongly $3$-embedded subgroup and an elementary abelian Sylow $3$-subgroup $T$ of order $9$, then $X/O_{3'}(X)$ is almost simple with socle $\Alt(6)$, $\PSL_3(4)$ or $\M_{11}$, and in all these groups $N(T)$ has orbits of lengths $(2,2)$ or $(4)$ on the four subgroups of order $3$ of $T$ (checked by computer). As the $X$-fusion of subgroups of $T$ is controlled by $N_X(T)$, the four subgroups of order $3$ of $T$ have, on any $\mathbb F_3X$-module on which $X$ acts with kernel of order prime to $3$, Jordan types which are all equal or equal in two pairs. This is applied to abelian candidates $E$ with $\Out_S(E)\cong 3^2$, to $E$ itself if $E$ is elementary abelian and to $\Omega_1(E)/\Phi(E)$ if $E\cong C_9\times3^k$; a candidate failing it is not essential. (On the tables of Section~\ref{s:lookup} for $\GL_4(3)$, $\GL_5(3)$ and $\GL_6(3)$ the condition holds for every class of $T$ with candidates.)
 
+\textit{Three tests before the Stage 2 setup.} Since 7 December 2026, Stage 2 removes the candidates described below before it computes $\Out(P)$ and the automizer candidates. Then (R3), with the second part of (R2), is applied to the remaining classes, as after the enumeration of the automizer candidates. The first two tests rest on the following lemma. Recall that an essential subgroup $P$ is fully normalized and $\F$-centric, so that $T=\Out_S(P)$ is a Sylow $3$-subgroup of $X=\Out_\F(P)$ of order $|N_S(P):P|$, $X$ has a strongly $3$-embedded subgroup, and $O_3(X)=1$.
+
+\begin{Lem}\label{l:e34}
+Let $\F$ be a saturated fusion system on a $3$-group $S$, and let $P\in\E_\F$ with $|N_S(P):P|=9$.
+\begin{itemize}
+\item[(a)] Suppose that $|P|=3^7$, $|Z(P)|=3^5$ and $|\Phi(P)|=3$, and put $V_1=P/Z(P)$ and $V_2=Z(P)/\Phi(P)$. Then $\Out_S(P)$ acts trivially on $V_1$, and its image $T_2$ in $\GL(V_2)\cong\GL_4(3)$ is elementary abelian of order $9$ and conjugate to a Sylow $3$-subgroup of $\SL_2(9)$, acting on $\mathbb F_9^2\cong\mathbb F_3^4$, or of $\Omega_4^-(3)\cong\Alt(6)$.
+\item[(b)] Suppose that $P\cong C_9\times3^4$, and put $W=\Omega_1(P)/\mho_1(P)$. Then the image $T_2$ of $\Aut_S(P)$ in $\GL(W)\cong\GL_4(3)$ satisfies the same conclusion.
+\end{itemize}
+\end{Lem}
+
+\begin{proof}
+We use two facts about $\GL_4(3)$. First, no subgroup of $\GL_4(3)$ has a cyclic Sylow $3$-subgroup $C$ of order $9$ that is not normal: for each of the $578$ double cosets $N(C)gN(C)$ outside $N(C)$, the $3$-part of $|\langle C,C^g\rangle|$ is at least $27$ (computed). Second, the table of Section~\ref{s:lookup} for $\GL_4(3)$, obtained from its complete subgroup lattice, lists for each class of $3$-subgroups $T_2$ of order at most $81$ the subgroups with Sylow $3$-subgroup $T_2$ and a strongly $3$-embedded subgroup. It has ten classes of elementary abelian subgroups of order $9$, and only the two in the statement occur.
+
+(a) $P$ is non-abelian with $|P/Z(P)|=9$, so $1\ne P'\le\Phi(P)$; hence $P'=\Phi(P)$ has order $3$ and lies in $Z(P)$. Such $P$ is $3^{1+2}_\pm\times3^4$ or $(3^{1+2}_+\circ C_9)\times3^3$. An automorphism acting trivially on $V_1$ maps generators $x,y$ of $P$ modulo $Z(P)$ to $xz$, $yz'$ with $z,z'\in Z(P)$, so it fixes $[x,y]$, which generates $P'$. Hence the kernel of $\psi\colon\Out(P)\to\GL(V_1)\times\GL(V_2)$ consists of automorphisms acting trivially on the factors of $P>Z(P)>\Phi(P)>1$, and it is a $3$-group. As $X\cap\ker\psi$ is a normal $3$-subgroup of $X$, $\psi$ is injective on $X$. Put $\bar X=\psi(X)$ and $\bar T=\psi(T)$, and let $\pi_1,\pi_2$ be the projections of $\GL(V_1)\times\GL(V_2)$.
+\begin{itemize}
+\item If $\pi_1(\bar T)\ne1$ and $\bar T$ is elementary abelian, then by the classification of groups with a strongly $3$-embedded subgroup and $3$-rank $2$, $\bar X/O_{3'}(\bar X)$ is almost simple with socle $L\in\{\Alt(6),\PSL_3(4),\M_{11}\}$, and $|L|_3=9$. The last term $R$ of the derived series of the preimage of $L$ is a perfect normal subgroup of $\bar X$ mapping onto $L$, so it contains the Sylow $3$-subgroup $\bar T$. As $\GL_2(3)$ is soluble, $\pi_1(R)=1$, a contradiction.
+\item If $\pi_1(\bar T)\ne1$ and $\bar T=\langle(a,b)\rangle$ is cyclic, then $a$ has order $3$ and $b$ order $9$. By the first fact, $\langle b\rangle$ is normal in $\pi_2(\bar X)$, so $M=\bar X\cap\pi_2^{-1}(\langle b\rangle)$ is normal in $\bar X$. Now $M=N\bar T$ with $N=\bar X\cap(\GL(V_1)\times1)$, a normal $3'$-subgroup of $\bar X$, and $(a,b)^3=(1,b^3)$ centralizes $N$ and $\bar T$. So $(1,b^3)\in Z(M)$, and $O_3(\bar X)\ge O_3(Z(M))\ne1$, a contradiction.
+\item So $\bar T\le1\times\GL(V_2)$, and $T_2=\pi_2(\bar T)\cong T$ has order $9$. The group $N=\bar X\cap(\GL(V_1)\times1)$ is a normal $3'$-subgroup of $\bar X$ centralized by $\bar T$, and $\pi_2(\bar X)\cong\bar X/N$. For $1\ne U\le\bar T$, $U$ is characteristic in $UN=U\times N$, so $N_{\bar X}(UN)=N_{\bar X}(U)\ge N$. Hence the subgroup of $\bar X/N$ generated by the normalizers of the non-trivial subgroups of $\bar TN/N$ is the image of the subgroup of $\bar X$ generated by the $N_{\bar X}(U)$, which is proper. So $\pi_2(\bar X)$ has the Sylow $3$-subgroup $T_2$ and a strongly $3$-embedded subgroup. By the first fact $T_2$ is not cyclic, and by the second it is conjugate to one of the two groups of the statement.
+\end{itemize}
+(b) $\Aut(P)$ preserves $P>\Omega_1(P)>\mho_1(P)>1$, with factors of orders $3$, $3^4$ and $3$. The kernel of its action on the factors is a $3$-group. As $x\mapsto x^3$ induces an $\Aut(P)$-isomorphism $P/\Omega_1(P)\to\mho_1(P)$, the image lies in $\GL_1(3)\times\GL(W)$. So $X=\Aut_\F(P)$ embeds in $\GL_1(3)\times\GL(W)$, and $N=X\cap(\GL_1(3)\times1)$ is a central subgroup of order at most $2$. The argument of the last item of (a) applies.
+\end{proof}
+
+A computation of the $31$ classes of subgroups of order $9$ of $\GL_2(3)\times\GL_4(3)$ confirms part (a): only the classes of $1\times T_2$, with $T_2$ as in the lemma, are Sylow $3$-subgroups of subgroups with a strongly $3$-embedded subgroup. Here the search of the package is complete for the $29$ non-cyclic classes; the two cyclic classes are covered by the second item of the proof. The ten classes of elementary abelian subgroups of order $9$ of the table for $\GL_4(3)$ have $188\,500$ elements in all, which is the number of such subgroups counted from the commuting pairs of elements of order $3$. The perfect-subgroup method of the package finds candidates for the same two classes. Before the test, the package needed $25$--$110$ seconds for each candidate of the type of (a): it computed $\Out(P)$, searched $\Out(P)/O_3(\Out(P))\cong\GL_2(3)\times\GL_4(3)$ or $C_2\times\GL_4(3)$, and found no candidate. In samples of the families of rank $4$ and $3$-class $3$ and $4$, these candidates took most of the Stage 2 time.
+
+The third test removes an elementary abelian candidate for which the tables of Section~\ref{s:lookup}, or for rank at least $7$ the lemmas above, show that there is no automizer candidate. The setup would reject such a candidate anyway, but only after computing $\Out(P)$ and the automizer candidates of the other classes. Removing it first lets (R3) act on the rest.
+
+None of the three tests removes an essential subgroup of the fusion systems of order $3^9$ found before 7 December 2026: neither any of the $742$ essential subgroups, counted with multiplicity, of the stored systems on $20$ groups, nor, by the descriptions of their systems, an essential subgroup of five further groups. The $42$ essential subgroups of $\mathrm{UT}_3(3)\times\mathrm{UT}_3(9)$ of the type of (a) have $T_2$ conjugate to a Sylow $3$-subgroup of $\SL_2(9)$. On a sample of $55$ groups of rank $4$ and $3$-class $3$, $35$ of which reach Stage 2, and on $18$ groups of rank $4$ and $3$-class $4$, the results of Stage 2 are unchanged; for the $35$ groups its time fell from $1\,279$ to $5$ seconds.
+
+\textit{Before Stage 1b.} The test for $\Out_S(E)\cong3^2$ and the three tests above use only $S$ and the candidates, not $\Aut(S)$. Since 7 December 2026, for groups of $3$-class at least $3$ whose Stage 1b and Stage 2 run in one batch, they are applied to the candidates of Stage 1a before Stage 1b, each followed by (R3) and the second part of (R2). A group rejected in this way gets no Stage 1b and no Stage 2. The tests and (R3) depend only on the set of candidates, which is $\Aut(S)$-invariant, so it makes no difference that they are applied to $S$-classes and not to $\Aut(S)$-classes. On samples of $113$ groups of $3$-class $3$ and $4$, all of which are rejected in this way, every rejection agrees with the results of Stage 1b and Stage 2 (no fusion system with $O_3(\F)=1$, or rejection in Stage 1b); and none of the $15$ stored groups with fusion systems that were tried is rejected.
+
 \subsection{Groups of $3$-class $2$}\label{s:3^9pc2}
 The groups of order $3^9$ of $3$-class $2$, that is, with $\Phi(S)\le Z(S)$ and $\Phi(S)$ elementary abelian, are about $4.9\cdot 10^9$ of the $5.9\cdot10^9$ groups of order $3^9$, and they cannot be listed. We reduce them to a list of fibre products. Let $S$ be such a group, of rank $d$, put $W=\Phi(S)$, of dimension $9-d$, and let $\F$ be a saturated fusion system on $S$ with $O_3(\F)=1$. For an essential subgroup $E$ of $\F$ let $T=\Out_S(E)$, $X=\Out_\F(E)$, $K=O^{3'}(X)$, $V_E=E/\Phi(E)$ and $U_E=W\Phi(E)/\Phi(E)$. As $E$ has class at most $2$ and $\Phi(E)\le W$ is central of exponent $3$, the commutator map $c_E\colon V_E\times V_E\to\Phi(E)$ is bilinear and alternating and the cube map $q_E\colon V_E\to\Phi(E)$ is linear, and both are $\Aut(E)$-equivariant.
 
@@ -555,10 +585,12 @@ of $\langle x_1\rangle$ in $\GL_3(3)$ there are $724\,379$ such $U$ (counted wit
 lines), in $1\,216$ orbits of $U\cap N$; this is about $0.8\%$ of the descendants, in accordance with random samples
 (in $2\,000$ random descendants, $17$ have a good element, and all $10$ survivors of Stage~1a among them do).
 
-Three further restrictions cut the work after Stage~1a.  We use Henke's theorem \cite[Theorem~5.6]{Henke2010}
-\red{[check the number and the hypotheses]}: if a finite group $G$ with a strongly $p$-embedded subgroup acts faithfully
-on an elementary abelian $p$-group $W$, and $|W:C_W(A)|\le|A|$ for some non-trivial $p$-subgroup $A$ of $G$, then
-$L=O^{p'}(G)$ satisfies $L/C_L(W)\cong\SL_2(p^n)$ for some $n$, and $W/C_W(O^p(L))$ is a natural $\SL_2(p^n)$-module.
+Three further restrictions cut the work after Stage~1a.  We use Henke's theorem \cite[Theorem~5.6]{Henke2010} (in the
+form of \cite[Lemma~2.41]{vanBeek2022}): if a finite group $G=O^{p'}(G)$ with a strongly $p$-embedded subgroup acts
+faithfully on an elementary abelian $p$-group $W$, and $|W:C_W(A)|\le|A|$ for some non-trivial elementary abelian
+$p$-subgroup $A$ of $G$, then $G\cong\SL_2(p^n)$ for some $n$, and $W/C_W(O^p(G))$ is a natural $\SL_2(p^n)$-module.  If
+$G$ is any finite group with a strongly $p$-embedded subgroup, this applies to $L=O^{p'}(G)$, which contains $A$ and
+again has a strongly $p$-embedded subgroup.
 
 \begin{Lem}\label{l:122more}
 Suppose that $S$ has a good element, and let $\F$ be a saturated fusion system on $S$.  Then every $\F$-essential
@@ -600,7 +632,7 @@ $0.2$ seconds per group), $379$ of them already by this first test.  (With the c
 rules applied afterwards, $45$ of the $402$ groups were kept in an earlier version, and Stage~2 found no fusion system
 on any of them.)
 
-Result: \red{of the $724\,379$ groups, $N_1$ survive Stage 1a and this rule, and Stage~2 finds $N_2$ fusion systems}.
+Result: of the $724\,379$ groups, $144$ survive Stage~1a, and Stage~2 finds no saturated fusion system $\F$ with $O_3(\F)=1$ on any of them. Hence none of the $87\,994\,384$ descendants of $\sg(3^6,122)$ of order $3^9$ supports such a fusion system. (Stage~1a took $32$ CPU-hours, Stage~2 $37$ CPU-minutes.)
 
 \subsubsection{What is not covered}\label{3^9.notcovered}
 Theorem~\ref{Thmp^9} says nothing about the $1\,022\,837\,842$ groups $S$ of order $3^9$ and $3$-class $3$ with

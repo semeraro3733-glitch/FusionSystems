@@ -34,6 +34,12 @@ here so that they survive a restart of the session; they are not compiled on the
 * `bib39_draft.bib`: the bibliography entries still missing from `addendum_v2.bib`.
 * `pc2_known_draft.tex`: the three groups of 3-class 2 with systems (UT_3(27), 3^{1+2}_+ x UT_3(9), (3^{1+2}_+)^3),
   their identification and realizability.
+* `filters39_draft.tex` (7 December, 18:25 UTC): method text for the three tests of `scripts/e34.g` that remove
+  candidates before the Stage 2 setup, and for their use before Stage 1b (`FS39_PreFilter1b`). Lemma l:e34: (a) P of
+  order 3^7 with |Z(P)| = 3^5, |Phi(P)| = 3 and |N_S(P):P| = 9; (b) P = C9 x 3^4. Then the test for elementary abelian
+  P without table candidates. `build_working.py` puts it at the end of Section s:3^9method, before the 3-class 2
+  subsection. Test build of `order39_working.tex` in a wrapper with the preamble of `addendum_v2.tex` (7 December):
+  no errors; the undefined references are the labels of the old long form listed above.
 * `r3c3_draft.tex` (1 December, 19:00 UTC): the descendants of 3^6#122 (99% of r3c3): the lemmas of
   `../r3c3_122/notes.md` and the reduction to 724 379 groups; the result is filled in when `../r3c3_122/run122.sh` ends.
   Included in `order39_working.tex` by `build_working.py` (before the scope subsection).

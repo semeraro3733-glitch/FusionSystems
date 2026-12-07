@@ -57,6 +57,12 @@ if not i < k < j:
     sys.exit('build_working.py: flag paragraph not as expected')
 s = s[:k] + draft('flag_draft.tex') + s[j:]
 
+# 3a. The tests before the Stage 2 setup and before Stage 1b (filters39_draft.tex, 7 December 2026), after the
+#     paragraph on Out_S(E) = 3^2, at the end of Section s:3^9method.
+s = replace_once(s, '\\subsection{Groups of $3$-class $2$}\\label{s:3^9pc2}',
+                 draft('filters39_draft.tex') + '\n\\subsection{Groups of $3$-class $2$}\\label{s:3^9pc2}',
+                 'filters: before 3-class 2')
+
 # 4. The figures of 3-class 2 after Theorem t:pc2.
 s = replace_once(
     s, '$2\\,006$ groups remain (not necessarily pairwise non-isomorphic; $86$ of them are not needed by '
