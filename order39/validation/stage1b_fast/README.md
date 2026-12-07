@@ -80,6 +80,21 @@ in `results.txt`.
   * `scripts/stage1b2_batch.g` with both changes, in a scratch tree, on 8 r3c3 groups;
   * all 8 are rejected by the pre-filter in 0.6-1.3 s each, and all 8 have k = 0 in production.
 
+## Production spot check (7 December 2026, 18:43 UTC; `prod_check/`)
+From 18:11 UTC to about 18:35 UTC the r3c3 follow loop rejected 1272 of 1592 groups before Stage 1b. All of these
+rejections have the same reason: two candidates of order 729, one C9 x 3^4 with |N_S(P) : P| = 9 (the abelian test of
+e34.g) and one elementary abelian 3^6 with |N_S(P) : P| = 27 (the table test). `run_prod.sh` takes 10 of them at random
+(`sample_idx.txt`, codes from `work/r3c3/codes_all.txt` in `prod_in.txt`) and runs Stage 1b and Stage 2 with the driver
+`phase2.g` in two ways:
+
+| run | settings | Stage 1b | Stage 2 | time |
+|---|---|---|---|---|
+| A (`prod_A.g`, `out_A.txt`) | pre-filter off, filters of e34.g in Stage 2 on | all 10 survive (the two candidates above) | k = 0 for all 10, 0.2-0.3 s each | 45 s |
+| B (`prod_B.g`, `out_B.txt`) | pre-filter and all filters of e34.g off: the path before 7 December | all 10 survive | k = 0 for all 10, 12-22 s each | 219 s |
+
+So each of the 10 rejections agrees with the old path, where the package itself searched the automizer candidates of
+both candidates and found none.
+
 ## Use
 The changes are in `scripts/stage1b.g` and `scripts/stage1b2_batch.g` from 7 December 2026, about 18:10 UTC. The follow
 loops (`scripts/helper_follow.sh`, BATCH=1) take them with their next batch.
