@@ -264,6 +264,25 @@ two files.
   * C (r4c4): u2809-u2835 (27 units, report 27, done 15:39-17:20 UTC on 2 December), 0.265 s per group, 15.6 units
     per hour, no Stage 1a survivor; the block u2837-u2889 is complete: all 4631 Stage 1a survivors rejected in
     Stage 1b by (R5), 2.69 s per group.
+* Round 27 (reports from 19:22-19:23 UTC on 7 December). From this round the helpers use the class-based Omega_1 of
+  `scripts/stage1a_omega.g` in part (B from u864, C from u2792; A not yet), the filters of `scripts/e34.g` in Stage 2
+  (A from 18:01, B from 17:59, C from 18:21 UTC) and the batch runner with the pre-filter before Stage 1b (A from
+  18:43, C from 18:30, B from 19:22 UTC):
+  * A (r4c4): u1327-u1366 (40 units, report 7), 0.444 s per group (unit means 0.161-0.866 s; 0.523 s in the 30 units
+    with Stage 1a survivors, 0.206 s in the 10 without), 8.1 units per hour before the outage and 6.3 after it, 1502
+    Stage 1a survivors. Stage 1b: 2514 lines, 2087 survive, 427 rejected (370 by the pre-filter, 57 by (R6)). Stage 2
+    under the e34 filters: 935 results, 1.56 s per group (19.7 s before), all k = 0.
+  * B (r4c4): u856 and u858-u909 (53 units, report 27), unit means 154-625 ms per group, mean 312 ms: old code (7
+    units) 506 ms, class-based Omega_1 from u864 (46 units) 282 ms (417 ms in the 13 units with survivors, 229 ms in
+    the 33 without; different units, so not a paired comparison). Stage 2: 990 groups on the old code, 18.7 s per
+    group; 53 under the e34 filters, 3.0 s per group; all k = 0. About 9.3 units per hour without the outage.
+  * C (r4c4): u2730-u2808 (79 units, report 28), no Stage 1a survivor; 0.307 s per group with the class-based
+    Omega_1 (47 units) against 0.302 s with the old code (16 units), 14.1-15.7 units per hour. C's paired test on
+    375 groups: the same lines, 9.8% faster.
+  * A's unpaired test on 1500 r4c4 groups found the class-based Omega_1 7.6% slower, all of it in groups rejected
+    with "no candidate essential subgroup". That path never reaches FS38_CharListPlus (reduce.g returns before rule
+    (R3)), so its code is the same in both versions, and the difference must come from the load. A is asked to run
+    a paired test before r4c3.
 
 ## Item 3: kept candidates are not tested again (scripts/stage1a_keep.g, 29 November 2026)
 
