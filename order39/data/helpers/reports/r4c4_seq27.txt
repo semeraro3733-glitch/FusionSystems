@@ -1,0 +1,42 @@
+FS39-REPORT v1 r4c4 seq=27 since=26 helper=C 2026-12-07T10:59Z
+A 2809 3000 0 0 8fa7af765ec032ca -
+A 2810 3000 0 0 b8ca522c846ac611 -
+A 2811 3000 0 0 244ed31cac643964 -
+A 2812 3000 0 0 f96c2cdafa8c35a8 -
+A 2813 3000 0 0 d36e1a76ff940c1b -
+A 2814 3000 0 0 87ac52ffa5ecce4d -
+A 2815 3000 0 0 1a66d5616dbe76dd -
+A 2816 3000 0 0 3ef038bd46bc7307 -
+A 2817 3000 0 0 c88a80dd1e126f2f -
+A 2818 3000 0 0 68cf54df33f0e236 -
+A 2819 3000 0 0 71f688670acaee4e -
+A 2820 3000 0 0 274278c1102da2ab -
+A 2821 3000 0 0 6cec4cef3283cfce -
+A 2822 3000 0 0 8e14876018cc395c -
+A 2823 3000 0 0 7d24effd87adb8dc -
+A 2824 3000 0 0 9342ba95a264d4d7 -
+A 2825 3000 0 0 830626f265c537ec -
+A 2826 3000 0 0 08df39457e873685 -
+A 2827 3000 0 0 8eb2fbce01ec8db0 -
+A 2828 3000 0 0 420e6b9a8a6b8e08 -
+A 2829 3000 0 0 e8f35e8cddf3a4cd -
+A 2830 3000 0 0 14e251f6567f37df -
+A 2831 3000 0 0 3905f93cc04c6340 -
+A 2832 3000 0 0 3766e792431b4f1e -
+A 2833 3000 0 0 8062875cc1f20f9f -
+A 2834 3000 0 0 e6ea1f6d5096155f -
+A 2835 3000 0 0 0221db0f72bc9ff2 -
+B 2837 101 64e3e47c54e7679b -
+B 2838 117 01f8fd466c50b0de -
+B 2839 38 a1f5b7b986249754 -
+B 2840 163 30091b4f3326bca0 -
+B 2841 186 6aa315a555482e4d -
+B 2843 39 3afdb175991b1051 -
+B 2844 338 7103fe52c369f9f4 -
+B 2845 345 a421bba96ba3f562 -
+B 2846 25 185a0b39dcac41a6 -
+P Outage: all four sessions were stopped; this container stopped on 2 Dec at about 17:20 UTC (last unit before it u2809, done 17:20:10; the partial files of u2805-u2808 last written 17:20:34) and was found restarted on 7 Dec (uptime 0 min at 10:56:09 UTC). Lost: all processes (4 Stage 1a workers on u2805-u2808, the follow loop, idle since the last Stage 1b pass of the block ended at 16:28:14 on 2 Dec, the publish loop, the tmpclean loop) and the watches; files intact (git clean, push guard, link /home/user/FusionSystems, /opt/gapenv with GAP 4.16.1, scratchpad). Restarted at 10:57:31 with DRYRUN=1 W=4 sh scripts/helper_restart_r4c4.sh r4c4 and the tmpclean loop (guard not restarted). The 4 workers resumed u2805-u2808 from their partial files (36, 345, 463 and 1583 complete lines with distinct indices; 41, 354, 478 and 1595 at 10:58:06). The follow loop rebuilt data/stage1a/r4c4.txt and had nothing to do (every Stage 1a survivor has its Stage 1b line). Nothing computed was lost; the 4 cores stood still for about 4 days 17.6 hours.
+P Survivor block u2837-u2889 complete: the 1352 survivors of the 9 units with B records here (u2837 101, u2838 117, u2839 38, u2840 163, u2841 186, u2843 39, u2844 338, u2845 345, u2846 25) all reject, every one with the reason characteristic subgroup in all proto-essentials (R5), in the Stage 1b passes of 933 groups (15:07:42-16:01:12) and 419 groups (16:01:12-16:28:14 UTC on 2 Dec). All 4631 survivors of the block (28 units) have exactly one line in data/stage1b/r4c4.txt (21658 lines, no duplicate index), all reject by (R5), 2.69 s per group (max 4.89 s). 0 Stage 1b survivors, so no Stage 2 and no S records for the block. No Stage 1a survivors in u2809-u2836.
+P Throughput: 27 units since report 26 (u2809-u2835, done 15:39-17:20 UTC on 2 Dec), 15.6 units/h over 15:36-17:20 UTC (the last Stage 1b passes of the block ran beside the 4 workers until 16:28); Stage 1a 0.265 s per group (max 2.40 s, u2835), all 81000 groups reject. Workers 4, now on u2805-u2808 (resumed); 463 units left to the floor (u2346-u2808), about 24-31 h at 15-19 units/h, i.e. the floor at about 11:00-18:00 UTC on 8 Dec (later if a large survivor block comes).
+P Unfinished and INCOMPLETE: only the known four of each (unfinished 14062291, 14062831, 14062843, 14063307; INCOMPLETE 13418235, 13798608, 13798609, 13807536). No group with systems; r4c4 Stage 2 results here 1787, all 0 systems; Stage 2 idle since 1 Dec 17:46 UTC. R3a check 10:59 UTC on 7 Dec with scripts/r3a_check.g b3ffb76a (the file of 2a4dfaa8): 11 + 22 characteristic, 0 to check, 0 errors (unchanged). Live code unchanged (unit1a.g bef90284, Stage 2 790483d3, closures32.g 52a8ee48, run_units_helper.sh dfb29f0c, helper_follow.sh f7e19509). Branch checked at 0fffbbe7 (PR 390, unchanged since 2 Dec 16:35 UTC): new on the code path since 4d2135f0 are scripts/stage1b2_batch.g, scripts/stage2_batch.g and scripts/helper_follow.sh a0b1949e (BATCH=1 by default, from the r3c3 follow loop); not taken here, nor the change of 8ef9012f (unit1a.g c133baa2, run_units_helper.sh dee02744; before the next family, as asked). Report size 1321 bytes before these P lines, nothing pending; MAXBYTES 55000 (the B records of the block units are in it).
+END r4c4 seq=27 lines=41 sha=1200cf383e713675

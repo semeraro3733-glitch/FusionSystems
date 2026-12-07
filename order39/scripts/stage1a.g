@@ -48,6 +48,11 @@ Read( FS39_Path( "scripts/stage1a_cache.g" ) );
 # (validation/stage1a_cache/README.md); FS39_KEEP_CACHE := false switches it off
 Read( FS39_Path( "scripts/stage1a_keep.g" ) );
 
+# Omega_1(S) in rule (R3') through the conjugacy classes of S instead of GAP's randomised method
+# (scripts/stage1a_omega.g, from 7 December 2026, about 11:25 UTC): the same subgroup, so the same
+# lines; 10-21% less time per group (validation/r4c3_prof/); FS39_OMEGA_BY_CLASSES := false switches it off
+Read( FS39_Path( "scripts/stage1a_omega.g" ) );
+
 FS39_RunStage1a := function( r, c, a, step, b, file )
     local fam, idx, S, res, t, line, old;
     fam := FS39_ReadFamily( r, c );

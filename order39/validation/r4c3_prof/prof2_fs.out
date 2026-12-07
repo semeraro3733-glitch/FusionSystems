@@ -1,0 +1,67 @@
+=== parent 3623 (6561#265200): 12 groups, 11282 ms
+EC rec(
+  calls := 384,
+  hits1 := 131,
+  hits2 := 84,
+  rejected := 384,
+  verified := 0 ) CC rec(
+  hits := 44,
+  misses := 4 )
+  count  self/ms  chld/ms  stor/kb  chld/kb  package  function              
+    204       37        0     1042        0           FS38_CoveringPairs    
+     95       46        0    11007        0           FS39_DagSmallChain    
+     33       36       18     6252     3671           FS38_ExtraRadicalTest 
+      2       53        2    13909      354           FS38_RadicalTestGL    
+    534       68        1     8409        0           FS38_FaithfulOnFratti*
+    384      110        0    25535        0           FS38_SylowType        
+     95      257        0    58367        0           FS39_CheapCharList    
+    253        1      304        2    69391           FS38_ExtraEarlyOrderT*
+   1343      373        0    79993        0           FS39_CentralizingPart 
+    408        3      372        7    79532           FS38_StabilityKernel  
+     16     1058        0   399949        0           FS39_CC_Centralizers  
+     12      445     1058    98541   399949           FS39_CandidatesCached 
+    209     2263        0   414315        0           FS38_CharList         
+    209        1     2263       14   414315           FS38_CharList         
+     34        0     4438        0  1723455           AutomorphismGroupPGro*
+     34     4438        0  1723455        0  AutPGrp  AutomorphismGroupPGro*
+     34        0     4438        0  1723456           AutomorphismGroupPGro*
+    384        0     7520        0  2311437           FS38_ExtraEarlyOrderT*
+    384       47     7473     6251  2305185           FS39_EC_Rejects       
+     12     1991     9279   485683  2858275           FS38_Cheap            
+     12        0    11270        1  3343959           FS39_CheapWrapper     
+     12        1    11270        0  3343960           FS38_Cheap            
+              44             11298                    OTHER                 
+           11272           3344038                    TOTAL                 
+=== parent 3757 (6561#265334): 12 groups, 5886 ms
+EC rec(
+  calls := 72,
+  hits1 := 35,
+  hits2 := 19,
+  rejected := 69,
+  verified := 0 ) CC rec(
+  hits := 44,
+  misses := 4 )
+  count  self/ms  chld/ms  stor/kb  chld/kb  package  function              
+     15       42        0    10180        0           FS39_CheapCharList    
+     37        0       51        0    13550           FS38_ExtraEarlyOrderT*
+     32        6       50      183     9726           FS39_RC_ChainsReject  
+     46        0       70        1    15268           FS38_StabilityKernel  
+    272      120        0    24995        0           FS39_CentralizingPart 
+     19      117       81    21776    18556           FS38_ExtraRadicalTest 
+      1      255        1    16458      193           FS38_RadicalTestGL    
+     38        0      318        2    71309           FS38_CharList         
+     37      318        0    71309        0           FS38_CharList         
+      2        0      321        0   147486           AutomorphismGroupPGro*
+      2      321        0   147486        0  AutPGrp  AutomorphismGroupPGro*
+      8        0      321        0   147486           AutomorphismGroupPGro*
+     16      928        0   424399        0           FS39_CC_Centralizers  
+     12      123      928    36012   424399           FS39_CandidatesCached 
+     72        7     1054      716   269642           FS39_EC_Rejects       
+     72        1     1061        0   270359           FS38_ExtraEarlyOrderT*
+     12     3148        0   443351        0           FS38_CharListPlus     
+     12        0     5876        0  1314838           FS38_Cheap            
+     12      424     5452    99085  1215751           FS38_Cheap            
+     12        0     5876        0  1314837           FS39_CheapWrapper     
+              68             18944                    OTHER                 
+            5878           1314908                    TOTAL                 
+DONE
