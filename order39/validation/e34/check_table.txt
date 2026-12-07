@@ -1,0 +1,56 @@
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/e34.g:146
+        if not FS39_R3A_CHECK then
+               ^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/e34.g:148
+        elif FS39_IsCharacteristicPGroup( S, keep[1].E ) then
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/e34.g:152
+    charS := FS38_CharList( S );
+             ^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/e34.g:158
+    for W in FS38_CharListPlus( S, charS ) do
+             ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/e34.g:159
+        if ForAll( keep, r -> IsSubset( r.E, W ) and ( W in r.chars or ( not r\
+.elab and FS38_IsCharUnderAut( r.aut, W ) ) ) ) then
+                                                                              \
+          ^^^^^^^^^^^^^^^^^^^
+# 1. classes
+row 1 (|N(T)| = 432, 0 candidates in the table): conjugate to rows [ 1 ]
+row 2 (|N(T)| = 46656, 0 candidates in the table): conjugate to rows [ 2 ]
+row 3 (|N(T)| = 648, 0 candidates in the table): conjugate to rows [ 3 ]
+row 4 (|N(T)| = 648, 0 candidates in the table): conjugate to rows [ 4 ]
+row 5 (|N(T)| = 1944, 0 candidates in the table): conjugate to rows [ 5 ]
+row 6 (|N(T)| = 46656, 0 candidates in the table): conjugate to rows [ 6 ]
+row 7 (|N(T)| = 5832, 0 candidates in the table): conjugate to rows [ 7 ]
+row 8 (|N(T)| = 10368, 10 candidates in the table): conjugate to rows [ 8 ]
+row 9 (|N(T)| = 2592, 0 candidates in the table): conjugate to rows [ 9 ]
+row 10 (|N(T)| = 864, 8 candidates in the table): conjugate to rows [ 10 ]
+subgroups 3^2: 188500 in the ten rows, 188500 counted from the elements of order 3
+subgroups C9: 74880 in the row of type C9, 74880 counted from the elements of order 9
+# 2. candidates by the perfect subgroup method
+row 1: table 0, perfect subgroup method 0 [  ] (10540 ms)
+row 2: table 0, perfect subgroup method 0 [  ] (9 ms)
+row 3: table 0, perfect subgroup method 0 [  ] (178 ms)
+row 4: table 0, perfect subgroup method 0 [  ] (121 ms)
+row 5: table 0, perfect subgroup method 0 [  ] (179 ms)
+row 6: table 0, perfect subgroup method 0 [  ] (6 ms)
+row 7: table 0, perfect subgroup method 0 [  ] (171 ms)
+row 8: table 10, perfect subgroup method 10 [ 720, 1440, 1440, 2880, 2880, 2880, 5760, 5760, 5760, 11520 ] (470 ms)
+row 9: table 0, perfect subgroup method 0 [  ] (112 ms)
+row 10: table 8, perfect subgroup method 8 [ 360, 720, 720, 720, 1440, 1440, 1440, 2880 ] (596 ms)
+C9: table 0, perfect subgroup method 0, p-soluble fail
+# 3. random conjugates
+Syntax warning: Unbound global variable in validation/e34/check_table.g:61
+        Tm := Group( List( FS39_E34Rows[i].basis, m -> g^-1 * m * g ) );
+                                                       ^
+Syntax warning: Unbound global variable in validation/e34/check_table.g:61
+        Tm := Group( List( FS39_E34Rows[i].basis, m -> g^-1 * m * g ) );
+                                                                  ^
+random conjugates not found in their own row only: 0 of 50
+exit 0

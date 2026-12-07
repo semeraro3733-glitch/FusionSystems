@@ -27,6 +27,11 @@ Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../o
 Read( Concatenation( FS39_REPO, "/order38/scripts/stage2_ckpt.g" ) );
 # (the candidates for elementary abelian subgroups of order 3^6 with |Out_S| = 27)
 Read( FS39_Path( "scripts/tables27.g" ) );
+# three filters before the setup (scripts/e34.g, 7 December 2026; FS39_USE_E34, see FS39_Stage2):
+# candidates P of order 3^7 with |Z(P)| = 3^5, |Phi(P)| = 3 and |N_S(P) : P| = 9 (P = 3^{1+2}_+ x 3^4
+# and the like), abelian candidates C9 x 3^4 with |N_S(P) : P| = 9, and elementary abelian candidates
+# without automizer candidates in the GL_n(3) tables
+Read( FS39_Path( "scripts/e34.g" ) );
 # the tests of FS38_LayerClosures through the matrices of the layer action, before the quotient
 # Out(P)/O_3(Out(P)) (scripts/layer_matrix.g, 29 November 2026; the same results; FS39_LAYER_MATRIX)
 Read( FS39_Path( "scripts/layer_matrix.g" ) );
@@ -265,6 +270,21 @@ FS39_Stage2 := function( S, name, logfile, ckfile )
             return rec( incomplete := false, descriptions := [], data := [], time := Runtime() - t, nborel := 0, rejectedByCompleteTest := 0 );
         fi;
         cheap := pf.cheap;
+    fi;
+    # the candidates excluded by scripts/e34.g (order 3^7 with |Z(P)| = 3^5, |Phi(P)| = 3 and
+    # |N_S(P) : P| = 9; abelian C9 x 3^4 with |N_S(P) : P| = 9; elementary abelian without table
+    # candidates), and the rules (R3a), (R3), (R3') applied to the others (on by default from
+    # 7 December 2026, 17:35 UTC; validation/e34/README.md)
+    if FS39_USE_E34 then
+        pf := FS39_E34Filter( S, cheap );
+        if pf <> fail then
+            log( "# ", pf.log );
+            if pf.status = "reject" then
+                log( "# 0 fusion systems (", Runtime() - t, " ms)\nDONE" );
+                return rec( incomplete := false, descriptions := [], data := [], time := Runtime() - t, nborel := 0, rejectedByCompleteTest := 0 );
+            fi;
+            cheap := pf.cheap;
+        fi;
     fi;
     # candidates which cannot be essential on a group of p-class 2 (scripts/pclass2_filter.g)
     pf := FS39_PClass2Filter( S, cheap );
