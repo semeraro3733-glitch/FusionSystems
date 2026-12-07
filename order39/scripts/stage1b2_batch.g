@@ -42,6 +42,18 @@
 ##
 Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage1b.g" ) );
 Read( FS39_Path( "scripts/stage2_batch.g" ) );
+# the three shortcuts of Stage 1a with the same outcome (as in scripts/stage1a.g) for the candidates of
+# Stage 1a computed here: the radical test by chains, the centralizer test only for elementary abelian
+# candidates and the order of Aut(E) through characteristic series, Omega_1(S) through the classes
+# (from 7 December 2026, about 18:10 UTC: the same Stage 1b lines and Stage 2 results on 113 groups,
+# 14-18% less time in Stage 1b; validation/stage1b_fast/README.md).  FS39_BATCH_SHORTCUTS := false
+# switches them off.
+if not IsBound( FS39_BATCH_SHORTCUTS ) then FS39_BATCH_SHORTCUTS := true; fi;
+if FS39_BATCH_SHORTCUTS = true then
+    Read( FS39_Path( "scripts/radical_chains.g" ) );
+    Read( FS39_Path( "scripts/stage1a_shortcuts.g" ) );
+    Read( FS39_Path( "scripts/stage1a_omega.g" ) );
+fi;
 
 FS39_RunStage1b2Batch := function( r, c, idxs, file )
     local name, fam, st1, st2, inner, grp, memo, cur, i, S, t, ch, tc, after1, after2, pre, res, line, f, old;

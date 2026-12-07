@@ -1,0 +1,35 @@
+# shortcuts in the batch environment, against the reference runs (cmp.py; Stage 1b lines without the time, Stage 2 k and status)
+r4c3:
+55 same, 0 different, 0 extra; Stage 1b time 360 s -> 309 s; Stage 2 time 4.9 s -> 5.2 s
+r4c4:
+18 same, 0 different, 0 extra; Stage 1b time 124 s -> 102 s; Stage 2 time 2.5 s -> 2.1 s
+r3c3 (reference: data/stage1b/r3c3.txt and logs/stage2_r3c3.*_result.log of production; k=NA: no Stage 2 result yet):
+24 same, 16 different, 0 extra; Stage 1b time 170 s -> 93 s; Stage 2 time 334.1 s -> 8.2 s
+  of the differences, only k=NA against k=0: 16 ; other: 0
+
+# pre-filter and shortcuts, against the same references (cmp_pre.py)
+r4c3:
+  20  pre-filter reject, reference Stage 1b reject
+  35  pre-filter reject, reference k=0
+Stage 1b + Stage 2 time: 365 s -> 123 s
+   16 x pattern32.g: the candidates of orders [..] are excluded by the fusion-pattern test, no candidate is left
+   13 x e34.g: the candidates of orders [..] are excluded: (|P| = 3^7, |Z(P)| = 3^5, |Phi(P)| = 3, |N_S(P) : P| = 9) Out_S(P) acts non-trivially on 
+   11 x e34.g: the candidates of orders [..] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables, no candida
+    6 x e34.g: the candidates of orders [..] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables, a single c
+    5 x e34.g: the candidates of orders [..] are excluded: (abelian C9 x 3^4, |N_S(P) : P| = 9) Aut_S(P) = 3^2 on Omega_1(P)/Agemo_1(P) in a class o
+    3 x e34.g: the candidates of orders [..] are excluded: (|P| = 3^7, |Z(P)| = 3^5, |Phi(P)| = 3, |N_S(P) : P| = 9) Out_S(P) = 3^2 trivial on P/Z(P
+    1 x pattern32.g: the candidates of orders [..] are excluded by the fusion-pattern test, a single candidate is left, normal and characteristic in
+r4c4:
+  18  pre-filter reject, reference k=0
+Stage 1b + Stage 2 time: 127 s -> 35 s
+   14 x e34.g: the candidates of orders [..] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables, no candida
+    4 x e34.g: the candidates of orders [..] are excluded: (|P| = 3^7, |Z(P)| = 3^5, |Phi(P)| = 3, |N_S(P) : P| = 9) Out_S(P) = 3^2 trivial on P/Z(P
+r3c3:
+  16  pre-filter reject, no reference Stage 2 result
+   4  pre-filter reject, reference Stage 1b reject
+  20  pre-filter reject, reference k=0
+Stage 1b + Stage 2 time: 505 s -> 49 s
+   25 x e34.g: the candidates of orders [..] are excluded: (abelian C9 x 3^4, |N_S(P) : P| = 9) Aut_S(P) = 3^2 on Omega_1(P)/Agemo_1(P) in a class o
+    8 x pattern32.g: the candidates of orders [..] are excluded by the fusion-pattern test, a single candidate is left, normal and characteristic in
+    6 x e34.g: the candidates of orders [..] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables, no candida
+    1 x e34.g: the candidates of orders [..] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables, a single c
