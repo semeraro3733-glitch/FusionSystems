@@ -1,0 +1,727 @@
+r4c3 p306 1;reject;characteristic subgroup of order 27 in all candidates;927
+r4c3 p306 2;reject;no candidate essential subgroup;714
+r4c3 p306 3;reject;characteristic subgroup of order 27 in all candidates;759
+r4c3 p306 4;reject;no candidate essential subgroup;237
+r4c3 p306 5;reject;characteristic subgroup of order 27 in all candidates;589
+r4c3 p306 6;reject;no candidate essential subgroup;368
+r4c3 p306 7;reject;characteristic subgroup of order 27 in all candidates;698
+r4c3 p306 8;reject;no candidate essential subgroup;243
+r4c3 p306 9;reject;no candidate essential subgroup;257
+r4c3 p
+306
+  10;survive;[ 243, 3, 4, 9, 27, 243 ];[6561,3,C3,false,true,6,406047814880587\
+7760][729,9,3^2,false,true,5,955063249920][729,9,3^2,false,true,5,955063249920\
+][729,9,3^2,false,true,5,955063249920];2278
+r4c3 p
+306
+  11;reject;characteristic subgroup of order 6561 in all candidates (automorph\
+isms);1267
+r4c3 p
+306
+  12;reject;characteristic subgroup of order 3 in all candidates (automorphism\
+s);673
+r4c3 p
+306
+  13;reject;characteristic subgroup of order 3 in all candidates (automorphism\
+s);1759
+r4c3 p
+306
+  14;reject;characteristic subgroup of order 2187 in all candidates (automorph\
+isms);1067
+r4c3 p
+306
+  15;reject;characteristic subgroup of order 3 in all candidates (automorphism\
+s);609
+r4c3 p2121 1;reject;characteristic subgroup of order 9 in all candidates;678
+r4c3 p2121 2;reject;characteristic subgroup of order 9 in all candidates;538
+r4c3 p2121 3;reject;no candidate essential subgroup;863
+r4c3 p2121 4;reject;no candidate essential subgroup;532
+r4c3 p2121 5;reject;no candidate essential subgroup;383
+r4c3 p2121 6;reject;no candidate essential subgroup;602
+r4c3 p2121 7;reject;no candidate essential subgroup;149
+r4c3 p
+2121
+  8;survive;[ 81, 3, 4, 9, 81, 243 ];[2187,9,3^2,false,true,6,1684903484243865\
+60][729,27,3^3,true,true,6,84129611558952960][729,27,3^3,true,true,6,841296115\
+58952960][729,27,3^3,true,true,6,84129611558952960][6561,3,C3,false,false,5,36\
+150980669568];1153
+r4c3 p
+2121
+  9;survive;[ 81, 3, 4, 9, 81, 243 ];[2187,9,3^2,false,true,6,1684903484243865\
+60][729,27,3^3,true,true,6,84129611558952960][729,27,3^3,true,true,6,841296115\
+58952960][729,27,3^3,true,true,6,84129611558952960][6561,3,C3,false,false,5,36\
+150980669568];937
+r4c3 p
+2121
+  10;reject;characteristic subgroup of order 2187 in all candidates (automorph\
+isms);643
+r4c3 p
+2121
+  11;reject;characteristic subgroup of order 2187 in all candidates (automorph\
+isms);686
+r4c3 p
+2121
+  12;reject;characteristic subgroup of order 2187 in all candidates (automorph\
+isms);828
+r4c3 p
+2121
+  13;reject;characteristic subgroup of order 2187 in all candidates (automorph\
+isms);595
+r4c3 p
+2121
+  14;reject;characteristic subgroup of order 729 in all candidates (automorphi\
+sms);293
+r4c3 p
+2121
+  15;survive;[ 81, 3, 4, 9, 81, 243 ];[729,27,3^3,true,true,6,8412961155895296\
+0][729,27,3^3,true,true,6,84129611558952960][729,27,3^3,true,true,6,8412961155\
+8952960][729,27,3^3,true,true,6,84129611558952960];358
+r4c3 p3623 1;reject;characteristic subgroup of order 729 in all candidates;
+2342
+r4c3 p3623 2;reject;no candidate essential subgroup;954
+r4c3 p3623 3;reject;characteristic subgroup of order 729 in all candidates;
+1049
+r4c3 p3623 4;reject;no candidate essential subgroup;1197
+r4c3 p3623 5;reject;characteristic subgroup of order 729 in all candidates;
+1477
+r4c3 p3623 6;reject;no candidate essential subgroup;714
+r4c3 p3623 7;reject;no candidate essential subgroup;578
+r4c3 p3623 8;reject;characteristic subgroup of order 729 in all candidates;922
+r4c3 p3623 9;reject;no candidate essential subgroup;395
+r4c3 p3623 10;reject;no candidate essential subgroup;820
+r4c3 p3623 11;reject;no candidate essential subgroup;947
+r4c3 p3623 12;reject;characteristic subgroup of order 729 in all candidates;
+689
+r4c3 p3623 13;reject;characteristic subgroup of order 729 in all candidates;
+387
+r4c3 p3623 14;reject;no candidate essential subgroup;391
+r4c3 p3623 15;reject;no candidate essential subgroup;417
+r4c3 p
+3757
+  1;survive;[ 81, 3, 4, 9, 243, 243 ];[729,27,3^3,true,true,6,8412961155895296\
+0][729,27,3^3,true,true,6,84129611558952960][6561,3,C3,false,false,5,216905884\
+017408][729,27,3^3,true,true,6,84129611558952960][729,27,3^3,true,true,6,84129\
+611558952960];729
+r4c3 p
+3757
+  2;survive;[ 81, 3, 4, 9, 243, 243 ];[729,27,3^3,true,true,6,8412961155895296\
+0][729,27,3^3,true,true,6,84129611558952960][6561,3,C3,false,false,5,216905884\
+017408][729,27,3^3,true,true,6,84129611558952960][729,27,3^3,true,true,6,84129\
+611558952960];264
+r4c3 p
+3757
+  3;survive;[ 81, 3, 4, 9, 243, 243 ];[729,27,3^3,true,true,6,8412961155895296\
+0][729,27,3^3,true,true,6,84129611558952960][6561,3,C3,false,false,5,216905884\
+017408][729,27,3^3,true,true,6,84129611558952960][729,27,3^3,true,true,6,84129\
+611558952960];293
+r4c3 p
+3757
+  4;reject;characteristic subgroup of order 729 in all candidates (automorphis\
+ms);237
+r4c3 p
+3757
+  5;reject;characteristic subgroup of order 729 in all candidates (automorphis\
+ms);234
+r4c3 p
+3757
+  6;reject;characteristic subgroup of order 729 in all candidates (automorphis\
+ms);490
+r4c3 p
+3757
+  7;reject;characteristic subgroup of order 729 in all candidates (automorphis\
+ms);240
+r4c3 p
+3757
+  8;reject;characteristic subgroup of order 729 in all candidates (automorphis\
+ms);230
+r4c3 p
+3757
+  9;reject;characteristic subgroup of order 729 in all candidates (automorphis\
+ms);266
+r4c3 p
+3757
+  10;survive;[ 81, 3, 4, 9, 243, 243 ];[729,27,3^3,true,true,6,841296115589529\
+60][729,27,3^3,true,true,6,84129611558952960][729,27,3^3,true,true,6,841296115\
+58952960][729,27,3^3,true,true,6,84129611558952960];213
+r4c3 p
+3757
+  11;survive;[ 81, 3, 4, 9, 243, 243 ];[729,27,3^3,true,true,6,841296115589529\
+60][729,27,3^3,true,true,6,84129611558952960][729,27,3^3,true,true,6,841296115\
+58952960][729,27,3^3,true,true,6,84129611558952960];212
+r4c3 p
+3757
+  12;survive;[ 81, 3, 4, 9, 243, 243 ];[729,27,3^3,true,true,6,841296115589529\
+60][729,27,3^3,true,true,6,84129611558952960][729,27,3^3,true,true,6,841296115\
+58952960][729,27,3^3,true,true,6,84129611558952960];261
+r4c3 p
+3757
+  13;reject;characteristic subgroup of order 729 in all candidates (automorphi\
+sms);334
+r4c3 p
+3757
+  14;reject;characteristic subgroup of order 729 in all candidates (automorphi\
+sms);260
+r4c3 p
+3757
+  15;reject;characteristic subgroup of order 729 in all candidates (automorphi\
+sms);188
+r4c3 p4448 1;reject;characteristic subgroup of order 243 in all candidates;
+1284
+r4c3 p4448 2;reject;characteristic subgroup of order 243 in all candidates;349
+r4c3 p4448 3;reject;no candidate essential subgroup;241
+r4c3 p4448 4;reject;no candidate essential subgroup;274
+r4c3 p4448 5;reject;no candidate essential subgroup;179
+r4c3 p4448 6;reject;no candidate essential subgroup;274
+r4c3 p
+4448
+  7;reject;characteristic subgroup of order 729 in all candidates (automorphis\
+ms);1058
+r4c3 p
+4448
+  8;reject;characteristic subgroup of order 729 in all candidates (automorphis\
+ms);761
+r4c3 p
+4448
+  9;reject;characteristic subgroup of order 729 in all candidates (automorphis\
+ms);772
+r4c3 p
+4448
+  10;reject;characteristic subgroup of order 729 in all candidates (automorphi\
+sms);923
+r4c3 p
+4448
+  11;reject;characteristic subgroup of order 729 in all candidates (automorphi\
+sms);570
+r4c3 p
+4448
+  12;reject;characteristic subgroup of order 729 in all candidates (automorphi\
+sms);831
+r4c3 p
+4448
+  13;reject;characteristic subgroup of order 729 in all candidates (automorphi\
+sms);644
+r4c3 p
+4448
+  14;reject;characteristic subgroup of order 729 in all candidates (automorphi\
+sms);763
+r4c3 p
+4448
+  15;reject;characteristic subgroup of order 729 in all candidates (automorphi\
+sms);738
+r4c3 p4891 1;reject;characteristic subgroup of order 243 in all candidates;688
+r4c3 p4891 2;reject;characteristic subgroup of order 243 in all candidates;145
+r4c3 p4891 3;reject;characteristic subgroup of order 243 in all candidates;178
+r4c3 p4891 4;reject;no candidate essential subgroup;149
+r4c3 p4891 5;reject;no candidate essential subgroup;118
+r4c3 p4891 6;reject;no candidate essential subgroup;173
+r4c3 p4891 7;reject;no candidate essential subgroup;378
+r4c3 p4891 8;reject;no candidate essential subgroup;126
+r4c3 p4891 9;reject;no candidate essential subgroup;141
+r4c3 p4891 10;reject;no candidate essential subgroup;260
+r4c3 p4891 11;reject;no candidate essential subgroup;117
+r4c3 p4891 12;reject;no candidate essential subgroup;202
+r4c3 p4891 13;reject;no candidate essential subgroup;163
+r4c3 p4891 14;reject;no candidate essential subgroup;195
+r4c3 p4891 15;reject;no candidate essential subgroup;130
+r4c3 p7256 1;reject;no candidate essential subgroup;881
+r4c3 p7256 2;reject;no candidate essential subgroup;503
+r4c3 p7256 3;reject;no candidate essential subgroup;503
+r4c3 p7256 4;reject;no candidate essential subgroup;168
+r4c3 p7256 5;reject;no candidate essential subgroup;115
+r4c3 p7256 6;reject;no candidate essential subgroup;120
+r4c3 p7256 7;reject;no candidate essential subgroup;655
+r4c3 p7256 8;reject;no candidate essential subgroup;515
+r4c3 p7256 9;reject;no candidate essential subgroup;623
+r4c3 p7256 10;reject;no candidate essential subgroup;541
+r4c3 p7256 11;reject;no candidate essential subgroup;744
+r4c3 p7256 12;reject;no candidate essential subgroup;629
+r4c3 p
+10663
+  1;reject;characteristic subgroup of order 729 in all candidates (automorphis\
+ms);783
+r4c3 p
+10663
+  2;reject;characteristic subgroup of order 729 in all candidates (automorphis\
+ms);539
+r4c3 p
+10663
+  3;reject;characteristic subgroup of order 729 in all candidates (automorphis\
+ms);592
+r4c3 p10663 4;reject;no candidate essential subgroup;147
+r4c3 p10663 5;reject;no candidate essential subgroup;126
+r4c3 p10663 6;reject;no candidate essential subgroup;141
+r4c3 p10663 7;reject;no candidate essential subgroup;240
+r4c3 p10663 8;reject;no candidate essential subgroup;115
+r4c3 p10663 9;reject;no candidate essential subgroup;121
+r4c3 p
+10663
+  10;reject;characteristic subgroup of order 729 in all candidates (automorphi\
+sms);314
+r4c3 p
+10663
+  11;reject;characteristic subgroup of order 729 in all candidates (automorphi\
+sms);191
+r4c3 p
+10663
+  12;reject;characteristic subgroup of order 729 in all candidates (automorphi\
+sms);191
+r4c3 p10663 13;reject;no candidate essential subgroup;132
+r4c3 p10663 14;reject;no candidate essential subgroup;128
+r4c3 p10663 15;reject;no candidate essential subgroup;130
+r4c3 p
+14530
+  1;reject;characteristic subgroup of order 729 in all candidates (automorphis\
+ms);925
+r4c3 p
+14530
+  2;reject;characteristic subgroup of order 729 in all candidates (automorphis\
+ms);661
+r4c3 p
+14530
+  3;reject;characteristic subgroup of order 729 in all candidates (automorphis\
+ms);560
+r4c3 p
+14530
+  4;reject;characteristic subgroup of order 729 in all candidates (automorphis\
+ms);232
+r4c3 p
+14530
+  5;reject;characteristic subgroup of order 729 in all candidates (automorphis\
+ms);231
+r4c3 p
+14530
+  6;reject;characteristic subgroup of order 729 in all candidates (automorphis\
+ms);237
+r4c3 p14530 7;reject;no candidate essential subgroup;143
+r4c3 p14530 8;reject;no candidate essential subgroup;326
+r4c3 p14530 9;reject;no candidate essential subgroup;127
+r4c3 p14530 10;reject;no candidate essential subgroup;143
+r4c3 p14530 11;reject;no candidate essential subgroup;199
+r4c3 p14530 12;reject;no candidate essential subgroup;274
+r4c3 p14530 13;reject;no candidate essential subgroup;192
+r4c3 p14530 14;reject;no candidate essential subgroup;193
+r4c3 p14530 15;reject;no candidate essential subgroup;152
+r4c3 p15151 1;reject;no candidate essential subgroup;874
+r4c3 p15151 2;reject;no candidate essential subgroup;912
+r4c3 p15151 3;reject;no candidate essential subgroup;297
+r4c3 p15151 4;reject;no candidate essential subgroup;323
+r4c3 p15151 5;reject;no candidate essential subgroup;285
+r4c3 p15151 6;reject;no candidate essential subgroup;656
+r4c3 p15151 7;reject;no candidate essential subgroup;846
+r4c3 p15151 8;reject;no candidate essential subgroup;288
+r4c3 p15151 9;reject;no candidate essential subgroup;259
+r4c3 p15151 10;reject;no candidate essential subgroup;279
+r4c3 p15151 11;reject;no candidate essential subgroup;255
+r4c3 p15151 12;reject;no candidate essential subgroup;458
+r4c3 p15151 13;reject;no candidate essential subgroup;414
+r4c3 p15151 14;reject;no candidate essential subgroup;229
+r4c3 p15151 15;reject;no candidate essential subgroup;635
+r4c3 p17087 1;reject;no candidate essential subgroup;193
+r4c3 p17087 2;reject;no candidate essential subgroup;127
+r4c3 p17087 3;reject;no candidate essential subgroup;123
+r4c3 p17087 4;reject;no candidate essential subgroup;122
+r4c3 p17087 5;reject;no candidate essential subgroup;297
+r4c3 p17087 6;reject;no candidate essential subgroup;105
+r4c3 p17087 7;reject;no candidate essential subgroup;105
+r4c3 p17087 8;reject;no candidate essential subgroup;105
+r4c3 p17087 9;reject;no candidate essential subgroup;109
+r4c3 p17087 10;reject;no candidate essential subgroup;108
+r4c3 p17087 11;reject;no candidate essential subgroup;93
+r4c3 p17087 12;reject;no candidate essential subgroup;100
+r4c3 p17087 13;reject;no candidate essential subgroup;99
+r4c3 p17087 14;reject;no candidate essential subgroup;84
+r4c3 p17087 15;reject;no candidate essential subgroup;86
+r4c3 p
+12791
+  1;reject;characteristic subgroup of order 729 in all candidates (automorphis\
+ms);437
+r4c3 p
+12791
+  2;reject;characteristic subgroup of order 729 in all candidates (automorphis\
+ms);213
+r4c3 p
+12791
+  3;reject;characteristic subgroup of order 729 in all candidates (automorphis\
+ms);216
+r4c3 p
+12791
+  4;reject;characteristic subgroup of order 729 in all candidates (automorphis\
+ms);192
+r4c3 p
+12791
+  5;reject;characteristic subgroup of order 729 in all candidates (automorphis\
+ms);340
+r4c3 p
+12791
+  6;reject;characteristic subgroup of order 729 in all candidates (automorphis\
+ms);189
+r4c3 p
+12791
+  7;reject;characteristic subgroup of order 729 in all candidates (automorphis\
+ms);215
+r4c3 p
+12791
+  8;reject;characteristic subgroup of order 729 in all candidates (automorphis\
+ms);182
+r4c3 p
+12791
+  9;reject;characteristic subgroup of order 729 in all candidates (automorphis\
+ms);323
+r4c3 p12791 10;reject;no candidate essential subgroup;137
+r4c3 p12791 11;reject;no candidate essential subgroup;156
+r4c3 p12791 12;reject;no candidate essential subgroup;160
+r4c3 p12791 13;reject;no candidate essential subgroup;256
+r4c3 p12791 14;reject;no candidate essential subgroup;212
+r4c3 p12791 15;reject;no candidate essential subgroup;146
+r4c3 p13965 1;reject;no candidate essential subgroup;343
+r4c3 p12601 1;reject;no candidate essential subgroup;194
+r4c3 p17458 1;reject;no candidate essential subgroup;285
+r4c3 p3613 1;reject;no candidate essential subgroup;238
+r4c3 p3613 2;reject;no candidate essential subgroup;160
+r4c3 p3613 3;reject;no candidate essential subgroup;158
+r4c3 p3613 4;reject;no candidate essential subgroup;467
+r4c3 p5689 1;reject;no candidate essential subgroup;193
+r4c3 p5689 2;reject;no candidate essential subgroup;139
+r4c3 p5689 3;reject;no candidate essential subgroup;182
+r4c3 p5689 4;reject;no candidate essential subgroup;474
+r4c3 p5689 5;reject;no candidate essential subgroup;610
+r4c3 p5074 1;reject;characteristic subgroup of order 243 in all candidates;887
+r4c3 p5074 2;reject;characteristic subgroup of order 243 in all candidates;293
+r4c3 p5074 3;reject;characteristic subgroup of order 243 in all candidates;226
+r4c3 p5074 4;reject;no candidate essential subgroup;391
+r4c3 p5074 5;reject;no candidate essential subgroup;151
+r4c3 p5074 6;reject;no candidate essential subgroup;115
+r4c3 p5074 7;reject;no candidate essential subgroup;206
+r4c3 p5074 8;reject;no candidate essential subgroup;125
+r4c3 p5074 9;reject;no candidate essential subgroup;275
+r4c3 p5074 10;reject;no candidate essential subgroup;130
+r4c3 p5074 11;reject;no candidate essential subgroup;121
+r4c3 p5074 12;reject;no candidate essential subgroup;364
+r4c3 p5074 13;reject;no candidate essential subgroup;145
+r4c3 p5074 14;reject;no candidate essential subgroup;325
+r4c3 p5074 15;reject;no candidate essential subgroup;127
+r4c3 p11973 1;reject;no candidate essential subgroup;326
+r4c3 p11973 2;reject;no candidate essential subgroup;196
+r4c3 p11973 3;reject;no candidate essential subgroup;136
+r4c3 p5858 1;reject;no candidate essential subgroup;212
+r4c3 p14661 1;reject;no candidate essential subgroup;303
+r4c3 p
+14858
+  1;reject;characteristic subgroup of order 729 in all candidates (automorphis\
+ms);990
+r4c3 p
+14858
+  2;reject;characteristic subgroup of order 729 in all candidates (automorphis\
+ms);680
+r4c3 p
+14858
+  3;reject;characteristic subgroup of order 729 in all candidates (automorphis\
+ms);279
+r4c3 p
+14858
+  4;reject;characteristic subgroup of order 729 in all candidates (automorphis\
+ms);259
+r4c3 p
+14858
+  5;reject;characteristic subgroup of order 729 in all candidates (automorphis\
+ms);336
+r4c3 p
+14858
+  6;reject;characteristic subgroup of order 729 in all candidates (automorphis\
+ms);173
+r4c3 p
+14858
+  7;reject;characteristic subgroup of order 729 in all candidates (automorphis\
+ms);161
+r4c3 p
+14858
+  8;reject;characteristic subgroup of order 729 in all candidates (automorphis\
+ms);191
+r4c3 p
+14858
+  9;reject;characteristic subgroup of order 729 in all candidates (automorphis\
+ms);313
+r4c3 p14858 10;reject;no candidate essential subgroup;135
+r4c3 p14858 11;reject;no candidate essential subgroup;95
+r4c3 p14858 12;reject;no candidate essential subgroup;191
+r4c3 p14858 13;reject;no candidate essential subgroup;345
+r4c3 p14858 14;reject;no candidate essential subgroup;153
+r4c3 p14858 15;reject;no candidate essential subgroup;145
+r4c3 p16443 1;reject;no candidate essential subgroup;306
+r4c3 p16443 2;reject;no candidate essential subgroup;332
+r4c3 p16443 3;reject;no candidate essential subgroup;261
+r4c3 p6133 1;reject;no candidate essential subgroup;1148
+r4c3 p6133 2;reject;no candidate essential subgroup;852
+r4c3 p6133 3;reject;no candidate essential subgroup;847
+r4c3 p6133 4;reject;no candidate essential subgroup;1000
+r4c3 p6133 5;reject;no candidate essential subgroup;755
+r4c3 p6133 6;reject;no candidate essential subgroup;651
+r4c3 p6133 7;reject;no candidate essential subgroup;710
+r4c3 p6133 8;reject;no candidate essential subgroup;594
+r4c3 p6133 9;reject;no candidate essential subgroup;622
+r4c3 p6133 10;reject;no candidate essential subgroup;515
+r4c3 p6133 11;reject;no candidate essential subgroup;296
+r4c3 p6133 12;reject;no candidate essential subgroup;463
+r4c3 p6133 13;reject;no candidate essential subgroup;217
+r4c3 p6133 14;reject;no candidate essential subgroup;394
+r4c3 p6133 15;reject;no candidate essential subgroup;126
+r4c3 p
+4324
+  1;survive;[ 81, 3, 4, 9, 243, 243 ];[6561,3,C3,false,false,5,1506290861232][\
+729,9,3^2,false,true,5,955063249920];1017
+r4c3 p4324 2;reject;characteristic subgroup of order 243 in all candidates;162
+r4c3 p4324 3;reject;characteristic subgroup of order 243 in all candidates;166
+r4c3 p4324 4;reject;no candidate essential subgroup;146
+r4c3 p
+4324
+  5;survive;[ 81, 3, 4, 9, 243, 243 ];[729,9,3^2,false,true,5,955063249920];
+416
+r4c3 p4324 6;reject;no candidate essential subgroup;223
+r4c3 p4324 7;reject;no candidate essential subgroup;237
+r4c3 p4324 8;reject;no candidate essential subgroup;162
+r4c3 p
+4324
+  9;survive;[ 81, 3, 4, 9, 243, 243 ];[729,9,3^2,false,true,5,955063249920];
+422
+r4c3 p
+4324
+  10;survive;[ 81, 3, 4, 9, 243, 243 ];[729,9,3^2,false,true,5,955063249920];
+546
+r4c3 p4324 11;reject;no candidate essential subgroup;133
+r4c3 p4324 12;reject;no candidate essential subgroup;144
+r4c3 p4324 13;reject;no candidate essential subgroup;204
+r4c3 p
+4324
+  14;survive;[ 81, 3, 4, 9, 243, 243 ];[729,9,3^2,false,true,5,955063249920];
+572
+r4c3 p4324 15;reject;no candidate essential subgroup;128
+r4c3 p15574 1;reject;no candidate essential subgroup;194
+r4c3 p3330 1;reject;no candidate essential subgroup;348
+r4c3 p14868 1;reject;characteristic subgroup of order 243 in all candidates;
+713
+r4c3 p14868 2;reject;characteristic subgroup of order 243 in all candidates;
+177
+r4c3 p14868 3;reject;characteristic subgroup of order 243 in all candidates;
+177
+r4c3 p14868 4;reject;no candidate essential subgroup;174
+r4c3 p14868 5;reject;no candidate essential subgroup;186
+r4c3 p14868 6;reject;no candidate essential subgroup;160
+r4c3 p14868 7;reject;no candidate essential subgroup;176
+r4c3 p14868 8;reject;no candidate essential subgroup;172
+r4c3 p14868 9;reject;no candidate essential subgroup;176
+r4c3 p14868 10;reject;no candidate essential subgroup;147
+r4c3 p14868 11;reject;no candidate essential subgroup;135
+r4c3 p14868 12;reject;no candidate essential subgroup;139
+r4c3 p14868 13;reject;no candidate essential subgroup;150
+r4c3 p14868 14;reject;no candidate essential subgroup;278
+r4c3 p14868 15;reject;no candidate essential subgroup;142
+r4c3 p12899 1;reject;no candidate essential subgroup;352
+r4c3 p10140 1;reject;no candidate essential subgroup;543
+r4c3 p
+4014
+  1;reject;characteristic subgroup of order 729 in all candidates (automorphis\
+ms);723
+r4c3 p
+4014
+  2;reject;characteristic subgroup of order 729 in all candidates (automorphis\
+ms);731
+r4c3 p
+4014
+  3;reject;characteristic subgroup of order 729 in all candidates (automorphis\
+ms);597
+r4c3 p
+4014
+  4;reject;characteristic subgroup of order 729 in all candidates (automorphis\
+ms);197
+r4c3 p
+4014
+  5;reject;characteristic subgroup of order 729 in all candidates (automorphis\
+ms);177
+r4c3 p
+4014
+  6;reject;characteristic subgroup of order 729 in all candidates (automorphis\
+ms);222
+r4c3 p
+4014
+  7;reject;characteristic subgroup of order 729 in all candidates (automorphis\
+ms);322
+r4c3 p
+4014
+  8;reject;characteristic subgroup of order 729 in all candidates (automorphis\
+ms);513
+r4c3 p
+4014
+  9;reject;characteristic subgroup of order 729 in all candidates (automorphis\
+ms);197
+r4c3 p4014 10;reject;no candidate essential subgroup;143
+r4c3 p4014 11;reject;no candidate essential subgroup;195
+r4c3 p4014 12;reject;no candidate essential subgroup;342
+r4c3 p4014 13;reject;no candidate essential subgroup;163
+r4c3 p4014 14;reject;no candidate essential subgroup;182
+r4c3 p4014 15;reject;no candidate essential subgroup;146
+r3c3 p
+24
+  1;reject;characteristic subgroup of order 3 in all candidates (automorphisms\
+);434
+r3c3 p
+24
+  2;reject;characteristic subgroup of order 3 in all candidates (automorphisms\
+);432
+r3c3 p
+24
+  3;reject;characteristic subgroup of order 3 in all candidates (automorphisms\
+);521
+r3c3 p24 4;reject;no candidate essential subgroup;140
+r3c3 p24 5;reject;no candidate essential subgroup;116
+r3c3 p24 6;reject;no candidate essential subgroup;144
+r3c3 p24 7;reject;no candidate essential subgroup;157
+r3c3 p24 8;reject;no candidate essential subgroup;125
+r3c3 p24 9;reject;no candidate essential subgroup;120
+r3c3 p
+24
+  10;reject;characteristic subgroup of order 3 in all candidates (automorphism\
+s);352
+r3c3 p
+24
+  11;reject;characteristic subgroup of order 3 in all candidates (automorphism\
+s);347
+r3c3 p24 12;reject;no candidate essential subgroup;109
+r3c3 p24 13;reject;no candidate essential subgroup;93
+r3c3 p24 14;reject;no candidate essential subgroup;89
+r3c3 p24 15;reject;no candidate essential subgroup;101
+r3c3 p
+49
+  1;reject;characteristic subgroup of order 729 in all candidates (automorphis\
+ms);1260
+r3c3 p49 2;reject;characteristic subgroup of order 3 in all candidates;1032
+r3c3 p49 3;reject;characteristic subgroup of order 3 in all candidates;1177
+r3c3 p
+49
+  4;reject;characteristic subgroup of order 2187 in all candidates (automorphi\
+sms);1146
+r3c3 p49 5;reject;no candidate essential subgroup;175
+r3c3 p49 6;reject;characteristic subgroup of order 3 in all candidates;699
+r3c3 p49 7;reject;characteristic subgroup of order 3 in all candidates;834
+r3c3 p49 8;reject;characteristic subgroup of order 3 in all candidates;1008
+r3c3 p49 9;reject;characteristic subgroup of order 3 in all candidates;873
+r3c3 p49 10;reject;characteristic subgroup of order 3 in all candidates;815
+r3c3 p49 11;reject;characteristic subgroup of order 3 in all candidates;940
+r3c3 p49 12;reject;characteristic subgroup of order 3 in all candidates;974
+r3c3 p
+49
+  13;reject;characteristic subgroup of order 2187 in all candidates (automorph\
+isms);1138
+r3c3 p49 14;reject;no candidate essential subgroup;161
+r3c3 p49 15;reject;no candidate essential subgroup;165
+r3c3 p12 1;reject;no candidate essential subgroup;147
+r3c3 p12 2;reject;no candidate essential subgroup;91
+r3c3 p12 3;reject;no candidate essential subgroup;280
+r3c3 p12 4;reject;no candidate essential subgroup;126
+r3c3 p12 5;reject;no candidate essential subgroup;77
+r3c3 p12 6;reject;no candidate essential subgroup;101
+r3c3 p12 7;reject;no candidate essential subgroup;254
+r3c3 p51 1;reject;no candidate essential subgroup;465
+r3c3 p51 2;reject;no candidate essential subgroup;271
+r3c3 p51 3;reject;no candidate essential subgroup;235
+r3c3 p51 4;reject;no candidate essential subgroup;200
+r3c3 p51 5;reject;no candidate essential subgroup;198
+r3c3 p51 6;reject;no candidate essential subgroup;195
+r3c3 p51 7;reject;characteristic subgroup of order 729 in all candidates;545
+r3c3 p51 8;reject;no candidate essential subgroup;159
+r3c3 p51 9;reject;no candidate essential subgroup;157
+r3c3 p51 10;reject;no candidate essential subgroup;168
+r3c3 p51 11;reject;no candidate essential subgroup;208
+r3c3 p51 12;reject;no candidate essential subgroup;318
+r3c3 p51 13;reject;no candidate essential subgroup;222
+r3c3 p51 14;reject;no candidate essential subgroup;684
+r3c3 p51 15;reject;no candidate essential subgroup;257
+r3c3 p13 1;reject;no candidate essential subgroup;146
+r3c3 p13 2;reject;no candidate essential subgroup;236
+r3c3 p13 3;reject;no candidate essential subgroup;91
+r3c3 p13 4;reject;no candidate essential subgroup;138
+r3c3 p13 5;reject;no candidate essential subgroup;126
+r3c3 p13 6;reject;no candidate essential subgroup;237
+r3c3 p13 7;reject;no candidate essential subgroup;87
+r3c3 p13 8;reject;no candidate essential subgroup;127
+r3c3 p13 9;reject;no candidate essential subgroup;78
+r3c3 p13 10;reject;no candidate essential subgroup;76
+r3c3 p13 11;reject;no candidate essential subgroup;104
+r3c3 p13 12;reject;no candidate essential subgroup;79
+r3c3 p13 13;reject;no candidate essential subgroup;115
+r4c4 p24429 1;reject;characteristic subgroup of order 81 in all candidates;498
+r4c4 p24429 2;reject;no candidate essential subgroup;488
+r4c4 p24429 3;reject;no candidate essential subgroup;403
+r4c4 p24429 4;reject;no candidate essential subgroup;375
+r4c4 p24429 5;reject;no candidate essential subgroup;253
+r4c4 p24429 6;reject;no candidate essential subgroup;366
+r4c4 p24429 7;reject;no candidate essential subgroup;434
+r4c4 p24429 8;reject;no candidate essential subgroup;249
+r4c4 p24429 9;reject;no candidate essential subgroup;263
+r4c4 p24429 10;reject;no candidate essential subgroup;255
+r4c4 p24429 11;reject;characteristic subgroup of order 81 in all candidates;
+267
+r4c4 p24429 12;reject;no candidate essential subgroup;435
+r4c4 p24429 13;reject;no candidate essential subgroup;246
+r4c4 p24429 14;reject;no candidate essential subgroup;221
+r4c4 p24429 15;reject;no candidate essential subgroup;247
+r4c4 p18753 1;reject;no candidate essential subgroup;372
+r4c4 p18753 2;reject;no candidate essential subgroup;251
+r4c4 p18753 3;reject;no candidate essential subgroup;274
+r4c4 p18753 4;reject;no candidate essential subgroup;449
+r4c4 p18753 5;reject;no candidate essential subgroup;238
+r4c4 p18753 6;reject;no candidate essential subgroup;261
+r4c4 p18753 7;reject;no candidate essential subgroup;244
+r4c4 p18753 8;reject;no candidate essential subgroup;272
+r4c4 p18753 9;reject;no candidate essential subgroup;471
+r4c4 p18753 10;reject;no candidate essential subgroup;230
+r4c4 p18753 11;reject;no candidate essential subgroup;229
+r4c4 p18753 12;reject;no candidate essential subgroup;232
+r4c4 p18753 13;reject;no candidate essential subgroup;240
+r4c4 p18753 14;reject;no candidate essential subgroup;241
+r4c4 p18753 15;reject;no candidate essential subgroup;423
+r4c4 p2114 1;reject;characteristic subgroup of order 9 in all candidates;1073
+r4c4 p2114 2;reject;characteristic subgroup of order 9 in all candidates;758
+r4c4 p2114 3;reject;characteristic subgroup of order 9 in all candidates;679
+r4c4 p2114 4;reject;characteristic subgroup of order 9 in all candidates;343
+r4c4 p2114 5;reject;characteristic subgroup of order 9 in all candidates;483
+r4c4 p2114 6;reject;no candidate essential subgroup;328
+r4c4 p2114 7;reject;no candidate essential subgroup;377
+r4c4 p2114 8;reject;no candidate essential subgroup;436
+r4c4 p2114 9;reject;no candidate essential subgroup;377
+r4c4 p2114 10;reject;no candidate essential subgroup;392
+r4c4 p2114 11;reject;characteristic subgroup of order 9 in all candidates;881
+r4c4 p2114 12;reject;characteristic subgroup of order 9 in all candidates;630
+r4c4 p2114 13;reject;characteristic subgroup of order 9 in all candidates;818
+r4c4 p2114 14;reject;characteristic subgroup of order 9 in all candidates;622
+r4c4 p2114 15;reject;characteristic subgroup of order 9 in all candidates;337
+r4c4 p16992 1;reject;no candidate essential subgroup;360
+r4c4 p16992 2;reject;no candidate essential subgroup;256
+r4c4 p16992 3;reject;no candidate essential subgroup;269
+r4c4 p16992 4;reject;no candidate essential subgroup;122
+r4c4 p16992 5;reject;no candidate essential subgroup;141
+r4c4 p16992 6;reject;no candidate essential subgroup;144
+r4c4 p16992 7;reject;no candidate essential subgroup;150
+r4c4 p16992 8;reject;no candidate essential subgroup;150
+r4c4 p16992 9;reject;no candidate essential subgroup;163
+r4c4 p16992 10;reject;no candidate essential subgroup;438
+r4c4 p16992 11;reject;no candidate essential subgroup;253
+r4c4 p16992 12;reject;no candidate essential subgroup;251
+r4c4 p16992 13;reject;no candidate essential subgroup;128
+r4c4 p16992 14;reject;no candidate essential subgroup;127
+r4c4 p16992 15;reject;no candidate essential subgroup;143
+r4c4 p2844 1;reject;no candidate essential subgroup;1520
+r4c4 p2844 2;reject;no candidate essential subgroup;898
+r4c4 p2844 3;reject;characteristic subgroup of order 9 in all candidates;709
+r4c4 p2844 4;reject;characteristic subgroup of order 9 in all candidates;933
+r4c4 p2844 5;reject;no candidate essential subgroup;304
+r4c4 p2844 6;reject;no candidate essential subgroup;291
+r4c4 p2844 7;reject;no candidate essential subgroup;450
+r4c4 p2844 8;reject;characteristic subgroup of order 9 in all candidates;626
+r4c4 p2844 9;reject;no candidate essential subgroup;360
+r4c4 p2844 10;reject;no candidate essential subgroup;480
+r4c4 p2844 11;reject;no candidate essential subgroup;305
+r4c4 p2844 12;reject;characteristic subgroup of order 9 in all candidates;601
+r4c4 p2844 13;reject;no candidate essential subgroup;510
+r4c4 p2844 14;reject;characteristic subgroup of order 9 in all candidates;911
+r4c4 p2844 15;reject;no candidate essential subgroup;624
+# done, 0 groups with different Omegas

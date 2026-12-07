@@ -1,0 +1,7 @@
+35 candidates with Aut(E)
+default: 13204 ms for 70 computations; sizes 
+[ [ 153055008, 18 ], [ 172186884, 18 ], [ 9298091736, 26 ], 
+  [ 74384733888, 4 ], [ 669462604992, 4 ] ]
+Error, reached the pre-set memory limit
+(change it with the -o command line option)
+# (the second initialisation, "Char", stopped here on the first heavy candidate; the stack trace of GAP is removed)

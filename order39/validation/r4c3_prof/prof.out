@@ -1,0 +1,88 @@
+parent 306 (6561#261705, 294 descendants): generation 747 ms (retries 
+0), Stage 1a 1163 ms per group on 20
+   timers (ms per group): [ [ "type", 4 ], [ "radical", 176 ], 
+  [ "chain", 474 ], [ "classes", 1 ], [ "aut", 7 ], [ "cands", 328 ], 
+  [ "frattini", 7 ], [ "charS", 160 ] ]
+   outcomes: 
+[ [ "SURVIVE", 3 ], 
+  [ "characteristic subgroup of order 2187 in all candidates (automorphisms)",
+      2 ], [ "characteristic subgroup of order 27 in all candidates", 5 ], 
+  [ "characteristic subgroup of order 3 in all candidates (automorphisms)", 4 
+     ], 
+  [ "characteristic subgroup of order 6561 in all candidates (automorphisms)",
+      1 ], [ "no candidate essential subgroup", 5 ] ]
+parent 2121 (6561#263520, 807 descendants): generation 1051 ms (retries 
+0), Stage 1a 819 ms per group on 20
+   timers (ms per group): [ [ "type", 34 ], [ "chain", 208 ], 
+  [ "classes", 2 ], [ "cands", 134 ], [ "pre", 3 ], [ "frattini", 42 ], 
+  [ "charS", 391 ] ]
+   outcomes: 
+[ [ "SURVIVE", 4 ], 
+  [ "characteristic subgroup of order 2187 in all candidates (automorphisms)",
+      4 ], 
+  [ "characteristic subgroup of order 729 in all candidates (automorphisms)", 
+      5 ], [ "characteristic subgroup of order 9 in all candidates", 2 ], 
+  [ "no candidate essential subgroup", 5 ] ]
+parent 3623 (6561#265200, 10062 descendants): generation 19621 ms (retries 
+0), Stage 1a 1424 ms per group on 20
+   timers (ms per group): [ [ "type", 108 ], [ "chain", 827 ], 
+  [ "classes", 4 ], [ "cands", 160 ], [ "pre", 7 ], [ "frattini", 91 ], 
+  [ "charS", 220 ] ]
+   outcomes: 
+[ [ "SURVIVE", 5 ], 
+  [ "characteristic subgroup of order 729 in all candidates", 6 ], 
+  [ "no candidate essential subgroup", 9 ] ]
+parent 3757 (6561#265334, 2232 descendants): generation 3573 ms (retries 
+0), Stage 1a 605 ms per group on 20
+   timers (ms per group): [ [ "type", 11 ], [ "chain", 68 ], [ "classes", 1 ],
+  [ "cands", 134 ], [ "pre", 1 ], [ "frattini", 32 ], [ "charS", 354 ] ]
+   outcomes: 
+[ [ "SURVIVE", 8 ], 
+  [ "characteristic subgroup of order 729 in all candidates (automorphisms)", 
+      12 ] ]
+parent 4448 (6561#266025, 2448 descendants): generation 2949 ms (retries 
+0), Stage 1a 735 ms per group on 20
+   timers (ms per group): [ [ "type", 9 ], [ "chain", 192 ], [ "cands", 127 ],
+  [ "pre", 1 ], [ "frattini", 14 ], [ "charS", 387 ] ]
+   outcomes: [ [ "characteristic subgroup of order 243 in all candidates", 2 ]
+    , 
+  [ "characteristic subgroup of order 729 in all candidates (automorphisms)", 
+      9 ], [ "no candidate essential subgroup", 9 ] ]
+parent 4891 (6561#266468, 333 descendants): generation 347 ms (retries 
+0), Stage 1a 254 ms per group on 20
+   timers (ms per group): [ [ "type", 3 ], [ "chain", 93 ], [ "cands", 128 ], 
+  [ "frattini", 21 ], [ "charS", 3 ] ]
+   outcomes: [ [ "characteristic subgroup of order 243 in all candidates", 3 ]
+    , [ "no candidate essential subgroup", 17 ] ]
+parent 7256 (6561#269446, 12 descendants): generation 171 ms (retries 
+0), Stage 1a 722 ms per group on 12
+   timers (ms per group): [ [ "type", 14 ], [ "chain", 543 ], 
+  [ "classes", 1 ], [ "cands", 143 ], [ "frattini", 15 ] ]
+   outcomes: [ [ "no candidate essential subgroup", 12 ] ]
+parent 10663 (6561#275386, 339 descendants): generation 653 ms (retries 
+0), Stage 1a 450 ms per group on 20
+   timers (ms per group): [ [ "type", 6 ], [ "chain", 87 ], [ "cands", 115 ], 
+  [ "frattini", 34 ], [ "charS", 202 ] ]
+   outcomes: 
+[ [ "characteristic subgroup of order 729 in all candidates (automorphisms)", 
+      8 ], [ "no candidate essential subgroup", 12 ] ]
+parent 14530 (6561#280771, 708 descendants): generation 1252 ms (retries 
+0), Stage 1a 341 ms per group on 20
+   timers (ms per group): [ [ "type", 9 ], [ "chain", 63 ], [ "cands", 89 ], 
+  [ "pre", 1 ], [ "frattini", 30 ], [ "charS", 144 ] ]
+   outcomes: 
+[ [ "characteristic subgroup of order 729 in all candidates (automorphisms)", 
+      8 ], [ "no candidate essential subgroup", 12 ] ]
+parent 15151 (6561#281504, 5835 descendants): generation 8060 ms (retries 
+0), Stage 1a 585 ms per group on 20
+   timers (ms per group): [ [ "type", 41 ], [ "chain", 323 ], 
+  [ "classes", 1 ], [ "cands", 134 ], [ "pre", 3 ], [ "frattini", 75 ], 
+  [ "charS", 1 ] ]
+   outcomes: [ [ "characteristic subgroup of order 729 in all candidates", 2 ]
+    , [ "no candidate essential subgroup", 18 ] ]
+parent 17087 (6561#284431, 1080 descendants): generation 2299 ms (retries 
+0), Stage 1a 181 ms per group on 20
+   timers (ms per group): [ [ "type", 16 ], [ "chain", 12 ], [ "classes", 1 ],
+  [ "cands", 120 ], [ "frattini", 27 ] ]
+   outcomes: [ [ "no candidate essential subgroup", 20 ] ]
+DONE

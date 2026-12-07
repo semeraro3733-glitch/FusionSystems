@@ -252,6 +252,18 @@ two files.
   * C (r4c4): u2836-u2957 (122 units, 07:49-15:36 UTC), mean 0.251 s per group (0.293 s in the 28 units with
     survivors, 0.239 s in the others), 15.4 units per hour (18.1 before the survivor block u2837-u2889, 13.0 in it);
     4631 Stage 1a survivors, the 3279 of 19 units all rejected in Stage 1b by (R5) (2.67 s per group).
+* Round 26 (reports from 10:59-11:19 UTC on 7 December, after the outage of 2-7 December), code unchanged on the
+  helpers (the class-based Omega_1 of `scripts/stage1a_omega.g` is used here from 7 December about 11:25 UTC, see
+  `../r4c3_prof/README.md`):
+  * A (r4c4): u1367-u1384 (18 units, report 6), 0.566 s per group (unit means 0.249-0.743 s; 0.584 s in the 17 units
+    with Stage 1a survivors, 0.249 s in u1371), about 6 units per hour in the second survivor cluster (929 Stage 1a
+    survivors in these 18 units); Stage 2 on one core, 51.8 s of CPU per group, all k = 0.
+  * B (r4c4): u827-u855 and u857 (30 units, report 26), unit means 179-776 ms per group, mean 465 ms (518 ms in the 25
+    units with survivors, 203 ms in the 5 without); about 5.8 units per hour on 2 December (Stage 2 on two cores);
+    Stage 2 since report 25: 148 results, 3.5-79.8 s, all k = 0.
+  * C (r4c4): u2809-u2835 (27 units, report 27, done 15:39-17:20 UTC on 2 December), 0.265 s per group, 15.6 units
+    per hour, no Stage 1a survivor; the block u2837-u2889 is complete: all 4631 Stage 1a survivors rejected in
+    Stage 1b by (R5), 2.69 s per group.
 
 ## Item 3: kept candidates are not tested again (scripts/stage1a_keep.g, 29 November 2026)
 

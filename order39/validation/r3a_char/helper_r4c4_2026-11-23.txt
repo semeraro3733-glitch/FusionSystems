@@ -146,3 +146,15 @@ r4c4: (R3a) in Stage 1a 225 groups (0 to check), at the start of Stage 2 0 group
 validation/r3a_char/r4c4_1a.txt: 225 characteristic, 0 NOT characteristic, 0 not R3a now (0 survive), 43 errors
 # round 25 (helper A, r4c4 report seq=5, 15:38 UTC on 2 Dec 2026): 0 (R3a) lines in the 86 units u1385-u1470 (and in
 # all 616 units done, u1385-u2000), 0 Stage 2 logs with the (R3a) filter (231 logs): nothing to check.
+# round 26 (helper C, r4c4 report seq=27, 10:59 UTC on 7 Dec 2026, after the outage of 2-7 Dec; r3a_check.g of 2a4dfaa8):
+r4c4: (R3a) in Stage 1a 11 groups (0 to check), at the start of Stage 2 22 groups (0 to check)
+validation/r3a_char/r4c4_1a.txt: 11 characteristic, 0 NOT characteristic, 0 not R3a now (0 survive), 0 errors
+validation/r3a_char/r4c4_2.txt: 22 characteristic, 0 NOT characteristic, 0 not R3a now (0 survive), 0 errors
+# (lines without ";R3a;characteristic;": none)
+# round 26 (helper B, r4c4 report seq=26, 11:04 UTC on 7 Dec 2026; r3a_check.g of 2a4dfaa8): no new (R3a) rejection
+# (none in u827-u857); still 225, all characteristic; the 43 old 06:51 error lines unchanged.
+r5c4: (R3a) in Stage 1a 0 groups (0 to check), at the start of Stage 2 0 groups (0 to check)
+r4c4: (R3a) in Stage 1a 225 groups (0 to check), at the start of Stage 2 0 groups (0 to check)
+validation/r3a_char/r4c4_1a.txt: 225 characteristic, 0 NOT characteristic, 0 not R3a now (0 survive), 43 errors
+# round 26 (helper A, r4c4 report seq=6, 11:19 UTC on 7 Dec 2026): 0 (R3a) lines in the 18 units u1367-u1384 (and in
+# all 634 units done, u1367-u2000), 0 of 397 Stage 2 logs with the (R3a) filter: nothing to check.
