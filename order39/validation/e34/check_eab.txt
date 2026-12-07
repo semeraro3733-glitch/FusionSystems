@@ -1,0 +1,70 @@
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+ripts/layer_closures.g:100
+    if IsBound( FS39_LAYER_FLAGLIFT ) and FS39_LAYER_FLAGLIFT = true and IsBou\
+nd( FS39_FlagLift ) then
+                                          ^^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+ripts/layer_closures.g:101
+        cls := FS39_FlagLift( Mbar, R, nat, Kbars, tb );
+               ^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/r3a_rule.g:86
+        r := FS39_CheapPlain( S );
+             ^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/gap/pkg/Fu\
+sionSystems/../../../order39/scripts/stage2.g:98
+        if not IsBound( FS39_ProtoRecords ) or not IsList( FS39_ProtoRecords )\
+ then FS39_ProtoRecords := []; fi;
+                                                           ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/gap/pkg/Fu\
+sionSystems/../../../order39/scripts/stage2.g:98
+        if not IsBound( FS39_ProtoRecords ) or not IsList( FS39_ProtoRecords )\
+ then FS39_ProtoRecords := []; fi;
+                                                                              \
+      ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/gap/pkg/Fu\
+sionSystems/../../../order39/scripts/stage2.g:99
+        Add( FS39_ProtoRecords, r );
+             ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/gap/pkg/Fu\
+sionSystems/../../../order39/scripts/stage2.g:302
+    FS39_PECRecord := []; FS39_ProtoRecord := fail; FS39_ProtoRecords := [];
+                                                    ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/gap/pkg/Fu\
+sionSystems/../../../order39/scripts/stage2.g:318
+               and ForAny( FS39_PECRecord, x -> x.incomplete ) and IsList( FS3\
+9_ProtoRecords ) then
+                                                                           ^^^\
+^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/gap/pkg/Fu\
+sionSystems/../../../order39/scripts/stage2.g:319
+                pr := First( Reversed( FS39_ProtoRecords ), r -> Length( r.aut\
+reps ) = Length( FS39_PECRecord ) and
+                                       ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/gap/pkg/Fu\
+sionSystems/../../../order39/scripts/stage2.g:345
+            FS39_PECRecord := []; FS39_ProtoRecord := fail; FS39_ProtoRecords \
+:= [];
+                                                            ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/gap/pkg/Fu\
+sionSystems/../../../order39/scripts/stage2.g:428
+    if IsBound( FS39_ProtoRecords ) and IsList( FS39_ProtoRecords ) then
+                                                ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/gap/pkg/Fu\
+sionSystems/../../../order39/scripts/stage2.g:429
+        FS39_ProtoRecord := First( Reversed( FS39_ProtoRecords ), r -> Length(\
+ r.autreps ) = Length( pec ) and
+                                             ^^^^^^^^^^^^^^^^^
+row 1 (0 candidates in GL_4(3)): |S| = 3^8, P abelian [ 3, 3, 3, 3, 9 ], |N:P| = 9, C_S(P) = P true; FS39_EabTest: excluded true (Aut_S(P) = 3^2 on Omega_1(P)/Agemo_1(P) in a class of GL_4(3) without candidates) (236 ms); the package: 0 classes of automizer candidates (13267 ms)
+row 2 (0 candidates in GL_4(3)): |S| = 3^8, P abelian [ 3, 3, 3, 3, 9 ], |N:P| = 9, C_S(P) = P true; FS39_EabTest: excluded true (Aut_S(P) = 3^2 on Omega_1(P)/Agemo_1(P) in a class of GL_4(3) without candidates) (200 ms); the package: 0 classes of automizer candidates (18402 ms)
+row 3 (0 candidates in GL_4(3)): |S| = 3^8, P abelian [ 3, 3, 3, 3, 9 ], |N:P| = 9, C_S(P) = P true; FS39_EabTest: excluded true (Aut_S(P) = 3^2 on Omega_1(P)/Agemo_1(P) in a class of GL_4(3) without candidates) (251 ms); the package: 0 classes of automizer candidates (16773 ms)
+row 4 (0 candidates in GL_4(3)): |S| = 3^8, P abelian [ 3, 3, 3, 3, 9 ], |N:P| = 9, C_S(P) = P true; FS39_EabTest: excluded true (Aut_S(P) = 3^2 on Omega_1(P)/Agemo_1(P) in a class of GL_4(3) without candidates) (306 ms); the package: 0 classes of automizer candidates (24542 ms)
+row 5 (0 candidates in GL_4(3)): |S| = 3^8, P abelian [ 3, 3, 3, 3, 9 ], |N:P| = 9, C_S(P) = P true; FS39_EabTest: excluded true (Aut_S(P) = 3^2 on Omega_1(P)/Agemo_1(P) in a class of GL_4(3) without candidates) (309 ms); the package: 0 classes of automizer candidates (20145 ms)
+row 6 (0 candidates in GL_4(3)): |S| = 3^8, P abelian [ 3, 3, 3, 3, 9 ], |N:P| = 9, C_S(P) = P true; FS39_EabTest: excluded true (Aut_S(P) = 3^2 on Omega_1(P)/Agemo_1(P) in a class of GL_4(3) without candidates) (332 ms); the package: 0 classes of automizer candidates (18467 ms)
+row 7 (0 candidates in GL_4(3)): |S| = 3^8, P abelian [ 3, 3, 3, 3, 9 ], |N:P| = 9, C_S(P) = P true; FS39_EabTest: excluded true (Aut_S(P) = 3^2 on Omega_1(P)/Agemo_1(P) in a class of GL_4(3) without candidates) (267 ms); the package: 0 classes of automizer candidates (20200 ms)
+row 8 (10 candidates in GL_4(3)): |S| = 3^8, P abelian [ 3, 3, 3, 3, 9 ], |N:P| = 9, C_S(P) = P true; FS39_EabTest: excluded false (20 ms); the package: 34 classes of automizer candidates (31933 ms)
+row 9 (0 candidates in GL_4(3)): |S| = 3^8, P abelian [ 3, 3, 3, 3, 9 ], |N:P| = 9, C_S(P) = P true; FS39_EabTest: excluded true (Aut_S(P) = 3^2 on Omega_1(P)/Agemo_1(P) in a class of GL_4(3) without candidates) (511 ms); the package: 0 classes of automizer candidates (14798 ms)
+row 10 (8 candidates in GL_4(3)): |S| = 3^8, P abelian [ 3, 3, 3, 3, 9 ], |N:P| = 9, C_S(P) = P true; FS39_EabTest: excluded false (81 ms); the package: 27 classes of automizer candidates (35299 ms)
+row C9: |S| = 3^8, P abelian [ 3, 3, 3, 3, 9 ], |N:P| = 9, C_S(P) = P true; FS39_EabTest: excluded true (Aut_S(P) = C9) (4 ms); the package: 0 classes of automizer candidates (22901 ms)
+s (a -> a^4) and a transvection: |S| = 3^8, P abelian [ 3, 3, 3, 3, 9 ], |N:P| = 9, C_S(P) = P true; FS39_EabTest: excluded true (Aut_S(P) of order 3 on Omega_1(P)/Agemo_1(P)) (9 ms); the package: 0 classes of automizer candidates (818 ms)
+# all controls agree

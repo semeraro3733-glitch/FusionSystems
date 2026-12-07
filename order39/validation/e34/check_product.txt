@@ -1,0 +1,70 @@
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/e34.g:183
+    r := FS39_TableCandidates27( S, P );
+         ^^^^^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/e34.g:184
+    if r = fail then r := FS38_TableCandidates( S, P ); fi;
+                          ^^^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/e34.g:219
+        if not FS39_R3A_CHECK then
+               ^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/e34.g:221
+        elif FS39_IsCharacteristicPGroup( S, keep[1].E ) then
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/e34.g:225
+    charS := FS38_CharList( S );
+             ^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/e34.g:231
+    for W in FS38_CharListPlus( S, charS ) do
+             ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/e34.g:232
+        if ForAll( keep, r -> IsSubset( r.E, W ) and ( W in r.chars or ( not r\
+.elab and FS38_IsCharUnderAut( r.aut, W ) ) ) ) then
+                                                                              \
+          ^^^^^^^^^^^^^^^^^^^
+# |G| = 1164533760, 31 rows
+# GL_4(3): 82160 elements of order 3 (41080 subgroups), 449280 of order 9 in 1 class(es); GL_2(3): 8 elements of order 3 in 1 class(es)
+# subgroups of order 9 of G, counted from the factors: 7058740
+Syntax warning: Unbound global variable in validation/e34/check_product.g:93
+            not ForAny( FS39_E34Rows, x -> x.ncands > 0 and FS39_E34Conjugate( x.basis, T2 ) );
+                                                                                        ^^
+row 1: cyclic false, |pi1| = 3, |pi2| = 9, GL_4(3) row of pi2 [ 3 ], class size 898560 (recomputed 898560), 0 candidates, incomplete false, excluded by the rule true
+row 2: cyclic false, |pi1| = 3, |pi2| = 9, GL_4(3) row of pi2 [ 5 ], class size 299520 (recomputed 299520), 0 candidates, incomplete false, excluded by the rule true
+row 3: cyclic false, |pi1| = 3, |pi2| = 9, GL_4(3) row of pi2 [ 10 ], class size 898560 (recomputed 898560), 0 candidates, incomplete false, excluded by the rule true
+row 4: cyclic false, |pi1| = 3, |pi2| = 9, GL_4(3) row of pi2 [ 4 ], class size 299520 (recomputed 299520), 0 candidates, incomplete false, excluded by the rule true
+row 5: cyclic false, |pi1| = 3, |pi2| = 9, GL_4(3) row of pi2 [ 3 ], class size 299520 (recomputed 299520), 0 candidates, incomplete false, excluded by the rule true
+row 6: cyclic false, |pi1| = 3, |pi2| = 9, GL_4(3) row of pi2 [ 6 ], class size 16640 (recomputed 16640), 0 candidates, incomplete false, excluded by the rule true
+row 7: cyclic false, |pi1| = 3, |pi2| = 9, GL_4(3) row of pi2 [ 5 ], class size 99840 (recomputed 99840), 0 candidates, incomplete false, excluded by the rule true
+row 8: cyclic false, |pi1| = 3, |pi2| = 3, GL_4(3) row of pi2 fail, class size 149760 (recomputed 149760), 0 candidates, incomplete false, excluded by the rule true
+row 9: cyclic false, |pi1| = 3, |pi2| = 9, GL_4(3) row of pi2 [ 1 ], class size 898560 (recomputed 898560), 0 candidates, incomplete false, excluded by the rule true
+row 10: cyclic false, |pi1| = 3, |pi2| = 9, GL_4(3) row of pi2 [ 9 ], class size 149760 (recomputed 149760), 0 candidates, incomplete false, excluded by the rule true
+row 11: cyclic false, |pi1| = 1, |pi2| = 9, GL_4(3) row of pi2 [ 8 ], class size 2340 (recomputed 2340), 311 candidates, incomplete false, excluded by the rule false
+row 12: cyclic false, |pi1| = 1, |pi2| = 9, GL_4(3) row of pi2 [ 7 ], class size 4160 (recomputed 4160), 0 candidates, incomplete false, excluded by the rule true
+row 13: cyclic false, |pi1| = 1, |pi2| = 9, GL_4(3) row of pi2 [ 9 ], class size 9360 (recomputed 9360), 0 candidates, incomplete false, excluded by the rule true
+row 14: cyclic false, |pi1| = 1, |pi2| = 9, GL_4(3) row of pi2 [ 6 ], class size 520 (recomputed 520), 0 candidates, incomplete false, excluded by the rule true
+row 15: cyclic false, |pi1| = 1, |pi2| = 9, GL_4(3) row of pi2 [ 2 ], class size 520 (recomputed 520), 0 candidates, incomplete false, excluded by the rule true
+row 16: cyclic false, |pi1| = 3, |pi2| = 9, GL_4(3) row of pi2 [ 1 ], class size 898560 (recomputed 898560), 0 candidates, incomplete false, excluded by the rule true
+row 17: cyclic false, |pi1| = 3, |pi2| = 9, GL_4(3) row of pi2 [ 8 ], class size 74880 (recomputed 74880), 0 candidates, incomplete false, excluded by the rule true
+row 18: cyclic false, |pi1| = 3, |pi2| = 9, GL_4(3) row of pi2 [ 7 ], class size 99840 (recomputed 99840), 0 candidates, incomplete false, excluded by the rule true
+row 19: cyclic false, |pi1| = 3, |pi2| = 9, GL_4(3) row of pi2 [ 9 ], class size 149760 (recomputed 149760), 0 candidates, incomplete false, excluded by the rule true
+row 20: cyclic false, |pi1| = 3, |pi2| = 9, GL_4(3) row of pi2 [ 7 ], class size 33280 (recomputed 33280), 0 candidates, incomplete false, excluded by the rule true
+row 21: cyclic false, |pi1| = 3, |pi2| = 9, GL_4(3) row of pi2 [ 2 ], class size 16640 (recomputed 16640), 0 candidates, incomplete false, excluded by the rule true
+row 22: cyclic false, |pi1| = 3, |pi2| = 3, GL_4(3) row of pi2 fail, class size 12480 (recomputed 12480), 0 candidates, incomplete false, excluded by the rule true
+row 23: cyclic false, |pi1| = 3, |pi2| = 3, GL_4(3) row of pi2 fail, class size 2080 (recomputed 2080), 0 candidates, incomplete false, excluded by the rule true
+row 24: cyclic false, |pi1| = 1, |pi2| = 9, GL_4(3) row of pi2 [ 3 ], class size 37440 (recomputed 37440), 0 candidates, incomplete false, excluded by the rule true
+row 25: cyclic false, |pi1| = 1, |pi2| = 9, GL_4(3) row of pi2 [ 5 ], class size 12480 (recomputed 12480), 0 candidates, incomplete false, excluded by the rule true
+row 26: cyclic false, |pi1| = 1, |pi2| = 9, GL_4(3) row of pi2 [ 10 ], class size 28080 (recomputed 28080), 238 candidates, incomplete false, excluded by the rule false
+row 27: cyclic false, |pi1| = 1, |pi2| = 9, GL_4(3) row of pi2 [ 1 ], class size 56160 (recomputed 56160), 0 candidates, incomplete false, excluded by the rule true
+row 28: cyclic false, |pi1| = 1, |pi2| = 9, GL_4(3) row of pi2 [ 4 ], class size 37440 (recomputed 37440), 0 candidates, incomplete false, excluded by the rule true
+row 29: cyclic false, |pi1| = 3, |pi2| = 9, GL_4(3) row of pi2 [ 4 ], class size 898560 (recomputed 898560), 0 candidates, incomplete false, excluded by the rule true
+row 30: cyclic true, |pi1| = 1, |pi2| = 9, GL_4(3) row of pi2 C9, class size 74880 (recomputed 74880), 0 candidates, incomplete true, excluded by the rule true
+row 31: cyclic true, |pi1| = 3, |pi2| = 9, GL_4(3) row of pi2 fail, class size 599040 (recomputed 599040), 0 candidates, incomplete true, excluded by the rule true
+# total of the class sizes: 7058740, expected 7058740
+# GL_4(3) rows of the classes with pi1 = 1: [ [ 8 ], [ 7 ], [ 9 ], [ 6 ], [ 2 ], [ 3 ], [ 5 ], [ 10 ], [ 1 ], [ 4 ], "C9" ]
+# all checks passed
