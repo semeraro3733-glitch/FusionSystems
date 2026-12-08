@@ -143,6 +143,23 @@ if [ -f work/r3c3/active ] && ! pgrep -f 'helper_follow.sh r3c3' > /dev/null; th
   W1B=${F1:-1} W2=${F2:-1} nohup sh scripts/helper_follow.sh r3c3 >> logs/helper_follow_r3c3.log 2>&1 < /dev/null &
   echo "restarted the r3c3 follow loop (scripts/helper_follow.sh r3c3, W1B=${F1:-1}, W2=${F2:-1})"
 fi
+# the units of the family q425 (validation/r4c3_425/run425.sh; 8 December 2026), while work/q425/active exists: the number
+# of workers in work/q425/workers (default 1), the unit list work/q425/units.txt (default all 112); the locks of units
+# without a result are removed first (run425.sh keeps the lock of a unit whose GAP process stopped); and its follow loop
+if [ -f work/q425/active ] && ! pgrep -f 'r4c3_425/run42[5].sh' > /dev/null; then
+  for d in work/q425/locks/u*; do [ -d "$d" ] || continue; i=${d##*/u}; [ -f "data/stage1a/q425/u$i.txt.gz" ] || rmdir "$d"; done
+  WQ=$(cat work/q425/workers 2>/dev/null); WQ=${WQ:-1}
+  if [ -f work/q425/units.txt ]; then
+    nohup sh validation/r4c3_425/run425.sh "$WQ" "$DIR/work/q425/units.txt" > /dev/null 2>&1 < /dev/null &
+  else
+    nohup sh validation/r4c3_425/run425.sh "$WQ" > /dev/null 2>&1 < /dev/null &
+  fi
+  echo "restarted the q425 units with $WQ worker(s)"
+fi
+if [ -f work/q425/active ] && ! pgrep -f 'helper_follow.sh q425' > /dev/null; then
+  nohup sh scripts/helper_follow.sh q425 >> logs/helper_follow_q425.log 2>&1 < /dev/null &
+  echo "restarted the q425 follow loop (scripts/helper_follow.sh q425)"
+fi
 # the temporary directories of finished GAP processes (scripts/tmpclean.sh)
 if ! pgrep -f 'scripts/tmpclean.sh' > /dev/null; then
   nohup sh scripts/tmpclean.sh > /dev/null 2>&1 &

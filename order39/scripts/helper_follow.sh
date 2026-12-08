@@ -28,7 +28,12 @@
 # about 6 s.  BATCH=0: the loop as before.
 DIR=$(cd "$(dirname "$0")/.." && pwd)
 FAM=${1:-r3c4}
-R=$(echo "$FAM" | sed 's/r\([0-9]*\)c.*/\1/'); C=$(echo "$FAM" | sed 's/.*c\([0-9]*\)/\1/')
+# (a family given by a name, e.g. q425 (validation/r4c3_425/run425.sh, from 8 December 2026), is passed to GAP as the
+# string "<name>" with c = 0, as FS39_FamilyName expects)
+case "$FAM" in
+  r[0-9]*c[0-9]*) R=$(echo "$FAM" | sed 's/r\([0-9]*\)c.*/\1/'); C=$(echo "$FAM" | sed 's/.*c\([0-9]*\)/\1/') ;;
+  *) R="\"$FAM\""; C=0 ;;
+esac
 OUTD="$DIR/data/stage1a/$FAM"; S1A="$DIR/data/stage1a/$FAM.txt"; S1B="$DIR/data/stage1b/$FAM.txt"
 GRP="$DIR/data/groups/$FAM.txt"; UNF="$DIR/logs/stage2_unfinished.txt"
 MEM2=${MEM2:-3g}; TLIMIT=${TLIMIT:-7200}; W1B=${W1B:-1}; W2=${W2:-1}
