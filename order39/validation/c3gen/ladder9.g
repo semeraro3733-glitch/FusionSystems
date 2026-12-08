@@ -111,8 +111,12 @@ if nN >= LEV0MIN then
     NP0 := ( 3^nN - 1 ) * ( 3^( nN - 1 ) - 1 ) / 16;
     f0in := Concatenation( OUTDIR, "/lev0in", TAG, "_", String( PORD ), "_", String( PID ), ".txt" );
     f0out := Concatenation( OUTDIR, "/lev0out", TAG, "_", String( PORD ), "_", String( PID ), ".txt" );
-    PrintTo( f0in, "L0 ", nN, " ", Length( gens ), "\n" );
-    for G in Ginv do AppendTo( f0in, "A ", LDigits( Concatenation( List( G{[ 1 .. nN ]}{[ 1 .. nN ]}, List ) ) ), "\n" ); od;
+    # (without print formatting: for nN = 9 the A lines have 83 characters, and GAP would break them with a backslash,
+    # which lev0 cannot read; this stopped 2187#6477 on 8 December 2026)
+    f0s := OutputTextFile( f0in, false ); SetPrintFormattingStatus( f0s, false );
+    AppendTo( f0s, "L0 ", nN, " ", Length( gens ), "\n" );
+    for G in Ginv do AppendTo( f0s, "A ", LDigits( Concatenation( List( G{[ 1 .. nN ]}{[ 1 .. nN ]}, List ) ) ), "\n" ); od;
+    CloseStream( f0s );
     if Process( DirectoryCurrent(), LEV0EXE, InputTextNone(), OutputTextUser(), [ f0in, f0out ] ) <> 0 then Error( "ladder9: lev0 failed" ); fi;
     WordEl := l -> Product( List( l, i -> gens[i] ), One( GG ) );
     FinishNode := function( nd, osz )

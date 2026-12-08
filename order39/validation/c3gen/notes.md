@@ -28,6 +28,9 @@ Files:
     Schreier generators.  (Random Schreier generators alone, 60 of them, generated a subgroup of index 2 of a
     stabiliser on 2187#5878 in a test with level 0 in C at dim N = 6; `ladder9.g` stopped with an error, as it
     should.  With the random walks the test gives COUNT OK and the same 2 379 residual U.)
+    `ladder9.g` writes the input of `lev0` to a stream with print formatting off (8 December 2026, 20:06 UTC).
+    Before that it used `PrintTo`/`AppendTo` to a file name, and GAP broke the 83-character matrix lines of
+    dim N = 9 with a backslash, so `lev0` stopped on 2187#6477.  On the joined input: 106 orbits, 57 s, 75 MB.
   * `enum9.c`: the top level by breadth-first search modulo the translations.  It runs tier 1 on one U per orbit and
     checks the orbit count against GRPS39 ("COUNT OK").
   * `run9.sh PID TAG`: all three steps for one parent; the residual U go to `res9<TAG>_<order>_<id>.txt`.
