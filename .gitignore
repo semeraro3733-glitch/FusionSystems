@@ -95,6 +95,10 @@ order39/data/stage1a/r3c3.txt
 order39/logs/helper_follow_r4c4.log
 order39/logs/helper_follow_r3c3.log
 order39/logs/helper_follow_q425.log
+# the follow loops of q469/q453/q440 (validation/r4c3_big/chain39.sh, from 8 December 2026)
+order39/logs/helper_follow_q4*.log
+# the |Aut(S)| check of validation/r4c3_big/run_aut39.sh while it runs (the finished files are added with git add -f)
+order39/validation/r4c3_big/aut/[0-9]*_u*.txt
 # live logs of the Stage 2 watchdog and of the automatic restarts (a copy of stage2_reseed.txt is kept in logs/snapshot/)
 order39/logs/stage2_reseed.txt
 order39/logs/restart_auto.log

@@ -264,6 +264,21 @@ two files.
   * C (r4c4): u2809-u2835 (27 units, report 27, done 15:39-17:20 UTC on 2 December), 0.265 s per group, 15.6 units
     per hour, no Stage 1a survivor; the block u2837-u2889 is complete: all 4631 Stage 1a survivors rejected in
     Stage 1b by (R5), 2.69 s per group.
+* Round 28 (reports from 06:37 UTC on 8 December):
+  * B (r4c4, report 28): u910-u1055 (146 units), 142-370 ms per group (mean 218 ms: 257 ms in the 17 units with Stage 1a
+    survivors, 213 ms in the 129 without); all of u910-u1100 (191 units) 217 ms, 6519 Stage 1a survivors, about 18.5
+    units per hour with 4 workers. Batch runner: Stage 1b 6519 lines, 82 survive (6 rejected by the pre-filter),
+    mean 1.71 s; Stage 2 82 results, all k = 0, mean 1.43 s.
+  * C (r4c4, report 29): u2559-u2687 (129 units, 5701 Stage 1a survivors). In the survivor block u2709-u2632 (7704
+    survivors): Stage 1b 1.3-5.0 s per (R5) reject (median 2.2 s), 409 survivors (1.7-9.9 s); Stage 2 0.9-9.9 s per
+    group (366 by the U-test, 43 by the setup and the Borel loop). Stage 1a: 11.5 units per hour in the block, 24.7
+    after it, 15.2 overall.
+  * B (r4c3, first units): u1-u7 with 74-410 Stage 1a survivors per unit (1489 in all). Stage 1b of u1-u4 (633 groups):
+    615 rejected (378 by the e34.g pre-filter, 236 by pattern32.g, 1 by (R5)), mean 1.4 s; Stage 2 of the other 18:
+    8.6-289.8 s per group (mean 108 s), all k = 0. 30-47 minutes per unit, about 6-7 units per hour, the follow loop
+    taking about as much CPU as Stage 1a.
+  * Here: Stage 1a of the first 30 descendants of 729#416 (r4c3 u671) and of 729#419 (u686), from the stored
+    descendants: all rejected, 1.0 s (#416) and 1.2 s (#419) per group on the loaded machine.
 * Round 27 (reports from 19:22-19:23 UTC on 7 December). From this round the helpers use the class-based Omega_1 of
   `scripts/stage1a_omega.g` in part (B from u864, C from u2792; A not yet), the filters of `scripts/e34.g` in Stage 2
   (A from 18:01, B from 17:59, C from 18:21 UTC) and the batch runner with the pre-filter before Stage 1b (A from
