@@ -1,7 +1,8 @@
 #!/bin/sh
 # rerun9g.sh LIST [MEM]: after the tests A5 and GLT (notes.md 2.6) were installed (8 December 2026), redo the
 # parents that were finished with older code and still have residual U.  For each PID in LIST (first field):
-# * data file already in the new format (28 numbers on the C lines, ngt included): skipped;
+# * data file already in the new format (the first C line with 20 or more fields has 29: "C" and 28 numbers, ngt
+#   included): skipped;
 # * node file in the current format (A tokens of X2e): cand9.g alone with TAG xq, then enum9 on cand9xq and the
 #   existing nodes9x.  When the count is OK, the old cand9x .dat/.out, enum9 log and residual list go to $OLD and the
 #   new files take their names.  The ladder part of the old .out (from the first "#L" line on) is appended to the
@@ -23,7 +24,7 @@ while read -r PID rest; do
     N=$C3/nodes9x_2187_$PID.txt; E=$C3/enum9x_2187_$PID.log; R=$C3/res9x_2187_$PID.txt
     D=$C3/cand9x_2187_$PID.dat; O=$C3/cand9x_2187_$PID.out
     grep -q "^COUNT OK" "$E" 2>/dev/null || { echo "$PID skipped (not finished)" >> "$LOG"; continue; }
-    [ "$(awk '/^C /{print NF; exit}' "$D")" = 29 ] && continue   # already in the new format
+    [ "$(awk '/^C / && NF >= 20 {print NF; exit}' "$D")" = 29 ] && continue   # already in the new format
     mkdir -p "$C3/lock9x_$PID"
     old=$(grep -c . "$R")
     t0=$(date +%s)
@@ -47,7 +48,7 @@ while read -r PID rest; do
         mv "$N" "$E" "$R" "$OLD/"
         sh "$C3/run9.sh" "$PID" x "$MEM" > /dev/null 2>&1
         t1=$(date +%s)
-        if grep -q "^COUNT OK" "$E" 2>/dev/null && [ "$(awk '/^C /{print NF; exit}' "$D")" = 29 ]; then
+        if grep -q "^COUNT OK" "$E" 2>/dev/null && [ "$(awk '/^C / && NF >= 20 {print NF; exit}' "$D")" = 29 ]; then
             echo "$PID $old -> $(grep -c . "$R") $((t1 - t0)) full" >> "$LOG"
         else
             echo "$PID FAIL $((t1 - t0)) full" >> "$LOG"

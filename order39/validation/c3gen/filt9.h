@@ -58,11 +58,12 @@ typedef struct { int name, inM, nWm, nWO; v3 *Wm, *WO; } verb_t;
 /* X1 by line invariants (T = 3^2): per line, the U-independent invariants and the data for E/Phi(E), Omega_1(Z(E)), Z(E) */
 typedef struct { int inv0[6], s, zd0, ndl, q; v3 *NF, *TI, *MT, *DL, *GY, *NY; } line_t;
 typedef struct {
-    int status, normal, idx, Tab, Tcyc, safe, r, gam, ec, zbar, zphi, om, kO, nF, nverb, nk2, nkp, nkz, nln, x1u, ny, lq, nkf, nqm, nnq, nnf;
+    int status, normal, idx, Tab, Tcyc, safe, r, gam, ec, zbar, zphi, om, kO, nF, nverb, nk2, nkp, nkz, nln, x1u, ny, lq, nkf, nqm, nnq, nnf, ngt;
     line_t LN[4];
     v3 *F, *GC, *EC, *GZ, *GO, *KO, *GQ, *K2, *MU, *KP;
     v3 *YT, *YM;   /* Lemma X2 (T = C3, ny = 1): tau - 1 on Omega_1(Z(Eb)) (om vectors of length om), M-parts of [w^, tau^] on its kernel */
     v3 *QM, *NQ, *NF;   /* quadratic Frobenius tests: QM (nqm M-vectors [e_i^, tau^, tau^]), NQ (nnq M-vectors [n_i^, t^, t^] for N_Q(Eb)), NF (basis of Phi(N^) cap M) */
+    v3 *GA, *GMv;   /* GLT (ngt = 1; T = 3^2, 2 <= r <= 6): GA (2r rows of length r: t_1, t_2 on Eb/Phi(Eb)), GMv (2r M-vectors: the M-parts of e_i^(t_k) modulo Phi(Eh)) */
     v3 *FO, *FG, *FT, *FY;   /* two-step chain test kO1F: FO (om vectors of length r), nkf blocks of r (FG, length r), om (FT, length r), om (FY, M-vectors) */
     v3 *KG, *KT, *KM;   /* chain test kO1: nkz blocks of r (KG, length om), om (KT, length om), om (KM, M-vectors) */   /* KP: nkp blocks of r M-vectors (Burnside test) */   /* GC: gam*r M-vectors, block j of row i at i*r+j, likewise GZ, GO; GQ kO*d */
     verb_t verb[NVERB];
@@ -101,13 +102,15 @@ static void f9_load(const char *fn) {
         s = nextline(f);
         if (sscanf(s, "C %d %d", &id, &c->status) != 2 || id != i) { fprintf(stderr, "filt9: bad candidate line %d\n", i); exit(1); }
         if (c->status != ST_DEP) continue;
-        { int nf = sscanf(s, "C %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d", &id, &c->status, &c->normal, &c->idx, &c->Tab, &c->Tcyc, &c->safe,
+        { int nf = sscanf(s, "C %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d", &id, &c->status, &c->normal, &c->idx, &c->Tab, &c->Tcyc, &c->safe,
                    &c->r, &c->gam, &c->ec, &c->zbar, &c->zphi, &c->om, &c->kO, &c->nF, &c->nverb, &c->nk2, &c->nkp, &c->nkz, &c->nln, &c->x1u, &c->ny, &c->lq, &c->nkf,
-                   &c->nqm, &c->nnq, &c->nnf);
-          if (nf == 21) c->ny = c->lq = c->nkf = c->nqm = c->nnq = c->nnf = 0;   /* data files before the X2 fields */
-          else if (nf == 23) c->nkf = c->nqm = c->nnq = c->nnf = 0;   /* data files before kO1F */
-          else if (nf == 24) c->nqm = c->nnq = c->nnf = 0;   /* data files before the quadratic tests */
-          else if (nf != 27) { fprintf(stderr, "filt9: bad dep line %d\n", i); exit(1); } }
+                   &c->nqm, &c->nnq, &c->nnf, &c->ngt);
+          if (nf == 21) c->ny = c->lq = c->nkf = c->nqm = c->nnq = c->nnf = c->ngt = 0;   /* data files before the X2 fields */
+          else if (nf == 23) c->nkf = c->nqm = c->nnq = c->nnf = c->ngt = 0;   /* data files before kO1F */
+          else if (nf == 24) c->nqm = c->nnq = c->nnf = c->ngt = 0;   /* data files before the quadratic tests */
+          else if (nf == 27) c->ngt = 0;   /* data files before GLT */
+          else if (nf != 28) { fprintf(stderr, "filt9: bad dep line %d\n", i); exit(1); } }
+        if (c->ngt && (c->r < 2 || c->r > 6)) { fprintf(stderr, "filt9: candidate %d: GLT data with r = %d\n", i, c->r); exit(1); }
         if (c->nln != 0 && c->nln != 4) { fprintf(stderr, "filt9: candidate %d: %d lines\n", i, c->nln); exit(1); }
         if (c->nF + c->r > 64) { fprintf(stderr, "filt9: candidate %d: nF + r too large\n", i); exit(1); }
         if (c->nF + c->nqm > 64 || c->nnf + c->nnq > 64) { fprintf(stderr, "filt9: candidate %d: quadratic test data too large\n", i); exit(1); }
@@ -171,6 +174,7 @@ static void f9_load(const char *fn) {
         }
         if (c->nqm) { c->QM = alloc3(c->nqm); readvecs(f, "QM", c->nqm, 1, F9m, c->QM); }
         if (c->nnq) { c->NQ = alloc3(c->nnq); readvecs(f, "NQ", c->nnq, 1, F9m, c->NQ); c->NF = alloc3(c->nnf); readvecs(f, "NF", c->nnf, 1, F9m, c->NF); }
+        if (c->ngt) { c->GA = alloc3(2 * c->r); readvecs(f, "GA", 2 * c->r, 1, c->r, c->GA); c->GMv = alloc3(2 * c->r); readvecs(f, "GM", 2 * c->r, 1, F9m, c->GMv); }
     }
     F9X = calloc(F9nx, sizeof(xrec));
     for (i = 0; i < F9nx; i++) {
@@ -220,10 +224,62 @@ static int pirank(const uctx *u, const v3 *W, int n) {
 /* combination sum a_i X_i of rows (a of length n) */
 static v3 combo(v3 a, const v3 *X, int n) { v3 s = { 0, 0 }; int i; for (i = 0; i < n; i++) { int c = v3get(a, i); if (c) s = v3add(s, v3scale(X[i], c)); } return s; }
 
+/* GLT (notes.md 2.6): the module signature of T = <t1, t2> = 3^2 on V = GF(3)^n, n <= 6 (X = t1 - 1, Y = t2 - 1 as rows,
+   v -> v X), exactly as GLSig of glsig9.g: out[0] = the global code, out[1..4] = the codes of the four lines, sorted */
+#include "glsig9.h"
+static void mmul3(const v3 *A, const v3 *B, int n, v3 *C) { int i; for (i = 0; i < n; i++) C[i] = combo(A[i], B, n); }
+static int dimcap(const v3 *A, int na, const v3 *B, int nb, int n) {
+    v3 W[64]; int ra = rankof(A, na, n), rb = rankof(B, nb, n);
+    memcpy(W, A, na * sizeof(v3)); memcpy(W + na, B, nb * sizeof(v3));
+    return ra + rb - rankof(W, na + nb, n);
+}
+static unsigned long long code8(const int *a, int k) { unsigned long long c = 0; int i; for (i = k - 1; i >= 0; i--) c = 8 * c + (unsigned long long)a[i]; return c; }
+static void glsig(const v3 *X, const v3 *Y, int n, unsigned long long out[5]) {
+    v3 X2[8], XY[8], Y2[8], R1[16], R2[24], W[8], C[8], C2[8], G[4][8], G2[8], K[8], K2[8], I[8], T1[8], T2[8], T22[8], P[8];
+    int i, l, dC, dC2, a[10];
+    unsigned long long lc[4];
+    mmul3(X, X, n, X2); mmul3(X, Y, n, XY); mmul3(Y, Y, n, Y2);
+    for (i = 0; i < n; i++) { W[i].h = X[i].h | (Y[i].h << n); W[i].l = X[i].l | (Y[i].l << n); }
+    dC = nullspace(W, n, 2 * n, C);
+    for (i = 0; i < n; i++) { W[i].h = X2[i].h | (XY[i].h << n) | (Y2[i].h << (2 * n)); W[i].l = X2[i].l | (XY[i].l << n) | (Y2[i].l << (2 * n)); }
+    dC2 = nullspace(W, n, 3 * n, C2);
+    memcpy(R1, X, n * sizeof(v3)); memcpy(R1 + n, Y, n * sizeof(v3));
+    memcpy(R2, X2, n * sizeof(v3)); memcpy(R2 + n, XY, n * sizeof(v3)); memcpy(R2 + 2 * n, Y2, n * sizeof(v3));
+    a[0] = dC; a[1] = dC2; a[2] = rankof(R1, 2 * n, n); a[3] = rankof(R2, 3 * n, n);
+    a[4] = dimcap(C, dC, R1, 2 * n, n); a[5] = dimcap(C, dC, R2, 3 * n, n); a[6] = dimcap(C2, dC2, R1, 2 * n, n); a[7] = dimcap(C2, dC2, R2, 3 * n, n);
+    out[0] = code8(a, 8);
+    for (i = 0; i < n; i++) { I[i].h = I[i].l = 0; v3set(&I[i], i, 1); T1[i] = v3add(I[i], X[i]); T2[i] = v3add(I[i], Y[i]); }
+    mmul3(T2, T2, n, T22);
+    for (l = 0; l < 4; l++) {   /* the lines <t1>, <t2>, <t1 t2>, <t1 t2^2> */
+        if (l == 0) memcpy(P, T1, n * sizeof(v3));
+        else if (l == 1) memcpy(P, T2, n * sizeof(v3));
+        else if (l == 2) mmul3(T1, T2, n, P);
+        else mmul3(T1, T22, n, P);
+        for (i = 0; i < n; i++) G[l][i] = v3sub(P[i], I[i]);
+    }
+    for (l = 0; l < 4; l++) {
+        int dK, dK2;
+        mmul3(G[l], G[l], n, G2);
+        dK = nullspace(G[l], n, n, K); dK2 = nullspace(G2, n, n, K2);
+        a[0] = dK; a[1] = dK2; a[2] = dimcap(K, dK, R1, 2 * n, n); a[3] = dimcap(K, dK, R2, 3 * n, n);
+        a[4] = dimcap(G[l], n, C, dC, n); a[5] = dimcap(G[l], n, C2, dC2, n); a[6] = dimcap(G2, n, C, dC, n);
+        a[7] = dimcap(K, dK, G[l], n, n); a[8] = dimcap(K2, dK2, R1, 2 * n, n); a[9] = dimcap(K, dK, C2, dC2, n);
+        lc[l] = code8(a, 10);
+    }
+    for (l = 1; l < 4; l++) { unsigned long long x = lc[l]; i = l - 1; while (i >= 0 && lc[i] > x) { lc[i + 1] = lc[i]; i--; } lc[i + 1] = x; }
+    for (l = 0; l < 4; l++) out[1 + l] = lc[l];
+}
+static int glsig_listed(int n, const unsigned long long *sg) {
+    const unsigned long long (*T)[5]; int cnt, i;
+    if (n == 4) { T = GLSIG4; cnt = GLSIG_N4; } else if (n == 5) { T = GLSIG5; cnt = GLSIG_N5; } else if (n == 6) { T = GLSIG6; cnt = GLSIG_N6; } else return 1;
+    for (i = 0; i < cnt; i++) if (!memcmp(T[i], sg, 5 * sizeof(unsigned long long))) return 1;
+    return 0;
+}
+
 /* verdicts */
 enum { V_DROP = 0, V_CERT = 1, V_RES = 2 };
 enum { R_UDROP, R_UCERT, R_RK, R_NC, R_KPHI, R_KO1, R_O1Z, R_Z, R_VERB, R_VERBO, R_IIIO, R_IIIZ, R_IIIV, R_MOV1, R_GCNC, R_GCC, R_GC3, R_GC3T, R_X1I, R_X1IA, R_GCO,
-       R_X2C, R_X2D, R_X2N, R_X1IB, R_X2E, R_X2M, R_KO1F, R_KQ, R_X1F, R_KQN, R_NONE };
+       R_X2C, R_X2D, R_X2N, R_X1IB, R_X2E, R_X2M, R_KO1F, R_KQ, R_X1F, R_KQN, R_A5, R_GLT, R_NONE };
 typedef struct { int v, why, arg; } verdict;
 static int log3i(int x) { int k = 0; while (x > 1) { x /= 3; k++; } return k; }
 /* GCo (E normal in S): by the classification of the groups with a strongly 3-embedded subgroup, N_{Out_F(E)}(T)
@@ -447,10 +503,37 @@ static verdict tier1(const cand_t *c, const uctx *u, long long ord3p, int detok,
             if (c->idx == 9 && ord3p > 0 && ord3p % 13 && ord3p % 8) { res.v = V_DROP; res.why = R_X1IB; return res; }
         }
     }
+    /* A5 and GLT (T = 3^2; notes.md 2.6): an essential E with T = 3^2 has 5 | |Aut(E)| (O^{3'}(Out_F(E)/O_{3'}) is L_2(9),
+       L_3(4) or M_11).  A5: |E| = 3^5 and rank(E) = 4 (then Aut(E) has no element of order 5).  GLT: rank(E) = n = r + 2 - rkF
+       in [4 .. 6] and T on E/Phi(E) has the signature of no admissible T0 of the GL_n(3) tables (Out_F(E) embeds in
+       GL(E/Phi(E)) since E is radical).  Basis of E/Phi(E): the images of e_1 .. e_r, then Z/pi_U(Phi(Eh) cap M) with the
+       coordinates z (rkF = 0), f_1 z_0 - f_0 z_1 for the first f != 0 in pi_U(F) (rkF = 1), none (rkF = 2); t_k is the
+       identity on the image of Z. */
+    if (c->idx == 9 && c->Tab && !c->Tcyc) {
+        int nn = c->r + 2 - rkF;
+        if (log3i(F9pord) - c->lq + 2 == 5 && nn == 4) { res.v = V_DROP; res.why = R_A5; return res; }
+        if (c->ngt && nn >= 4 && nn <= 6) {
+            v3 Mx[2][8]; unsigned long long sg[5]; int k2, f0 = 0, f1 = 0;
+            if (rkF == 1) for (i = 0; i < c->nF; i++) { f0 = pi1(u, c->F[i], 0); f1 = pi1(u, c->F[i], 1); if (f0 || f1) break; }
+            for (k2 = 0; k2 < 2; k2++) {
+                for (i = 0; i < c->r; i++) {
+                    v3 row = c->GA[k2 * c->r + i];
+                    int z0 = pi1(u, c->GMv[k2 * c->r + i], 0), z1 = pi1(u, c->GMv[k2 * c->r + i], 1);
+                    if (rkF == 0) { v3set(&row, c->r, z0); v3set(&row, c->r + 1, z1); }
+                    else if (rkF == 1) v3set(&row, c->r, (f1 * z0 + 2 * f0 * z1) % 3);
+                    v3set(&row, i, (v3get(row, i) + 2) % 3);   /* minus the identity */
+                    Mx[k2][i] = row;
+                }
+                for (i = c->r; i < nn; i++) Mx[k2][i].h = Mx[k2][i].l = 0;   /* t_k is the identity on the image of Z */
+            }
+            glsig(Mx[0], Mx[1], nn, sg);
+            if (!glsig_listed(nn, sg)) { res.v = V_DROP; res.why = R_GLT; return res; }
+        }
+    }
     return res;
 }
 static void reasonstr(verdict v, char *buf) {
-    static const char *nm[] = { "U", "V", "rk", "nc", "kPhi", "kO1", "O1Z", "Z", "", "", "iiiO", "iiiZ", "iii", "Mov1", "GCnc", "GCc", "GC3", "GC3t", "X1i", "X1ia", "GCo", "X2c", "X2d", "X2n", "X1ib", "X2e", "X2m", "kO1F", "kQ", "X1F", "kQn", "" };
+    static const char *nm[] = { "U", "V", "rk", "nc", "kPhi", "kO1", "O1Z", "Z", "", "", "iiiO", "iiiZ", "iii", "Mov1", "GCnc", "GCc", "GC3", "GC3t", "X1i", "X1ia", "GCo", "X2c", "X2d", "X2n", "X1ib", "X2e", "X2m", "kO1F", "kQ", "X1F", "kQn", "A5", "GLT", "" };
     if (v.why == R_VERB) sprintf(buf, "%s", VNAMES[v.arg]);
     else if (v.why == R_VERBO) sprintf(buf, "%s^O1Z", VNAMES[v.arg]);
     else if (v.why == R_IIIV) sprintf(buf, "iii%s", VNAMES[v.arg]);

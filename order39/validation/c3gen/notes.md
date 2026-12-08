@@ -684,6 +684,26 @@ non-zero f in pi_U(Phi(Eh) cap M) (rkF = 1), or nothing (rkF = 2).  t_k acts on 
     kQn gives no verdict on these U.  Six more U (with ord3p = 4) were still in the GAP reference computation when
     the tests were installed (16:57 UTC).
 * Effect of kO1F, kQ, X1F and kQn: see the table at the end of section 2.5.
+* Run glt (A5 and GLT, section 2.6, on 2187#6010, 8 December): 40 U drawn from the 1 019 255 residual U of 6010
+  (`smp_glt_6010.txt`), with `cand9.g.new` (R3RES, SMPIN).
+  * Tier 1 complete on 40 and r3zlib certifies 40, with 0 mismatches.  ord3p and detok agree with Aut(S) on all 40.
+  * 1 255 GLT verdicts, each checked in S.  The signature from the data GA, GM equals GLSigOfGens of the action of T
+    on E/Phi(E) computed in S.  The table test of Stage 1a (FS38_ModuleConjugator against the admissible T0 of
+    FS38_GLTables) finds no admissible class for any of them (0 admissible, 1 255 not admissible), and no
+    non-admissible T has a listed signature.
+  * A5 gives no verdict on these U, and none in all of 6010: no candidate that reaches the test has |E| = 3^5 and
+    rank 4.
+  * Also checked in S: 555 kO1F verdicts and 7 410 verdicts of the quadratic tests.
+  * `filt9 -v`: 31 502 verdicts, 0 differences.
+  * Installed at 19:52 UTC (data format: 28 numbers on the C lines, with ngt).
+* Effect on 2187#6010 (`enum9` over the 1 950 121 orbits, COUNT OK): 1 019 255 -> 24 780 residual U.  The old run also
+  predates kO1F, kQ and X1F; the new run has GLT 9 462 803, kO1F 1 138 259, kQ 652 166 and X1F 79 705 verdicts.  What
+  is left:
+  * 12 455 U with only the normal candidates of order 3^8 with T = C_3 (r = 5);
+  * 11 950 U with only the normal candidates of order 3^7 with T = 3^2 (r = 5).  Here rank(E) = 7 - rkF.  GLT leaves
+    those with rkF = 0 (E elementary abelian of rank 7, beyond the GL_n(3) tables) and those whose signature is
+    admissible;
+  * 375 U with a normal candidate with |T| = 27 (r = 4), and 84 with both of the first two types.
 
 ## 4. Rates
 

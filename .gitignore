@@ -131,5 +131,3 @@ order39/scripts/*.new
 order39/validation/c3gen/*.new
 # stop files of the c3gen loops (run9s.sh, rerun9*.sh)
 order39/validation/c3gen/*.stop
-# the residual list of 2187#6010 from the code before kO1F/kQ (1 019 255 U, 93 MB): kept locally until the rerun
-order39/validation/c3gen/res9x_2187_6010.txt
