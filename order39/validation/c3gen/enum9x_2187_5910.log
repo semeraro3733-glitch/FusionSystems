@@ -1,3 +1,3 @@
 2187#5910: m = 10, n = 3, F = 14, KER3 = 1, K3P = 1, 6 nodes, expected 4097 orbits
-2187#5910 nodes 1..6: orbits 4097, points mod T 629856, aut3 2437, det 1 on Z (not aut3) 913; tested 4097 (aut3 2437): complete in tier 1 3552, residual 545 (aut3 308), 11.5 distinct candidates per U (154.3 repeats), 179.9 us per U; reasons kPhi 12947 kO1 1210 verb 6637 iiiV 318 Mov1 10073 GC3t 324 X1i 47 X1ia 72 GCo 14145 X2c 196 X2d 305 X1ib 4 res 707 (0.7 s)
+2187#5910 nodes 1..6: orbits 4097, points mod T 629856, aut3 2437, det 1 on Z (not aut3) 913, A_Z known 4097 (no reflection 3350); tested 4097 (aut3 2437): complete in tier 1 3910, residual 187 (aut3 26), 11.5 distinct candidates per U (154.3 repeats), 227.5 us per U; reasons kPhi 12947 kO1 1210 verb 2031 iiiV 17 Mov1 4125 GC3t 19 X1i 45 X1ia 30 GCo 14145 X2c 196 X2d 21 X1ib 4 X2e 2 kO1F 1694 kQ 9914 X1F 331 res 254 (0.9 s)
 COUNT OK: all 6 nodes, 4097 orbits, expected 4097

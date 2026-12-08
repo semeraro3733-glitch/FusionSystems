@@ -58,10 +58,12 @@ typedef struct { int name, inM, nWm, nWO; v3 *Wm, *WO; } verb_t;
 /* X1 by line invariants (T = 3^2): per line, the U-independent invariants and the data for E/Phi(E), Omega_1(Z(E)), Z(E) */
 typedef struct { int inv0[6], s, zd0, ndl, q; v3 *NF, *TI, *MT, *DL, *GY, *NY; } line_t;
 typedef struct {
-    int status, normal, idx, Tab, Tcyc, safe, r, gam, ec, zbar, zphi, om, kO, nF, nverb, nk2, nkp, nkz, nln, x1u, ny, lq;
+    int status, normal, idx, Tab, Tcyc, safe, r, gam, ec, zbar, zphi, om, kO, nF, nverb, nk2, nkp, nkz, nln, x1u, ny, lq, nkf, nqm, nnq, nnf;
     line_t LN[4];
     v3 *F, *GC, *EC, *GZ, *GO, *KO, *GQ, *K2, *MU, *KP;
     v3 *YT, *YM;   /* Lemma X2 (T = C3, ny = 1): tau - 1 on Omega_1(Z(Eb)) (om vectors of length om), M-parts of [w^, tau^] on its kernel */
+    v3 *QM, *NQ, *NF;   /* quadratic Frobenius tests: QM (nqm M-vectors [e_i^, tau^, tau^]), NQ (nnq M-vectors [n_i^, t^, t^] for N_Q(Eb)), NF (basis of Phi(N^) cap M) */
+    v3 *FO, *FG, *FT, *FY;   /* two-step chain test kO1F: FO (om vectors of length r), nkf blocks of r (FG, length r), om (FT, length r), om (FY, M-vectors) */
     v3 *KG, *KT, *KM;   /* chain test kO1: nkz blocks of r (KG, length om), om (KT, length om), om (KM, M-vectors) */   /* KP: nkp blocks of r M-vectors (Burnside test) */   /* GC: gam*r M-vectors, block j of row i at i*r+j, likewise GZ, GO; GQ kO*d */
     verb_t verb[NVERB];
 } cand_t;
@@ -99,12 +101,16 @@ static void f9_load(const char *fn) {
         s = nextline(f);
         if (sscanf(s, "C %d %d", &id, &c->status) != 2 || id != i) { fprintf(stderr, "filt9: bad candidate line %d\n", i); exit(1); }
         if (c->status != ST_DEP) continue;
-        { int nf = sscanf(s, "C %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d", &id, &c->status, &c->normal, &c->idx, &c->Tab, &c->Tcyc, &c->safe,
-                   &c->r, &c->gam, &c->ec, &c->zbar, &c->zphi, &c->om, &c->kO, &c->nF, &c->nverb, &c->nk2, &c->nkp, &c->nkz, &c->nln, &c->x1u, &c->ny, &c->lq);
-          if (nf == 21) c->ny = c->lq = 0;   /* data files before the X2 fields */
-          else if (nf != 23) { fprintf(stderr, "filt9: bad dep line %d\n", i); exit(1); } }
+        { int nf = sscanf(s, "C %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d", &id, &c->status, &c->normal, &c->idx, &c->Tab, &c->Tcyc, &c->safe,
+                   &c->r, &c->gam, &c->ec, &c->zbar, &c->zphi, &c->om, &c->kO, &c->nF, &c->nverb, &c->nk2, &c->nkp, &c->nkz, &c->nln, &c->x1u, &c->ny, &c->lq, &c->nkf,
+                   &c->nqm, &c->nnq, &c->nnf);
+          if (nf == 21) c->ny = c->lq = c->nkf = c->nqm = c->nnq = c->nnf = 0;   /* data files before the X2 fields */
+          else if (nf == 23) c->nkf = c->nqm = c->nnq = c->nnf = 0;   /* data files before kO1F */
+          else if (nf == 24) c->nqm = c->nnq = c->nnf = 0;   /* data files before the quadratic tests */
+          else if (nf != 27) { fprintf(stderr, "filt9: bad dep line %d\n", i); exit(1); } }
         if (c->nln != 0 && c->nln != 4) { fprintf(stderr, "filt9: candidate %d: %d lines\n", i, c->nln); exit(1); }
         if (c->nF + c->r > 64) { fprintf(stderr, "filt9: candidate %d: nF + r too large\n", i); exit(1); }
+        if (c->nF + c->nqm > 64 || c->nnf + c->nnq > 64) { fprintf(stderr, "filt9: candidate %d: quadratic test data too large\n", i); exit(1); }
         if (2 * c->r + 2 + c->om > 64 || c->gam + 2 * c->r > 64 || c->nverb > NVERB) { fprintf(stderr, "filt9: candidate %d too large\n", i); exit(1); }
         c->F = alloc3(c->nF); readvecs(f, "F", c->nF, 1, F9m, c->F);
         c->GC = alloc3(c->gam * c->r); readvecs(f, "GC", c->gam, c->r, F9m, c->GC);
@@ -154,6 +160,17 @@ static void f9_load(const char *fn) {
             ln->NY = alloc3(ln->q); readvecs(f, "LY", ln->q, 1, F9m, ln->NY);
         }
         if (c->ny) { c->YT = alloc3(c->om); readvecs(f, "YT", c->om, 1, c->om, c->YT); c->YM = alloc3(c->om); readvecs(f, "YM", c->om, 1, F9m, c->YM); }
+        if (c->nkf) {
+            c->FO = alloc3(c->om); readvecs(f, "FO", c->om, 1, c->r, c->FO);
+            c->FG = alloc3(c->nkf * c->r); c->FT = alloc3(c->nkf * c->om); c->FY = alloc3(c->nkf * c->om);
+            for (j = 0; j < c->nkf; j++) {
+                readvecs(f, "FG", c->r, 1, c->r, c->FG + j * c->r);
+                readvecs(f, "FT", c->om, 1, c->r, c->FT + j * c->om);
+                readvecs(f, "FY", c->om, 1, F9m, c->FY + j * c->om);
+            }
+        }
+        if (c->nqm) { c->QM = alloc3(c->nqm); readvecs(f, "QM", c->nqm, 1, F9m, c->QM); }
+        if (c->nnq) { c->NQ = alloc3(c->nnq); readvecs(f, "NQ", c->nnq, 1, F9m, c->NQ); c->NF = alloc3(c->nnf); readvecs(f, "NF", c->nnf, 1, F9m, c->NF); }
     }
     F9X = calloc(F9nx, sizeof(xrec));
     for (i = 0; i < F9nx; i++) {
@@ -206,7 +223,7 @@ static v3 combo(v3 a, const v3 *X, int n) { v3 s = { 0, 0 }; int i; for (i = 0; 
 /* verdicts */
 enum { V_DROP = 0, V_CERT = 1, V_RES = 2 };
 enum { R_UDROP, R_UCERT, R_RK, R_NC, R_KPHI, R_KO1, R_O1Z, R_Z, R_VERB, R_VERBO, R_IIIO, R_IIIZ, R_IIIV, R_MOV1, R_GCNC, R_GCC, R_GC3, R_GC3T, R_X1I, R_X1IA, R_GCO,
-       R_X2C, R_X2D, R_X2N, R_X1IB, R_X2E, R_X2M, R_NONE };
+       R_X2C, R_X2D, R_X2N, R_X1IB, R_X2E, R_X2M, R_KO1F, R_KQ, R_X1F, R_KQN, R_NONE };
 typedef struct { int v, why, arg; } verdict;
 static int log3i(int x) { int k = 0; while (x > 1) { x /= 3; k++; } return k; }
 /* GCo (E normal in S): by the classification of the groups with a strongly 3-embedded subgroup, N_{Out_F(E)}(T)
@@ -262,6 +279,38 @@ static verdict tier1(const cand_t *c, const uctx *u, long long ord3p, int detok,
             if (!v3zero(combo(Wk[i], TI, c->om)) || pi1(u, x, 0) || pi1(u, x, 1)) ok = 0;
         }
         if (ok) { res.v = V_DROP; res.why = R_KO1; return res; }
+    }
+    /* two-step chain test kO1F: tau with [E, tau] <= Y = Omega_1(Z(E)) Phi(E) and [Omega_1(Z(E)), tau] <= Phi(E); then c_tau
+       lies in the stability group of Phi(E) < Y < E, a normal 3-subgroup of Aut(E).  Tests: every G_i in the span of
+       W(U) FO (so [Eb, tau] <= W(U) Phi(Eb)), a FT = 0 and pi_U(a FY) in pi_U(Phi(Eh) cap M) for all a in W(U) */
+    if (c->nkf && dO + c->r <= 64 && c->nF + dO <= 64) {
+        v3 OW[64]; int rOW;
+        for (i = 0; i < dO; i++) OW[i] = combo(Wk[i], c->FO, c->om);
+        rOW = rankof(OW, dO, c->r);
+        for (j = 0; j < c->nkf; j++) {
+            const v3 *G = c->FG + j * c->r, *TF = c->FT + j * c->om, *YF = c->FY + j * c->om;
+            v3 B[64]; int ok = 1;
+            memcpy(B, OW, dO * sizeof(v3)); memcpy(B + dO, G, c->r * sizeof(v3));
+            if (rankof(B, dO + c->r, c->r) != rOW) continue;
+            for (i = 0; i < dO && ok; i++) if (!v3zero(combo(Wk[i], TF, c->om))) ok = 0;
+            if (!ok) continue;
+            memcpy(B, c->F, c->nF * sizeof(v3));
+            for (i = 0; i < dO; i++) B[c->nF + i] = combo(Wk[i], YF, c->om);
+            if (pirank(u, B, c->nF + dO) == rkF) { res.v = V_DROP; res.why = R_KO1F; return res; }
+        }
+    }
+    /* quadratic Frobenius tests (notes.md 2.5; Aut(S) a 3-group).  qE: [E, tau, tau] <= Phi(E) (pi_U(QM) in
+       pi_U(Phi(Eh) cap M), T = C3); qN: [N, t, t] <= Phi(N) for N = N_S(E), |S : N| = 3, E not normal (pi_U(NQ) in
+       pi_U(NF)).  kQ: E normal, T = C3, qE.  X1F: E not normal, T = 3^2, qN.  kQn: E not normal, T = C3, qE and qN,
+       case (b) excluded by rank(E) < 4 or no C9 quotient of Q (S/R = 3^2 is excluded by GCo since ord3p = 1). */
+    if (aut3 && (c->nqm || c->nnq)) {
+        int qE = 0, qN = 0;
+        v3 B[64];
+        if (c->nqm) { memcpy(B, c->F, c->nF * sizeof(v3)); memcpy(B + c->nF, c->QM, c->nqm * sizeof(v3)); qE = (pirank(u, B, c->nF + c->nqm) == rkF); }
+        if (c->nnq) { int r0 = pirank(u, c->NF, c->nnf); memcpy(B, c->NF, c->nnf * sizeof(v3)); memcpy(B + c->nnf, c->NQ, c->nnq * sizeof(v3)); qN = (pirank(u, B, c->nnf + c->nnq) == r0); }
+        if (c->normal && c->idx == 3 && qE) { res.v = V_DROP; res.why = R_KQ; return res; }
+        if (!c->normal && c->idx == 9 && c->Tab && !c->Tcyc && qN) { res.v = V_DROP; res.why = R_X1F; return res; }
+        if (!c->normal && c->idx == 3 && qE && qN && (c->r + 2 - rkF < 4 || !F9e9)) { res.v = V_DROP; res.why = R_KQN; return res; }
     }
     for (w = 0; w < c->nverb; w++) {
         const verb_t *vb = &c->verb[w];
@@ -401,7 +450,7 @@ static verdict tier1(const cand_t *c, const uctx *u, long long ord3p, int detok,
     return res;
 }
 static void reasonstr(verdict v, char *buf) {
-    static const char *nm[] = { "U", "V", "rk", "nc", "kPhi", "kO1", "O1Z", "Z", "", "", "iiiO", "iiiZ", "iii", "Mov1", "GCnc", "GCc", "GC3", "GC3t", "X1i", "X1ia", "GCo", "X2c", "X2d", "X2n", "X1ib", "X2e", "X2m", "" };
+    static const char *nm[] = { "U", "V", "rk", "nc", "kPhi", "kO1", "O1Z", "Z", "", "", "iiiO", "iiiZ", "iii", "Mov1", "GCnc", "GCc", "GC3", "GC3t", "X1i", "X1ia", "GCo", "X2c", "X2d", "X2n", "X1ib", "X2e", "X2m", "kO1F", "kQ", "X1F", "kQn", "" };
     if (v.why == R_VERB) sprintf(buf, "%s", VNAMES[v.arg]);
     else if (v.why == R_VERBO) sprintf(buf, "%s^O1Z", VNAMES[v.arg]);
     else if (v.why == R_IIIV) sprintf(buf, "iii%s", VNAMES[v.arg]);

@@ -116,7 +116,7 @@ end;
 CandData := function( Eb )
     local R, NEb, idx, TQ, hF, es, Eh, CQ, PhiC, hC, pcC, cs, ZEb, K, ZPhi, hZ, zs, O1, pO, Y, yv, full, BO, ws, CoordO,
           EltO, name, X, Xq, w, t, TT, I, V, hT, PhiEb, PhiEh, hE, pV, Mimg, tq, tau, mus, c, sol, TQ3, gam, TI, MT,
-          EM, ln, sols, A, mu, Ka, Cz, D0, pZ, gz, vz, cb, ys, Z2, DEb, CentDim;
+          EM, ln, sols, A, mu, Ka, Cz, D0, pZ, gz, vz, cb, ys, Z2, DEb, CentDim, pF, CoordF, gF, TF, YF, hN;
     R := rec( status := "dep", size := Size( Eb ), lq := LogInt( Size( Qb ) / Size( Eb ), 3 ) );
     NEb := Normalizer( Qb, Eb ); idx := Index( NEb, Eb ); R.idx := idx;
     if idx = 1 then R.status := "self"; return R; fi;
@@ -215,6 +215,35 @@ CandData := function( Eb )
         od;
         Add( R.KZ, [ gam, TI, MT ] ); Add( R.KZtau, tau );
     od;
+    # two-step chain test (drop "kO1F"): if some tau in N_S(E) \ E has [E, tau] <= Y := Omega_1(Z(E)) Phi(E) and
+    # [Omega_1(Z(E)), tau] <= Phi(E), then c_tau acts trivially on E/Y and on Y/Phi(E).  These automorphisms of E form a
+    # 3-group (Burnside), normal in Aut(E) since Y and Phi(E) are characteristic, so E (centric) is not essential.
+    # Since Z <= Y, the first condition holds iff [Eb, tau] <= W(U) Phi(Eb).  R.OF: the images in Eb/Phi(Eb) of the
+    # basis ws of Omega_1(Z(Eb)).  For each tau as above with [Eb, tau] <= Omega_1(Z(Eb)) Phi(Eb), R.KF holds
+    # [ G, TF, YF ]: G = the images of [e_i, tau] in Eb/Phi(Eb) (i = 1..r); TF = TI OF, the images of [w_a, tau] in
+    # Eb/Phi(Eb); YF = om M-vectors with a YF = the M-part of [w_a^, tau^] = phi mu (phi in Phi(Eh), mu in M) for a in
+    # L_tau = ker TF (linear on L_tau modulo Phi(Eh) cap M; stored at the pivots of the reduced echelon basis).  Then
+    # tau qualifies iff every G_i lies in the span of W(U) OF, a TF = 0 and pi_U(a YF) lies in pi_U(Phi(Eh) cap M)
+    # for all a in W(U).  R.KFtau: the elements tau of Qb (for the group-side check).
+    pF := Pcgs( Image( hF ) );
+    CoordF := g -> ExponentsOfPcElement( pF, ImagesRepresentative( hF, g ) ) * one;
+    R.OF := List( ws, CoordF );
+    R.KF := []; R.KFtau := [];
+    for tq in TQ3 do
+        if R.om = 0 then break; fi;
+        tau := PreImagesRepresentative( hT, tq );
+        gF := List( es, e -> CoordF( Comm( e, tau ) ) );
+        if RK( Concatenation( R.OF, gF ) ) > RK( R.OF ) then continue; fi;
+        TI := List( ws, w -> CoordO( w^tau ) ) - IdentityMat( R.om, F3 );
+        TF := TI * R.OF;
+        YF := List( [ 1 .. R.om ], i -> ListWithIdenticalEntries( m, Zero( F3 ) ) );
+        for c in TriangulizedMat( NullspaceMat( TF ) ) do
+            sol := SolutionMat( Mimg, ExponentsOfPcElement( pV, ImagesRepresentative( hE, Comm( sig( EltO( c ) ), sig( tau ) ) ) ) * one );
+            if sol = fail then Error( "kO1F: commutator not in Phi(Eh) M" ); fi;
+            YF[ PositionNonZero( c ) ] := sol;
+        od;
+        Add( R.KF, [ gF, TF, YF ] ); Add( R.KFtau, tau );
+    od;
     # X1 by line invariants (T = 3^2).  If E is essential and fully normalised, some 2-element alpha of
     # N_{Aut_F(E)}(Aut_S(E)) acts on T with order 4 (strongly 3-embedded subgroups with Sylow 3^2: L_2(9), L_3(4),
     # M_11 and their extensions); its extension to N_S(E) normalises E and Z and permutes the four subgroups
@@ -284,6 +313,25 @@ CandData := function( Eb )
         I := IdentityMat( R.om, F3 );
         if R.om = 0 then R.K2 := []; else R.K2 := NullspaceMat( ( TT - I )^2 ); fi;
         R.MU2 := List( R.K2, a -> vecM( Comm( Comm( sig( EltO( a ) ), sig( t ) ), sig( t ) ) ) );
+    fi;
+    # quadratic Frobenius tests (Aut(S) a 3-group; notes.md 2.5).  QM (T = C3): the M-vectors [e_i^, tau^, tau^] for
+    # the generators e_i of Eb modulo Phi(Eb) and some tau in N_Q(Eb) \ Eb ([e_i, tau, tau] = 1 in Q, which has
+    # class 2); then [E, tau, tau] <= Phi(E) iff pi_U(QM) lies in pi_U(Phi(Eh) cap M).  For E not normal with
+    # |Q : N_Q(Eb)| = 3: NQ = the M-vectors [n_i^, t^, t^] for generators n_i of Nb = N_Q(Eb) modulo Phi(Nb) and t in
+    # Q \ Nb, NF = a basis of Phi(Nb^) cap M; then [N, t, t] <= Phi(N) for N = N_S(E) iff pi_U(NQ) lies in pi_U(NF).
+    if idx = 3 then
+        tau := PreImagesRepresentative( hT, TQ3[1] );
+        R.QM := List( es, e -> vecM( Comm( Comm( sig( e ), sig( tau ) ), sig( tau ) ) ) ); R.QMtau := tau;
+    else
+        R.QM := [];
+    fi;
+    if not R.normal and Index( Qb, NEb ) = 3 then
+        t := First( GeneratorsOfGroup( Qb ), g -> not g in NEb );
+        hN := NaturalHomomorphismByNormalSubgroupNC( NEb, FrattiniSubgroup( NEb ) );
+        R.NQ := List( Pcgs( Image( hN ) ), v -> vecM( Comm( Comm( sig( PreImagesRepresentative( hN, v ) ), sig( t ) ), sig( t ) ) ) );
+        R.NF := SubBasisM( Intersection( FrattiniSubgroup( PreImage( natM, NEb ) ), Mg ) ); R.NQt := t;
+    else
+        R.NQ := []; R.NF := [];
     fi;
     # U-independent certificate: a verbal subgroup inside M containing N (then w(E) = Z for every U)
     for w in R.verb do
@@ -361,7 +409,7 @@ GCoReq := function( R )
 end;
 PiBl := function( v, P, r ) return Concatenation( List( [ 1 .. r ], j -> v{[ ( j - 1 ) * m + 1 .. j * m ]} * P ) ); end;
 Tier1 := function( R, P, ord3p, detok )   # detok: Stab_{G_M}(U) has determinant 1 on M/U (true, false or fail)
-    local val, rkF, A, rC, rE, L, Wk, dO, dZ, w, rw, iw, s, x1, ok, sol, a, invs, ln, rF, J, BB, lam, rO, Lam, rZ, aut3, q;
+    local val, rkF, A, rC, rE, L, Wk, dO, dZ, w, rw, iw, s, x1, ok, sol, a, invs, ln, rF, J, BB, lam, rO, Lam, rZ, aut3, q, OFW, rOF, qE, qN;
     val := rec(); aut3 := ord3p = 1;
     if R.status in [ "self", "type", "rank", "nc", "kst0" ] then return [ "drop", R.status, val ]; fi;
     if R.status = "V" then return [ "cert", Concatenation( "V", R.vname ), val ]; fi;
@@ -391,6 +439,27 @@ Tier1 := function( R, P, ord3p, detok )   # detok: Stab_{G_M}(U) has determinant
             val.ko1 := true; return [ "drop", "kO1", val ];
         fi;
     od;
+    val.ko1f := false;
+    OFW := Wk * R.OF; rOF := RK( OFW );
+    for a in R.KF do
+        if RK( Concatenation( OFW, a[1] ) ) = rOF and ForAll( Wk, b -> IsZero( b * a[2] ) )
+           and RK( List( Concatenation( R.Fm, List( Wk, b -> b * a[3] ) ), v -> v * P ) ) = rkF then
+            val.ko1f := true; return [ "drop", "kO1F", val ];
+        fi;
+    od;
+    # quadratic Frobenius tests (notes.md 2.5).  With Aut(S) a 3-group, Out_F(P) = K T_P is a Frobenius group with
+    # complement T_P = C3 for every essential P with N_S(P) = S (resp. as below), and K acts trivially on every
+    # characteristic section on which t acts quadratically; P > Phi(P) > P_2(P) > 1 then forces K = 1.
+    # kQ: E normal, T = C3, [E, tau, tau] <= Phi(E).  X1F: E not normal, |S : N_S(E)| = 3, T = 3^2, [N, t, t] <= Phi(N)
+    # (N = N_S(E) would have to be essential).  kQn: E not normal, |S : N_S(E)| = 3, T = C3, both, case (b) excluded
+    # as in X2n.  val.kq, val.qn are computed whenever the data exist (checked against the group in any case).
+    if R.QM <> [] then qE := RK( List( Concatenation( R.Fm, R.QM ), v -> v * P ) ) = rkF; val.kq := qE; else qE := false; fi;
+    if R.NQ <> [] then qN := RK( List( Concatenation( R.NF, R.NQ ), v -> v * P ) ) = RK( List( R.NF, v -> v * P ) ); val.qn := qN; else qN := false; fi;
+    if aut3 then
+        if R.normal and R.idx = 3 and qE then return [ "drop", "kQ", val ]; fi;
+        if not R.normal and R.idx = 9 and R.Tab and not R.Tcyc and qN then return [ "drop", "X1F", val ]; fi;
+        if not R.normal and R.idx = 3 and qE and qN and ( R.r + 2 - rkF < 4 or not E9 ) then return [ "drop", "kQn", val ]; fi;
+    fi;
     val.verb := [];
     for w in R.verb do
         rw := RK( List( w.Wm, v -> v * P ) );
@@ -554,7 +623,7 @@ if WRITEDATA then
         if IsBound( R.K2 ) then AppendTo( DS, Length( R.K2 ) ); else AppendTo( DS, "-1" ); fi;
         AppendTo( DS, " ", Length( R.KP ), " ", Length( R.KZ ) );
         if IsBound( R.LN ) then AppendTo( DS, " ", Length( R.LN ), " ", Number( [ R.x1u ], IdFunc ) ); else AppendTo( DS, " 0 0" ); fi;
-        AppendTo( DS, " ", Number( [ IsBound( R.YT ) ], IdFunc ), " ", R.lq, "\n" );   # ny (Lemma X2 data), lq = log3 |Q:Eb|
+        AppendTo( DS, " ", Number( [ IsBound( R.YT ) ], IdFunc ), " ", R.lq, " ", Length( R.KF ), " ", Length( R.QM ), " ", Length( R.NQ ), " ", Length( R.NF ), "\n" );   # ny (Lemma X2 data), lq = log3 |Q:Eb|, nkf (kO1F), nqm, nnq, nnf (quadratic tests)
         AppendTo( DS, "F ", DigL( R.Fm ), "\nGC ", DigL( R.GC ), "\nEC ", DigL( R.ECb ), "\nGZ ", DigL( R.GZ ), "\nGO ", DigL( R.GO ),
                   "\nKO ", DigL( R.KO ), "\nGQ ", DigL( R.GQO ), "\n" );
         for w in R.verb do
@@ -570,6 +639,12 @@ if WRITEDATA then
             od;
         fi;
         if IsBound( R.YT ) then AppendTo( DS, "YT ", DigL( R.YT ), "\nYM ", DigL( R.YM ), "\n" ); fi;
+        if R.KF <> [] then
+            AppendTo( DS, "FO ", DigL( R.OF ), "\n" );
+            for w in R.KF do AppendTo( DS, "FG ", DigL( w[1] ), "\nFT ", DigL( w[2] ), "\nFY ", DigL( w[3] ), "\n" ); od;
+        fi;
+        if R.QM <> [] then AppendTo( DS, "QM ", DigL( R.QM ), "\n" ); fi;
+        if R.NQ <> [] then AppendTo( DS, "NQ ", DigL( R.NQ ), "\nNF ", DigL( R.NF ), "\n" ); fi;
     end;
     for i in [ 1 .. Length( CU ) ] do WriteCand( i - 1, CU[i] ); od;
     for i in [ 1 .. Length( CL ) ] do WriteCand( Length( CU ) + i - 1, CL[i] ); od;
@@ -612,6 +687,16 @@ KO1Group := function( Ec, taus )
     od;
     return false;
 end;
+# the group-side value of the kO1F test: tau acts trivially on E/Y and Y/Phi(E), Y = Omega_1(Z(E)) Phi(E)
+KO1FGroup := function( Ec, taus )
+    local X, PhiE, Y, t, ts;
+    X := Omega( Centre( Ec ), 3, 1 ); PhiE := FrattiniSubgroup( Ec ); Y := ClosureGroup( PhiE, X );
+    for t in taus do
+        ts := Image( natU, sig( t ) );
+        if ForAll( GeneratorsOfGroup( X ), x -> Comm( x, ts ) in PhiE ) and ForAll( GeneratorsOfGroup( Ec ), e -> Comm( e, ts ) in Y ) then return true; fi;
+    od;
+    return false;
+end;
 # the group-side values of the U-dependent line invariants of X1i (centraliser and [W, t] cap Z dimensions for
 # W = E/Phi(E), Omega_1(Z(E)), Z(E)) for the elements tau (of Qb) used by CandData
 X1Group := function( Ec, Zs, taus )
@@ -631,7 +716,7 @@ X1Group := function( Ec, Zs, taus )
     od;
     return res;
 end;
-nmis := 0; nT1ok := 0; nr3ok := 0; nboth := 0; reasons := []; ngco := 0; nx2 := 0; nx2e := 0; nx2m := 0;
+nmis := 0; nT1ok := 0; nr3ok := 0; nboth := 0; reasons := []; ngco := 0; nx2 := 0; nx2e := 0; nx2m := 0; nko1f := 0; nqf := 0;
 Mis := function( arg ) nmis := nmis + 1; Say( "MISMATCH ", arg ); end;
 # SMPIN (optional): a sample file (as written by filt9 -R) whose U are checked instead of random ones
 if IsBound( SMPIN ) then
@@ -733,6 +818,21 @@ for k in [ 1 .. NSAMPLE ] do
         if IsBound( v.kphi ) and v.kphi <> KPhiGroup( Ec, NE ) then Mis( k, " kPhi ", R.size, " ", v.kphi ); fi;
         if R.status = "kst0" and not KPhiGroup( Ec, NE ) then Mis( k, " kst0 ", R.size ); fi;
         if IsBound( v.ko1 ) and v.ko1 <> KO1Group( Ec, R.KZtau ) then Mis( k, " kO1 ", R.size, " ", v.ko1 ); fi;
+        if IsBound( v.ko1f ) then
+            if v.ko1f <> KO1FGroup( Ec, R.KFtau ) then Mis( k, " kO1F ", R.size, " ", v.ko1f ); fi;
+            if v.ko1f then nko1f := nko1f + 1; fi;
+        fi;
+        if IsBound( v.kq ) then
+            ts := Image( natU, sig( R.QMtau ) );
+            if v.kq <> ForAll( GeneratorsOfGroup( Ec ), e -> Comm( Comm( e, ts ), ts ) in FrattiniSubgroup( Ec ) ) then Mis( k, " kQ ", R.size, " ", v.kq ); fi;
+            nqf := nqf + 1;
+        fi;
+        if IsBound( v.qn ) then
+            ts := Image( natU, sig( R.NQt ) );
+            if Index( S, NE ) <> 3 or ts in NE then Mis( k, " X1F: N_S(E) or t" ); fi;
+            if v.qn <> ForAll( GeneratorsOfGroup( NE ), e -> Comm( Comm( e, ts ), ts ) in FrattiniSubgroup( NE ) ) then Mis( k, " X1F/kQn ", R.size, " ", v.qn ); fi;
+            nqf := nqf + 1;
+        fi;
         if IsBound( v.x1inv ) and List( v.x1inv, x -> x{[ 7 .. 12 ]} ) <> X1Group( Ec, Zs, R.LNtau ) then
             Mis( k, " X1 invariants ", R.size, " ", v.x1inv, " ", X1Group( Ec, Zs, R.LNtau ) );
         fi;
@@ -806,7 +906,7 @@ for k in [ 1 .. NSAMPLE ] do
 od;
 if NSAMPLE > 0 then
     Say( "# samples ", NSAMPLE, ": tier 1 complete ", nT1ok, ", R3Z ", nr3ok, ", mismatches ", nmis, ", |Aut(S)| checks of ord3p and detok ", ngco,
-         ", X2 rank checks ", nx2, ", Aut(S) checks of the reflection lines ", nx2e, ", X2m chains checked in S ", nx2m );
+         ", X2 rank checks ", nx2, ", Aut(S) checks of the reflection lines ", nx2e, ", X2m chains checked in S ", nx2m, ", kO1F verdicts checked in S ", nko1f, ", quadratic tests checked in S ", nqf );
     Say( "# reasons: ", Collected( reasons ) );
 fi;
 Say( "# done (", Runtime() - t0, " ms)" );

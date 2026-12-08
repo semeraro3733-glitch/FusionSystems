@@ -1,0 +1,16 @@
+246994975: |Z(S)| = 3^3, |S'| = 3^4, |Phi(S)| = 3^5, Z(S) inv [ 3, 3, 3 ]
+  cand |Ess| = 3^7 |N:Ess| = 9 normal true abelian false inv 
+  cand |Ess| = 3^8 |N:Ess| = 3 normal true abelian false inv [ 3, 3, 3, 3, 9 
+  cand |Ess| = 3^7 |N:Ess| = 9 normal true abelian true inv 
+    |W| = 3^6 |Ess:W| = 3
+    T on W: order 9 elab true
+    ranks (t-1) on W: [ [ 1, 2 ], [ 2, 6 ] ]  ranks (t-1)^2: [ [ 0, 8 ] ]
+    dim C_W(T) = 3 log|C_E(T)| = 3 C_E(T) in W: true Phi(Ess) in C_W(T): true
+246995025: |Z(S)| = 3^3, |S'| = 3^4, |Phi(S)| = 3^5, Z(S) inv [ 3, 3, 3 ]
+  cand |Ess| = 3^7 |N:Ess| = 9 normal true abelian false inv 
+  cand |Ess| = 3^8 |N:Ess| = 3 normal true abelian false inv [ 3, 3, 3, 3, 9 
+  cand |Ess| = 3^7 |N:Ess| = 9 normal true abelian true inv 
+    |W| = 3^6 |Ess:W| = 3
+    T on W: order 9 elab true
+    ranks (t-1) on W: [ [ 1, 2 ], [ 2, 6 ] ]  ranks (t-1)^2: [ [ 0, 8 ] ]
+    dim C_W(T) = 3 log|C_E(T)| = 3 C_E(T) in W: true Phi(Ess) in C_W(T): true
