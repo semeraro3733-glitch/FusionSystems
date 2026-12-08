@@ -72,7 +72,7 @@ NormP := function( P )
     if Length( piv ) < 2 or piv[2] > nN then Error( "ladder9: rank of the nucleus part < 2" ); fi;
     return ImmutableMatrix( F3, P * TransposedMat( T{[ 1, 2 ]}{ piv{[ 1, 2 ]} }^-1 ) );
 end;
-LDigits := l -> Concatenation( List( l, x -> String( IntFFE( x ) ) ) );
+LDigits := l -> Concatenation( "", Concatenation( List( l, x -> String( IntFFE( x ) ) ) ) );   # "" (not "[  ]") for an empty list
 # all vectors of GF(3)^F in the order of NumberFFVector
 AllVecs := function( F )
     local V;
