@@ -1,0 +1,233 @@
+# the two INCOMPLETE groups
+r4c3.246994975: [log|P|, |N:P|, abelian, old, new] 
+[ [ 7, 9, false, false, true ], [ 8, 3, false, false, false ], 
+  [ 7, 9, true, false, true ] ]
+r4c3.246995025: [log|P|, |N:P|, abelian, old, new] 
+[ [ 7, 9, false, false, true ], [ 8, 3, false, false, false ], 
+  [ 7, 9, true, false, true ] ]
+# the r6c3 groups where the old rule fired
+r6c3.49865: [log|P|, |N:P|, abelian, old, new] 
+[ [ 8, 3, false, false, false ], [ 7, 3, true, false, false ] ]
+r6c3.50977: [log|P|, |N:P|, abelian, old, new] 
+[ [ 8, 3, false, false, false ], [ 7, 9, true, true, true ], 
+  [ 7, 3, true, false, false ] ]
+r6c3.50978: [log|P|, |N:P|, abelian, old, new] 
+[ [ 8, 3, false, false, false ], [ 7, 9, true, true, true ], 
+  [ 7, 3, true, false, false ] ]
+r6c3.50979: [log|P|, |N:P|, abelian, old, new] 
+[ [ 8, 3, false, false, false ], [ 8, 3, false, false, false ], 
+  [ 7, 9, true, true, true ], [ 7, 9, true, true, true ], 
+  [ 7, 9, true, true, true ], [ 7, 9, true, true, true ], 
+  [ 7, 3, true, false, false ] ]
+r6c3.50980: [log|P|, |N:P|, abelian, old, new] 
+[ [ 8, 3, false, false, false ], [ 8, 3, false, false, false ], 
+  [ 7, 9, true, true, true ], [ 7, 9, true, true, true ], 
+  [ 7, 9, true, true, true ], [ 7, 9, true, true, true ] ]
+r6c3.51242: [log|P|, |N:P|, abelian, old, new] 
+[ [ 8, 3, false, false, false ], [ 7, 3, true, false, false ], 
+  [ 7, 9, true, true, true ] ]
+r6c3.51243: [log|P|, |N:P|, abelian, old, new] 
+[ [ 8, 3, false, false, false ], [ 7, 3, true, false, false ], 
+  [ 7, 9, true, true, true ] ]
+r6c3.51244: [log|P|, |N:P|, abelian, old, new] 
+[ [ 8, 3, false, false, false ], [ 8, 3, false, false, false ], 
+  [ 7, 3, true, false, false ], [ 7, 9, true, true, true ] ]
+r6c3.51476: [log|P|, |N:P|, abelian, old, new] 
+[ [ 8, 3, false, false, false ], [ 7, 9, true, true, true ], 
+  [ 7, 9, true, true, true ], [ 7, 9, true, true, true ], 
+  [ 7, 9, true, true, true ] ]
+r6c3.51479: [log|P|, |N:P|, abelian, old, new] 
+[ [ 8, 3, false, false, false ], [ 7, 9, true, true, true ], 
+  [ 7, 9, true, true, true ], [ 7, 9, true, true, true ], 
+  [ 7, 9, true, true, true ] ]
+# the groups with systems
+known.1: [log|P|, |N:P|, abelian, old, new] 
+[ [ 8, 3, false, "-", false ], [ 8, 3, false, "-", false ], 
+  [ 8, 3, false, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 7, 3, false, "-", false ], [ 7, 3, false, "-", false ] ]
+known.2: [log|P|, |N:P|, abelian, old, new] 
+[ [ 8, 3, false, "-", false ], [ 8, 3, false, "-", false ], 
+  [ 7, 9, false, "-", false ], [ 6, 9, false, "-", false ], 
+  [ 8, 3, false, "-", false ], [ 8, 3, false, "-", false ], 
+  [ 8, 3, false, "-", false ] ]
+known.3: [log|P|, |N:P|, abelian, old, new] 
+[ [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ] ]
+known.5: [log|P|, |N:P|, abelian, old, new] 
+[ [ 7, 9, false, "-", false ], [ 7, 9, false, "-", false ], 
+  [ 7, 9, false, "-", false ], [ 7, 9, false, "-", false ], 
+  [ 7, 9, false, "-", false ], [ 7, 9, false, "-", false ], 
+  [ 7, 9, false, "-", false ], [ 7, 9, false, "-", false ], 
+  [ 7, 9, false, "-", false ], [ 7, 9, false, "-", false ], 
+  [ 8, 3, false, "-", false ], [ 8, 3, false, "-", false ], 
+  [ 8, 3, false, "-", false ], [ 8, 3, false, "-", false ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ] ]
+known.6: [log|P|, |N:P|, abelian, old, new] 
+[ [ 8, 3, false, "-", false ], [ 8, 3, false, "-", false ], 
+  [ 8, 3, false, "-", false ], [ 8, 3, false, "-", false ], 
+  [ 8, 3, false, "-", false ], [ 8, 3, false, "-", false ], 
+  [ 8, 3, false, "-", false ], [ 8, 3, false, "-", false ], 
+  [ 7, 9, false, "-", true ], [ 7, 9, false, "-", true ], 
+  [ 7, 9, false, "-", true ], [ 7, 9, false, "-", true ], 
+  [ 7, 9, false, "-", true ], [ 7, 9, false, "-", true ], 
+  [ 7, 9, false, "-", true ], [ 7, 9, false, "-", true ], 
+  [ 7, 9, false, "-", true ], [ 7, 9, false, "-", true ], 
+  [ 7, 9, false, "-", true ], [ 7, 9, false, "-", true ], 
+  [ 7, 9, false, "-", true ], [ 7, 9, false, "-", true ], 
+  [ 7, 9, false, "-", true ], [ 7, 9, false, "-", true ], 
+  [ 8, 3, false, "-", false ], [ 8, 3, false, "-", false ], 
+  [ 8, 3, false, "-", false ], [ 8, 3, false, "-", false ], 
+  [ 7, 9, false, "-", true ], [ 7, 9, false, "-", true ], 
+  [ 7, 9, false, "-", true ], [ 7, 9, false, "-", true ], 
+  [ 7, 9, false, "-", true ], [ 7, 9, false, "-", true ], 
+  [ 7, 9, false, "-", true ], [ 7, 9, false, "-", true ], 
+  [ 7, 9, false, "-", true ], [ 7, 9, false, "-", true ], 
+  [ 7, 9, false, "-", true ], [ 7, 9, false, "-", true ], 
+  [ 7, 9, false, "-", true ], [ 7, 9, false, "-", true ], 
+  [ 7, 9, false, "-", true ], [ 7, 9, false, "-", true ], 
+  [ 7, 9, false, "-", true ], [ 7, 9, false, "-", true ], 
+  [ 7, 9, false, "-", true ], [ 7, 9, false, "-", true ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 7, 9, false, "-", true ], [ 7, 9, false, "-", true ], 
+  [ 7, 9, false, "-", true ], [ 7, 9, false, "-", true ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 7, 9, false, "-", true ], [ 7, 9, false, "-", true ], 
+  [ 7, 9, false, "-", true ], [ 7, 9, false, "-", true ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 7, 9, false, "-", true ], [ 7, 9, false, "-", true ], 
+  [ 7, 9, false, "-", true ], [ 7, 9, false, "-", true ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 6, 27, true, "-", false ], [ 6, 27, true, "-", false ] ]
+r2c8.3: [log|P|, |N:P|, abelian, old, new] 
+[ [ 8, 3, true, "-", false ], [ 3, 3, false, "-", false ], 
+  [ 3, 3, false, "-", false ], [ 3, 3, false, "-", false ], 
+  [ 2, 3, true, "-", false ], [ 2, 3, true, "-", false ], 
+  [ 2, 3, true, "-", false ] ]
+r3c4.116444: [log|P|, |N:P|, abelian, old, new] 
+[ [ 7, 3, false, "-", false ], [ 7, 3, false, "-", false ], 
+  [ 6, 3, false, "-", false ], [ 6, 3, false, "-", false ] ]
+r3c4.124374: [log|P|, |N:P|, abelian, old, new] 
+[ [ 7, 3, false, "-", false ], [ 7, 3, false, "-", false ], 
+  [ 6, 3, false, "-", false ], [ 6, 3, false, "-", false ] ]
+r3c5.115488: [log|P|, |N:P|, abelian, old, new] 
+[ [ 8, 3, true, "-", false ], [ 6, 3, false, "-", false ] ]
+r3c5.39817: [log|P|, |N:P|, abelian, old, new] 
+[ [ 8, 3, false, "-", false ], [ 8, 3, false, "-", false ], 
+  [ 7, 9, false, "-", false ], [ 8, 3, false, "-", false ], 
+  [ 8, 3, false, "-", false ], [ 8, 3, false, "-", false ], 
+  [ 6, 9, false, "-", false ] ]
+r3c5.61011: [log|P|, |N:P|, abelian, old, new] 
+[ [ 8, 3, false, "-", false ], [ 8, 3, false, "-", false ], 
+  [ 8, 3, false, "-", false ], [ 6, 27, true, "-", false ], 
+  [ 7, 3, false, "-", false ], [ 7, 3, false, "-", false ] ]
+r4c4.6980491: [log|P|, |N:P|, abelian, old, new] 
+[ [ 8, 3, false, "-", false ], [ 8, 3, false, "-", false ], 
+  [ 8, 3, false, "-", false ], [ 7, 3, false, "-", false ], 
+  [ 7, 3, false, "-", false ], [ 7, 3, false, "-", false ], 
+  [ 7, 3, false, "-", false ], [ 6, 3, false, "-", false ], 
+  [ 6, 3, false, "-", false ], [ 6, 3, false, "-", false ] ]
+r4c4.6981759: [log|P|, |N:P|, abelian, old, new] 
+[ [ 8, 3, false, "-", false ], [ 8, 3, false, "-", false ], 
+  [ 7, 3, false, "-", false ], [ 7, 3, false, "-", false ], 
+  [ 7, 3, false, "-", false ], [ 7, 3, false, "-", false ], 
+  [ 6, 3, false, "-", false ], [ 6, 3, false, "-", false ], 
+  [ 6, 3, false, "-", false ] ]
+r4c4.6984357: [log|P|, |N:P|, abelian, old, new] 
+[ [ 8, 3, false, "-", false ], [ 8, 3, false, "-", false ], 
+  [ 8, 3, false, "-", false ], [ 8, 3, false, "-", false ], 
+  [ 7, 3, false, "-", false ], [ 7, 3, false, "-", false ], 
+  [ 7, 3, false, "-", false ], [ 7, 3, false, "-", false ], 
+  [ 7, 3, false, "-", false ], [ 7, 3, false, "-", false ], 
+  [ 6, 3, false, "-", false ], [ 6, 3, false, "-", false ], 
+  [ 6, 3, false, "-", false ] ]
+r4c5.23618: [log|P|, |N:P|, abelian, old, new] 
+[ [ 8, 3, false, "-", false ], [ 8, 3, false, "-", false ], 
+  [ 8, 3, false, "-", false ], [ 8, 3, false, "-", false ], 
+  [ 6, 3, false, "-", false ], [ 6, 3, false, "-", false ], 
+  [ 6, 3, false, "-", false ], [ 5, 3, false, "-", false ], 
+  [ 5, 3, false, "-", false ], [ 5, 3, false, "-", false ] ]
+r4c5.23620: [log|P|, |N:P|, abelian, old, new] 
+[ [ 8, 3, false, "-", false ], [ 8, 3, false, "-", false ], 
+  [ 8, 3, false, "-", false ], [ 8, 3, false, "-", false ], 
+  [ 6, 3, false, "-", false ], [ 5, 3, false, "-", false ] ]
+r4c5.23622: [log|P|, |N:P|, abelian, old, new] 
+[ [ 8, 3, false, "-", false ], [ 8, 3, false, "-", false ], 
+  [ 8, 3, false, "-", false ], [ 8, 3, false, "-", false ], 
+  [ 6, 3, false, "-", false ], [ 5, 3, false, "-", false ] ]
+r4c5.23638: [log|P|, |N:P|, abelian, old, new] 
+[ [ 8, 3, false, "-", false ], [ 8, 3, false, "-", false ], 
+  [ 8, 3, false, "-", false ], [ 8, 3, false, "-", false ], 
+  [ 6, 3, false, "-", false ], [ 5, 3, false, "-", false ] ]
+r4c5.23640: [log|P|, |N:P|, abelian, old, new] 
+[ [ 8, 3, false, "-", false ], [ 8, 3, false, "-", false ], 
+  [ 8, 3, false, "-", false ], [ 8, 3, false, "-", false ], 
+  [ 6, 3, false, "-", false ], [ 6, 3, false, "-", false ], 
+  [ 5, 3, false, "-", false ], [ 5, 3, false, "-", false ] ]
+r6c3.52310: [log|P|, |N:P|, abelian, old, new] 
+[ [ 8, 3, false, "-", false ], [ 8, 3, false, "-", false ], 
+  [ 8, 3, false, "-", false ], [ 7, 9, false, "-", true ], 
+  [ 7, 9, true, "-", true ], [ 7, 9, false, "-", true ], 
+  [ 8, 3, false, "-", false ], [ 7, 9, false, "-", true ], 
+  [ 8, 3, false, "-", false ], [ 7, 9, false, "-", true ], 
+  [ 8, 3, false, "-", false ], [ 7, 9, true, "-", true ], 
+  [ 7, 9, true, "-", true ], [ 7, 9, true, "-", true ], 
+  [ 7, 3, false, "-", false ] ]
+rc=0

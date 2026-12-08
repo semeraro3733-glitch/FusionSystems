@@ -124,3 +124,9 @@ order39/validation/c3gen/lev0out*_2187_*.txt
 order39/validation/c3gen/res9*_2187_*.txt.tmp
 order39/validation/c3gen/enum9
 order39/validation/c3gen/lev0
+order39/validation/c3gen/res9xq_2187_*.txt
+order39/validation/c3gen/enum9xq_2187_*.log
+# scripts not yet installed (written as .new copies while running processes read the old ones)
+order39/scripts/*.new
+# the residual list of 2187#6010 from the code before kO1F/kQ (1 019 255 U, 93 MB): kept locally until the rerun
+order39/validation/c3gen/res9x_2187_6010.txt

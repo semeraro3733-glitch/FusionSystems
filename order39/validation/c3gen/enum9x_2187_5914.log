@@ -1,3 +1,3 @@
 2187#5914: m = 10, n = 3, F = 14, KER3 = 1, K3P = 1, 6 nodes, expected 3420 orbits
-2187#5914 nodes 1..6: orbits 3420, points mod T 629856, aut3 2413, det 1 on Z (not aut3) 386; tested 3420 (aut3 2413): complete in tier 1 3284, residual 136 (aut3 0), 21.0 distinct candidates per U (150.8 repeats), 200.2 us per U; reasons Ucert 13680 kPhi 544 kO1 1287 verbO 2630 iiiV 375 Mov1 9834 GC3t 65 X1i 25 GCo 43244 X2d 41 res 136 (0.7 s)
+2187#5914 nodes 1..6: orbits 3420, points mod T 629856, aut3 2413, det 1 on Z (not aut3) 386, A_Z known 3420 (no reflection 2799); tested 3420 (aut3 2413): complete in tier 1 3403, residual 17 (aut3 0), 21.0 distinct candidates per U (150.8 repeats), 189.1 us per U; reasons Ucert 13680 kPhi 544 kO1 1287 verbO 2630 iiiV 375 Mov1 9834 GC3t 65 X1i 25 GCo 43244 X2d 41 X2e 39 X2m 80 res 17 (0.6 s)
 COUNT OK: all 6 nodes, 3420 orbits, expected 3420

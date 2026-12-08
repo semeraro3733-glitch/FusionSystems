@@ -190,6 +190,8 @@ The tests, in the order of `tier1()` in `filt9.h` (each verdict is "drop", "cert
 | nc | E not centric | 1.2 |
 | kPhi | some tau (one generator per subgroup of order 3 of T with [Eb, tau] <= Phi(Eb)) has pi_U(mu_i) in pi_U(Phi(Eh) cap M) for all i, where [e_i^, tau^] = phi_i mu_i | Burnside (1.2) |
 | kO1 | some tau with gam_i in W(U), a TI = 0 and pi_U(a MT) = 0 for all a in W(U) | stability of 1 < Omega_1(Z(E)) < E (1.2) |
+| kO1F | some tau with [Eb, tau] <= W(U) Phi(Eb) and [Omega_1(Z(E)), tau] <= Phi(E) | stability of Phi(E) < Omega_1(Z(E)) Phi(E) < E (2.5) |
+| kQ, X1F, kQn | Aut(S) a 3-group, and: E normal, T = C_3 and [E, tau, tau] <= Phi(E) (kQ); or E not normal, \|S : N_S(E)\| = 3, T = 3^2 and [N_S(E), t, t] <= Phi(N_S(E)) (X1F); or E not normal, \|S : N_S(E)\| = 3, T = C_3, both conditions, and rank(E) < 4 or Q without a C_9 quotient (kQn) | Lemma QF (2.5) |
 | O1Z, Z | dO = 0 (Omega_1(Z(E)) = Z), or Z(E) = Z | (i) |
 | (verbal), ^O1Z | w(E) = Z, or w(E) cap Omega_1(Z(E)) = Z | (i) |
 | iiiO, iiiZ, iii(verbal) | T non-cyclic and dim Omega_1(Z(E)), or log_3 \|Z(E)\|, or both steps of 1 < w(E) cap Omega_1(Z(E)) < Omega_1(Z(E)), at most safe(T) | (iii') |
@@ -404,6 +406,119 @@ the rank of tau - 1 on W is dO - dim J + rO, and on W/Z it is dO - dim J):
     ord3p; until 8 December this used GCnc and needed Aut(S) to be a 3-group.  S/R = C_9 needs a cyclic quotient of
     order 9 of S/Z = Q.  This is excluded when exp(Q/Q') = 3 (data field E9).
 
+### 2.5 Lemma kO1F (a two-step chain) and the quadratic lemmas kQ, X1F, kQn
+
+**kO1F.**  Let Y = Omega_1(Z(E)) Phi(E).  Suppose some tau in N_S(E) \ E has [E, tau] <= Y and
+[Omega_1(Z(E)), tau] <= Phi(E).  Then c_tau acts trivially on E/Y and on Y/Phi(E).  This is the stability condition
+of 1.2 for the characteristic chain Phi(E) < Y < E.  (The automorphisms that act trivially on both factors act on
+E/Phi(E) as unipotent matrices, so by Burnside they form a 3-group, and this 3-group is normal in Aut(E).)  So E is
+dropped.
+* Tier-1 form.  Z <= Y, so [E, tau] <= Y iff [Eb, tau] <= W(U) Phi(Eb).  For w in W(U) with lift w^, write
+  [w^, tau^] = phi mu with phi in Phi(Eh) and mu in M.  Then [w, tau] lies in Phi(E) iff its image in Eb/Phi(Eb) is 0
+  and pi_U(mu) lies in pi_U(Phi(Eh) cap M).  On the w with image 0, the map w -> mu is linear modulo
+  Phi(Eh) cap M.
+* `cand9.g` writes data for each fixed tau (one per subgroup of order 3 of T) with
+  [Eb, tau] <= Omega_1(Z(Eb)) Phi(Eb): the images G_i of the [e_i, tau] and TF of the [w_a, tau] in Eb/Phi(Eb), and
+  the M-parts YF on ker TF.
+* `filt9.h` drops E if, for one such tau, three things hold: every G_i lies in the span of the image of W(U);
+  a TF = 0; and pi_U(a YF) lies in pi_U(Phi(Eh) cap M) for all a in W(U).
+* As in kO1, the tau are fixed representatives, so the test can miss a drop; every drop it makes is sound.
+* kO1F needs no assumption on Aut(S).  On 2187#6490 it removes all 135 U that X2e and X2m left over (candidate 55,
+  section 3).  On 2187#6054 it removes the 216 U whose only candidates are non-normal ones of the same kind, which
+  leaves 27.
+
+**The quadratic lemma.**  The tests kQ, X1F and kQn assume that Aut(S) is a 3-group (aut3, ord3p = 1).  Then
+Aut_F(S) = Inn(S) for every saturated F on S (fact (A0) of `../r4c3_big/notes.md`).
+
+> **Lemma QF.**  Let Aut(S) be a 3-group, let P be a maximal subgroup of S and let t be in S \ P.  If
+> [P, t, t] <= Phi(P), then P is not essential in any saturated fusion system on S.
+
+*Proof.*  Suppose P is F-essential.  P is normal in S, so it is fully normalized.  Let G = Out_F(P) and
+T = Out_S(P) = <t>, which has order 3 and is a Sylow 3-subgroup of G.
+1. N_G(T) = T.  An element of N_{Aut_F(P)}(Aut_S(P)) extends to N_S(P) = S by receptivity.  So it is the
+   restriction of an element of Aut_F(S) = Inn(S), and it lies in Aut_S(P).
+2. By Burnside's transfer theorem, G = K T with K = O_{3'}(G), and C_K(T) <= K cap N_G(T) = 1.  Also K <> 1:
+   otherwise G = T, and O_3(G) = G <> 1 contradicts that G has a strongly 3-embedded subgroup.
+3. Let A = X/Y be a section of P with X and Y characteristic in P, A elementary abelian and [X, P] <= Y.  Then G
+   acts on A.  Let Kbar and tbar be the images of K and t in GL(A).  By coprime action, C_Kbar(tbar) is the image of
+   C_K(T) = 1.  So if Kbar <> 1, then tbar acts on Kbar without fixed points, and Kbar<tbar> is a Frobenius group
+   with complement of order 3.
+   * In that case [A, Kbar] is a free GF(3)<tbar>-module.  Over the algebraic closure, [A, Kbar] is the sum of the
+     homogeneous components of the non-trivial irreducible characters of Kbar, and tbar permutes these characters
+     without fixed points.  (By Brauer's permutation lemma tbar fixes as many characters as classes.  By
+     Glauberman's lemma a tbar-invariant class contains a tbar-fixed element, so only the class of 1 is fixed.)
+   * So all Jordan blocks of tbar on [A, Kbar] have size 3.  In particular, if (tbar - 1)^2 = 0 on A, then
+     [A, Kbar] = 0, so Kbar = 1.
+4. Take the lower exponent-3 central series P > Phi(P) > P_2(P) > 1.  It ends there because P_3(P) <= P_3(S) = 1.
+   * P_2(P) <= P_2(S) = Z is central, so t acts trivially on it.
+   * [Phi(P), t, t] <= [Phi(S), S, S] <= [Z, S] = 1.
+   * (t - 1)^2 = 0 on P/Phi(P) by assumption.
+   * The preimage of K in Aut_F(P) has a complement Kt to Inn(P) (Schur-Zassenhaus).  Kt induces the same maps as
+     K on the factors.  By step 3, Kt acts trivially on every factor, so Kt = 1 by coprime action.  This
+     contradicts step 2.  []
+
+So only the factor P/Phi(P) needs a test, because S has 3-class 3.
+
+Tier-1 form.
+* Q = S/Z has 3-class 2, so [x, y, w] lies in Z for all x, y, w in S.  Hence x -> [x, t, t] is a homomorphism from P
+  to Z, and Phi(P) and Z lie in its kernel.
+* So [P, t, t] <= Phi(P) iff [p_i, t, t] lies in Phi(P) cap Z = pi_U(Phi(Ph) cap M) for generators p_i of
+  Pb/Phi(Pb).
+* The commutators [p_i^, t^, t^] are computed in Q* and lie in M.  They do not depend on U.  Modulo Phi(P), they do
+  not depend on the choice of t in tP either: [x, ty, ty] = [x, t, t] mod Phi(P) for x, y in P, because Phi(P) is
+  normal in S and [x, t] lies in P.
+
+The tests:
+* **kQ** (E normal with T = C_3, so E is maximal in S).  This is Lemma QF with P = E and t = tau.  `cand9.g` writes
+  the vectors QM_i = [e_i^, tau^, tau^] in M.  Tier 1 drops E if rank pi_U(Phi(Eh) cap M, QM) = rkF.
+* **X1F** (type B: E not normal, |S : N_S(E)| = 3, T = 3^2).  Let N = N_S(E), a maximal subgroup of S, and let t be
+  in S \ N.  E is dropped if [N, t, t] <= Phi(N).
+  * Case (a) of Lemma NN: E is F-essential and fully normalized.  By Lemma X1, some 2-element alpha~ of Aut_F(N)
+    normalizes E and acts on N/E with order 4.
+  * If N were not F-essential, then Aut_F(N) = Aut_S(N).  To see this, apply the Alperin-Goldschmidt theorem to
+    an element of Aut_F(N).  Every P_j in the decomposition has order |N|, so every R_j is S.  The phi_j then lie
+    in Aut_F(S) = Inn(S), which normalizes N.
+  * But Aut_S(N) is a 3-group, and alpha~ is not.  So N is F-essential, which contradicts Lemma QF.
+  * Case (b) is excluded by X1ib, since ord3p = 1: no automorphism of S has order 13 or 8.
+  * Since [N, t, t] <= gamma_3(S) <= Z, the condition holds automatically when Z <= Phi(N).
+  * `cand9.g` writes, for E not normal with |S : N_S(E)| = 3, the vectors NQ_i = [n_i^, t^, t^] for generators n_i of
+    Nb/Phi(Nb), and a basis NF of Phi(Nh) cap M.  Tier 1 drops E if rank pi_U(NF, NQ) = rank pi_U(NF).
+* **kQn** (E not normal, T = C_3, |S : N_S(E)| = 3).  E is dropped if three things hold: [E, tau, tau] <= Phi(E) for
+  tau in N \ E (the test of kQ); [N, t, t] <= Phi(N) (the test of X1F); and case (b) is excluded.
+  * Case (a).  Let G = Out_F(E) and T = Out_S(E).  If N_G(T) = T, then steps 2 to 4 of the proof of Lemma QF apply
+    to E.  (T is Sylow in G; tau is quadratic on E/Phi(E) by the first condition, and on the other factors as
+    always.)  So E is not essential.
+  * Otherwise N_G(T) = T H with H a non-trivial 3'-group.  Take an element of N_{Aut_F(E)}(Aut_S(E)) of order prime
+    to 3 that maps to a non-trivial element of H.  It extends to N by receptivity, so Aut_F(N) is not a 3-group.
+    As in X1F, N is then F-essential, which contradicts Lemma QF.
+  * Case (b): R is normal in S with |S : R| = 9, and |R/Phi(R)| >= 81.  So case (b) is impossible when
+    rank(E) < 4.  Otherwise S/R = 3^2 is excluded by GCo (ord3p = 1).  S/R = C_9 is excluded when Q has no cyclic
+    quotient of order 9 (data field E9, as for X2n).
+* `cand9.g` checks every kQ, X1F and kQn drop in S.  For E (kQ) or N_S(E) (X1F, kQn) it checks that
+  [x, t, t] lies in the Frattini subgroup for all generators x.  For X1F and kQn it also checks that
+  |S : N_S(E)| = 3 and that t does not lie in N_S(E).
+
+On the six parents of the trial (one U per orbit), the residual U after X2m, then after kO1F and the quadratic
+tests (`qfbuild`, 8 December), were:
+
+| parent | after X2m | after kO1F, kQ, X1F, kQn | what is left |
+|---|---:|---:|---|
+| 2187#6475 | 464 | 91 | all with ord3p > 1 |
+| 2187#6462 | 234 | 87 | all with ord3p > 1 |
+| 2187#6490 | 135 | 0 | |
+| 2187#6054 | 243 | 27 | NT9a, ord3p = 4, detok |
+| 2187#6013 | 84 | 84 | NT3c and NT9a, ord3p > 1 |
+| 2187#6014 | 107 | 107 | NT3c and NT9a, ord3p > 1 |
+
+The residual types use the notation N/n (E normal or not), T (order of T), c/a (cyclic or abelian), |E|.  So NT3c is
+a normal maximal E with T = C_3, NT9a a normal E of order 3^7 with T = 3^2, and so on.
+
+What is left has ord3p > 1, and Lemma QF needs Aut(S) to be a 3-group.  A weaker hypothesis would be enough: the
+stabiliser of P in Aut(S) is a 3-group.  A test of this weaker form (`tier2.g`, computed from the image of
+Stab_{Aut(Q)}(U) on Q/Phi(Q)) removed none of the 91 U of 6475: an involution normalizes P in every case.  The
+analogous refinement of GCo removed none of the 27 U of 6054.  It asked for an element of the stabiliser of E that
+acts on S/E with order 4 or 8, and every one of the 27 U has one.
+
 ## 3. Validation
 
 * `cand9.g` (prototype) against the groups.  For random U (or a given list, SMPIN) it builds S, computes the
@@ -468,7 +583,7 @@ the rank of tau - 1 on W is dO - dim J + rO, and on W/Z it is dO - dim J):
     the mask.  After the change of basis, the masks agree on all 58 of the 59 U whose mask is known (the other
     has mask 15, unknown), and on the 20 of run x2w.  `cand9.g.new` now compares in the basis of the sample line.
 * Runs on 2187#6054 for X2e (8 December), as for 6490:
-  * Run x2v: 39 U (`smp_x2e_6054.txt`), every 150th of the 3 717 orbits (25 U) and 14 of the 270 U that only X2e
+  * Run x2v: 39 U (`smp_x2e_6054.txt`), every 150th of the 3 690 orbits (25 U) and 14 of the 270 U that only X2e
     certifies.  Tier 1 complete on 36 and r3zlib certifies 38.  ord3p, detok and the reflection lines agree with
     Aut(S) on all 39.  Verdicts include X2e 522, GCo 2 680, Mov1 1 442.  `filt9 -v`: 6 165 verdicts, 0
     differences.  The run printed 7 "refl" mismatches (13 against 14), all from the change of basis above.
@@ -488,10 +603,23 @@ the rank of tau - 1 on W is dO - dim J + rO, and on W/Z it is dO - dim J):
 
   * The 135 of 6490 all have only the non-normal candidate 55 (|E| = 3^7, T = C_3).  Its kst chain
     1 < D2 < D < Phi(E) < Z_2(E) < E is too long for tier 1.  But Phi(E) < Z(E)Phi(E) < E works on the 3 U tested
-    (Z(E) = Omega_1(Z(E)) of order 81).  This is the planned test kO1F.
-  * The 243 of 6054 have only a non-normal elementary abelian E of order 3^6 with T = 3^2 and |S : N_S(E)| = 3.
-    X1ib excludes case (b) of Lemma NN, but the line invariants do not exclude case (a).  Of these U, 216 have
-    ord3p = 2 and 27 have ord3p = 4.
+    (Z(E) = Omega_1(Z(E)) of order 81).  This became the test kO1F (section 2.5), which removes all 135.
+  * Of the 243 of 6054, 216 (ord3p = 2) have only non-normal candidates of the same kind as candidate 55 of 6490
+    (|E| = 3^7, T = C_3).  The other 27 (ord3p = 4, detok) have only the normal candidates 8 and 22 (|E| = 3^7,
+    T = 3^2).  GCo does not apply to these since 4 divides ord3p, and r3zlib does not decide them either (sample 20
+    of run x2v).
+* Runs for kO1F, X1ib and the quadratic tests (8 December), with the C filter replayed (`filt9 -v`) on the same U:
+  * Run kfv (kO1F on 2187#6490): 37 U, 28 of them among the 135 left after X2m.  Tier 1 complete on 37 and r3zlib
+    certifies 37, with 0 mismatches.  737 kO1F verdicts, each checked in S.  `filt9 -v`: 4 821 verdicts, 0
+    differences.
+  * Run x1v (X1ib on 2187#5878): 16 U.  Tier 1 complete on 12 and r3zlib certifies 14, with 0 mismatches.
+    `filt9 -v`: 12 598 verdicts and 96 differences, all of the form "C certifies by X2m, GAP does not" (samples 13
+    and 16, 42 and 54 verdicts).  The GAP run predates X2m.
+  * Run qfv (kQ and X1F on 2187#6475): 20 U with Aut(S) a 3-group.  1 388 kQ and 468 X1F verdicts, each checked in
+    S, with 0 mismatches.  `filt9 -v` on the same 20 U: 5 294 verdicts, 0 differences, tier 1 complete on all 20.
+    kQn gives no verdict on these U.  Six more U (with ord3p = 4) were still in the GAP reference computation when
+    the tests were installed (16:57 UTC).
+* Effect of kO1F, kQ, X1F and kQn: see the table at the end of section 2.5.
 
 ## 4. Rates
 

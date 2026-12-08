@@ -264,6 +264,24 @@ two files.
   * C (r4c4): u2809-u2835 (27 units, report 27, done 15:39-17:20 UTC on 2 December), 0.265 s per group, 15.6 units
     per hour, no Stage 1a survivor; the block u2837-u2889 is complete: all 4631 Stage 1a survivors rejected in
     Stage 1b by (R5), 2.69 s per group.
+* Round 29 (reports from 15:30-15:57 UTC on 8 December):
+  * C (r4c4, report 30): u2558-u2400 without u2401 (158 units, 474 000 groups, 2 232 Stage 1a survivors in 29
+    units).  Stage 1a about 0.2 s per group in u2445-u2460 and 0.3-0.7 s in u2400-u2426; 22.5 units per hour until
+    12 UTC, 10.5 after, 17.8 overall.  Stage 1b: 1 986 (R5) rejects (1.3-4.3 s, median 2.0 s), 71 (R6) rejects
+    (3.6-7.2 s, median 5.0 s), 66 rejected by the e34.g pre-filter (1.2-3.5 s), 109 survivors (1.3-7.2 s, median
+    4.0 s).  Stage 2: 109 results, all k = 0 and decided by the U-test, 0.9-20.1 s per group (median 9.2 s).
+  * A (r4c3, report 1): all 97 units of 729#416 and #419 (u671-u767, 287 791 groups, from the stored descendants):
+    312.4 ms per group for #416 (15 units, 237-379 ms) and 309.4 ms for #419 (82 units, 245-557 ms), 14.6 units
+    per hour, no survivor.  The anupq units u423 and u427-u447: 436.7 ms per group (199-659 ms), about 9 units per
+    hour, 2 696 Stage 1a survivors in 20 units.  Stage 1b of 17 of these units (2 267 lines): all rejected by the
+    pre-filters (pattern32.g 1 463, e34.g 804).  Production u447 agrees line for line with A's Test J (639.9 s
+    against 753.1 s of CPU).
+  * B (r4c3, report 1): u1-u71 done, 155-1 638 ms per group (mean of the unit means 499 ms: 519 ms in the 66 units
+    with survivors, 237 ms in the 5 without), 6.85 units per hour over 10.5 h (3.9 in 13:20-15:54 UTC), 16 510
+    Stage 1a survivors.  u1-u11 (the units of the report): 381-1 155 ms per group (mean 571 ms).  Batch runner on
+    u1-u11: Stage 1b 2 694 lines, 2 661 rejected by the pre-filters (e34.g 62.7%, pattern32.g 36.1%) and 2 by (R5),
+    31 survive, 1.34 s per group (median 0.98 s); Stage 2 31 results, all k = 0 (29 complete, 2 INCOMPLETE),
+    0.8-290 s per group (mean 85 s).
 * Round 28 (reports from 06:37-06:57 UTC on 8 December):
   * B (r4c4, report 28): u910-u1055 (146 units), 142-370 ms per group (mean 218 ms: 257 ms in the 17 units with Stage 1a
     survivors, 213 ms in the 129 without); all of u910-u1100 (191 units) 217 ms, 6519 Stage 1a survivors, about 18.5
