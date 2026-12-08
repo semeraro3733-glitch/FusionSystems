@@ -264,7 +264,7 @@ two files.
   * C (r4c4): u2809-u2835 (27 units, report 27, done 15:39-17:20 UTC on 2 December), 0.265 s per group, 15.6 units
     per hour, no Stage 1a survivor; the block u2837-u2889 is complete: all 4631 Stage 1a survivors rejected in
     Stage 1b by (R5), 2.69 s per group.
-* Round 28 (reports from 06:37 UTC on 8 December):
+* Round 28 (reports from 06:37-06:57 UTC on 8 December):
   * B (r4c4, report 28): u910-u1055 (146 units), 142-370 ms per group (mean 218 ms: 257 ms in the 17 units with Stage 1a
     survivors, 213 ms in the 129 without); all of u910-u1100 (191 units) 217 ms, 6519 Stage 1a survivors, about 18.5
     units per hour with 4 workers. Batch runner: Stage 1b 6519 lines, 82 survive (6 rejected by the pre-filter),
@@ -279,6 +279,13 @@ two files.
     taking about as much CPU as Stage 1a.
   * Here: Stage 1a of the first 30 descendants of 729#416 (r4c3 u671) and of 729#419 (u686), from the stored
     descendants: all rejected, 1.0 s (#416) and 1.2 s (#419) per group on the loaded machine.
+  * A (r4c4, report 8): u1201-u1326 (126 units, the last of its block; old Stage 1a code of c890a5e4), mean 392 ms per
+    group, 11.1 units per hour with 4 workers; 840 Stage 1a survivors in 17 units. Stage 1b of 25 units: 1208 lines,
+    all rejected by the pre-filter. Stage 2 of 14 units: 740 results, all k = 0. Whole block u1201-u2000: 4576
+    Stage 1a survivors, 2935 Stage 1b survivors (1578 rejected by the pre-filter, 63 by (R6)), all k = 0.
+  * B (r4c4, report 29): u1056-u1085 (30 units), 161-273 ms per group (mean 212 ms: 223 ms in the 19 units with
+    survivors, 193 ms in the 11 without). Batch runner: Stage 1b 3312 lines, 6 survive, mean 1.58 s; Stage 2 6 results,
+    all k = 0, mean 1.31 s.
 * Round 27 (reports from 19:22-19:23 UTC on 7 December). From this round the helpers use the class-based Omega_1 of
   `scripts/stage1a_omega.g` in part (B from u864, C from u2792; A not yet), the filters of `scripts/e34.g` in Stage 2
   (A from 18:01, B from 17:59, C from 18:21 UTC) and the batch runner with the pre-filter before Stage 1b (A from
