@@ -1,0 +1,74 @@
+# parent 2187#6577: d = 4, m = 11, n = 4, |G_M| = 972 (169 ms)
+# 22 upper candidates: [ [ "dep", 22 ] ] (1085 ms)
+# 80 classes of x of order 3 (k distribution 
+[ [ 0, 2 ], [ 2, 24 ], [ 3, 36 ], [ 4, 18 ] ], big 0), 
+418 distinct lower candidates: [ [ "V", 36 ], [ "dep", 235 ], [ "kst0", 60 ], 
+  [ "rank", 84 ], [ "type", 3 ] ] (18972 ms)
+# dep upper: [ [ [ 81, 27, true, "3^3" ], 6 ], 
+  [ [ 243, 9, true, "3^2" ], 12 ], [ [ 729, 3, true, "C3" ], 4 ] ]
+# dep lower: [ [ [ 27, 9, false, "3^2" ], 70 ], 
+  [ [ 81, 9, false, "3^2" ], 24 ], [ [ 81, 27, true, "3^3" ], 7 ], 
+  [ [ 243, 9, true, "3^2" ], 130 ], [ [ 729, 3, true, "C3" ], 4 ] ]
+1;aut3=true;T1=false;R3Z=true;ao6i9nfalse:res/okX1/nb0,ao6i9nfalse:res/okX1/nb\
+0,ao6i9nfalse:res/okX1/nb0,lo6i9nfalse:res/okX1/nb0,ao6i9nfalse:res/okX1/nb0,a\
+o6i9nfalse:res/okX1/nb0,ao6i9nfalse:res/okX1/nb0,lo6i9nfalse:res/okX1/nb0,ao6i\
+9nfalse:res/okX1/nb0,ao6i9nfalse:res/okX1/nb0,ao6i9nfalse:res/okX1/nb0,lo6i9nf\
+alse:res/okX1/nb0,ao6i9nfalse:res/okX1/nb0,ao6i9nfalse:res/okX1/nb0,ao6i9nfals\
+e:res/okX1/nb0,ao6i9nfalse:res/okX1/nb0,ao6i9nfalse:res/okX1/nb0,ao6i9nfalse:r\
+es/okX1/nb0,ao6i9nfalse:res/okX1/nb0,ao6i9nfalse:res/okX1/nb0,ao6i9nfalse:res/\
+okX1/nb0,ao6i9nfalse:res/okX1/nb0,ao6i9nfalse:res/okX1/nb0,ao6i9nfalse:res/okX\
+1/nb0,lo6i9nfalse:res/okX1/nb0,ao6i9nfalse:res/okX1/nb0,ao6i9nfalse:res/okX1/n\
+b0,ao6i9nfalse:res/okX1/nb0,lo6i9nfalse:res/okX1/nb0,ao6i9nfalse:res/okX1/nb0,\
+ao6i9nfalse:res/okX1/nb0,ao6i9nfalse:res/okX1/nb0,lo6i9nfalse:res/okX1/nb0,ao6\
+i9nfalse:res/okX1/nb0,ao6i9nfalse:res/okX1/nb0,ao6i9nfalse:res/okX1/nb0 (
+66035 ms)
+2;aut3=true;T1=false;R3Z=true;lo6i9nfalse:res/okX1/nb0,ao6i9nfalse:res/okX1/nb\
+0,ao6i9nfalse:res/okX1/nb0,ao6i9nfalse:res/okX1/nb0,lo6i9nfalse:res/okX1/nb0,a\
+o6i9nfalse:res/okX1/nb0,ao6i9nfalse:res/okX1/nb0,ao6i9nfalse:res/okX1/nb0,lo6i\
+9nfalse:res/okX1/nb0,ao6i9nfalse:res/okX1/nb0,ao6i9nfalse:res/okX1/nb0,ao6i9nf\
+alse:res/okX1/nb0,lo6i9nfalse:res/okX1/nb0,ao6i9nfalse:res/okX1/nb0,ao6i9nfals\
+e:res/okX1/nb0,ao6i9nfalse:res/okX1/nb0,lo6i9nfalse:res/okX1/nb0,ao6i9nfalse:r\
+es/okX1/nb0,ao6i9nfalse:res/okX1/nb0,ao6i9nfalse:res/okX1/nb0,lo6i9nfalse:res/\
+okX1/nb0,ao6i9nfalse:res/okX1/nb0,ao6i9nfalse:res/okX1/nb0,ao6i9nfalse:res/okX\
+1/nb0 (115427 ms)
+3;aut3=true;T1=true;R3Z=true; (146859 ms)
+4;aut3=true;T1=false;R3Z=true;lo6i9nfalse:res/okX1/nb1,ao6i9nfalse:res/okX1/nb\
+1,ao6i9nfalse:res/okX1/nb1,ao6i9nfalse:res/okX1/nb1,lo6i9nfalse:res/okX1/nb1,a\
+o6i9nfalse:res/okX1/nb1,ao6i9nfalse:res/okX1/nb1,ao6i9nfalse:res/okX1/nb1,lo6i\
+9nfalse:res/okX1/nb1,ao6i9nfalse:res/okX1/nb1,ao6i9nfalse:res/okX1/nb1,ao6i9nf\
+alse:res/okX1/nb1,lo6i9nfalse:res/okX1/nb1,ao6i9nfalse:res/okX1/nb1,ao6i9nfals\
+e:res/okX1/nb1,ao6i9nfalse:res/okX1/nb1,lo6i9nfalse:res/okX1/nb1,ao6i9nfalse:r\
+es/okX1/nb1,ao6i9nfalse:res/okX1/nb1,ao6i9nfalse:res/okX1/nb1,lo6i9nfalse:res/\
+okX1/nb1,ao6i9nfalse:res/okX1/nb1,ao6i9nfalse:res/okX1/nb1,ao6i9nfalse:res/okX\
+1/nb1,lo6i9nfalse:res/okX1/nb1,ao6i9nfalse:res/okX1/nb1,ao6i9nfalse:res/okX1/n\
+b1,ao6i9nfalse:res/okX1/nb1,lo6i9nfalse:res/okX1/nb1,ao6i9nfalse:res/okX1/nb1,\
+ao6i9nfalse:res/okX1/nb1,ao6i9nfalse:res/okX1/nb1,lo6i9nfalse:res/okX1/nb1,ao6\
+i9nfalse:res/okX1/nb1,ao6i9nfalse:res/okX1/nb1,ao6i9nfalse:res/okX1/nb1,lo6i9n\
+false:res/okX1/nb1,ao6i9nfalse:res/okX1/nb1,ao6i9nfalse:res/okX1/nb1,ao6i9nfal\
+se:res/okX1/nb1,lo6i9nfalse:res/okX1/nb1,ao6i9nfalse:res/okX1/nb1,ao6i9nfalse:\
+res/okX1/nb1,ao6i9nfalse:res/okX1/nb1,lo6i9nfalse:res/okX1/nb1,ao6i9nfalse:res\
+/okX1/nb1,ao6i9nfalse:res/okX1/nb1,ao6i9nfalse:res/okX1/nb1,lo6i9nfalse:res/ok\
+X1/nb1,ao6i9nfalse:res/okX1/nb1,ao6i9nfalse:res/okX1/nb1,ao6i9nfalse:res/okX1/\
+nb1,lo6i9nfalse:res/okX1/nb1,ao6i9nfalse:res/okX1/nb1,ao6i9nfalse:res/okX1/nb1\
+,ao6i9nfalse:res/okX1/nb1,lo6i9nfalse:res/okX1/nb1,ao6i9nfalse:res/okX1/nb1,ao\
+6i9nfalse:res/okX1/nb1,ao6i9nfalse:res/okX1/nb1,lo6i9nfalse:res/okX1/nb1,ao6i9\
+nfalse:res/okX1/nb1,ao6i9nfalse:res/okX1/nb1,ao6i9nfalse:res/okX1/nb1,lo6i9nfa\
+lse:res/okX1/nb1,ao6i9nfalse:res/okX1/nb1,ao6i9nfalse:res/okX1/nb1,ao6i9nfalse\
+:res/okX1/nb1,lo6i9nfalse:res/okX1/nb1,ao6i9nfalse:res/okX1/nb1,ao6i9nfalse:re\
+s/okX1/nb1,ao6i9nfalse:res/okX1/nb1 (296920 ms)
+5;aut3=true;T1=false;R3Z=false;lo5i9nfalse:res/failX1/nb-w5c5,lo5i9nfalse:res/\
+failX1/nb-w5c5,lo5i9nfalse:res/failX1/nb-w5c5,lo5i9nfalse:res/failX1/nb-w5c5,l\
+o5i9nfalse:res/failX1/nb-w5c5,lo5i9nfalse:res/failX1/nb-w5c5,lo5i9nfalse:res/f\
+ailX1/nb-w5c5,lo5i9nfalse:res/failX1/nb-w5c5,lo5i9nfalse:res/failX1/nb-w5c5,lo\
+5i9nfalse:res/failX1/nb-w5c5,lo5i9nfalse:res/failX1/nb-w5c5,lo5i9nfalse:res/fa\
+ilX1/nb-w5c5,lo5i9nfalse:res/failX1/nb-w5c5,lo5i9nfalse:res/failX1/nb-w5c5,lo5\
+i9nfalse:res/failX1/nb-w5c5,lo5i9nfalse:res/failX1/nb-w5c5,lo5i9nfalse:res/fai\
+lX1/nb-w5c5,lo5i9nfalse:res/failX1/nb-w5c5 (336410 ms)
+6;aut3=true;T1=true;R3Z=true; (360401 ms)
+# samples 6: tier 1 complete 2, R3Z 5, mismatches 0
+# reasons: [ [ "", 150 ], [ "D", 14 ], [ "F", 4 ], [ "F^O1Z", 12 ], 
+  [ "GC3t", 143 ], [ "GCnc", 49 ], [ "Mov1", 115 ], [ "VD2", 324 ], 
+  [ "VE3", 18 ], [ "iiiF", 99 ], [ "iiiO", 41 ], [ "kO1", 89 ], 
+  [ "kPhi", 24 ], [ "kst0", 168 ], [ "rank", 88 ], [ "rk", 92 ], 
+  [ "type", 4 ] ]
+# done (360401 ms)

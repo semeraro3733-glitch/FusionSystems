@@ -1,0 +1,23 @@
+# parent 2187#9131: d = 5, m = 15, n = 2, |G_M| = 7776 (2366 ms)
+# 45 upper candidates: [ [ "V", 13 ], [ "dep", 32 ] ] (4847 ms)
+# 108 classes of x of order 3 (k distribution 
+[ [ 0, 2 ], [ 2, 6 ], [ 3, 94 ], [ 4, 6 ] ], big 0), 
+1399 distinct lower candidates: 
+[ [ "V", 36 ], [ "dep", 643 ], [ "rank", 720 ] ] (41936 ms)
+# dep upper: [ [ [ 243, 9, true, "3^2" ], 31 ], [ [ 729, 3, true, "C3" ], 1 ] 
+ ]
+# dep lower: [ [ [ 81, 9, false, "3^2" ], 570 ], 
+  [ [ 81, 27, true, "3^3" ], 16 ], [ [ 243, 3, false, "C3" ], 27 ], 
+  [ [ 243, 9, true, "3^2" ], 26 ], [ [ 729, 3, true, "C3" ], 4 ] ]
+1;aut3=true;T1=true;R3Z=true; (53080 ms)
+2;aut3=true;T1=true;R3Z=true; (64873 ms)
+3;aut3=true;T1=true;R3Z=true; (74510 ms)
+4;aut3=true;T1=true;R3Z=true; (87342 ms)
+5;aut3=true;T1=true;R3Z=true; (96564 ms)
+6;aut3=true;T1=true;R3Z=true; (105162 ms)
+7;aut3=true;T1=true;R3Z=true; (115649 ms)
+8;aut3=true;T1=true;R3Z=true; (125482 ms)
+# samples 8: tier 1 complete 8, R3Z 8, mismatches 0
+# reasons: [ [ "Mov1", 200 ], [ "VD2", 244 ], [ "VE3", 24 ], [ "iiiF", 16 ], 
+  [ "kO1", 54 ], [ "kPhi", 470 ], [ "rank", 170 ], [ "rk", 518 ] ]
+# done (125482 ms)

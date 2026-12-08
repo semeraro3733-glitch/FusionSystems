@@ -1,0 +1,41 @@
+# parent 2187#9131: d = 5, m = 15, n = 2, |G_M| = 7776 (2488 ms)
+# 45 upper candidates: [ [ "V", 13 ], [ "dep", 32 ] ] (4796 ms)
+# 108 classes of x of order 3 (k distribution 
+[ [ 0, 2 ], [ 2, 6 ], [ 3, 94 ], [ 4, 6 ] ], big 0), 
+1399 distinct lower candidates: 
+[ [ "V", 36 ], [ "dep", 643 ], [ "rank", 720 ] ] (36159 ms)
+# dep upper: [ [ [ 243, 9, true, "3^2" ], 31 ], [ [ 729, 3, true, "C3" ], 1 ] 
+ ]
+# dep lower: [ [ [ 81, 9, false, "3^2" ], 570 ], 
+  [ [ 81, 27, true, "3^3" ], 16 ], [ [ 243, 3, false, "C3" ], 27 ], 
+  [ [ 243, 9, true, "3^2" ], 26 ], [ [ 729, 3, true, "C3" ], 4 ] ]
+1;aut3=true;T1=false;R3Z=true;ao7i3nfalse:res/drop,ao7i3nfalse:res/drop,ao7i3n\
+false:res/drop,ao7i3nfalse:res/drop,ao7i3nfalse:res/drop,ao7i3nfalse:res/drop \
+(47564 ms)
+2;aut3=true;T1=true;R3Z=true; (61751 ms)
+3;aut3=true;T1=true;R3Z=true; (73432 ms)
+4;aut3=true;T1=false;R3Z=true;ao7i3nfalse:res/ok,ao7i3nfalse:res/ok,ao7i3nfals\
+e:res/ok,ao7i3nfalse:res/ok,ao7i3nfalse:res/ok,ao7i3nfalse:res/ok (471918 ms)
+5;aut3=true;T1=false;R3Z=true;lo6i9nfalse:res/ok,ao7i3nfalse:res/drop,ao7i3nfa\
+lse:res/drop,ao7i3nfalse:res/drop,lo6i9nfalse:res/ok,ao7i3nfalse:res/drop,ao7i\
+3nfalse:res/drop,ao7i3nfalse:res/drop,lo6i9nfalse:res/ok,ao7i3nfalse:res/drop,\
+ao7i3nfalse:res/drop,ao7i3nfalse:res/drop,lo6i9nfalse:res/ok,ao6i9nfalse:res/o\
+k,ao6i9nfalse:res/ok,ao6i9nfalse:res/ok,lo6i9nfalse:res/ok,ao6i9nfalse:res/ok,\
+ao6i9nfalse:res/ok,ao6i9nfalse:res/ok,lo6i9nfalse:res/ok,ao7i3nfalse:res/drop,\
+ao7i3nfalse:res/drop,ao7i3nfalse:res/drop,lo6i9nfalse:res/ok,ao7i3nfalse:res/d\
+rop,ao7i3nfalse:res/drop,ao7i3nfalse:res/drop,lo6i9nfalse:res/ok,ao7i3nfalse:r\
+es/drop,ao7i3nfalse:res/drop,ao7i3nfalse:res/drop,lo6i9nfalse:res/ok,ao6i9nfal\
+se:res/ok,ao6i9nfalse:res/ok,ao6i9nfalse:res/ok,lo6i9nfalse:res/ok,ao6i9nfalse\
+:res/ok,ao6i9nfalse:res/ok,ao6i9nfalse:res/ok (509162 ms)
+6;aut3=true;T1=true;R3Z=true; (519516 ms)
+7;aut3=true;T1=false;R3Z=true;ao7i3nfalse:res/drop,ao7i3nfalse:res/drop,ao7i3n\
+false:res/drop,ao7i3nfalse:res/drop,ao7i3nfalse:res/drop,ao7i3nfalse:res/drop \
+(530197 ms)
+8;aut3=true;T1=false;R3Z=true;ao7i3nfalse:res/drop,ao7i3nfalse:res/drop,ao7i3n\
+false:res/drop,ao7i3nfalse:res/drop,ao7i3nfalse:res/drop,ao7i3nfalse:res/drop \
+(540186 ms)
+# samples 8: tier 1 complete 3, R3Z 8, mismatches 0
+# reasons: [ [ "", 64 ], [ "D", 55 ], [ "E3", 19 ], [ "Mov1", 200 ], 
+  [ "VD2", 196 ], [ "VE3", 22 ], [ "iiiF", 147 ], [ "iiiO", 365 ], 
+  [ "rank", 206 ], [ "rk", 508 ] ]
+# done (540186 ms)

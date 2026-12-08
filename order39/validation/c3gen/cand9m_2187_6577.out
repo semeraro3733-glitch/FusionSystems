@@ -1,0 +1,94 @@
+# parent 2187#6577: d = 4, m = 11, n = 4, |G_M| = 972 (173 ms)
+# 22 upper candidates: [ [ "dep", 22 ] ] (2185 ms)
+# 80 classes of x of order 3 (k distribution 
+[ [ 0, 2 ], [ 2, 24 ], [ 3, 36 ], [ 4, 18 ] ], big 0), 
+418 distinct lower candidates: [ [ "V", 36 ], [ "dep", 235 ], [ "kst0", 60 ], 
+  [ "rank", 84 ], [ "type", 3 ] ] (34441 ms)
+# dep upper: [ [ [ 81, 27, true, "3^3" ], 6 ], 
+  [ [ 243, 9, true, "3^2" ], 12 ], [ [ 729, 3, true, "C3" ], 4 ] ]
+# dep lower: [ [ [ 27, 9, false, "3^2" ], 70 ], 
+  [ [ 81, 9, false, "3^2" ], 24 ], [ [ 81, 27, true, "3^3" ], 7 ], 
+  [ [ 243, 9, true, "3^2" ], 130 ], [ [ 729, 3, true, "C3" ], 4 ] ]
+1;aut3=true;T1=true;R3Z=true; (106293 ms)
+2;aut3=true;T1=true;R3Z=true; (175723 ms)
+3;aut3=true;T1=false;R3Z=true;lo6i9nfalse:res/okX1/nb1,ao6i9nfalse:res/okX1/nb\
+1,ao6i9nfalse:res/okX1/nb1,ao6i9nfalse:res/okX1/nb1,lo6i9nfalse:res/okX1/nb1,a\
+o6i9nfalse:res/okX1/nb1,ao6i9nfalse:res/okX1/nb1,ao6i9nfalse:res/okX1/nb1,lo6i\
+9nfalse:res/okX1/nb1,ao6i9nfalse:res/okX1/nb1,ao6i9nfalse:res/okX1/nb1,ao6i9nf\
+alse:res/okX1/nb1,lo6i9nfalse:res/okX1/nb1,ao6i9nfalse:res/okX1/nb1,ao6i9nfals\
+e:res/okX1/nb1,ao6i9nfalse:res/okX1/nb1,lo6i9nfalse:res/okX1/nb1,ao6i9nfalse:r\
+es/okX1/nb1,ao6i9nfalse:res/okX1/nb1,ao6i9nfalse:res/okX1/nb1,lo6i9nfalse:res/\
+okX1/nb1,ao6i9nfalse:res/okX1/nb1,ao6i9nfalse:res/okX1/nb1,ao6i9nfalse:res/okX\
+1/nb1,lo6i9nfalse:res/okX1/nb1,ao6i9nfalse:res/okX1/nb1,ao6i9nfalse:res/okX1/n\
+b1,ao6i9nfalse:res/okX1/nb1,lo6i9nfalse:res/okX1/nb1,ao6i9nfalse:res/okX1/nb1,\
+ao6i9nfalse:res/okX1/nb1,ao6i9nfalse:res/okX1/nb1,lo6i9nfalse:res/okX1/nb1,ao6\
+i9nfalse:res/okX1/nb1,ao6i9nfalse:res/okX1/nb1,ao6i9nfalse:res/okX1/nb1,lo6i9n\
+false:res/okX1/nb1,ao6i9nfalse:res/okX1/nb1,ao6i9nfalse:res/okX1/nb1,ao6i9nfal\
+se:res/okX1/nb1,lo6i9nfalse:res/okX1/nb1,ao6i9nfalse:res/okX1/nb1,ao6i9nfalse:\
+res/okX1/nb1,ao6i9nfalse:res/okX1/nb1,lo6i9nfalse:res/okX1/nb1,ao6i9nfalse:res\
+/okX1/nb1,ao6i9nfalse:res/okX1/nb1,ao6i9nfalse:res/okX1/nb1,lo6i9nfalse:res/ok\
+X1/nb1,ao6i9nfalse:res/okX1/nb1,ao6i9nfalse:res/okX1/nb1,ao6i9nfalse:res/okX1/\
+nb1,lo6i9nfalse:res/okX1/nb1,ao6i9nfalse:res/okX1/nb1,ao6i9nfalse:res/okX1/nb1\
+,ao6i9nfalse:res/okX1/nb1,lo6i9nfalse:res/okX1/nb1,ao6i9nfalse:res/okX1/nb1,ao\
+6i9nfalse:res/okX1/nb1,ao6i9nfalse:res/okX1/nb1,lo6i9nfalse:res/okX1/nb1,ao6i9\
+nfalse:res/okX1/nb1,ao6i9nfalse:res/okX1/nb1,ao6i9nfalse:res/okX1/nb1,lo6i9nfa\
+lse:res/okX1/nb1,ao6i9nfalse:res/okX1/nb1,ao6i9nfalse:res/okX1/nb1,ao6i9nfalse\
+:res/okX1/nb1,lo6i9nfalse:res/okX1/nb1,ao6i9nfalse:res/okX1/nb1,ao6i9nfalse:re\
+s/okX1/nb1,ao6i9nfalse:res/okX1/nb1 (439328 ms)
+NOTE 4: tier 1 certifies, r3z fails
+4;aut3=true;T1=true;R3Z=false;lo5i9nfalse:dropX1ia/failX1/nb-w5c5,lo5i9nfalse:\
+dropX1ia/failX1/nb-w5c5,lo5i9nfalse:dropX1ia/failX1/nb-w5c5,lo5i9nfalse:dropX1\
+ia/failX1/nb-w5c5,lo5i9nfalse:dropX1ia/failX1/nb-w5c5,lo5i9nfalse:dropX1ia/fai\
+lX1/nb-w5c5,lo5i9nfalse:dropX1ia/failX1/nb-w5c5,lo5i9nfalse:dropX1ia/failX1/nb\
+-w5c5,lo5i9nfalse:dropX1ia/failX1/nb-w5c5,lo5i9nfalse:dropX1ia/failX1/nb-w5c5,\
+lo5i9nfalse:dropX1ia/failX1/nb-w5c5,lo5i9nfalse:dropX1ia/failX1/nb-w5c5,lo5i9n\
+false:dropX1ia/failX1/nb-w5c5,lo5i9nfalse:dropX1ia/failX1/nb-w5c5,lo5i9nfalse:\
+dropX1ia/failX1/nb-w5c5,lo5i9nfalse:dropX1ia/failX1/nb-w5c5,lo5i9nfalse:dropX1\
+ia/failX1/nb-w5c5,lo5i9nfalse:dropX1ia/failX1/nb-w5c5 (488885 ms)
+NOTE 5: tier 1 certifies, r3z fails
+5;aut3=true;T1=true;R3Z=false;lo5i9nfalse:dropX1ia/failX1/nb-w5c5,lo5i9nfalse:\
+dropX1ia/failX1/nb-w5c5,lo5i9nfalse:dropX1ia/failX1/nb-w5c5,lo5i9nfalse:dropX1\
+ia/failX1/nb-w5c5,lo5i9nfalse:dropX1ia/failX1/nb-w5c5,lo5i9nfalse:dropX1ia/fai\
+lX1/nb-w5c5,lo5i9nfalse:dropX1ia/failX1/nb-w5c5,lo5i9nfalse:dropX1ia/failX1/nb\
+-w5c5,lo5i9nfalse:dropX1ia/failX1/nb-w5c5,lo5i9nfalse:dropX1ia/failX1/nb-w5c5,\
+lo5i9nfalse:dropX1ia/failX1/nb-w5c5,lo5i9nfalse:dropX1ia/failX1/nb-w5c5,lo5i9n\
+false:dropX1ia/failX1/nb-w5c5,lo5i9nfalse:dropX1ia/failX1/nb-w5c5,lo5i9nfalse:\
+dropX1ia/failX1/nb-w5c5,lo5i9nfalse:dropX1ia/failX1/nb-w5c5,lo5i9nfalse:dropX1\
+ia/failX1/nb-w5c5,lo5i9nfalse:dropX1ia/failX1/nb-w5c5 (533017 ms)
+NOTE 6: tier 1 certifies, r3z fails
+6;aut3=true;T1=true;R3Z=false;lo5i9nfalse:dropX1ia/failX1/nb-w5c5,lo5i9nfalse:\
+dropX1ia/failX1/nb-w5c5,lo5i9nfalse:dropX1ia/failX1/nb-w5c5,lo5i9nfalse:dropX1\
+ia/failX1/nb-w5c5,lo5i9nfalse:dropX1ia/failX1/nb-w5c5,lo5i9nfalse:dropX1ia/fai\
+lX1/nb-w5c5,lo5i9nfalse:dropX1ia/failX1/nb-w5c5,lo5i9nfalse:dropX1ia/failX1/nb\
+-w5c5,lo5i9nfalse:dropX1ia/failX1/nb-w5c5,lo5i9nfalse:dropX1ia/failX1/nb-w5c5,\
+lo5i9nfalse:dropX1ia/failX1/nb-w5c5,lo5i9nfalse:dropX1ia/failX1/nb-w5c5,lo5i9n\
+false:dropX1ia/failX1/nb-w5c5,lo5i9nfalse:dropX1ia/failX1/nb-w5c5,lo5i9nfalse:\
+dropX1ia/failX1/nb-w5c5,lo5i9nfalse:dropX1ia/failX1/nb-w5c5,lo5i9nfalse:dropX1\
+ia/failX1/nb-w5c5,lo5i9nfalse:dropX1ia/failX1/nb-w5c5 (581563 ms)
+NOTE 7: tier 1 certifies, r3z fails
+7;aut3=true;T1=true;R3Z=false;lo5i9nfalse:dropX1ia/failX1/nb-w5c5,lo5i9nfalse:\
+dropX1ia/failX1/nb-w5c5,lo5i9nfalse:dropX1ia/failX1/nb-w5c5,lo5i9nfalse:dropX1\
+ia/failX1/nb-w5c5,lo5i9nfalse:dropX1ia/failX1/nb-w5c5,lo5i9nfalse:dropX1ia/fai\
+lX1/nb-w5c5,lo5i9nfalse:dropX1ia/failX1/nb-w5c5,lo5i9nfalse:dropX1ia/failX1/nb\
+-w5c5,lo5i9nfalse:dropX1ia/failX1/nb-w5c5,lo5i9nfalse:dropX1ia/failX1/nb-w5c5,\
+lo5i9nfalse:dropX1ia/failX1/nb-w5c5,lo5i9nfalse:dropX1ia/failX1/nb-w5c5,lo5i9n\
+false:dropX1ia/failX1/nb-w5c5,lo5i9nfalse:dropX1ia/failX1/nb-w5c5,lo5i9nfalse:\
+dropX1ia/failX1/nb-w5c5,lo5i9nfalse:dropX1ia/failX1/nb-w5c5,lo5i9nfalse:dropX1\
+ia/failX1/nb-w5c5,lo5i9nfalse:dropX1ia/failX1/nb-w5c5 (634437 ms)
+NOTE 8: tier 1 certifies, r3z fails
+8;aut3=true;T1=true;R3Z=false;lo5i9nfalse:dropX1ia/failX1/nb-w5c5,lo5i9nfalse:\
+dropX1ia/failX1/nb-w5c5,lo5i9nfalse:dropX1ia/failX1/nb-w5c5,lo5i9nfalse:dropX1\
+ia/failX1/nb-w5c5,lo5i9nfalse:dropX1ia/failX1/nb-w5c5,lo5i9nfalse:dropX1ia/fai\
+lX1/nb-w5c5,lo5i9nfalse:dropX1ia/failX1/nb-w5c5,lo5i9nfalse:dropX1ia/failX1/nb\
+-w5c5,lo5i9nfalse:dropX1ia/failX1/nb-w5c5,lo5i9nfalse:dropX1ia/failX1/nb-w5c5,\
+lo5i9nfalse:dropX1ia/failX1/nb-w5c5,lo5i9nfalse:dropX1ia/failX1/nb-w5c5,lo5i9n\
+false:dropX1ia/failX1/nb-w5c5,lo5i9nfalse:dropX1ia/failX1/nb-w5c5,lo5i9nfalse:\
+dropX1ia/failX1/nb-w5c5,lo5i9nfalse:dropX1ia/failX1/nb-w5c5,lo5i9nfalse:dropX1\
+ia/failX1/nb-w5c5,lo5i9nfalse:dropX1ia/failX1/nb-w5c5 (694559 ms)
+# samples 8: tier 1 complete 7, R3Z 3, mismatches 0
+# reasons: [ [ "", 72 ], [ "D", 19 ], [ "F", 6 ], [ "F^O1Z", 6 ], 
+  [ "GC3t", 100 ], [ "GCnc", 17 ], [ "Mov1", 196 ], [ "VD2", 492 ], 
+  [ "VE3", 12 ], [ "X1ia", 150 ], [ "iiiF", 202 ], [ "iiiO", 59 ], 
+  [ "kO1", 47 ], [ "kPhi", 66 ], [ "kst0", 384 ], [ "rank", 112 ], 
+  [ "rk", 180 ], [ "type", 20 ] ]
+# done (694560 ms)

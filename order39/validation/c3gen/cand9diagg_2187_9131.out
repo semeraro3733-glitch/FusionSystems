@@ -1,0 +1,40 @@
+# parent 2187#9131: d = 5, m = 15, n = 2, |G_M| = 7776 (2296 ms)
+# 45 upper candidates: [ [ "V", 13 ], [ "dep", 32 ] ] (4844 ms)
+# 108 classes of x of order 3 (k distribution 
+[ [ 0, 2 ], [ 2, 6 ], [ 3, 94 ], [ 4, 6 ] ], big 0), 
+1399 distinct lower candidates: 
+[ [ "V", 36 ], [ "dep", 643 ], [ "rank", 720 ] ] (43206 ms)
+# dep upper: [ [ [ 243, 9, true, "3^2" ], 31 ], [ [ 729, 3, true, "C3" ], 1 ] 
+ ]
+# dep lower: [ [ [ 81, 9, false, "3^2" ], 570 ], 
+  [ [ 81, 27, true, "3^3" ], 16 ], [ [ 243, 3, false, "C3" ], 27 ], 
+  [ [ 243, 9, true, "3^2" ], 26 ], [ [ 729, 3, true, "C3" ], 4 ] ]
+# done (43207 ms)
+S1 cand 189 a |E|=3^7 idx 3 |S:NE| 3 t1  r3 [ "drop", "kst" 
+ ] chain Z30<F2+<Z3+<O15+<Z27+ kst full,t1i,t1ip inv Z3 F2 O1Z3 ab false exp 9
+S2 cand 183 a |E|=3^7 idx 3 |S:NE| 3 t1  r3 [ "drop", "kst" 
+ ] chain Z30<F2+<Z3+<O15+<Z27+ kst full,t1i,t1ip inv Z3 F2 O1Z3 ab false exp 9
+S3 cand 185 a |E|=3^7 idx 3 |S:NE| 3 t1  r3 [ "drop", "kst" 
+ ] chain Z30<F2+<Z3+<O15+<Z27+ kst full,t1i,t1ip inv Z3 F2 O1Z3 ab false exp 9
+S4 cand 166 a |E|=3^7 idx 3 |S:NE| 3 t1  r3 [ "drop", "kst" 
+ ] chain Z30<F2+<Z3+<O15+<Z27+ kst full,t1i,t1ip inv Z3 F2 O1Z3 ab false exp 9
+S5 cand 184 a |E|=3^7 idx 3 |S:NE| 3 t1  r3 [ "drop", "kst" 
+ ] chain Z30<F2+<Z3+<O15+<Z27+ kst full,t1i,t1ip inv Z3 F2 O1Z3 ab false exp 9
+S6 cand 188 a |E|=3^7 idx 3 |S:NE| 3 t1  r3 [ "drop", "kst" 
+ ] chain Z30<F2+<Z3+<O15+<Z27+ kst full,t1i,t1ip inv Z3 F2 O1Z3 ab false exp 9
+S7 cand 170 a |E|=3^7 idx 3 |S:NE| 3 t1  r3 [ "drop", "kst" 
+ ] chain D20<Z31+<F2+<O1Z3+<O15+<Z27+ kst full,t1i,t1ip inv Z4 F2 O1Z
+3 ab false exp 9
+S8 cand 362 l |E|=3^6 idx 9 |S:NE| 3 t1  r3 [ "ok", "X1/nb0", "3^2" 
+ ] chain D0<F1+<O1Z5-<Z6+ kst  inv Z6 F1 O1Z5 ab true exp 9
+S8 cand 428 l |E|=3^6 idx 9 |S:NE| 3 t1  r3 [ "ok", "X1/nb0", "3^2" 
+ ] chain D0<F1+<O1Z5-<Z6+ kst  inv Z6 F1 O1Z5 ab true exp 9
+S9 cand 182 a |E|=3^7 idx 3 |S:NE| 3 t1  r3 [ "drop", "kst" 
+ ] chain Z30<F2+<Z3+<O15+<Z27+ kst full,t1i,t1ip inv Z3 F2 O1Z3 ab false exp 9
+S10 cand 170 a |E|=3^7 idx 3 |S:NE| 3 t1  r3 [ "drop", "kst" 
+ ] chain Z30<F2+<Z3+<O15+<Z27+ kst full,t1i,t1ip inv Z3 F2 O1Z3 ab false exp 9
+S11 cand 169 a |E|=3^7 idx 3 |S:NE| 3 t1  r3 [ "drop", "kst" 
+ ] chain Z30<F2+<Z3+<O15+<Z27+ kst full,t1i,t1ip inv Z3 F2 O1Z3 ab false exp 9
+S12 cand 169 a |E|=3^7 idx 3 |S:NE| 3 t1  r3 [ "drop", "kst" 
+ ] chain Z30<F2+<Z3+<O15+<Z27+ kst full,t1i,t1ip inv Z3 F2 O1Z3 ab false exp 9
+# done
