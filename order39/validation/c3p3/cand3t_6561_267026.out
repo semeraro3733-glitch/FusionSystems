@@ -1,0 +1,38 @@
+# parent 6561#267026: d = 4, m = 11, n = 5, |G_M| = 486, |Aut(Q)| = 
+86093442, kernel of Aut(Q) -> G_M a 3-group: true (285 ms)
+# 17 upper candidates: [ [ "V", 3 ], [ "dep", 14 ] ] (1953 ms)
+# 104 classes of x of order 3 (k distribution 
+[ [ 0, 8 ], [ 2, 24 ], [ 3, 72 ] ], big 0), 52 distinct lower candidates: 
+[ [ "dep", 13 ], [ "rank", 36 ], [ "type", 3 ] ] (3449 ms)
+# dep upper: [ [ [ 243, 27, true, "3^3" ], 4 ], 
+  [ [ 729, 9, true, "3^2" ], 5 ], [ [ 2187, 3, true, "C3" ], 5 ] ]
+# dep lower: [ [ [ 2187, 3, true, "C3" ], 13 ] ]
+1;ord3p=1;detok=true;T1=true;R3Z=true; (13496 ms)
+2;ord3p=1;detok=true;T1=true;R3Z=true; (24138 ms)
+3;ord3p=1;detok=true;T1=true;R3Z=true; (37448 ms)
+4;ord3p=1;detok=true;T1=true;R3Z=true; (53534 ms)
+5;ord3p=1;detok=true;T1=true;R3Z=true; (68682 ms)
+6;ord3p=1;detok=true;T1=true;R3Z=true; (81572 ms)
+7;ord3p=1;detok=true;T1=true;R3Z=true; (95955 ms)
+8;ord3p=1;detok=true;T1=true;R3Z=true; (111451 ms)
+9;ord3p=1;detok=true;T1=true;R3Z=true; (123074 ms)
+10;ord3p=1;detok=true;T1=true;R3Z=true; (138328 ms)
+11;ord3p=1;detok=true;T1=true;R3Z=true; (144011 ms)
+12;ord3p=1;detok=true;T1=true;R3Z=true; (158999 ms)
+13;ord3p=1;detok=true;T1=true;R3Z=true; (172919 ms)
+14;ord3p=1;detok=true;T1=true;R3Z=true; (184298 ms)
+15;ord3p=1;detok=true;T1=true;R3Z=true; (195572 ms)
+16;ord3p=1;detok=true;T1=true;R3Z=true; (206377 ms)
+17;ord3p=1;detok=true;T1=true;R3Z=true; (217326 ms)
+18;ord3p=1;detok=true;T1=true;R3Z=true; (223728 ms)
+19;ord3p=1;detok=true;T1=true;R3Z=true; (238792 ms)
+20;ord3p=1;detok=true;T1=true;R3Z=true; (254613 ms)
+# GLT checks in S: admissible 0, not admissible 0 (listed signature anyway: 
+0), A5 checks 0
+# samples 20: tier 1 complete 20, R3Z 20, mismatches 
+0, |Aut(S)| checks of ord3p and detok 20, X2 rank checks 
+0, X2m chains checked in S 0, kO1F verdicts checked in S 
+973, quadratic tests checked in S 529
+# reasons: [ [ "GCo", 180 ], [ "VD2", 60 ], [ "kO1", 2 ], [ "kO1F", 973 ], 
+  [ "kQ", 529 ], [ "rank", 108 ], [ "type", 6 ] ]
+# done (254613 ms)
