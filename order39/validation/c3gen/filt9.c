@@ -1,6 +1,9 @@
 /* Driver for tier 1 of the generic filter (filt9.h), 8 December 2026.
      filt9 -v cand9_<o>_<p>.dat cand9_<o>_<p>.smp   compare with the GAP prototype on its samples
-     filt9 -r cand9_<o>_<p>.dat N SEED [AUT3]        N random U (aut3 = AUT3, default 1): tier-1 statistics and time
+     filt9 -r cand9_<o>_<p>.dat N SEED [ORD3P]       N random U (ORD3P = the 3'-part of |Aut(S)|, default 1 = Aut(S)
+                                                   a 3-group, 0 = unknown): tier-1 statistics and time;
+                                                   the sample field after k is ORD3P, with a suffix "d" if
+                                                   Stab_{G_M}(U) has determinant 1 on M/U (Lemma X2d)
    cc -O2 -march=native -o filt9 filt9.c */
 #include <time.h>
 #include "filt9.h"
@@ -23,10 +26,12 @@ int main(int argc, char **argv) {
             buf[w] = 0; }
         nexttok = strtok(buf, " \n");
         while (nexttok) {
-            char *pd; int k, aut3, nt, nc, i, allok = 1; uctx u;
+            char *pd, *ot, *rp; int k, aut3, detok, refl, nt, nc, i, allok = 1; uctx u;
             if (strcmp(nexttok, "S")) { nexttok = strtok(NULL, " \n"); continue; }
             nl++;
-            k = atoi(strtok(NULL, " \n")); aut3 = atoi(strtok(NULL, " \n")); pd = strtok(NULL, " \n"); nt = atoi(strtok(NULL, " \n"));
+            k = atoi(strtok(NULL, " \n")); ot = strtok(NULL, " \n"); aut3 = atoi(ot); detok = strchr(ot, 'd') != NULL;   /* "<ord3p>[d][r<refl>]" */
+            rp = strchr(ot, 'r'); refl = rp ? atoi(rp + 1) : 15;
+            pd = strtok(NULL, " \n"); nt = atoi(strtok(NULL, " \n"));
             if ((int)strlen(pd) != 2 * F9m) { fprintf(stderr, "bad P\n"); return 1; }
             u.p[0].h = u.p[0].l = u.p[1].h = u.p[1].l = 0;
             for (i = 0; i < F9m; i++) { v3set(&u.p[0], i, pd[2 * i] - '0'); v3set(&u.p[1], i, pd[2 * i + 1] - '0'); }
@@ -35,7 +40,7 @@ int main(int argc, char **argv) {
             for (i = 0; i < nc; i++) {
                 char *t = strtok(NULL, " \n"), *a, *b, rs[32]; int gid; verdict v;
                 gid = atoi(t); a = strchr(t, ':') + 1; b = strchr(a, ':'); *b = 0; b++;
-                v = tier1(&F9C[cid[i]], &u, aut3);
+                v = tier1(&F9C[cid[i]], &u, aut3, detok, refl);
                 reasonstr(v, rs);
                 ncand++;
                 if (gid != cid[i] || strcmp(a, VS[v.v]) ||
@@ -74,7 +79,7 @@ int main(int argc, char **argv) {
             nc = f9_cands(&u, cid);
             if (nc < 0) { fprintf(stderr, "big x\n"); return 1; }
             for (i = 0; i < nc; i++) {
-                verdict v = tier1(&F9C[cid[i]], &u, aut3);
+                verdict v = tier1(&F9C[cid[i]], &u, aut3, 0, 15);
                 whyc[v.why]++; ncand++;
                 if (v.v == V_RES) { allok = 0; nres++; rescnt[cid[i]]++; }
             }
@@ -88,7 +93,7 @@ int main(int argc, char **argv) {
         if (wf) fclose(wf);
         printf("%d#%d: %ld random U (aut3 = %d): %ld complete in tier 1 (%.4f), %.1f candidates per U, %ld residual candidates, %.2f us per U\n",
                F9pord, F9pid, N, aut3, nok, (double)nok / N, (double)ncand / N, nres, 1e6 * (double)(clock() - c0) / CLOCKS_PER_SEC / N);
-        { static const char *nm[] = { "Udrop", "Ucert", "rk", "nc", "kPhi", "kO1", "O1Z", "Z", "verb", "verbO", "iiiO", "iiiZ", "iiiV", "Mov1", "GCnc", "GCc", "GC3", "GC3t", "X1i", "X1ia", "res" };
+        { static const char *nm[] = { "Udrop", "Ucert", "rk", "nc", "kPhi", "kO1", "O1Z", "Z", "verb", "verbO", "iiiO", "iiiZ", "iiiV", "Mov1", "GCnc", "GCc", "GC3", "GC3t", "X1i", "X1ia", "GCo", "X2c", "X2d", "X2n", "X1ib", "X2e", "X2m", "res" };
           for (i = 0; i <= R_NONE; i++) if (whyc[i]) printf("  %s %ld", nm[i], whyc[i]);
           printf("\n"); }
         if (hist) {   /* the residual candidates, most frequent first */

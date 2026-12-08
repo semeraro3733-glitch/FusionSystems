@@ -1,0 +1,129 @@
+# parent 2187#6490: d = 4, m = 10, n = 3, |G_M| = 236196, |Aut(Q)| = 
+172186884, kernel of Aut(Q) -> G_M a 3-group: true (582 ms)
+# 17 upper candidates: [ [ "V", 9 ], [ "dep", 8 ] ] (1829 ms)
+# 62 classes of x of order 3 (k distribution 
+[ [ 1, 14 ], [ 2, 12 ], [ 3, 36 ] ], big 0), 102 distinct lower candidates: 
+[ [ "V", 9 ], [ "dep", 87 ], [ "type", 6 ] ] (9554 ms)
+# dep upper: [ [ [ 243, 9, true, "3^2" ], 4 ], [ [ 729, 3, true, "C3" ], 4 ] ]
+# dep lower: [ [ [ 81, 9, false, "3^2" ], 27 ], 
+  [ [ 81, 27, true, "3^3" ], 4 ], [ [ 81, 27, true, "3^{1+2}_+" ], 9 ], 
+  [ [ 243, 3, false, "C3" ], 27 ], [ [ 243, 9, true, "3^2" ], 16 ], 
+  [ [ 729, 3, true, "C3" ], 4 ] ]
+1;ord3p=1;detok=true;T1=true;R3Z=true; (15984 ms)
+2;ord3p=1;detok=true;T1=true;R3Z=true; (21675 ms)
+3;ord3p=1;detok=true;T1=true;R3Z=true; (28186 ms)
+4;ord3p=1;detok=true;T1=true;R3Z=true; (33533 ms)
+5;ord3p=1;detok=true;T1=true;R3Z=true; (39224 ms)
+6;ord3p=1;detok=true;T1=true;R3Z=true; (44718 ms)
+7;ord3p=1;detok=true;T1=true;R3Z=true; (49547 ms)
+8;ord3p=1;detok=true;T1=true;R3Z=true; (54840 ms)
+9;ord3p=1;detok=true;T1=true;R3Z=true; (60805 ms)
+10;ord3p=1;detok=true;T1=true;R3Z=true; (66061 ms)
+11;ord3p=1;detok=true;T1=true;R3Z=true; (72011 ms)
+12;ord3p=4;detok=false;T1=true;R3Z=true; (509816 ms)
+13;ord3p=1;detok=true;T1=true;R3Z=true; (514692 ms)
+14;ord3p=1;detok=true;T1=true;R3Z=true; (519935 ms)
+15;ord3p=1;detok=true;T1=true;R3Z=true; (524648 ms)
+16;ord3p=1;detok=true;T1=true;R3Z=true; (529863 ms)
+17;ord3p=1;detok=true;T1=true;R3Z=true; (535141 ms)
+18;ord3p=1;detok=true;T1=true;R3Z=true; (539161 ms)
+19;ord3p=1;detok=true;T1=true;R3Z=true; (543938 ms)
+20;ord3p=1;detok=true;T1=true;R3Z=true; (549087 ms)
+21;ord3p=1;detok=true;T1=true;R3Z=true; (553550 ms)
+22;ord3p=1;detok=true;T1=true;R3Z=true; (557877 ms)
+23;ord3p=1;detok=true;T1=true;R3Z=true; (561838 ms)
+24;ord3p=1;detok=true;T1=true;R3Z=true; (566049 ms)
+25;ord3p=1;detok=true;T1=true;R3Z=true; (571158 ms)
+26;ord3p=1;detok=true;T1=true;R3Z=true; (576301 ms)
+27;ord3p=1;detok=true;T1=true;R3Z=true; (581264 ms)
+28;ord3p=1;detok=true;T1=true;R3Z=true; (585891 ms)
+29;ord3p=2;detok=true;T1=true;R3Z=true; (590418 ms)
+30;ord3p=2;detok=true;T1=true;R3Z=true; (595544 ms)
+MISMATCH [ 31, " refl ", 2, " but enum9 ", 1 ]
+31;ord3p=
+2
+ ;detok=false;T1=false;R3Z=true;uo8i3ntrue:res/dropkst,uo8i3ntrue:res/dropkst,u\
+o8i3ntrue:res/dropkst,ao8i3ntrue:res/dropkst,ao8i3ntrue:res/dropkst,ao8i3ntrue\
+:res/dropkst,ao8i3ntrue:res/dropkst,ao8i3ntrue:res/dropkst,ao8i3ntrue:res/drop\
+kst,lo8i3ntrue:res/dropkst,ao8i3ntrue:res/dropkst,ao8i3ntrue:res/dropkst,ao8i3\
+ntrue:res/dropkst,lo8i3ntrue:res/dropkst,ao8i3ntrue:res/dropkst,ao8i3ntrue:res\
+/dropkst,ao8i3ntrue:res/dropkst,lo8i3ntrue:res/dropkst,ao8i3ntrue:res/dropkst,\
+ao8i3ntrue:res/dropkst,ao8i3ntrue:res/dropkst,ao8i3ntrue:res/dropkst,ao8i3ntru\
+e:res/dropkst,ao8i3ntrue:res/dropkst,ao8i3ntrue:res/dropkst,ao8i3ntrue:res/dro\
+pkst,ao8i3ntrue:res/dropkst,lo8i3ntrue:res/dropkst,ao8i3ntrue:res/dropkst,ao8i\
+3ntrue:res/dropkst,ao8i3ntrue:res/dropkst,lo8i3ntrue:res/dropkst,ao8i3ntrue:re\
+s/dropkst,ao8i3ntrue:res/dropkst,ao8i3ntrue:res/dropkst,lo8i3ntrue:res/dropkst\
+,ao8i3ntrue:res/dropkst,ao8i3ntrue:res/dropkst,ao8i3ntrue:res/dropkst,ao8i3ntr\
+ue:res/dropkst,ao8i3ntrue:res/dropkst,ao8i3ntrue:res/dropkst,ao8i3ntrue:res/dr\
+opkst,ao8i3ntrue:res/dropkst,ao8i3ntrue:res/dropkst (615994 ms)
+32;ord3p=
+4
+ ;detok=false;T1=false;R3Z=true;uo8i3ntrue:res/dropkst,uo8i3ntrue:res/dropkst,u\
+o8i3ntrue:res/dropkst,ao8i3ntrue:res/dropkst,ao8i3ntrue:res/dropkst,ao8i3ntrue\
+:res/dropkst,ao8i3ntrue:res/dropkst,ao8i3ntrue:res/dropkst,ao8i3ntrue:res/drop\
+kst,lo8i3ntrue:res/dropkst,ao8i3ntrue:res/dropkst,ao8i3ntrue:res/dropkst,ao8i3\
+ntrue:res/dropkst,lo8i3ntrue:res/dropkst,ao8i3ntrue:res/dropkst,ao8i3ntrue:res\
+/dropkst,ao8i3ntrue:res/dropkst,lo8i3ntrue:res/dropkst,ao8i3ntrue:res/dropkst,\
+ao8i3ntrue:res/dropkst,ao8i3ntrue:res/dropkst,ao8i3ntrue:res/dropkst,ao8i3ntru\
+e:res/dropkst,ao8i3ntrue:res/dropkst,ao8i3ntrue:res/dropkst,ao8i3ntrue:res/dro\
+pkst,ao8i3ntrue:res/dropkst,lo8i3ntrue:res/dropkst,ao8i3ntrue:res/dropkst,ao8i\
+3ntrue:res/dropkst,ao8i3ntrue:res/dropkst,lo8i3ntrue:res/dropkst,ao8i3ntrue:re\
+s/dropkst,ao8i3ntrue:res/dropkst,ao8i3ntrue:res/dropkst,lo8i3ntrue:res/dropkst\
+,ao8i3ntrue:res/dropkst,ao8i3ntrue:res/dropkst,ao8i3ntrue:res/dropkst,ao8i3ntr\
+ue:res/dropkst,ao8i3ntrue:res/dropkst,ao8i3ntrue:res/dropkst,ao8i3ntrue:res/dr\
+opkst,ao8i3ntrue:res/dropkst,ao8i3ntrue:res/dropkst,lo7i3nfalse:res/dropkst,ao\
+7i3nfalse:res/dropkst,ao7i3nfalse:res/dropkst,ao7i3nfalse:res/dropkst,lo7i3nfa\
+lse:res/dropkst,ao7i3nfalse:res/dropkst,ao7i3nfalse:res/dropkst,ao7i3nfalse:re\
+s/dropkst,lo7i3nfalse:res/dropkst,ao7i3nfalse:res/dropkst,ao7i3nfalse:res/drop\
+kst,ao7i3nfalse:res/dropkst,lo7i3nfalse:res/dropkst,ao7i3nfalse:res/dropkst,ao\
+7i3nfalse:res/dropkst,ao7i3nfalse:res/dropkst,lo7i3nfalse:res/dropkst,ao7i3nfa\
+lse:res/dropkst,ao7i3nfalse:res/dropkst,ao7i3nfalse:res/dropkst,lo7i3nfalse:re\
+s/dropkst,ao7i3nfalse:res/dropkst,ao7i3nfalse:res/dropkst,ao7i3nfalse:res/drop\
+kst (666305 ms)
+MISMATCH [ 33, " refl ", 13, " but enum9 ", 14 ]
+33;ord3p=
+2
+ ;detok=false;T1=false;R3Z=true;lo7i3nfalse:res/dropkst,ao7i3nfalse:res/dropkst\
+,ao7i3nfalse:res/dropkst,ao7i3nfalse:res/dropkst,lo7i3nfalse:res/dropkst,ao7i3\
+nfalse:res/dropkst,ao7i3nfalse:res/dropkst,ao7i3nfalse:res/dropkst,lo7i3nfalse\
+:res/dropkst,ao7i3nfalse:res/dropkst,ao7i3nfalse:res/dropkst,ao7i3nfalse:res/d\
+ropkst,lo7i3nfalse:res/dropkst,ao7i3nfalse:res/dropkst,ao7i3nfalse:res/dropkst\
+,ao7i3nfalse:res/dropkst,lo7i3nfalse:res/dropkst,ao7i3nfalse:res/dropkst,ao7i3\
+nfalse:res/dropkst,ao7i3nfalse:res/dropkst,lo7i3nfalse:res/dropkst,ao7i3nfalse\
+:res/dropkst,ao7i3nfalse:res/dropkst,ao7i3nfalse:res/dropkst (673633 ms)
+34;ord3p=1;detok=true;T1=true;R3Z=true; (681975 ms)
+MISMATCH [ 35, " refl ", 13, " but enum9 ", 14 ]
+35;ord3p=2;detok=false;T1=true;R3Z=true; (686445 ms)
+36;ord3p=1;detok=true;T1=true;R3Z=true; (705719 ms)
+37;ord3p=1;detok=true;T1=true;R3Z=true; (725097 ms)
+38;ord3p=2;detok=false;T1=true;R3Z=true; (728993 ms)
+MISMATCH [ 39, " refl ", 13, " but enum9 ", 14 ]
+39;ord3p=2;detok=false;T1=true;R3Z=true; (733236 ms)
+40;ord3p=2;detok=false;T1=true;R3Z=true; (737536 ms)
+41;ord3p=2;detok=false;T1=true;R3Z=true; (740739 ms)
+42;ord3p=2;detok=false;T1=true;R3Z=true; (745336 ms)
+43;ord3p=2;detok=false;T1=true;R3Z=true; (748468 ms)
+44;ord3p=2;detok=false;T1=true;R3Z=true; (752385 ms)
+45;ord3p=2;detok=false;T1=true;R3Z=true; (756658 ms)
+46;ord3p=2;detok=false;T1=true;R3Z=true; (760330 ms)
+47;ord3p=2;detok=false;T1=true;R3Z=true; (764252 ms)
+48;ord3p=2;detok=false;T1=true;R3Z=true; (767414 ms)
+49;ord3p=2;detok=false;T1=true;R3Z=true; (771022 ms)
+50;ord3p=2;detok=false;T1=true;R3Z=true; (774903 ms)
+51;ord3p=2;detok=false;T1=true;R3Z=true; (778525 ms)
+52;ord3p=2;detok=false;T1=true;R3Z=true; (782773 ms)
+53;ord3p=2;detok=false;T1=true;R3Z=true; (786435 ms)
+54;ord3p=2;detok=false;T1=true;R3Z=true; (790058 ms)
+55;ord3p=2;detok=false;T1=true;R3Z=true; (794354 ms)
+56;ord3p=2;detok=false;T1=true;R3Z=true; (798306 ms)
+57;ord3p=2;detok=false;T1=true;R3Z=true; (802068 ms)
+58;ord3p=2;detok=false;T1=true;R3Z=true; (805599 ms)
+59;ord3p=2;detok=false;T1=true;R3Z=true; (809658 ms)
+# samples 59: tier 1 complete 56, R3Z 59, mismatches 
+4, |Aut(S)| checks of ord3p and detok 59, X2 rank checks 
+1200, Aut(S) checks of the reflection lines 59
+# reasons: [ [ "", 138 ], [ "D", 3 ], [ "D^O1Z", 297 ], [ "GC3", 117 ], 
+  [ "GC3t", 19 ], [ "GCo", 2686 ], [ "Mov1", 2261 ], [ "VD2", 531 ], 
+  [ "X1i", 104 ], [ "X2e", 1062 ], [ "iiiF", 6 ], [ "kO1", 3 ], 
+  [ "kPhi", 516 ] ]
+# done (809660 ms)

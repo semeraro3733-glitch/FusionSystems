@@ -1,0 +1,3 @@
+2187#9094: m = 16, n = 3, F = 12, KER3 = 1, K3P = 1, 211 nodes, expected 8428 orbits
+2187#9094 nodes 1..211: orbits 8428, points mod T 651321, aut3 2858, det 1 on Z (not aut3) 3617; tested 8428 (aut3 2858): complete in tier 1 7754, residual 674 (aut3 55), 79.7 distinct candidates per U (584.0 repeats), 144.6 us per U; reasons Ucert 318702 kPhi 216788 kO1 657 O1Z 10751 verb 26553 verbO 3788 iiiO 410 iiiV 1922 Mov1 231 GC3t 10 X1i 405 X1ia 407 GCo 89589 X2d 142 X1ib 57 res 980 (1.2 s)
+COUNT OK: all 211 nodes, 8428 orbits, expected 8428

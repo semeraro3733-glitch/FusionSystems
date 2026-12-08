@@ -1,0 +1,3 @@
+2187#5887: m = 10, n = 3, F = 14, KER3 = 1, K3P = 1, 3 nodes, expected 138 orbits
+2187#5887 nodes 1..3: orbits 138, points mod T 9477, aut3 21, det 1 on Z (not aut3) 17, A_Z known 138 (no reflection 38); tested 138 (aut3 21): complete in tier 1 138, residual 0 (aut3 0), 9.8 distinct candidates per U (77.9 repeats), 120.6 us per U; reasons Ucert 519 kPhi 134 kO1 48 O1Z 329 verb 14 verbO 30 Mov1 148 GC3t 1 GCo 127 X2d 1 X2e 2 X2m 2 (0.0 s)
+COUNT OK: all 3 nodes, 138 orbits, expected 138

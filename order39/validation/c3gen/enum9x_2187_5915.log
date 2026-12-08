@@ -1,0 +1,3 @@
+2187#5915: m = 11, n = 4, F = 14, KER3 = 1, K3P = 1, 9 nodes, expected 4663 orbits
+2187#5915 nodes 1..9: orbits 4663, points mod T 583929, aut3 2571, det 1 on Z (not aut3) 1157; tested 4663 (aut3 2571): complete in tier 1 4214, residual 449 (aut3 65), 25.4 distinct candidates per U (148.2 repeats), 243.4 us per U; reasons Ucert 3660 rk 1428 kPhi 47038 kO1 7406 O1Z 5907 verb 188 verbO 1522 iiiO 1506 iiiV 1840 Mov1 28282 GC3t 452 X1i 4 X1ia 1072 GCo 17082 X2d 160 res 729 (1.1 s)
+COUNT OK: all 9 nodes, 4663 orbits, expected 4663

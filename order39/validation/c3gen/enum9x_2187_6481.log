@@ -1,0 +1,3 @@
+2187#6481: m = 11, n = 4, F = 14, KER3 = 1, K3P = 1, 8 nodes, expected 11854 orbits
+2187#6481 nodes 1..8: orbits 11854, points mod T 944784, aut3 10223, det 1 on Z (not aut3) 263; tested 11854 (aut3 10223): complete in tier 1 11062, residual 792 (aut3 4), 99.4 distinct candidates per U (186.9 repeats), 157.1 us per U; reasons Udrop 267643 Ucert 526551 rk 27 kPhi 92126 kO1 12970 verb 5167 verbO 14405 iiiO 15 iiiV 19174 Mov1 55321 GC3t 5588 X1i 118 X1ia 3340 GCo 173786 X2c 138 X2d 202 X2n 47 X1ib 364 res 1596 (1.9 s)
+COUNT OK: all 8 nodes, 11854 orbits, expected 11854

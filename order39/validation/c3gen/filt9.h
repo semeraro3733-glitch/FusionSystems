@@ -58,15 +58,16 @@ typedef struct { int name, inM, nWm, nWO; v3 *Wm, *WO; } verb_t;
 /* X1 by line invariants (T = 3^2): per line, the U-independent invariants and the data for E/Phi(E), Omega_1(Z(E)), Z(E) */
 typedef struct { int inv0[6], s, zd0, ndl, q; v3 *NF, *TI, *MT, *DL, *GY, *NY; } line_t;
 typedef struct {
-    int status, normal, idx, Tab, Tcyc, safe, r, gam, ec, zbar, zphi, om, kO, nF, nverb, nk2, nkp, nkz, nln, x1u;
+    int status, normal, idx, Tab, Tcyc, safe, r, gam, ec, zbar, zphi, om, kO, nF, nverb, nk2, nkp, nkz, nln, x1u, ny, lq;
     line_t LN[4];
     v3 *F, *GC, *EC, *GZ, *GO, *KO, *GQ, *K2, *MU, *KP;
+    v3 *YT, *YM;   /* Lemma X2 (T = C3, ny = 1): tau - 1 on Omega_1(Z(Eb)) (om vectors of length om), M-parts of [w^, tau^] on its kernel */
     v3 *KG, *KT, *KM;   /* chain test kO1: nkz blocks of r (KG, length om), om (KT, length om), om (KM, M-vectors) */   /* KP: nkp blocks of r M-vectors (Burnside test) */   /* GC: gam*r M-vectors, block j of row i at i*r+j, likewise GZ, GO; GQ kO*d */
     verb_t verb[NVERB];
 } cand_t;
 typedef struct { int key, id; } tabent;
 typedef struct { int k, big; v3 cube; v3 Ib[64]; int nt[3]; tabent *t[3]; } xrec;
-static int F9m, F9n, F9d, F9ncu, F9ncl, F9nx, F9ndm, F9pord, F9pid;
+static int F9m, F9n, F9d, F9ncu, F9ncl, F9nx, F9ndm, F9pord, F9pid, F9e9 = 1;   /* F9e9: Q may have a C9 quotient (header field 10; 1 if absent) */
 static cand_t *F9C; static xrec *F9X; static v3 F9DM[64];
 
 static v3 parsevec(const char *s) { v3 x = { 0, 0 }; int i; for (i = 0; s[i]; i++) v3set(&x, i, s[i] - '0'); return x; }
@@ -90,7 +91,7 @@ static void f9_load(const char *fn) {
     FILE *f = fopen(fn, "r"); char *s; int i, j, id, cod;
     if (!f) { perror(fn); exit(1); }
     s = nextline(f);
-    if (sscanf(s, "H %d %d %d %d %d %d %d %d %d", &F9pord, &F9pid, &F9m, &F9n, &F9d, &F9ncu, &F9ncl, &F9nx, &F9ndm) != 9) { fprintf(stderr, "filt9: bad header\n"); exit(1); }
+    if (sscanf(s, "H %d %d %d %d %d %d %d %d %d %d", &F9pord, &F9pid, &F9m, &F9n, &F9d, &F9ncu, &F9ncl, &F9nx, &F9ndm, &F9e9) < 9) { fprintf(stderr, "filt9: bad header\n"); exit(1); }
     readvecs(f, "DM", F9ndm, 1, F9m, F9DM);
     F9C = calloc(F9ncu + F9ncl, sizeof(cand_t));
     for (i = 0; i < F9ncu + F9ncl; i++) {
@@ -98,8 +99,10 @@ static void f9_load(const char *fn) {
         s = nextline(f);
         if (sscanf(s, "C %d %d", &id, &c->status) != 2 || id != i) { fprintf(stderr, "filt9: bad candidate line %d\n", i); exit(1); }
         if (c->status != ST_DEP) continue;
-        if (sscanf(s, "C %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d", &id, &c->status, &c->normal, &c->idx, &c->Tab, &c->Tcyc, &c->safe,
-                   &c->r, &c->gam, &c->ec, &c->zbar, &c->zphi, &c->om, &c->kO, &c->nF, &c->nverb, &c->nk2, &c->nkp, &c->nkz, &c->nln, &c->x1u) != 21) { fprintf(stderr, "filt9: bad dep line %d\n", i); exit(1); }
+        { int nf = sscanf(s, "C %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d", &id, &c->status, &c->normal, &c->idx, &c->Tab, &c->Tcyc, &c->safe,
+                   &c->r, &c->gam, &c->ec, &c->zbar, &c->zphi, &c->om, &c->kO, &c->nF, &c->nverb, &c->nk2, &c->nkp, &c->nkz, &c->nln, &c->x1u, &c->ny, &c->lq);
+          if (nf == 21) c->ny = c->lq = 0;   /* data files before the X2 fields */
+          else if (nf != 23) { fprintf(stderr, "filt9: bad dep line %d\n", i); exit(1); } }
         if (c->nln != 0 && c->nln != 4) { fprintf(stderr, "filt9: candidate %d: %d lines\n", i, c->nln); exit(1); }
         if (c->nF + c->r > 64) { fprintf(stderr, "filt9: candidate %d: nF + r too large\n", i); exit(1); }
         if (2 * c->r + 2 + c->om > 64 || c->gam + 2 * c->r > 64 || c->nverb > NVERB) { fprintf(stderr, "filt9: candidate %d too large\n", i); exit(1); }
@@ -150,6 +153,7 @@ static void f9_load(const char *fn) {
             ln->GY = alloc3(ln->q * c->r); readvecs(f, "LG", ln->q, c->r, F9m, ln->GY);
             ln->NY = alloc3(ln->q); readvecs(f, "LY", ln->q, 1, F9m, ln->NY);
         }
+        if (c->ny) { c->YT = alloc3(c->om); readvecs(f, "YT", c->om, 1, c->om, c->YT); c->YM = alloc3(c->om); readvecs(f, "YM", c->om, 1, F9m, c->YM); }
     }
     F9X = calloc(F9nx, sizeof(xrec));
     for (i = 0; i < F9nx; i++) {
@@ -201,15 +205,30 @@ static v3 combo(v3 a, const v3 *X, int n) { v3 s = { 0, 0 }; int i; for (i = 0; 
 
 /* verdicts */
 enum { V_DROP = 0, V_CERT = 1, V_RES = 2 };
-enum { R_UDROP, R_UCERT, R_RK, R_NC, R_KPHI, R_KO1, R_O1Z, R_Z, R_VERB, R_VERBO, R_IIIO, R_IIIZ, R_IIIV, R_MOV1, R_GCNC, R_GCC, R_GC3, R_GC3T, R_X1I, R_X1IA, R_NONE };
+enum { R_UDROP, R_UCERT, R_RK, R_NC, R_KPHI, R_KO1, R_O1Z, R_Z, R_VERB, R_VERBO, R_IIIO, R_IIIZ, R_IIIV, R_MOV1, R_GCNC, R_GCC, R_GC3, R_GC3T, R_X1I, R_X1IA, R_GCO,
+       R_X2C, R_X2D, R_X2N, R_X1IB, R_X2E, R_X2M, R_NONE };
 typedef struct { int v, why, arg; } verdict;
 static int log3i(int x) { int k = 0; while (x > 1) { x /= 3; k++; } return k; }
-static verdict tier1(const cand_t *c, const uctx *u, int aut3) {
+/* GCo (E normal in S): by the classification of the groups with a strongly 3-embedded subgroup, N_{Out_F(E)}(T)
+   contains an element acting on T with order 4 (T = 3^2: A_6, L_3(4), M_11), 13 (T = 3^3: SL_2(27)) or 8
+   (T = 3^{1+2}_+: SU_3(3)); it extends to Aut_F(S), so that number divides |Aut(S)|_{3'} = ord3p.  Returns it. */
+static int gco_req(const cand_t *c) {
+    if (!c->normal || c->Tcyc) return 0;
+    if (c->idx == 9) return 4;
+    if (c->idx == 27) return c->Tab ? 13 : 8;
+    return 0;
+}
+/* ord3p: the 3'-part of |Aut(S)| (= of |Stab_{Aut(Q)}(U)|), or 0 if unknown (then only "Aut(S) is not a 3-group" is
+   known); Aut(S) is a 3-group iff ord3p = 1.  detok: every element of Stab_{G_M}(U) has determinant 1 on Z = M/U
+   (0 if not or unknown).  refl: the lines i of Z (bit i; 0: (1,0), 1: (0,1), 2: (1,1), 3: (1,2) in the coordinates
+   z = v P) that are the (-1)-eigenline of a reflection in the image A_Z of Stab_{G_M}(U) on Z (15 if unknown) */
+static verdict tier1(const cand_t *c, const uctx *u, long long ord3p, int detok, int refl) {
     verdict res = { V_RES, R_NONE, 0 };
     v3 A[64], Wk[64], L[64], EA[64];
-    int i, j, rkF, rC, rE, dO, dZ, w, rw[NVERB], iw[NVERB];
+    int i, j, rkF, rC, rE, dO, dZ, w, rw[NVERB], iw[NVERB], aut3 = (ord3p == 1);
     if (c->status == ST_DROP) { res.v = V_DROP; res.why = R_UDROP; return res; }
     if (c->status == ST_CERT) { res.v = V_CERT; res.why = R_UCERT; return res; }
+    if (ord3p > 0) { int q = gco_req(c); if (q && ord3p % q) { res.v = V_DROP; res.why = R_GCO; return res; } }
     rkF = pirank(u, c->F, c->nF);
     if (c->r + 2 - rkF < 2 * log3i(c->idx)) { res.v = V_DROP; res.why = R_RK; return res; }
     for (i = 0; i < c->gam; i++) A[i] = pirow(u, c->GC + i * c->r, c->r);
@@ -292,6 +311,55 @@ static verdict tier1(const cand_t *c, const uctx *u, int aut3) {
             }
         }
     }
+    /* Lemma X2 (T = C3, notes.md 2.4): tau acts on W = Omega_1(Z(E)) as a transvection (rank (tau - 1) on W =
+       dO - nJ + rO = 1, J = W(U) cap ker YT, rO = rank pi_U(J YM)) with centre c.  X2c: c not in Z (dO - nJ = 1).
+       X2d (E normal): c in Z, det = 1 on Z for Stab_{G_M}(U).  X2n (E not normal, |Q:Eb| = 9, aut3 or detok):
+       every element of Aut_F(N_S(E)) has determinant 1 on Z.  E not normal: case (b) of Lemma NN excluded by
+       rank(E) < 4, or for |Q:Eb| = 9 by 4 not dividing ord3p (S/R = 3^2: GCo) and no C9 quotient of Q (S/R = C9).
+       X2e (E normal, c in Z): the exception of Lemma X2 needs zeta in Aut_F(S) acting on Z with determinant -1 and
+       c -> -c, i.e. a reflection in A_Z with (-1)-eigenline <c>; c = the non-zero vector among pi_U(J YM). */
+    if (c->idx == 3 && c->ny && dO > 0) {
+        v3 B[64], lam[64], X[64]; int nJ, rO, k;
+        for (k = 0; k < dO; k++) B[k] = combo(Wk[k], c->YT, c->om);
+        nJ = nullspace(B, dO, c->om, lam);
+        for (k = 0; k < nJ; k++) X[k] = combo(combo(lam[k], Wk, dO), c->YM, c->om);
+        rO = pirank(u, X, nJ);
+        if (dO - nJ + rO == 1 && (c->normal || c->r + 2 - rkF < 4 || (c->lq == 2 && !F9e9 && (aut3 || (ord3p > 0 && ord3p % 4))))) {
+            if (dO - nJ == 1) { res.v = V_CERT; res.why = R_X2C; return res; }
+            if (c->normal && detok) { res.v = V_CERT; res.why = R_X2D; return res; }
+            if (c->normal && refl != 15) {
+                int z0 = 0, z1 = 0, li;
+                for (k = 0; k < nJ && !z0 && !z1; k++) { z0 = pi1(u, X[k], 0); z1 = pi1(u, X[k], 1); }
+                if (!z0 && !z1) { fprintf(stderr, "filt9: X2e without a centre\n"); exit(1); }
+                if (z0) li = (z1 == 0) ? 0 : ((z1 == z0) ? 2 : 3); else li = 1;   /* normalised: (1,0), (0,1), (1,1), (1,2) */
+                if (!(refl >> li & 1)) { res.v = V_CERT; res.why = R_X2E; return res; }
+            }
+            if (!c->normal && c->lq == 2 && (aut3 || detok)) { res.v = V_CERT; res.why = R_X2N; return res; }
+        }
+        /* X2m (E normal, tau trivial on W/Z, W = Omega_1(Z(E))): then [W, tau] = pi_U(J YM) <= Z, and for a verbal
+           w let V = w(E) cap W.  If [W, tau] <= V and V <= C_W(tau) (= Z(S) cap W, as E centralises W and
+           S = E<tau>), then 1 < V < W is a Mov chain through Z (certificate (ii)).  [W, tau] <= V iff pi_U(J YM)
+           lies in w(E) cap Z = pi_U(w(Eh) cap M); V maps onto I = w(Eb) cap W(U) <= J, and V <= C_W(tau) iff
+           pi_U(I YM) = 0. */
+        if (c->normal && dO == nJ && rO > 0) {
+            for (w = 0; w < c->nverb; w++) {
+                const verb_t *vb = &c->verb[w];
+                v3 B[64], lam2[64]; int k2, ni, ok = 1;
+                if (rw[w] == 0 || vb->nWm + nJ > 64 || dO + vb->nWO + c->om > 64) continue;
+                memcpy(B, vb->Wm, vb->nWm * sizeof(v3)); memcpy(B + vb->nWm, X, nJ * sizeof(v3));
+                if (pirank(u, B, vb->nWm + nJ) != rw[w]) continue;
+                if (iw[w] > 0) {
+                    memcpy(B, Wk, dO * sizeof(v3)); memcpy(B + dO, vb->WO, vb->nWO * sizeof(v3));
+                    ni = nullspace(B, dO + vb->nWO, c->om, lam2);
+                    for (k2 = 0; k2 < ni && ok; k2++) {
+                        v3 x = combo(combo(lam2[k2], Wk, dO), c->YM, c->om);
+                        if (pi1(u, x, 0) || pi1(u, x, 1)) ok = 0;
+                    }
+                }
+                if (ok) { res.v = V_CERT; res.why = R_X2M; res.arg = vb->name; return res; }
+            }
+        }
+    }
     /* X1 by line invariants (T = 3^2): not essential in case (a); case (b) excluded by the rank for E not normal */
     if (c->nln) {
         int x1 = c->x1u, l, l2, k;
@@ -324,12 +392,16 @@ static verdict tier1(const cand_t *c, const uctx *u, int aut3) {
         if (x1) {
             if (c->normal) { res.v = V_DROP; res.why = R_X1I; return res; }
             if (c->r + 2 - rkF < 2 + 2 * log3i(c->idx)) { res.v = V_DROP; res.why = R_X1IA; return res; }
+            /* X1ib (rank 6: E elementary abelian of order 3^6, |S : N_S(E)| = 3): case (b) needs R normal in S,
+               elementary abelian with Out_S(R) of order 27, so O^{3'}(Out_F(R)) = SL_2(27) or SU_3(3), and then 13 or 8
+               divides ord3p, as in GCo */
+            if (c->idx == 9 && ord3p > 0 && ord3p % 13 && ord3p % 8) { res.v = V_DROP; res.why = R_X1IB; return res; }
         }
     }
     return res;
 }
 static void reasonstr(verdict v, char *buf) {
-    static const char *nm[] = { "U", "V", "rk", "nc", "kPhi", "kO1", "O1Z", "Z", "", "", "iiiO", "iiiZ", "iii", "Mov1", "GCnc", "GCc", "GC3", "GC3t", "X1i", "X1ia", "" };
+    static const char *nm[] = { "U", "V", "rk", "nc", "kPhi", "kO1", "O1Z", "Z", "", "", "iiiO", "iiiZ", "iii", "Mov1", "GCnc", "GCc", "GC3", "GC3t", "X1i", "X1ia", "GCo", "X2c", "X2d", "X2n", "X1ib", "X2e", "X2m", "" };
     if (v.why == R_VERB) sprintf(buf, "%s", VNAMES[v.arg]);
     else if (v.why == R_VERBO) sprintf(buf, "%s^O1Z", VNAMES[v.arg]);
     else if (v.why == R_IIIV) sprintf(buf, "iii%s", VNAMES[v.arg]);

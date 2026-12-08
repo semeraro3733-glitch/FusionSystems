@@ -50,8 +50,18 @@ Say( "# action on N: order ", Size( GN ), "; on M/N: order ", Size( GMN ), " (",
 gmod := GModuleByMats( List( MB, A -> A{[ nN + 1 .. m ]}{[ nN + 1 .. m ]} ), F3 );
 cs := MTX.BasesCompositionSeries( gmod );
 Say( "# composition series of M/N (dims of the submodules): ", List( cs, Length ) );
-subs := MTX.BasesSubmodules( gmod );
-Say( "# number of submodules of M/N: ", Length( subs ), ", dims: ", Collected( List( subs, Length ) ) );
+Say( "# G_M soluble: ", IsSolvableGroup( GM ), ", |O_3(G_M)| = ", Size( PCore( GM, 3 ) ), ", KER3: ",
+     Size( GM ) / 3^Number( Factors( Size( GM ) ), x -> x = 3 ) = AQ.size / 3^Number( Factors( AQ.size ), x -> x = 3 ) );
+# level 0 of the orbit ladder: G_M on the subspaces of codimension 2 of N (U cap N), with the stabiliser orders
+if nN = 2 then lev0 := [ [ 1, Size( GM ) ] ];
+elif ( 3^nN - 1 ) * ( 3^( nN - 1 ) - 1 ) / 16 > 20000 then lev0 := [ "skipped: ", ( 3^nN - 1 ) * ( 3^( nN - 1 ) - 1 ) / 16, " points" ];
+else
+    GNt := List( MB, A -> A{[ 1 .. nN ]}{[ 1 .. nN ]} );
+    o0 := OrbitsDomain( GM, List( Subspaces( F3^nN, nN - 2 ), V -> ImmutableMatrix( F3, TriangulizedMat( List( Basis( V ), List ) ) ) ), MATS,
+          GNt, function( V, A ) return ImmutableMatrix( F3, TriangulizedMat( V * A ) ); end );
+    lev0 := List( o0, o -> [ Length( o ), Size( GM ) / Length( o ) ] );
+fi;
+Say( "# level 0 (codim-2 subspaces of N): ", Length( lev0 ), " orbits, [length, stabiliser order]: ", lev0 );
 modN := GModuleByMats( List( MB, A -> TransposedMat( A{[ 1 .. nN ]}{[ 1 .. nN ]} ) ), F3 );
 Say( "# composition factors of N (dims): ", SortedList( List( MTX.CompositionFactors( modN ), x -> x.dimension ) ) );
 # the 2-part: Sylow 2-subgroup of G_M and its fixed points on M/N

@@ -1,0 +1,3 @@
+2187#5987: m = 9, n = 2, F = 14, KER3 = 1, K3P = 1, 1 nodes, expected 258 orbits
+2187#5987 nodes 1..1: orbits 258, points mod T 6561, aut3 216, det 1 on Z (not aut3) 3; tested 258 (aut3 216): complete in tier 1 258, residual 0 (aut3 0), 5.7 distinct candidates per U (30.9 repeats), 33.7 us per U; reasons Ucert 39 verbO 2 Mov1 950 GC3t 31 GCo 421 X2c 15 (0.0 s)
+COUNT OK: all 1 nodes, 258 orbits, expected 258

@@ -1,0 +1,3 @@
+2187#5980: m = 9, n = 2, F = 14, KER3 = 1, K3P = 1, 1 nodes, expected 102 orbits
+2187#5980 nodes 1..1: orbits 102, points mod T 6561, aut3 62, det 1 on Z (not aut3) 1; tested 102 (aut3 62): complete in tier 1 102, residual 0 (aut3 0), 11.3 distinct candidates per U (81.3 repeats), 91.8 us per U; reasons Ucert 163 kPhi 102 verbO 596 GCo 288 (0.0 s)
+COUNT OK: all 1 nodes, 102 orbits, expected 102

@@ -1,0 +1,3 @@
+2187#5916: m = 9, n = 2, F = 14, KER3 = 1, K3P = 1, 1 nodes, expected 75 orbits
+2187#5916 nodes 1..1: orbits 75, points mod T 6561, aut3 34, det 1 on Z (not aut3) 0; tested 75 (aut3 34): complete in tier 1 75, residual 0 (aut3 0), 23.5 distinct candidates per U (83.7 repeats), 151.7 us per U; reasons Ucert 465 verbO 210 GCo 1089 (0.0 s)
+COUNT OK: all 1 nodes, 75 orbits, expected 75
