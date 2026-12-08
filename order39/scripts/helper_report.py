@@ -28,6 +28,8 @@ the report stops at the first record that does not fit, the rest follows in the 
   I <num> <stage> <reason>                    an error line of Stage 1a or 1b (stage 1a, 1b), or an
                                               INCOMPLETE result of Stage 2 (stage 2)
 
+Survivor lists write runs of at least 3 consecutive numbers as "a-b" (from 9 December 2026; RANGES=0: all
+numbers, as before).
 h1a, h1b: the first 16 hex digits of the SHA-256 of the lines of the unit (data/stage1a/<family>/
 u<j>.txt.gz; the Stage 1b lines of its survivors, data/stage1b/<family>.txt), sorted by group
 number, each without its last field (the time) and followed by a newline.  A unit without
@@ -46,6 +48,22 @@ def h16(lines):
     key = lambda l: int(l.split(';', 1)[0])
     s = ''.join(l.rsplit(';', 1)[0] + '\n' for l in sorted(lines, key=key))
     return hashlib.sha256(s.encode()).hexdigest()[:16]
+
+RANGES = os.environ.get('RANGES', '1') == '1'
+
+def numlist(ns):
+    """the group numbers (ascending) as in the records: comma-separated, runs of at least 3 consecutive numbers as
+    "a-b" (from 9 December 2026; RANGES=0 writes all numbers, as before), "-" for none"""
+    if not ns: return '-'
+    if not RANGES: return ','.join(map(str, ns))
+    out = []; i = 0
+    while i < len(ns):
+        j = i
+        while j + 1 < len(ns) and ns[j + 1] == ns[j] + 1: j += 1
+        if j - i >= 2: out.append('%d-%d' % (ns[i], ns[j]))
+        else: out.extend(str(x) for x in ns[i:j + 1])
+        i = j + 1
+    return ','.join(out)
 
 def records(d, fam):
     """the records of the finished work of the family in the checkout d, as (key, line)"""
@@ -74,7 +92,7 @@ def records(d, fam):
         surv = sorted(int(l.split(';', 1)[0]) for l in lines if l.split(';')[1:2] == ['survive'])
         errs = [l for l in lines if l.split(';')[1:2] == ['error']]
         out.append(('A %d' % j, 'A %d %d %d %d %s %s' % (j, len(lines), len(surv), len(errs), h16(lines),
-                                                       ','.join(map(str, surv)) or '-')))
+                                                       numlist(surv))))
         for l in errs:
             w = l.split(';')
             out.append(('I %s 1a' % w[0], 'I %s 1a %s' % (w[0], ' '.join(';'.join(w[2:-1]).split())[:200] or 'error')))
@@ -86,7 +104,7 @@ def records(d, fam):
             if o not in (['survive'], ['reject']):
                 w = s1b[n].split(';')
                 out.append(('I %d 1b' % n, 'I %d 1b %s' % (n, ' '.join(';'.join(w[1:-1]).split())[:200] or 'error')))
-        out.append(('B %d' % j, 'B %d %d %s %s' % (j, len(bl), h16(bl), 'all' if surv1b == surv else (','.join(map(str, surv1b)) or '-'))))
+        out.append(('B %d' % j, 'B %d %d %s %s' % (j, len(bl), h16(bl), 'all' if surv1b == surv else numlist(surv1b))))
         if not surv1b: continue
         ready = True; ks = []
         for n in surv1b:
