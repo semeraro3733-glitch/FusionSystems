@@ -94,6 +94,7 @@ order39/data/stage1a/r3c3.txt
 # the running log of the main session's r4c4 follow loop (scripts/helper_follow.sh r4c4)
 order39/logs/helper_follow_r4c4.log
 order39/logs/helper_follow_r3c3.log
+order39/logs/helper_follow_q425.log
 # live logs of the Stage 2 watchdog and of the automatic restarts (a copy of stage2_reseed.txt is kept in logs/snapshot/)
 order39/logs/stage2_reseed.txt
 order39/logs/restart_auto.log
