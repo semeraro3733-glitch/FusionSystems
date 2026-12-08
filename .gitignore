@@ -104,3 +104,6 @@ order39/logs/stage2_reseed.txt
 order39/logs/restart_auto.log
 order39/logs/a0probe_*.log
 order39/validation/c3gen/a0probe_*.out
+order39/validation/c3gen/zmprobe_*.out
+order39/validation/c3gen/r3zprobe_*.out
+order39/validation/c3gen/killprobe_*.out
