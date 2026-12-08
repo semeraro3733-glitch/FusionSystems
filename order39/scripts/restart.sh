@@ -166,6 +166,19 @@ if [ -f work/q4xx_active ] && ! pgrep -f 'r4c3_big/chain3[9].sh' > /dev/null; th
   nohup sh validation/r4c3_big/chain39.sh 2 > /dev/null 2>&1 < /dev/null &
   echo "restarted the q469/q440/q453 chain (validation/r4c3_big/chain39.sh)"
 fi
+# the family p9 (the groups of 3-class 3 with |P_2(S)| = 9 left by the tier-1 filter; validation/c3gen/run9s.sh and
+# scripts/helper_follow.sh p9; 8 December 2026), while work/p9/active exists; the locks of units without a result
+# are removed first
+if [ -f work/p9/active ] && ! pgrep -f 'c3gen/run9[s].sh' > /dev/null; then
+  for d in work/p9/locks/u*; do [ -d "$d" ] || continue; i=${d##*/u}; [ -f "data/stage1a/p9/u$i.txt.gz" ] || rmdir "$d"; done
+  W9=$(cat work/p9/workers 2>/dev/null); W9=${W9:-1}
+  nohup sh validation/c3gen/run9s.sh "$W9" > /dev/null 2>&1 < /dev/null &
+  echo "restarted the p9 units with $W9 worker(s) (validation/c3gen/run9s.sh)"
+fi
+if [ -f work/p9/active ] && ! pgrep -f 'helper_follow.sh p9$' > /dev/null; then
+  MEM1B2=3g MEM2=3g nohup sh scripts/helper_follow.sh p9 >> logs/helper_follow_p9.log 2>&1 < /dev/null &
+  echo "restarted the p9 follow loop (scripts/helper_follow.sh p9)"
+fi
 # the check of |Aut(S)|_{3'} for q469/q453/q440 (validation/r4c3_big/run_aut39.sh; resumable), until its log says that
 # all workers finished; the locks of the interrupted units are removed first
 if [ -f validation/r4c3_big/run_aut39.sh ] && ! grep -q "all workers finished" validation/r4c3_big/aut/log.txt 2>/dev/null \

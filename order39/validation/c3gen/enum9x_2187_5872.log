@@ -1,3 +1,3 @@
 2187#5872: m = 12, n = 5, F = 14, KER3 = 1, K3P = 1, 58 nodes, expected 1929 orbits
-2187#5872 nodes 1..58: orbits 1929, points mod T 1272834, aut3 515, det 1 on Z (not aut3) 749, A_Z known 1929 (no reflection 1265); tested 1929 (aut3 515): complete in tier 1 1850, residual 79 (aut3 0), 16.1 distinct candidates per U (306.8 repeats), 1766.7 us per U; reasons Ucert 18224 kPhi 1716 kO1 60 O1Z 1259 verb 1222 verbO 4627 iiiV 94 Mov1 64 GC3 2 GC3t 9 X1i 40 GCo 3576 X2d 56 X2e 21 X2m 65 res 81 (3.4 s)
+2187#5872 nodes 1..58: orbits 1929, points mod T 1272834, aut3 515, det 1 on Z (not aut3) 749, A_Z known 1929 (no reflection 1265); tested 1929 (aut3 515): complete in tier 1 1855, residual 74 (aut3 0), 16.1 distinct candidates per U (306.8 repeats), 1858.9 us per U; reasons Ucert 18224 kPhi 1716 kO1 60 O1Z 1259 verb 891 verbO 3032 iiiV 79 Mov1 61 X1i 36 GCo 3576 X2d 51 X2e 12 X2m 45 kO1F 446 kQ 1552 res 76 (3.6 s)
 COUNT OK: all 58 nodes, 1929 orbits, expected 1929

@@ -316,6 +316,28 @@ def main():
         out.append('')
         out.append('Families `q469`, `q453`, `q440` (the 15 695 of the 60 557 120 descendants of 729#469, #453, #440 in r4c3 '
                    'left by the Z-mover filter and the Aut(S) lemmas of `validation/r4c3_big/notes.md`): ' + '; '.join(parts) + '.')
+    # the family p9 (8 December 2026): the groups of 3-class 3 with |P_2(S)| = 9 left over by the tier-1 filter of
+    # validation/c3gen (units in validation/c3gen/units9s_manifest.txt, Stage 1a by run9s.sh, Stage 1b/2 by
+    # scripts/helper_follow.sh p9)
+    man9 = os.path.join(d, 'validation', 'c3gen', 'units9s_manifest.txt')
+    if os.path.exists(man9):
+        mw = [l.rstrip('\n').split(';') for l in open(man9) if l.strip() and not l.startswith('#')]
+        ng = sum(int(w[3]) - int(w[2]) + 1 for w in mw)
+        npar = len(set(w[1] for w in mw))
+        t1, s1, e1 = stage1a_counts(d, 'p9')
+        n1b, s1b = stage1b_counts(d, 'p9')
+        d2, sy, withsys, inc = stage2_counts(d, 'p9')
+        units = set(re.search(r'u(\d+)\.txt\.gz$', f).group(1)
+                    for f in glob.glob(os.path.join(d, 'data', 'stage1a', 'p9', 'u*.txt.gz')))
+        txt = ('Family `p9` (the groups of 3-class 3 with |P_2(S)| = 9 left over by the tier-1 filter of `validation/c3gen/notes.md`, '
+               'from the parents of order 3^7 finished so far: %d groups of %d parents): Stage 1a %d of %d units done, %d groups treated, '
+               '%d survive' % (ng, npar, len(units), len(mw), t1, s1))
+        if e1: txt += ' (%d errors)' % e1
+        if n1b: txt += '; Stage 1b %d done, %d survive' % (n1b, s1b)
+        if d2: txt += '; Stage 2 %d done, %s' % (d2, ('%d systems on %s' % (sy, ', '.join(withsys))) if sy else 'no systems')
+        if inc: txt += ', %d incomplete' % inc
+        out.append('')
+        out.append(txt + '.')
     # the fibre products of p-class 2 (pclass2/notes.md, Lemma 8)
     fd = os.path.join(d, 'pclass2', 'fibre')
     if os.path.isdir(fd):

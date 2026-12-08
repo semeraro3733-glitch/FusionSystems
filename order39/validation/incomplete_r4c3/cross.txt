@@ -1,0 +1,20 @@
+# output of cross.g, 8 December 2026, 17:25-17:54 UTC: run as a scratch copy before the installation, with the new
+# scripts/transvection.g (for the rule) and the old scripts/tables27.g (the old enumeration, without the rule);
+# the syntax warnings of the loading are left out.  For each class where the rule fires: the old enumeration.
+r6c3.52310 cand 1: |P| = 3^7 abelian false -> old enumeration: closures 0 extra 0 incomplete false (53693 ms)
+r6c3.52310 cand 2: |P| = 3^7 abelian true -> old enumeration: 0 incomplete false (25808 ms)
+r6c3.52310 cand 3: |P| = 3^7 abelian false -> old enumeration: closures 0 extra 0 incomplete false (53944 ms)
+r6c3.52310 cand 4: |P| = 3^7 abelian false -> old enumeration: closures 0 extra 0 incomplete false (52919 ms)
+r6c3.52310 cand 5: |P| = 3^7 abelian false -> old enumeration: closures 0 extra 0 incomplete false (52868 ms)
+r6c3.52310 cand 6: |P| = 3^7 abelian true -> old enumeration: 0 incomplete false (18903 ms)
+r6c3.52310 cand 7: |P| = 3^7 abelian true -> old enumeration: 0 incomplete false (20651 ms)
+r6c3.52310 cand 8: |P| = 3^7 abelian true -> old enumeration: 0 incomplete false (21896 ms)
+known.6 cand 1: |P| = 3^7 abelian false -> old enumeration: 0 incomplete false (20739 ms)
+known.6 cand 2: |P| = 3^7 abelian false -> old enumeration: 0 incomplete false (20172 ms)
+known.6 cand 3: |P| = 3^7 abelian false -> old enumeration: 0 incomplete false (19830 ms)
+known.6 cand 4: |P| = 3^7 abelian false -> old enumeration: 0 incomplete false (19930 ms)
+known.6 cand 5: |P| = 3^7 abelian false -> old enumeration: 0 incomplete false (21823 ms)
+known.6 cand 6: |P| = 3^7 abelian false -> old enumeration: 0 incomplete false (21385 ms)
+known.6 cand 7: |P| = 3^7 abelian false -> old enumeration: 0 incomplete false (20463 ms)
+known.6 cand 8: |P| = 3^7 abelian false -> old enumeration: 0 incomplete false (19246 ms)
+rc=0

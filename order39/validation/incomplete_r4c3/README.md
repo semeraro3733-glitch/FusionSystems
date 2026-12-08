@@ -70,8 +70,20 @@ table applies nothing changes.  `FS39_USE_TRANSV32S := false` switches the new r
     systems has |N_S(E) : E| = 9.
 
 `cross.g` (output in `cross.txt`): for the classes excluded by the new rule in r6c3.52310 and known.6, the old
-enumeration of automizer candidates must give none.  (Running on 8 December, 17:45 UTC.)
+enumeration of automizer candidates must give none.  It ran on 8 classes of each group (17:25-17:54 UTC on
+8 December, before the installation): the old enumeration gives no automizer candidate on any of the 16, and none
+of them is incomplete.
 
 ## Result
 
-To follow: the rule is installed once the cross-check is done, and the two groups are recomputed with it.
+The rule was installed in Stage 2 at 17:54 UTC on 8 December 2026.  Both groups were then recomputed here
+(`scripts/recompute_group.g`, -o 3g, 17:55-17:57 UTC):
+
+| group | result line | time of Stage 2 |
+|---|---|---:|
+| r4c3.246994975 | `r4c3.246994975;0;24226;` | 24 s |
+| r4c3.246995025 | `r4c3.246995025;0;27949;` | 28 s |
+
+Both results are complete (no INCOMPLETE flag): 0 saturated fusion systems with O_3(F) = 1 and O^3(F) = F.  e34.g
+excludes the first class of order 3^7 as before, the new rule excludes P = C_9 x 3^5, and the enumeration for the
+maximal class is complete.  The INCOMPLETE results are kept in `logs/superseded/` (`*_incomplete.log`).

@@ -205,3 +205,70 @@ FS39_CyclicJordanExcluded := function( S, P )
           ") with (t-1)^k of ranks ", FS38_JordanSig( mat ), ", not a single Jordan block of size 6: no automizer candidate" );
     return true;
 end;
+
+#############################################################################
+##
+##  Out_S(P) = 3^2 containing an element that acts as a transvection on a
+##  faithful section of P (8 December 2026).
+##
+##  Let P be centric in S with Out_S(P) = N_S(P)/P elementary abelian of
+##  order 9, and let V be
+##   (a) P/Phi(P), for any P, or
+##   (b) Omega_1(P), for abelian P.
+##  If P is essential in a saturated fusion system F on S, then
+##  A = Out_F(P) has a strongly 3-embedded subgroup, so O_3(A) = 1, and
+##  Out_S(P) is a Sylow 3-subgroup of A.  The kernel of the action of Out(P)
+##  on V is a 3-group:
+##   (a) by Burnside's theorem the kernel of Aut(P) -> GL(P/Phi(P)) is a
+##       3-group, and Inn(P) acts trivially on P/Phi(P);
+##   (b) for abelian P (Inn(P) = 1), an automorphism alpha of order prime to 3
+##       which is trivial on Omega_1(P) is trivial: by coprime action
+##       P = C_P(alpha) x [P, alpha], and alpha has no non-trivial fixed point
+##       on [P, alpha], so Omega_1([P, alpha]) <= Omega_1(P) is trivial, and
+##       [P, alpha] = 1.
+##  So A meets the kernel in a normal 3-subgroup of A, which is trivial: A
+##  embeds in GL(V), with the image of Out_S(P) (elementary abelian of order
+##  9) as a Sylow 3-subgroup.  If an element of Out_S(P) acts on V as a
+##  transvection, the lemma above (FS39_Transvection32Excluded; addendum,
+##  Lemma l:transv32) gives a contradiction.  So P has no automizer
+##  candidate.  This settles the class P = C_9 x 3^5 (normal in S) of
+##  r4c3.246994975 and r4c3.246995025 (helper B, u5), where two elements of
+##  Out_S(P) act on Omega_1(P) = 3^6 as transvections; its enumeration in
+##  GL_5(3) x GL_1(3) was too large.
+##
+##  FS39_Transvection32SectionExcluded( S, P ) is true if P is excluded in
+##  this way, and false otherwise.  It is used by FS39_Stage2Candidates
+##  (tables27.g) after FS39_Transvection32Excluded, unless
+##  FS39_USE_TRANSV32S is false.
+##
+# the matrices of the action of N on the section V = U/D of P (U, D normal in N, D <= U), over GF(3)
+FS39_SectionMatrices := function( N, U, D )
+    local hom, pc;
+    hom := NaturalHomomorphismByNormalSubgroup( U, D );
+    pc := Pcgs( Image( hom ) );
+    return List( GeneratorsOfGroup( N ), g -> List( pc, b -> ExponentsOfPcElement( pc, Image( hom, PreImagesRepresentative( hom, b )^g ) ) ) * One( GF( 3 ) ) );
+end;
+
+FS39_Transvection32SectionExcluded := function( S, P )
+    local N, secs, sec, mats, T, one, n;
+    N := Normalizer( S, P );
+    if Index( N, P ) <> 9 or not IsSubset( P, Centralizer( S, P ) ) then return false; fi;
+    if not IsElementaryAbelian( N / P ) then return false; fi;
+    secs := [ [ "P/Phi(P)", P, FrattiniSubgroup( P ) ] ];
+    if IsAbelian( P ) and not IsElementaryAbelian( P ) then
+        Add( secs, [ "Omega_1(P)", Omega( P, 3, 1 ), TrivialSubgroup( P ) ] );
+    fi;
+    for sec in secs do
+        mats := FS39_SectionMatrices( N, sec[2], sec[3] );
+        n := Length( mats[1] );
+        one := IdentityMat( n, GF( 3 ) );
+        T := Group( mats, one );
+        if Size( T ) <> 9 then continue; fi;
+        if ForAny( Elements( T ), x -> x <> one and RankMat( x - one ) = 1 ) then
+            Info( InfoFusionSystems, 1, "transvection.g: |P| = 3^", LogInt( Size( P ), 3 ), ", Out_S(P) = 3^2 contains a transvection on ",
+                  sec[1], " (dimension ", n, "): no automizer candidate" );
+            return true;
+        fi;
+    od;
+    return false;
+end;

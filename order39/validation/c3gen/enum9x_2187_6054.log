@@ -1,3 +1,3 @@
 2187#6054: m = 10, n = 3, F = 14, KER3 = 1, K3P = 1, 3 nodes, expected 3690 orbits
-2187#6054 nodes 1..3: orbits 3690, points mod T 544563, aut3 2826, det 1 on Z (not aut3) 378, A_Z known 3690 (no reflection 3204); tested 3690 (aut3 2826): complete in tier 1 3447, residual 243 (aut3 0), 19.8 distinct candidates per U (139.2 repeats), 165.7 us per U; reasons Udrop 54 Ucert 11070 kPhi 7614 kO1 81 verbO 2982 iiiV 405 Mov1 16668 GC3 636 GC3t 216 GCo 31095 X2c 504 X2e 1134 res 783 (0.6 s)
+2187#6054 nodes 1..3: orbits 3690, points mod T 544563, aut3 2826, det 1 on Z (not aut3) 378, A_Z known 3690 (no reflection 3204); tested 3690 (aut3 2826): complete in tier 1 3663, residual 27 (aut3 0), 19.8 distinct candidates per U (139.2 repeats), 210.5 us per U; reasons Udrop 54 Ucert 11070 kPhi 7614 kO1 81 verbO 1782 Mov1 2151 GC3t 54 GCo 31095 X2c 504 X2e 1134 kO1F 1134 kQ 16515 res 54 (0.8 s)
 COUNT OK: all 3 nodes, 3690 orbits, expected 3690

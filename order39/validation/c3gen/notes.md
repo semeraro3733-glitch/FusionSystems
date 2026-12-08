@@ -661,9 +661,17 @@ The 2 556 residual U of 6577 before X1ib:
 
 ## 5. Still to do
 
+Status at 17:45 UTC on 8 December: 164 of the 297 regular parents are done (the smallest-first lane is at 5959),
+and 6479 and 6010 of the six big ones (7128 and 6477 are running; the second lane takes `parents9_big.txt` from the
+big end).  1 040 779 residual U in all: 1 019 255 of 6010, 1 743 of 6479, 19 781 on the regular parents.  Many of
+these were done before kO1F, kQ, X1F and kQn (16:57 UTC): `rerun9f.sh` redoes them (first pass 17 of 93 parents
+so far, 16 414 -> 6 143 U; second pass 6479, 9112, 6042, 6010).
+
 * The production run (`run9all.sh` over the 297 regular parents in `parents9_order.txt`, smallest first), then the
   special parents:
-  * the six with dim N = 8 or 9 (6010, 6044, 6576, 7128, 6477, 6479; 24 million groups), through `lev0`;
+  * the six with dim N = 8 or 9 (6010, 6044, 6576, 7128, 6477, 6479; 24 million groups), through `lev0`.  6010:
+    1 950 121 orbits, 930 866 complete in tier 1, 1 019 255 left (before kO1F and kQ; none with Aut(S) a 3-group,
+    so Lemma QF does not apply to them);
   * 2187#9131 (328 million groups; tested 1 in 1000 so far), the full `enum9` run;
   * 2187#9093 (131 groups; G_M is not soluble, of order about 2.9 * 10^11, with a fibre of 3^12 at level 2): the
     ladder, or the 131 groups directly through Stage 1a.
