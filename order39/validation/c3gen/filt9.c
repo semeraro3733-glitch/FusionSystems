@@ -93,7 +93,7 @@ int main(int argc, char **argv) {
         if (wf) fclose(wf);
         printf("%d#%d: %ld random U (aut3 = %d): %ld complete in tier 1 (%.4f), %.1f candidates per U, %ld residual candidates, %.2f us per U\n",
                F9pord, F9pid, N, aut3, nok, (double)nok / N, (double)ncand / N, nres, 1e6 * (double)(clock() - c0) / CLOCKS_PER_SEC / N);
-        { static const char *nm[] = { "Udrop", "Ucert", "rk", "nc", "kPhi", "kO1", "O1Z", "Z", "verb", "verbO", "iiiO", "iiiZ", "iiiV", "Mov1", "GCnc", "GCc", "GC3", "GC3t", "X1i", "X1ia", "GCo", "X2c", "X2d", "X2n", "X1ib", "X2e", "X2m", "kO1F", "kQ", "X1F", "kQn", "res" };
+        { static const char *nm[] = { "Udrop", "Ucert", "rk", "nc", "kPhi", "kO1", "O1Z", "Z", "verb", "verbO", "iiiO", "iiiZ", "iiiV", "Mov1", "GCnc", "GCc", "GC3", "GC3t", "X1i", "X1ia", "GCo", "X2c", "X2d", "X2n", "X1ib", "X2e", "X2m", "kO1F", "kQ", "X1F", "kQn", "A5", "GLT", "res" };
           for (i = 0; i <= R_NONE; i++) if (whyc[i]) printf("  %s %ld", nm[i], whyc[i]);
           printf("\n"); }
         if (hist) {   /* the residual candidates, most frequent first */

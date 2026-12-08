@@ -3,8 +3,9 @@
 # filter leaves over (the residual U of enum9, res9x_2187_<PID>.txt, one U per isomorphism class), for Stage 1a
 # (run9s.sh, stage9.g) and then Stage 1b/2 (scripts/helper_follow.sh p9).
 # A parent is taken once its enum9 run is finished (COUNT OK, log unchanged for 5 minutes) with the current code: the
-# C lines of cand9x_2187_<PID>.dat with 20 or more fields all have 28 (the format of kO1F, kQ, X1F, kQn, 16:57 UTC on
-# 8 December).  Parents done with older code wait for rerun9f.sh.
+# C lines of cand9x_2187_<PID>.dat with 20 or more fields all have 29 (the format of the GLT data, installed on
+# 8 December 2026 with the tests A5 and GLT; before that 28, the format of kO1F, kQ, X1F, kQn of 16:57 UTC).  Parents
+# done with older code wait for rerun9g.sh.
 # units9s_manifest.txt, append-only: "<unit>;<PID>;<first line>;<last line>;<offset>;<sha256 of the residual file>".
 # The index of a group in the family is offset + its line number in res9x_2187_<PID>.txt, so the indices of all
 # parents form one range 1, 2, ... in the order of the manifest.  Units have at most SIZE lines and one parent each.
@@ -29,7 +30,7 @@ def newformat(dat):
                 n = len(line.split())
                 if n >= 20:
                     nf.add(n)
-    return nf == {28}
+    return nf == {29}
 
 
 def main():

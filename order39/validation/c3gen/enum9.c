@@ -259,7 +259,7 @@ int main(int argc, char **argv) {
     }
     fprintf(stderr, "%d#%d nodes %d..%d: orbits %lld, points mod T %lld", PORDh, PIDh, first, node, totorb, totpts);
     if (!count) {
-        static const char *nm[] = { "Udrop", "Ucert", "rk", "nc", "kPhi", "kO1", "O1Z", "Z", "verb", "verbO", "iiiO", "iiiZ", "iiiV", "Mov1", "GCnc", "GCc", "GC3", "GC3t", "X1i", "X1ia", "GCo", "X2c", "X2d", "X2n", "X1ib", "X2e", "X2m", "kO1F", "kQ", "X1F", "kQn", "res" };
+        static const char *nm[] = { "Udrop", "Ucert", "rk", "nc", "kPhi", "kO1", "O1Z", "Z", "verb", "verbO", "iiiO", "iiiZ", "iiiV", "Mov1", "GCnc", "GCc", "GC3", "GC3t", "X1i", "X1ia", "GCo", "X2c", "X2d", "X2n", "X1ib", "X2e", "X2m", "kO1F", "kQ", "X1F", "kQn", "A5", "GLT", "res" };
         fprintf(stderr, ", aut3 %lld, det 1 on Z (not aut3) %lld, A_Z known %lld (no reflection %lld); tested %lld (aut3 %lld): complete in tier 1 %lld, residual %lld (aut3 %lld), %.1f distinct candidates per U (%.1f repeats), %.1f us per U; reasons",
                 naut3, ndetok, nreflk, nrefl0, ntest, ntest_aut3, ncomp, nres, nres_aut3, ntest ? (double)ncand / ntest : 0.0, ntest ? (double)ndup / ntest : 0.0, ntest ? 1e6 * (double)(clock() - c0) / CLOCKS_PER_SEC / ntest : 0.0);
         for (i = 0; i <= R_NONE; i++) if (whyc[i]) fprintf(stderr, " %s %ld", nm[i], whyc[i]);

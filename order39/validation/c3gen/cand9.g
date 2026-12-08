@@ -75,6 +75,9 @@ E9 := Exponent( Image( NaturalHomomorphismByNormalSubgroupNC( Qb, DerivedSubgrou
 Gam := function( es, c ) return Concatenation( List( es, e -> vecM( Comm( sig( c ), sig( e ) ) ) ) ); end;
 DM := SubBasisM( Intersection( DerivedSubgroup( Qs ), Mg ) );   # Qs' cap M: D = pi_U(DM)
 Read( FS39_Path( "validation/c3gen/r3zlib.g" ) );
+# GLT (notes.md 2.6): module signatures of T = 3^2 <= GL_n(3) and the admissible ones of the GL_n(3) tables (n = 4 .. 6)
+Read( FS39_Path( "validation/c3gen/glsig9.g" ) );
+GLSIGADM := List( [ 1 .. 6 ], k -> [] ); GLSIGADM{[ 4 .. 6 ]} := List( [ 4 .. 6 ], GLSigAdmissible );
 # the group G_M (matrices in the basis B acting on row vectors) for the 2-part of Stab(U)
 LoadPackage( "autpgrp", false );
 AQ := AutomorphismGroupPGroup( Qb );
@@ -333,6 +336,23 @@ CandData := function( Eb )
     else
         R.NQ := []; R.NF := [];
     fi;
+    # GLT (T = 3^2, 2 <= r <= 6; notes.md 2.6): for the generators t_1, t_2 of T (the pcgs of TQ, lifted to NEb),
+    # sig(e_i)^sig(t_k) = prod_j sig(e_j)^(a_ij) mu_(k,i) modulo Phi(Eh) with mu_(k,i) in M; GA = the matrices (a_ij) of
+    # t_k on Eb/Phi(Eb) (unique), GM = the M-vectors mu_(k,i) (unique modulo Phi(Eh) cap M).  Then t_k acts on
+    # E/Phi(E) (basis: the images of sig(e_1) .. sig(e_r), then Z/pi_U(Phi(Eh) cap M)) by the rows
+    # ( GA_k[i], pi_U(mu_(k,i)) mod pi_U(Phi(Eh) cap M) ) and the identity on the image of Z.
+    if R.type = "3^2" and R.r >= 2 and R.r <= 6 then
+        EM := Concatenation( List( es, e -> ExponentsOfPcElement( pV, ImagesRepresentative( hE, sig( e ) ) ) * one ), Mimg );
+        R.GA := []; R.GM := []; R.GTtau := [];
+        for tq in Pcgs( TQ ) do
+            tau := PreImagesRepresentative( hT, tq ); Add( R.GTtau, tau );
+            for t in es do
+                sol := SolutionMat( EM, ExponentsOfPcElement( pV, ImagesRepresentative( hE, sig( t )^sig( tau ) ) ) * one );
+                if sol = fail then Error( "GLT data: E/Phi(E)" ); fi;
+                Add( R.GA, sol{[ 1 .. R.r ]} ); Add( R.GM, sol{[ R.r + 1 .. R.r + m ]} );
+            od;
+        od;
+    fi;
     # U-independent certificate: a verbal subgroup inside M containing N (then w(E) = Z for every U)
     for w in R.verb do
         if w.inM and RK( Concatenation( w.Wm, Nb * Binv ) ) = RK( w.Wm ) then R.status := "V"; R.vname := w.name; return R; fi;
@@ -408,6 +428,20 @@ GCoReq := function( R )
     return 0;
 end;
 PiBl := function( v, P, r ) return Concatenation( List( [ 1 .. r ], j -> v{[ ( j - 1 ) * m + 1 .. j * m ]} * P ) ); end;
+# GLT: the signature (glsig9.g) of T on E/Phi(E) from the data GA, GM; rkF = rank pi_U(Phi(Eh) cap M), and Z/pi_U(Phi(Eh)
+# cap M) has the coordinates z (rkF = 0), f[2] z[1] - f[1] z[2] for the first non-zero f in pi_U(Fm) (rkF = 1), none (rkF = 2)
+GLTSigU := function( R, P, rkF )
+    local r, nn, mats, k, Mt, i, f, zc, z0;
+    r := R.r; nn := r + 2 - rkF; mats := []; z0 := ListWithIdenticalEntries( r, Zero( F3 ) );
+    if rkF = 1 then f := First( List( R.Fm, v -> v * P ), v -> not IsZero( v ) ); fi;
+    zc := function( z ) if rkF = 0 then return z; elif rkF = 1 then return [ f[2] * z[1] - f[1] * z[2] ]; else return []; fi; end;
+    for k in [ 1, 2 ] do
+        Mt := List( [ 1 .. r ], i -> Concatenation( R.GA[ ( k - 1 ) * r + i ], zc( R.GM[ ( k - 1 ) * r + i ] * P ) ) );
+        for i in [ 1 .. 2 - rkF ] do Add( Mt, Concatenation( z0, IdentityMat( 2 - rkF, F3 )[i] ) ); od;
+        Add( mats, Mt - IdentityMat( nn, F3 ) );
+    od;
+    return GLSig( mats[1], mats[2] );
+end;
 Tier1 := function( R, P, ord3p, detok )   # detok: Stab_{G_M}(U) has determinant 1 on M/U (true, false or fail)
     local val, rkF, A, rC, rE, L, Wk, dO, dZ, w, rw, iw, s, x1, ok, sol, a, invs, ln, rF, J, BB, lam, rO, Lam, rZ, aut3, q, OFW, rOF, qE, qN;
     val := rec(); aut3 := ord3p = 1;
@@ -568,6 +602,17 @@ Tier1 := function( R, P, ord3p, detok )   # detok: Stab_{G_M}(U) has determinant
             if R.idx = 9 and ord3p mod 13 <> 0 and ord3p mod 8 <> 0 then return [ "drop", "X1ib", val ]; fi;
         fi;
     fi;
+    # A5 and GLT (T = 3^2; notes.md 2.6).  An essential E with T = 3^2 has 5 | |Aut(E)| (O^{3'}(Out_F(E)/O_{3'}) is
+    # L_2(9), L_3(4) or M_11).  A5: |E| = 3^5 and rank(E) = 4, then Aut(E) has no element of order 5.  GLT: rank(E) = n
+    # in [4 .. 6] and T on E/Phi(E) has the signature of no admissible T0 of the GL_n(3) tables (Out_F(E) embeds in
+    # GL(E/Phi(E)) since E is radical).
+    if R.idx = 9 and R.Tab and not R.Tcyc then
+        if LogInt( Size( Qb ), 3 ) - R.lq + 2 = 5 and R.r + 2 - rkF = 4 then val.a5 := true; return [ "drop", "A5", val ]; fi;
+        if IsBound( R.GA ) and R.r + 2 - rkF in [ 4 .. 6 ] then
+            val.glsig := GLTSigU( R, P, rkF );
+            if not val.glsig in GLSIGADM[ R.r + 2 - rkF ] then return [ "drop", "GLT", val ]; fi;
+        fi;
+    fi;
     return [ "res", "", val ];
 end;
 # the lower candidates for U (P): list of [ id, origin ]
@@ -623,7 +668,7 @@ if WRITEDATA then
         if IsBound( R.K2 ) then AppendTo( DS, Length( R.K2 ) ); else AppendTo( DS, "-1" ); fi;
         AppendTo( DS, " ", Length( R.KP ), " ", Length( R.KZ ) );
         if IsBound( R.LN ) then AppendTo( DS, " ", Length( R.LN ), " ", Number( [ R.x1u ], IdFunc ) ); else AppendTo( DS, " 0 0" ); fi;
-        AppendTo( DS, " ", Number( [ IsBound( R.YT ) ], IdFunc ), " ", R.lq, " ", Length( R.KF ), " ", Length( R.QM ), " ", Length( R.NQ ), " ", Length( R.NF ), "\n" );   # ny (Lemma X2 data), lq = log3 |Q:Eb|, nkf (kO1F), nqm, nnq, nnf (quadratic tests)
+        AppendTo( DS, " ", Number( [ IsBound( R.YT ) ], IdFunc ), " ", R.lq, " ", Length( R.KF ), " ", Length( R.QM ), " ", Length( R.NQ ), " ", Length( R.NF ), " ", Number( [ IsBound( R.GA ) ], IdFunc ), "\n" );   # ny (Lemma X2 data), lq = log3 |Q:Eb|, nkf (kO1F), nqm, nnq, nnf (quadratic tests), ngt (GLT)
         AppendTo( DS, "F ", DigL( R.Fm ), "\nGC ", DigL( R.GC ), "\nEC ", DigL( R.ECb ), "\nGZ ", DigL( R.GZ ), "\nGO ", DigL( R.GO ),
                   "\nKO ", DigL( R.KO ), "\nGQ ", DigL( R.GQO ), "\n" );
         for w in R.verb do
@@ -645,6 +690,7 @@ if WRITEDATA then
         fi;
         if R.QM <> [] then AppendTo( DS, "QM ", DigL( R.QM ), "\n" ); fi;
         if R.NQ <> [] then AppendTo( DS, "NQ ", DigL( R.NQ ), "\nNF ", DigL( R.NF ), "\n" ); fi;
+        if IsBound( R.GA ) then AppendTo( DS, "GA ", DigL( R.GA ), "\nGM ", DigL( R.GM ), "\n" ); fi;
     end;
     for i in [ 1 .. Length( CU ) ] do WriteCand( i - 1, CU[i] ); od;
     for i in [ 1 .. Length( CL ) ] do WriteCand( Length( CU ) + i - 1, CL[i] ); od;
@@ -716,7 +762,7 @@ X1Group := function( Ec, Zs, taus )
     od;
     return res;
 end;
-nmis := 0; nT1ok := 0; nr3ok := 0; nboth := 0; reasons := []; ngco := 0; nx2 := 0; nx2e := 0; nx2m := 0; nko1f := 0; nqf := 0;
+nmis := 0; nT1ok := 0; nr3ok := 0; nboth := 0; reasons := []; ngco := 0; nx2 := 0; nx2e := 0; nx2m := 0; nko1f := 0; nqf := 0; nglt := [ 0, 0, 0 ]; na5 := 0;
 Mis := function( arg ) nmis := nmis + 1; Say( "MISMATCH ", arg ); end;
 # SMPIN (optional): a sample file (as written by filt9 -R) whose U are checked instead of random ones
 if IsBound( SMPIN ) then
@@ -837,6 +883,20 @@ for k in [ 1 .. NSAMPLE ] do
             Mis( k, " X1 invariants ", R.size, " ", v.x1inv, " ", X1Group( Ec, Zs, R.LNtau ) );
         fi;
         if IsBound( v.x1 ) and v.x1 and not X1Harmless( S, NE, Ec, Zs ) then Mis( k, " X1i holds but X1Harmless fails ", R.size ); fi;
+        # GLT: the signature from the data against the group, and the table test of Stage 1a (FS38_ModuleConjugator) against
+        # the list (soundness: admissible implies listed); nglt = [ admissible, not admissible, not admissible but listed ]
+        if IsBound( v.glsig ) then
+            hEc := NaturalHomomorphismByNormalSubgroupNC( Ec, FrattiniSubgroup( Ec ) ); pe := Pcgs( Image( hEc ) );
+            gm := List( R.GTtau, x -> List( pe, e -> ExponentsOfPcElement( pe, ImagesRepresentative( hEc, PreImagesRepresentative( hEc, e )^Image( natU, sig( x ) ) ) ) * one ) );
+            if Size( Group( gm ) ) <> 9 or GLSigOfGens( gm ) <> v.glsig then Mis( k, " GLT signature ", R.size, " ", v.glsig ); fi;
+            adm := ForAny( Filtered( FS38_GLTables[ Length( pe ) ], r -> r.Ttype = "3^2" and IsList( r.cands ) and Length( r.cands ) > 0 ), r -> FS38_ModuleConjugator( r.Tmats, gm ) <> fail );
+            if adm and not v.glsig in GLSIGADM[ Length( pe ) ] then Mis( k, " GLT: admissible but not listed ", R.size ); fi;
+            if adm then nglt[1] := nglt[1] + 1; else nglt[2] := nglt[2] + 1; if v.glsig in GLSIGADM[ Length( pe ) ] then nglt[3] := nglt[3] + 1; fi; fi;
+        fi;
+        if IsBound( v.a5 ) then
+            if Size( Ec ) <> 3^5 or RankPGroup( Ec ) <> 4 or AutomorphismGroupPGroup( Ec ).size mod 5 = 0 then Mis( k, " A5 ", R.size ); fi;
+            na5 := na5 + 1;
+        fi;
         if IsBound( v.dO ) then
             O1E := Omega( Centre( Ec ), 3, 1 );
             if v.dO <> LogInt( Size( O1E ), 3 ) - 2 then Mis( k, " dO ", v.dO, " ", Size( O1E ) ); fi;
@@ -905,6 +965,7 @@ for k in [ 1 .. NSAMPLE ] do
     Say( k, ";ord3p=", ord3p, ";detok=", detok, ";T1=", t1all, ";R3Z=", r3all, ";", JoinStringsWithSeparator( line, "," ), " (", Runtime() - t0, " ms)" );
 od;
 if NSAMPLE > 0 then
+    Say( "# GLT checks in S: admissible ", nglt[1], ", not admissible ", nglt[2], " (listed signature anyway: ", nglt[3], "), A5 checks ", na5 );
     Say( "# samples ", NSAMPLE, ": tier 1 complete ", nT1ok, ", R3Z ", nr3ok, ", mismatches ", nmis, ", |Aut(S)| checks of ord3p and detok ", ngco,
          ", X2 rank checks ", nx2, ", Aut(S) checks of the reflection lines ", nx2e, ", X2m chains checked in S ", nx2m, ", kO1F verdicts checked in S ", nko1f, ", quadratic tests checked in S ", nqf );
     Say( "# reasons: ", Collected( reasons ) );
