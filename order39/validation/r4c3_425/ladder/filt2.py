@@ -110,6 +110,23 @@ def II2i_summary(G):
                         if Napp(Nx, r) == Z0: return True
     return False
 
+def A2star(G, h, hp, ap, KE):
+    # case A.2* (correction of 8 December 2026; see A2star in filt425.h for the conditions K, C1, T, Zc)
+    sig = G.sigma(h, hp)
+    ka = G.kappa(ap); kh = G.kappa((0, h[0], h[1], 0)); ky = G.ky
+    ga = G.gamma(ap); gh = G.gamma((0, h[0], h[1], 0))
+    naz = G.beta(hp, ap)
+    for p in F3:
+        TY = span([(0, h[0], h[1]), (1, p * hp[0] % 3, p * hp[1] % 3)])
+        if any(r not in TY for r in KE): continue
+        for v in F3:
+            if add(add(ga, sm(p, naz)), add(sm(v, gh), sm(v * p, sig))) != Z0: continue
+            X = span([ky, kh, add(naz, sm(v, sig)), add(gh, sm(p, sig))])
+            if sig in X: continue
+            for x in F3:
+                if add(ka, add(sm(x, ky), sm(v, kh))) == Z0: return True
+    return False
+
 def II2ii(G, sharp=True):
     for h in LINESB:
         hp = COMP[h]
@@ -120,13 +137,15 @@ def II2ii(G, sharp=True):
             ap = (1, v0[0], v0[1], 0)
             Na = G.N(ap)
             Z0E = span(list(Na) + list(Nh) + [G.kappa(ap), kh, G.ky])
-            if len(Z0E) == 27: continue
             KE = [r for r in NZ3 if Napp(Na, r) == Z0 and Napp(Nh, r) == Z0]
             if not KE: continue
             if not sharp: return True
             # (Mov) on X = Z(E): chain 0 <= D <= O <= Z(E) with D = Z(E) cap Phi(E), O = Omega_1(Z(E));
             # fail iff ad_h'(D) = 0 and ad_h'(O) <= Z_0 (Z_0 = Phi(E) cap Z = Z0E)
             zh = (0, h[0], h[1])
+            if len(Z0E) == 27:   # Z <= Phi(E): Z = Phi(E) cap Z(E) unless z_h is in Z(E); then case A.2*
+                if zh in KE and G.sigma(h, hp) != Z0 and A2star(G, h, hp, ap, KE): return True
+                continue
             if zh in KE and G.sigma(h, hp) != Z0: return True
             O = [r for r in KE if G.ky == Z0 or r[0] == 0]
             if any(Napp(Nhp, r) not in Z0E for r in O): return True

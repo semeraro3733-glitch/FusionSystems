@@ -3,10 +3,11 @@
 Goal: a reduction like the one for 3^6#122 (`../r3c3_122/notes.md`, 87 994 384 groups -> 724 379), for the largest
 parent of r4c3. If it works, the same method may apply to the other large parents of 3-class 3 (r4c3: 729#453
 30 380 660, 729#440 18 055 761, 729#469 12 120 699; r5c3: 2187#9131 328 132 998, 2187#9135 98 929 998, ...).
-Status (8 December 2026, 01:35 UTC): the filter, the orbit ladder and the enumeration are done (section "State of the
-reduction" below); the 333 157 groups left form the family `q425` (Stage 1a units, `run425.sh`).  The sections after it
-are the exploratory notes of 7 December; the full write-up of the case list (section "Z-movers", referred to in
-`ladder/filt425.h`) is still to come.
+Status (8 December 2026, 03:15 UTC): the filter, the orbit ladder and the enumeration are done (section "State of the
+reduction" below); the 333 157 groups left form the family `q425` (Stage 1a units, `run425.sh`).  The case list behind
+the filter is written up with proofs in the section "Z-movers"; writing it up found a gap in test II.2(ii) (case A.2*),
+fixed in version 2 of the filter, and the enumeration rerun with version 2 leaves the same 425 047 survivors and the
+same family `q425`.  The sections after "Z-movers" are the exploratory notes of 7 December.
 
 ## State of the reduction (8 December 2026, 01:35 UTC)
 * **Filter** (`ladder/filt425.h`, C; `ladder/filt2.py`, the Python prototype): necessary conditions for a saturated
@@ -18,6 +19,13 @@ are the exploratory notes of 7 December; the full write-up of the case list (sec
     condition is omega(x_h, x_h') in N_h'(T), not omega(x_h, x_h') = 0.  Checks: C and Python agree on all test
     inputs (`ladder/xtest.py`), and the flags are invariant under G_M: 60 000 pairs (P, P^g) with random g
     (`ladder/randmats.g`, `ladder/invtest.py`), no difference (the uncorrected version differs on 152 pairs).
+  * **Version 2 (8 December, 03:00 UTC).**  Writing up the case list (section "Z-movers") showed that II.2(ii) skipped
+    a maximal E = <R, a', h> whenever Z <= Phi(E); that is wrong when z_h lies in Z(E) and sigma(h, h') <> 0 (case A.2*,
+    where O^{3'}(Aut_F(E)) = SL_2(3) can move Z).  Version 2 flags A.2* under the necessary conditions (K), (C1), (T), (Zc)
+    of that section (`a2star`).  Checks: C = Python on 19 339 inputs (`xtest.py`, seed 81); invariance under G_M on
+    60 000 pairs (`invtest.py`, seed 82), no difference; the formulas of A.2* against the groups (Phi(E), Z(E) and the
+    27 x 4 values per case) on 150 cases (`a2cases.py`, `a2check.g`), no failure.  Version 1: `filt425_v1.h`,
+    `filt2_v1.py`.
 * **Orbit ladder** (`ladder/ladder425.g`): G_M (soluble, order 2^6 3^11 = 11 337 408, as a pc group through its action
   on 892 vectors) acts on the parameters P; levels L0 (rows 1-5), L1 (row 13), L2 (rows 11, 12), L3 (row 10), and the top
   level (rows 6-9, 12 coordinates) is left to the enumeration, where the central automorphisms (3^5, `ladder/kmats.g`)
@@ -26,6 +34,12 @@ are the exploratory notes of 7 December; the full write-up of the case list (sec
   top-level fibre (modulo the translations), and the filter on one point of each orbit.  Result (`ladder/enum_a.log`,
   `ladder/enum_b.log`): **117 484 863 orbits, the number of descendants of 729#425 of order 3^9**, and 425 047 survivors:
   mask 8: 124 980, 2: 91 890, 1: 84 119, 64: 74 237, 16: 34 111, 4: 5 868, several bits: 9 842.
+  **Rerun with version 2** (8 December, 03:00-03:10 UTC; `ladder/enum2_a.log`, `ladder/enum2_b.log`, compared by
+  `ladder/cmp_v1v2.py`): again 117 484 863 orbits and the same 425 047 survivors (no group lost, none new); the only
+  change is that the 5 868 groups of mask 4 now have mask 12 (they satisfy the conditions of A.2*).  So the survivors
+  whose mask is not in {2, 4, 6} (the groups not excluded by Lemma II.0 and B1) are, with version 2, exactly the
+  333 157 groups of mask other than 2 that make up `q425`.  The unit files keep the masks of version 1 (4 instead of
+  12 on those 5 868 lines; the masks are for information only, Stage 1a does not use them).
 * **Lemma II.0. R is not essential in any saturated fusion system on a descendant S of 729#425.**  Proof: suppose it is.
   R is abelian, normal in S and F-centric, and Out_S(R) = S/R is elementary abelian of order 27 (Q/Z(Q) has exponent 3 and
   class 1).  By Lemma 1 of the section "Lemmas on essential subgroups" below, L = Aut_F(R) has O^{3'}(L) = SL_2(27) acting
@@ -42,6 +56,105 @@ are the exploratory notes of 7 December; the full write-up of the case list (sec
   a family name from 8 December).  Tests: 40 groups of the masks 1, 4, 8, 9, 16, 24, 32 (7 survive Stage 1a; the same
   lines with and without the radical-chain test, about 2 s per group on a loaded machine); Stage 1b of the 7 survivors:
   5 rejected by the filters before Stage 1b (e34.g, R3a), 2 survive; Stage 2 of one of them gives 0 systems in 1.7 s.
+
+## Z-movers: the case list behind the filter (8 December 2026)
+Notation as in the sections below: Z = P_2(S) (order 27, central), Phi = Phi(S) (elementary abelian of order 3^5),
+R = <Phi, y> (abelian of order 3^6, the preimage of Z(Q)), Ahat = <b, c, R> (the preimage of the abelian maximal subgroup A
+of Q), V = S/Phi, U = <b, c>, z_u = [u, a] for u in U (z_b = z1, z_c = z2, so Phi/Z = {z_u Z}).  For t in S,
+N_t : R/Z -> Z, r -> [r, t], is linear in r and in t mod R: N_t(y^{r_y} z_u) = r_y gamma(t) + beta(z_u, t) with
+beta(z_u, a^alpha v) = alpha tau(u) + sigma(u, v).  omega is the commutator form on A = Ahat/Z, kappa the cube map (it depends
+only on x Phi, and is linear on Ahat).  Isotropy: [alpha a + v, alpha' a + v'] = z_{alpha' v - alpha v'} mod Z, so two elements
+of S \ R commute modulo Z iff both lie in Ahat or they span the same line modulo R.  Throughout, F is saturated on S with
+O_3(F) = 1, and **G1** holds: C_S(R) = R, i.e. N_t <> 0 for t outside R (a group failing G1 gets bit 1 and is kept).
+Henke's theorem is used in the form of the section "Lemmas on essential subgroups", W = E/Phi(E) (faithful for Out_F(E)).
+
+**Lemmas.**
+* **Lemma Z.** Some fully normalized essential E has L = O^{3'}(Aut_F(E)) not normalizing Z (a *Z-mover*).  By AKO Thm
+  I.3.5, F is generated by Aut_F(S) and the groups O^{3'}(Aut_F(P)) (P fully normalized essential); Z is characteristic in
+  S and lies in every essential subgroup (Z <= Z(S) <= P); if all these groups normalized Z, Z would be normal in F.
+* **Lemma Mov.** If X char E, Z <= X, and 1 = X_0 <= ... <= X_k = X are characteristic in E with [X_i, N_S(E)] <= X_{i-1},
+  then L centralizes Z: in the image of Aut_F(E) in Aut(X) the subgroup acting trivially on the factors is a normal
+  3-subgroup containing the image of the Sylow subgroup Aut_S(E), so it contains the image of L, and it centralizes Z.
+* **Lemma C.** If g in N_S(E), [E, g] <= Z(E) and [Z(E), g] = 1, then g in E (c_g lies in the stability group of
+  1 <= Z(E) <= E, a normal 3-subgroup, so in Inn(E)).  (Rad): likewise g in N_S(E) \ E cannot act trivially on the factors
+  of a characteristic series of E.  **(C3)**: R and Phi normalize E ([E, R] <= Z), and E cap R = C_R(Z(E)), the
+  intersection of the ker N_t over t in Z(E) (Lemma C for one inclusion, R abelian for the other).
+* **Lemma P.** If G has a strongly 3-embedded subgroup M and N_1, N_2 are normal with N_1 cap N_2 = 1, one of them is a
+  3'-group (N_1 x N_2 is normal; a normal subgroup N of order divisible by 3 has the strongly 3-embedded subgroup N cap M,
+  and X x Y with 3 dividing |X| and |Y| has none: one containing a Sylow subgroup P_X x P_Y contains N(P_Y) >= X and
+  N(P_X) >= Y).  For G = Out_F(E) and an invariant series 0 < M < E/Phi(E),
+  C_G(M) cap C_G((E/Phi(E))/M) is a normal 3-subgroup, hence 1.
+* **Henke, consequences.** If 1 <> A <= Out_F(E) is elementary abelian with |W : C_W(A)| <= |A|, then L/C_L(W) = SL_2(3^n)
+  with W/C_W(O^3(L)) natural, and (H1) 3^n = |Out_S(E)| and A is a Sylow subgroup (|W : C_W(A)| >= 3^n); (H2) every
+  3-element u <> 1 of L has |[W, u]| >= 3^n; (H3) for n = 2, W = N_W + T_W with N_W natural and T_W = C_W(L) (an element of L
+  mapping to -1 acts as -1 on N_W and trivially on C_W(O^3(L)); SL_2(9) is perfect), and the same for n = 1 when some
+  3-element u has |[W, u]| = 3 (with N_W = [W, O^3(L)]).  The L-submodules of N_W + T_W are N' + T' with N' in {0, N_W}.
+
+**Cases.** Let E be a Z-mover.  A: Z(E) <= R, so R <= E by (C3).  B1: Z(E) not in R, E not in Ahat.  B2: Z(E) not in R,
+E <= Ahat.
+* **B1 is impossible.**  For g in Z(E) \ R and e in E \ R, [e, g] = 1 gives eR in <gR> by isotropy; so g is outside Ahat
+  and E = <g> K with K = C_R(g) (C3), abelian.  Out_R(E) = R/K is an offender (C_E(R) = K, |E : K| = 3), (H2) gives
+  3^n <= |[E, r]| = 3, so |Out_S(E)| = 3 and rank N_g = 1; then ker N_g contains some z_h (h in U \ 0), and h normalizes E
+  ([g, h] in z_h^{+-1} Z <= K), so |N_S(E) : E| >= |<g, h> R : <g> K| >= 9.  (Test II.2(i), bit 4: the configuration of
+  B1 with rank N_x = 1, not needed.  Its "sharp" conditions are (K), (C1), (T) of A.2* below with x = l1, v = l2, p = m1,
+  without (Zc) and with a plane of dimension exactly 2 in (T).)
+* **A.0 (E = R) is impossible**: Lemma II.0 (test II.0, bit 2: the conditions of Lemma 1).
+* **A.1 (R <= E, |S : E| = 9) is impossible.**  E = <s> R is normal in S, Out_S(E) = S/E = 3^2, Z(E) = K = C_R(s) (G1),
+  E' = N_s(R), Phi(E) = <E', kappa(s), kappa_y> <= Z, rk = rank N_s, d = dim Phi(E).
+  rk = 3: Z(E) = Z.  rk = 2: R/K is the only isotropic plane of E/K, so R is characteristic; if d = 3, Phi(E) = Z;
+  otherwise Phi(E) = E', Out_S(E) is an offender on R/E' (order 3^4, [R/E', S] <= Z/E' of order 3; the kernel on R/E' is a
+  3'-group), and (H2) for SL_2(9) needs |[R/E', u]| >= 9.  rk = 1: Out_S(E) meets C_G(E/K) (E/K = 3^2), so by Lemma P,
+  C_G(K/Phi(E)) is a 3'-group and Out_S(E) acts faithfully on K/Phi(E), an offender as [K, S] <= Z.  d = 3: Phi(E) = Z.
+  d = 2: the natural SL_2(9)-module (dimension 4) is not a quotient of K/Phi(E) (dimension 3).  d = 1: K/E' is natural for
+  L = SL_2(9), L acts trivially on E/K (the image of C_G(E/K) in G/C_G(K/E') is normal and contains a 3-element, so it
+  contains SL_2(9) and C_G(E/K) a Sylow subgroup), and by (H3) E/E' = K/E' + T_E with T_E = C(L)
+  mapping onto E/K; an element t of the preimage of T_E in sK is outside R with [t, S] <= E' <= Z, so tZ in Z(Q) = R/Z.
+* **A.2 (E = <R, a', h>, maximal, E <> Ahat): test II.2(ii), bit 8.**  h in U \ 0, h' a complement, a' = a + j h' (12 groups);
+  Z(E) = K_E = C_R(a') cap C_R(h) (by B1), Out_S(E) = <h'>, [a', h] = z_h^{-1} zeta_0, and Phi(E) = <z_h zeta_0> Z_0(E) with
+  Z_0(E) = Phi(E) cap Z = <N_a'(R), N_h(R), kappa(a'), kappa_h, kappa_y> (the cubes of <a', h, y> span <kappa(a'), kappa_h,
+  kappa_y, N_a'(z_h), N_h(z_h)>).  If K_E = Z, Z(E) = Z.  Lemma Mov with 1 <= D = Z(E) cap Phi(E) <= O = Omega_1(Z(E))
+  <= Z(E): [Z(E), S] <= Z <= O; [O, S] <= D iff N_h'(O) <= Z_0(E); [D, S] = 1 unless z_h in K_E and sigma(h, h') <> 0
+  (D = Z_0(E) or <z_h> Z_0(E)).
+  **A.2\* (the correction of version 2).**  Version 1 skipped E when Z_0(E) = Z.  That is right when z_h is not in Z(E)
+  (then Z = Phi(E) cap Z(E)) or sigma(h, h') = 0 (then the chain applies), not otherwise: if Z_0(E) = Z, z_h in Z(E) and
+  sigma = sigma(h, h') <> 0, then Phi(E) = <z_h> Z <= Z(E), E has class 2, h' is a transvection on W = <a', h, y, z_h'> mod
+  Phi(E) ([W, h'] = <z_h'>), so L = SL_2(3), W = N_W + T_W by (H3), Phi(E) = N_Phi + T_Phi (an L-quotient of Lambda^2 W + W
+  by the commutator and cube maps, so semisimple, with [Phi(E), h'] = <sigma>), and Z = C_Phi(E)(h') = <sigma> + T_Phi is
+  not L-invariant: no characteristic X >= Z gives Lemma Mov.  Necessary conditions, from the L-equivariance of the
+  commutator map Lambda^2 W -> Phi(E) and the cube map W -> Phi(E), with T_W = <y + p z_h', h + q z_h'> and
+  N_W = <z_h', n_2 = a' + x y + v h> for some p, q, x, v: (K) the cube map kills N_W (it kills z_h'):
+  kappa(a') + x kappa_y + v kappa_h = 0; (C1) [n_2, y z_h'^p] = 1 (c(., t) : N_W -> Phi(E) is an L-map killing z_h'):
+  gamma(a') + p N_a'(z_h') + v gamma(h) + v p sigma = 0; (T) kappa_y, kappa_h (cubes of T_W), [z_h', n_2] = N_a'(z_h') + v sigma
+  (in c(Lambda^2 N_W)) and [y z_h'^p, h z_h'^q] = gamma(h) + p sigma lie in T_Phi = C_Phi(E)(L), a plane of Z without sigma;
+  (Zc) Z(E)/Phi(E) <= T_W cap R/Phi(E), i.e. ker N_a' cap ker N_h <= <z_h, y + p z_h'> in R/Z (`a2star` in filt425.h).
+* **E = Ahat (A.3, and B2 with E = Ahat): test II.3, bit 16.**  Phi(Ahat) = <w, gamma_b, gamma_c, sigma, kappa_b, kappa_c,
+  kappa_y> <= Z.  If Phi(Ahat) = Z or Z(Ahat) = Z, Z is characteristic.  Otherwise Lemma Mov with 1 <= Phi(Ahat) <=
+  Omega_1(Z(Ahat)) <= Z(Ahat): the test flags iff [Omega_1(Z(Ahat)), a] is not in Phi(Ahat) or [Z(Ahat), a] is not in
+  Omega_1(Z(Ahat)).
+* **B2 with E < Ahat.**  Ahat <= N_S(E) (Ahat' <= Z).  Y = Z(E)R/R <> 0 and E_U = ER/R are subspaces of U, and
+  K_E = E cap R = intersection of the ker N_u over u in Y (C3).  R acts on E with C_E(R) = K_E (G1) and
+  [E, r] = {N_u(r) : u in E_U}, so Out_R(E) = R/K_E is an offender when |E : K_E| <= |R : K_E|; then by (H1)
+  N_S(E) = RE contains Ahat, so E_U = U, and by (H2) 3^n <= |[E, r]| <= 9.
+  (a) Y = U: E = <x_b, x_c> K_E with x_b, x_c central, abelian, K_E/Z = ker N_b cap ker N_c of dimension k.  k = 0:
+  Out_R(E) of order 27 is an offender, against 3^n <= 9.  k = 2: N_b, N_c (non-zero by G1) have the same kernel, so
+  N_u = lambda(.) n_u for all u in U with n : U -> Z injective (G1); sigma(b, c) = sigma(c, b) forces lambda(Phi/Z) = 0, so
+  sigma = 0 and tau, sigma span at most a plane, but they span Z = P_2(S).  **k = 1: test I.2-3, bit 32**: E/Z =
+  <t, x1, x2>, n = 2, and by (H1)-(H3) [W, r] = [E, r] Phi(E)/Phi(E) has order 9 and is the same for all r in R \ K_E
+  (= C_{N_W}(Out_S(E))), so |Phi(E)| <= 3; by dimensions C_W(Out_R(E)) = K_E/Phi(E), so no x_u (u <> 0) has
+  [x_u, R] <= Phi(E); if |Phi(E)| = 3, Omega_1(E)/Phi(E) is an L-invariant hyperplane, so it is N_W, and kappa(t) <> 0
+  (otherwise 0 <> T_W <= K_E/Phi(E) <= N_W).
+  (b) Y = E_U = <h>: E = <x_h> K_E is abelian, |E : K_E| = 3, Out_R(E) is an offender, but N_S(E) >= Ahat > RE.
+  (c) Y = <h>, E_U = U: E = <x_h, x_h'> K_E, K_E/Z = ker N_h, rk = rank N_h.  rk = 3: E is abelian, so Y = U.  rk = 2:
+  |E| = 3^6, Out_R(E) of order 9 is an offender, n = 2, C_W(Out_R(E)) = K_E/Phi(E) by dimensions does not contain x_h, so
+  the L-module Z(E)/Phi(E) contains N_W, |E : Z(E)| <= 3^{2 - dim Phi(E)}, E is abelian and Y = U.  **rk = 1: test I.2-4,
+  bit 64**: E/Z = <t1, t2, x_h, x_h'> (T = ker N_h = <t1, t2>, x_h = h + lambda r0, x_h' = h' + mu r0); the central element
+  with image h is x_h t (t in T), so omega(x_h, x_h') is in N_h'(T); Phi(E) = <N_h'(T), kappa(x_h), kappa(x_h'), kappa(T)>
+  <> Z; and (Rad) for r0 in Ahat \ E on 1 <= Phi(E) <= Omega_1(Z(E)) <= Z(E) <= E: some e in Omega_1(Z(E)) has [e, r0]
+  outside Phi(E).
+
+**Conclusion.** If S satisfies G1 and carries a saturated F with O_3(F) = 1, then the Z-mover is of type A.2, E = Ahat,
+B2(a) with k = 1 or B2(c) with rk = 1, and the corresponding test flags S (version 2 of the filter).  So a group of mask 0
+carries no such F, and neither does a group whose only bits are among 2 (Lemma II.0) and 4 (B1).
 
 ## The parent
 Q = SmallGroup(729, 425) (checked in GAP, `q425.g`): exponent 3, class 2, rank 4, |Q'| = |Phi(Q)| = 9,

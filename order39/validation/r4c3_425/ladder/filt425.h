@@ -1,5 +1,5 @@
 /* Necessary conditions for a saturated fusion system F with O_3(F) = 1 on a descendant S of Q = SmallGroup(729,425)
-   of order 3^9 (notes.md, section "Z-movers"); S is given by P[0..12] (vectors in GF(3)^3 coded as x0 + 3 x1 + 9 x2):
+   of order 3^9 (notes.md, section "Z-movers"; version 2 of 8 December 2026 with case A.2* in II.2(ii)); S is given by P[0..12] (vectors in GF(3)^3 coded as x0 + 3 x1 + 9 x2):
    tau_b, tau_c, s_bb, s_bc, s_cc, w, gam_a, gam_b, gam_c, kap_a, kap_b, kap_c, kap_y (param425.g).
    f425_flags returns a bit mask: 1 G1 fails (C_S(R) > R), 2 II.0, 4 II.2(i), 8 II.2(ii), 16 II.3, 32 I.2-3, 64 I.2-4.
    A group with mask 0 carries no such F (by the lemmas). */
@@ -122,6 +122,34 @@ static int t_II2i(const G425 *g) {
     }
     return 0;
 }
+/* A.2* (correction of 8 December 2026, notes.md section "Z-movers", case A.2): E = <R, a', h> with Z <= Phi(E)
+   (Z_0(E) = Z), z_h in Z(E) and sigma(h, h') <> 0.  Then Phi(E) = <z_h> Z, L = O^{3'}(Aut_F(E)) = SL_2(3) acts on
+   W = E/Phi(E) as N + T (natural + trivial) and on Phi(E) as N + T^2, and Z = C_Phi(E)(h') is not L-invariant.  The
+   necessary conditions for such an L: there are p, v, x in GF(3) with (T_W = <y + p z_h', h + q z_h'>, N_W = <z_h',
+   n_2 = a' + x y + v h>, T_Phi = C_Phi(E)(L) a plane of Z without sigma = sigma(h, h')):
+   (K) the cube map kills N_W: kappa(a') + x kappa_y + v kappa_h = 0;
+   (C1) [n_2, y z_h'^p] = 0: gamma(a') + p N_a'(z_h') + v gamma(h) + v p sigma = 0;
+   (T) kappa_y, kappa_h, [z_h', n_2] = N_a'(z_h') + v sigma, [y z_h'^p, h] = gamma(h) + p sigma lie in a plane without sigma;
+   (Zc) Z(E)/Phi(E) <= T_W cap R/Phi(E): ker N_a' cap ker N_h <= <z_h, y + p z_h'> in R/Z. */
+static int a2star(const G425 *g, int h1, int h2, int p1, int p2, int v01, int v02, const int *KEl, int nke) {
+    int sig = f_sigma(g, h1, h2, p1, p2), ka = f_kappa(g, 1, v01, v02, 0), kh = f_kappa(g, 0, h1, h2, 0);
+    int ga = f_gamma(g, 1, v01, v02), gh = f_gamma(g, 0, h1, h2), naz = f_beta(g, p1, p2, 1, v01, v02);
+    int p, v, x, i;
+    for (p = 0; p < 3; p++) {
+        int TY = SPADD[SPADD[0][v3(0, h1, h2)]][v3(1, p * p1, p * p2)], okz = 1;
+        for (i = 0; i < nke && okz; i++) if (!in_sp(TY, KEl[i])) okz = 0;
+        if (!okz) continue;
+        for (v = 0; v < 3; v++) {
+            int vv[4], X;
+            if (ADDV(ADDV(ga, SMV(p, naz)), ADDV(SMV(v, gh), SMV(v * p, sig)))) continue;
+            vv[0] = KY; vv[1] = kh; vv[2] = ADDV(naz, SMV(v, sig)); vv[3] = ADDV(gh, SMV(p, sig));
+            X = span_of(vv, 4);
+            if (in_sp(X, sig)) continue;
+            for (x = 0; x < 3; x++) if (!ADDV(ka, ADDV(SMV(x, KY), SMV(v, kh)))) return 1;
+        }
+    }
+    return 0;
+}
 static int t_II2ii(const G425 *g) {
     int ih, j, r;
     for (ih = 0; ih < 4; ih++) {
@@ -129,20 +157,23 @@ static int t_II2ii(const G425 *g) {
         int Nh[3], Nhp[3], kh = f_kappa(g, 0, h1, h2, 0);
         f_N(g, 0, h1, h2, Nh); f_N(g, 0, p1, p2, Nhp);
         for (j = 0; j < 3; j++) {
-            int v01 = j * p1 % 3, v02 = j * p2 % 3, Na[3], vv[9], z0e, nke = 0, zhin = 0, ok = 0;
+            int v01 = j * p1 % 3, v02 = j * p2 % 3, Na[3], vv[9], z0e, nke = 0, zhin = 0, ok = 0, KEl[26];
             f_N(g, 1, v01, v02, Na);
             vv[0] = Na[0]; vv[1] = Na[1]; vv[2] = Na[2]; vv[3] = Nh[0]; vv[4] = Nh[1]; vv[5] = Nh[2];
             vv[6] = f_kappa(g, 1, v01, v02, 0); vv[7] = kh; vv[8] = KY;
             z0e = span_of(vv, 9);
-            if (SPDIM[z0e] == 3) continue;
             for (r = 1; r < 27; r++) {
                 int ry = r % 3, rb = r / 3 % 3, rc = r / 9;
                 if (Napp(Na, ry, rb, rc) || Napp(Nh, ry, rb, rc)) continue;
-                nke++;
+                KEl[nke++] = r;
                 if (ry == 0 && rb == h1 && rc == h2) zhin = 1;
                 if ((!KY || ry == 0) && !in_sp(z0e, Napp(Nhp, ry, rb, rc))) ok = 1;
             }
             if (!nke) continue;
+            if (SPDIM[z0e] == 3) {   /* Z <= Phi(E): Z = Phi(E) cap Z(E) unless z_h is in Z(E); then A.2* */
+                if (zhin && f_sigma(g, h1, h2, p1, p2) && a2star(g, h1, h2, p1, p2, v01, v02, KEl, nke)) return 1;
+                continue;
+            }
             if (zhin && f_sigma(g, h1, h2, p1, p2)) ok = 1;
             if (ok) return 1;
         }
