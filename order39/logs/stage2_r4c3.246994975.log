@@ -1,8 +1,6 @@
 # Stage 2 for the group r4c3.246994975 of order 3^9 (parent 6561;261830, age 51)
 # 3 candidate essential subgroups from Stage 1a, orders [ 2187, 6561, 2187 ]
 # e34.g: the candidates of orders [ 2187 ] are excluded: (|P| = 3^7, |Z(P)| = 3^5, |Phi(P)| = 3, |N_S(P) : P| = 9) Out_S(P) acts non-trivially on P/Z(P) (no automizer candidate in GL_2(3) x GL_4(3)); 2 candidates are left
-# the setup gives the answer: 0 systems (28719 ms)
-# 0 fusion systems (28719 ms); systems rejected only by the complete saturation test in this run: 0
-# U-test with the bound for incomplete classes: fail
-# WARNING: the enumeration of automizer candidates was incomplete: |G| = 951132948480: too large for the enumeration of automizer candidates; |G| = 951132948480: too large for the enumeration of automizer candidates
+# the setup gives the answer: 0 systems (24226 ms)
+# 0 fusion systems (24226 ms); systems rejected only by the complete saturation test in this run: 0
 DONE

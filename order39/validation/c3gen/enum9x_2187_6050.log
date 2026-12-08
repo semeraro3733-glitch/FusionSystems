@@ -1,3 +1,3 @@
 2187#6050: m = 10, n = 3, F = 14, KER3 = 1, K3P = 1, 5 nodes, expected 7479 orbits
-2187#6050 nodes 1..5: orbits 7479, points mod T 557685, aut3 5778, det 1 on Z (not aut3) 729, A_Z known 7479 (no reflection 6507); tested 7479 (aut3 5778): complete in tier 1 7215, residual 264 (aut3 3), 19.3 distinct candidates per U (138.2 repeats), 107.4 us per U; reasons Udrop 216 Ucert 22437 kPhi 8748 verbO 6384 iiiV 405 Mov1 33210 GC3 1602 GC3t 432 GCo 67221 X2c 972 X2e 2214 res 789 (0.8 s)
+2187#6050 nodes 1..5: orbits 7479, points mod T 557685, aut3 5778, det 1 on Z (not aut3) 729, A_Z known 7479 (no reflection 6507); tested 7479 (aut3 5778): complete in tier 1 7452, residual 27 (aut3 0), 19.3 distinct candidates per U (138.2 repeats), 106.6 us per U; reasons Udrop 216 Ucert 22437 kPhi 8748 verbO 3564 Mov1 4176 GC3t 108 GCo 67221 X2c 972 X2e 2214 kO1F 1134 kQ 33786 res 54 (0.8 s)
 COUNT OK: all 5 nodes, 7479 orbits, expected 7479
