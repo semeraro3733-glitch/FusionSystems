@@ -1,3 +1,3 @@
 2187#7132: m = 10, n = 3, F = 14, KER3 = 1, K3P = 1, 2 nodes, expected 967 orbits
-2187#7132 nodes 1..2: orbits 967, points mod T 538002, aut3 642, det 1 on Z (not aut3) 110, A_Z known 967 (no reflection 752); tested 967 (aut3 642): complete in tier 1 939, residual 28 (aut3 0), 21.1 distinct candidates per U (91.5 repeats), 736.3 us per U; reasons Udrop 48 Ucert 8703 iiiV 18 Mov1 5792 GC3 648 X1i 9 GCo 3877 X2d 144 X2e 864 X2m 288 res 56 (0.7 s)
+2187#7132 nodes 1..2: orbits 967, points mod T 538002, aut3 642, det 1 on Z (not aut3) 110, A_Z known 967 (no reflection 752); tested 967 (aut3 642): complete in tier 1 939, residual 28 (aut3 0), 21.1 distinct candidates per U (91.5 repeats), 887.6 us per U; reasons Udrop 48 Ucert 8703 Mov1 1452 X1i 9 GCo 3877 X2d 144 X2e 864 X2m 288 kO1F 18 kQ 4988 res 56 (0.9 s)
 COUNT OK: all 2 nodes, 967 orbits, expected 967
