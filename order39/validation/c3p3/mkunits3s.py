@@ -18,6 +18,19 @@ C3 = os.path.dirname(os.path.abspath(__file__))
 MAN = os.path.join(C3, 'units3s_manifest.txt')
 SIZE = 3000
 EXCL = set()
+# Only the parents of the production lists are taken: parents3_all.txt (r5c3) and the lists parents3_r4c3_*.txt
+# (parents of order 3^8 and rank 4 whose descendants are done here instead of by Stage 1a of the family r4c3).  The
+# validation parents of rank 4 (parents3_r4val.txt) are left out: their descendants are in units of r4c3 that Stage 1a
+# has done.
+LISTS = ['parents3_all.txt'] + sorted(os.path.basename(f) for f in glob.glob(os.path.join(C3, 'parents3_r4c3_*.txt')))
+
+
+def allowed():
+    s = set()
+    for n in LISTS:
+        with open(os.path.join(C3, n)) as f:
+            s.update(int(l) for l in f if l.strip())
+    return s
 
 
 def hasheader(dat):
@@ -39,9 +52,10 @@ def main():
     nextidx = max([int(w[4]) + int(w[3]) for w in man], default=0) + 1
     now = time.time()
     add = []
+    ok = allowed()
     for e in sorted(glob.glob(os.path.join(C3, 'enum3x_6561_*.log')), key=lambda s: int(s.split('_')[-1][:-4])):
         pid = int(e.split('_')[-1][:-4])
-        if pid in have or pid in EXCL:
+        if pid in have or pid in EXCL or pid not in ok:
             continue
         with open(e) as f:
             if 'COUNT OK' not in f.read():

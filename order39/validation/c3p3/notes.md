@@ -7,12 +7,13 @@ the immediate descendants of order 3^9 (step size 1) of the parents Q of order 3
 | rank | parents of order 3^8 | groups | treated before |
 |---|---|---|---|
 | 5 (r5c3) | 4 255 | 100 451 014 | nowhere: r5c3 was outside the computation (`../c3plan/README.md`) |
-| 4 (r4c3) | 17 192 | 2 007 055 | Stage 1a units 1-670 of r4c3 (helpers A and B) |
+| 4 (r4c3) | 17 192 | 2 007 055 | Stage 1a units 1-447 of r4c3 (helpers A and B); units 448-670 go through this filter instead (from 9 December) |
 | 3 (r3c3) | 4 (6561#2228-2231) | 1 605 | Stage 1a unit 322 of r3c3 |
 
-The production run is r5c3: `parents3_all.txt`, with the 911 parents that have 78 732 descendants each first.  The
-parents of r4c3 and r3c3 stay with their Stage 1a units.  For r4c3 the GAP part of this filter (about 10 s per parent)
-costs about as much as Stage 1a on the 117 descendants of an average parent.
+The production run is r5c3: `parents3_all.txt`, with the 911 parents that have 78 732 descendants each first.  Since
+9 December the 7 220 parents of the r4c3 units 448-670 (666 055 groups, helper C's range, not started there) also go
+through this filter (`parents3_r4c3_C.txt`, section 3 for the check on rank 4).  The parents of the other r4c3 units
+and of r3c3 stay with their Stage 1a units.
 
 The method is that of `../c3gen` (|P_2(S)| = 9, codimension 2): Lemma R3Z, the tier-1 tests on U, and the orbit ladder
 with one U per isomorphism class.  Section numbers like "c3gen 2.1" refer to `../c3gen/notes.md`.  Here U < M has
@@ -110,13 +111,50 @@ The data, the orbit ladder and the residual follow `../c3gen` exactly:
 * Family p3 on the 34 residual U of 802170 (`stage3.g` directly, outside the manifest): all groups have the expected
   invariants.  Stage 1a rejects 21 and 13 survive, about 1.4 s per group on the loaded machine.
 
+* Rank 4 (r4c3): twelve parents from units that helper A has done by Stage 1a (`parents3_r4val.txt`), batched
+  six per GAP process, all COUNT OK:
+
+| parent | groups | residual U |
+|---|---|---|
+| 267318 | 1 | 0 |
+| 269195 | 9 | 0 |
+| 267145 | 76 | 2 |
+| 267103 | 99 | 1 |
+| 266957 | 147 | 15 |
+| 266518 | 171 | 1 |
+| 266477 | 207 | 1 |
+| 274783 | 306 | 0 |
+| 267107 | 369 | 13 |
+| 267270 | 621 | 0 |
+| 274948 | 817 | 18 |
+| 267026 | 2 448 | 28 |
+
+  79 of the 5 271 groups (1.5%) are left over, against 176 Stage 1a survivors in A's units.  The two lists overlap
+  only in part, which is expected: the filter and Stage 1a use different tests.  The two batches took 42 s and 198 s
+  of wall time on the loaded machine, about 0.05 s per group.  Stage 1a on helper A takes about 0.44 s per group.
+  Counting p3 Stage 1a on the residual too, the filter needs a fifth or less of the CPU time.
+* Random-U check on 6561#267026 (d = 4, m = 11, n = 5, |G_M| = 486; 17 upper candidates, 104 classes of x with
+  52 distinct lower candidates; TAG t, NSAMPLE 20, SEED 2, `cand3t_6561_267026.out`): tier 1 complete on 20 of 20
+  samples, R3Z on 20, 0 mismatches.  ord3p and detok agree with |Aut(S)| on all 20.  973 kO1F verdicts and 529
+  quadratic tests were checked in S.  The reasons used were GCo 180, VD2 60, kO1 2, kO1F 973, kQ 529, rank 108 and
+  type 6.
+* Family p3 on the 28 residual U of 267026 (`stage3.g` directly): all have the expected invariants (rank 4), and
+  Stage 1a rejects all 28.
+
 ## 4. Production
 
-* Since 8 December 2026, 23:21 UTC: two lanes `run3lane.sh parents3_all.txt x 3g 8` on this machine.
-* The residual goes to the family p3 (`mkunits3s.py`, then `run3s.sh` and `helper_follow.sh p3`).
+* Since 8 December 2026, 23:21 UTC: two lanes `run3lane.sh parents3_all.txt x 3g 8` on this machine.  The big
+  parents (78 732 descendants each) take 33-44 s each per lane.  All those done by 23:50 UTC (81) have residual 0.
+* Since 23:52 UTC: a third lane `run3lane.sh parents3_r4c3_C.txt x 3g 16` for the r4c3 units 448-670.  One parent,
+  6561#274983, also has 643 of its 1 512 descendants in unit 447 (helper A).  The filter treats all its descendants.
+  `scripts/progress.py` counts a unit of 448-670 as done once all its parents are COUNT OK.
+* The residual goes to the family p3 (`mkunits3s.py`, then `run3s.sh` and `helper_follow.sh p3`).  `mkunits3s.py`
+  takes only the parents of `parents3_all.txt` and of the lists `parents3_r4c3_*.txt`.  The rank-4 validation
+  parents are left out, because Stage 1a has done their descendants.
 
 ## 5. Still to do
 
 * Random-U checks on parents with residual (e.g. 802170, 803084) and on a parent of the r3c3 list (6561#2228-2231),
   to compare with Stage 1a unit 322 of r3c3 when it is done.
+* Possibly B's remaining r4c3 units (u123-u223, about 1 700 parents) in the same way, if B is needed elsewhere.
 * Rates and the residual distribution over the whole list (section 4).
