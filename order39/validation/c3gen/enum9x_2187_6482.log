@@ -1,3 +1,3 @@
 2187#6482: m = 10, n = 3, F = 14, KER3 = 1, K3P = 1, 5 nodes, expected 5382 orbits
-2187#6482 nodes 1..5: orbits 5382, points mod T 540189, aut3 4599, det 1 on Z (not aut3) 135, A_Z known 5382 (no reflection 4734); tested 5382 (aut3 4599): complete in tier 1 5136, residual 246 (aut3 0), 24.2 distinct candidates per U (122.1 repeats), 137.7 us per U; reasons Udrop 1299 Ucert 68607 kPhi 8889 kO1 2445 O1Z 297 Mov1 2198 GC3t 24 X1ia 15 GCo 23895 X2c 162 X2d 264 X1ib 46 kQ 21529 X1F 314 res 492 (0.7 s)
+2187#6482 nodes 1..5: orbits 5382, points mod T 540189, aut3 4599, det 1 on Z (not aut3) 135, A_Z known 5382 (no reflection 4734); tested 5382 (aut3 4599): complete in tier 1 5136, residual 246 (aut3 0), 24.2 distinct candidates per U (122.1 repeats), 131.8 us per U; reasons Udrop 1299 Ucert 68607 kPhi 8889 kO1 2445 O1Z 297 Mov1 2198 GC3t 24 X1ia 15 GCo 23895 X2c 162 X2d 264 X1ib 46 kQ 21529 X1F 314 res 492 (0.7 s)
 COUNT OK: all 5 nodes, 5382 orbits, expected 5382

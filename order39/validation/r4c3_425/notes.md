@@ -50,12 +50,54 @@ same family `q425`.  The sections after "Z-movers" are the exploratory notes of 
   Phi(S) = S' = [R, U] has order 27, so S has rank 6.  But S has rank 4.  Hence the 91 890 groups whose only flag is II.0
   carry no saturated fusion system with O_3(F) = 1.  (Check: Stage 1a rejects all 13 of a sample spread over them, each
   with R as the single candidate, characteristic in S.)  Their list is `units/ii0_excluded.txt.gz`.
+  **General form (8 December 2026).** The proof uses only that R is abelian, normal and self-centralizing in S with
+  S/R elementary abelian of order 27: *if |S| = 3^9 and E is an abelian normal subgroup of S with C_S(E) = E and S/E
+  elementary abelian of order 27, then E is essential in a saturated fusion system on S only if S is isomorphic to
+  UT_3(27)* (which has rank 6 and 3-class 2).  (E is F-centric as it is abelian, normal and self-centralizing; the
+  groups with a strongly 3-embedded subgroup and elementary abelian Sylow 3-subgroups of order 27 involve L_2(27), and
+  a faithful action on a module of order 3^6 forces O^{3'}(Aut_F(E)) = SL_2(27) on the natural module; it contains a
+  Sylow 3-subgroup of Aut_F(E), whose order is |S/E| = 27; then the splitting as above.)  Such candidates are frequent
+  among the survivors of Stage 1a of r3c3, but there the GL_6(3) tables of Stage 2 already drop them (no SL_2(27)
+  among the automizer candidates of an elementary abelian E with this Out_S(E)), so the lemma is not needed as a
+  separate filter.  A post-filter of Stage 1a with it (drop such candidates, then (R3), (R3'), (R3a) again), tried on
+  80 survivors of q425 on 8 December, rejected none of them: a candidate of order 3^7 with |N_S(E) : E| = 9 is left,
+  and only `pattern32.g` removes it.
 * **Family q425**: the other 333 157 survivors, in the order of `enum425`, numbered 1 .. 333 157, in 112 units of 3000
   (`units/u<i>.txt.gz`, checked against `units/manifest.txt`).  Stage 1a: `unit425.g` with `run425.sh`; results in
   `data/stage1a/q425/` as for the units of the families; Stage 1b and Stage 2: `scripts/helper_follow.sh q425` (it takes
   a family name from 8 December).  Tests: 40 groups of the masks 1, 4, 8, 9, 16, 24, 32 (7 survive Stage 1a; the same
   lines with and without the radical-chain test, about 2 s per group on a loaded machine); Stage 1b of the 7 survivors:
   5 rejected by the filters before Stage 1b (e34.g, R3a), 2 survive; Stage 2 of one of them gives 0 systems in 1.7 s.
+* **The characteristic-subgroup test before Stage 1b (8 December 2026, 20:35 UTC).**  Of the first 1 745 survivors of
+  Stage 1a that went through Stage 1b, 1 499 survived it (about 10.6 s each), and Stage 2 rejected every one of them in
+  its setup (`the setup gives the answer: 0 systems`, about 2 s; all 1 530 Stage 2 logs of q425 end so).  The reason:
+  after the filters `pattern32.g` (the candidates of order 3^7) and `e34.g` (the elementary abelian candidate of order
+  3^6) two candidates are left, and a non-trivial subgroup of their intersection is characteristic in S and in both
+  (`FS_CharacteristicSubgroupTest` of the package, which the setup of Stage 2 applies to the proto-essential subgroups).
+  From 20:35 UTC this test ends the prefilter of Stage 1b (`FS39_PreFilter1b` in `scripts/stage1b.g`, for p-class > 2,
+  on the candidates left by `pattern32.g` and `e34.g`), so such a group is rejected before Stage 1b proper.
+  * Soundness, as for (R3'): every essential subgroup of a saturated F with O_3(F) = 1 is F-conjugate to a fully
+    normalized one that is S-conjugate to a candidate left by the filters.  A subgroup W <> 1 of all those candidates
+    that is characteristic in S and in each of them is normal in S, hence characteristic in each S-conjugate as well,
+    and it is invariant under Aut_F(S) and under Aut_F(E) for every fully normalized essential E; by Alperin's theorem
+    W is normal in F, against O_3(F) = 1.  (R3') is the same argument for the subgroups of `FS38_CharListPlus` only;
+    the test of the package runs through all characteristic subgroups of S inside the intersection (through
+    generators of Aut(S)).
+  * Checks (`prefilter_char/`): on 80 survivors of Stage 1a (40 of u109, 40 of u107, u108, u110) the prefilter rejects
+    all 80, in 5.7 s on average (3.4-7.1 s) (FS38_Cheap included; Stage 1b and Stage 2 took about 12.8 s); positive control: all
+    17 groups of p-class > 2 with known systems (`data/systems`; those of r3c4 and r4c4 from their codes) are kept.
+    Steps on 16 of them (`timing.g`): FS38_Cheap 2.8-3.9 s, Aut(S) 0.4-0.6 s, `pattern32.g` and `e34.g` 0.02-0.17 s, the
+    test on the two candidates left 0.7-1.6 s; on all candidates of Stage 1a the test fails, so the filters are needed.
+* **Stage 1a with the prefilter of Stage 1b in one process (`unit425b.g`, from 8 December 2026, 20:47 UTC).**  For a survivor the
+  follow loop computed the candidates of Stage 1a a second time (about 3 s of about 5 s per survivor).  `run425.sh`
+  now runs `unit425b.g` in the context of `scripts/stage1b2_batch.g`: Stage 1a as before (FS38_Cheap with the shortcuts
+  with the same outcome, without the caches of `scripts/stage1a.g`), and for each survivor the prefilter of Stage 1b on
+  the same group with the candidates just computed; its rejections become the part file
+  `data/stage1b/q425_partu<i>of1.txt` (lines of Stage 1b) when the unit is done, which the follow loop merges.  The
+  survivors it keeps go through Stage 1b and Stage 2 in the follow loop as before.  The switch came during u106, which
+  resumed at its group 2668 with the new runner (the 2667 groups before have no such lines; the follow loop treats
+  them).  Check (`prefilter_char/README.md`): on the first 60 groups of u109 and the first 20 of u107 the Stage 1a lines
+  (without the time) and the code lines are those of the finished units, and the prefilter rejects all 20 survivors.
 
 ## Z-movers: the case list behind the filter (8 December 2026)
 Notation as in the sections below: Z = P_2(S) (order 27, central), Phi = Phi(S) (elementary abelian of order 3^5),
