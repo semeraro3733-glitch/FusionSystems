@@ -198,6 +198,8 @@ def main():
             state += '; the %d descendants of 729#122 (too many to generate) are covered by the family `q122` below' % nex
         elif nex and fam == 'r4c3':
             state += '; only the parents of order 3^8 (|P_2(S)| = 3): the %d descendants of the %d parents of order 3^6 and 3^7 are not treated' % (nex, len(excluded[fam]))
+            if os.path.exists(os.path.join(d, 'validation', 'r4c3_425', 'notes.md')):
+                state += ', except the 117 484 863 descendants of 729#425, reduced to the family `q425` below'
         elif nex: state += '; %d groups (descendants of %s) cannot be generated' % (nex, ', '.join('%d#%d' % x for x in sorted(excluded[fam])))
         if e1: state += ', %d errors' % e1
         if inc: state += ', %d incomplete' % inc
@@ -258,6 +260,25 @@ def main():
         if nerr: txt += ' (%d errors)' % nerr
         if n2: txt += '; Stage 2 %d done, %s' % (n2, ('%d systems on %s' % (k2, ', '.join(withsys2))) if k2 else 'no systems')
         if inc2: txt += ', %d incomplete' % inc2
+        out.append('')
+        out.append(txt + '.')
+    # the descendants of 729#425 in r4c3 left by the reduction of validation/r4c3_425/notes.md (run425.sh, 112 units in
+    # validation/r4c3_425/units; Stage 1a lines in data/stage1a/q425/u<i>.txt.gz, Stage 1b lines in data/stage1b/q425.txt,
+    # Stage 2 results in logs/stage2_q425.<idx>_result.log; helper units in data/helpers/q425.txt)
+    if os.path.isdir(os.path.join(d, 'data', 'stage1a', 'q425')) or os.path.isdir(os.path.join(d, 'work', 'q425')):
+        t1, s1, e1 = stage1a_counts(d, 'q425')
+        n1b, s1b = stage1b_counts(d, 'q425')
+        d2, sy, withsys, inc = stage2_counts(d, 'q425')
+        units = set(re.search(r'u(\d+)\.txt\.gz$', f).group(1)
+                    for f in glob.glob(os.path.join(d, 'data', 'stage1a', 'q425', 'u*.txt.gz')))
+        units |= set(w[1] for w in helper_records(d, 'q425')['A'])
+        txt = ('Family `q425` (the 333 157 descendants of 729#425 in r4c3 left by the reduction in `validation/r4c3_425/notes.md`; '
+               'the reduction excludes all others, the last 91 890 by Lemma II.0): Stage 1a %d of 112 units done, '
+               '%d of 333 157 groups treated, %d survive' % (len(units), t1, s1))
+        if e1: txt += ' (%d errors)' % e1
+        if n1b: txt += '; Stage 1b %d done, %d survive' % (n1b, s1b)
+        if d2: txt += '; Stage 2 %d done, %s' % (d2, ('%d systems on %s' % (sy, ', '.join(withsys))) if sy else 'no systems')
+        if inc: txt += ', %d incomplete' % inc
         out.append('')
         out.append(txt + '.')
     # the fibre products of p-class 2 (pclass2/notes.md, Lemma 8)
