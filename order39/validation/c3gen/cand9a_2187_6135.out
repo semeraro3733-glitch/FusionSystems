@@ -1,0 +1,26 @@
+# parent 2187#6135: d = 4, m = 9, n = 2, |G_M| = 324 (160 ms)
+# 14 upper candidates: [ [ "V", 3 ], [ "dep", 11 ] ] (726 ms)
+# 62 classes of x of order 3 (k distribution [ [ 0, 8 ], [ 2, 54 ] ], big 0), 
+28 distinct lower candidates: [ [ "dep", 21 ], [ "rank", 7 ] ] (1325 ms)
+# dep upper: [ [ [ 243, 9, true, "3^2" ], 10 ], [ [ 729, 3, true, "C3" ], 1 ] 
+ ]
+# dep lower: [ [ [ 81, 9, false, "3^2" ], 9 ], [ [ 81, 27, true, "3^3" ], 4 ],
+  [ [ 243, 9, true, "3^2" ], 4 ], [ [ 729, 3, true, "C3" ], 4 ] ]
+1;aut3=true;T1=true;R3Z=true; (10631 ms)
+2;aut3=true;T1=true;R3Z=true; (21208 ms)
+3;aut3=true;T1=true;R3Z=true; (30071 ms)
+4;aut3=true;T1=true;R3Z=true; (39647 ms)
+5;aut3=true;T1=true;R3Z=true; (50337 ms)
+6;aut3=true;T1=true;R3Z=true; (59396 ms)
+7;aut3=true;T1=true;R3Z=true; (68538 ms)
+8;aut3=true;T1=false;R3Z=true;ao6i9nfalse:res/dropkst,ao6i9nfalse:res/dropkst,\
+ao6i9nfalse:res/dropkst,ao6i9nfalse:res/dropkst,ao6i9nfalse:res/dropkst,ao6i9n\
+false:res/dropkst,ao6i9nfalse:res/dropkst,ao6i9nfalse:res/dropkst,ao6i9nfalse:\
+res/dropkst,ao6i9nfalse:res/dropkst,ao6i9nfalse:res/dropkst,ao6i9nfalse:res/dr\
+opkst,ao6i9nfalse:res/dropkst,ao6i9nfalse:res/dropkst,ao6i9nfalse:res/dropkst,\
+ao6i9nfalse:res/dropkst,ao6i9nfalse:res/dropkst,ao6i9nfalse:res/dropkst (
+83183 ms)
+# samples 8: tier 1 complete 7, R3Z 8, mismatches 0
+# reasons: [ [ "", 18 ], [ "D", 60 ], [ "F", 176 ], [ "GCnc", 12 ], 
+  [ "Mov1", 584 ], [ "VD2", 24 ], [ "iiiF", 218 ], [ "rk", 70 ] ]
+# done (83184 ms)

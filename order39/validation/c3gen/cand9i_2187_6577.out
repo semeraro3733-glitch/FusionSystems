@@ -1,0 +1,24 @@
+# parent 2187#6577: d = 4, m = 11, n = 4, |G_M| = 972 (160 ms)
+# 22 upper candidates: [ [ "dep", 22 ] ] (1050 ms)
+# 80 classes of x of order 3 (k distribution 
+[ [ 0, 2 ], [ 2, 24 ], [ 3, 36 ], [ 4, 18 ] ], big 0), 
+418 distinct lower candidates: [ [ "V", 36 ], [ "dep", 235 ], [ "kst0", 60 ], 
+  [ "rank", 84 ], [ "type", 3 ] ] (17102 ms)
+# dep upper: [ [ [ 81, 27, true, "3^3" ], 6 ], 
+  [ [ 243, 9, true, "3^2" ], 12 ], [ [ 729, 3, true, "C3" ], 4 ] ]
+# dep lower: [ [ [ 27, 9, false, "3^2" ], 70 ], 
+  [ [ 81, 9, false, "3^2" ], 24 ], [ [ 81, 27, true, "3^3" ], 7 ], 
+  [ [ 243, 9, true, "3^2" ], 130 ], [ [ 729, 3, true, "C3" ], 4 ] ]
+1;aut3=true;T1=true;R3Z=true; (35374 ms)
+2;aut3=true;T1=true;R3Z=true; (56572 ms)
+3;aut3=true;T1=true;R3Z=true; (81710 ms)
+4;aut3=true;T1=true;R3Z=true; (100095 ms)
+5;aut3=true;T1=true;R3Z=true; (124149 ms)
+6;aut3=true;T1=true;R3Z=true; (146899 ms)
+7;aut3=true;T1=true;R3Z=true; (171551 ms)
+8;aut3=true;T1=true;R3Z=true; (194550 ms)
+# samples 8: tier 1 complete 8, R3Z 8, mismatches 0
+# reasons: [ [ "D", 21 ], [ "F", 8 ], [ "GC3t", 50 ], [ "Mov1", 210 ], 
+  [ "VD2", 540 ], [ "iiiF", 54 ], [ "iiiO", 61 ], [ "kO1", 78 ], 
+  [ "kPhi", 60 ], [ "kst0", 282 ], [ "rank", 124 ], [ "rk", 222 ] ]
+# done (194551 ms)

@@ -1,0 +1,33 @@
+# parent 2187#9131: d = 5, m = 15, n = 2, |G_M| = 7776 (2626 ms)
+# 45 upper candidates: [ [ "V", 13 ], [ "dep", 32 ] ] (5499 ms)
+# 108 classes of x of order 3 (k distribution 
+[ [ 0, 2 ], [ 2, 6 ], [ 3, 94 ], [ 4, 6 ] ], big 0), 
+1399 distinct lower candidates: 
+[ [ "V", 36 ], [ "dep", 643 ], [ "rank", 720 ] ] (44581 ms)
+# dep upper: [ [ [ 243, 9, true, "3^2" ], 31 ], [ [ 729, 3, true, "C3" ], 1 ] 
+ ]
+# dep lower: [ [ [ 81, 9, false, "3^2" ], 570 ], 
+  [ [ 81, 27, true, "3^3" ], 16 ], [ [ 243, 3, false, "C3" ], 27 ], 
+  [ [ 243, 9, true, "3^2" ], 26 ], [ [ 729, 3, true, "C3" ], 4 ] ]
+1;aut3=true;T1=true;R3Z=true; (58191 ms)
+2;aut3=true;T1=true;R3Z=true; (73765 ms)
+3;aut3=true;T1=true;R3Z=true; (94125 ms)
+4;aut3=true;T1=true;R3Z=true; (110589 ms)
+5;aut3=true;T1=true;R3Z=true; (126219 ms)
+6;aut3=true;T1=true;R3Z=true; (142929 ms)
+7;aut3=true;T1=true;R3Z=true; (156498 ms)
+8;aut3=true;T1=false;R3Z=true;lo6i9nfalse:res/okX1/nb0,ao6i9nfalse:res/okX1/nb\
+0,ao6i9nfalse:res/okX1/nb0,ao6i9nfalse:res/okX1/nb0,lo6i9nfalse:res/okX1/nb0,a\
+o6i9nfalse:res/okX1/nb0,ao6i9nfalse:res/okX1/nb0,ao6i9nfalse:res/okX1/nb0,lo6i\
+9nfalse:res/okX1/nb0,ao6i9nfalse:res/okX1/nb0,ao6i9nfalse:res/okX1/nb0,ao6i9nf\
+alse:res/okX1/nb0,lo6i9nfalse:res/okX1/nb0,ao6i9nfalse:res/okX1/nb0,ao6i9nfals\
+e:res/okX1/nb0,ao6i9nfalse:res/okX1/nb0 (180183 ms)
+9;aut3=true;T1=true;R3Z=true; (194943 ms)
+10;aut3=true;T1=true;R3Z=true; (206703 ms)
+11;aut3=true;T1=true;R3Z=true; (220462 ms)
+12;aut3=true;T1=true;R3Z=true; (236914 ms)
+# samples 12: tier 1 complete 11, R3Z 12, mismatches 0
+# reasons: [ [ "", 16 ], [ "Mov1", 300 ], [ "VD2", 336 ], [ "VE3", 40 ], 
+  [ "iiiF", 77 ], [ "kO1", 143 ], [ "kPhi", 1200 ], [ "rank", 316 ], 
+  [ "rk", 594 ] ]
+# done (236915 ms)

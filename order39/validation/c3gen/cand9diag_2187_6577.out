@@ -1,0 +1,13 @@
+# parent 2187#6577: d = 4, m = 11, n = 4, |G_M| = 972 (168 ms)
+# 22 upper candidates: [ [ "dep", 22 ] ] (1107 ms)
+# 80 classes of x of order 3 (k distribution 
+[ [ 0, 2 ], [ 2, 24 ], [ 3, 36 ], [ 4, 18 ] ], big 0), 
+418 distinct lower candidates: [ [ "V", 36 ], [ "dep", 235 ], [ "kst0", 60 ], 
+  [ "rank", 84 ], [ "type", 3 ] ] (16840 ms)
+# dep upper: [ [ [ 81, 27, true, "3^3" ], 6 ], 
+  [ [ 243, 9, true, "3^2" ], 12 ], [ [ 729, 3, true, "C3" ], 4 ] ]
+# dep lower: [ [ [ 27, 9, false, "3^2" ], 70 ], 
+  [ [ 81, 9, false, "3^2" ], 24 ], [ [ 81, 27, true, "3^3" ], 7 ], 
+  [ [ 243, 9, true, "3^2" ], 130 ], [ [ 729, 3, true, "C3" ], 4 ] ]
+# done (16841 ms)
+# done

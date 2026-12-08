@@ -108,3 +108,9 @@ order39/validation/c3gen/zmprobe_*.out
 order39/validation/c3gen/r3zprobe_*.out
 order39/validation/c3gen/killprobe_*.out
 order39/validation/c3gen/zwhy_*.out
+# the runs of the |P_2(S)| = 9 tier-1 filter work (cand9*.g, cand9diag*.g, r3zfilt.g, gm39.g, p2probe.g, zwhy.g:
+# outputs, data files for filt9, sample files; filt9 is built from filt9.c), from 8 December 2026
+order39/validation/c3gen/*.out
+order39/validation/c3gen/*.dat
+order39/validation/c3gen/*.smp
+order39/validation/c3gen/filt9

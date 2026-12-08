@@ -1,12 +1,15 @@
 # For each Stage 1a candidate past the cheap tests (as in killprobe.g): which named characteristic subgroup equals
 # Z = P_2(S), the Mov chain for normal candidates, and |Omega_1(Z(E))| (8 December 2026).
 #   o<log3|E|>i<idx>n<normal><type>:<names of char subgroups equal to Z or "->Mov:<chain>">:w<log3 |Omega_1(Z(E))|>
+#   For candidates with no such chain ("-"): a chain of characteristic subgroups of E inside Omega_1(Z(E)) with factors of
+#   order <= 27 (Lemma R3Z (iii)), written ":iii<log3 sizes>" or ":iiifail" (zchain variant, 8 December 2026).
 #   run: gap scripts/unit1a.g -c 'PORD := 2187; PID := 6576; NSAMPLE := 5; SEED := 5;' validation/c3gen/zwhy.g
 SetPrintFormattingStatus( "*stdout*", false );
 if not IsBound( NSAMPLE ) then NSAMPLE := 5; fi;
 if not IsBound( SEED ) then SEED := 5; fi;
+if not IsBound( TAG ) then TAG := ""; fi;
 if not IsBound( OUTDIR ) then OUTDIR := FS39_Path( "validation/c3gen" ); fi;
-OUT := Concatenation( OUTDIR, "/zwhy_", String( PORD ), "_", String( PID ), ".out" );
+OUT := Concatenation( OUTDIR, "/zwhy", TAG, "_", String( PORD ), "_", String( PID ), ".out" );
 OUTS := OutputTextFile( OUT, true ); SetPrintFormattingStatus( OUTS, false );
 Reset( GlobalMersenneTwister, SEED ); Reset( GlobalRandomSource, SEED );
 Q := SmallGroup( PORD, PID );
@@ -33,6 +36,37 @@ NamedChars := function( E )
         if not ForAny( res, y -> y = x ) then Add( res, x ); Add( rn, Concatenation( rn[i], "^", rn[j] ) ); fi;
     od; od;
     return [ res, rn ];
+end;
+Chain3 := function( E )
+    local O, cl, L, i, j, x, reach, Y, X, ok, prev, k, ch;
+    O := Omega( Centre( E ), 3, 1 );
+    cl := NamedChars( E );
+    L := [ TrivialSubgroup( E ), O ];
+    for x in Concatenation( cl[1], [ Centre( FrattiniSubgroup( E ) ), CommutatorSubgroup( UpperCentralSeries( E )[ Maximum( 1, Length( UpperCentralSeries( E ) ) - 2 ) ], E ) ] ) do
+        x := Intersection( x, O );
+        if not ForAny( L, y -> y = x ) then Add( L, x ); fi;
+    od;
+    k := Length( L );
+    for i in [ 1 .. k ] do for j in [ i + 1 .. k ] do
+        x := ClosureGroup( L[i], L[j] );
+        if not ForAny( L, y -> y = x ) then Add( L, x ); fi;
+        x := Intersection( L[i], L[j] );
+        if not ForAny( L, y -> y = x ) then Add( L, x ); fi;
+    od; od;
+    SortBy( L, Size );
+    reach := List( L, x -> false ); prev := List( L, x -> 0 ); reach[1] := true;
+    for i in [ 2 .. Length( L ) ] do
+        for j in [ 1 .. i - 1 ] do
+            if reach[j] and Size( L[j] ) < Size( L[i] ) and IsSubset( L[i], L[j] ) and Size( L[i] ) / Size( L[j] ) <= 27 then
+                reach[i] := true; prev[i] := j; break;
+            fi;
+        od;
+    od;
+    i := PositionProperty( L, y -> y = O );
+    if not reach[i] then return "iiifail"; fi;
+    ch := [];
+    while i > 1 do Add( ch, String( LogInt( Size( L[i] ), 3 ) ) ); i := prev[i]; od;
+    return Concatenation( "iii", JoinStringsWithSeparator( Reversed( ch ), "." ) );
 end;
 MovChain := function( E, NE, Zs )
     local cl, X, Y, C, i, ch;
@@ -80,7 +114,7 @@ while k < NSAMPLE do
         cl := NamedChars( Ec );
         why := cl[2]{ Filtered( [ 1 .. Length( cl[1] ) ], i -> cl[1][i] = Zs ) };
         if why = [] and NE = S then mc := MovChain( Ec, NE, Zs ); if mc <> fail then why := [ Concatenation( "Mov:", mc ) ]; fi; fi;
-        if why = [] then why := [ "-" ]; fi;
+        if why = [] then why := [ "-", Chain3( Ec ) ]; fi;
         Add( out, Concatenation( "o", String( LogInt( Size( Ec ), 3 ) ), "i", String( idx ), "n", String( NE = S ), type, ":",
              JoinStringsWithSeparator( why, "/" ), ":w", String( LogInt( Size( Omega( Centre( Ec ), 3, 1 ) ), 3 ) ) ) );
     od;

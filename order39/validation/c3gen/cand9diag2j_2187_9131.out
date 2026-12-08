@@ -1,0 +1,105 @@
+# parent 2187#9131: d = 5, m = 15, n = 2, |G_M| = 7776 (2462 ms)
+# 45 upper candidates: [ [ "V", 13 ], [ "dep", 32 ] ] (5333 ms)
+# 108 classes of x of order 3 (k distribution 
+[ [ 0, 2 ], [ 2, 6 ], [ 3, 94 ], [ 4, 6 ] ], big 0), 
+1399 distinct lower candidates: 
+[ [ "V", 36 ], [ "dep", 643 ], [ "rank", 720 ] ] (44532 ms)
+# dep upper: [ [ [ 243, 9, true, "3^2" ], 31 ], [ [ 729, 3, true, "C3" ], 1 ] 
+ ]
+# dep lower: [ [ [ 81, 9, false, "3^2" ], 570 ], 
+  [ [ 81, 27, true, "3^3" ], 16 ], [ [ 243, 3, false, "C3" ], 27 ], 
+  [ [ 243, 9, true, "3^2" ], 26 ], [ [ 729, 3, true, "C3" ], 4 ] ]
+# done (44535 ms)
+S1 aut3 true cand 166 l |E|=3^7 idx 3 |S:NE| 3 r 4 ab false exp 9 Z
+4 caseb-rank-excluded false r3 [ "fail", "-w4c2", "C3" ]
+   R |R|=3^8 |S:R| 3 idx 3 inCU 14 status dep t1 [ "cert", "Mov1" ] r3 
+[ "ok", "Mov3", "C3" ] grp  rank 5 Z3 ab false
+S2 aut3 true cand 278 l |E|=3^6 idx 9 |S:NE| 3 r 3 ab true exp 9 Z
+6 caseb-rank-excluded true r3 [ "ok", "X1/nb0", "3^2" ]
+   R |R|=3^8 |S:R| 3 idx 3 inCU 14 status dep t1 [ "cert", "Mov1" ] r3 
+[ "ok", "Mov3", "C3" ] grp  rank 5 Z3 ab false
+S3 aut3 true cand 258 l |E|=3^6 idx 9 |S:NE| 3 r 3 ab true exp 9 Z
+6 caseb-rank-excluded true r3 [ "ok", "X1/nb0", "3^2" ]
+   R |R|=3^8 |S:R| 3 idx 3 inCU 14 status dep t1 [ "cert", "Mov1" ] r3 
+[ "ok", "Mov3", "C3" ] grp  rank 5 Z3 ab false
+S3 aut3 true cand 410 l |E|=3^6 idx 9 |S:NE| 3 r 3 ab true exp 9 Z
+6 caseb-rank-excluded true r3 [ "ok", "X1/nb0", "3^2" ]
+   R |R|=3^8 |S:R| 3 idx 3 inCU 14 status dep t1 [ "cert", "Mov1" ] r3 
+[ "ok", "Mov3", "C3" ] grp  rank 5 Z3 ab false
+S3 aut3 true cand 453 l |E|=3^6 idx 9 |S:NE| 3 r 3 ab true exp 9 Z
+6 caseb-rank-excluded true r3 [ "ok", "X1/nb0", "3^2" ]
+   R |R|=3^8 |S:R| 3 idx 3 inCU 14 status dep t1 [ "cert", "Mov1" ] r3 
+[ "ok", "Mov3", "C3" ] grp  rank 5 Z3 ab false
+S4 aut3 true cand 258 l |E|=3^6 idx 9 |S:NE| 3 r 3 ab true exp 9 Z
+6 caseb-rank-excluded true r3 [ "ok", "X1/nb0", "3^2" ]
+   R |R|=3^8 |S:R| 3 idx 3 inCU 14 status dep t1 [ "cert", "Mov1" ] r3 
+[ "ok", "Mov3", "C3" ] grp  rank 5 Z3 ab false
+S4 aut3 true cand 410 l |E|=3^6 idx 9 |S:NE| 3 r 3 ab true exp 9 Z
+6 caseb-rank-excluded true r3 [ "ok", "X1/nb0", "3^2" ]
+   R |R|=3^8 |S:R| 3 idx 3 inCU 14 status dep t1 [ "cert", "Mov1" ] r3 
+[ "ok", "Mov3", "C3" ] grp  rank 5 Z3 ab false
+S4 aut3 true cand 453 l |E|=3^6 idx 9 |S:NE| 3 r 3 ab true exp 9 Z
+6 caseb-rank-excluded true r3 [ "ok", "X1/nb0", "3^2" ]
+   R |R|=3^8 |S:R| 3 idx 3 inCU 14 status dep t1 [ "cert", "Mov1" ] r3 
+[ "ok", "Mov3", "C3" ] grp  rank 5 Z3 ab false
+S5 aut3 true cand 210 l |E|=3^6 idx 9 |S:NE| 3 r 3 ab true exp 9 Z
+6 caseb-rank-excluded true r3 [ "ok", "X1/nb0", "3^2" ]
+   R |R|=3^8 |S:R| 3 idx 3 inCU 14 status dep t1 [ "cert", "Mov1" ] r3 
+[ "ok", "Mov3", "C3" ] grp  rank 5 Z3 ab false
+S5 aut3 true cand 324 l |E|=3^6 idx 9 |S:NE| 3 r 3 ab true exp 9 Z
+6 caseb-rank-excluded true r3 [ "ok", "X1/nb0", "3^2" ]
+   R |R|=3^8 |S:R| 3 idx 3 inCU 14 status dep t1 [ "cert", "Mov1" ] r3 
+[ "ok", "Mov3", "C3" ] grp  rank 5 Z3 ab false
+S5 aut3 true cand 346 l |E|=3^6 idx 9 |S:NE| 3 r 3 ab true exp 9 Z
+6 caseb-rank-excluded true r3 [ "ok", "X1/nb0", "3^2" ]
+   R |R|=3^8 |S:R| 3 idx 3 inCU 14 status dep t1 [ "cert", "Mov1" ] r3 
+[ "ok", "Mov3", "C3" ] grp  rank 5 Z3 ab false
+S6 aut3 true cand 321 l |E|=3^6 idx 9 |S:NE| 3 r 3 ab true exp 9 Z
+6 caseb-rank-excluded true r3 [ "ok", "X1/nb0", "3^2" ]
+   R |R|=3^8 |S:R| 3 idx 3 inCU 14 status dep t1 [ "cert", "Mov1" ] r3 
+[ "ok", "iiic3", "C3" ] grp  rank 5 Z3 ab false
+S6 aut3 true cand 343 l |E|=3^6 idx 9 |S:NE| 3 r 3 ab true exp 9 Z
+6 caseb-rank-excluded true r3 [ "ok", "X1/nb0", "3^2" ]
+   R |R|=3^8 |S:R| 3 idx 3 inCU 14 status dep t1 [ "cert", "Mov1" ] r3 
+[ "ok", "iiic3", "C3" ] grp  rank 5 Z3 ab false
+S7 aut3 true cand 304 l |E|=3^6 idx 9 |S:NE| 3 r 3 ab true exp 9 Z
+6 caseb-rank-excluded true r3 [ "ok", "X1/nb0", "3^2" ]
+   R |R|=3^8 |S:R| 3 idx 3 inCU 14 status dep t1 [ "cert", "Mov1" ] r3 
+[ "ok", "Mov3", "C3" ] grp  rank 5 Z3 ab false
+S8 aut3 true cand 305 l |E|=3^6 idx 9 |S:NE| 3 r 3 ab true exp 9 Z
+6 caseb-rank-excluded true r3 [ "ok", "X1/nb0", "3^2" ]
+   R |R|=3^8 |S:R| 3 idx 3 inCU 14 status dep t1 [ "cert", "Mov1" ] r3 
+[ "ok", "Mov3", "C3" ] grp  rank 5 Z3 ab false
+S9 aut3 true cand 258 l |E|=3^6 idx 9 |S:NE| 3 r 3 ab true exp 9 Z
+6 caseb-rank-excluded true r3 [ "ok", "X1/nb0", "3^2" ]
+   R |R|=3^8 |S:R| 3 idx 3 inCU 14 status dep t1 [ "cert", "Mov1" ] r3 
+[ "ok", "Mov3", "C3" ] grp  rank 5 Z3 ab false
+S9 aut3 true cand 410 l |E|=3^6 idx 9 |S:NE| 3 r 3 ab true exp 9 Z
+6 caseb-rank-excluded true r3 [ "ok", "X1/nb0", "3^2" ]
+   R |R|=3^8 |S:R| 3 idx 3 inCU 14 status dep t1 [ "cert", "Mov1" ] r3 
+[ "ok", "Mov3", "C3" ] grp  rank 5 Z3 ab false
+S9 aut3 true cand 453 l |E|=3^6 idx 9 |S:NE| 3 r 3 ab true exp 9 Z
+6 caseb-rank-excluded true r3 [ "ok", "X1/nb0", "3^2" ]
+   R |R|=3^8 |S:R| 3 idx 3 inCU 14 status dep t1 [ "cert", "Mov1" ] r3 
+[ "ok", "Mov3", "C3" ] grp  rank 5 Z3 ab false
+S10 aut3 true cand 277 l |E|=3^6 idx 9 |S:NE| 3 r 3 ab true exp 9 Z
+6 caseb-rank-excluded true r3 [ "ok", "X1/nb0", "3^2" ]
+   R |R|=3^8 |S:R| 3 idx 3 inCU 14 status dep t1 [ "cert", "Mov1" ] r3 
+[ "ok", "Mov3", "C3" ] grp  rank 5 Z3 ab false
+S11 aut3 true cand 286 l |E|=3^6 idx 9 |S:NE| 3 r 3 ab true exp 9 Z
+6 caseb-rank-excluded true r3 [ "ok", "X1/nb0", "3^2" ]
+   R |R|=3^8 |S:R| 3 idx 3 inCU 14 status dep t1 [ "cert", "Mov1" ] r3 
+[ "ok", "Mov3", "C3" ] grp  rank 5 Z3 ab false
+S12 aut3 true cand 162 l |E|=3^7 idx 3 |S:NE| 3 r 4 ab false exp 9 Z
+4 caseb-rank-excluded false r3 [ "fail", "-w4c2", "C3" ]
+   R |R|=3^8 |S:R| 3 idx 3 inCU 14 status dep t1 [ "cert", "Mov1" ] r3 
+[ "ok", "Mov3", "C3" ] grp  rank 5 Z3 ab false
+S12 aut3 true cand 319 l |E|=3^6 idx 9 |S:NE| 3 r 3 ab true exp 9 Z
+6 caseb-rank-excluded true r3 [ "ok", "X1/nb0", "3^2" ]
+   R |R|=3^8 |S:R| 3 idx 3 inCU 14 status dep t1 [ "cert", "Mov1" ] r3 
+[ "ok", "Mov3", "C3" ] grp  rank 5 Z3 ab false
+S12 aut3 true cand 341 l |E|=3^6 idx 9 |S:NE| 3 r 3 ab true exp 9 Z
+6 caseb-rank-excluded true r3 [ "ok", "X1/nb0", "3^2" ]
+   R |R|=3^8 |S:R| 3 idx 3 inCU 14 status dep t1 [ "cert", "Mov1" ] r3 
+[ "ok", "Mov3", "C3" ] grp  rank 5 Z3 ab false
+# done
