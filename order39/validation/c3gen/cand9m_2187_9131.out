@@ -1,0 +1,45 @@
+# parent 2187#9131: d = 5, m = 15, n = 2, |G_M| = 7776 (2554 ms)
+# 45 upper candidates: [ [ "V", 13 ], [ "dep", 32 ] ] (7403 ms)
+# 108 classes of x of order 3 (k distribution 
+[ [ 0, 2 ], [ 2, 6 ], [ 3, 94 ], [ 4, 6 ] ], big 0), 
+1399 distinct lower candidates: 
+[ [ "V", 36 ], [ "dep", 643 ], [ "rank", 720 ] ] (97970 ms)
+# dep upper: [ [ [ 243, 9, true, "3^2" ], 31 ], [ [ 729, 3, true, "C3" ], 1 ] 
+ ]
+# dep lower: [ [ [ 81, 9, false, "3^2" ], 570 ], 
+  [ [ 81, 27, true, "3^3" ], 16 ], [ [ 243, 3, false, "C3" ], 27 ], 
+  [ [ 243, 9, true, "3^2" ], 26 ], [ [ 729, 3, true, "C3" ], 4 ] ]
+1;aut3=true;T1=false;R3Z=false;lo7i3nfalse:res/fail-w4c2,ao7i3nfalse:res/fail-\
+w4c2,ao7i3nfalse:res/fail-w4c2,ao7i3nfalse:res/fail-w4c2,lo7i3nfalse:res/fail-\
+w4c2,ao7i3nfalse:res/fail-w4c2,ao7i3nfalse:res/fail-w4c2,ao7i3nfalse:res/fail-\
+w4c2,lo7i3nfalse:res/fail-w4c2,ao7i3nfalse:res/fail-w4c2,ao7i3nfalse:res/fail-\
+w4c2,ao7i3nfalse:res/fail-w4c2,lo7i3nfalse:res/fail-w4c2,ao7i3nfalse:res/fail-\
+w4c2,ao7i3nfalse:res/fail-w4c2,ao7i3nfalse:res/fail-w4c2,lo7i3nfalse:res/fail-\
+w4c2,ao7i3nfalse:res/fail-w4c2,ao7i3nfalse:res/fail-w4c2,ao7i3nfalse:res/fail-\
+w4c2,lo7i3nfalse:res/fail-w4c2,ao7i3nfalse:res/fail-w4c2,ao7i3nfalse:res/fail-\
+w4c2,ao7i3nfalse:res/fail-w4c2 (139291 ms)
+2;aut3=true;T1=true;R3Z=true; (165355 ms)
+3;aut3=true;T1=true;R3Z=true; (193622 ms)
+4;aut3=true;T1=true;R3Z=true; (222566 ms)
+5;aut3=true;T1=true;R3Z=true; (244353 ms)
+6;aut3=true;T1=true;R3Z=true; (281118 ms)
+7;aut3=true;T1=true;R3Z=true; (308655 ms)
+8;aut3=true;T1=true;R3Z=true; (777638 ms)
+9;aut3=true;T1=true;R3Z=true; (1226049 ms)
+10;aut3=true;T1=true;R3Z=true; (1248663 ms)
+11;aut3=true;T1=true;R3Z=true; (1268014 ms)
+12
+ ;aut3=true;T1=false;R3Z=false;lo7i3nfalse:res/fail-w4c2,ao7i3nfalse:res/fail-\
+w4c2,ao7i3nfalse:res/fail-w4c2,ao7i3nfalse:res/fail-w4c2,lo7i3nfalse:res/fail-\
+w4c2,ao7i3nfalse:res/fail-w4c2,ao7i3nfalse:res/fail-w4c2,ao7i3nfalse:res/fail-\
+w4c2,lo7i3nfalse:res/fail-w4c2,ao7i3nfalse:res/fail-w4c2,ao7i3nfalse:res/fail-\
+w4c2,ao7i3nfalse:res/fail-w4c2,lo7i3nfalse:res/fail-w4c2,ao7i3nfalse:res/fail-\
+w4c2,ao7i3nfalse:res/fail-w4c2,ao7i3nfalse:res/fail-w4c2,lo7i3nfalse:res/fail-\
+w4c2,ao7i3nfalse:res/fail-w4c2,ao7i3nfalse:res/fail-w4c2,ao7i3nfalse:res/fail-\
+w4c2,lo7i3nfalse:res/fail-w4c2,ao7i3nfalse:res/fail-w4c2,ao7i3nfalse:res/fail-\
+w4c2,ao7i3nfalse:res/fail-w4c2 (1302735 ms)
+# samples 12: tier 1 complete 10, R3Z 10, mismatches 0
+# reasons: [ [ "", 48 ], [ "Mov1", 300 ], [ "VD2", 390 ], [ "VE3", 24 ], 
+  [ "X1ia", 230 ], [ "iiiF", 213 ], [ "kO1", 125 ], [ "kPhi", 914 ], 
+  [ "rank", 356 ], [ "rk", 674 ] ]
+# done (1302737 ms)

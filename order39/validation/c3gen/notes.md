@@ -266,9 +266,11 @@ U-independent invariants already have an odd class, the flag x1u is set in the d
   * Run i (with kO1): 8 random U each of 6577 and 9131, 0 mismatches.
   * Run k (kO1, on the residual U of earlier runs): 6 U of 6577 and 12 of 9131, 0 mismatches.
   * Run m (X1i, on the U still residual after kO1, `cand9j_*.smp`): 8 U of 6577 (tier 1 complete on 7), 0
-    mismatches; 9131: 8 of 12 U done at 11:37 UTC, 0 mismatches so far.
+    mismatches; 12 U of 9131 (tier 1 complete on 10), 0 mismatches.  In all, 60 samples and 0 mismatches.
 * `filt9 -v` replays the samples of `cand9.g` in C and compares every verdict.  On the samples of runs i and k:
-  34 samples, 7 862 verdicts, 0 differences.
+  34 samples, 7 862 verdicts, 0 differences; on those of run m: 20 samples, 5 414 verdicts, 0 differences.  (Replayed
+  with the current data, the run-k samples show 94 verdicts "drop X1ia" where the run-k prototype, which had no
+  X1i yet, said "res"; run m recomputed those U in GAP with X1i and agrees.)
 
 ## 4. Rates (100 000 random U per parent, `filt9 -R`, after X1i)
 
