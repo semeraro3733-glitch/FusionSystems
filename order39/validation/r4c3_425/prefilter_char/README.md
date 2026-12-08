@@ -52,3 +52,40 @@ The runner ran on the first 60 lines of unit u109 and the first 20 lines of unit
   * 1 by the same after `pattern32.g` removed two classes of order 3^7;
   * 1 by `pattern32.g` and then (R3), a characteristic subgroup of order 3^6 in all remaining candidates.
 * `run425.sh` uses the runner from 8 December, 20:47 UTC.  Unit u106 resumed with it at its group 2668.
+
+## A faster form of the test (8 December 2026, 21:44 UTC)
+
+The profile of FS38_Cheap on 12 survivors of u106 (`prof1a.g`, 3.4 s per group) puts 2.1 s into the automorphism
+groups of the candidates (3 per group), and the package test then computes Aut(E) of the two candidates left again,
+inside `FS_IsCharacteristicIn`, and enumerates the Aut(S)-invariant subgroups of a large subgroup C
+(`SubgroupsSolvableGroup`): 1.3-2.7 s.  `FS39_CharacteristicSubgroupTestCands` (`scripts/stage1b.g`) replaces it:
+
+* The subgroups W that are characteristic in S and in every candidate E are those invariant under generators of
+  Aut(S) and of each Aut(E).  They are normal in S, so their product is one of them.  The largest one is reached
+  from X = the intersection of the candidates by X := X meet X^a over all these generators until X is stable.  The
+  test succeeds iff it is not trivial, which is exactly when the package test finds a W.  So the outcome is the same.
+* The generators of Aut(E) come from the record of `AutomorphismGroupPGroup` that Stage 1a stored in the candidate
+  record (field `aut`; `glAutos` and `agAutos` generate Aut(E)).  They are computed only for candidates without it
+  (the elementary abelian ones).
+* `FS39_PREFILTER_CHAR_AUTREC := false` goes back to the package function.
+
+Checks, both tests on the same candidates (those left by `pattern32.g` and `e34.g`), with the function text taken
+verbatim from the new `scripts/stage1b.g` (`autrec_fn.g`):
+
+* `autrec.g` on 24 survivors of u106 (`autrec_in.txt`, output `autrec.out`): both true for all 24; 23 ms on average
+  (17-45 ms) instead of 1.9 s (1.3-2.7 s).
+* The same script on 32 groups of q453 and q469 that survived Stage 1b (`negctl_in.txt`, output `negctl.out`): both
+  false for all 32, including the 16 of q469 with an elementary abelian candidate (no field `aut`).
+* `posctl3.g` on the 17 groups of p-class > 2 with known systems (output `posctl3.out`): both false for all 17.
+* An earlier version (`autrec_v1`: the package test with Aut(E) from the records but still with
+  `SubgroupsSolvableGroup`) took 0.9-1.7 s.
+
+The prefilter now costs about 0.5 s per survivor of q425 after FS38_Cheap (Aut(S) about 0.45 s, the filters, the
+test), instead of about 2.5 s: about 4 s per survivor in all instead of 5.3 s.  Units of `run425.sh` started after
+21:44 UTC use it (u106 finishes with the old one).
+
+`canon.g` (with `canon_in.txt`, `canon.out`, `canon_dbg.g`) tried a test without automorphism groups: subgroups
+built from S and from E by canonical operations (centres, Frattini and derived subgroups, Omega and agemo,
+p-central series, centralizers, intersections, products).  It fails on all 12 groups tried.  The subgroups W found
+by the package test have order 9 or 3 and lie in Z(S) = P_2(S) (order 27); |Aut(S)| = 2 * 3^18 on the group
+examined, so these W are characteristic without being canonical.

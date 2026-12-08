@@ -38,6 +38,41 @@ if not IsBound( FS39_PREFILTER_E34 ) then FS39_PREFILTER_E34 := true; fi;
 # Stage 1b had taken about 10 s first (validation/r4c3_425/notes.md).  FS39_PREFILTER_CHAR := false
 # switches it off.
 if not IsBound( FS39_PREFILTER_CHAR ) then FS39_PREFILTER_CHAR := true; fi;
+# From 8 December 2026 (about 22:30 UTC): the same test, computed differently.  A subgroup W is
+# characteristic in S and in every candidate E iff it is invariant under generators of Aut(S) and of each
+# Aut(E); such subgroups are normal in S, so their product is one of them, and the largest one is reached
+# from X = the intersection of the candidates by X := X meet X^a over all these generators until X is
+# stable.  The test succeeds iff that subgroup is not trivial, which is exactly when the package test (the
+# Aut(S)-invariant subgroups of the largest Aut(S)-invariant subgroup of the core of the intersection,
+# each tested with FS_IsCharacteristicIn in every candidate) finds a W; so the outcome is the same.  The
+# generators of Aut(E) are those of the record of AutomorphismGroupPGroup that Stage 1a has stored in the
+# candidate record (field aut; glAutos and agAutos generate Aut(E)), computed here only for candidates
+# without it (the elementary abelian ones).  On the q425 survivors this takes a few hundredths of a second
+# instead of 1.3 - 2.4 s (validation/r4c3_425/prefilter_char/README.md).  FS39_PREFILTER_CHAR_AUTREC :=
+# false: the package function.
+if not IsBound( FS39_PREFILTER_CHAR_AUTREC ) then FS39_PREFILTER_CHAR_AUTREC := true; fi;
+FS39_CharacteristicSubgroupTestCands := function( cands, S )
+    local Q, c, auts, a, X, X0, ar, img;
+    Q := S;
+    for c in cands do Q := Intersection( Q, c.E ); od;
+    if Size( Q ) = 1 then return false; fi;
+    # the generators: those of Aut(S) (acting on S), then those of Aut(E) for each candidate E (acting on E)
+    auts := ShallowCopy( GeneratorsOfGroup( FS_AutHandle( S ).group ) );
+    for c in cands do
+        if IsBound( c.aut ) and IsRecord( c.aut ) then ar := c.aut; else ar := AutomorphismGroupPGroup( c.E ); fi;
+        Append( auts, Concatenation( ar.glAutos, ar.agAutos ) );
+    od;
+    X := Q;
+    repeat
+        X0 := X;
+        for a in auts do
+            img := SubgroupNC( S, List( GeneratorsOfGroup( X ), x -> ImagesRepresentative( a, x ) ) );
+            if not IsSubset( img, X ) then X := Intersection( X, img ); fi;
+            if Size( X ) = 1 then return false; fi;
+        od;
+    until Size( X ) = Size( X0 );
+    return true;
+end;
 FS39_PreFilter1b := function( S )
     local r, f, filt, filts, logs;
     if PClassPGroup( S ) = 2 then
@@ -67,7 +102,8 @@ FS39_PreFilter1b := function( S )
         fi;
     od;
     if PClassPGroup( S ) <> 2 and FS39_PREFILTER_CHAR = true and IsBound( FS_CharacteristicSubgroupTest )
-       and FS_CharacteristicSubgroupTest( List( r.cands, c -> c.E ), S ) then
+       and ( ( FS39_PREFILTER_CHAR_AUTREC = true and FS39_CharacteristicSubgroupTestCands( r.cands, S ) )
+             or ( FS39_PREFILTER_CHAR_AUTREC <> true and FS_CharacteristicSubgroupTest( List( r.cands, c -> c.E ), S ) ) ) then
         Add( logs, Concatenation( "a characteristic subgroup of S lies in all ", String( Length( r.cands ) ),
                                   " remaining candidates and is characteristic in each (FS_CharacteristicSubgroupTest)" ) );
         return JoinStringsWithSeparator( logs, ", " );

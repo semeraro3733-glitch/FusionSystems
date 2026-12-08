@@ -88,6 +88,12 @@ same family `q425`.  The sections after "Z-movers" are the exploratory notes of 
     17 groups of p-class > 2 with known systems (`data/systems`; those of r3c4 and r4c4 from their codes) are kept.
     Steps on 16 of them (`timing.g`): FS38_Cheap 2.8-3.9 s, Aut(S) 0.4-0.6 s, `pattern32.g` and `e34.g` 0.02-0.17 s, the
     test on the two candidates left 0.7-1.6 s; on all candidates of Stage 1a the test fails, so the filters are needed.
+  * Faster form (8 December 2026, 21:44 UTC; `scripts/stage1b.g`, `FS39_CharacteristicSubgroupTestCands`): the
+    largest subgroup characteristic in S and in every candidate, computed from the intersection of the candidates by
+    X := X meet X^a over generators of Aut(S) and of each Aut(E) until X is stable (the Aut(E) from the records of
+    Stage 1a); the test succeeds iff it is not trivial, exactly when the package test does.  23 ms instead of 1.9 s on
+    24 survivors of u106, same outcomes there, on 32 survivors of Stage 1b of q453/q469 and on the 17 groups with
+    known systems (`prefilter_char/README.md`).
 * **Stage 1a with the prefilter of Stage 1b in one process (`unit425b.g`, from 8 December 2026, 20:47 UTC).**  For a survivor the
   follow loop computed the candidates of Stage 1a a second time (about 3 s of about 5 s per survivor).  `run425.sh`
   now runs `unit425b.g` in the context of `scripts/stage1b2_batch.g`: Stage 1a as before (FS38_Cheap with the shortcuts
