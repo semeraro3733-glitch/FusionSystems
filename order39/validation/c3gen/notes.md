@@ -748,20 +748,24 @@ The 2 556 residual U of 6577 before X1ib:
 
 ## 5. Still to do
 
-Status at 17:45 UTC on 8 December: 164 of the 297 regular parents are done (the smallest-first lane is at 5959),
-and 6479 and 6010 of the six big ones (7128 and 6477 are running; the second lane takes `parents9_big.txt` from the
-big end).  1 040 779 residual U in all: 1 019 255 of 6010, 1 743 of 6479, 19 781 on the regular parents.  Many of
-these were done before kO1F, kQ, X1F and kQn (16:57 UTC): `rerun9f.sh` redoes them (first pass 17 of 93 parents
-so far, 16 414 -> 6 143 U; second pass 6479, 9112, 6042, 6010).
+Status at 22:45 UTC on 8 December.  The two lane lists hold 303 parents.  248 of them are done: 138 with the
+current data format (52 284 residual U), and 110 with the old one (114 036 U, on 19 parents).  The other 55 are not
+done yet.  Both lanes are running: the regular lane (`parents9_order.txt`, smallest first) and the big lane
+(`parents9_big.txt`, from the big end).
 
-* The production run (`run9all.sh` over the 297 regular parents in `parents9_order.txt`, smallest first), then the
-  special parents:
-  * the six with dim N = 8 or 9 (6010, 6044, 6576, 7128, 6477, 6479; 24 million groups), through `lev0`.  6010:
-    1 950 121 orbits, 930 866 complete in tier 1, 1 019 255 left (before kO1F and kQ; none with Aut(S) a 3-group,
-    so Lemma QF does not apply to them);
-  * 2187#9131 (328 million groups; tested 1 in 1000 so far), the full `enum9` run;
-  * 2187#9093 (131 groups; G_M is not soluble, of order about 2.9 * 10^11, with a fibre of 3^12 at level 2): the
-    ladder, or the 131 groups directly through Stage 1a.
+* Parents finished before A5 and GLT were installed (19:52 UTC) and still with residual U: `rerun9g.sh` redoes them.
+  * First list: 92 of 96 done, 17 561 -> 13 872 U.
+  * Second list: 6044 and the 10 parents still in the old format.
+  * The 4 parents of `p9` units 1-4 (5867, 5870, 5884, 5885) went through Stage 1a before the new format and are not
+    redone.
+* The six with dim N = 8 or 9 (24 million groups), through `lev0`:
+  * done: 6010 (24 780 U after A5/GLT), 6479, 7128, and 6477 (1 281 U, `p9` unit 61);
+  * 6044: COUNT OK, but with the code from before A5/GLT (102 210 U); it is first in the second `rerun9g` list;
+  * 6576: running.
+* 2187#9131 (328 132 998 groups, COUNT OK): the full `enum9` run in 8 chunks (`run9131.sh`).  Chunk 8 runs here, and
+  helper A runs chunks 1-7 after its r4c3 range.  About 1 000 U are expected.
+* 2187#9093 (131 groups): the descendant computation of ANUPQ fails (its subspace table is too large).  The ladder
+  with G_M as a permutation group (`ladder9.g`) is running; `enum9` follows.
 * The residual U to Stage 1a (`setup9.g`, `stage9.g`), shared with the helper sessions.
 * If the residual rates need it, tier-1 forms of X2a (needs the Z-components of [W, t] for all U, i.e. M-valued
   tables, or the action of the involution on Q), kst and Mov2.4.  X1ib (Lemma NN case (b) for T = 3^2 and rank 6)
