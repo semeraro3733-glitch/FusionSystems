@@ -28,8 +28,18 @@ Read( FS39_Path( "scripts/r3a_rule.g" ) );
 # the candidates without the attributes computed by the filters.  FS39_PREFILTER_E34 := false
 # switches this off.
 if not IsBound( FS39_PREFILTER_E34 ) then FS39_PREFILTER_E34 := true; fi;
+# From 8 December 2026 (about 21:00 UTC), for p-class > 2: after the filters, the characteristic-subgroup
+# test of the package (FS_CharacteristicSubgroupTest, the test of FS_AllFusionSystemsSetup) on the
+# candidates left: a non-trivial subgroup of their intersection that is characteristic in S and in every
+# candidate is normalized by Aut_F(S) and by Aut_F(E) for every fully normalized essential E (each is
+# S-conjugate to a candidate), so it is normal in F (Alperin) and O_3(F) <> 1.  Unlike (R3') it finds
+# every characteristic subgroup (through generators of Aut(S), FS_AutHandle), not only the visibly
+# characteristic ones.  On the q425 survivors Stage 2 rejected the groups by this test after 2-3 s, while
+# Stage 1b had taken about 10 s first (validation/r4c3_425/notes.md).  FS39_PREFILTER_CHAR := false
+# switches it off.
+if not IsBound( FS39_PREFILTER_CHAR ) then FS39_PREFILTER_CHAR := true; fi;
 FS39_PreFilter1b := function( S )
-    local r, f, filt, filts;
+    local r, f, filt, filts, logs;
     if PClassPGroup( S ) = 2 then
         filts := [ FS39_Pattern32Filter, FS39_PClass2Filter ];
     elif FS39_PREFILTER_E34 = true and IsBound( FS39_E34Filter ) and IsBound( FS39_USE_E34 ) and FS39_USE_E34 = true then
@@ -47,13 +57,21 @@ FS39_PreFilter1b := function( S )
                  return d;
              end ) );
     fi;
+    logs := [];
     for filt in filts do
         f := filt( S, r );
         if f <> fail then
             if f.status = "reject" then return f.log; fi;
             r := f.cheap;
+            Add( logs, f.log );
         fi;
     od;
+    if PClassPGroup( S ) <> 2 and FS39_PREFILTER_CHAR = true and IsBound( FS_CharacteristicSubgroupTest )
+       and FS_CharacteristicSubgroupTest( List( r.cands, c -> c.E ), S ) then
+        Add( logs, Concatenation( "a characteristic subgroup of S lies in all ", String( Length( r.cands ) ),
+                                  " remaining candidates and is characteristic in each (FS_CharacteristicSubgroupTest)" ) );
+        return JoinStringsWithSeparator( logs, ", " );
+    fi;
     return fail;
 end;
 

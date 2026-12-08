@@ -1,0 +1,3 @@
+2187#6026: m = 12, n = 5, F = 14, KER3 = 1, K3P = 1, 16 nodes, expected 196089 orbits
+2187#6026 nodes 1..16: orbits 196089, points mod T 2480058, aut3 22386, det 1 on Z (not aut3) 167547, A_Z known 196089 (no reflection 189936); tested 196089 (aut3 22386): complete in tier 1 195369, residual 720 (aut3 0), 61.5 distinct candidates per U (180.1 repeats), 65.7 us per U; reasons Udrop 919556 kPhi 182474 kO1 4707927 verb 27597 verbO 1869297 iiiV 240549 Mov1 284397 GC3t 156 X1i 380 X1ia 50180 GCo 3335482 X2d 32425 X2e 1032 X2m 2214 kO1F 164660 kQ 241287 X1F 6639 GLT 36 res 904 (12.9 s)
+COUNT OK: all 16 nodes, 196089 orbits, expected 196089
