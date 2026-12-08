@@ -1,0 +1,3 @@
+2187#6021: m = 9, n = 2, F = 14, KER3 = 1, K3P = 1, 1 nodes, expected 48 orbits
+2187#6021 nodes 1..1: orbits 48, points mod T 729, aut3 26, det 1 on Z (not aut3) 22; tested 48 (aut3 26): complete in tier 1 48, residual 0 (aut3 0), 19.5 distinct candidates per U (93.4 repeats), 53.2 us per U; reasons Ucert 914 GCo 24 (0.0 s)
+COUNT OK: all 1 nodes, 48 orbits, expected 48

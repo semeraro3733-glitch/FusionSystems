@@ -1,0 +1,3 @@
+2187#5923: m = 10, n = 3, F = 14, KER3 = 1, K3P = 1, 5 nodes, expected 25650 orbits
+2187#5923 nodes 1..5: orbits 25650, points mod T 610173, aut3 20520, det 1 on Z (not aut3) 3294; tested 25650 (aut3 20520): complete in tier 1 24635, residual 1015 (aut3 157), 20.6 distinct candidates per U (109.7 repeats), 57.2 us per U; reasons Udrop 12756 rk 56668 kPhi 58424 kO1 60008 iiiV 4534 Mov1 190935 GC3t 4066 X1ia 5690 GCo 133680 X2d 270 res 1727 (1.5 s)
+COUNT OK: all 5 nodes, 25650 orbits, expected 25650

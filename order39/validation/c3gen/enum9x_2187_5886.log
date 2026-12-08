@@ -1,0 +1,3 @@
+2187#5886: m = 10, n = 3, F = 14, KER3 = 1, K3P = 1, 2 nodes, expected 96 orbits
+2187#5886 nodes 1..2: orbits 96, points mod T 26244, aut3 21, det 1 on Z (not aut3) 10, A_Z known 96 (no reflection 32); tested 96 (aut3 21): complete in tier 1 96, residual 0 (aut3 0), 5.8 distinct candidates per U (76.1 repeats), 429.2 us per U; reasons kPhi 67 kO1 20 O1Z 118 verb 14 verbO 82 Mov1 180 GC3t 5 GCo 65 X2d 1 X2e 3 X2m 5 (0.0 s)
+COUNT OK: all 2 nodes, 96 orbits, expected 96

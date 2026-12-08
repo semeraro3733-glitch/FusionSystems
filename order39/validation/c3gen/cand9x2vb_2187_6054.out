@@ -1,0 +1,55 @@
+# parent 2187#6054: d = 4, m = 10, n = 3, |G_M| = 236196, |Aut(Q)| = 
+172186884, kernel of Aut(Q) -> G_M a 3-group: true (4778 ms)
+# 9 upper candidates: [ [ "V", 3 ], [ "dep", 6 ] ] (5504 ms)
+# 74 classes of x of order 3 (k distribution [ [ 1, 14 ], [ 2, 6 ], [ 3, 54 ] 
+ ], big 0), 156 distinct lower candidates: 
+[ [ "V", 9 ], [ "dep", 144 ], [ "type", 3 ] ] (19127 ms)
+# dep upper: [ [ [ 243, 9, true, "3^2" ], 4 ], [ [ 729, 3, true, "C3" ], 2 ] ]
+# dep lower: [ [ [ 81, 9, false, "3^2" ], 54 ], 
+  [ [ 81, 27, true, "3^3" ], 4 ], [ [ 81, 27, true, "3^{1+2}_+" ], 9 ], 
+  [ [ 243, 3, false, "C3" ], 54 ], [ [ 243, 9, true, "3^2" ], 19 ], 
+  [ [ 729, 3, true, "C3" ], 4 ] ]
+1;ord3p=
+2
+ ;detok=false;T1=false;R3Z=true;lo7i3nfalse:res/dropkst,ao7i3nfalse:res/dropkst\
+,ao7i3nfalse:res/dropkst,ao7i3nfalse:res/dropkst,lo7i3nfalse:res/dropkst,ao7i3\
+nfalse:res/dropkst,ao7i3nfalse:res/dropkst,ao7i3nfalse:res/dropkst,lo7i3nfalse\
+:res/dropkst,ao7i3nfalse:res/dropkst,ao7i3nfalse:res/dropkst,ao7i3nfalse:res/d\
+ropkst,lo7i3nfalse:res/dropkst,ao7i3nfalse:res/dropkst,ao7i3nfalse:res/dropkst\
+,ao7i3nfalse:res/dropkst,lo7i3nfalse:res/dropkst,ao7i3nfalse:res/dropkst,ao7i3\
+nfalse:res/dropkst,ao7i3nfalse:res/dropkst,lo7i3nfalse:res/dropkst,ao7i3nfalse\
+:res/dropkst,ao7i3nfalse:res/dropkst,ao7i3nfalse:res/dropkst (25934 ms)
+2;ord3p=2;detok=false;T1=true;R3Z=true; (30401 ms)
+3;ord3p=1;detok=true;T1=true;R3Z=true; (51546 ms)
+4;ord3p=2;detok=false;T1=true;R3Z=true; (55921 ms)
+5;ord3p=
+2
+ ;detok=false;T1=false;R3Z=true;lo7i3nfalse:res/dropkst,ao7i3nfalse:res/dropkst\
+,ao7i3nfalse:res/dropkst,ao7i3nfalse:res/dropkst,lo7i3nfalse:res/dropkst,ao7i3\
+nfalse:res/dropkst,ao7i3nfalse:res/dropkst,ao7i3nfalse:res/dropkst,lo7i3nfalse\
+:res/dropkst,ao7i3nfalse:res/dropkst,ao7i3nfalse:res/dropkst,ao7i3nfalse:res/d\
+ropkst,lo7i3nfalse:res/dropkst,ao7i3nfalse:res/dropkst,ao7i3nfalse:res/dropkst\
+,ao7i3nfalse:res/dropkst,lo7i3nfalse:res/dropkst,ao7i3nfalse:res/dropkst,ao7i3\
+nfalse:res/dropkst,ao7i3nfalse:res/dropkst,lo7i3nfalse:res/dropkst,ao7i3nfalse\
+:res/dropkst,ao7i3nfalse:res/dropkst,ao7i3nfalse:res/dropkst (63945 ms)
+6;ord3p=2;detok=false;T1=true;R3Z=true; (69381 ms)
+7;ord3p=2;detok=false;T1=true;R3Z=true; (73915 ms)
+8;ord3p=2;detok=false;T1=true;R3Z=true; (78760 ms)
+9;ord3p=2;detok=false;T1=true;R3Z=true; (82458 ms)
+10;ord3p=2;detok=false;T1=true;R3Z=true; (85797 ms)
+11;ord3p=2;detok=false;T1=true;R3Z=true; (89930 ms)
+12;ord3p=2;detok=false;T1=true;R3Z=true; (94429 ms)
+13;ord3p=2;detok=false;T1=true;R3Z=true; (98564 ms)
+14;ord3p=2;detok=false;T1=true;R3Z=true; (102660 ms)
+15;ord3p=2;detok=false;T1=true;R3Z=true; (106175 ms)
+16;ord3p=2;detok=false;T1=true;R3Z=true; (110150 ms)
+17;ord3p=2;detok=false;T1=true;R3Z=true; (114089 ms)
+18;ord3p=2;detok=false;T1=true;R3Z=true; (117788 ms)
+19;ord3p=2;detok=false;T1=true;R3Z=true; (121226 ms)
+# samples 19: tier 1 complete 17, R3Z 19, mismatches 
+0, |Aut(S)| checks of ord3p and detok 19, X2 rank checks 
+570, Aut(S) checks of the reflection lines 19
+# reasons: [ [ "", 48 ], [ "D^O1Z", 432 ], [ "GC3", 34 ], [ "GCo", 942 ], 
+  [ "VD2", 57 ], [ "X2e", 522 ], [ "iiiF", 12 ], [ "kPhi", 672 ], 
+  [ "type", 2 ] ]
+# done (121227 ms)

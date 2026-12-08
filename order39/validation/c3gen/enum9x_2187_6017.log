@@ -1,0 +1,3 @@
+2187#6017: m = 10, n = 3, F = 14, KER3 = 1, K3P = 1, 2 nodes, expected 415 orbits
+2187#6017 nodes 1..2: orbits 415, points mod T 538002, aut3 274, det 1 on Z (not aut3) 81, A_Z known 415 (no reflection 357); tested 415 (aut3 274): complete in tier 1 397, residual 18 (aut3 0), 18.2 distinct candidates per U (191.0 repeats), 2045.3 us per U; reasons Udrop 25 Ucert 1194 kO1 45 verbO 780 iiiV 27 Mov1 2326 GC3 12 GC3t 62 X1i 9 GCo 2905 X2d 84 X2e 50 res 36 (0.8 s)
+COUNT OK: all 2 nodes, 415 orbits, expected 415

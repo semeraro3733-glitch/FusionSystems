@@ -17,6 +17,21 @@ Files:
   residual candidates.
 * `cand9diag*.g`: diagnostics for residual candidates: overgroups between N_S(E) and S (`cand9diag2.g`), line
   invariants for T = 3^2 (`cand9diag3.g`).
+* The orbit ladder (one U per Aut(Q)-orbit, i.e. one per isomorphism class of S):
+  * `ladder9.g` (read after `cand9.g`): the levels of a G_M-composition series of M/N, with the orbits and
+    stabilisers of the truncated points.  It writes, per node, the affine action of the node stabiliser on the top
+    coordinates (`nodes9<TAG>_<order>_<id>.txt`).
+  * `lev0.c`: level 0 (G_M on the 2-dimensional quotients of N) in C for dim N >= 7.  That is 896 260 points for
+    dim N = 8 and 8 069 620 for dim N = 9 (2187#6477), about 45 s.  It writes orbit representatives and stabiliser
+    elements; `ladder9.g` closes the stabilisers up to |G_M| / orbit size.  The elements are Schreier generators at
+    the first points of the breadth-first order, 40 random walks of length 120 from the representative, and random
+    Schreier generators.  (Random Schreier generators alone, 60 of them, generated a subgroup of index 2 of a
+    stabiliser on 2187#5878 in a test with level 0 in C at dim N = 6; `ladder9.g` stopped with an error, as it
+    should.  With the random walks the test gives COUNT OK and the same 2 379 residual U.)
+  * `enum9.c`: the top level by breadth-first search modulo the translations.  It runs tier 1 on one U per orbit and
+    checks the orbit count against GRPS39 ("COUNT OK").
+  * `run9.sh PID TAG`: all three steps for one parent; the residual U go to `res9<TAG>_<order>_<id>.txt`.
+  * `setup9.g`, `stage9.g`: the residual U as groups, for Stage 1a.
 
 Notation.  Q is the parent (order 3^7, 3-class 2), Q* its 3-covering group, M the multiplicator (elementary abelian,
 central in Q*, dimension m) and N <= M the nucleus.  U < M has codimension 2 with U + N = M, and S = Q*/U.  Then
@@ -134,9 +149,9 @@ N_{Out_F(E)}(Out_S(E)) acts on T with order 4.  Its lift extends by receptivity 
 Aut_F(N_S(E)) that normalizes E, and also Z by Claim(n+1), and acts with order 4 on N_S(E)/E.  So if
 Stab_{Aut(N_S(E))}(E, Z) has no such 2-element, E is not essential ("X1").
 
-**Lemma X2 (T = C_3; `r3zlib.g` only).**  This uses a characteristic W with Z <= W <= Omega_1(Z(E)) on which t acts
-as a transvection; see the comment in `r3zlib.g`.  The production filter does not use X2, and its proof is still to
-be written up here.
+**Lemma X2 (T = C_3).**  For a characteristic W with Z <= W <= Omega_1(Z(E)) on which t acts as a transvection; see
+section 2.4 (statement, proof and the tier-1 forms X2c, X2d, X2n).  `r3zlib.g` uses the group form with
+Stab_{Aut(N_S(E))}(E, Z).
 
 **Lemma NN (E_0 not normal in S).**  In case (a), E_0 is fully normalized in F.  Then E_0 is itself F-essential, and
 (ii), X1 and X2 apply to E_0 with N_S(E_0).  In case (b), |N_S(R)| > |N_S(E_0)| and (R, Z) is isomorphic to (E_0, Z).
@@ -179,8 +194,11 @@ The tests, in the order of `tier1()` in `filt9.h` (each verdict is "drop", "cert
 | (verbal), ^O1Z | w(E) = Z, or w(E) cap Omega_1(Z(E)) = Z | (i) |
 | iiiO, iiiZ, iii(verbal) | T non-cyclic and dim Omega_1(Z(E)), or log_3 \|Z(E)\|, or both steps of 1 < w(E) cap Omega_1(Z(E)) < Omega_1(Z(E)), at most safe(T) | (iii') |
 | Mov1 | E normal and Omega_1(Z(E)) <= Z(S) | (ii) |
+| GCo | E normal, T = 3^2, 3^3 or 3^{1+2}_+, and 4, 13 or 8 does not divide ord3p = \|Aut(S)\|_{3'} (drop) | 2.3 |
 | GCnc, GC3, GC3t | E normal, Aut(S) a 3-group, T abelian: see Lemma GC | 2.1 |
-| X1i, X1ia | T = 3^2 and some line invariant takes a value on an odd number of lines | 2.2 |
+| X2c, X2d, X2e, X2n | T = C_3 and tau a transvection on Omega_1(Z(E)), with centre not in Z (X2c); or E normal and Stab_{G_M}(U) of determinant 1 on Z (X2d); or E normal and no element of the image A_Z of Stab_{G_M}(U) on Z is a reflection with (-1)-eigenline <c> (X2e, contains X2d); or E not normal, \|S:N_S(E)\| = 3 and Stab_{G_M}(U) of determinant 1 on Z (X2n) | 2.4 |
+| X2m | E normal, tau trivial on Omega_1(Z(E))/Z but not on Omega_1(Z(E)), and for some verbal w: [Omega_1(Z(E)), tau] <= w(E) and [w(E) cap Omega_1(Z(E)), tau] = 1 | (ii), 2.4 |
+| X1i, X1ia, X1ib | T = 3^2 and some line invariant takes a value on an odd number of lines; for E not normal also rank(E) < 6 (X1ia), or 13 and 8 do not divide ord3p (X1ib) | 2.2 |
 
 Everything else is "res" (residual) and goes to the full test.
 
@@ -251,6 +269,141 @@ X1i (E normal in S): E is fully normalized, so only case (a) arises, and the inv
 case (a) by the invariants, case (b) by the rank exclusion of Lemma NN (rank(E) = r + 2 - rkF < 6).  If the
 U-independent invariants already have an odd class, the flag x1u is set in the data.
 
+**X1ib** (E not normal, rank(E) >= 6, 8 December): case (a) by the invariants, case (b) by ord3p.
+* In case (b), Lemma NN gives |Out_S(R)| >= 3 |T| = 27.  So R is elementary abelian of order 3^6 and normal in S,
+  with |Out_S(R)| = 27 and O^{3'}(Out_F(R)) = SL_2(27) (Out_S(R) = 3^3) or SU_3(3) (Out_S(R) = 3^{1+2}_+)
+  (README, "Out_S(E) of order 27").  Then E is elementary abelian of order 3^6 with |S : N_S(E)| = 3.
+* The Borel subgroups 3^3:26 of SL_2(27) and 3^{1+2}:8 of SU_3(3) contain an element acting on the Sylow 3-subgroup
+  with order 13 or 8.  As in GCo (2.3), the Frattini argument and receptivity (N_alpha = S) turn it into an
+  automorphism of S acting on S/R with order 13 or 8.
+* So 13 or 8 divides ord3p.  If neither does, case (b) is impossible, and E is dropped.
+
+On 2187#5878 X1ib reduced the residual U from 2 778 to 2 379 of 30 927 (831 candidate verdicts).
+
+### 2.3 Lemma GCo (E normal, T = 3^2, 3^3 or 3^{1+2}_+)
+
+Let E be normal in S and F-essential, with T = Out_S(E) of type 3^2, 3^3 or 3^{1+2}_+.  By the classification of the
+groups with a strongly 3-embedded subgroup, K := F*(Out_F(E)/O_{3'}(Out_F(E))) is A_6, L_3(4) or M_11 (T = 3^2),
+L_2(27) (T = 3^3) or U_3(3) (T = 3^{1+2}_+).  (3^{1+2}_- would need L_2(8), which has no faithful module of dimension
+<= 6 over GF(3), see `scripts/gl6_27_tables.g`.)  N_K(T) contains an element acting on T with order 4 (3^2:4,
+3^2:Q_8, 3^2:SD_16), 13 (3^3:13) or 8 (3^{1+2}:8).  T is a Sylow 3-subgroup of O_{3'}(Out_F(E)) T, so the Frattini
+argument lifts this element to some x in N_{Out_F(E)}(T) with the same action on T.  An automorphism of E in the class
+x normalizes Aut_S(E), so it extends to S (receptivity, N_phi = S), and the extension acts on S/E = T with order 4,
+13 or 8.  So this number divides |Aut(S)|, and hence ord3p = |Aut(S)|_{3'}.  If it does not, E is not essential
+("GCo", a drop).
+
+ord3p comes from the ladder: |Aut(S)|_{3'} = |Stab_{Aut(Q)}(U)|_{3'} = K3P |Stab_{G_M}(U)|_{3'}.  Here K3P is the
+3'-part of the kernel of Aut(Q) -> G_M (node file header), and |Stab_{G_M}(U)| = |H| / (orbit size mod T * 3^dim T)
+at the top level of the ladder.  K3P = 1 for all 306 parents.  `cand9.g` compares ord3p with |Aut(S)| from autpgrp
+whenever GCo fires or Aut(S) is not a 3-group.
+
+On 2187#6577, GCo together with the de-duplication of repeated candidates in `enum9` (the same candidate reached from
+several x or lines is tested once per U) reduced the residual U from 4 542 to 3 327, and the time from 58 to 20 us
+per U.  The orbit count was unchanged (682 775, COUNT OK).
+
+### 2.4 Lemma X2 (T = C_3, transvections)
+
+**Lemma X2.**  Let E be F-essential and fully normalized, with T = Out_S(E) of order 3, generated by the image of
+t in N_S(E).  Let W be a characteristic subgroup of E with Z <= W <= Omega_1(Z(E)) on which t acts as a transvection:
+[W, t] = <c> has order 3.  Assume that every element of Aut_F(N_S(E)) normalizing E maps Z to Z (Claim(n+1) in 1.3).
+Then O^{3'}(Aut_F(E)) centralizes Z, and so Aut_F(E) normalizes Z, unless the following holds: c is in Z, and some
+2-element zeta of Aut_F(N_S(E)) normalizes E (and Z) and acts on W as an involution z with |[W, z]| = 9, z(c) = -c,
+z commuting with the image of Aut_S(E), and det(z on Z) = -1.
+
+*Proof.*  Let A = Aut_F(E), P = Aut_S(E), C = C_A(W), and let Abar <= GL(W) be the image of A, with Tbar = <tbar>
+the image of P (of order 3, since tbar is a transvection).  P is a Sylow 3-subgroup of PC, so N_A(PC) = PC N_A(P) by
+the Frattini argument, and N_Abar(Tbar) is the image of N_A(P).  Every element of N_A(P) extends to N_S(E)
+(receptivity), so it normalizes Z by assumption.
+
+Hbar := O^{3'}(Abar) is generated by the 3-elements of Abar.  These are conjugate to tbar^{+-1}, so they are
+transvections.  If Hbar is a 3-group, then it is a normal 3-subgroup of Abar, so Hbar <= Tbar, and Tbar centralizes
+Z because Z <= Z(S).  Suppose that Hbar is not a 3-group.
+* O_3(Hbar) = 1.  A non-trivial normal 3-subgroup would be a whole Sylow subgroup of Hbar, would contain all
+  3-elements, and would then equal Hbar.
+* The rank of a block triangular matrix is at least the sum of the ranks of its diagonal blocks.  So each conjugate of
+  tbar acts non-trivially on at most one Hbar-composition factor of W, and there as a transvection.
+* The kernel of Hbar on the sum of the composition factors is a normal 3-subgroup, hence trivial.  So Hbar embeds in
+  the product of its images on the factors.
+* Two conjugates of tbar acting on different factors would generate 3^2.  So exactly one factor V_1 carries a
+  non-trivial action, and Hbar is isomorphic to an irreducible subgroup of GL(V_1) generated by transvections, with
+  Sylow 3-subgroups of order 3.
+* By McLaughlin's theorem (irreducible groups generated by transvections over a field of odd characteristic are SL
+  or Sp over a subfield), Hbar = SL_2(3) and dim V_1 = 2.
+* Let z be the central involution of Hbar.  It is the only involution of a normal subgroup, so it is central in
+  Abar.  By coprime action W = [W, z] + C_W(z) with [W, z] = V_1.  tbar acts non-trivially on [W, z], so trivially on
+  C_W(z), and the same holds for its Abar-conjugates.  Hence Hbar acts trivially on C_W(z), and
+  C_W(tbar) = <c> + C_W(Hbar) with c in [W, z].
+
+z lies in N_Abar(Tbar), so it is the image of some zeta in N_A(P).  A power of zeta is a 2-element with the same
+image, and it normalizes Z.  So Z = (Z cap [W, z]) + (Z cap C_W(z)), and Z cap [W, z] <= C_{[W,z]}(tbar) = <c>
+because Z <= C_W(tbar).  If c is not in Z, then Z <= C_W(Hbar).  If c is in Z, then z acts on Z as diag(-1, 1).  The
+extension of zeta to N_S(E) (a suitable power of it is a 2-element restricting to zeta) is then as in the exception.
+Outside the exception, H := O^{3'}(A) centralizes Z, and A = H N_A(P) normalizes Z.  []
+
+The conditions of the exception are invariant under conjugation in Stab_{Aut(N_S(E))}(E, Z), which normalizes the
+image of Aut_S(E) and hence <c>.  So `r3zlib.g` (X2a) may test the elements of one Sylow 2-subgroup.
+
+**Tier-1 forms** (W = Omega_1(Z(E)); with J = W(U) cap ker(tau - 1) and rO = rank pi_U([J, tau]), as for cO in 2.2,
+the rank of tau - 1 on W is dO - dim J + rO, and on W/Z it is dO - dim J):
+* **X2c**: rank 1 on W and 1 on W/Z, so c is not in Z.  This needs nothing else.
+* **X2d** (E normal, c in Z): zeta lies in Aut_F(S) <= Aut(S) and acts on Z with determinant -1.  Automorphisms of S
+  that are trivial on S/Z are trivial on Z <= Phi(S), so zeta acts on Z = M/U as its image in Stab_{G_M}(U) does.
+  If every element of Stab_{G_M}(U) has determinant 1 on M/U ("detok"), the exception is impossible.
+  * `ladder9.g` writes chi(h) = det(h on N/(N cap U)) for the generators of each node stabiliser H.  This is the same
+    for all U of the node, and it is a homomorphism on H.
+  * `enum9` follows the parity of chi along its breadth-first search.  A non-tree edge with parity -1 is a Schreier
+    generator with chi = -1.  The Schreier generators generate Stab_H(U) T, and translations have chi = 1.
+* **X2e** (E normal, c in Z; contains X2d).  As in X2d, zeta acts on Z = M/U as its image in Stab_{G_M}(U) does.
+  Let A_Z <= GL_2(3) be the image of Stab_{G_M}(U) on Z, acting on row vectors z = vP by z -> z A_g, where
+  g P = P A_g.  The image A of zeta has det A = -1 and c A = -c.  An element of GL_2(3) of determinant -1 has the
+  two eigenvalues 1 and -1, so A is diagonalisable with (-1)-eigenline <c>: A is a reflection with (-1)-eigenline
+  <c>.  So if A_Z contains no such reflection, the exception is impossible and X2 certifies E.  X2d is the case
+  where A_Z has no element of determinant -1.
+  * `ladder9.g` writes, for each generator line h of a node, the matrix A_h = ((h^-1 P_nd)_piv)^-1 (token "a",
+    4 digits per line), where P_nd is the node's matrix and piv its two pivot rows, both in the nucleus part.
+    Since h fixes N and every P_U of the node agrees with P_nd on N, A_h is the same for all U of the node.
+    It also writes the mask rH of the lines of Z that are (-1)-eigenlines of reflections in the image of H
+    (token "r").  Checks: h -> A_h is a homomorphism (random words), det A_h = chi(h), and the generators of the
+    kernel K of the linear action on the top fibre have A_h = +-1.
+  * `enum9` follows A along its breadth-first search.  A tree edge x -> y = x h_j gives A_w(y) = A_w(x) A_j.  A
+    non-tree edge gives the Schreier generator A_w(x) A_j A_w(y)^-1.  The Schreier generators generate
+    Stab_H(U) K.  Let K_0 be the kernel of K on the top fibre.  Then A(K) <= {+-1} and K/K_0 is a 3-group, so
+    A(K) = A(K_0).  Since K_0 <= Stab_H(U), A_Z is the group generated by the A of the Schreier generators
+    (`enum9` also adds A(K)).  `enum9` closes this subgroup of GL_2(3) and passes the mask of reflection lines
+    to tier 1.  Nodes with no top fibre use rH.  `enum9` also checks that "det 1 on A_Z" agrees with the parity
+    test of X2d.
+  * Tier 1 (`filt9.h`): for E normal with c in Z, c is the non-zero vector among pi_U(J YM).  E is certified if
+    the mask has no bit for the line <c>.
+* **X2m** (E normal, tau trivial on W/Z but not on W, i.e. dO = dim J and rO > 0).  Then [W, tau] = pi_U(J YM) is a
+  non-trivial subgroup of Z.  E centralizes W and S = E<tau>, so [W, S] = [W, tau] and C_W(S) = C_W(tau).  For a
+  verbal subgroup w(E) (the words of the "(verbal)" tests) let V = w(E) cap W, a characteristic subgroup of E.  If
+  [W, tau] <= V and [V, tau] = 1, then 1 < V < W is a Mov chain: [V, S] = 1, [W, S] <= V and Z <= W.  So
+  certificate (ii) applies.  The tier-1 form has two parts:
+  * [W, tau] <= V iff [W, tau] <= w(E) cap Z = pi_U(w(Eh) cap M), a rank test on pi_U(J YM) together with
+    pi_U(w(Eh) cap M).
+  * V maps onto I = w(Eb) cap W(U) in Eb = E/Z, since Z <= W: if x in w(E) has image in W/Z, then x is in W.  The
+    map v -> [v, tau] from W to Z is a homomorphism (W is abelian and [W, tau] is central), and it is trivial on Z.
+    So [V, tau] is the image of I, which is pi_U(I YM).  Hence [V, tau] = 1 iff pi_U(I YM) = 0.
+  * `filt9.h` tries the verbal subgroups in order and certifies at the first that works ("X2m", with the word).
+    `cand9.g` checks each such chain in S (V = w(E) cap Omega_1(Z(E)), [W, S] <= V, [V, S] = 1).
+* **X2n** (E not normal, |S : N_S(E)| = 3, detok).  N := N_S(E) is normal of index 3 in S.  Every element of
+  Aut_F(N) has determinant 1 on Z, so no zeta as in the exception exists:
+  * Let alpha be in Aut_F(N).  By the Alperin-Goldschmidt theorem, alpha is a composite of restrictions of
+    phi_j in Aut_F(R_j) along N = P_0, P_1, ..., P_k = N.  Here R_j is S or a fully normalized essential subgroup,
+    and P_{j-1} <= R_j.  Every P_j has index 3 in S, so R_j <> S forces R_j = P_{j-1}, a maximal subgroup of S.
+  * Every P_j has order |N| > |E| and contains Z.  So each phi_j maps Z to Z (Claim(n+1)), and det(alpha on Z) is
+    the product of the det(phi_j on Z).
+  * phi_j in Aut_F(S) <= Aut(S): determinant 1 by detok.
+  * phi_j in Aut_F(P), P maximal and essential: Aut_F(P) = O^{3'}(Aut_F(P)) N_{Aut_F(P)}(Aut_S(P)) (Frattini).
+    The determinant on Z is a homomorphism to {+-1}, so it is 1 on O^{3'}(Aut_F(P)).  An element of
+    N_{Aut_F(P)}(Aut_S(P)) extends to N_S(P) = S by receptivity, so it has determinant 1 by detok.
+  * Until 8 December X2n required Aut(S) to be a 3-group, so that Aut_F(S) = Inn(S).  That implies detok.
+* For E not normal, X2c and X2n cover case (a) of Lemma NN.  Case (b) is excluded in two ways:
+  * if rank(E) < 4, since |Out_S(R)| >= 9;
+  * or, for |S : N_S(E)| = 3, where R is normal with |S/R| = 9.  S/R = 3^2 is excluded by GCo when 4 does not divide
+    ord3p; until 8 December this used GCnc and needed Aut(S) to be a 3-group.  S/R = C_9 needs a cyclic quotient of
+    order 9 of S/Z = Q.  This is excluded when exp(Q/Q') = 3 (data field E9).
+
 ## 3. Validation
 
 * `cand9.g` (prototype) against the groups.  For random U (or a given list, SMPIN) it builds S, computes the
@@ -271,8 +424,78 @@ U-independent invariants already have an odd class, the flag x1u is set in the d
   34 samples, 7 862 verdicts, 0 differences; on those of run m: 20 samples, 5 414 verdicts, 0 differences.  (Replayed
   with the current data, the run-k samples show 94 verdicts "drop X1ia" where the run-k prototype, which had no
   X1i yet, said "res"; run m recomputed those U in GAP with X1i and agrees.)
+* Run gco (GCo and the de-duplication in `enum9`, 8 December): 40 U of 6577.  24 were drawn from the U left over by
+  `enum9` before GCo, three of each residual type; 16 are U that GCo removed.  Results:
+  * tier 1 complete on 21, r3zlib certifies 39, 0 mismatches;
+  * ord3p (from the stabiliser of U in G_M) agrees with |Aut(S)| from autpgrp on all 40;
+  * `filt9 -v`: 8 324 verdicts, 0 differences.
+  * The one U that r3zlib does not certify (sample 20) has non-normal candidates of type 3^2 and rank 5.  Tier 1
+    drops them by X1ia, which excludes case (b) of Lemma NN by rank (rank 5 < 6).  r3zlib certifies case (a) by
+    X1, but its NNCaseB does not use the rank bound.  So this is not a contradiction.
+  * What r3zlib uses on the 19 U that tier 1 leaves over:
+    * X2a on W = Omega_1(Z(E)) of order 3^4: 8;
+    * "kst" (the stability kernel of the best chain in the characteristic lattice): 4;
+    * a two-step Mov chain (Mov2.4): 3;
+    * X1 (group form, T = 3^2): 4, three of them with Aut(S) a 3-group.
+* `enum9` regression after the X2d changes (old data files without the X2 fields, so X2 is off): 682 775 orbits
+  (COUNT OK), the same 3 327 residual U.
+* Run x2v (Lemma X2, 8 December): 24 U of 6577 from the U left over by `enum9` before X2, 16 that X2d removes and 8
+  that stay residual.
+  * Tier 1 complete on the 16, r3zlib certifies all 24, 0 mismatches.
+  * ord3p and detok (from the stabiliser of U in G_M) agree with Aut(S) from autpgrp on all 24.
+  * The ranks of tau - 1 on Omega_1(Z(E)) and on Omega_1(Z(E))/Z agree with the group in all 798 cases where tier 1
+    uses them.
+  * On the 8 residual U, r3zlib uses kst (5), X2a (1) and Mov2.4 (2).
+  * `filt9 -v`: 5 518 verdicts, 0 differences.
+* Run x2w (Lemma X2 on 2187#9131, 8 December): 18 U from the 1-in-1000 test (`smp_x2w_9131.txt`).
+  * Tier 1 complete on 17, 0 mismatches; ord3p and detok agree with autpgrp on all 18; 432 X2 rank checks agree.
+  * Verdicts include X2n 408, GCo 1 380, VD2 492, Mov1 450, kPhi 456.
+  * `filt9 -v`: 4 630 verdicts, 0 differences.
+* Runs on 2187#6490 for X2e (8 December): `cand9.g.new` with SMPIN on sample lines written by `enum9 -s 1`, which
+  carry the reflection mask of A_Z computed by `enum9`.  GAP recomputes A_Z from Stab_{G_M}(U), and compares its
+  reflection lines with those of the image of Aut(S) (autpgrp) on Z.  For every certified centre c, it also checks
+  that no automorphism of S acts on Z as a reflection with (-1)-eigenline <c>.
+  * Run x2w: the 20 U that only X2e certifies (`smp_x2e3_6490.txt`).  Tier 1 complete on 20 and r3zlib certifies
+    20, with 0 mismatches.  873 X2e verdicts.  The reflection lines agree with Aut(S) on all 20.
+    `filt9 -v`: 2 362 verdicts, 0 differences.
+  * Run x2v: 59 U (`smp_x2e2_6490.txt`), every 93rd of the 3 717 orbits and 20 U that stay residual after X2e.
+    Tier 1 complete on 56 and r3zlib certifies 59.  ord3p, detok and the reflection lines agree with Aut(S) on all
+    59, and there are 1 062 X2e verdicts.  `filt9 -v`: 7 743 verdicts, 0 differences.
+  * Run x2v printed 4 mismatches "refl" between the masks of GAP and `enum9`.  They came from the comparison.  GAP
+    rebuilds its own basis P of the annihilator of U, and for these U its P is P_enum9 C with C = [[0,2],[1,0]].
+    C maps the lines <(1,0)>, <(0,1)>, <(1,1)>, <(1,2)> to <(0,1)>, <(1,0)>, <(1,2)>, <(1,1)>, and the masks
+    differed by exactly this permutation (1 against 2, 13 against 14).  Each program uses one basis for both c and
+    the mask.  After the change of basis, the masks agree on all 58 of the 59 U whose mask is known (the other
+    has mask 15, unknown), and on the 20 of run x2w.  `cand9.g.new` now compares in the basis of the sample line.
+* Runs on 2187#6054 for X2e (8 December), as for 6490:
+  * Run x2v: 39 U (`smp_x2e_6054.txt`), every 150th of the 3 717 orbits (25 U) and 14 of the 270 U that only X2e
+    certifies.  Tier 1 complete on 36 and r3zlib certifies 38.  ord3p, detok and the reflection lines agree with
+    Aut(S) on all 39.  Verdicts include X2e 522, GCo 2 680, Mov1 1 442.  `filt9 -v`: 6 165 verdicts, 0
+    differences.  The run printed 7 "refl" mismatches (13 against 14), all from the change of basis above.
+  * Run x2vb: samples 21-39 again (`smp_x2e4_6054.txt`) with the corrected comparison: 0 mismatches.  Tier 1
+    complete on 17, r3zlib certifies 19.  `filt9 -v`: 2 721 verdicts, 0 differences.
+  * After the change of basis the masks of `enum9` and GAP agree on all 39 U.
+* Run x2m (Lemma X2m on 2187#6490, 8 December): 15 of the 45 U that only X2m certifies (`smp_x2m_6490.txt`).
+  * Tier 1 complete on 15 and r3zlib certifies 15, with 0 mismatches.  567 X2m verdicts.  Each of the 567 chains
+    was checked in S.
+  * `filt9 -v`: 1 677 verdicts, 0 differences.
+* Effect of X2e and X2m on the residual U (`enum9`, one U per orbit):
 
-## 4. Rates (100 000 random U per parent, `filt9 -R`, after X1i)
+  | parent | before X2e | after X2e | after X2e and X2m |
+  |---|---:|---:|---:|
+  | 2187#6490 | 531 | 180 | 135 |
+  | 2187#6054 | 513 | 243 | 243 |
+
+  * The 135 of 6490 all have only the non-normal candidate 55 (|E| = 3^7, T = C_3).  Its kst chain
+    1 < D2 < D < Phi(E) < Z_2(E) < E is too long for tier 1.  But Phi(E) < Z(E)Phi(E) < E works on the 3 U tested
+    (Z(E) = Omega_1(Z(E)) of order 81).  This is the planned test kO1F.
+  * The 243 of 6054 have only a non-normal elementary abelian E of order 3^6 with T = 3^2 and |S : N_S(E)| = 3.
+    X1ib excludes case (b) of Lemma NN, but the line invariants do not exclude case (a).  Of these U, 216 have
+    ord3p = 2 and 27 have ord3p = 4.
+
+## 4. Rates
+
+### 4.1 Random U (100 000 random U per parent, `filt9 -R`, after X1i)
 
 | parent | m, n | tier 1 complete | residual candidates per U | time per U |
 |---|---|---:|---:|---:|
@@ -280,17 +503,43 @@ U-independent invariants already have an odd class, the flag x1u is set in the d
 | 2187#9131 | 15, 2 | 99.996% (was 99.58% before kO1, 99.93% before X1i) | 0.001 | 128 us |
 
 Residual candidates:
-* 6577: lower candidates with |E| = 3^5, T = 3^2, E not normal and of rank 4 (195, 197-199, 201-203).  Their line
-  invariants pair up, so X1i does not apply.
+* 6577: lower candidates with |Eb| = 3^4 (so |E| = 3^6), T = 3^2, E not normal, and Eb of rank 4 (195, 197-199,
+  201-203).  (An earlier version said |E| = 3^5: the candidate lists give |Eb|.)
 * 9131: lower candidates with T = C_3, E not normal and of order 3^7 (160, 164, 170, 173).
 
-These are about 3 in 10^4 U for 6577 and 4 in 10^5 for 9131.  The residual groups go to the stages.
+### 4.2 One U per isomorphism class (`enum9` over the orbit ladder)
+
+Random U weight each group by the size of its Aut(Q)-orbit.  Groups with a large automorphism group have small
+orbits, and they are the ones the tests leave over more often.  So the residual rate per isomorphism class is higher
+than per random U.
+
+| parent | groups (COUNT OK) | residual U after X1i | + GCo, de-dup | + X2 | + X1ib | time per U |
+|---|---:|---:|---:|---:|---:|---:|
+| 2187#6577 | 682 775 | 4 542 | 3 327 | 2 556 | 2 142 (0.31%) | 18.7 us |
+| 2187#5878 | 30 927 | | | 2 778 | 2 379 (7.7%) | 249 us |
+| 2187#9131 | 328 132 998 | 1 in 1000 tested: 18 of 328 132 (0.0055%) | | | | 609 us (before de-dup) |
+
+The 2 556 residual U of 6577 before X1ib:
+* 2 079 have only normal candidates with T = C_3 and rank 4 (candidates 0-2, 22, 24, 25).  For these c is in Z and
+  Stab_{G_M}(U) does not have determinant 1 on Z (ord3p = 2 or 4), so X2c and X2d do not apply.  r3zlib decides
+  them by the group form of X2a (the involution must also have |[W, z]| = 9, z(c) = -c and commute with tau), by
+  kst, or by Mov2.4.
+* 414 have only the non-normal candidate 195 (|E| = 3^6, T = 3^2, E elementary abelian of rank 6), 357 of them with
+  Aut(S) a 3-group.  Their line invariants exclude case (a), but the rank does not exclude case (b).  r3zlib decides
+  these by X1 in group form.  X1ib drops all 414 (ord3p = 1 or 2), which leaves 2 142.
+* 36 have both kinds.
+* 27 have a normal candidate with T = 3^2 (candidate 26) and ord3p = 4, so GCo does not apply; 9 of them also have
+  candidate 195.
 
 ## 5. Still to do
 
-* Lemma NN case (b) in tier 1 ("X1ib"), for E elementary abelian of order 3^6 and rank 6: a U-independent list of the
-  possible V normal in S (V/U elementary abelian with non-abelian quotient), and the aut3 argument for S/V.
-* T = C_3, E not normal (the 9131 residuals): the X2-type invariants, or GC3 for E not normal.
-* The orbit ladder (task 126), with aut3 from the stabilizers and KER3 per parent; then the production run over the
-  306 parents, with the residual groups sent to Stage 1a/1b/2.
-* The proof of Lemma X2 in this file.
+* The production run (`run9all.sh` over the 297 regular parents in `parents9_order.txt`, smallest first), then the
+  special parents:
+  * the six with dim N = 8 or 9 (6010, 6044, 6576, 7128, 6477, 6479; 24 million groups), through `lev0`;
+  * 2187#9131 (328 million groups; tested 1 in 1000 so far), the full `enum9` run;
+  * 2187#9093 (131 groups; G_M is not soluble, of order about 2.9 * 10^11, with a fibre of 3^12 at level 2): the
+    ladder, or the 131 groups directly through Stage 1a.
+* The residual U to Stage 1a (`setup9.g`, `stage9.g`), shared with the helper sessions.
+* If the residual rates need it, tier-1 forms of X2a (needs the Z-components of [W, t] for all U, i.e. M-valued
+  tables, or the action of the involution on Q), kst and Mov2.4.  X1ib (Lemma NN case (b) for T = 3^2 and rank 6)
+  has been done (2.2).

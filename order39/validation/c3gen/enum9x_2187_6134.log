@@ -1,0 +1,3 @@
+2187#6134: m = 9, n = 2, F = 14, KER3 = 1, K3P = 1, 1 nodes, expected 30240 orbits
+2187#6134 nodes 1..1: orbits 30240, points mod T 531441, aut3 29457, det 1 on Z (not aut3) 0, A_Z known 30240 (no reflection 29457); tested 30240 (aut3 29457): complete in tier 1 30240, residual 0 (aut3 0), 24.4 distinct candidates per U (120.7 repeats), 28.2 us per U; reasons Udrop 20763 Ucert 120960 kPhi 83700 kO1 160290 Mov1 120960 X1ia 9891 GCo 221553 (0.9 s)
+COUNT OK: all 1 nodes, 30240 orbits, expected 30240

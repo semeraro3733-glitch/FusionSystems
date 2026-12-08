@@ -84,7 +84,7 @@ toks := SplitString( txt, " \n", " \n" );
 pos := 1;
 while pos <= Length( toks ) do
     if toks[pos] <> "S" then pos := pos + 1; continue; fi;
-    k := Int( toks[pos+1] ); aut3 := toks[pos+2] = "1"; pd := toks[pos+3]; nt := Int( toks[pos+4] );
+    k := Int( toks[pos+1] ); ord3p := Int( Filtered( toks[pos+2], IsDigitChar ) ); aut3 := ord3p = 1; pd := toks[pos+3]; nt := Int( toks[pos+4] );
     pos := pos + 5 + nt;
     P := List( [ 1 .. m ], i -> [ Int( [ pd[2*i-1] ] ), Int( [ pd[2*i] ] ) ] * one );
     Ub := TriangulizedMat( NullspaceMat( P ) );
@@ -99,7 +99,7 @@ while pos <= Length( toks ) do
     for c in clist do
         R := c[1];
         if c[3] in seen then continue; fi;
-        t1 := Tier1( R, P, aut3 );
+        t1 := Tier1( R, P, ord3p, fail );
         if t1[1] <> "res" then continue; fi;
         Add( seen, c[3] );
         Ec := Image( natU, PreImage( natM, R.Eb ) );

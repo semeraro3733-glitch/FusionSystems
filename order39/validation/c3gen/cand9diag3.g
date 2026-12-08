@@ -28,7 +28,7 @@ while pos <= Length( toks ) do
     pos := pos + 5 + nt;
     P := List( [ 1 .. m ], i -> [ Int( [ pd[2*i-1] ] ), Int( [ pd[2*i] ] ) ] * one );
     Ub := TriangulizedMat( NullspaceMat( P ) );
-    aut3 := IsOddInt( Size( Stabilizer( GM, Ub, OnSubspacesByCanonicalBasis ) ) );
+    ord3p := Part3prime( AQ.size / Size( GM ) ) * Part3prime( Size( Stabilizer( GM, Ub, OnSubspacesByCanonicalBasis ) ) ); aut3 := ord3p = 1;
     Ug := SubgroupNC( Qs, List( Ub, eltM ) );
     natU := NaturalHomomorphismByNormalSubgroupNC( Qs, Ug ); S := Image( natU );
     Zs := Image( natU, Mg );
@@ -40,7 +40,7 @@ while pos <= Length( toks ) do
     for c in clist do
         R := c[1];
         if c[3] in seen then continue; fi;
-        t1 := Tier1( R, P, aut3 );
+        t1 := Tier1( R, P, ord3p, fail );
         if t1[1] <> "res" then continue; fi;
         Add( seen, c[3] );
         Ec := Image( natU, PreImage( natM, R.Eb ) );

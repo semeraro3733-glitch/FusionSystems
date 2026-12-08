@@ -1,0 +1,3 @@
+2187#9099: m = 15, n = 2, F = 14, KER3 = 1, K3P = 1, 9 nodes, expected 233 orbits
+2187#9099 nodes 1..9: orbits 233, points mod T 51759, aut3 83, det 1 on Z (not aut3) 40; tested 233 (aut3 83): complete in tier 1 233, residual 0 (aut3 0), 51.4 distinct candidates per U (264.3 repeats), 280.9 us per U; reasons Ucert 10076 kPhi 449 O1Z 461 verbO 222 GCo 760 (0.1 s)
+COUNT OK: all 9 nodes, 233 orbits, expected 233

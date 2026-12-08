@@ -1,0 +1,3 @@
+2187#6577: m = 11, n = 4, F = 14, KER3 = 1, K3P = 1, 24 nodes, expected 682775 orbits
+2187#6577 nodes 1..24: orbits 682775, points mod T 1889568, aut3 675916, det 1 on Z (not aut3) 1828; tested 682775 (aut3 675916): complete in tier 1 680633, residual 2142 (aut3 0), 62.8 distinct candidates per U (148.8 repeats), 21.5 us per U; reasons Udrop 12803438 Ucert 6578646 rk 60 kPhi 1776102 kO1 1231752 verb 256 verbO 6 iiiO 478 iiiV 338112 Mov1 4451257 GC3t 469782 X1i 94 X1ia 27594 GCo 15186290 X2d 1548 X1ib 459 res 4257 (14.7 s)
+COUNT OK: all 24 nodes, 682775 orbits, expected 682775

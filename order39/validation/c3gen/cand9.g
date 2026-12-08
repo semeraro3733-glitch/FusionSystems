@@ -33,6 +33,13 @@ if not IsBound( TAG ) then TAG := ""; fi;
 if not IsBound( OUTDIR ) then OUTDIR := FS39_Path( "validation/c3gen" ); fi;
 if not IsBound( KMAX ) then KMAX := 6; fi;
 if not IsBound( WRITEDATA ) then WRITEDATA := true; fi;
+if not IsBound( R3RES ) then R3RES := false; fi;   # true: CandCheck (r3zlib) only on the candidates tier 1 leaves over
+# Lemma X2e: REFLZ = for the 4 lines of Z (LAMZ, coordinates z = v P), whether some element of the image A_Z of
+# Stab_{G_M}(U) on Z is a reflection (determinant -1) with that (-1)-eigenline; fail = unknown (X2e off).  Set per U.
+REFLZ := fail;
+LAMZ := [ [ 1, 0 ], [ 0, 1 ], [ 1, 1 ], [ 1, 2 ] ] * Z(3)^0;
+LineOfZ := function( v ) if IsZero( v[1] ) then return 2; fi; v := v / v[1]; if IsZero( v[2] ) then return 1; elif IsOne( v[2] ) then return 3; else return 4; fi; end;
+ReflLines := AZ -> List( LAMZ, v -> ForAny( AsList( AZ ), A -> DeterminantMat( A ) = -Z(3)^0 and v * A = -v ) );
 OUT := Concatenation( OUTDIR, "/cand9", TAG, "_", String( PORD ), "_", String( PID ), ".out" );
 PrintTo( OUT, "" );
 Say := function( arg ) CallFuncList( AppendTo, Concatenation( [ OUT ], arg, [ "\n" ] ) ); end;
@@ -64,6 +71,7 @@ sig := q -> PreImagesRepresentative( natM, q );
 hFQ := NaturalHomomorphismByNormalSubgroupNC( Qb, FrattiniSubgroup( Qb ) );
 qgens := List( Pcgs( Image( hFQ ) ), v -> PreImagesRepresentative( hFQ, v ) );
 ZQ := Centre( Qb );
+E9 := Exponent( Image( NaturalHomomorphismByNormalSubgroupNC( Qb, DerivedSubgroup( Qb ) ) ) ) >= 9;   # a C9 quotient
 Gam := function( es, c ) return Concatenation( List( es, e -> vecM( Comm( sig( c ), sig( e ) ) ) ) ); end;
 DM := SubBasisM( Intersection( DerivedSubgroup( Qs ), Mg ) );   # Qs' cap M: D = pi_U(DM)
 Read( FS39_Path( "validation/c3gen/r3zlib.g" ) );
@@ -109,7 +117,7 @@ CandData := function( Eb )
     local R, NEb, idx, TQ, hF, es, Eh, CQ, PhiC, hC, pcC, cs, ZEb, K, ZPhi, hZ, zs, O1, pO, Y, yv, full, BO, ws, CoordO,
           EltO, name, X, Xq, w, t, TT, I, V, hT, PhiEb, PhiEh, hE, pV, Mimg, tq, tau, mus, c, sol, TQ3, gam, TI, MT,
           EM, ln, sols, A, mu, Ka, Cz, D0, pZ, gz, vz, cb, ys, Z2, DEb, CentDim;
-    R := rec( status := "dep", size := Size( Eb ) );
+    R := rec( status := "dep", size := Size( Eb ), lq := LogInt( Size( Qb ) / Size( Eb ), 3 ) );
     NEb := Normalizer( Qb, Eb ); idx := Index( NEb, Eb ); R.idx := idx;
     if idx = 1 then R.status := "self"; return R; fi;
     R.type := TypeOf( NEb, Eb, idx );
@@ -258,6 +266,17 @@ CandData := function( Eb )
         od;
         R.x1u := ForAny( Collected( List( R.LN, ln -> ln.inv0 ) ), x -> IsOddInt( x[2] ) );
     fi;
+    # Lemma X2 (T = C3, E normal or not): YT = the matrix of tau - 1 on Omega_1(Z(Eb)), YM = the M-parts of
+    # [w_a^, tau^] for a in ker YT, as TI, MT in R.KZ (they do not depend on the representative tau on W(U))
+    if idx = 3 and R.om > 0 then
+        tau := PreImagesRepresentative( hT, TQ3[1] );
+        R.YT := List( ws, w -> CoordO( w^tau ) ) - IdentityMat( R.om, F3 );
+        R.YM := List( [ 1 .. R.om ], i -> ListWithIdenticalEntries( m, Zero( F3 ) ) );
+        for c in TriangulizedMat( NullspaceMat( R.YT ) ) do
+            R.YM[ PositionNonZero( c ) ] := vecM( Comm( sig( EltO( c ) ), sig( tau ) ) );
+        od;
+        R.Ytau := tau;
+    fi;
     # T = C3, E normal: tau on Omega_1(Z(Eb)), K2 = ker (tau - 1)^2, mu2 on K2
     if R.normal and idx = 3 then
         t := First( GeneratorsOfGroup( Qb ), g -> not g in Eb );
@@ -328,14 +347,26 @@ Say( "# dep upper: ", Collected( List( Filtered( CU, R -> R.status = "dep" ), R 
 Say( "# dep lower: ", Collected( List( Filtered( CL, R -> R.status = "dep" ), R -> [ R.size, R.idx, R.normal, R.type ] ) ) );
 
 # ---------------------------------------------------------------------------------------------------------------------
-# tier 1 (prototype of the C code): R a candidate record, P the m x 2 matrix of U, aut3 = Aut(S) is a 3-group.
+# tier 1 (prototype of the C code): R a candidate record, P the m x 2 matrix of U, ord3p = the 3'-part of |Aut(S)|
+# (0 if unknown; Aut(S) is a 3-group iff ord3p = 1).
 # Returns [ verdict, reason, values ] with values = rec( dO, dZ, centric, rank, mov, gc3 ) where computed.
+# GCo (E normal in S, T = 3^2, 3^3 or 3^{1+2}_+): by the classification of the groups with a strongly 3-embedded
+# subgroup, N_{Out_F(E)}(T) has an element acting on T with order 4 (A_6, L_3(4), M_11), 13 (SL_2(27)) or 8 (SU_3(3));
+# it extends to Aut_F(S) (receptivity, N_phi = S), so 4, 13 or 8 divides |Aut(S)|.  Otherwise E is not essential.
+GCoReq := function( R )
+    if not R.normal or R.Tcyc then return 0; fi;
+    if R.idx = 9 then return 4; fi;
+    if R.idx = 27 then if R.Tab then return 13; else return 8; fi; fi;
+    return 0;
+end;
 PiBl := function( v, P, r ) return Concatenation( List( [ 1 .. r ], j -> v{[ ( j - 1 ) * m + 1 .. j * m ]} * P ) ); end;
-Tier1 := function( R, P, aut3 )
-    local val, rkF, A, rC, rE, L, Wk, dO, dZ, w, rw, iw, s, x1, ok, sol, a, invs, ln, rF, J, BB, lam, rO, Lam, rZ;
-    val := rec();
+Tier1 := function( R, P, ord3p, detok )   # detok: Stab_{G_M}(U) has determinant 1 on M/U (true, false or fail)
+    local val, rkF, A, rC, rE, L, Wk, dO, dZ, w, rw, iw, s, x1, ok, sol, a, invs, ln, rF, J, BB, lam, rO, Lam, rZ, aut3, q;
+    val := rec(); aut3 := ord3p = 1;
     if R.status in [ "self", "type", "rank", "nc", "kst0" ] then return [ "drop", R.status, val ]; fi;
     if R.status = "V" then return [ "cert", Concatenation( "V", R.vname ), val ]; fi;
+    q := GCoReq( R );
+    if ord3p > 0 and q > 0 and ord3p mod q <> 0 then val.gco := true; return [ "drop", "GCo", val ]; fi;
     rkF := RK( List( R.Fm, v -> v * P ) );
     val.rank := R.r + 2 - rkF >= 2 * LogInt( R.idx, 3 );
     if not val.rank then return [ "drop", "rk", val ]; fi;
@@ -398,6 +429,45 @@ Tier1 := function( R, P, aut3 )
             fi;
         fi;
     fi;
+    # Lemma X2 (T = C3; notes.md, section 2.3): tau acts on W = Omega_1(Z(E)) as a transvection (rank (tau - 1) = 1;
+    # it is dO - |J| + rO with J = W(U) cap ker YT and rO = rank pi_U(J YM)) with centre c.  X2c: c not in Z
+    # (dO - |J| = 1).  X2d (E normal): c in Z, and every element of Stab_{G_M}(U) has determinant 1 on Z = M/U
+    # (detok).  X2n (E not normal, |Q:Eb| = 9, aut3 or detok): every element of Aut_F(N_S(E)) has determinant 1 on Z.
+    # For E not normal, case (b) of Lemma NN is excluded by rank(E) < 4, or for |Q:Eb| = 9 by 4 not dividing ord3p
+    # (S/R = 3^2: GCo) and E9 = false (S/R = C9).
+    if R.idx = 3 and IsBound( R.YT ) then
+        J := [];
+        if Wk <> [] then BB := Wk * R.YT; lam := NullspaceMat( BB ); if lam <> [] then J := lam * Wk; fi; fi;
+        rO := RK( List( J, a -> ( a * R.YM ) * P ) );
+        val.x2 := [ dO - Length( J ) + rO, dO - Length( J ) ];   # the ranks of tau - 1 on W and on W/Z
+        if val.x2[1] = 1 and ( R.normal or R.r + 2 - rkF < 4 or ( R.lq = 2 and not E9 and ( aut3 or ord3p mod 4 <> 0 ) ) ) then
+            if val.x2[2] = 1 then return [ "cert", "X2c", val ]; fi;
+            if R.normal and detok = true then return [ "cert", "X2d", val ]; fi;
+            # X2e (E normal, c in Z): the exception needs a reflection in A_Z with (-1)-eigenline <c>
+            if R.normal and REFLZ <> fail then
+                val.x2e := First( List( J, a -> ( a * R.YM ) * P ), v -> not IsZero( v ) );
+                if not REFLZ[ LineOfZ( val.x2e ) ] then return [ "cert", "X2e", val ]; fi;
+            fi;
+            if not R.normal and R.lq = 2 and ( aut3 or detok = true ) then return [ "cert", "X2n", val ]; fi;
+        fi;
+        # X2m (E normal, tau trivial on W/Z, so [W, tau] = pi_U(J YM) <= Z): for a verbal w, V = w(E) cap W gives the
+        # Mov chain 1 < V < W (certificate (ii)) if [W, tau] <= V (i.e. pi_U(J YM) lies in pi_U(w(Eh) cap M)) and
+        # V <= C_W(tau) = Z(S) cap W (V maps onto I = w(Eb) cap W(U) <= J; pi_U(I YM) = 0)
+        if R.normal and val.x2[2] = 0 and rO > 0 then
+            for w in R.verb do
+                rw := RK( List( w.Wm, v -> v * P ) );
+                if rw = 0 then continue; fi;
+                if RK( Concatenation( List( w.Wm, v -> v * P ), List( J, a -> ( a * R.YM ) * P ) ) ) <> rw then continue; fi;
+                ok := true;
+                if Wk <> [] and w.WO <> [] then
+                    for a in NullspaceMat( Concatenation( Wk, w.WO ) ) do
+                        if not IsZero( ( ( a{[ 1 .. dO ]} * Wk ) * R.YM ) * P ) then ok := false; break; fi;
+                    od;
+                fi;
+                if ok then val.x2m := w.name; return [ "cert", "X2m", val ]; fi;
+            od;
+        fi;
+    fi;
     # X1 by line invariants (T = 3^2, see CandData): E is not essential in case (a) of Lemma NN; for E not normal,
     # case (b) is excluded here only by the rank (|E/Phi(E)| < (3|T|)^2)
     if IsBound( R.LN ) then
@@ -423,6 +493,10 @@ Tier1 := function( R, P, aut3 )
         if x1 then
             if R.normal then return [ "drop", "X1i", val ]; fi;
             if R.r + 2 - rkF < 2 + 2 * LogInt( R.idx, 3 ) then return [ "drop", "X1ia", val ]; fi;
+            # X1ib (rank 6: E elementary abelian of order 3^6, |S : N_S(E)| = 3): case (b) needs R normal in S,
+            # elementary abelian with Out_S(R) of order 27, so O^{3'}(Out_F(R)) = SL_2(27) or SU_3(3) (README, "Out_S(E)
+            # of order 27"), and then 13 or 8 divides ord3p, as in GCo
+            if R.idx = 9 and ord3p mod 13 <> 0 and ord3p mod 8 <> 0 then return [ "drop", "X1ib", val ]; fi;
         fi;
     fi;
     return [ "res", "", val ];
@@ -465,7 +539,9 @@ if WRITEDATA then
     DATA := Concatenation( OUTDIR, "/cand9", TAG, "_", String( PORD ), "_", String( PID ), ".dat" );
     PrintTo( DATA, "" );
     DS := OutputTextFile( DATA, true ); SetPrintFormattingStatus( DS, false );
-    AppendTo( DS, "H ", PORD, " ", PID, " ", m, " ", nN, " ", d, " ", Length( CU ), " ", Length( CL ), " ", Length( XT ), " ", Length( DM ), "\n" );
+    # last field E9: Q has a cyclic quotient of order 9 (exp(Q/Q') >= 9), for case (b) of Lemma NN in X2n
+    AppendTo( DS, "H ", PORD, " ", PID, " ", m, " ", nN, " ", d, " ", Length( CU ), " ", Length( CL ), " ", Length( XT ), " ", Length( DM ),
+              " ", Number( [ E9 ], IdFunc ), "\n" );
     AppendTo( DS, "DM ", DigL( DM ), "\n" );
     WriteCand := function( id, R )
         local w, safe;
@@ -477,7 +553,8 @@ if WRITEDATA then
                   Length( R.Fm ), " ", Length( R.verb ), " " );
         if IsBound( R.K2 ) then AppendTo( DS, Length( R.K2 ) ); else AppendTo( DS, "-1" ); fi;
         AppendTo( DS, " ", Length( R.KP ), " ", Length( R.KZ ) );
-        if IsBound( R.LN ) then AppendTo( DS, " ", Length( R.LN ), " ", Number( [ R.x1u ], IdFunc ), "\n" ); else AppendTo( DS, " 0 0\n" ); fi;
+        if IsBound( R.LN ) then AppendTo( DS, " ", Length( R.LN ), " ", Number( [ R.x1u ], IdFunc ) ); else AppendTo( DS, " 0 0" ); fi;
+        AppendTo( DS, " ", Number( [ IsBound( R.YT ) ], IdFunc ), " ", R.lq, "\n" );   # ny (Lemma X2 data), lq = log3 |Q:Eb|
         AppendTo( DS, "F ", DigL( R.Fm ), "\nGC ", DigL( R.GC ), "\nEC ", DigL( R.ECb ), "\nGZ ", DigL( R.GZ ), "\nGO ", DigL( R.GO ),
                   "\nKO ", DigL( R.KO ), "\nGQ ", DigL( R.GQO ), "\n" );
         for w in R.verb do
@@ -492,6 +569,7 @@ if WRITEDATA then
                 AppendTo( DS, "LF ", DigL( w.NF ), "\nLT ", DigL( w.TI ), "\nLM ", DigL( w.MT ), "\nLD ", DigL( w.DL ), "\nLG ", DigL( w.GY ), "\nLY ", DigL( w.NY ), "\n" );
             od;
         fi;
+        if IsBound( R.YT ) then AppendTo( DS, "YT ", DigL( R.YT ), "\nYM ", DigL( R.YM ), "\n" ); fi;
     end;
     for i in [ 1 .. Length( CU ) ] do WriteCand( i - 1, CU[i] ); od;
     for i in [ 1 .. Length( CL ) ] do WriteCand( Length( CU ) + i - 1, CL[i] ); od;
@@ -553,18 +631,20 @@ X1Group := function( Ec, Zs, taus )
     od;
     return res;
 end;
-nmis := 0; nT1ok := 0; nr3ok := 0; nboth := 0; reasons := [];
+nmis := 0; nT1ok := 0; nr3ok := 0; nboth := 0; reasons := []; ngco := 0; nx2 := 0; nx2e := 0; nx2m := 0;
 Mis := function( arg ) nmis := nmis + 1; Say( "MISMATCH ", arg ); end;
 # SMPIN (optional): a sample file (as written by filt9 -R) whose U are checked instead of random ones
 if IsBound( SMPIN ) then
-    PIN := [];
+    PIN := []; PINR := [];   # PINR: the refl mask of the sample line (enum9 -s), checked against Stab_{G_M}(U)
     txt := ReadAll( InputTextFile( FS39_Path( Concatenation( "validation/c3gen/", SMPIN ) ) ) );
     txt := ReplacedString( txt, "\\\n", "" );
     toks := SplitString( txt, " \n", " \n" );
     pos := 1;
     while pos <= Length( toks ) do
         if toks[pos] <> "S" then pos := pos + 1; continue; fi;
-        pd := toks[pos+3]; pos := pos + 5 + Int( toks[pos+4] );
+        pd := toks[pos+3];
+        if 'r' in toks[pos+2] then Add( PINR, Int( toks[pos+2]{[ Position( toks[pos+2], 'r' ) + 1 .. Length( toks[pos+2] ) ]} ) ); else Add( PINR, fail ); fi;
+        pos := pos + 5 + Int( toks[pos+4] );
         Add( PIN, List( [ 1 .. m ], i -> [ Int( [ pd[2*i-1] ] ), Int( [ pd[2*i] ] ) ] * one ) );
     od;
     NSAMPLE := Length( PIN );
@@ -580,9 +660,25 @@ for k in [ 1 .. NSAMPLE ] do
     Ub := TriangulizedMat( Ub );
     P := TransposedMat( NullspaceMat( TransposedMat( Ub ) ) );
     if not IsZero( Ub * P ) or RankMat( P ) <> 2 then Error( "P" ); fi;
-    # Aut(S) is a 3-group iff Stab_{Aut(Q)}(U) is: KER3 (the kernel of Aut(Q) -> G_M is a 3-group) and the
-    # stabilizer in G_M has 3-power order (odd order is not enough when |G_M| has prime divisors other than 2, 3)
-    aut3 := KER3 and IsPrimePowerInt3( Size( Stabilizer( GM, Ub, OnSubspacesByCanonicalBasis ) ) );
+    # Aut(S) -> Stab_{Aut(Q)}(U) is onto with a 3-group kernel, and Stab_{Aut(Q)}(U) -> Stab_{G_M}(U) is onto with
+    # kernel ker(Aut(Q) -> G_M): ord3p = 3'(|ker|) 3'(|Stab_{G_M}(U)|) is the 3'-part of |Aut(S)|; aut3 iff ord3p = 1
+    StU := Stabilizer( GM, Ub, OnSubspacesByCanonicalBasis );
+    ord3p := Part3prime( AQ.size / Size( GM ) ) * Part3prime( Size( StU ) );
+    aut3 := ord3p = 1;
+    # g in Stab_{G_M}(U) acts on Z = M/U (coordinates v P) by g P = P A_g; detok: det A_g = 1 for all g (Lemma X2d)
+    prw := First( Combinations( [ 1 .. m ], 2 ), x -> RankMat( P{x} ) = 2 );
+    detok := ForAll( GeneratorsOfGroup( StU ), g -> IsOne( DeterminantMat( ( g * P ){prw} * P{prw}^-1 ) ) );
+    # A_Z and its reflection lines (Lemma X2e)
+    AZ := Group( Concatenation( [ IdentityMat( 2, F3 ) ], List( GeneratorsOfGroup( StU ), g -> P{prw}^-1 * ( g * P ){prw} ) ) );
+    REFLZ := ReflLines( AZ );
+    reflmask := Sum( [ 1 .. 4 ], i -> 2^( i - 1 ) * Number( [ REFLZ[i] ], IdFunc ) );
+    if IsBound( SMPIN ) and PINR[k] <> fail and PINR[k] <> 15 then
+        # enum9's mask is in its coordinates z = v PIN[k]; P = PIN[k] Cb, so its line <w> is the line <w Cb> here
+        Cb := PIN[k]{prw}^-1 * P{prw};
+        emask := Sum( Filtered( [ 1 .. 4 ], i -> QuoInt( PINR[k], 2^( i - 1 ) ) mod 2 = 1 ), i -> 2^( LineOfZ( LAMZ[i] * Cb ) - 1 ) );
+        if emask <> reflmask then Mis( k, " refl ", reflmask, " but enum9 ", PINR[k], " (here ", emask, ")" ); fi;
+    fi;
+    if detok <> ForAll( AsList( AZ ), A -> IsOne( DeterminantMat( A ) ) ) then Mis( k, " detok vs A_Z" ); fi;
     # the group S
     Ug := SubgroupNC( Qs, List( Ub, eltM ) );
     natU := NaturalHomomorphismByNormalSubgroupNC( Qs, Ug ); S := Image( natU );
@@ -616,15 +712,15 @@ for k in [ 1 .. NSAMPLE ] do
     if Length( lowS ) <> Length( lowP ) or ForAny( lowS, YY -> not YY in lowP ) or ForAny( lowP, YY -> not YY in lowS ) then
         Mis( k, " lower list differs: ", Length( lowS ), " vs ", Length( lowP ) );
     fi;
-    t1all := true; r3all := true; line := [];
+    t1all := true; r3all := true; line := []; x2ecz := [];
     for c in clist do
         R := c[1];
         Ec := Image( natU, PreImage( natM, R.Eb ) );
         if Ec = S then continue; fi;
-        t1 := Tier1( R, P, aut3 );
+        t1 := Tier1( R, P, ord3p, detok );
         Add( stoks, Concatenation( String( c[3] ), ":", t1[1], ":", t1[2] ) );
         NE := Normalizer( S, Ec );
-        r3 := CandCheck( S, Ec, NE, Zs );
+        if R3RES and t1[1] <> "res" then r3 := [ "skip", "" ]; else r3 := CandCheck( S, Ec, NE, Zs ); fi;
         if t1[1] = "res" then t1all := false; fi;
         if r3[1] = "fail" then r3all := false; fi;
         if t1[1] = "res" or r3[1] = "fail" then Add( line, Concatenation( c[2], "o", String( LogInt( Size( Ec ), 3 ) ), "i", String( Index( NE, Ec ) ),
@@ -657,19 +753,60 @@ for k in [ 1 .. NSAMPLE ] do
                 tt := First( GeneratorsOfGroup( S ), g -> not g in Ec );
                 if v.gc3 <> ForAll( Pcgs( O1E ), w -> IsOne( Comm( Comm( w, tt ), tt ) ) ) then Mis( k, " GC3 ", R.size ); fi;
             fi;
+            if IsBound( v.x2 ) then   # the ranks of tau - 1 on Omega_1(Z(E)) and on Omega_1(Z(E))/Z
+                tt := Image( natU, sig( R.Ytau ) );
+                cm := SubgroupNC( O1E, List( Pcgs( O1E ), w -> Comm( w, tt ) ) );
+                if v.x2 <> [ LogInt( Size( cm ), 3 ), LogInt( Size( ClosureGroup( Zs, cm ) ), 3 ) - 2 ] then Mis( k, " X2 ranks ", R.size, " ", v.x2 ); fi;
+                nx2 := nx2 + 1;
+                if IsBound( v.x2e ) then   # the centre c of the transvection, in the coordinates z = v P
+                    cz := vecM( PreImagesRepresentative( natU, First( GeneratorsOfGroup( cm ), x -> not IsOne( x ) ) ) ) * P;
+                    if LineOfZ( cz ) <> LineOfZ( v.x2e ) then Mis( k, " X2e centre ", cz, " ", v.x2e ); fi;
+                    if t1[2] = "X2e" then Add( x2ecz, cz ); fi;
+                fi;
+                if IsBound( v.x2m ) then   # the Mov chain 1 < V < W of X2m, in the group
+                    XV := Image( natU, VerbalSub( v.x2m, PreImage( natM, R.Eb ) ) );
+                    VV := Intersection( XV, O1E );
+                    if IsTrivial( VV ) or not IsSubset( ZS, VV ) or not IsSubset( VV, CommutatorSubgroup( O1E, S ) ) or not IsSubset( O1E, Zs ) then
+                        Mis( k, " X2m chain ", v.x2m, " ", R.size );
+                    else
+                        nx2m := nx2m + 1;
+                    fi;
+                fi;
+            fi;
         fi;
     od;
+    # GCo rests on ord3p: compare with |Aut(S)| (autpgrp) whenever it fired or Aut(S) is not a 3-group
+    if ForAny( stoks, x -> EndsWith( x, ":GCo" ) ) or not aut3 or x2ecz <> [] then
+        AS := AutomorphismGroupPGroup( S );
+        # X2e against Aut(S): the reflection lines of the image of Aut(S) on Z (coordinates z = v P) are REFLZ, and no
+        # automorphism maps a certified centre c to -c with determinant -1
+        pz := Pcgs( Zs ); Bz := List( pz, x -> vecM( PreImagesRepresentative( natU, x ) ) * P );
+        AZS := Group( Concatenation( [ IdentityMat( 2, F3 ) ], List( Concatenation( AS.glAutos, AS.agAutos ),
+                       a -> Bz^-1 * List( pz, x -> vecM( PreImagesRepresentative( natU, Image( a, x ) ) ) * P ) ) ) );
+        if ReflLines( AZS ) <> REFLZ then Mis( k, " refl lines: A_Z ", REFLZ, ", Aut(S) ", ReflLines( AZS ) ); else nx2e := nx2e + 1; fi;
+        for cz in x2ecz do
+            if ForAny( AsList( AZS ), A -> DeterminantMat( A ) = -one and cz * A = -cz ) then Mis( k, " X2e: Aut(S) reflects ", cz ); fi;
+        od;
+        if Part3prime( AS.size ) <> ord3p then Mis( k, " ord3p ", ord3p, " but |Aut(S)| = ", AS.size ); else ngco := ngco + 1; fi;
+        # detok against Aut(S): its image in G_M is Stab_{G_M}(U), so detok iff Aut(S) has determinant 1 on Z
+        pz := Pcgs( Zs );
+        if detok <> ForAll( Concatenation( AS.glAutos, AS.agAutos ), a -> IsOne( DeterminantMat(
+                     List( pz, x -> ExponentsOfPcElement( pz, Image( a, x ) ) ) * one ) ) ) then Mis( k, " detok ", detok ); fi;
+    fi;
     if WRITEDATA then
-        AppendTo( SS, "S ", k, " ", Number( [ aut3 ], IdFunc ), " ", Dig( Concatenation( List( P, List ) ) ), " ", Length( stoks ), " ",
+        dks := "";   # "<ord3p>d" when detok (an empty list would print as "[ ]")
+        if detok = true then dks := "d"; fi;
+        AppendTo( SS, "S ", k, " ", ord3p, dks, "r", reflmask, " ", Dig( Concatenation( List( P, List ) ) ), " ", Length( stoks ), " ",
                   JoinStringsWithSeparator( stoks, " " ), "\n" );
     fi;
     if t1all then nT1ok := nT1ok + 1; fi;
     if r3all then nr3ok := nr3ok + 1; fi;
     if t1all and not r3all then Say( "NOTE ", k, ": tier 1 certifies, r3z fails" ); fi;
-    Say( k, ";aut3=", aut3, ";T1=", t1all, ";R3Z=", r3all, ";", JoinStringsWithSeparator( line, "," ), " (", Runtime() - t0, " ms)" );
+    Say( k, ";ord3p=", ord3p, ";detok=", detok, ";T1=", t1all, ";R3Z=", r3all, ";", JoinStringsWithSeparator( line, "," ), " (", Runtime() - t0, " ms)" );
 od;
 if NSAMPLE > 0 then
-    Say( "# samples ", NSAMPLE, ": tier 1 complete ", nT1ok, ", R3Z ", nr3ok, ", mismatches ", nmis );
+    Say( "# samples ", NSAMPLE, ": tier 1 complete ", nT1ok, ", R3Z ", nr3ok, ", mismatches ", nmis, ", |Aut(S)| checks of ord3p and detok ", ngco,
+         ", X2 rank checks ", nx2, ", Aut(S) checks of the reflection lines ", nx2e, ", X2m chains checked in S ", nx2m );
     Say( "# reasons: ", Collected( reasons ) );
 fi;
 Say( "# done (", Runtime() - t0, " ms)" );

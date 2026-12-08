@@ -114,3 +114,13 @@ order39/validation/c3gen/*.out
 order39/validation/c3gen/*.dat
 order39/validation/c3gen/*.smp
 order39/validation/c3gen/filt9
+# the orbit ladder of the |P_2(S)| = 9 filter (ladder9.g, lev0.c, enum9.c; run9.sh): the node files, the ladder logs
+# and the binaries are rebuilt by run9.sh; the residual lists res9*_2187_*.txt and the enum9 logs (orbit counts against
+# GRPS39) are kept (from 8 December 2026)
+order39/validation/c3gen/nodes9*_2187_*.txt
+order39/validation/c3gen/lad9*_2187_*.log
+order39/validation/c3gen/lev0in*_2187_*.txt
+order39/validation/c3gen/lev0out*_2187_*.txt
+order39/validation/c3gen/res9*_2187_*.txt.tmp
+order39/validation/c3gen/enum9
+order39/validation/c3gen/lev0

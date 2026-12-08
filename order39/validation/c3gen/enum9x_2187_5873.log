@@ -1,0 +1,3 @@
+2187#5873: m = 10, n = 3, F = 14, KER3 = 1, K3P = 1, 2 nodes, expected 146 orbits
+2187#5873 nodes 1..2: orbits 146, points mod T 65610, aut3 6, det 1 on Z (not aut3) 61; tested 146 (aut3 6): complete in tier 1 146, residual 0 (aut3 0), 5.8 distinct candidates per U (64.8 repeats), 902.2 us per U; reasons Ucert 340 kPhi 450 GCo 64 (0.1 s)
+COUNT OK: all 2 nodes, 146 orbits, expected 146

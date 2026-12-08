@@ -1,0 +1,3 @@
+2187#5881: m = 11, n = 4, F = 14, KER3 = 1, K3P = 1, 21 nodes, expected 2185 orbits
+2187#5881 nodes 1..21: orbits 2185, points mod T 693279, aut3 956, det 1 on Z (not aut3) 620; tested 2185 (aut3 956): complete in tier 1 1968, residual 217 (aut3 6), 14.5 distinct candidates per U (186.1 repeats), 537.3 us per U; reasons Ucert 7738 kPhi 892 kO1 11 O1Z 1965 verb 3651 verbO 2338 iiiV 54 Mov1 1572 GC3 45 GC3t 99 X1i 101 GCo 12499 X2c 76 X2d 216 res 403 (1.2 s)
+COUNT OK: all 21 nodes, 2185 orbits, expected 2185
