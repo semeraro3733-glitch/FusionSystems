@@ -160,6 +160,20 @@ if [ -f work/q425/active ] && ! pgrep -f 'helper_follow.sh q425' > /dev/null; th
   nohup sh scripts/helper_follow.sh q425 >> logs/helper_follow_q425.log 2>&1 < /dev/null &
   echo "restarted the q425 follow loop (scripts/helper_follow.sh q425)"
 fi
+# the reduced units of q469, q440 and q453 and their follow loops (validation/r4c3_big/chain39.sh; 8 December 2026), while
+# work/q4xx_active exists
+if [ -f work/q4xx_active ] && ! pgrep -f 'r4c3_big/chain3[9].sh' > /dev/null; then
+  nohup sh validation/r4c3_big/chain39.sh 2 > /dev/null 2>&1 < /dev/null &
+  echo "restarted the q469/q440/q453 chain (validation/r4c3_big/chain39.sh)"
+fi
+# the check of |Aut(S)|_{3'} for q469/q453/q440 (validation/r4c3_big/run_aut39.sh; resumable), until its log says that
+# all workers finished; the locks of the interrupted units are removed first
+if [ -f validation/r4c3_big/run_aut39.sh ] && ! grep -q "all workers finished" validation/r4c3_big/aut/log.txt 2>/dev/null \
+   && ! pgrep -f 'run_aut3[9].sh' > /dev/null; then
+  rm -rf validation/r4c3_big/aut/locks
+  nohup nice -n 10 sh validation/r4c3_big/run_aut39.sh 2 > /dev/null 2>&1 < /dev/null &
+  echo "restarted the Aut(S) check of q469/q453/q440 (validation/r4c3_big/run_aut39.sh)"
+fi
 # the temporary directories of finished GAP processes (scripts/tmpclean.sh)
 if ! pgrep -f 'scripts/tmpclean.sh' > /dev/null; then
   nohup sh scripts/tmpclean.sh > /dev/null 2>&1 &

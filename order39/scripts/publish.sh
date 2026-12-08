@@ -13,16 +13,21 @@ cd "$DIR/.."
 FF=0; [ "$1" = "--ff-default" ] && { FF=1; shift; }
 MSG=${1:-"order39: progress of the second campaign"}
 BR=claude/order39-remaining; DEF=claude/magma-fusion-systems-fast-5tza3s
+# (the files are collected first and staged by one git call: a git process per file took about 10 minutes for 8 000
+# Stage 2 results; from 8 December 2026)
+LIST=$(mktemp order39/work/publish_list.XXXXXX)
 for r in order39/logs/stage2_*_result.log; do
   [ -s "$r" ] || continue
   base=${r%_result.log}
-  git add -f "$r"
-  [ -f "$base.log" ] && git add -f "$base.log"
-  [ -f "${base}_ckpt.txt" ] && git add -f "${base}_ckpt.txt"
-done
+  echo "$r"
+  [ -f "$base.log" ] && echo "$base.log"
+  [ -f "${base}_ckpt.txt" ] && echo "${base}_ckpt.txt"
+done >> "$LIST"
 for f in order39/data/stage1a/*/u*.txt.gz order39/data/stage1a/*/u*_codes.txt; do
-  [ -f "$f" ] && git add -f "$f"
-done
+  [ -f "$f" ] && echo "$f"
+done >> "$LIST"
+[ -s "$LIST" ] && git --literal-pathspecs add -f --pathspec-from-file="$LIST"
+rm -f "$LIST"
 # Stage 1b files of new families are ignored while Stage 1b runs; add them once it is done
 if [ -f order39/logs/stage1b_done.txt ]; then
   for fam in $(sed -n 's/^\(r[0-9]*c[0-9]*\): Stage 1b done.*/\1/p' order39/logs/stage1b_done.txt); do

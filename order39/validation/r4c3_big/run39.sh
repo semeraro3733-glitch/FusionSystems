@@ -1,8 +1,10 @@
 #!/bin/sh
 # Runner for the units of the families q469, q453, q440 (validation/r4c3_big/notes.md; 8 December 2026): Stage 1a for
 # the descendants of 729#PID with |P_2(S)| = 27 that survive the filter of filt39.h.
-# The unit inputs are validation/r4c3_big/units<PID>/u<i>.txt.gz (3000 lines each, checked against
-# units<PID>/manifest.txt), lines "<idx> <36 digits of P> <mask> <node> <orbit size mod T>".
+# The unit inputs are validation/r4c3_big/units<PID>p/u<i>.txt.gz (500 lines each, checked against
+# units<PID>p/manifest.txt), lines "<idx> <36 digits of P> <mask> <node> <orbit size mod T>": the groups left by the
+# Aut(S) lemmas of the notes (pred39.py, from 8 December 2026).  UNITSUF= (empty) takes the full units of the filter,
+# units<PID>/ (3000 lines each), instead.
 #   usage: sh validation/r4c3_big/run39.sh PID W [UNITLIST]   (UNITLIST: a file with one unit number per line, in the
 #          order to be taken; default all units of the manifest)
 # Results: data/stage1a/q<PID>/u<i>.txt.gz (lines idx;<Stage 1a line>;ms) and data/stage1a/q<PID>/u<i>_codes.txt (the
@@ -11,7 +13,7 @@
 # remove the locks of units without a result before a new run, which then resumes.
 DIR=$(cd "$(dirname "$0")/../.." && pwd)
 PID=${1:?PID}; W=${2:-1}; LIST=${3:-}
-FAM="q$PID"; V="$DIR/validation/r4c3_big"; UD="$V/units$PID"; WORK="$DIR/work/$FAM"; OUTD="$DIR/data/stage1a/$FAM"; LOG="$DIR/logs/units_$FAM.log"
+FAM="q$PID"; V="$DIR/validation/r4c3_big"; UD="$V/units$PID${UNITSUF-p}"; WORK="$DIR/work/$FAM"; OUTD="$DIR/data/stage1a/$FAM"; LOG="$DIR/logs/units_$FAM.log"
 mkdir -p "$WORK/locks" "$WORK/in" "$OUTD" "$DIR/logs"
 [ -n "$LIST" ] || { LIST="$WORK/units_default.txt"; cut -d';' -f1 "$UD/manifest.txt" > "$LIST"; }
 worker() {

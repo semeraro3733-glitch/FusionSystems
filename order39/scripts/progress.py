@@ -197,11 +197,22 @@ def main():
         elif nex and fam == 'r3c3' and os.path.exists(os.path.join(d, 'r3c3_122', 'notes.md')):
             state += '; the %d descendants of 729#122 (too many to generate) are covered by the family `q122` below' % nex
         elif nex and fam == 'r4c3':
-            state += '; only the parents of order 3^8 (|P_2(S)| = 3): the %d descendants of the %d parents of order 3^6 and 3^7 are not treated' % (nex, len(excluded[fam]))
+            # the parents taken up later (scripts/late_parents.txt: 729#416 and #419, units 671-767 from 8 December 2026)
+            late = []
+            lf = os.path.join(d, 'scripts', 'late_parents.txt')
+            if os.path.exists(lf):
+                late = [l.split()[1] for l in open(lf) if l.startswith(fam + ' ')]
+            state += '; in units: the parents of order 3^8 (|P_2(S)| = 3)'
+            if late:
+                state += ' and %s (units 671-767)' % ', '.join(late)
+            state += '; the %d descendants of the other %d parents of order 3^6 and 3^7 are not in units' % (nex, len(excluded[fam]))
             if os.path.exists(os.path.join(d, 'validation', 'r4c3_425', 'notes.md')):
-                state += ', except the 117 484 863 descendants of 729#425, reduced to the family `q425` below'
+                state += ': the 117 484 863 descendants of 729#425 are reduced to the family `q425` below'
             if os.path.exists(os.path.join(d, 'validation', 'r4c3_big', 'notes.md')):
-                state += ', and the 60 557 120 descendants of 729#469, #453, #440, reduced to the families `q469`, `q453`, `q440` below'
+                state += ', the 60 557 120 descendants of 729#469, #453, #440 to the families `q469`, `q453`, `q440`'
+            n7 = sum(x[2] for x in cm[r - 1][c - 1] if (x[0], x[1]) in excluded.get(fam, ()) and x[0] == 2187)
+            p7 = sum(1 for x in cm[r - 1][c - 1] if (x[0], x[1]) in excluded.get(fam, ()) and x[0] == 2187)
+            state += '; the %d descendants of the %d parents of order 3^7 (|P_2(S)| = 9) are not treated yet' % (n7, p7)
         elif nex: state += '; %d groups (descendants of %s) cannot be generated' % (nex, ', '.join('%d#%d' % x for x in sorted(excluded[fam])))
         if e1: state += ', %d errors' % e1
         if inc: state += ', %d incomplete' % inc
@@ -283,11 +294,12 @@ def main():
         if inc: txt += ', %d incomplete' % inc
         out.append('')
         out.append(txt + '.')
-    # the descendants of 729#469, #453, #440 in r4c3 left by the Z-mover filter of validation/r4c3_big/notes.md (run39.sh,
-    # units in validation/r4c3_big/units<PID>; the same layout of the results as for q425)
+    # the descendants of 729#469, #453, #440 in r4c3 left by the Z-mover filter and the Aut(S) lemmas of
+    # validation/r4c3_big/notes.md (run39.sh, units in validation/r4c3_big/units<PID>p; the same layout of the results as
+    # for q425)
     if os.path.exists(os.path.join(d, 'validation', 'r4c3_big', 'notes.md')):
         parts = []
-        for pid, ng, nu in ((469, 50424, 17), (453, 41749, 15), (440, 19332, 7)):
+        for pid, ng, nu in ((469, 1318, 3), (453, 11293, 23), (440, 3084, 7)):
             fam = 'q%d' % pid
             t1, s1, e1 = stage1a_counts(d, fam)
             n1b, s1b = stage1b_counts(d, fam)
@@ -302,8 +314,8 @@ def main():
             if inc: txt += ', %d incomplete' % inc
             parts.append(txt)
         out.append('')
-        out.append('Families `q469`, `q453`, `q440` (the 111 505 of the 60 557 120 descendants of 729#469, #453, #440 in r4c3 '
-                   'left by the Z-mover filter of `validation/r4c3_big/notes.md`): ' + '; '.join(parts) + '.')
+        out.append('Families `q469`, `q453`, `q440` (the 15 695 of the 60 557 120 descendants of 729#469, #453, #440 in r4c3 '
+                   'left by the Z-mover filter and the Aut(S) lemmas of `validation/r4c3_big/notes.md`): ' + '; '.join(parts) + '.')
     # the fibre products of p-class 2 (pclass2/notes.md, Lemma 8)
     fd = os.path.join(d, 'pclass2', 'fibre')
     if os.path.isdir(fd):

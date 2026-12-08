@@ -12,6 +12,10 @@ usage: units.py RANK PCLASS [U]      writes work/r<rank>c<pclass>/units.txt with
 The parents listed in scripts/excluded_parents.txt (lines "r<rank>c<pclass> order#id reason"),
 whose descendants anupq cannot compute, are left out; their index ranges stay reserved, so
 that the indices of the other groups do not change.
+The parents listed in scripts/late_parents.txt (same format; parents excluded first and taken up
+later, e.g. r4c3 729#416 and 729#419 on 8 December 2026) get units after all the others, one
+parent after the other in the order of the family, so that the numbers of the units made before
+do not change; the indices of their groups are their positions in the family as for any group.
 """
 import os, re, sys
 
@@ -52,7 +56,19 @@ def main():
             w = line.split()
             if len(w) >= 2 and w[0] == 'r%dc%d' % (r, c):
                 o, i = w[1].split('#'); excluded.add((int(o), int(i)))
-    us = units(plist, U, excluded)
+    late = set()
+    lf = os.path.join(d, 'scripts', 'late_parents.txt')
+    if os.path.exists(lf):
+        for line in open(lf):
+            w = line.split()
+            if len(w) >= 2 and w[0] == 'r%dc%d' % (r, c):
+                o, i = w[1].split('#'); late.add((int(o), int(i)))
+    assert not (late & excluded)
+    allp = set((x[0], x[1]) for x in plist)
+    us = units(plist, U, excluded | late)
+    for x in plist:
+        if (x[0], x[1]) in late:
+            us += units(plist, U, allp - {(x[0], x[1])})
     total = sum(x[2] for x in plist)
     nex = sum(x[2] for x in plist if (x[0], x[1]) in excluded)
     assert sum(u[1] for u in us) == total - nex
@@ -61,7 +77,7 @@ def main():
     with open(os.path.join(out, 'units.txt'), 'w') as f:
         for j, (first, n, segs) in enumerate(us, start=1):
             f.write('%d;%d;%d;%s\n' % (j, first, n, ','.join('%d:%d-%d' % s for s in segs)))
-    print('r%dc%d: %d groups, %d parents, %d units of at most %d groups; %d groups of %d excluded parents left out'
-          % (r, c, total, len(plist), len(us), U, nex, len(excluded)))
+    print('r%dc%d: %d groups, %d parents, %d units of at most %d groups; %d groups of %d excluded parents left out;'
+          ' %d late parents' % (r, c, total, len(plist), len(us), U, nex, len(excluded), len(late)))
 
 main()
