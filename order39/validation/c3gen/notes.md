@@ -748,7 +748,7 @@ The 2 556 residual U of 6577 before X1ib:
 
 ## 5. Still to do
 
-Status at 22:45 UTC on 8 December.  The two lane lists hold 303 parents.  248 of them are done: 138 with the
+Status at 22:25 UTC on 8 December.  The two lane lists hold 303 parents.  248 of them are done: 138 with the
 current data format (52 284 residual U), and 110 with the old one (114 036 U, on 19 parents).  The other 55 are not
 done yet.  Both lanes are running: the regular lane (`parents9_order.txt`, smallest first) and the big lane
 (`parents9_big.txt`, from the big end).
@@ -764,8 +764,9 @@ done yet.  Both lanes are running: the regular lane (`parents9_order.txt`, small
   * 6576: running.
 * 2187#9131 (328 132 998 groups, COUNT OK): the full `enum9` run in 8 chunks (`run9131.sh`).  Chunk 8 runs here, and
   helper A runs chunks 1-7 after its r4c3 range.  About 1 000 U are expected.
-* 2187#9093 (131 groups): the descendant computation of ANUPQ fails (its subspace table is too large).  The ladder
-  with G_M as a permutation group (`ladder9.g`) is running; `enum9` follows.
+* 2187#9093 (131 groups): done.  The descendant computation of ANUPQ fails (its subspace table is too large), so it
+  went through the ladder with G_M as a permutation group (`ladder9.g`; 86 nodes at level 2, fibre 3^12, mass check
+  ok).  `enum9`: COUNT OK, 131 orbits, all complete in tier 1, 0 residual U.
 * The residual U to Stage 1a (`setup9.g`, `stage9.g`), shared with the helper sessions.
 * If the residual rates need it, tier-1 forms of X2a (needs the Z-components of [W, t] for all U, i.e. M-valued
   tables, or the action of the involution on Q), kst and Mov2.4.  X1ib (Lemma NN case (b) for T = 3^2 and rank 6)

@@ -43,6 +43,13 @@ A report starts with `FS39-REPORT v1 <family> seq=<k+1> since=<k> helper=<letter
 with `END <family> seq=<k+1> lines=<l> sha=<h>`, where `h` is the hash of the `l` lines before the
 END line.  The END line catches copying errors.
 
+From 9 December 2026:
+- `helper_report.py` writes each run of at least 3 consecutive group numbers in a survivor list as `a-b`.  A unit
+  of q425 has up to 3000 survivors, and this makes its report about 60 times shorter.  `RANGES=0` gives the old
+  form.  `ingest_report.py` accepts both forms and records the numbers written out, so records stay comparable.
+- Besides `r<rank>c<class>`, the family can be a named family with the same file layout: `q425`, `q453`, `q469`,
+  `q440` or `p9`.
+
 ## What the main session does with a report
 
 `scripts/ingest_report.py FILE` refuses a report if any of these checks fails:

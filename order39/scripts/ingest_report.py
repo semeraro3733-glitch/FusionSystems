@@ -12,6 +12,10 @@ For each report block in FILE (the text between a line "FS39-REPORT v1 ..." and 
     imported from the helper branches before 18 November 2026, the groups recomputed here);
   - the new records are added to data/helpers/<family>.txt, the report to
     data/helpers/<family>_reports.txt, and its text to data/helpers/reports/<family>_seq<k>.txt.
+The family is r<rank>c<class> or a named family with the same file layout (q425, q453, q469, q440, p9; from
+9 December 2026).
+Survivor lists of A and B records may use ranges "a-b" (helper_report.py from 9 December 2026); they are
+recorded with all numbers written out.
 usage: ingest_report.py FILE [--dry-run]
 """
 import os, re, sys, glob, gzip, hashlib, time
@@ -36,6 +40,23 @@ ORDER = 'ABSDI'
 
 def nums(s):
     return [] if s == '-' else [int(x) for x in s.split(',')]
+
+RANGE = re.compile(r'^(\d+)-(\d+)$')
+
+def expand(line):
+    """a record with the survivors written with ranges "a-b" (helper_report.py from 9 December 2026) in the form
+    with all numbers, as recorded here; other records unchanged"""
+    w = line.split(' ')
+    i = {'A': 6, 'B': 4}.get(w[0])
+    if i is None or len(w) != i + 1 or w[i] in ('-', 'all') or '-' not in w[i]: return line
+    out = []
+    for t in w[i].split(','):
+        m = RANGE.match(t)
+        if m and int(m.group(1)) < int(m.group(2)):
+            out.extend(str(x) for x in range(int(m.group(1)), int(m.group(2)) + 1))
+        else:
+            out.append(t)
+    return ' '.join(w[:i] + [','.join(out)])
 
 def key(line):
     w = line.split(' ')
@@ -117,10 +138,10 @@ def local_checks(fam, recs):
 
 def check_block(head, body, endl, recs, last):
     """the records of a block, or an error message"""
-    m = re.match(r'^FS39-REPORT v1 (r\d+c\d+) seq=(\d+) since=(\d+) helper=(\w+) (\S+)$', head)
+    m = re.match(r'^FS39-REPORT v1 (r\d+c\d+|[pq]\d+) seq=(\d+) since=(\d+) helper=(\w+) (\S+)$', head)
     if not m: return None, 'bad header: ' + head
     fam, seq, since, helper, t = m.group(1), int(m.group(2)), int(m.group(3)), m.group(4), m.group(5)
-    me = re.match(r'^END (r\d+c\d+) seq=(\d+) lines=(\d+) sha=([0-9a-f]{16})$', endl)
+    me = re.match(r'^END (r\d+c\d+|[pq]\d+) seq=(\d+) lines=(\d+) sha=([0-9a-f]{16})$', endl)
     if not me: return None, 'bad END line: ' + endl
     lines = [head] + body
     if me.group(1) != fam or int(me.group(2)) != seq: return None, 'END line of another report: ' + endl
@@ -129,6 +150,7 @@ def check_block(head, body, endl, recs, last):
     if h != me.group(4): return None, 'hash %s, END line says %s (copying error?)' % (h, me.group(4))
     if seq != since + 1: return None, 'seq %d is not since + 1 = %d' % (seq, since + 1)
     if since > last: return None, 'since = %d, but the last report recorded here is %d: ask for since=%d' % (since, last, last)
+    body = [expand(l) for l in body]
     new = {}; remarks = []
     for l in body:
         if l.startswith('P '):
@@ -183,7 +205,7 @@ def main():
     if not bl: sys.exit('no report block found')
     rc = 0
     for cur, endl in bl:
-        m = re.match(r'^FS39-REPORT v1 (r\d+c\d+) ', cur[0])
+        m = re.match(r'^FS39-REPORT v1 (r\d+c\d+|[pq]\d+) ', cur[0])
         fam = m.group(1) if m else None
         if fam is None:
             print('bad header: ' + cur[0]); rc = 2; continue

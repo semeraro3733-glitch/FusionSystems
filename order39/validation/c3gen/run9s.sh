@@ -8,9 +8,18 @@
 # file work/p9/u<i>.txt; remove the locks of units without a result before a new run, which then resumes.  A file
 # run9s.stop in this directory stops the workers before their next unit.
 #   usage: nohup sh validation/c3gen/run9s.sh [W] > /dev/null 2>&1 &
-DIR=$(cd "$(dirname "$0")/../.." && pwd); C3="$DIR/validation/c3gen"; W=${1:-1}
+#          nohup sh validation/c3gen/run9s.sh W UNITLIST > /dev/null 2>&1 &   (from 9 December 2026: only the units in
+#          the file UNITLIST, one number per line, in that order; e.g. for a helper session)
+DIR=$(cd "$(dirname "$0")/../.." && pwd); C3="$DIR/validation/c3gen"; W=${1:-1}; LIST=${2:-}
 FAM=p9; WORK="$DIR/work/$FAM"; OUTD="$DIR/data/stage1a/$FAM"; LOG="$DIR/logs/units_$FAM.log"; MAN="$C3/units9s_manifest.txt"
 mkdir -p "$WORK/locks" "$OUTD" "$DIR/logs"
+if [ -n "$LIST" ]; then
+  # the manifest lines of the listed units, in the order of the list
+  [ -s "$LIST" ] || { echo "run9s.sh: unit list $LIST is empty or missing" >&2; exit 1; }
+  awk -F';' 'NR == FNR { if ($1 ~ /^[0-9]+$/ && !($1 in k)) k[$1] = ++n; next } ($1 in k) { print k[$1] ";" $0 }' "$LIST" "$MAN" \
+    | sort -t';' -k1,1n | cut -d';' -f2- > "$WORK/manifest_list.txt"
+  MAN="$WORK/manifest_list.txt"
+fi
 worker() {
   while IFS=';' read -r i pid first last off sha; do
     case "$i" in ''|\#*) continue ;; esac
