@@ -1,0 +1,37 @@
+# parent 6561#802121: d = 5, m = 14, n = 2, |G_M| = 38263752, |Aut(Q)| = 
+753145430616, kernel of Aut(Q) -> G_M a 3-group: true (3336 ms)
+# 1 upper candidates: [ [ "dep", 1 ] ] (3964 ms)
+# 134 classes of x of order 3 (k distribution 
+[ [ 0, 26 ], [ 3, 54 ], [ 4, 54 ] ], big 0), 71 distinct lower candidates: 
+[ [ "V", 36 ], [ "dep", 35 ] ] (10985 ms)
+# dep upper: [ [ [ 2187, 3, true, "C3" ], 1 ] ]
+# dep lower: [ [ [ 729, 9, true, "3^2" ], 31 ], 
+  [ [ 2187, 3, true, "C3" ], 4 ] ]
+1;ord3p=4;detok=true;T1=true;R3Z=true; (16737 ms)
+2;ord3p=2;detok=true;T1=true;R3Z=true; (21489 ms)
+3;ord3p=1;detok=true;T1=true;R3Z=true; (64359 ms)
+4;ord3p=2;detok=true;T1=true;R3Z=true; (83381 ms)
+5;ord3p=2;detok=true;T1=true;R3Z=true; (87922 ms)
+6;ord3p=2;detok=true;T1=true;R3Z=true; (107720 ms)
+7;ord3p=1;detok=true;T1=true;R3Z=true; (148707 ms)
+8;ord3p=2;detok=true;T1=true;R3Z=true; (156567 ms)
+9;ord3p=2;detok=true;T1=true;R3Z=true; (164572 ms)
+10;ord3p=2;detok=false;T1=true;R3Z=true; (182988 ms)
+11;ord3p=4;detok=false;T1=true;R3Z=true; (204919 ms)
+12;ord3p=4;detok=true;T1=true;R3Z=true; (210306 ms)
+13;ord3p=4;detok=false;T1=true;R3Z=true; (215607 ms)
+14;ord3p=2;detok=false;T1=true;R3Z=true; (340916 ms)
+15;ord3p=2;detok=false;T1=true;R3Z=true; (360880 ms)
+16;ord3p=4;detok=true;T1=true;R3Z=true; (363080 ms)
+17;ord3p=1;detok=true;T1=true;R3Z=true; (405041 ms)
+18;ord3p=4;detok=true;T1=true;R3Z=true; (407378 ms)
+19;ord3p=1;detok=true;T1=true;R3Z=true; (448999 ms)
+20;ord3p=2;detok=true;T1=true;R3Z=true; (457213 ms)
+# GLT checks in S: admissible 0, not admissible 0 (listed signature anyway: 
+0), A5 checks 0
+# samples 20: tier 1 complete 20, R3Z 20, mismatches 
+0, |Aut(S)| checks of ord3p and detok 20, X2 rank checks 
+0, X2m chains checked in S 0, kO1F verdicts checked in S 
+48, quadratic tests checked in S 0
+# reasons: [ [ "GCo", 252 ], [ "VF3", 288 ], [ "kO1F", 48 ], [ "kPhi", 110 ] ]
+# done (457214 ms)

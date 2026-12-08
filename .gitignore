@@ -133,3 +133,16 @@ order39/scripts/*.new
 order39/validation/c3gen/*.new
 # stop files of the c3gen loops (run9s.sh, rerun9*.sh)
 order39/validation/c3gen/*.stop
+# the U-level filter in codimension 1 (validation/c3p3, |P_2(S)| = 3, from 9 December 2026): the data files, sample
+# files, candidate summaries (cand3*.out; the random-U checks are added with -f), node files, ladder logs and the binary
+# enum3 are rebuilt by run3.sh; the residual lists res3*_6561_*.txt, the enum3 logs (orbit counts against GRPS39) and
+# the lane log run3all*.log are kept
+order39/validation/c3p3/*.dat
+order39/validation/c3p3/*.smp
+order39/validation/c3p3/*.out
+order39/validation/c3p3/nodes3*_6561_*.txt
+order39/validation/c3p3/lad3*_6561_*.log
+order39/validation/c3p3/res3*_6561_*.txt.tmp
+order39/validation/c3p3/enum3
+order39/validation/c3p3/*.new
+order39/validation/c3p3/*.stop
