@@ -201,6 +201,8 @@ The tests, in the order of `tier1()` in `filt9.h` (each verdict is "drop", "cert
 | X2c, X2d, X2e, X2n | T = C_3 and tau a transvection on Omega_1(Z(E)), with centre not in Z (X2c); or E normal and Stab_{G_M}(U) of determinant 1 on Z (X2d); or E normal and no element of the image A_Z of Stab_{G_M}(U) on Z is a reflection with (-1)-eigenline <c> (X2e, contains X2d); or E not normal, \|S:N_S(E)\| = 3 and Stab_{G_M}(U) of determinant 1 on Z (X2n) | 2.4 |
 | X2m | E normal, tau trivial on Omega_1(Z(E))/Z but not on Omega_1(Z(E)), and for some verbal w: [Omega_1(Z(E)), tau] <= w(E) and [w(E) cap Omega_1(Z(E)), tau] = 1 | (ii), 2.4 |
 | X1i, X1ia, X1ib | T = 3^2 and some line invariant takes a value on an odd number of lines; for E not normal also rank(E) < 6 (X1ia), or 13 and 8 do not divide ord3p (X1ib) | 2.2 |
+| A5 | T = 3^2, \|E\| = 3^5 and rank(E) = 4 | Aut(E) has no element of order 5 (2.6) |
+| GLT | T = 3^2, 4 <= rank(E) <= 6, and the signature of T on E/Phi(E) is not that of an admissible T0 of the GL_n(3) tables | Out_F(E) <= GL(E/Phi(E)) (2.6) |
 
 Everything else is "res" (residual) and goes to the full test.
 
@@ -518,6 +520,68 @@ stabiliser of P in Aut(S) is a 3-group.  A test of this weaker form (`tier2.g`, 
 Stab_{Aut(Q)}(U) on Q/Phi(Q)) removed none of the 91 U of 6475: an involution normalizes P in every case.  The
 analogous refinement of GCo removed none of the 27 U of 6054.  It asked for an element of the stabiliser of E that
 acts on S/E with order 4 or 8, and every one of the 27 U has one.
+
+### 2.6 Lemmas A5 and GLT (T = 3^2)
+
+Let E be essential with T = Out_S(E) elementary abelian of order 9.  Then Out_F(E) has a strongly 3-embedded
+subgroup and Sylow 3-subgroup T.  By the classification of such groups (the list behind GCo),
+O^{3'}(Out_F(E)/O_{3'}(Out_F(E))) is L_2(9) = A_6, L_3(4) or M_11.  The orders of all three are divisible by 5, so
+5 divides |Aut(E)|.
+
+**A5.**  If |E| = 3^5 and rank(E) = 4, then Aut(E) has no element of order 5, so E is not essential.
+* Proof.  Phi(E) has order 3.
+  * If E is abelian, then E = C_9 x 3^3.  The characteristic series mho_1(E) < Omega_1(E) < E has factors of orders
+    3, 27 and 3.
+  * If E is not abelian, then E' = Phi(E) has order 3 and is central.  The commutator form on E/Z(E) is
+    non-degenerate, so |E : Z(E)| is a square.  Z is central in S and lies in E, so |Z(E)| >= 9.  Hence
+    |E : Z(E)| = 9, and the series Z(E) < E has factors of orders 27 and 9.
+  * No group of order at most 27 has an automorphism of order 5: |GL_3(3)| = 2^5 3^3 13, |Aut(C_9 x C_3)| = 108,
+    |Aut(C_27)| = 18, |GL_2(3)| = 48.  An automorphism of order 5 therefore acts trivially on every factor of the
+    series, and a 3'-automorphism that does so is trivial.
+* Tier-1 form: |E| = 3^(log_3|Q| - lq + 2) and rank(E) = r + 2 - rkF (section 2).
+
+**GLT.**  Suppose rank(E) = n with 4 <= n <= 6, and let V = E/Phi(E).
+* Out_F(E) acts faithfully on V.  The kernel of Aut(E) -> GL(V) is a normal 3-subgroup of Aut(E) (Burnside), so
+  its intersection with Out_F(E) lies in O_3(Out_F(E)) = 1, since E is radical.
+* So the image of Out_F(E) is a subgroup H of GL_n(3) with |H|_3 = 9, Sylow 3-subgroup the image of T, and a
+  strongly 3-embedded subgroup.
+* The GL_n(3) look-up tables of the 3^8 project list, for every GL_n(3)-class of subgroups T0 = 3^2 that occur as
+  the Sylow 3-subgroup of such an H, a representative T0 with a non-empty list of candidates H.  The tables are
+  `order38/data/gl4_table.g`, `gl5_3x3_table.g` and `gl6_3x3_table.g` (FS38_GLTables); Stage 1a uses the same
+  tables for elementary abelian E.
+  * n = 4: all subgroups of GL_4(3) with 3-part at most 3^4 (`gltables.g`).  The table has 10 classes of T0 = 3^2,
+    and 2 of them are admissible.
+  * n = 5 and n = 6: direct construction from the perfect residuum of H (`gl5direct.g`, `gl6direct.g`).  The tables
+    list only the admissible T0: 6 for n = 5 and 10 for n = 6.
+* E is therefore not essential unless T on V is GL_n(3)-conjugate to an admissible T0.
+
+*The signature.*  `glsig9.g` (GLSig) computes an invariant of a subgroup T = <t_1, t_2> = 3^2 of GL_n(3) under
+conjugation.  It does not depend on the choice of generators.  With X = t_1 - 1, Y = t_2 - 1 (row convention
+v -> vX) and the augmentation ideal I = (X, Y):
+* the global part records the dimensions of C = C_V(T) (the left kernel of [X|Y]), C2 = the left kernel of
+  [X^2|XY|Y^2] (that is, of I^2), R1 = VI and R2 = VI^2, and of the intersections C cap R1, C cap R2, C2 cap R1
+  and C2 cap R2;
+* for each of the four subgroups <g> of order 3 (g = t_1, t_2, t_1 t_2, t_1 t_2^2), with G = g - 1, it records the
+  dimensions of ker G, ker G^2, ker G cap R1, ker G cap R2, VG cap C, VG cap C2, VG^2 cap C, ker G cap VG,
+  ker G^2 cap R1 and ker G cap C2;
+* these ten numbers depend only on <g>, because g^2 - 1 = (g - 1)(g + 1) with g + 1 invertible.  The four line
+  codes are sorted.
+* The admissible signatures are those of the admissible T0 together with their duals (inverse transposes), so the
+  row or column convention of the tables does not matter.  This gives 2 signatures for n = 4, 6 for n = 5 and 10
+  for n = 6 (`glsig9.h`, generated by GLSigWrite).
+* If the signature of T on V is not in the list, then T is not conjugate to an admissible T0, and E is dropped.  If
+  T is not faithful on V, then E is not radical (kPhi drops these first), so every drop is sound.
+
+*Tier-1 form.*  `cand9.g` writes, for the generators t_1, t_2 of T (the pcgs of N_Q(Eb)/Eb, lifted to N_Q(Eb)):
+* GA, the matrices of t_k on Eb/Phi(Eb);
+* GM, the M-parts mu_(k,i) of e_i^(t_k).  These satisfy sig(e_i)^sig(t_k) = prod_j sig(e_j)^(a_ij) mu_(k,i) modulo
+  Phi(Eh), and they are unique modulo Phi(Eh) cap M.
+
+For U with rkF = rank pi_U(Phi(Eh) cap M), the basis of V is the images of e_1, ..., e_r, followed by
+Z/pi_U(Phi(Eh) cap M).  The coordinates on the second part are z itself (rkF = 0), f_1 z_0 - f_0 z_1 for the first
+non-zero f in pi_U(Phi(Eh) cap M) (rkF = 1), or nothing (rkF = 2).  t_k acts on V by the rows
+(a_k[i], the coordinates of pi_U(mu_(k,i))), and as the identity on the image of Z, because Z is central in S.
+`filt9.h` computes the same signature in C (glsig) and looks it up in `glsig9.h`.
 
 ## 3. Validation
 

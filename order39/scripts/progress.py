@@ -212,7 +212,9 @@ def main():
                 state += ', the 60 557 120 descendants of 729#469, #453, #440 to the families `q469`, `q453`, `q440`'
             n7 = sum(x[2] for x in cm[r - 1][c - 1] if (x[0], x[1]) in excluded.get(fam, ()) and x[0] == 2187)
             p7 = sum(1 for x in cm[r - 1][c - 1] if (x[0], x[1]) in excluded.get(fam, ()) and x[0] == 2187)
-            state += '; the %d descendants of the %d parents of order 3^7 (|P_2(S)| = 9) are not treated yet' % (n7, p7)
+            state += ('; the %d descendants of the %d parents of order 3^7 (|P_2(S)| = 9) go through the U-level filter of '
+                      '`validation/c3gen` (with the 25 such parents of r5c3), one group per isomorphism class, and what it leaves '
+                      'to the family `p9` below' % (n7, p7))
         elif nex: state += '; %d groups (descendants of %s) cannot be generated' % (nex, ', '.join('%d#%d' % x for x in sorted(excluded[fam])))
         if e1: state += ', %d errors' % e1
         if inc: state += ', %d incomplete' % inc
@@ -336,6 +338,18 @@ def main():
         if n1b: txt += '; Stage 1b %d done, %d survive' % (n1b, s1b)
         if d2: txt += '; Stage 2 %d done, %s' % (d2, ('%d systems on %s' % (sy, ', '.join(withsys))) if sy else 'no systems')
         if inc: txt += ', %d incomplete' % inc
+        # the U-level filter itself: parents of order 3^7 done (COUNT OK in the enum9 log of the production tag x)
+        ndone = ngr9 = nres9 = 0
+        for f in glob.glob(os.path.join(d, 'validation', 'c3gen', 'enum9x_2187_*.log')):
+            t = open(f).read()
+            if 'COUNT OK' not in t: continue
+            ndone += 1
+            m = re.search(r'expected (\d+) orbits', t)
+            if m: ngr9 += int(m.group(1))
+            rf = f.replace('enum9x_', 'res9x_').replace('.log', '.txt')
+            if os.path.exists(rf): nres9 += nlines(rf)
+        txt += ('.  The U-level filter has done %d of the 306 parents (%d groups, one per isomorphism class; %d left over, of '
+                'which the parents redone with the current code are in `p9`)' % (ndone, ngr9, nres9))
         out.append('')
         out.append(txt + '.')
     # the fibre products of p-class 2 (pclass2/notes.md, Lemma 8)
