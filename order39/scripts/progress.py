@@ -352,6 +352,42 @@ def main():
                 'which the parents redone with the current code are in `p9`)' % (ndone, ngr9, nres9))
         out.append('')
         out.append(txt + '.')
+    # |P_2(S)| = 3 (9 December 2026): the U-level filter in codimension 1 of validation/c3p3 on the 4255 parents of
+    # order 3^8 of r5c3 (parents3_all.txt, production tag x), and the family p3 of what it leaves over (units in
+    # validation/c3p3/units3s_manifest.txt, Stage 1a by run3s.sh, Stage 1b/2 by scripts/helper_follow.sh p3)
+    pl3 = os.path.join(d, 'validation', 'c3p3', 'parents3_all.txt')
+    if os.path.exists(pl3):
+        want3 = set(l.strip() for l in open(pl3) if l.strip())
+        ndone = ngr3 = nres3 = 0
+        for f in glob.glob(os.path.join(d, 'validation', 'c3p3', 'enum3x_6561_*.log')):
+            pid = re.search(r'_(\d+)\.log$', f).group(1)
+            if pid not in want3: continue
+            t = open(f).read()
+            if 'COUNT OK' not in t: continue
+            ndone += 1
+            m = re.search(r'expected (\d+) orbits', t)
+            if m: ngr3 += int(m.group(1))
+            rf = f.replace('enum3x_', 'res3x_').replace('.log', '.txt')
+            if os.path.exists(rf): nres3 += nlines(rf)
+        txt = ('r5c3 with |P_2(S)| = 3 (the descendants of the 4255 parents of order 3^8, 100451014 groups; U-level filter of '
+               '`validation/c3p3/notes.md`, one group per isomorphism class): %d of %d parents done (%d groups), %d left over '
+               'for the family `p3`' % (ndone, len(want3), ngr3, nres3))
+        man3 = os.path.join(d, 'validation', 'c3p3', 'units3s_manifest.txt')
+        if os.path.exists(man3):
+            mw = [l.rstrip('\n').split(';') for l in open(man3) if l.strip() and not l.startswith('#')]
+            t1, s1, e1 = stage1a_counts(d, 'p3')
+            n1b, s1b = stage1b_counts(d, 'p3')
+            d2, sy, withsys, inc = stage2_counts(d, 'p3')
+            units = set(re.search(r'u(\d+)\.txt\.gz$', f).group(1)
+                        for f in glob.glob(os.path.join(d, 'data', 'stage1a', 'p3', 'u*.txt.gz')))
+            txt += ('.  Family `p3`: %d groups of %d parents in %d units; Stage 1a %d units done, %d groups treated, %d survive'
+                    % (sum(int(w[3]) - int(w[2]) + 1 for w in mw), len(set(w[1] for w in mw)), len(mw), len(units), t1, s1))
+            if e1: txt += ' (%d errors)' % e1
+            if n1b: txt += '; Stage 1b %d done, %d survive' % (n1b, s1b)
+            if d2: txt += '; Stage 2 %d done, %s' % (d2, ('%d systems on %s' % (sy, ', '.join(withsys))) if sy else 'no systems')
+            if inc: txt += ', %d incomplete' % inc
+        out.append('')
+        out.append(txt + '.')
     # the fibre products of p-class 2 (pclass2/notes.md, Lemma 8)
     fd = os.path.join(d, 'pclass2', 'fibre')
     if os.path.isdir(fd):

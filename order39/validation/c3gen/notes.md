@@ -755,13 +755,18 @@ done yet.  Both lanes are running: the regular lane (`parents9_order.txt`, small
 
 * Parents finished before A5 and GLT were installed (19:52 UTC) and still with residual U: `rerun9g.sh` redoes them.
   * First list: 92 of 96 done, 17 561 -> 13 872 U.
-  * Second list: 6044 and the 10 parents still in the old format.
+  * Second list: the 10 parents still in the old format (done 23:09 UTC).  2187#6044 was meant to be in it, but its
+    line was added after the loop had opened the file, so it is the third list (`rerun9g_list3.txt`, from 23:10 UTC).
   * The 4 parents of `p9` units 1-4 (5867, 5870, 5884, 5885) went through Stage 1a before the new format and are not
     redone.
 * The six with dim N = 8 or 9 (24 million groups), through `lev0`:
   * done: 6010 (24 780 U after A5/GLT), 6479, 7128, and 6477 (1 281 U, `p9` unit 61);
-  * 6044: COUNT OK, but with the code from before A5/GLT (102 210 U); it is first in the second `rerun9g` list;
+  * 6044: COUNT OK, but with the code from before A5/GLT (102 210 U); it is redone as the third `rerun9g` list;
   * 6576: running.
+* r3c3 parents of order 3^7 (2187#392-408, |P_2(S)| = 9, rank 3): 2187#398 (322 464 groups) is done.  COUNT OK, 2 510
+  U left over (`p9` unit 126), enum9 14.2 s.  The r3c3 Stage 1a units 203-308, which hold only descendants of 398, are
+  locked (`work/r3c3/locks/u203` .. `u308`) and are not run.  The other parents of order 3^7 of r3c3 share units with
+  other parents (units 202, 309-322) and stay with Stage 1a.
 * 2187#9131 (328 132 998 groups, COUNT OK): the full `enum9` run in 8 chunks (`run9131.sh`).  Chunk 8 runs here, and
   helper A runs chunks 1-7 after its r4c3 range.  About 1 000 U are expected.
 * 2187#9093 (131 groups): done.  The descendant computation of ANUPQ fails (its subspace table is too large), so it
