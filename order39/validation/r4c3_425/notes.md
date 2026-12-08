@@ -3,7 +3,45 @@
 Goal: a reduction like the one for 3^6#122 (`../r3c3_122/notes.md`, 87 994 384 groups -> 724 379), for the largest
 parent of r4c3. If it works, the same method may apply to the other large parents of 3-class 3 (r4c3: 729#453
 30 380 660, 729#440 18 055 761, 729#469 12 120 699; r5c3: 2187#9131 328 132 998, 2187#9135 98 929 998, ...).
-Status: exploratory. Nothing here is used by the computation yet.
+Status (8 December 2026, 01:35 UTC): the filter, the orbit ladder and the enumeration are done (section "State of the
+reduction" below); the 333 157 groups left form the family `q425` (Stage 1a units, `run425.sh`).  The sections after it
+are the exploratory notes of 7 December; the full write-up of the case list (section "Z-movers", referred to in
+`ladder/filt425.h`) is still to come.
+
+## State of the reduction (8 December 2026, 01:35 UTC)
+* **Filter** (`ladder/filt425.h`, C; `ladder/filt2.py`, the Python prototype): necessary conditions for a saturated
+  fusion system F with O_3(F) = 1 on a descendant S, from the case list of the possible "Z-movers" (an essential
+  subgroup E with Aut_F(E) not normalizing Z = P_2(S): one exists when O_3(F) = 1, as Z lies in every essential
+  subgroup and is characteristic in S).  Bits: 1 G1 fails (C_S(R) > R; such groups are kept), 2 II.0 (E = R),
+  4 II.2(i), 8 II.2(ii), 16 II.3 (E = Ahat), 32 I.2-3, 64 I.2-4.  Mask 0: no such F.
+  * Correction of 7 December, 21:30 UTC: in I.2-4 the central element of E with image h is x_h + t (t in T), so the
+    condition is omega(x_h, x_h') in N_h'(T), not omega(x_h, x_h') = 0.  Checks: C and Python agree on all test
+    inputs (`ladder/xtest.py`), and the flags are invariant under G_M: 60 000 pairs (P, P^g) with random g
+    (`ladder/randmats.g`, `ladder/invtest.py`), no difference (the uncorrected version differs on 152 pairs).
+* **Orbit ladder** (`ladder/ladder425.g`): G_M (soluble, order 2^6 3^11 = 11 337 408, as a pc group through its action
+  on 892 vectors) acts on the parameters P; levels L0 (rows 1-5), L1 (row 13), L2 (rows 11, 12), L3 (row 10), and the top
+  level (rows 6-9, 12 coordinates) is left to the enumeration, where the central automorphisms (3^5, `ladder/kmats.g`)
+  act by translations.  Nodes per level: 16, 102, 5830, 84 667 (`ladder/ladder425.log`, 20 minutes).
+* **Enumeration** (`ladder/enum425.c` with the filter): for each of the 84 667 nodes the orbits of its stabilizer on the
+  top-level fibre (modulo the translations), and the filter on one point of each orbit.  Result (`ladder/enum_a.log`,
+  `ladder/enum_b.log`): **117 484 863 orbits, the number of descendants of 729#425 of order 3^9**, and 425 047 survivors:
+  mask 8: 124 980, 2: 91 890, 1: 84 119, 64: 74 237, 16: 34 111, 4: 5 868, several bits: 9 842.
+* **Lemma II.0. R is not essential in any saturated fusion system on a descendant S of 729#425.**  Proof: suppose it is.
+  R is abelian, normal in S and F-centric, and Out_S(R) = S/R is elementary abelian of order 27 (Q/Z(Q) has exponent 3 and
+  class 1).  By Lemma 1 of the section "Lemmas on essential subgroups" below, L = Aut_F(R) has O^{3'}(L) = SL_2(27) acting
+  on R as on the natural module F_27^2.  The central involution of SL_2(27) is characteristic in O^{3'}(L), hence central
+  in L, and it acts on R as -1; so H^2(L, R) = 0.  The model G of N_F(R) has C_G(R) = R (O_{3'}(G) = 1 and R = C_S(R)),
+  so G is an extension of R by L, which splits: S = R : U with U a Sylow 3-subgroup of SL_2(27), whose elements act on
+  F_27^2 as transvections, (u - 1)^2 = 0.  Then S has exponent 3 ((ru)^3 = r^{1 + u + u^2} = r^{(u - 1)^2} = 1) and
+  Phi(S) = S' = [R, U] has order 27, so S has rank 6.  But S has rank 4.  Hence the 91 890 groups whose only flag is II.0
+  carry no saturated fusion system with O_3(F) = 1.  (Check: Stage 1a rejects all 13 of a sample spread over them, each
+  with R as the single candidate, characteristic in S.)  Their list is `units/ii0_excluded.txt.gz`.
+* **Family q425**: the other 333 157 survivors, in the order of `enum425`, numbered 1 .. 333 157, in 112 units of 3000
+  (`units/u<i>.txt.gz`, checked against `units/manifest.txt`).  Stage 1a: `unit425.g` with `run425.sh`; results in
+  `data/stage1a/q425/` as for the units of the families; Stage 1b and Stage 2: `scripts/helper_follow.sh q425` (it takes
+  a family name from 8 December).  Tests: 40 groups of the masks 1, 4, 8, 9, 16, 24, 32 (7 survive Stage 1a; the same
+  lines with and without the radical-chain test, about 2 s per group on a loaded machine); Stage 1b of the 7 survivors:
+  5 rejected by the filters before Stage 1b (e34.g, R3a), 2 survive; Stage 2 of one of them gives 0 systems in 1.7 s.
 
 ## The parent
 Q = SmallGroup(729, 425) (checked in GAP, `q425.g`): exponent 3, class 2, rank 4, |Q'| = |Phi(Q)| = 9,
