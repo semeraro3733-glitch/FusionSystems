@@ -200,6 +200,8 @@ def main():
             state += '; only the parents of order 3^8 (|P_2(S)| = 3): the %d descendants of the %d parents of order 3^6 and 3^7 are not treated' % (nex, len(excluded[fam]))
             if os.path.exists(os.path.join(d, 'validation', 'r4c3_425', 'notes.md')):
                 state += ', except the 117 484 863 descendants of 729#425, reduced to the family `q425` below'
+            if os.path.exists(os.path.join(d, 'validation', 'r4c3_big', 'notes.md')):
+                state += ', and the 60 557 120 descendants of 729#469, #453, #440, reduced to the families `q469`, `q453`, `q440` below'
         elif nex: state += '; %d groups (descendants of %s) cannot be generated' % (nex, ', '.join('%d#%d' % x for x in sorted(excluded[fam])))
         if e1: state += ', %d errors' % e1
         if inc: state += ', %d incomplete' % inc
@@ -281,6 +283,27 @@ def main():
         if inc: txt += ', %d incomplete' % inc
         out.append('')
         out.append(txt + '.')
+    # the descendants of 729#469, #453, #440 in r4c3 left by the Z-mover filter of validation/r4c3_big/notes.md (run39.sh,
+    # units in validation/r4c3_big/units<PID>; the same layout of the results as for q425)
+    if os.path.exists(os.path.join(d, 'validation', 'r4c3_big', 'notes.md')):
+        parts = []
+        for pid, ng, nu in ((469, 50424, 17), (453, 41749, 15), (440, 19332, 7)):
+            fam = 'q%d' % pid
+            t1, s1, e1 = stage1a_counts(d, fam)
+            n1b, s1b = stage1b_counts(d, fam)
+            d2, sy, withsys, inc = stage2_counts(d, fam)
+            units = set(re.search(r'u(\d+)\.txt\.gz$', f).group(1)
+                        for f in glob.glob(os.path.join(d, 'data', 'stage1a', fam, 'u*.txt.gz')))
+            units |= set(w[1] for w in helper_records(d, fam)['A'])
+            txt = '`%s` (%d groups): Stage 1a %d of %d units done, %d groups treated, %d survive' % (fam, ng, len(units), nu, t1, s1)
+            if e1: txt += ' (%d errors)' % e1
+            if n1b: txt += '; Stage 1b %d done, %d survive' % (n1b, s1b)
+            if d2: txt += '; Stage 2 %d done, %s' % (d2, ('%d systems on %s' % (sy, ', '.join(withsys))) if sy else 'no systems')
+            if inc: txt += ', %d incomplete' % inc
+            parts.append(txt)
+        out.append('')
+        out.append('Families `q469`, `q453`, `q440` (the 111 505 of the 60 557 120 descendants of 729#469, #453, #440 in r4c3 '
+                   'left by the Z-mover filter of `validation/r4c3_big/notes.md`): ' + '; '.join(parts) + '.')
     # the fibre products of p-class 2 (pclass2/notes.md, Lemma 8)
     fd = os.path.join(d, 'pclass2', 'fibre')
     if os.path.isdir(fd):

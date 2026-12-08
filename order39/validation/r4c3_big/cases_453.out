@@ -1,0 +1,407 @@
+Syntax warning: Unbound global variable in cases39.g:26
+    B := List( [ 1, 2 ], k -> List( [ 1 .. 4 ], i -> D.BETA[k][i] * One( F3 ) \
+* P{[ 1 .. 4 ]} ) );
+                                                                              \
+  ^
+Syntax warning: Unbound global variable in cases39.g:27
+    beta := function( w, v ) return Sum( [ 1, 2 ], k -> Sum( [ 1 .. 4 ], i -> \
+w[k] * v[i] * B[k][i] ) ); end;
+                                                                              \
+              ^
+Syntax warning: Unbound global variable in cases39.g:28
+    bWX := XX -> SpanL( Zsp, Concatenation( List( Basis( XX ), x -> List( Basi\
+s( Wsp ), w -> beta( w, x ) ) ) ) );        # beta(W, X)
+                                                                              \
+               ^^^^
+Syntax warning: Unbound global variable in cases39.g:30
+        return SpanL( Zsp, Concatenation( List( Basis( XX ), x -> List( Basis(\
+ UU ), w -> beta( w, x ) ) ) ) ); end;  # beta(U, X)
+                                                                              \
+            ^^^^
+Syntax warning: Unbound global variable in cases39.g:33
+        M := List( bw, w -> Concatenation( List( bx, x -> beta( w, x ) ) ) );
+                                                          ^^^^
+Syntax warning: Unbound global variable in cases39.g:43
+    minrk := XX -> Minimum( List( Wnz, w -> Dimension( SpanL( Zsp, List( Basis\
+( XX ), x -> beta( w, x ) ) ) ) ) );
+                                                                              \
+             ^^^^
+Syntax warning: Unbound global variable in cases39.g:44
+    V0 := SpanL( Vsp, Filtered( Elements( Vsp ), v -> Dimension( WX( Subspace(\
+ Vsp, [ v ] ) ) ) = 2 ) );
+                                                                 ^^
+Syntax warning: Unbound global variable in cases39.g:48
+    Add1 := function( key ) if not IsBound( cnt.( key ) ) then cnt.( key ) := \
+0; fi; cnt.( key ) := cnt.( key ) + 1; end;
+                                                               ^^^
+Syntax warning: Unbound global variable in cases39.g:48
+    Add1 := function( key ) if not IsBound( cnt.( key ) ) then cnt.( key ) := \
+0; fi; cnt.( key ) := cnt.( key ) + 1; end;
+                                                                              \
+       ^^^
+Syntax warning: Unbound global variable in cases39.g:48
+    Add1 := function( key ) if not IsBound( cnt.( key ) ) then cnt.( key ) := \
+0; fi; cnt.( key ) := cnt.( key ) + 1; end;
+                                                                              \
+                      ^^^
+Syntax warning: Unbound global variable in cases39.g:68
+        for XX in Filtered( Concatenation( List( [ 1 .. Dimension( C ) ], k ->\
+ AsList( Subspaces( C, k ) ) ) ), XX -> IsSubset( XX, V0 ) ) do
+                                                                              \
+                    ^
+Syntax warning: Unbound global variable in cases39.g:68
+        for XX in Filtered( Concatenation( List( [ 1 .. Dimension( C ) ], k ->\
+ AsList( Subspaces( C, k ) ) ) ), XX -> IsSubset( XX, V0 ) ) do
+                                                                              \
+                                                      ^^
+Syntax warning: Unbound global variable in cases39.g:72
+                if ForAny( Filtered( Elements( Vsp ), u -> not u in XX ), u ->\
+ Dimension( bUX( wx, Subspace( Vsp, [ u ] ) ) ) = 0 ) then
+                                                                              \
+            ^^^
+Syntax warning: Unbound global variable in cases39.g:72
+                if ForAny( Filtered( Elements( Vsp ), u -> not u in XX ), u ->\
+ Dimension( bUX( wx, Subspace( Vsp, [ u ] ) ) ) = 0 ) then
+                                                                              \
+                 ^^
+Syntax warning: Unbound global variable in cases39.g:87
+        for XX in Filtered( Concatenation( List( [ dy .. Dimension( C ) ], k -\
+> AsList( Subspaces( C, k ) ) ) ), XX -> IsSubset( XX, YY ) ) do
+                                                                              \
+                     ^
+Syntax warning: Unbound global variable in cases39.g:104
+                if nv >= 1 and ForAny( Filtered( Wnz, w -> not w in wy ), w ->\
+ Dimension( SpanL( Zsp, List( Basis( XX ), x -> beta( w, x ) ) ) ) = 1 ) then
+                                                                    ^^
+Syntax warning: Unbound global variable in cases39.g:104
+                if nv >= 1 and ForAny( Filtered( Wnz, w -> not w in wy ), w ->\
+ Dimension( SpanL( Zsp, List( Basis( XX ), x -> beta( w, x ) ) ) ) = 1 ) then
+                                                                              \
+                                                ^^^^
+== 453 nucleus orbit of length 8: beta(w1, x_i) = [ [ 0, 0, 0 ], [ 1, 0, 0 ], [ 0, 0, 0 ], [ 0, 0, 0 ] ], beta(w2, x_i) = [ [ 0, 0, 0 ], [ 0, 0, 0 ], [ 0, 1, 0 ], [ 0, 0, 1 ] ], V0 = [ [ 1, 0, 0, 0 ] ]
+  A: X = [  ] W_X = [ [ 1, 0 ], [ 0, 1 ] ] f(X,X) = [  ] beta(W,X) dim 0: A0: E = Phi, |Out_S(E)| = 3^4 needs dim >= 8 (rule A01)
+  A: X = [ [ 1, 0, 0, 1 ] ] W_X = [ [ 1, 0 ] ] f(X,X) = [  ] beta(W,X) dim 1: A1: E/Phi(E) of dim <= 5 < 6 (rule A01)
+  A: X = [ [ 1, 0, 0, 2 ] ] W_X = [ [ 1, 0 ] ] f(X,X) = [  ] beta(W,X) dim 1: A1: E/Phi(E) of dim <= 5 < 6 (rule A01)
+  A: X = [ [ 1, 0, 1, 0 ] ] W_X = [ [ 1, 0 ] ] f(X,X) = [  ] beta(W,X) dim 1: A1: E/Phi(E) of dim <= 5 < 6 (rule A01)
+  A: X = [ [ 1, 0, 1, 1 ] ] W_X = [ [ 1, 0 ] ] f(X,X) = [  ] beta(W,X) dim 1: A1: E/Phi(E) of dim <= 5 < 6 (rule A01)
+  A: X = [ [ 1, 0, 1, 2 ] ] W_X = [ [ 1, 0 ] ] f(X,X) = [  ] beta(W,X) dim 1: A1: E/Phi(E) of dim <= 5 < 6 (rule A01)
+  A: X = [ [ 1, 0, 2, 0 ] ] W_X = [ [ 1, 0 ] ] f(X,X) = [  ] beta(W,X) dim 1: A1: E/Phi(E) of dim <= 5 < 6 (rule A01)
+  A: X = [ [ 1, 0, 2, 1 ] ] W_X = [ [ 1, 0 ] ] f(X,X) = [  ] beta(W,X) dim 1: A1: E/Phi(E) of dim <= 5 < 6 (rule A01)
+  A: X = [ [ 1, 0, 2, 2 ] ] W_X = [ [ 1, 0 ] ] f(X,X) = [  ] beta(W,X) dim 1: A1: E/Phi(E) of dim <= 5 < 6 (rule A01)
+  A: X = [ [ 1, 1, 0, 0 ] ] W_X = [ [ 0, 1 ] ] f(X,X) = [  ] beta(W,X) dim 1: A1: E/Phi(E) of dim <= 5 < 6 (rule A01)
+  A: X = [ [ 1, 2, 0, 0 ] ] W_X = [ [ 0, 1 ] ] f(X,X) = [  ] beta(W,X) dim 1: A1: E/Phi(E) of dim <= 5 < 6 (rule A01)
+  A: X = [ [ 0, 1, 0, 0 ] ] W_X = [ [ 0, 1 ] ] f(X,X) = [  ] beta(W,X) dim 1: A1: E/Phi(E) of dim <= 5 < 6 (rule A01)
+  A: X = [ [ 0, 0, 1, 0 ] ] W_X = [ [ 1, 0 ] ] f(X,X) = [  ] beta(W,X) dim 1: A1: E/Phi(E) of dim <= 5 < 6 (rule A01)
+  A: X = [ [ 0, 0, 1, 1 ] ] W_X = [ [ 1, 0 ] ] f(X,X) = [  ] beta(W,X) dim 1: A1: E/Phi(E) of dim <= 5 < 6 (rule A01)
+  A: X = [ [ 0, 0, 1, 2 ] ] W_X = [ [ 1, 0 ] ] f(X,X) = [  ] beta(W,X) dim 1: A1: E/Phi(E) of dim <= 5 < 6 (rule A01)
+  A: X = [ [ 0, 0, 0, 1 ] ] W_X = [ [ 1, 0 ] ] f(X,X) = [  ] beta(W,X) dim 1: A1: E/Phi(E) of dim <= 5 < 6 (rule A01)
+  A: X = [ [ 1, 0, 0, 0 ], [ 0, 1, 0, 0 ] ] W_X = [ [ 0, 1 ] ] f(X,X) = [ [ 1, 0 ] ] beta(W,X) dim 1: A2: Lemma Q with D = Z(E) cap Phi(E) <= Z (rule A2i)
+  A: X = [ [ 1, 0, 0, 0 ], [ 0, 0, 1, 0 ] ] W_X = [ [ 1, 0 ] ] f(X,X) = [  ] beta(W,X) dim 1: A2: Lemma Q with D = Z(E) cap Phi(E) <= Z (rule A2i)
+  A: X = [ [ 1, 0, 0, 0 ], [ 0, 0, 1, 1 ] ] W_X = [ [ 1, 0 ] ] f(X,X) = [  ] beta(W,X) dim 1: A2: Lemma Q with D = Z(E) cap Phi(E) <= Z (rule A2i)
+  A: X = [ [ 1, 0, 0, 0 ], [ 0, 0, 1, 2 ] ] W_X = [ [ 1, 0 ] ] f(X,X) = [  ] beta(W,X) dim 1: A2: Lemma Q with D = Z(E) cap Phi(E) <= Z (rule A2i)
+  A: X = [ [ 1, 0, 0, 1 ], [ 0, 0, 1, 0 ] ] W_X = [ [ 1, 0 ] ] f(X,X) = [ [ 0, 1 ] ] beta(W,X) dim 2: A2: Lemma Q with D = Z(E) cap Phi(E) <= Z (rule A2i)
+  A: X = [ [ 1, 0, 0, 1 ], [ 0, 0, 1, 1 ] ] W_X = [ [ 1, 0 ] ] f(X,X) = [ [ 0, 1 ] ] beta(W,X) dim 2: A2: Lemma Q with D = Z(E) cap Phi(E) <= Z (rule A2i)
+  A: X = [ [ 1, 0, 0, 1 ], [ 0, 0, 1, 2 ] ] W_X = [ [ 1, 0 ] ] f(X,X) = [ [ 0, 1 ] ] beta(W,X) dim 2: A2: Lemma Q with D = Z(E) cap Phi(E) <= Z (rule A2i)
+  A: X = [ [ 1, 0, 0, 2 ], [ 0, 0, 1, 0 ] ] W_X = [ [ 1, 0 ] ] f(X,X) = [ [ 0, 1 ] ] beta(W,X) dim 2: A2: Lemma Q with D = Z(E) cap Phi(E) <= Z (rule A2i)
+  A: X = [ [ 1, 0, 0, 2 ], [ 0, 0, 1, 1 ] ] W_X = [ [ 1, 0 ] ] f(X,X) = [ [ 0, 1 ] ] beta(W,X) dim 2: A2: Lemma Q with D = Z(E) cap Phi(E) <= Z (rule A2i)
+  A: X = [ [ 1, 0, 0, 2 ], [ 0, 0, 1, 2 ] ] W_X = [ [ 1, 0 ] ] f(X,X) = [ [ 0, 1 ] ] beta(W,X) dim 2: A2: Lemma Q with D = Z(E) cap Phi(E) <= Z (rule A2i)
+  A: X = [ [ 1, 0, 0, 0 ], [ 0, 0, 0, 1 ] ] W_X = [ [ 1, 0 ] ] f(X,X) = [  ] beta(W,X) dim 1: A2: Lemma Q with D = Z(E) cap Phi(E) <= Z (rule A2i)
+  A: X = [ [ 1, 0, 1, 0 ], [ 0, 0, 0, 1 ] ] W_X = [ [ 1, 0 ] ] f(X,X) = [ [ 0, 1 ] ] beta(W,X) dim 2: A2: Lemma Q with D = Z(E) cap Phi(E) <= Z (rule A2i)
+  A: X = [ [ 1, 0, 2, 0 ], [ 0, 0, 0, 1 ] ] W_X = [ [ 1, 0 ] ] f(X,X) = [ [ 0, 1 ] ] beta(W,X) dim 2: A2: Lemma Q with D = Z(E) cap Phi(E) <= Z (rule A2i)
+  A: X = [ [ 0, 0, 1, 0 ], [ 0, 0, 0, 1 ] ] W_X = [ [ 1, 0 ] ] f(X,X) = [ [ 0, 1 ] ] beta(W,X) dim 2: A2: Lemma Q with D = Z(E) cap Phi(E) <= Z (rule A2i)
+  A: X = [ [ 1, 0, 0, 0 ], [ 0, 0, 1, 0 ], [ 0, 0, 0, 1 ] ] W_X = [ [ 1, 0 ] ] f(X,X) = [ [ 0, 1 ] ] beta(W,X) dim 2: A3: M1 without a central lift of x1, impossible (by hand, notes)
+  B0: X = [ [ 1, 0, 0, 0 ] ] W_X = [ [ 1, 0 ], [ 0, 1 ] ] f(X,X) = [  ] beta(W,X) dim 0: B0-1: E = R0, L_2(27) needs dim [R0, S] = 3 (rule R0)
+  B0: X = [ [ 1, 0, 0, 0 ], [ 0, 0, 1, 0 ] ] W_X = [ [ 1, 0 ] ] f(X,X) = [  ] beta(W,X) dim 1: B0-2: u outside X with |[Z(E), u]| <= 3 against the natural A6/SL_2(9) module (rule B02)
+  B0: X = [ [ 1, 0, 0, 0 ], [ 0, 0, 1, 1 ] ] W_X = [ [ 1, 0 ] ] f(X,X) = [  ] beta(W,X) dim 1: B0-2: u outside X with |[Z(E), u]| <= 3 against the natural A6/SL_2(9) module (rule B02)
+  B0: X = [ [ 1, 0, 0, 0 ], [ 0, 0, 1, 2 ] ] W_X = [ [ 1, 0 ] ] f(X,X) = [  ] beta(W,X) dim 1: B0-2: u outside X with |[Z(E), u]| <= 3 against the natural A6/SL_2(9) module (rule B02)
+  B0: X = [ [ 1, 0, 0, 0 ], [ 0, 0, 0, 1 ] ] W_X = [ [ 1, 0 ] ] f(X,X) = [  ] beta(W,X) dim 1: B0-2: u outside X with |[Z(E), u]| <= 3 against the natural A6/SL_2(9) module (rule B02)
+  B0: X = [ [ 1, 0, 0, 0 ], [ 0, 0, 1, 0 ], [ 0, 0, 0, 1 ] ] W_X = [ [ 1, 0 ] ] f(X,X) = [ [ 0, 1 ] ] beta(W,X) dim 2: B0-3: M1 with a central lift of x1 TEST (f453_m1)
+  B: Y = [ [ 1, 0, 0, 1 ] ] X = [ [ 1, 0, 0, 1 ] ] W_Y = [ [ 1, 0 ] ] W_X = [ [ 1, 0 ] ] NV/X = 2 b = 1 beta(W,Y) = [ [ 0, 0, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 1 minrk 0: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 1, 0, 0, 1 ] ] X = [ [ 1, 0, 0, 0 ], [ 0, 0, 0, 1 ] ] W_Y = [ [ 1, 0 ] ] W_X = [ [ 1, 0 ] ] NV/X = 1 b = 1 beta(W,Y) = [ [ 0, 0, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 1 minrk 0: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 1, 0, 0, 2 ] ] X = [ [ 1, 0, 0, 2 ] ] W_Y = [ [ 1, 0 ] ] W_X = [ [ 1, 0 ] ] NV/X = 2 b = 1 beta(W,Y) = [ [ 0, 0, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 1 minrk 0: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 1, 0, 0, 2 ] ] X = [ [ 1, 0, 0, 0 ], [ 0, 0, 0, 1 ] ] W_Y = [ [ 1, 0 ] ] W_X = [ [ 1, 0 ] ] NV/X = 1 b = 1 beta(W,Y) = [ [ 0, 0, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 1 minrk 0: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 1, 0, 1, 0 ] ] X = [ [ 1, 0, 1, 0 ] ] W_Y = [ [ 1, 0 ] ] W_X = [ [ 1, 0 ] ] NV/X = 2 b = 1 beta(W,Y) = [ [ 0, 1, 0 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 1 minrk 0: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 1, 0, 1, 0 ] ] X = [ [ 1, 0, 0, 0 ], [ 0, 0, 1, 0 ] ] W_Y = [ [ 1, 0 ] ] W_X = [ [ 1, 0 ] ] NV/X = 1 b = 1 beta(W,Y) = [ [ 0, 1, 0 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 1 minrk 0: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 1, 0, 1, 1 ] ] X = [ [ 1, 0, 1, 1 ] ] W_Y = [ [ 1, 0 ] ] W_X = [ [ 1, 0 ] ] NV/X = 2 b = 1 beta(W,Y) = [ [ 0, 1, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 1 minrk 0: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 1, 0, 1, 1 ] ] X = [ [ 1, 0, 0, 0 ], [ 0, 0, 1, 1 ] ] W_Y = [ [ 1, 0 ] ] W_X = [ [ 1, 0 ] ] NV/X = 1 b = 1 beta(W,Y) = [ [ 0, 1, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 1 minrk 0: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 1, 0, 1, 2 ] ] X = [ [ 1, 0, 1, 2 ] ] W_Y = [ [ 1, 0 ] ] W_X = [ [ 1, 0 ] ] NV/X = 2 b = 1 beta(W,Y) = [ [ 0, 1, 2 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 1 minrk 0: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 1, 0, 1, 2 ] ] X = [ [ 1, 0, 0, 0 ], [ 0, 0, 1, 2 ] ] W_Y = [ [ 1, 0 ] ] W_X = [ [ 1, 0 ] ] NV/X = 1 b = 1 beta(W,Y) = [ [ 0, 1, 2 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 1 minrk 0: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 1, 0, 2, 0 ] ] X = [ [ 1, 0, 2, 0 ] ] W_Y = [ [ 1, 0 ] ] W_X = [ [ 1, 0 ] ] NV/X = 2 b = 1 beta(W,Y) = [ [ 0, 1, 0 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 1 minrk 0: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 1, 0, 2, 0 ] ] X = [ [ 1, 0, 0, 0 ], [ 0, 0, 1, 0 ] ] W_Y = [ [ 1, 0 ] ] W_X = [ [ 1, 0 ] ] NV/X = 1 b = 1 beta(W,Y) = [ [ 0, 1, 0 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 1 minrk 0: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 1, 0, 2, 1 ] ] X = [ [ 1, 0, 2, 1 ] ] W_Y = [ [ 1, 0 ] ] W_X = [ [ 1, 0 ] ] NV/X = 2 b = 1 beta(W,Y) = [ [ 0, 1, 2 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 1 minrk 0: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 1, 0, 2, 1 ] ] X = [ [ 1, 0, 0, 0 ], [ 0, 0, 1, 2 ] ] W_Y = [ [ 1, 0 ] ] W_X = [ [ 1, 0 ] ] NV/X = 1 b = 1 beta(W,Y) = [ [ 0, 1, 2 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 1 minrk 0: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 1, 0, 2, 2 ] ] X = [ [ 1, 0, 2, 2 ] ] W_Y = [ [ 1, 0 ] ] W_X = [ [ 1, 0 ] ] NV/X = 2 b = 1 beta(W,Y) = [ [ 0, 1, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 1 minrk 0: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 1, 0, 2, 2 ] ] X = [ [ 1, 0, 0, 0 ], [ 0, 0, 1, 1 ] ] W_Y = [ [ 1, 0 ] ] W_X = [ [ 1, 0 ] ] NV/X = 1 b = 1 beta(W,Y) = [ [ 0, 1, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 1 minrk 0: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 1, 1, 0, 0 ] ] X = [ [ 1, 1, 0, 0 ] ] W_Y = [ [ 0, 1 ] ] W_X = [ [ 0, 1 ] ] NV/X = 2 b = 1 beta(W,Y) = [ [ 1, 0, 0 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 1 minrk 0: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 1, 1, 0, 0 ] ] X = [ [ 1, 1, 0, 0 ], [ 0, 0, 1, 0 ] ] W_Y = [ [ 0, 1 ] ] W_X = [  ] NV/X = 1 b = 1 beta(W,Y) = [ [ 1, 0, 0 ] ] beta(W_Y,X) = [ [ 0, 1, 0 ] ] beta(W,X) dim 2 minrk 1: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 1, 1, 0, 0 ] ] X = [ [ 1, 1, 0, 0 ], [ 0, 0, 1, 1 ] ] W_Y = [ [ 0, 1 ] ] W_X = [  ] NV/X = 1 b = 1 beta(W,Y) = [ [ 1, 0, 0 ] ] beta(W_Y,X) = [ [ 0, 1, 1 ] ] beta(W,X) dim 2 minrk 1: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 1, 1, 0, 0 ] ] X = [ [ 1, 1, 0, 0 ], [ 0, 0, 1, 2 ] ] W_Y = [ [ 0, 1 ] ] W_X = [  ] NV/X = 1 b = 1 beta(W,Y) = [ [ 1, 0, 0 ] ] beta(W_Y,X) = [ [ 0, 1, 2 ] ] beta(W,X) dim 2 minrk 1: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 1, 1, 0, 0 ] ] X = [ [ 1, 1, 0, 0 ], [ 0, 0, 0, 1 ] ] W_Y = [ [ 0, 1 ] ] W_X = [  ] NV/X = 1 b = 1 beta(W,Y) = [ [ 1, 0, 0 ] ] beta(W_Y,X) = [ [ 0, 0, 1 ] ] beta(W,X) dim 2 minrk 1: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 1, 1, 0, 0 ] ] X = [ [ 1, 1, 0, 0 ], [ 0, 0, 1, 0 ], [ 0, 0, 0, 1 ] ] W_Y = [ [ 0, 1 ] ] W_X = [  ] NV/X = 0 b = 1 beta(W,Y) = [ [ 1, 0, 0 ] ] beta(W_Y,X) = [ [ 0, 1, 0 ], [ 0, 0, 1 ] ] beta(W,X) dim 3 minrk 1: B-pp TEST: pure point (f453_pure, f453_pure1)
+  B: Y = [ [ 1, 1, 0, 1 ] ] X = [ [ 1, 1, 0, 1 ] ] W_Y = [  ] W_X = [  ] NV/X = 1 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 0, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 1, 1, 0, 1 ] ] X = [ [ 1, 1, 0, 0 ], [ 0, 0, 0, 1 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 0, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-void: E would be abelian, so Y = X (rule void)
+  B: Y = [ [ 1, 1, 0, 2 ] ] X = [ [ 1, 1, 0, 2 ] ] W_Y = [  ] W_X = [  ] NV/X = 1 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 0, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 1, 1, 0, 2 ] ] X = [ [ 1, 1, 0, 0 ], [ 0, 0, 0, 1 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 0, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-void: E would be abelian, so Y = X (rule void)
+  B: Y = [ [ 1, 1, 1, 0 ] ] X = [ [ 1, 1, 1, 0 ] ] W_Y = [  ] W_X = [  ] NV/X = 1 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 1, 0 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 1, 1, 1, 0 ] ] X = [ [ 1, 1, 0, 0 ], [ 0, 0, 1, 0 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 1, 0 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-void: E would be abelian, so Y = X (rule void)
+  B: Y = [ [ 1, 1, 1, 1 ] ] X = [ [ 1, 1, 1, 1 ] ] W_Y = [  ] W_X = [  ] NV/X = 1 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 1, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 1, 1, 1, 1 ] ] X = [ [ 1, 1, 0, 0 ], [ 0, 0, 1, 1 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 1, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-void: E would be abelian, so Y = X (rule void)
+  B: Y = [ [ 1, 1, 1, 2 ] ] X = [ [ 1, 1, 1, 2 ] ] W_Y = [  ] W_X = [  ] NV/X = 1 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 1, 2 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 1, 1, 1, 2 ] ] X = [ [ 1, 1, 0, 0 ], [ 0, 0, 1, 2 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 1, 2 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-void: E would be abelian, so Y = X (rule void)
+  B: Y = [ [ 1, 1, 2, 0 ] ] X = [ [ 1, 1, 2, 0 ] ] W_Y = [  ] W_X = [  ] NV/X = 1 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 1, 0 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 1, 1, 2, 0 ] ] X = [ [ 1, 1, 0, 0 ], [ 0, 0, 1, 0 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 1, 0 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-void: E would be abelian, so Y = X (rule void)
+  B: Y = [ [ 1, 1, 2, 1 ] ] X = [ [ 1, 1, 2, 1 ] ] W_Y = [  ] W_X = [  ] NV/X = 1 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 1, 2 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 1, 1, 2, 1 ] ] X = [ [ 1, 1, 0, 0 ], [ 0, 0, 1, 2 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 1, 2 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-void: E would be abelian, so Y = X (rule void)
+  B: Y = [ [ 1, 1, 2, 2 ] ] X = [ [ 1, 1, 2, 2 ] ] W_Y = [  ] W_X = [  ] NV/X = 1 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 1, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 1, 1, 2, 2 ] ] X = [ [ 1, 1, 0, 0 ], [ 0, 0, 1, 1 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 1, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-void: E would be abelian, so Y = X (rule void)
+  B: Y = [ [ 1, 2, 0, 0 ] ] X = [ [ 1, 2, 0, 0 ] ] W_Y = [ [ 0, 1 ] ] W_X = [ [ 0, 1 ] ] NV/X = 2 b = 1 beta(W,Y) = [ [ 1, 0, 0 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 1 minrk 0: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 1, 2, 0, 0 ] ] X = [ [ 1, 2, 0, 0 ], [ 0, 0, 1, 0 ] ] W_Y = [ [ 0, 1 ] ] W_X = [  ] NV/X = 1 b = 1 beta(W,Y) = [ [ 1, 0, 0 ] ] beta(W_Y,X) = [ [ 0, 1, 0 ] ] beta(W,X) dim 2 minrk 1: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 1, 2, 0, 0 ] ] X = [ [ 1, 2, 0, 0 ], [ 0, 0, 1, 1 ] ] W_Y = [ [ 0, 1 ] ] W_X = [  ] NV/X = 1 b = 1 beta(W,Y) = [ [ 1, 0, 0 ] ] beta(W_Y,X) = [ [ 0, 1, 1 ] ] beta(W,X) dim 2 minrk 1: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 1, 2, 0, 0 ] ] X = [ [ 1, 2, 0, 0 ], [ 0, 0, 1, 2 ] ] W_Y = [ [ 0, 1 ] ] W_X = [  ] NV/X = 1 b = 1 beta(W,Y) = [ [ 1, 0, 0 ] ] beta(W_Y,X) = [ [ 0, 1, 2 ] ] beta(W,X) dim 2 minrk 1: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 1, 2, 0, 0 ] ] X = [ [ 1, 2, 0, 0 ], [ 0, 0, 0, 1 ] ] W_Y = [ [ 0, 1 ] ] W_X = [  ] NV/X = 1 b = 1 beta(W,Y) = [ [ 1, 0, 0 ] ] beta(W_Y,X) = [ [ 0, 0, 1 ] ] beta(W,X) dim 2 minrk 1: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 1, 2, 0, 0 ] ] X = [ [ 1, 2, 0, 0 ], [ 0, 0, 1, 0 ], [ 0, 0, 0, 1 ] ] W_Y = [ [ 0, 1 ] ] W_X = [  ] NV/X = 0 b = 1 beta(W,Y) = [ [ 1, 0, 0 ] ] beta(W_Y,X) = [ [ 0, 1, 0 ], [ 0, 0, 1 ] ] beta(W,X) dim 3 minrk 1: B-pp TEST: pure point (f453_pure, f453_pure1)
+  B: Y = [ [ 1, 2, 0, 1 ] ] X = [ [ 1, 2, 0, 1 ] ] W_Y = [  ] W_X = [  ] NV/X = 1 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 0, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 1, 2, 0, 1 ] ] X = [ [ 1, 2, 0, 0 ], [ 0, 0, 0, 1 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 0, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-void: E would be abelian, so Y = X (rule void)
+  B: Y = [ [ 1, 2, 0, 2 ] ] X = [ [ 1, 2, 0, 2 ] ] W_Y = [  ] W_X = [  ] NV/X = 1 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 0, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 1, 2, 0, 2 ] ] X = [ [ 1, 2, 0, 0 ], [ 0, 0, 0, 1 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 0, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-void: E would be abelian, so Y = X (rule void)
+  B: Y = [ [ 1, 2, 1, 0 ] ] X = [ [ 1, 2, 1, 0 ] ] W_Y = [  ] W_X = [  ] NV/X = 1 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 1, 0 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 1, 2, 1, 0 ] ] X = [ [ 1, 2, 0, 0 ], [ 0, 0, 1, 0 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 1, 0 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-void: E would be abelian, so Y = X (rule void)
+  B: Y = [ [ 1, 2, 1, 1 ] ] X = [ [ 1, 2, 1, 1 ] ] W_Y = [  ] W_X = [  ] NV/X = 1 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 1, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 1, 2, 1, 1 ] ] X = [ [ 1, 2, 0, 0 ], [ 0, 0, 1, 1 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 1, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-void: E would be abelian, so Y = X (rule void)
+  B: Y = [ [ 1, 2, 1, 2 ] ] X = [ [ 1, 2, 1, 2 ] ] W_Y = [  ] W_X = [  ] NV/X = 1 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 1, 2 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 1, 2, 1, 2 ] ] X = [ [ 1, 2, 0, 0 ], [ 0, 0, 1, 2 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 1, 2 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-void: E would be abelian, so Y = X (rule void)
+  B: Y = [ [ 1, 2, 2, 0 ] ] X = [ [ 1, 2, 2, 0 ] ] W_Y = [  ] W_X = [  ] NV/X = 1 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 1, 0 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 1, 2, 2, 0 ] ] X = [ [ 1, 2, 0, 0 ], [ 0, 0, 1, 0 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 1, 0 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-void: E would be abelian, so Y = X (rule void)
+  B: Y = [ [ 1, 2, 2, 1 ] ] X = [ [ 1, 2, 2, 1 ] ] W_Y = [  ] W_X = [  ] NV/X = 1 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 1, 2 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 1, 2, 2, 1 ] ] X = [ [ 1, 2, 0, 0 ], [ 0, 0, 1, 2 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 1, 2 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-void: E would be abelian, so Y = X (rule void)
+  B: Y = [ [ 1, 2, 2, 2 ] ] X = [ [ 1, 2, 2, 2 ] ] W_Y = [  ] W_X = [  ] NV/X = 1 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 1, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 1, 2, 2, 2 ] ] X = [ [ 1, 2, 0, 0 ], [ 0, 0, 1, 1 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 1, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-void: E would be abelian, so Y = X (rule void)
+  B: Y = [ [ 0, 1, 0, 0 ] ] X = [ [ 0, 1, 0, 0 ] ] W_Y = [ [ 0, 1 ] ] W_X = [ [ 0, 1 ] ] NV/X = 2 b = 1 beta(W,Y) = [ [ 1, 0, 0 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 1 minrk 0: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 0, 1, 0, 0 ] ] X = [ [ 0, 1, 0, 0 ], [ 0, 0, 1, 0 ] ] W_Y = [ [ 0, 1 ] ] W_X = [  ] NV/X = 1 b = 1 beta(W,Y) = [ [ 1, 0, 0 ] ] beta(W_Y,X) = [ [ 0, 1, 0 ] ] beta(W,X) dim 2 minrk 1: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 0, 1, 0, 0 ] ] X = [ [ 0, 1, 0, 0 ], [ 0, 0, 1, 1 ] ] W_Y = [ [ 0, 1 ] ] W_X = [  ] NV/X = 1 b = 1 beta(W,Y) = [ [ 1, 0, 0 ] ] beta(W_Y,X) = [ [ 0, 1, 1 ] ] beta(W,X) dim 2 minrk 1: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 0, 1, 0, 0 ] ] X = [ [ 0, 1, 0, 0 ], [ 0, 0, 1, 2 ] ] W_Y = [ [ 0, 1 ] ] W_X = [  ] NV/X = 1 b = 1 beta(W,Y) = [ [ 1, 0, 0 ] ] beta(W_Y,X) = [ [ 0, 1, 2 ] ] beta(W,X) dim 2 minrk 1: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 0, 1, 0, 0 ] ] X = [ [ 0, 1, 0, 0 ], [ 0, 0, 0, 1 ] ] W_Y = [ [ 0, 1 ] ] W_X = [  ] NV/X = 1 b = 1 beta(W,Y) = [ [ 1, 0, 0 ] ] beta(W_Y,X) = [ [ 0, 0, 1 ] ] beta(W,X) dim 2 minrk 1: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 0, 1, 0, 0 ] ] X = [ [ 0, 1, 0, 0 ], [ 0, 0, 1, 0 ], [ 0, 0, 0, 1 ] ] W_Y = [ [ 0, 1 ] ] W_X = [  ] NV/X = 0 b = 1 beta(W,Y) = [ [ 1, 0, 0 ] ] beta(W_Y,X) = [ [ 0, 1, 0 ], [ 0, 0, 1 ] ] beta(W,X) dim 3 minrk 1: B-pp TEST: pure point (f453_pure, f453_pure1)
+  B: Y = [ [ 0, 1, 0, 1 ] ] X = [ [ 0, 1, 0, 1 ] ] W_Y = [  ] W_X = [  ] NV/X = 1 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 0, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 0, 1, 0, 1 ] ] X = [ [ 0, 1, 0, 0 ], [ 0, 0, 0, 1 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 0, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-void: E would be abelian, so Y = X (rule void)
+  B: Y = [ [ 0, 1, 0, 2 ] ] X = [ [ 0, 1, 0, 2 ] ] W_Y = [  ] W_X = [  ] NV/X = 1 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 0, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 0, 1, 0, 2 ] ] X = [ [ 0, 1, 0, 0 ], [ 0, 0, 0, 1 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 0, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-void: E would be abelian, so Y = X (rule void)
+  B: Y = [ [ 0, 1, 1, 0 ] ] X = [ [ 0, 1, 1, 0 ] ] W_Y = [  ] W_X = [  ] NV/X = 1 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 1, 0 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 0, 1, 1, 0 ] ] X = [ [ 0, 1, 0, 0 ], [ 0, 0, 1, 0 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 1, 0 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-void: E would be abelian, so Y = X (rule void)
+  B: Y = [ [ 0, 1, 1, 1 ] ] X = [ [ 0, 1, 1, 1 ] ] W_Y = [  ] W_X = [  ] NV/X = 1 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 1, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 0, 1, 1, 1 ] ] X = [ [ 0, 1, 0, 0 ], [ 0, 0, 1, 1 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 1, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-void: E would be abelian, so Y = X (rule void)
+  B: Y = [ [ 0, 1, 1, 2 ] ] X = [ [ 0, 1, 1, 2 ] ] W_Y = [  ] W_X = [  ] NV/X = 1 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 1, 2 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 0, 1, 1, 2 ] ] X = [ [ 0, 1, 0, 0 ], [ 0, 0, 1, 2 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 1, 2 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-void: E would be abelian, so Y = X (rule void)
+  B: Y = [ [ 0, 1, 2, 0 ] ] X = [ [ 0, 1, 2, 0 ] ] W_Y = [  ] W_X = [  ] NV/X = 1 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 1, 0 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 0, 1, 2, 0 ] ] X = [ [ 0, 1, 0, 0 ], [ 0, 0, 1, 0 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 1, 0 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-void: E would be abelian, so Y = X (rule void)
+  B: Y = [ [ 0, 1, 2, 1 ] ] X = [ [ 0, 1, 2, 1 ] ] W_Y = [  ] W_X = [  ] NV/X = 1 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 1, 2 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 0, 1, 2, 1 ] ] X = [ [ 0, 1, 0, 0 ], [ 0, 0, 1, 2 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 1, 2 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-void: E would be abelian, so Y = X (rule void)
+  B: Y = [ [ 0, 1, 2, 2 ] ] X = [ [ 0, 1, 2, 2 ] ] W_Y = [  ] W_X = [  ] NV/X = 1 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 1, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 0, 1, 2, 2 ] ] X = [ [ 0, 1, 0, 0 ], [ 0, 0, 1, 1 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 1, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-void: E would be abelian, so Y = X (rule void)
+  B: Y = [ [ 0, 0, 1, 0 ] ] X = [ [ 0, 0, 1, 0 ] ] W_Y = [ [ 1, 0 ] ] W_X = [ [ 1, 0 ] ] NV/X = 2 b = 1 beta(W,Y) = [ [ 0, 1, 0 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 1 minrk 0: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 0, 0, 1, 0 ] ] X = [ [ 1, 0, 0, 0 ], [ 0, 0, 1, 0 ] ] W_Y = [ [ 1, 0 ] ] W_X = [ [ 1, 0 ] ] NV/X = 1 b = 1 beta(W,Y) = [ [ 0, 1, 0 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 1 minrk 0: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 0, 0, 1, 0 ] ] X = [ [ 1, 1, 0, 0 ], [ 0, 0, 1, 0 ] ] W_Y = [ [ 1, 0 ] ] W_X = [  ] NV/X = 1 b = 1 beta(W,Y) = [ [ 0, 1, 0 ] ] beta(W_Y,X) = [ [ 1, 0, 0 ] ] beta(W,X) dim 2 minrk 1: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 0, 0, 1, 0 ] ] X = [ [ 1, 2, 0, 0 ], [ 0, 0, 1, 0 ] ] W_Y = [ [ 1, 0 ] ] W_X = [  ] NV/X = 1 b = 1 beta(W,Y) = [ [ 0, 1, 0 ] ] beta(W_Y,X) = [ [ 1, 0, 0 ] ] beta(W,X) dim 2 minrk 1: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 0, 0, 1, 0 ] ] X = [ [ 0, 1, 0, 0 ], [ 0, 0, 1, 0 ] ] W_Y = [ [ 1, 0 ] ] W_X = [  ] NV/X = 1 b = 1 beta(W,Y) = [ [ 0, 1, 0 ] ] beta(W_Y,X) = [ [ 1, 0, 0 ] ] beta(W,X) dim 2 minrk 1: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 0, 0, 1, 0 ] ] X = [ [ 1, 0, 0, 0 ], [ 0, 1, 0, 0 ], [ 0, 0, 1, 0 ] ] W_Y = [ [ 1, 0 ] ] W_X = [  ] NV/X = 0 b = 1 beta(W,Y) = [ [ 0, 1, 0 ] ] beta(W_Y,X) = [ [ 1, 0, 0 ] ] beta(W,X) dim 2 minrk 1: B-pp TEST: pure point (f453_pure, f453_pure1)
+  B: Y = [ [ 0, 0, 1, 1 ] ] X = [ [ 0, 0, 1, 1 ] ] W_Y = [ [ 1, 0 ] ] W_X = [ [ 1, 0 ] ] NV/X = 2 b = 1 beta(W,Y) = [ [ 0, 1, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 1 minrk 0: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 0, 0, 1, 1 ] ] X = [ [ 1, 0, 0, 0 ], [ 0, 0, 1, 1 ] ] W_Y = [ [ 1, 0 ] ] W_X = [ [ 1, 0 ] ] NV/X = 1 b = 1 beta(W,Y) = [ [ 0, 1, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 1 minrk 0: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 0, 0, 1, 1 ] ] X = [ [ 1, 1, 0, 0 ], [ 0, 0, 1, 1 ] ] W_Y = [ [ 1, 0 ] ] W_X = [  ] NV/X = 1 b = 1 beta(W,Y) = [ [ 0, 1, 1 ] ] beta(W_Y,X) = [ [ 1, 0, 0 ] ] beta(W,X) dim 2 minrk 1: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 0, 0, 1, 1 ] ] X = [ [ 1, 2, 0, 0 ], [ 0, 0, 1, 1 ] ] W_Y = [ [ 1, 0 ] ] W_X = [  ] NV/X = 1 b = 1 beta(W,Y) = [ [ 0, 1, 1 ] ] beta(W_Y,X) = [ [ 1, 0, 0 ] ] beta(W,X) dim 2 minrk 1: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 0, 0, 1, 1 ] ] X = [ [ 0, 1, 0, 0 ], [ 0, 0, 1, 1 ] ] W_Y = [ [ 1, 0 ] ] W_X = [  ] NV/X = 1 b = 1 beta(W,Y) = [ [ 0, 1, 1 ] ] beta(W_Y,X) = [ [ 1, 0, 0 ] ] beta(W,X) dim 2 minrk 1: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 0, 0, 1, 1 ] ] X = [ [ 1, 0, 0, 0 ], [ 0, 1, 0, 0 ], [ 0, 0, 1, 1 ] ] W_Y = [ [ 1, 0 ] ] W_X = [  ] NV/X = 0 b = 1 beta(W,Y) = [ [ 0, 1, 1 ] ] beta(W_Y,X) = [ [ 1, 0, 0 ] ] beta(W,X) dim 2 minrk 1: B-pp TEST: pure point (f453_pure, f453_pure1)
+  B: Y = [ [ 0, 0, 1, 2 ] ] X = [ [ 0, 0, 1, 2 ] ] W_Y = [ [ 1, 0 ] ] W_X = [ [ 1, 0 ] ] NV/X = 2 b = 1 beta(W,Y) = [ [ 0, 1, 2 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 1 minrk 0: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 0, 0, 1, 2 ] ] X = [ [ 1, 0, 0, 0 ], [ 0, 0, 1, 2 ] ] W_Y = [ [ 1, 0 ] ] W_X = [ [ 1, 0 ] ] NV/X = 1 b = 1 beta(W,Y) = [ [ 0, 1, 2 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 1 minrk 0: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 0, 0, 1, 2 ] ] X = [ [ 1, 1, 0, 0 ], [ 0, 0, 1, 2 ] ] W_Y = [ [ 1, 0 ] ] W_X = [  ] NV/X = 1 b = 1 beta(W,Y) = [ [ 0, 1, 2 ] ] beta(W_Y,X) = [ [ 1, 0, 0 ] ] beta(W,X) dim 2 minrk 1: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 0, 0, 1, 2 ] ] X = [ [ 1, 2, 0, 0 ], [ 0, 0, 1, 2 ] ] W_Y = [ [ 1, 0 ] ] W_X = [  ] NV/X = 1 b = 1 beta(W,Y) = [ [ 0, 1, 2 ] ] beta(W_Y,X) = [ [ 1, 0, 0 ] ] beta(W,X) dim 2 minrk 1: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 0, 0, 1, 2 ] ] X = [ [ 0, 1, 0, 0 ], [ 0, 0, 1, 2 ] ] W_Y = [ [ 1, 0 ] ] W_X = [  ] NV/X = 1 b = 1 beta(W,Y) = [ [ 0, 1, 2 ] ] beta(W_Y,X) = [ [ 1, 0, 0 ] ] beta(W,X) dim 2 minrk 1: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 0, 0, 1, 2 ] ] X = [ [ 1, 0, 0, 0 ], [ 0, 1, 0, 0 ], [ 0, 0, 1, 2 ] ] W_Y = [ [ 1, 0 ] ] W_X = [  ] NV/X = 0 b = 1 beta(W,Y) = [ [ 0, 1, 2 ] ] beta(W_Y,X) = [ [ 1, 0, 0 ] ] beta(W,X) dim 2 minrk 1: B-pp TEST: pure point (f453_pure, f453_pure1)
+  B: Y = [ [ 0, 0, 0, 1 ] ] X = [ [ 0, 0, 0, 1 ] ] W_Y = [ [ 1, 0 ] ] W_X = [ [ 1, 0 ] ] NV/X = 2 b = 1 beta(W,Y) = [ [ 0, 0, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 1 minrk 0: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 0, 0, 0, 1 ] ] X = [ [ 1, 0, 0, 0 ], [ 0, 0, 0, 1 ] ] W_Y = [ [ 1, 0 ] ] W_X = [ [ 1, 0 ] ] NV/X = 1 b = 1 beta(W,Y) = [ [ 0, 0, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 1 minrk 0: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 0, 0, 0, 1 ] ] X = [ [ 1, 1, 0, 0 ], [ 0, 0, 0, 1 ] ] W_Y = [ [ 1, 0 ] ] W_X = [  ] NV/X = 1 b = 1 beta(W,Y) = [ [ 0, 0, 1 ] ] beta(W_Y,X) = [ [ 1, 0, 0 ] ] beta(W,X) dim 2 minrk 1: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 0, 0, 0, 1 ] ] X = [ [ 1, 2, 0, 0 ], [ 0, 0, 0, 1 ] ] W_Y = [ [ 1, 0 ] ] W_X = [  ] NV/X = 1 b = 1 beta(W,Y) = [ [ 0, 0, 1 ] ] beta(W_Y,X) = [ [ 1, 0, 0 ] ] beta(W,X) dim 2 minrk 1: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 0, 0, 0, 1 ] ] X = [ [ 0, 1, 0, 0 ], [ 0, 0, 0, 1 ] ] W_Y = [ [ 1, 0 ] ] W_X = [  ] NV/X = 1 b = 1 beta(W,Y) = [ [ 0, 0, 1 ] ] beta(W_Y,X) = [ [ 1, 0, 0 ] ] beta(W,X) dim 2 minrk 1: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 0, 0, 0, 1 ] ] X = [ [ 1, 0, 0, 0 ], [ 0, 1, 0, 0 ], [ 0, 0, 0, 1 ] ] W_Y = [ [ 1, 0 ] ] W_X = [  ] NV/X = 0 b = 1 beta(W,Y) = [ [ 0, 0, 1 ] ] beta(W_Y,X) = [ [ 1, 0, 0 ] ] beta(W,X) dim 2 minrk 1: B-pp TEST: pure point (f453_pure, f453_pure1)
+  B: Y = [ [ 1, 0, 0, 0 ], [ 0, 0, 1, 0 ] ] X = [ [ 1, 0, 0, 0 ], [ 0, 0, 1, 0 ] ] W_Y = [ [ 1, 0 ] ] W_X = [ [ 1, 0 ] ] NV/X = 1 b = 1 beta(W,Y) = [ [ 0, 1, 0 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 1 minrk 0: B-off3: abelian, offender of order 3 from Phi against |Out_S(E)| >= 9 (rule Off3)
+  B: Y = [ [ 1, 0, 0, 0 ], [ 0, 0, 1, 1 ] ] X = [ [ 1, 0, 0, 0 ], [ 0, 0, 1, 1 ] ] W_Y = [ [ 1, 0 ] ] W_X = [ [ 1, 0 ] ] NV/X = 1 b = 1 beta(W,Y) = [ [ 0, 1, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 1 minrk 0: B-off3: abelian, offender of order 3 from Phi against |Out_S(E)| >= 9 (rule Off3)
+  B: Y = [ [ 1, 0, 0, 0 ], [ 0, 0, 1, 2 ] ] X = [ [ 1, 0, 0, 0 ], [ 0, 0, 1, 2 ] ] W_Y = [ [ 1, 0 ] ] W_X = [ [ 1, 0 ] ] NV/X = 1 b = 1 beta(W,Y) = [ [ 0, 1, 2 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 1 minrk 0: B-off3: abelian, offender of order 3 from Phi against |Out_S(E)| >= 9 (rule Off3)
+  B: Y = [ [ 1, 1, 0, 0 ], [ 0, 0, 1, 0 ] ] X = [ [ 1, 1, 0, 0 ], [ 0, 0, 1, 0 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 1, 0 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-H2: offender Out_S(E) = Phi E/E of order 9, some w with |[E, w]| = 3 (rule H2)
+  B: Y = [ [ 1, 1, 0, 0 ], [ 0, 0, 1, 1 ] ] X = [ [ 1, 1, 0, 0 ], [ 0, 0, 1, 1 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 1, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-H2: offender Out_S(E) = Phi E/E of order 9, some w with |[E, w]| = 3 (rule H2)
+  B: Y = [ [ 1, 1, 0, 0 ], [ 0, 0, 1, 2 ] ] X = [ [ 1, 1, 0, 0 ], [ 0, 0, 1, 2 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 1, 2 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-H2: offender Out_S(E) = Phi E/E of order 9, some w with |[E, w]| = 3 (rule H2)
+  B: Y = [ [ 1, 2, 0, 0 ], [ 0, 0, 1, 0 ] ] X = [ [ 1, 2, 0, 0 ], [ 0, 0, 1, 0 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 1, 0 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-H2: offender Out_S(E) = Phi E/E of order 9, some w with |[E, w]| = 3 (rule H2)
+  B: Y = [ [ 1, 2, 0, 0 ], [ 0, 0, 1, 1 ] ] X = [ [ 1, 2, 0, 0 ], [ 0, 0, 1, 1 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 1, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-H2: offender Out_S(E) = Phi E/E of order 9, some w with |[E, w]| = 3 (rule H2)
+  B: Y = [ [ 1, 2, 0, 0 ], [ 0, 0, 1, 2 ] ] X = [ [ 1, 2, 0, 0 ], [ 0, 0, 1, 2 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 1, 2 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-H2: offender Out_S(E) = Phi E/E of order 9, some w with |[E, w]| = 3 (rule H2)
+  B: Y = [ [ 1, 0, 0, 0 ], [ 0, 0, 0, 1 ] ] X = [ [ 1, 0, 0, 0 ], [ 0, 0, 0, 1 ] ] W_Y = [ [ 1, 0 ] ] W_X = [ [ 1, 0 ] ] NV/X = 1 b = 1 beta(W,Y) = [ [ 0, 0, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 1 minrk 0: B-off3: abelian, offender of order 3 from Phi against |Out_S(E)| >= 9 (rule Off3)
+  B: Y = [ [ 1, 1, 0, 0 ], [ 0, 0, 0, 1 ] ] X = [ [ 1, 1, 0, 0 ], [ 0, 0, 0, 1 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 0, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-H2: offender Out_S(E) = Phi E/E of order 9, some w with |[E, w]| = 3 (rule H2)
+  B: Y = [ [ 1, 2, 0, 0 ], [ 0, 0, 0, 1 ] ] X = [ [ 1, 2, 0, 0 ], [ 0, 0, 0, 1 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 0, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-H2: offender Out_S(E) = Phi E/E of order 9, some w with |[E, w]| = 3 (rule H2)
+  B: Y = [ [ 0, 1, 0, 0 ], [ 0, 0, 1, 0 ] ] X = [ [ 0, 1, 0, 0 ], [ 0, 0, 1, 0 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 1, 0 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-H2: offender Out_S(E) = Phi E/E of order 9, some w with |[E, w]| = 3 (rule H2)
+  B: Y = [ [ 0, 1, 0, 0 ], [ 0, 0, 1, 1 ] ] X = [ [ 0, 1, 0, 0 ], [ 0, 0, 1, 1 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 1, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-H2: offender Out_S(E) = Phi E/E of order 9, some w with |[E, w]| = 3 (rule H2)
+  B: Y = [ [ 0, 1, 0, 0 ], [ 0, 0, 1, 2 ] ] X = [ [ 0, 1, 0, 0 ], [ 0, 0, 1, 2 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 1, 2 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-H2: offender Out_S(E) = Phi E/E of order 9, some w with |[E, w]| = 3 (rule H2)
+  B: Y = [ [ 0, 1, 0, 0 ], [ 0, 0, 0, 1 ] ] X = [ [ 0, 1, 0, 0 ], [ 0, 0, 0, 1 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 0, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-H2: offender Out_S(E) = Phi E/E of order 9, some w with |[E, w]| = 3 (rule H2)
+  summary: rec(
+("A0: E = Phi,") := 1,
+("A1: E/Phi(E)") := 15,
+("A2: Lemma Q ") := 14,
+("A3: M1 witho") := 1,
+("B-H2: offend") := 12,
+("B-Q: |E| = 3") := 36,
+("B-X1: abelia") := 39,
+("B-off3: abel") := 4,
+("B-pp TEST: p") := 7,
+("B-void: E wo") := 24,
+("B0-1: E = R0") := 1,
+("B0-2: u outs") := 4,
+("B0-3: M1 wit") := 1 )
+== 453 nucleus orbit of length 32: beta(w1, x_i) = [ [ 1, 0, 0 ], [ 0, 1, 0 ], [ 0, 0, 0 ], [ 0, 0, 0 ] ], beta(w2, x_i) = [ [ 0, 0, 0 ], [ 0, 0, 0 ], [ 0, 0, 1 ], [ 0, 1, 0 ] ], V0 = [  ]
+  A: X = [  ] W_X = [ [ 1, 0 ], [ 0, 1 ] ] f(X,X) = [  ] beta(W,X) dim 0: A0: E = Phi, |Out_S(E)| = 3^4 needs dim >= 8 (rule A01)
+  A: X = [ [ 1, 0, 0, 0 ] ] W_X = [ [ 0, 1 ] ] f(X,X) = [  ] beta(W,X) dim 1: A1: E/Phi(E) of dim <= 5 < 6 (rule A01)
+  A: X = [ [ 1, 1, 0, 0 ] ] W_X = [ [ 0, 1 ] ] f(X,X) = [  ] beta(W,X) dim 1: A1: E/Phi(E) of dim <= 5 < 6 (rule A01)
+  A: X = [ [ 1, 2, 0, 0 ] ] W_X = [ [ 0, 1 ] ] f(X,X) = [  ] beta(W,X) dim 1: A1: E/Phi(E) of dim <= 5 < 6 (rule A01)
+  A: X = [ [ 0, 1, 0, 0 ] ] W_X = [ [ 0, 1 ] ] f(X,X) = [  ] beta(W,X) dim 1: A1: E/Phi(E) of dim <= 5 < 6 (rule A01)
+  A: X = [ [ 0, 1, 0, 1 ] ] W_X = [ [ 1, 2 ] ] f(X,X) = [  ] beta(W,X) dim 1: A1: E/Phi(E) of dim <= 5 < 6 (rule A01)
+  A: X = [ [ 0, 1, 0, 2 ] ] W_X = [ [ 1, 1 ] ] f(X,X) = [  ] beta(W,X) dim 1: A1: E/Phi(E) of dim <= 5 < 6 (rule A01)
+  A: X = [ [ 0, 0, 1, 0 ] ] W_X = [ [ 1, 0 ] ] f(X,X) = [  ] beta(W,X) dim 1: A1: E/Phi(E) of dim <= 5 < 6 (rule A01)
+  A: X = [ [ 0, 0, 1, 1 ] ] W_X = [ [ 1, 0 ] ] f(X,X) = [  ] beta(W,X) dim 1: A1: E/Phi(E) of dim <= 5 < 6 (rule A01)
+  A: X = [ [ 0, 0, 1, 2 ] ] W_X = [ [ 1, 0 ] ] f(X,X) = [  ] beta(W,X) dim 1: A1: E/Phi(E) of dim <= 5 < 6 (rule A01)
+  A: X = [ [ 0, 0, 0, 1 ] ] W_X = [ [ 1, 0 ] ] f(X,X) = [  ] beta(W,X) dim 1: A1: E/Phi(E) of dim <= 5 < 6 (rule A01)
+  A: X = [ [ 1, 0, 0, 0 ], [ 0, 1, 0, 0 ] ] W_X = [ [ 0, 1 ] ] f(X,X) = [ [ 1, 0 ] ] beta(W,X) dim 2: A2: Lemma Q with D = Z(E) cap Phi(E) <= Z (rule A2i)
+  A: X = [ [ 0, 0, 1, 0 ], [ 0, 0, 0, 1 ] ] W_X = [ [ 1, 0 ] ] f(X,X) = [ [ 0, 1 ] ] beta(W,X) dim 2: A2: Lemma Q with D = Z(E) cap Phi(E) <= Z (rule A2i)
+  B: Y = [ [ 1, 0, 0, 0 ] ] X = [ [ 1, 0, 0, 0 ] ] W_Y = [ [ 0, 1 ] ] W_X = [ [ 0, 1 ] ] NV/X = 2 b = 1 beta(W,Y) = [ [ 1, 0, 0 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 1 minrk 0: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 1, 0, 0, 0 ] ] X = [ [ 1, 0, 0, 0 ], [ 0, 0, 1, 0 ] ] W_Y = [ [ 0, 1 ] ] W_X = [  ] NV/X = 1 b = 1 beta(W,Y) = [ [ 1, 0, 0 ] ] beta(W_Y,X) = [ [ 0, 0, 1 ] ] beta(W,X) dim 2 minrk 1: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 1, 0, 0, 0 ] ] X = [ [ 1, 0, 0, 0 ], [ 0, 0, 1, 1 ] ] W_Y = [ [ 0, 1 ] ] W_X = [  ] NV/X = 1 b = 1 beta(W,Y) = [ [ 1, 0, 0 ] ] beta(W_Y,X) = [ [ 0, 1, 1 ] ] beta(W,X) dim 2 minrk 1: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 1, 0, 0, 0 ] ] X = [ [ 1, 0, 0, 0 ], [ 0, 0, 1, 2 ] ] W_Y = [ [ 0, 1 ] ] W_X = [  ] NV/X = 1 b = 1 beta(W,Y) = [ [ 1, 0, 0 ] ] beta(W_Y,X) = [ [ 0, 1, 2 ] ] beta(W,X) dim 2 minrk 1: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 1, 0, 0, 0 ] ] X = [ [ 1, 0, 0, 0 ], [ 0, 0, 0, 1 ] ] W_Y = [ [ 0, 1 ] ] W_X = [  ] NV/X = 1 b = 1 beta(W,Y) = [ [ 1, 0, 0 ] ] beta(W_Y,X) = [ [ 0, 1, 0 ] ] beta(W,X) dim 2 minrk 1: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 1, 0, 0, 0 ] ] X = [ [ 1, 0, 0, 0 ], [ 0, 0, 1, 0 ], [ 0, 0, 0, 1 ] ] W_Y = [ [ 0, 1 ] ] W_X = [  ] NV/X = 0 b = 1 beta(W,Y) = [ [ 1, 0, 0 ] ] beta(W_Y,X) = [ [ 0, 0, 1 ], [ 0, 1, 0 ] ] beta(W,X) dim 3 minrk 1: B-pp TEST: pure point (f453_pure, f453_pure1)
+  B: Y = [ [ 1, 0, 0, 1 ] ] X = [ [ 1, 0, 0, 1 ] ] W_Y = [  ] W_X = [  ] NV/X = 1 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 1, 0 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 1, 0, 0, 1 ] ] X = [ [ 1, 0, 0, 0 ], [ 0, 0, 0, 1 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 1, 0 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-void: E would be abelian, so Y = X (rule void)
+  B: Y = [ [ 1, 0, 0, 2 ] ] X = [ [ 1, 0, 0, 2 ] ] W_Y = [  ] W_X = [  ] NV/X = 1 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 1, 0 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 1, 0, 0, 2 ] ] X = [ [ 1, 0, 0, 0 ], [ 0, 0, 0, 1 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 1, 0 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-void: E would be abelian, so Y = X (rule void)
+  B: Y = [ [ 1, 0, 1, 0 ] ] X = [ [ 1, 0, 1, 0 ] ] W_Y = [  ] W_X = [  ] NV/X = 1 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 0, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 1, 0, 1, 0 ] ] X = [ [ 1, 0, 0, 0 ], [ 0, 0, 1, 0 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 0, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-void: E would be abelian, so Y = X (rule void)
+  B: Y = [ [ 1, 0, 1, 1 ] ] X = [ [ 1, 0, 1, 1 ] ] W_Y = [  ] W_X = [  ] NV/X = 1 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 1, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 1, 0, 1, 1 ] ] X = [ [ 1, 0, 0, 0 ], [ 0, 0, 1, 1 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 1, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-void: E would be abelian, so Y = X (rule void)
+  B: Y = [ [ 1, 0, 1, 2 ] ] X = [ [ 1, 0, 1, 2 ] ] W_Y = [  ] W_X = [  ] NV/X = 1 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 1, 2 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 1, 0, 1, 2 ] ] X = [ [ 1, 0, 0, 0 ], [ 0, 0, 1, 2 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 1, 2 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-void: E would be abelian, so Y = X (rule void)
+  B: Y = [ [ 1, 0, 2, 0 ] ] X = [ [ 1, 0, 2, 0 ] ] W_Y = [  ] W_X = [  ] NV/X = 1 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 0, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 1, 0, 2, 0 ] ] X = [ [ 1, 0, 0, 0 ], [ 0, 0, 1, 0 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 0, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-void: E would be abelian, so Y = X (rule void)
+  B: Y = [ [ 1, 0, 2, 1 ] ] X = [ [ 1, 0, 2, 1 ] ] W_Y = [  ] W_X = [  ] NV/X = 1 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 1, 2 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 1, 0, 2, 1 ] ] X = [ [ 1, 0, 0, 0 ], [ 0, 0, 1, 2 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 1, 2 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-void: E would be abelian, so Y = X (rule void)
+  B: Y = [ [ 1, 0, 2, 2 ] ] X = [ [ 1, 0, 2, 2 ] ] W_Y = [  ] W_X = [  ] NV/X = 1 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 1, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 1, 0, 2, 2 ] ] X = [ [ 1, 0, 0, 0 ], [ 0, 0, 1, 1 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 1, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-void: E would be abelian, so Y = X (rule void)
+  B: Y = [ [ 1, 1, 0, 0 ] ] X = [ [ 1, 1, 0, 0 ] ] W_Y = [ [ 0, 1 ] ] W_X = [ [ 0, 1 ] ] NV/X = 2 b = 1 beta(W,Y) = [ [ 1, 1, 0 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 1 minrk 0: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 1, 1, 0, 0 ] ] X = [ [ 1, 1, 0, 0 ], [ 0, 0, 1, 0 ] ] W_Y = [ [ 0, 1 ] ] W_X = [  ] NV/X = 1 b = 1 beta(W,Y) = [ [ 1, 1, 0 ] ] beta(W_Y,X) = [ [ 0, 0, 1 ] ] beta(W,X) dim 2 minrk 1: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 1, 1, 0, 0 ] ] X = [ [ 1, 1, 0, 0 ], [ 0, 0, 1, 1 ] ] W_Y = [ [ 0, 1 ] ] W_X = [  ] NV/X = 1 b = 1 beta(W,Y) = [ [ 1, 1, 0 ] ] beta(W_Y,X) = [ [ 0, 1, 1 ] ] beta(W,X) dim 2 minrk 1: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 1, 1, 0, 0 ] ] X = [ [ 1, 1, 0, 0 ], [ 0, 0, 1, 2 ] ] W_Y = [ [ 0, 1 ] ] W_X = [  ] NV/X = 1 b = 1 beta(W,Y) = [ [ 1, 1, 0 ] ] beta(W_Y,X) = [ [ 0, 1, 2 ] ] beta(W,X) dim 2 minrk 1: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 1, 1, 0, 0 ] ] X = [ [ 1, 1, 0, 0 ], [ 0, 0, 0, 1 ] ] W_Y = [ [ 0, 1 ] ] W_X = [  ] NV/X = 1 b = 1 beta(W,Y) = [ [ 1, 1, 0 ] ] beta(W_Y,X) = [ [ 0, 1, 0 ] ] beta(W,X) dim 2 minrk 1: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 1, 1, 0, 0 ] ] X = [ [ 1, 1, 0, 0 ], [ 0, 0, 1, 0 ], [ 0, 0, 0, 1 ] ] W_Y = [ [ 0, 1 ] ] W_X = [  ] NV/X = 0 b = 1 beta(W,Y) = [ [ 1, 1, 0 ] ] beta(W_Y,X) = [ [ 0, 0, 1 ], [ 0, 1, 0 ] ] beta(W,X) dim 3 minrk 1: B-pp TEST: pure point (f453_pure, f453_pure1)
+  B: Y = [ [ 1, 1, 0, 1 ] ] X = [ [ 1, 1, 0, 1 ] ] W_Y = [  ] W_X = [  ] NV/X = 1 b = 2 beta(W,Y) = [ [ 1, 1, 0 ], [ 0, 1, 0 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 1, 1, 0, 1 ] ] X = [ [ 1, 1, 0, 0 ], [ 0, 0, 0, 1 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 1, 0 ], [ 0, 1, 0 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-void: E would be abelian, so Y = X (rule void)
+  B: Y = [ [ 1, 1, 0, 2 ] ] X = [ [ 1, 1, 0, 2 ] ] W_Y = [  ] W_X = [  ] NV/X = 1 b = 2 beta(W,Y) = [ [ 1, 1, 0 ], [ 0, 1, 0 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 1, 1, 0, 2 ] ] X = [ [ 1, 1, 0, 0 ], [ 0, 0, 0, 1 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 1, 0 ], [ 0, 1, 0 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-void: E would be abelian, so Y = X (rule void)
+  B: Y = [ [ 1, 1, 1, 0 ] ] X = [ [ 1, 1, 1, 0 ] ] W_Y = [  ] W_X = [  ] NV/X = 1 b = 2 beta(W,Y) = [ [ 1, 1, 0 ], [ 0, 0, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 1, 1, 1, 0 ] ] X = [ [ 1, 1, 0, 0 ], [ 0, 0, 1, 0 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 1, 0 ], [ 0, 0, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-void: E would be abelian, so Y = X (rule void)
+  B: Y = [ [ 1, 1, 1, 1 ] ] X = [ [ 1, 1, 1, 1 ] ] W_Y = [  ] W_X = [  ] NV/X = 1 b = 2 beta(W,Y) = [ [ 1, 1, 0 ], [ 0, 1, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 1, 1, 1, 1 ] ] X = [ [ 1, 1, 0, 0 ], [ 0, 0, 1, 1 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 1, 0 ], [ 0, 1, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-void: E would be abelian, so Y = X (rule void)
+  B: Y = [ [ 1, 1, 1, 2 ] ] X = [ [ 1, 1, 1, 2 ] ] W_Y = [  ] W_X = [  ] NV/X = 1 b = 2 beta(W,Y) = [ [ 1, 1, 0 ], [ 0, 1, 2 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 1, 1, 1, 2 ] ] X = [ [ 1, 1, 0, 0 ], [ 0, 0, 1, 2 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 1, 0 ], [ 0, 1, 2 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-void: E would be abelian, so Y = X (rule void)
+  B: Y = [ [ 1, 1, 2, 0 ] ] X = [ [ 1, 1, 2, 0 ] ] W_Y = [  ] W_X = [  ] NV/X = 1 b = 2 beta(W,Y) = [ [ 1, 1, 0 ], [ 0, 0, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 1, 1, 2, 0 ] ] X = [ [ 1, 1, 0, 0 ], [ 0, 0, 1, 0 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 1, 0 ], [ 0, 0, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-void: E would be abelian, so Y = X (rule void)
+  B: Y = [ [ 1, 1, 2, 1 ] ] X = [ [ 1, 1, 2, 1 ] ] W_Y = [  ] W_X = [  ] NV/X = 1 b = 2 beta(W,Y) = [ [ 1, 1, 0 ], [ 0, 1, 2 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 1, 1, 2, 1 ] ] X = [ [ 1, 1, 0, 0 ], [ 0, 0, 1, 2 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 1, 0 ], [ 0, 1, 2 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-void: E would be abelian, so Y = X (rule void)
+  B: Y = [ [ 1, 1, 2, 2 ] ] X = [ [ 1, 1, 2, 2 ] ] W_Y = [  ] W_X = [  ] NV/X = 1 b = 2 beta(W,Y) = [ [ 1, 1, 0 ], [ 0, 1, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 1, 1, 2, 2 ] ] X = [ [ 1, 1, 0, 0 ], [ 0, 0, 1, 1 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 1, 0 ], [ 0, 1, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-void: E would be abelian, so Y = X (rule void)
+  B: Y = [ [ 1, 2, 0, 0 ] ] X = [ [ 1, 2, 0, 0 ] ] W_Y = [ [ 0, 1 ] ] W_X = [ [ 0, 1 ] ] NV/X = 2 b = 1 beta(W,Y) = [ [ 1, 2, 0 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 1 minrk 0: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 1, 2, 0, 0 ] ] X = [ [ 1, 2, 0, 0 ], [ 0, 0, 1, 0 ] ] W_Y = [ [ 0, 1 ] ] W_X = [  ] NV/X = 1 b = 1 beta(W,Y) = [ [ 1, 2, 0 ] ] beta(W_Y,X) = [ [ 0, 0, 1 ] ] beta(W,X) dim 2 minrk 1: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 1, 2, 0, 0 ] ] X = [ [ 1, 2, 0, 0 ], [ 0, 0, 1, 1 ] ] W_Y = [ [ 0, 1 ] ] W_X = [  ] NV/X = 1 b = 1 beta(W,Y) = [ [ 1, 2, 0 ] ] beta(W_Y,X) = [ [ 0, 1, 1 ] ] beta(W,X) dim 2 minrk 1: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 1, 2, 0, 0 ] ] X = [ [ 1, 2, 0, 0 ], [ 0, 0, 1, 2 ] ] W_Y = [ [ 0, 1 ] ] W_X = [  ] NV/X = 1 b = 1 beta(W,Y) = [ [ 1, 2, 0 ] ] beta(W_Y,X) = [ [ 0, 1, 2 ] ] beta(W,X) dim 2 minrk 1: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 1, 2, 0, 0 ] ] X = [ [ 1, 2, 0, 0 ], [ 0, 0, 0, 1 ] ] W_Y = [ [ 0, 1 ] ] W_X = [  ] NV/X = 1 b = 1 beta(W,Y) = [ [ 1, 2, 0 ] ] beta(W_Y,X) = [ [ 0, 1, 0 ] ] beta(W,X) dim 2 minrk 1: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 1, 2, 0, 0 ] ] X = [ [ 1, 2, 0, 0 ], [ 0, 0, 1, 0 ], [ 0, 0, 0, 1 ] ] W_Y = [ [ 0, 1 ] ] W_X = [  ] NV/X = 0 b = 1 beta(W,Y) = [ [ 1, 2, 0 ] ] beta(W_Y,X) = [ [ 0, 0, 1 ], [ 0, 1, 0 ] ] beta(W,X) dim 3 minrk 1: B-pp TEST: pure point (f453_pure, f453_pure1)
+  B: Y = [ [ 1, 2, 0, 1 ] ] X = [ [ 1, 2, 0, 1 ] ] W_Y = [  ] W_X = [  ] NV/X = 1 b = 2 beta(W,Y) = [ [ 1, 2, 0 ], [ 0, 1, 0 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 1, 2, 0, 1 ] ] X = [ [ 1, 2, 0, 0 ], [ 0, 0, 0, 1 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 2, 0 ], [ 0, 1, 0 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-void: E would be abelian, so Y = X (rule void)
+  B: Y = [ [ 1, 2, 0, 2 ] ] X = [ [ 1, 2, 0, 2 ] ] W_Y = [  ] W_X = [  ] NV/X = 1 b = 2 beta(W,Y) = [ [ 1, 2, 0 ], [ 0, 1, 0 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 1, 2, 0, 2 ] ] X = [ [ 1, 2, 0, 0 ], [ 0, 0, 0, 1 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 2, 0 ], [ 0, 1, 0 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-void: E would be abelian, so Y = X (rule void)
+  B: Y = [ [ 1, 2, 1, 0 ] ] X = [ [ 1, 2, 1, 0 ] ] W_Y = [  ] W_X = [  ] NV/X = 1 b = 2 beta(W,Y) = [ [ 1, 2, 0 ], [ 0, 0, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 1, 2, 1, 0 ] ] X = [ [ 1, 2, 0, 0 ], [ 0, 0, 1, 0 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 2, 0 ], [ 0, 0, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-void: E would be abelian, so Y = X (rule void)
+  B: Y = [ [ 1, 2, 1, 1 ] ] X = [ [ 1, 2, 1, 1 ] ] W_Y = [  ] W_X = [  ] NV/X = 1 b = 2 beta(W,Y) = [ [ 1, 2, 0 ], [ 0, 1, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 1, 2, 1, 1 ] ] X = [ [ 1, 2, 0, 0 ], [ 0, 0, 1, 1 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 2, 0 ], [ 0, 1, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-void: E would be abelian, so Y = X (rule void)
+  B: Y = [ [ 1, 2, 1, 2 ] ] X = [ [ 1, 2, 1, 2 ] ] W_Y = [  ] W_X = [  ] NV/X = 1 b = 2 beta(W,Y) = [ [ 1, 2, 0 ], [ 0, 1, 2 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 1, 2, 1, 2 ] ] X = [ [ 1, 2, 0, 0 ], [ 0, 0, 1, 2 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 2, 0 ], [ 0, 1, 2 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-void: E would be abelian, so Y = X (rule void)
+  B: Y = [ [ 1, 2, 2, 0 ] ] X = [ [ 1, 2, 2, 0 ] ] W_Y = [  ] W_X = [  ] NV/X = 1 b = 2 beta(W,Y) = [ [ 1, 2, 0 ], [ 0, 0, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 1, 2, 2, 0 ] ] X = [ [ 1, 2, 0, 0 ], [ 0, 0, 1, 0 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 2, 0 ], [ 0, 0, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-void: E would be abelian, so Y = X (rule void)
+  B: Y = [ [ 1, 2, 2, 1 ] ] X = [ [ 1, 2, 2, 1 ] ] W_Y = [  ] W_X = [  ] NV/X = 1 b = 2 beta(W,Y) = [ [ 1, 2, 0 ], [ 0, 1, 2 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 1, 2, 2, 1 ] ] X = [ [ 1, 2, 0, 0 ], [ 0, 0, 1, 2 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 2, 0 ], [ 0, 1, 2 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-void: E would be abelian, so Y = X (rule void)
+  B: Y = [ [ 1, 2, 2, 2 ] ] X = [ [ 1, 2, 2, 2 ] ] W_Y = [  ] W_X = [  ] NV/X = 1 b = 2 beta(W,Y) = [ [ 1, 2, 0 ], [ 0, 1, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 1, 2, 2, 2 ] ] X = [ [ 1, 2, 0, 0 ], [ 0, 0, 1, 1 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 2, 0 ], [ 0, 1, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-void: E would be abelian, so Y = X (rule void)
+  B: Y = [ [ 0, 1, 0, 0 ] ] X = [ [ 0, 1, 0, 0 ] ] W_Y = [ [ 0, 1 ] ] W_X = [ [ 0, 1 ] ] NV/X = 2 b = 1 beta(W,Y) = [ [ 0, 1, 0 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 1 minrk 0: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 0, 1, 0, 0 ] ] X = [ [ 0, 1, 0, 0 ], [ 0, 0, 1, 0 ] ] W_Y = [ [ 0, 1 ] ] W_X = [  ] NV/X = 1 b = 1 beta(W,Y) = [ [ 0, 1, 0 ] ] beta(W_Y,X) = [ [ 0, 0, 1 ] ] beta(W,X) dim 2 minrk 1: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 0, 1, 0, 0 ] ] X = [ [ 0, 1, 0, 0 ], [ 0, 0, 1, 1 ] ] W_Y = [ [ 0, 1 ] ] W_X = [  ] NV/X = 1 b = 1 beta(W,Y) = [ [ 0, 1, 0 ] ] beta(W_Y,X) = [ [ 0, 1, 1 ] ] beta(W,X) dim 2 minrk 1: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 0, 1, 0, 0 ] ] X = [ [ 0, 1, 0, 0 ], [ 0, 0, 1, 2 ] ] W_Y = [ [ 0, 1 ] ] W_X = [  ] NV/X = 1 b = 1 beta(W,Y) = [ [ 0, 1, 0 ] ] beta(W_Y,X) = [ [ 0, 1, 2 ] ] beta(W,X) dim 2 minrk 1: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 0, 1, 0, 0 ] ] X = [ [ 0, 1, 0, 0 ], [ 0, 0, 0, 1 ] ] W_Y = [ [ 0, 1 ] ] W_X = [  ] NV/X = 1 b = 1 beta(W,Y) = [ [ 0, 1, 0 ] ] beta(W_Y,X) = [ [ 0, 1, 0 ] ] beta(W,X) dim 1 minrk 1: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 0, 1, 0, 0 ] ] X = [ [ 0, 1, 0, 0 ], [ 0, 0, 1, 0 ], [ 0, 0, 0, 1 ] ] W_Y = [ [ 0, 1 ] ] W_X = [  ] NV/X = 0 b = 1 beta(W,Y) = [ [ 0, 1, 0 ] ] beta(W_Y,X) = [ [ 0, 0, 1 ], [ 0, 1, 0 ] ] beta(W,X) dim 2 minrk 1: B-Mov3: beta(W, y) <= beta(W_Y, X) <= E' (rule Mov3)
+  B: Y = [ [ 0, 1, 0, 1 ] ] X = [ [ 0, 1, 0, 1 ] ] W_Y = [ [ 1, 2 ] ] W_X = [ [ 1, 2 ] ] NV/X = 2 b = 1 beta(W,Y) = [ [ 0, 1, 0 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 1 minrk 0: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 0, 1, 0, 1 ] ] X = [ [ 0, 1, 0, 0 ], [ 0, 0, 0, 1 ] ] W_Y = [ [ 1, 2 ] ] W_X = [  ] NV/X = 0 b = 1 beta(W,Y) = [ [ 0, 1, 0 ] ] beta(W_Y,X) = [ [ 0, 1, 0 ] ] beta(W,X) dim 1 minrk 1: B-Mov1: beta(W, y) = <beta(w0, x)> <= E' (rule Mov1)
+  B: Y = [ [ 0, 1, 0, 2 ] ] X = [ [ 0, 1, 0, 2 ] ] W_Y = [ [ 1, 1 ] ] W_X = [ [ 1, 1 ] ] NV/X = 2 b = 1 beta(W,Y) = [ [ 0, 1, 0 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 1 minrk 0: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 0, 1, 0, 2 ] ] X = [ [ 0, 1, 0, 0 ], [ 0, 0, 0, 1 ] ] W_Y = [ [ 1, 1 ] ] W_X = [  ] NV/X = 0 b = 1 beta(W,Y) = [ [ 0, 1, 0 ] ] beta(W_Y,X) = [ [ 0, 1, 0 ] ] beta(W,X) dim 1 minrk 1: B-Mov1: beta(W, y) = <beta(w0, x)> <= E' (rule Mov1)
+  B: Y = [ [ 0, 1, 1, 0 ] ] X = [ [ 0, 1, 1, 0 ] ] W_Y = [  ] W_X = [  ] NV/X = 1 b = 2 beta(W,Y) = [ [ 0, 1, 0 ], [ 0, 0, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 0, 1, 1, 0 ] ] X = [ [ 0, 1, 0, 0 ], [ 0, 0, 1, 0 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 0, 1, 0 ], [ 0, 0, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-void: E would be abelian, so Y = X (rule void)
+  B: Y = [ [ 0, 1, 1, 1 ] ] X = [ [ 0, 1, 1, 1 ] ] W_Y = [  ] W_X = [  ] NV/X = 1 b = 2 beta(W,Y) = [ [ 0, 1, 0 ], [ 0, 0, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 0, 1, 1, 1 ] ] X = [ [ 0, 1, 0, 0 ], [ 0, 0, 1, 1 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 0, 1, 0 ], [ 0, 0, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-void: E would be abelian, so Y = X (rule void)
+  B: Y = [ [ 0, 1, 1, 2 ] ] X = [ [ 0, 1, 1, 2 ] ] W_Y = [  ] W_X = [  ] NV/X = 1 b = 2 beta(W,Y) = [ [ 0, 1, 0 ], [ 0, 0, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 0, 1, 1, 2 ] ] X = [ [ 0, 1, 0, 0 ], [ 0, 0, 1, 2 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 0, 1, 0 ], [ 0, 0, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-void: E would be abelian, so Y = X (rule void)
+  B: Y = [ [ 0, 1, 2, 0 ] ] X = [ [ 0, 1, 2, 0 ] ] W_Y = [  ] W_X = [  ] NV/X = 1 b = 2 beta(W,Y) = [ [ 0, 1, 0 ], [ 0, 0, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 0, 1, 2, 0 ] ] X = [ [ 0, 1, 0, 0 ], [ 0, 0, 1, 0 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 0, 1, 0 ], [ 0, 0, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-void: E would be abelian, so Y = X (rule void)
+  B: Y = [ [ 0, 1, 2, 1 ] ] X = [ [ 0, 1, 2, 1 ] ] W_Y = [  ] W_X = [  ] NV/X = 1 b = 2 beta(W,Y) = [ [ 0, 1, 0 ], [ 0, 0, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 0, 1, 2, 1 ] ] X = [ [ 0, 1, 0, 0 ], [ 0, 0, 1, 2 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 0, 1, 0 ], [ 0, 0, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-void: E would be abelian, so Y = X (rule void)
+  B: Y = [ [ 0, 1, 2, 2 ] ] X = [ [ 0, 1, 2, 2 ] ] W_Y = [  ] W_X = [  ] NV/X = 1 b = 2 beta(W,Y) = [ [ 0, 1, 0 ], [ 0, 0, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 0, 1, 2, 2 ] ] X = [ [ 0, 1, 0, 0 ], [ 0, 0, 1, 1 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 0, 1, 0 ], [ 0, 0, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-void: E would be abelian, so Y = X (rule void)
+  B: Y = [ [ 0, 0, 1, 0 ] ] X = [ [ 0, 0, 1, 0 ] ] W_Y = [ [ 1, 0 ] ] W_X = [ [ 1, 0 ] ] NV/X = 2 b = 1 beta(W,Y) = [ [ 0, 0, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 1 minrk 0: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 0, 0, 1, 0 ] ] X = [ [ 1, 0, 0, 0 ], [ 0, 0, 1, 0 ] ] W_Y = [ [ 1, 0 ] ] W_X = [  ] NV/X = 1 b = 1 beta(W,Y) = [ [ 0, 0, 1 ] ] beta(W_Y,X) = [ [ 1, 0, 0 ] ] beta(W,X) dim 2 minrk 1: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 0, 0, 1, 0 ] ] X = [ [ 1, 1, 0, 0 ], [ 0, 0, 1, 0 ] ] W_Y = [ [ 1, 0 ] ] W_X = [  ] NV/X = 1 b = 1 beta(W,Y) = [ [ 0, 0, 1 ] ] beta(W_Y,X) = [ [ 1, 1, 0 ] ] beta(W,X) dim 2 minrk 1: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 0, 0, 1, 0 ] ] X = [ [ 1, 2, 0, 0 ], [ 0, 0, 1, 0 ] ] W_Y = [ [ 1, 0 ] ] W_X = [  ] NV/X = 1 b = 1 beta(W,Y) = [ [ 0, 0, 1 ] ] beta(W_Y,X) = [ [ 1, 2, 0 ] ] beta(W,X) dim 2 minrk 1: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 0, 0, 1, 0 ] ] X = [ [ 0, 1, 0, 0 ], [ 0, 0, 1, 0 ] ] W_Y = [ [ 1, 0 ] ] W_X = [  ] NV/X = 1 b = 1 beta(W,Y) = [ [ 0, 0, 1 ] ] beta(W_Y,X) = [ [ 0, 1, 0 ] ] beta(W,X) dim 2 minrk 1: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 0, 0, 1, 0 ] ] X = [ [ 1, 0, 0, 0 ], [ 0, 1, 0, 0 ], [ 0, 0, 1, 0 ] ] W_Y = [ [ 1, 0 ] ] W_X = [  ] NV/X = 0 b = 1 beta(W,Y) = [ [ 0, 0, 1 ] ] beta(W_Y,X) = [ [ 1, 0, 0 ], [ 0, 1, 0 ] ] beta(W,X) dim 3 minrk 1: B-pp TEST: pure point (f453_pure, f453_pure1)
+  B: Y = [ [ 0, 0, 1, 1 ] ] X = [ [ 0, 0, 1, 1 ] ] W_Y = [ [ 1, 0 ] ] W_X = [ [ 1, 0 ] ] NV/X = 2 b = 1 beta(W,Y) = [ [ 0, 1, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 1 minrk 0: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 0, 0, 1, 1 ] ] X = [ [ 1, 0, 0, 0 ], [ 0, 0, 1, 1 ] ] W_Y = [ [ 1, 0 ] ] W_X = [  ] NV/X = 1 b = 1 beta(W,Y) = [ [ 0, 1, 1 ] ] beta(W_Y,X) = [ [ 1, 0, 0 ] ] beta(W,X) dim 2 minrk 1: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 0, 0, 1, 1 ] ] X = [ [ 1, 1, 0, 0 ], [ 0, 0, 1, 1 ] ] W_Y = [ [ 1, 0 ] ] W_X = [  ] NV/X = 1 b = 1 beta(W,Y) = [ [ 0, 1, 1 ] ] beta(W_Y,X) = [ [ 1, 1, 0 ] ] beta(W,X) dim 2 minrk 1: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 0, 0, 1, 1 ] ] X = [ [ 1, 2, 0, 0 ], [ 0, 0, 1, 1 ] ] W_Y = [ [ 1, 0 ] ] W_X = [  ] NV/X = 1 b = 1 beta(W,Y) = [ [ 0, 1, 1 ] ] beta(W_Y,X) = [ [ 1, 2, 0 ] ] beta(W,X) dim 2 minrk 1: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 0, 0, 1, 1 ] ] X = [ [ 0, 1, 0, 0 ], [ 0, 0, 1, 1 ] ] W_Y = [ [ 1, 0 ] ] W_X = [  ] NV/X = 1 b = 1 beta(W,Y) = [ [ 0, 1, 1 ] ] beta(W_Y,X) = [ [ 0, 1, 0 ] ] beta(W,X) dim 2 minrk 1: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 0, 0, 1, 1 ] ] X = [ [ 1, 0, 0, 0 ], [ 0, 1, 0, 0 ], [ 0, 0, 1, 1 ] ] W_Y = [ [ 1, 0 ] ] W_X = [  ] NV/X = 0 b = 1 beta(W,Y) = [ [ 0, 1, 1 ] ] beta(W_Y,X) = [ [ 1, 0, 0 ], [ 0, 1, 0 ] ] beta(W,X) dim 3 minrk 1: B-pp TEST: pure point (f453_pure, f453_pure1)
+  B: Y = [ [ 0, 0, 1, 2 ] ] X = [ [ 0, 0, 1, 2 ] ] W_Y = [ [ 1, 0 ] ] W_X = [ [ 1, 0 ] ] NV/X = 2 b = 1 beta(W,Y) = [ [ 0, 1, 2 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 1 minrk 0: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 0, 0, 1, 2 ] ] X = [ [ 1, 0, 0, 0 ], [ 0, 0, 1, 2 ] ] W_Y = [ [ 1, 0 ] ] W_X = [  ] NV/X = 1 b = 1 beta(W,Y) = [ [ 0, 1, 2 ] ] beta(W_Y,X) = [ [ 1, 0, 0 ] ] beta(W,X) dim 2 minrk 1: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 0, 0, 1, 2 ] ] X = [ [ 1, 1, 0, 0 ], [ 0, 0, 1, 2 ] ] W_Y = [ [ 1, 0 ] ] W_X = [  ] NV/X = 1 b = 1 beta(W,Y) = [ [ 0, 1, 2 ] ] beta(W_Y,X) = [ [ 1, 1, 0 ] ] beta(W,X) dim 2 minrk 1: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 0, 0, 1, 2 ] ] X = [ [ 1, 2, 0, 0 ], [ 0, 0, 1, 2 ] ] W_Y = [ [ 1, 0 ] ] W_X = [  ] NV/X = 1 b = 1 beta(W,Y) = [ [ 0, 1, 2 ] ] beta(W_Y,X) = [ [ 1, 2, 0 ] ] beta(W,X) dim 2 minrk 1: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 0, 0, 1, 2 ] ] X = [ [ 0, 1, 0, 0 ], [ 0, 0, 1, 2 ] ] W_Y = [ [ 1, 0 ] ] W_X = [  ] NV/X = 1 b = 1 beta(W,Y) = [ [ 0, 1, 2 ] ] beta(W_Y,X) = [ [ 0, 1, 0 ] ] beta(W,X) dim 2 minrk 1: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 0, 0, 1, 2 ] ] X = [ [ 1, 0, 0, 0 ], [ 0, 1, 0, 0 ], [ 0, 0, 1, 2 ] ] W_Y = [ [ 1, 0 ] ] W_X = [  ] NV/X = 0 b = 1 beta(W,Y) = [ [ 0, 1, 2 ] ] beta(W_Y,X) = [ [ 1, 0, 0 ], [ 0, 1, 0 ] ] beta(W,X) dim 3 minrk 1: B-pp TEST: pure point (f453_pure, f453_pure1)
+  B: Y = [ [ 0, 0, 0, 1 ] ] X = [ [ 0, 0, 0, 1 ] ] W_Y = [ [ 1, 0 ] ] W_X = [ [ 1, 0 ] ] NV/X = 2 b = 1 beta(W,Y) = [ [ 0, 1, 0 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 1 minrk 0: B-X1: abelian, offender of order 3 from Phi against |Out_S(E)| >= 27 (rule X1)
+  B: Y = [ [ 0, 0, 0, 1 ] ] X = [ [ 1, 0, 0, 0 ], [ 0, 0, 0, 1 ] ] W_Y = [ [ 1, 0 ] ] W_X = [  ] NV/X = 1 b = 1 beta(W,Y) = [ [ 0, 1, 0 ] ] beta(W_Y,X) = [ [ 1, 0, 0 ] ] beta(W,X) dim 2 minrk 1: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 0, 0, 0, 1 ] ] X = [ [ 1, 1, 0, 0 ], [ 0, 0, 0, 1 ] ] W_Y = [ [ 1, 0 ] ] W_X = [  ] NV/X = 1 b = 1 beta(W,Y) = [ [ 0, 1, 0 ] ] beta(W_Y,X) = [ [ 1, 1, 0 ] ] beta(W,X) dim 2 minrk 1: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 0, 0, 0, 1 ] ] X = [ [ 1, 2, 0, 0 ], [ 0, 0, 0, 1 ] ] W_Y = [ [ 1, 0 ] ] W_X = [  ] NV/X = 1 b = 1 beta(W,Y) = [ [ 0, 1, 0 ] ] beta(W_Y,X) = [ [ 1, 2, 0 ] ] beta(W,X) dim 2 minrk 1: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 0, 0, 0, 1 ] ] X = [ [ 0, 1, 0, 0 ], [ 0, 0, 0, 1 ] ] W_Y = [ [ 1, 0 ] ] W_X = [  ] NV/X = 1 b = 1 beta(W,Y) = [ [ 0, 1, 0 ] ] beta(W_Y,X) = [ [ 0, 1, 0 ] ] beta(W,X) dim 1 minrk 1: B-Q: |E| = 3^6, Out_S(E) = 3^2, Lemma Q on Phi(E) <= Z(E) <= E (rule Q1)
+  B: Y = [ [ 0, 0, 0, 1 ] ] X = [ [ 1, 0, 0, 0 ], [ 0, 1, 0, 0 ], [ 0, 0, 0, 1 ] ] W_Y = [ [ 1, 0 ] ] W_X = [  ] NV/X = 0 b = 1 beta(W,Y) = [ [ 0, 1, 0 ] ] beta(W_Y,X) = [ [ 1, 0, 0 ], [ 0, 1, 0 ] ] beta(W,X) dim 2 minrk 1: B-Mov3: beta(W, y) <= beta(W_Y, X) <= E' (rule Mov3)
+  B: Y = [ [ 1, 0, 0, 0 ], [ 0, 0, 1, 0 ] ] X = [ [ 1, 0, 0, 0 ], [ 0, 0, 1, 0 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 0, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-H2: offender Out_S(E) = Phi E/E of order 9, some w with |[E, w]| = 3 (rule H2)
+  B: Y = [ [ 1, 0, 0, 0 ], [ 0, 0, 1, 1 ] ] X = [ [ 1, 0, 0, 0 ], [ 0, 0, 1, 1 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 1, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-H2: offender Out_S(E) = Phi E/E of order 9, some w with |[E, w]| = 3 (rule H2)
+  B: Y = [ [ 1, 0, 0, 0 ], [ 0, 0, 1, 2 ] ] X = [ [ 1, 0, 0, 0 ], [ 0, 0, 1, 2 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 1, 2 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-H2: offender Out_S(E) = Phi E/E of order 9, some w with |[E, w]| = 3 (rule H2)
+  B: Y = [ [ 1, 1, 0, 0 ], [ 0, 0, 1, 0 ] ] X = [ [ 1, 1, 0, 0 ], [ 0, 0, 1, 0 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 1, 0 ], [ 0, 0, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-H2: offender Out_S(E) = Phi E/E of order 9, some w with |[E, w]| = 3 (rule H2)
+  B: Y = [ [ 1, 1, 0, 0 ], [ 0, 0, 1, 1 ] ] X = [ [ 1, 1, 0, 0 ], [ 0, 0, 1, 1 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 1, 0 ], [ 0, 1, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-H2: offender Out_S(E) = Phi E/E of order 9, some w with |[E, w]| = 3 (rule H2)
+  B: Y = [ [ 1, 1, 0, 0 ], [ 0, 0, 1, 2 ] ] X = [ [ 1, 1, 0, 0 ], [ 0, 0, 1, 2 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 1, 0 ], [ 0, 1, 2 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-H2: offender Out_S(E) = Phi E/E of order 9, some w with |[E, w]| = 3 (rule H2)
+  B: Y = [ [ 1, 2, 0, 0 ], [ 0, 0, 1, 0 ] ] X = [ [ 1, 2, 0, 0 ], [ 0, 0, 1, 0 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 2, 0 ], [ 0, 0, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-H2: offender Out_S(E) = Phi E/E of order 9, some w with |[E, w]| = 3 (rule H2)
+  B: Y = [ [ 1, 2, 0, 0 ], [ 0, 0, 1, 1 ] ] X = [ [ 1, 2, 0, 0 ], [ 0, 0, 1, 1 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 2, 0 ], [ 0, 1, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-H2: offender Out_S(E) = Phi E/E of order 9, some w with |[E, w]| = 3 (rule H2)
+  B: Y = [ [ 1, 2, 0, 0 ], [ 0, 0, 1, 2 ] ] X = [ [ 1, 2, 0, 0 ], [ 0, 0, 1, 2 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 2, 0 ], [ 0, 1, 2 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-H2: offender Out_S(E) = Phi E/E of order 9, some w with |[E, w]| = 3 (rule H2)
+  B: Y = [ [ 1, 0, 0, 0 ], [ 0, 0, 0, 1 ] ] X = [ [ 1, 0, 0, 0 ], [ 0, 0, 0, 1 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 0, 0 ], [ 0, 1, 0 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-H2: offender Out_S(E) = Phi E/E of order 9, some w with |[E, w]| = 3 (rule H2)
+  B: Y = [ [ 1, 1, 0, 0 ], [ 0, 0, 0, 1 ] ] X = [ [ 1, 1, 0, 0 ], [ 0, 0, 0, 1 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 1, 0 ], [ 0, 1, 0 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-H2: offender Out_S(E) = Phi E/E of order 9, some w with |[E, w]| = 3 (rule H2)
+  B: Y = [ [ 1, 2, 0, 0 ], [ 0, 0, 0, 1 ] ] X = [ [ 1, 2, 0, 0 ], [ 0, 0, 0, 1 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 1, 2, 0 ], [ 0, 1, 0 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-H2: offender Out_S(E) = Phi E/E of order 9, some w with |[E, w]| = 3 (rule H2)
+  B: Y = [ [ 0, 1, 0, 0 ], [ 0, 0, 1, 0 ] ] X = [ [ 0, 1, 0, 0 ], [ 0, 0, 1, 0 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 0, 1, 0 ], [ 0, 0, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-H2: offender Out_S(E) = Phi E/E of order 9, some w with |[E, w]| = 3 (rule H2)
+  B: Y = [ [ 0, 1, 0, 0 ], [ 0, 0, 1, 1 ] ] X = [ [ 0, 1, 0, 0 ], [ 0, 0, 1, 1 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 0, 1, 0 ], [ 0, 0, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-H2: offender Out_S(E) = Phi E/E of order 9, some w with |[E, w]| = 3 (rule H2)
+  B: Y = [ [ 0, 1, 0, 0 ], [ 0, 0, 1, 2 ] ] X = [ [ 0, 1, 0, 0 ], [ 0, 0, 1, 2 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 0, 1, 0 ], [ 0, 0, 1 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 2 minrk 1: B-H2: offender Out_S(E) = Phi E/E of order 9, some w with |[E, w]| = 3 (rule H2)
+  B: Y = [ [ 0, 1, 0, 0 ], [ 0, 0, 0, 1 ] ] X = [ [ 0, 1, 0, 0 ], [ 0, 0, 0, 1 ] ] W_Y = [  ] W_X = [  ] NV/X = 0 b = 2 beta(W,Y) = [ [ 0, 1, 0 ] ] beta(W_Y,X) = [  ] beta(W,X) dim 1 minrk 1: B-H2: offender Out_S(E) = Phi E/E of order 9, some w with |[E, w]| = 3 (rule H2)
+  summary: rec(
+("A0: E = Phi,") := 1,
+("A1: E/Phi(E)") := 10,
+("A2: Lemma Q ") := 2,
+("B-H2: offend") := 16,
+("B-Mov1: beta") := 2,
+("B-Mov3: beta") := 2,
+("B-Q: |E| = 3") := 32,
+("B-X1: abelia") := 40,
+("B-pp TEST: p") := 6,
+("B-void: E wo") := 30 )

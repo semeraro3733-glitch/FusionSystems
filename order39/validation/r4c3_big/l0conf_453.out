@@ -1,0 +1,49 @@
+    B := List( [ 1, 2 ], k -> List( [ 1 .. 4 ], i -> D.BETA[k][i] * One( F3 ) \
+* P{[ 1 .. 4 ]} ) );
+    beta := function( w, v ) return Sum( [ 1, 2 ], k -> Sum( [ 1 .. 4 ], i -> \
+w[k] * v[i] * B[k][i] ) ); end;
+    WX := XX -> Subspace( Wsp, NullspaceMat( TransposedMat( Concatenation( Lis\
+t( Basis( XX ), x -> List( Basis( Wsp ), w -> beta( w, x ) ) ) ) ) ) );
+        M := List( bw, w -> Concatenation( List( bx, x -> beta( w, x ) ) ) ); \
+  # rows: w-basis, columns: conditions
+    V0 := Filtered( Elements( Vsp ), v -> not IsZero( v ) and Dimension( WX( S\
+ubspace( Vsp, [ v ] ) ) ) = 2 );
+        for XX in Filtered( Concatenation( List( [ dy .. Dimension( C ) ], k -\
+> AsList( Subspaces( C, k ) ) ) ), XX -> IsSubset( XX, YY ) ) do
+            NV := Subspace( Vsp, List( NullspaceMat( List( Basis( Vsp ), v -> \
+== 453 node of length 8, P_N = [ [ 0, 0, 0 ], [ 1, 0, 0 ], [ 0, 1, 0 ], 
+  [ 0, 0, 1 ] ], G1' fails on 1 points
+  A2: X = [ [ 1, 0, 0, 0 ], [ 0, 1, 0, 0 ] ] dim W_X = 1, f(X,X) dim 1
+  A2: X = [ [ 1, 0, 0, 0 ], [ 0, 0, 1, 0 ] ] dim W_X = 1, f(X,X) dim 0
+  A2: X = [ [ 1, 0, 0, 0 ], [ 0, 0, 1, 1 ] ] dim W_X = 1, f(X,X) dim 0
+  A2: X = [ [ 1, 0, 0, 0 ], [ 0, 0, 1, 2 ] ] dim W_X = 1, f(X,X) dim 0
+  A2: X = [ [ 1, 0, 0, 1 ], [ 0, 0, 1, 0 ] ] dim W_X = 1, f(X,X) dim 1
+  A2: X = [ [ 1, 0, 0, 1 ], [ 0, 0, 1, 1 ] ] dim W_X = 1, f(X,X) dim 1
+  A2: X = [ [ 1, 0, 0, 1 ], [ 0, 0, 1, 2 ] ] dim W_X = 1, f(X,X) dim 1
+  A2: X = [ [ 1, 0, 0, 2 ], [ 0, 0, 1, 0 ] ] dim W_X = 1, f(X,X) dim 1
+  A2: X = [ [ 1, 0, 0, 2 ], [ 0, 0, 1, 1 ] ] dim W_X = 1, f(X,X) dim 1
+  A2: X = [ [ 1, 0, 0, 2 ], [ 0, 0, 1, 2 ] ] dim W_X = 1, f(X,X) dim 1
+  A2: X = [ [ 1, 0, 0, 0 ], [ 0, 0, 0, 1 ] ] dim W_X = 1, f(X,X) dim 0
+  A2: X = [ [ 1, 0, 1, 0 ], [ 0, 0, 0, 1 ] ] dim W_X = 1, f(X,X) dim 1
+  A2: X = [ [ 1, 0, 2, 0 ], [ 0, 0, 0, 1 ] ] dim W_X = 1, f(X,X) dim 1
+  A2: X = [ [ 0, 0, 1, 0 ], [ 0, 0, 0, 1 ] ] dim W_X = 1, f(X,X) dim 1
+  A3: X = [ [ 1, 0, 0, 0 ], [ 0, 0, 1, 0 ], [ 0, 0, 0, 1 ] ] dim W_X = 
+1, f(X,X) dim 1
+  B: rec(
+  dimY1_dimX2_b1_NVoverX1_dimCVY2_minrkbetaY0 := 8,
+  dimY1_dimX2_b1_NVoverX1_dimCVY3_minrkbetaY0 := 4,
+  dimY1_dimX2_b1_NVoverX1_dimCVY3_minrkbetaY1 := 24,
+  dimY1_dimX2_b2_NVoverX0_dimCVY2_minrkbetaY1 := 24,
+  dimY1_dimX3_b1_NVoverX0_dimCVY3_minrkbetaY1 := 7,
+  dimY2_dimX2_b1_NVoverX1_dimCVY2_minrkbetaY0 := 4,
+  dimY2_dimX2_b2_NVoverX0_dimCVY2_minrkbetaY1 := 12 )
+== 453 node of length 32, P_N = [ [ 1, 0, 0 ], [ 0, 1, 0 ], [ 0, 0, 1 ], 
+  [ 0, 1, 0 ] ], G1' fails on 0 points
+  A2: X = [ [ 1, 0, 0, 0 ], [ 0, 1, 0, 0 ] ] dim W_X = 1, f(X,X) dim 1
+  A2: X = [ [ 0, 0, 1, 0 ], [ 0, 0, 0, 1 ] ] dim W_X = 1, f(X,X) dim 1
+  B: rec(
+  dimY1_dimX2_b1_NVoverX0_dimCVY2_minrkbetaY1 := 2,
+  dimY1_dimX2_b1_NVoverX1_dimCVY3_minrkbetaY1 := 32,
+  dimY1_dimX2_b2_NVoverX0_dimCVY2_minrkbetaY1 := 30,
+  dimY1_dimX3_b1_NVoverX0_dimCVY3_minrkbetaY1 := 8,
+  dimY2_dimX2_b2_NVoverX0_dimCVY2_minrkbetaY1 := 16 )
