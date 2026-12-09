@@ -1,0 +1,3 @@
+6561#278274: m = 10, n = 4, F = 6, KER3 = 1, K3P = 1, 8 nodes, expected 131 orbits
+6561#278274 nodes 1..8: orbits 131, points mod T 378, aut3 99, trivial on Z (not aut3) 20; tested 131 (aut3 99): complete in tier 1 127, residual 4 (aut3 0), 66.4 distinct candidates per U (70.7 repeats), 12.5 us per U; reasons Udrop 985 Ucert 4932 verb 54 Mov1 42 GC3t 10 GCo 2123 X2d 32 kO1F 104 kQ 405 res 8 (0.0 s)
+COUNT OK: all 8 nodes, 131 orbits, expected 131

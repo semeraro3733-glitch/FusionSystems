@@ -1,0 +1,36 @@
+known.1: survive, 5 candidates [ 6561, 6561, 6561, 2187, 2187 ]; 3 systems, 10 essentials, 0 not among the candidates; 5173 ms
+known.2: survive, 5 candidates [ 6561, 6561, 6561, 6561, 6561 ]; 6 systems, 22 essentials, 0 not among the candidates; 4360 ms
+known.3: survive, 28 candidates [ 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729 ]; 2 systems, 3 essentials, 0 not among the candidates; 6084 ms
+known.5: survive, 54 candidates [ 2187, 2187, 2187, 2187, 2187, 2187, 2187, 2187, 2187, 2187, 6561, 6561, 6561, 6561, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729 ]; 32 systems, 84 essentials, 0 not among the candidates; 10632 ms
+known.6: survive, 124 candidates [ 6561, 6561, 6561, 6561, 6561, 6561, 6561, 6561, 2187, 2187, 2187, 2187, 2187, 2187, 2187, 2187, 2187, 2187, 2187, 2187, 2187, 2187, 2187, 2187, 6561, 6561, 6561, 6561, 2187, 2187, 2187, 2187, 2187, 2187, 2187, 2187, 2187, 2187, 2187, 2187, 2187, 2187, 2187, 2187, 2187, 2187, 2187, 2187, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 2187, 2187, 2187, 2187, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 2187, 2187, 2187, 2187, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 2187, 2187, 2187, 2187, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729 ]; 100 systems, 304 essentials, 0 not among the candidates; 33064 ms
+r2c8.3: survive, 7 candidates [ 6561, 27, 27, 27, 9, 9, 9 ]; 7 systems, 15 essentials, 0 not among the candidates; 4250 ms
+r3c4.116444: not stored here
+r3c4.124374: not stored here
+r3c5.115488: survive, 2 candidates [ 6561, 729 ]; 4 systems, 8 essentials, 0 not among the candidates; 1139 ms
+r3c5.39817: survive, 5 candidates [ 6561, 6561, 6561, 6561, 6561 ]; 6 systems, 22 essentials, 0 not among the candidates; 2882 ms
+r3c5.61011: survive, 5 candidates [ 6561, 6561, 6561, 2187, 2187 ]; 3 systems, 10 essentials, 0 not among the candidates; 4826 ms
+r4c4.6980491: not stored here
+r4c4.6981759: not stored here
+r4c4.6984357: not stored here
+r4c5.23618: survive, 10 candidates [ 6561, 6561, 6561, 6561, 729, 729, 729, 243, 243, 243 ]; 34 systems, 104 essentials, 0 not among the candidates; 4482 ms
+r4c5.23620: survive, 6 candidates [ 6561, 6561, 6561, 6561, 729, 243 ]; 10 systems, 24 essentials, 0 not among the candidates; 3837 ms
+r4c5.23622: survive, 6 candidates [ 6561, 6561, 6561, 6561, 729, 243 ]; 10 systems, 24 essentials, 0 not among the candidates; 3173 ms
+r4c5.23638: survive, 6 candidates [ 6561, 6561, 6561, 6561, 729, 243 ]; 4 systems, 10 essentials, 0 not among the candidates; 3362 ms
+r4c5.23640: survive, 8 candidates [ 6561, 6561, 6561, 6561, 729, 729, 243, 243 ]; 12 systems, 34 essentials, 0 not among the candidates; 3914 ms
+r6c3.52310: survive, 7 candidates [ 6561, 6561, 6561, 6561, 6561, 6561, 2187 ]; 20 systems, 68 essentials, 0 not among the candidates; 13193 ms
+# groups with an error: 0; essentials checked: 742
+# LZ rec(
+  auts := 95,
+  e34 := 30,
+  groups := 15,
+  lazy := 0,
+  p32 := 16,
+  pointcalls := 6,
+  pointms := 15,
+  points := 0,
+  pointsverified := 0,
+  sizehits := 78,
+  skipped := 0,
+  tab := 2,
+  transported := 78,
+  verified := 0 )
