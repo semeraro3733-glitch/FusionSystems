@@ -241,8 +241,10 @@ if [ -f work/run9all_active ] && ! pgrep -f 'c3gen/run9al[l].sh' > /dev/null; th
   # (from 9 December 2026, 04:00 UTC) two lanes on parents9_here.txt (the parents left for this session; the r5c3
   # parents of parents9_A.txt are offered to helper A), each in a scheduler autogroup of its own: in the autogroup of
   # this script their GAP and enum9 processes (nice 10) got about 2% of a core each
+  # (from 9 December 2026, 05:00 UTC) first the r3c3 parents 2187#399-408 (parents9_r3c3.txt), whose Stage 1a units
+  # 309-321 are skipped (data/stage1a/r3c3_skip.txt)
   for k in 1 2; do
-    nohup setsid sh -c 'echo 0 > /proc/self/autogroup 2>/dev/null; exec sh validation/c3gen/run9all.sh validation/c3gen/parents9_here.txt x' \
+    nohup setsid sh -c 'echo 0 > /proc/self/autogroup 2>/dev/null; sh validation/c3gen/run9all.sh validation/c3gen/parents9_r3c3.txt x; exec sh validation/c3gen/run9all.sh validation/c3gen/parents9_here.txt x' \
         > /dev/null 2>&1 < /dev/null &
     sleep 2
   done
