@@ -1,7 +1,8 @@
 #############################################################################
 ##
-##  stage1a_lazy.g   FS38_Cheap in two passes: rule (R3) before the automorphism step, and |Aut(E)| by the
-##                   presentation of E (9 December 2026).
+##  stage1a_lazy.g   FS38_Cheap in two passes: rule (R3) before the automorphism step, |Aut(E)| by the
+##                   presentation of E, and Aut(E) carried over between candidates with the same presentation
+##                   (9 December 2026).
 ##
 ##  FS38_Cheap (../order38/scripts/reduce.g) takes the candidates E of a group S one after the other through the cheap
 ##  tests (type, Frattini index, faithful action, classes, order tests, stability kernel, the further radical test) and
@@ -35,16 +36,34 @@
 ##  with a known presentation use the stored order instead of autpgrp; Aut(E) itself is computed when the radical test
 ##  needs it (and its order compared with the stored one).  FS38_AutSizeCache serves |E| <= 3^6 as before.
 ##
-##  FS39_LZ_SIZES := false switches the store off.  Reading this file installs FS39_CheapLazy as FS39_CheapPlain, the
-##  function that FS38_Cheap calls through the (R3a) wrapper of scripts/r3a_rule.g (so the R3a check stays); the
-##  function of reduce.g stays available as FS39_CheapLazyOrig.  Use it with FS39_CHAIN_CACHE = false if
-##  scripts/stage1a_cache.g is read (its chain cache computes Aut(E) of every new candidate in pass 1).
+##  Transport (FS39_LZ_TRANSPORT, from 9 December 2026, about 11:00 UTC): for |E| > 3^6, Aut(E) itself is carried over
+##  from the first candidate with the same key (in the same GAP process).  Two candidates E, E' with the same key have
+##  the same pc presentation, so c_i -> c'_i (c, c' their canonical pcgs) is an isomorphism phi: E -> E', and the
+##  automorphisms of E' are the maps phi^-1 alpha phi (maps on the right), alpha in Aut(E).  The store keeps |Aut(E)|,
+##  glOrder, agOrder and, for each generator alpha in glAutos and agAutos of the record of autpgrp, the exponent vectors
+##  of alpha(c_i) with respect to c; the record for E' has as generators the automorphisms that map c'_i to the
+##  elements with these exponent vectors with respect to c'.  These generate Aut(E'), and the tests use only the
+##  generators glAutos and agAutos (the radical test, (R3'), the prefilter of Stage 1b) and the orders, so the decisions
+##  and lines are those of autpgrp (validation/stage1a_lazy/README.md, "Aut(E) carried over").  FS39_LZ_TVERIFY := true
+##  computes Aut(E) by autpgrp as well and compares (an error if the orders, the images in GL(E/Phi(E)) or the
+##  automorphism property differ).  A record marked "deferred" (scripts/cheap_defer.g) is not stored, and nothing is
+##  carried over once AutomorphismGroupPGroup is no longer the function it was when this file was read.
+##
+##  FS39_LZ_SIZES := false switches the store of orders off, FS39_LZ_TRANSPORT := false the transport.  Reading this
+##  file installs FS39_CheapLazy as FS39_CheapPlain, the function that FS38_Cheap calls through the (R3a) wrapper of
+##  scripts/r3a_rule.g (so the R3a check stays); the function of reduce.g stays available as FS39_CheapLazyOrig.  Use
+##  it with FS39_CHAIN_CACHE = false if scripts/stage1a_cache.g is read (its chain cache computes Aut(E) of every new
+##  candidate in pass 1).
 ##
 if not IsBound( FS39_LZ_SIZES ) then FS39_LZ_SIZES := true; fi;
+if not IsBound( FS39_LZ_TRANSPORT ) then FS39_LZ_TRANSPORT := true; fi;
+if not IsBound( FS39_LZ_TVERIFY ) then FS39_LZ_TVERIFY := false; fi;
 FS39_LZ_MAX := 20000;
+FS39_LZ_DMAX := 4000;
 FS39_LZ_PRIME := 1152921504606846883;     # a prime below 2^60
 FS39_LZ_Store := rec(); FS39_LZ_N := 0;
-FS39_LZ_Counts := rec( groups := 0, lazy := 0, skipped := 0, sizehits := 0, auts := 0 );
+FS39_LZ_DStore := rec(); FS39_LZ_DN := 0;
+FS39_LZ_Counts := rec( groups := 0, lazy := 0, skipped := 0, sizehits := 0, auts := 0, transported := 0, verified := 0 );
 FS39_LZ_Get := function( h, key )
     local e;
     if not IsBound( FS39_LZ_Store.( h ) ) then return fail; fi;
@@ -59,6 +78,89 @@ FS39_LZ_Record := function( h, key, v )
     Add( FS39_LZ_Store.( h ), [ key, v ] );
     FS39_LZ_N := FS39_LZ_N + 1;
 end;
+FS39_LZ_DGet := function( h, key )
+    local e;
+    if not IsBound( FS39_LZ_DStore.( h ) ) then return fail; fi;
+    for e in FS39_LZ_DStore.( h ) do
+        if e[1] = key then return e[2]; fi;
+    od;
+    return fail;
+end;
+FS39_LZ_DRecord := function( h, key, v )
+    if FS39_LZ_DN >= FS39_LZ_DMAX then FS39_LZ_DStore := rec(); FS39_LZ_DN := 0; fi;
+    if not IsBound( FS39_LZ_DStore.( h ) ) then FS39_LZ_DStore.( h ) := []; fi;
+    Add( FS39_LZ_DStore.( h ), [ key, v ] );
+    FS39_LZ_DN := FS39_LZ_DN + 1;
+end;
+
+# (transport, from 9 December 2026) Aut(E) carried over from an earlier candidate with the same presentation
+# (validation/stage1a_cache/aut_transport_draft.g).  Two candidates E, E' with the same key (order and CodePcgs of the
+# canonical pcgs c, c') have the same pc presentation, so c_i -> c'_i is an isomorphism phi: E -> E' and
+# Aut(E') = phi^-1 Aut(E) phi.  The data of a record a = AutomorphismGroupPGroup( E ): |Aut(E)|, glOrder, agOrder and,
+# for each generator alpha in glAutos and agAutos, the exponent vectors of alpha(c_i) with respect to c.
+FS39_LZ_AutData := function( a, c )
+    local ims;
+    ims := alpha -> List( c, x -> ExponentsOfPcElement( c, ImagesRepresentative( alpha, x ) ) );
+    return rec( size := a.size, glOrder := a.glOrder, agOrder := a.agOrder,
+                gl := List( a.glAutos, ims ), ag := List( a.agAutos, ims ) );
+end;
+# the record for E' (canonical pcgs c') from the data: the automorphisms c'_i -> phi(alpha(c_i)), built as autpgrp
+# builds its automorphisms (GroupHomomorphismByImagesNC on a pcgs, marked bijective); they generate Aut(E'), and the
+# tests use only the generators glAutos, agAutos (radical test, (R3'), the prefilter of Stage 1b) and the order
+FS39_LZ_AutRecord := function( E, c, d )
+    local auto;
+    auto := function( v )
+        local f;
+        f := GroupHomomorphismByImagesNC( E, E, AsList( c ), List( v, e -> PcElementByExponentsNC( c, e ) ) );
+        SetIsBijective( f, true );
+        return f;
+    end;
+    return rec( glAutos := List( d.gl, auto ), glOrder := d.glOrder, agAutos := List( d.ag, auto ), agOrder := d.agOrder,
+                one := IdentityMapping( E ), group := E, size := d.size, transported := true );
+end;
+# (verification only) the image of the group generated by the automorphisms of a record in GL(E/Phi(E)), and whether
+# c_i -> the elements with the exponent vectors v is an automorphism of E
+FS39_LZ_AutMats := function( E, a )
+    local pcgsQ, one;
+    pcgsQ := ModuloPcgs( E, FrattiniSubgroup( E ) );
+    one := IdentityMat( Length( pcgsQ ), GF( 3 ) );
+    return Group( List( Concatenation( a.glAutos, a.agAutos ), aut -> FS38_FrattiniMatrix( pcgsQ, g -> ImagesRepresentative( aut, g ) ) ), one );
+end;
+FS39_LZ_IsAuto := function( E, c, v )
+    local f;
+    f := GroupHomomorphismByImages( E, E, AsList( c ), List( v, e -> PcElementByExponentsNC( c, e ) ) );
+    return f <> fail and Size( Image( f ) ) = Size( E );
+end;
+# the function AutomorphismGroupPGroup when this file is read: if it is replaced later (e.g. by the deferring wrapper
+# of scripts/cheap_defer.g), Aut(E) is not carried over, so that the outcome stays that of the replacement
+FS39_LZ_AutFunc := AutomorphismGroupPGroup;
+# Aut(E) of a candidate of order > 3^6 with canonical pcgs c, key key1 and hash h: carried over, or by autpgrp (and
+# then its data stored)
+FS39_LZ_Aut := function( E, c, key1, h )
+    local d, a, b;
+    if not FS39_LZ_TRANSPORT or h = fail or not IsIdenticalObj( AutomorphismGroupPGroup, FS39_LZ_AutFunc ) then
+        FS39_LZ_Counts.auts := FS39_LZ_Counts.auts + 1;
+        return AutomorphismGroupPGroup( E );
+    fi;
+    d := FS39_LZ_DGet( h, key1 );
+    if d <> fail then
+        a := FS39_LZ_AutRecord( E, c, d );
+        FS39_LZ_Counts.transported := FS39_LZ_Counts.transported + 1;
+        if FS39_LZ_TVERIFY then
+            b := AutomorphismGroupPGroup( E );
+            if b.size <> a.size or FS39_LZ_AutMats( E, a ) <> FS39_LZ_AutMats( E, b )
+               or not ForAll( Concatenation( d.gl, d.ag ), v -> FS39_LZ_IsAuto( E, c, v ) ) then
+                Error( "FS39_LZ_Aut: the automorphism group carried over differs" );
+            fi;
+            FS39_LZ_Counts.verified := FS39_LZ_Counts.verified + 1;
+        fi;
+        return a;
+    fi;
+    a := AutomorphismGroupPGroup( E );
+    FS39_LZ_Counts.auts := FS39_LZ_Counts.auts + 1;
+    if not IsBound( a.deferred ) then FS39_LZ_DRecord( h, key1, FS39_LZ_AutData( a, c ) ); fi;
+    return a;
+end;
 
 # the automorphism step of FS38_Cheap for a waiting candidate p (a record of pass 1); sets p.dec (true: kept, with
 # the record p.kept as FS38_Cheap makes it) and returns it
@@ -66,22 +168,28 @@ FS39_LZ_Decide := function( p, fp )
     local E, a, asize, c, key1, h, rt, t;
     if p.dec <> fail then return p.dec; fi;
     t := Runtime();
-    E := p.E; a := fail; asize := p.asize; h := fail; key1 := fail;
+    E := p.E; a := fail; asize := p.asize; h := fail; key1 := fail; c := fail;
+    if Size( E ) > 729 and ( FS39_LZ_SIZES or FS39_LZ_TRANSPORT ) then
+        c := CanonicalPcgs( InducedPcgs( fp, E ) );
+        key1 := [ Size( E ), CodePcgs( c ) ];
+        h := Concatenation( "a", String( Size( E ) ), "_", String( key1[2] mod FS39_LZ_PRIME ) );
+    fi;
     if asize = fail then
-        if Size( E ) > 729 and FS39_LZ_SIZES then
-            c := CanonicalPcgs( InducedPcgs( fp, E ) );
-            key1 := [ Size( E ), CodePcgs( c ) ];
-            h := Concatenation( "a", String( Size( E ) ), "_", String( key1[2] mod FS39_LZ_PRIME ) );
+        if h <> fail and FS39_LZ_SIZES then
             asize := FS39_LZ_Get( h, key1 );
             if asize <> fail then FS39_LZ_Counts.sizehits := FS39_LZ_Counts.sizehits + 1; fi;
         fi;
         if asize = fail then
-            a := AutomorphismGroupPGroup( E );
+            if Size( E ) > 729 then
+                a := FS39_LZ_Aut( E, c, key1, h );
+            else
+                a := AutomorphismGroupPGroup( E );
+                FS39_LZ_Counts.auts := FS39_LZ_Counts.auts + 1;
+            fi;
             asize := a.size;
-            FS39_LZ_Counts.auts := FS39_LZ_Counts.auts + 1;
             if Size( E ) <= 729 then
                 FS38_AutSizeCache.( p.idkey ) := asize;
-            elif h <> fail and not IsBound( a.deferred ) then
+            elif h <> fail and FS39_LZ_SIZES and not IsBound( a.deferred ) then
                 FS39_LZ_Record( h, key1, asize );
             fi;
         fi;
@@ -91,9 +199,14 @@ FS39_LZ_Decide := function( p, fp )
     if asize mod FS38_RequiredDivisor( p.type ) <> 0 then p.dec := false; return false; fi;
     FS38_Counts.aut := FS38_Counts.aut + 1;
     if a = fail then
-        a := AutomorphismGroupPGroup( E );
-        FS39_LZ_Counts.auts := FS39_LZ_Counts.auts + 1;
+        if Size( E ) > 729 then
+            a := FS39_LZ_Aut( E, c, key1, h );
+        else
+            a := AutomorphismGroupPGroup( E );
+            FS39_LZ_Counts.auts := FS39_LZ_Counts.auts + 1;
+        fi;
         if a.size <> asize then Error( "FS39_LZ_Decide: |Aut(E)| differs from the stored order" ); fi;
+        FS38_Timers.aut := FS38_Timers.aut + Runtime() - t; t := Runtime();
     fi;
     rt := FS38_RadicalTestGL( E, p.N, p.Phi, a );
     if not rt[1] then FS38_Timers.radical := FS38_Timers.radical + Runtime() - t; p.dec := false; return false; fi;

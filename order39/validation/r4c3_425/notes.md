@@ -346,6 +346,13 @@ survivors have the same lines.  A rejection by (R3) found before the automorphis
 essential subgroup".  On 180 groups of units 95, 40 and 101 the time went from 517 s to 370 s
 (`validation/stage1a_lazy/README.md`).  Units started before 10:40 UTC finish with the old code.
 
+**Aut(E) carried over (9 December 2026, 10:57 UTC).**  From then on `scripts/stage1a_lazy.g` also carries Aut(E)
+over from the first candidate with the same presentation in the GAP process (FS39_LZ_TRANSPORT): the isomorphism
+between the canonical pcgs maps the generators of Aut(E) to generators of Aut(E').  The decisions and lines are the
+same; on unit 40 (60 survivors) all 122 automorphism groups carried over agreed with autpgrp.  Unit 102 (308 of 3000
+groups done) was stopped at 10:49 UTC and resumes with the new code after unit 104
+(`validation/stage1a_lazy/README.md`, "Aut(E) carried over").
+
 ## The parent
 Q = SmallGroup(729, 425) (checked in GAP, `q425.g`): exponent 3, class 2, rank 4, |Q'| = |Phi(Q)| = 9,
 |Z(Q)| = 27, |Aut(Q)| = 2^6 3^14. Of the 40 maximal subgroups exactly one is abelian, and it is elementary abelian; of
