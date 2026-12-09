@@ -275,3 +275,4 @@
 6864 531441 ok 0 32
 6875 531441 ok 0 28
 # restarted by scripts/restart.sh 03:22
+# lanes restarted at 04:00 on parents9_here.txt (9135 and the 12 r4c3 parents left), each in its own scheduler autogroup; the 15 r5c3 parents left (parents9_A.txt) are offered to helper A

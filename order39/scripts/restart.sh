@@ -178,7 +178,9 @@ fi
 if [ -f work/p9/active ] && ! pgrep -f 'c3gen/run9[s].sh' > /dev/null; then
   for d in work/p9/locks/u*; do [ -d "$d" ] || continue; i=${d##*/u}; [ -f "data/stage1a/p9/u$i.txt.gz" ] || rmdir "$d"; done
   W9=$(cat work/p9/workers 2>/dev/null); W9=${W9:-1}
-  nohup sh validation/c3gen/run9s.sh "$W9" > /dev/null 2>&1 < /dev/null &
+  # (9 December 2026) the runner shells at nice -10, so that their GAP processes ("nice -n 10") run at nice 0: at nice 10
+  # they got about 2% of a core each in the autogroup of this script, against about 19% for the processes at nice 0
+  nohup nice -n -10 sh validation/c3gen/run9s.sh "$W9" > /dev/null 2>&1 < /dev/null &
   echo "restarted the p9 units with $W9 worker(s) (validation/c3gen/run9s.sh)"
 fi
 if [ -f work/p9/active ] && ! pgrep -f 'helper_follow.sh p9$' > /dev/null; then
@@ -207,7 +209,8 @@ if [ -f validation/c3p3/run3lane.sh ] && ! pgrep -f 'c3p3/run3lan[e].sh' > /dev/
   for L in parents3_all.txt:8 parents3_all.txt:8 parents3_r4c3_C.txt:16; do
     f=${L%%:*}; k=${L##*:}
     [ -f "validation/c3p3/$f" ] || continue
-    nohup sh validation/c3p3/run3lane.sh "validation/c3p3/$f" x 3g "$k" > /dev/null 2>&1 < /dev/null &
+    # (9 December 2026) at nice -10, so that the GAP and enum3 processes of the lane ("nice -n 10") run at nice 0
+    nohup nice -n -10 sh validation/c3p3/run3lane.sh "validation/c3p3/$f" x 3g "$k" > /dev/null 2>&1 < /dev/null &
     sleep 3
   done
   echo "restarted the c3p3 lanes (validation/c3p3/run3lane.sh)"
@@ -217,7 +220,7 @@ fi
 # result are removed first
 if [ -f work/p3/active ] && ! pgrep -f 'c3p3/follow3[s].sh' > /dev/null && [ ! -e validation/c3p3/follow3s.stop ]; then
   for d in work/p3/locks/u*; do [ -d "$d" ] || continue; i=${d##*/u}; [ -f "data/stage1a/p3/u$i.txt.gz" ] || rmdir "$d"; done
-  nohup sh validation/c3p3/follow3s.sh 1 > /dev/null 2>&1 < /dev/null &
+  nohup nice -n -10 sh validation/c3p3/follow3s.sh 1 > /dev/null 2>&1 < /dev/null &   # (nice -10: see run9s.sh above)
   echo "restarted Stage 1a of p3 (validation/c3p3/follow3s.sh)"
 fi
 if [ -f work/p3/active ] && ! pgrep -f 'helper_follow.sh p3$' > /dev/null; then
@@ -235,8 +238,12 @@ if [ -f work/run9all_active ] && ! pgrep -f 'c3gen/run9al[l].sh' > /dev/null; th
     rmdir "$d"
   done
   echo "# restarted by scripts/restart.sh $(date -u +%H:%M)" >> validation/c3gen/run9allx.log
-  for f in parents9_big.txt parents9_order.txt; do
-    nohup sh validation/c3gen/run9all.sh "validation/c3gen/$f" x > /dev/null 2>&1 < /dev/null &
+  # (from 9 December 2026, 04:00 UTC) two lanes on parents9_here.txt (the parents left for this session; the r5c3
+  # parents of parents9_A.txt are offered to helper A), each in a scheduler autogroup of its own: in the autogroup of
+  # this script their GAP and enum9 processes (nice 10) got about 2% of a core each
+  for k in 1 2; do
+    nohup setsid sh -c 'echo 0 > /proc/self/autogroup 2>/dev/null; exec sh validation/c3gen/run9all.sh validation/c3gen/parents9_here.txt x' \
+        > /dev/null 2>&1 < /dev/null &
     sleep 2
   done
   echo "restarted the run9all lanes (validation/c3gen/run9all.sh)"
