@@ -99,6 +99,8 @@ order39/logs/helper_follow_q425.log
 order39/logs/helper_follow_q4*.log
 # the follow loop of family p9 (scripts/helper_follow.sh p9, from 8 December 2026)
 order39/logs/helper_follow_p9.log
+# the follow loop of family p3 (scripts/helper_follow.sh p3, from 8 December 2026)
+order39/logs/helper_follow_p3.log
 # the |Aut(S)| check of validation/r4c3_big/run_aut39.sh while it runs (the finished files are added with git add -f)
 order39/validation/r4c3_big/aut/[0-9]*_u*.txt
 # live logs of the Stage 2 watchdog and of the automatic restarts (a copy of stage2_reseed.txt is kept in logs/snapshot/)

@@ -1,0 +1,3 @@
+6561#276192: m = 8, n = 2, F = 6, KER3 = 1, K3P = 1, 3 nodes, expected 10 orbits
+6561#276192 nodes 1..3: orbits 10, points mod T 13, aut3 4, trivial on Z (not aut3) 3; tested 10 (aut3 4): complete in tier 1 10, residual 0 (aut3 0), 20.7 distinct candidates per U (20.3 repeats), 36.6 us per U; reasons Ucert 177 GCo 10 X2m 6 kO1F 6 kQ 8 (0.0 s)
+COUNT OK: all 3 nodes, 10 orbits, expected 10

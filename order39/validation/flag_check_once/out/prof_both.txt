@@ -1,0 +1,26 @@
+# CHECK_ONCE true PEC_EARLY true
+# PROF ProtoEssentialSubgroups: 8543 ms
+# PROF PEC |P| = 6561: 155062 ms, count 1
+# PROF PEC |P| = 2187: 19973 ms, count 2
+# PROF PEC |P| = 2187: 22568 ms, count 2
+# PROF PEC |P| = 2187: 8 ms, count 0
+# PROF PEC |P| = 2187: 7 ms, count 0
+# PROF total 312132: 214972 ms, 0 systems
+# PROF ProtoEssentialSubgroups: 10543 ms
+# PROF PEC |P| = 6561: 10107 ms, count 1
+# PROF PEC |P| = 2187: 18250 ms, count 2
+# PROF PEC |P| = 2187: 17568 ms, count 2
+# PROF PEC |P| = 2187: 4 ms, count 0
+# PROF PEC |P| = 2187: 4 ms, count 0
+# PROF total 312116: 67725 ms, 0 systems
+# PROF ProtoEssentialSubgroups: 8795 ms
+# PROF PEC |P| = 6561: 7398 ms, count 1
+# PROF PEC |P| = 2187: 18634 ms, count 2
+# PROF PEC |P| = 2187: 19154 ms, count 2
+# PROF PEC |P| = 2187: 6 ms, count 0
+# PROF PEC |P| = 2187: 7 ms, count 0
+# PROF total 312131: 63676 ms, 0 systems
+# SIGS 
+[ 
+  "[ 2, 4 ];221184;3;[ 3, 24, 24, 24, 24, 24, 192, 192, 192, 192, 384, 1536 ]" 
+ ]

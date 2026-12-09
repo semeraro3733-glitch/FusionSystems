@@ -71,6 +71,20 @@ Read( FS39_Path( "scripts/r3a_rule.g" ) );
 # recorded with their number and whether their enumeration was complete
 # (FS_Diagnostics.incomplete set during the call).  The wrapper changes no
 # computation and no random source.  (From 19 November 2026.)
+# (9 December 2026) FS39_PEC_EARLY (on by default from 07:31 UTC on 9 December 2026): the
+# fusion-pattern test of scripts/pattern32.g is made before the call, which computes Aut(P) and Out(P)
+# first; if it leaves no candidate, the result is [] at once.  FS39_Stage2Candidates (tables27.g) gives
+# [] for these P through the same test, after Out(P) (FS39_TableCandidates27 does not apply to them:
+# |N_S(P) : P| = 9; the elementary abelian P of order 3^7 of e3std7.g are left to the call).  The
+# closure of ProtoEssentialSubgroups adds back classes excluded by pattern32.g before the setup; for
+# the q425 groups of r4c3 these were two classes of 3^{1+2} x 3^4 with 16 s of Out(P) each
+# (validation/flag_check_once/README.md).  FS39_PEC_EARLY := false before reading this file switches it off.
+if not IsBound( FS39_PEC_EARLY ) then FS39_PEC_EARLY := true; fi;
+FS39_PECEarlyNone := function( S, P )
+    if not IsBound( FS39_Pattern32Candidates ) then return false; fi;
+    if IsElementaryAbelian( P ) and Size( P ) = 3^7 then return false; fi;
+    return FS39_Pattern32Candidates( S, P ) = [];
+end;
 if not IsBound( FS39_PECOriginal ) then
     FS39_PECRecord := [];
     FS39_PECOriginal := ProtoEssentialAutomizerCandidates;
@@ -79,7 +93,12 @@ if not IsBound( FS39_PECOriginal ) then
         local before, r;
         before := FS_Diagnostics.incomplete;
         FS_Diagnostics.incomplete := false;
-        r := CallFuncList( FS39_PECOriginal, arg );
+        if FS39_PEC_EARLY and FS39_PECEarlyNone( arg[1], arg[2] ) then
+            Info( InfoFusionSystems, 1, "stage2.g: |P| = ", Size( arg[2] ), ": no automizer candidate by the fusion-pattern test (pattern32.g), before Out(P)" );
+            r := [];
+        else
+            r := CallFuncList( FS39_PECOriginal, arg );
+        fi;
         Add( FS39_PECRecord, rec( P := arg[2], incomplete := FS_Diagnostics.incomplete, count := FS_CandCount( r ), cands := r ) );
         FS_Diagnostics.incomplete := before or FS_Diagnostics.incomplete;
         return r;
