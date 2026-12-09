@@ -38,7 +38,11 @@ worker() {
     if [ "$n" -lt "$nin" ]; then echo "u$i: $n of $nin lines only, see $WORK/u$i.run $(date -u)" >> "$LOG"; continue; fi
     s=$(grep -c ';survive;' "$WORK/u$i.txt"); e=$(grep -c ';error;' "$WORK/u$i.txt")
     sort -t';' -k1,1n -u "$WORK/u$i.txt" | gzip -9 -c > "$OUTD/u$i.txt.gz.tmp" && mv "$OUTD/u$i.txt.gz.tmp" "$OUTD/u$i.txt.gz"
-    [ -f "$WORK/u${i}_codes.txt" ] && mv "$WORK/u${i}_codes.txt" "$OUTD/u${i}_codes.txt"
+    # the survivors once each (a resumed unit can append a group twice; helper A, 9 December 2026)
+    if [ -f "$WORK/u${i}_codes.txt" ]; then
+      sort -t';' -k1,1n -u "$WORK/u${i}_codes.txt" > "$OUTD/u${i}_codes.txt.tmp" && \
+        mv "$OUTD/u${i}_codes.txt.tmp" "$OUTD/u${i}_codes.txt" && rm -f "$WORK/u${i}_codes.txt"
+    fi
     rm -f "$WORK/u$i.txt" "$WORK/u$i.run"
     echo "u$i: done (6561#$pid lines $first-$last, $n groups, $s survive, $e errors) $(date -u)" >> "$LOG"
   done < "$MAN"
