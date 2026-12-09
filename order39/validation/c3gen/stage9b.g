@@ -13,6 +13,18 @@
 # Run with:
 #   gap -q -b -o 2g -l ";<repo>/gap" scripts/stage1b2_batch.g -c 'PORD := 2187; PID := 6010;' validation/c3gen/stage9.g \
 #       validation/c3gen/stage9b.g -c 'FS39_Run9UnitB( infile, first, last, outfile, codesfile, prefile, offset ); QUIT;'
+# (9 December 2026, from 10:40 UTC) Stage 1a in two passes (scripts/stage1a_lazy.g: rule (R3) before the
+# automorphism step, and |Aut(E)| kept under the presentation of E), with the candidate cache of scripts/stage1a_cache.g
+# (its chain cache off), as for the family q425.  The same decisions, the same lines for the survivors and the same
+# lines of the prefilter; a rejection by (R3) may carry the note "[(R3) before the automorphism step; ...]"
+# (validation/stage1a_lazy/README.md: 7-15% faster on 80 groups of 2187#6010 and #9134).  FS39_P9_LAZY := false before
+# this file is read: as before.
+if not IsBound( FS39_P9_LAZY ) then FS39_P9_LAZY := true; fi;
+if FS39_P9_LAZY = true then
+    FS39_CHAIN_CACHE := false;
+    Read( FS39_Path( "scripts/stage1a_cache.g" ) );
+    Read( FS39_Path( "scripts/stage1a_lazy.g" ) );
+fi;
 FS39_Run9UnitB := function( infile, first, last, outfile, codesfile, prefile, off )
     local done, l, w, idx, P, S0, code, S, t, res, line, old, cnt, lines, inner, memo, pre, t1;
     done := [];

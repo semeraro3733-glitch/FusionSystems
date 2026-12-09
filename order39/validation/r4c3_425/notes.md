@@ -338,6 +338,14 @@ of E is normal in S, and those are the subgroups of part II.
 `idx;reject;I.2-4 transvection lemma ...` for the groups of `i24/new0b_idx.txt` without computing them.  Of the
 45 494, 33 933 had not been computed yet (in units 17-104 and the rest of unit 105).
 
+**Stage 1a in two passes (9 December 2026, 10:40 UTC).**  From then on the runner of the units (`unit425b.g`) reads
+`scripts/stage1a_cache.g` (candidate cache only) and `scripts/stage1a_lazy.g`.  Rule (R3) is tried before the
+automorphism step, and |Aut(E)| is kept under the presentation of E.  The decisions are those of FS38_Cheap, and the
+survivors have the same lines.  A rejection by (R3) found before the automorphism step carries the note
+"[(R3) before the automorphism step; k of n candidates decided]", often where the old line said "no candidate
+essential subgroup".  On 180 groups of units 95, 40 and 101 the time went from 517 s to 370 s
+(`validation/stage1a_lazy/README.md`).  Units started before 10:40 UTC finish with the old code.
+
 ## The parent
 Q = SmallGroup(729, 425) (checked in GAP, `q425.g`): exponent 3, class 2, rank 4, |Q'| = |Phi(Q)| = 9,
 |Z(Q)| = 27, |Aut(Q)| = 2^6 3^14. Of the 40 maximal subgroups exactly one is abelian, and it is elementary abelian; of

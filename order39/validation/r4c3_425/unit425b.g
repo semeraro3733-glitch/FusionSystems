@@ -14,6 +14,17 @@
 #   gap -q -b -o 3g -l ";<repo>/gap" scripts/stage1b2_batch.g validation/r4c3_425/unit425b.g \
 #       -c 'FS39_Run425UnitB( infile, outfile, codesfile, prefile ); QUIT;'
 Read( FS39_Path( "validation/r4c3_425/param425.g" ) );
+# (9 December 2026, from 10:40 UTC) Stage 1a in two passes (scripts/stage1a_lazy.g: rule (R3) before the
+# automorphism step, and |Aut(E)| kept under the presentation of E), with the candidate cache of scripts/stage1a_cache.g
+# (its chain cache off).  The same decisions as before and the same lines for the survivors; a rejection may name (R3)
+# with the note "[(R3) before the automorphism step; ...]" instead of "no candidate essential subgroup" or another
+# subgroup (validation/stage1a_lazy/README.md).  FS39_Q425_LAZY := false before this file is read: as before.
+if not IsBound( FS39_Q425_LAZY ) then FS39_Q425_LAZY := true; fi;
+if FS39_Q425_LAZY = true then
+    FS39_CHAIN_CACHE := false;
+    Read( FS39_Path( "scripts/stage1a_cache.g" ) );
+    Read( FS39_Path( "scripts/stage1a_lazy.g" ) );
+fi;
 # (9 December 2026) the groups whose only flag disappears with the refinement of test I.2-4 (notes.md, "Refinement of
 # I.2-4"; i24/new0_idx.txt): their Stage 1a line is a rejection with that reason, without computing them
 FS39_Q425_I24 := [];
