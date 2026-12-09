@@ -1,0 +1,3 @@
+2187#401: m = 9, n = 7, F = 4, KER3 = 1, K3P = 1, 1358 nodes, expected 3353 orbits
+2187#401 nodes 1..1358: orbits 3353, points mod T 4110, aut3 1894, det 1 on Z (not aut3) 300, A_Z known 3353 (no reflection 2194); tested 3353 (aut3 1894): complete in tier 1 2600, residual 753 (aut3 0), 20.1 distinct candidates per U (165.9 repeats), 20.7 us per U; reasons Udrop 1203 kPhi 8252 kO1 865 O1Z 20653 verb 31 verbO 4464 iiiV 20 Mov1 898 GC3 73 GC3t 36 X1i 43 X1ia 111 GCo 17716 X2d 430 X1ib 58 X2e 321 X2m 102 kO1F 2759 kQ 7824 X1F 115 GLT 6 res 1495 (0.1 s)
+COUNT OK: all 1358 nodes, 3353 orbits, expected 3353

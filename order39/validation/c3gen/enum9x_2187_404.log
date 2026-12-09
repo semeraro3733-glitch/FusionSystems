@@ -1,0 +1,3 @@
+2187#404: m = 8, n = 6, F = 4, KER3 = 1, K3P = 1, 331 nodes, expected 540 orbits
+2187#404 nodes 1..331: orbits 540, points mod T 665, aut3 320, det 1 on Z (not aut3) 68, A_Z known 540 (no reflection 389); tested 540 (aut3 320): complete in tier 1 480, residual 60 (aut3 0), 11.9 distinct candidates per U (96.6 repeats), 17.7 us per U; reasons kPhi 335 O1Z 3909 verb 18 verbO 238 iiiV 3 Mov1 46 GC3 6 GC3t 1 GCo 1056 X2d 26 X2e 24 X2m 11 kO1F 254 kQ 379 GLT 5 res 93 (0.0 s)
+COUNT OK: all 331 nodes, 540 orbits, expected 540
