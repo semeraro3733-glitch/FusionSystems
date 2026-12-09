@@ -1,0 +1,84 @@
+247429342;survive;[ 81, 3, 4, 9, 243, 243 ];[729,9,3^2,false,true,5,955063249920];1430
+247429343;reject;no candidate essential subgroup;387
+247429344;reject;no candidate essential subgroup;506
+247429345;reject;no candidate essential subgroup;615
+247429346;reject;no candidate essential subgroup;675
+247429347;reject;no candidate essential subgroup;781
+247429348;reject;no candidate essential subgroup;491
+247429349;survive;[ 81, 3, 4, 9, 243, 243 ];[729,9,3^2,false,true,5,955063249920];1135
+247429350;survive;[ 81, 3, 4, 9, 243, 243 ];[729,9,3^2,false,true,5,955063249920];1513
+247429351;survive;[ 81, 3, 4, 9, 243, 243 ];[729,9,3^2,false,true,5,955063249920];905
+247429352;reject;no candidate essential subgroup;539
+247429353;reject;no candidate essential subgroup;533
+247429354;reject;no candidate essential subgroup;498
+247429355;reject;no candidate essential subgroup;562
+247429356;reject;no candidate essential subgroup;561
+247429357;reject;no candidate essential subgroup;778
+247429358;survive;[ 81, 3, 4, 9, 243, 243 ];[729,27,3^3,true,true,6,84129611558952960][729,9,3^2,false,true,5,955063249920];1178
+247429359;survive;[ 81, 3, 4, 9, 243, 243 ];[729,27,3^3,true,true,6,84129611558952960][729,9,3^2,false,true,5,955063249920];1102
+247429360;survive;[ 81, 3, 4, 9, 243, 243 ];[729,27,3^3,true,true,6,84129611558952960][729,9,3^2,false,true,5,955063249920];1590
+247429361;reject;characteristic subgroup of order 729 in all candidates (automorphisms);581
+247429362;reject;characteristic subgroup of order 729 in all candidates (automorphisms);552
+247429363;reject;characteristic subgroup of order 729 in all candidates (automorphisms);749
+247429364;reject;characteristic subgroup of order 729 in all candidates (automorphisms);920
+247429365;reject;characteristic subgroup of order 729 in all candidates (automorphisms);911
+247429366;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1124
+247429367;survive;[ 81, 3, 4, 9, 243, 243 ];[729,9,3^2,false,true,5,955063249920];1056
+247429368;survive;[ 81, 3, 4, 9, 243, 243 ];[729,9,3^2,false,true,5,955063249920];1131
+247429369;survive;[ 81, 3, 4, 9, 243, 243 ];[729,9,3^2,false,true,5,955063249920];1183
+247429370;reject;no candidate essential subgroup;348
+247429371;reject;no candidate essential subgroup;470
+247429372;reject;no candidate essential subgroup;338
+247429373;reject;no candidate essential subgroup;408
+247429374;reject;no candidate essential subgroup;445
+247429375;reject;no candidate essential subgroup;573
+247429376;survive;[ 81, 3, 4, 9, 243, 243 ];[729,9,3^2,false,true,5,955063249920];1477
+247429377;survive;[ 81, 3, 4, 9, 243, 243 ];[729,9,3^2,false,true,5,955063249920];1178
+247429378;survive;[ 81, 3, 4, 9, 243, 243 ];[729,9,3^2,false,true,5,955063249920];961
+247429379;reject;no candidate essential subgroup;384
+247429380;reject;no candidate essential subgroup;440
+247429381;reject;no candidate essential subgroup;538
+247280395;reject;characteristic subgroup of order 243 in all candidates;1131
+247280396;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1560
+247280397;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1389
+247280398;reject;characteristic subgroup of order 243 in all candidates;348
+247280399;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1072
+247280400;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1384
+247280401;reject;no candidate essential subgroup;401
+247280402;reject;no candidate essential subgroup;240
+247280403;reject;no candidate essential subgroup;320
+247280404;reject;no candidate essential subgroup;369
+247280405;reject;no candidate essential subgroup;537
+247280406;reject;no candidate essential subgroup;302
+247280407;reject;no candidate essential subgroup;393
+247280408;reject;no candidate essential subgroup;321
+247280409;reject;no candidate essential subgroup;338
+247280410;reject;no candidate essential subgroup;641
+247280411;reject;no candidate essential subgroup;642
+247280412;reject;no candidate essential subgroup;458
+247280413;reject;no candidate essential subgroup;306
+247280414;reject;no candidate essential subgroup;277
+247280415;reject;no candidate essential subgroup;300
+247280416;reject;no candidate essential subgroup;556
+247280417;reject;no candidate essential subgroup;568
+247280418;reject;no candidate essential subgroup;321
+247280419;reject;no candidate essential subgroup;297
+247280420;reject;no candidate essential subgroup;289
+247280421;reject;no candidate essential subgroup;356
+247280422;reject;characteristic subgroup of order 729 in all candidates (automorphisms);2212
+247280423;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1239
+247280424;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1767
+247280425;reject;characteristic subgroup of order 729 in all candidates (automorphisms);1548
+247280426;reject;characteristic subgroup of order 729 in all candidates (automorphisms);851
+247280427;reject;no candidate essential subgroup;269
+247280428;reject;no candidate essential subgroup;336
+247280429;reject;no candidate essential subgroup;588
+247280430;reject;no candidate essential subgroup;322
+247280431;reject;no candidate essential subgroup;288
+247280432;reject;no candidate essential subgroup;250
+247280433;reject;no candidate essential subgroup;215
+247280434;reject;no candidate essential subgroup;197
+# total ms 60326
+# aut rec( calls := 46, ms := 14096 ) PT rec( calls := 494, ms := 9485, rejected := 159 ) pointfn rec( pointcalls := 227, pointms := 9472 )
+# timers rec( aut := 242, cands := 15672, chain := 22620, charS := 9627, classes := 150, frattini := 1791, pre := 106, radical := 5372, type := 892 )
+# counts rec( aut := 26, cands := 833, chain := 26, classes := 516, elab := 9, fingerprint := 0, frattini := 507, kept := 35, pre := 833, radical := 0, type := 787 )
