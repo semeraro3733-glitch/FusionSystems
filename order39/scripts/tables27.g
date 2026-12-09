@@ -16,6 +16,7 @@ if not IsBound( FS39_USE_CYCLIC9 ) then FS39_USE_CYCLIC9 := true; fi;
 Read( FS39_Path( "scripts/pclass2_a1.g" ) );
 Read( FS39_Path( "scripts/closures32.g" ) );
 Read( FS39_Path( "scripts/flag_closures.g" ) );
+Read( FS39_Path( "scripts/e3std7.g" ) );
 FS39_Tables27 := List( GLTABLE39_27_6, r -> rec( Ttype := r.Ttype,
     Tmats := List( r.Tmats, m -> ImmutableMatrix( GF( 3 ), m * One( GF( 3 ) ) ) ),
     cands := List( r.cands, c -> List( c.gens, m -> ImmutableMatrix( GF( 3 ), m * One( GF( 3 ) ) ) ) ),
@@ -143,6 +144,10 @@ end;
 FS39_Stage2Candidates := function( S, P )
     local r;
     r := FS39_TableCandidates27( S, P );
+    if r <> fail then return r; fi;
+    # (9 December 2026) an elementary abelian P of order 3^7 with Aut_S(P) = 3^2 acting as P1 + P2 + F, e.g. the
+    # class of E = 3^7 in Syl_3(Alt(21)): the 32 candidates of validation/known4_a6 (e3std7.g)
+    r := FS39_E3Std7Candidates( S, P );
     if r <> fail then return r; fi;
     # an abelian P with Out_S(P) = 3^2 whose subgroups of order 3 have
     # Jordan types which no automizer allows (pattern32.g)

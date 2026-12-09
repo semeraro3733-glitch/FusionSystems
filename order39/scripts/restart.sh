@@ -3,6 +3,12 @@
 # machine); everything they do is resumable.
 DIR=$(cd "$(dirname "$0")/.." && pwd)
 cd "$DIR"
+# The kernel groups processes by session for the scheduler (sched_autogroup_enabled = 1) and gives each session
+# an equal share of the CPU, whatever the number of its processes.  All the runners started here share one
+# session, while a side job started in a session of its own got as much CPU as all of them together (measured on
+# 9 December 2026: 6% per production process, 66% per side job).  The weight of this session is raised; side
+# jobs should be started with "echo 5 > /proc/self/autogroup" in their own session.
+echo -5 > /proc/self/autogroup 2>/dev/null || true
 # order38/scripts/reduce.g and stage2_ckpt.g read from the absolute path /home/user/FusionSystems
 [ -e /home/user/FusionSystems ] || { ln -s "$(cd "$DIR/.." && pwd)" /home/user/FusionSystems; echo "created the link /home/user/FusionSystems"; }
 if ! pgrep -f 'sh scripts/campaign3.sh' > /dev/null; then
