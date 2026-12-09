@@ -1,0 +1,156 @@
+# AUTCACHE true CHECK_ONCE true PEC_EARLY true
+#I  candidate of order 2187 with Out_S(P) = 3^2: the Jordan types [ [ 1, 1, 1 ], [ 1, 1, 1 ], [ 4, 1, 0 ], [ 1, 1, 1 ] ] on P/Phi(P) of the subgroups of order 3 of Out_S(P) admit no group with a strongly 3-embedded subgroup (pattern32.g): no automizer candidate
+#I  candidate of order 2187 with Out_S(P) = 3^2: the Jordan types [ [ 4, 1, 0 ], [ 1, 1, 1 ], [ 1, 1, 1 ], [ 1, 1, 1 ] ] on P/Phi(P) of the subgroups of order 3 of Out_S(P) admit no group with a strongly 3-embedded subgroup (pattern32.g): no automizer candidate
+#I  5 Aut(S)-classes and 5 S-classes of proto-essential subgroups (7968 ms)
+# PROF ProtoEssentialSubgroups: 7968 ms
+#I  5 Aut(S)-classes of proto-essential subgroups of orders [ 6561, 2187, 2187, 2187, 2187 ] (8349 ms)
+#I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(4,3) (layer_matrix.g, without Out(P)/O_3)
+#I  FS39_FlagClosures: table closures checked against the descent: the same 12 closures of orders [ 3, 24, 24, 24, 24, 24, 192, 192, 192, 192, 384, 1536 ]
+#I  FS39_FlagClosures: |Out(P)| = 9521245937664, |O_3| = 43046721, layers of dimensions [ 2, 4 ], |Out(P)/O_3| = 221184: 12 closures of Out(P)/O_3 of orders [ 3, 24, 24, 24, 24, 24, 192, 192, 192, 192, 384, 1536 ], 1 closures of Out(P) (125526 ms)
+# PROF PEC |P| = 6561: 125662 ms, count 1
+#I  proto-essential of order 6561: 1 classes of automizer candidates (134074 ms)
+#I  outdata_smaller.g: Out(P) through a representation of degree 972 instead of 2184 (|Out(P)| = 618880985948160)
+#I  FS38_LayerClosures: |Out(P)| = 618880985948160, |O_3| = 531441, Out/O_3 = GL(4,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (layer_matrix.g)
+# PROF PEC |P| = 2187: 17895 ms, count 2
+#I  proto-essential of order 2187: 2 classes of automizer candidates (151969 ms)
+#I  FS38_LayerClosures: |Out(P)| = 618880985948160, |O_3| = 531441, Out/O_3 = GL(4,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (layer_matrix.g)
+# PROF PEC |P| = 2187: 331 ms, count 2
+#I  proto-essential of order 2187: 2 classes of automizer candidates (152300 ms)
+#I  candidate of order 2187 with Out_S(P) = 3^2: the Jordan types [ [ 1, 1, 1 ], [ 1, 1, 1 ], [ 4, 1, 0 ], [ 1, 1, 1 ] ] on P/Phi(P) of the subgroups of order 3 of Out_S(P) admit no group with a strongly 3-embedded subgroup (pattern32.g): no automizer candidate
+#I  stage2.g: |P| = 2187: no automizer candidate by the fusion-pattern test (pattern32.g), before Out(P)
+# PROF PEC |P| = 2187: 5 ms, count 0
+#I  proto-essential of order 2187: 0 classes of automizer candidates (152305 ms)
+#I  candidate of order 2187 with Out_S(P) = 3^2: the Jordan types [ [ 4, 1, 0 ], [ 1, 1, 1 ], [ 1, 1, 1 ], [ 1, 1, 1 ] ] on P/Phi(P) of the subgroups of order 3 of Out_S(P) admit no group with a strongly 3-embedded subgroup (pattern32.g): no automizer candidate
+#I  stage2.g: |P| = 2187: no automizer candidate by the fusion-pattern test (pattern32.g), before Out(P)
+# PROF PEC |P| = 2187: 4 ms, count 0
+#I  proto-essential of order 2187: 0 classes of automizer candidates (152309 ms)
+# PROF total 312132: 160604 ms, 0 systems
+#I  candidate of order 2187 with Out_S(P) = 3^2: the Jordan types [ [ 1, 1, 1 ], [ 1, 1, 1 ], [ 4, 1, 0 ], [ 1, 1, 1 ] ] on P/Phi(P) of the subgroups of order 3 of Out_S(P) admit no group with a strongly 3-embedded subgroup (pattern32.g): no automizer candidate
+#I  candidate of order 2187 with Out_S(P) = 3^2: the Jordan types [ [ 4, 1, 0 ], [ 1, 1, 1 ], [ 1, 1, 1 ], [ 1, 1, 1 ] ] on P/Phi(P) of the subgroups of order 3 of Out_S(P) admit no group with a strongly 3-embedded subgroup (pattern32.g): no automizer candidate
+#I  5 Aut(S)-classes and 5 S-classes of proto-essential subgroups (8037 ms)
+# PROF ProtoEssentialSubgroups: 8037 ms
+#I  5 Aut(S)-classes of proto-essential subgroups of orders [ 6561, 2187, 2187, 2187, 2187 ] (8614 ms)
+#I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(4,3) (layer_matrix.g, without Out(P)/O_3)
+#I  You are calculating `Orbits' with a large set of seeds.
+#I  If you gave a domain and not seeds consider `OrbitsDomain' instead.
+#I  FS39_FlagClosures: |Out(P)| = 9521245937664, |O_3| = 43046721, layers of dimensions [ 2, 4 ], |Out(P)/O_3| = 221184: 4 closures of Out(P)/O_3 of orders [ 3, 24, 24, 192 ], 1 closures of Out(P) (8827 ms)
+# PROF PEC |P| = 6561: 9012 ms, count 1
+#I  proto-essential of order 6561: 1 classes of automizer candidates (17685 ms)
+#I  FS38_LayerClosures: |Out(P)| = 618880985948160, |O_3| = 531441, Out/O_3 = GL(4,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (layer_matrix.g)
+# PROF PEC |P| = 2187: 452 ms, count 2
+#I  proto-essential of order 2187: 2 classes of automizer candidates (18137 ms)
+#I  FS38_LayerClosures: |Out(P)| = 618880985948160, |O_3| = 531441, Out/O_3 = GL(4,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (layer_matrix.g)
+# PROF PEC |P| = 2187: 314 ms, count 2
+#I  proto-essential of order 2187: 2 classes of automizer candidates (18451 ms)
+#I  candidate of order 2187 with Out_S(P) = 3^2: the Jordan types [ [ 4, 1, 0 ], [ 1, 1, 1 ], [ 1, 1, 1 ], [ 1, 1, 1 ] ] on P/Phi(P) of the subgroups of order 3 of Out_S(P) admit no group with a strongly 3-embedded subgroup (pattern32.g): no automizer candidate
+#I  stage2.g: |P| = 2187: no automizer candidate by the fusion-pattern test (pattern32.g), before Out(P)
+# PROF PEC |P| = 2187: 5 ms, count 0
+#I  proto-essential of order 2187: 0 classes of automizer candidates (18456 ms)
+#I  candidate of order 2187 with Out_S(P) = 3^2: the Jordan types [ [ 1, 1, 1 ], [ 1, 1, 1 ], [ 4, 1, 0 ], [ 1, 1, 1 ] ] on P/Phi(P) of the subgroups of order 3 of Out_S(P) admit no group with a strongly 3-embedded subgroup (pattern32.g): no automizer candidate
+#I  stage2.g: |P| = 2187: no automizer candidate by the fusion-pattern test (pattern32.g), before Out(P)
+# PROF PEC |P| = 2187: 3 ms, count 0
+#I  proto-essential of order 2187: 0 classes of automizer candidates (18459 ms)
+# PROF total 312116: 26497 ms, 0 systems
+#I  candidate of order 2187 with Out_S(P) = 3^2: the Jordan types [ [ 1, 1, 1 ], [ 1, 1, 1 ], [ 4, 1, 0 ], [ 1, 1, 1 ] ] on P/Phi(P) of the subgroups of order 3 of Out_S(P) admit no group with a strongly 3-embedded subgroup (pattern32.g): no automizer candidate
+#I  candidate of order 2187 with Out_S(P) = 3^2: the Jordan types [ [ 4, 1, 0 ], [ 1, 1, 1 ], [ 1, 1, 1 ], [ 1, 1, 1 ] ] on P/Phi(P) of the subgroups of order 3 of Out_S(P) admit no group with a strongly 3-embedded subgroup (pattern32.g): no automizer candidate
+#I  5 Aut(S)-classes and 5 S-classes of proto-essential subgroups (8096 ms)
+# PROF ProtoEssentialSubgroups: 8096 ms
+#I  5 Aut(S)-classes of proto-essential subgroups of orders [ 6561, 2187, 2187, 2187, 2187 ] (8488 ms)
+#I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(4,3) (layer_matrix.g, without Out(P)/O_3)
+#I  FS39_FlagClosures: |Out(P)| = 9521245937664, |O_3| = 43046721, layers of dimensions [ 2, 4 ], |Out(P)/O_3| = 221184: 12 closures of Out(P)/O_3 of orders [ 3, 24, 24, 192, 24, 192, 24, 192, 24, 1536, 384, 192 ], 1 closures of Out(P) (5800 ms)
+# PROF PEC |P| = 6561: 5938 ms, count 1
+#I  proto-essential of order 6561: 1 classes of automizer candidates (14490 ms)
+#I  FS38_LayerClosures: |Out(P)| = 618880985948160, |O_3| = 531441, Out/O_3 = GL(4,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (layer_matrix.g)
+# PROF PEC |P| = 2187: 342 ms, count 2
+#I  proto-essential of order 2187: 2 classes of automizer candidates (14832 ms)
+#I  FS38_LayerClosures: |Out(P)| = 618880985948160, |O_3| = 531441, Out/O_3 = GL(4,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (layer_matrix.g)
+# PROF PEC |P| = 2187: 463 ms, count 2
+#I  proto-essential of order 2187: 2 classes of automizer candidates (15295 ms)
+#I  candidate of order 2187 with Out_S(P) = 3^2: the Jordan types [ [ 1, 1, 1 ], [ 1, 1, 1 ], [ 4, 1, 0 ], [ 1, 1, 1 ] ] on P/Phi(P) of the subgroups of order 3 of Out_S(P) admit no group with a strongly 3-embedded subgroup (pattern32.g): no automizer candidate
+#I  stage2.g: |P| = 2187: no automizer candidate by the fusion-pattern test (pattern32.g), before Out(P)
+# PROF PEC |P| = 2187: 5 ms, count 0
+#I  proto-essential of order 2187: 0 classes of automizer candidates (15300 ms)
+#I  candidate of order 2187 with Out_S(P) = 3^2: the Jordan types [ [ 4, 1, 0 ], [ 1, 1, 1 ], [ 1, 1, 1 ], [ 1, 1, 1 ] ] on P/Phi(P) of the subgroups of order 3 of Out_S(P) admit no group with a strongly 3-embedded subgroup (pattern32.g): no automizer candidate
+#I  stage2.g: |P| = 2187: no automizer candidate by the fusion-pattern test (pattern32.g), before Out(P)
+# PROF PEC |P| = 2187: 4 ms, count 0
+#I  proto-essential of order 2187: 0 classes of automizer candidates (15304 ms)
+# PROF total 312131: 23699 ms, 0 systems
+#I  candidate of order 2187 with Out_S(P) = 3^2: the Jordan types [ [ 1, 1, 1 ], [ 1, 1, 1 ], [ 4, 1, 0 ], [ 1, 1, 1 ] ] on P/Phi(P) of the subgroups of order 3 of Out_S(P) admit no group with a strongly 3-embedded subgroup (pattern32.g): no automizer candidate
+#I  candidate of order 2187 with Out_S(P) = 3^2: the Jordan types [ [ 4, 1, 0 ], [ 1, 1, 1 ], [ 1, 1, 1 ], [ 1, 1, 1 ] ] on P/Phi(P) of the subgroups of order 3 of Out_S(P) admit no group with a strongly 3-embedded subgroup (pattern32.g): no automizer candidate
+#I  5 Aut(S)-classes and 5 S-classes of proto-essential subgroups (8016 ms)
+# PROF ProtoEssentialSubgroups: 8016 ms
+#I  5 Aut(S)-classes of proto-essential subgroups of orders [ 6561, 2187, 2187, 2187, 2187 ] (8423 ms)
+#I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(4,3) (layer_matrix.g, without Out(P)/O_3)
+#I  You are calculating `Orbits' with a large set of seeds.
+#I  If you gave a domain and not seeds consider `OrbitsDomain' instead.
+#I  FS39_FlagClosures: |Out(P)| = 9521245937664, |O_3| = 43046721, layers of dimensions [ 2, 4 ], |Out(P)/O_3| = 221184: 4 closures of Out(P)/O_3 of orders [ 3, 24, 24, 192 ], 1 closures of Out(P) (8804 ms)
+# PROF PEC |P| = 6561: 8991 ms, count 1
+#I  proto-essential of order 6561: 1 classes of automizer candidates (17461 ms)
+#I  FS38_LayerClosures: |Out(P)| = 618880985948160, |O_3| = 531441, Out/O_3 = GL(4,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (layer_matrix.g)
+# PROF PEC |P| = 2187: 493 ms, count 2
+#I  proto-essential of order 2187: 2 classes of automizer candidates (17954 ms)
+#I  FS38_LayerClosures: |Out(P)| = 618880985948160, |O_3| = 531441, Out/O_3 = GL(4,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (layer_matrix.g)
+# PROF PEC |P| = 2187: 341 ms, count 2
+#I  proto-essential of order 2187: 2 classes of automizer candidates (18295 ms)
+#I  candidate of order 2187 with Out_S(P) = 3^2: the Jordan types [ [ 4, 1, 0 ], [ 1, 1, 1 ], [ 1, 1, 1 ], [ 1, 1, 1 ] ] on P/Phi(P) of the subgroups of order 3 of Out_S(P) admit no group with a strongly 3-embedded subgroup (pattern32.g): no automizer candidate
+#I  stage2.g: |P| = 2187: no automizer candidate by the fusion-pattern test (pattern32.g), before Out(P)
+# PROF PEC |P| = 2187: 4 ms, count 0
+#I  proto-essential of order 2187: 0 classes of automizer candidates (18299 ms)
+#I  candidate of order 2187 with Out_S(P) = 3^2: the Jordan types [ [ 1, 1, 1 ], [ 1, 1, 1 ], [ 4, 1, 0 ], [ 1, 1, 1 ] ] on P/Phi(P) of the subgroups of order 3 of Out_S(P) admit no group with a strongly 3-embedded subgroup (pattern32.g): no automizer candidate
+#I  stage2.g: |P| = 2187: no automizer candidate by the fusion-pattern test (pattern32.g), before Out(P)
+# PROF PEC |P| = 2187: 6 ms, count 0
+#I  proto-essential of order 2187: 0 classes of automizer candidates (18305 ms)
+# PROF total 312117: 27015 ms, 0 systems
+#I  candidate of order 2187 with Out_S(P) = 3^2: the Jordan types [ [ 1, 1, 1 ], [ 1, 1, 1 ], [ 4, 1, 0 ], [ 1, 1, 1 ] ] on P/Phi(P) of the subgroups of order 3 of Out_S(P) admit no group with a strongly 3-embedded subgroup (pattern32.g): no automizer candidate
+#I  candidate of order 2187 with Out_S(P) = 3^2: the Jordan types [ [ 4, 1, 0 ], [ 1, 1, 1 ], [ 1, 1, 1 ], [ 1, 1, 1 ] ] on P/Phi(P) of the subgroups of order 3 of Out_S(P) admit no group with a strongly 3-embedded subgroup (pattern32.g): no automizer candidate
+#I  5 Aut(S)-classes and 5 S-classes of proto-essential subgroups (8548 ms)
+# PROF ProtoEssentialSubgroups: 8548 ms
+#I  5 Aut(S)-classes of proto-essential subgroups of orders [ 6561, 2187, 2187, 2187, 2187 ] (8939 ms)
+#I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(4,3) (layer_matrix.g, without Out(P)/O_3)
+#I  You are calculating `Orbits' with a large set of seeds.
+#I  If you gave a domain and not seeds consider `OrbitsDomain' instead.
+#I  FS39_FlagClosures: |Out(P)| = 9521245937664, |O_3| = 43046721, layers of dimensions [ 2, 4 ], |Out(P)/O_3| = 221184: 4 closures of Out(P)/O_3 of orders [ 3, 24, 24, 192 ], 1 closures of Out(P) (10481 ms)
+# PROF PEC |P| = 6561: 10685 ms, count 1
+#I  proto-essential of order 6561: 1 classes of automizer candidates (19673 ms)
+#I  FS38_LayerClosures: |Out(P)| = 618880985948160, |O_3| = 531441, Out/O_3 = GL(4,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (layer_matrix.g)
+# PROF PEC |P| = 2187: 470 ms, count 2
+#I  proto-essential of order 2187: 2 classes of automizer candidates (20143 ms)
+#I  FS38_LayerClosures: |Out(P)| = 618880985948160, |O_3| = 531441, Out/O_3 = GL(4,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (layer_matrix.g)
+# PROF PEC |P| = 2187: 361 ms, count 2
+#I  proto-essential of order 2187: 2 classes of automizer candidates (20504 ms)
+#I  candidate of order 2187 with Out_S(P) = 3^2: the Jordan types [ [ 4, 1, 0 ], [ 1, 1, 1 ], [ 1, 1, 1 ], [ 1, 1, 1 ] ] on P/Phi(P) of the subgroups of order 3 of Out_S(P) admit no group with a strongly 3-embedded subgroup (pattern32.g): no automizer candidate
+#I  stage2.g: |P| = 2187: no automizer candidate by the fusion-pattern test (pattern32.g), before Out(P)
+# PROF PEC |P| = 2187: 7 ms, count 0
+#I  proto-essential of order 2187: 0 classes of automizer candidates (20511 ms)
+#I  candidate of order 2187 with Out_S(P) = 3^2: the Jordan types [ [ 1, 1, 1 ], [ 1, 1, 1 ], [ 4, 1, 0 ], [ 1, 1, 1 ] ] on P/Phi(P) of the subgroups of order 3 of Out_S(P) admit no group with a strongly 3-embedded subgroup (pattern32.g): no automizer candidate
+#I  stage2.g: |P| = 2187: no automizer candidate by the fusion-pattern test (pattern32.g), before Out(P)
+# PROF PEC |P| = 2187: 6 ms, count 0
+#I  proto-essential of order 2187: 0 classes of automizer candidates (20517 ms)
+# PROF total 312118: 28641 ms, 0 systems
+#I  candidate of order 2187 with Out_S(P) = 3^2: the Jordan types [ [ 3, 0, 1 ], [ 1, 1, 1 ], [ 4, 1, 0 ], [ 1, 1, 1 ] ] on P/Phi(P) of the subgroups of order 3 of Out_S(P) admit no group with a strongly 3-embedded subgroup (pattern32.g): no automizer candidate
+#I  candidate of order 2187 with Out_S(P) = 3^2: the Jordan types [ [ 4, 1, 0 ], [ 1, 1, 1 ], [ 1, 1, 1 ], [ 1, 1, 1 ] ] on P/Phi(P) of the subgroups of order 3 of Out_S(P) admit no group with a strongly 3-embedded subgroup (pattern32.g): no automizer candidate
+#I  5 Aut(S)-classes and 5 S-classes of proto-essential subgroups (8778 ms)
+# PROF ProtoEssentialSubgroups: 8778 ms
+#I  5 Aut(S)-classes of proto-essential subgroups of orders [ 6561, 2187, 2187, 2187, 2187 ] (9185 ms)
+#I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(4,3) (layer_matrix.g, without Out(P)/O_3)
+#I  You are calculating `Orbits' with a large set of seeds.
+#I  If you gave a domain and not seeds consider `OrbitsDomain' instead.
+#I  FS39_FlagClosures: |Out(P)| = 9521245937664, |O_3| = 43046721, layers of dimensions [ 2, 4 ], |Out(P)/O_3| = 221184: 4 closures of Out(P)/O_3 of orders [ 3, 24, 24, 192 ], 1 closures of Out(P) (7061 ms)
+# PROF PEC |P| = 6561: 7212 ms, count 1
+#I  proto-essential of order 6561: 1 classes of automizer candidates (16442 ms)
+#I  FS38_LayerClosures: |Out(P)| = 618880985948160, |O_3| = 531441, Out/O_3 = GL(4,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (layer_matrix.g)
+# PROF PEC |P| = 2187: 329 ms, count 2
+#I  proto-essential of order 2187: 2 classes of automizer candidates (16772 ms)
+#I  FS38_LayerClosures: |Out(P)| = 618880985948160, |O_3| = 531441, Out/O_3 = GL(4,3) x GL(2,3): 2 closures of the product, 2 closures of Out(P) (layer_matrix.g)
+# PROF PEC |P| = 2187: 328 ms, count 2
+#I  proto-essential of order 2187: 2 classes of automizer candidates (17100 ms)
+#I  candidate of order 2187 with Out_S(P) = 3^2: the Jordan types [ [ 3, 0, 1 ], [ 1, 1, 1 ], [ 4, 1, 0 ], [ 1, 1, 1 ] ] on P/Phi(P) of the subgroups of order 3 of Out_S(P) admit no group with a strongly 3-embedded subgroup (pattern32.g): no automizer candidate
+#I  stage2.g: |P| = 2187: no automizer candidate by the fusion-pattern test (pattern32.g), before Out(P)
+# PROF PEC |P| = 2187: 4 ms, count 0
+#I  proto-essential of order 2187: 0 classes of automizer candidates (17104 ms)
+#I  candidate of order 2187 with Out_S(P) = 3^2: the Jordan types [ [ 4, 1, 0 ], [ 1, 1, 1 ], [ 1, 1, 1 ], [ 1, 1, 1 ] ] on P/Phi(P) of the subgroups of order 3 of Out_S(P) admit no group with a strongly 3-embedded subgroup (pattern32.g): no automizer candidate
+#I  stage2.g: |P| = 2187: no automizer candidate by the fusion-pattern test (pattern32.g), before Out(P)
+# PROF PEC |P| = 2187: 6 ms, count 0
+#I  proto-essential of order 2187: 0 classes of automizer candidates (17110 ms)
+# PROF total 312272: 26629 ms, 0 systems
+# hits 11

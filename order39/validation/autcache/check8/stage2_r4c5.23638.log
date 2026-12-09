@@ -1,0 +1,40 @@
+# Stage 2 for the group r4c5.23638 (check of autcache.g)
+# 6 candidate essential subgroups from Stage 1a, orders [ 6561, 6561, 6561, 6561, 729, 243 ]
+# 3 Aut(S)-classes (6 S-classes) of proto-essential subgroups of orders [ 6561, 729, 243 ]
+# 30 Borel subgroups, 0 of them in the checkpoint (setup 105492 ms)
+# Borel 1/30 (|Out_F(S)| = 1): 0 systems (202 ms)
+# Borel 2/30 (|Out_F(S)| = 2): 0 systems (81 ms)
+# Borel 3/30 (|Out_F(S)| = 2): 0 systems (107 ms)
+# Borel 4/30 (|Out_F(S)| = 2): 0 systems (236 ms)
+# Borel 5/30 (|Out_F(S)| = 2): 0 systems (113 ms)
+# Borel 6/30 (|Out_F(S)| = 2): 0 systems (82 ms)
+# Borel 7/30 (|Out_F(S)| = 4): 0 systems (219 ms)
+# Borel 8/30 (|Out_F(S)| = 4): 0 systems (211 ms)
+# Borel 9/30 (|Out_F(S)| = 4): 0 systems (179 ms)
+# Borel 10/30 (|Out_F(S)| = 4): 0 systems (133 ms)
+# Borel 11/30 (|Out_F(S)| = 4): 0 systems (115 ms)
+# Borel 12/30 (|Out_F(S)| = 4): 0 systems (265 ms)
+# Borel 13/30 (|Out_F(S)| = 4): 0 systems (112 ms)
+# Borel 14/30 (|Out_F(S)| = 8): 0 systems (332 ms)
+# Borel 15/30 (|Out_F(S)| = 8): 0 systems (231 ms)
+# Borel 16/30 (|Out_F(S)| = 8): 1 systems (13453 ms)
+# Borel 17/30 (|Out_F(S)| = 8): 0 systems (152 ms)
+# Borel 18/30 (|Out_F(S)| = 8): 0 systems (160 ms)
+# Borel 19/30 (|Out_F(S)| = 8): 0 systems (609 ms)
+# Borel 20/30 (|Out_F(S)| = 8): 0 systems (862 ms)
+# Borel 21/30 (|Out_F(S)| = 8): 0 systems (160 ms)
+# Borel 22/30 (|Out_F(S)| = 8): 0 systems (400 ms)
+# Borel 23/30 (|Out_F(S)| = 16): 0 systems (438 ms)
+# Borel 24/30 (|Out_F(S)| = 16): 0 systems (451 ms)
+# Borel 25/30 (|Out_F(S)| = 16): 0 systems (440 ms)
+# Borel 26/30 (|Out_F(S)| = 16): 2 systems (10491 ms)
+# Borel 27/30 (|Out_F(S)| = 16): 0 systems (52 ms)
+# Borel 28/30 (|Out_F(S)| = 16): 0 systems (68 ms)
+# Borel 29/30 (|Out_F(S)| = 16): 0 systems (97 ms)
+# Borel 30/30 (|Out_F(S)| = 32): 1 systems (2980 ms)
+# 4 fusion systems (138923 ms); systems rejected only by the complete saturation test in this run: 0
+F: |Out_F(S)| = 8 (C2 x C2 x C2); essentials: 3^8 (|Z|=27, cl 5, exp 27) [1 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]; 3^8 (|Z|=27, cl 5, exp 27) [1 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]; 3^5 (|Z|=27, cl 2, exp 3) #62 [1 S-class(es), N:E=3, Out_F(E) = C2 x C2 x SL(2,3) of order 96]
+F: |Out_F(S)| = 16 (C2 x D8); essentials: 3^8 (|Z|=27, cl 5, exp 27) [2 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]; 3^8 (|Z|=27, cl 5, exp 27) [2 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]; 3^5 (|Z|=27, cl 2, exp 3) #62 [1 S-class(es), N:E=3, Out_F(E) = D8 x SL(2,3) of order 192]
+F: |Out_F(S)| = 16 (C2 x D8); essentials: 3^8 (|Z|=27, cl 5, exp 27) [2 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]; 3^5 (|Z|=27, cl 2, exp 3) #62 [1 S-class(es), N:E=3, Out_F(E) = D8 x SL(2,3) of order 192]
+F: |Out_F(S)| = 32 (C2 x QD16); essentials: 3^8 (|Z|=27, cl 5, exp 27) [4 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]; 3^5 (|Z|=27, cl 2, exp 3) #62 [1 S-class(es), N:E=3, Out_F(E) = QD16 x SL(2,3) of order 384]
+DONE

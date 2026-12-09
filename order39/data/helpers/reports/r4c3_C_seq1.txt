@@ -1,0 +1,9 @@
+FS39-REPORT v1 r4c3 seq=1 since=0 helper=C 2026-12-09T05:53Z
+A 667 3000 6 0 a1e08486a319710f 248980523,248980524,248980571,248980572,248980818,248980819
+B 667 6 79b31287f8035a59 -
+A 668 3000 0 0 d4809a8bada468bd -
+A 669 3000 0 0 f14e931cdcb25f3a -
+A 670 55 0 0 d304a7460f92cc5a -
+P r4c3 cross-check of u670-u667 by helper C (tree at 4e9c63d, FusionSystems 1.2.10, run_units_helper.sh with unit1a.g, 4 workers): started 05:23:28 UTC on 9 Dec; u670 done 05:24:59 (55 groups), u668 05:38:09, u669 05:41:04, u667 05:45:14 (3000 groups each); Stage 1a survivors: 6 in u667, none in the other three; no error line. After your message of 05:41 the floor was set to 667 (05:41:39) and the workers that had already started u666 (1800 of 3000 groups done), u665 (490) and u664 (138) were stopped at 05:42:20; their partial files are kept here, not reported and not resumed. r4c3 is stopped here: the runner ended at 05:45:14, the follow loop was stopped at 05:53.
+P The 6 Stage 1a survivors of u667 (248980523, 248980524, 248980571, 248980572, 248980818, 248980819) are all rejected in Stage 1b by the e34.g pre-filter: Out_S(P) = 3^2 trivial on P/Z(P), on Z(P)/Phi(P) in a class of GL_4(3) without candidates, for the candidate of order 3^7, and no candidate left among the elementary abelian ones of order 729 (2.1-5.0 s each), so there is no Stage 2. The first Stage 1b pass (05:48, batch runner with MEM1B2 4g) gave an error line for each: GAP reached the 4g limit in FS39_ReadFamily (scripts/common.g line 48), which keeps the family in a plain list indexed by group number, here about 2.49e8, so that list alone needs about 2 GB and more while it grows. The error lines were removed and the 6 groups run again with MEM1B2=8g MEM2=8g (05:52), which gave the lines above. FS39_ReadFamily is the same at 69703f5a; for q425 it is harmless (group numbers below 334000).
+END r4c3 seq=1 lines=8 sha=dd76223694098805

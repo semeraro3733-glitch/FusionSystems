@@ -1,0 +1,15 @@
+# Stage 2 for the group r3c4.124374 (check of autcache.g)
+# 4 candidate essential subgroups from Stage 1a, orders [ 2187, 2187, 729, 729 ]
+# 2 Aut(S)-classes (4 S-classes) of proto-essential subgroups of orders [ 2187, 729 ]
+# 8 Borel subgroups, 0 of them in the checkpoint (setup 15161 ms)
+# Borel 1/8 (|Out_F(S)| = 1): 0 systems (0 ms)
+# Borel 2/8 (|Out_F(S)| = 2): 0 systems (8 ms)
+# Borel 3/8 (|Out_F(S)| = 2): 0 systems (2 ms)
+# Borel 4/8 (|Out_F(S)| = 2): 0 systems (103 ms)
+# Borel 5/8 (|Out_F(S)| = 4): 0 systems (3 ms)
+# Borel 6/8 (|Out_F(S)| = 4): 0 systems (139 ms)
+# Borel 7/8 (|Out_F(S)| = 4): 0 systems (88 ms)
+# Borel 8/8 (|Out_F(S)| = 8): 1 systems (4720 ms)
+# 1 fusion systems (20224 ms); systems rejected only by the complete saturation test in this run: 0
+F: |Out_F(S)| = 8 (D8); essentials: 3^6 (|Z|=27, cl 3, exp 9) #481 [2 S-class(es), N:E=3, Out_F(E) = C2 x SL(2,3) of order 48]
+DONE

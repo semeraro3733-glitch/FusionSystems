@@ -2,8 +2,10 @@
 ##
 ##  autcache.g   Aut(P) and Out(P) for P = 3^{1+2}_+ x 3^k (exponent 3)
 ##               transported from the first such P of the same order met in
-##               the GAP process (9 December 2026; FS39_AUTCACHE, off until
-##               validated: validation/autcache/README.md).
+##               the GAP process (9 December 2026; FS39_AUTCACHE).  Read
+##               and switched on by scripts/stage2.g since 9 December 2026,
+##               after the checks of validation/autcache/README.md; read
+##               on its own it stays off unless FS39_AUTCACHE is true.
 ##
 ##  Lemma.  Let X be a 3-group of order 3^n (n >= 4) with |X'| = 3,
 ##  |Z(X)| = 3^(n-2) and exponent 3.  Let x1, x2 represent a basis of
