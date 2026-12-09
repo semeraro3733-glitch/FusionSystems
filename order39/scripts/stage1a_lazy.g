@@ -773,3 +773,184 @@ else
     elif FS39_LZ_CHARLIST = "verify" then FS38_CharList := FS39_FC_Verify;
     else FS38_CharList := FS39_FC_Orig; fi;
 fi;
+
+##  The last term of FS38_Candidates from the classes of S/ser[n-1] (FS39_LZ_CANDLIFT, from 9 December 2026).
+##  FS38_Candidates (scripts/stage1a_cache.g) ends with the distinct centralizers C_S(y), y of order 3, C_S(y) <> S, for
+##  the class representatives y of ConjugacyClasses( S ) in their order, and keeps those not yet in the list; on the
+##  q425 sample the classes of S took 7.5 of the 12.3 s of FS38_Candidates.  Let ser[n-1] = <z> (order 3, central) and
+##  q: S -> Q = S/<z>.  For x in S whose image xb in Q has order 3, let D be the preimage of C_Q(xb).  Then d -> [x, d]
+##  is a homomorphism from D to <z> with kernel C_S(x), and C_S(x z^i) = C_S(x).  So C_S(x) = D if x commutes with the
+##  lifts of the generators of C_Q(xb); then D = S, or D is one of the candidates of the step before (the preimages of
+##  the C_Q(xb) <> Q for the class representatives xb of Q).  Otherwise C_S(x) is the kernel, of index 3 in D: if
+##  d_1, ..., d_m is an induced pcgs of D, a_i the exponent of [x, d_i] in z, and j the last index with a_j <> 0, then
+##  the elements d_i d_j^(-a_i/a_j) (i <> j) have the depths of the d_i (i <> j) and lie in the kernel, so they
+##  generate it.  An element y of order 3 with image 1 lies in <z> (centralizer S).  Otherwise its image is conjugate
+##  to a class representative xb of Q, so y = (x^g) z^i for the chosen lift x of xb, C_S(y) = C_S(x)^g, and
+##  y^3 = (x^3)^g, so x has order 3 too.  Hence the new list meets the same S-classes of subgroups as the old one.
+##  (The old list, too, depends on the class representatives that GAP chooses; Stage 1a treats the candidates up to
+##  conjugacy in S, and skips a candidate that is S-conjugate to an earlier one.)  FS39_CL_LastTerm takes them in the
+##  order of the classes of Q, which are stored by the presentation of Q (as the quotient candidates are), and the
+##  classes of S are not computed.  The decision of Stage 1a does not depend on the order of the candidates (only the
+##  notes and the order of the kept candidates do).  In every check of validation/stage1a_cands/README.md the new list
+##  had exactly the same subgroups in the same order as the old one.  The same lifts give Omega_1(S) for rule (R3')
+##  (FS39_Omega1 of scripts/stage1a_omega.g took it from the classes of S, which FS38_Candidates no longer computes):
+##  an element s of order 3 lies in <z> or is (x^g) z^i as above with x of order 3, so Omega_1(S) is the normal
+##  closure of z and the lifts x of order 3.  FS39_LZ_CANDLIFT := false before this file is read: as before;
+##  "verify": both lists (and both Omega_1(S)) are computed, with an error if the sets differ, and the old list (and
+##  order) is used.
+##
+if not IsBound( FS39_LZ_CANDLIFT ) then FS39_LZ_CANDLIFT := true; fi;
+FS39_CL_Store := rec( keys := [], vals := [] );
+FS39_CL_Counts := rec( calls := 0, hits := 0, misses := 0, kernels := 0, verified := 0, reordered := 0 );
+
+# the classes of Q of elements of order p, in the order of ConjugacyClasses( Q ): [ exponents of the representative,
+# exponents of the generators of its centralizer ] (relative to pcgsQ)
+FS39_CL_Classes := function( Q, pcgsQ, p )
+    local res, c, x;
+    res := [];
+    for c in ConjugacyClasses( Q ) do
+        x := Representative( c );
+        if Order( x ) <> p then continue; fi;
+        Add( res, [ ExponentsOfPcElement( pcgsQ, x ), List( GeneratorsOfGroup( Centralizer( c ) ), g -> ExponentsOfPcElement( pcgsQ, g ) ) ] );
+    od;
+    return res;
+end;
+
+# the new candidates of the last term: the distinct C_S(x) (x of order p, C_S(x) <> S) that are not in cands, in the
+# order of the classes of Q = S/<z> (q: S -> Q; key: the key of Q in FS39_CC_Store)
+FS39_CL_LastTerm := function( S, p, q, Q, pcgsQ, key, z, cands )
+    local pos, cl, zp, res, fam, e, x, ys, D, a, j, i, inv, gens, K, xs;
+    FS39_CL_Counts.calls := FS39_CL_Counts.calls + 1;
+    pos := Position( FS39_CL_Store.keys, key );
+    if pos = fail then
+        FS39_CL_Counts.misses := FS39_CL_Counts.misses + 1;
+        cl := FS39_CL_Classes( Q, pcgsQ, p );
+        if Length( FS39_CL_Store.keys ) >= FS39_CC_MAX then FS39_CL_Store := rec( keys := [], vals := [] ); fi;
+        Add( FS39_CL_Store.keys, key ); Add( FS39_CL_Store.vals, cl );
+    else
+        FS39_CL_Counts.hits := FS39_CL_Counts.hits + 1;
+        cl := FS39_CL_Store.vals[ pos ];
+    fi;
+    zp := List( [ 0 .. p - 1 ], i -> z^i );
+    fam := FamilyPcgs( S );
+    res := []; xs := [];
+    for e in cl do
+        x := PreImagesRepresentative( q, PcElementByExponentsNC( pcgsQ, e[1] ) );
+        if not IsOne( x^p ) then continue; fi;
+        Add( xs, x );
+        ys := List( e[2], v -> PreImagesRepresentative( q, PcElementByExponentsNC( pcgsQ, v ) ) );
+        if ForAll( ys, y -> IsOne( Comm( x, y ) ) ) then continue; fi;
+        D := InducedPcgsByGeneratorsNC( fam, Concatenation( ys, [ z ] ) );
+        a := List( D, d -> Position( zp, Comm( x, d ) ) );
+        if fail in a then Error( "FS39_CL_LastTerm: a commutator outside <z>" ); fi;
+        a := a - 1;
+        j := Maximum( Filtered( [ 1 .. Length( a ) ], i -> a[i] <> 0 ) );
+        inv := a[j]^( p - 2 ) mod p;
+        gens := [];
+        for i in [ 1 .. Length( D ) ] do
+            if i = j then continue; fi;
+            if a[i] = 0 then Add( gens, D[i] ); else Add( gens, D[i] * D[j]^( -( a[i] * inv mod p ) ) ); fi;
+        od;
+        K := SubgroupNC( S, gens );
+        FS39_CL_Counts.kernels := FS39_CL_Counts.kernels + 1;
+        if K in res or K in cands then continue; fi;
+        Add( res, K );
+    od;
+    FS39_CL_OmegaMemo := [ S, xs, z ];
+    return res;
+end;
+
+# FS39_CandidatesCached of scripts/stage1a_cache.g with the last term from FS39_CL_LastTerm
+FS39_CL_Candidates := function( S )
+    local p, ser, k, cands, i, q, Q, C, pcgsQ, key, pos, val, e, N, last, new, old;
+    FS39_EC_CurrentS := S;
+    if not FS39_CAND_CACHE then return FS39_CandidatesPlain( S ); fi;
+    p := PrimePGroup( S );
+    ser := RefinedLowerCentralSeries( S );
+    k := Position( ser, DerivedSubgroup( S ) );
+    cands := [];
+    last := fail;
+    for i in [ k + 1 .. Length( ser ) ] do          # A = S' only gives C = S
+        if i = Length( ser ) then
+            if FS39_LZ_CANDLIFT <> false and last <> fail and Size( ser[i - 1] ) = p then
+                new := FS39_CL_LastTerm( S, p, last[1], last[2], last[3], last[4],
+                                         First( GeneratorsOfGroup( ser[i - 1] ), g -> not IsOne( g ) ), cands );
+                if FS39_LZ_CANDLIFT = "verify" then
+                    old := Filtered( FS39_CC_Centralizers( S, p ), C -> not C in cands );
+                    if Length( old ) <> Length( new ) or ForAny( old, C -> not C in new ) or ForAny( new, C -> not C in old ) then
+                        Error( "FS39_CL_Candidates: the candidates of the last term differ" );
+                    fi;
+                    if ForAll( [ 1 .. Length( old ) ], j -> old[j] = new[j] ) then
+                        FS39_CL_Counts.verified := FS39_CL_Counts.verified + 1;
+                    else
+                        FS39_CL_Counts.reordered := FS39_CL_Counts.reordered + 1;
+                    fi;
+                    new := old;
+                fi;
+                Append( cands, new );
+            else
+                for C in FS39_CC_Centralizers( S, p ) do
+                    if not C in cands then Add( cands, C ); fi;
+                od;
+            fi;
+            continue;
+        fi;
+        q := NaturalHomomorphismByNormalSubgroup( S, ser[i] );
+        Q := Image( q );
+        pcgsQ := Pcgs( Q );
+        key := [ Size( Q ), CodePcgs( pcgsQ ) ];
+        if i = Length( ser ) - 1 then last := [ q, Q, pcgsQ, key ]; fi;
+        pos := Position( FS39_CC_Store.keys, key );
+        if pos = fail then
+            FS39_CC_Counts.misses := FS39_CC_Counts.misses + 1;
+            val := List( FS39_CC_Centralizers( Q, p ), C ->
+                       [ List( GeneratorsOfGroup( C ), g -> ExponentsOfPcElement( pcgsQ, g ) ),
+                         List( GeneratorsOfGroup( Normalizer( Q, C ) ), g -> ExponentsOfPcElement( pcgsQ, g ) ) ] );
+            if Length( FS39_CC_Store.keys ) >= FS39_CC_MAX then FS39_CC_Store := rec( keys := [], vals := [] ); fi;
+            Add( FS39_CC_Store.keys, key ); Add( FS39_CC_Store.vals, val );
+        else
+            FS39_CC_Counts.hits := FS39_CC_Counts.hits + 1;
+            val := FS39_CC_Store.vals[ pos ];
+        fi;
+        for e in val do
+            C := PreImage( q, SubgroupNC( Q, List( e[1], v -> PcElementByExponentsNC( pcgsQ, v ) ) ) );
+            if C in cands then continue; fi;
+            Add( cands, C );
+            if IsIdenticalObj( Parent( C ), S ) then
+                N := PreImage( q, SubgroupNC( Q, List( e[2], v -> PcElementByExponentsNC( pcgsQ, v ) ) ) );
+                SetNormalizerInParent( C, N );
+            fi;
+        od;
+    od;
+    return cands;
+end;
+# Omega_1(S) from the lifts kept by FS39_CL_LastTerm (a one-place memory: the group of the last call)
+FS39_CL_OmegaMemo := fail;
+FS39_CL_Counts.omega := 0; FS39_CL_Counts.omegaverified := 0;
+if IsBound( FS39_Omega1 ) and not IsBound( FS39_CL_Omega1Orig ) then FS39_CL_Omega1Orig := FS39_Omega1; fi;
+if IsBound( FS39_CL_Omega1Orig ) then
+    FS39_Omega1 := function( S )
+        local O, O2;
+        if FS39_LZ_CANDLIFT <> false and FS39_CL_OmegaMemo <> fail and IsIdenticalObj( FS39_CL_OmegaMemo[1], S ) then
+            O := NormalClosure( S, SubgroupNC( S, Concatenation( FS39_CL_OmegaMemo[2], [ FS39_CL_OmegaMemo[3] ] ) ) );
+            FS39_CL_Counts.omega := FS39_CL_Counts.omega + 1;
+            if FS39_LZ_CANDLIFT = "verify" then
+                O2 := FS39_CL_Omega1Orig( S );
+                if O <> O2 then Error( "FS39_Omega1: Omega_1(S) from the lifts differs" ); fi;
+                FS39_CL_Counts.omegaverified := FS39_CL_Counts.omegaverified + 1;
+                return O2;
+            fi;
+            return O;
+        fi;
+        return FS39_CL_Omega1Orig( S );
+    end;
+fi;
+# installed when FS38_Candidates is the function of scripts/stage1a_cache.g (or this one, when the file is read again)
+if IsBound( FS39_CandidatesCached ) and IsBound( FS39_CC_Centralizers ) then
+    if IsIdenticalObj( FS38_Candidates, FS39_CandidatesCached ) or
+       ( IsBound( FS39_CL_Installed ) and IsIdenticalObj( FS38_Candidates, FS39_CL_Installed ) ) then
+        FS39_CL_Orig := FS39_CandidatesCached;
+        if FS39_LZ_CANDLIFT = false then FS38_Candidates := FS39_CL_Orig; else FS38_Candidates := FS39_CL_Candidates; fi;
+        FS39_CL_Installed := FS38_Candidates;
+    fi;
+fi;
