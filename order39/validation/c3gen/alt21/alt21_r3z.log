@@ -1,0 +1,6 @@
+ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/alt21/alt21_r3z.g:82
+    cands := List( UPPERHAT, H -> Image( natU, H ) ); origin := List( cands, c\
+ -> "u" );
+                                         ^^^^
+Syl_3(Alt(21)): FAIL;drop30;uo8i3ntrueC3:Z=Z^F,uo8i3ntrueC3:-w5c4,uo8i3ntrueC3:-w5c4,uo7i9ntrue3^2:X1,uo7i9ntrue3^2:X1,uo7i9ntrue3^2:X1,uo7i9ntrue3^2:-w7c7,uo8i3ntrueC3:Z=Z^F,uo7i9ntrue3^2:X1,uo7i9ntrue3^2:Z=F,uo7i9ntrue3^2:X1,uo7i9ntrue3^2:X1,lo7i3nfalseC3:-w4c3,lo6i9nfalse3^2:X1/nb13,lo7i3nfalseC3:-w4c3,lo6i9nfalse3^2:X1/nb13,lo5i9nfalse3^2:-w5c5
+rc=0

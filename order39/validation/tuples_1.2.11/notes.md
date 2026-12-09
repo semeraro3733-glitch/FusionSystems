@@ -44,3 +44,28 @@ of order 3^8 (`known4_borel3_diag.txt`, from the instrumented copy `known4_borel
   10^7, output in `out/`.  (A first run, with a copy of the new union-find without the cache, stopped after r2c8.3:
   the family r3c4 has no local list, and `check.g` now takes such groups from `data/systems/<label>.g`.)  The
   descriptions are compared with `logs/stage2_<label>_result.log` by `cmp.py`; the results are below.
+
+## Results (9 December 2026, 06:18 UTC)
+
+`python3 validation/tuples_1.2.11/cmp.py validation/tuples_1.2.11/out/results.txt`: all eight groups give the same
+number of systems and the same descriptions as the official Stage 2 results.
+
+| group | systems (1.2.11) | systems (official) | descriptions | Stage 2 time, ms (1.2.11 vs official) |
+|---|---|---|---|---|
+| r2c8.3 | 7 | 7 | same | 24 299 vs 24 710 |
+| r3c4.124374 | 1 | 1 | same | 22 648 vs 28 110 |
+| r3c4.116444 | 3 | 3 | same | 31 283 vs 37 009 |
+| known.3 | 2 | 2 | same | 262 734 vs 130 914 |
+| r4c5.23638 | 4 | 4 | same | 141 355 vs 161 183 |
+| r4c5.23620 | 10 | 10 | same | 192 946 vs 201 095 |
+| r4c4.6981759 | 15 | 15 | same | 321 130 vs 361 926 |
+| r4c4.6984357 | 52 | 52 | same | 500 896 vs 545 281 |
+
+The times (GAP `Runtime`, CPU ms) were taken on the shared campaign machine (load about 20 on 4 cores), so they
+compare only roughly.  In these eight groups every logged set D has a single automizer assignment ("1 automizer
+assignments (of 1)" throughout `out/*.run`), far below the old bound of 200 000, so 1.2.11 is not expected to be
+faster here.  The longer time of known.3 is in the setup before the Borel loop (152 490 ms against 46 351 ms in
+`logs/stage2_known.3.log`; the current Stage 2 has an extra step there, the restriction of the candidates of this
+p-class 2 group by Lemmas 1, 4, 9 of `pclass2/notes.md`, which the official run of 17 November did not have), not
+in the Borel loop that 1.2.11 changes (Borel 1/84: 24 839 ms against 21 083 ms).  The run logs are `out/check.run` and `out/check_from7.run`
+(restart from the seventh group); `out/results.txt` holds one line per group ("label;systems;ms;descriptions").

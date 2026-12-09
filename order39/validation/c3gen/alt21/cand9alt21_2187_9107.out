@@ -1,0 +1,112 @@
+# parent 2187#9107: d = 5, m = 17, n = 4, |G_M| = 544195584, |Aut(Q)| = 
+44079842304, kernel of Aut(Q) -> G_M a 3-group: true (321097 ms)
+# 24 upper candidates: [ [ "dep", 24 ] ] (323496 ms)
+# 362 classes of x of order 3 (k distribution [ [ 2, 4 ], [ 4, 358 ] ], big 
+0), 18972 distinct lower candidates: [ [ "V", 32 ], [ "dep", 13141 ], 
+  [ "kst0", 2836 ], [ "rank", 2963 ] ] (2319959 ms)
+# dep upper: [ [ [ 243, 9, true, "3^2" ], 16 ], [ [ 729, 3, true, "C3" ], 8 ] 
+ ]
+# dep lower: [ [ [ 27, 9, false, "3^2" ], 8319 ], 
+  [ [ 81, 9, false, "3^2" ], 3744 ], [ [ 81, 27, true, "3^3" ], 184 ], 
+  [ [ 243, 3, false, "C3" ], 540 ], [ [ 243, 9, true, "3^2" ], 346 ], 
+  [ [ 729, 3, true, "C3" ], 8 ] ]
+1;ord3p=
+64
+ ;detok=false;T1=false;R3Z=false;uo8i3ntrue:res/fail-w5c4,uo8i3ntrue:res/fail-\
+w5c4,uo7i9ntrue:res/fail-w7c7,lo8i3ntrue:res/fail-w5c4,ao8i3ntrue:res/fail-w5c\
+4,ao8i3ntrue:res/fail-w5c4,ao8i3ntrue:res/fail-w5c4,lo8i3ntrue:res/fail-w5c4,a\
+o8i3ntrue:res/fail-w5c4,ao8i3ntrue:res/fail-w5c4,ao8i3ntrue:res/fail-w5c4,lo8i\
+3ntrue:res/fail-w5c4,ao8i3ntrue:res/fail-w5c4,ao8i3ntrue:res/fail-w5c4,ao8i3nt\
+rue:res/fail-w5c4,lo7i9ntrue:res/fail-w7c7,ao8i3ntrue:res/fail-w5c4,ao8i3ntrue\
+:res/fail-w5c4,lo7i9ntrue:res/fail-w7c7,ao8i3ntrue:res/fail-w5c4,ao8i3ntrue:re\
+s/fail-w5c4,lo8i3ntrue:res/fail-w5c4,ao8i3ntrue:res/fail-w5c4,ao8i3ntrue:res/f\
+ail-w5c4,ao8i3ntrue:res/fail-w5c4,lo7i9ntrue:res/fail-w7c7,ao8i3ntrue:res/fail\
+-w5c4,ao8i3ntrue:res/fail-w5c4,lo7i9ntrue:res/fail-w7c7,ao8i3ntrue:res/fail-w5\
+c4,ao8i3ntrue:res/fail-w5c4,lo8i3ntrue:res/fail-w5c4,ao8i3ntrue:res/fail-w5c4,\
+ao8i3ntrue:res/fail-w5c4,ao8i3ntrue:res/fail-w5c4,lo8i3ntrue:res/fail-w5c4,ao8\
+i3ntrue:res/fail-w5c4,ao8i3ntrue:res/fail-w5c4,ao8i3ntrue:res/fail-w5c4,lo8i3n\
+true:res/fail-w5c4,ao8i3ntrue:res/fail-w5c4,ao8i3ntrue:res/fail-w5c4,ao8i3ntru\
+e:res/fail-w5c4,lo7i9ntrue:res/fail-w7c7,ao8i3ntrue:res/fail-w5c4,ao8i3ntrue:r\
+es/fail-w5c4,lo7i9ntrue:res/fail-w7c7,ao8i3ntrue:res/fail-w5c4,ao8i3ntrue:res/\
+fail-w5c4,lo8i3ntrue:res/fail-w5c4,ao8i3ntrue:res/fail-w5c4,ao8i3ntrue:res/fai\
+l-w5c4,ao8i3ntrue:res/fail-w5c4,lo7i9ntrue:res/fail-w7c7,ao8i3ntrue:res/fail-w\
+5c4,ao8i3ntrue:res/fail-w5c4,lo7i9ntrue:res/fail-w7c7,ao8i3ntrue:res/fail-w5c4\
+,ao8i3ntrue:res/fail-w5c4,lo8i3ntrue:res/fail-w5c4,ao8i3ntrue:res/fail-w5c4,ao\
+8i3ntrue:res/fail-w5c4,ao8i3ntrue:res/fail-w5c4,lo8i3ntrue:res/fail-w5c4,ao8i3\
+ntrue:res/fail-w5c4,ao8i3ntrue:res/fail-w5c4,ao8i3ntrue:res/fail-w5c4,lo8i3ntr\
+ue:res/fail-w5c4,ao8i3ntrue:res/fail-w5c4,ao8i3ntrue:res/fail-w5c4,ao8i3ntrue:\
+res/fail-w5c4,lo7i9ntrue:res/fail-w7c7,ao8i3ntrue:res/fail-w5c4,ao8i3ntrue:res\
+/fail-w5c4,lo7i9ntrue:res/fail-w7c7,ao8i3ntrue:res/fail-w5c4,ao8i3ntrue:res/fa\
+il-w5c4,lo8i3ntrue:res/fail-w5c4,ao8i3ntrue:res/fail-w5c4,ao8i3ntrue:res/fail-\
+w5c4,ao8i3ntrue:res/fail-w5c4,lo7i9ntrue:res/fail-w7c7,ao8i3ntrue:res/fail-w5c\
+4,ao8i3ntrue:res/fail-w5c4,lo7i9ntrue:res/fail-w7c7,ao8i3ntrue:res/fail-w5c4,a\
+o8i3ntrue:res/fail-w5c4,lo7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i\
+9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,lo7i9ntrue:res/fail-w7c7,ao7i9nt\
+rue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,lo7i9ntrue\
+:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:re\
+s/fail-w7c7,lo7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/f\
+ail-w7c7,ao7i9ntrue:res/fail-w7c7,lo7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail\
+-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,lo7i9ntrue:res/fail-w7\
+c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,\
+lo7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7\
+i9ntrue:res/fail-w7c7,lo7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9n\
+true:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,lo7i9ntrue:res/fail-w7c7,ao7i9ntru\
+e:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,lo7i9ntrue:r\
+es/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/\
+fail-w7c7,lo7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fai\
+l-w7c7,ao7i9ntrue:res/fail-w7c7,lo7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w\
+7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,lo7i3nfalse:res/fail-w4c\
+3,ao7i3nfalse:res/fail-w4c3,ao7i3nfalse:res/fail-w4c3,ao7i3nfalse:res/fail-w4c\
+3,ao7i3nfalse:res/fail-w4c3,ao7i3nfalse:res/fail-w4c3,lo7i3nfalse:res/fail-w4c\
+3,ao7i3nfalse:res/fail-w4c3,ao7i3nfalse:res/fail-w4c3,ao7i3nfalse:res/fail-w4c\
+3,ao7i3nfalse:res/fail-w4c3,ao7i3nfalse:res/fail-w4c3,lo7i3nfalse:res/fail-w4c\
+3,ao7i3nfalse:res/fail-w4c3,ao7i3nfalse:res/fail-w4c3,ao7i3nfalse:res/fail-w4c\
+3,ao7i3nfalse:res/fail-w4c3,ao7i3nfalse:res/fail-w4c3,lo7i9ntrue:res/fail-w7c7\
+,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,lo\
+7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9\
+ntrue:res/fail-w7c7,lo7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntr\
+ue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,lo7i9ntrue:res/fail-w7c7,ao7i9ntrue:\
+res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,lo7i9ntrue:res\
+/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fa\
+il-w7c7,lo7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-\
+w7c7,ao7i9ntrue:res/fail-w7c7,lo7i3nfalse:res/fail-w4c3,ao7i3nfalse:res/fail-w\
+4c3,ao7i3nfalse:res/fail-w4c3,ao7i3nfalse:res/fail-w4c3,ao7i3nfalse:res/fail-w\
+4c3,ao7i3nfalse:res/fail-w4c3,lo7i3nfalse:res/fail-w4c3,ao7i3nfalse:res/fail-w\
+4c3,ao7i3nfalse:res/fail-w4c3,ao7i3nfalse:res/fail-w4c3,ao7i3nfalse:res/fail-w\
+4c3,ao7i3nfalse:res/fail-w4c3,lo7i3nfalse:res/fail-w4c3,ao7i3nfalse:res/fail-w\
+4c3,ao7i3nfalse:res/fail-w4c3,ao7i3nfalse:res/fail-w4c3,ao7i3nfalse:res/fail-w\
+4c3,ao7i3nfalse:res/fail-w4c3,lo7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c\
+7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,lo7i9ntrue:res/fail-w7c7,a\
+o7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,lo7i\
+9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9nt\
+rue:res/fail-w7c7,lo7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue\
+:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,lo7i9ntrue:res/fail-w7c7,ao7i9ntrue:re\
+s/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,lo7i9ntrue:res/f\
+ail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail\
+-w7c7,lo7i3nfalse:res/fail-w4c3,ao7i3nfalse:res/fail-w4c3,ao7i3nfalse:res/fail\
+-w4c3,ao7i3nfalse:res/fail-w4c3,ao7i3nfalse:res/fail-w4c3,ao7i3nfalse:res/fail\
+-w4c3,lo7i3nfalse:res/fail-w4c3,ao7i3nfalse:res/fail-w4c3,ao7i3nfalse:res/fail\
+-w4c3,ao7i3nfalse:res/fail-w4c3,ao7i3nfalse:res/fail-w4c3,ao7i3nfalse:res/fail\
+-w4c3,lo7i3nfalse:res/fail-w4c3,ao7i3nfalse:res/fail-w4c3,ao7i3nfalse:res/fail\
+-w4c3,ao7i3nfalse:res/fail-w4c3,ao7i3nfalse:res/fail-w4c3,ao7i3nfalse:res/fail\
+-w4c3,lo5i9nfalse:dropGLT/fail-w5c5,lo5i9nfalse:dropGLT/fail-w5c5,lo5i9nfalse:\
+dropGLT/fail-w5c5,lo5i9nfalse:dropGLT/fail-w5c5,lo5i9nfalse:dropGLT/fail-w5c5,\
+lo5i9nfalse:dropGLT/fail-w5c5,lo7i3nfalse:res/fail-w4c3,ao7i3nfalse:res/fail-w\
+4c3,ao7i3nfalse:res/fail-w4c3,ao7i3nfalse:res/fail-w4c3,ao7i3nfalse:res/fail-w\
+4c3,ao7i3nfalse:res/fail-w4c3,lo7i3nfalse:res/fail-w4c3,ao7i3nfalse:res/fail-w\
+4c3,ao7i3nfalse:res/fail-w4c3,ao7i3nfalse:res/fail-w4c3,ao7i3nfalse:res/fail-w\
+4c3,ao7i3nfalse:res/fail-w4c3,lo7i3nfalse:res/fail-w4c3,ao7i3nfalse:res/fail-w\
+4c3,ao7i3nfalse:res/fail-w4c3,ao7i3nfalse:res/fail-w4c3,ao7i3nfalse:res/fail-w\
+4c3,ao7i3nfalse:res/fail-w4c3,lo5i9nfalse:dropGLT/fail-w5c5,lo5i9nfalse:dropGL\
+T/fail-w5c5,lo5i9nfalse:dropGLT/fail-w5c5,lo5i9nfalse:dropGLT/fail-w5c5,lo5i9n\
+false:dropGLT/fail-w5c5,lo5i9nfalse:dropGLT/fail-w5c5 (2744287 ms)
+# GLT checks in S: admissible 0, not admissible 132 (listed signature anyway: 
+0), A5 checks 0
+# samples 1: tier 1 complete 0, R3Z 0, mismatches 
+0, |Aut(S)| checks of ord3p and detok 1, X2 rank checks 
+146, Aut(S) checks of the reflection lines 1, X2m chains checked in S 
+0, kO1F verdicts checked in S 0, quadratic tests checked in S 416
+# reasons: [ [ "", 255 ], [ "F", 9 ], [ "F^O1Z", 6 ], [ "GLT", 132 ], 
+  [ "VE3", 24 ], [ "X1i", 78 ], [ "iiiF", 72 ], [ "kPhi", 48 ], 
+  [ "kst0", 72 ] ]
+# done (2744287 ms)
