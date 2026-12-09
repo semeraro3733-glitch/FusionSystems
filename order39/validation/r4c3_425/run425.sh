@@ -23,9 +23,10 @@ worker() {
   while read -r i; do
     [ -f "$OUTD/u$i.txt.gz" ] && continue
     # (from 9 December 2026) units recorded from the reports of the helper sessions, and units listed in
-    # data/stage1a/q425_skip.txt (e.g. given to a helper session), are not computed here
+    # work/q425/skip.txt (local to this machine, not in git; scripts/restart.sh writes it from the unit lists given to
+    # helper sessions), are not computed here
     grep -q "^A $i " "$DIR/data/helpers/q425.txt" 2>/dev/null && continue
-    grep -qx "$i" "$DIR/data/stage1a/q425_skip.txt" 2>/dev/null && continue
+    grep -qx "$i" "$WORK/skip.txt" 2>/dev/null && continue
     mkdir "$WORK/locks/u$i" 2>/dev/null || continue
     IN="$WORK/in/u$i.txt"
     if [ ! -s "$IN" ]; then zcat "$V/units/u$i.txt.gz" > "$IN.tmp" && mv "$IN.tmp" "$IN"; fi
