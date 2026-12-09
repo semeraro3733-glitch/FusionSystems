@@ -1,0 +1,4 @@
+u1: 300 lines (0 differ), 90 survive, 90 codes (0 differ, 0 missing), 90 prefilter rejections (0 differ from data/stage1b/p9.txt), 0 kept (0 of them prefilter-rejected in data/stage1b/p9.txt)
+u3: 257 lines (0 differ), 32 survive, 32 codes (0 differ, 0 missing), 32 prefilter rejections (0 differ from data/stage1b/p9.txt), 0 kept (0 of them prefilter-rejected in data/stage1b/p9.txt)
+u1 times over 300 groups: Stage 1a old 343 s, new 389 s; Stage 1b of 90 survivors old 168 s (batch, with Stage 1a again), new prefilter 34 s; total old 510 s, new 423 s
+u3 times over 257 groups: Stage 1a old 359 s, new 385 s; Stage 1b of 32 survivors old 55 s (batch, with Stage 1a again), new prefilter 11 s; total old 414 s, new 395 s
