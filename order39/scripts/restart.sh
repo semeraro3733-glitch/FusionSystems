@@ -155,6 +155,9 @@ fi
 if [ -f work/q425/active ] && ! pgrep -f 'r4c3_425/run42[5].sh' > /dev/null; then
   for d in work/q425/locks/u*; do [ -d "$d" ] || continue; i=${d##*/u}; [ -f "data/stage1a/q425/u$i.txt.gz" ] || rmdir "$d"; done
   WQ=$(cat work/q425/workers 2>/dev/null); WQ=${WQ:-1}
+  # (9 December 2026) the units given to helper sessions (validation/r4c3_425/units_<letter>.txt) are not computed here
+  # (run425.sh skips the units in work/q425/skip.txt)
+  cat validation/r4c3_425/units_[A-Z].txt > work/q425/skip.txt 2>/dev/null
   # (9 December 2026) in a scheduler autogroup of its own: q425 is the largest remaining job, and its workers got about
   # 10% of a core each among the other runners of this script's autogroup
   UL=""; [ -f work/q425/units.txt ] && UL="$DIR/work/q425/units.txt"
@@ -178,6 +181,9 @@ fi
 if [ -f work/p9/active ] && ! pgrep -f 'c3gen/run9[s].sh' > /dev/null; then
   for d in work/p9/locks/u*; do [ -d "$d" ] || continue; i=${d##*/u}; [ -f "data/stage1a/p9/u$i.txt.gz" ] || rmdir "$d"; done
   W9=$(cat work/p9/workers 2>/dev/null); W9=${W9:-1}
+  # (9 December 2026) the units given to helper sessions (validation/c3gen/p9_units_<letter>.txt) are not computed here
+  # (run9s.sh skips the units in work/p9/skip.txt)
+  cat validation/c3gen/p9_units_[A-Z].txt > work/p9/skip.txt 2>/dev/null
   # (9 December 2026) the runner shells at nice -10, so that their GAP processes ("nice -n 10") run at nice 0: at nice 10
   # they got about 2% of a core each in the autogroup of this script, against about 19% for the processes at nice 0
   nohup nice -n -10 sh validation/c3gen/run9s.sh "$W9" > /dev/null 2>&1 < /dev/null &

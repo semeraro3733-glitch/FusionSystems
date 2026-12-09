@@ -26,9 +26,10 @@ worker() {
     [ -e "$C3/run9s.stop" ] && break
     [ -f "$OUTD/u$i.txt.gz" ] && continue
     # (from 9 December 2026) units recorded from the reports of the helper sessions, and units listed in
-    # data/stage1a/p9_skip.txt (e.g. given to a helper session), are not computed here
+    # work/p9/skip.txt (local to this machine, not in git; scripts/restart.sh writes it from the unit lists given to
+    # helper sessions), are not computed here
     grep -q "^A $i " "$DIR/data/helpers/p9.txt" 2>/dev/null && continue
-    grep -qx "$i" "$DIR/data/stage1a/p9_skip.txt" 2>/dev/null && continue
+    grep -qx "$i" "$WORK/skip.txt" 2>/dev/null && continue
     mkdir "$WORK/locks/u$i" 2>/dev/null || continue
     R="$C3/res9x_2187_$pid.txt"
     h=$(sha256sum < "$R" | cut -c1-64)
