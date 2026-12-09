@@ -164,6 +164,9 @@ FS39_Stage2Candidates := function( S, P )
     # for abelian P (transvection.g; r4c3.246994975, .246995025: P = C9 x 3^5); FS39_USE_TRANSV32S := false
     # switches it off
     if ( not IsBound( FS39_USE_TRANSV32S ) or FS39_USE_TRANSV32S ) and FS39_Transvection32SectionExcluded( S, P ) then return []; fi;
+    # (9 December 2026) P = C9 x 3^r (r <= 5) abelian with Out_S(P) = 3^2 quadratic on Omega_1(P)/Agemo_1(P) but not
+    # on P/Phi(P) (transvection.g; validation/incomplete_r3c3: r3c3.367883); FS39_USE_QUADC9 := false switches it off
+    if ( not IsBound( FS39_USE_QUADC9 ) or FS39_USE_QUADC9 ) and FS39_QuadraticC9Excluded( S, P ) then return []; fi;
     if FS39_TransvectionCyclicExcluded( S, P ) then return []; fi;
     # a non-abelian P with Out_S(P) cyclic of order 9 on P/Phi(P) of dimension <= 6 not acting as a single
     # Jordan block of size 6 (transvection.g, Lemma l:c9 of the addendum; on by default since 23 November

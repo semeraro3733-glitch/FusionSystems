@@ -1,0 +1,92 @@
+orders: [ 3, 3, 3, 3, 9 ]
+# negative test (lemma applies): |T| = 9, abelian true, exponent 3
+  |S| = 3^8, p-class 3, P normal true, C_S(P) = P true
+  new rule (FS39_QuadraticC9Excluded): true
+  transvection rule (section): false
+  e34 EabTest: rec(
+  excluded := false )
+  old enumeration: 0 automizer candidates, incomplete false (55293 ms)
+# positive control (T fixes a): |T| = 9, abelian true, exponent 3
+  |S| = 3^8, p-class 2, P normal true, C_S(P) = P true
+  new rule (FS39_QuadraticC9Excluded): false
+  transvection rule (section): false
+  e34 EabTest: rec(
+  excluded := false )
+#I  pclass2_a2.g: P of order 729 = 3^4 x C, |C| = 9, |Out(C)| = 6: 10 candidates on N, 2 classes of 3'-subgroups of Out(C), 34 automizer candidates
+  old enumeration: 34 automizer candidates, incomplete false (2573 ms)
+    candidate of order 720
+    candidate of order 1440
+    candidate of order 1440
+    candidate of order 2880
+    candidate of order 1440
+    candidate of order 1440
+    candidate of order 2880
+    candidate of order 1440
+    candidate of order 2880
+    candidate of order 5760
+    candidate of order 2880
+    candidate of order 2880
+    candidate of order 5760
+    candidate of order 2880
+    candidate of order 2880
+    candidate of order 2880
+    candidate of order 5760
+    candidate of order 2880
+    candidate of order 5760
+    candidate of order 11520
+    candidate of order 5760
+    candidate of order 5760
+    candidate of order 5760
+    candidate of order 11520
+    candidate of order 5760
+    candidate of order 5760
+    candidate of order 5760
+    candidate of order 11520
+    candidate of order 5760
+    candidate of order 11520
+    candidate of order 23040
+    candidate of order 11520
+    candidate of order 11520
+    candidate of order 11520
+# positive control, general route (pclass2_a2.g switched off): |T| = 9, abelian true, exponent 3
+  |S| = 3^8, p-class 2, P normal true, C_S(P) = P true
+  new rule (FS39_QuadraticC9Excluded): false
+  transvection rule (section): false
+  e34 EabTest: rec(
+  excluded := false )
+  old enumeration: 34 automizer candidates, incomplete false (22555 ms)
+    candidate of order 720
+    candidate of order 1440
+    candidate of order 1440
+    candidate of order 1440
+    candidate of order 1440
+    candidate of order 1440
+    candidate of order 2880
+    candidate of order 2880
+    candidate of order 2880
+    candidate of order 2880
+    candidate of order 2880
+    candidate of order 2880
+    candidate of order 2880
+    candidate of order 2880
+    candidate of order 2880
+    candidate of order 5760
+    candidate of order 5760
+    candidate of order 5760
+    candidate of order 5760
+    candidate of order 5760
+    candidate of order 5760
+    candidate of order 5760
+    candidate of order 5760
+    candidate of order 5760
+    candidate of order 5760
+    candidate of order 5760
+    candidate of order 11520
+    candidate of order 11520
+    candidate of order 11520
+    candidate of order 11520
+    candidate of order 11520
+    candidate of order 11520
+    candidate of order 11520
+    candidate of order 23040
+rc=0

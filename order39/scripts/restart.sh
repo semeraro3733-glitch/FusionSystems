@@ -187,6 +187,54 @@ if [ -f validation/r4c3_big/run_aut39.sh ] && ! grep -q "all workers finished" v
   nohup nice -n 10 sh validation/r4c3_big/run_aut39.sh 2 > /dev/null 2>&1 < /dev/null &
   echo "restarted the Aut(S) check of q469/q453/q440 (validation/r4c3_big/run_aut39.sh)"
 fi
+# the c3p3 lanes (validation/c3p3/run3lane.sh: two on parents3_all.txt, K = 8, and one on parents3_r4c3_C.txt, K = 16;
+# 9 December 2026), while their lists have parents that are neither done nor FAILed; the locks of parents without
+# "COUNT OK" and without a FAIL line in run3allx.log are removed first (a lane keeps the lock of a parent it was working on)
+if [ -f validation/c3p3/run3lane.sh ] && ! pgrep -f 'c3p3/run3lan[e].sh' > /dev/null && [ ! -e validation/c3p3/run3all.stop ]; then
+  for d in validation/c3p3/lock3x_6561_*; do
+    [ -d "$d" ] || continue; p=${d##*_}
+    grep -q "^COUNT OK" "validation/c3p3/enum3x_6561_$p.log" 2>/dev/null && continue
+    grep -q "^$p FAIL" validation/c3p3/run3allx.log 2>/dev/null && continue
+    rmdir "$d"
+  done
+  echo "# restarted by scripts/restart.sh $(date -u +%H:%M)" >> validation/c3p3/run3allx.log
+  for L in parents3_all.txt:8 parents3_all.txt:8 parents3_r4c3_C.txt:16; do
+    f=${L%%:*}; k=${L##*:}
+    [ -f "validation/c3p3/$f" ] || continue
+    nohup sh validation/c3p3/run3lane.sh "validation/c3p3/$f" x 3g "$k" > /dev/null 2>&1 < /dev/null &
+    sleep 3
+  done
+  echo "restarted the c3p3 lanes (validation/c3p3/run3lane.sh)"
+fi
+# the family p3 (the residual of the c3p3 lanes): Stage 1a (validation/c3p3/follow3s.sh, until follow3s.stop exists or it
+# has finished) and Stage 1b/2 (scripts/helper_follow.sh p3), while work/p3/active exists; the locks of units without a
+# result are removed first
+if [ -f work/p3/active ] && ! pgrep -f 'c3p3/follow3[s].sh' > /dev/null && [ ! -e validation/c3p3/follow3s.stop ]; then
+  for d in work/p3/locks/u*; do [ -d "$d" ] || continue; i=${d##*/u}; [ -f "data/stage1a/p3/u$i.txt.gz" ] || rmdir "$d"; done
+  nohup sh validation/c3p3/follow3s.sh 1 > /dev/null 2>&1 < /dev/null &
+  echo "restarted Stage 1a of p3 (validation/c3p3/follow3s.sh)"
+fi
+if [ -f work/p3/active ] && ! pgrep -f 'helper_follow.sh p3$' > /dev/null; then
+  nohup sh scripts/helper_follow.sh p3 >> logs/helper_follow_p3.log 2>&1 < /dev/null &
+  echo "restarted the p3 follow loop (scripts/helper_follow.sh p3)"
+fi
+# the c3gen run9all lanes (parents9_big.txt and parents9_order.txt; 8 December 2026), while work/run9all_active exists;
+# the locks of parents without "COUNT OK" and without a FAIL line in run9allx.log are removed first
+if [ -f work/run9all_active ] && ! pgrep -f 'c3gen/run9al[l].sh' > /dev/null; then
+  for d in validation/c3gen/lock9x_*; do
+    [ -d "$d" ] || continue; p=${d##*_}
+    grep -q "^COUNT OK" "validation/c3gen/enum9x_2187_$p.log" 2>/dev/null && continue
+    grep -q "^$p FAIL" validation/c3gen/run9allx.log 2>/dev/null && continue
+    pgrep -f "rerun9g.sh" > /dev/null && continue
+    rmdir "$d"
+  done
+  echo "# restarted by scripts/restart.sh $(date -u +%H:%M)" >> validation/c3gen/run9allx.log
+  for f in parents9_big.txt parents9_order.txt; do
+    nohup sh validation/c3gen/run9all.sh "validation/c3gen/$f" x > /dev/null 2>&1 < /dev/null &
+    sleep 2
+  done
+  echo "restarted the run9all lanes (validation/c3gen/run9all.sh)"
+fi
 # the temporary directories of finished GAP processes (scripts/tmpclean.sh)
 if ! pgrep -f 'scripts/tmpclean.sh' > /dev/null; then
   nohup sh scripts/tmpclean.sh > /dev/null 2>&1 &
