@@ -14,6 +14,13 @@
 #   gap -q -b -o 3g -l ";<repo>/gap" scripts/stage1b2_batch.g validation/r4c3_425/unit425b.g \
 #       -c 'FS39_Run425UnitB( infile, outfile, codesfile, prefile ); QUIT;'
 Read( FS39_Path( "validation/r4c3_425/param425.g" ) );
+# (9 December 2026) the groups whose only flag disappears with the refinement of test I.2-4 (notes.md, "Refinement of
+# I.2-4"; i24/new0_idx.txt): their Stage 1a line is a rejection with that reason, without computing them
+FS39_Q425_I24 := [];
+if IsReadableFile( FS39_Path( "validation/r4c3_425/i24/new0_idx.txt" ) ) then
+    FS39_Q425_I24 := Set( List( Filtered( SplitString( StringFile( FS39_Path( "validation/r4c3_425/i24/new0_idx.txt" ) ), "\n" ),
+                                          l -> l <> "" ), Int ) );
+fi;
 FS39_Run425UnitB := function( infile, outfile, codesfile, prefile )
     local done, l, w, idx, d, P, S0, code, S, t, ta, res, line, old, n, inner, memo, pre, t1;
     done := [];
@@ -37,6 +44,12 @@ FS39_Run425UnitB := function( infile, outfile, codesfile, prefile )
         if Length( w ) < 4 then continue; fi;
         idx := Int( w[1] );
         if idx in done then continue; fi;
+        if idx in FS39_Q425_I24 then
+            FS39_AppendLine( outfile, Concatenation( String( idx ), ";reject;I.2-4 refinement: the only possible Z-mover ",
+                "(B2(c), rk 1, a normalizing E) is excluded by pattern32 (validation/r4c3_425/notes.md);0" ) );
+            n := n + 1;
+            continue;
+        fi;
         d := List( w[2], c -> IntChar( c ) - 48 );
         P := List( [ 0 .. 12 ], i -> d{[ 3 * i + 1 .. 3 * i + 3 ]} );
         S0 := MakeS425( P );
