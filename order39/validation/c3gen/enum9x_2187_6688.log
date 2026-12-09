@@ -1,0 +1,3 @@
+2187#6688: m = 9, n = 2, F = 14, KER3 = 1, K3P = 1, 1 nodes, expected 531441 orbits
+2187#6688 nodes 1..1: orbits 531441, points mod T 531441, aut3 531441, det 1 on Z (not aut3) 0, A_Z known 531441 (no reflection 531441); tested 531441 (aut3 531441): complete in tier 1 531441, residual 0 (aut3 0), 20.7 distinct candidates per U (97.7 repeats), 4.7 us per U; reasons Udrop 944784 Ucert 3188646 kO1 1417176 Mov1 26244 X1ia 6561 GCo 3267378 kQ 2099520 X1F 52488 (2.5 s)
+COUNT OK: all 1 nodes, 531441 orbits, expected 531441

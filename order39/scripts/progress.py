@@ -331,7 +331,8 @@ def main():
         units |= set(w[1] for w in helper_records(d, 'q425')['A'])
         txt = ('Family `q425` (the 333 157 descendants of 729#425 in r4c3 left by the reduction in `validation/r4c3_425/notes.md`; '
                'the reduction excludes all others, the last 91 890 by Lemma II.0; from 9 December 2026 the refinement of test I.2-4 '
-               'excludes 28 743 more, which the units mark as rejected without computing them): Stage 1a %d of 112 units done, '
+               'excludes 28 743 more and its second step (the transvection lemma) 45 494 more, which the units mark as rejected '
+               'without computing them): Stage 1a %d of 112 units done, '
                '%d of 333 157 groups treated, %d survive' % (len(units), t1, s1))
         if e1: txt += ' (%d errors)' % e1
         if n1b: txt += '; Stage 1b %d done, %d survive' % (n1b, s1b)
