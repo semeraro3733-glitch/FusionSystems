@@ -1,0 +1,3 @@
+6561#276314: m = 9, n = 3, F = 6, KER3 = 1, K3P = 1, 4 nodes, expected 70 orbits
+6561#276314 nodes 1..4: orbits 70, points mod T 246, aut3 49, trivial on Z (not aut3) 3; tested 70 (aut3 49): complete in tier 1 66, residual 4 (aut3 0), 28.3 distinct candidates per U (54.9 repeats), 11.4 us per U; reasons Udrop 210 Ucert 840 verb 9 Mov1 3 GC3t 4 GCo 785 X2d 1 kO1F 80 kQ 44 res 8 (0.0 s)
+COUNT OK: all 4 nodes, 70 orbits, expected 70

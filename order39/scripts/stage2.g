@@ -60,6 +60,12 @@ if not IsBound( FS39_U_EARLY ) then FS39_U_EARLY := true; fi;
 # FS39_USE_OUTDATA_SMALLER := false before reading this file to switch it off
 if not IsBound( FS39_USE_OUTDATA_SMALLER ) then FS39_USE_OUTDATA_SMALLER := true; fi;
 if FS39_USE_OUTDATA_SMALLER then Read( FS39_Path( "scripts/outdata_smaller.g" ) ); fi;
+# Aut(P) and Out(P) of P = 3^{1+2}_+ x 3^k (exponent 3) transported from the first such subgroup of the same
+# order in the GAP process (scripts/autcache.g, 9 December 2026; on by default from 08:21 UTC on 9 December
+# 2026, after the checks of validation/autcache/README.md).  The hook comes after those of extraspecial.g and
+# of the UT_3(27) hook above.  FS39_AUTCACHE := false before reading this file switches it off.
+if not IsBound( FS39_AUTCACHE ) then FS39_AUTCACHE := true; fi;
+Read( FS39_Path( "scripts/autcache.g" ) );
 if not IsBound( FS39_UResult ) then FS39_UResult := fail; fi;
 # rule (R3a) of Stage 1a and of the filters only with the characteristic check (scripts/r3a_rule.g,
 # from 23 November 2026, about 10:00 UTC; read last, after every file which reads reduce.g)
