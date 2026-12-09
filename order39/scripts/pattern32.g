@@ -69,25 +69,50 @@ end;
 # P/Phi(P) (the automorphisms acting trivially on the Frattini quotient form
 # a 3-group), and for P = C9 x 3^k also Omega_1(P)/Phi(P); fail otherwise
 # (the other methods apply).
-FS39_Pattern32Candidates := function( S, P )
-    local N, inv, sections, pcM, mats, T;
-    N := Normalizer( S, P );
+#
+# From 9 December 2026: two optional arguments N and FP, the subgroups N_S(P)
+# and Phi(P) when the caller already has them (Stage 1a, scripts/stage1a_lazy.g);
+# fail or no argument: computed here, as before.  And the image T of N_S(P) in
+# GL(M) is no longer formed as a matrix group: P acts trivially on M (inner
+# automorphisms are trivial on P/Phi(P), and P is abelian in the second case),
+# so T is a quotient of N_S(P)/P = 3^2.  Hence T = <x, y> with x the first image
+# of a generator of N_S(P) that is not 1 and y the first not in <x>; |T| = 9 if
+# and only if y exists, and then <x>, <y>, <xy>, <xy^2> are the four subgroups
+# of order 3 of T.  FS39_Pattern32Allowed depends only on their Jordan types, so
+# the answers are those of Size( T ) and MinimalGeneratingSet( T ) before
+# (validation/pattern32_fast: old and new function on all candidates of sample
+# groups).
+FS39_Pattern32TypesXY := function( x, y )
+    return List( [ x, y, x * y, x * y^2 ], FS39_JordanType );
+end;
+FS39_Pattern32AllowedTypes := function( types )
+    local c;
+    c := SortedList( List( Collected( types ), z -> z[2] ) );
+    return c = [ 4 ] or c = [ 2, 2 ];
+end;
+FS39_Pattern32Candidates := function( S, P, rest... )
+    local N, FP, inv, sections, pcM, mats, x, y, types;
+    if Length( rest ) >= 1 and rest[1] <> fail then N := rest[1]; else N := Normalizer( S, P ); fi;
     if Size( N ) / Size( P ) <> 9 or ForAny( GeneratorsOfGroup( N ), g -> not g^3 in P ) then return fail; fi;
-    sections := [ [ "P/Phi(P)", InducedPcgs( Pcgs( S ), P ) mod InducedPcgs( Pcgs( S ), FrattiniSubgroup( P ) ) ] ];
+    if Length( rest ) >= 2 and rest[2] <> fail then FP := rest[2]; else FP := FrattiniSubgroup( P ); fi;
+    sections := [ [ "P/Phi(P)", InducedPcgs( Pcgs( S ), P ) mod InducedPcgs( Pcgs( S ), FP ) ] ];
     if IsAbelian( P ) then
         inv := AbelianInvariants( P );
-        if Number( inv, x -> x = 9 ) = 1 and ForAll( inv, x -> x = 3 or x = 9 ) then
-            Add( sections, [ "Omega_1(P)/Phi(P)", InducedPcgs( Pcgs( S ), Omega( P, 3 ) ) mod InducedPcgs( Pcgs( S ), FrattiniSubgroup( P ) ) ] );
+        if Number( inv, a -> a = 9 ) = 1 and ForAll( inv, a -> a = 3 or a = 9 ) then
+            Add( sections, [ "Omega_1(P)/Phi(P)", InducedPcgs( Pcgs( S ), Omega( P, 3 ) ) mod InducedPcgs( Pcgs( S ), FP ) ] );
         fi;
     fi;
     for pcM in sections do
         if Length( pcM[2] ) < 2 then continue; fi;
         mats := List( GeneratorsOfGroup( N ), s -> ImmutableMatrix( GF( 3 ),
                     List( pcM[2], e -> ExponentsOfPcElement( pcM[2], e^s ) ) * One( GF( 3 ) ) ) );
-        T := Group( mats, IdentityMat( Length( pcM[2] ), GF( 3 ) ) );
-        if Size( T ) <> 9 then continue; fi;
-        if not FS39_Pattern32Allowed( T ) then
-            Info( InfoFusionSystems, 1, "candidate of order ", Size( P ), " with Out_S(P) = 3^2: the Jordan types ", FS39_Pattern32Types( T ),
+        x := First( mats, m -> not IsOne( m ) );
+        if x = fail then continue; fi;
+        y := First( mats, m -> not IsOne( m ) and m <> x and m <> x^2 );
+        if y = fail then continue; fi;
+        types := FS39_Pattern32TypesXY( x, y );
+        if not FS39_Pattern32AllowedTypes( types ) then
+            Info( InfoFusionSystems, 1, "candidate of order ", Size( P ), " with Out_S(P) = 3^2: the Jordan types ", types,
                   " on ", pcM[1], " of the subgroups of order 3 of Out_S(P) admit no group with a strongly 3-embedded subgroup (pattern32.g): no automizer candidate" );
             return [];
         fi;

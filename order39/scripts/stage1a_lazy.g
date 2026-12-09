@@ -107,9 +107,11 @@ FS39_LZ_PreTests := function( S )
     fi;
     return 0;
 end;
-# the tests for |N_S(E) : E| = 9 (Phi = FrattiniSubgroup( E ), type = "C9" or "3^2" from pass 1); the tests work on
-# new subgroup objects, so that no attribute is stored in the candidate when nothing is excluded
-FS39_LZ_E34Excluded := function( S, E, idx, type, Phi )
+# the tests for |N_S(E) : E| = 9 (Phi = FrattiniSubgroup( E ), type = "C9" or "3^2" from pass 1, and from 9 December
+# 2026 the optional argument N = N_S(E) from pass 1, passed on with Phi to FS39_Pattern32Candidates when it takes them,
+# scripts/pattern32.g); the tests work on new subgroup objects, so that no attribute is stored in the candidate when
+# nothing is excluded
+FS39_LZ_E34Excluded := function( S, E, idx, type, Phi, rest... )
     local lev, r, lv;
     if idx <> 9 or not IsBound( FS39_E34Test ) then return false; fi;
     lv := FS39_LZ_PreTests( S );
@@ -117,7 +119,11 @@ FS39_LZ_E34Excluded := function( S, E, idx, type, Phi )
     if FS39_LZ_PATTERN32 and type = "3^2" and IsBound( FS39_Pattern32Candidates ) then
         # (its Info message at level 1 is not wanted for every class)
         lev := InfoLevel( InfoFusionSystems ); SetInfoLevel( InfoFusionSystems, 0 );
-        r := FS39_Pattern32Candidates( S, SubgroupNC( S, GeneratorsOfGroup( E ) ) );
+        if Length( rest ) >= 1 and NumberArgumentsFunction( FS39_Pattern32Candidates ) < 0 then
+            r := FS39_Pattern32Candidates( S, SubgroupNC( S, GeneratorsOfGroup( E ) ), rest[1], Phi );
+        else
+            r := FS39_Pattern32Candidates( S, SubgroupNC( S, GeneratorsOfGroup( E ) ) );
+        fi;
         SetInfoLevel( InfoFusionSystems, lev );
         if r = [] then
             FS39_LZ_Counts.p32 := FS39_LZ_Counts.p32 + 1;
@@ -376,7 +382,7 @@ FS39_CheapLazy := function( S )
         Add( seen, E );
         FS38_Timers.classes := FS38_Timers.classes + Runtime() - t; t := Runtime();
         FS38_Counts.classes := FS38_Counts.classes + 1;
-        if FS39_LZ_E34 and FS39_LZ_E34Excluded( S, E, idx, type, Phi ) then
+        if FS39_LZ_E34 and FS39_LZ_E34Excluded( S, E, idx, type, Phi, N ) then
             ne34 := ne34 + 1; FS39_LZ_Counts.e34 := FS39_LZ_Counts.e34 + 1;
             FS38_Timers.e34 := FS38_Timers.e34 + Runtime() - t; continue;
         fi;
