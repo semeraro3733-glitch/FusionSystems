@@ -1,0 +1,20 @@
+    mats := List( gens, g -> List( pcq, x -> ExponentsOfPcElement( pcq, Image(\
+ hom, PreImagesRepresentative( hom, x )^g ) ) * Z(3)^0 ) );
+                                                                              \
+7
+      W := Group( Filtered( AsList( Ess ), x -> x^3 = One( Ess ) ) );
+9
+      mats := List( gens, g -> List( pc, x -> ExponentsOfPcElement( pc, x^g ) \
+* Z(3)^0 ) );
+9
+      mats := List( gens, g -> List( pc, x -> ExponentsOfPcElement( pc, x^g ) \
+* Z(3)^0 ) );
+  cand |Ess| = 3^8 |N:Ess| = 3 normal true abelian false inv [ 3, 3, 3, 3, 3 
+ ] |Z(Ess)| = 3^4 |Phi(Ess)| = 3^3 N/Ess [ 3, 1 ] exp 3
+  cand |Ess| = 3^7 |N:Ess| = 9 normal true abelian true inv 
+[ 3, 3, 3, 3, 3, 9 ] |Z(Ess)| = 3^7 |Phi(Ess)| = 3^1 N/Ess [ 9, 2 ] exp 9
+    on Ess/Phi(Ess) = 3^6: T of order 9 ranks (t-1): 
+[ [ 3, 8 ] ] ranks (t-1)^2: [ [ 1, 8 ] ]
+    on Omega_1 = 3^6: T of order 9 ranks (t-1): [ [ 2, 8 ] ] ranks (t-1)^2: 
+[ [ 0, 8 ] ]
+    |Aut(Ess)| = 168490348424386560

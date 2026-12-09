@@ -272,3 +272,57 @@ FS39_Transvection32SectionExcluded := function( S, P )
     od;
     return false;
 end;
+
+#############################################################################
+##
+##  (9 December 2026; validation/incomplete_r3c3) Lemma.  Let P be centric in S
+##  and abelian with |P : Omega_1(P)| = 3, i.e. P = C_9 x 3^r, with r <= 5.
+##  Let L = Agemo_1(P) = Phi(P) (of order 3), W = Omega_1(P), U = W/L and
+##  V = P/L.  Suppose Out_S(P) = T is elementary abelian of order 9, every
+##  element of T acts quadratically on U ((t - 1)^2 = 0), but some element of
+##  T does not act quadratically on V.  Then P is not essential in any
+##  saturated fusion system on S (P taken fully normalized).
+##  Proof (in full in validation/incomplete_r3c3/README.md):
+##  A = Aut_F(P) embeds in GL(L) x GL(U) (the kernel on the factors of
+##  1 < L < W < P is a normal 3-subgroup of A, and O_3(A) = 1).  J =
+##  O^{3'}(A) contains T, is perfect, and J/O_{3'}(J) is A_6, L_3(4) or M_11
+##  (strongly 3-embedded subgroup, Sylow 3-subgroup 3^2).  J acts trivially
+##  on L and P/W and faithfully on U, and non-trivially only on a composition
+##  factor X of U of dimension 4 or 5 (|SL_d(3)| is prime to 5 for d <= 3).
+##  dim X = 5: J = M_11 (maximal subgroups of SL_5(3); A_6 has no irreducible
+##  module of dimension 5), whose elements of order 3 are not quadratic on its
+##  5-dimensional modules: excluded, as T is quadratic on U.  dim X = 4: the
+##  image of J is Omega_4^-(3) = A_6 (not quadratic: excluded) or SL_2(9) on
+##  its natural module (maximal subgroups of SL_4(3)); then J = SL_2(9), its
+##  central involution z gives V = [V, z] + C_V(z) with [V, z] = X and J
+##  trivial on C_V(z), so T is quadratic on V: a contradiction.
+##  This settles the class P = C_9 x 3^5 (normal in S) of r3c3.367883, where
+##  T is quadratic on Omega_1(P) (rank 2 for all t <> 1, no transvection) and
+##  (t - 1)^2 has rank 1 on P/Phi(P) for all t <> 1; its enumeration in
+##  GL_1(3) x GL_5(3) was too large.
+##
+##  FS39_QuadraticC9Excluded( S, P ) is true if P is excluded in this way,
+##  and false otherwise.  It is used by FS39_Stage2Candidates (tables27.g)
+##  after FS39_Transvection32SectionExcluded, unless FS39_USE_QUADC9 is false.
+##
+FS39_QuadraticC9Excluded := function( S, P )
+    local N, W, L, r, matsU, matsV, TU, TV;
+    if not IsAbelian( P ) or IsElementaryAbelian( P ) then return false; fi;
+    N := Normalizer( S, P );
+    if Index( N, P ) <> 9 or not IsSubset( P, Centralizer( S, P ) ) then return false; fi;
+    if not IsElementaryAbelian( N / P ) then return false; fi;
+    W := Omega( P, 3, 1 );
+    if Index( P, W ) <> 3 then return false; fi;
+    L := Agemo( P, 3, 1 );
+    r := LogInt( Size( W ), 3 ) - 1;
+    if r < 1 or r > 5 or Size( L ) <> 3 then return false; fi;
+    matsU := FS39_SectionMatrices( N, W, L );
+    matsV := FS39_SectionMatrices( N, P, L );
+    TU := Group( matsU, IdentityMat( r, GF( 3 ) ) );
+    TV := Group( matsV, IdentityMat( r + 1, GF( 3 ) ) );
+    if not ForAll( Elements( TU ), x -> IsZero( ( x - One( TU ) )^2 ) ) then return false; fi;
+    if ForAll( Elements( TV ), x -> IsZero( ( x - One( TV ) )^2 ) ) then return false; fi;
+    Info( InfoFusionSystems, 1, "transvection.g: P = C9 x 3^", r, ", Out_S(P) = 3^2 is quadratic on Omega_1(P)/Agemo_1(P) ",
+          "but not on P/Phi(P): no automizer candidate" );
+    return true;
+end;

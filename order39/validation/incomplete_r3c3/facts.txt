@@ -1,0 +1,31 @@
+A6 (regular module) (order 360): composition factors of dimensions 
+[ 1, 4, 6, 9 ]
+  dim 
+4: faithful true, classes of elements of order 3: ranks of (g-1), (g-1)^2 = 
+[ [ 2, 1 ], [ 2, 1 ] ], quadratic: false
+  dim 
+6: faithful true, classes of elements of order 3: ranks of (g-1), (g-1)^2 = 
+[ [ 4, 2 ], [ 4, 2 ] ], quadratic: false
+SL(2,9) (regular module) (order 720): composition factors of dimensions 
+[ 1, 4, 4, 6, 9, 12 ]
+  dim 
+4: faithful true, classes of elements of order 3: ranks of (g-1), (g-1)^2 = 
+[ [ 2, 0 ], [ 2, 0 ] ], quadratic: true
+  dim 
+4: faithful false, classes of elements of order 3: ranks of (g-1), (g-1)^2 = 
+[ [ 2, 1 ], [ 2, 1 ] ], quadratic: false
+  dim 
+6: faithful false, classes of elements of order 3: ranks of (g-1), (g-1)^2 = 
+[ [ 4, 2 ], [ 4, 2 ] ], quadratic: false
+M11 (permutation module on 11 points) (order 
+7920): composition factors of dimensions [ 1, 10 ]
+M11 (dual of the permutation module) (order 
+7920): composition factors of dimensions [ 1, 10 ]
+|GL(5,3)| = [ [ 2, 10 ], [ 3, 10 ], [ 5, 1 ], [ 11, 2 ], [ 13, 1 ] 
+ ]; |GL(4,3)| = [ [ 2, 9 ], [ 3, 6 ], [ 5, 1 ], [ 13, 1 ] ]; |GL(3,3)| = 
+[ [ 2, 5 ], [ 3, 3 ], [ 13, 1 ] ]; |L3(4)| = [ [ 2, 6 ], [ 3, 2 ], [ 5, 1 ], 
+  [ 7, 1 ] ]
+Omega-(4,3): order 
+360
+ , isomorphic to A6: true, elements of order 3 quadratic on the natural module\
+: false
