@@ -1,0 +1,29 @@
+# Stage 2 for the group known.4 of order 3^9
+# 9 candidate essential subgroups from Stage 1a, orders [ 6561, 6561, 6561, 6561, 2187, 2187, 2187, 2187, 2187 ]
+# pattern32.g: the candidates of orders [ 2187, 2187 ] are excluded by the fusion-pattern test; 7 candidates are left
+# 4 Aut(S)-classes (7 S-classes) of proto-essential subgroups of orders [ 6561, 6561, 2187, 2187 ]
+# 331 Borel subgroups, 0 of them in the checkpoint (setup 256267 ms)
+# reverse worker: Borel subgroups from 331 down; the forward checkpoint /home/user/fusionsystems/order39/../order39/logs/stage2_known.4_ckpt.txt has 15 of them
+# Borel 331/331 (|Out_F(S)| = 64): 2 systems (139185 ms)
+# Borel 330/331 (|Out_F(S)| = 32): 12 systems (166620 ms)
+# Borel 329/331 (|Out_F(S)| = 32): 0 systems (10663 ms)
+# Borel 328/331 (|Out_F(S)| = 32): 0 systems (17624 ms)
+# Borel 327/331 (|Out_F(S)| = 32): 0 systems (18441 ms)
+# Borel 326/331 (|Out_F(S)| = 32): 0 systems (31258 ms)
+# Borel 325/331 (|Out_F(S)| = 32): 0 systems (17980 ms)
+# Borel 324/331 (|Out_F(S)| = 32): 0 systems (21511 ms)
+# Borel 323/331 (|Out_F(S)| = 32): 1 systems (189980 ms)
+# Borel 322/331 (|Out_F(S)| = 32): 1 systems (32324 ms)
+# Borel 321/331 (|Out_F(S)| = 32): 0 systems (18193 ms)
+# Borel 320/331 (|Out_F(S)| = 32): 0 systems (168695 ms)
+# Borel 319/331 (|Out_F(S)| = 32): 0 systems (9911 ms)
+# Borel 318/331 (|Out_F(S)| = 32): 1 systems (35443 ms)
+# Borel 317/331 (|Out_F(S)| = 32): 0 systems (8615 ms)
+# Borel 316/331 (|Out_F(S)| = 32): 0 systems (9500 ms)
+# Borel 315/331 (|Out_F(S)| = 16): 0 systems (8821 ms)
+# Borel 314/331 (|Out_F(S)| = 16): 0 systems (9010 ms)
+# Borel 313/331 (|Out_F(S)| = 16): 0 systems (26305 ms)
+# Borel 312/331 (|Out_F(S)| = 16): 0 systems (8380 ms)
+# Borel 311/331 (|Out_F(S)| = 16): 1 systems (14929 ms)
+# Borel 310/331 (|Out_F(S)| = 16): 0 systems (8933 ms)
+# Borel 309/331 (|Out_F(S)| = 16): 0 systems (8775 ms)

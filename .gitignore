@@ -49,6 +49,7 @@ order39/data/descendants/*.txt
 order39/data/descendants/*.tmp
 order39/logs/stage2_*.log
 order39/logs/stage2_*_ckpt.txt
+order39/logs/stage2_*_ckpt_*.txt
 order39/logs/campaign3.log
 order39/logs/campaign3_done.txt
 order39/logs/family_runs.txt
