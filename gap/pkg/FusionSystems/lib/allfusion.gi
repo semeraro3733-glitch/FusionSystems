@@ -937,7 +937,7 @@ InstallGlobalFunction( FS_FusionSystemsForBorel, function( S, borel, proto, clas
     local p, F0, hS, cplGens, clact, cperms, bcl, nrmgens, Pess, Pinv, Plabel, Pidx, i, j, k, pos, P, cand, candsrc, candmax, order, changed, maxenough, N, hP, hQ, theta,
           A0, Nrm, nrmauts, perms, perm, a, img, Pi, subsets, D, results, Ess, lists, stabgens, alpha, sig, act,
           tuples, nt, idx, t, orbrep, uf, find, union, tup, imgtup, c, s, Aimg, F, essauts, r, kept, iso, t0, total, nsat,
-          prod, ok, SdS, deferred, progress, bound, over, L, restr, X, auts;
+          prod, ok, SdS, deferred, progress, bound, over, L, restr, X, auts, radix, actcache;
     p := PrimePGroup( S );
     hS := FS_AutHandle( S );
     FS_RealizeBorel( borel );
@@ -1142,6 +1142,10 @@ InstallGlobalFunction( FS_FusionSystemsForBorel, function( S, borel, proto, clas
     od;
     if not ok then perms := []; nrmauts := []; fi;
     Pi := Group( perms, () );
+    # (1.2.11) the action of the i-th generator on the candidates of the B-class c
+    # (actcache[i][c]) depends only on i and c, not on the set D of classes
+    # below: it is computed once for all sets D containing c
+    actcache := List( perms, x -> [] );
     subsets := Filtered( Combinations( [ 1 .. Length( Pess ) ] ), D -> Length( D ) > 0 );
     subsets := List( Orbits( Pi, subsets, OnSets ), o -> o[1] );
     SortBy( subsets, D -> -Length( D ) );
@@ -1176,16 +1180,27 @@ InstallGlobalFunction( FS_FusionSystemsForBorel, function( S, borel, proto, clas
                 for j in [ 1 .. Length( D ) ] do
                     P := Ess[j];
                     k := Position( D, D[j]^sig );
-                    pos := FS_BClassPosition( F0, Pess, Pinv, ImagesSet( alpha, P ) );
-                    c := pos[2]; s := pos[3];
-                    theta := GroupHomomorphismByImagesNC( P, Ess[k], FS_PcgsOf( P ),
-                                 List( FS_PcgsOf( P ), x -> ImagesRepresentative( c, ImagesRepresentative( alpha, x ) )^s ) );
-                    hP := FS_AutHandle( P ); hQ := FS_AutHandle( Ess[k] );
-                    act[i][j] := List( lists[j], A -> Position( lists[k], FS_TransportCandidate( A, hP, hQ, theta ) ) );
+                    if not IsBound( actcache[i][ D[j] ] ) then
+                        pos := FS_BClassPosition( F0, Pess, Pinv, ImagesSet( alpha, P ) );
+                        c := pos[2]; s := pos[3];
+                        theta := GroupHomomorphismByImagesNC( P, Ess[k], FS_PcgsOf( P ),
+                                     List( FS_PcgsOf( P ), x -> ImagesRepresentative( c, ImagesRepresentative( alpha, x ) )^s ) );
+                        hP := FS_AutHandle( P ); hQ := FS_AutHandle( Ess[k] );
+                        actcache[i][ D[j] ] := List( lists[j], A -> Position( lists[k], FS_TransportCandidate( A, hP, hQ, theta ) ) );
+                    fi;
+                    act[i][j] := actcache[i][ D[j] ];
                     if fail in act[i][j] then ok := false; fi;
                 od;
             od;
             if ok then
+                # (1.2.11) tuples is the Cartesian product of the index ranges in
+                # lexicographic order, so the position of a tuple is computed from
+                # its entries (mixed radix) instead of being searched for in the
+                # list, and the representatives are taken from the list formed once
+                # (before, each image was located by a linear search and the
+                # Cartesian product formed again for each representative: time
+                # quadratic in prod)
+                radix := List( [ 1 .. Length( D ) ], j -> Product( List( lists{ [ j + 1 .. Length( D ) ] }, Length ) ) );
                 uf := [ 1 .. Length( tuples ) ];
                 find := function( x ) while uf[x] <> x do uf[x] := uf[ uf[x] ]; x := uf[x]; od; return x; end;
                 union := function( x, y ) x := find( x ); y := find( y ); if x <> y then uf[ Maximum( x, y ) ] := Minimum( x, y ); fi; end;
@@ -1198,11 +1213,10 @@ InstallGlobalFunction( FS_FusionSystemsForBorel, function( S, borel, proto, clas
                             k := Position( D, D[j]^sig );
                             imgtup[k] := act[i][j][ tup[j] ];
                         od;
-                        union( nt, Position( tuples, imgtup ) );
+                        union( nt, 1 + Sum( [ 1 .. Length( D ) ], j -> ( imgtup[j] - 1 ) * radix[j] ) );
                     od;
                 od;
-                tuples := Filtered( [ 1 .. Length( tuples ) ], nt -> find( nt ) = nt );
-                tuples := List( tuples, nt -> Cartesian( List( lists, l -> [ 1 .. Length( l ) ] ) )[ nt ] );
+                tuples := tuples{ Filtered( [ 1 .. Length( tuples ) ], nt -> find( nt ) = nt ) };
             fi;
         fi;
         Info( InfoFusionSystems, 1, "  essentials of orders ", List( Ess, Size ), ": ", Length( tuples ),

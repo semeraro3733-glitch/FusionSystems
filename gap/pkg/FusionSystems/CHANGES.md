@@ -1,5 +1,41 @@
 # Changes of the GAP package FusionSystems
 
+## 1.2.11 (9 December 2026)
+
+* **Tuple orbits in linear time.**  In `FS_FusionSystemsForBorel` the
+  assignments of automizer candidates to a set D of B-classes are taken up
+  to the action of the stabilizer of D in the normalizer of Aut_F(S) in
+  Aut(S) (a union-find over the Cartesian product of the candidate lists).
+  The implementation was quadratic in the number `prod` of assignments:
+  * each image tuple was located by `Position` in the list of all tuples
+    (a linear search);
+  * the Cartesian product was formed again for each orbit representative.
+
+  This is why the reduction was only made for `prod` up to
+  `FS_Options.tupleBound` = 200 000.  Above that bound every assignment was
+  tested, at about 10 ms each.
+* What changed:
+  * The position of a tuple in the lexicographically ordered product is
+    now computed from its entries (mixed radix).
+  * The representatives are taken from the list formed once.
+  * The action of a generator on the candidates of a B-class, which
+    depends only on the generator and the class, is computed once per
+    Borel subgroup.  Before, it was computed again for every set D
+    containing the class.
+  * The default `tupleBound` is now 10^7.  The Cartesian product was
+    already formed for every set D, so the only extra memory is the
+    union-find array.
+* The orbits, and so the representatives tested and the systems found,
+  are the same as before.  Checks (`order39/validation/tuples_1.2.11/`):
+  * on 300 random instances (280 with a proper reduction), the old and the
+    new union-find gave the same representatives;
+  * the Stage 2 results with systems of `order39` were recomputed (see the
+    notes there).
+* For Syl_3(Alt(21)) (`order39`, `known.4`), Borel subgroup 3 has 729 x 729
+  assignments to its two classes of order 3^8.  The first campaign stopped
+  there after six hours.  These assignments now fall into 10 orbits, found
+  in about 220 seconds, which are rejected at once (not p-perfect).
+
 ## 1.2.10 (22 November 2026)
 
 * **Maxenough closure candidates by coprime action.**  For a closure K whose

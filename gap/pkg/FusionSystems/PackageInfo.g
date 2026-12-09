@@ -6,8 +6,8 @@ SetPackageInfo( rec(
 
 PackageName := "FusionSystems",
 Subtitle := "Saturated fusion systems on finite p-groups: construction, saturation tests and classification",
-Version := "1.2.10",
-Date := "22/11/2026",
+Version := "1.2.11",
+Date := "09/12/2026",
 License := "GPL-2.0-or-later",
 
 Persons := [

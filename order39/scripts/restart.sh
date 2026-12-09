@@ -155,11 +155,11 @@ fi
 if [ -f work/q425/active ] && ! pgrep -f 'r4c3_425/run42[5].sh' > /dev/null; then
   for d in work/q425/locks/u*; do [ -d "$d" ] || continue; i=${d##*/u}; [ -f "data/stage1a/q425/u$i.txt.gz" ] || rmdir "$d"; done
   WQ=$(cat work/q425/workers 2>/dev/null); WQ=${WQ:-1}
-  if [ -f work/q425/units.txt ]; then
-    nohup sh validation/r4c3_425/run425.sh "$WQ" "$DIR/work/q425/units.txt" > /dev/null 2>&1 < /dev/null &
-  else
-    nohup sh validation/r4c3_425/run425.sh "$WQ" > /dev/null 2>&1 < /dev/null &
-  fi
+  # (9 December 2026) in a scheduler autogroup of its own: q425 is the largest remaining job, and its workers got about
+  # 10% of a core each among the other runners of this script's autogroup
+  UL=""; [ -f work/q425/units.txt ] && UL="$DIR/work/q425/units.txt"
+  nohup setsid sh -c 'echo 0 > /proc/self/autogroup 2>/dev/null; exec sh validation/r4c3_425/run425.sh "$0" $1' "$WQ" "$UL" \
+      > /dev/null 2>&1 < /dev/null &
   echo "restarted the q425 units with $WQ worker(s)"
 fi
 if [ -f work/q425/active ] && ! pgrep -f 'helper_follow.sh q425' > /dev/null; then
