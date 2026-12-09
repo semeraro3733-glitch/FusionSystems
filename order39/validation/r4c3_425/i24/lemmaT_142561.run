@@ -1,0 +1,20 @@
+#LT |Out(E)| = 8264970432, |C(tbar)| = 4251528, involutions 12879 (1518 ms)
+#LT shaped involutions 243 (5997 ms)
+#LT |Aut(Ahat)| = 74384733888 (6930 ms)
+#LT done (19317 ms)
+LT 142561 h2 lam 0 mu 0 |Phi(E)| 9: rec(
+  Dsizes := [ 27, 648 ],
+  caseAext := 0,
+  caseAnorm := 0,
+  caseB := 54,
+  caseBviol := 0,
+  centr := 4251528,
+  ext := 2187,
+  full := 6,
+  fullExt := 54,
+  invs := 12879,
+  noext := 0,
+  outE := 8264970432,
+  shaped := 243,
+  structViol := 0 )
+LT 142561 done (19324 ms)

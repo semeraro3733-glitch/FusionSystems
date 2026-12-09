@@ -1,0 +1,3 @@
+2187#6045: m = 12, n = 5, F = 14, KER3 = 1, K3P = 1, 68 nodes, expected 377863 orbits
+2187#6045 nodes 1..68: orbits 377863, points mod T 7558272, aut3 131881, det 1 on Z (not aut3) 232974, A_Z known 377863 (no reflection 364855); tested 377863 (aut3 131881): complete in tier 1 375644, residual 2219 (aut3 1), 50.6 distinct candidates per U (255.9 repeats), 46.3 us per U; reasons Udrop 249738 rk 13644 kPhi 3156047 kO1 2860418 verb 1291910 verbO 383247 iiiO 49023 iiiV 16155 Mov1 1649153 GC3t 461 X1i 13942 X1ia 7316 GCo 6940286 X2c 750 X2d 61355 X2n 552 X1ib 28311 X2e 3249 X2m 3416 kO1F 342840 kQ 1783931 X1F 27061 kQn 48 GLT 216690 res 3502 (17.5 s)
+COUNT OK: all 68 nodes, 377863 orbits, expected 377863

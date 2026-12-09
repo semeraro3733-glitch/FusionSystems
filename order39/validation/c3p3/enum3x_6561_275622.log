@@ -1,0 +1,3 @@
+6561#275622: m = 9, n = 3, F = 6, KER3 = 1, K3P = 1, 7 nodes, expected 147 orbits
+6561#275622 nodes 1..7: orbits 147, points mod T 327, aut3 147, trivial on Z (not aut3) 0; tested 147 (aut3 147): complete in tier 1 147, residual 0 (aut3 0), 16.1 distinct candidates per U (52.3 repeats), 6.3 us per U; reasons Ucert 1323 GC3t 24 GCo 294 kO1F 264 kQ 456 (0.0 s)
+COUNT OK: all 7 nodes, 147 orbits, expected 147

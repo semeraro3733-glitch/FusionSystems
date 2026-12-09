@@ -244,6 +244,97 @@ sigma(u, h) = 0 for all u.  Then E is not essential.
 * *Use.*  From 9 December 2026 the runner of the units (`unit425b.g`) writes the Stage 1a line
   `idx;reject;I.2-4 refinement ...` for the groups of `i24/new0_idx.txt` without computing them.
 
+**Refinement of I.2-4, second step (9 December 2026; `i24/`).**  Let E be as in test I.2-4 with sigma(h, .) <> 0, so
+that N_S(E) = Ahat and Out_S(E) = <t>, t = c_{r0}, has order 3.  Write W = E/Phi(E).
+
+*Lemma (transvection).*  If [W, t] = <N_h(r0), N_h'(r0)> Phi(E)/Phi(E) has order at most 3, then E is not essential.
+This always holds when |Phi(E)| = 9, because then [E, r0] <= Z and |Z : Phi(E)| = 3.
+
+*Proof.*  Suppose E is essential in a saturated F.  As usual E may be taken fully normalized: otherwise an F-conjugate
+of E is normal in S, and those are the subgroups of part II.
+* *The module.*  Out_F(E) acts faithfully on W and has a strongly 3-embedded subgroup, and <t> is a Sylow
+  3-subgroup.  [W, t] <> 0, since otherwise t lies in the normal 3-subgroup C_{Out_F(E)}(W).  So t is a transvection:
+  |W/C_W(t)| = 3 = |Out_S(E)| and [W, t, t] = 0.
+* *Henke.*  By Henke's theorem (Recognizing SL_2(q) in fusion systems, J. Group Theory 13 (2010)):
+  * L = O^{3'}(Out_F(E)) is isomorphic to SL_2(3), and V = [W, L] is a natural module;
+  * W = V + C_W(L), the sum being direct because the central involution of L acts as -1 on V;
+  * let phi be that central involution, lifted to an involution in Aut_F(E): it is -1 on V, trivial on C_W(L), and
+    commutes with t modulo Inn(E).
+* *Position of Z and T.*  Z is central, so Z/Phi(E) <= C_W(t) = C_W(L) + C_V(t).  Moreover C_V(t) = [V, t] = [W, t] <=
+  Z/Phi(E), because [x_h, r0], [x_h', r0] lie in Z and [T, r0] = 1.  Hence:
+  * Z/Phi(E) = [W, t] + (Z/Phi(E) cap C_W(L)), so phi(Z) = Z;
+  * V is not contained in Z/Phi(E), since t acts non-trivially on V;
+  * so the (-1)-eigenspace of phi on E/Z is V/[W, t], a line <n>;
+  * T Phi(E)/Phi(E) <= C_W(t), so T lies in the (+1)-eigenspace, and therefore n is not in T = (E/Z) cap (R/Z).
+* *Extension.*  phi centralizes Out_S(E), so N_phi = N_S(E) = Ahat, and phi extends to phihat in Hom_F(Ahat, S).
+  * Its image lies in N_S(E) = Ahat, so phihat is in Aut_F(Ahat); replace it by a power of 2-power order.
+  * phihat c_{r0} phihat^-1 = c_{r0} modulo Inn(E) and C_Ahat(E) <= E, so phihat(r0) lies in r0 E; thus phihat is
+    trivial on Ahat/E.
+  * Therefore phihat acts on A = Ahat/Z as a reflection alpha(v) = v + f(v) n with f(n) = 1, f(T) = 0 and n outside R/Z.
+* *Notation.*  Let x be the action of a on A (b -> b + z1, c -> c + z2, R/Z fixed), and N = x - 1, with image Phi/Z
+  and kernel R/Z.
+* *Case A: phihat normalizes Aut_S(Ahat).*
+  * Ahat is normal in S, hence fully normalized, so phihat extends to phitilde in Aut_F(S).
+  * phitilde(a) lies in a^eps Ahat, so modulo Z we get alpha N = eps N alpha.
+  * This is impossible.  Applied to v in R/Z it gives f(R/Z) = 0; then v in ker f outside R/Z gives eps = 1; and v = n
+    gives N(n) = -N(n), against N(n) <> 0.
+* *Case B: phihat does not normalize Aut_S(Ahat).*
+  * Out_S(Ahat) = <abar> is a Sylow 3-subgroup of Out_F(Ahat), of order 3.  So D = <abar, abar^phihat> has
+    |D|_3 = 3 and D <> <abar>.
+  * D centralizes Z, and the kernel of Out(Ahat) -> GL(A) x GL(Z) is a 3-group.  So the image <x, alpha x alpha> of D
+    in GL(A) has the same two properties.
+  * This is impossible.  M = Phi/Z + <n> is invariant, and x, alpha x alpha act on it as transvections with centres
+    N(n) and alpha(N(n)).
+  * The two pairings both equal f(N(n)).  If f(N(n)) = 0, the transvections commute, so the group is a 3-group (it is
+    trivial on A/M).
+  * Otherwise the group induces SL_2(3) on <N(n), n> with kernel K_0, a 3-group.  If K_0 = 1, the generators x and
+    alpha x alpha would be conjugate to each other's inverses, as in SL_2(3).  But they induce the same transvection
+    v -> v + N(v) on A/<N(n), n>, and it is not trivial because Phi/Z is not contained in <N(n), n>.  The image of
+    the group there is abelian, so this transvection would equal its inverse.  So K_0 <> 1 and |D|_3 >= 9.
+* So E is not essential.
+* *Check of the two facts.*  `i24/refl.g` checks both facts over all 8748 reflections of A with (-1)-vector outside
+  R/Z: alpha N = +-N alpha never holds, and <x, alpha x alpha> always has order 9 or 72.
+
+*Version 4 of the filter.*
+* `t_I24` skips E when <Phi(E), N_h(r0), N_h'(r0)> has dimension at most dim Phi(E) + 1 (`i24/filt425_v4.h`, switch
+  I24_TRANSV, driver `i24/cmp4.c`).
+* On the 333 157 groups bit 64 disappears:
+  * 45 494 groups go from mask 64 to mask 0 (list `i24/new0b_idx.txt`), and these are excluded;
+  * 186 groups go from 65 to 1, 1396 from 72 to 8, 883 from 80 to 16, 137 from 81 to 17, 56 from 88 to 24, and 14
+    from 89 to 25;
+  * every other group keeps its mask.
+* With the 28 743 groups of the first step, 74 237 groups now have mask 0.
+
+*Checks.*
+* Stage 1a and the prefilter of Stage 1b on 60 random groups of the 45 494 (`i24/sample3_lines.txt`, function
+  `I24RunC` of `i24/check.g`, output `i24/checkC3.run`): 20 are rejected by Stage 1a, 40 by the prefilter, and none
+  is kept.
+* 11 561 groups of the list had been computed before the lemma (units 106-112 and the first 1050 lines of unit 105).
+  Stage 1a rejected 4413 of them, the prefilter of Stage 1b 2389, and Stage 2 found no systems on the 1511 that Stage
+  1b kept; the other 3248 were still waiting for Stage 1b on 9 December, 02:15 UTC.  None of this contradicts the
+  lemma.
+* The proof itself, on actual groups, with the automorphism groups computed by GAP (`i24/lemmaT.g`; outputs
+  `i24/lemmaT.run` for the 16 groups of `i24/sample4_lines.txt` and `i24/lemmaT_142561.run` for group 142561).  For
+  each subgroup E of version 3 of the filter on which r0 acts as a transvection (at most two per group):
+  * it takes every involution of Out(E) that centralizes tbar = c_{r0} and whose commutator space on W has dimension
+    2 and contains [W, t] (the central involution of L has this shape), and lifts it to an involution of Aut(E);
+  * it computes all extensions phihat of the lift to Ahat = <E, r0> that have 2-power order;
+  * for every phihat it checks that phihat(Z) = Z and that phihat acts on A as a reflection whose (-1)-vector is
+    outside R/Z;
+  * for every phihat (for 142561: those of 6 random involutions) it decides which case holds.  In Case A it looks for
+    an extension to S, and in Case B it computes |D| for D = <c_a, c_a^phihat> Inn(Ahat)/Inn(Ahat).
+* Results so far (9 December, 02:20 UTC; the run on the 16 groups continues, and its final numbers will be added
+  here): group 142561 and the first 3 groups of `i24/sample4_lines.txt`, 7 subgroups E, all with |Phi(E)| = 9.
+  * In each of them |Out(E)| = 8 264 970 432, and C(tbar) has order 4 251 528 and 12 879 involutions, 243 of them
+    of the shape above.  Each of the 243 has exactly 9 extensions phihat of 2-power order.
+  * No phihat violates the structure (phihat(Z) = Z, and a reflection on A with (-1)-vector outside R/Z).
+  * Case A never occurs.  In Case B, |D| is 9 or 72, 27 or 1944, or 27 or 648, depending on the group, so
+    |D|_3 >= 9 every time.
+
+*Use.*  From 9 December 2026 (02:09 UTC) the runner of the units (`unit425b.g`) writes the Stage 1a line
+`idx;reject;I.2-4 transvection lemma ...` for the groups of `i24/new0b_idx.txt` without computing them.  Of the
+45 494, 33 933 had not been computed yet (in units 17-104 and the rest of unit 105).
+
 ## The parent
 Q = SmallGroup(729, 425) (checked in GAP, `q425.g`): exponent 3, class 2, rank 4, |Q'| = |Phi(Q)| = 9,
 |Z(Q)| = 27, |Aut(Q)| = 2^6 3^14. Of the 40 maximal subgroups exactly one is abelian, and it is elementary abelian; of
