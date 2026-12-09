@@ -1,0 +1,288 @@
+# start Wed Dec  9 08:51:41 UTC 2026
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/scripts/r3a_rule.g:86
+        r := FS39_CheapPlain( S );
+             ^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage1b.g:80
+    elif FS39_PREFILTER_E34 = true and IsBound( FS39_E34Filter ) and IsBound( \
+FS39_USE_E34 ) and FS39_USE_E34 = true then
+                                                                              \
+                   ^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage1b.g:81
+        filts := [ FS39_Pattern32Filter, FS39_E34Filter ];
+                                         ^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+ripts/layer_closures.g:100
+    if IsBound( FS39_LAYER_FLAGLIFT ) and FS39_LAYER_FLAGLIFT = true and IsBou\
+nd( FS39_FlagLift ) then
+                                          ^^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+ripts/layer_closures.g:101
+        cls := FS39_FlagLift( Mbar, R, nat, Kbars, tb );
+               ^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/scripts/tables27.g:171
+    if ( not IsBound( FS39_USE_TRANSV32S ) or FS39_USE_TRANSV32S ) and FS39_Tr\
+ansvection32SectionExcluded( S, P ) then return []; fi;
+                                              ^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/scripts/tables27.g:174
+    if ( not IsBound( FS39_USE_QUADC9 ) or FS39_USE_QUADC9 ) and FS39_Quadrati\
+cC9Excluded( S, P ) then return []; fi;
+                                           ^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:124
+        if not IsBound( FS39_ProtoRecords ) or not IsList( FS39_ProtoRecords )\
+ then FS39_ProtoRecords := []; fi;
+                                                           ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:124
+        if not IsBound( FS39_ProtoRecords ) or not IsList( FS39_ProtoRecords )\
+ then FS39_ProtoRecords := []; fi;
+                                                                              \
+      ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:125
+        Add( FS39_ProtoRecords, r );
+             ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:329
+    FS39_PECRecord := []; FS39_ProtoRecord := fail; FS39_ProtoRecords := [];
+                                                    ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:345
+               and ForAny( FS39_PECRecord, x -> x.incomplete ) and IsList( FS3\
+9_ProtoRecords ) then
+                                                                           ^^^\
+^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:346
+                pr := First( Reversed( FS39_ProtoRecords ), r -> Length( r.aut\
+reps ) = Length( FS39_PECRecord ) and
+                                       ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:372
+            FS39_PECRecord := []; FS39_ProtoRecord := fail; FS39_ProtoRecords \
+:= [];
+                                                            ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:455
+    if IsBound( FS39_ProtoRecords ) and IsList( FS39_ProtoRecords ) then
+                                                ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:456
+        FS39_ProtoRecord := First( Reversed( FS39_ProtoRecords ), r -> Length(\
+ r.autreps ) = Length( pec ) and
+                                             ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/scripts/radical_chains.g:86
+            if IsBound( FS39_KERNEL_CM ) and FS39_KERNEL_CM = true then
+                                             ^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/scripts/radical_chains.g:87
+                C2 := FS39_CentralizingPart( N, C, L[i], L[j] );
+                      ^^^^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/known4_rev/rev.g:29
+    fwdck := ckfile; logfile := FS39_REV_LOG; ckfile := FS39_REV_CKPT;
+                                ^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/known4_rev/rev.g:29
+    fwdck := ckfile; logfile := FS39_REV_LOG; ckfile := FS39_REV_CKPT;
+                                                        ^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/known4_rev/rev.g:86
+    FS39_PECRecord := []; FS39_ProtoRecord := fail; FS39_ProtoRecords := [];
+                                                    ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/known4_rev/rev.g:102
+               and ForAny( FS39_PECRecord, x -> x.incomplete ) and IsList( FS3\
+9_ProtoRecords ) then
+                                                                           ^^^\
+^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/known4_rev/rev.g:103
+                pr := First( Reversed( FS39_ProtoRecords ), r -> Length( r.aut\
+reps ) = Length( FS39_PECRecord ) and
+                                       ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/known4_rev/rev.g:129
+            FS39_PECRecord := []; FS39_ProtoRecord := fail; FS39_ProtoRecords \
+:= [];
+                                                            ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/known4_rev/rev.g:222
+    if IsBound( FS39_ProtoRecords ) and IsList( FS39_ProtoRecords ) then
+                                                ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/known4_rev/rev.g:223
+        FS39_ProtoRecord := First( Reversed( FS39_ProtoRecords ), r -> Length(\
+ r.autreps ) = Length( pec ) and
+                                             ^^^^^^^^^^^^^^^^^
+#I  candidate of order 2187 with Out_S(P) = 3^2: the Jordan types [ [ 3, 0, 1 ], [ 4, 1, 0 ], [ 1, 1, 1 ], [ 1, 1, 1 ] ] on P/Phi(P) of the subgroups of order 3 of Out_S(P) admit no group with a strongly 3-embedded subgroup (pattern32.g): no automizer candidate
+#I  candidate of order 2187 with Out_S(P) = 3^2: the Jordan types [ [ 4, 1, 0 ], [ 3, 0, 1 ], [ 1, 1, 1 ], [ 1, 1, 1 ] ] on P/Phi(P) of the subgroups of order 3 of Out_S(P) admit no group with a strongly 3-embedded subgroup (pattern32.g): no automizer candidate
+#I  5 Aut(S)-classes and 9 S-classes of proto-essential subgroups (7917 ms)
+#I  candidate of order 2187 with Out_S(P) = 3^2: the Jordan types [ [ 3, 0, 1 ], [ 4, 1, 0 ], [ 1, 1, 1 ], [ 1, 1, 1 ] ] on P/Phi(P) of the subgroups of order 3 of Out_S(P) admit no group with a strongly 3-embedded subgroup (pattern32.g): no automizer candidate
+#I  candidate of order 2187 with Out_S(P) = 3^2: the Jordan types [ [ 4, 1, 0 ], [ 3, 0, 1 ], [ 1, 1, 1 ], [ 1, 1, 1 ] ] on P/Phi(P) of the subgroups of order 3 of Out_S(P) admit no group with a strongly 3-embedded subgroup (pattern32.g): no automizer candidate
+#I  4 Aut(S)-classes and 7 S-classes of proto-essential subgroups (258 ms)
+#I  4 Aut(S)-classes of proto-essential subgroups of orders [ 6561, 6561, 2187, 2187 ] (258 ms)
+#I  outdata_smaller.g: Out(P) through a representation of degree 974 instead of 3156 (|Out(P)| = 154720246487040)
+#I  FS38_LayerClosures: the layer action is not the full product GL(4,3) x GL(2,3) (layer_matrix.g, without Out(P)/O_3)
+#I  FS39_FlagClosures: table closures checked against the descent: the same 7 closures of orders [ 3, 12, 39, 39, 24, 60, 96 ]
+#I  FS39_FlagClosures: |Out(P)| = 154720246487040, |O_3| = 1594323, layers of dimensions [ 4, 2 ], |Out(P)/O_3| = 97044480: 7 closures of Out(P)/O_3 of orders [ 3, 12, 39, 39, 24, 60, 96 ], 7 closures of Out(P) (174170 ms)
+#I  proto-essential of order 6561: 7 classes of automizer candidates (221608 ms)
+#I  FS38_LayerClosures: the layer action is not the full product GL(1,3) x GL(4,3) (layer_matrix.g, without Out(P)/O_3)
+#I  FS39_FlagClosures: |Out(P)| = 68024448, |O_3| = 177147, layers of dimensions [ 1, 4 ], |Out(P)/O_3| = 384: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (225 ms)
+#I  proto-essential of order 6561: 2 classes of automizer candidates (221880 ms)
+#I  E = 3^7 with Aut_S(E) = 3^2 acting as P1 + P2 + F: the 32 automizer candidates of validation/known4_a6 (e3std7.g)
+#I  proto-essential of order 2187: 32 classes of automizer candidates (240699 ms)
+#I  outdata_smaller.g: Out(P) through a representation of degree 326 instead of 1050 (|Out(P)| = 2652953472)
+#I  FS38_LayerClosures: the layer action is not the full product GL(3,3) x GL(2,3) (layer_matrix.g, without Out(P)/O_3)
+#I  FS39_FlagClosures: table closures checked against the descent: the same 2 closures of orders [ 3, 24 ]
+#I  FS39_FlagClosures: |Out(P)| = 2652953472, |O_3| = 59049, layers of dimensions [ 3, 2 ], |Out(P)/O_3| = 44928: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (1098 ms)
+#I  proto-essential of order 2187: 2 classes of automizer candidates (254664 ms)
+#I  331 Borel subgroups, |Out_F(S)| in [ 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 64 ] (256175 ms)
+#I  Borel with |Out_F(S)| = 64: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 2187, 2187 ]
+#I    essentials of orders [ 6561, 6561, 2187, 2187 ]: 9 automizer assignments (of 27)
+#I    essentials of orders [ 6561, 6561, 2187 ]: 9 automizer assignments (of 27)
+#I    essentials of orders [ 6561, 6561, 2187 ]: 3 automizer assignments (of 9)
+#I    essentials of orders [ 6561, 2187, 2187 ]: 9 automizer assignments (of 27)
+#I  outdata_smaller.g: Out(P) through a representation of degree 972 instead of 2184 (|Out(P)| = 618880985948160)
+#I    essentials of orders [ 6561, 2187, 2187 ]: 1 automizer assignments (of 3)
+#I    essentials of orders [ 6561, 6561 ]: 3 automizer assignments (of 9)
+#I    essentials of orders [ 6561, 2187 ]: 9 automizer assignments (of 27)
+#I    essentials of orders [ 6561, 2187 ]: 3 automizer assignments (of 9)
+#I    essentials of orders [ 6561, 2187 ]: 1 automizer assignments (of 3)
+#I    essentials of orders [ 6561, 2187 ]: 1 automizer assignments (of 1)
+#I    essentials of orders [ 2187, 2187 ]: 1 automizer assignments (of 3)
+#I    essentials of orders [ 6561 ]: 3 automizer assignments (of 9)
+#I    essentials of orders [ 6561 ]: 1 automizer assignments (of 1)
+#I    essentials of orders [ 2187 ]: 1 automizer assignments (of 1)
+#I    54 candidate systems tested, 4 saturated
+#I    2 isomorphism classes
+#I  Borel with |Out_F(S)| = 32: 7 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561, 2187, 2187, 2187 ]
+#I    essentials of orders [ 6561, 6561, 6561, 6561, 2187, 2187 ]: 6 automizer assignments (of 81)
+#I    essentials of orders [ 6561, 6561, 6561, 6561, 2187 ]: 9 automizer assignments (of 81)
+#I    essentials of orders [ 6561, 6561, 6561, 2187, 2187 ]: 9 automizer assignments (of 81)
+#I    essentials of orders [ 6561, 6561, 6561, 2187, 2187 ]: 3 automizer assignments (of 9)
+#I    essentials of orders [ 6561, 6561, 6561, 2187 ]: 9 automizer assignments (of 81)
+#I    essentials of orders [ 6561, 6561, 2187, 2187 ]: 1 automizer assignments (of 1)
+#I    essentials of orders [ 6561, 6561, 2187, 2187 ]: 3 automizer assignments (of 9)
+#I    essentials of orders [ 6561, 6561, 6561, 6561 ]: 6 automizer assignments (of 81)
+#I    essentials of orders [ 6561, 6561, 6561, 2187 ]: 9 automizer assignments (of 81)
+#I    essentials of orders [ 6561, 6561, 2187, 2187 ]: 3 automizer assignments (of 9)
+#I    essentials of orders [ 6561, 6561, 6561, 2187 ]: 3 automizer assignments (of 9)
+#I    essentials of orders [ 6561, 6561, 2187, 2187 ]: 6 automizer assignments (of 81)
+#I    essentials of orders [ 6561, 6561, 6561, 2187 ]: 3 automizer assignments (of 9)
+#I    essentials of orders [ 6561, 6561, 6561 ]: 3 automizer assignments (of 9)
+#I    essentials of orders [ 6561, 6561, 2187 ]: 9 automizer assignments (of 81)
+#I    essentials of orders [ 6561, 6561, 2187 ]: 3 automizer assignments (of 9)
+#I    essentials of orders [ 6561, 6561, 2187 ]: 3 automizer assignments (of 9)
+#I    essentials of orders [ 6561, 6561, 2187 ]: 3 automizer assignments (of 9)
+#I    essentials of orders [ 6561, 6561, 6561 ]: 9 automizer assignments (of 81)
+#I    essentials of orders [ 6561, 6561, 2187 ]: 3 automizer assignments (of 9)
+#I    essentials of orders [ 6561, 2187, 2187 ]: 1 automizer assignments (of 1)
+#I    essentials of orders [ 6561, 2187, 2187 ]: 3 automizer assignments (of 9)
+#I    essentials of orders [ 6561, 6561, 2187 ]: 1 automizer assignments (of 1)
+#I    essentials of orders [ 6561, 6561 ]: 3 automizer assignments (of 9)
+#I    essentials of orders [ 2187, 2187 ]: 1 automizer assignments (of 1)
+#I    essentials of orders [ 6561, 6561 ]: 3 automizer assignments (of 9)
+#I    essentials of orders [ 6561, 2187 ]: 3 automizer assignments (of 9)
+#I    essentials of orders [ 6561, 2187 ]: 1 automizer assignments (of 1)
+#I    essentials of orders [ 6561, 6561 ]: 1 automizer assignments (of 1)
+#I    essentials of orders [ 6561, 6561 ]: 6 automizer assignments (of 81)
+#I    essentials of orders [ 6561, 2187 ]: 1 automizer assignments (of 1)
+#I    essentials of orders [ 6561, 2187 ]: 3 automizer assignments (of 9)
+#I    essentials of orders [ 2187 ]: 1 automizer assignments (of 1)
+#I    131 candidate systems tested, 12 saturated
+#I    12 isomorphism classes
+#I  outdata_smaller.g: Out(P) through a representation of degree 974 instead of 3156 (|Out(P)| = 154720246487040)
+#I  outdata_smaller.g: Out(P) through a representation of degree 326 instead of 1050 (|Out(P)| = 2652953472)
+#I  Borel with |Out_F(S)| = 32: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 2187, 2187 ]
+#I    a subgroup of order 3 is normal in every system with these candidates: Borel skipped
+#I  Borel with |Out_F(S)| = 32: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 2187, 2187 ]
+#I    a subgroup of order 2187 is normal in every system with these candidates: Borel skipped
+#I  Borel with |Out_F(S)| = 32: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 2187, 2187 ]
+#I    a subgroup of order 2187 is normal in every system with these candidates: Borel skipped
+#I  Borel with |Out_F(S)| = 32: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 2187, 2187 ]
+#I    essentials of orders [ 6561, 2187 ]: 3 automizer assignments (of 9)
+#I    essentials of orders [ 6561 ]: 3 automizer assignments (of 9)
+#I    essentials of orders [ 2187 ]: 1 automizer assignments (of 1)
+#I    7 candidate systems tested, 0 saturated
+#I    0 isomorphism classes
+#I  Borel with |Out_F(S)| = 32: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 2187, 2187 ]
+#I    a subgroup of order 2187 is normal in every system with these candidates: Borel skipped
+#I  Borel with |Out_F(S)| = 32: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 2187, 2187 ]
+#I    essentials of orders [ 6561, 6561 ]: 2 automizer assignments (of 6)
+#I    essentials of orders [ 6561 ]: 2 automizer assignments (of 6)
+#I    essentials of orders [ 6561 ]: 1 automizer assignments (of 1)
+#I    5 candidate systems tested, 0 saturated
+#I    0 isomorphism classes
+#I  Borel with |Out_F(S)| = 32: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 2187, 2187 ]
+#I    essentials of orders [ 6561, 6561, 2187 ]: 48 automizer assignments (of 810)
+#I    essentials of orders [ 6561, 6561 ]: 4 automizer assignments (of 54)
+#I    essentials of orders [ 6561, 2187 ]: 48 automizer assignments (of 810)
+#I    essentials of orders [ 6561, 2187 ]: 2 automizer assignments (of 15)
+#I    essentials of orders [ 6561 ]: 4 automizer assignments (of 54)
+#I    essentials of orders [ 6561 ]: 1 automizer assignments (of 1)
+#I    107 candidate systems tested, 2 saturated
+#I    1 isomorphism classes
+#I  Borel with |Out_F(S)| = 32: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 2187, 2187 ]
+#I    essentials of orders [ 6561, 6561, 2187 ]: 6 automizer assignments (of 18)
+#I    essentials of orders [ 6561, 6561 ]: 2 automizer assignments (of 6)
+#I    essentials of orders [ 6561, 2187 ]: 6 automizer assignments (of 18)
+#I    essentials of orders [ 6561, 2187 ]: 1 automizer assignments (of 3)
+#I    essentials of orders [ 6561 ]: 2 automizer assignments (of 6)
+#I    essentials of orders [ 6561 ]: 1 automizer assignments (of 1)
+#I    18 candidate systems tested, 2 saturated
+#I    1 isomorphism classes
+#I  Borel with |Out_F(S)| = 32: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 2187, 2187 ]
+#I    a subgroup of order 2187 is normal in every system with these candidates: Borel skipped
+#I  Borel with |Out_F(S)| = 32: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 2187, 2187 ]
+#I    essentials of orders [ 6561, 6561 ]: 4 automizer assignments (of 54)
+#I    essentials of orders [ 6561 ]: 4 automizer assignments (of 54)
+#I    essentials of orders [ 6561 ]: 1 automizer assignments (of 1)
+#I    9 candidate systems tested, 0 saturated
+#I    0 isomorphism classes
+#I  Borel with |Out_F(S)| = 32: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 2187, 2187 ]
+#I    a subgroup of order 3 is normal in every system with these candidates: Borel skipped
+#I  Borel with |Out_F(S)| = 32: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 2187, 2187 ]
+#I    essentials of orders [ 6561, 2187, 2187 ]: 9 automizer assignments (of 27)
+#I    essentials of orders [ 6561, 2187 ]: 9 automizer assignments (of 27)
+#I    essentials of orders [ 6561, 2187 ]: 3 automizer assignments (of 9)
+#I    essentials of orders [ 2187, 2187 ]: 1 automizer assignments (of 3)
+#I    essentials of orders [ 6561 ]: 3 automizer assignments (of 9)
+#I    essentials of orders [ 2187 ]: 1 automizer assignments (of 1)
+#I    26 candidate systems tested, 2 saturated
+#I    1 isomorphism classes
+#I  Borel with |Out_F(S)| = 32: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 2187, 2187 ]
+#I    a subgroup of order 3 is normal in every system with these candidates: Borel skipped
+#I  Borel with |Out_F(S)| = 32: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 2187, 2187 ]
+#I    a subgroup of order 3 is normal in every system with these candidates: Borel skipped
+#I  Borel with |Out_F(S)| = 16: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 2187, 2187 ]
+#I    a subgroup of order 3 is normal in every system with these candidates: Borel skipped
+#I  Borel with |Out_F(S)| = 16: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 2187, 2187 ]
+#I    a subgroup of order 3 is normal in every system with these candidates: Borel skipped
+#I  Borel with |Out_F(S)| = 16: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 2187, 2187 ]
+#I    a subgroup of order 2187 is normal in every system with these candidates: Borel skipped
+#I  Borel with |Out_F(S)| = 16: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 2187, 2187 ]
+#I    a subgroup of order 2187 is normal in every system with these candidates: Borel skipped
+#I  Borel with |Out_F(S)| = 16: 7 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561, 2187, 2187, 2187 ]
+#I    essentials of orders [ 6561, 6561, 6561, 6561 ]: 3 automizer assignments (of 36)
+#I    essentials of orders [ 6561, 6561, 6561 ]: 4 automizer assignments (of 36)
+#I    essentials of orders [ 6561, 6561, 6561 ]: 2 automizer assignments (of 6)
+#I    essentials of orders [ 6561, 6561 ]: 3 automizer assignments (of 36)
+#I    essentials of orders [ 6561, 6561 ]: 2 automizer assignments (of 6)
+#I    essentials of orders [ 6561, 6561 ]: 2 automizer assignments (of 6)
+#I    essentials of orders [ 6561, 6561 ]: 1 automizer assignments (of 1)
+#I    17 candidate systems tested, 1 saturated
+#I    1 isomorphism classes
+#I  Borel with |Out_F(S)| = 16: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 2187, 2187 ]
+#I    a subgroup of order 2187 is normal in every system with these candidates: Borel skipped
+#I  Borel with |Out_F(S)| = 16: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 2187, 2187 ]
+#I    a subgroup of order 3 is normal in every system with these candidates: Borel skipped
+#I  Borel with |Out_F(S)| = 16: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 2187, 2187 ]
+#I    a subgroup of order 2187 is normal in every system with these candidates: Borel skipped
+#I  Borel with |Out_F(S)| = 16: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 2187, 2187 ]
