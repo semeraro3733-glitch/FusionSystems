@@ -122,8 +122,51 @@ A timer profile of Stage 1a on 30 groups of the 6010 residual (lines 101-130, 25
 | candidates | 10.1 |
 | Frattini | 4.6 |
 
-The next step for the survivors is therefore to carry Aut(E) itself over between candidates with the
-same presentation (task in progress).
+The next step for the survivors was therefore to carry Aut(E) itself over between candidates with the
+same presentation (next section).
+
+## Aut(E) carried over (from 9 December 2026, 10:57 UTC)
+
+A kept candidate needs Aut(E) for the radical test, and the kept candidates of the groups of a unit often
+have the same presentation (the key of the store of |Aut(E)|). Since 10:57 UTC on 9 December,
+`scripts/stage1a_lazy.g` carries Aut(E) itself over from the first candidate with the same key in the
+GAP process (`FS39_LZ_TRANSPORT`, on by default):
+
+* Two candidates E and E' with the same key have the same pc presentation, so c_i -> c'_i (their
+  canonical pcgs) is an isomorphism phi: E -> E'. The automorphisms of E' are the maps phi^-1 alpha phi
+  (maps on the right), for alpha in Aut(E).
+* The store keeps |Aut(E)|, glOrder, agOrder and, for each generator alpha in glAutos and agAutos of the
+  record of autpgrp, the exponent vectors of alpha(c_i) with respect to c. The record for E' gets the
+  automorphisms with the same exponent vectors with respect to c'.
+* The tests use only these generators and the orders: the radical test FS38_RadicalTestGL, the test of
+  (R3') (FS38_IsCharUnderAut), (R3a) and the characteristic-subgroup test of the prefilter of Stage 1b.
+  So the decisions and the lines are those of autpgrp.
+* The store holds up to 4000 presentations and is then emptied. Records of autpgrp marked "deferred"
+  (`scripts/cheap_defer.g`) are not stored, and nothing is carried over once AutomorphismGroupPGroup is
+  no longer the function it was when the file was read.
+
+**Check.** With FS39_LZ_TVERIFY := true, each Aut(E) carried over is also computed by autpgrp and
+compared: the same order, the same image in GL(E/Phi(E)), and each generator an automorphism of E'.
+
+* p9, 2187#9134, lines 1-40 (40 survivors): 87 of 87 agree. The Stage 1a lines, the survivors and the
+  prefilter lines are those of the runs above (`ab9_9134_tv*.txt`); autpgrp ran 55 times instead of 142.
+* q425 unit 40 (60 survivors): 122 of 122 agree, and the 60 Stage 1a lines are those of the plain run
+  (`ab2_u40_tv.txt`).
+
+**Timing.** "lazycc" is the two-pass version without the transport and "lazyt" the version with it.
+The two ran side by side; the times are the CPU times of Stage 1a. In each pair the Stage 1a lines, the
+survivors and the prefilter lines are identical.
+
+| sample | groups | survive | lazycc (s) | lazyt (s) | ratio | autpgrp calls |
+|---|---:|---:|---:|---:|---:|---|
+| 2187#9134, lines 41-80 | 40 | 19 | 70.7 | 50.3 | 1.41 | 105 -> 43 |
+| 2187#6010, lines 101-130 | 30 | 25 | 121.3 | 92.2 | 1.32 | 96 -> 60 |
+| q425 unit 40, first 17 groups | 17 | 17 | 55.3 | 32.8 | 1.69 | |
+
+* In 2187#9134 the 21 rejected groups gain as much as the 19 survivors (34.4 -> 22.2 s and 36.3 ->
+  28.1 s): they are rejected by (R3'), which also needs the generators of Aut(E).
+* q425: the pair on units 40 and 95 (120 groups, `abq_*.txt`) was still running when the transport was
+  installed. Its first 17 groups (unit 40, all survivors) have identical lines in both variants.
 
 ## Files
 
@@ -134,12 +177,19 @@ same presentation (task in progress).
 * `ab9.g`: the A/B for p9 through FS39_Run9UnitB (`validation/c3gen/stage9b.g`).
 * `ab9_*.txt`: its outputs (Stage 1a lines, survivors, prefilter lines).
 * `prof9.g`, `prof9_6010.txt`: the timer profile.
+* `ab2t.g`, `ab9t.g`: the A/B scripts with the variants "lazycc" (no transport) and "lazyt" (with it;
+  AB_TV = true for the comparison with autpgrp).
+* `ab9_9134_tv*.txt`, `ab2_u40_tv.txt`: the runs with the comparison.
+* `abt_9134_*`, `abt_6010_*` (p9): the timing pairs (the q425 pair `abq_*` follows when it has finished).
 
 ## Switches
 
 * `FS39_Q425_LAZY := false` before `validation/r4c3_425/unit425b.g` is read, or `FS39_P9_LAZY := false`
   before `validation/c3gen/stage9b.g` is read: Stage 1a as before.
 * `FS39_LZ_SIZES := false` before `scripts/stage1a_lazy.g` is read: no store of |Aut(E)|.
+* `FS39_LZ_TRANSPORT := false` before `scripts/stage1a_lazy.g` is read: Aut(E) by autpgrp for every
+  candidate that needs it (as from 10:40 to 10:57 UTC on 9 December). `FS39_LZ_TVERIFY := true`: the
+  transport with the comparison against autpgrp.
 * Reading `scripts/stage1a_lazy.g` installs FS39_CheapLazy as FS39_CheapPlain, the function that
   FS38_Cheap calls through the (R3a) wrapper of `scripts/r3a_rule.g`; the function of reduce.g stays
   available as FS39_CheapLazyOrig. Use it with FS39_CHAIN_CACHE = false when
