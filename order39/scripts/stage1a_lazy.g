@@ -117,6 +117,36 @@
 ##  reduce.g stays available as FS39_FC_Orig.  FS39_LZ_CHARLIST := false before this file is read: as before;
 ##  "verify": the list of reduce.g is used, and FS39_FC_Cached is computed as well, with an error if the lists differ.
 ##
+##  Stores for three tests (FS39_LZ_KEYS, from 9 December 2026).  Let c be the canonical pcgs of a candidate E
+##  (relative to the family pcgs of S), n_1, ..., n_k the elements of the canonical pcgs of N = N_S(E) outside E (with E
+##  they generate N), key1 = [ |E|, CodePcgs( c ) ] and key2 = [ key1, the exponent vectors of c_i^(n_j) relative to
+##  c ].  Two candidates with the same key1 are isomorphic by c_i -> c'_i (the same presentation); with the same key2
+##  this map also carries the conjugation by n_j to that by n_j', so it carries Aut_N(E) to Aut_N'(E').  The candidates
+##  that reach the tests below are centric (they passed the faithful test), so C_N(E) = Z(E): an element of N lies in E
+##  if and only if its automorphism of E is inner, and the subgroups of N between Z(E) and N correspond to the subgroups
+##  of Aut_N(E).  Hence
+##    (a) the cheap order test FS38_ExtraEarlyOrderTest( E, type ) of pass 1 depends only on the isomorphism type of
+##        E and on m = FS38_RequiredDivisor( type ) (it looks for chains of characteristic subgroups of E whose
+##        factors are too small for an element of order r, for the primes r dividing m): stored under [ m, key1 ];
+##    (b) the further radical test FS38_ExtraRadicalTest( N, E, FS38_CharList( E ) ) of pass 1 depends only on the
+##        isomorphism type of the pair (E, Aut_N(E)): its subgroups of E are characteristic and found in an order fixed
+##        by the steps (FS38_CharList commutes with isomorphisms, see below), and it asks whether the elements of N (or
+##        of a subgroup found from N) that centralize the factors of a chain lie in E, that is, whether their
+##        automorphisms are inner; stored under key2 (only when it acts: |E| > 3^6 and |N : E| = 3);
+##    (c) the radical test of the automorphism step (FS38_RadicalTestGL: whether the image of Aut_N(E) in
+##        GL(E/Phi(E)) meets O_3 of the image of Aut(E) trivially, and for a type that is not cyclic whether the image
+##        of Aut(E) is soluble) depends only on the isomorphism type of the pair and on the type: its outcome is stored
+##        under [ type, key2 ].  When the stored outcome is a rejection, Aut(E) is not computed.
+##  A candidate whose key was seen before gets the stored answer, so the decisions and the lines are the same.  The
+##  stores are used only while the three functions (and AutomorphismGroupPGroup) are those present when this file was
+##  read, so that a later replacement (the deferring wrapper of scripts/cheap_defer.g, a profile) gets its own answers.
+##  In a profile of the q425 sample (120 groups, 71.8 s) the test (a) took 6.8 s for 1869 candidates with 885 keys, (b)
+##  7.1 s for 136 with 94 keys, (c) 10.1 s for 80 with 39 keys; on 40 groups of the family p9 (2187#9134, 33.6 s), (a)
+##  0.2 s, (b) 4.2 s for 120 with 92 keys, (c) 5.3 s for 86 with 58 keys.  With the stores the q425 sample took 59.6 s
+##  instead of 70.8 s and the p9 sample 30.7 s instead of 34.1 s, with the same lines (validation/stage1a_keys/README.md).
+##  FS39_LZ_KEYS := false before this file is read: as before; "verify": each test is made for every candidate, with an
+##  error if a stored answer differs.
+##
 ##  FS39_LZ_SIZES := false switches the store of orders off, FS39_LZ_TRANSPORT := false the transport.  Reading this
 ##  file installs FS39_CheapLazy as FS39_CheapPlain, the function that FS38_Cheap calls through the (R3a) wrapper of
 ##  scripts/r3a_rule.g (so the R3a check stays); the function of reduce.g stays available as FS39_CheapLazyOrig.  Use
@@ -348,10 +378,98 @@ FS39_LZ_PointTest := function( E, Phi, type )
     return false;
 end;
 
+# (FS39_LZ_KEYS, from 9 December 2026) stores for three tests, by the presentation of E and of the action of N_S(E)
+# on it (see the head of this file)
+if not IsBound( FS39_LZ_KEYS ) then FS39_LZ_KEYS := true; fi;
+FS39_LZK_MAX := 20000;
+FS39_LZK_Store := rec(); FS39_LZK_N := 0;
+FS39_LZK_Counts := rec( early := 0, earlyhits := 0, extra := 0, extrahits := 0, rad := 0, radhits := 0, verified := 0 );
+FS39_LZK_Memo1 := fail; FS39_LZK_Memo2 := fail;
+# the functions when this file is read: the stores are used only while the tests are these functions
+FS39_LZK_EarlyFunc := FS38_ExtraEarlyOrderTest;
+FS39_LZK_ExtraFunc := FS38_ExtraRadicalTest;
+FS39_LZK_RadFunc := FS38_RadicalTestGL;
+FS39_LZK_Hash := function( L )
+    local h, x;
+    h := 0;
+    for x in Flat( L ) do
+        if IsInt( x ) then h := ( 3 * h + x ) mod FS39_LZ_PRIME; fi;
+    od;
+    return h;
+end;
+FS39_LZK_Get := function( h, key )
+    local e;
+    if not IsBound( FS39_LZK_Store.( h ) ) then return fail; fi;
+    for e in FS39_LZK_Store.( h ) do
+        if e[1] = key then return e[2]; fi;
+    od;
+    return fail;
+end;
+FS39_LZK_Record := function( h, key, v )
+    if FS39_LZK_N >= FS39_LZK_MAX then FS39_LZK_Store := rec(); FS39_LZK_N := 0; fi;
+    if not IsBound( FS39_LZK_Store.( h ) ) then FS39_LZK_Store.( h ) := []; fi;
+    Add( FS39_LZK_Store.( h ), [ key, v ] );
+    FS39_LZK_N := FS39_LZK_N + 1;
+end;
+# key1 = [ |E|, CodePcgs( c ) ], c the canonical pcgs of E relative to the family pcgs (one-place memory: the object E)
+FS39_LZK_Key1 := function( E )
+    local c;
+    if FS39_LZK_Memo1 = fail or not IsIdenticalObj( FS39_LZK_Memo1[1], E ) then
+        c := CanonicalPcgs( InducedPcgsWrtFamilyPcgs( E ) );
+        FS39_LZK_Memo1 := [ E, c, [ Size( E ), CodePcgs( c ) ] ];
+    fi;
+    return FS39_LZK_Memo1[3];
+end;
+# key2 = [ key1, the exponent vectors of c_i^(n_j) relative to c ], n_j the elements of the canonical pcgs of N outside
+# E (one-place memory: the objects N, E)
+FS39_LZK_Key2 := function( N, E )
+    local key1, c, ns;
+    if FS39_LZK_Memo2 = fail or not IsIdenticalObj( FS39_LZK_Memo2[1], E ) or not IsIdenticalObj( FS39_LZK_Memo2[2], N ) then
+        key1 := FS39_LZK_Key1( E ); c := FS39_LZK_Memo1[2];
+        ns := Filtered( CanonicalPcgs( InducedPcgsWrtFamilyPcgs( N ) ), n -> not n in E );
+        FS39_LZK_Memo2 := [ E, N, [ key1, List( ns, n -> List( c, x -> ExponentsOfPcElement( c, x^n ) ) ) ] ];
+    fi;
+    return FS39_LZK_Memo2[3];
+end;
+# the answer of f( args ) for the store key key (prefix pre of the record name): stored, or computed and stored
+FS39_LZK_Answer := function( pre, key, f, args, cname )
+    local h, v, r;
+    h := Concatenation( pre, String( FS39_LZK_Hash( key ) ) );
+    v := FS39_LZK_Get( h, key );
+    FS39_LZK_Counts.( cname ) := FS39_LZK_Counts.( cname ) + 1;
+    if v <> fail then
+        FS39_LZK_Counts.( Concatenation( cname, "hits" ) ) := FS39_LZK_Counts.( Concatenation( cname, "hits" ) ) + 1;
+        if FS39_LZ_KEYS = true then return v; fi;
+        r := CallFuncList( f, args );
+        if r <> v then Error( "FS39_LZK_Answer: the stored answer differs (", pre, ")" ); fi;
+        FS39_LZK_Counts.verified := FS39_LZK_Counts.verified + 1;
+        return r;
+    fi;
+    r := CallFuncList( f, args );
+    FS39_LZK_Record( h, key, r );
+    return r;
+end;
+# (a) FS38_ExtraEarlyOrderTest( E, type ), stored under [ m, key1 ]
+FS39_LZK_Early := function( E, type )
+    if FS39_LZ_KEYS = false or not IsIdenticalObj( FS38_ExtraEarlyOrderTest, FS39_LZK_EarlyFunc ) then
+        return FS38_ExtraEarlyOrderTest( E, type );
+    fi;
+    return FS39_LZK_Answer( "e", [ FS38_RequiredDivisor( type ), FS39_LZK_Key1( E ) ], FS38_ExtraEarlyOrderTest, [ E, type ], "early" );
+end;
+# (b) FS38_ExtraRadicalTest( N, E, charsE ), stored under key2 where it acts (|E| > 3^6, |N : E| = 3)
+FS39_LZK_ExtraRadical := function( N, E, charsE )
+    if FS39_LZ_KEYS = false or Size( E ) <= 729 or Index( N, E ) <> 3
+       or not IsIdenticalObj( FS38_ExtraRadicalTest, FS39_LZK_ExtraFunc )
+       or ( IsBound( FS39_USE_RADICAL_CHAINS ) and FS39_USE_RADICAL_CHAINS <> true ) then
+        return FS38_ExtraRadicalTest( N, E, charsE );
+    fi;
+    return FS39_LZK_Answer( "x", FS39_LZK_Key2( N, E ), FS38_ExtraRadicalTest, [ N, E, charsE ], "extra" );
+end;
+
 # the automorphism step of FS38_Cheap for a waiting candidate p (a record of pass 1); sets p.dec (true: kept, with
 # the record p.kept as FS38_Cheap makes it) and returns it
 FS39_LZ_Decide := function( p, fp )
-    local E, a, asize, c, key1, h, rt, t, pv;
+    local E, a, asize, c, key1, h, rt, t, pv, kr, kh, kv, ok;
     if p.dec <> fail then return p.dec; fi;
     pv := false;
     t := Runtime();
@@ -398,6 +516,19 @@ FS39_LZ_Decide := function( p, fp )
     fi;
     if pv then Error( "FS39_LZ_Decide: the point test rejects a candidate that the order test keeps" ); fi;
     FS38_Counts.aut := FS38_Counts.aut + 1;
+    # (c) (FS39_LZ_KEYS) the outcome of the radical test below, stored under [ type, key2 ]; a stored rejection needs
+    # no Aut(E)
+    kr := fail; kv := fail;
+    if FS39_LZ_KEYS <> false and IsIdenticalObj( FS38_RadicalTestGL, FS39_LZK_RadFunc )
+       and IsIdenticalObj( AutomorphismGroupPGroup, FS39_LZ_AutFunc ) then
+        kr := [ p.type, FS39_LZK_Key2( p.N, E ) ];
+        kh := Concatenation( "r", p.type, "_", String( FS39_LZK_Hash( kr ) ) );
+        kv := FS39_LZK_Get( kh, kr );
+        FS39_LZK_Counts.rad := FS39_LZK_Counts.rad + 1;
+        if kv <> fail then FS39_LZK_Counts.radhits := FS39_LZK_Counts.radhits + 1; fi;
+        FS38_Timers.radical := FS38_Timers.radical + Runtime() - t; t := Runtime();
+        if kv = false and FS39_LZ_KEYS = true then p.dec := false; return false; fi;
+    fi;
     if a = fail then
         if Size( E ) > 729 then
             a := FS39_LZ_Aut( E, c, key1, h );
@@ -408,10 +539,23 @@ FS39_LZ_Decide := function( p, fp )
         if a.size <> asize then Error( "FS39_LZ_Decide: |Aut(E)| differs from the stored order" ); fi;
         FS38_Timers.aut := FS38_Timers.aut + Runtime() - t; t := Runtime();
     fi;
-    rt := FS38_RadicalTestGL( E, p.N, p.Phi, a );
-    if not rt[1] then FS38_Timers.radical := FS38_Timers.radical + Runtime() - t; p.dec := false; return false; fi;
-    if p.type <> "C3" and p.type[1] <> 'C' and IsSolvableGroup( rt[2] ) then FS38_Timers.radical := FS38_Timers.radical + Runtime() - t; p.dec := false; return false; fi;
+    if kv = true and FS39_LZ_KEYS = true then
+        ok := true;
+    else
+        rt := FS38_RadicalTestGL( E, p.N, p.Phi, a );
+        ok := rt[1] and not ( p.type <> "C3" and p.type[1] <> 'C' and IsSolvableGroup( rt[2] ) );
+        if kr <> fail and not IsBound( a.deferred ) then
+            if kv = fail then
+                FS39_LZK_Record( kh, kr, ok );
+            elif kv <> ok then
+                Error( "FS39_LZ_Decide: the stored outcome of the radical test differs" );
+            else
+                FS39_LZK_Counts.verified := FS39_LZK_Counts.verified + 1;
+            fi;
+        fi;
+    fi;
     FS38_Timers.radical := FS38_Timers.radical + Runtime() - t;
+    if not ok then p.dec := false; return false; fi;
     FS38_Counts.kept := FS38_Counts.kept + 1;
     p.kept := rec( E := E, order := Size( E ), index := p.idx, type := p.type, autorder := asize,
                    elab := false, abelian := IsAbelian( E ), rank := RankPGroup( E ), chars := p.chars, aut := a );
@@ -569,7 +713,7 @@ FS39_CheapLazy := function( S )
         # stage1a_shortcuts.g).  It only rejects candidates for which |Aut(E)| is not divisible by
         # FS38_RequiredDivisor( type ), which the order test below rejects as well, so the outcome is
         # the same.  Unbound here: no change.
-        if FS38_ExtraEarlyOrderTest <> false and FS38_ExtraEarlyOrderTest( E, type ) then
+        if FS38_ExtraEarlyOrderTest <> false and FS39_LZK_Early( E, type ) then
             FS38_Timers.chain := FS38_Timers.chain + Runtime() - t; continue;
         fi;
         # the finer chain of characteristic subgroups
@@ -592,7 +736,7 @@ FS39_CheapLazy := function( S )
         # rejects candidates which the radical test below rejects as well, so the outcome is the
         # same; it saves the automorphism group of most of them.  Unbound here: no change.
         if FS38_ExtraRadicalTest <> false then
-            if FS38_ExtraRadicalTest( N, E, charsE ) then FS38_Timers.chain := FS38_Timers.chain + Runtime() - t; continue; fi;
+            if FS39_LZK_ExtraRadical( N, E, charsE ) then FS38_Timers.chain := FS38_Timers.chain + Runtime() - t; continue; fi;
             FS38_Timers.chain := FS38_Timers.chain + Runtime() - t; t := Runtime();
         fi;
         FS38_Counts.chain := FS38_Counts.chain + 1;
