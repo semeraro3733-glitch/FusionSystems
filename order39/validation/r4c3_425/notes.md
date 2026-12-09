@@ -204,6 +204,46 @@ E <= Ahat.
 B2(a) with k = 1 or B2(c) with rk = 1, and the corresponding test flags S (version 2 of the filter).  So a group of mask 0
 carries no such F, and neither does a group whose only bits are among 2 (Lemma II.0) and 4 (B1).
 
+**Refinement of I.2-4 (9 December 2026; `i24/`).**  In B2(c) with rk = 1, suppose sigma(h, .) = 0, i.e. N_h(z_u) =
+sigma(u, h) = 0 for all u.  Then E is not essential.
+* *Structure.*  T = ker N_h contains Phi/Z, so T = Phi/Z (both have dimension 2), K_E = Phi, r0 = y, and
+  E = <x_h, x_h'> Phi with x_h = h y^lam and x_h' = h' y^mu.  The element a normalizes E: [x_h, a] = z_h modulo Z lies
+  in Phi, likewise for x_h', and [Phi, a] <= Z.  So N_S(E) = S, and Out_S(E) = <aE, yE> is elementary abelian of order
+  9 (cubes lie in Z).
+* *Z.*  Z = [Phi, S] is spanned by tau(U) and sigma(U, U) = <sigma(h', h')>.  So tau(h), tau(h'), sigma(h', h') form a
+  basis of Z; in particular dim tau(U) = 2.
+* *The action on W = E/Phi(E).*  Here Phi(E) <= Z, and Phi(E) <> Z (if Phi(E) = Z, Z is characteristic in E and E is
+  not a Z-mover; the test skips that case).
+  * y: [x_h, y] = gamma(h)^-1, [x_h', y] = gamma(h')^-1 and [Phi, y] = 1.  So (y - 1)^2 = 0, and rank(y - 1) is the
+    dimension of gamma(U) Phi(E)/Phi(E).
+  * g = a y^i (i = 0, 1, 2): (g - 1) x_h = z_h c with c in Z, and (g - 1) z_h = [z_h, a] = tau(h).  So
+    (g - 1)^2 x_h = tau(h) and (g - 1)^2 x_h' = tau(h') modulo Phi(E), and the image of g - 1 contains z_h and z_h'
+    modulo Z.
+* *The pattern.*
+  * If tau(U) is not in Phi(E), then (g - 1)^2 <> 0 for the three subgroups <a y^i>, while (y - 1)^2 = 0.
+  * If tau(U) <= Phi(E), then Phi(E) = tau(U).  In that case rank(y - 1) <= dim Z/tau(U) = 1, while rank(g - 1) = 2
+    for the other three.
+  * Either way the Jordan types on W of the four subgroups of order 3 of Out_S(E) split 1 + 3, which `pattern32.g`
+    excludes (A_6, L_3(4), M_11: fusion pattern [2, 2] or [4]).  The exception is when y acts trivially on W.  Then
+    the image of y lies in the normal 3-subgroup C_{Out_F(E)}(W), against O_3(Out_F(E)) = 1.
+* *Version 3 of the filter.*  `t_I24` skips the lines h with sigma(h, .) = 0 (`i24/filt425_v3.h`, switch
+  I24_PATTERN).  On the 333 157 groups of q425 the flags of version 2 and version 3 differ as follows:
+  * 28 743 groups go from mask 64 to mask 0 (list `i24/new0_idx.txt`), and these are excluded;
+  * 360 groups go from mask 80 to mask 16;
+  * every other group keeps its mask.
+* *Checks* (`i24/check.g`, outputs `i24/check.run`, `i24/checkA2.run`, `i24/checkC2.run`).  The claim is that
+  |E| = 3^7, N_S(E) = S, and `FS39_Pattern32Candidates( S, E ) = []` or y acts trivially on W.  It was tested on every
+  E = <h y^lam, h' y^mu, Phi> with Phi(E) <> Z, for every h with rank N_h = 1 and sigma(h, .) = 0:
+  * 300 random parameter sets with sigma(b, .) = 0 and gam_b <> 0: 360 subgroups, all as claimed;
+  * 40 groups spread over the 28 743: 107 subgroups, all as claimed.
+  * Stage 1a and the prefilter of Stage 1b on 12 of those 40: three are rejected by Stage 1a and nine by the
+    prefilter.  `pattern32.g` drops their candidate of order 3^7 with |N_S(E) : E| = 9, and `e34.g` drops the
+    rest.
+  * The same on 60 more of the 28 743 (`i24/sample2_lines.txt`): 44 are rejected by Stage 1a, 16 by the prefilter,
+    and none is kept.
+* *Use.*  From 9 December 2026 the runner of the units (`unit425b.g`) writes the Stage 1a line
+  `idx;reject;I.2-4 refinement ...` for the groups of `i24/new0_idx.txt` without computing them.
+
 ## The parent
 Q = SmallGroup(729, 425) (checked in GAP, `q425.g`): exponent 3, class 2, rank 4, |Q'| = |Phi(Q)| = 9,
 |Z(Q)| = 27, |Aut(Q)| = 2^6 3^14. Of the 40 maximal subgroups exactly one is abelian, and it is elementary abelian; of
