@@ -38,10 +38,10 @@ On the q425 sample the Stage 1a tests before the automorphism step spent 10.1 of
   |---|---|---|---|---|---|---|---|
   | 2187#9134, lines 41-80 of `validation/c3gen/res9x_2187_9134.txt` | 122 | 122 | 51 | 0 | 784 | 203 | 632 |
   | 2187#6010, lines 101-130 of `validation/c3gen/res9x_2187_6010.txt` | 521 | 521 | 118 | 0 | 3481 | 638 | 2267 |
-  | q425 sample (`validation/stage1a_lazy/e34ab_q425_in.txt`, 120 groups) | Q425CALLS | | | | | | |
+  | q425 sample (`validation/stage1a_lazy/e34ab_q425_in.txt`, 120 groups) | 1739 | 1739 | 411 | 0 | 11098 | 2284 | 7923 |
 
-  The outcome lines of the shadow runs (`shadow_*_out.txt`) are those of the old code (`time_*_old.txt`, without
-  the times).
+  The outcome lines of the shadow runs (`shadow_*_out.txt`) are those of the old code without the times
+  (`time_*_old.txt` for p9; `validation/stage1a_lazy/e34ab_q425_now.txt` for q425).
 
 * Positive control (the 15 groups of `validation/stage1a_lazy/cl_e34.txt` with systems, Stage 1a to Stage 2 with
   the new files): `control.txt` is identical to `cl_e34.txt` apart from the times: 742 essentials, none missing.
@@ -54,9 +54,10 @@ On the q425 sample the Stage 1a tests before the automorphism step spent 10.1 of
   |---|---|---|---|
   | 2187#9134, lines 41-80 | 48.0 s | 47.9 s | identical |
   | 2187#6010, lines 101-130 | 28.3 s | 25.2 s | identical |
-  | q425 sample, 120 groups | Q425OLD | Q425NEW | Q425SAME |
+  | q425 sample, 120 groups | 138.4 s | 131.9 s | identical |
 
-  The gain is small where the test is a small part of the time (9134: 0.6 s of 48 s), and about 10% on 6010.
+  The gain is small where the test is a small part of the time (9134: 0.6 s of 48 s), about 10% on 6010 and 5% on
+  q425 (where the shadow run puts the saving at 8.8 s).
 
 ## Files
 
