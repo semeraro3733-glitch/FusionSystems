@@ -174,3 +174,25 @@ filters the 18 groups take 1.8-2.5 s in all.
 The filters are on by default from 7 December, 17:35 UTC (`FS39_USE_E34`,
 `FS39_USE_EAB`, `FS39_USE_TABLEFILTER` and `FS39_E34_NONTRIVIAL` in
 scripts/e34.g).
+
+## The conjugacy test, faster (check_conj.g, check_conj.txt; 9 December 2026)
+
+`FS39_E34Conjugate( basis, Tm )` decides whether the image T2 of Out_S(P) in GL_4(3) (of order 9, not cyclic)
+is conjugate to a row of the table: it tried the 48 ordered bases [c, d] of T2 against the basis [a, b] of the
+row with `MTX.IsomorphismModules`. A call took about 0.3 s. In Stage 1a, where the tests of this file run
+before the automorphism step since 9 December (`validation/stage1a_lazy/README.md`), this was 12.1 s of the
+13.1 s of the tests on 2187#9134, lines 41-80 (38 calls from FS39_EabTest;
+`validation/stage1a_lazy/e34prof_9134_funcs.txt`).
+
+From 13:06 UTC on 9 December the test compares Jordan types first. A module isomorphism between [a, b] and
+[c, d] is a matrix conjugating a^i b^j to c^i d^j, so these elements have the same ranks of x - 1, (x - 1)^2
+and (x - 1)^3 (`FS39_E34JT`). The isomorphism test is made only for the bases [c, d] for which these agree for
+all eight [i, j] <> [0, 0]. When |Tm| = 9 it is skipped altogether if the multisets of Jordan types of the
+elements <> 1 of Tm and of <a, b> differ. Only bases that cannot give an isomorphism are skipped, so the answer
+is the same.
+
+check_conj.g compares the new test with the old one (kept in the script as `FS39_E34ConjugateOld`) against the
+bases of all ten rows, on: the ten rows themselves, 10 random conjugates of each row, 100 random elementary
+abelian subgroups of order 9 of GL_4(3), 20 cyclic subgroups of order 9 and 20 subgroups of order 27. Result:
+2500 comparisons, 263 of them conjugate, 0 different; the old test took 802.2 s, the new one 62.2 s.
+(The run read the copy of scripts/e34.g before installation, which is identical to the installed file.)

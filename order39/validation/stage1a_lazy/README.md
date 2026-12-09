@@ -240,8 +240,17 @@ are CPU times summed over the lines (Stage 1a, and before also the prefilter lin
   candidates of order 3^6, table test) instead of 5 s; the positive control showed it, and the version installed
   follows the prefilter. The groups of the timing pairs have p-class 3, where the two agree.
 * Timer profile on 2187#9134, lines 41-80 (`e34prof_9134_*.txt`): before, 50.7 s, of which 16.0 s in the
-  automorphism step; now 52.3 s, of which 10.0 s in the automorphism step and 12.1 s in the tests. The tests
-  compute N_S(E) and Phi(E) again on the fresh copy of E; that is the next thing to make cheaper there.
+  automorphism step; with the tests in pass 1, 52.3 s, of which 10.0 s in the automorphism step and 12.1 s in
+  the tests. A function profile of the tests (`e34prof_9134_funcs.txt`) put 12.1 s of them into
+  FS39_E34Conjugate of `scripts/e34.g` (38 calls from FS39_EabTest, 0.32 s each), the GL_4(3) conjugacy test of
+  the image of Out_S(E). The first guess here, that recomputing N_S(E) and Phi(E) cost the time, was wrong.
+* From 13:06 UTC, FS39_E34Conjugate skips the bases whose Jordan types cannot match, and gives the same answers
+  (`validation/e34/README.md`, "The conjugacy test, faster"). Timing pairs, with the old and the new file run
+  side by side under the installed Stage 1a; outcome lines and counts are identical (`e34conj_*`):
+  * 2187#9134, lines 41-80: 53.4 s -> 41.2 s;
+  * 2187#6010, lines 101-130: 25.1 s -> 24.2 s;
+  * the q425 sample (120 groups): 149.3 s -> 138.7 s.
+  The Stage 1b prefilter and Stage 2 (FS39_E34Filter) use the same function.
 
 ## Files
 
@@ -262,6 +271,10 @@ are CPU times summed over the lines (Stage 1a, and before also the prefilter lin
   FS39_Run425UnitB): the timing pairs of the tests in pass 1 (`before`, `now`, and `v1` for the first version,
   `e34_v1.g`), with the input `e34ab_q425_in.txt`.
 * `e34prof_9134_before.txt`, `e34prof_9134_v1.txt`, `e34prof_9134_now.txt`: the timer profiles (`prof9.g`).
+* `e34prof_9134_funcs.txt`: the function profile of the tests in pass 1 on the same lines.
+* `e34conj_9134_*.txt`, `e34conj_6010_*.txt` (through `ab9t.g`, lazyt) and `e34conj_q425_*.txt` (through
+  FS39_Run425UnitB): the timing pairs of the conjugacy test (`old`: scripts/e34.g before, `new`: after);
+  `e34conj_q425_prof.txt`: the timers of Stage 1a on the q425 sample with the new test.
 
 ## Switches
 
