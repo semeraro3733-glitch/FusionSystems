@@ -1,0 +1,3 @@
+2187#402: m = 8, n = 6, F = 4, KER3 = 1, K3P = 1, 1887 nodes, expected 2104 orbits
+2187#402 nodes 1..1887: orbits 2104, points mod T 2113, aut3 1991, det 1 on Z (not aut3) 20, A_Z known 2104 (no reflection 2011); tested 2104 (aut3 1991): complete in tier 1 2059, residual 45 (aut3 0), 15.7 distinct candidates per U (96.8 repeats), 19.2 us per U; reasons O1Z 23213 verbO 120 Mov1 182 GC3 99 GC3t 35 GCo 5799 X2d 14 X2m 3 kO1F 1045 kQ 2447 res 68 (0.0 s)
+COUNT OK: all 1887 nodes, 2104 orbits, expected 2104
