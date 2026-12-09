@@ -1,0 +1,3 @@
+2187#405: m = 8, n = 6, F = 4, KER3 = 1, K3P = 1, 1537 nodes, expected 1718 orbits
+2187#405 nodes 1..1537: orbits 1718, points mod T 1767, aut3 1334, det 1 on Z (not aut3) 133, A_Z known 1718 (no reflection 1467); tested 1718 (aut3 1334): complete in tier 1 1639, residual 79 (aut3 0), 15.3 distinct candidates per U (96.6 repeats), 18.5 us per U; reasons kPhi 3209 O1Z 15724 verb 47 verbO 423 iiiV 15 Mov1 103 GC3 50 GC3t 14 GCo 4394 X2d 49 X2e 29 X2m 19 kO1F 769 kQ 1329 GLT 9 res 92 (0.0 s)
+COUNT OK: all 1537 nodes, 1718 orbits, expected 1718
