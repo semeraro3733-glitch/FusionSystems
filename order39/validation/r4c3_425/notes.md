@@ -323,12 +323,15 @@ of E is normal in S, and those are the subgroups of part II.
     outside R/Z;
   * for every phihat (for 142561: those of 6 random involutions) it decides which case holds.  In Case A it looks for
     an extension to S, and in Case B it computes |D| for D = <c_a, c_a^phihat> Inn(Ahat)/Inn(Ahat).
-* Results so far (9 December, 02:20 UTC; the run on the 16 groups continues, and its final numbers will be added
-  here): group 142561 and the first 3 groups of `i24/sample4_lines.txt`, 7 subgroups E, all with |Phi(E)| = 9.
-  * In each of them |Out(E)| = 8 264 970 432, and C(tbar) has order 4 251 528 and 12 879 involutions, 243 of them
-    of the shape above.  Each of the 243 has exactly 9 extensions phihat of 2-power order.
+* Results (the run on the 16 groups finished on 9 December, 03:49 UTC): group 142561 and the 16 groups of
+  `i24/sample4_lines.txt`.  The 16 groups have 32 subgroups E (two each), all with |Phi(E)| = 9; group 142561 has
+  one more.
+  * |Out(E)| takes six values: 8 264 970 432 (18 subgroups E of the 32), 644 667 693 696 (4), 918 330 048 (4),
+    1 377 495 072 (2), 2 754 990 144 (2), 459 165 024 (2).  C(tbar) has 243 involutions of the shape above for 28
+    of the subgroups E, and 729 for the other 4.  Each such involution has exactly 9 extensions phihat of 2-power
+    order.
   * No phihat violates the structure (phihat(Z) = Z, and a reflection on A with (-1)-vector outside R/Z).
-  * Case A never occurs.  In Case B, |D| is 9 or 72, 27 or 1944, or 27 or 648, depending on the group, so
+  * Case A never occurs.  In Case B, |D| is 9 or 72 (2 subgroups E), 27 or 1944 (18), or 27 or 648 (12), so
     |D|_3 >= 9 every time.
 
 *Use.*  From 9 December 2026 (02:09 UTC) the runner of the units (`unit425b.g`) writes the Stage 1a line
