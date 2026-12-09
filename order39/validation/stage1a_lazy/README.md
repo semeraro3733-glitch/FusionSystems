@@ -144,6 +144,9 @@ GAP process (`FS39_LZ_TRANSPORT`, on by default):
 * The store holds up to 4000 presentations and is then emptied. Records of autpgrp marked "deferred"
   (`scripts/cheap_defer.g`) are not stored, and nothing is carried over once AutomorphismGroupPGroup is
   no longer the function it was when the file was read.
+* Fix (12:10 UTC): only records of autpgrp are stored. For 3^{1+6}_+, `scripts/extraspecial.g` answers
+  with its own record, without glOrder and agOrder; storing it stopped Stage 1a of known.2 with an error
+  in the positive control below. No unit had met such a candidate (no such error line in `work/` or `logs/`).
 
 **Check.** With FS39_LZ_TVERIFY := true, each Aut(E) carried over is also computed by autpgrp and
 compared: the same order, the same image in GL(E/Phi(E)), and each generator an automorphism of E'.
@@ -161,12 +164,84 @@ survivors and the prefilter lines are identical.
 |---|---:|---:|---:|---:|---:|---|
 | 2187#9134, lines 41-80 | 40 | 19 | 70.7 | 50.3 | 1.41 | 105 -> 43 |
 | 2187#6010, lines 101-130 | 30 | 25 | 121.3 | 92.2 | 1.32 | 96 -> 60 |
-| q425 unit 40, first 17 groups | 17 | 17 | 55.3 | 32.8 | 1.69 | |
+| q425 units 40 and 95, first 60 groups each | 120 | 68 | 280.9 | 166.2 | 1.69 | 471 -> 329 |
 
 * In 2187#9134 the 21 rejected groups gain as much as the 19 survivors (34.4 -> 22.2 s and 36.3 ->
   28.1 s): they are rejected by (R3'), which also needs the generators of Aut(E).
-* q425: the pair on units 40 and 95 (120 groups, `abq_*.txt`) was still running when the transport was
-  installed. Its first 17 groups (unit 40, all survivors) have identical lines in both variants.
+* q425 (the 120 groups of units 40 and 95 of the run above, `abq_*.txt`): the 120 Stage 1a lines are
+  identical. Unit 40 (60 survivors) took 214.9 s without the transport and 110.3 s with it (1.95 times
+  faster); unit 95 (8 survivors) took 65.9 s and 55.9 s.
+
+## The prefilter tests in pass 1 (from 9 December 2026, 12:29 UTC)
+
+The prefilter of Stage 1b (`FS39_PreFilter1b`, `scripts/stage1b.g`) excludes candidates by the tests of
+`scripts/pattern32.g` and `scripts/e34.g`, applying (R3a), (R3) and (R3') after each, and then runs the
+characteristic-subgroup test. In p9 and q425 it rejects most survivors of Stage 1a (all of them in the samples
+below), after Stage 1a has computed Aut(E) for candidates that the prefilter then excludes. Since 12:29 UTC on
+9 December, `scripts/stage1a_lazy.g` runs these tests in pass 1, before the automorphism step (`FS39_LZ_E34`,
+on by default):
+
+* When the type of Out_S(E) is known and |N_S(E):E| = 9: the fusion-pattern test FS39_Pattern32Candidates if
+  Out_S(E) = 3^2 (`FS39_LZ_PATTERN32`); then, if |Phi(E)| = 3, FS39_E34Test for |E| = 3^7 and FS39_EabTest for
+  abelian E of order 3^6 (with `FS39_USE_EAB`).
+* When an elementary abelian candidate is kept: FS39_TableTest (with `FS39_USE_TABLEFILTER`).
+* As in the prefilter, a group of p-class 2 gets only the fusion-pattern test (its prefilter applies the filter
+  of `scripts/pclass2_filter.g` instead of that of e34.g), and no test is made when the prefilter does not run
+  e34.g (`FS39_PREFILTER_E34`, `FS39_USE_E34`).
+* An excluded candidate is dropped like one that fails a test of Stage 1a. The reasons of the lazy (R3), of "no
+  candidate essential subgroup", of (R3) and of (R3') get the note "[pattern32.g/e34.g before the automorphism
+  step: n candidates excluded]". The reason of (R3a) is unchanged, so `scripts/r3a_rule.g` still recognises it
+  and checks that the single candidate is characteristic in S.
+
+**Why the outcome is the same.**
+
+1. Each test sees only S and a fresh copy of E (SubgroupNC), and the conditions checked in pass 1 are necessary
+   conditions of the test. So a test excludes E in pass 1 exactly when the prefilter would exclude E from the
+   Stage 1a record. A group that survives Stage 1a now has as candidates those that the prefilter kept after its
+   exclusions.
+2. (R3), (R3') and (R3a) are monotone: a rule that rejects a list of candidates rejects every sublist ((R3a): a
+   sublist of a single candidate is that candidate or empty, and the empty list is rejected). So a group rejected
+   now in Stage 1a was rejected before, in Stage 1a or by the same rule in the prefilter, and a group that a rule
+   rejected before is rejected now.
+3. The characteristic-subgroup test then sees the same candidates as before.
+
+So Stage 1a and the prefilter together reject the same groups as before. What changes is where a group is
+rejected (in Stage 1a instead of in the prefilter) and the reason in its line.
+
+**Positive control** (`check_lz.g`, in the context of `scripts/stage1b2_batch.g`). For each group of
+`data/systems` that is stored here, Stage 1a must keep the group, and every essential subgroup of every known
+system must be S-conjugate to a candidate. Both files pass on all 15 groups stored here: each survives, and all
+742 essential subgroups of their systems are among the candidates, with no errors (`cl_lazyt.txt`: the file with
+the transport, after the fix above; `cl_e34.txt`: the version installed). With the tests in pass 1, fewer
+candidates are left where they apply: known.1 has 5 instead of 6, known.2 5 instead of 7, r3c5.39817 5 instead
+of 7, r3c5.61011 5 instead of 6 and r6c3.52310 7 instead of 15. In all, the tests excluded 30 classes in pass 1;
+14 of them were candidates before, and the other 16 would have failed a later test of Stage 1a. The groups of
+p-class 2 (known.3, known.5, known.6) keep their 28, 54 and 124 candidates, as in the prefilter.
+
+**Timing.** The same 190 groups went through the harnesses of the units (FS39_Run9UnitB of
+`validation/c3gen/stage9b.g` for p9, FS39_Run425UnitB of `validation/r4c3_425/unit425b.g` for q425), once with
+the file as it was (with the transport) and once with the tests in pass 1. In each sample the final outcomes are
+the same: before, the prefilter rejected every survivor of Stage 1a; now Stage 1a rejects every group. The times
+are CPU times summed over the lines (Stage 1a, and before also the prefilter lines of the survivors).
+
+| sample | groups | survive before | before: Stage 1a + prefilter (s) | now (s) | ratio | autpgrp calls | excluded in pass 1 |
+|---|---:|---:|---:|---:|---:|---|---:|
+| 2187#6010, lines 101-130 | 30 | 25 | 87.1 + 3.2 | 26.2 | 3.4 | 60 -> 3 | 172 |
+| 2187#9134, lines 41-80 | 40 | 19 | 47.6 + 13.6 | 53.1 | 1.15 | 43 -> 24 | 91 |
+| q425, units 40 and 95, first 60 input lines each | 120 | 66 | 150.4 + 7.2 | 127.9 | 1.23 | 323 -> 286 | 496 |
+
+* The candidates excluded in pass 1: in 2187#6010, 118 by the fusion-pattern test and 54 by e34.g; in 2187#9134,
+  51 and 40; in q425, 411 and 25, and 60 by the table test.
+* A first version ran the tests on every class as soon as its type was known: 26.4 s on 2187#6010 and 58.1 s on
+  2187#9134 (`e34ab_*_v1.txt`). The version installed adds the conditions above and runs the table test only on
+  kept elementary abelian candidates.
+* The first candidate for installation made the tests of e34.g in every p-class. That is sound, but it changed
+  where groups of p-class 2 are rejected and took 132 s in Stage 1a of known.3 (UT_3(27), 28 elementary abelian
+  candidates of order 3^6, table test) instead of 5 s; the positive control showed it, and the version installed
+  follows the prefilter. The groups of the timing pairs have p-class 3, where the two agree.
+* Timer profile on 2187#9134, lines 41-80 (`e34prof_9134_*.txt`): before, 50.7 s, of which 16.0 s in the
+  automorphism step; now 52.3 s, of which 10.0 s in the automorphism step and 12.1 s in the tests. The tests
+  compute N_S(E) and Phi(E) again on the fresh copy of E; that is the next thing to make cheaper there.
 
 ## Files
 
@@ -180,7 +255,13 @@ survivors and the prefilter lines are identical.
 * `ab2t.g`, `ab9t.g`: the A/B scripts with the variants "lazycc" (no transport) and "lazyt" (with it;
   AB_TV = true for the comparison with autpgrp).
 * `ab9_9134_tv*.txt`, `ab2_u40_tv.txt`: the runs with the comparison.
-* `abt_9134_*`, `abt_6010_*` (p9): the timing pairs (the q425 pair `abq_*` follows when it has finished).
+* `abt_9134_*`, `abt_6010_*` (p9) and `abq_*` (q425): the timing pairs.
+* `check_lz.g`: the positive control; `cl_lazyt.txt` (the file with the transport, after the fix) and
+  `cl_e34.txt` (with the tests in pass 1).
+* `e34ab_6010_*`, `e34ab_9134_*` (p9, through `ab9t.g` with AB_LZFILE) and `e34ab_q425_*` (q425, through
+  FS39_Run425UnitB): the timing pairs of the tests in pass 1 (`before`, `now`, and `v1` for the first version,
+  `e34_v1.g`), with the input `e34ab_q425_in.txt`.
+* `e34prof_9134_before.txt`, `e34prof_9134_v1.txt`, `e34prof_9134_now.txt`: the timer profiles (`prof9.g`).
 
 ## Switches
 
@@ -190,6 +271,9 @@ survivors and the prefilter lines are identical.
 * `FS39_LZ_TRANSPORT := false` before `scripts/stage1a_lazy.g` is read: Aut(E) by autpgrp for every
   candidate that needs it (as from 10:40 to 10:57 UTC on 9 December). `FS39_LZ_TVERIFY := true`: the
   transport with the comparison against autpgrp.
+* `FS39_LZ_E34 := false` before `scripts/stage1a_lazy.g` is read: no tests of the prefilter in pass 1 (as
+  before 12:29 UTC on 9 December); `FS39_LZ_PATTERN32 := false`: the tests of e34.g without the
+  fusion-pattern test.
 * Reading `scripts/stage1a_lazy.g` installs FS39_CheapLazy as FS39_CheapPlain, the function that
   FS38_Cheap calls through the (R3a) wrapper of `scripts/r3a_rule.g`; the function of reduce.g stays
   available as FS39_CheapLazyOrig. Use it with FS39_CHAIN_CACHE = false when

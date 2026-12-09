@@ -1,0 +1,501 @@
+# Validation copy (9 December 2026): the first version of the tests of the prefilter in pass 1 ("v1" in README.md,
+# "The prefilter tests in pass 1"), kept for its timings only.  Superseded by scripts/stage1a_lazy.g; it lacks the fix
+# of the transport (12:10 UTC) and the rule for p-class 2 (12:25 UTC), so do not use it for runs.
+#############################################################################
+##
+##  stage1a_lazy.g   FS38_Cheap in two passes: rule (R3) before the automorphism step, |Aut(E)| by the
+##                   presentation of E, and Aut(E) carried over between candidates with the same presentation
+##                   (9 December 2026).
+##
+##  FS38_Cheap (../order38/scripts/reduce.g) takes the candidates E of a group S one after the other through the cheap
+##  tests (type, Frattini index, faithful action, classes, order tests, stability kernel, the further radical test) and
+##  then through the automorphism step: |Aut(E)| by autpgrp, rejection if it is a power of 3 or not divisible by
+##  FS38_RequiredDivisor( type ), then the radical test FS38_RadicalTestGL with the generators of Aut(E).  After the
+##  loop it applies (R3), (R3'), (R3a) to the candidates kept.  In a profile of 60 groups of the family q425 (unit 95)
+##  autpgrp took 64 of 109 s, and in 31 of the 60 groups no candidate was kept.
+##
+##  FS39_CheapLazy( S ) makes the same tests in two passes:
+##    1. every candidate through the cheap tests, as in FS38_Cheap; the elementary abelian candidates kept by the
+##       GL tables are kept, the others wait for the automorphism step;
+##    2. (R3) before the automorphism step: for W in FS38_CharList( S ), in order, the waiting candidates that do not
+##       contain W as a member of their list FS38_CharList( E ) (the "blockers" of W; an elementary abelian candidate
+##       kept by the tables, with the list [ E ], blocks every W <> E) go through the automorphism step, until one of
+##       them is kept.  If none is kept, the group is rejected with the reason "characteristic subgroup of order |W|
+##       in all candidates [(R3) before the automorphism step; k of n candidates decided]".
+##    3. otherwise the remaining candidates go through the automorphism step in their order, and the rest is FS38_Cheap
+##       word for word ("no candidate essential subgroup", (R3), (R3'), (R3a), or survival with the same records).
+##  Soundness of 2: the candidates kept by FS38_Cheap are those kept in the automorphism step (and the elementary
+##  abelian ones).  If no blocker of W is kept, each kept candidate E contains W and has W in FS38_CharList( E ), so
+##  (R3) holds for W (W is characteristic in S, contained in every candidate and characteristic in it: by Alperin's
+##  theorem W is normal in every saturated F on S whose essential subgroups are among the candidates, against
+##  O_3(F) = 1), or no candidate is kept at all.  FS38_Cheap rejects the group in both cases, with the reason "no
+##  candidate essential subgroup" or "characteristic subgroup of order |W'| in all candidates" for the first W' that
+##  works.  So the decisions are those of FS38_Cheap, and the lines differ only in the reason of such rejections; a
+##  group that survives has the same line (the same candidates and records).  This is the argument of
+##  scripts/cheap_defer.g (a rejection by (R3) for a superset of the candidates is valid).
+##  The automorphism step itself is that of FS38_Cheap, with one change: for |E| > 3^6, |Aut(E)| is kept in a store
+##  under the presentation of E (|E| and CodePcgs of the canonical pcgs of E relative to the family pcgs of S, as key1
+##  of scripts/stage1a_cache.g: two candidates with the same key are isomorphic), and the size tests of a candidate
+##  with a known presentation use the stored order instead of autpgrp; Aut(E) itself is computed when the radical test
+##  needs it (and its order compared with the stored one).  FS38_AutSizeCache serves |E| <= 3^6 as before.
+##
+##  Transport (FS39_LZ_TRANSPORT, from 9 December 2026, about 11:00 UTC): for |E| > 3^6, Aut(E) itself is carried over
+##  from the first candidate with the same key (in the same GAP process).  Two candidates E, E' with the same key have
+##  the same pc presentation, so c_i -> c'_i (c, c' their canonical pcgs) is an isomorphism phi: E -> E', and the
+##  automorphisms of E' are the maps phi^-1 alpha phi (maps on the right), alpha in Aut(E).  The store keeps |Aut(E)|,
+##  glOrder, agOrder and, for each generator alpha in glAutos and agAutos of the record of autpgrp, the exponent vectors
+##  of alpha(c_i) with respect to c; the record for E' has as generators the automorphisms that map c'_i to the
+##  elements with these exponent vectors with respect to c'.  These generate Aut(E'), and the tests use only the
+##  generators glAutos and agAutos (the radical test, (R3'), the prefilter of Stage 1b) and the orders, so the decisions
+##  and lines are those of autpgrp (validation/stage1a_lazy/README.md, "Aut(E) carried over").  FS39_LZ_TVERIFY := true
+##  computes Aut(E) by autpgrp as well and compares (an error if the orders, the images in GL(E/Phi(E)) or the
+##  automorphism property differ).  A record marked "deferred" (scripts/cheap_defer.g) is not stored, and nothing is
+##  carried over once AutomorphismGroupPGroup is no longer the function it was when this file was read.
+##
+##  FS39_LZ_SIZES := false switches the store of orders off, FS39_LZ_TRANSPORT := false the transport.  Reading this
+##  file installs FS39_CheapLazy as FS39_CheapPlain, the function that FS38_Cheap calls through the (R3a) wrapper of
+##  scripts/r3a_rule.g (so the R3a check stays); the function of reduce.g stays available as FS39_CheapLazyOrig.  Use
+##  it with FS39_CHAIN_CACHE = false if scripts/stage1a_cache.g is read (its chain cache computes Aut(E) of every new
+##  candidate in pass 1).
+##
+if not IsBound( FS39_LZ_SIZES ) then FS39_LZ_SIZES := true; fi;
+if not IsBound( FS39_LZ_TRANSPORT ) then FS39_LZ_TRANSPORT := true; fi;
+if not IsBound( FS39_LZ_TVERIFY ) then FS39_LZ_TVERIFY := false; fi;
+FS39_LZ_MAX := 20000;
+FS39_LZ_DMAX := 4000;
+FS39_LZ_PRIME := 1152921504606846883;     # a prime below 2^60
+FS39_LZ_Store := rec(); FS39_LZ_N := 0;
+FS39_LZ_DStore := rec(); FS39_LZ_DN := 0;
+FS39_LZ_Counts := rec( groups := 0, lazy := 0, skipped := 0, sizehits := 0, auts := 0, transported := 0, verified := 0, e34 := 0 );
+# (e34 early) the tests of scripts/e34.g (FS39_E34Test, FS39_EabTest, FS39_TableTest), which need only S, E and
+# N_S(E), applied to each S-class of candidates in pass 1, before the automorphism step
+if not IsBound( FS39_LZ_E34 ) then FS39_LZ_E34 := true; fi;
+if not IsBound( FS38_Timers.e34 ) then FS38_Timers.e34 := 0; fi;
+FS39_LZ_E34Excluded := function( S, E, elab )
+    if not IsBound( FS39_E34Test ) then return false; fi;
+    if elab then
+        return FS39_USE_TABLEFILTER and FS39_TableTest( S, E ).excluded;
+    elif Size( E ) = 3^7 then
+        return FS39_E34Test( S, E ).excluded;
+    elif Size( E ) = 3^6 and FS39_USE_EAB and IsAbelian( E ) then
+        return FS39_EabTest( S, E ).excluded;
+    fi;
+    return false;
+end;
+FS39_LZ_E34Note := function( n )
+    if n = 0 then return ""; fi;
+    return Concatenation( " [e34.g before the automorphism step: ", String( n ), " candidates excluded]" );
+end;
+FS39_LZ_Get := function( h, key )
+    local e;
+    if not IsBound( FS39_LZ_Store.( h ) ) then return fail; fi;
+    for e in FS39_LZ_Store.( h ) do
+        if e[1] = key then return e[2]; fi;
+    od;
+    return fail;
+end;
+FS39_LZ_Record := function( h, key, v )
+    if FS39_LZ_N >= FS39_LZ_MAX then FS39_LZ_Store := rec(); FS39_LZ_N := 0; fi;
+    if not IsBound( FS39_LZ_Store.( h ) ) then FS39_LZ_Store.( h ) := []; fi;
+    Add( FS39_LZ_Store.( h ), [ key, v ] );
+    FS39_LZ_N := FS39_LZ_N + 1;
+end;
+FS39_LZ_DGet := function( h, key )
+    local e;
+    if not IsBound( FS39_LZ_DStore.( h ) ) then return fail; fi;
+    for e in FS39_LZ_DStore.( h ) do
+        if e[1] = key then return e[2]; fi;
+    od;
+    return fail;
+end;
+FS39_LZ_DRecord := function( h, key, v )
+    if FS39_LZ_DN >= FS39_LZ_DMAX then FS39_LZ_DStore := rec(); FS39_LZ_DN := 0; fi;
+    if not IsBound( FS39_LZ_DStore.( h ) ) then FS39_LZ_DStore.( h ) := []; fi;
+    Add( FS39_LZ_DStore.( h ), [ key, v ] );
+    FS39_LZ_DN := FS39_LZ_DN + 1;
+end;
+
+# (transport, from 9 December 2026) Aut(E) carried over from an earlier candidate with the same presentation
+# (validation/stage1a_cache/aut_transport_draft.g).  Two candidates E, E' with the same key (order and CodePcgs of the
+# canonical pcgs c, c') have the same pc presentation, so c_i -> c'_i is an isomorphism phi: E -> E' and
+# Aut(E') = phi^-1 Aut(E) phi.  The data of a record a = AutomorphismGroupPGroup( E ): |Aut(E)|, glOrder, agOrder and,
+# for each generator alpha in glAutos and agAutos, the exponent vectors of alpha(c_i) with respect to c.
+FS39_LZ_AutData := function( a, c )
+    local ims;
+    ims := alpha -> List( c, x -> ExponentsOfPcElement( c, ImagesRepresentative( alpha, x ) ) );
+    return rec( size := a.size, glOrder := a.glOrder, agOrder := a.agOrder,
+                gl := List( a.glAutos, ims ), ag := List( a.agAutos, ims ) );
+end;
+# the record for E' (canonical pcgs c') from the data: the automorphisms c'_i -> phi(alpha(c_i)), built as autpgrp
+# builds its automorphisms (GroupHomomorphismByImagesNC on a pcgs, marked bijective); they generate Aut(E'), and the
+# tests use only the generators glAutos, agAutos (radical test, (R3'), the prefilter of Stage 1b) and the order
+FS39_LZ_AutRecord := function( E, c, d )
+    local auto;
+    auto := function( v )
+        local f;
+        f := GroupHomomorphismByImagesNC( E, E, AsList( c ), List( v, e -> PcElementByExponentsNC( c, e ) ) );
+        SetIsBijective( f, true );
+        return f;
+    end;
+    return rec( glAutos := List( d.gl, auto ), glOrder := d.glOrder, agAutos := List( d.ag, auto ), agOrder := d.agOrder,
+                one := IdentityMapping( E ), group := E, size := d.size, transported := true );
+end;
+# (verification only) the image of the group generated by the automorphisms of a record in GL(E/Phi(E)), and whether
+# c_i -> the elements with the exponent vectors v is an automorphism of E
+FS39_LZ_AutMats := function( E, a )
+    local pcgsQ, one;
+    pcgsQ := ModuloPcgs( E, FrattiniSubgroup( E ) );
+    one := IdentityMat( Length( pcgsQ ), GF( 3 ) );
+    return Group( List( Concatenation( a.glAutos, a.agAutos ), aut -> FS38_FrattiniMatrix( pcgsQ, g -> ImagesRepresentative( aut, g ) ) ), one );
+end;
+FS39_LZ_IsAuto := function( E, c, v )
+    local f;
+    f := GroupHomomorphismByImages( E, E, AsList( c ), List( v, e -> PcElementByExponentsNC( c, e ) ) );
+    return f <> fail and Size( Image( f ) ) = Size( E );
+end;
+# the function AutomorphismGroupPGroup when this file is read: if it is replaced later (e.g. by the deferring wrapper
+# of scripts/cheap_defer.g), Aut(E) is not carried over, so that the outcome stays that of the replacement
+FS39_LZ_AutFunc := AutomorphismGroupPGroup;
+# Aut(E) of a candidate of order > 3^6 with canonical pcgs c, key key1 and hash h: carried over, or by autpgrp (and
+# then its data stored)
+FS39_LZ_Aut := function( E, c, key1, h )
+    local d, a, b;
+    if not FS39_LZ_TRANSPORT or h = fail or not IsIdenticalObj( AutomorphismGroupPGroup, FS39_LZ_AutFunc ) then
+        FS39_LZ_Counts.auts := FS39_LZ_Counts.auts + 1;
+        return AutomorphismGroupPGroup( E );
+    fi;
+    d := FS39_LZ_DGet( h, key1 );
+    if d <> fail then
+        a := FS39_LZ_AutRecord( E, c, d );
+        FS39_LZ_Counts.transported := FS39_LZ_Counts.transported + 1;
+        if FS39_LZ_TVERIFY then
+            b := AutomorphismGroupPGroup( E );
+            if b.size <> a.size or FS39_LZ_AutMats( E, a ) <> FS39_LZ_AutMats( E, b )
+               or not ForAll( Concatenation( d.gl, d.ag ), v -> FS39_LZ_IsAuto( E, c, v ) ) then
+                Error( "FS39_LZ_Aut: the automorphism group carried over differs" );
+            fi;
+            FS39_LZ_Counts.verified := FS39_LZ_Counts.verified + 1;
+        fi;
+        return a;
+    fi;
+    a := AutomorphismGroupPGroup( E );
+    FS39_LZ_Counts.auts := FS39_LZ_Counts.auts + 1;
+    if not IsBound( a.deferred ) then FS39_LZ_DRecord( h, key1, FS39_LZ_AutData( a, c ) ); fi;
+    return a;
+end;
+
+# the automorphism step of FS38_Cheap for a waiting candidate p (a record of pass 1); sets p.dec (true: kept, with
+# the record p.kept as FS38_Cheap makes it) and returns it
+FS39_LZ_Decide := function( p, fp )
+    local E, a, asize, c, key1, h, rt, t;
+    if p.dec <> fail then return p.dec; fi;
+    t := Runtime();
+    E := p.E; a := fail; asize := p.asize; h := fail; key1 := fail; c := fail;
+    if Size( E ) > 729 and ( FS39_LZ_SIZES or FS39_LZ_TRANSPORT ) then
+        c := CanonicalPcgs( InducedPcgs( fp, E ) );
+        key1 := [ Size( E ), CodePcgs( c ) ];
+        h := Concatenation( "a", String( Size( E ) ), "_", String( key1[2] mod FS39_LZ_PRIME ) );
+    fi;
+    if asize = fail then
+        if h <> fail and FS39_LZ_SIZES then
+            asize := FS39_LZ_Get( h, key1 );
+            if asize <> fail then FS39_LZ_Counts.sizehits := FS39_LZ_Counts.sizehits + 1; fi;
+        fi;
+        if asize = fail then
+            if Size( E ) > 729 then
+                a := FS39_LZ_Aut( E, c, key1, h );
+            else
+                a := AutomorphismGroupPGroup( E );
+                FS39_LZ_Counts.auts := FS39_LZ_Counts.auts + 1;
+            fi;
+            asize := a.size;
+            if Size( E ) <= 729 then
+                FS38_AutSizeCache.( p.idkey ) := asize;
+            elif h <> fail and FS39_LZ_SIZES and not IsBound( a.deferred ) then
+                FS39_LZ_Record( h, key1, asize );
+            fi;
+        fi;
+    fi;
+    FS38_Timers.aut := FS38_Timers.aut + Runtime() - t; t := Runtime();
+    if asize = 3^LogInt( asize, 3 ) then p.dec := false; return false; fi;     # Aut(E) is a 3-group
+    if asize mod FS38_RequiredDivisor( p.type ) <> 0 then p.dec := false; return false; fi;
+    FS38_Counts.aut := FS38_Counts.aut + 1;
+    if a = fail then
+        if Size( E ) > 729 then
+            a := FS39_LZ_Aut( E, c, key1, h );
+        else
+            a := AutomorphismGroupPGroup( E );
+            FS39_LZ_Counts.auts := FS39_LZ_Counts.auts + 1;
+        fi;
+        if a.size <> asize then Error( "FS39_LZ_Decide: |Aut(E)| differs from the stored order" ); fi;
+        FS38_Timers.aut := FS38_Timers.aut + Runtime() - t; t := Runtime();
+    fi;
+    rt := FS38_RadicalTestGL( E, p.N, p.Phi, a );
+    if not rt[1] then FS38_Timers.radical := FS38_Timers.radical + Runtime() - t; p.dec := false; return false; fi;
+    if p.type <> "C3" and p.type[1] <> 'C' and IsSolvableGroup( rt[2] ) then FS38_Timers.radical := FS38_Timers.radical + Runtime() - t; p.dec := false; return false; fi;
+    FS38_Timers.radical := FS38_Timers.radical + Runtime() - t;
+    FS38_Counts.kept := FS38_Counts.kept + 1;
+    p.kept := rec( E := E, order := Size( E ), index := p.idx, type := p.type, autorder := asize,
+                   elab := false, abelian := IsAbelian( E ), rank := RankPGroup( E ), chars := p.chars, aut := a );
+    p.dec := true;
+    return true;
+end;
+
+FS39_CheapLazy := function( S )
+    local Z, cands, seen, seenkeys, pcgsS, g, E, N, q, Q, type, Phi, pairs, C, res, charsE,
+          charS, W, result, pre, a, t, elab, n, T, idx, t1, ok, asize, idE, key, rt,
+          pend, fp, idkey, p, bl, good, ndec, ne34;
+    Z := Center( S );
+    if Index( S, Z ) <= 9 then return rec( status := "reject", reason := "|S:Z(S)| <= 9" ); fi;
+    t := Runtime();
+    cands := FS38_Candidates( S );
+    FS38_Timers.cands := FS38_Timers.cands + Runtime() - t;
+    FS38_Counts.cands := FS38_Counts.cands + Length( cands );
+    seen := []; seenkeys := []; res := []; pcgsS := Pcgs( S );
+    # (lazy) the candidates in their order: decided ones (dec = true with the record kept) and those still waiting
+    # for the automorphism step (dec = fail)
+    pend := []; fp := FamilyPcgs( S ); ne34 := 0;
+    for E in cands do
+        t := Runtime();
+        if Size( E ) <= 3 or IsCyclic( E ) then continue; fi;
+        elab := IsElementaryAbelian( E );
+        FS38_Timers.pre := FS38_Timers.pre + Runtime() - t; t := Runtime();
+        FS38_Counts.pre := FS38_Counts.pre + 1;
+        N := Normalizer( S, E );
+        if N = E then FS38_Timers.type := FS38_Timers.type + Runtime() - t; continue; fi;
+        idx := Index( N, E );
+        # (order 3^9, from 24 November 2026, with FS38_TYPE_LATE: as |E : Phi(E)| <= |E|, the
+        # Frattini index test below cannot pass when |E| < idx^2, which for |S| = 3^9 excludes every
+        # idx >= 81 and leaves only |E| = 729 for idx = 27; such candidates are rejected here,
+        # before the quotient N/E is formed.  For idx = 9 the type is read off the generators of N.
+        # All these tests only reject, so the outcome is the same with fewer quotients N/E.  (From
+        # 09:45 UTC; between 06:45 and 09:45 UTC the full Frattini index test was made here for
+        # every idx > 3, which also costs Phi(E) for candidates the type test rejects.)
+        if FS38_TYPE_LATE and idx > 3 and Size( E ) < idx^2 then
+            FS38_Timers.type := FS38_Timers.type + Runtime() - t; continue;
+        fi;
+        # the Sylow type of N/E: for |N:E| <= 9 every type is admissible
+        # (C3, C9, 3^2), so the quotient is only formed for larger index
+        if idx = 3 then
+            type := "C3"; Q := fail;
+        elif FS38_TYPE_LATE and idx = 9 then
+            # N/E has order 9, so it is abelian, and cyclic iff the cube of some generator of N
+            # lies outside E
+            Q := fail;
+            if ForAny( GeneratorsOfGroup( N ), g -> not g^3 in E ) then type := "C9"; else type := "3^2"; fi;
+        else
+            q := NaturalHomomorphismByNormalSubgroup( N, E );
+            Q := Image( q );
+            type := FS38_SylowType( Q );
+        fi;
+        FS38_Timers.type := FS38_Timers.type + Runtime() - t; t := Runtime();
+        if type = fail then continue; fi;
+        FS38_Counts.type := FS38_Counts.type + 1;
+        Phi := FrattiniSubgroup( E );
+        if Index( E, Phi ) < idx^2 then FS38_Timers.frattini := FS38_Timers.frattini + Runtime() - t; continue; fi;
+        # E must be S-centric.  If E is not elementary abelian, this follows from the faithful test
+        # below: C_S(E) lies in N, and an element of C_S(E) outside E would act trivially on
+        # E/Phi(E).  So with FS38_CENTRIC_BY_FAITHFUL (order 3^9, from 24 November 2026) the
+        # centralizer is only computed for elementary abelian E; the outcome is the same.
+        if ( elab or not FS38_CENTRIC_BY_FAITHFUL ) and not IsSubset( E, Centralizer( S, E ) ) then FS38_Timers.frattini := FS38_Timers.frattini + Runtime() - t; continue; fi;
+        if not elab then
+            # the Frattini quotient test before the class test (cheap, selective)
+            if not FS38_FaithfulOnFrattiniQuotient( N, E, Phi ) then FS38_Timers.frattini := FS38_Timers.frattini + Runtime() - t; continue; fi;
+        fi;
+        FS38_Timers.frattini := FS38_Timers.frattini + Runtime() - t; t := Runtime();
+        # one representative per S-class from here on
+        # S-conjugacy through canonical keys: every class representative
+        # contributes the keys of all its S-conjugates (|S:N_S(E)| of them),
+        # so the test is a set membership instead of a conjugacy test
+        key := FS38_SubgroupKey( pcgsS, E );
+        if key in seenkeys then FS38_Timers.classes := FS38_Timers.classes + Runtime() - t; continue; fi;
+        for g in RightTransversal( S, N ) do AddSet( seenkeys, FS38_SubgroupKey( pcgsS, ConjugateSubgroup( E, g ) ) ); od;
+        Add( seen, E );
+        FS38_Timers.classes := FS38_Timers.classes + Runtime() - t; t := Runtime();
+        FS38_Counts.classes := FS38_Counts.classes + 1;
+        if FS39_LZ_E34 and FS39_LZ_E34Excluded( S, E, elab ) then
+            ne34 := ne34 + 1; FS39_LZ_Counts.e34 := FS39_LZ_Counts.e34 + 1;
+            FS38_Timers.e34 := FS38_Timers.e34 + Runtime() - t; continue;
+        fi;
+        FS38_Timers.e34 := FS38_Timers.e34 + Runtime() - t; t := Runtime();
+        if elab then
+            # Aut(E) = GL_n(3) is known; the table test for n <= 4
+            FS38_Counts.elab := FS38_Counts.elab + 1;
+            n := RankPGroup( E );
+            if IsBound( FS38_GLAdmissible[n] ) and ( FS38_GLTableTypes[n] = fail or type in FS38_GLTableTypes[n] ) then
+                # Aut_S(E) <= GL_n(3) must be conjugate to an admissible T of the
+                # table: for cyclic T (types C3, C9) by the Jordan signature of
+                # a generator, for T = 3^2 by the module method
+                T := GeneratorsOfGroup( FS38_AutSMatrices( S, E, N ) );
+                if type = "C3" or type = "C9" then
+                    t1 := First( T, x -> Order( x ) = Int( type{[ 2 .. Length( type ) ]} ) );
+                    if t1 = fail then Error( "FS38_Cheap: no generator of Aut_S(E) of the order of the cyclic type" ); fi;
+                    ok := FS38_JordanSig( t1 ) in FS38_GLJordan[n].( type );
+                elif type = "3^2" then
+                    ok := ForAny( FS38_GLAdmissibleMats[n], T0 -> Length( T0 ) >= 2 and FS38_ModuleConjugator( T0, T ) <> fail );
+                else
+                    # other types (none for n <= 4; not tabulated for n >= 5)
+                    T := Image( FS38_GLIso[n], Group( T ) );
+                    ok := ForAny( FS38_GLAdmissible[n], T0 -> Size( T0 ) = Size( T ) and IsConjugate( FS38_GLGroups[n], T0, T ) );
+                fi;
+                if not ok then
+                    FS38_Timers.frattini := FS38_Timers.frattini + Runtime() - t; continue;
+                fi;
+            elif n = 6 and type = "C9" and FS38_JordanSig( First( GeneratorsOfGroup( FS38_AutSMatrices( S, E, N ) ), x -> Order( x ) = 9 ) ) <> [ 5, 4, 3, 2, 1, 0 ] then
+                # no subgroup of GL_6(3) with cyclic Sylow 3-subgroup <t> of
+                # order 9 and O_3 = 1 unless t is a single Jordan block J_6
+                # (Hall-Higman B in the 3-soluble case; otherwise the group
+                # involves L_2(8) or L_2(64), excluded by an element of order 7
+                # acting irreducibly; see report.tex, the paragraph on C_9 in
+                # GL_6(3))
+                FS38_Timers.frattini := FS38_Timers.frattini + Runtime() - t; continue;
+            elif n = 5 and type = "C9" then
+                # no subgroup of GL_5(3) has a cyclic Sylow 3-subgroup of
+                # order 9 and a strongly 3-embedded subgroup: a 3-soluble one
+                # would need a faithful action of C9 on a {2,5,11,13}-group
+                # inside GL_5(3), and the only simple group with cyclic Sylow
+                # 3-subgroup of order 9 whose order divides |GL_5(3)| is
+                # L2(8), whose smallest faithful module over GF(3) has
+                # dimension 7 (see report.tex, Section on look-up tables)
+                FS38_Timers.frattini := FS38_Timers.frattini + Runtime() - t; continue;
+            elif Size( GL( n, 3 ) ) mod FS38_RequiredDivisor( type ) <> 0 then
+                FS38_Timers.frattini := FS38_Timers.frattini + Runtime() - t; continue;
+            fi;
+            FS38_Timers.frattini := FS38_Timers.frattini + Runtime() - t;
+            FS38_Counts.kept := FS38_Counts.kept + 1;
+            Add( pend, rec( E := E, dec := true, chars := [ E ], kept := rec( E := E, order := Size( E ), index := idx, type := type, autorder := Size( GL( n, 3 ) ),
+                           elab := true, abelian := true, rank := n, chars := [ E ] ) ) );
+            continue;
+        fi;
+        FS38_Counts.frattini := FS38_Counts.frattini + 1;
+        # (R2e) first when |Aut(E)| is already cached (|E| <= 3^6): the size
+        # tests are then cheaper than the chain test below and reject most
+        # candidates; the tests are repeated after the chain test otherwise
+        a := fail; asize := fail; idkey := fail;
+        if Size( E ) <= 729 then
+            idE := IdGroup( E );
+            key := Concatenation( "g", String( idE[1] ), "_", String( idE[2] ) ); idkey := key;
+            if IsBound( FS38_AutSizeCache.( key ) ) then
+                asize := FS38_AutSizeCache.( key );
+                if asize = 3^LogInt( asize, 3 ) then FS38_Timers.aut := FS38_Timers.aut + Runtime() - t; continue; fi;
+                if asize mod FS38_RequiredDivisor( type ) <> 0 then FS38_Timers.aut := FS38_Timers.aut + Runtime() - t; continue; fi;
+            fi;
+        fi;
+        # an optional test of the order of Aut(E) through a few cheap characteristic subgroups, before
+        # FS38_CharList (order 3^9, from 24 November 2026: FS38_ExtraEarlyOrderTest of ../order39/scripts/
+        # stage1a_shortcuts.g).  It only rejects candidates for which |Aut(E)| is not divisible by
+        # FS38_RequiredDivisor( type ), which the order test below rejects as well, so the outcome is
+        # the same.  Unbound here: no change.
+        if FS38_ExtraEarlyOrderTest <> false and FS38_ExtraEarlyOrderTest( E, type ) then
+            FS38_Timers.chain := FS38_Timers.chain + Runtime() - t; continue;
+        fi;
+        # the finer chain of characteristic subgroups
+        charsE := FS38_CharList( E );
+        pairs := FS38_CoveringPairs( E, charsE );
+        # an optional test of the order of Aut(E) through the factors of characteristic series, before
+        # the stability kernel (order 3^9, from 24 November 2026: FS38_ExtraOrderTest of ../order39/
+        # scripts/stage1a_shortcuts.g).  It only rejects candidates for which |Aut(E)| is not divisible
+        # by FS38_RequiredDivisor( type ), which the order test below rejects as well, so the outcome is
+        # the same.  Unbound here: no change.
+        if FS38_ExtraOrderTest <> false and FS38_ExtraOrderTest( E, pairs, type ) then
+            FS38_Timers.chain := FS38_Timers.chain + Runtime() - t; continue;
+        fi;
+        C := FS38_StabilityKernel( N, pairs, E );
+        FS38_Timers.chain := FS38_Timers.chain + Runtime() - t; t := Runtime();
+        if not IsSubset( E, C ) then continue; fi;
+        # an optional further test of the same kind before the automorphism group is computed
+        # (order 3^9, from 23 November 2026: FS38_ExtraRadicalTest of ../order39/scripts/
+        # radical_chains.g, the stability groups of more characteristic series of E).  It only
+        # rejects candidates which the radical test below rejects as well, so the outcome is the
+        # same; it saves the automorphism group of most of them.  Unbound here: no change.
+        if FS38_ExtraRadicalTest <> false then
+            if FS38_ExtraRadicalTest( N, E, charsE ) then FS38_Timers.chain := FS38_Timers.chain + Runtime() - t; continue; fi;
+            FS38_Timers.chain := FS38_Timers.chain + Runtime() - t; t := Runtime();
+        fi;
+        FS38_Counts.chain := FS38_Counts.chain + 1;
+        # (lazy) the automorphism step (R2e) and the radical test are made later, by FS39_LZ_Decide, only for the
+        # candidates that need them
+        Add( pend, rec( E := E, N := N, idx := idx, type := type, Phi := Phi, chars := charsE, asize := asize, idkey := idkey, dec := fail ) );
+    od;
+    # (lazy) rule (R3) before the automorphism step.  For W in FS38_CharList( S ), in order, the candidates that do
+    # not contain W as a member of their list of characteristic subgroups are decided (Aut(E), the radical test);
+    # if none of them is kept, every candidate kept in the end contains W as a characteristic subgroup, so (R3)
+    # holds for the final list, or the list is empty: the group is rejected either way (see the head of this file).
+    t := Runtime();
+    charS := FS38_CharList( S );
+    FS39_LZ_Counts.groups := FS39_LZ_Counts.groups + 1;
+    if Length( pend ) > 0 then
+        for W in charS do
+            bl := Filtered( pend, p -> not ( IsSubset( p.E, W ) and W in p.chars ) );
+            good := true;
+            for p in bl do
+                if FS39_LZ_Decide( p, fp ) then good := false; break; fi;
+            od;
+            if good then
+                ndec := Number( pend, p -> p.dec <> fail );
+                FS39_LZ_Counts.lazy := FS39_LZ_Counts.lazy + 1;
+                FS39_LZ_Counts.skipped := FS39_LZ_Counts.skipped + Length( pend ) - ndec;
+                FS38_Timers.charS := FS38_Timers.charS + Runtime() - t;
+                return rec( status := "reject", reason := Concatenation( "characteristic subgroup of order ", String( Size( W ) ),
+                            " in all candidates [(R3) before the automorphism step; ", String( ndec ), " of ", String( Length( pend ) ),
+                            " candidates decided]", FS39_LZ_E34Note( ne34 ) ) );
+            fi;
+        od;
+    fi;
+    # the remaining candidates, in their order: then as in FS38_Cheap
+    for p in pend do
+        if FS39_LZ_Decide( p, fp ) then Add( res, p.kept ); fi;
+    od;
+    if Length( res ) = 0 then return rec( status := "reject", reason := Concatenation( "no candidate essential subgroup", FS39_LZ_E34Note( ne34 ) ) ); fi;
+    # (R3) visibly characteristic subgroups
+    t := Runtime();
+    for W in charS do
+        if ForAll( res, r -> IsSubset( r.E, W ) and W in r.chars ) then
+            FS38_Timers.charS := FS38_Timers.charS + Runtime() - t;
+            return rec( status := "reject", reason := Concatenation( "characteristic subgroup of order ", String( Size( W ) ), " in all candidates", FS39_LZ_E34Note( ne34 ) ),
+                        cands := res );
+        fi;
+    od;
+    # (R3') the same with the automorphism groups of the candidates, which
+    # are computed above for every non-elementary-abelian candidate: a
+    # visibly characteristic subgroup W of S, contained in every candidate
+    # and invariant under the generators of Aut(E) for every candidate E,
+    # is normal in every saturated fusion system on S (Alperin), against
+    # O_3(F) = 1.  (A proper non-trivial subgroup of an elementary abelian
+    # E is never characteristic, so W = E is needed there.)  The subgroups
+    # W run through the enlarged list FS38_CharListPlus.
+    for W in FS38_CharListPlus( S, charS ) do
+        if ForAll( res, r -> IsSubset( r.E, W ) and ( W in r.chars or ( not r.elab and FS38_IsCharUnderAut( r.aut, W ) ) ) ) then
+            FS38_Timers.charS := FS38_Timers.charS + Runtime() - t;
+            return rec( status := "reject", reason := Concatenation( "characteristic subgroup of order ", String( Size( W ) ), " in all candidates (automorphisms)", FS39_LZ_E34Note( ne34 ) ),
+                        cands := res );
+        fi;
+    od;
+    FS38_Timers.charS := FS38_Timers.charS + Runtime() - t;
+    # (R3a) a single candidate E, normal in S.  Every essential subgroup of
+    # a saturated fusion system F on S with O_3(F) = 1 is F-conjugate to a
+    # candidate [Gautam, Thm 3.6], and S-conjugate to one since the closure
+    # of the candidates is the candidate list (closure_check.g: the closure
+    # of {E} is {E} for all 1747 groups rejected here), hence equal to E;
+    # Aut_F(S) permutes the essential
+    # subgroups, so E is invariant under Aut_F(S) and under Aut_F(E), and
+    # E <= O_3(F) by Alperin's theorem (with no essential subgroup at all,
+    # S <= O_3(F)).  Checked after (R3), (R3') so that their reasons are kept.
+    if Length( res ) = 1 and IsNormal( S, res[1].E ) then
+        return rec( status := "reject", reason := "a single candidate essential subgroup, normal in S", cands := res );
+    fi;
+    result := rec( status := "survive", cands := res,
+                   inv := [ Size( Z ), NilpotencyClassOfGroup( S ), RankPGroup( S ), Exponent( S ),
+                            Size( DerivedSubgroup( S ) ), Size( FrattiniSubgroup( S ) ) ] );
+    return result;
+end;
+
+# install (the guard keeps the function of reduce.g when this file is read twice)
+if not IsBound( FS39_CheapLazyOrig ) then
+    if IsBound( FS39_CheapPlain ) then FS39_CheapLazyOrig := FS39_CheapPlain; else FS39_CheapLazyOrig := FS38_Cheap; fi;
+fi;
+if IsBound( FS39_CheapPlain ) then
+    FS39_CheapPlain := FS39_CheapLazy;
+else
+    FS38_Cheap := FS39_CheapLazy;
+fi;
