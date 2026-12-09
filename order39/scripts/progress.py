@@ -182,14 +182,23 @@ def main():
         n1b, s1b = stage1b_counts(d, fam)
         d2, sy, withsys, inc = stage2_counts(d, fam)
         # r3c3: the descendants of 2187#398 (units 203-308, locked) go through the U-level filter of validation/c3gen
-        # instead of Stage 1a once its enum9 run is finished (8 December 2026); what it leaves over is in the family p9
-        n398 = r398 = 0
+        # instead of Stage 1a once its enum9 run is finished (8 December 2026), and from 9 December 2026 those of
+        # 2187#399-408 (validation/c3gen/parents9_r3c3.txt, units 309-321 and part of 322); what it leaves over is in
+        # the family p9
+        n398 = r398 = k398 = 0
+        pl398 = []
         if fam == 'r3c3':
-            f398 = os.path.join(d, 'validation', 'c3gen', 'enum9x_2187_398.log')
-            if os.path.exists(f398) and 'COUNT OK' in open(f398).read():
-                n398 = sum(x[2] for x in cm[r - 1][c - 1] if (x[0], x[1]) == (2187, 398))
-                rf = os.path.join(d, 'validation', 'c3gen', 'res9x_2187_398.txt')
-                r398 = nlines(rf) if os.path.exists(rf) else 0
+            pl398 = [398]
+            fl = os.path.join(d, 'validation', 'c3gen', 'parents9_r3c3.txt')
+            if os.path.exists(fl):
+                pl398 += [int(x) for x in open(fl).read().split()]
+            for p7 in pl398:
+                f398 = os.path.join(d, 'validation', 'c3gen', 'enum9x_2187_%d.log' % p7)
+                if os.path.exists(f398) and 'COUNT OK' in open(f398).read():
+                    n398 += sum(x[2] for x in cm[r - 1][c - 1] if (x[0], x[1]) == (2187, p7))
+                    rf = os.path.join(d, 'validation', 'c3gen', 'res9x_2187_%d.txt' % p7)
+                    r398 += nlines(rf) if os.path.exists(rf) else 0
+                    k398 += 1
         nex += n398
         # r4c3: the units 448-670 (helper C's range until 9 December 2026: 666 055 groups, the descendants of 7220
         # parents of order 3^8) go through the U-level filter of validation/c3p3 instead of Stage 1a; a unit counts as
@@ -216,6 +225,20 @@ def main():
                     if all(okp.get(par[int(x.split(':')[0]) - 1][1], False) for x in w[3].split(',')):
                         nC3 += int(w[2]); uC3 += 1
         nsub = nex + nC3
+        # r3c3 (9 December 2026): Stage 1a is complete once all units outside data/stage1a/r3c3_skip.txt are done; the
+        # skipped units hold only descendants of 2187#398-408, but units 202 and 322 hold some of them too, so the
+        # count by parents above would subtract those twice
+        if fam == 'r3c3' and pl398 and k398 == len(pl398):
+            sk = os.path.join(d, 'data', 'stage1a', 'r3c3_skip.txt')
+            ufr = os.path.join(d, 'data', 'stage1a', 'r3c3_units.txt')
+            if os.path.exists(sk) and os.path.exists(ufr):
+                skip = set(int(x) for x in (l.strip() for l in open(sk)) if x.isdigit())
+                nkeep = 0
+                for l in open(ufr):
+                    w = l.strip().split(';')
+                    if len(w) >= 4 and w[0].isdigit() and int(w[0]) not in skip:
+                        nkeep += int(w[2])
+                nsub = n - nkeep
         if kind == 'direct':
             if t1 < n: state = 'Stage 1a running (%.1f%%)' % (100.0 * t1 / n)
             elif n1b < s1: state = 'Stage 1b running'
@@ -232,8 +255,9 @@ def main():
         elif nex and fam == 'r3c3' and os.path.exists(os.path.join(d, 'r3c3_122', 'notes.md')):
             state += '; the %d descendants of 729#122 (too many to generate) are covered by the family `q122` below' % (nex - n398)
             if n398:
-                state += ('; the %d descendants of 2187#398 (units 203-308) went through the U-level filter of `validation/c3gen` '
-                          '(%d left over, in the family `p9`)' % (n398, r398))
+                state += ('; the %d descendants of %s of the parents 2187#398-408 of order 3^7 (units 203-321) went through the '
+                          'U-level filter of `validation/c3gen` (%d left over, in the family `p9`)'
+                          % (n398, 'all %d' % k398 if k398 == len(pl398) else '%d of the %d' % (k398, len(pl398)), r398))
         elif nex and fam == 'r4c3':
             # the parents taken up later (scripts/late_parents.txt: 729#416 and #419, units 671-767 from 8 December 2026)
             late = []

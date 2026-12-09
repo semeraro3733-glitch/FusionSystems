@@ -14,11 +14,13 @@ DIR=$(cd "$(dirname "$0")/../.." && pwd); C3="$DIR/validation/c3gen"; W=${1:-1};
 FAM=p9; WORK="$DIR/work/$FAM"; OUTD="$DIR/data/stage1a/$FAM"; LOG="$DIR/logs/units_$FAM.log"; MAN="$C3/units9s_manifest.txt"
 mkdir -p "$WORK/locks" "$OUTD" "$DIR/logs"
 if [ -n "$LIST" ]; then
-  # the manifest lines of the listed units, in the order of the list
+  # the manifest lines of the listed units, in the order of the list (in a file of this run only: from 9 December
+  # 2026, 05:46 UTC; a second run with a list used to overwrite the file that the workers of the first were reading)
   [ -s "$LIST" ] || { echo "run9s.sh: unit list $LIST is empty or missing" >&2; exit 1; }
+  ML="$WORK/manifest_list.$$.txt"
   awk -F';' 'NR == FNR { if ($1 ~ /^[0-9]+$/ && !($1 in k)) k[$1] = ++n; next } ($1 in k) { print k[$1] ";" $0 }' "$LIST" "$MAN" \
-    | sort -t';' -k1,1n | cut -d';' -f2- > "$WORK/manifest_list.txt"
-  MAN="$WORK/manifest_list.txt"
+    | sort -t';' -k1,1n | cut -d';' -f2- > "$ML"
+  MAN="$ML"
 fi
 worker() {
   while IFS=';' read -r i pid first last off sha; do
@@ -51,4 +53,5 @@ worker() {
 k=1
 while [ "$k" -le "$W" ]; do worker & sleep 3; k=$((k + 1)); done
 wait
+[ -n "$LIST" ] && rm -f "$ML"
 echo "$FAM: workers finished $(date -u)" >> "$LOG"
