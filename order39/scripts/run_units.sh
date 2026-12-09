@@ -9,6 +9,8 @@
 # "index;error;timeout after ... s", and the unit is continued.  Interrupted units are resumed
 # from their partial output (work/<family>/u<j>.txt).  The locks are removed when the script
 # starts, so only one instance may run per family.
+# The units listed in data/stage1a/<family>_skip.txt (one number per line; from 9 December 2026) are covered
+# by another method and are not computed; they count as done.
 # The generation of the descendants of a parent (the cur file reads "G <first index> <number of
 # descendants>") is stopped after GBASE + (number of descendants)/GRATE seconds (default 600 + n/10,
 # at most STALL), and a unit whose generation stalls or fails is restarted with FS39_GenAttempt
@@ -104,10 +106,12 @@ run_unit() {
 }
 # the units recorded from the reports of the helper sessions (HELPERS.md) are not computed here
 HREC="$DIR/data/helpers/$FAM.txt"
+SKIP="$DIR/data/stage1a/${FAM}_skip.txt"
 worker() {
   while IFS=';' read -r j first n segs; do
     [ -f "$OUTD/u$j.txt.gz" ] && continue
     grep -q "^A $j " "$HREC" 2>/dev/null && continue
+    grep -qx "$j" "$SKIP" 2>/dev/null && continue
     mkdir "$WORK/locks/u$j" 2>/dev/null || continue
     run_unit "$j" "$n" "$segs"
   done < "$WORK/units.txt"
@@ -115,6 +119,6 @@ worker() {
 for k in $(seq 1 "$W"); do worker & sleep 5; done
 wait
 NU=$(wc -l < "$WORK/units.txt")
-ND=$( { ls "$OUTD" 2>/dev/null | sed -n 's/^u\([0-9]*\)\.txt\.gz$/\1/p'; [ -f "$HREC" ] && sed -n 's/^A \([0-9]*\) .*/\1/p' "$HREC"; } | sort -u | wc -l)
+ND=$( { ls "$OUTD" 2>/dev/null | sed -n 's/^u\([0-9]*\)\.txt\.gz$/\1/p'; [ -f "$HREC" ] && sed -n 's/^A \([0-9]*\) .*/\1/p' "$HREC"; [ -f "$SKIP" ] && grep -x '[0-9][0-9]*' "$SKIP"; } | sort -u | wc -l)
 echo "$FAM: $ND of $NU units done $(date -u)" >> "$DIR/logs/units_$FAM.log"
 [ "$ND" -eq "$NU" ] && echo "$FAM: Stage 1a units done ($NU units) $(date -u)" >> "$DIR/logs/stage1a_done.txt"

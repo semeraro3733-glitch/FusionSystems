@@ -40,6 +40,7 @@ of order 3^8 (`known4_borel3_diag.txt`, from the instrumented copy `known4_borel
   lists of length 1 to 7, 1 to 3 generators with random position permutations and random maps): the same
   representatives in all 300; 280 have a proper reduction.
 * `check.g`: Stage 2 of eight groups with systems (r2c8.3, r3c4.124374, r3c4.116444, known.3, r4c5.23638,
-  r4c5.23620, r4c4.6981759, r4c4.6984357), with the 1.2.11 union-find (`borel_1211a.g`, without the cache) and
-  tupleBound 10^7.  The descriptions are compared with `logs/stage2_<label>_result.log` by `cmp.py`; the results
-  are below.
+  r4c5.23620, r4c4.6981759, r4c4.6984357) with the installed package 1.2.11 (union-find and cache) and tupleBound
+  10^7, output in `out/`.  (A first run, with a copy of the new union-find without the cache, stopped after r2c8.3:
+  the family r3c4 has no local list, and `check.g` now takes such groups from `data/systems/<label>.g`.)  The
+  descriptions are compared with `logs/stage2_<label>_result.log` by `cmp.py`; the results are below.
