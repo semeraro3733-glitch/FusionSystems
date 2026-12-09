@@ -122,6 +122,20 @@ if not IsBound( FS39_FLAG_TABLES ) then FS39_FLAG_TABLES := true; fi;
 if not IsBound( FS39_FLAG_TABLES_CHECK ) then FS39_FLAG_TABLES_CHECK := true; fi;
 if not IsBound( FS39_FLAG_TABLES_CHECK_MAX ) then FS39_FLAG_TABLES_CHECK_MAX := 10^8; fi;
 if not IsBound( FS39_FlagTableLog ) then FS39_FlagTableLog := []; fi;
+# (9 December 2026) The check once per signature: with FS39_FLAG_CHECK_ONCE (on by default from about
+# 07:30 UTC on 9 December 2026) the comparison with the descent is made only for the first closures of
+# each signature (the dimensions of the layers, |image|, the order of psi(t) and the orders of the
+# table or product closures) in a GAP process; later closures with the same signature use the table or
+# product closures without the descent.  The check had passed 353 times (logs/, no difference since
+# the fixes of 29 November 2026), and for the q425 groups of r4c3 it took about 137 of the 143 s of the
+# closures of their class of order 3^8 (validation/flag_check_once/README.md).  FS39_FLAG_CHECK_ONCE :=
+# false before reading this file restores the check for every closure.
+if not IsBound( FS39_FLAG_CHECK_ONCE ) then FS39_FLAG_CHECK_ONCE := true; fi;
+if not IsBound( FS39_FlagCheckedSignatures ) then FS39_FlagCheckedSignatures := []; fi;
+FS39_FlagCheckSignature := function( dims, Gm, x, Kbars )
+    return Concatenation( String( dims ), ";", String( Size( Gm ) ), ";", String( Order( x ) ), ";",
+                          String( SortedList( List( Kbars, Size ) ) ) );
+end;
 # Two extensions (29 November 2026), off until validated:
 # FS39_FLAG_TRANSVECTION: in FS39_FlagTableClosures, a block of t which is a transvection, of any
 #   dimension d >= 2, has the two closures <t> and SL(2,3) + 1^(d-2) up to C_GL(d,3)(t) (the lemma of
@@ -673,7 +687,11 @@ FS39_FlagClosures := function( S, P )
         FS39_FlagStep( t0, Concatenation( "product closures: ", String( Kbars <> fail ) ) );
         if Kbars <> fail and not FS39_FLAG_PRODUCT and Size( Gm ) > FS39_FLAG_TABLES_CHECK_MAX then Kbars := fail; fi;
     fi;
-    if Kbars = fail or ( FS39_FLAG_TABLES_CHECK and Size( Gm ) <= FS39_FLAG_TABLES_CHECK_MAX ) then
+    if Kbars <> fail and FS39_FLAG_TABLES_CHECK and Size( Gm ) <= FS39_FLAG_TABLES_CHECK_MAX and FS39_FLAG_CHECK_ONCE
+       and FS39_FlagCheckSignature( dims, Gm, x, Kbars ) in FS39_FlagCheckedSignatures then
+        Info( InfoFusionSystems, 2, "FS39_FlagClosures: signature ", FS39_FlagCheckSignature( dims, Gm, x, Kbars ),
+              " checked before in this process: the ", Length( Kbars ), " table or product closures are used without the descent" );
+    elif Kbars = fail or ( FS39_FLAG_TABLES_CHECK and Size( Gm ) <= FS39_FLAG_TABLES_CHECK_MAX ) then
         status := rec( ok := true );
         m := FS_ClosuresDescent( FS_SubnormalClosure( Gm, Group( x ) ), x, Gm, status );
         if not status.ok and Kbars <> fail and FS39_FLAG_TABLES then
@@ -694,6 +712,7 @@ FS39_FlagClosures := function( S, P )
                 Error( "FS39_FlagClosures: the table closures differ from the descent (", List( Kbars, Size ), " vs ", List( m, Size ), ")" );
             fi;
             Add( FS39_FlagTableLog, rec( dims := dims, orders := List( Kbars, Size ), same := true ) );
+            AddSet( FS39_FlagCheckedSignatures, FS39_FlagCheckSignature( dims, Gm, x, Kbars ) );
             Info( InfoFusionSystems, 1, "FS39_FlagClosures: table closures checked against the descent: the same ", Length( m ), " closures of orders ", List( m, Size ) );
         fi;
         Kbars := m;
