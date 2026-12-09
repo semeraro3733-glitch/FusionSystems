@@ -184,9 +184,14 @@ if [ -f work/p9/active ] && ! pgrep -f 'c3gen/run9[s].sh' > /dev/null; then
   # (9 December 2026) the units given to helper sessions (validation/c3gen/p9_units_<letter>.txt) are not computed here
   # (run9s.sh skips the units in work/p9/skip.txt)
   cat validation/c3gen/p9_units_[A-Z].txt > work/p9/skip.txt 2>/dev/null
-  # (9 December 2026) the runner shells at nice -10, so that their GAP processes ("nice -n 10") run at nice 0: at nice 10
-  # they got about 2% of a core each in the autogroup of this script, against about 19% for the processes at nice 0
-  nohup nice -n -10 sh validation/c3gen/run9s.sh "$W9" > /dev/null 2>&1 < /dev/null &
+  # (from 9 December 2026, 08:40 UTC) one runner with one worker per scheduler autogroup (setsid), W9 of them: in the
+  # autogroup of this script a worker got about a third of a core; its GAP process ("nice -n 10") is the only busy
+  # process of its own autogroup, so its nice value no longer matters
+  k=1
+  while [ "$k" -le "$W9" ]; do
+    nohup setsid sh -c 'echo 0 > /proc/self/autogroup 2>/dev/null; exec sh validation/c3gen/run9s.sh 1' > /dev/null 2>&1 < /dev/null &
+    sleep 3; k=$((k + 1))
+  done
   echo "restarted the p9 units with $W9 worker(s) (validation/c3gen/run9s.sh)"
 fi
 if [ -f work/p9/active ] && ! pgrep -f 'helper_follow.sh p9$' > /dev/null; then
@@ -215,8 +220,10 @@ if [ -f validation/c3p3/run3lane.sh ] && ! pgrep -f 'c3p3/run3lan[e].sh' > /dev/
   for L in parents3_all.txt:8 parents3_all.txt:8 parents3_r4c3_C.txt:16; do
     f=${L%%:*}; k=${L##*:}
     [ -f "validation/c3p3/$f" ] || continue
-    # (9 December 2026) at nice -10, so that the GAP and enum3 processes of the lane ("nice -n 10") run at nice 0
-    nohup nice -n -10 sh validation/c3p3/run3lane.sh "validation/c3p3/$f" x 3g "$k" > /dev/null 2>&1 < /dev/null &
+    # (from 9 December 2026, 08:45 UTC) each lane in a scheduler autogroup of its own (setsid): in the autogroup of this
+    # script the three lanes got about 14% of a core each
+    nohup setsid sh -c 'echo 0 > /proc/self/autogroup 2>/dev/null; exec sh validation/c3p3/run3lane.sh "$1" x 3g "$2"' sh \
+        "validation/c3p3/$f" "$k" > /dev/null 2>&1 < /dev/null &
     sleep 3
   done
   echo "restarted the c3p3 lanes (validation/c3p3/run3lane.sh)"
