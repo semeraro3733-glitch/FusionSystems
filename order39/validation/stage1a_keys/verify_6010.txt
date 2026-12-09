@@ -1,0 +1,36 @@
+101;reject;characteristic subgroup of order 27 in all candidates [(R3) before the automorphism step; 0 of 1 candidates decided] [pattern32.g/e34.g before the automorphism step: 7 candidates excluded];597
+102;reject;characteristic subgroup of order 27 in all candidates [(R3) before the automorphism step; 0 of 1 candidates decided] [pattern32.g/e34.g before the automorphism step: 8 candidates excluded];672
+103;reject;characteristic subgroup of order 27 in all candidates [(R3) before the automorphism step; 0 of 1 candidates decided] [pattern32.g/e34.g before the automorphism step: 7 candidates excluded];430
+104;reject;characteristic subgroup of order 27 in all candidates [(R3) before the automorphism step; 0 of 1 candidates decided] [pattern32.g/e34.g before the automorphism step: 6 candidates excluded];576
+105;reject;characteristic subgroup of order 27 in all candidates [(R3) before the automorphism step; 0 of 1 candidates decided] [pattern32.g/e34.g before the automorphism step: 6 candidates excluded];468
+106;reject;characteristic subgroup of order 27 in all candidates [(R3) before the automorphism step; 0 of 1 candidates decided] [pattern32.g/e34.g before the automorphism step: 6 candidates excluded];517
+107;reject;characteristic subgroup of order 27 in all candidates [(R3) before the automorphism step; 0 of 1 candidates decided] [pattern32.g/e34.g before the automorphism step: 6 candidates excluded];628
+108;reject;no candidate essential subgroup [pattern32.g/e34.g before the automorphism step: 6 candidates excluded];361
+109;reject;no candidate essential subgroup [pattern32.g/e34.g before the automorphism step: 6 candidates excluded];488
+110;reject;no candidate essential subgroup [pattern32.g/e34.g before the automorphism step: 6 candidates excluded];307
+111;reject;no candidate essential subgroup [pattern32.g/e34.g before the automorphism step: 6 candidates excluded];337
+112;reject;characteristic subgroup of order 27 in all candidates [(R3) before the automorphism step; 0 of 1 candidates decided] [pattern32.g/e34.g before the automorphism step: 6 candidates excluded];529
+113;reject;characteristic subgroup of order 27 in all candidates [(R3) before the automorphism step; 0 of 1 candidates decided] [pattern32.g/e34.g before the automorphism step: 6 candidates excluded];651
+114;reject;characteristic subgroup of order 27 in all candidates [(R3) before the automorphism step; 0 of 1 candidates decided] [pattern32.g/e34.g before the automorphism step: 7 candidates excluded];746
+115;reject;characteristic subgroup of order 27 in all candidates [(R3) before the automorphism step; 0 of 1 candidates decided] [pattern32.g/e34.g before the automorphism step: 6 candidates excluded];696
+116;reject;characteristic subgroup of order 27 in all candidates [(R3) before the automorphism step; 0 of 1 candidates decided] [pattern32.g/e34.g before the automorphism step: 5 candidates excluded];388
+117;reject;characteristic subgroup of order 27 in all candidates [(R3) before the automorphism step; 0 of 1 candidates decided] [pattern32.g/e34.g before the automorphism step: 4 candidates excluded];491
+118;reject;characteristic subgroup of order 27 in all candidates [(R3) before the automorphism step; 0 of 1 candidates decided] [pattern32.g/e34.g before the automorphism step: 4 candidates excluded];511
+119;reject;characteristic subgroup of order 27 in all candidates [(R3) before the automorphism step; 0 of 1 candidates decided] [pattern32.g/e34.g before the automorphism step: 4 candidates excluded];647
+120;reject;characteristic subgroup of order 27 in all candidates [(R3) before the automorphism step; 0 of 1 candidates decided] [pattern32.g/e34.g before the automorphism step: 6 candidates excluded];592
+121;reject;characteristic subgroup of order 27 in all candidates [(R3) before the automorphism step; 0 of 1 candidates decided] [pattern32.g/e34.g before the automorphism step: 8 candidates excluded];551
+122;reject;characteristic subgroup of order 27 in all candidates [(R3) before the automorphism step; 0 of 1 candidates decided] [pattern32.g/e34.g before the automorphism step: 8 candidates excluded];539
+123;reject;characteristic subgroup of order 27 in all candidates [(R3) before the automorphism step; 0 of 1 candidates decided] [pattern32.g/e34.g before the automorphism step: 8 candidates excluded];600
+124;reject;characteristic subgroup of order 27 in all candidates [(R3) before the automorphism step; 0 of 1 candidates decided] [pattern32.g/e34.g before the automorphism step: 3 candidates excluded];647
+125;reject;characteristic subgroup of order 729 in all candidates [(R3) before the automorphism step; 2 of 2 candidates decided] [pattern32.g/e34.g before the automorphism step: 6 candidates excluded];2247
+126;reject;characteristic subgroup of order 27 in all candidates [(R3) before the automorphism step; 0 of 1 candidates decided] [pattern32.g/e34.g before the automorphism step: 5 candidates excluded];352
+127;reject;characteristic subgroup of order 27 in all candidates [(R3) before the automorphism step; 0 of 1 candidates decided] [pattern32.g/e34.g before the automorphism step: 3 candidates excluded];441
+128;reject;characteristic subgroup of order 27 in all candidates [(R3) before the automorphism step; 0 of 1 candidates decided] [pattern32.g/e34.g before the automorphism step: 4 candidates excluded];604
+129;reject;characteristic subgroup of order 729 in all candidates [(R3) before the automorphism step; 2 of 2 candidates decided] [pattern32.g/e34.g before the automorphism step: 6 candidates excluded];1218
+130;reject;characteristic subgroup of order 27 in all candidates [(R3) before the automorphism step; 0 of 1 candidates decided] [pattern32.g/e34.g before the automorphism step: 3 candidates excluded];507
+# total ms 18590
+# LZ rec( auts := 3, e34 := 172, groups := 30, lazy := 26, p32 := 118, pointcalls := 0, pointms := 0, points := 0, pointsverified := 0, sizehits := 1, skipped := 24, tab := 0, transported := 1, verified := 0 )
+# FC rec( calls := 284, hits := 17, verified := 0 )
+# CL rec( calls := 30, hits := 10, kernels := 3312, misses := 20, omega := 0, omegaverified := 0, reordered := 0, verified := 0 )
+# LZK rec( early := 595, earlyhits := 70, extra := 32, extrahits := 0, rad := 4, radhits := 0, verified := 70 )
+# timers rec( aut := 1423, cands := 4118, chain := 6817, charS := 2683, classes := 299, e34 := 1128, frattini := 2285, pre := 243, radical := 940, type := 641 )
