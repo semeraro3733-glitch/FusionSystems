@@ -1,0 +1,15 @@
+# function profile of the tests in pass 1 (scripts/stage1a_lazy.g, FS39_LZ_E34) on 2187#9134, lines 41-80 of
+# validation/c3gen/res9x_2187_9134.txt (prof9.g without its QUIT, then ProfileFunctions/DisplayProfile on the functions
+# below; 9 December 2026, 12:41 UTC, one core of the loaded machine; the profile itself slows the run)
+groups 40 total 58144 ms; in FS38_Cheap: rejected 57791, survivors 0
+timers rec( aut := 11031, cands := 9689, chain := 7174, charS := 3888, classes := 113, e34 := 13145, frattini := 4684, pre := 145, radical := 5400, type := 1363 )
+counts rec( aut := 86, cands := 2784, chain := 86, classes := 242, elab := 0, fingerprint := 0, frattini := 151, kept := 80, pre := 2784, radical := 0, type := 2637 )
+  count  self/ms  chld/ms  stor/kb  chld/kb  package  function
+    141      135        0    16382        0           FS39_Pattern32Types
+    141        1      135       60    16382           FS39_Pattern32Allowed
+    122      706      136    86972    16442           FS39_Pattern32Candidates
+     38    12093        0   805688        0           FS39_E34Conjugate
+     40      199    12093    22918   805688           FS39_EabTest
+    242        6    13138      479   932163           FS39_LZ_E34Excluded
+               3               141                    OTHER
+           13143            932642                    TOTAL

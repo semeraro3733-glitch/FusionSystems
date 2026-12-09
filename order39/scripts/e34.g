@@ -108,18 +108,49 @@ FS39_E34Rows := List( Filtered( GLTABLE_4, r -> r.Ttype = "3^2" ), function( r )
                 descs := List( r.cands, c -> c.desc ) );
 end );
 
+# the Jordan type of a matrix x of 3-power order: the ranks of x - 1, (x - 1)^2 and (x - 1)^3 (invariant under
+# conjugation)
+FS39_E34JT := function( x )
+    local y, y2;
+    y := x - One( x ); y2 := y * y;
+    return [ RankMat( y ), RankMat( y2 ), RankMat( y2 * y ) ];
+end;
+FS39_E34IJ := [ [ 0, 1 ], [ 0, 2 ], [ 1, 0 ], [ 1, 1 ], [ 1, 2 ], [ 2, 0 ], [ 2, 1 ], [ 2, 2 ] ];
+
 # true if the elementary abelian group Tm of order 9 of 4 x 4 matrices over
 # GF(3) is conjugate in GL_4(3) to the group with the basis [ a, b ]: some
 # ordered basis [ c, d ] of Tm gives a module isomorphic to the one of [ a, b ]
-# (a matrix conjugating a to c and b to d is a module isomorphism)
+# (a matrix conjugating a to c and b to d is a module isomorphism).
+# From 9 December 2026: such a matrix conjugates a^i b^j to c^i d^j, so these
+# have the same Jordan type (FS39_E34JT); the module isomorphism test is made
+# only for the pairs [ c, d ] for which this holds for the eight pairs [ i, j ]
+# <> [ 0, 0 ] (and, if |Tm| = 9, not at all when the Jordan types of the
+# elements <> 1 of Tm and of < a, b > differ as multisets).  The result is the
+# same as with the test for every pair (validation/e34/check_conj.g); the test
+# for all 48 pairs took 0.3 s, the whole early exclusion of Stage 1a for p9
+# 2187#9134 spent 12 of its 13 s there.
 FS39_E34Conjugate := function( basis, Tm )
-    local F3, M1, els, c, d;
+    local F3, M1, els, jt, bjt, c, d, ok, k, x, pos;
     F3 := GF( 3 );
-    M1 := GModuleByMats( basis, F3 );
     els := Filtered( Elements( Tm ), x -> not IsOne( x ) );
+    bjt := List( FS39_E34IJ, ij -> FS39_E34JT( basis[1]^ij[1] * basis[2]^ij[2] ) );
+    jt := List( els, FS39_E34JT );
+    if Length( els ) = 8 and SortedList( jt ) <> SortedList( bjt ) then return false; fi;
+    M1 := fail;
     for c in els do
         for d in els do
             if d in Group( c ) then continue; fi;
+            ok := true;
+            for k in [ 1 .. Length( FS39_E34IJ ) ] do
+                x := c^FS39_E34IJ[k][1] * d^FS39_E34IJ[k][2];
+                pos := Position( els, x );
+                if pos <> fail then
+                    if jt[pos] <> bjt[k] then ok := false; break; fi;
+                elif FS39_E34JT( x ) <> bjt[k] then ok := false; break;
+                fi;
+            od;
+            if not ok then continue; fi;
+            if M1 = fail then M1 := GModuleByMats( basis, F3 ); fi;
             if MTX.IsomorphismModules( M1, GModuleByMats( [ c, d ], F3 ) ) <> fail then return true; fi;
         od;
     od;
