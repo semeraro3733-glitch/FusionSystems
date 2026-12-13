@@ -399,6 +399,8 @@ def main():
         d2, sy, withsys, inc = stage2_counts(d, 'p9')
         units = set(re.search(r'u(\d+)\.txt\.gz$', f).group(1)
                     for f in glob.glob(os.path.join(d, 'data', 'stage1a', 'p9', 'u*.txt.gz')))
+        # (13 December 2026) the units recorded from the helper sessions count as done too, as for q425
+        units |= set(w[1] for w in helper_records(d, 'p9')['A'])
         txt = ('Family `p9` (the groups of 3-class 3 with |P_2(S)| = 9 left over by the tier-1 filter of `validation/c3gen/notes.md`, '
                'from the parents of order 3^7 finished so far: %d groups of %d parents): Stage 1a %d of %d units done, %d groups treated, '
                '%d survive' % (ng, npar, len(units), len(mw), t1, s1))
@@ -408,16 +410,22 @@ def main():
         if inc: txt += ', %d incomplete' % inc
         # the U-level filter itself: parents of order 3^7 done (COUNT OK in the enum9 log of the production tag x)
         ndone = ngr9 = nres9 = 0
+        # (13 December 2026) by family: the parents 2187#398-408 are of r3c3 (11), those from 2187#9000 on of r5c3
+        # (25), the others of r4c3 (281)
+        nfam = {'r3c3': 0, 'r4c3': 0, 'r5c3': 0}
         for f in glob.glob(os.path.join(d, 'validation', 'c3gen', 'enum9x_2187_*.log')):
             t = open(f).read()
             if 'COUNT OK' not in t: continue
             ndone += 1
+            pid = int(re.search(r'enum9x_2187_(\d+)\.log$', f).group(1))
+            nfam['r3c3' if pid < 500 else ('r5c3' if pid >= 9000 else 'r4c3')] += 1
             m = re.search(r'expected (\d+) orbits', t)
             if m: ngr9 += int(m.group(1))
             rf = f.replace('enum9x_', 'res9x_').replace('.log', '.txt')
             if os.path.exists(rf): nres9 += nlines(rf)
-        txt += ('.  The U-level filter has done %d of the 306 parents (%d groups, one per isomorphism class; %d left over, of '
-                'which the parents redone with the current code are in `p9`)' % (ndone, ngr9, nres9))
+        txt += ('.  The U-level filter has done %d of the 317 parents (%d of the 281 of r4c3, %d of the 25 of r5c3, %d of the 11 '
+                'of r3c3; %d groups, one per isomorphism class; %d left over, of which the parents redone with the current code '
+                'are in `p9`)' % (ndone, nfam['r4c3'], nfam['r5c3'], nfam['r3c3'], ngr9, nres9))
         out.append('')
         out.append(txt + '.')
     # |P_2(S)| = 3 (9 December 2026): the U-level filter in codimension 1 of validation/c3p3 on the 4255 parents of
