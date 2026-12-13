@@ -1,0 +1,34 @@
+# Stage 2 for the group q453.23193 of order 3^9
+# 8 candidate essential subgroups from Stage 1a, orders [ 6561, 6561, 6561, 2187, 2187, 2187, 729, 2187 ]
+# e34.g: the candidates of orders [ 2187, 2187, 729 ] are excluded: (|P| = 3^7, |Z(P)| = 3^5, |Phi(P)| = 3, |N_S(P) : P| = 9) Out_S(P) acts non-trivially on P/Z(P) (no automizer candidate in GL_2(3) x GL_4(3)); elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; 5 candidates are left
+# 3 Aut(S)-classes (5 S-classes) of proto-essential subgroups of orders [ 6561, 6561, 2187 ]
+# 27 Borel subgroups, 0 of them in the checkpoint (setup 150193 ms)
+# Borel 1/27 (|Out_F(S)| = 1): 0 systems (347 ms)
+# Borel 2/27 (|Out_F(S)| = 2): 0 systems (353 ms)
+# Borel 3/27 (|Out_F(S)| = 2): 0 systems (53 ms)
+# Borel 4/27 (|Out_F(S)| = 2): 0 systems (49 ms)
+# Borel 5/27 (|Out_F(S)| = 2): 0 systems (65 ms)
+# Borel 6/27 (|Out_F(S)| = 2): 0 systems (42 ms)
+# Borel 7/27 (|Out_F(S)| = 2): 0 systems (45 ms)
+# Borel 8/27 (|Out_F(S)| = 2): 0 systems (53 ms)
+# Borel 9/27 (|Out_F(S)| = 4): 0 systems (80 ms)
+# Borel 10/27 (|Out_F(S)| = 4): 0 systems (68 ms)
+# Borel 11/27 (|Out_F(S)| = 4): 0 systems (89 ms)
+# Borel 12/27 (|Out_F(S)| = 4): 0 systems (83 ms)
+# Borel 13/27 (|Out_F(S)| = 4): 0 systems (90 ms)
+# Borel 14/27 (|Out_F(S)| = 4): 0 systems (70 ms)
+# Borel 15/27 (|Out_F(S)| = 4): 0 systems (84 ms)
+# Borel 16/27 (|Out_F(S)| = 4): 0 systems (62 ms)
+# Borel 17/27 (|Out_F(S)| = 4): 0 systems (87 ms)
+# Borel 18/27 (|Out_F(S)| = 4): 0 systems (63 ms)
+# Borel 19/27 (|Out_F(S)| = 4): 0 systems (97 ms)
+# Borel 20/27 (|Out_F(S)| = 8): 0 systems (153 ms)
+# Borel 21/27 (|Out_F(S)| = 8): 0 systems (128 ms)
+# Borel 22/27 (|Out_F(S)| = 8): 0 systems (147 ms)
+# Borel 23/27 (|Out_F(S)| = 8): 0 systems (160 ms)
+# Borel 24/27 (|Out_F(S)| = 8): 0 systems (154 ms)
+# Borel 25/27 (|Out_F(S)| = 8): 0 systems (155 ms)
+# Borel 26/27 (|Out_F(S)| = 8): 0 systems (156 ms)
+# Borel 27/27 (|Out_F(S)| = 16): 0 systems (91 ms)
+# 0 fusion systems (153217 ms); systems rejected only by the complete saturation test in this run: 0
+DONE

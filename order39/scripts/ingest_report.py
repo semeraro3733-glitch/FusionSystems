@@ -11,7 +11,7 @@ For each report block in FILE (the text between a line "FS39-REPORT v1 ..." and 
   - the records are compared with the files of this checkout where these exist (the units
     imported from the helper branches before 18 November 2026, the groups recomputed here);
   - the new records are added to data/helpers/<family>.txt, the report to
-    data/helpers/<family>_reports.txt, and its text to data/helpers/reports/<family>_seq<k>.txt.
+    data/helpers/<family>_reports.txt, and its text to data/helpers/reports/<family>_<helper>_seq<k>.txt.
 The family is r<rank>c<class> or a named family with the same file layout (q425, q453, q469, q440, p9; from
 9 December 2026).
 Survivor lists of A and B records may use ranges "a-b" (helper_report.py from 9 December 2026); they are
@@ -233,7 +233,8 @@ def main():
         os.replace(f + '.tmp', f)
         # the report itself, as received
         os.makedirs(os.path.join(D, 'data', 'helpers', 'reports'), exist_ok=True)
-        with open(os.path.join(D, 'data', 'helpers', 'reports', '%s_seq%d.txt' % (fam, seq)), 'w') as g:
+        # (13 December 2026) with the helper in the name: two helpers can send report k of the same family
+        with open(os.path.join(D, 'data', 'helpers', 'reports', '%s_%s_seq%d.txt' % (fam, helper, seq)), 'w') as g:
             g.write('\n'.join(cur) + '\n' + endl + '\n')
         with open(os.path.join(D, 'data', 'helpers', fam + '_reports.txt'), 'a') as g:
             g.write('seq=%d since=%d helper=%s time=%s lines=%d sha=%s records=%d new=%d compared=%d recorded=%s\n'
