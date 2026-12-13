@@ -38,7 +38,10 @@ but not |GL_3(3)| = 2^5 3^3 13 (nor the order of the automorphism group of any g
 trivial.  Out_S(E) is contained in O^{3'}(Out_F(E)), so N_S(E) centralizes Z(E).  []
 
 So a candidate E with these properties and [Z(E), N_S(E)] != 1 is not essential and can be removed before Stage 2.
-`probe4.g` compares this condition with the package outcome of `probe3.g` on the 48 sampled groups.
+`probe4.g` compares this condition with the package outcome of `probe3.g` on the 48 sampled groups.  (The second
+run of `probe3.g`, `probe3_1.out`, ended at 21:53 UTC on 13 December 2026: the kernel's out-of-memory killer stopped it
+during the package step of line 13299, after the lemma data of that line (anisotropic, split).  Its last line, 13890,
+is rejected in Stage 1a.  The checks below do not use the package outcome of these two lines.)
 
 ## Checks of `scripts/sl29.g` (13 December 2026)
 
