@@ -1,0 +1,6 @@
+# Stage 2 for 6576.2365_true
+# 2 candidate essential subgroups from Stage 1a, orders [ 2187, 243 ]
+# sl29.g: the candidates of orders [ 2187 ] are excluded: (E' <= Z(E) = 3^3, |E : Z(E)| = 3^4, anisotropic pencil, |N_S(E) : E| = 9) N_S(E) does not centralize Z(E), on which O^{3'}(Out_F(E)) = SL_2(9) acts trivially (sl29.g); 1 candidates are left
+# the setup gives the answer: 0 systems (4582 ms)
+# 0 fusion systems (4582 ms); systems rejected only by the complete saturation test in this run: 0
+DONE

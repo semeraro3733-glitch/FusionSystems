@@ -14,10 +14,13 @@
 ##
 ##  FS39_SL29Test( S, E ) returns rec( excluded, reason ), with hyp = true if E satisfies the hypotheses.  FS39_SL29Filter( S, cheap ) removes the
 ##  excluded candidates of the Stage 1a record cheap and applies (R3a), (R3), (R3') to the others, as
-##  FS39_E34Filter does (scripts/e34.g); it returns fail if it excludes nothing.  FS39_USE_SL29 switches it
-##  on in FS39_Stage2 (scripts/stage2.g) and FS39_PreFilter1b (scripts/stage1b.g).
+##  FS39_E34Filter does (scripts/e34.g); it returns fail if it excludes nothing.  FS39_USE_SL29 (true by default
+##  from 13 December 2026; false before this file is read: as before) switches it on in FS39_Stage2
+##  (scripts/stage2.g) and FS39_PreFilter1b (scripts/stage1b.g).
 ##
-if not IsBound( FS39_USE_SL29 ) then FS39_USE_SL29 := false; fi;
+# on from 13 December 2026, 16:25 UTC (validation/p9_6576/notes.md: positive control Sp_4(9) x C_3, regression on the 21
+# groups with stored systems, the 48-group sample of 2187#6576, Stage 2 with and without the filter)
+if not IsBound( FS39_USE_SL29 ) then FS39_USE_SL29 := true; fi;
 
 # the anisotropy of the commutator pencil of E on V = E/Z, with values in D = E' (elementary abelian of
 # order 9): the Gram matrices B1, B2 of the two coordinate forms; anisotropic iff a*B1 + b*B2 is
