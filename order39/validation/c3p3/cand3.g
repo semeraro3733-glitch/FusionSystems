@@ -60,7 +60,11 @@ Read( FS39_Path( "validation/c3gen/glsig9.g" ) );
 GLSIGADM := List( [ 1 .. 6 ], k -> [] ); GLSIGADM{[ 4 .. 6 ]} := List( [ 4 .. 6 ], GLSigAdmissible );
 # the group G_M (matrices in the basis B acting on row vectors) for the 2-part of Stab(U)
 LoadPackage( "autpgrp", false );
-AQ := AutomorphismGroupPGroup( Qb );
+# (13 December 2026) with the cap and retries of autretry.g: AutPGrp took its slow path (beyond the 3g limit) on the
+# r4c3 parents at the end of parents3_r4c3_C.txt; the first try is the plain call, so other parents are unchanged
+Read( FS39_Path( "validation/c3p3/autretry.g" ) );
+AQ := FS39_AutPGroupRetry( Qb, SEED );
+if FS39_AutRetryTries > 1 then Say( "# AutomorphismGroupPGroup( Q ): ", FS39_AutRetryTries, " tries (autretry.g)" ); fi;
 gensQs := pc{[ 1 .. d ]};
 if Subgroup( Qs, gensQs ) <> Qs then Error( "the first d pc generators do not generate Qs" ); fi;
 MatOf := function( alpha )

@@ -1,0 +1,17 @@
+|G : L x L| = 6
+|S| = 3^9, rank 5, 3-class 3, |Z(S)| = 9
+lower exponent-3 central series: [ 19683, 81, 9, 1 ]
+|P_2(S)| = 9, parent order 2187, rank 5, 3-class 2
+Error, the group identification for groups of size 2187 is not available
+Stack trace:
+*[1] Error( "the group identification for groups of size ", size, 
+ " is not available" );
+   @ /opt/gapenv/lib/python3.11/site-packages/gap/pkg/smallgrp/gap/small.gi:95\
+4
+<function "IdGroup generic method for groups">( <arguments> )
+ called from read-eval loop at validation/r5c3_psu8/id.g:38
+you can 'quit;' to quit to outer loop, or
+you can 'return;' to continue
+[1m[34m[0m[31mSyntax warning: Unbound global variable in validation/r5c3_psu8/id.g:44
+    cand := Filtered( pids, k -> inv( SmallGroup( 6561, k ) ) = iq );
+                                                                ^^

@@ -362,8 +362,10 @@ Source: `validation/r4c3_425/notes.md`, "Z-movers: the case list behind the filt
   trivial Borel subgroups, none p-perfect, all with foc(F) <= H [S, S]; "In 3^5#13 the bound is proper".
 * A second example in r5c3: the Sylow 3-subgroup of (PSU_3(8) x PSU_3(8))<sigma, t> with sigma = (phi, phi^-1)
   (`validation/r3c4_systems/README.md`, lines 78-81): rank 5, 3-class 3, with a realizable system with
-  |Out_F(S)| = 8.  "The campaign should find it when r5c3 is treated."  Its parent and |P_2(S)|: not found in the
-  sources.
+  |Out_F(S)| = 8.  "The campaign should find it when r5c3 is treated."  `validation/r5c3_psu8/id.out` (13 December):
+  "|S| = 3^9, rank 5, 3-class 3, |Z(S)| = 9", "|P_2(S)| = 9, parent order 2187, rank 5, 3-class 2", so part 8
+  (c3gen).  `id3.out`: "all invariants match for: [ 9107 ]" (centre, derived subgroup, class sizes, maximal
+  subgroups, among the 25 parents of part 8), so the parent is 2187#9107, the parent of known.4 too.
 * For the Z-mover filters (parts 4, 5) and for c3p3, no positive control (a group of the family with a known system)
   was found in the sources.  Their checks compare with Stage 1a: Lemma II.0, 13 of 13 sampled groups rejected; the
   two I.2-4 steps, none of 72 and none of 60 sampled groups kept; r4c3_big, "1 539 of 1 539" mask-0 samples rejected.

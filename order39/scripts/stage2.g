@@ -265,7 +265,7 @@ end;
 if not IsBound( FS39_SEED ) then FS39_SEED := 1; fi;
 
 FS39_Stage2 := function( S, name, logfile, ckfile )
-    local log, t, cheap, opts, d, inc, msgs, descs, data, keys, hdr, done, ck, i, k, b, tb, res, di, ms, nb, rej, pf, pec, uold, ures, ur;
+    local log, t, cheap, opts, d, inc, msgs, descs, data, keys, hdr, done, ck, i, k, b, tb, res, di, ms, nb, rej, pf, pec, uold, ures, ur, ulim;
     log := function( arg )
         local out;
         out := OutputTextFile( logfile, true ); SetPrintFormattingStatus( out, false );
@@ -373,6 +373,7 @@ FS39_Stage2 := function( S, name, logfile, ckfile )
             return fail;
         end;
         uold := BreakOnError; BreakOnError := false;
+        ulim := GASMAN_LIMITS()[2];
         ures := CALL_WITH_CATCH( FS_AllFusionSystemsSetup, [ S, opts ] );
         BreakOnError := uold;
         Unbind( opts.borelFilter );
@@ -383,6 +384,14 @@ FS39_Stage2 := function( S, name, logfile, ckfile )
             log( "# 0 fusion systems (", Runtime() - t, " ms)\nDONE" );
             return rec( incomplete := false, descriptions := [], data := [], time := Runtime() - t, nborel := 0, rejectedByCompleteTest := 0 );
         else
+            # (13 December 2026, helper A) a caught "reached the pre-set memory limit" error raises the limit of -o
+            # (GAP doubles it), so the repeat below would run past the limit the process was started with (p9.33061:
+            # 7.6 GiB under -o 4g); the error is raised again instead, which ends the process as it did before the
+            # U-test hook, and the group goes the usual way of a Stage 2 run that ran out of memory
+            if ulim > 0 and GASMAN_LIMITS()[2] > ulim then
+                log( "# setup: reached the pre-set memory limit in the U-test attempt (limit raised from ", ulim, " to ", GASMAN_LIMITS()[2], " kB)" );
+                Error( "reached the pre-set memory limit (setup of stage2.g, U-test attempt)" );
+            fi;
             FS_Diagnostics.incomplete := false; FS_Diagnostics.messages := [];
             Reset( GlobalMersenneTwister, FS39_SEED ); Reset( GlobalRandomSource, FS39_SEED );
             FS39_PECRecord := []; FS39_ProtoRecord := fail; FS39_ProtoRecords := [];
