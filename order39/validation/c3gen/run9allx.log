@@ -322,3 +322,9 @@
 9125 780735 ok 1283 2929
 # parents9_r5c3 done 21:19
 # parents9_here done 21:19
+9108 631897 ok 1941 3811
+# parents9_r5c3 done 22:18
+9106 FAIL 7407 run9 9106: ladder failed (see /home/user/fusionsystems/order39/validation/c3gen/lad9x_2187_9106.log)
+# parents9_r5c3 done 22:24
+# parents9_here done 22:24
+# 9106: the FAIL above is not a failure: at 22:24 UTC the timeout wrapper (4 h) of its GAP step was killed, and the GAP step (cand9.g + ladder9.g, PID 3409) goes on; enum9 follows by hand (wait9106.sh)
