@@ -177,14 +177,16 @@ order $3^7$, each of two $S_2$-classes, with $\Out_\F(E)\cong2\times\SL_2(3)$.
 % after line 452 (validation/c3gen/alt21/README.md, "The production run of 2187#9107"); the rerun
 % (find_known4_9107.out) scanned all 2 067 lines by 21:43 UTC: "# lines isomorphic to known.4: [ 452 ]" (the test is
 % the Krull-Schmidt decomposition C_3 x (C3 wr C3)^2, facts 2).  The search for S_2: find_psu8_9107.out (lines
-% 1-1436, ANUPQ) and find_psu8b_9107.out (lines 1437-2067, |Aut(S)| filter, then ANUPQ).  Samples: facts 4 (last
+% 1-1436, ANUPQ), find_psu8b_9107.out (lines 1437-1509, |Aut(S)| filter, then ANUPQ) and find_psu8c_9107.out (from
+% line 1510; line 1510 = p9.119983 is isomorphic to S_2, facts 4, update 23:25 UTC).  Samples: facts 4 (last
 % bullet); validation/r4c3_425/notes.md (Lemma II.0: 13 of 13; I.2-4 first step: 12 + 60 = 72 samples, none kept;
 % second step: 60 samples, none kept); validation/r4c3_big/notes.md, "Checks" (1 539 of 1 539).  Random-U checks:
 % c3gen notes, section 3, and c3p3 notes, section 3 (0 mismatches).
 The test on $U$ must keep $S_1$ and $S_2$, and exactly one of the groups left for $\sg(3^7,9107)$ must be isomorphic
 to each.  The test, and a reference implementation which works in the group, keep $S_1$.  Exactly one of the
-$2\,067$ groups left for this parent is isomorphic to $S_1$, and it is given the $72$ systems above.  \red{The search for $S_2$ is pending (facts 4,
-13 Dec)}, and Stage~2 must find the fusion system of $G$ on it: \red{?? (facts 4, 13 Dec)}.  For
+$2\,067$ groups left for this parent is isomorphic to $S_1$, and it is given the $72$ systems above.  One of them is
+isomorphic to $S_2$\red{, and no other (facts 4, 13 Dec)}, and Stage~2 must find the fusion system of $G$ on it:
+\red{?? (facts 4, 13 Dec)}.  For
 the $Z$-mover arguments and for the test on $U$ with $|Z|=3$ we know no positive control.  Instead, we ran Stage~1a
 and the tests before Stage~1b on samples of the excluded groups, and they rejected every group: $13$ groups excluded
 through $R$, $72$ and $60$ excluded by the two further arguments, and $1\,539$ excluded by the conditions for

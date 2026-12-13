@@ -394,6 +394,12 @@ Source: `validation/r4c3_425/notes.md`, "Z-movers: the case list behind the filt
   (c3gen).  `id3.out`: "all invariants match for: [ 9107 ]" (centre, derived subgroup, class sizes, maximal
   subgroups, among the 25 parents of part 8), so the parent is 2187#9107, the parent of known.4 too.
   `id2.out` (IsIsomorphicPGroup, finished 20:34 UTC): "9107: invariants match; isomorphic: true".
+  Update 23:25 UTC [final]: S_2 is p9.119983.  `validation/r5c3_psu8/find_psu8c_9107.out`: "# line 1510: all
+  invariants of S; standard presentations equal (isomorphic): true" (GAP broke the line after "# line").  Line 1510
+  of `res9x_2187_9107.txt` is p9.119983 (unit 184, offset 118 473 in `validation/c3gen/units9s_manifest.txt`).
+  Lines 1-1509 are not isomorphic to S_2: `find_psu8_9107.out` (lines 1-1436, ANUPQ for 1435 and 1436) and
+  `find_psu8b_9107.out` (lines 1437-1509: the |Aut(S)| filter, ANUPQ for 1468; the run ended at line 1510 when the
+  memory limit killed pq).  `find_psu8c.g` checks lines 1511-2067 [changing].
 * For the Z-mover filters (parts 4, 5) and for c3p3, no positive control (a group of the family with a known system)
   was found in the sources.  Their checks compare with Stage 1a: Lemma II.0, 13 of 13 sampled groups rejected; the
   two I.2-4 steps, none of 72 and none of 60 sampled groups kept; r4c3_big, "1 539 of 1 539" mask-0 samples rejected.
