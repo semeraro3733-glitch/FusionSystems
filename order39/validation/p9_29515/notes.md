@@ -63,4 +63,32 @@ Aut_S(P) = 3^2.  It is called from `FS39_Stage2Candidates` (`scripts/tables27.g`
 
 `c9e5_test.g` (parameters CODE, NAME): the candidates for one group, with the steps (`FS39_C9E5Diag`).
 
+## The M11 case and H^1 (13 December 2026, 20:45 UTC)
+
+`h1_m11.g` (output `h1_m11.out`): for the two modules U of dimension 5 of M11 (`FS39_M11Modules5`), the number of
+conjugacy classes of complements of U in the affine group U : M11 <= GL_6(3) is |H^1(M11, U)|.  Result: for module
+1, H^1(M11, U) = 0 and H^1(M11, U^*) has dimension 1; for module 2, H^1(M11, U) has dimension 1 and
+H^1(M11, U^*) = 0 (the two modules are dual to each other).
+
+In the M11 case, P/L is an extension with U = W/L as a submodule and P/W (trivial) as the quotient.  It does not
+split: every t <> 1 in T has Jordan type [3, 3] on P/L and [3, 2] on U, and a splitting would give [3, 2, 1].  So
+Ext^1(k, U) = H^1(M11, U) <> 0, which leaves module 2 only.  For module 2, W (an extension of U by the trivial module
+L) splits, since Ext^1(U, k) = H^1(M11, U^*) = 0.  This does not exclude the M11 case.  The lift through R decides it.
+
+## Run time (13 December 2026, 20:50 UTC)
+
+The first run of `c9e5_test.g` on p9.29516 was still running after 2 hours (about 30 CPU minutes).  A timed copy of
+the steps (`c9e5_prof.g`) showed that everything up to the M11 step takes about 13 s in all: Stage 1a, Out(P) of
+order 168 490 348 424 386 560 (degree 731), |G6| = 951 132 948 480, |R| = 3^11, |N_G6(T6)| = 5184.  The step that
+did not finish is `RepresentativeAction( G6, T0, T6 )`, a backtrack search for a conjugating element of the Sylow
+3-subgroup T0 of M11 into T6 in a group of order 2|GL_5(3)|.  `scripts/c9e5.g` now does two things instead:
+
+* It solves t X = X phi(t) for the two generators t of T0 and each of the 48 isomorphisms phi: T0 -> T6 (a linear
+  system in the 25 entries of X), and takes an invertible solution, checked by T0^X = T6
+  (`FS39_C9E5ConjugateT`).  T0 and T6 act trivially on the first coordinate (L).  So if some element of G6
+  conjugates T0 to T6, then diag(1, X), with X its GL_5(3) part, does as well, and an invertible solution exists.
+* It replaces `Normalizer( G6, M )` by M x Z(G6) (`FS39_C9E5NormalizerM11`).  The modules are absolutely
+  irreducible and Out(M11) = 1, so N_G6(M) = M C_G6(M) and C_G6(M) = Z(G6) = GL_1(3) x Z(GL_5(3)) (Schur).  The
+  order 4 |M11| is checked.
+
 Results below.

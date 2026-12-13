@@ -1,0 +1,43 @@
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/c9e5.g:114
+            if not IsSubset( c, T6 ) or FS_PPart( Size( c ), 3 ) <> 9 then Err\
+or( "c9e5: wrong candidate" ); fi;
+                                        ^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/c9e5.g:133
+        c := FS_CandidatesInGroup( N, 3, T6, false, opts );
+             ^^^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/c9e5.g:145
+        c := FS_RadicalCandidates( G1, 3, T6, opts );
+             ^^^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/c9e5.g:173
+        c := FS_RadicalCandidates( G1, 3, T6, opts );
+             ^^^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/c9e5.g:193
+    h := FS_AutHandle( P );
+         ^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/c9e5.g:194
+    outd := FS_OutData( P );
+            ^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/c9e5.g:196
+    T := FS_AutSubgroup( h, FS_AutomizerGenerators( S, P ) );
+         ^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/c9e5.g:196
+    T := FS_AutSubgroup( h, FS_AutomizerGenerators( S, P ) );
+                            ^^^^^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/c9e5.g:244
+    Info( InfoFusionSystems, 1, "P = C9 x 3^5 with Aut_S(P) = 3^2: ", Length( \
+cands ), " candidates in GL_1(3) x GL_5(3) (",
+          ^^^^^^^^^^^^^^^^^
+#H1 module 1 dual false: |G| = 1924560, |N| = 243, complement classes 1 (dim H^1 = 0)
+#H1 module 1 dual true: |G| = 1924560, |N| = 243, complement classes 3 (dim H^1 = 1)
+#H1 module 2 dual false: |G| = 1924560, |N| = 243, complement classes 3 (dim H^1 = 1)
+#H1 module 2 dual true: |G| = 1924560, |N| = 243, complement classes 1 (dim H^1 = 0)
+#H1 DONE
