@@ -100,6 +100,85 @@ FS39_C9E5Block := function( e, m )
     return ImmutableMatrix( F3, x );
 end;
 
+# (13 December 2026, 20:50 UTC) T0 and T6 are elementary abelian of order 9 in G6, trivial on the first
+# coordinate.  An element g = diag( 1, X ) of G6 with T0^g = T6 exists iff for some isomorphism phi: T0 -> T6 the
+# module U restricted to T0 is isomorphic to U restricted to T6 twisted by phi; X is then an invertible solution of
+# t X = X phi(t) for the two generators t of T0 (a linear system in the 25 entries of X).  This replaces
+# RepresentativeAction( G6, T0, T6 ) (a backtrack search in a group of order 2|GL_5(3)|, which did not finish in
+# 2 hours for p9.29516).  If T0 and T6 are conjugate in G6, some g in G6 conjugates them, and diag( 1, X ) with the
+# GL_5(3) part X of g does as well (T0 and T6 act trivially on the first coordinate); so fail is returned only if
+# they are not conjugate.
+FS39_C9E5ConjugateT := function( T0, T6 )
+    local F3, blk, g0, els, a, b, s1, s2, t1, t2, mat, row, i, j, k, l, B, d, X, c, tries, trial, v;
+    F3 := GF( 3 );
+    blk := x -> List( [ 2 .. 6 ], i -> x[i]{[ 2 .. 6 ]} );
+    g0 := MinimalGeneratingSet( T0 );
+    if Length( g0 ) <> 2 then Error( "c9e5: T0 not of rank 2" ); fi;
+    t1 := blk( g0[1] ); t2 := blk( g0[2] );
+    els := Filtered( AsList( T6 ), x -> not IsOne( x ) );
+    for a in els do
+        for b in els do
+            if Size( Group( a, b ) ) <> 9 then continue; fi;
+            s1 := blk( a ); s2 := blk( b );
+            # unknown X_{kl} (k, l in 1..5) at position 5(k-1)+l; equations (t X - X s)_{ij} = 0 for both pairs
+            mat := [];
+            for k in [ 1 .. 5 ] do
+                for l in [ 1 .. 5 ] do
+                    row := [];
+                    for i in [ 1 .. 5 ] do
+                        for j in [ 1 .. 5 ] do
+                            c := Zero( F3 );
+                            if j = l then c := c + t1[i][k]; fi;
+                            if i = k then c := c - s1[l][j]; fi;
+                            Add( row, c );
+                        od;
+                    od;
+                    for i in [ 1 .. 5 ] do
+                        for j in [ 1 .. 5 ] do
+                            c := Zero( F3 );
+                            if j = l then c := c + t2[i][k]; fi;
+                            if i = k then c := c - s2[l][j]; fi;
+                            Add( row, c );
+                        od;
+                    od;
+                    Add( mat, row );
+                od;
+            od;
+            B := NullspaceMat( mat );
+            d := Length( B );
+            if d = 0 then continue; fi;
+            # an invertible element of the solution space: all of them if there are at most 3^10, else random ones
+            if d <= 10 then
+                tries := Filtered( Tuples( AsList( F3 ), d ), x -> not IsZero( x ) );
+            else
+                tries := List( [ 1 .. 3000 ], i -> List( [ 1 .. d ], j -> Random( F3 ) ) );
+            fi;
+            for trial in tries do
+                v := trial * B;
+                X := List( [ 1 .. 5 ], k -> v{[ 5*(k-1)+1 .. 5*k ]} );
+                if RankMat( X ) = 5 then
+                    X := FS39_C9E5Block( One( F3 ), X );
+                    if ForAll( g0, t -> t^X in T6 ) and Group( List( g0, t -> t^X ) ) = T6 then return X; fi;
+                    Error( "c9e5: wrong conjugating matrix" );
+                fi;
+            od;
+            if d > 10 then Error( "c9e5: no invertible solution among the random tries" ); fi;
+        od;
+    od;
+    return fail;
+end;
+
+# N_G6( M ) for M = 1 x M11 acting absolutely irreducibly on U: M x Z(G6), Z(G6) = GL_1(3) x Z(GL_5(3)) (an element
+# normalizing M induces an inner automorphism, as Out(M11) = 1, so it lies in M C_G6(M), and C_G6(M) = Z(G6) by Schur's
+# lemma).  Replaces Normalizer( G6, M ) (backtrack).
+FS39_C9E5NormalizerM11 := function( M )
+    local F3, N;
+    F3 := GF( 3 );
+    N := ClosureGroup( M, [ FS39_C9E5Block( -One( F3 ), IdentityMat( 5, F3 ) ), FS39_C9E5Block( One( F3 ), -IdentityMat( 5, F3 ) ) ] );
+    if Size( N ) <> 4 * Size( M ) then Error( "c9e5: |N_G6(M11)| <> 4 |M11|" ); fi;
+    return N;
+end;
+
 # the candidates in G6 (subgroups containing T6 as a Sylow 3-subgroup with a strongly 3-embedded subgroup),
 # up to N_G6(T6)-conjugacy
 FS39_C9E5CandidatesG6 := function( G6, T6, opts )
@@ -123,13 +202,13 @@ FS39_C9E5CandidatesG6 := function( G6, T6, opts )
         M0 := Group( List( mods, m -> FS39_C9E5Block( one, m ) ) );
         if Size( M0 ) <> 7920 then Error( "c9e5: M11 expected" ); fi;
         T0 := SylowSubgroup( M0, 3 );
-        g := RepresentativeAction( G6, T0, T6 );
+        g := FS39_C9E5ConjugateT( T0, T6 );
         if g = fail then
             Add( FS39_C9E5Diag.m11, [ "T not conjugate to a Sylow subgroup of this M11", Runtime() - t0 ] );
             continue;
         fi;
         M := M0^g;
-        N := Normalizer( G6, M );
+        N := FS39_C9E5NormalizerM11( M );
         c := FS_CandidatesInGroup( N, 3, T6, false, opts );
         Add( FS39_C9E5Diag.m11, [ Size( N ), Length( c ), Runtime() - t0 ] );
         addc( c, "M11" );
@@ -219,15 +298,18 @@ FS39_C9E5Candidates := function( arg )
     FS39_C9E5Diag.G6cands := List( cands, c -> [ Size( c[1] ), c[2], StructureDescription( c[1] ) ] );
     # the lift through R as in FS_RadicalCandidates
     W6 := Normalizer( G6, T6 );
+    FS39_C9E5Diag.lift := [ [ "start", Runtime() - t0 ] ];
     A := PreImage( rho, W6 );
     CA := Normalizer( A, Tbar );
     tr := RightTransversal( A, ClosureGroup( CA, R ) );
+    Add( FS39_C9E5Diag.lift, [ "A, N_A(Tbar), transversal", Size( A ), Size( CA ), Length( tr ), Runtime() - t0 ] );
     aj := List( tr, a -> a );
     reps := List( aj, a -> Tbar^a );
     res := [];
     for x in cands do
         OK := PreImage( rho, x[1] );
         comps := ComplementClassesRepresentatives( OK, R );
+        Add( FS39_C9E5Diag.lift, [ "complements", Size( x[1] ), Length( comps ), Runtime() - t0 ] );
         for Kc in comps do
             TK := Intersection( Kc, PreImage( rho, T6 ) );
             if Size( TK ) <> 9 then Error( "c9e5: no Sylow subgroup of the complement over T" ); fi;

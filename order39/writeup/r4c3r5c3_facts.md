@@ -190,6 +190,11 @@ r5c3 (rank 5): 4 280 parents, 684 890 930 groups (byorder.out line 10).  There i
     9117: 2 181 423; 9125: 780 735 (none of these has a log yet); 9126: 5 884 236 (running).  Total: 19 051 987.
   * 565 387 929 + 19 051 987 = 584 439 916.  README, 13 December 16:50 UTC: "2187#9126 is running and 8 parents of
     r5c3 are waiting".
+  * Update, my reading at 20:40 UTC (COUNT OK lines; residual = lines of `res9x_2187_<id>.txt`; p9 units from
+    `units9s_manifest.txt`): 9126: 5 884 236 -> 159 (unit 179); 9115: 3 021 414 -> 841 (unit 180); 9116:
+    2 200 644 -> 418 (unit 181); 9117: 2 181 423 -> 922 (unit 182); 9110: 2 140 869 -> 330 (unit 183).  Done: 21
+    parents, 580 816 515 groups, 9 539 U.  Not done: 9106, 9107, 9108, 9125, 3 623 401 groups.
+    580 816 515 + 3 623 401 = 584 439 916.
 * Special parents: 2187#9131, `enum9` in 8 chunks, COUNT OK, 777 U = p9 unit 173 (c3gen notes, section 5; README,
   9 December 06:45 UTC).  2187#9135: "98 929 998 orbits in 12 934 s, residual 0, so no groups for Stage 1a" (README,
   9 December 08:25 UTC).  2187#9093: "The descendant computation of ANUPQ fails (its subspace table is too large), so
@@ -366,6 +371,7 @@ Source: `validation/r4c3_425/notes.md`, "Z-movers: the case list behind the filt
   "|S| = 3^9, rank 5, 3-class 3, |Z(S)| = 9", "|P_2(S)| = 9, parent order 2187, rank 5, 3-class 2", so part 8
   (c3gen).  `id3.out`: "all invariants match for: [ 9107 ]" (centre, derived subgroup, class sizes, maximal
   subgroups, among the 25 parents of part 8), so the parent is 2187#9107, the parent of known.4 too.
+  `id2.out` (IsIsomorphicPGroup, finished 20:34 UTC): "9107: invariants match; isomorphic: true".
 * For the Z-mover filters (parts 4, 5) and for c3p3, no positive control (a group of the family with a known system)
   was found in the sources.  Their checks compare with Stage 1a: Lemma II.0, 13 of 13 sampled groups rejected; the
   two I.2-4 steps, none of 72 and none of 60 sampled groups kept; r4c3_big, "1 539 of 1 539" mask-0 samples rejected.
