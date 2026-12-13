@@ -238,3 +238,11 @@ e( c.E ) ), "; order 3^7: normal ", List( big, c -> IsNormal( S, c.E ) ),
       T := [ 9, 2 ],
       aniso := true,
       split := true ) ] (17 ms)
+#   package: proto classes [ 243 ], candidates [ 34 ]; PEC classes 
+[ 2187, 243 ], candidates [ 0, 34 ], incomplete [ false, false ], 
+2 Borel subgroups (1177447 ms)
+# line 13299: candidates left [ 2187, 243 ]; order 3^7: normal 
+[ true ], lemma data [ rec(
+      T := [ 9, 2 ],
+      aniso := true,
+      split := true ) ] (17 ms)

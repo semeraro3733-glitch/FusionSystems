@@ -34,3 +34,24 @@ Alt(22): degree 22, |G|_3 = 3^9 (0 ms)
 DONE
 # 13 Dec 19:36:47 end Alt(22) (exit 0)
 # 13 Dec 19:36:47 start Alt(23) (log validation/known4_ident/logs/6.log)
+Alt(23): degree 23, |G|_3 = 3^9 (1 ms)
+  fusion system computed (5650 ms); O_3(F) = 1: true, O^3(F) = F: true
+  |Out_F(S)| = 64 (C2 x ((C2 x C2 x C2 x C2) : C2)); essentials: 3^8 (|Z|=243, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x C2 x (((((C2 x C2 x C2) : (C2 x C2)) : C3) : C2) : C2) of order 1536]; 3^7 (|Z|=81, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x C2 x C2 x GL(2,3) of order 384]
+  = stored [ 72 ] (7055 ms)
+DONE
+# 13 Dec 19:44:03 end Alt(23) (exit 0)
+# 13 Dec 19:44:03 start Sym(23) (log validation/known4_ident/logs/7.log)
+Sym(23): degree 23, |G|_3 = 3^9 (1 ms)
+  fusion system computed (6490 ms); O_3(F) = 1: true, O^3(F) = F: true
+  |Out_F(S)| = 64 (C2 x ((C2 x C2 x C2 x C2) : C2)); essentials: 3^8 (|Z|=243, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x C2 x (((((C2 x C2 x C2 x C2) : C2) : C2) : C3) : C2) of order 1536]; 3^7 (|Z|=81, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x C2 x C2 x GL(2,3) of order 384]
+  = stored [ 72 ] (7393 ms)
+DONE
+# 13 Dec 19:51:29 end Sym(23) (exit 0)
+# 13 Dec 19:51:29 start O14-(2) (log validation/known4_ident/logs/8.log)
+O14-(2): degree 8127, |G|_3 = 3^9 (119 ms)
+  fusion system computed (155915 ms); O_3(F) = 1: true, O^3(F) = F: true
+  |Out_F(S)| = 64 (C2 x ((C2 x C2 x C2 x C2) : C2)); essentials: 3^8 (|Z|=243, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x C2 x (((((C2 x C2 x C2) : (C2 x C2)) : C3) : C2) : C2) of order 1536]; 3^8 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x C2 x C2 x GL(2,3) of order 384]
+  = stored [ 71 ] (9052 ms)
+DONE
+# 13 Dec 20:13:06 end O14-(2) (exit 0)
+# 13 Dec 20:13:06 start PSL14(2) (log validation/known4_ident/logs/9.log)

@@ -167,6 +167,18 @@ The data, the orbit ladder and the residual follow `../c3gen` exactly:
   reruns with C's records.  `scripts/progress.py` counts C's records for the parents not done here.
 * Controls sent to C, to be run first: 1348851 (13338 descendants, residual 1, sha16 e807055eaac511cd) and 1188391
   (13554 descendants, residual 0).
+* 13 December 2026, 20:15 UTC: C's first r4c3 parents, 285046 and 285043, failed at the 3g limit in `cand3.g`
+  (Aut(Q)): AutPGrp took its random slow path in BlockOrbitStabilizer, the same for every run since `cand3.g`
+  resets the random sources for each parent.  New `autretry.g` (cap and retries as in `scripts/unit1a.g`; the
+  first try is the plain call, so other parents give the same files as before: the control 1348851 gave
+  byte-identical `.dat`, node and residual files).  285042, 285043, 285045 and 285046 need 7 tries (about 3.3 s);
+  285043 and 285046 were rerun here (`helper_rerun_f.txt`, residual 0 each).
+* 13 December 2026, 20:30 UTC: the lanes here would have run out of parents within 2 hours, while C's chunks would
+  have taken more than a day, so C's chunks were halved.  C keeps the first 1150 parents of its r5c3 list (lines
+  3106-4255 of `parents3_all.txt`) and the first 1410 of its r4c3 list (lines 5811-7220 of `parents3_r4c3_C.txt`);
+  `helperC_r5c3_1.txt` and `helperC_r4c3_1.txt` were cut to these.  The lock directories of the other halves (lines
+  2001-3105 and 4401-5810) were removed, so the lanes here go on into them.  The full lists of 13 December, 19:12
+  UTC are kept as `Cfull_r5c3_1.txt` and `Cfull_r4c3_1.txt` (outside the glob `helperC_*.txt` of the ingest).
 
 ## 5. Still to do
 

@@ -1,0 +1,96 @@
+FS39-C3 v1 c3p3 seq=1 since=0 helper=C 2026-12-13T19:55Z
+T 803397 5 0 e3b0c44298fc1c14
+T 803335 5 0 e3b0c44298fc1c14
+T 802872 5 0 e3b0c44298fc1c14
+T 802870 5 0 e3b0c44298fc1c14
+T 804441 6 0 e3b0c44298fc1c14
+T 804432 6 0 e3b0c44298fc1c14
+T 804304 6 0 e3b0c44298fc1c14
+T 804109 6 0 e3b0c44298fc1c14
+T 1352032 5 0 e3b0c44298fc1c14
+T 804452 5 0 e3b0c44298fc1c14
+T 804258 5 0 e3b0c44298fc1c14
+T 803591 5 0 e3b0c44298fc1c14
+T 803624 6 0 e3b0c44298fc1c14
+T 803612 6 0 e3b0c44298fc1c14
+T 803584 6 0 e3b0c44298fc1c14
+T 803336 6 0 e3b0c44298fc1c14
+T 803152 7 0 e3b0c44298fc1c14
+T 802857 8 0 e3b0c44298fc1c14
+T 1378283 10 0 e3b0c44298fc1c14
+T 1378282 10 0 e3b0c44298fc1c14
+T 1378261 10 0 e3b0c44298fc1c14
+T 803579 10 3 441312304b49acaa
+T 803455 10 0 e3b0c44298fc1c14
+T 803211 10 0 e3b0c44298fc1c14
+T 803266 6 0 e3b0c44298fc1c14
+T 803259 6 0 e3b0c44298fc1c14
+T 803222 6 0 e3b0c44298fc1c14
+T 803218 6 0 e3b0c44298fc1c14
+T 803206 6 0 e3b0c44298fc1c14
+T 803164 6 0 e3b0c44298fc1c14
+T 802858 6 0 e3b0c44298fc1c14
+T 804435 7 0 e3b0c44298fc1c14
+T 802861 10 0 e3b0c44298fc1c14
+T 802860 11 0 e3b0c44298fc1c14
+T 1378267 12 0 e3b0c44298fc1c14
+T 1374840 12 0 e3b0c44298fc1c14
+T 1366349 12 0 e3b0c44298fc1c14
+T 1363980 12 0 e3b0c44298fc1c14
+T 1112742 12 0 e3b0c44298fc1c14
+T 803588 12 0 e3b0c44298fc1c14
+T 802868 13 0 e3b0c44298fc1c14
+T 802862 13 0 e3b0c44298fc1c14
+T 802859 13 0 e3b0c44298fc1c14
+T 803229 14 3 317405c8648d8a57
+T 1379974 15 2 993bb421fbbbcadd
+T 1379865 15 2 d1905a4915fa0261
+T 1377756 15 0 e3b0c44298fc1c14
+T 1377708 15 0 e3b0c44298fc1c14
+T 803628 16 0 e3b0c44298fc1c14
+T 803598 16 3 4007cc10a147d20f
+T 803457 16 0 e3b0c44298fc1c14
+T 803239 16 0 e3b0c44298fc1c14
+T 802149 16 0 e3b0c44298fc1c14
+T 1380516 17 4 78519f2049ce31d9
+T 1379926 18 0 e3b0c44298fc1c14
+T 1378969 18 0 e3b0c44298fc1c14
+T 1378281 18 0 e3b0c44298fc1c14
+T 1377762 18 0 e3b0c44298fc1c14
+T 1377759 18 0 e3b0c44298fc1c14
+T 1377734 18 0 e3b0c44298fc1c14
+T 1377640 18 0 e3b0c44298fc1c14
+T 803241 18 4 b82fc57e59fa55dd
+T 802150 19 0 e3b0c44298fc1c14
+T 803421 20 0 e3b0c44298fc1c14
+T 802153 12 0 e3b0c44298fc1c14
+T 803410 20 0 e3b0c44298fc1c14
+T 803365 20 0 e3b0c44298fc1c14
+T 802116 20 0 e3b0c44298fc1c14
+T 1380442 21 3 9a3bc8e1f2f9def6
+T 802323 22 0 e3b0c44298fc1c14
+T 802293 22 0 e3b0c44298fc1c14
+T 802120 22 0 e3b0c44298fc1c14
+T 1380563 23 3 05b232b3e9026fd8
+T 1378982 23 0 e3b0c44298fc1c14
+T 803580 23 3 3dd55c13ec9dabc1
+T 802122 23 0 e3b0c44298fc1c14
+T 803599 24 5 6fb83970d9b72299
+T 802853 24 3 e4923be335715b13
+T 802347 24 0 e3b0c44298fc1c14
+T 802334 24 0 e3b0c44298fc1c14
+T 802186 24 0 e3b0c44298fc1c14
+F 285046 3g memory limit in cand3.g line 63 (AQ := AutomorphismGroupPGroup( Qb )), first in its 8-parent batch, then alone after about 14 min (973 s in the log)
+F 285043 3g memory limit in cand3.g line 63 (AQ := AutomorphismGroupPGroup( Qb )), first in its 8-parent batch, then alone after about 14 min (985 s in the log)
+P controls, run alone at 19:15Z before the lanes as asked: 1348851 COUNT OK, expected 13338 orbits, residual 1, sha16 e807055eaac511cd (wall 20 s); 1188391 COUNT OK, expected 13554 orbits, residual 0, sha16 e3b0c44298fc1c14 (wall 34 s). Both equal the expected values. They are not repeated as T lines.
+P setup: worktree /home/user/fsc3p3, detached at 40a4f5e6, with the same path setup as the q453 tree (80 .g files rewritten to this tree and marked skip-worktree; run3allx.log also skip-worktree; git status clean). enum3 was built by run3.sh itself (gcc 13.3, -O2 -march=native). GAP 4.16.1. This container restarted at 19:12:42Z (files kept); the q425 and q453 follow loops had no work left and were not restarted, so nothing else runs here.
+P lists as specified: L1 = parents3_all.txt lines 2001-4255 reversed (2255 PIDs, first 1352032, last 802666, sha16 368e846e93653f2c); L2 = parents3_r4c3_C.txt lines 4401-7220 reversed (2820 PIDs, first 285046, last 280954, sha16 10af01a8489b641b). The 7 L1 PIDs done at the main were skipped by their COUNT OK and are not reported.
+P L2 at 3g: 2 lanes (run3lane.sh with the list, x 3g 8) from 19:19:29Z. Both first batches died at 19:34Z in cand3.g line 63 (AQ := AutomorphismGroupPGroup( Qb ): Error, reached the pre-set memory limit), on their first parents 285046 and 285043, and the reruns of these two alone at 3g failed in the same place after about 14 min each (the 2 F lines). No L2 parent finished. Your 5665 lines of run3allx.log have no FAIL, so this looks new with the r4c3_C tail.
+P L2 stopped at 19:53Z, when 285045 and 285042 were about 4 min into their runs alone at 3g (both lane trees killed, the L2 locks removed, the line '# L2_helperC stopped 19:53' in the log). At 3g every L2 parent tried cost about 15 min of a core and gave only an F line. L2 waits for your decision; its other parents are not reported.
+P measurement: 285046 rerun alone at 6g since 19:53:30Z (run3.sh 285046 x 6g; oom_score_adj 1000, so that the kernel would kill it and not a lane if memory ran out; peak RSS sampled every 10 s). Its result and peak memory follow in seq=2. Memory budget here: 16 GB, so 3 lanes at 3g plus this run at 6g.
+P L1 at 3g: 2 lanes from 19:19:29Z, a third since 19:53:30Z on the core freed from L2. One L1 batch died at 19:39:49Z, at the 3g limit in a Stabilizer call from r3zlib.g line 85 (SylowSubgroup( Stabilizer( ASAMP, Ec, ACT ), 2 ), in MembershipTestKnownBase). Its failing parent 802152 has been running alone at 3g since 19:39Z (2.5 GB at 19:55Z); the batch parents before it finished normally.
+P progress 19:55Z: L1 (parents3_all.txt lines 4255..2001, 2248 to run here) 81 done; L2 (parents3_r4c3_C.txt lines 7220..4401, 2820) 0 done; 2 FAIL so far; log comments: L2_helperC stopped 19:53
+P residual positive in this report: 12 parents (PID:residual 803579:3 803229:3 1379974:2 1379865:2 803598:3 1380516:4 803241:4 1380442:3 1380563:3 803580:3 803599:5 802853:3); none run in Stage 1a here
+P time per L1 parent (s; run3allx.log: share of the 8-parent GAP batch plus enum3, or the whole run of a parent run alone) over its 81 done parents: median 14, mean 24.3, max 133; CPU/wall of the L1 lane process trees 0.98 (4419 CPU s in 4500 lane-wall s, 3 lanes so far), so about 23.8 CPU s per parent (mean x CPU/wall); 81 parents in 2181 s of wall since the start 19:19:29Z
+P L2 lanes: 3580 CPU s in 3642 lane-wall s (2 lanes, last sample 19:49:49Z), no parent done
+END c3p3 seq=1 lines=95 sha=620aecd36378833a
