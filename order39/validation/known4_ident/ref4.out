@@ -20,3 +20,10 @@ POmega14-(2): degree 8127, |G|_3 = 3^9 (144 ms)
 DONE
 # 13 Dec 18:44:53 end POmega14-(2) (exit 0)
 # 13 Dec 18:44:53 start PSp14(2) (log validation/known4_ident/logs/4.log)
+PSp14(2): degree 16383, |G|_3 = 3^9 (347 ms)
+  fusion system computed (369658 ms); O_3(F) = 1: true, O^3(F) = F: true
+  |Out_F(S)| = 64 (C2 x ((C2 x C2 x C2 x C2) : C2)); essentials: 3^8 (|Z|=243, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x C2 x (((((C2 x C2 x C2) : (C2 x C2)) : C3) : C2) : C2) of order 1536]; 3^8 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x C2 x C2 x GL(2,3) of order 384]
+  = stored [ 71 ] (9013 ms)
+DONE
+# 13 Dec 19:29:15 end PSp14(2) (exit 0)
+# 13 Dec 19:29:15 start Alt(22) (log validation/known4_ident/logs/5.log)

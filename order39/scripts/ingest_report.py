@@ -136,6 +136,18 @@ def local_checks(fam, recs):
                     diffs.append('%s (group %s): here %s' % (l, n, x[:120]))
     return checked, diffs
 
+def local_a(fam, j):
+    """(13 December 2026) the A record of unit j built from the Stage 1a unit file of this checkout, or None:
+    for reports with B/S records of units whose Stage 1a was computed here (helper C, q453 u13-u21); such an
+    A record is used for the checks only and is not recorded as a helper record"""
+    u = os.path.join(D, 'data', 'stage1a', fam, 'u%s.txt.gz' % j)
+    if not os.path.exists(u): return None
+    with gzip.open(u, 'rt') as g:
+        lines = [x.rstrip('\n') for x in g if x.strip()]
+    surv = sorted(int(x.split(';', 1)[0]) for x in lines if x.split(';')[1:2] == ['survive'])
+    nerr = sum(1 for x in lines if x.split(';')[1:2] == ['error'])
+    return 'A %s %d %d %d %s %s' % (j, len(lines), len(surv), nerr, h16(lines), ','.join(map(str, surv)) or '-')
+
 def check_block(head, body, endl, recs, last):
     """the records of a block, or an error message"""
     m = re.match(r'^FS39-REPORT v1 (r\d+c\d+|[pq]\d+) seq=(\d+) since=(\d+) helper=(\w+) (\S+)$', head)
@@ -160,7 +172,7 @@ def check_block(head, body, endl, recs, last):
         # the abbreviations "B ... all" and "S j all:0" are recorded in full
         w = l.split(' ')
         if t0 == 'B' and w[4] == 'all':
-            a = new.get('A ' + w[1]) or recs.get('A ' + w[1])
+            a = new.get('A ' + w[1]) or recs.get('A ' + w[1]) or local_a(fam, w[1])
             if a is None: return None, 'B ... all without A: ' + l
             l = ' '.join(w[:4] + [a.split(' ')[6]])
         if t0 == 'S' and w[2] == 'all:0':
@@ -179,8 +191,8 @@ def check_block(head, body, endl, recs, last):
             if int(w[3]) != len(nums(w[6])): return None, 'survivor count: ' + l
             if int(w[3]) > int(w[2]) or int(w[4]) > int(w[2]): return None, 'counts: ' + l
         elif w[0] == 'B':
-            a = allr.get('A ' + w[1])
-            if a is None: return None, 'B without A: ' + l
+            a = allr.get('A ' + w[1]) or local_a(fam, w[1])
+            if a is None: return None, 'B without A (no A record and no unit file here): ' + l
             sa = nums(a.split(' ')[6])
             if int(w[2]) != len(sa): return None, 'B count is not the survivor count of %s: %s' % (a[:40], l)
             if not set(nums(w[4])) <= set(sa): return None, 'B survivors not survivors of A: ' + l

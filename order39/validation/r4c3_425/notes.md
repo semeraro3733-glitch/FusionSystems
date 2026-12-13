@@ -446,3 +446,9 @@ Open: E <= Ahat with |EPhi/Phi| = 9 and y not in EPhi (sample 125) or EPhi = Aha
    what the non-normal case (E <= C_S(y)) forces.
 2. Find the condition on U (S = Qs/U) that the remaining cases need, and its frequency.
 3. If it is rare: enumerate those U up to Aut(Q) (orbit ladder as for 3^6#122) and run the pipeline on them.
+
+## Unit 51 (13 December 2026)
+
+The 126 groups q425.152362-152487 of unit 51 (helper C) survived Stage 1b and had a very slow Stage 2.  They are
+decided in `../q425_u51/notes.md`: Lemma U51 shows that their non-normal abelian candidates of order 3^6 are not
+essential, and the prefilter of Stage 1b then rejects every group (0 systems; result logs written by the main session).
