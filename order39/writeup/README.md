@@ -14,6 +14,15 @@ no longer exist (s:computation, s:lookup, s:proto, l:reduction, p:three, l:c9). 
   `bib39_draft.bib` is appended to the bibliography; `\PGU` is defined. Test build (1 December, in the scratchpad):
   24 pages, no errors, no undefined references, no overfull boxes; 13 December: 25 pages (see below).
 * `build_working.py` writes `order39_working.tex`, the long draft with the drafts merged (for the companion file).
+* **Final form prepared (13 December 2026, 23:20 UTC).** `build_addendum.py --final` builds the version after the
+  campaign: r4c3 and r5c3 in bold in the scope table, the section introduction without "discussed at the end",
+  Subsection 3^9.r4c3r5c3 from `r4c3r5c3_draft.tex` in place of `scope39_draft.tex`, and the pieces `<name>_final`
+  of `intro39_draft.tex` (abstract, scope, group names, Theorem Thmp^9 without the exclusion, the computation
+  paragraph with the r4c3/r5c3 reductions) in place of `<name>`.  Test build in the scratchpad: 27 pages, no errors,
+  no undefined references, no overfull boxes; the numbers still open are `\red{}` (29 of them).  `pieces()` now drops
+  full-line comments, and the "rank" quotes of the section introduction are closed (the published text has
+  ``` ``rank of the families ```).  Still to do at the end: the rows of S_1 and S_2 (and any other group) in
+  `results39_draft.tex` and `parents39_draft.tex`, every `\red{}`, and `totals39.py` for the r4c3/r5c3 families.
 * **Interim amendment published (13 December 2026).** The working files were copied over `addendum_v2.tex` and
   `addendum_v2.bib` and the PDF was compiled there (25 pages, no errors, no undefined references, no overfull
   boxes). Changes made for it: the abstract names the 3^9 scope and counts (`intro39_draft.tex`, pieces

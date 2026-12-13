@@ -19,11 +19,14 @@ as addendum_v2_base.tex and addendum_v2_base.bib in this directory (commit 275f3
 again after the replacement.
 
     python3 writeup/build_addendum.py           (from order39/)
+    python3 writeup/build_addendum.py --final   (the version after the campaign: r4c3 and r5c3 treated, Subsection
+                                                 3^9.r4c3r5c3 from r4c3r5c3_draft.tex in place of scope39_draft.tex)
 """
 import os
 import re
 import sys
 
+FINAL = '--final' in sys.argv[1:]
 HERE = os.path.dirname(os.path.abspath(__file__))
 ADD = os.path.normpath(os.path.join(HERE, '..', '..', 'order38', 'addendum_v2'))
 OUT = os.path.join(HERE, 'addendum_v2_working.tex')
@@ -44,7 +47,7 @@ def nocomments(text):
 
 
 def pieces(text):
-    """The pieces of intro39_draft.tex, separated by lines '%%% PIECE <name>'."""
+    """The pieces of intro39_draft.tex, separated by lines '%%% PIECE <name>' (full-line comments dropped)."""
     res, name, buf = {}, None, []
     for line in text.split('\n'):
         m = re.match(r'%%% PIECE (\S+)', line)
@@ -52,7 +55,7 @@ def pieces(text):
             if name:
                 res[name] = '\n'.join(buf).strip('\n')
             name, buf = m.group(1), []
-        elif name:
+        elif name and (not line.lstrip().startswith('%') or line.startswith('%%% ROWS')):
             buf.append(line)
     if name:
         res[name] = '\n'.join(buf).strip('\n')
@@ -85,6 +88,9 @@ def subsection(name):
 
 s = read('addendum_v2_base.tex')
 p = pieces(read('intro39_draft.tex'))
+if FINAL:
+    for k in [k for k in p if k.endswith('_final')]:
+        p[k[:-len('_final')]] = p[k]
 
 # The abstract.
 s = replace_once(s, 'In this addendum we extend these lists to the groups of order $3^8$, $5^7$ and $7^6$, and we determine '
@@ -117,23 +123,37 @@ src39 = open(os.path.join(ADD, 'order39.tex')).read()
 i = src39.index('\\begin{table}[H]', src39.index('\\section{Groups of order $3^9$}'))
 j = src39.index('\\end{table}', i) + len('\\end{table}')
 scope_table = src39[i:j]
+if FINAL:
+    intro39 = ('Table~\\ref{t:3^9scope} gives the numbers of groups of order $3^9$ by the number $d(S)$ of generators '
+               '(the ``rank\'\' of the families, not the sectional rank of the tables) and the $3$-class. The families in '
+               'bold face were treated by the computation, those of $3$-class $3$ after reductions, described in the '
+               'introduction for rank $3$ and in Section~\\ref{3^9.r4c3r5c3} for ranks $4$ and $5$; the groups of '
+               '$3$-class $2$ were reduced to $2\\,247$ groups by the argument described in the introduction. '
+               'Theorem~\\ref{Thmp^9} lists the groups with fusion systems.')
+else:
+    intro39 = ('Table~\\ref{t:3^9scope} gives the numbers of groups of order $3^9$ by the number $d(S)$ of generators '
+               '(the ``rank\'\' of the families, not the sectional rank of the tables) and the $3$-class. The families in '
+               'bold face were treated by the computation, the groups of $3$-class $2$ and the family of $3$-class $3$ and '
+               'rank $3$ after the reductions described in the introduction; Theorem~\\ref{Thmp^9} lists the groups with '
+               'fusion systems. The other two families, of $3$-class $3$ and rank $4$ and $5$, are discussed at the end of '
+               'this section.')
+scope_table = (scope_table.replace('bold: treated by the computation; $3$-class $2$: Section~\\ref{s:3^9pc2}',
+                                   'bold: treated by the computation')
+                          .replace('& $88\\,957\\,516$ &', '& $\\mathbf{88\\,957\\,516}$ &')
+                          .replace('\\renewcommand{\\arraystretch}{1.2}',
+                                   '\\small\\setlength{\\tabcolsep}{3pt}\\renewcommand{\\arraystretch}{1.2}'))
+if FINAL:
+    for n in ('248\\,989\\,396', '684\\,890\\,930'):
+        scope_table = replace_once(scope_table, '& $%s$ &' % n, '& $\\mathbf{%s}$ &' % n, 'scope table, ' + n)
 section = ['\\section{Groups of order $3^9$}\\label{s:3^9}',
-           'Table~\\ref{t:3^9scope} gives the numbers of groups of order $3^9$ by the number $d(S)$ of generators (the ``rank'' '
-           'of the families, not the sectional rank of the tables) and the $3$-class. The families in '
-           'bold face were treated by the computation, the groups of $3$-class $2$ and the family of $3$-class $3$ and '
-           'rank $3$ after the reductions described in the introduction; Theorem~\\ref{Thmp^9} lists the groups with '
-           'fusion systems. The other two families, of $3$-class $3$ and rank $4$ and $5$, are discussed at the end of '
-           'this section.',
-           scope_table.replace('bold: treated by the computation; $3$-class $2$: Section~\\ref{s:3^9pc2}',
-                               'bold: treated by the computation')
-                      .replace('& $88\\,957\\,516$ &', '& $\\mathbf{88\\,957\\,516}$ &')
-                      .replace('\\renewcommand{\\arraystretch}{1.2}',
-                               '\\small\\setlength{\\tabcolsep}{3pt}\\renewcommand{\\arraystretch}{1.2}'),
+           intro39,
+           scope_table,
            'Table~\\ref{t:3^9groups} gives the parents of the groups of Theorem~\\ref{Thmp^9} and some of their '
            'invariants.',
            nocomments(read('parents39_draft.tex')),
            subsection('r2c8_draft.tex'), subsection('r3c5_draft.tex'), subsection('r3c4_draft.tex'),
-           subsection('products39_draft.tex'), subsection('pc2_known_draft.tex'), subsection('scope39_draft.tex')]
+           subsection('products39_draft.tex'), subsection('pc2_known_draft.tex'),
+           subsection('r4c3r5c3_draft.tex' if FINAL else 'scope39_draft.tex')]
 if '\\mathbf{88\\,957\\,516}' not in section[2]:
     die('scope table: r3c3 not set in bold')
 anchor = '\\section{Groups of order $5^7$}'
