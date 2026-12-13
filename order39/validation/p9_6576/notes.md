@@ -39,3 +39,33 @@ trivial.  Out_S(E) is contained in O^{3'}(Out_F(E)), so N_S(E) centralizes Z(E).
 
 So a candidate E with these properties and [Z(E), N_S(E)] != 1 is not essential and can be removed before Stage 2.
 `probe4.g` compares this condition with the package outcome of `probe3.g` on the 48 sampled groups.
+
+## Checks of `scripts/sl29.g` (13 December 2026)
+
+* Positive control (`control_sp49.g`, 5 s): S = P x C_3 with P a Sylow 3-subgroup of Sp_4(9), and E = Q x C_3 with
+  Q = 9^{1+2} = O_3(N_G(Z(P))), the unipotent radical of the point stabilizer 9^{1+2}:(GL_1(9) x SL_2(9)).  E is
+  essential in F_S(Sp_4(9) x C_3), normal in S, of exponent 3, with |Z(E)| = |Z(S)| = 27.  `FS39_SL29Test` finds the
+  hypotheses satisfied and does not exclude E (hyp = true, excluded = false).  E is one of the Stage 1a candidates
+  (orders [2187, 2187, 243]), and none of them is excluded.
+* Regression (`regress_sl29.g`): on the 21 groups of order 3^9 with stored systems, no Stage 1a candidate and no
+  essential subgroup of a stored system satisfies the hypotheses, so nothing is excluded.  These groups do not
+  exercise the lemma; the positive control does.
+* Sample (`probe4.g`, the 48 lines `1 + j*14185//48`): 44 groups keep the candidate E.  In 41 of them |Z(S)| = 9, so
+  S = N_S(E) cannot centralize Z(E) of order 27, and E is excluded.  In 3 of them (lines 887, 2660, 5320)
+  |Z(S)| = 27, S centralizes Z(E), and E is kept; for line 887 the package then finds no automizer candidate for E
+  (`probe3.g`).  Lines 1 and 13003 are rejected by the prefilters, lines 296 and 13890 in Stage 1a.
+* With and without the filter (`ab_sl29.g`, Stage 2 logs in `ab/`): same results, with these times:
+
+  | line | E excluded | with the filter | without |
+  |---|---|---|---|
+  | 1478 | yes (\|Z(S)\| = 9) | 0 systems, 7.3 s | 0 systems, 57.1 s |
+  | 1774 | yes (\|Z(S)\| = 9) | 0 systems, 7.3 s | 0 systems, 63.3 s |
+  | 2365 | yes (\|Z(S)\| = 9) | 0 systems, 4.6 s | 0 systems, 7.8 s |
+  | 887 | no (\|Z(S)\| = 27) | 0 systems, 74.8 s | 0 systems, 79.2 s |
+
+* The prefilter of Stage 1b (`test_pre1b.g`, lines 1478, 1774, 887, 2365, 592, 2660, 5320, 1183): the same outcome
+  with and without the filter (no group is rejected there; they all go on to Stage 2), and no error.
+* `FS39_USE_SL29` is true by default from 16:25 UTC on 13 December 2026 (`scripts/sl29.g`).  In the sample, the
+  filter removes E in 41 of 44 groups (93%).  The remaining groups with |Z(S)| = 27 still compute Out(E) (about
+  30-60 s on the loaded machine).  A second necessary condition could exclude them too: Aut(N_S(E)) contains a
+  2-element that normalizes E, inverts E/Z(E) and centralizes Z(E) and N_S(E)/E.  It is not implemented.

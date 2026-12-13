@@ -127,3 +127,50 @@ e( c.E ) ), "; order 3^7: normal ", List( big, c -> IsNormal( S, c.E ) ),
       T := [ 9, 2 ],
       aniso := true,
       split := true ) ] (27 ms)
+#   package: proto classes [ 243 ], candidates [ 34 ]; PEC classes 
+[ 2187, 243 ], candidates [ 0, 34 ], incomplete [ false, false ], 
+2 Borel subgroups (156192 ms)
+# line 5024: candidates left [ 2187, 243 ]; order 3^7: normal 
+[ true ], lemma data [ rec(
+      T := [ 9, 2 ],
+      aniso := true,
+      split := true ) ] (40 ms)
+#   package: the setup gives the answer, 0 systems; PEC classes 
+[  ], candidates [  ] (2770 ms)
+# line 5615: candidates left [ 2187, 243 ]; order 3^7: normal 
+[ true ], lemma data [ rec(
+      T := [ 9, 2 ],
+      aniso := true,
+      split := true ) ] (19 ms)
+#   package: proto classes [ 243 ], candidates [ 34 ]; PEC classes 
+[ 2187, 243 ], candidates [ 0, 34 ], incomplete [ false, false ], 
+2 Borel subgroups (85163 ms)
+# line 6206: candidates left [ 2187, 243 ]; order 3^7: normal 
+[ true ], lemma data [ rec(
+      T := [ 9, 2 ],
+      aniso := true,
+      split := true ) ] (16 ms)
+#   package: proto classes [ 243 ], candidates [ 34 ]; PEC classes 
+[ 2187, 243 ], candidates [ 0, 34 ], incomplete [ false, false ], 
+2 Borel subgroups (40235 ms)
+# line 6797: candidates left [ 2187, 243 ]; order 3^7: normal 
+[ true ], lemma data [ rec(
+      T := [ 9, 2 ],
+      aniso := true,
+      split := true ) ] (23 ms)
+#   package: proto classes [ 243 ], candidates [ 34 ]; PEC classes 
+[ 2187, 243 ], candidates [ 0, 34 ], incomplete [ false, false ], 
+2 Borel subgroups (75234 ms)
+# line 7389: candidates left [ 2187, 243 ]; order 3^7: normal 
+[ true ], lemma data [ rec(
+      T := [ 9, 2 ],
+      aniso := true,
+      split := true ) ] (16 ms)
+#   package: proto classes [ 243 ], candidates [ 34 ]; PEC classes 
+[ 2187, 243 ], candidates [ 0, 34 ], incomplete [ false, false ], 
+2 Borel subgroups (46123 ms)
+# line 7980: candidates left [ 2187, 243 ]; order 3^7: normal 
+[ true ], lemma data [ rec(
+      T := [ 9, 2 ],
+      aniso := true,
+      split := true ) ] (27 ms)

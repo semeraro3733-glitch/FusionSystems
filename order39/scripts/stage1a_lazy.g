@@ -151,7 +151,8 @@
 ##  file installs FS39_CheapLazy as FS39_CheapPlain, the function that FS38_Cheap calls through the (R3a) wrapper of
 ##  scripts/r3a_rule.g (so the R3a check stays); the function of reduce.g stays available as FS39_CheapLazyOrig.  Use
 ##  it with FS39_CHAIN_CACHE = false if scripts/stage1a_cache.g is read (its chain cache computes Aut(E) of every new
-##  candidate in pass 1).
+##  candidate in pass 1; with the chain cache on, the store (a) is not used, since that wrapper's answer depends on
+##  Aut_N(E) too: from 13 December 2026).
 ##
 if not IsBound( FS39_LZ_SIZES ) then FS39_LZ_SIZES := true; fi;
 if not IsBound( FS39_LZ_TRANSPORT ) then FS39_LZ_TRANSPORT := true; fi;
@@ -451,7 +452,13 @@ FS39_LZK_Answer := function( pre, key, f, args, cname )
 end;
 # (a) FS38_ExtraEarlyOrderTest( E, type ), stored under [ m, key1 ]
 FS39_LZK_Early := function( E, type )
-    if FS39_LZ_KEYS = false or not IsIdenticalObj( FS38_ExtraEarlyOrderTest, FS39_LZK_EarlyFunc ) then
+    # (13 December 2026, from a remark of helpers A and C) with the chain cache of scripts/stage1a_cache.g on
+    # (FS39_CHAIN_CACHE = true), FS38_ExtraEarlyOrderTest is its wrapper, whose answer depends on Aut_N(E) as well
+    # (part (b) there), not only on E and the type; the store (a) is then not used.  The runners that read this
+    # file (validation/c3gen/stage9b.g, validation/r4c3_425/unit425b.g) set FS39_CHAIN_CACHE := false, so their
+    # lines are unchanged.
+    if FS39_LZ_KEYS = false or not IsIdenticalObj( FS38_ExtraEarlyOrderTest, FS39_LZK_EarlyFunc )
+       or ( IsBound( FS39_CHAIN_CACHE ) and FS39_CHAIN_CACHE <> false ) then
         return FS38_ExtraEarlyOrderTest( E, type );
     fi;
     return FS39_LZK_Answer( "e", [ FS38_RequiredDivisor( type ), FS39_LZK_Key1( E ) ], FS38_ExtraEarlyOrderTest, [ E, type ], "early" );
