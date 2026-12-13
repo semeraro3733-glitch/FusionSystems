@@ -328,3 +328,4 @@
 # parents9_r5c3 done 22:24
 # parents9_here done 22:24
 # 9106: the FAIL above is not a failure: at 22:24 UTC the timeout wrapper (4 h) of its GAP step was killed, and the GAP step (cand9.g + ladder9.g, PID 3409) goes on; enum9 follows by hand (wait9106.sh)
+9106 937274 ok 11691 (wait9106.sh, by hand)

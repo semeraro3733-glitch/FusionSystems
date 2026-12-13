@@ -34,9 +34,9 @@ which work with $U$ rather than $S$; the table gives what they leave.
 
 % Facts 1 and 2.  Left: part 4, 425 047 - 91 890 - 74 237 = 258 920 (facts 2, part 4 (b)); part 5, facts 2, part 5
 % (b); part 6, 105 154 is "[final, apart from reruns]" (facts 2, part 6 (b); the reruns of c3gen notes, section 5,
-% can only lower it).  Parts 2, 7: table of README.md, 17:12 UTC.  Part 8: the update of 21:25 UTC in facts 2
-% (23 of the 25 parents done, 582 870 745 groups; 9106 and 9108 not done); it was 6 869 from 16 parents at 16:58 UTC
-% and 9 539 from 21 parents at 20:40 UTC.
+% can only lower it).  Parts 2, 7: table of README.md, 17:12 UTC.  Part 8: the update of 23:05 UTC in facts 2 (all
+% 25 parents done, 584 439 916 groups, 26 521 U) [final]; it was 6 869 from 16 parents at 16:58 UTC, 9 539 from 21
+% parents at 20:40 UTC and 12 889 from 23 parents at 21:25 UTC.
 \begin{table}[ht]
 \small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
 \caption{The parts of r4c3 and r5c3, with $3^n\#k=\sg(3^n,k)$.  The last column gives the number of groups left
@@ -51,7 +51,7 @@ $4$ & $4$ & $3^6\#425$ & $27$ & $117\,484\,863$ & $Z$-movers & $258\,920$ \\
 $5$ & $4$ & $3^6\#k$, $k=440,453,469$ & $27$ & $60\,557\,120$ & $Z$-movers, $\Aut(S)$ & $15\,695$ \\
 $6$ & $4$ & $281$ of order $3^7$ & $9$ & $68\,652\,567$ & tests on $U$ & $105\,154$ \\
 $7$ & $5$ & $4\,255$ of order $3^8$ & $3$ & $100\,451\,014$ & tests on $U$ & \red{$854$ (facts 2, 13 Dec)} \\
-$8$ & $5$ & $25$ of order $3^7$ & $9$ & $584\,439\,916$ & tests on $U$ & \red{$12\,889$ (facts 2, 13 Dec)} \\ \hline
+$8$ & $5$ & $25$ of order $3^7$ & $9$ & $584\,439\,916$ & tests on $U$ & $26\,521$ \\ \hline
 all & & $21\,759$ & & $933\,880\,326$ & & \red{??} \\ \hline
 \end{tabular}
 \end{table}
@@ -174,15 +174,16 @@ order $3^7$, each of two $S_2$-classes, with $\Out_\F(E)\cong2\times\SL_2(3)$.
 % of res9x_2187_9107.txt, i.e. p9.118925, which is given the Stage 2 result of known.4); README, 13 December 17:00
 % UTC (find_known4.g: exactly one match is part of the control) and 20:40 UTC (find_known4.g and find_psu8.g run on
 % the groups left by 9107).  The match is in validation/r5c3_psu8/find_known4_9107_try1.out, a run that stopped
-% after line 452 (validation/c3gen/alt21/README.md, "The production run of 2187#9107"); at 21:27 UTC the rerun
-% (find_known4_9107.out) and the search for S_2 (find_psu8_9107.out) had no result yet.  Samples: facts 4 (last
+% after line 452 (validation/c3gen/alt21/README.md, "The production run of 2187#9107"); the rerun
+% (find_known4_9107.out) scanned all 2 067 lines by 21:43 UTC: "# lines isomorphic to known.4: [ 452 ]" (the test is
+% the Krull-Schmidt decomposition C_3 x (C3 wr C3)^2, facts 2).  The search for S_2: find_psu8_9107.out (lines
+% 1-1436, ANUPQ) and find_psu8b_9107.out (lines 1437-2067, |Aut(S)| filter, then ANUPQ).  Samples: facts 4 (last
 % bullet); validation/r4c3_425/notes.md (Lemma II.0: 13 of 13; I.2-4 first step: 12 + 60 = 72 samples, none kept;
 % second step: 60 samples, none kept); validation/r4c3_big/notes.md, "Checks" (1 539 of 1 539).  Random-U checks:
 % c3gen notes, section 3, and c3p3 notes, section 3 (0 mismatches).
 The test on $U$ must keep $S_1$ and $S_2$, and exactly one of the groups left for $\sg(3^7,9107)$ must be isomorphic
-to each.  The test, and a reference implementation which works in the group, keep $S_1$.  \red{One of the $2\,067$
-groups left for this parent is isomorphic to $S_1$; the check that it is the only one is pending (facts 2,
-13 Dec).}  This group is given the $72$ systems above.  \red{The search for $S_2$ is pending (facts 4,
+to each.  The test, and a reference implementation which works in the group, keep $S_1$.  Exactly one of the
+$2\,067$ groups left for this parent is isomorphic to $S_1$, and it is given the $72$ systems above.  \red{The search for $S_2$ is pending (facts 4,
 13 Dec)}, and Stage~2 must find the fusion system of $G$ on it: \red{?? (facts 4, 13 Dec)}.  For
 the $Z$-mover arguments and for the test on $U$ with $|Z|=3$ we know no positive control.  Instead, we ran Stage~1a
 and the tests before Stage~1b on samples of the excluded groups, and they rejected every group: $13$ groups excluded

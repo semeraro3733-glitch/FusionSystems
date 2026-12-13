@@ -1,0 +1,149 @@
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/radical_chains.g:86
+            if IsBound( FS39_KERNEL_CM ) and FS39_KERNEL_CM = true then
+                                             ^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/radical_chains.g:87
+                C2 := FS39_CentralizingPart( N, C, L[i], L[j] );
+                      ^^^^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/r3a_rule.g:86
+        r := FS39_CheapPlain( S );
+             ^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/stage1a_keep.g:80
+        if IsBound( FS39_AT_Aut ) then b := FS39_AT_Aut( a.lazyE, a.lazyC, a.l\
+azyKey, a.lazyH ); else b := AutomorphismGroupPGroup( a.lazyE ); fi;
+                                            ^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/stage1a_keep.g:143
+        if IsBound( FS39_AT_Aut ) then a := FS39_AT_Aut( E, c, key1, h1 ); els\
+e a := AutomorphismGroupPGroup( E ); fi;   # (4)
+                                            ^^^^^^^^^^^
+# PSU8 S: invariants [ 5, 3, 9, 81, 9, [ 3, 3, 3, 3, 3 ], [ 19683, 81, 9, 1 ],
+  [ 19683, 81, 9, 1 ], [ 3, 3 ] ]; 3 kinds of maximal subgroups; |Aut(S)| = 
+[ [ 2, 5 ], [ 3, 16 ] ]
+# /home/user/fusionsystems/order39/validation/c3gen/res9x_2187_9107.txt: 
+2067 lines; lines 1437 .. 2067
+Syntax warning: Unbound global variable in validation/r5c3_psu8/find_psu8b.g:4\
+9
+    PSmat := List( [ 1 .. m ], i -> [ IntChar( PSw[2][2*i-1] ) - 48, IntChar( \
+PSw[2][2*i] ) - 48 ] ) * one;
+                                               ^^^
+Syntax warning: Unbound global variable in validation/r5c3_psu8/find_psu8b.g:4\
+9
+    PSmat := List( [ 1 .. m ], i -> [ IntChar( PSw[2][2*i-1] ) - 48, IntChar( \
+PSw[2][2*i] ) - 48 ] ) * one;
+                                                                              \
+^^^
+Syntax warning: Unbound global variable in validation/r5c3_psu8/find_psu8b.g:6\
+4
+                         x -> MappedWord( x, GeneratorsOfGroup( FreeGroupOfFpG\
+roup( PTsp ) ), PSgens ) );
+                                                                              \
+      ^^^^
+Syntax warning: Unbound global variable in validation/r5c3_psu8/find_psu8b.g:6\
+4
+                         x -> MappedWord( x, GeneratorsOfGroup( FreeGroupOfFpG\
+roup( PTsp ) ), PSgens ) );
+                                                                              \
+                ^^^^^^
+# line 1437: invariants of S, |Aut| = [ [ 2, 3 ], [ 3, 14 ] ]
+# line 1438: invariants of S, |Aut| = [ [ 2, 2 ], [ 3, 14 ] ]
+# line 1439: invariants of S, |Aut| = [ [ 2, 4 ], [ 3, 15 ] ]
+# line 1440: invariants of S, |Aut| = [ [ 2, 3 ], [ 3, 15 ] ]
+# line 1441: invariants of S, |Aut| = [ [ 2, 3 ], [ 3, 15 ] ]
+# line 1442: invariants of S, |Aut| = [ [ 2, 3 ], [ 3, 14 ] ]
+# line 1443: invariants of S, |Aut| = [ [ 2, 2 ], [ 3, 14 ] ]
+# line 1444: invariants of S, |Aut| = [ [ 2, 4 ], [ 3, 14 ] ]
+# line 1445: invariants of S, |Aut| = [ [ 2, 3 ], [ 3, 14 ] ]
+# line 1446: invariants of S, |Aut| = [ [ 2, 3 ], [ 3, 14 ] ]
+# line 1447: invariants of S, |Aut| = [ [ 2, 3 ], [ 3, 14 ] ]
+# line 1448: invariants of S, |Aut| = [ [ 2, 2 ], [ 3, 14 ] ]
+# line 1449: invariants of S, |Aut| = [ [ 2, 3 ], [ 3, 15 ] ]
+# line 1450: invariants of S, |Aut| = [ [ 2, 2 ], [ 3, 15 ] ]
+# line 1451: invariants of S, |Aut| = [ [ 2, 3 ], [ 3, 14 ] ]
+# line 1452: invariants of S, |Aut| = [ [ 2, 2 ], [ 3, 14 ] ]
+# line 1453: invariants of S, |Aut| = [ [ 2, 3 ], [ 3, 14 ] ]
+# line 1454: invariants of S, |Aut| = [ [ 2, 2 ], [ 3, 14 ] ]
+# line 1455: invariants of S, |Aut| = [ [ 2, 4 ], [ 3, 15 ] ]
+# line 1456: invariants of S, |Aut| = [ [ 2, 3 ], [ 3, 15 ] ]
+# line 1457: invariants of S, |Aut| = [ [ 2, 3 ], [ 3, 15 ] ]
+# line 1458: invariants of S, |Aut| = [ [ 2, 3 ], [ 3, 14 ] ]
+# line 1459: invariants of S, |Aut| = [ [ 2, 2 ], [ 3, 14 ] ]
+# line 1460: invariants of S, |Aut| = [ [ 2, 5 ], [ 3, 14 ] ]
+# line 1461: invariants of S, |Aut| = [ [ 2, 3 ], [ 3, 14 ] ]
+# line 1462: invariants of S, |Aut| = [ [ 2, 3 ], [ 3, 15 ] ]
+# line 1463: invariants of S, |Aut| = [ [ 2, 2 ], [ 3, 15 ] ]
+# line 1464: invariants of S, |Aut| = [ [ 2, 3 ], [ 3, 15 ] ]
+# line 1465: invariants of S, |Aut| = [ [ 2, 2 ], [ 3, 15 ] ]
+# line 1466: invariants of S, |Aut| = [ [ 2, 3 ], [ 3, 15 ] ]
+# line 1467: invariants of S, |Aut| = [ [ 2, 2 ], [ 3, 15 ] ]
+# standard presentation of S computed
+# line 1468: invariants and maximal subgroups of S; isomorphic: false
+# line 1469: invariants of S, |Aut| = [ [ 2, 3 ], [ 3, 16 ] ]
+# line 1470: invariants of S, |Aut| = [ [ 2, 3 ], [ 3, 15 ] ]
+# line 1471: invariants of S, |Aut| = [ [ 2, 2 ], [ 3, 15 ] ]
+# line 1472: invariants of S, |Aut| = [ [ 2, 2 ], [ 3, 15 ] ]
+# line 1473: invariants of S, |Aut| = [ [ 2, 2 ], [ 3, 15 ] ]
+# line 1474: invariants of S, |Aut| = [ [ 2, 3 ], [ 3, 16 ] ]
+# line 1475: invariants of S, |Aut| = [ [ 2, 2 ], [ 3, 16 ] ]
+# line 1476: invariants of S, |Aut| = [ [ 2, 2 ], [ 3, 15 ] ]
+# line 1477: invariants of S, |Aut| = [ [ 2, 5 ], [ 3, 14 ] ]
+# line 1478: invariants of S, |Aut| = [ [ 2, 3 ], [ 3, 14 ] ]
+# line 1479: invariants of S, |Aut| = [ [ 2, 3 ], [ 3, 14 ] ]
+# line 1480: invariants of S, |Aut| = [ [ 2, 2 ], [ 3, 14 ] ]
+# line 1481: invariants of S, |Aut| = [ [ 2, 4 ], [ 3, 15 ] ]
+# line 1482: invariants of S, |Aut| = [ [ 2, 3 ], [ 3, 15 ] ]
+# line 1483: invariants of S, |Aut| = [ [ 2, 3 ], [ 3, 15 ] ]
+# line 1484: invariants of S, |Aut| = [ [ 2, 3 ], [ 3, 14 ] ]
+# line 1485: invariants of S, |Aut| = [ [ 2, 2 ], [ 3, 14 ] ]
+# line 1486: invariants of S, |Aut| = [ [ 2, 4 ], [ 3, 14 ] ]
+# line 1487: invariants of S, |Aut| = [ [ 2, 3 ], [ 3, 14 ] ]
+# line 1488: invariants of S, |Aut| = [ [ 2, 3 ], [ 3, 14 ] ]
+# line 1489: invariants of S, |Aut| = [ [ 2, 3 ], [ 3, 14 ] ]
+# line 1490: invariants of S, |Aut| = [ [ 2, 2 ], [ 3, 14 ] ]
+# line 1491: invariants of S, |Aut| = [ [ 2, 3 ], [ 3, 15 ] ]
+# line 1492: invariants of S, |Aut| = [ [ 2, 2 ], [ 3, 15 ] ]
+# line 1493: invariants of S, |Aut| = [ [ 2, 3 ], [ 3, 14 ] ]
+# line 1494: invariants of S, |Aut| = [ [ 2, 2 ], [ 3, 14 ] ]
+# line 1495: invariants of S, |Aut| = [ [ 2, 3 ], [ 3, 14 ] ]
+# line 1496: invariants of S, |Aut| = [ [ 2, 2 ], [ 3, 14 ] ]
+# line 1497: invariants of S, |Aut| = [ [ 2, 4 ], [ 3, 15 ] ]
+# line 1498: invariants of S, |Aut| = [ [ 2, 3 ], [ 3, 15 ] ]
+# line 1499: invariants of S, |Aut| = [ [ 2, 3 ], [ 3, 15 ] ]
+# line 1500: invariants of S, |Aut| = [ [ 2, 3 ], [ 3, 14 ] ]
+# line 1501: invariants of S, |Aut| = [ [ 2, 2 ], [ 3, 14 ] ]
+# line 1502: invariants of S, |Aut| = [ [ 2, 5 ], [ 3, 14 ] ]
+# line 1503: invariants of S, |Aut| = [ [ 2, 3 ], [ 3, 14 ] ]
+# line 1504: invariants of S, |Aut| = [ [ 2, 3 ], [ 3, 15 ] ]
+# line 1505: invariants of S, |Aut| = [ [ 2, 2 ], [ 3, 15 ] ]
+# line 1506: invariants of S, |Aut| = [ [ 2, 3 ], [ 3, 15 ] ]
+# line 1507: invariants of S, |Aut| = [ [ 2, 2 ], [ 3, 15 ] ]
+# line 1508: invariants of S, |Aut| = [ [ 2, 3 ], [ 3, 15 ] ]
+# line 1509: invariants of S, |Aut| = [ [ 2, 2 ], [ 3, 15 ] ]
+Error, failed to find any more of line (iostream dead?)
+Stack trace:
+*[1] Error( "failed to find any more of line (iostream dead?)\n" );
+   @ /opt/gapenv/lib/python3.11/site-packages/gap/lib/streams.gi:1477
+ [2] ReadAllLine( iostream, true, IS_ALL_PQ_LINE )
+   @ /opt/gapenv/lib/python3.11/site-packages/gap/pkg/anupq/lib/anupqios.gi:38\
+9
+ [3] PQ_READ_NEXT_LINE( datarec.stream )
+   @ /opt/gapenv/lib/python3.11/site-packages/gap/pkg/anupq/lib/anupqios.gi:46\
+9
+ [4] FILTER_PQ_STREAM_UNTIL_PROMPT( datarec );
+   @ /opt/gapenv/lib/python3.11/site-packages/gap/pkg/anupq/lib/anupqios.gi:64\
+0
+ [5] ToPQ( datarec, [ 0 ], [ "  #do not ", comment ] );
+   @ /opt/gapenv/lib/python3.11/site-packages/gap/pkg/anupq/lib/anupqios.gi:65\
+8
+...  at validation/r5c3_psu8/find_psu8b.g:71
+you can 'quit;' to quit to outer loop, or
+you can 'return;' to continue
+[1m[34m[0m[31m
+# (main session, 13 December 2026, 23:08 UTC) This run ended with the error above at line 1510: the line has the
+# invariants, |Aut| and maximal subgroups of S, and the pq process of its standard presentation was killed by the
+# memory limit of the machine (dmesg: 'Killed process 17123 (pq) ... anon-rss:3409404kB', 23:05 UTC).  Lines
+# 1437-1509: none isomorphic to S (line 1468 by ANUPQ, the others by |Aut|).  Lines 1510-2067 are searched by
+# find_psu8c.g (output find_psu8c_9107.out), with the standard presentation of S kept in psu8_S_sp.g.

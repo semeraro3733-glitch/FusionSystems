@@ -205,6 +205,11 @@ r5c3 (rank 5): 4 280 parents, 684 890 930 groups (byorder.out line 10).  There i
     118 473); 9125: 780 735 -> 1 283 (unit 185, offset 120 540).  Done: 23 parents, 582 870 745 groups, 12 889 U.
     Not done: 9106 (937 274, in cand9), 9108 (631 897, in cand9), 1 569 171 groups.
     582 870 745 + 1 569 171 = 584 439 916.
+  * Update, my reading at 23:05 UTC (`run9allx.log`, `enum9x_2187_<id>.log`, manifest) [final for part 8's filter]:
+    9108: 631 897 -> 1 941 (114 nodes, unit 186, offset 121 823); 9106: 937 274 -> 11 691 (m = 18, 1 920 nodes,
+    "complete in tier 1 925583", units 187-190 of at most 3 000 lines, offset 123 764).  Done: all 25 parents,
+    584 439 916 groups, 12 889 + 1 941 + 11 691 = 26 521 U.  The family p9 then has 123 764 + 11 691 = 135 455
+    groups (with the r4c3 and r3c3 residuals).
   * known.4 = Syl_3(Alt(21)) is line 452 of `res9x_2187_9107.txt` (`validation/r5c3_psu8/find_known4_9107_try1.out`:
     direct factors C_3, C3 wr C3, C3 wr C3; that first run stopped with an error after line 452, since IdGroup does
     not cover order 6561; the rerun with the fixed `find_known4.g`, `find_known4_9107.out`, scanned all 2 067 lines by
