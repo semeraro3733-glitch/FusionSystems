@@ -32,6 +32,8 @@ Read( FS39_Path( "scripts/tables27.g" ) );
 # and the like), abelian candidates C9 x 3^4 with |N_S(P) : P| = 9, and elementary abelian candidates
 # without automizer candidates in the GL_n(3) tables
 Read( FS39_Path( "scripts/e34.g" ) );
+# the SL_2(9) centre test (scripts/sl29.g, 13 December 2026; FS39_USE_SL29, see FS39_Stage2)
+Read( FS39_Path( "scripts/sl29.g" ) );
 # the tests of FS38_LayerClosures through the matrices of the layer action, before the quotient
 # Out(P)/O_3(Out(P)) (scripts/layer_matrix.g, 29 November 2026; the same results; FS39_LAYER_MATRIX)
 Read( FS39_Path( "scripts/layer_matrix.g" ) );
@@ -320,6 +322,20 @@ FS39_Stage2 := function( S, name, logfile, ckfile )
             return rec( incomplete := false, descriptions := [], data := [], time := Runtime() - t, nborel := 0, rejectedByCompleteTest := 0 );
         fi;
         cheap := pf.cheap;
+    fi;
+    # candidates excluded by the SL_2(9) centre lemma (scripts/sl29.g, validation/p9_6576/notes.md; 13 December
+    # 2026): E' <= Z(E) = 3^3, |E : Z(E)| = 3^4, anisotropic commutator pencil, |N_S(E) : E| = 9, and N_S(E)
+    # does not centralize Z(E) (or N_S(E)/E is cyclic)
+    if IsBound( FS39_USE_SL29 ) and FS39_USE_SL29 = true then
+        pf := FS39_SL29Filter( S, cheap );
+        if pf <> fail then
+            log( "# ", pf.log );
+            if pf.status = "reject" then
+                log( "# 0 fusion systems (", Runtime() - t, " ms)\nDONE" );
+                return rec( incomplete := false, descriptions := [], data := [], time := Runtime() - t, nborel := 0, rejectedByCompleteTest := 0 );
+            fi;
+            cheap := pf.cheap;
+        fi;
     fi;
     opts := rec( protoCandidates := List( cheap.cands, c -> c.E ), candidates := FS39_Stage2Candidates );
     FS_Diagnostics.incomplete := false; FS_Diagnostics.messages := [];

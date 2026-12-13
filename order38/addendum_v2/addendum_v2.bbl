@@ -23,6 +23,20 @@ John~N. Bray, Derek~F. Holt, and Colva~M. Roney-Dougal, \emph{The maximal
 N.~Blackburn, \emph{On a special class of {$p$}-groups}, Acta Math.
   \textbf{100} (1958), 45--92.
 
+\bibitem[BMO12]{BMO2012}
+Carles Broto, Jesper~M. M{\o}ller, and Bob Oliver, \emph{Equivalences between
+  fusion systems of finite groups of {L}ie type}, J. Amer. Math. Soc.
+  \textbf{25} (2012), no.~1, 1--20.
+
+\bibitem[Bre22]{CTblLib}
+Thomas Breuer, \emph{{CTblLib}, the {GAP} character table library, {V}ersion
+  1.3.3}, GAP package, 2022.
+
+\bibitem[Bur22]{GRPS39}
+David Burrell, \emph{{GRPS39}, library of the groups of order 19683, {V}ersion
+  0.0.1}, GAP package, \url{https://github.com/davidburrell/GRPS39}; data:
+  \url{https://doi.org/10.5281/zenodo.21731387}, 2022.
+
 \bibitem[CCN{\etalchar{+}}85]{ATLAS}
 J.~H. Conway, R.~T. Curtis, S.~P. Norton, R.~A. Parker, and R.~A. Wilson,
   \emph{Atlas of finite groups}, Oxford University Press, Eynsham, 1985,
@@ -82,10 +96,18 @@ Peter~B. Kleidman, \emph{The maximal subgroups of the {S}teinberg triality
   groups {${}^3D_4(q)$} and of their automorphism groups}, J. Algebra
   \textbf{115} (1988), no.~1, 182--199.
 
+\bibitem[Mal91]{Malle}
+Gunter Malle, \emph{The maximal subgroups of {${}^2F_4(q^2)$}}, J. Algebra
+  \textbf{139} (1991), no.~1, 52--69.
+
 \bibitem[NOVL04]{NewmanOBrienVaughanLee2004}
 M.~F. Newman, E.~A. O'Brien, and M.~R. Vaughan-Lee, \emph{Groups and nilpotent
   {L}ie rings whose order is the sixth power of a prime}, J. Algebra
   \textbf{278} (2004), no.~1, 383--401.
+
+\bibitem[O'B90]{OBrien1990}
+E.~A. O'Brien, \emph{The {$p$}-group generation algorithm}, J. Symbolic Comput.
+  \textbf{9} (1990), no.~5-6, 677--698.
 
 \bibitem[Oli14]{Oliver2014}
 Bob Oliver, \emph{Simple fusion systems over {$p$}-groups with abelian subgroup
@@ -117,6 +139,11 @@ Albert Ruiz and Antonio Viruel, \emph{The classification of {$p$}-local finite
 G.~C. Shephard and J.~A. Todd, \emph{Finite unitary reflection groups},
   Canadian J. Math. \textbf{6} (1954), 274--304.
 
+\bibitem[vB25]{vanBeek}
+Martin van Beek, \emph{Exotic fusion systems related to sporadic simple
+  groups}, Math. Proc. Cambridge Philos. Soc. \textbf{178} (2025), 331--384,
+  check pages; doi:10.1017/S030500412500009X.
+
 \bibitem[VLE]{sglppow}
 Michael Vaughan-Lee and Bettina Eick, \emph{{SglPPow}, database of groups of
   prime-power order for some prime-powers, {V}ersion 2.6}, GAP package.
@@ -125,5 +152,12 @@ Michael Vaughan-Lee and Bettina Eick, \emph{{SglPPow}, database of groups of
 A.~J. Weir, \emph{Sylow {$p$}-subgroups of the classical groups over finite
   fields with characteristic prime to {$p$}}, Proc. Amer. Math. Soc. \textbf{6}
   (1955), 529--533.
+
+\bibitem[WWT{\etalchar{+}}]{ATLASv3}
+R.~A. Wilson, P.~Walsh, J.~Tripp, I.~Suleiman, R.~A. Parker, S.~P. Norton,
+  S.~Nickerson, S.~Linton, J.~Bray, and R.~Abbott, \emph{{ATLAS} of {F}inite
+  {G}roup {R}epresentations, {V}ersion 3},
+  \url{https://brauer.maths.qmul.ac.uk/Atlas/v3/}; accessed with the GAP
+  package {AtlasRep}, {V}ersion 2.1.1, by T. Breuer et al.
 
 \end{thebibliography}
