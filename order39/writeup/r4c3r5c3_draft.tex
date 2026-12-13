@@ -1,0 +1,219 @@
+% DRAFT (13 December 2026): the families r4c3 and r5c3 (groups of order 3^9 and 3-class 3 with d(S) = 4 or 5) for
+% Section s:3^9 of the addendum: the partition by parent, the reductions applied before Stages 1a, 1b and 2, the
+% positive controls, and the results so far.  Meant to replace scope39_draft.tex (Subsection 3^9.notcovered) at the
+% end of the campaign; it is not yet in the list of build_addendum.py, which turns \subsubsection into \subsection
+% and drops full-line comments.
+% Conventions: \red{value (facts N, 13 Dec)} is a snapshot of a running computation, marked [changing] in the facts
+% file, with the section of the facts file it comes from ("facts intro" = the paragraph before its section 0);
+% \red{??} is not known yet.  Every number in black is [final] in the facts file, or a sum of [final] numbers (noted
+% where it occurs).  \red is defined in the preamble of addendum_v2_working.tex.
+% Sources: writeup/r4c3r5c3_facts.md (compiled 13 December 2026, 16:40-17:25 UTC, with updates to 21:25 UTC) and the
+% files it cites: validation/c3plan/byorder.out; data/stage1a/r4c3_units.txt; validation/r4c3_425/notes.md;
+% validation/r4c3_big/notes.md; validation/c3gen/notes.md; validation/c3p3/notes.md;
+% validation/c3gen/alt21/README.md; validation/r3c4_systems/README.md and realize_field_only_psu8.out;
+% validation/r5c3_psu8/id.out, id2.out, id3.out, find_known4_9107_try1.out; validation/q425_trivial_borel/notes.md;
+% README.md (section "Method" and the log of 13 December 2026).
+\subsubsection{The families r4c3 and r5c3}\label{3^9.r4c3r5c3}
+% Facts 0 and 1; byorder.out lines 6 and 10.
+The families r4c3 and r5c3 of Table~\ref{t:3^9scope} consist of the $933\,880\,326$ groups $S$ of order $3^9$ and
+$3$-class $3$ with $d(S)=4$ ($248\,989\,396$ groups) or $d(S)=5$ ($684\,890\,930$ groups).  Let $Z=P_2(S)$ be the last
+non-trivial term of the lower exponent-$3$ central series.  It is elementary abelian, central and characteristic,
+and it lies in every essential subgroup of a saturated fusion system on $S$, as these are centric.  The parent
+$Q=S/Z$ has $3$-class $2$ and order $3^6$, $3^7$ or $3^8$, so $|Z|=27$, $9$ or $3$.  In the $p$-group generation
+algorithm \cite{OBrien1990}, $S=Q^*/U$, where $Q^*$ is the $3$-covering group of $Q$, $M\le Z(Q^*)$ its multiplicator
+(written additively), $N\le M$ its nucleus, and $U$ an allowable subgroup: $U+N=M$ and $|M:U|=|Z|$.  Two such groups
+are isomorphic if and only if their subgroups $U$ lie in one orbit of the group $G_M$ induced by $\Aut(Q)$ on $M$.
+
+% Facts 1.  Part 1 = Stage 1a units 1-447 of r4c3: unit 1 starts at r4c3.246982342 and unit 448 at r4c3.248323342
+% (data/stage1a/r4c3_units.txt, lines 1 and 448); 447 x 3000 = 1 341 000.  9 973 + 7 220 = 17 192 + 1 (parent
+% 6561#274983).  21 759 = 17 479 + 4 280 (byorder.out lines 6 and 10).
+Table~\ref{t:r4c3r5c3} divides the two families into eight parts by the parent.  Part~1 consists of the groups
+r4c3.$i$ with $246\,982\,342\le i\le 248\,323\,341$, and part~2 of the other descendants of parents of order $3^8$ in
+r4c3.  Parts~1 and~3 went to the computation directly.  The other parts were first reduced by the arguments below,
+which work with $U$ rather than $S$; the table gives what they leave.
+
+% Facts 1 and 2.  Left: part 4, 425 047 - 91 890 - 74 237 = 258 920 (facts 2, part 4 (b)); part 5, facts 2, part 5
+% (b); part 6, 105 154 is "[final, apart from reruns]" (facts 2, part 6 (b); the reruns of c3gen notes, section 5,
+% can only lower it).  Parts 2, 7: table of README.md, 17:12 UTC.  Part 8: the update of 21:25 UTC in facts 2
+% (23 of the 25 parents done, 582 870 745 groups; 9106 and 9108 not done); it was 6 869 from 16 parents at 16:58 UTC
+% and 9 539 from 21 parents at 20:40 UTC.
+\begin{table}[ht]
+\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\caption{The parts of r4c3 and r5c3, with $3^n\#k=\sg(3^n,k)$.  The last column gives the number of groups left
+for the computation.  The parent $3^8\#274983$ has descendants in parts~1 and~2.}\label{t:r4c3r5c3}
+\begin{tabular}{|c|c|l|c|r|l|r|}
+\hline
+part & $d(S)$ & parents $Q$ & $|Z|$ & groups & reduction & left \\ \hline
+$1$ & $4$ & $9\,973$ of order $3^8$ & $3$ & $1\,341\,000$ & none & $1\,341\,000$ \\
+$2$ & $4$ & $7\,220$ of order $3^8$ & $3$ & $666\,055$ & tests on $U$ & \red{$1\,409$ (facts 2, 13 Dec)} \\
+$3$ & $4$ & $3^6\#416$, $3^6\#419$ & $27$ & $287\,791$ & none & $287\,791$ \\
+$4$ & $4$ & $3^6\#425$ & $27$ & $117\,484\,863$ & $Z$-movers & $258\,920$ \\
+$5$ & $4$ & $3^6\#k$, $k=440,453,469$ & $27$ & $60\,557\,120$ & $Z$-movers, $\Aut(S)$ & $15\,695$ \\
+$6$ & $4$ & $281$ of order $3^7$ & $9$ & $68\,652\,567$ & tests on $U$ & $105\,154$ \\
+$7$ & $5$ & $4\,255$ of order $3^8$ & $3$ & $100\,451\,014$ & tests on $U$ & \red{$854$ (facts 2, 13 Dec)} \\
+$8$ & $5$ & $25$ of order $3^7$ & $9$ & $584\,439\,916$ & tests on $U$ & \red{$12\,889$ (facts 2, 13 Dec)} \\ \hline
+all & & $21\,759$ & & $933\,880\,326$ & & \red{??} \\ \hline
+\end{tabular}
+\end{table}
+
+% README.md, section "Method" (Stage 1a = FS38_Cheap, Stage 1b, Stage 2); facts 0.  Orbit ladders: facts 0;
+% validation/r4c3_425/notes.md ("Orbit ladder", "Enumeration"); validation/r4c3_big/notes.md (introduction, "Ladder,
+% enumeration and units"); validation/c3gen/notes.md (files, section 4.2); validation/c3p3/notes.md (sections 3, 4).
+% For parts 2, 7 and 8 the count is checked parent by parent: a parent counts as done only with COUNT OK.
+The computation described in the introduction has three stages: the elementary criteria (Stage~1a), the tests which
+use $\Aut(S)$ (Stage~1b, after cheaper tests on the candidates for essential subgroups), and the enumeration of the
+fusion systems (Stage~2).  The reductions treat one group in each isomorphism class.  For each parent, the
+$G_M$-orbits on the subgroups $U$ are computed level by level, with their stabilizers, and one representative of each
+orbit on the last level is tested.  For every parent the number of orbits agrees with its number of descendants in
+GRPS39 \cite{GRPS39}.
+
+% validation/r4c3_425/notes.md, section "Z-movers: the case list behind the filter (8 December 2026)", paragraph
+% "Lemmas" (Lemma Z, Lemma Mov, with proofs); facts 3.1.
+\textit{$Z$-movers.}  Let $\F$ be a saturated fusion system on $S$.  A fully normalized $\F$-essential subgroup $E$ is
+a \emph{$Z$-mover} if $O^{3'}(\Aut_\F(E))$ does not normalize $Z$.
+
+\begin{Lem}\label{l:zmover}
+Let $\F$ be a saturated fusion system on $S$.
+\begin{itemize}
+\item[(a)] If $O_3(\F)=1$, then $\F$ has a $Z$-mover.
+\item[(b)] Let $E$ be fully normalized and $\F$-essential, and let $1=X_0\le X_1\le\dots\le X_k$ be characteristic
+subgroups of $E$ with $Z\le X_k$ and $[X_i,N_S(E)]\le X_{i-1}$ for $1\le i\le k$.  Then $O^{3'}(\Aut_\F(E))$
+centralizes $Z$, so $E$ is not a $Z$-mover.
+\end{itemize}
+\end{Lem}
+
+\begin{proof}
+(a) $\F$ is generated by $\Aut_\F(S)$ and the groups $O^{3'}(\Aut_\F(E))$ with $E$ fully normalized and essential
+\cite[Theorem~I.3.5]{AschbacherKessarOliver2011}.  These $E$ contain $Z$, and $\Aut_\F(S)$ normalizes $Z$.  So if there
+is no $Z$-mover, $Z$ is normal in $\F$.  (b) The elements of the image of $\Aut_\F(E)$ in $\Aut(X_k)$ which act
+trivially on every factor $X_i/X_{i-1}$ form a normal $3$-subgroup.  It contains the image of the Sylow $3$-subgroup
+$\Aut_S(E)$, so it equals this image and contains that of $O^{3'}(\Aut_\F(E))$.  As $\Aut_S(E)$ centralizes
+$Z\le Z(S)$, so does $O^{3'}(\Aut_\F(E))$.
+\end{proof}
+
+% validation/r4c3_425/notes.md: "State of the reduction (8 December 2026, 01:35 UTC)" (filter, versions 1 and 2,
+% enumeration: 117 484 863 orbits, 425 047 survivors), "Z-movers" (case list, G1, Conclusion);
+% validation/r4c3_big/notes.md: "The configurations of a Z-mover", "The rules", "The tested configurations
+% (filt39.h)", cases39.g: "no configuration left open".  Facts 2, parts 4 and 5; facts 3.1.  For 729#425 the case
+% list was written out by hand; writing it up found a gap in test II.2(ii), fixed in version 2 of the filter, and the
+% rerun gave the same 425 047 survivors.
+\textit{Parts~4 and~5.}  Here $Q=\sg(3^6,k)$ with $k\in\{425,440,453,469\}$.  For each $Q$ we listed the possible
+$Z$-movers in terms of the parameters of $S$, and derived necessary conditions for them from
+Lemma~\ref{l:zmover}(b), Henke's theorem \cite[Theorem~5.6]{Henke2010} (in the form of \cite[Lemma~2.41]{vanBeek2022}),
+the list of groups with a strongly $3$-embedded subgroup and elementary arguments.  By Lemma~\ref{l:zmover}(a), a
+group in which no possible $Z$-mover satisfies them supports no saturated fusion system with $O_3(\F)=1$.  For
+$k\ne425$ a program checks that the case analysis is complete; for $k=425$ it assumes $C_S(R)=R$ for the preimage $R$
+of $Z(Q)$, and other groups are kept.
+
+% Lemma II.0 and its general form: validation/r4c3_425/notes.md, "State of the reduction", bullet "Lemma II.0"
+% (proof there, with Lemma 1 of the section "Lemmas on essential subgroups"); facts 3.2.  91 890 = mask 2.
+% The two further arguments: same notes, "Refinement of I.2-4 (9 December 2026; i24/)" (28 743 groups; pattern32.g)
+% and "Refinement of I.2-4, second step" (transvection lemma; Henke; i24/refl.g over all 8748 reflections; 45 494
+% groups); 28 743 + 45 494 = 74 237; facts 2, part 4 (b), and 3.2.
+For $k=425$ the conditions leave $425\,047$ of the $117\,484\,863$ groups.  In $91\,890$ of them the only possible
+$Z$-mover is $R$, which is abelian, normal and self-centralizing, with $S/R$ elementary abelian of order $27$.  Such an
+$R$ is not essential: otherwise $O^{3'}(\Aut_\F(R))\cong\SL_2(27)$ acts on $R$ as on its natural module, its central
+involution gives $H^2(\Aut_\F(R),R)=0$, the model of $N_\F(R)$ splits, and $S\cong\mathrm{UT}_3(27)$, which has
+$3$-class $2$.  Two further arguments, one with Henke's theorem and a computer check, show that certain subgroups of
+order $3^7$ of the preimage of the abelian maximal subgroup of $Q$ are not essential.  They exclude $74\,237$ more
+groups, and $258\,920$ are left.
+
+% validation/r4c3_big/notes.md: introduction (table of 8 December, 06:30 UTC), "Lemmas" (Lemma U, with proof),
+% "#440 orbit 2: no group survives", "Aut(S) a 3-group: Lemmas N, P and T469" ((A0), (A1), Lemmas N, P, T469,
+% #440 M4 (alpha)/(beta); "M1 (#453 orbit 1, bit 4) is not covered"), "Counts" (657 = q453 groups with 3'-part 1,
+% all with the M1 bit 4).  The autpgrp check: same notes, after "Counts": 111 505 lines, "no difference (checked
+% 13 December 2026)"; the facts file (5, open point 2) predates that entry.
+For $k\in\{440,453,469\}$ the conditions leave $134\,209$ of the $60\,557\,120$ groups.  If $E$ is an essential
+elementary abelian normal subgroup of order $3^6$ with $C_S(E)=E$ and $S/E\cong3^{1+2}_+$, then
+$O^{3'}(\Aut_\F(E))$ involves $\mathrm{U}_3(3)$, and one shows that $|C_E(S)|=9$.  As $Z\le C_E(S)$ has order $27$,
+this excludes $22\,704$ of the $134\,209$ groups, all descendants of $\sg(3^6,440)$.  If $\Aut(S)$ is a $3$-group,
+then $\Aut_\F(S)=\Inn(S)$, and $\Aut_S(R)$ is self-normalizing in $\Aut_\F(R)$ for every normal subgroup $R$ of $S$.
+Further lemmas based on these facts exclude $95\,810$ groups: every remaining group with $\Aut(S)$ a $3$-group except
+$657$ descendants of $\sg(3^6,453)$, in which one configuration is not covered.  So $15\,695$ groups are left:
+$1\,318$, $11\,293$ and $3\,084$ for $k=469$, $453$ and $440$.  AutPGrp \cite{autpgrp} confirms the values of
+$|\Aut(S)|_{3'}$ from the orbit computation.
+
+% Lemma R3Z: validation/c3gen/notes.md, section 1 (statement; candidates 1.1; necessary conditions 1.2; proof by
+% descending induction 1.3; certificates 1.4) and section 2 (tier 1: X1, X1i, GC, GCo, X2 (McLaughlin), kO1F, QF,
+% A5, GLT); codimension 1: validation/c3p3/notes.md, section 1 ("Lemma R3Z (c3gen 1) holds as stated").  Facts 3.4.
+% 2187#9131: c3gen notes, section 5; facts 2, part 8 (done list).  Not printed, for space: the criteria added to
+% Stage 2 for these families (facts 3.5, 3.6): the transvection rule (validation/incomplete_r4c3/README.md), the
+% SL_2(9) lemma (validation/p9_6576/notes.md) and the hyperfocal bound (validation/q425_trivial_borel/notes.md), which
+% decides Aut_F(S) = Inn(S) for q425.201465 and q425.201784.
+\textit{Parts~2, 6, 7 and~8.}  Here a test on $U$ shows for most groups that $Z$ is normal in every saturated fusion
+system on $S$.  It takes the candidates $E_0$ for essential subgroups from Gautam's theorem
+\cite[Theorem~3.6]{Gautam}, for a series of normal subgroups of $S$ through $[S,S]\cap Z$.  Each candidate must fail a
+necessary condition for being essential, such as $|E_0:\Phi(E_0)|\ge|N_S(E_0):E_0|^2$ \cite[Proposition~4.8]{PS}, or
+have a certificate that $\Aut_\F(E)$ normalizes $Z$ for every fully normalized essential subgroup $E$ which is
+$\F$-conjugate to $E_0$.  Examples of certificates are: $Z$ is characteristic in $E_0$; or $E_0$ has a series as in
+Lemma~\ref{l:zmover}(b).  Others use Henke's theorem, McLaughlin's theorem \cite{McLaughlin1967} and $|\Aut(S)|$.  If
+all candidates are dealt with, $Z$ is normal in $\F$, by a descending induction on the order of the subgroups with
+the Alperin--Goldschmidt theorem.  For instance, the test leaves $777$ of the $328\,132\,998$ descendants of
+$\sg(3^7,9131)$, the parent with the most descendants.
+
+% Facts 4.  S_1 = known.4: validation/c3gen/alt21/README.md (S/P_2(S) = 2187#9107, written there as S/P_3(S), the
+% index of GAP's PCentralSeries; reference implementation r3zlib.g: verdict FAIL, S kept; tier 1 on the U of S:
+% "T1=false;R3Z=false", ord3p = 64, mismatches 0).  Stage 2 on known.4: README, 13 December 15:05 UTC (72 systems;
+% |Out_F(S)| = 8, 16, 32, 64 for 15, 40, 15, 2; essential subgroups of order 3^7 or 3^8).  Alt(21), Sym(21): facts 4
+% and 6 (identification running, validation/known4_ident/).
+% S_2: validation/r3c4_systems/README.md, lines 78-81, and realize_field_only_psu8.out (G/(L x L) = S3, saturated,
+% O_3(F) = 1, O^3(F) = F, |Out_F(S)| = 8 (D8), three F-classes of two S-classes of essential subgroups of order 3^7 with
+% Out_F(E) = C2 x SL(2,3)); validation/r5c3_psu8/id.out (rank 5, 3-class 3, |Z(S)| = 9, |P_2(S)| = 9), id3.out
+% (invariants among the 25 parents of part 8: only 9107), id2.out (IsIsomorphicPGroup: true).
+\textit{Positive controls.}  Two groups in part~8 are known to support saturated fusion systems with $O_3(\F)=1$ and
+$O^3(\F)=\F$, and for both $S/Z\cong\sg(3^7,9107)$ (for the second, this was found by comparing invariants with the
+$25$ parents of part~8 and by an isomorphism test).  The first is $S_1=(C_3\wr C_3)^2\times C_3$, a Sylow
+$3$-subgroup of $\Alt(21)$.  Stage~2, applied to $S_1$ directly, finds $72$ such systems; \red{among them are the
+fusion systems of $\Alt(21)$ and $\Sym(21)$ (facts 4, 6, 13 Dec)}.  The second is the Sylow $3$-subgroup $S_2$ of
+$G=(L\times L)\langle\sigma,t\rangle$, where $L=\PSU_3(8)$, $\varphi$ and $t$ are as in Section~\ref{3^9.r3c4}, and
+$\sigma=(\varphi,\varphi^{-1})$; here $G/(L\times L)\cong\Sym(3)$, and $Z(S_2)=Z$ has order $9$.  The fusion system of
+$G$ on $S_2$ has $O_3(\F)=1$, $O^3(\F)=\F$, $|\Out_\F(S_2)|=8$, and three $\F$-classes of essential subgroups $E$ of
+order $3^7$, each of two $S_2$-classes, with $\Out_\F(E)\cong2\times\SL_2(3)$.
+
+% Facts 4, and facts 2 (part 8, update of 21:25 UTC: 2187#9107 done, 2 067 left, p9 unit 184; known.4 is line 452
+% of res9x_2187_9107.txt, i.e. p9.118925, which is given the Stage 2 result of known.4); README, 13 December 17:00
+% UTC (find_known4.g: exactly one match is part of the control) and 20:40 UTC (find_known4.g and find_psu8.g run on
+% the groups left by 9107).  The match is in validation/r5c3_psu8/find_known4_9107_try1.out, a run that stopped
+% after line 452 (validation/c3gen/alt21/README.md, "The production run of 2187#9107"); at 21:27 UTC the rerun
+% (find_known4_9107.out) and the search for S_2 (find_psu8_9107.out) had no result yet.  Samples: facts 4 (last
+% bullet); validation/r4c3_425/notes.md (Lemma II.0: 13 of 13; I.2-4 first step: 12 + 60 = 72 samples, none kept;
+% second step: 60 samples, none kept); validation/r4c3_big/notes.md, "Checks" (1 539 of 1 539).  Random-U checks:
+% c3gen notes, section 3, and c3p3 notes, section 3 (0 mismatches).
+The test on $U$ must keep $S_1$ and $S_2$, and exactly one of the groups left for $\sg(3^7,9107)$ must be isomorphic
+to each.  The test, and a reference implementation which works in the group, keep $S_1$.  \red{One of the $2\,067$
+groups left for this parent is isomorphic to $S_1$; the check that it is the only one is pending (facts 2,
+13 Dec).}  This group is given the $72$ systems above.  \red{The search for $S_2$ is pending (facts 4,
+13 Dec)}, and Stage~2 must find the fusion system of $G$ on it: \red{?? (facts 4, 13 Dec)}.  For
+the $Z$-mover arguments and for the test on $U$ with $|Z|=3$ we know no positive control.  Instead, we ran Stage~1a
+and the tests before Stage~1b on samples of the excluded groups, and they rejected every group: $13$ groups excluded
+through $R$, $72$ and $60$ excluded by the two further arguments, and $1\,539$ excluded by the conditions for
+$k\ne425$.  For random $U$, the test on $U$ was compared with a reference implementation on $S$, and never
+contradicted it.
+
+% Facts 2.  Part 1: units 1-223 (README, 13 December 15:05 UTC): 54 908 Stage 1a survivors, 90 Stage 1b survivors,
+% 0 systems; units 224-447 (README, 9 December 06:50 UTC; data/helpers/r4c3.txt): 22 337 Stage 1a survivors, 0 Stage
+% 1b survivors (all [final]); 77 245 = 54 908 + 22 337.  The two INCOMPLETE groups r4c3.246994975 and
+% r4c3.246995025: 0 systems (transvection rule).  Part 3: no Stage 1a survivor [final].  q440: [final].  The
+% snapshots are from the progress table of README.md, 13 December 2026, 17:12 UTC; the 333 157 groups of q425 include
+% the 74 237 that the units reject without computing them.  The last sentence: facts intro (no systems in the table
+% of 17:12 UTC) and facts 2 (part 8, 21:25 UTC: p9.118925, the group isomorphic to S_1, has the 72 systems).
+\textit{Results.}  Parts~1 and~3 and the descendants of $\sg(3^6,440)$ are finished, and none of their groups
+supports a saturated fusion system $\F$ with $O_3(\F)=1$ and $O^3(\F)=\F$.  In part~1, $77\,245$ groups survive
+Stage~1a, $90$ survive Stage~1b, and Stage~2 finds no system on them; in part~3 none survives Stage~1a.  Of the
+$3\,084$ groups left from $\sg(3^6,440)$, $493$ survive Stage~1a and none survives Stage~1b.  The other computations
+were still running on 13 December 2026; we give the survivors of each stage among the groups it had treated.
+\begin{itemize}
+\item Part~4: \red{Stage~1a: $12\,272$ of $177\,157$ (of the $333\,157$ groups left after the argument for $R$);
+Stage~1b: $1\,770$ of $10\,121$; Stage~2: no system on $1\,677$ (facts 2, 13 Dec)}.
+\item Part~5, $k=469$: \red{Stage~1a: $1\,318$ of $1\,318$; Stage~1b: $136$ of $707$; Stage~2: no system on $122$
+(facts 2, 13 Dec)}.  For $k=453$: \red{Stage~1a: $7\,543$ of $11\,096$; Stage~1b: $181$ of $2\,191$; Stage~2: no
+system on $177$ (facts 2, 13 Dec)}.
+\item Parts~6 and~8, with $3\,780$ groups of r3c3: \red{Stage~1a: $28\,612$ of $92\,283$; Stage~1b: $105$ of
+$4\,174$; Stage~2: no system on $105$ (facts 2, 13 Dec)}.
+\item Parts~2 and~7: \red{Stage~1a: $345$ of $2\,139$; Stage~1b: $0$ of $345$ (facts 2, 13 Dec)}.
+\end{itemize}
+\red{Apart from the group isomorphic to $S_1$, no group has been found so far to support such a system (facts intro,
+2, 13 Dec).}  \red{??: the groups with such systems, and their numbers.}
+% TODO at the end of the campaign: replace every \red{}; add the groups with systems to Theorem Thmp^9
+% (results39_draft.tex) and Table t:3^9groups (parents39_draft.tex); update the scope sentence and the paragraph on
+% the computation in intro39_draft.tex; add this file to build_addendum.py in place of scope39_draft.tex.

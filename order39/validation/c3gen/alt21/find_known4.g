@@ -16,9 +16,14 @@ if not IsBound( INFILE ) then INFILE := FS39_Path( "validation/c3gen/res9x_2187_
 if not IsBound( ANUPQISO ) then ANUPQISO := false; fi;
 LoadPackage( "anupq", false );
 K4 := Image( IsomorphismPcGroup( SylowSubgroup( AlternatingGroup( 21 ), 3 ) ) );
+FS39_K4Id := function( F )
+    if IdGroupsAvailable( Size( F ) ) then return IdGroup( F ); fi;
+    return [ Size( F ), 0 ];
+end;
 K4factors := function( G )
     local df;
-    df := List( DirectFactorsOfGroup( G ), IdGroup );
+    # IdGroup only where the library has it (a factor of order 6561 or more has no id; such a T is not known.4)
+    df := List( DirectFactorsOfGroup( G ), F -> FS39_K4Id( F ) );
     Sort( df );
     return df;
 end;

@@ -1,0 +1,16 @@
+FS39-REPORT v1 p9 seq=5 since=4 helper=A 2026-12-13T20:22Z
+B 34 78 9d1f58bda72ab54d 30310-30313,30327,30331,30616,30618,30626,30629,30630,30633,30634,30636,30639,30641,30643-30648,30723-30727,30748-30752,30780,30783,30786,30789,30792,30795,30798,30801,30804,30807,30812-30822,30857
+B 36 7 82ee71b7e348a351 all
+S 36 all:0
+B 39 438 c0ab837654f5bd24 31412,31418,31421,31427,31442,31466
+S 39 all:0
+B 40 10 68ae13d57b4cc68e all
+S 40 all:0
+B 44 276 c9fc8f079244c116 32713-32716,32720,32721,32725,32729,32732,32734,32736,32739,32758,32760,32769,32771,32848,32857,32865,32878,32879,32881-32883,32894-32896,32898-32900,32902-32904,32906-32908,32910,32911,32926,32927,32934,32935,32942,32943,32958,32959,32966,32967,32974,33002,33003,33021,33031,33032,33050,33060,33061,33079,33215,33221,33226,33229,33235,33240,33243,33249,33254,33284,33293
+S 44 all:0
+P Sent at the periodic check of 20:20 UTC because units completed Stage 1b (your note of 20:15 UTC). data/stage1b/p9.txt was merged from the part files at 20:22:38 UTC, as for report 4 (from 7844 to 8628 lines; the 784 new lines: 507 survive, 277 reject, 0 error).
+P S 44 includes p9.33061;0;156768; (see the note in report 4). B 34 has no S yet: 7 of its 54 Stage 1b survivors have no Stage 2 result. 30634, 30636 and 30639 were cut by TB; 30641, 30807, 30812 and 30813 ended at the memory limit in the Borel loop. They follow your plan of 20:15 UTC (the Stage 2 step at 3g, then -o 8g one at a time, then a handover).
+P Since report 4, 34830 and 34832 (u53) ended the same way as 34831: the -o 4g limit in the Borel loop, with |Out(P)| = 23803114844160 through degree 3240 and 311 classes of automizer candidates for a class of order 729 (149 and 19 Borels). So 7 groups have early ends now: 30641, 30807, 30812, 30813, 34830, 34831, 34832.
+P State at 20:23 UTC: Stage 1b backlog 17127 (13215 of them in 2187#6576, not reached yet). 1075 Stage 1b survivors have a result, none with k above 0; INCOMPLETE only 29515 and 29516, kept as they are. logs/stage2_unfinished.txt is empty. About 810 Stage 1b lines per hour since 19:25 UTC (workers in u53 and u58).
+P Pipeline: claude/order39-remaining is at 1476a750 (PR 459). c9e5.g and its hook in tables27.g (off by default) were not taken, since 29515 and 29516 stay as they are. stage2.g here is unchanged (md5 34f84373).
+END p9 seq=5 lines=15 sha=f42516e35e6ad362

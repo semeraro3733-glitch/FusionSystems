@@ -1,0 +1,3 @@
+2187#9107: m = 17, n = 4, F = 10, KER3 = 1, K3P = 1, 318 nodes, expected 1273495 orbits
+2187#9107 nodes 1..318: orbits 1273495, points mod T 18777582, aut3 925684, det 1 on Z (not aut3) 314567, A_Z known 1273495 (no reflection 1240255); tested 1273495 (aut3 925684): complete in tier 1 1271428, residual 2067 (aut3 0), 318.9 distinct candidates per U (263.2 repeats), 195.4 us per U; reasons Udrop 92741841 Ucert 14158177 rk 15899475 kPhi 185217125 kO1 2762648 O1Z 12902107 verb 436381 verbO 365682 iiiO 54683 iiiV 294960 Mov1 74402 GC3 40 GC3t 2 X1i 7129 X1ia 41334 GCo 75248273 X2d 2232 X2n 1236 X1ib 4014 X2e 396 X2m 508 kO1F 3426811 kQ 2177416 X1F 207489 kQn 458 GLT 44958 res 3710 (248.8 s)
+COUNT OK: all 318 nodes, 1273495 orbits, expected 1273495

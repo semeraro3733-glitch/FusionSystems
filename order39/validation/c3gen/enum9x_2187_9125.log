@@ -1,1 +1,3 @@
 2187#9125: m = 15, n = 2, F = 16, KER3 = 1, K3P = 1, 52 nodes, expected 780735 orbits
+2187#9125 nodes 1..52: orbits 780735, points mod T 248714388, aut3 719457, det 1 on Z (not aut3) 53424, A_Z known 780735 (no reflection 772881); tested 780735 (aut3 719457): complete in tier 1 779452, residual 1283 (aut3 0), 75.1 distinct candidates per U (174.0 repeats), 435.6 us per U; reasons Udrop 3121660 Ucert 2771082 kPhi 14992487 kO1 299569 verb 73340 iiiV 8373 Mov1 385032 GC3t 922 X1i 900 X1ia 2998 GCo 31133281 X2c 27006 X2d 2538 X1ib 575 X2e 864 X2m 534 kO1F 1788 kQ 5754168 X1F 31637 GLT 27 res 2130 (340.1 s)
+COUNT OK: all 52 nodes, 780735 orbits, expected 780735
