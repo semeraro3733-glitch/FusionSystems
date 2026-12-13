@@ -195,6 +195,14 @@ r5c3 (rank 5): 4 280 parents, 684 890 930 groups (byorder.out line 10).  There i
     2 200 644 -> 418 (unit 181); 9117: 2 181 423 -> 922 (unit 182); 9110: 2 140 869 -> 330 (unit 183).  Done: 21
     parents, 580 816 515 groups, 9 539 U.  Not done: 9106, 9107, 9108, 9125, 3 623 401 groups.
     580 816 515 + 3 623 401 = 584 439 916.
+  * Update, my reading at 21:25 UTC (`run9allx.log`, manifest): 9107: 1 273 495 -> 2 067 (unit 184, offset
+    118 473); 9125: 780 735 -> 1 283 (unit 185, offset 120 540).  Done: 23 parents, 582 870 745 groups, 12 889 U.
+    Not done: 9106 (937 274, in cand9), 9108 (631 897, in cand9), 1 569 171 groups.
+    582 870 745 + 1 569 171 = 584 439 916.
+  * known.4 = Syl_3(Alt(21)) is line 452 of `res9x_2187_9107.txt` (`validation/r5c3_psu8/find_known4_9107.out`:
+    direct factors C_3, C3 wr C3, C3 wr C3), so it is p9.118925; `logs/stage2_p9.118925_result.log` is the known.4
+    result (72 systems) with the label changed (`validation/c3gen/alt21/README.md`).  The candidate data of the
+    production run of 9107 has the md5 of the positive-control run (b6dba89286b37f2937e87a6c81b00199).
 * Special parents: 2187#9131, `enum9` in 8 chunks, COUNT OK, 777 U = p9 unit 173 (c3gen notes, section 5; README,
   9 December 06:45 UTC).  2187#9135: "98 929 998 orbits in 12 934 s, residual 0, so no groups for Stage 1a" (README,
   9 December 08:25 UTC).  2187#9093: "The descendant computation of ANUPQ fails (its subspace table is too large), so

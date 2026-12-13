@@ -22,8 +22,8 @@ PSfound := [];
 for PSidx in [ 1 .. Length( PSlines ) ] do
     PSw := SplitString( PSlines[PSidx], " " );
     if PSw[1] <> "R" or Length( PSw[2] ) <> 2 * m then Error( "find_psu8.g: bad line ", PSidx ); fi;
-    PSP := List( [ 1 .. m ], i -> [ IntChar( PSw[2][2*i-1] ) - 48, IntChar( PSw[2][2*i] ) - 48 ] ) * one;
-    PST := PcGroupCode( CodePcGroup( MakeS9( PSP ) ), 3^9 );
+    PSmat := List( [ 1 .. m ], i -> [ IntChar( PSw[2][2*i-1] ) - 48, IntChar( PSw[2][2*i] ) - 48 ] ) * one;
+    PST := PcGroupCode( CodePcGroup( MakeS9( PSmat ) ), 3^9 );
     if PSinv( PST ) = PSi then
         PSiso := IsIsomorphicPGroup( PST, PS );
         Print( "# line ", PSidx, ": invariants of S; isomorphic: ", PSiso, "\n" );

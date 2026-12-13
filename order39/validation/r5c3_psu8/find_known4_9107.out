@@ -1,0 +1,110 @@
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/radical_chains.g:86
+            if IsBound( FS39_KERNEL_CM ) and FS39_KERNEL_CM = true then
+                                             ^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/radical_chains.g:87
+                C2 := FS39_CentralizingPart( N, C, L[i], L[j] );
+                      ^^^^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/r3a_rule.g:86
+        r := FS39_CheapPlain( S );
+             ^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/stage1a_keep.g:80
+        if IsBound( FS39_AT_Aut ) then b := FS39_AT_Aut( a.lazyE, a.lazyC, a.l\
+azyKey, a.lazyH ); else b := AutomorphismGroupPGroup( a.lazyE ); fi;
+                                            ^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/stage1a_keep.g:143
+        if IsBound( FS39_AT_Aut ) then a := FS39_AT_Aut( E, c, key1, h1 ); els\
+e a := AutomorphismGroupPGroup( E ); fi;   # (4)
+                                            ^^^^^^^^^^^
+# known.4: direct factors [ [ 3, 1 ], [ 81, 7 ], [ 81, 7 ] ]
+# known.4: order 19683, invariants [ 5, 3, 27, 81, 9, [ 3, 3, 3, 3, 3 ], 
+  [ 19683, 81, 9, 1 ], [ 19683, 81, 9, 1 ], [ 3, 3, 3 ] ]
+# /home/user/fusionsystems/order39/validation/c3gen/res9x_2187_9107.txt: 
+2067 lines
+Syntax warning: Unbound global variable in validation/c3gen/alt21/find_known4.\
+g:44
+    K4P := List( [ 1 .. m ], i -> [ IntChar( K4w[2][2*i-1] ) - 48, IntChar( K4\
+w[2][2*i] ) - 48 ] ) * one;
+                                             ^^^
+Syntax warning: Unbound global variable in validation/c3gen/alt21/find_known4.\
+g:44
+    K4P := List( [ 1 .. m ], i -> [ IntChar( K4w[2][2*i-1] ) - 48, IntChar( K4\
+w[2][2*i] ) - 48 ] ) * one;
+                                                                            ^^\
+^
+# line 452: invariants of known.4; direct factors 
+[ [ 3, 1 ], [ 81, 7 ], [ 81, 7 ] ]; isomorphic to known.4: true
+# line 455: invariants of known.4; direct factors [ [ 3, 1 ], [ 6561, 0 ] 
+ ]; isomorphic to known.4: false
+# line 456: invariants of known.4; direct factors 
+[ [ 3, 1 ], [ 81, 7 ], [ 81, 9 ] ]; isomorphic to known.4: false
+# line 458: invariants of known.4; direct factors [ [ 3, 1 ], [ 6561, 0 ] 
+ ]; isomorphic to known.4: false
+# line 459: invariants of known.4; direct factors 
+[ [ 3, 1 ], [ 81, 7 ], [ 81, 8 ] ]; isomorphic to known.4: false
+# line 461: invariants of known.4; direct factors [ [ 3, 1 ], [ 6561, 0 ] 
+ ]; isomorphic to known.4: false
+# line 462: invariants of known.4; direct factors [ [ 3, 1 ], [ 6561, 0 ] 
+ ]; isomorphic to known.4: false
+# line 463: invariants of known.4; direct factors [ [ 3, 1 ], [ 6561, 0 ] 
+ ]; isomorphic to known.4: false
+# line 464: invariants of known.4; direct factors [ [ 3, 1 ], [ 6561, 0 ] 
+ ]; isomorphic to known.4: false
+# line 465: invariants of known.4; direct factors [ [ 3, 1 ], [ 6561, 0 ] 
+ ]; isomorphic to known.4: false
+# line 466: invariants of known.4; direct factors 
+[ [ 3, 1 ], [ 81, 7 ], [ 81, 10 ] ]; isomorphic to known.4: false
+# line 467: invariants of known.4; direct factors [ [ 3, 1 ], [ 6561, 0 ] 
+ ]; isomorphic to known.4: false
+# line 468: invariants of known.4; direct factors [ [ 3, 1 ], [ 6561, 0 ] 
+ ]; isomorphic to known.4: false
+# line 469: invariants of known.4; direct factors [ [ 3, 1 ], [ 6561, 0 ] 
+ ]; isomorphic to known.4: false
+# line 470: invariants of known.4; direct factors 
+[ [ 3, 1 ], [ 81, 8 ], [ 81, 9 ] ]; isomorphic to known.4: false
+# line 471: invariants of known.4; direct factors [ [ 3, 1 ], [ 6561, 0 ] 
+ ]; isomorphic to known.4: false
+# line 472: invariants of known.4; direct factors 
+[ [ 3, 1 ], [ 81, 8 ], [ 81, 8 ] ]; isomorphic to known.4: false
+# line 473: invariants of known.4; direct factors 
+[ [ 3, 1 ], [ 81, 8 ], [ 81, 10 ] ]; isomorphic to known.4: false
+# line 474: invariants of known.4; direct factors [ [ 3, 1 ], [ 6561, 0 ] 
+ ]; isomorphic to known.4: false
+# line 475: invariants of known.4; direct factors [ [ 3, 1 ], [ 6561, 0 ] 
+ ]; isomorphic to known.4: false
+# line 476: invariants of known.4; direct factors 
+[ [ 3, 1 ], [ 81, 9 ], [ 81, 9 ] ]; isomorphic to known.4: false
+# line 477: invariants of known.4; direct factors [ [ 3, 1 ], [ 6561, 0 ] 
+ ]; isomorphic to known.4: false
+# line 478: invariants of known.4; direct factors [ [ 3, 1 ], [ 6561, 0 ] 
+ ]; isomorphic to known.4: false
+# line 479: invariants of known.4; direct factors [ [ 3, 1 ], [ 6561, 0 ] 
+ ]; isomorphic to known.4: false
+# line 480: invariants of known.4; direct factors 
+[ [ 3, 1 ], [ 81, 9 ], [ 81, 10 ] ]; isomorphic to known.4: false
+# line 481: invariants of known.4; direct factors [ [ 3, 1 ], [ 6561, 0 ] 
+ ]; isomorphic to known.4: false
+# line 482: invariants of known.4; direct factors [ [ 3, 1 ], [ 6561, 0 ] 
+ ]; isomorphic to known.4: false
+# line 483: invariants of known.4; direct factors [ [ 3, 1 ], [ 6561, 0 ] 
+ ]; isomorphic to known.4: false
+# line 484: invariants of known.4; direct factors [ [ 3, 1 ], [ 6561, 0 ] 
+ ]; isomorphic to known.4: false
+# line 485: invariants of known.4; direct factors [ [ 3, 1 ], [ 6561, 0 ] 
+ ]; isomorphic to known.4: false
+# line 486: invariants of known.4; direct factors [ [ 3, 1 ], [ 6561, 0 ] 
+ ]; isomorphic to known.4: false
+# line 487: invariants of known.4; direct factors [ [ 3, 1 ], [ 6561, 0 ] 
+ ]; isomorphic to known.4: false
+# line 488: invariants of known.4; direct factors [ [ 3, 1 ], [ 6561, 0 ] 
+ ]; isomorphic to known.4: false
+# line 489: invariants of known.4; direct factors [ [ 3, 1 ], [ 6561, 0 ] 
+ ]; isomorphic to known.4: false
+# line 490: invariants of known.4; direct factors [ [ 3, 1 ], [ 6561, 0 ] 
+ ]; isomorphic to known.4: false
+# line 491: invariants of known.4; direct factors [ [ 3, 1 ], [ 6561, 0 ] 
+ ]; isomorphic to known.4: false
