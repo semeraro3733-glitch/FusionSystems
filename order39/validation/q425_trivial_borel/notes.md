@@ -67,3 +67,18 @@ subgroup contributes no system with O^3(F) = F.
   not, with O_3(F) = 1, or any O_3(F) with `OpTriv := false`), and foc(F) <= H [S, S] is checked for every
   system F found (hyp(F) <= H by the lemma, foc(F) = hyp(F)[S, S]).  Results below.
 
+
+## Results of the control (13 December 2026)
+
+The totals of `test_hb.g` are cumulative over n: [groups with a trivial Borel subgroup, groups with systems
+there, systems, p-perfect systems, systems with foc(F) not in H [S, S]].
+
+* `test_hb_45.out` (first version, the package's default options, so O_3(F) = 1 and p-perfect only):
+  3^4: [3, 0, 0, 0, 0]; 3^4 and 3^5: [17, 0, 0, 0, 0].  No system in a trivial Borel subgroup.
+* `test_hb_45o.out` (`OpTriv := false`, `pPerfect := false`): 3^4: [6, 1, 2, 0, 0]; 3^4 and 3^5:
+  [36, 3, 6, 0, 0].  The six systems are in 3^4#7, 3^5#13 and 3^5#51 (two each), none is p-perfect, and all
+  satisfy foc(F) <= H [S, S].  In 3^5#13 the bound is proper (|H| = 81 < 243, |foc(F)| = 27), so the
+  control is not empty.
+* `test_hb_6.out` (`pPerfect := false`, order 3^6): stopped at 16:45 UTC after about an hour, before the end,
+  to give its core to the q453 backlog; it had printed no group with systems in the trivial Borel subgroup
+  and no bad system.  It can be run again later if there is time.
