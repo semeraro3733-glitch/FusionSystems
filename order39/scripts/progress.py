@@ -17,6 +17,18 @@ def class_matrix(d):
     m = re.search(r'GRPS39_CLASS_MATRIX\s*:=\s*(\[.*?\]);', text, re.S)
     return eval(m.group(1).replace('\n', ' '))
 
+def c3p3_helper(d):
+    """(13 December 2026) the T records of the helper sessions for the c3p3 filter (data/helpers/c3p3.txt, written by
+    scripts/ingest_c3p3.py): PID -> (number of descendants, residual count); a parent with residual > 0 is rerun here,
+    and then the files here count"""
+    f = os.path.join(d, 'data', 'helpers', 'c3p3.txt')
+    h = {}
+    if os.path.exists(f):
+        for l in open(f):
+            w = l.split()
+            if len(w) == 5 and w[0] == 'T': h[int(w[1])] = (int(w[2]), int(w[3]))
+    return h
+
 def nlines(path):
     try:
         with open(path, 'rb') as f:
@@ -210,12 +222,15 @@ def main():
             if os.path.exists(lf) and os.path.exists(uf):
                 par = cm[r - 1][c - 1]
                 okp = {}
+                hC3 = c3p3_helper(d)
                 for p3 in set(int(x) for x in open(lf) if x.strip()):
                     e3 = os.path.join(d, 'validation', 'c3p3', 'enum3x_6561_%d.log' % p3)
                     okp[p3] = os.path.exists(e3) and 'COUNT OK' in open(e3).read()
                     if okp[p3]:
                         rf3 = os.path.join(d, 'validation', 'c3p3', 'res3x_6561_%d.txt' % p3)
                         rC3 += nlines(rf3) if os.path.exists(rf3) else 0
+                    elif p3 in hC3:
+                        okp[p3] = True; rC3 += hC3[p3][1]
                 npC3 = len(okp)
                 for l in open(uf):
                     w = l.strip().split(';')
@@ -434,7 +449,7 @@ def main():
     pl3 = os.path.join(d, 'validation', 'c3p3', 'parents3_all.txt')
     if os.path.exists(pl3):
         want3 = set(l.strip() for l in open(pl3) if l.strip())
-        ndone = ngr3 = nres3 = 0
+        ndone = ngr3 = nres3 = 0; done3 = set()
         for f in glob.glob(os.path.join(d, 'validation', 'c3p3', 'enum3x_6561_*.log')):
             pid = re.search(r'_(\d+)\.log$', f).group(1)
             if pid not in want3: continue
@@ -445,9 +460,16 @@ def main():
             if m: ngr3 += int(m.group(1))
             rf = f.replace('enum3x_', 'res3x_').replace('.log', '.txt')
             if os.path.exists(rf): nres3 += nlines(rf)
+            want3.discard(pid); done3.add(pid)
+        nhelp3 = 0
+        for pid, (e3, r3) in c3p3_helper(d).items():
+            if str(pid) in want3:
+                ndone += 1; ngr3 += e3; nres3 += r3; nhelp3 += 1
+        want3 |= done3
         txt = ('r5c3 with |P_2(S)| = 3 (the descendants of the 4255 parents of order 3^8, 100451014 groups; U-level filter of '
                '`validation/c3p3/notes.md`, one group per isomorphism class): %d of %d parents done (%d groups), %d left over '
                'for the family `p3`' % (ndone, len(want3), ngr3, nres3))
+        if nhelp3: txt += ' (%d of these parents by helper C, `data/helpers/c3p3.txt`)' % nhelp3
         man3 = os.path.join(d, 'validation', 'c3p3', 'units3s_manifest.txt')
         if os.path.exists(man3):
             mw = [l.rstrip('\n').split(';') for l in open(man3) if l.strip() and not l.startswith('#')]

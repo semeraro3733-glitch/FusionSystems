@@ -142,3 +142,17 @@ compares the two.
 * `test_hb2.g` (parameters `NS`, `OPTS`): a control over all Borel subgroups. Each Borel subgroup is run by the
   package function with `pPerfect := false` and `OpTriv := false`, and foc(F) <= H [S, S] is checked for every
   system found. For trivial Borel subgroups the H of `hypbound.g` is compared. Results below.
+
+## Results of the control of `hypbound2.g` (13 December 2026)
+
+`test_hb2.g` with `pPerfect := false` and `OpTriv := false`, over every Borel subgroup of every group of order
+3^n. Totals: [Borel subgroups, those with H < S, those with systems, those with systems and H < S, systems,
+p-perfect systems, systems with foc(F) not in H [S, S], trivial Borel subgroups where H differs from `hypbound.g`].
+
+* `test_hb2_4.out` (3^4): [55, 6, 24, 2, 45, 30, 0, 0] (13 s).
+* `test_hb2_5.out` (3^5, finished 19:26 UTC): [521, 135, 181, 33, 306, 187, 0, 0] (339 s). In all 33 Borel
+  subgroups with H < S and systems, |H| = 81 < 243 and none of their systems is p-perfect.
+
+So foc(F) <= H [S, S] holds for all 351 systems found, and no p-perfect system lies in a Borel subgroup that the
+bound would skip (a p-perfect F has foc(F) = S, so H [S, S] = S, and then H = S since [S, S] <= Phi(S)). On the
+trivial Borel subgroups the H of `hypbound2.g` equals that of `hypbound.g`.

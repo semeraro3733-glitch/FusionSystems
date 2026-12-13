@@ -75,9 +75,10 @@ r5c3 (rank 5): 4 280 parents, 684 890 930 groups (byorder.out line 10).  There i
   records, 138 Stage 1b records and 22 337 survivors of Stage 1a" (README, 9 December 06:50 UTC).  My count over
   these 138 Stage 1b records (`data/helpers/r4c3.txt`): 22 337 lines, 0 survivors.  [final]
 * (d) Helper B: "B's r4c3 units 1-223 are complete: 54908 Stage 1a survivors, 90 Stage 1b survivors, 90 Stage 2
-  results, all with 0 systems" (README, 13 December 15:05 UTC).  Not all are recorded yet: report 5 says "240 more
-  records pending (next report)" (`data/helpers/r4c3_reports.txt`, line 49).  My count of what is recorded: 98 unit
-  records of units 1-223, with 294 000 groups and 23 992 survivors.  [changing]
+  results, all with 0 systems" (README, 13 December 15:05 UTC).  All are recorded since B's reports seq 7-11
+  (ingested 13 December 19:05 UTC, 0 differences with the lines computed here): 223 Stage 1a records (669 000
+  groups, 54 908 survivors, 0 errors), 201 Stage 1b records listing 90 survivors, and 23 Stage 2 records; every
+  unit of 1-223 with a Stage 1a survivor has its Stage 1b record (`data/helpers/r4c3.txt`).  [final]
 * (d) B's two INCOMPLETE groups, r4c3.246994975 and r4c3.246995025, are decided by the transvection rule (section
   3.6; README, 8 December 18:00 UTC).  Their result logs read "r4c3.246994975;0;24226;" and
   "r4c3.246995025;0;27949;" (`logs/stage2_r4c3.<idx>_result.log`): 0 systems.  [final]
@@ -306,6 +307,12 @@ Source: `validation/r4c3_425/notes.md`, "Z-movers: the case list behind the filt
   fusion system on a p-group S with Aut_F(S) = Inn(S).  Let H be the normal closure in S of the subgroups
   [E, O^p(Aut_F(E))], E running over the fully normalized F-essential subgroups.  Then hyp(F) = H.  In particular,
   if H < S then O^p(F) < F."  `hypbound.g` bounds H by the U(P) of the section "The bound U(P) in the computation".
+* Hyperfocal bound for every Borel subgroup (same notes, "General Borel subgroups"; `hypbound2.g`).  Lemma 2: "Let F
+  be a saturated fusion system on S with Aut_F(S) = B = Inn(S) K, where K is a p'-subgroup of Aut(S).  Let H be a
+  subgroup of S that is normal in S and K-invariant.  Suppose [S, K] <= H and [E, O^p(Aut_F(E))] <= H for every
+  fully normalized F-essential subgroup E.  Then hyp(F) <= H."  Lemma 3: if N_S(E) lies in no proto-essential
+  subgroup, then N_{Aut_F(E)}(T) = Aut_B(E).  So only the closures K0 with N_{K0}(T) W-conjugate into Aut_B(E)
+  occur, and [E, O^p(Aut_F(E))] <= H as soon as H contains the W-closure of their [E, O^p(K0)].
 * Lemma U51 (`validation/q425_u51/notes.md`; q425 unit 51 only).  "Let E <= S be abelian of order 3^6 with
   A = N_S(E) normal of index 3 in S, C_S(A) <= A, C_S(E) = E, A/E elementary abelian of order 9, Z(A) <= E,
   C_E(A) = Z(A), |E : Z(A)| = 9, |A : Z(A)| = 3^4 and A' <= Z(A).  Let M = A/Z(A), l = E/Z(A), X the similitudes of
@@ -385,8 +392,10 @@ Proofs and filters
    again later if there is time." (q425_trivial_borel notes, lines 82-84).
 
 Computations not finished at 17:12 UTC  [changing]
-10. B's pending records (part 1); c3p3 on 94 of the 223 units (part 2) and on 2 691 r5c3 parents (part 7); p3 Stage 1a
-    (583 of 672 units).
+10. c3p3 on 94 of the 223 units (part 2) and on 2 691 r5c3 parents (part 7); p3 Stage 1a (583 of 672 units).
+    Update 19:25 UTC: B's records of part 1 are all recorded (part 1 is final); c3p3 at 4 016 of 7 220 r4c3 parents
+    and 1 708 of 4 255 r5c3 parents, with helper C on the tails of both lists from 19:12 UTC
+    (`validation/c3p3/notes.md`, section 4); p3 Stage 1a 672 of 672 units at 18:55 UTC.
 11. q425 units 9-60, and Stage 2 of q425.201465 and q425.201784 ("Open: q425.201465 and 201784 ... are to be decided
     here", README, 13 December 15:05 UTC).  q469 Stage 1b (707 of 1 318); q453 units 22-23 and its backlog.
 12. c3gen on 9 r5c3 parents (part 8), the p9 units listed above, and the 2187#6576 backlog.
@@ -406,8 +415,8 @@ Computations not finished at 17:12 UTC  [changing]
 * q453: table of 16:55 UTC (commit ef099bbe) "11005 groups treated, 7452 survive; Stage 1b 2165 done"; log entry of
   16:50 UTC "q453 had 4308 of its 6452 Stage 1a survivors waiting for Stage 1b/2".  7 452 and 6 452 differ by
   exactly 1 000; not reconciled in the sources.
-* r4c3 Stage 1b survivors: the table has 79 (records so far); B reports 90 for units 1-223 (README, 13 December
-  15:05 UTC).
+* r4c3 Stage 1b survivors: the table had 79 (records so far); B reports 90 for units 1-223 (README, 13 December
+  15:05 UTC).  Reconciled at 19:05 UTC: with all of B's records the table has 90.
 * 3'-parts: README, 8 December 06:30 UTC: "In every group left, the 3'-part is a power of 2 between 2 and 64"; the
   r4c3_big notes ("Counts"): q453 "1 (M1 bit 4): 657"; the same README entry: "657 of them only because of M1".
 * Alt(21): `writeup/scope39_draft.tex` (line 16): "among them are the fusion systems of Alt(21) and Sym(21)"; README,

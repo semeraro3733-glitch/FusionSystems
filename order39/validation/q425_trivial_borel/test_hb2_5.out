@@ -90,3 +90,58 @@ hb2.g:27
 # 3^5#37, |Out_F(S)| = 8: 2 systems, p-perfect 0, |H| = 81 of 243, |[S,K]| = 
 81, classes [ [ 81, 8, 6, 4, 81 ] ], |foc(F)| [ 81, 81 ], bad 
 0, differs from hypbound.g 0
+# 3^5#37, |Out_F(S)| = 16: 1 systems, p-perfect 0, |H| = 81 of 243, |[S,K]| = 
+81, classes [ [ 81, 16, 6, 4, 81 ] ], |foc(F)| [ 81 ], bad 
+0, differs from hypbound.g 0
+# 3^5#38, |Out_F(S)| = 2: 1 systems, p-perfect 0, |H| = 81 of 243, |[S,K]| = 
+9, classes [ [ 81, 2, 6, 2, 81 ] ], |foc(F)| [ 27 ], bad 
+0, differs from hypbound.g 0
+# 3^5#39, |Out_F(S)| = 2: 1 systems, p-perfect 0, |H| = 81 of 243, |[S,K]| = 
+9, classes [ [ 81, "not closures" ] ], |foc(F)| [ 27 ], bad 
+0, differs from hypbound.g 0
+# 3^5#39, |Out_F(S)| = 4: 1 systems, p-perfect 0, |H| = 81 of 243, |[S,K]| = 
+81, classes [ [ 81, "not closures" ] ], |foc(F)| [ 81 ], bad 
+0, differs from hypbound.g 0
+# 3^5#52, |Out_F(S)| = 2: 1 systems, p-perfect 0, |H| = 81 of 243, |[S,K]| = 
+27, classes [ [ 81, "not closures" ], [ 27, "not maxenough" ] ], |foc(F)| 
+[ 27 ], bad 0, differs from hypbound.g 0
+# 3^5#52, |Out_F(S)| = 4: 1 systems, p-perfect 0, |H| = 81 of 243, |[S,K]| = 
+81, classes [ [ 81, "not closures" ], [ 27, "not maxenough" ] ], |foc(F)| 
+[ 81 ], bad 0, differs from hypbound.g 0
+# 3^5#56, |Out_F(S)| = 2: 1 systems, p-perfect 0, |H| = 81 of 243, |[S,K]| = 
+27, classes [ [ 81, "not closures" ], [ 27, "not maxenough" ] ], |foc(F)| 
+[ 27 ], bad 0, differs from hypbound.g 0
+# 3^5#57, |Out_F(S)| = 2: 1 systems, p-perfect 0, |H| = 81 of 243, |[S,K]| = 
+27, classes [ [ 81, "not closures" ], [ 27, "not maxenough" ] ], |foc(F)| 
+[ 27 ], bad 0, differs from hypbound.g 0
+# 3^5#62, |Out_F(S)| = 2: 1 systems, p-perfect 0, |H| = 81 of 243, |[S,K]| = 
+9, classes [ [ 81, 2, 2, 2, 81 ], [ 81, 2, 2, 1, 1 ], [ 81, 1, 2, 1, 1 ], 
+  [ 81, 1, 2, 1, 1 ] ], |foc(F)| [ 9 ], bad 0, differs from hypbound.g 0
+# 3^5#62, |Out_F(S)| = 4: 1 systems, p-perfect 0, |H| = 81 of 243, |[S,K]| = 
+81, classes [ [ 81, 4, 2, 1, 1 ], [ 81, 4, 2, 2, 81 ], [ 81, 2, 2, 1, 1 ], 
+  [ 81, 2, 2, 1, 1 ] ], |foc(F)| [ 81 ], bad 0, differs from hypbound.g 0
+# 3^5#62, |Out_F(S)| = 4: 1 systems, p-perfect 0, |H| = 81 of 243, |[S,K]| = 
+27, classes [ [ 81, 4, 2, 2, 81 ], [ 81, 4, 2, 1, 1 ], [ 81, 2, 2, 1, 1 ], 
+  [ 81, 2, 2, 1, 1 ] ], |foc(F)| [ 27 ], bad 0, differs from hypbound.g 0
+# 3^5#62, |Out_F(S)| = 8: 1 systems, p-perfect 0, |H| = 81 of 243, |[S,K]| = 
+81, classes [ [ 81, 8, 2, 1, 1 ], [ 81, 8, 2, 2, 81 ], [ 81, 4, 2, 1, 1 ], 
+  [ 81, 4, 2, 1, 1 ] ], |foc(F)| [ 81 ], bad 0, differs from hypbound.g 0
+# 3^5#62, |Out_F(S)| = 8: 1 systems, p-perfect 0, |H| = 81 of 243, |[S,K]| = 
+81, classes [ [ 81, 8, 2, 1, 1 ], [ 81, 8, 2, 2, 81 ], [ 81, 4, 2, 1, 1 ], 
+  [ 81, 4, 2, 1, 1 ] ], |foc(F)| [ 81 ], bad 0, differs from hypbound.g 0
+# 3^5#62, |Out_F(S)| = 16: 1 systems, p-perfect 0, |H| = 81 of 243, |[S,K]| = 
+81, classes [ [ 81, 16, 2, 1, 1 ], [ 81, 16, 2, 2, 81 ], [ 81, 8, 2, 1, 1 ], 
+  [ 81, 8, 2, 1, 1 ] ], |foc(F)| [ 81 ], bad 0, differs from hypbound.g 0
+# 3^5#62, |Out_F(S)| = 16: 1 systems, p-perfect 0, |H| = 81 of 243, |[S,K]| = 
+81, classes [ [ 81, 16, 2, 1, 1 ], [ 81, 16, 2, 2, 81 ], [ 81, 8, 2, 1, 1 ], 
+  [ 81, 8, 2, 1, 1 ] ], |foc(F)| [ 81 ], bad 0, differs from hypbound.g 0
+# 3^5#62, |Out_F(S)| = 16: 1 systems, p-perfect 0, |H| = 81 of 243, |[S,K]| = 
+81, classes [ [ 81, 16, 2, 1, 1 ], [ 81, 16, 2, 2, 81 ], [ 81, 8, 2, 1, 1 ], 
+  [ 81, 8, 2, 1, 1 ] ], |foc(F)| [ 81 ], bad 0, differs from hypbound.g 0
+# 3^5#62, |Out_F(S)| = 32: 1 systems, p-perfect 0, |H| = 81 of 243, |[S,K]| = 
+81, classes [ [ 81, 32, 2, 1, 1 ], [ 81, 32, 2, 2, 81 ], [ 81, 16, 2, 1, 1 ], 
+  [ 81, 16, 2, 1, 1 ] ], |foc(F)| [ 81 ], bad 0, differs from hypbound.g 0
+# done 3^
+5
+ : totals [Borel, H < S, with systems, with systems and H < S, systems, p-perfe\
+ct, bad, differ] [ 521, 135, 181, 33, 306, 187, 0, 0 ] (339027 ms)

@@ -151,6 +151,22 @@ The data, the orbit ladder and the residual follow `../c3gen` exactly:
 * The residual goes to the family p3 (`mkunits3s.py`, then `run3s.sh` and `helper_follow.sh p3`).  `mkunits3s.py`
   takes only the parents of `parents3_all.txt` and of the lists `parents3_r4c3_*.txt`.  The rank-4 validation
   parents are left out, because Stage 1a has done their descendants.
+* 13 December 2026, 19:12 UTC: helper C takes the tails of both lists, in reverse order, with lanes of its own
+  (`run3lane.sh`, tag x): `helperC_r5c3_1.txt` (lines 2001-4255 of `parents3_all.txt`, 2255 parents, of which 7
+  were already done here) and `helperC_r4c3_1.txt` (lines 4401-7220 of `parents3_r4c3_C.txt`, 2820 parents).  Their
+  lock directories were made here, so the lanes here stop where C's chunks begin.  At 19:10 UTC the lanes here had
+  done 1708 of the 4255 r5c3 parents (about 67 per hour) and 3984 of the 7220 r4c3 parents (about 123 per hour).
+* C reports one record per parent in blocks `FS39-C3 v1` (`T PID expected residual sha16`, where sha16 is the start
+  of the sha256 of `res3x_6561_PID.txt`).  `scripts/ingest_c3p3.py` checks every block: its END line, the
+  numbering, that each PID is in one of C's chunk lists, that the expected orbit count is the number of
+  descendants in the GRPS39 metadata (`parents3_counts.txt`, or the class matrix for r4c3), that residual 0 goes
+  with the hash of the empty file, and that a parent done here too gives the same three values.  It records the
+  blocks in `data/helpers/c3p3.txt`.  The Stage 1a of a residual needs the data file of `cand3.g`, so every parent
+  with residual > 0 is run again here: the script adds it to `helper_rerun.txt` and removes its lock directory,
+  and a lane runs that list (`run3lane.sh helper_rerun.txt x 3g 8`).  `ingest_c3p3.py --verify` compares the
+  reruns with C's records.  `scripts/progress.py` counts C's records for the parents not done here.
+* Controls sent to C, to be run first: 1348851 (13338 descendants, residual 1, sha16 e807055eaac511cd) and 1188391
+  (13554 descendants, residual 0).
 
 ## 5. Still to do
 

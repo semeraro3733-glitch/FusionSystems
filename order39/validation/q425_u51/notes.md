@@ -95,3 +95,24 @@ So |<phi, P>|_3 >= 9 for every such phi, as the computation finds ("of them with
    candidates left.
 
 Output: `u51.log`; results below.
+
+## Results (13 December 2026, run finished 18:57 UTC)
+
+`u51.log`, checked by `write_results.py`:
+* All 126 groups q425.152362-152487 have a summary line, and in each of them the lemma holds for all three non-normal
+  abelian candidates of order 3^6 (378 checks, at most 1.5 s each, 334 s in all).
+* After the lemma the prefilter of Stage 1b rejects every group:
+  * 122 groups (candidates [6561, 729, 729, 729, 729]): "e34.g: the candidates of orders [ 729 ] are excluded:
+    elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left,
+    normal and characteristic in S (R3a)".
+  * 4 groups (152362, 152366, 152416, 152420; candidates [6561, 2187, 729, 729, 729, 729]): e34 excludes the
+    candidates of orders [2187, 729].  The one of order 2187 is excluded by the action of Out_S(P) on P/Z(P) (no
+    automizer candidate in GL_2(3) x GL_4(3)), the one of order 729 as above, and R3a applies to the single one
+    left.
+* So none of the 126 groups has a saturated fusion system F with O_3(F) = 1 and O^3(F) = F.  The result logs
+  `logs/stage2_q425.<n>_result.log` (n = 152362 .. 152487) contain
+  "q425.<n>;0;0;decided by Lemma U51 + e34 + R3a (validation/q425_u51/notes.md, main session)".
+* Control (`regress_u51.g`, `regress_u51.log`): on the 21 groups with stored systems the lemma would drop no
+  essential subgroup ("0 essential subgroups excluded (must be 0)").  None of those groups has a non-normal abelian
+  candidate of order 3^6, so this control does not exercise the lemma.  The lemma rests on its proof and on the
+  check of its hypotheses, which `u51.g` makes for every candidate it drops.
