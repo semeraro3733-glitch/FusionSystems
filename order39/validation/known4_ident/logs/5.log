@@ -73,3 +73,9 @@ Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
 lidation/r4c4_products/ident_products.g:98
     keys := List( FS39_SYSTEMS, r -> FSP_LineKey( r.desc ) );
                   ^^^^^^^^^^^^
+known.4: 72 stored systems; direct factors [ [ 3, 1 ], [ 81, 7 ], [ 81, 7 ] ]
+Alt(22): degree 22, |G|_3 = 3^9 (0 ms)
+  fusion system computed (4258 ms); O_3(F) = 1: true, O^3(F) = F: true
+  |Out_F(S)| = 32 ((C2 x C2 x C2 x C2) : C2); essentials: 3^8 (|Z|=243, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x (((((C2 x C2 x C2) : (C2 x C2)) : C3) : C2) : C2) of order 768]; 3^7 (|Z|=81, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x C2 x GL(2,3) of order 192]
+  = stored [ 56 ] (10890 ms)
+DONE

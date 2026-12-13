@@ -16,7 +16,8 @@ A report block is written like an FS39-REPORT block:
 Checks (a report that fails one of them is not recorded):
   - the line count and the hash of the END line, the numbering (since = the last report of this helper recorded here),
     the format of every record;
-  - every PID is in a chunk list of the helper (validation/c3p3/helper<H>_*.txt);
+  - every PID is in a chunk list of the helper (validation/c3p3/helper<H>_*.txt), or is a control: a T record of a
+    parent done here (COUNT OK), which must then agree with the files here;
   - the expected orbit count is the number of descendants of 6561#PID in its family: validation/c3p3/parents3_counts.txt
     for the r5c3 parents, the class matrix data/grps39_class_matrix.g (rank 4, p-class 3) for those of r4c3;
   - the residual count is 0 exactly when sha16 is that of the empty file;
@@ -137,7 +138,8 @@ def check(head, body, endl, recs, last, exp):
         if l[:1] not in PAT or not PAT[l[:1]].match(l): return None, 'bad record: ' + l
         w = l.split(' ')
         pid = int(w[1])
-        if pid not in mine: return None, 'PID not in a chunk list of helper %s: %s' % (helper, l)
+        if pid not in mine and (w[0] != 'T' or local(pid) is None):
+            return None, 'PID not in a chunk list of helper %s (and not a control done here): %s' % (helper, l)
         if w[0] == 'T':
             if exp.get(pid) != int(w[2]): return None, 'expected count %s, here %s: %s' % (w[2], exp.get(pid), l)
             if (int(w[3]) == 0) != (w[4] == EMPTY16): return None, 'residual count and sha16 disagree: ' + l
