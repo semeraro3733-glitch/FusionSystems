@@ -10,6 +10,8 @@
 # stopped (it does not see these part files), and start the loop again when the workers have finished: its first pass
 # merges the part files and does what is left (new survivors, errors, Stage 2 of survivors without a result).
 # A file work/<fam>/side1b2.stop stops the workers before their next chunk.
+# (13 December 2026, 17:40 UTC) SKIP=<file>: the groups listed in that file (one number per line) count as done, so
+# that a block given to a helper session is left out (q453: the units 13-21, IDs 30059-39352, to helper C).
 #   usage: nohup setsid sh validation/r4c3_big/side1b2.sh FAM K N > /dev/null 2>&1 &
 DIR=$(cd "$(dirname "$0")/../.." && pwd)
 FAM=$1; K=$2; N=$3
@@ -25,7 +27,7 @@ cd "$DIR" || exit 1
 echo "side worker $K of $N: start $(date -u)" >> "$LOG"
 while :; do
   [ -f "$DIR/work/$FAM/side1b2.stop" ] && { echo "side worker $K of $N: stop file $(date -u)" >> "$LOG"; break; }
-  IDS=$(cat "$S1B" "$DIR"/data/stage1b/${FAM}_part*of*.txt 2>/dev/null | awk -F';' -v k="$K" -v w="$N" \
+  IDS=$(cat "$S1B" "$DIR"/data/stage1b/${FAM}_part*of*.txt ${SKIP:+"$SKIP"} 2>/dev/null | awk -F';' -v k="$K" -v w="$N" \
           'FILENAME == "-" { done[$1] = 1; next } $2 == "survive" { n++; if ((n % w) + 1 == k && !($1 in done)) print $1 }' - "$S1A" \
         | head -n "$CHUNK" | paste -sd, -)
   [ -z "$IDS" ] && { echo "side worker $K of $N: nothing left $(date -u)" >> "$LOG"; break; }

@@ -82,3 +82,63 @@ there, systems, p-perfect systems, systems with foc(F) not in H [S, S]].
 * `test_hb_6.out` (`pPerfect := false`, order 3^6): stopped at 16:45 UTC after about an hour, before the end,
   to give its core to the q453 backlog; it had printed no group with systems in the trivial Borel subgroup
   and no bad system.  It can be run again later if there is time.
+
+## General Borel subgroups (`hypbound2.g`, 13 December 2026)
+
+The rerun of Stage 2 of `q425.201465` with `hypbound.g` was killed by the memory limit a fourth time (18:43 UTC,
+anonymous RSS 5.59 GB). This happened in its fifth Borel subgroup (|Out_F(S)| = 2), after Borel subgroups 1-4 had
+finished with 0 systems. The bound extends to every Borel subgroup.
+
+**Lemma 2.** Let F be a saturated fusion system on S with Aut_F(S) = B = Inn(S) K, where K is a p'-subgroup of
+Aut(S). Let H be a subgroup of S that is normal in S and K-invariant. Suppose [S, K] <= H and
+[E, O^p(Aut_F(E))] <= H for every fully normalized F-essential subgroup E. Then hyp(F) <= H.
+
+*Proof.* As for the first lemma. The only new case is an automorphism c_s k of S (s in S, k in K). It maps x to
+x^s [x^s, k], which lies in x^s H, and H is B-invariant. So for every morphism phi: Q -> R of F there is s in S
+with x phi in x^s H for all x in Q, and the rest of the proof is unchanged. QED
+
+**Lemma 3.** Let E be a fully normalized F-essential subgroup and set T = Aut_S(E), W = N_Aut(E)(T),
+X = Aut_F(E). Suppose N_S(E) lies in no proto-essential subgroup. The proto-essential subgroups form an
+Aut(S)-invariant set that contains every F-essential subgroup.
+
+* (a) N_X(T) = Aut_B(E), the group of automorphisms of E induced by N_B(E). *Proof:* an element of N_X(T)
+  extends to an F-morphism N_S(E) -> S, because E is receptive. By Alperin's theorem this morphism is a composite
+  of restrictions of automorphisms of S and of essential subgroups. Inductively, each intermediate image of N_S(E)
+  is a B-conjugate of N_S(E), so it lies in no essential subgroup, and every factor is in B. Conversely, N_B(E)
+  normalizes T = Aut_{N_S(E)}(E).
+* (b) X0 = O^{3'}(X) equals K0^w for a closure K0 and some w in W (Sylow's theorem, as before). Then
+  N_{X0}(T) = N_{K0}(T)^w <= Aut_B(E), so only the closures K0 with N_{K0}(T) W-conjugate into Aut_B(E) occur.
+* (c) Let H be normal in S and B-invariant, with [S, K] <= H. Suppose H contains U(E), the smallest W-invariant
+  subgroup of E containing [E, O^p(K0)] for the closures K0 of (b). Then [E, O^p(X)] <= H. *Proof:*
+  X = X0 N_X(T) (Frattini argument) and X0 = O^p(X0) T. Since [E, O^p(X0)] = [E, O^p(K0)] w <= U(E) <= H,
+  O^p(X0) maps E cap H into H and centralizes E/(E cap H). T and Aut_B(E) preserve E cap H, so X acts on
+  E/(E cap H), which is EH/H. On this quotient O^p(X0) acts trivially and T as a p-group. Aut_B(E) acts through
+  the action of B on S/H. That action equals the action of Inn(S), because K centralizes S/H, so it is again a
+  p-group. The image of X0 is normal in the image of X, so the image of X is a p-group. Hence O^p(X) centralizes
+  E/(E cap H). QED
+
+The bound in `hypbound2.g` is computed as follows. For each proto-essential S-class representative P:
+
+* if P is maxenough and its candidates are closures without extra data, U(P) is the smallest W-invariant
+  subgroup containing [P, O^3(K0)] for the closures K0 with N_{K0}(T) W-conjugate into Aut_B(P);
+* otherwise U(P) = P.
+
+Here maxenough is tested against all proto-essential S-classes. The subgroups of Aut_B(P) containing T are the
+groups T C0 for the subgroups C0 of a complement of T (Schur-Zassenhaus), and W-conjugacy of N_{K0}(T) to such a
+group is tested directly. H is the smallest subgroup that contains [S, K] and all U(P) and is normal in S and
+K-invariant.
+
+By Lemmas 2 and 3, hyp(F) <= H for every saturated F with Aut_F(S) = B whose essential subgroups and automizers
+are among those of the setup. An essential E that is S-conjugate to P has U(E) = U(P)^s. If H < S, the Borel
+subgroup has no system with O^3(F) = F and is skipped.
+
+For Aut_F(S) = Inn(S) we have Aut_B(P) = T and K = 1, and the bound is that of `hypbound.g`. The control
+compares the two.
+
+* `hypbound2.g`: `FS39_BorelHypBound` and a wrapper around `FS_FusionSystemsForBorel` for every Borel subgroup.
+  It applies only for p = 3 with `pPerfect`, and is not used when the candidate enumeration was incomplete. It
+  logs a line for each Borel subgroup.
+* `run_hb2.g`: like `run_hb.g`, with `hypbound2.g`. It resumes from the checkpoint.
+* `test_hb2.g` (parameters `NS`, `OPTS`): a control over all Borel subgroups. Each Borel subgroup is run by the
+  package function with `pPerfect := false` and `OpTriv := false`, and foc(F) <= H [S, S] is checked for every
+  system found. For trivial Borel subgroups the H of `hypbound.g` is compared. Results below.

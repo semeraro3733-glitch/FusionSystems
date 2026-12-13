@@ -1,0 +1,137 @@
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/r3a_rule.g:86
+        r := FS39_CheapPlain( S );
+             ^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/gap/pkg/Fu\
+sionSystems/../../../order39/scripts/stage1b.g:80
+    elif FS39_PREFILTER_E34 = true and IsBound( FS39_E34Filter ) and IsBound( \
+FS39_USE_E34 ) and FS39_USE_E34 = true then
+                                                                              \
+                   ^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/gap/pkg/Fu\
+sionSystems/../../../order39/scripts/stage1b.g:81
+        filts := [ FS39_Pattern32Filter, FS39_E34Filter ];
+                                         ^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/gap/pkg/Fu\
+sionSystems/../../../order39/scripts/stage1b.g:83
+        if IsBound( FS39_USE_SL29 ) and FS39_USE_SL29 = true and IsBound( FS39\
+_SL29Filter ) then
+                                        ^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/gap/pkg/Fu\
+sionSystems/../../../order39/scripts/stage1b.g:84
+            Add( filts, FS39_SL29Filter );
+                        ^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+ripts/layer_closures.g:100
+    if IsBound( FS39_LAYER_FLAGLIFT ) and FS39_LAYER_FLAGLIFT = true and IsBou\
+nd( FS39_FlagLift ) then
+                                          ^^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+ripts/layer_closures.g:101
+        cls := FS39_FlagLift( Mbar, R, nat, Kbars, tb );
+               ^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/tables27.g:171
+    if ( not IsBound( FS39_USE_TRANSV32S ) or FS39_USE_TRANSV32S ) and FS39_Tr\
+ansvection32SectionExcluded( S, P ) then return []; fi;
+                                              ^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/tables27.g:174
+    if ( not IsBound( FS39_USE_QUADC9 ) or FS39_USE_QUADC9 ) and FS39_Quadrati\
+cC9Excluded( S, P ) then return []; fi;
+                                           ^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/gap/pkg/Fu\
+sionSystems/../../../order39/scripts/stage2.g:126
+        if not IsBound( FS39_ProtoRecords ) or not IsList( FS39_ProtoRecords )\
+ then FS39_ProtoRecords := []; fi;
+                                                           ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/gap/pkg/Fu\
+sionSystems/../../../order39/scripts/stage2.g:126
+        if not IsBound( FS39_ProtoRecords ) or not IsList( FS39_ProtoRecords )\
+ then FS39_ProtoRecords := []; fi;
+                                                                              \
+      ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/gap/pkg/Fu\
+sionSystems/../../../order39/scripts/stage2.g:127
+        Add( FS39_ProtoRecords, r );
+             ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/gap/pkg/Fu\
+sionSystems/../../../order39/scripts/stage2.g:345
+    FS39_PECRecord := []; FS39_ProtoRecord := fail; FS39_ProtoRecords := [];
+                                                    ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/gap/pkg/Fu\
+sionSystems/../../../order39/scripts/stage2.g:361
+               and ForAny( FS39_PECRecord, x -> x.incomplete ) and IsList( FS3\
+9_ProtoRecords ) then
+                                                                           ^^^\
+^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/gap/pkg/Fu\
+sionSystems/../../../order39/scripts/stage2.g:362
+                pr := First( Reversed( FS39_ProtoRecords ), r -> Length( r.aut\
+reps ) = Length( FS39_PECRecord ) and
+                                       ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/gap/pkg/Fu\
+sionSystems/../../../order39/scripts/stage2.g:388
+            FS39_PECRecord := []; FS39_ProtoRecord := fail; FS39_ProtoRecords \
+:= [];
+                                                            ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/gap/pkg/Fu\
+sionSystems/../../../order39/scripts/stage2.g:471
+    if IsBound( FS39_ProtoRecords ) and IsList( FS39_ProtoRecords ) then
+                                                ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/gap/pkg/Fu\
+sionSystems/../../../order39/scripts/stage2.g:472
+        FS39_ProtoRecord := First( Reversed( FS39_ProtoRecords ), r -> Length(\
+ r.autreps ) = Length( pec ) and
+                                             ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/radical_chains.g:86
+            if IsBound( FS39_KERNEL_CM ) and FS39_KERNEL_CM = true then
+                                             ^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/radical_chains.g:87
+                C2 := FS39_CentralizingPart( N, C, L[i], L[j] );
+                      ^^^^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in validation/q425_u51/regress_u51.g:3\
+6
+        cs := List( cheap.cands, c -> SubgroupNC( S, GeneratorsOfGroup( c.E ) \
+) );
+                                                  ^
+Syntax warning: Unbound global variable in validation/q425_u51/regress_u51.g:3\
+7
+        cs := Filtered( cs, E -> U51_Kind( E ) and not IsNormal( S, E ) );
+                                                                 ^
+Syntax warning: Unbound global variable in validation/q425_u51/regress_u51.g:3\
+8
+        ta := List( cs, E -> U51_Check( S, E ) );
+                                        ^
+Syntax warning: Unbound global variable in validation/q425_u51/regress_u51.g:4\
+7
+    es := Filtered( ess, E -> U51_Kind( E ) and not IsNormal( S, E ) );
+                                                              ^
+Syntax warning: Unbound global variable in validation/q425_u51/regress_u51.g:4\
+8
+    tb := List( es, E -> U51_Check( S, E ) );
+                                    ^
+# r2c8.3: Stage 1a candidates [all, abelian 3^6 not normal, excluded] [ 7, 0, 0 ]; stored systems [systems, essential subgroups, abelian 3^6 not normal, hypotheses, excluded] [ 7, 15, 0, 0, 0 ]
+# r3c5.39817: Stage 1a candidates [all, abelian 3^6 not normal, excluded] [ 7, 0, 0 ]; stored systems [systems, essential subgroups, abelian 3^6 not normal, hypotheses, excluded] [ 6, 22, 0, 0, 0 ]
+# r3c5.61011: Stage 1a candidates [all, abelian 3^6 not normal, excluded] [ 6, 0, 0 ]; stored systems [systems, essential subgroups, abelian 3^6 not normal, hypotheses, excluded] [ 3, 10, 0, 0, 0 ]
+# r3c5.115488: Stage 1a candidates [all, abelian 3^6 not normal, excluded] [ 2, 0, 0 ]; stored systems [systems, essential subgroups, abelian 3^6 not normal, hypotheses, excluded] [ 4, 8, 0, 0, 0 ]
+# r4c5.23618: Stage 1a candidates [all, abelian 3^6 not normal, excluded] [ 10, 0, 0 ]; stored systems [systems, essential subgroups, abelian 3^6 not normal, hypotheses, excluded] [ 34, 104, 0, 0, 0 ]
+# r4c5.23620: Stage 1a candidates [all, abelian 3^6 not normal, excluded] [ 6, 0, 0 ]; stored systems [systems, essential subgroups, abelian 3^6 not normal, hypotheses, excluded] [ 10, 24, 0, 0, 0 ]
+# r4c5.23622: Stage 1a candidates [all, abelian 3^6 not normal, excluded] [ 6, 0, 0 ]; stored systems [systems, essential subgroups, abelian 3^6 not normal, hypotheses, excluded] [ 10, 24, 0, 0, 0 ]
+# r4c5.23638: Stage 1a candidates [all, abelian 3^6 not normal, excluded] [ 6, 0, 0 ]; stored systems [systems, essential subgroups, abelian 3^6 not normal, hypotheses, excluded] [ 4, 10, 0, 0, 0 ]
+# r4c5.23640: Stage 1a candidates [all, abelian 3^6 not normal, excluded] [ 8, 0, 0 ]; stored systems [systems, essential subgroups, abelian 3^6 not normal, hypotheses, excluded] [ 12, 34, 0, 0, 0 ]
+# r4c4.6980491: Stage 1a candidates [all, abelian 3^6 not normal, excluded] [ 10, 0, 0 ]; stored systems [systems, essential subgroups, abelian 3^6 not normal, hypotheses, excluded] [ 45, 168, 0, 0, 0 ]
+# r4c4.6981759: Stage 1a candidates [all, abelian 3^6 not normal, excluded] [ 9, 0, 0 ]; stored systems [systems, essential subgroups, abelian 3^6 not normal, hypotheses, excluded] [ 15, 46, 0, 0, 0 ]
+# r4c4.6984357: Stage 1a candidates [all, abelian 3^6 not normal, excluded] [ 13, 0, 0 ]; stored systems [systems, essential subgroups, abelian 3^6 not normal, hypotheses, excluded] [ 52, 196, 0, 0, 0 ]
+# r3c4.116444: Stage 1a candidates [all, abelian 3^6 not normal, excluded] [ 4, 0, 0 ]; stored systems [systems, essential subgroups, abelian 3^6 not normal, hypotheses, excluded] [ 3, 4, 0, 0, 0 ]
+# r3c4.124374: Stage 1a candidates [all, abelian 3^6 not normal, excluded] [ 4, 0, 0 ]; stored systems [systems, essential subgroups, abelian 3^6 not normal, hypotheses, excluded] [ 1, 1, 0, 0, 0 ]
+# r6c3.52310: Stage 1a candidates [all, abelian 3^6 not normal, excluded] [ 15, 0, 0 ]; stored systems [systems, essential subgroups, abelian 3^6 not normal, hypotheses, excluded] [ 20, 68, 0, 0, 0 ]
+# known.1: Stage 1a candidates [all, abelian 3^6 not normal, excluded] [ 6, 0, 0 ]; stored systems [systems, essential subgroups, abelian 3^6 not normal, hypotheses, excluded] [ 3, 10, 0, 0, 0 ]
+# known.2: Stage 1a candidates [all, abelian 3^6 not normal, excluded] [ 7, 0, 0 ]; stored systems [systems, essential subgroups, abelian 3^6 not normal, hypotheses, excluded] [ 6, 22, 0, 0, 0 ]
+# known.3: Stage 1a candidates [all, abelian 3^6 not normal, excluded] [ 28, 0, 0 ]; stored systems [systems, essential subgroups, abelian 3^6 not normal, hypotheses, excluded] [ 2, 3, 0, 0, 0 ]
+# known.4: Stage 1a candidates [all, abelian 3^6 not normal, excluded] [ 9, 0, 0 ]; stored systems [systems, essential subgroups, abelian 3^6 not normal, hypotheses, excluded] [ 72, 260, 0, 0, 0 ]
+# known.5: Stage 1a candidates [all, abelian 3^6 not normal, excluded] [ 54, 0, 0 ]; stored systems [systems, essential subgroups, abelian 3^6 not normal, hypotheses, excluded] [ 32, 84, 0, 0, 0 ]
+# known.6: Stage 1a candidates [all, abelian 3^6 not normal, excluded] [ 124, 0, 0 ]; stored systems [systems, essential subgroups, abelian 3^6 not normal, hypotheses, excluded] [ 100, 304, 0, 0, 0 ]
+# done: 0 essential subgroups excluded (must be 0)

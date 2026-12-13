@@ -1,0 +1,599 @@
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/r3a_rule.g:86
+        r := FS39_CheapPlain( S );
+             ^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/gap/pkg/Fu\
+sionSystems/../../../order39/scripts/stage1b.g:80
+    elif FS39_PREFILTER_E34 = true and IsBound( FS39_E34Filter ) and IsBound( \
+FS39_USE_E34 ) and FS39_USE_E34 = true then
+                                                                              \
+                   ^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/gap/pkg/Fu\
+sionSystems/../../../order39/scripts/stage1b.g:81
+        filts := [ FS39_Pattern32Filter, FS39_E34Filter ];
+                                         ^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/gap/pkg/Fu\
+sionSystems/../../../order39/scripts/stage1b.g:83
+        if IsBound( FS39_USE_SL29 ) and FS39_USE_SL29 = true and IsBound( FS39\
+_SL29Filter ) then
+                                        ^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/gap/pkg/Fu\
+sionSystems/../../../order39/scripts/stage1b.g:84
+            Add( filts, FS39_SL29Filter );
+                        ^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+ripts/layer_closures.g:100
+    if IsBound( FS39_LAYER_FLAGLIFT ) and FS39_LAYER_FLAGLIFT = true and IsBou\
+nd( FS39_FlagLift ) then
+                                          ^^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+ripts/layer_closures.g:101
+        cls := FS39_FlagLift( Mbar, R, nat, Kbars, tb );
+               ^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/tables27.g:171
+    if ( not IsBound( FS39_USE_TRANSV32S ) or FS39_USE_TRANSV32S ) and FS39_Tr\
+ansvection32SectionExcluded( S, P ) then return []; fi;
+                                              ^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/tables27.g:174
+    if ( not IsBound( FS39_USE_QUADC9 ) or FS39_USE_QUADC9 ) and FS39_Quadrati\
+cC9Excluded( S, P ) then return []; fi;
+                                           ^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/gap/pkg/Fu\
+sionSystems/../../../order39/scripts/stage2.g:126
+        if not IsBound( FS39_ProtoRecords ) or not IsList( FS39_ProtoRecords )\
+ then FS39_ProtoRecords := []; fi;
+                                                           ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/gap/pkg/Fu\
+sionSystems/../../../order39/scripts/stage2.g:126
+        if not IsBound( FS39_ProtoRecords ) or not IsList( FS39_ProtoRecords )\
+ then FS39_ProtoRecords := []; fi;
+                                                                              \
+      ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/gap/pkg/Fu\
+sionSystems/../../../order39/scripts/stage2.g:127
+        Add( FS39_ProtoRecords, r );
+             ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/gap/pkg/Fu\
+sionSystems/../../../order39/scripts/stage2.g:345
+    FS39_PECRecord := []; FS39_ProtoRecord := fail; FS39_ProtoRecords := [];
+                                                    ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/gap/pkg/Fu\
+sionSystems/../../../order39/scripts/stage2.g:361
+               and ForAny( FS39_PECRecord, x -> x.incomplete ) and IsList( FS3\
+9_ProtoRecords ) then
+                                                                           ^^^\
+^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/gap/pkg/Fu\
+sionSystems/../../../order39/scripts/stage2.g:362
+                pr := First( Reversed( FS39_ProtoRecords ), r -> Length( r.aut\
+reps ) = Length( FS39_PECRecord ) and
+                                       ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/gap/pkg/Fu\
+sionSystems/../../../order39/scripts/stage2.g:388
+            FS39_PECRecord := []; FS39_ProtoRecord := fail; FS39_ProtoRecords \
+:= [];
+                                                            ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/gap/pkg/Fu\
+sionSystems/../../../order39/scripts/stage2.g:471
+    if IsBound( FS39_ProtoRecords ) and IsList( FS39_ProtoRecords ) then
+                                                ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/gap/pkg/Fu\
+sionSystems/../../../order39/scripts/stage2.g:472
+        FS39_ProtoRecord := First( Reversed( FS39_ProtoRecords ), r -> Length(\
+ r.autreps ) = Length( pec ) and
+                                             ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/radical_chains.g:86
+            if IsBound( FS39_KERNEL_CM ) and FS39_KERNEL_CM = true then
+                                             ^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/radical_chains.g:87
+                C2 := FS39_CentralizingPart( N, C, L[i], L[j] );
+                      ^^^^^^^^^^^^^^^^^^^^^
+#U51 152362 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (932 ms) -> true
+#U51 152362 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (863 ms) -> true
+#U51 152362 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (897 ms) -> true
+#U51 152362 candidates [ 6561, 2187, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 2187, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 2187, 729 ] are excluded: (|P| = 3^7, |Z(P)| = 3^5, |Phi(P)| = 3, |N_S(P) : P| = 9) Out_S(P) acts non-trivially on P/Z(P) (no automizer candidate in GL_2(3) x GL_4(3)); elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5733 ms)
+#U51 152363 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1157 ms) -> true
+#U51 152363 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1116 ms) -> true
+#U51 152363 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1006 ms) -> true
+#U51 152363 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (6087 ms)
+#U51 152364 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (752 ms) -> true
+#U51 152364 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1061 ms) -> true
+#U51 152364 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (774 ms) -> true
+#U51 152364 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5358 ms)
+#U51 152365 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (833 ms) -> true
+#U51 152365 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (728 ms) -> true
+#U51 152365 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (782 ms) -> true
+#U51 152365 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (4886 ms)
+#U51 152366 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (984 ms) -> true
+#U51 152366 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1039 ms) -> true
+#U51 152366 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (874 ms) -> true
+#U51 152366 candidates [ 6561, 2187, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 2187, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 2187, 729 ] are excluded: (|P| = 3^7, |Z(P)| = 3^5, |Phi(P)| = 3, |N_S(P) : P| = 9) Out_S(P) acts non-trivially on P/Z(P) (no automizer candidate in GL_2(3) x GL_4(3)); elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (7210 ms)
+#U51 152367 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (764 ms) -> true
+#U51 152367 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (885 ms) -> true
+#U51 152367 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (801 ms) -> true
+#U51 152367 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5079 ms)
+#U51 152368 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (871 ms) -> true
+#U51 152368 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (991 ms) -> true
+#U51 152368 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1164 ms) -> true
+#U51 152368 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5671 ms)
+#U51 152369 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (744 ms) -> true
+#U51 152369 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (917 ms) -> true
+#U51 152369 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (836 ms) -> true
+#U51 152369 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (4793 ms)
+#U51 152370 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (761 ms) -> true
+#U51 152370 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (875 ms) -> true
+#U51 152370 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (840 ms) -> true
+#U51 152370 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (4458 ms)
+#U51 152371 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (816 ms) -> true
+#U51 152371 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (784 ms) -> true
+#U51 152371 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (818 ms) -> true
+#U51 152371 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5146 ms)
+#U51 152372 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (870 ms) -> true
+#U51 152372 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (870 ms) -> true
+#U51 152372 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (951 ms) -> true
+#U51 152372 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5949 ms)
+#U51 152373 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (817 ms) -> true
+#U51 152373 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (857 ms) -> true
+#U51 152373 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1020 ms) -> true
+#U51 152373 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5292 ms)
+#U51 152374 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (713 ms) -> true
+#U51 152374 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1051 ms) -> true
+#U51 152374 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1068 ms) -> true
+#U51 152374 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5743 ms)
+#U51 152375 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (813 ms) -> true
+#U51 152375 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (795 ms) -> true
+#U51 152375 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1034 ms) -> true
+#U51 152375 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5762 ms)
+#U51 152376 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (914 ms) -> true
+#U51 152376 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (905 ms) -> true
+#U51 152376 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (872 ms) -> true
+#U51 152376 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (6279 ms)
+#U51 152377 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1086 ms) -> true
+#U51 152377 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (892 ms) -> true
+#U51 152377 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (938 ms) -> true
+#U51 152377 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (6021 ms)
+#U51 152378 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (922 ms) -> true
+#U51 152378 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (839 ms) -> true
+#U51 152378 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1341 ms) -> true
+#U51 152378 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5709 ms)
+#U51 152379 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (771 ms) -> true
+#U51 152379 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (838 ms) -> true
+#U51 152379 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (933 ms) -> true
+#U51 152379 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5260 ms)
+#U51 152380 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (915 ms) -> true
+#U51 152380 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (746 ms) -> true
+#U51 152380 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (794 ms) -> true
+#U51 152380 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5218 ms)
+#U51 152381 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (731 ms) -> true
+#U51 152381 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (782 ms) -> true
+#U51 152381 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (789 ms) -> true
+#U51 152381 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (4844 ms)
+#U51 152382 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (822 ms) -> true
+#U51 152382 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (922 ms) -> true
+#U51 152382 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (935 ms) -> true
+#U51 152382 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5276 ms)
+#U51 152383 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (818 ms) -> true
+#U51 152383 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (784 ms) -> true
+#U51 152383 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (882 ms) -> true
+#U51 152383 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5251 ms)
+#U51 152384 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (861 ms) -> true
+#U51 152384 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1274 ms) -> true
+#U51 152384 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1080 ms) -> true
+#U51 152384 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (6353 ms)
+#U51 152385 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (938 ms) -> true
+#U51 152385 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1051 ms) -> true
+#U51 152385 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1058 ms) -> true
+#U51 152385 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (6259 ms)
+#U51 152386 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1052 ms) -> true
+#U51 152386 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1052 ms) -> true
+#U51 152386 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (925 ms) -> true
+#U51 152386 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (6188 ms)
+#U51 152387 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (756 ms) -> true
+#U51 152387 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1043 ms) -> true
+#U51 152387 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1017 ms) -> true
+#U51 152387 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5620 ms)
+#U51 152388 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (962 ms) -> true
+#U51 152388 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1131 ms) -> true
+#U51 152388 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1026 ms) -> true
+#U51 152388 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (7254 ms)
+#U51 152389 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1008 ms) -> true
+#U51 152389 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1084 ms) -> true
+#U51 152389 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (908 ms) -> true
+#U51 152389 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (6235 ms)
+#U51 152390 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1008 ms) -> true
+#U51 152390 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1020 ms) -> true
+#U51 152390 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (932 ms) -> true
+#U51 152390 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5610 ms)
+#U51 152391 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (828 ms) -> true
+#U51 152391 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (835 ms) -> true
+#U51 152391 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (853 ms) -> true
+#U51 152391 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5730 ms)
+#U51 152392 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (789 ms) -> true
+#U51 152392 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (857 ms) -> true
+#U51 152392 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (842 ms) -> true
+#U51 152392 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5325 ms)
+#U51 152393 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (831 ms) -> true
+#U51 152393 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (889 ms) -> true
+#U51 152393 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (802 ms) -> true
+#U51 152393 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5503 ms)
+#U51 152394 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (965 ms) -> true
+#U51 152394 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (905 ms) -> true
+#U51 152394 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (890 ms) -> true
+#U51 152394 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5763 ms)
+#U51 152395 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1320 ms) -> true
+#U51 152395 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1012 ms) -> true
+#U51 152395 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (847 ms) -> true
+#U51 152395 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (6221 ms)
+#U51 152396 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (936 ms) -> true
+#U51 152396 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1112 ms) -> true
+#U51 152396 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1009 ms) -> true
+#U51 152396 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5896 ms)
+#U51 152397 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (875 ms) -> true
+#U51 152397 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (925 ms) -> true
+#U51 152397 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (877 ms) -> true
+#U51 152397 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5565 ms)
+#U51 152398 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (887 ms) -> true
+#U51 152398 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (852 ms) -> true
+#U51 152398 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (870 ms) -> true
+#U51 152398 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5154 ms)
+#U51 152399 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (778 ms) -> true
+#U51 152399 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (824 ms) -> true
+#U51 152399 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (862 ms) -> true
+#U51 152399 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5409 ms)
+#U51 152400 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (947 ms) -> true
+#U51 152400 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (827 ms) -> true
+#U51 152400 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1033 ms) -> true
+#U51 152400 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (6020 ms)
+#U51 152401 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1292 ms) -> true
+#U51 152401 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (935 ms) -> true
+#U51 152401 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (940 ms) -> true
+#U51 152401 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (6680 ms)
+#U51 152402 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (993 ms) -> true
+#U51 152402 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (922 ms) -> true
+#U51 152402 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (849 ms) -> true
+#U51 152402 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5955 ms)
+#U51 152403 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (786 ms) -> true
+#U51 152403 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (846 ms) -> true
+#U51 152403 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1038 ms) -> true
+#U51 152403 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (6284 ms)
+#U51 152404 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1028 ms) -> true
+#U51 152404 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1057 ms) -> true
+#U51 152404 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (868 ms) -> true
+#U51 152404 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (6527 ms)
+#U51 152405 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (853 ms) -> true
+#U51 152405 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (921 ms) -> true
+#U51 152405 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1044 ms) -> true
+#U51 152405 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5823 ms)
+#U51 152406 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (951 ms) -> true
+#U51 152406 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1075 ms) -> true
+#U51 152406 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (983 ms) -> true
+#U51 152406 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (6757 ms)
+#U51 152407 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (888 ms) -> true
+#U51 152407 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (968 ms) -> true
+#U51 152407 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1250 ms) -> true
+#U51 152407 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (6034 ms)
+#U51 152408 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1224 ms) -> true
+#U51 152408 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1070 ms) -> true
+#U51 152408 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (884 ms) -> true
+#U51 152408 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (6127 ms)
+#U51 152409 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1192 ms) -> true
+#U51 152409 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (847 ms) -> true
+#U51 152409 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (842 ms) -> true
+#U51 152409 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (6378 ms)
+#U51 152410 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1269 ms) -> true
+#U51 152410 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1363 ms) -> true
+#U51 152410 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1333 ms) -> true
+#U51 152410 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (7519 ms)
+#U51 152411 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (927 ms) -> true
+#U51 152411 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (913 ms) -> true
+#U51 152411 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1235 ms) -> true
+#U51 152411 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (7445 ms)
+#U51 152412 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1272 ms) -> true
+#U51 152412 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1310 ms) -> true
+#U51 152412 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (916 ms) -> true
+#U51 152412 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (7391 ms)
+#U51 152413 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1202 ms) -> true
+#U51 152413 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1484 ms) -> true
+#U51 152413 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1159 ms) -> true
+#U51 152413 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (7961 ms)
+#U51 152414 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (988 ms) -> true
+#U51 152414 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (952 ms) -> true
+#U51 152414 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (949 ms) -> true
+#U51 152414 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (6807 ms)
+#U51 152415 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (934 ms) -> true
+#U51 152415 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1184 ms) -> true
+#U51 152415 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (961 ms) -> true
+#U51 152415 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (6376 ms)
+#U51 152416 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (919 ms) -> true
+#U51 152416 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (941 ms) -> true
+#U51 152416 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1025 ms) -> true
+#U51 152416 candidates [ 6561, 2187, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 2187, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 2187, 729 ] are excluded: (|P| = 3^7, |Z(P)| = 3^5, |Phi(P)| = 3, |N_S(P) : P| = 9) Out_S(P) acts non-trivially on P/Z(P) (no automizer candidate in GL_2(3) x GL_4(3)); elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (6454 ms)
+#U51 152417 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (953 ms) -> true
+#U51 152417 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1071 ms) -> true
+#U51 152417 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1305 ms) -> true
+#U51 152417 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (6825 ms)
+#U51 152418 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (898 ms) -> true
+#U51 152418 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1062 ms) -> true
+#U51 152418 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (969 ms) -> true
+#U51 152418 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (7235 ms)
+#U51 152419 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (814 ms) -> true
+#U51 152419 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (808 ms) -> true
+#U51 152419 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1140 ms) -> true
+#U51 152419 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (6593 ms)
+#U51 152420 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (884 ms) -> true
+#U51 152420 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1002 ms) -> true
+#U51 152420 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (961 ms) -> true
+#U51 152420 candidates [ 6561, 2187, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 2187, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 2187, 729 ] are excluded: (|P| = 3^7, |Z(P)| = 3^5, |Phi(P)| = 3, |N_S(P) : P| = 9) Out_S(P) acts non-trivially on P/Z(P) (no automizer candidate in GL_2(3) x GL_4(3)); elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (7184 ms)
+#U51 152421 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (939 ms) -> true
+#U51 152421 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1007 ms) -> true
+#U51 152421 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1050 ms) -> true
+#U51 152421 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (6108 ms)
+#U51 152422 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (990 ms) -> true
+#U51 152422 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (904 ms) -> true
+#U51 152422 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (765 ms) -> true
+#U51 152422 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5648 ms)
+#U51 152423 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (854 ms) -> true
+#U51 152423 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (929 ms) -> true
+#U51 152423 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (918 ms) -> true
+#U51 152423 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5167 ms)
+#U51 152424 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (816 ms) -> true
+#U51 152424 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (798 ms) -> true
+#U51 152424 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (887 ms) -> true
+#U51 152424 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5657 ms)
+#U51 152425 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (894 ms) -> true
+#U51 152425 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (875 ms) -> true
+#U51 152425 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (976 ms) -> true
+#U51 152425 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5810 ms)
+#U51 152426 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1080 ms) -> true
+#U51 152426 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1033 ms) -> true
+#U51 152426 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1021 ms) -> true
+#U51 152426 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5404 ms)
+#U51 152427 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1100 ms) -> true
+#U51 152427 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (860 ms) -> true
+#U51 152427 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (923 ms) -> true
+#U51 152427 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (6605 ms)
+#U51 152428 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (816 ms) -> true
+#U51 152428 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (802 ms) -> true
+#U51 152428 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (797 ms) -> true
+#U51 152428 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5665 ms)
+#U51 152429 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (794 ms) -> true
+#U51 152429 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1138 ms) -> true
+#U51 152429 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1006 ms) -> true
+#U51 152429 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5928 ms)
+#U51 152430 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (787 ms) -> true
+#U51 152430 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (808 ms) -> true
+#U51 152430 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (807 ms) -> true
+#U51 152430 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (4994 ms)
+#U51 152431 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (785 ms) -> true
+#U51 152431 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (931 ms) -> true
+#U51 152431 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (912 ms) -> true
+#U51 152431 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5471 ms)
+#U51 152432 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (764 ms) -> true
+#U51 152432 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (778 ms) -> true
+#U51 152432 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (799 ms) -> true
+#U51 152432 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5205 ms)
+#U51 152433 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (748 ms) -> true
+#U51 152433 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (783 ms) -> true
+#U51 152433 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (821 ms) -> true
+#U51 152433 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (4738 ms)
+#U51 152434 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (730 ms) -> true
+#U51 152434 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (847 ms) -> true
+#U51 152434 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (814 ms) -> true
+#U51 152434 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5085 ms)
+#U51 152435 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (819 ms) -> true
+#U51 152435 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (786 ms) -> true
+#U51 152435 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (782 ms) -> true
+#U51 152435 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5191 ms)
+#U51 152436 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (900 ms) -> true
+#U51 152436 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (847 ms) -> true
+#U51 152436 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (867 ms) -> true
+#U51 152436 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5454 ms)
+#U51 152437 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (717 ms) -> true
+#U51 152437 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (875 ms) -> true
+#U51 152437 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1044 ms) -> true
+#U51 152437 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5465 ms)
+#U51 152438 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (782 ms) -> true
+#U51 152438 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (854 ms) -> true
+#U51 152438 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (863 ms) -> true
+#U51 152438 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5422 ms)
+#U51 152439 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (735 ms) -> true
+#U51 152439 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (777 ms) -> true
+#U51 152439 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (808 ms) -> true
+#U51 152439 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5187 ms)
+#U51 152440 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (771 ms) -> true
+#U51 152440 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (830 ms) -> true
+#U51 152440 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (804 ms) -> true
+#U51 152440 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (4419 ms)
+#U51 152441 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (752 ms) -> true
+#U51 152441 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (767 ms) -> true
+#U51 152441 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (768 ms) -> true
+#U51 152441 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (4828 ms)
+#U51 152442 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1062 ms) -> true
+#U51 152442 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (856 ms) -> true
+#U51 152442 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (941 ms) -> true
+#U51 152442 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5361 ms)
+#U51 152443 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (903 ms) -> true
+#U51 152443 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (817 ms) -> true
+#U51 152443 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (874 ms) -> true
+#U51 152443 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5128 ms)
+#U51 152444 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (723 ms) -> true
+#U51 152444 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (761 ms) -> true
+#U51 152444 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (816 ms) -> true
+#U51 152444 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5095 ms)
+#U51 152445 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (779 ms) -> true
+#U51 152445 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (730 ms) -> true
+#U51 152445 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (730 ms) -> true
+#U51 152445 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5190 ms)
+#U51 152446 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (829 ms) -> true
+#U51 152446 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (752 ms) -> true
+#U51 152446 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (795 ms) -> true
+#U51 152446 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5114 ms)
+#U51 152447 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (742 ms) -> true
+#U51 152447 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (780 ms) -> true
+#U51 152447 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (784 ms) -> true
+#U51 152447 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (4927 ms)
+#U51 152448 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (842 ms) -> true
+#U51 152448 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (924 ms) -> true
+#U51 152448 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (811 ms) -> true
+#U51 152448 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5860 ms)
+#U51 152449 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (946 ms) -> true
+#U51 152449 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (759 ms) -> true
+#U51 152449 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (806 ms) -> true
+#U51 152449 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (4990 ms)
+#U51 152450 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (784 ms) -> true
+#U51 152450 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (833 ms) -> true
+#U51 152450 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (737 ms) -> true
+#U51 152450 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (4801 ms)
+#U51 152451 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (685 ms) -> true
+#U51 152451 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (701 ms) -> true
+#U51 152451 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (735 ms) -> true
+#U51 152451 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (4479 ms)
+#U51 152452 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (841 ms) -> true
+#U51 152452 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (739 ms) -> true
+#U51 152452 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (779 ms) -> true
+#U51 152452 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (4778 ms)
+#U51 152453 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (751 ms) -> true
+#U51 152453 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (799 ms) -> true
+#U51 152453 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (938 ms) -> true
+#U51 152453 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (4982 ms)
+#U51 152454 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (763 ms) -> true
+#U51 152454 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (866 ms) -> true
+#U51 152454 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (864 ms) -> true
+#U51 152454 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (4509 ms)
+#U51 152455 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (917 ms) -> true
+#U51 152455 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (785 ms) -> true
+#U51 152455 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (896 ms) -> true
+#U51 152455 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5359 ms)
+#U51 152456 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (761 ms) -> true
+#U51 152456 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (877 ms) -> true
+#U51 152456 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (803 ms) -> true
+#U51 152456 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (4841 ms)
+#U51 152457 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (703 ms) -> true
+#U51 152457 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (729 ms) -> true
+#U51 152457 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (728 ms) -> true
+#U51 152457 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (4611 ms)
+#U51 152458 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (783 ms) -> true
+#U51 152458 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (916 ms) -> true
+#U51 152458 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (918 ms) -> true
+#U51 152458 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5746 ms)
+#U51 152459 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (781 ms) -> true
+#U51 152459 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (803 ms) -> true
+#U51 152459 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (851 ms) -> true
+#U51 152459 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5021 ms)
+#U51 152460 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (907 ms) -> true
+#U51 152460 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (882 ms) -> true
+#U51 152460 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (948 ms) -> true
+#U51 152460 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5602 ms)
+#U51 152461 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (949 ms) -> true
+#U51 152461 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (1049 ms) -> true
+#U51 152461 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (877 ms) -> true
+#U51 152461 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5545 ms)
+#U51 152462 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (856 ms) -> true
+#U51 152462 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (809 ms) -> true
+#U51 152462 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (788 ms) -> true
+#U51 152462 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5412 ms)
+#U51 152463 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (767 ms) -> true
+#U51 152463 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (782 ms) -> true
+#U51 152463 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (764 ms) -> true
+#U51 152463 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (4847 ms)
+#U51 152464 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (734 ms) -> true
+#U51 152464 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (764 ms) -> true
+#U51 152464 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (824 ms) -> true
+#U51 152464 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (4166 ms)
+#U51 152465 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (757 ms) -> true
+#U51 152465 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (795 ms) -> true
+#U51 152465 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (785 ms) -> true
+#U51 152465 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5041 ms)
+#U51 152466 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (828 ms) -> true
+#U51 152466 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (783 ms) -> true
+#U51 152466 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (831 ms) -> true
+#U51 152466 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5220 ms)
+#U51 152467 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (699 ms) -> true
+#U51 152467 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (775 ms) -> true
+#U51 152467 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (790 ms) -> true
+#U51 152467 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (4524 ms)
+#U51 152468 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (931 ms) -> true
+#U51 152468 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (743 ms) -> true
+#U51 152468 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (835 ms) -> true
+#U51 152468 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5278 ms)
+#U51 152469 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (780 ms) -> true
+#U51 152469 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (809 ms) -> true
+#U51 152469 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (843 ms) -> true
+#U51 152469 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5703 ms)
+#U51 152470 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (990 ms) -> true
+#U51 152470 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (907 ms) -> true
+#U51 152470 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (841 ms) -> true
+#U51 152470 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5696 ms)
+#U51 152471 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (776 ms) -> true
+#U51 152471 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (832 ms) -> true
+#U51 152471 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (923 ms) -> true
+#U51 152471 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (4964 ms)
+#U51 152472 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (773 ms) -> true
+#U51 152472 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (797 ms) -> true
+#U51 152472 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (815 ms) -> true
+#U51 152472 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (4863 ms)
+#U51 152473 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (741 ms) -> true
+#U51 152473 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (768 ms) -> true
+#U51 152473 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (787 ms) -> true
+#U51 152473 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5025 ms)
+#U51 152474 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (693 ms) -> true
+#U51 152474 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (738 ms) -> true
+#U51 152474 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (747 ms) -> true
+#U51 152474 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (4538 ms)
+#U51 152475 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (722 ms) -> true
+#U51 152475 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (750 ms) -> true
+#U51 152475 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (768 ms) -> true
+#U51 152475 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (4551 ms)
+#U51 152476 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (785 ms) -> true
+#U51 152476 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (891 ms) -> true
+#U51 152476 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (762 ms) -> true
+#U51 152476 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5071 ms)
+#U51 152477 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (733 ms) -> true
+#U51 152477 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (821 ms) -> true
+#U51 152477 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (818 ms) -> true
+#U51 152477 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5011 ms)
+#U51 152478 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (775 ms) -> true
+#U51 152478 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (819 ms) -> true
+#U51 152478 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (828 ms) -> true
+#U51 152478 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (4695 ms)
+#U51 152479 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (847 ms) -> true
+#U51 152479 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (818 ms) -> true
+#U51 152479 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (790 ms) -> true
+#U51 152479 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5379 ms)
+#U51 152480 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (710 ms) -> true
+#U51 152480 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (725 ms) -> true
+#U51 152480 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (745 ms) -> true
+#U51 152480 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (4538 ms)
+#U51 152481 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (769 ms) -> true
+#U51 152481 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (759 ms) -> true
+#U51 152481 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (750 ms) -> true
+#U51 152481 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (4910 ms)
+#U51 152482 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (815 ms) -> true
+#U51 152482 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (805 ms) -> true
+#U51 152482 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (803 ms) -> true
+#U51 152482 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5471 ms)
+#U51 152483 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (726 ms) -> true
+#U51 152483 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (751 ms) -> true
+#U51 152483 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (737 ms) -> true
+#U51 152483 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (4605 ms)
+#U51 152484 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (694 ms) -> true
+#U51 152484 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (724 ms) -> true
+#U51 152484 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (737 ms) -> true
+#U51 152484 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (4738 ms)
+#U51 152485 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (729 ms) -> true
+#U51 152485 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (758 ms) -> true
+#U51 152485 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (739 ms) -> true
+#U51 152485 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (4535 ms)
+#U51 152486 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (727 ms) -> true
+#U51 152486 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (764 ms) -> true
+#U51 152486 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (789 ms) -> true
+#U51 152486 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (4693 ms)
+#U51 152487 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (772 ms) -> true
+#U51 152487 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (850 ms) -> true
+#U51 152487 cand 3^6 (|S:N| = 3): |X| = 11520, |Stab_X(l)| = 1152, elements of order 8 on l and 4 on M/l: 72, of them with |<phi, P>|_3 < 9: 0 (894 ms) -> true
+#U51 152487 candidates [ 6561, 729, 729, 729, 729 ], dropped by the lemma 3, left [ 6561, 729 ]; prefilter: [ true, "e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; a single candidate is left, normal and characteristic in S (R3a)" ] (5140 ms)
+#U51 DONE

@@ -1,0 +1,92 @@
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/q425_trivial_borel/hypbound.g:114
+           and not ( IsBound( FS39_PECRecord ) and IsList( FS39_PECRecord ) an\
+d ForAny( FS39_PECRecord, x -> IsRecord( x ) and IsBound( x.incomplete ) and x\
+.incomplete = true ) ) then
+                                                           ^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/q425_trivial_borel/hypbound.g:114
+           and not ( IsBound( FS39_PECRecord ) and IsList( FS39_PECRecord ) an\
+d ForAny( FS39_PECRecord, x -> IsRecord( x ) and IsBound( x.incomplete ) and x\
+.incomplete = true ) ) then
+                                                                              \
+          ^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/q425_trivial_borel/hypbound.g:126
+                out := OutputTextFile( FS39_HB_LOGFILE, true ); SetPrintFormat\
+tingStatus( out, false );
+                                       ^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/q425_trivial_borel/hypbound2.g:168
+           and not ( IsBound( FS39_PECRecord ) and IsList( FS39_PECRecord ) an\
+d ForAny( FS39_PECRecord, x -> IsRecord( x ) and IsBound( x.incomplete ) and x\
+.incomplete = true ) ) then
+                                                           ^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/q425_trivial_borel/hypbound2.g:168
+           and not ( IsBound( FS39_PECRecord ) and IsList( FS39_PECRecord ) an\
+d ForAny( FS39_PECRecord, x -> IsRecord( x ) and IsBound( x.incomplete ) and x\
+.incomplete = true ) ) then
+                                                                              \
+          ^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/q425_trivial_borel/hypbound2.g:181
+                out := OutputTextFile( FS39_HB_LOGFILE, true ); SetPrintFormat\
+tingStatus( out, false );
+                                       ^^^^^^^^^^^^^^^
+# options rec(
+  OpTriv := false,
+  pPerfect := false ), orders 3^[ 5 ]
+Syntax warning: Unbound global variable in validation/q425_trivial_borel/test_\
+hb2.g:27
+            bad := Filtered( res, F -> not IsSubset( HS, FocalSubgroup( F ) ) \
+);
+                                                     ^^
+# 3^5#12, |Out_F(S)| = 2: 1 systems, p-perfect 0, |H| = 81 of 243, |[S,K]| = 
+9, classes [ [ 81, "not closures" ] ], |foc(F)| [ 9 ], bad 
+0, differs from hypbound.g 0
+# 3^5#13, |Out_F(S)| = 1: 2 systems, p-perfect 0, |H| = 81 of 243, |[S,K]| = 
+1, classes [ [ 81, 1, 7, 4, 81 ] ], |foc(F)| [ 27, 27 ], bad 
+0, differs from hypbound.g 0
+# 3^5#13, |Out_F(S)| = 2: 2 systems, p-perfect 0, |H| = 81 of 243, |[S,K]| = 
+27, classes [ [ 81, 2, 7, 4, 81 ] ], |foc(F)| [ 27, 27 ], bad 
+0, differs from hypbound.g 0
+# 3^5#17, |Out_F(S)| = 2: 1 systems, p-perfect 0, |H| = 81 of 243, |[S,K]| = 
+27, classes [ [ 81, "not closures" ], [ 27, "not maxenough" ] ], |foc(F)| 
+[ 27 ], bad 0, differs from hypbound.g 0
+# 3^5#19, |Out_F(S)| = 2: 1 systems, p-perfect 0, |H| = 81 of 243, |[S,K]| = 
+27, classes [ [ 81, "not closures" ] ], |foc(F)| [ 27 ], bad 
+0, differs from hypbound.g 0
+# 3^5#20, |Out_F(S)| = 2: 1 systems, p-perfect 0, |H| = 81 of 243, |[S,K]| = 
+27, classes [ [ 81, "not closures" ] ], |foc(F)| [ 27 ], bad 
+0, differs from hypbound.g 0
+# 3^5#30, |Out_F(S)| = 2: 1 systems, p-perfect 0, |H| = 81 of 243, |[S,K]| = 
+81, classes [ [ 27, "not closures" ], [ 9, "not maxenough" ] ], |foc(F)| 
+[ 81 ], bad 0, differs from hypbound.g 0
+# 3^5#32, |Out_F(S)| = 2: 1 systems, p-perfect 0, |H| = 81 of 243, |[S,K]| = 
+9, classes [ [ 81, 2, 2, 2, 81 ] ], |foc(F)| [ 9 ], bad 
+0, differs from hypbound.g 0
+# 3^5#32, |Out_F(S)| = 4: 1 systems, p-perfect 0, |H| = 81 of 243, |[S,K]| = 
+27, classes [ [ 81, 4, 2, 2, 81 ] ], |foc(F)| [ 27 ], bad 
+0, differs from hypbound.g 0
+# 3^5#37, |Out_F(S)| = 2: 1 systems, p-perfect 0, |H| = 81 of 243, |[S,K]| = 
+9, classes [ [ 81, 2, 6, 2, 81 ] ], |foc(F)| [ 27 ], bad 
+0, differs from hypbound.g 0
+# 3^5#37, |Out_F(S)| = 2: 1 systems, p-perfect 0, |H| = 81 of 243, |[S,K]| = 
+81, classes [ [ 81, 2, 6, 2, 81 ] ], |foc(F)| [ 81 ], bad 
+0, differs from hypbound.g 0
+# 3^5#37, |Out_F(S)| = 4: 3 systems, p-perfect 0, |H| = 81 of 243, |[S,K]| = 
+81, classes [ [ 81, 4, 6, 4, 81 ] ], |foc(F)| [ 81, 81, 81 ], bad 
+0, differs from hypbound.g 0
+# 3^5#37, |Out_F(S)| = 4: 1 systems, p-perfect 0, |H| = 81 of 243, |[S,K]| = 
+81, classes [ [ 81, 4, 6, 2, 81 ] ], |foc(F)| [ 81 ], bad 
+0, differs from hypbound.g 0
+# 3^5#37, |Out_F(S)| = 8: 1 systems, p-perfect 0, |H| = 81 of 243, |[S,K]| = 
+81, classes [ [ 81, 8, 6, 2, 81 ] ], |foc(F)| [ 81 ], bad 
+0, differs from hypbound.g 0
+# 3^5#37, |Out_F(S)| = 8: 1 systems, p-perfect 0, |H| = 81 of 243, |[S,K]| = 
+81, classes [ [ 81, 8, 6, 2, 81 ] ], |foc(F)| [ 81 ], bad 
+0, differs from hypbound.g 0
+# 3^5#37, |Out_F(S)| = 8: 2 systems, p-perfect 0, |H| = 81 of 243, |[S,K]| = 
+81, classes [ [ 81, 8, 6, 4, 81 ] ], |foc(F)| [ 81, 81 ], bad 
+0, differs from hypbound.g 0

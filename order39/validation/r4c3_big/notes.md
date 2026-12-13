@@ -388,7 +388,9 @@ Omega_1(Z(M1)) = <w1~> Z.  The filter does not separate the two cases, so all gr
 | q440 | 19 332 | 16 248 | 3 084 | 2: 2 844, 4: 231, 8: 9 |
 
 Every 3'-part is a power of 2.  The autpgrp check (`run_aut39.sh`, two workers, about 0.45 s per group) compares column 4 with
-column 5 for all 111 505 groups; it is running (8 December 2026), and the result will be recorded here.
+column 5 for all 111 505 groups.  It finished on 8 December 2026 at 19:32 UTC (`aut/log.txt`; `aut/<PID>_u<i>.txt`,
+fields 3-5: |Aut(S)|, its 3'-part, the 3'-part above): 50 424 + 41 749 + 19 332 = 111 505 lines, as many as the
+manifests list, and no difference (checked 13 December 2026).
 
 ## Masks
 * #469: 1 = flagged, 3 = more than one line.
