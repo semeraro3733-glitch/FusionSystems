@@ -1,0 +1,33 @@
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/q425_trivial_borel/hypbound.g:114
+           and not ( IsBound( FS39_PECRecord ) and IsList( FS39_PECRecord ) an\
+d ForAny( FS39_PECRecord, x -> IsRecord( x ) and IsBound( x.incomplete ) and x\
+.incomplete = true ) ) then
+                                                           ^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/q425_trivial_borel/hypbound.g:114
+           and not ( IsBound( FS39_PECRecord ) and IsList( FS39_PECRecord ) an\
+d ForAny( FS39_PECRecord, x -> IsRecord( x ) and IsBound( x.incomplete ) and x\
+.incomplete = true ) ) then
+                                                                              \
+          ^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/q425_trivial_borel/hypbound.g:126
+                out := OutputTextFile( FS39_HB_LOGFILE, true ); SetPrintFormat\
+tingStatus( out, false );
+                                       ^^^^^^^^^^^^^^^
+# options rec(
+  OpTriv := false,
+  pPerfect := false ), orders 3^[ 4, 5 ]
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/q425_trivial_borel/test_hb.g:23
+        bad := Filtered( res, F -> not IsSubset( HS, FocalSubgroup( F ) ) );
+                                                 ^^
+# 3^4#7: 2 systems in the trivial Borel subgroup, p-perfect 0, |H| = 81 of 
+81, |foc(F)| [ 27, 27 ], bad 0
+# done 3^4: totals [ 6, 1, 2, 0, 0 ]
+# 3^5#13: 2 systems in the trivial Borel subgroup, p-perfect 0, |H| = 81 of 
+243, |foc(F)| [ 27, 27 ], bad 0
+# 3^5#51: 2 systems in the trivial Borel subgroup, p-perfect 0, |H| = 243 of 
+243, |foc(F)| [ 27, 27 ], bad 0
+# done 3^5: totals [ 36, 3, 6, 0, 0 ]

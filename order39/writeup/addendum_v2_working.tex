@@ -279,7 +279,7 @@ Birmingham B15 2TT\\ United Kingdom
 
 
 \begin{abstract}
-In \emph{Algorithms for fusion systems with applications to $p$-groups of small order} we determined the saturated fusion systems $\F$ with $O_p(\F)=1$ and $O^p(\F)=\F$ on the groups of order $p^n$ for several small values of $p^n$, among them all groups of order $3^n$ with $n\le 7$. In this addendum we extend these lists to the groups of order $3^8$, $5^7$ and $7^6$, and we determine which of the fusion systems are realized by finite groups. There are $305$ such fusion systems on $16$ of the $1\,396\,077$ groups of order $3^8$, of which $101$ are realizable and $204$ are exotic; $147$ on $9$ of the $34\,297$ groups of order $5^7$, of which $36$ are realizable and $111$ are exotic; and $273$ on $6$ of the $860$ groups of order $7^6$, of which $124$ are realizable and $149$ are exotic.
+In \emph{Algorithms for fusion systems with applications to $p$-groups of small order} we determined the saturated fusion systems $\F$ with $O_p(\F)=1$ and $O^p(\F)=\F$ on the groups of order $p^n$ for several small values of $p^n$, among them all groups of order $3^n$ with $n\le 7$. In this addendum we extend these lists to the groups of order $3^8$, $5^7$ and $7^6$, and to the groups of order $3^9$ except those of $3$-class $3$ with four or five generators, and we determine which of the fusion systems are realized by finite groups. There are $305$ such fusion systems on $16$ of the $1\,396\,077$ groups of order $3^8$, of which $101$ are realizable and $204$ are exotic; $360$ on $18$ of the $5\,003\,996\,319$ groups of order $3^9$ which we treated, of which $204$ are realizable and $156$ are exotic; $147$ on $9$ of the $34\,297$ groups of order $5^7$, of which $36$ are realizable and $111$ are exotic; and $273$ on $6$ of the $860$ groups of order $7^6$, of which $124$ are realizable and $149$ are exotic.
 \end{abstract}
 
 \subjclass[2020]{20D20, 20D05}
@@ -287,7 +287,7 @@ In \emph{Algorithms for fusion systems with applications to $p$-groups of small 
 \maketitle
 \section{Introduction}
 
-Let $p$ be a prime and $S$ be a finite $p$-group. In \cite{PS} we described algorithms which, for a given $S$, determine all saturated fusion systems $\F$ on $S$ with $O_p(\F)=1$ and $O^p(\F)=\F$, and we listed these fusion systems for the $p$-groups of small order, in particular for all groups of order $3^n$ with $n\le 7$. Using a GAP implementation written by Claude (Anthropic), this addendum treats the groups of order $3^8$, $5^7$ and $7^6$, and the groups of order $3^9$ except those of $3$-class $3$ and rank $3$, $4$ or $5$. The results are summarized in Theorems~\ref{Thmp^8}, \ref{Thmp^9}, \ref{Thmp^7} and~\ref{Thmp^6} below and described in Sections~\ref{s:3^8}, \ref{s:3^9}, \ref{s:5^7} and~\ref{s:7^6}. Most of the fusion systems which arise are of one of the following kinds.
+Let $p$ be a prime and $S$ be a finite $p$-group. In \cite{PS} we described algorithms which, for a given $S$, determine all saturated fusion systems $\F$ on $S$ with $O_p(\F)=1$ and $O^p(\F)=\F$, and we listed these fusion systems for the $p$-groups of small order, in particular for all groups of order $3^n$ with $n\le 7$. Using a GAP implementation written by Claude (Anthropic), this addendum treats the groups of order $3^8$, $5^7$ and $7^6$, and the groups of order $3^9$ except those of $3$-class $3$ and rank $4$ or $5$. The results are summarized in Theorems~\ref{Thmp^8}, \ref{Thmp^9}, \ref{Thmp^7} and~\ref{Thmp^6} below and described in Sections~\ref{s:3^8}, \ref{s:3^9}, \ref{s:5^7} and~\ref{s:7^6}. Most of the fusion systems which arise are of one of the following kinds.
 \begin{itemize}
 \item The fusion systems of the almost simple groups $G$ with a given socle $L$, where $S$ is a Sylow $p$-subgroup of $L$. They correspond to the conjugacy classes of subgroups of $\Out(L)$ of order prime to $p$, and they are often accompanied by exotic fusion systems with a similar local structure.
 \item Fusion systems on direct products $S_1\times S_2$, built from fusion systems on the factors in a few simple ways (Section~\ref{s:products}). Such a fusion system is realizable if and only if the fusion systems from which it is built are realizable.
@@ -335,9 +335,9 @@ $1387745$ & $6$ & no & $44$ & \ref{3^8.1387745} & $\PSL_3(3)\times\Alt(12)$ & $-
 \end{table}
 \end{Thm}
 
-There are $5\,937\,876\,645$ groups of order $3^9$ \cite{GRPS39}. We treated all of them except the $1\,022\,837\,842$ groups $S$ of $3$-class $3$ with $d(S)\in\{3,4,5\}$, where $d(S)=\log_3|S:\Phi(S)|$ is the number of generators of $S$ and the $3$-class is the length of the lower exponent-$3$ central series (Section~\ref{s:3^9}). We name the groups of a family by their position in it: r$d$c$c$.$i$ is the $i$-th group with $d(S)=d$ and $3$-class $c$, where the parents are taken in the order of the metadata of GRPS39 \cite{GRPS39} and the immediate descendants of each parent in the order in which the $p$-group generation algorithm of anupq \cite{OBrien1990} computes them. The groups among them which support saturated fusion systems with $O_3(\F)=1$ and $O^3(\F)=\F$ are a group of maximal class, Sylow $3$-subgroups of $\Omega_7(3)$, $\PSp_6(3)$ and $\SL_5(q)$, two groups with $d(S)=3$ and $3$-class $4$, Sylow $3$-subgroups of extensions of $\PSL_3(19)\times\PSL_3(19)$ and of $\PSU_3(8)\times\PSU_3(8)$, nine direct products (five of them of $3^{1+2}_+$ and a group $M_k=\sg(3^6,k)$ of maximal class, $k\in\{95,97,98,99,100\}$), and three groups of $3$-class $2$: $\mathrm{UT}_3(27)$, $3^{1+2}_+\times\mathrm{UT}_3(9)$ and $(3^{1+2}_+)^3$.
+There are $5\,937\,876\,645$ groups of order $3^9$ \cite{GRPS39}. We treated all of them except the $933\,880\,326$ groups $S$ of $3$-class $3$ with $d(S)\in\{4,5\}$, where $d(S)=\log_3|S:\Phi(S)|$ is the number of generators of $S$ and the $3$-class is the length of the lower exponent-$3$ central series (Section~\ref{s:3^9}). We name the groups of a family by their position in it: r$d$c$c$.$i$ is the $i$-th group with $d(S)=d$ and $3$-class $c$, where the parents are taken in the order of the metadata of GRPS39 \cite{GRPS39} and the immediate descendants of each parent in the order in which the $p$-group generation algorithm of anupq \cite{OBrien1990} computes them. The groups among them which support saturated fusion systems with $O_3(\F)=1$ and $O^3(\F)=\F$ are a group of maximal class, Sylow $3$-subgroups of $\Omega_7(3)$, $\PSp_6(3)$ and $\SL_5(q)$, two groups with $d(S)=3$ and $3$-class $4$, Sylow $3$-subgroups of extensions of $\PSL_3(19)\times\PSL_3(19)$ and of $\PSU_3(8)\times\PSU_3(8)$, nine direct products (five of them of $3^{1+2}_+$ and a group $M_k=\sg(3^6,k)$ of maximal class, $k\in\{95,97,98,99,100\}$), and three groups of $3$-class $2$: $\mathrm{UT}_3(27)$, $3^{1+2}_+\times\mathrm{UT}_3(9)$ and $(3^{1+2}_+)^3$.
 
-\begin{Thm}\label{Thmp^9} Suppose that $\F$ is a saturated fusion system on a $3$-group $S$ of order $3^9$ with $O_3(\F)=1$ and $\F=O^3(\F)$, and that $S$ does not have $3$-class $3$ and $d(S)\in\{3,4,5\}$. There are a total of \red{$360$} fusion systems up to isomorphism, on the \red{eighteen} groups listed in the following table. Of these, \red{$204$} are fusion systems of finite groups and \red{$156$} are exotic.
+\begin{Thm}\label{Thmp^9} Suppose that $\F$ is a saturated fusion system on a $3$-group $S$ of order $3^9$ with $O_3(\F)=1$ and $\F=O^3(\F)$, and that $S$ does not have $3$-class $3$ and $d(S)\in\{4,5\}$. There are a total of $360$ fusion systems up to isomorphism, on the eighteen groups listed in the following table. Of these, $204$ are fusion systems of finite groups and $156$ are exotic.
 
 \begin{table}[H]
 \renewcommand{\arraystretch}{1.4}\setlength{\tabcolsep}{3pt}
@@ -412,7 +412,7 @@ $807$ & $4$ & no & $29$ & \ref{7^6.807} & $\Gee_2(7)$ & \cite{ParkerSemeraroG2} 
 
 The computations were carried out in GAP \cite{GAP4}, with the libraries of groups of prime power order \cite{sglppow,OBrienVaughanLee2005,NewmanOBrienVaughanLee2004} and the package AutPGrp \cite{autpgrp}. We followed the strategy of \cite[Section 4]{PS}, with some modest improvements: the candidates for essential subgroups are taken from a theorem of Gautam \cite[Theorem 3.6]{Gautam}, so that the subgroup lattice of $S$ is not needed; the possible automizers of elementary abelian essential subgroups are read off from tables of subgroups of $\GL_n(p)$ computed once and for all; and saturation is tested on the subgroups of the essential subgroups only. Most groups are discarded at an early stage, by elementary criteria which show that $O_p(\F)\ne 1$ or $O^p(\F)\ne\F$ for every saturated fusion system $\F$ on them. Three groups of order $3^8$ and twelve groups of order $5^7$, all direct products with an elementary abelian factor, for which the enumeration was not feasible, were shown by hand to support no such fusion system. As a check, the implementation reproduces the fusion systems of \cite{PS} on the groups of orders $3^4$, $3^5$, $3^6$, $7^3$, $7^4$ and $7^5$ and on the eight groups of order $3^7$ which support them, and the $29$ fusion systems of \cite{ParkerSemeraroG2} on a Sylow $7$-subgroup of $\Gee_2(7)$. We do not describe the computations in more detail here.
 
-For the groups of order $3^9$ we used the same programs. The groups were computed family by family, from the parents listed in the metadata of the package GRPS39 \cite{GRPS39}, with the package anupq \cite{OBrien1990} (the library data of GRPS39 were not used); the numbers of descendants agree with the metadata. For the parent $\sg(3^7,9302)\cong3^{1+2}_+\times3^4$, for which anupq does not finish, we computed the $49\,815$ immediate descendants of step size $2$ as orbits of its automorphism group, level by level along a composition series of the relevant module. The groups of $3$-class $2$, almost $5\cdot10^9$ of them, were reduced by a theoretical argument to $2\,248$ groups (it uses the quadratic action of $\Aut_S(E)$ on an essential subgroup $E$, which here contains $\Phi(S)$), and these were treated by the computation. About \red{$18$} million groups were treated by the computation in all; \red{$45\,000$} of them survive the elementary criteria, and all of these were decided. \red{CPU time.}
+For the groups of order $3^9$ we used the same programs. The groups were computed family by family, from the parents listed in the metadata of the package GRPS39 \cite{GRPS39}, with the package anupq \cite{OBrien1990} (the library data of GRPS39 were not used); the numbers of descendants agree with the metadata. For the parent $\sg(3^7,9302)\cong3^{1+2}_+\times3^4$, for which anupq does not finish, we computed the $49\,815$ immediate descendants of step size $2$ as orbits of its automorphism group, level by level along a composition series of the relevant module. The groups of $3$-class $2$, almost $5\cdot10^9$ of them, were reduced by a theoretical argument to $2\,247$ groups (it uses the quadratic action of $\Aut_S(E)$ on an essential subgroup $E$, which here contains $\Phi(S)$), and these were treated by the computation. Of the $88\,957\,516$ groups of $3$-class $3$ and rank $3$, the $87\,994\,384$ immediate descendants of $\sg(3^6,122)$ were reduced by similar arguments to $724\,379$ groups, and the $359\,848$ descendants of parents of order $3^7$ were first tested on the level of the relevant module of the $p$-group generation algorithm, which left $3\,780$ of them; the other groups of this family were computed directly. In all, about $19.8$ million groups were treated by the computation; about $101\,600$ of them survive the elementary criteria, about $21\,000$ also survive the tests which use automorphism groups, and all of these were decided by the enumeration. The computation took roughly one year of CPU time, on up to sixteen cores in November and December 2026.
 
 \subsection*{Acknowledgement} We thank Pete Gautam for his comments on an earlier version of this work.
 
@@ -600,7 +600,7 @@ The group $\sg(3^8,528387)\cong W\times W$ is a Sylow $3$-subgroup of $\Alt(18)$
 
 \section{Groups of order $3^9$}\label{s:3^9}
 
-Table~\ref{t:3^9scope} gives the numbers of groups of order $3^9$ by the number $d(S)$ of generators (the ``rank of the families, not the sectional rank of the tables) and the $3$-class. The families in bold face were treated by the computation, and the groups of $3$-class $2$ by the reduction described in the introduction followed by the computation; Theorem~\ref{Thmp^9} lists the groups with fusion systems. The other three families, of $3$-class $3$ and rank $3$, $4$ and $5$, are discussed at the end of this section.
+Table~\ref{t:3^9scope} gives the numbers of groups of order $3^9$ by the number $d(S)$ of generators (the ``rank of the families, not the sectional rank of the tables) and the $3$-class. The families in bold face were treated by the computation, the groups of $3$-class $2$ and the family of $3$-class $3$ and rank $3$ after the reductions described in the introduction; Theorem~\ref{Thmp^9} lists the groups with fusion systems. The other two families, of $3$-class $3$ and rank $4$ and $5$, are discussed at the end of this section.
 
 \begin{table}[H]
 \small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
@@ -610,7 +610,7 @@ Table~\ref{t:3^9scope} gives the numbers of groups of order $3^9$ by the number 
 rank $\backslash$ class & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & $8$ & $9$ & all \\ \hline
 $1$ & & & & & & & & & $\mathbf{1}$ & $1$ \\
 $2$ & & & $\mathbf{11}$ & $\mathbf{1\,419}$ & $\mathbf{11\,051}$ & $\mathbf{4\,126}$ & $\mathbf{984}$ & $\mathbf{8}$ & & $17\,599$ \\
-$3$ & & $\mathbf{1}$ & $88\,957\,516$ & $\mathbf{2\,781\,287}$ & $\mathbf{126\,766}$ & $\mathbf{3\,990}$ & $\mathbf{25}$ & & & $91\,869\,585$ \\
+$3$ & & $\mathbf{1}$ & $\mathbf{88\,957\,516}$ & $\mathbf{2\,781\,287}$ & $\mathbf{126\,766}$ & $\mathbf{3\,990}$ & $\mathbf{25}$ & & & $91\,869\,585$ \\
 $4$ & & $66\,667$ & $248\,989\,396$ & $\mathbf{14\,849\,264}$ & $\mathbf{27\,607}$ & $\mathbf{50}$ & & & & $263\,932\,984$ \\
 $5$ & & $3\,676\,421\,905$ & $684\,890\,930$ & $\mathbf{518\,018}$ & $\mathbf{79}$ & & & & & $4\,361\,830\,932$ \\
 $6$ & & $1\,220\,110\,640$ & $\mathbf{113\,021}$ & $\mathbf{110}$ & & & & & & $1\,220\,223\,771$ \\
@@ -759,7 +759,7 @@ and each was found isomorphic to exactly one of the systems found by the classif
 if its constituents are.
 
 \begin{table}[ht]
-\caption{The fusion systems on the direct products of order $3^9$ (so far)}
+\caption{The fusion systems on the direct products of order $3^9$ in Theorem~\ref{Thmp^9}}
 \label{t:products39}
 \small
 \renewcommand{\arraystretch}{1.4}
@@ -817,13 +817,19 @@ $\PSL_3(9)$).
 
 
 \subsection{What is not covered}\label{3^9.notcovered}
-Theorem~\ref{Thmp^9} says nothing about the $1\,022\,837\,842$ groups $S$ of order $3^9$ and $3$-class $3$ with
-$d(S)\in\{3,4,5\}$ (Table~\ref{t:3^9scope}).  Their parents are the groups of order at most $3^8$ and $3$-class $2$, and
-the groups themselves would first have to be computed; at the speed of Stage 1a on the families of $3$-class $4$
-(about \red{$0.3$} seconds per group) the tests alone would take about \red{ten} years of CPU time.  These families
-do contain groups which support such fusion systems, for example $(C_3\wr C_3)^2\times C_3$, a Sylow $3$-subgroup of
-$\Alt(21)$, with $d(S)=5$ and $3$-class $3$; so Theorem~\ref{Thmp^9} does not list all groups of order $3^9$ which
-support saturated fusion systems with $O_3(\F)=1$ and $O^3(\F)=\F$.
+Theorem~\ref{Thmp^9} says nothing about the $933\,880\,326$ groups $S$ of order $3^9$ and $3$-class $3$ with
+$d(S)\in\{4,5\}$ (the families r4c3 and r5c3 of Table~\ref{t:3^9scope}, with $248\,989\,396$ and $684\,890\,930$
+groups).  Their parents are groups of order at most $3^8$ and $3$-class $2$, most of them with very many immediate
+descendants, and the methods used for r3c3 (reductions by theoretical arguments, and tests on the level of the
+relevant module of the $p$-group generation algorithm, which treat one group per isomorphism class) have been applied
+to parts of them only.  In the parts treated so far no group supports a saturated fusion system with $O_3(\F)=1$
+and $O^3(\F)=\F$, but the computation of these two families is not complete.
+
+These families do contain such groups.  For example, $S=(C_3\wr C_3)^2\times C_3$, a Sylow $3$-subgroup of
+$\Alt(21)$, has $d(S)=5$ and $3$-class $3$.  With the same programs we found $72$ saturated fusion systems on $S$
+with $O_3(\F)=1$ and $O^3(\F)=\F$; among them are the fusion systems of $\Alt(21)$ and $\Sym(21)$.  So
+Theorem~\ref{Thmp^9} does not list all groups of order $3^9$ which support saturated fusion systems with
+$O_3(\F)=1$ and $O^3(\F)=\F$.
 
 
 \section{Groups of order $5^7$}\label{s:5^7}
@@ -968,6 +974,7 @@ Let $\F$ be a saturated fusion system on $S=\sg(5^7,32953)$ with $O_5(\F)=1$ and
 This follows from the computation and Proposition~\ref{p:products}.
 
 
+\clearpage
 \section{Groups of order $7^6$}\label{s:7^6}
 
 \subsection{Groups of Lie type in characteristic $7$}\label{7^6.302}\label{7^6.773}\label{7^6.780}\label{7^6.807}

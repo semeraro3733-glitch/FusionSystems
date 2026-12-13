@@ -13,7 +13,10 @@ puts the 3^9 results into that form, from the drafts of this directory (which st
   bib39_draft.bib        the bibliography entries the 3^9 part adds
 
 The long draft order38/addendum_v2/order39.tex (with the method) is not input, as order57.tex and order76.tex.
-At the end of the campaign the working files replace addendum_v2.tex and addendum_v2.bib.
+The working files replace addendum_v2.tex and addendum_v2.bib (interim version 13 December 2026, final version at the
+end of the campaign).  The base is the version of addendum_v2.tex and addendum_v2.bib before the 3^9 amendment, kept
+as addendum_v2_base.tex and addendum_v2_base.bib in this directory (commit 275f3dec), so that the script can be run
+again after the replacement.
 
     python3 writeup/build_addendum.py           (from order39/)
 """
@@ -80,8 +83,14 @@ def subsection(name):
     return t.replace('\\subsubsection{', '\\subsection{')
 
 
-s = open(os.path.join(ADD, 'addendum_v2.tex')).read()
+s = read('addendum_v2_base.tex')
 p = pieces(read('intro39_draft.tex'))
+
+# The abstract.
+s = replace_once(s, 'In this addendum we extend these lists to the groups of order $3^8$, $5^7$ and $7^6$, and we determine '
+                    'which of the fusion systems are realized by finite groups.', p['abstractscope'], 'abstract scope')
+s = replace_once(s, 'of which $101$ are realizable and $204$ are exotic; ',
+                 'of which $101$ are realizable and $204$ are exotic; ' + p['abstractcount'] + ' ', 'abstract count')
 
 # Macros the 3^9 text needs.
 if '\\newcommand{\\PGU}' not in s:
@@ -111,12 +120,13 @@ scope_table = src39[i:j]
 section = ['\\section{Groups of order $3^9$}\\label{s:3^9}',
            'Table~\\ref{t:3^9scope} gives the numbers of groups of order $3^9$ by the number $d(S)$ of generators (the ``rank'' '
            'of the families, not the sectional rank of the tables) and the $3$-class. The families in '
-           'bold face were treated by the computation, and the groups of $3$-class $2$ by the reduction described in '
-           'the introduction followed by the computation; Theorem~\\ref{Thmp^9} lists the groups with fusion systems. '
-           'The other three families, of $3$-class $3$ and rank $3$, $4$ and $5$, are discussed at the end of this '
-           'section.',
+           'bold face were treated by the computation, the groups of $3$-class $2$ and the family of $3$-class $3$ and '
+           'rank $3$ after the reductions described in the introduction; Theorem~\\ref{Thmp^9} lists the groups with '
+           'fusion systems. The other two families, of $3$-class $3$ and rank $4$ and $5$, are discussed at the end of '
+           'this section.',
            scope_table.replace('bold: treated by the computation; $3$-class $2$: Section~\\ref{s:3^9pc2}',
                                'bold: treated by the computation')
+                      .replace('& $88\\,957\\,516$ &', '& $\\mathbf{88\\,957\\,516}$ &')
                       .replace('\\renewcommand{\\arraystretch}{1.2}',
                                '\\small\\setlength{\\tabcolsep}{3pt}\\renewcommand{\\arraystretch}{1.2}'),
            'Table~\\ref{t:3^9groups} gives the parents of the groups of Theorem~\\ref{Thmp^9} and some of their '
@@ -124,10 +134,18 @@ section = ['\\section{Groups of order $3^9$}\\label{s:3^9}',
            nocomments(read('parents39_draft.tex')),
            subsection('r2c8_draft.tex'), subsection('r3c5_draft.tex'), subsection('r3c4_draft.tex'),
            subsection('products39_draft.tex'), subsection('pc2_known_draft.tex'), subsection('scope39_draft.tex')]
+if '\\mathbf{88\\,957\\,516}' not in section[2]:
+    die('scope table: r3c3 not set in bold')
 anchor = '\\section{Groups of order $5^7$}'
 s = replace_once(s, anchor, '\n\n'.join(section) + '\n\n' + anchor, 'section s:3^9')
 
+# With the 3^9 section the float of Table "Saturated fusion systems on a Sylow 5-subgroup of Alt(30)" (placement
+# [ht]) lands at the top of the page of the [H] table of Section s:7^6, which then runs over the bottom of the
+# page (13 December 2026: "Overfull \\vbox (183pt too high)", rows 7-13 of that table cut off).  The pending floats
+# are output before Section s:7^6 instead.
+s = replace_once(s, '\n\\section{Groups of order $7^6$}', '\n\\clearpage\n\\section{Groups of order $7^6$}', 'clearpage before s:7^6')
+
 open(OUT, 'w').write(s)
-bib = open(os.path.join(ADD, 'addendum_v2.bib')).read().rstrip('\n') + '\n\n' + nocomments(read('bib39_draft.bib'))
+bib = read('addendum_v2_base.bib').rstrip('\n') + '\n\n' + nocomments(read('bib39_draft.bib'))
 open(OUTBIB, 'w').write(bib)
 print('wrote', OUT, '(%d bytes, %d \\red) and' % (len(s), s.count('\\red{')), OUTBIB)
