@@ -79,6 +79,10 @@ FS39_PreFilter1b := function( S )
         filts := [ FS39_Pattern32Filter, FS39_PClass2Filter ];
     elif FS39_PREFILTER_E34 = true and IsBound( FS39_E34Filter ) and IsBound( FS39_USE_E34 ) and FS39_USE_E34 = true then
         filts := [ FS39_Pattern32Filter, FS39_E34Filter ];
+        # the SL_2(9) centre test (scripts/sl29.g, read by scripts/stage2.g; 13 December 2026)
+        if IsBound( FS39_USE_SL29 ) and FS39_USE_SL29 = true and IsBound( FS39_SL29Filter ) then
+            Add( filts, FS39_SL29Filter );
+        fi;
     else
         return fail;
     fi;
