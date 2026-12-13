@@ -27,3 +27,10 @@ PSp14(2): degree 16383, |G|_3 = 3^9 (347 ms)
 DONE
 # 13 Dec 19:29:15 end PSp14(2) (exit 0)
 # 13 Dec 19:29:15 start Alt(22) (log validation/known4_ident/logs/5.log)
+Alt(22): degree 22, |G|_3 = 3^9 (0 ms)
+  fusion system computed (4258 ms); O_3(F) = 1: true, O^3(F) = F: true
+  |Out_F(S)| = 32 ((C2 x C2 x C2 x C2) : C2); essentials: 3^8 (|Z|=243, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x (((((C2 x C2 x C2) : (C2 x C2)) : C3) : C2) : C2) of order 768]; 3^7 (|Z|=81, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x C2 x GL(2,3) of order 192]
+  = stored [ 56 ] (10890 ms)
+DONE
+# 13 Dec 19:36:47 end Alt(22) (exit 0)
+# 13 Dec 19:36:47 start Alt(23) (log validation/known4_ident/logs/6.log)

@@ -109,20 +109,30 @@ def stage1a_counts(d, fam):
 
 def stage1b_counts(d, fam):
     f = os.path.join(d, 'data', 'stage1b', fam + '.txt')
-    n = s = 0; here = set()
+    n = s = 0; here = {}
     for g in [f] + glob.glob(os.path.join(d, 'data', 'stage1b', fam + '_part*of*.txt')):
         if os.path.exists(g):
             for line in open(g):
                 w = line.split(';')
                 n += 1
-                if w[0].isdigit(): here.add(int(w[0]))
+                if w[0].isdigit(): here[int(w[0])] = len(w) > 1 and w[1] == 'survive'
                 if len(w) > 1 and w[1] == 'survive': s += 1
-    # the units of the helper sessions whose Stage 1b lines are not here
+    # the Stage 1b records of the helper sessions, less the lines of the same groups here (13 December 2026: a
+    # helper's B record can cover a unit whose Stage 1a was computed here, and whose Stage 1b lines are here in part;
+    # the survivors of such a unit, which has no helper A record, are read from its unit file here).  A unit whose
+    # lines are all here adds nothing, as before.
     hr = helper_records(d, fam)
     surv = {w[1]: ([] if w[6] == '-' else [int(x) for x in w[6].split(',')]) for w in hr['A']}
     for w in hr['B']:
-        if not any(x in here for x in surv.get(w[1], [])):
-            n += int(w[2]); s += 0 if w[4] == '-' else len(w[4].split(','))
+        su = surv.get(w[1])
+        if su is None:
+            u = os.path.join(d, 'data', 'stage1a', fam, 'u%s.txt.gz' % w[1])
+            su = []
+            if os.path.exists(u):
+                with gzip.open(u, 'rt') as g:
+                    su = [int(x.split(';', 1)[0]) for x in g if x.split(';')[1:2] == ['survive']]
+        nh = sum(1 for x in su if x in here); sh = sum(1 for x in su if here.get(x))
+        n += int(w[2]) - nh; s += (0 if w[4] == '-' else len(w[4].split(','))) - sh
     return n, s
 
 def stage2_counts(d, fam):
