@@ -1,0 +1,175 @@
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+ripts/layer_closures.g:100
+    if IsBound( FS39_LAYER_FLAGLIFT ) and FS39_LAYER_FLAGLIFT = true and IsBou\
+nd( FS39_FlagLift ) then
+                                          ^^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+ripts/layer_closures.g:101
+        cls := FS39_FlagLift( Mbar, R, nat, Kbars, tb );
+               ^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/r3a_rule.g:86
+        r := FS39_CheapPlain( S );
+             ^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/tables27.g:171
+    if ( not IsBound( FS39_USE_TRANSV32S ) or FS39_USE_TRANSV32S ) and FS39_Tr\
+ansvection32SectionExcluded( S, P ) then return []; fi;
+                                              ^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/tables27.g:174
+    if ( not IsBound( FS39_USE_QUADC9 ) or FS39_USE_QUADC9 ) and FS39_Quadrati\
+cC9Excluded( S, P ) then return []; fi;
+                                           ^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/stage2.g:124
+        if not IsBound( FS39_ProtoRecords ) or not IsList( FS39_ProtoRecords )\
+ then FS39_ProtoRecords := []; fi;
+                                                           ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/stage2.g:124
+        if not IsBound( FS39_ProtoRecords ) or not IsList( FS39_ProtoRecords )\
+ then FS39_ProtoRecords := []; fi;
+                                                                              \
+      ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/stage2.g:125
+        Add( FS39_ProtoRecords, r );
+             ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/stage2.g:329
+    FS39_PECRecord := []; FS39_ProtoRecord := fail; FS39_ProtoRecords := [];
+                                                    ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/stage2.g:345
+               and ForAny( FS39_PECRecord, x -> x.incomplete ) and IsList( FS3\
+9_ProtoRecords ) then
+                                                                           ^^^\
+^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/stage2.g:346
+                pr := First( Reversed( FS39_ProtoRecords ), r -> Length( r.aut\
+reps ) = Length( FS39_PECRecord ) and
+                                       ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/stage2.g:372
+            FS39_PECRecord := []; FS39_ProtoRecord := fail; FS39_ProtoRecords \
+:= [];
+                                                            ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/stage2.g:455
+    if IsBound( FS39_ProtoRecords ) and IsList( FS39_ProtoRecords ) then
+                                                ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/stage2.g:456
+        FS39_ProtoRecord := First( Reversed( FS39_ProtoRecords ), r -> Length(\
+ r.autreps ) = Length( pec ) and
+                                             ^^^^^^^^^^^^^^^^^
+# q425.201465: parameters 100010000000001000000000001000000000000, code 
+51975459662286990110536471945419520
+#I  candidate of order 2187 with Out_S(P) = 3^2: the Jordan types [ [ 2, 1, 1 ], [ 5, 1, 0 ], [ 0, 2, 1 ], [ 0, 2, 1 ] ] on P/Phi(P) of the subgroups of order 3 of Out_S(P) admit no group with a strongly 3-embedded subgroup (pattern32.g): no automizer candidate
+# pattern32.g: the candidates of orders [ 2187 ] are excluded by the fusion-pa\
+ttern test; 3 candidates are left
+#I  4 Aut(S)-classes and 4 S-classes of proto-essential subgroups (9236 ms)
+#I  4 Aut(S)-classes of proto-essential subgroups of orders [ 6561, 6561, 2187, 2187 ] (9638 ms)
+#I  outdata_smaller.g: Out(P) through a representation of degree 2916 instead of 6558 (|Out(P)| = 327545237337007472640)
+#I  FS38_LayerClosures: |Out(P)| = 327545237337007472640, |O_3| = 14348907, Out/O_3 = GL(5,3) x GL(2,3): 33 closures of the product, 9 closures of Out(P) (layer_matrix.g)
+#I  proto-essential of order 6561: 9 classes of automizer candidates (98100 ms)
+#I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(3,3) (layer_matrix.g, without Out(P)/O_3)
+#I  FS39_FlagClosures: table closures checked against the descent: the same 2 closures of orders [ 3, 24 ]
+#I  FS39_FlagClosures: |Out(P)| = 49589822592, |O_3| = 129140163, layers of dimensions [ 2, 1, 2 ], |Out(P)/O_3| = 384: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 1 closures of Out(P) (289 ms)
+#I  proto-essential of order 6561: 1 classes of automizer candidates (98468 ms)
+#I  outdata_smaller.g: Out(P) through a representation of degree 1095 instead of 2186 (|Out(P)| = 134068444202678083338240)
+#I  transvection.g: |P| = 3^7, Out_S(P) generated by a transvection: one t-closure, SL(2,3) + 1^5
+#I  proto-essential of order 2187: 1 classes of automizer candidates (121073 ms)
+#I  outdata_smaller.g: Out(P) through a representation of degree 1095 instead of 2186 (|Out(P)| = 134068444202678083338240)
+#I  candidate of order 2187 with Out_S(P) = 3^2: the Jordan types [ [ 2, 1, 1 ], [ 5, 1, 0 ], [ 0, 2, 1 ], [ 0, 2, 1 ] ] on P/Phi(P) of the subgroups of order 3 of Out_S(P) admit no group with a strongly 3-embedded subgroup (pattern32.g): no automizer candidate
+#I  proto-essential of order 2187: 0 classes of automizer candidates (145528 ms)
+#I  16 Borel subgroups, |Out_F(S)| in [ 1, 2, 2, 2, 2, 2, 2, 2, 4, 4, 4, 4, 4, 4, 4, 8 ] (145889 ms)
+# setup 152504 ms; 16 Borel subgroups; |Aut(S)| = 83682825624 (model)
+# proto S-classes: [ 6561, 6561, 2187 ], labels [ 1, 2, 3 ], normal in S: 
+[ true, true, false ]
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/q425_trivial_borel/explore.g:80
+        C := TBX_Comm( A0, List( GeneratorsOfGroup( O ), x -> FS_AsHom( h.from\
+( x ), A0 ) ) );
+                                                                        ^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/q425_trivial_borel/explore.g:80
+        C := TBX_Comm( A0, List( GeneratorsOfGroup( O ), x -> FS_AsHom( h.from\
+( x ), A0 ) ) );
+                                                                              \
+       ^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/q425_trivial_borel/explore.g:85
+    U[l] := TBX_Inv( A0, TBX_X, List( GeneratorsOfGroup( W ), x -> FS_AsHom( h\
+.from( x ), A0 ) ) );
+                                                                             ^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/q425_trivial_borel/explore.g:85
+    U[l] := TBX_Inv( A0, TBX_X, List( GeneratorsOfGroup( W ), x -> FS_AsHom( h\
+.from( x ), A0 ) ) );
+                                                                              \
+            ^^
+# class 1: |P| = 6561, normal in S true, |Z(P)| = 729, |Aut(P)| = 
+2947907136033067253760, |T| = 27, |W| = 344373768, T normal in W: true
+#   9 closures, 0 extra
+#   closure |K| = 27 (3^2):3, |N_K(T)| = 27, |W:N_W(K)| = 1, |O^3(K)| = 
+1, |[P,O^3(K)]| = 1 in Z(P): true
+#   closure |K| = 108 2^2:((3^2):3), |N_K(T)| = 27, |W:N_W(K)| = 
+6561, |O^3(K)| = 4, |[P,O^3(K)]| = 27 in Z(P): true
+#   closure |K| = 351 13:((3^2):3), |N_K(T)| = 27, |W:N_W(K)| = 
+13122, |O^3(K)| = 13, |[P,O^3(K)]| = 27 in Z(P): true
+#   closure |K| = 351 13:((3^2):3), |N_K(T)| = 27, |W:N_W(K)| = 
+13122, |O^3(K)| = 13, |[P,O^3(K)]| = 27 in Z(P): true
+#   closure |K| = 216 ((3^2):Q8):3, |N_K(T)| = 54, |W:N_W(K)| = 
+19683, |O^3(K)| = 72, |[P,O^3(K)]| = 243 in Z(P): false
+#   closure |K| = 864 (2^2x((3^2):Q8)):3, |N_K(T)| = 54, |W:N_W(K)| = 
+177147, |O^3(K)| = 288, |[P,O^3(K)]| = 6561 in Z(P): false
+#   closure |K| = 216 ((3^2):Q8):3, |N_K(T)| = 54, |W:N_W(K)| = 
+531441, |O^3(K)| = 72, |[P,O^3(K)]| = 6561 in Z(P): false
+#   closure |K| = 2808 13:(((3^2):Q8):3), |N_K(T)| = 54, |W:N_W(K)| = 
+354294, |O^3(K)| = 936, |[P,O^3(K)]| = 6561 in Z(P): false
+#   closure |K| = 2808 13:(((3^2):Q8):3), |N_K(T)| = 54, |W:N_W(K)| = 
+354294, |O^3(K)| = 936, |[P,O^3(K)]| = 6561 in Z(P): false
+#   U(P) = W-closure of the [P, O^3(K)]: order 6561, in Z(P): false
+# class 2: |P| = 6561, normal in S true, |Z(P)| = 81, |Aut(P)| = 
+4016775629952, |T| = 243, |W| = 1033121304, T normal in W: true
+#   1 closures, 0 extra
+#   closure |K| = 243 (3x((3^2):3)):3, |N_K(T)| = 243, |W:N_W(K)| = 
+1, |O^3(K)| = 1, |[P,O^3(K)]| = 1 in Z(P): true
+#   U(P) = W-closure of the [P, O^3(K)]: order 1, in Z(P): true
+# class 3: |P| = 2187, normal in S false, |Z(P)| = 2187, |Aut(P)| = 
+134068444202678083338240, |T| = 3, |W| = 336980696848773120
+ , T normal in W: true
+#   1 closures, 0 extra
+#   closure |K| = 24 SL(2,3), |N_K(T)| = 6, |W:N_W(K)| = 59049, |O^3(K)| = 
+8, |[P,O^3(K)]| = 9 in Z(P): true
+#   U(P) = W-closure of the [P, O^3(K)]: order 2187, in Z(P): true
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/q425_trivial_borel/explore.g:92
+    US[i] := Group( Concatenation( [ One( S ) ], List( GeneratorsOfGroup( U[l]\
+ ), x -> ImagesRepresentative( a, x )^s ) ) );
+                                                                              \
+                               ^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/q425_trivial_borel/explore.g:92
+    US[i] := Group( Concatenation( [ One( S ) ], List( GeneratorsOfGroup( U[l]\
+ ), x -> ImagesRepresentative( a, x )^s ) ) );
+                                                                              \
+                                      ^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/q425_trivial_borel/explore.g:97
+    me := not ForAny( proto.sreps, Q -> Size( Q ) >= Size( N ) and ForAny( Rig\
+htTransversal( S, Normalizer( S, Q ) ), g -> IsSubset( Q^g, N ) ) );
+                                                           ^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/q425_trivial_borel/explore.g:97
+    me := not ForAny( proto.sreps, Q -> Size( Q ) >= Size( N ) and ForAny( Rig\
+htTransversal( S, Normalizer( S, Q ) ), g -> IsSubset( Q^g, N ) ) );
+                                                                              \
+                                                            ^
+# S-class 1: |P| = 6561, |N_S(P)| = 19683, maxenough true, |U(P)| = 6561
+# S-class 2: |P| = 6561, |N_S(P)| = 19683, maxenough true, |U(P)| = 1
+# S-class 3: |P| = 2187, |N_S(P)| = 6561, maxenough false, |U(P)| = 2187
+# normal closure in S of the U(P) of all S-classes: order 6561 of 19683

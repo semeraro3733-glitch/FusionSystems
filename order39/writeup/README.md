@@ -12,10 +12,19 @@ no longer exist (s:computation, s:lookup, s:proto, l:reduction, p:three, l:c9). 
   computation (`intro39_draft.tex`, rows from `results39_draft.tex`); a new Section s:3^9 (before 5^7) has the scope
   table, the table of parents and invariants (`parents39_draft.tex`) and the subsections from the per-group drafts;
   `bib39_draft.bib` is appended to the bibliography; `\PGU` is defined. Test build (1 December, in the scratchpad):
-  24 pages, no errors, no undefined references, no overfull boxes.
+  24 pages, no errors, no undefined references, no overfull boxes; 13 December: 25 pages (see below).
 * `build_working.py` writes `order39_working.tex`, the long draft with the drafts merged (for the companion file).
-* At the end: fill in the numbers marked `\red` (r4c4, the totals, CPU time), rebuild, test-build, then copy the
-  working files over `addendum_v2.tex` and `addendum_v2.bib`, compile the PDF, publish.
+* **Interim amendment published (13 December 2026).** The working files were copied over `addendum_v2.tex` and
+  `addendum_v2.bib` and the PDF was compiled there (25 pages, no errors, no undefined references, no overfull
+  boxes). Changes made for it: the abstract names the 3^9 scope and counts (`intro39_draft.tex`, pieces
+  `abstractscope` and `abstractcount`); Theorem Thmp^9 is final for its scope (18 groups, 360 systems, 204
+  realizable, 156 exotic); the families r4c3 and r5c3 (933 880 326 groups) are excluded in the theorem and discussed
+  in Subsection "What is not covered" (`scope39_draft.tex`, with Syl_3(Alt(21)) as an example: 72 systems); r3c3 is
+  in bold in the scope table; the caption of the products table no longer says "so far"; a `\clearpage` before
+  Section s:7^6 (otherwise the [H] table of Section 6.2 ran over the bottom of its page). Since the replacement
+  `build_addendum.py` starts from `addendum_v2_base.tex` and `addendum_v2_base.bib` (the files of commit 275f3dec,
+  before the amendment), so it can be run again. At the end of the campaign (about 17 December): rebuild with the
+  final state of r4c3/r5c3, copy, compile, publish again.
 * Open choices for the authors: the title and running head still name 3^8, 5^7 and 7^6 only; the column "rank" of
   the 3^8 table is the sectional rank, so the 3^9 table uses sectional ranks too (all computed:
   `validation/systems_invariants/sectional39_summary.txt`; only r3c5.39817 differs from its 3-rank, 6 against 5);

@@ -1,0 +1,242 @@
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+ripts/layer_closures.g:100
+    if IsBound( FS39_LAYER_FLAGLIFT ) and FS39_LAYER_FLAGLIFT = true and IsBou\
+nd( FS39_FlagLift ) then
+                                          ^^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+ripts/layer_closures.g:101
+        cls := FS39_FlagLift( Mbar, R, nat, Kbars, tb );
+               ^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/r3a_rule.g:86
+        r := FS39_CheapPlain( S );
+             ^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/tables27.g:171
+    if ( not IsBound( FS39_USE_TRANSV32S ) or FS39_USE_TRANSV32S ) and FS39_Tr\
+ansvection32SectionExcluded( S, P ) then return []; fi;
+                                              ^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/tables27.g:174
+    if ( not IsBound( FS39_USE_QUADC9 ) or FS39_USE_QUADC9 ) and FS39_Quadrati\
+cC9Excluded( S, P ) then return []; fi;
+                                           ^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/stage2.g:124
+        if not IsBound( FS39_ProtoRecords ) or not IsList( FS39_ProtoRecords )\
+ then FS39_ProtoRecords := []; fi;
+                                                           ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/stage2.g:124
+        if not IsBound( FS39_ProtoRecords ) or not IsList( FS39_ProtoRecords )\
+ then FS39_ProtoRecords := []; fi;
+                                                                              \
+      ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/stage2.g:125
+        Add( FS39_ProtoRecords, r );
+             ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/stage2.g:329
+    FS39_PECRecord := []; FS39_ProtoRecord := fail; FS39_ProtoRecords := [];
+                                                    ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/stage2.g:345
+               and ForAny( FS39_PECRecord, x -> x.incomplete ) and IsList( FS3\
+9_ProtoRecords ) then
+                                                                           ^^^\
+^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/stage2.g:346
+                pr := First( Reversed( FS39_ProtoRecords ), r -> Length( r.aut\
+reps ) = Length( FS39_PECRecord ) and
+                                       ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/stage2.g:372
+            FS39_PECRecord := []; FS39_ProtoRecord := fail; FS39_ProtoRecords \
+:= [];
+                                                            ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/stage2.g:455
+    if IsBound( FS39_ProtoRecords ) and IsList( FS39_ProtoRecords ) then
+                                                ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/stage2.g:456
+        FS39_ProtoRecord := First( Reversed( FS39_ProtoRecords ), r -> Length(\
+ r.autreps ) = Length( pec ) and
+                                             ^^^^^^^^^^^^^^^^^
+# line 1: Stage 1a survive (6489 ms), candidates of orders 
+[ 6561, 2187, 2187, 729 ]
+#   |E| = 6561, normal true, |N_S(E):E| = 3, |Z(E)| = 27, |Phi(E)| = 27, exp 
+9, class 3, abelian invariants [ 3, 3, 3, 3, 3 ]
+#   |E| = 2187, normal true, |N_S(E):E| = 9, |Z(E)| = 27, |Phi(E)| = 3, exp 
+3, class 2, abelian invariants [ 3, 3, 3, 3, 3, 3 ]
+#   |E| = 2187, normal true, |N_S(E):E| = 9, |Z(E)| = 243, |Phi(E)| = 3, exp 
+3, class 2, abelian invariants [ 3, 3, 3, 3, 3, 3 ]
+#   |E| = 729, normal true, |N_S(E):E| = 27, |Z(E)| = 729, |Phi(E)| = 1, exp 
+3, class 1, abelian invariants [ 3, 3, 3, 3, 3, 3 ]
+# pattern32.g: the candidates of orders [ 2187 ] are excluded by the fusion-pa\
+ttern test; 3 candidates are left
+# e34.g: the candidates of orders [ 2187, 729 ] are excluded: (|P| = 3^7, |Z(P\
+)| = 3^5, |Phi(P)| = 3, |N_S(P) : P| = 9) Out_S(P) acts non-trivially on P/Z(P\
+) (no automizer candidate in GL_2(3) x GL_4(3)); elementary abelian of order 7\
+29: no automizer candidate in the GL_n(3) tables; a single candidate is left, \
+normal and characteristic in S (R3a)
+# line 1: rejected by the prefilters
+# line 1500: Stage 1a survive (4476 ms), candidates of orders [ 2187, 243 ]
+#   |E| = 2187, normal true, |N_S(E):E| = 9, |Z(E)| = 27, |Phi(E)| = 9, exp 
+3, class 2, abelian invariants [ 3, 3, 3, 3, 3 ]
+#   |E| = 243, normal false, |N_S(E):E| = 9, |Z(E)| = 243, |Phi(E)| = 1, exp 
+3, class 1, abelian invariants [ 3, 3, 3, 3, 3 ]
+# line 1500: candidates left [ 2187, 243 ]
+#I  2 S-classes of S-centric candidates, 2 pass the tests not requiring Aut(P) (20 ms)
+#I  2 S-classes after the closure (2320 ms)
+#I  2 Aut(S)-classes, of which 0 are not closed under Aut(S) (2330 ms)
+#I  2 Aut(S)-classes and 2 S-classes of proto-essential subgroups (2337 ms)
+#I  2 Aut(S)-classes of proto-essential subgroups of orders [ 2187, 243 ] (2796 ms)
+#I  outdata_smaller.g: Out(P) through a representation of degree 1080 instead of 2160 (|Out(P)| = 1360488960)
+#I  automizer candidates for |P| = 2187: |Out(P)| = 1360488960, 0 candidates (21269 ms)
+#I  proto-essential of order 2187: 0 classes of automizer candidates (60566 ms)
+#I  proto-essential of order 243: 34 classes of automizer candidates (61666 ms)
+#I  2 Borel subgroups, |Out_F(S)| in [ 1, 2 ] (61692 ms)
+# line 1500: setup 61692 ms; 2 Borel subgroups; classes 
+[ 243 ]; candidates per class [ 34 ]
+# line 3000: Stage 1a survive (3252 ms), candidates of orders [ 2187, 243 ]
+#   |E| = 2187, normal true, |N_S(E):E| = 9, |Z(E)| = 27, |Phi(E)| = 9, exp 
+3, class 2, abelian invariants [ 3, 3, 3, 3, 3 ]
+#   |E| = 243, normal false, |N_S(E):E| = 9, |Z(E)| = 243, |Phi(E)| = 1, exp 
+3, class 1, abelian invariants [ 3, 3, 3, 3, 3 ]
+# line 3000: candidates left [ 2187, 243 ]
+#I  2 S-classes of S-centric candidates, 2 pass the tests not requiring Aut(P) (5 ms)
+#I  2 S-classes after the closure (1696 ms)
+#I  2 Aut(S)-classes, of which 0 are not closed under Aut(S) (1701 ms)
+#I  2 Aut(S)-classes and 2 S-classes of proto-essential subgroups (1711 ms)
+#I  2 Aut(S)-classes of proto-essential subgroups of orders [ 2187, 243 ] (2015 ms)
+#I  outdata_smaller.g: Out(P) through a representation of degree 1080 instead of 2160 (|Out(P)| = 1360488960)
+#I  automizer candidates for |P| = 2187: |Out(P)| = 1360488960, 0 candidates (9224 ms)
+#I  proto-essential of order 2187: 0 classes of automizer candidates (36524 ms)
+#I  proto-essential of order 243: 34 classes of automizer candidates (37788 ms)
+#I  2 Borel subgroups, |Out_F(S)| in [ 1, 2 ] (37823 ms)
+# line 3000: setup 37823 ms; 2 Borel subgroups; classes 
+[ 243 ]; candidates per class [ 34 ]
+# line 4500: Stage 1a survive (3204 ms), candidates of orders [ 2187, 243 ]
+#   |E| = 2187, normal true, |N_S(E):E| = 9, |Z(E)| = 27, |Phi(E)| = 9, exp 
+3, class 2, abelian invariants [ 3, 3, 3, 3, 3 ]
+#   |E| = 243, normal false, |N_S(E):E| = 9, |Z(E)| = 243, |Phi(E)| = 1, exp 
+3, class 1, abelian invariants [ 3, 3, 3, 3, 3 ]
+# line 4500: candidates left [ 2187, 243 ]
+#I  2 S-classes of S-centric candidates, 2 pass the tests not requiring Aut(P) (21 ms)
+#I  2 S-classes after the closure (1232 ms)
+#I  2 Aut(S)-classes, of which 0 are not closed under Aut(S) (1235 ms)
+#I  2 Aut(S)-classes and 2 S-classes of proto-essential subgroups (1242 ms)
+#I  2 Aut(S)-classes of proto-essential subgroups of orders [ 2187, 243 ] (1731 ms)
+#I  outdata_smaller.g: Out(P) through a representation of degree 1080 instead of 2160 (|Out(P)| = 1360488960)
+#I  automizer candidates for |P| = 2187: |Out(P)| = 1360488960, 0 candidates (44827 ms)
+#I  proto-essential of order 2187: 0 classes of automizer candidates (71663 ms)
+#I  proto-essential of order 243: 34 classes of automizer candidates (73111 ms)
+#I  2 Borel subgroups, |Out_F(S)| in [ 1, 2 ] (73151 ms)
+# line 4500: setup 73151 ms; 2 Borel subgroups; classes 
+[ 243 ]; candidates per class [ 34 ]
+# line 6000: Stage 1a survive (3692 ms), candidates of orders [ 2187, 243 ]
+#   |E| = 2187, normal true, |N_S(E):E| = 9, |Z(E)| = 27, |Phi(E)| = 9, exp 
+3, class 2, abelian invariants [ 3, 3, 3, 3, 3 ]
+#   |E| = 243, normal false, |N_S(E):E| = 9, |Z(E)| = 243, |Phi(E)| = 1, exp 
+3, class 1, abelian invariants [ 3, 3, 3, 3, 3 ]
+# line 6000: candidates left [ 2187, 243 ]
+#I  2 S-classes of S-centric candidates, 2 pass the tests not requiring Aut(P) (6 ms)
+#I  2 S-classes after the closure (2827 ms)
+#I  2 Aut(S)-classes, of which 0 are not closed under Aut(S) (2835 ms)
+#I  2 Aut(S)-classes and 2 S-classes of proto-essential subgroups (2848 ms)
+#I  2 Aut(S)-classes of proto-essential subgroups of orders [ 2187, 243 ] (3203 ms)
+#I  outdata_smaller.g: Out(P) through a representation of degree 1080 instead of 2160 (|Out(P)| = 1360488960)
+#I  automizer candidates for |P| = 2187: |Out(P)| = 1360488960, 0 candidates (87849 ms)
+#I  proto-essential of order 2187: 0 classes of automizer candidates (126628 ms)
+#I  proto-essential of order 243: 34 classes of automizer candidates (127818 ms)
+#I  2 Borel subgroups, |Out_F(S)| in [ 1, 2 ] (127842 ms)
+# line 6000: setup 127842 ms; 2 Borel subgroups; classes 
+[ 243 ]; candidates per class [ 34 ]
+# line 7500: Stage 1a survive (4073 ms), candidates of orders [ 2187, 243 ]
+#   |E| = 2187, normal true, |N_S(E):E| = 9, |Z(E)| = 27, |Phi(E)| = 9, exp 
+3, class 2, abelian invariants [ 3, 3, 3, 3, 3 ]
+#   |E| = 243, normal false, |N_S(E):E| = 9, |Z(E)| = 243, |Phi(E)| = 1, exp 
+3, class 1, abelian invariants [ 3, 3, 3, 3, 3 ]
+# line 7500: candidates left [ 2187, 243 ]
+#I  2 S-classes of S-centric candidates, 2 pass the tests not requiring Aut(P) (7 ms)
+#I  2 S-classes after the closure (2249 ms)
+#I  2 Aut(S)-classes, of which 0 are not closed under Aut(S) (2252 ms)
+#I  2 Aut(S)-classes and 2 S-classes of proto-essential subgroups (2258 ms)
+#I  2 Aut(S)-classes of proto-essential subgroups of orders [ 2187, 243 ] (2701 ms)
+#I  outdata_smaller.g: Out(P) through a representation of degree 1080 instead of 2160 (|Out(P)| = 1360488960)
+#I  automizer candidates for |P| = 2187: |Out(P)| = 1360488960, 0 candidates (15663 ms)
+#I  proto-essential of order 2187: 0 classes of automizer candidates (38893 ms)
+#I  proto-essential of order 243: 34 classes of automizer candidates (40293 ms)
+#I  2 Borel subgroups, |Out_F(S)| in [ 1, 2 ] (40318 ms)
+# line 7500: setup 40318 ms; 2 Borel subgroups; classes 
+[ 243 ]; candidates per class [ 34 ]
+# line 9000: Stage 1a survive (3955 ms), candidates of orders [ 2187, 243 ]
+#   |E| = 2187, normal true, |N_S(E):E| = 9, |Z(E)| = 27, |Phi(E)| = 9, exp 
+3, class 2, abelian invariants [ 3, 3, 3, 3, 3 ]
+#   |E| = 243, normal false, |N_S(E):E| = 9, |Z(E)| = 243, |Phi(E)| = 1, exp 
+3, class 1, abelian invariants [ 3, 3, 3, 3, 3 ]
+# line 9000: candidates left [ 2187, 243 ]
+#I  2 S-classes of S-centric candidates, 2 pass the tests not requiring Aut(P) (2 ms)
+#I  2 S-classes after the closure (2882 ms)
+#I  2 Aut(S)-classes, of which 0 are not closed under Aut(S) (2885 ms)
+#I  2 Aut(S)-classes and 2 S-classes of proto-essential subgroups (2894 ms)
+#I  2 Aut(S)-classes of proto-essential subgroups of orders [ 2187, 243 ] (3219 ms)
+#I  outdata_smaller.g: Out(P) through a representation of degree 1080 instead of 2160 (|Out(P)| = 1360488960)
+#I  automizer candidates for |P| = 2187: |Out(P)| = 1360488960, 0 candidates (13423 ms)
+#I  proto-essential of order 2187: 0 classes of automizer candidates (44659 ms)
+#I  proto-essential of order 243: 34 classes of automizer candidates (46290 ms)
+#I  2 Borel subgroups, |Out_F(S)| in [ 1, 2 ] (46330 ms)
+# line 9000: setup 46331 ms; 2 Borel subgroups; classes 
+[ 243 ]; candidates per class [ 34 ]
+# line 10500: Stage 1a survive (5069 ms), candidates of orders [ 2187, 243 ]
+#   |E| = 2187, normal true, |N_S(E):E| = 9, |Z(E)| = 27, |Phi(E)| = 9, exp 
+3, class 2, abelian invariants [ 3, 3, 3, 3, 3 ]
+#   |E| = 243, normal false, |N_S(E):E| = 9, |Z(E)| = 243, |Phi(E)| = 1, exp 
+3, class 1, abelian invariants [ 3, 3, 3, 3, 3 ]
+# line 10500: candidates left [ 2187, 243 ]
+#I  2 S-classes of S-centric candidates, 2 pass the tests not requiring Aut(P) (7 ms)
+#I  2 S-classes after the closure (2827 ms)
+#I  2 Aut(S)-classes, of which 0 are not closed under Aut(S) (2831 ms)
+#I  2 Aut(S)-classes and 2 S-classes of proto-essential subgroups (2837 ms)
+#I  2 Aut(S)-classes of proto-essential subgroups of orders [ 2187, 243 ] (3165 ms)
+#I  outdata_smaller.g: Out(P) through a representation of degree 1080 instead of 2160 (|Out(P)| = 1360488960)
+#I  automizer candidates for |P| = 2187: |Out(P)| = 1360488960, 0 candidates (17763 ms)
+#I  proto-essential of order 2187: 0 classes of automizer candidates (42997 ms)
+#I  proto-essential of order 243: 34 classes of automizer candidates (45102 ms)
+#I  2 Borel subgroups, |Out_F(S)| in [ 1, 2 ] (45129 ms)
+# line 10500: setup 45129 ms; 2 Borel subgroups; classes 
+[ 243 ]; candidates per class [ 34 ]
+# line 12000: Stage 1a survive (3770 ms), candidates of orders [ 2187, 243 ]
+#   |E| = 2187, normal true, |N_S(E):E| = 9, |Z(E)| = 27, |Phi(E)| = 9, exp 
+3, class 2, abelian invariants [ 3, 3, 3, 3, 3 ]
+#   |E| = 243, normal false, |N_S(E):E| = 9, |Z(E)| = 243, |Phi(E)| = 1, exp 
+3, class 1, abelian invariants [ 3, 3, 3, 3, 3 ]
+# line 12000: candidates left [ 2187, 243 ]
+#I  2 S-classes of S-centric candidates, 2 pass the tests not requiring Aut(P) (11 ms)
+#I  2 S-classes after the closure (2470 ms)
+#I  2 Aut(S)-classes, of which 0 are not closed under Aut(S) (2473 ms)
+#I  2 Aut(S)-classes and 2 S-classes of proto-essential subgroups (2481 ms)
+#I  2 Aut(S)-classes of proto-essential subgroups of orders [ 2187, 243 ] (2990 ms)
+#I  outdata_smaller.g: Out(P) through a representation of degree 1080 instead of 2160 (|Out(P)| = 1360488960)
+#I  automizer candidates for |P| = 2187: |Out(P)| = 1360488960, 0 candidates (2420 ms)
+#I  proto-essential of order 2187: 0 classes of automizer candidates (31362 ms)
+#I  proto-essential of order 243: 34 classes of automizer candidates (33016 ms)
+#I  2 Borel subgroups, |Out_F(S)| in [ 1, 2 ] (33054 ms)
+# line 12000: setup 33054 ms; 2 Borel subgroups; classes 
+[ 243 ]; candidates per class [ 34 ]
+# line 13500: Stage 1a survive (5590 ms), candidates of orders [ 2187, 243 ]
+#   |E| = 2187, normal true, |N_S(E):E| = 9, |Z(E)| = 27, |Phi(E)| = 9, exp 
+3, class 2, abelian invariants [ 3, 3, 3, 3, 3 ]
+#   |E| = 243, normal false, |N_S(E):E| = 9, |Z(E)| = 243, |Phi(E)| = 1, exp 
+3, class 1, abelian invariants [ 3, 3, 3, 3, 3 ]
+# line 13500: candidates left [ 2187, 243 ]
+#I  2 S-classes of S-centric candidates, 2 pass the tests not requiring Aut(P) (18 ms)
+#I  2 S-classes after the closure (3180 ms)
+#I  2 Aut(S)-classes, of which 0 are not closed under Aut(S) (3187 ms)
+#I  2 Aut(S)-classes and 2 S-classes of proto-essential subgroups (3203 ms)
+#I  2 Aut(S)-classes of proto-essential subgroups of orders [ 2187, 243 ] (3815 ms)
+#I  the proto-essentials and [S,Aut(S)] do not generate S: O^p(F) < F always
+Error, Record Element: '<rec>.borels' must have an assigned value

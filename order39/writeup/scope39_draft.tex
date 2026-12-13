@@ -1,11 +1,18 @@
-% DRAFT (1 December 2026): the end of the Results subsection of order39.tex: what the computation does not cover.
-% The time estimate uses the Stage 1a speed of the helpers on r3c4/r4c4 (about 0.3 s per group, round 21);
-% to be checked at the end.
+% DRAFT (1 December 2026; rewritten 13 December 2026): the end of Section s:3^9 of the addendum: what the computation
+% does not cover.  Numbers: r4c3 248 989 396 and r5c3 684 890 930 groups (GRPS39 metadata); known.4 = Syl_3(Alt(21)):
+% 72 systems (README, 13 December, validation/known4_rev/); the partial work in r4c3 and r5c3 from writeup/totals39.py
+% and the progress table of README.md (13 December).
 \subsubsection{What is not covered}\label{3^9.notcovered}
-Theorem~\ref{Thmp^9} says nothing about the $1\,022\,837\,842$ groups $S$ of order $3^9$ and $3$-class $3$ with
-$d(S)\in\{3,4,5\}$ (Table~\ref{t:3^9scope}).  Their parents are the groups of order at most $3^8$ and $3$-class $2$, and
-the groups themselves would first have to be computed; at the speed of Stage 1a on the families of $3$-class $4$
-(about \red{$0.3$} seconds per group) the tests alone would take about \red{ten} years of CPU time.  These families
-do contain groups which support such fusion systems, for example $(C_3\wr C_3)^2\times C_3$, a Sylow $3$-subgroup of
-$\Alt(21)$, with $d(S)=5$ and $3$-class $3$; so Theorem~\ref{Thmp^9} does not list all groups of order $3^9$ which
-support saturated fusion systems with $O_3(\F)=1$ and $O^3(\F)=\F$.
+Theorem~\ref{Thmp^9} says nothing about the $933\,880\,326$ groups $S$ of order $3^9$ and $3$-class $3$ with
+$d(S)\in\{4,5\}$ (the families r4c3 and r5c3 of Table~\ref{t:3^9scope}, with $248\,989\,396$ and $684\,890\,930$
+groups).  Their parents are groups of order at most $3^8$ and $3$-class $2$, most of them with very many immediate
+descendants, and the methods used for r3c3 (reductions by theoretical arguments, and tests on the level of the
+relevant module of the $p$-group generation algorithm, which treat one group per isomorphism class) have been applied
+to parts of them only.  In the parts treated so far no group supports a saturated fusion system with $O_3(\F)=1$
+and $O^3(\F)=\F$, but the computation of these two families is not complete.
+
+These families do contain such groups.  For example, $S=(C_3\wr C_3)^2\times C_3$, a Sylow $3$-subgroup of
+$\Alt(21)$, has $d(S)=5$ and $3$-class $3$.  With the same programs we found $72$ saturated fusion systems on $S$
+with $O_3(\F)=1$ and $O^3(\F)=\F$; among them are the fusion systems of $\Alt(21)$ and $\Sym(21)$.  So
+Theorem~\ref{Thmp^9} does not list all groups of order $3^9$ which support saturated fusion systems with
+$O_3(\F)=1$ and $O^3(\F)=\F$.
