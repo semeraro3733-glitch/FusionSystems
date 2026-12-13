@@ -1,15 +1,17 @@
 # r4c3 and r5c3: how the two families are reduced and computed (facts)
 
-Compiled on 13 December 2026, 16:40-17:25 UTC, for the addendum in announcement form.  Paths are relative to
+Compiled on 13 December 2026, 16:40-17:25 UTC, for the addendum in announcement form; later additions carry their
+time (the last at 21:40 UTC).  Paths are relative to
 `order39/`.  Plain text, no LaTeX.  Every statement is copied or condensed from the file cited next to it.
 
 Conventions.  [final]: no longer changes.  [changing]: a snapshot of a running computation.  "My count": derived by me
 from the data files named, not stated in a source.  Running counts are from the progress table of `README.md`
 (between the progress markers), "Last update: 13 December 2026, 17:12 UTC" (commit 4073d05e; earlier tables
 differ, see section 6).  README log entries are cited by their heading ("README, 13 December 15:05 UTC"), since
-their line numbers move as entries are added at the top.  No part
-has given a saturated fusion system with O_3(F) = 1 and O^3(F) = F so far: every "systems" entry for these families
-in the table is 0 or "no systems".  [changing]
+their line numbers move as entries are added at the top.  Apart from
+p9.118925 (part 8), which is isomorphic to known.4 = Syl_3(Alt(21)) and has its 72 systems (added 21:40 UTC), no group
+of these families has given a saturated fusion system with O_3(F) = 1 and O^3(F) = F so far: every other "systems"
+entry for these families in the table is 0 or "no systems".  [changing]
 
 ## 0. Setting and pipeline
 
@@ -114,7 +116,9 @@ r5c3 (rank 5): 4 280 parents, 684 890 930 groups (byorder.out line 10).  There i
   425 047 survivors.  Lemma II.0 removes mask 2; the refinement of I.2-4 (version 3) and the transvection lemma
   (version 4) are in section 3.2, the characteristic-subgroup test before Stage 1b in section 3.6.
 * (b) [final] 117 484 863 orbits, the number of descendants.  425 047 survivors: mask 8: 124 980, 2: 91 890,
-  1: 84 119, 64: 74 237, 16: 34 111, 4: 5 868, several bits: 9 842 ("State of the reduction", "Enumeration").
+  1: 84 119, 64: 74 237, 16: 34 111, 4: 5 868, several bits: 9 842 ("State of the reduction", "Enumeration"; each
+  single-bit count is of the groups with that bit only, and a group with several bits is counted once, under
+  "several bits").
   425 047 - 91 890 (Lemma II.0) = 333 157 = q425, in 112 units of 3000.  Versions 3 and 4 set 28 743 + 45 494 =
   74 237 of these to mask 0; the units write "reject" lines for them without computing, so "258 920 are left for
   Stage 1a" (README, 9 December 02:25 UTC).
@@ -127,7 +131,9 @@ r5c3 (rank 5): 4 280 parents, 684 890 930 groups (byorder.out line 10).  There i
     1-40" (README, 13 December 15:05 UTC).
   * q425.201465 and q425.201784 (helper C, unit 68): the hyperfocal bound decides the trivial Borel subgroup (section
     3.5).  The other Borel subgroups are "in Borel subgroups 2 of 16 and 2 of 5 after 70 minutes" (README,
-    13 December 16:50 UTC).  There are no result logs yet (my check of `logs/`).
+    13 December 16:50 UTC).  There are no result logs yet (my check of `logs/`).  Update 21:40 UTC:
+    `logs/stage2_q425.201784_result.log` is "q425.201784;0;2293364;" (0 systems, written 18:35 UTC); q425.201465 has
+    finished 6 of its 16 Borel subgroups, 0 systems so far (`validation/q425_trivial_borel/stage2_201465.log`).
 
 ### Part 5: r4c3, 729#469, #453, #440 (60 557 120 groups) -> q469, q453, q440
 * (a) Reductions (`validation/r4c3_big/notes.md`; lemmas in sections 3.1, 3.3): the Z-mover filter, with cases A,
@@ -163,8 +169,8 @@ r5c3 (rank 5): 4 280 parents, 684 890 930 groups (byorder.out line 10).  There i
 ### Part 6: r4c3, |P_2(S)| = 9 (281 parents of order 3^7, 68 652 567 groups) -> p9
 * (a) The U-level filter of `validation/c3gen/notes.md`: Lemma R3Z (section 1), decided by the tier-1 tests
   (section 2, table "The tests, in the order of tier1()"); ladder `ladder9.g` (`lev0.c` for dim N >= 7), `enum9.c`.
-* (b) "281 of the 281 of r4c3" (table).  My count of their `res9x` files: 105 154 residual U.  [final, apart from
-  reruns]  2187#6576: "COUNT OK: all 1856 nodes, 12715279 orbits, expected 12715279"
+* (b) "281 of the 281 of r4c3" (table).  My count of their `res9x` files: 105 154 residual U.  [final: the three `rerun9g`
+  lists, the reruns of section 5 of the c3gen notes, finished on 9 December at 00:21 UTC, `rerun9g.log`]  2187#6576: "COUNT OK: all 1856 nodes, 12715279 orbits, expected 12715279"
   (`validation/c3gen/enum9x_2187_6576.log`), 14 185 U (p9 units 138-142).  2187#6010: 1 950 121 orbits, residual
   "1 019 255 -> 24 780" after A5 and GLT (c3gen notes, line 702).
 * (c) The residual U become the groups of family p9 (`setup9.g`); Stage 1a with the Stage 1b prefilter (`stage9b.g`,
@@ -199,8 +205,10 @@ r5c3 (rank 5): 4 280 parents, 684 890 930 groups (byorder.out line 10).  There i
     118 473); 9125: 780 735 -> 1 283 (unit 185, offset 120 540).  Done: 23 parents, 582 870 745 groups, 12 889 U.
     Not done: 9106 (937 274, in cand9), 9108 (631 897, in cand9), 1 569 171 groups.
     582 870 745 + 1 569 171 = 584 439 916.
-  * known.4 = Syl_3(Alt(21)) is line 452 of `res9x_2187_9107.txt` (`validation/r5c3_psu8/find_known4_9107.out`:
-    direct factors C_3, C3 wr C3, C3 wr C3), so it is p9.118925; `logs/stage2_p9.118925_result.log` is the known.4
+  * known.4 = Syl_3(Alt(21)) is line 452 of `res9x_2187_9107.txt` (`validation/r5c3_psu8/find_known4_9107_try1.out`:
+    direct factors C_3, C3 wr C3, C3 wr C3; that first run stopped with an error after line 452, since IdGroup does
+    not cover order 6561; the rerun with the fixed `find_known4.g`, `find_known4_9107.out`, scanned all 2 067 lines by
+    21:43 UTC: "# lines isomorphic to known.4: [ 452 ]", so exactly one group matches), so it is p9.118925; `logs/stage2_p9.118925_result.log` is the known.4
     result (72 systems) with the label changed (`validation/c3gen/alt21/README.md`).  The candidate data of the
     production run of 9107 has the md5 of the positive-control run (b6dba89286b37f2937e87a6c81b00199).
 * Special parents: 2187#9131, `enum9` in 8 chunks, COUNT OK, 777 U = p9 unit 173 (c3gen notes, section 5; README,
@@ -347,8 +355,9 @@ Source: `validation/r4c3_425/notes.md`, "Z-movers: the case list behind the filt
 
 ## 4. Positive controls
 
-* Syl_3(Alt(21)) = (C3 wr C3)^2 x C3 (group known.4): rank 5, 3-class 3, |P_2(S)| = 9, so in r5c3; "Its quotient
-  S/P_3(S) is SmallGroup(2187, 9107)", a parent of part 8 (`validation/c3gen/alt21/README.md`).
+* Syl_3(Alt(21)) = (C3 wr C3)^2 x C3 (group known.4): rank 5, 3-class 3, |P_2(S)| = 9, so in r5c3; its quotient
+  S/P_2(S) is SmallGroup(2187, 9107), a parent of part 8 (`validation/c3gen/alt21/README.md`, which wrote S/P_3(S),
+  counting the terms of GAP's `PCentralSeries` from 1, until 21:40 UTC).
   * c3gen (README, 9 December 06:45 UTC): the reference implementation gives "verdict `FAIL` ... R3Z does not hold, S
     is kept"; tier 1 on the U of S gives "`T1=false;R3Z=false`, with `ord3p=64`" ("24 upper and 18 972 lower
     candidates", "mismatches 0").  So the filter keeps S, as it must.
@@ -389,13 +398,15 @@ Source: `validation/r4c3_425/notes.md`, "Z-movers: the case list behind the filt
 Proofs and filters
 1. "**M1 (#453 orbit 1, bit 4) is not covered.** ... all groups with bit 4 stay in the pipeline" (r4c3_big notes,
    lines 378-381).  These groups are computed, not excluded.
-2. Autpgrp check of |Aut(S)|_{3'}: "it is running (8 December 2026), and the result will be recorded here"
-   (r4c3_big notes, line 391); not recorded.  My count: 0 differences in 111 505 lines (part 5).
+2. Autpgrp check of |Aut(S)|_{3'}: closed.  The r4c3_big notes now record it: "It finished on 8 December 2026 at
+   19:32 UTC ... 111 505 lines, as many as the manifests list, and no difference (checked 13 December 2026)" (section
+   "Counts").
 3. "A second necessary condition could exclude them too: ... It is not implemented." (p9_6576 notes, lines 70-71).
 4. c3gen "5. Still to do" (status 22:25 UTC, 8 December): reruns of parents finished before A5/GLT (`rerun9g.sh`),
    and "If the residual rates need it, tier-1 forms of X2a (...), kst and Mov2.4".
-5. c3gen section 3, run qfv: "Six more U (with ord3p = 4) were still in the GAP reference computation when the tests
-   were installed (16:57 UTC)."  Their result: not found in the sources.
+5. c3gen section 3, run qfv: closed.  The notes now record the result: the reference computation "finished at 17:11
+   UTC with all 23 U of the sample file"; the three U with Aut(S) not a 3-group have T1 = false, so tier 1 keeps
+   them, "and there is no mismatch" (three U, not six as first written).
 6. c3gen 2.1: the old certificate GCc "is not proved"; "it was removed on 8 December from both `cand9.g` and
    `filt9.h`".
 7. c3p3 "5. Still to do": "Random-U checks on parents with residual (e.g. 802170, 803084) and on a parent of the r3c3
@@ -429,13 +440,16 @@ Computations not finished at 17:12 UTC  [changing]
 * r5c3 c3p3 at 16:50 UTC: table "1542 of 4255 parents done (91194449 groups)", log entry "1540 of the 4255 parents
   of r5c3 done (91 161 401 groups)".
 * q453: table of 16:55 UTC (commit ef099bbe) "11005 groups treated, 7452 survive; Stage 1b 2165 done"; log entry of
-  16:50 UTC "q453 had 4308 of its 6452 Stage 1a survivors waiting for Stage 1b/2".  7 452 and 6 452 differ by
-  exactly 1 000; not reconciled in the sources.
+  16:50 UTC "q453 had 4308 of its 6452 Stage 1a survivors waiting for Stage 1b/2".  Reconciled: the log entry was
+  corrected at 17:30 UTC to "about 5300 of its 7452", with the note "this line first said 4308 of 6452; the table of
+  16:56 UTC has 7452 survivors and 2165 Stage 1b lines".
 * r4c3 Stage 1b survivors: the table had 79 (records so far); B reports 90 for units 1-223 (README, 13 December
   15:05 UTC).  Reconciled at 19:05 UTC: with all of B's records the table has 90.
 * 3'-parts: README, 8 December 06:30 UTC: "In every group left, the 3'-part is a power of 2 between 2 and 64"; the
   r4c3_big notes ("Counts"): q453 "1 (M1 bit 4): 657"; the same README entry: "657 of them only because of M1".
 * Alt(21): `writeup/scope39_draft.tex` (line 16): "among them are the fusion systems of Alt(21) and Sym(21)"; README,
   13 December 15:05 UTC: "among them are presumably the systems of Alt(21) and Sym(21)" (identification running).
+  Settled by README, 13 December 18:55 UTC: "the reference systems so far are Alt(21) = #56, Sym(21) = #72,
+  PSU8(2) = #54 and PSU8(2).2 (field)", so "are" is right.
 * c3gen notes (introduction): "306 parents and 653 092 483 groups" (r4c3 and r5c3 only); the table: 317 parents,
   with the 11 r3c3 parents.  Consistent: 68 652 567 + 584 439 916 = 653 092 483.

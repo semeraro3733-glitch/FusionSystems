@@ -1,9 +1,10 @@
 # Positive control for the tier-1 filter of the 3-class 3 families with |P_2(S)| = 9: Syl_3(Alt(21))
 
 S = Syl_3(Alt(21)) = (C3 wr C3)^2 x C3 (order 3^9, rank 5, 3-class 3, |P_2(S)| = 9) has a saturated fusion system
-with essential subgroups (that of Alt(21)), so no filter of `validation/c3gen` may drop it.  Its quotient S/P_3(S)
-is SmallGroup(2187, 9107) (found with `id.g`, `id2.g`: invariants and isomorphism test against the parents in
-`ids.txt` and 2187#9093, #9131; confirmed in the run below, which builds an isomorphism Q -> S/P_3(S)), one of the 15
+with essential subgroups (that of Alt(21)), so no filter of `validation/c3gen` may drop it.  Its quotient S/P_2(S)
+(P_2(S) = `PCentralSeries(S, 3)[3]` in GAP, of order 9; this file said S/P_3(S) until 13 December, 21:40 UTC, counting
+the terms of GAP's list from 1) is SmallGroup(2187, 9107) (found with `id.g`, `id2.g`: invariants and isomorphism test against the parents in
+`ids.txt` and 2187#9093, #9131; confirmed in the run below, which builds an isomorphism Q -> S/P_2(S)), one of the 15
 r5c3 parents of `parents9_r5c3.txt`.  So S is one of the descendants S = Qs/U of order 3^9 of Q = 2187#9107 that the tier-1 filter
 (`cand9.g`, `filt9.h`, `enum9.c`) and its reference implementation `r3zlib.g` look at.
 
@@ -36,6 +37,10 @@ The full pipeline on S itself (Stage 1a, 1b, 2: the fusion systems) is the group
   invariants of known.4, and its direct factors are C_3, SmallGroup(81,7) = C3 wr C3 twice, so it is isomorphic to
   known.4 = (C3 wr C3)^2 x C3.  (The first run stopped after line 452 at a factor of order 6561, which has no IdGroup;
   `find_known4.g` now gives such a factor the id [ size, 0 ] and goes on.)
+  The rerun scanned all 2067 lines (finished 21:43 UTC): "# lines isomorphic to known.4: [ 452 ]".  So exactly one
+  of the groups left over for 2187#9107 is isomorphic to known.4, as the positive control requires.  The other groups
+  with the invariants of known.4 (lines up to 491) split as C_3 x (an indecomposable group of order 6561) or as
+  C_3 x 81#i x 81#j with {i, j} <> {7, 7}.
 * p9 unit 184 is 2187#9107 (lines 1..2067, offset 118473), so known.4 is p9.118925.  It goes through Stage 1a like
   the other groups.  Its Stage 2 result is the one of known.4 (72 systems, computed with the E3 automizer hook of
   `validation/known4_a6`): `logs/stage2_p9.118925_result.log` is `logs/stage2_known.4_result.log` with the label
