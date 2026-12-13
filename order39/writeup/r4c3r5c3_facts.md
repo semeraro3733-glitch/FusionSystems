@@ -1,0 +1,469 @@
+# r4c3 and r5c3: how the two families are reduced and computed (facts)
+
+Compiled on 13 December 2026, 16:40-17:15 UTC, for the addendum in announcement form.  Paths are relative to
+`order39/`.  Plain text, no LaTeX.  Every statement is copied or condensed from the file cited next to it.
+
+Conventions
+* [final]: no longer changes (group counts, results of finished filter runs or finished parts).  [changing]: a
+  snapshot of a running computation.
+* Running counts come from the progress table of `README.md` (between `<!-- progress:begin -->` and
+  `<!-- progress:end -->`), "Last update: 13 December 2026, 17:05 UTC".  This is the working copy, which is not
+  committed.  The last commit (d6cfc52b, 16:33 UTC) has the table of 16:32 UTC; see section 6 for the differences.
+* README log entries are cited by their heading ("README, 13 December 15:05 UTC").  Their line numbers move while
+  new entries are added at the top.
+* "My count" means a number I derived from the data files named.  It is not stated in any source.
+* No part has given a saturated fusion system with O_3(F) = 1 and O^3(F) = F so far: every "systems" entry for these
+  families in the table is 0 or "no systems".  [changing]
+
+## 0. Setting and pipeline
+
+* S has order 3^9 and 3-class 3.  Q = S/P_2(S) is its parent (3-class 2), so |P_2(S)| = 27, 9, 3 for |Q| = 3^6,
+  3^7, 3^8.  S = Q*/U with Q* the 3-covering group, M the multiplicator, N the nucleus and U allowable (U + N = M).
+  G_M is the image of Aut(Q) in GL(M).  Sources: `validation/c3gen/notes.md`, "Notation";
+  `validation/c3p3/notes.md`, introduction.
+* The stages (`README.md`, section "Method"):
+  * Stage 1a: candidates for essential subgroups; rules (R3), (R3'), (R3a).
+  * The prefilter of Stage 1b: `scripts/pattern32.g`, `scripts/e34.g`, the characteristic-subgroup test, and from
+    13 December 16:25 UTC also `scripts/sl29.g`.
+  * Stage 1b: Aut(S), with rule (R6).
+  * Stage 2: the FusionSystems package, one Borel subgroup at a time.
+* Filters before the stages.  Each runs on one group per isomorphism class through an orbit ladder, and the orbit
+  count is checked against the number of descendants ("COUNT OK").
+  * The Z-mover filters: for 729#425 (`validation/r4c3_425/ladder/enum425.c`) and for 729#469, #453, #440
+    (`validation/r4c3_big/enum39.c`).
+  * The U-level ("tier 1") filters: `validation/c3gen` (|P_2(S)| = 9, codimension 2) and `validation/c3p3`
+    (|P_2(S)| = 3, codimension 1).
+  * What the filters leave forms the families q425, q469, q453, q440, p9 and p3, which go through the stages.
+
+## 1. Partition by parent  [final]
+
+Sources: `validation/c3plan/byorder.out`, lines 6-14.  The per-parent counts are my tabulation of
+`data/grps39_class_matrix.g`, which reproduces every subtotal of byorder.out.
+
+r4c3 (rank 4): 17 479 parents, 248 989 396 groups (byorder.out line 6).  By order of the parent (lines 7-9):
+* 729: 6 parents, 178 329 774 groups;
+* 2187: 281 parents, 68 652 567 groups (max 12 715 279);
+* 6561: 17 192 parents, 2 007 055 groups (max 24 708).
+
+| part | parents | P_2(S) | groups | treated by |
+|---|---|---|---|---|
+| 1 | order 3^8, Stage 1a units 1-447: 9 973 (my count) | 3 | 1 341 000 (my count) | Stage 1a |
+| 2 | order 3^8, units 448-670: 7 220 | 3 | 666 055 | c3p3, then p3 |
+| 3 | 729#416, #419 (units 671-767) | 27 | 44 500 + 243 291 = 287 791 | Stage 1a |
+| 4 | 729#425 | 27 | 117 484 863 | Z-mover filter, then q425 |
+| 5 | 729#469, #453, #440 | 27 | 12 120 699 + 30 380 660 + 18 055 761 = 60 557 120 | Z-mover filter and Aut(S) lemmas, then q469, q453, q440 |
+| 6 | order 3^7: 281 | 9 | 68 652 567 | c3gen, then p9 |
+
+* The units are in `data/stage1a/r4c3_units.txt` (767 units).  Parent 6561#274983 has descendants in unit 447 and in
+  units 448-670, and c3p3 treats all of them (c3p3 notes, section 4).  So 9 973 + 7 220 - 1 = 17 192.
+* Sum: 1 341 000 + 666 055 = 2 007 055; + 287 791 = 2 294 846; + 117 484 863 = 119 779 709;
+  + 60 557 120 = 180 336 829; + 68 652 567 = 248 989 396.  **It adds up.**
+* Cross-checks: 287 791 + 117 484 863 + 60 557 120 = 178 329 774 (order 729).  117 484 863 + 60 557 120 + 68 652 567
+  = 246 694 550, which matches "the 246694550 descendants of the other 285 parents of order 3^6 and 3^7" (README,
+  r4c3 row; 285 = 4 + 281).
+
+r5c3 (rank 5): 4 280 parents, 684 890 930 groups (byorder.out line 10).  There is no parent of order 3^6
+(lines 11-12).
+
+| part | parents | P_2(S) | groups | treated by |
+|---|---|---|---|---|
+| 7 | order 3^8: 4 255 (max 78 732 groups) | 3 | 100 451 014 | c3p3, then p3 |
+| 8 | order 3^7: 25, 2187#9093-#9140 (max 328 132 998) | 9 | 584 439 916 | c3gen, then p9 |
+
+* Sum: 100 451 014 + 584 439 916 = 684 890 930.  **It adds up.**
+* Both families together: 248 989 396 + 684 890 930 = 933 880 326, the number of groups excluded in
+  `writeup/scope39_draft.tex` (line 6).
+* Special parents: 2187#6576 (r4c3, 12 715 279 groups, the largest of part 6) and 2187#6010 (r4c3, 1 950 121).  The
+  six parents with dim N = 8 or 9 (6479, 7128, 6010, 6477, 6044, 6576) need `lev0.c` (c3gen notes, section 5).  The
+  25 parents of part 8 and their group counts are listed under part 8.
+
+## 2. The parts
+
+### Part 1: r4c3, |P_2(S)| = 3, Stage 1a units 1-447 (1 341 000 groups)
+* (a) No reduction: Stage 1a, the prefilter, Stage 1b and Stage 2, as in the other families.
+* (b) What is left is the Stage 1a survivors.
+* (c) Units of 3000 groups: helper B did units 1-223 and helper A units 224-447.  Follow loops run Stage 1b and 2.
+* (d) Helper A: "With this report A's whole r4c3 block is recorded: units 224-447 and 671-767, with 321 Stage 1a
+  records, 138 Stage 1b records and 22 337 survivors of Stage 1a" (README, 9 December 06:50 UTC).  My count over
+  these 138 Stage 1b records (`data/helpers/r4c3.txt`): 22 337 lines, 0 survivors.  [final]
+* (d) Helper B: "B's r4c3 units 1-223 are complete: 54908 Stage 1a survivors, 90 Stage 1b survivors, 90 Stage 2
+  results, all with 0 systems" (README, 13 December 15:05 UTC).  [changing]
+  * Not all of these are recorded yet.  Report 5 says "240 more records pending (next report)"
+    (`data/helpers/r4c3_reports.txt`, line 49).
+  * My count of what is recorded: 98 unit records of units 1-223, with 294 000 groups and 23 992 survivors.
+* (d) B's two INCOMPLETE groups, r4c3.246994975 and r4c3.246995025, are decided by the transvection rule
+  (section 3.6; README, 8 December 18:00 UTC).  `logs/stage2_r4c3.246994975_result.log` reads
+  "r4c3.246994975;0;24226;" and `logs/stage2_r4c3.246995025_result.log` reads "r4c3.246995025;0;27949;": 0 systems.
+  [final]
+* (d) The r4c3 row of the table covers parts 1-3: Stage 1a done 1262846, survive 1a 46335, survive 1b 79, Stage 2
+  79, systems 0, "Stage 1a running (66.2%)".  [changing]
+  * The percentage is the number of Stage 1a groups recorded over n - nsub, where nsub counts the descendants of the
+    parents handled by filters plus the groups of the finished c3p3 units (`scripts/progress.py`, lines 227 and 251).
+  * My split of the 1 262 846 groups and 46 335 survivors: units 1-223, 294 000 and 23 992; units 224-447, 672 000
+    and 22 337; units 667-670 (helper C), 9 055 and 6; units 671-767, 287 791 and 0.
+
+### Part 2: r4c3, |P_2(S)| = 3, units 448-670 (7 220 parents, 666 055 groups)
+* (a) The U-level filter in codimension 1: Lemma R3Z, decided by the tier-1 tests (section 3.4;
+  `validation/c3p3/notes.md`, sections 1-4).  It runs on `parents3_r4c3_C.txt` from 8 December 23:52 UTC (section 4).
+* (b) The residual U become the groups of family p3: 1 409 so far (table, r4c3 row).  [changing]
+* (c) One U per Aut(Q)-orbit, so one group per isomorphism class, with COUNT OK for each parent.  Then
+  `mkunits3s.py`, `run3s.sh` and `helper_follow.sh p3`.  A unit counts as done once all its parents are COUNT OK
+  (section 4).
+* (d) "129 of 223 units done, 1409 groups left over so far" (table).  [changing]  My count at about 16:40 UTC: 3 712
+  of the 7 220 parents done.
+* Helper C had run Stage 1a on units 667-670 before the switch: "6 survivors in u667, all rejected in Stage 1b by
+  `scripts/e34.g`" (README, 9 December 08:25 UTC).
+* Rank-4 validation: on 12 parents, "79 of the 5 271 groups (1.5%) are left over, against 176 Stage 1a survivors in
+  A's units" (c3p3 notes, section 3).
+
+### Part 3: r4c3, 729#416 and 729#419 (287 791 groups)
+* (a) No reduction.  These parents were excluded on 2 December and taken up on 8 December
+  (`scripts/late_parents.txt`: #416 is in units 671-685, #419 in units 686-767).
+* (b), (c) Stage 1a units, run by helper A.
+* (d) "all 97 units of 729#416 and #419 (u671-u767, 287 791 groups): no Stage 1a survivor" (README, 8 December
+  17:45 UTC).  Finished, with no systems.  [final]
+
+### Part 4: r4c3, 729#425 (117 484 863 groups) -> q425
+* (a) Reductions, all in `validation/r4c3_425/notes.md`:
+  * The Z-mover filter.  Bits: 1 (G1 fails; such groups are kept), 2 II.0, 4 II.2(i), 8 II.2(ii), 16 II.3, 32 I.2-3,
+    64 I.2-4.  "Mask 0: no such F" (section "State of the reduction (8 December 2026, 01:35 UTC)").  The proof is the
+    case list of section 3.1.
+  * Version 2 of the filter: "writing it up found a gap in test II.2(ii) (case A.2*), fixed in version 2 of the
+    filter" (notes, lines 8-9).  The rerun leaves the same 425 047 survivors.
+  * Lemma II.0 removes mask 2.  The refinement of I.2-4 (version 3) and the transvection lemma (version 4) are in
+    section 3.2.  The characteristic-subgroup test before Stage 1b is in section 3.6.
+* (b) Counts:  [final]
+  * 117 484 863 orbits, the number of descendants.  425 047 survivors: mask 8: 124 980, 2: 91 890, 1: 84 119,
+    64: 74 237, 16: 34 111, 4: 5 868, several bits: 9 842 ("State of the reduction", "Enumeration").
+  * 425 047 - 91 890 (Lemma II.0) = 333 157 = q425, in 112 units of 3000.
+  * Versions 3 and 4 set 28 743 + 45 494 = 74 237 of these to mask 0, and the units write "reject" lines for them
+    without computing.  So "258 920 are left for Stage 1a" (README, 9 December 02:25 UTC).
+* (c) Stage 1a and the Stage 1b prefilter run in one process (`unit425b.g`, from 8 December 20:47 UTC).  Stage 1b
+  and Stage 2 run in the follow loop.  From 17:00 UTC on 13 December, three side workers take the Stage 1b/2 backlog
+  (README, 13 December 17:00 UTC).
+* (d) "Stage 1a 60 of 112 units done, 177157 of 333 157 groups treated, 12272 survive; Stage 1b 10121 done, 1770
+  survive; Stage 2 1675 done, no systems" (table).  [changing]
+  * Units done (my reading of the unit records): 1-8 (helper B), 61-94 (helper C), 95-112 (here).
+  * Units 9-60 are open: "helper C, whose units are finished, takes units 60 down to 41 of helper B's list; helper B
+    keeps units 1-40" (README, 13 December 15:05 UTC).
+  * q425.201465 and q425.201784 (helper C, unit 68): the hyperfocal bound decides the trivial Borel subgroup
+    (section 3.5).  The other Borel subgroups are "in Borel subgroups 2 of 16 and 2 of 5 after 70 minutes" (README,
+    13 December 16:50 UTC).  There are no result logs yet (my check of `logs/`).
+
+### Part 5: r4c3, 729#469, #453, #440 (60 557 120 groups) -> q469, q453, q440
+* (a) Reductions, all in `validation/r4c3_big/notes.md` (lemmas in sections 3.1 and 3.3):
+  * The Z-mover filter, with cases A, B0 and B, in the sections "Lemmas", "The configurations of a Z-mover", "The
+    rules" and "The tested configurations (filt39.h)".  `cases39.g` finds "no configuration left open".
+  * Lemma U, for #440 orbit 2.
+  * (A0), (A1), Lemmas N, P, T469 and #440 M4 (alpha)/(beta) exclude the groups with Aut(S) a 3-group.  The
+    exception is the #453 groups with the M1 bit 4.
+* (b) The table of the notes' introduction ("Status (8 December 2026, 06:30 UTC)").  [final]
+
+| parent | orbit (length) | descendants | filter survivors | Aut(S) a 3-group, excluded | left |
+|---|---|---|---|---|---|
+| 729#469 | one (40) | 12 120 699 | 50 424 | 49 106 | 1 318 (q469) |
+| 729#453 | 1 (8) | 6 122 942 | 18 595 | 9 492 | 9 103 (q453; 1 310 with the M1 bit 4) |
+| 729#453 | 2 (32) | 24 257 718 | 23 154 | 20 964 | 2 190 (q453) |
+| 729#440 | 1 (4) | 1 840 263 | 19 332 | 16 248 | 3 084 (q440) |
+| 729#440 | 2 (36) | 16 215 498 | 22 704 | - | 0 (Lemma U) |
+| total | | 60 557 120 | 134 209 | 95 810 | 15 695 |
+
+* Arithmetic: 134 209 - 22 704 = 111 505; 111 505 - 95 810 = 15 695 = 1 318 + 11 293 + 3 084.
+* The 3'-parts of |Aut(S)| of the groups left ("Counts"):
+  * q469: "2: 1 195, 4: 103, 8: 16, 16: 3, 32: 1";
+  * q453: "1 (M1 bit 4): 657, 2: 8 948, 4: 1 411, 8: 228, 16: 39, 32: 7, 64: 3";
+  * q440: "2: 2 844, 4: 231, 8: 9".
+* (c) Units of 500 (`units469p` u1-u3, `units453p` u1-u23, `units440p` u1-u7).  Stage 1a runs `unit39.g`; Stage 1b
+  and 2 run `helper_follow.sh q<PID>` ("Ladder, enumeration and units").  Side workers take the Stage 1b/2 backlogs
+  (q453 from 16:45 UTC, q469 from 17:00 UTC; README, 13 December 16:50 and 17:00 UTC).
+* |Aut(S)|_{3'} comes from the ladder.  On the autpgrp check of it, the notes say "the result will be recorded here"
+  (line 391), and it is not.
+  * My count over `validation/r4c3_big/aut/*_u*.txt`: 111 505 lines, none with column 4 different from column 5.
+  * `aut/log.txt` ends with "all workers finished Tue Dec 8 19:32:20 UTC 2026".
+* (d) The table:
+  * q469: "Stage 1a 3 of 3 units done, 1318 groups treated, 1318 survive; Stage 1b 694 done, 136 survive; Stage 2
+    121 done, no systems".  [changing]
+  * q453: "Stage 1a 21 of 23 units done, 11054 groups treated, 7501 survive; Stage 1b 2182 done, 177 survive;
+    Stage 2 173 done, no systems".  [changing]
+  * q440: "Stage 1a 7 of 7 units done, 3084 groups treated, 493 survive; Stage 1b 493 done, 0 survive".  So q440 is
+    finished, with no systems.  [final]
+
+### Part 6: r4c3, |P_2(S)| = 9 (281 parents of order 3^7, 68 652 567 groups) -> p9
+* (a) The U-level filter of `validation/c3gen/notes.md`: Lemma R3Z (section 1), decided by the tier-1 tests
+  (section 2, the table "The tests, in the order of tier1()").  The ladder is `ladder9.g` (with `lev0.c` for
+  dim N >= 7), followed by `enum9.c`.
+* (b) All 281 parents are done: "281 of the 281 of r4c3" (table).  My count of their `res9x` files: 105 154
+  residual U.  [final, apart from reruns]
+  * 2187#6576: "COUNT OK: all 1856 nodes, 12715279 orbits, expected 12715279"
+    (`validation/c3gen/enum9x_2187_6576.log`).  It leaves 14 185 U (p9 units 138-142).
+  * 2187#6010: 1 950 121 orbits; the residual went "1 019 255 -> 24 780" with A5 and GLT (c3gen notes, line 702).
+* (c) The residual U become the groups of family p9 (`setup9.g`).  Stage 1a runs together with the Stage 1b
+  prefilter (`stage9b.g`, from 9 December 06:46 UTC; README, 9 December 06:50 UTC), then Stage 1b and Stage 2.
+* (d) See "Families p9 and p3" below.
+
+### Part 7: r5c3, |P_2(S)| = 3 (4 255 parents of order 3^8, 100 451 014 groups) -> p3
+* (a), (c) As in part 2.  The parent list is `parents3_all.txt`, "with the 911 parents that have 78 732 descendants
+  each first" (c3p3 notes, introduction).
+* (b), (d) "1564 of 4255 parents done (91557977 groups), 854 left over for the family `p3`" (table).  [changing]  My
+  arithmetic: 2 691 parents and 8 893 037 groups remain.
+* Validation (c3p3 notes, section 3): ten parents, all COUNT OK, "48 of the 152 503 groups (0.03%) are left over".
+  Random-U checks against `r3zlib.g` on 6561#802121 and #267026 gave 0 mismatches.
+
+### Part 8: r5c3, |P_2(S)| = 9 (25 parents of order 3^7, 584 439 916 groups) -> p9
+* (a), (c) As in part 6.
+* (b), (d) "16 of the 25 of r5c3" (table).  [changing]  My reading of `validation/c3gen/enum9x_2187_<id>.log`
+  (COUNT OK) and `res9x_2187_<id>.txt` at 16:58 UTC, given as parent: groups -> residual U:
+  * Done: 9093: 131 -> 0; 9094: 8 428 -> 147; 9095: 59 693 -> 757; 9099: 233 -> 0; 9109: 326 765 -> 1 621;
+    9112: 47 610 -> 183; 9113: 306 672 -> 309; 9114: 130 809 -> 138; 9118: 17 096 697 -> 790;
+    9121: 41 048 852 -> 874; 9128: 12 732 955 -> 10; 9131: 328 132 998 -> 777; 9134: 49 569 732 -> 915;
+    9135: 98 929 998 -> 0; 9138: 12 740 694 -> 0; 9140: 4 255 662 -> 348.  Total: 565 387 929 groups, 6 869 U.
+  * Not done: 9106: 937 274; 9107: 1 273 495; 9108: 631 897; 9110: 2 140 869; 9115: 3 021 414; 9116: 2 200 644;
+    9117: 2 181 423; 9125: 780 735 (none of these has a log yet); 9126: 5 884 236 (running).  Total: 19 051 987.
+  * Check: 565 387 929 + 19 051 987 = 584 439 916.  README, 13 December 16:50 UTC: "2187#9126 is running and 8
+    parents of r5c3 are waiting".
+* Special parents:
+  * 2187#9131: `enum9` in 8 chunks, COUNT OK, 777 U, which are p9 unit 173 (c3gen notes, section 5; README,
+    9 December 06:45 UTC).
+  * 2187#9135: "98 929 998 orbits in 12 934 s, residual 0, so no groups for Stage 1a" (README, 9 December 08:25 UTC).
+  * 2187#9093: "The descendant computation of ANUPQ fails (its subspace table is too large), so it went through the
+    ladder with G_M as a permutation group ... COUNT OK, 131 orbits, all complete in tier 1, 0 residual U" (c3gen
+    notes, section 5).
+  * 2187#9128 gave p9 unit 177 (10 groups) and 2187#9140 gave p9 unit 178 (348 groups) (README, 13 December 16:28
+    and 16:50 UTC).
+
+### Families p9 and p3
+* p9 (table): "115803 groups of 159 parents): Stage 1a 154 of 178 units done, 92088 groups treated, 28612 survive;
+  Stage 1b 4174 done, 105 survive; Stage 2 105 done, no systems".  "The U-level filter has done 308 of the 317
+  parents (281 of the 281 of r4c3, 16 of the 25 of r5c3, 11 of the 11 of r3c3; 634400344 groups, one per isomorphism
+  class; 115803 left over ...)".  [changing]
+  * Check: 359 848 (r3c3) + 68 652 567 + 565 387 929 = 634 400 344.
+  * My split of the 115 803 (`validation/c3gen/units9s_manifest.txt` and the `res9x` files): r4c3 105 154, r5c3
+    6 869, r3c3 3 780.
+  * Units not complete (my reading; 24 units, some partly done):
+    * 11-13 (2187#6010);
+    * 157-171 (15 units of 12 r4c3 parents: 6048, 6059, 6082, 6131, 6164, 6242, 6578, 6579, 6581, 6587, 6662,
+      6807);
+    * 173-178 (r5c3: 9131, 9134, 9121, 9118, 9128, 9140).
+  * The Stage 1b/2 backlog of 2187#6576 (units 138-142, "about 13300 groups through the prefilter"; README,
+    13 December 15:05 UTC): "The estimate for the backlog is 39 h of CPU with the filter and 87 h without" (README,
+    13 December 16:50 UTC).
+* p3 (table): "2263 groups of 672 parents in 672 units; Stage 1a 577 units done, 2133 groups treated, 345 survive;
+  Stage 1b 345 done, 0 survive".  [changing]  2 263 = 854 (r5c3) + 1 409 (r4c3).
+
+## 3. Lemmas used only in these families
+
+Notation: Z = P_2(S); E is essential and fully normalized; L = O^{3'}(Aut_F(E)); W = E/Phi(E); T = Out_S(E).
+For 729#425: Phi = Phi(S), R = <Phi, y> (the preimage of Z(Q)), and Ahat is the preimage of the abelian maximal
+subgroup A of Q.
+
+### 3.1 Z-movers (parts 4 and 5)
+Source: `validation/r4c3_425/notes.md`, "Z-movers: the case list behind the filter (8 December 2026)", paragraph
+"Lemmas".  The lemmas are reused in `validation/r4c3_big/notes.md`, "Lemmas".
+* Lemma Z.  If O_3(F) = 1, some E has L not normalizing Z (a "Z-mover").  This uses AKO Thm I.3.5, and that Z is
+  characteristic in S and lies in every essential subgroup.
+* Lemma Mov.  Let X be characteristic in E with Z <= X, and let 1 = X_0 <= ... <= X_k = X be characteristic in E
+  with [X_i, N_S(E)] <= X_{i-1}.  Then L centralizes Z.
+* Lemma C.  If g is in N_S(E) with [E, g] <= Z(E) and [Z(E), g] = 1, then g is in E.  (Rad): no g in N_S(E) \ E
+  acts trivially on the factors of a characteristic series of E.  (C3): R and Phi normalize E, and
+  E cap R = C_R(Z(E)).
+* Lemma P.  If G has a strongly 3-embedded subgroup and N_1, N_2 are normal in G with N_1 cap N_2 = 1, then one of
+  them is a 3'-group.
+* Henke, (H1)-(H3).  Let 1 <> A <= Out_F(E) be elementary abelian with |W : C_W(A)| <= |A|.  Then
+  L/C_L(W) = SL_2(3^n) and W/C_W(O^3(L)) is natural; (H1) 3^n = |Out_S(E)|, and A is a Sylow subgroup; (H2)
+  |[W, u]| >= 3^n for every 3-element u <> 1 of L; (H3) for n = 2 (and for n = 1 if some u has |[W, u]| = 3),
+  W = N_W + T_W with N_W natural and T_W = C_W(L).
+* The case list for 729#425 ends with this "Conclusion": "If S satisfies G1 and carries a saturated F with
+  O_3(F) = 1, then the Z-mover is of type A.2, E = Ahat, B2(a) with k = 1 or B2(c) with rk = 1, and the
+  corresponding test flags S (version 2 of the filter).  So a group of mask 0 carries no such F, and neither does a
+  group whose only bits are among 2 (Lemma II.0) and 4 (B1)."  Here G1 means C_S(R) = R.
+* For #469, #453 and #440 the analogue is the case split A/B0/B with the rules A01 ... Mov3 and the tested
+  configurations of `r4c3_big/notes.md`.  `cases39.g` checks them and finds "no configuration left open".
+
+### 3.2 Only for 729#425 (`validation/r4c3_425/notes.md`)
+* Lemma II.0 (section "State of the reduction (8 December 2026, 01:35 UTC)").  R is not essential in any saturated
+  fusion system on a descendant of 729#425.
+  * General form: let |S| = 3^9 and let E be an abelian normal subgroup of S with C_S(E) = E and S/E elementary
+    abelian of order 27.  Then E is essential in a saturated fusion system on S only if S is isomorphic to UT_3(27).
+  * Proof: O^{3'}(Aut_F(R)) = SL_2(27) on the natural module, the extension splits, and then S would have exponent 3
+    and rank 6.
+* Refinement of I.2-4, first step (section "Refinement of I.2-4 (9 December 2026; i24/)").  In case B2(c) with
+  rk = 1, if sigma(h, .) = 0, then E is not essential.  Proof: N_S(E) = S and Out_S(E) = 3^2.  Either the Jordan
+  types on W of the four subgroups of order 3 split 1 + 3, which `pattern32.g` excludes, or y acts trivially on W,
+  which contradicts O_3(Out_F(E)) = 1.
+* Transvection lemma (section "Refinement of I.2-4, second step (9 December 2026; i24/)").  Let E be as in test I.2-4
+  with sigma(h, .) <> 0, so N_S(E) = Ahat and Out_S(E) = <t>, t = c_{r0}, of order 3.  If [W, t] has order at most
+  3, then E is not essential.  This always holds when |Phi(E)| = 9.
+  * Proof: Henke gives L = SL_2(3), and its central involution extends to a reflection of A = Ahat/Z.  Both Case A
+    and Case B then give a contradiction.  `i24/refl.g` checks the two facts used over all 8748 reflections.
+
+### 3.3 Only for 729#469, #453, #440 (`validation/r4c3_big/notes.md`)
+* Lemma R (section "Lemmas").  Suppose L/O_{3'}(L) is simple of order divisible by a prime r, and E has a
+  characteristic series with elementary abelian factors of rank at most m, where r divides no |GL_d(3)| with
+  d <= m.  Then E is not essential.  It is used for (T, r, m) = (3^2, 5, 3) ("Lemma Q"), (order 27, 7, 5) and
+  (3^4, 41, 7).
+* Lemma U ("Lemmas").  Let E be an elementary abelian normal subgroup of order 3^6 with C_S(E) = E and
+  S/E = 3^{1+2}_+.  If E is essential, then |C_E(S)| = 9.  This excludes #440 orbit 2.
+* (A0), (A1) (section "Aut(S) a 3-group: Lemmas N, P and T469 ...").  If Aut(S) is a 3-group, then
+  Aut_F(S) = Inn(S).  For R normal in S, Aut_S(R) is then self-normalizing in Aut_F(R), and also in its image on any
+  characteristic section.
+* Lemma N (same section).  Let E be a Z-mover normal in S, with Aut(S) a 3-group.  Let A be a characteristic
+  elementary abelian section of E on which Inn(E) acts trivially and Aut_S(E) acts as a group <tau> of
+  transvections of order 3.  Then L acts on A as <tau>.
+* Lemma P, the pure points of #453 (same section).  If Aut(S) is a 3-group, no Z-mover is a pure point.
+* Lemma T469 (same section).  If S is a descendant of #469 and Aut(S) is a 3-group, then there is no F.
+* #440 orbit 1, M4, cases (alpha) and (beta) (same section).  If Aut(S) is a 3-group, M4 is not a Z-mover.
+
+### 3.4 The U-level filters (`validation/c3gen/notes.md`; codimension 1: `validation/c3p3/notes.md`, section 1)
+* Gautam, Theorem 3.6 (c3gen 1.1).  Let 1 = Z_0 < ... < Z_n = [S, S] be normal in S with factors of order 3.  Every
+  F-essential E is F-conjugate to some E_0 = {s : [s, x] in Z_i} that is essential in the saturated subsystem
+  SC_F(Z_i).
+* Lemma R3Z (c3gen section 1, proof in 1.3).  "Let F be a saturated fusion system on S.  Suppose that every
+  candidate E_0 (section 1.1) either fails a necessary condition (section 1.2) or has a certificate (section 1.4).
+  Then Z is normal in F, so O_3(F) <> 1."  For codimension 1, c3p3 section 1: "Lemma R3Z (c3gen 1) holds as stated."
+* Necessary conditions (1.2): E_0 is centric, has an admissible type, |E_0/Phi(E_0)| >= |T|^2, and passes the
+  stability tests (kPhi, kO1).  Certificates (1.4): (i) Z is characteristic in E_0; (iii') a characteristic chain
+  through Z with factors of order at most 3^safe(T); (ii) a Mov chain.  Lemma NN covers E_0 not normal in S.
+* X1, X1i, X1ia, X1ib (1.4 and 2.2).  If T = 3^2, some 2-element of Aut_F(N_S(E)) normalizing E and Z acts on T
+  with order 4.  So if a line invariant takes some value on an odd number of the 4 lines of T, E is not essential.
+  For E not normal one also needs rank(E) < 6, or that neither 13 nor 8 divides ord3p = |Aut(S)|_{3'}.
+* Lemma GC (2.1).  Let E be normal and essential, with Aut(S) a 3-group.  GCnc: if T is abelian and not cyclic, E is
+  not essential.  GC3, GC3t: if T = C_3 and dim Omega_1(Z(E)) <= 3 (<= 2 in c3p3), or (tau - 1)^2 = 0 on
+  Omega_1(Z(E)), then Aut_F(E) centralizes Z.
+* Lemma GCo (2.3).  If E is normal and essential with T = 3^2, 3^3 or 3^{1+2}_+, then 4, 13 or 8 (respectively)
+  divides ord3p.
+* Lemma X2 (2.4).  Let T = <t> have order 3, and let W be characteristic in E with Z <= W <= Omega_1(Z(E)) and
+  [W, t] = <c> of order 3.  Then Aut_F(E) normalizes Z, with one exception: c is in Z, and some 2-element of
+  Aut_F(N_S(E)) acts on W as an involution z with |[W, z]| = 9, z(c) = -c and det(z on Z) = -1.  The full
+  statement is in 2.4; its proof uses McLaughlin's theorem.  Tier-1 forms: X2c, X2d, X2e, X2m, X2n (in c3p3,
+  X2e = X2d).
+* kO1F (2.5).  If some tau in N_S(E) \ E has [E, tau] <= Omega_1(Z(E)) Phi(E) and [Omega_1(Z(E)), tau] <= Phi(E),
+  then E is not essential.
+* Lemma QF (2.5).  "Let Aut(S) be a 3-group, let P be a maximal subgroup of S and let t be in S \ P.  If
+  [P, t, t] <= Phi(P), then P is not essential in any saturated fusion system on S."  It gives the tests kQ, X1F and
+  kQn.
+* A5 and GLT (2.6), for T = 3^2.  A5: if |E| = 3^5 and rank(E) = 4, E is not essential.  GLT: if 4 <= rank(E) <= 6,
+  the signature of T on E/Phi(E) must be that of an admissible T0 of the GL_n(3) tables of the 3^8 project.
+
+### 3.5 Lemmas of 13 December
+* SL_2(9) and the centre (`validation/p9_6576/notes.md`, "Lemma (SL_2(9) and the centre)"; `scripts/sl29.g`, used in
+  Stage 2 and in the prefilter of Stage 1b).  "Let E be an F-essential subgroup of a saturated fusion system F on S
+  with E' <= Z(E), E' elementary abelian of order 9, |E : Z(E)| = 3^4, |Z(E)| = 27, an anisotropic commutator pencil
+  on E/Z(E) and |N_S(E) : E| = 9.  Then O^{3'}(Out_F(E)) = SL_2(9), and N_S(E) centralizes Z(E)."
+* Hyperfocal bound (`validation/q425_trivial_borel/notes.md`, "Lemma (hyperfocal bound)").  "Let F be a saturated
+  fusion system on a p-group S with Aut_F(S) = Inn(S).  Let H be the normal closure in S of the subgroups
+  [E, O^p(Aut_F(E))], E running over the fully normalized F-essential subgroups.  Then hyp(F) = H.  In particular,
+  if H < S then O^p(F) < F."  `hypbound.g` bounds H by the U(P) of the section "The bound U(P) in the computation".
+
+### 3.6 General filters also used here (not specific to these families)
+* pattern32 (`scripts/pattern32.g`, header; check in `validation/pattern32_check.txt`).  Let T = 3^2 be a Sylow
+  3-subgroup of a group with a strongly 3-embedded subgroup that acts on a GF(3)-module with kernel of order prime
+  to 3.  Then the Jordan types of the four subgroups of order 3 of T are all equal, or equal in two pairs.
+* e34 (`writeup/filters39_draft.tex`, Lemma l:e34; `scripts/e34.g`).
+* The characteristic-subgroup test before Stage 1b (`validation/r4c3_425/notes.md`, "State of the reduction",
+  bullet of 8 December 20:35 UTC).  Let W <> 1 be a subgroup of all the candidates left by the filters, and let W be
+  characteristic in S and in each of them.  Then W is normal in F (Alperin), against O_3(F) = 1.
+* Rule (R6) of Stage 1b: if the candidates together with [S, Aut(S)] do not generate S, then O^3(F) < F
+  (`validation/r4c3_big/notes.md`, "Checks").
+* Transvection rule (`validation/incomplete_r4c3/README.md`, "Lemma"; in Stage 2 from 8 December 17:54 UTC):
+  "Let P be centric in S, with Out_S(P) = N_S(P)/P elementary abelian of order 9.  Let V be P/Phi(P), or Omega_1(P)
+  if P is abelian.  If an element of Out_S(P) acts on V as a transvection, then P is not essential ...".
+
+## 4. Positive controls
+
+* Syl_3(Alt(21)) = (C3 wr C3)^2 x C3 (family `known`, group known.4) has rank 5, 3-class 3 and |P_2(S)| = 9, so it
+  lies in r5c3.  "Its quotient S/P_3(S) is SmallGroup(2187, 9107)", one of the 25 parents of part 8
+  (`validation/c3gen/alt21/README.md`).
+  * The c3gen filter (README, 9 December 06:45 UTC).  The reference implementation gives "verdict `FAIL` ... R3Z
+    does not hold, S is kept".  Tier 1 on the U of S gives "`T1=false;R3Z=false`, with `ord3p=64`", with "24 upper
+    and 18 972 lower candidates" and "mismatches 0".  So the filter keeps S, as it must.
+  * The production run.  2187#9107 is "still in the queue of c3gen".  `validation/c3gen/alt21/find_known4.g` will find
+    known.4 among its left-over groups.  "That exactly one group matches is part of the positive control.  A trial
+    run on the 10 groups left over by 2187#9128 found no match, as expected."  That group then gets the Stage 2
+    result of known.4 (README, 13 December 17:00 UTC).
+  * Stage 2 on S found "72 saturated fusion systems with O_3(F) = 1 and O^3(F) = F on Syl_3(Alt(21))", in 21 of the
+    331 Borel subgroups (README, 13 December 15:05 UTC).
+    * |Out_F(S)| is 8 for 15 of them, 16 for 40, 32 for 15 and 64 for 2.  The run took 40246 s of CPU.
+    * The essential subgroups have order 3^7 (|Z(E)| = 81) or 3^8 (|Z(E)| = 243 or 27).
+    * The automizers of the elementary abelian E of order 3^7 were classified by hand: 32 groups
+      (`validation/known4_a6/README.md`, Stage 2 hook `scripts/e3std7.g`).
+  * The 72 systems are in the sources: `data/systems/known.4.g` ("The systems file reads back in GAP (72
+    records)", same entry), `logs/stage2_known.4_result.log` ("known.4;72;40246103;..."), and the README table of
+    known groups.
+  * Their identification is running (`validation/known4_ident/ident4.g`): `run1.out` has matched products up to
+    "#3 x #5".
+* SL_2(9) filter (`validation/p9_6576/notes.md`, "Checks"; README, 13 December 16:28 UTC).  In Syl_3(Sp_4(9)) x C_3
+  the essential subgroup 9^{1+2} x C_3 satisfies the hypotheses and is kept.  The 21 groups with stored systems (441
+  systems, 1417 essential subgroups) never meet the hypotheses.
+* Characteristic-subgroup test: "all 17 groups of p-class > 2 with known systems ... are kept" (r4c3_425 notes,
+  bullet of 8 December 20:35 UTC).
+* e34 and the other two tests before the Stage 2 setup: "None of the three tests removes an essential subgroup of the
+  fusion systems of order 3^9 found before 7 December 2026" (`writeup/filters39_draft.tex`, line 31).
+* Hyperfocal bound (q425_trivial_borel notes, "Results of the control (13 December 2026)", working copy).  On the
+  groups of order 3^4 and 3^5 there are 6 systems in trivial Borel subgroups.  None is p-perfect, and all have
+  foc(F) <= H [S, S].
+* A second example in r5c3: the Sylow 3-subgroup of (PSU_3(8) x PSU_3(8))<sigma, t> with sigma = (phi, phi^-1)
+  (`validation/r3c4_systems/README.md`, lines 78-81).  It has rank 5 and 3-class 3 and carries a realizable system
+  with |Out_F(S)| = 8.  "The campaign should find it when r5c3 is treated."  Its parent and |P_2(S)|: not found in
+  the sources.
+* For the Z-mover filters (parts 4, 5) and for c3p3, no positive control (a group of the family with a known system)
+  was found in the sources.  Their checks compare with Stage 1a: Lemma II.0, 13 of 13 sampled groups rejected; the
+  two I.2-4 steps, none of 72 and none of 60 sampled groups kept; r4c3_big, "1 539 of 1 539" mask-0 samples rejected.
+
+## 5. Open points (quoted)
+
+Proofs and filters
+1. "**M1 (#453 orbit 1, bit 4) is not covered.** ... all groups with bit 4 stay in the pipeline" (r4c3_big notes,
+   lines 378-381).  So these groups are computed, not excluded.
+2. The autpgrp check of |Aut(S)|_{3'}: "it is running (8 December 2026), and the result will be recorded here"
+   (r4c3_big notes, line 391).  It is not recorded.  My count: 0 differences in 111 505 lines (part 5).
+3. "A second necessary condition could exclude them too: ... It is not implemented." (p9_6576 notes, lines 70-71).
+4. c3gen "5. Still to do" (status 22:25 UTC, 8 December): reruns of parents finished before A5/GLT (`rerun9g.sh`),
+   and "If the residual rates need it, tier-1 forms of X2a (...), kst and Mov2.4".
+5. c3gen, section 3, run qfv: "Six more U (with ord3p = 4) were still in the GAP reference computation when the
+   tests were installed (16:57 UTC)."  Their result: not found in the sources.
+6. c3gen 2.1: the old certificate GCc "is not proved"; "it was removed on 8 December from both `cand9.g` and
+   `filt9.h`".
+7. c3p3 "5. Still to do": "Random-U checks on parents with residual (e.g. 802170, 803084) and on a parent of the r3c3
+   list"; "Possibly B's remaining r4c3 units (u123-u223, ...)"; "Rates and the residual distribution over the whole
+   list".
+8. r4c3_425 notes, exploratory part of 7 December (line 441): "Open: E <= Ahat with |EPhi/Phi| = 9 and y not in EPhi
+   (sample 125) or EPhi = Ahat; E not containing Phi with y' in yPhi (case gamma); E containing Phi with |S : E| = 3
+   or 9 ...".  The header of the notes (lines 7-10) calls these sections exploratory, and the case list of
+   8 December covers every Z-mover.
+9. Hyperfocal control on order 3^6: "stopped at 16:45 UTC after about an hour, before the end ... It can be run
+   again later if there is time." (q425_trivial_borel notes, working copy).
+
+Computations not finished at 17:05 UTC  [changing]
+10. Part 1: B's pending records.  Part 2: c3p3 on 94 of the 223 units.
+11. Part 4: q425 units 9-60, and Stage 2 of q425.201465 and q425.201784.  README, 13 December 15:05 UTC: "Open:
+    q425.201465 and 201784 ... are to be decided here".
+12. Part 5: q469 Stage 1b (694 of 1 318 done), q453 units 22-23 and its Stage 1b/2 backlog.
+13. Parts 6 and 8: c3gen on 9 r5c3 parents (listed in part 8), the p9 units listed above, and the 2187#6576 backlog.
+14. Part 7: c3p3 on 2 691 r5c3 parents.  p3: Stage 1a has done 577 of its 672 units.
+15. known.4: the identification of the 72 systems, and the match in the production run of 2187#9107.
+16. The text: "At the end of the campaign (about 17 December): rebuild with the final state of r4c3/r5c3"
+    (`writeup/README.md`, lines 26-27).
+
+## 6. Disagreements and snapshot differences
+
+* The committed README table (16:32 UTC) against the working copy (17:05 UTC):
+  * p9: "Stage 1a 21 of 177 units done, 90489 groups treated" against "154 of 178 units done, 92088".
+  * c3gen: "The U-level filter has done 307 of the 306 parents" against "308 of the 317 parents (281 of the 281 of
+    r4c3, 16 of the 25 of r5c3, 11 of the 11 of r3c3 ...)".
+  * p3: "2112 groups of 565 parents in 565 units" against "2263 groups of 672 parents in 672 units".
+  * The entry of 16:50 UTC explains the change: `scripts/progress.py` now counts helper A's p9 units and counts the
+    parents by family.
+* r5c3 c3p3 at 16:50 UTC: the table had "1542 of 4255 parents done (91194449 groups)"; the log entry has "1540 of the
+  4255 parents of r5c3 done (91 161 401 groups)".
+* q453: the table has "7501 survive; Stage 1b 2182 done" (17:05 UTC).  The log entry of 16:50 UTC has "q453 had 4308
+  of its 6452 Stage 1a survivors waiting for Stage 1b/2".  I have not reconciled these.
+* r4c3 Stage 1b survivors: the table has 79, counted from the records so far.  B reports 90 for units 1-223 (README,
+  13 December 15:05 UTC).
+* 3'-parts: README, 8 December 06:30 UTC, says "In every group left, the 3'-part is a power of 2 between 2 and 64".
+  The r4c3_big notes ("Counts") give q453 "1 (M1 bit 4): 657", and the same README entry says "657 of them only
+  because of M1".
+* Alt(21): `writeup/scope39_draft.tex` (line 16) says "among them are the fusion systems of Alt(21) and Sym(21)".
+  README, 13 December 15:05 UTC, says "among them are presumably the systems of Alt(21) and Sym(21)"; the
+  identification is running.
+* Scope of c3gen: its notes (introduction) say "306 parents and 653 092 483 groups" (r4c3 and r5c3 only).  The table
+  has 317 parents, which includes the 11 r3c3 parents.  These agree: 68 652 567 + 584 439 916 = 653 092 483.
