@@ -1,7 +1,3 @@
 # Stage 2 for q425.201465
 # 4 candidate essential subgroups from Stage 1a, orders [ 6561, 2187, 6561, 2187 ]
 # pattern32.g: the candidates of orders [ 2187 ] are excluded by the fusion-pattern test; 3 candidates are left
-# 3 Aut(S)-classes (3 S-classes) of proto-essential subgroups of orders [ 6561, 6561, 2187 ]
-# 16 Borel subgroups, 0 of them in the checkpoint (setup 167247 ms)
-# hypbound.g, Borel subgroup with Aut_F(S) = Inn(S): classes [|A0|, closures, with N_K(T) = T, |U(A0)|] [ [ 6561, 9, 4, 729 ], [ 6561, 1, 1, 1 ], [ 2187, 1, 0, 1 ] ], S-classes maxenough [ true, true, false ], |U(P)| [ 729, 1, 2187 ]; normal closure H of order 6561 of 19683 (5021 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
-# Borel 1/16 (|Out_F(S)| = 1): 0 systems (5021 ms)

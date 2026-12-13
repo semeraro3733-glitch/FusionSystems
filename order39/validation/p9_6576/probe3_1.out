@@ -182,3 +182,59 @@ e( c.E ) ), "; order 3^7: normal ", List( big, c -> IsNormal( S, c.E ) ),
       T := [ 9, 2 ],
       aniso := true,
       split := true ) ] (15 ms)
+#   package: proto classes [ 243 ], candidates [ 34 ]; PEC classes 
+[ 2187, 243 ], candidates [ 0, 34 ], incomplete [ false, false ], 
+2 Borel subgroups (604784 ms)
+# line 9162: candidates left [ 2187, 243 ]; order 3^7: normal 
+[ true ], lemma data [ rec(
+      T := [ 9, 2 ],
+      aniso := true,
+      split := true ) ] (16 ms)
+#   package: proto classes [ 243 ], candidates [ 34 ]; PEC classes 
+[ 2187, 243 ], candidates [ 0, 34 ], incomplete [ false, false ], 
+2 Borel subgroups (33781 ms)
+# line 9753: candidates left [ 2187, 243 ]; order 3^7: normal 
+[ true ], lemma data [ rec(
+      T := [ 9, 2 ],
+      aniso := true,
+      split := true ) ] (17 ms)
+#   package: proto classes [ 243 ], candidates [ 34 ]; PEC classes 
+[ 2187, 243 ], candidates [ 0, 34 ], incomplete [ false, false ], 
+2 Borel subgroups (51284 ms)
+# line 10344: candidates left [ 2187, 243 ]; order 3^7: normal 
+[ true ], lemma data [ rec(
+      T := [ 9, 2 ],
+      aniso := true,
+      split := true ) ] (24 ms)
+#   package: proto classes [ 243 ], candidates [ 34 ]; PEC classes 
+[ 2187, 243 ], candidates [ 0, 34 ], incomplete [ false, false ], 
+2 Borel subgroups (40760 ms)
+# line 10935: candidates left [ 2187, 243 ]; order 3^7: normal 
+[ true ], lemma data [ rec(
+      T := [ 9, 2 ],
+      aniso := true,
+      split := true ) ] (22 ms)
+#   package: proto classes [ 243 ], candidates [ 34 ]; PEC classes 
+[ 2187, 243 ], candidates [ 0, 34 ], incomplete [ false, false ], 
+2 Borel subgroups (57400 ms)
+# line 11526: candidates left [ 2187, 243 ]; order 3^7: normal 
+[ true ], lemma data [ rec(
+      T := [ 9, 2 ],
+      aniso := true,
+      split := true ) ] (17 ms)
+#   package: proto classes [ 243 ], candidates [ 34 ]; PEC classes 
+[ 2187, 243 ], candidates [ 0, 34 ], incomplete [ false, false ], 
+2 Borel subgroups (66229 ms)
+# line 12117: candidates left [ 2187, 243 ]; order 3^7: normal 
+[ true ], lemma data [ rec(
+      T := [ 9, 2 ],
+      aniso := true,
+      split := true ) ] (27 ms)
+#   package: proto classes [ 243 ], candidates [ 34 ]; PEC classes 
+[ 2187, 243 ], candidates [ 0, 34 ], incomplete [ false, false ], 
+2 Borel subgroups (65007 ms)
+# line 12708: candidates left [ 2187, 243 ]; order 3^7: normal 
+[ true ], lemma data [ rec(
+      T := [ 9, 2 ],
+      aniso := true,
+      split := true ) ] (17 ms)

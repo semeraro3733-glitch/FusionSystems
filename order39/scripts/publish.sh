@@ -39,6 +39,7 @@ for f in campaign3.log campaign3_done.txt family_runs.txt stage1a_done.txt stage
   [ -f "order39/logs/$f" ] && cp "order39/logs/$f" order39/logs/snapshot/
 done
 for f in order39/logs/units_*.log; do [ -f "$f" ] && cp "$f" order39/logs/snapshot/; done
+for f in order39/logs/side1b2_*.log; do [ -f "$f" ] && cp "$f" order39/logs/snapshot/; done
 python3 order39/scripts/progress.py --update-readme > /dev/null
 # RESULTS.md (from data/stage2.txt, and for the families still running from the Stage 2 logs)
 python3 order39/scripts/summary.py order39 > order39/RESULTS.md.tmp && mv order39/RESULTS.md.tmp order39/RESULTS.md

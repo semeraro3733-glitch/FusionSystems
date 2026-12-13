@@ -684,8 +684,11 @@ non-zero f in pi_U(Phi(Eh) cap M) (rkF = 1), or nothing (rkF = 2).  t_k acts on 
     and 16, 42 and 54 verdicts).  The GAP run predates X2m.
   * Run qfv (kQ and X1F on 2187#6475): 20 U with Aut(S) a 3-group.  1 388 kQ and 468 X1F verdicts, each checked in
     S, with 0 mismatches.  `filt9 -v` on the same 20 U: 5 294 verdicts, 0 differences, tier 1 complete on all 20.
-    kQn gives no verdict on these U.  Six more U (with ord3p = 4) were still in the GAP reference computation when
-    the tests were installed (16:57 UTC).
+    kQn gives no verdict on these U.  More U were still in the GAP reference computation when the tests were
+    installed (16:57 UTC).  It finished at 17:11 UTC with all 23 U of the sample file (`cand9qfv_2187_6475.smp`,
+    `.out`; recorded on 13 December): the three with Aut(S) not a 3-group (samples 21-23, ord3p = 4, 2, 2) have
+    T1 = false, and R3Z fails for sample 21 and holds for 22 and 23.  So tier 1 keeps all three, and there is no
+    mismatch.
 * Effect of kO1F, kQ, X1F and kQn: see the table at the end of section 2.5.
 * Run glt (A5 and GLT, section 2.6, on 2187#6010, 8 December): 40 U drawn from the 1 019 255 residual U of 6010
   (`smp_glt_6010.txt`), with `cand9.g.new` (R3RES, SMPIN).
