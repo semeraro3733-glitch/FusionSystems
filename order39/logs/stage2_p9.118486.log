@@ -1,0 +1,4 @@
+# Stage 2 for the group p9.118486 of order 3^9
+# 18 candidate essential subgroups from Stage 1a, orders [ 6561, 6561, 2187, 2187, 2187, 2187, 2187, 6561, 2187, 2187, 2187, 2187, 2187, 729, 2187, 729, 729, 729 ]
+# pattern32.g: the candidates of orders [ 2187, 2187, 2187, 2187, 2187, 2187, 2187, 2187 ] are excluded by the fusion-pattern test; 10 candidates are left
+# e34.g: the candidates of orders [ 2187, 729, 729, 729, 729 ] are excluded: (|P| = 3^7, |Z(P)| = 3^5, |Phi(P)| = 3, |N_S(P) : P| = 9) Out_S(P) = 3^2 trivial on P/Z(P), on Z(P)/Phi(P) in a class of GL_4(3) without candidates; elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; 5 candidates are left
