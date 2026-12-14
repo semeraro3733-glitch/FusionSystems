@@ -9,9 +9,9 @@ from the data files named, not stated in a source.  Running counts are from the 
 (between the progress markers), "Last update: 13 December 2026, 17:12 UTC" (commit 4073d05e; earlier tables
 differ, see section 6).  README log entries are cited by their heading ("README, 13 December 15:05 UTC"), since
 their line numbers move as entries are added at the top.  The groups of these families with saturated fusion
-systems F with O_3(F) = 1 and O^3(F) = F found so far (14 December, 18:03 UTC) are S_1 = p9.118925, isomorphic to
-known.4 = Syl_3(Alt(21)), with 72 systems, and S_2 = p9.119983, with 13 (section 4), and S_3, ..., S_31 (section 4a):
-S_3 = p9.89817, S_28 = p9.89816, S_29 = p9.90082 and S_30 = p9.90184 (parent 2187#9109), S_25 = p9.119950, S_26 = p9.119975, S_27 = p9.118932 and S_31 = p9.118625 (parent 2187#9107, as S_1
+systems F with O_3(F) = 1 and O^3(F) = F found so far (14 December, 20:45 UTC) are S_1 = p9.118925, isomorphic to
+known.4 = Syl_3(Alt(21)), with 72 systems, and S_2 = p9.119983, with 13 (section 4), and S_3, ..., S_32 (section 4a):
+S_3 = p9.89817, S_28 = p9.89816, S_29 = p9.90082 and S_30 = p9.90184 (parent 2187#9109), S_25 = p9.119950, S_26 = p9.119975, S_27 = p9.118932, S_31 = p9.118625 and S_32 = p9.118929 (parent 2187#9107, as S_1
 and S_2), all in part 8, and S_4, ..., S_24 (parent 2187#6576, part 6).  Every other "systems" entry for these families in the table
 is 0 or "no systems".  [changing]  (Until 14 December this sentence named only p9.118925, added 13 December 21:40 UTC.)
 
@@ -741,7 +741,30 @@ limit) for a few groups of the families p9 and p3.  They are decided here as fol
     subgroup of the ATLAS group G2(3).2), and E_1, ..., E_4 are the systems of PSL_3(3), 2F4(2)', Aut(PSL_3(3)) and
     2F4(2); by Proposition p:products of the 3^8 addendum all 10 systems are realizable (by L_i x G_j and by
     subgroups of index 2 of (Aut(PSL_3(3)) or 2F4(2)) x G_2(3):2 for the diagonal systems).
-* Running totals for Theorem Thmp^9 (14 December, 18:03 UTC; provisional): 49 groups and 523 systems, 255 realizable
+* p9.118929 (75 systems), the p9 loop here (Stage 1b+2 batch of unit 184, parent 2187#9107 of part 8, so r5c3;
+  d(S) = 5; `validation/p9_118929_sys/notes.md`).  The batch time limit stopped Stage 2 at Borel subgroup 5 of 374
+  (14:08 UTC); the loop resumed it from the checkpoint at 14:46 UTC and it ended with "# 75 fusion systems (1166441 ms)" at 15:44 UTC,
+  recorded as `logs/stage2_p9.118929_result.log` and `data/systems/p9.118929.g`.  Seed 2 from scratch (`rerun.out`):
+  "#P p9.118929 seed 2: 75 systems, incomplete false, 1147200 ms"; the descriptions agree with seed 1 as multisets once one StructureDescription string is replaced by
+  that of an isomorphic group (Out_F(E) of order 1536 in 8 systems; `desc_iso.out`: "#P all 16 groups Out_F(E) of order 1536 isomorphic: true").  In the theorem:
+  S_32 = p9.118929.
+  * S = C x Y with C = C3 x (C3 wr C3) = SmallGroup(243,51) and Y = SmallGroup(81,9) ("direct factors [ [ 3, 1 ], [ 81, 7 ], [ 81, 9 ] ], |Z| = 27, class 3, exponent 9", `explore.out`;
+    SmallGroup(81,7) = C3 wr C3).  C and Y are the factors of the direct products of order 3^8 in the 3^8 addendum
+    (section "Direct products"): C3 wr C3 is a Sylow 3-subgroup of Alt(12) and Y one of PSL_3(19).  "#I p9.118929: |Z(S)| = 27, class 3, exponent 9, d(S) = 5, |S'| = 81, abelian maximal subgroups: 0, 3-rank 6, sectional rank 6"
+    (`invariants_fast.out`).
+  * The 75 systems are the 9 x 7 = 63 products #i x #j of the systems on C and on Y and the 12 diagonal systems
+    (#i x #j)_diag, i = 6, ..., 9, j = 5, 6, 7: "p9.118929: 63 products and 12 diagonal systems among the stored ones; each stored system matched at most once: true; not matched (further): [  ]" (`ident_118929.g`, `ident_118929.out`; the test
+    is IsomorphismFusionSystems).  Out_F(S) has order 8 (15 systems), 16 (44) or 32 (16).
+  * Realizable [final]: on C the systems #1, #4, #5, #6, #7, #9 are those of POmega_8^+(2), Alt(12), PSU_5(2),
+    PSU_5(2):2, SO_8^+(2) and Sym(12), and #2, #3, #8 are exotic; on Y the systems #1, #4, #5 are those of
+    PSL_3(19), ^3D_4(2) and PSL_3(19):2, and #2, #3, #6, #7 are exotic (`order38/addendum/tables/sys_factors.tex`).
+    By Proposition p:products of the 3^8 addendum, the 18 products of realizable systems and the 3 diagonal systems
+    (#i x #5)_diag, i = 6, 7, 9, are realizable (the latter by the subgroup of index 2 of G1 x PSL_3(19):2 that maps
+    onto the diagonal of C2 x C2, G1 = PSU_5(2):2, SO_8^+(2) or Sym(12)), and the other 54 systems have an exotic
+    constituent and are exotic.  So 21 realizable and 54 exotic systems.
+* Running totals for Theorem Thmp^9 (14 December, 20:45 UTC; provisional): 50 groups and 598 systems, 276 realizable
+  and 322 exotic (with S_32 = p9.118929: 21 realizable and 54 exotic systems).  Before it (14 December, 18:03
+  UTC): 49 groups and 523 systems, 255 realizable
   and 268 exotic (with S_31 = p9.118625: 10 realizable systems).  Before it (14 December, 16:24 UTC): 48 groups
   and 513 systems, 245 realizable
   and 268 exotic (with S_28 = p9.89816, S_29 = p9.90082 and S_30 = p9.90184: 4, 3 and 1 exotic systems).  Before
@@ -792,6 +815,10 @@ Computations not finished at 17:12 UTC  [changing]
     Update 14 December 03:58 UTC: q425.201465 and q425.201784 have 0 systems each, and helper B's last q425 report
     (seq=4: Stage 1a of units 36-40, Stage 1b/2 of units 21-23, 25, 26 and 35-40) is recorded.
 12. c3gen on 9 r5c3 parents (part 8), the p9 units listed above, and the 2187#6576 backlog.
+    Update 14 December 20:45 UTC: c3p3 has done all 7 220 r4c3 and 4 255 r5c3 parents, and the U-level filter
+    of c3gen all 317 parents; q425, q469, q453 and q440 are finished, and so is Stage 1b of p3.  Open are
+    Stage 1b of 203 p9 groups (helper C), and Stage 2 of 17 p3 and 21 p9 groups (the progress table of
+    `README.md` at 20:45 UTC).
 13. known.4: the identification of the 72 systems, and the match in the production run of 2187#9107.
     Update 14 December 00:07 UTC: both done (section 4: known.4 is p9.118925; all 72 systems identified).
     Update 14 December 03:06 UTC: the 13 systems on S_2 = p9.119983 are identified as well (section 4: 5 realizable,
