@@ -261,20 +261,22 @@ $4\,174$; Stage~2: no system on $105$ (facts 2, 13 Dec)}.
 % ident_<index>.out, invariants_fast.out, invariants_fast5.out).  For each group Stage 2 with seeds 1 and 2 gives the same descriptions.  The
 % lists of simple groups in the proofs: validation/p9_89817/notes.md, "The argument".  The number of groups is a
 % snapshot: parts 2 and 4-8 are still being computed (facts 2).
-\textit{Groups with systems.}  Besides $S_1$ and $S_2$, the computation has found \red{$25$ (facts 4a, 14 Dec)} groups
-which support saturated fusion systems $\F$ with $O_3(\F)=1$ and $O^3(\F)=\F$.  One of them, $S_3$, is left for the
-parent $\sg(3^7,9109)$ of part~8 and has three such systems.  Twenty-one, $S_4,\dots,S_{24}$, are left for the
+\textit{Groups with systems.}  Besides $S_1$ and $S_2$, the computation has found \red{$28$ (facts 4a, 14 Dec)} groups
+which support saturated fusion systems $\F$ with $O_3(\F)=1$ and $O^3(\F)=\F$.  Four of them, $S_3$, $S_{28}$, $S_{29}$ and $S_{30}$, are left for the
+parent $\sg(3^7,9109)$ of part~8, with three, four, three and one such systems.  Twenty-one, $S_4,\dots,S_{24}$, are left for the
 parent $\sg(3^7,6576)$ of part~6; six of them have two systems and fifteen have one, $27$ in all.  The last two,
 $S_{25}$ and $S_{26}$, are left for $\sg(3^7,9107)$, the parent of $S_1$ and $S_2$, and have four systems each
 (Proposition~\ref{p:3^9S25}).  The group $S_{27}$, also left for $\sg(3^7,9107)$, is $C_3\times(C_3\wr C_3)\times
 \sg(3^4,8)$, the direct product of the groups $C$ and $X$ of Section~\ref{3^8.528387}; its $22$ systems are the
 products and diagonal systems of Section~\ref{3^9.products}, and all are exotic.  For each of these
-groups a second run of Stage~2, with another random seed, gives the same systems.  The groups $S_3,\dots,S_{24}$ are
-directly indecomposable, of class~$3$ and exponent~$9$, with $|Z(S_i)|=9$, $d(S_3)=5$ and $d(S_i)=4$ for $i\ge4$.  Each
-of the $30$ systems has one $\F$-class of essential subgroups, represented by $E\cong3^5$ with $|N_{S_i}(E)|=3^7$, and
+groups a second run of Stage~2, with another random seed, gives the same systems.  The groups $S_3,\dots,S_{24}$ and $S_{28}$, $S_{29}$, $S_{30}$ are
+directly indecomposable, of class~$3$ and exponent~$9$, with $|Z(S_i)|=9$, $d(S_i)=5$ for $i=3$ and $i\ge28$, and $d(S_i)=4$ for $4\le i\le24$.  Each
+of their $38$ systems has one $\F$-class of essential subgroups, represented by $E\cong3^5$ with $|N_{S_i}(E)|=3^7$, and
 $O^{3'}(\Aut_\F(E))\cong\SL_2(9)$ acts on $E$ as the natural module plus a trivial module.  In the three systems on
-$S_3$ the group $\Out_\F(S_3)$ is $C_8\times C_4$, $C_8\rtimes C_4$ and $C_8\rtimes\Quat(8)$; for $i\ge4$ it is cyclic of
-order~$8$, or semidihedral of order~$16$ for the second system on a group with two.
+$S_3$ the group $\Out_\F(S_3)$ is $C_8\times C_4$, $C_8\rtimes C_4$ and $C_8\rtimes\Quat(8)$; for $4\le i\le24$ it is cyclic of
+order~$8$, or semidihedral of order~$16$ for the second system on a group with two.  On $S_{28}$ it is $\mathrm{SD}_{16}$,
+$C_2\times\mathrm{SD}_{16}$, $C_8\times C_4$ and $(C_2\times\mathrm{SD}_{16})\rtimes C_2$, on $S_{29}$ it is $\mathrm{SD}_{16}$ (twice) and
+$C_2\times\mathrm{SD}_{16}$, and on $S_{30}$ it is $C_8\rtimes C_4$.
 
 \begin{Lem}\label{l:simple39}
 Let $L$ be a finite simple group with $|L|_3=3^9$ whose Sylow $3$-subgroups $T$ are non-abelian.  Then $T$ is
@@ -302,13 +304,14 @@ ${}^2E_6(2)$ of index prime to~$3$; in the last two, $T$ contains $C_{81}\times 
 % [ [ 729, 469 ], [ 3, 1 ] ]").  SmallGroup(729,469) is the Sylow 3-subgroup of PSL_3(9) and of PSU_3(9) (IdGroup of the
 % Sylow 3-subgroups of SL(3,9) and SU(3,9)).
 \begin{Prop}\label{p:3^9S3}
-Every saturated fusion system $\F$ with $O_3(\F)=1$ and $O^3(\F)=\F$ on one of $S_3,\dots,S_{24}$ is exotic.
+Every saturated fusion system $\F$ with $O_3(\F)=1$ and $O^3(\F)=\F$ on one of $S_3,\dots,S_{24}$, $S_{28}$, $S_{29}$,
+$S_{30}$ is exotic.
 \end{Prop}
 
 \begin{proof}
 Let $\F$ be such a system on $S=S_i$, with essential subgroup $E$, and let $X=\sg(3^6,469)$, a Sylow $3$-subgroup of
 $\PSL_3(9)$ and of $\PSU_3(9)$.  By computation, $N_S(E)\cong C_3\times X$ is strongly closed in $\F$, and it is the
-only proper non-trivial strongly closed subgroup of $\F$ for $i\ge4$; for $i=3$ there are two more, a subgroup $T_1$
+only proper non-trivial strongly closed subgroup of $\F$ for $4\le i\le24$; for $i=3$ and $i\ge28$ there are two more, a subgroup $T_1$
 of order $3^8$, directly indecomposable and of class~$3$, and a subgroup $T_3\cong X$.  Suppose that $\F=\F_S(G)$ with
 $O_{3'}(G)=1$, and let $E(G)=L_1\times\dots\times L_k$ as in Lemma~\ref{l:exoticbasic}.  Then $S\cap E(G)$ is $S$ or one
 of these subgroups, $S\cap E(G)=\prod_j(S\cap L_j)$, and $S/(S\cap E(G))$ embeds in $\Out(E(G))$.

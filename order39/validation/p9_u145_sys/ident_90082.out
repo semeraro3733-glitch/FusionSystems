@@ -1,0 +1,48 @@
+#S |S| = 19683, |Z(S)| = 9, |S'| = 81, |Phi(S)| = 81, exponent 9, class 3
+#S lower central series [ 19683, 81, 9, 1 ], upper central series [ 19683, 243, 9, 1 ]
+#S Z(S) [ 3, 3 ], S' [ 3, 3, 3, 3 ] abelian true, Omega_1(Z(S)) 9, agemo 9
+#S direct factors: [ 19683 ]
+#S abelian normal subgroups: max order 729, those of that order: [ [ 3, 3, 9, 9 ] ]
+Syntax warning: Unbound global variable in validation/p9_u145_sys/ident.g:33
+    tomat := imgs -> List( imgs, v -> ExponentsOfPcElement( pE, el( v ) ) * On\
+e( GF(3) ) );
+                                                            ^^
+Syntax warning: Unbound global variable in validation/p9_u145_sys/ident.g:36
+    Tm := List( GeneratorsOfGroup( N ), g -> List( pE, x -> ExponentsOfPcEleme\
+nt( pE, x^g ) * One( GF(3) ) ) );
+                                                   ^^
+Syntax warning: Unbound global variable in validation/p9_u145_sys/ident.g:36
+    Tm := List( GeneratorsOfGroup( N ), g -> List( pE, x -> ExponentsOfPcEleme\
+nt( pE, x^g ) * One( GF(3) ) ) );
+                                                                              \
+    ^^
+Syntax warning: Unbound global variable in validation/p9_u145_sys/ident.g:66
+    H3 := Subgroup( S, List( W, v -> PcElementByExponents( pE, List( v, IntFFE\
+ ) ) ) );
+                                                           ^^
+#F system 1: |Out_F(S)| = 16 (QD16); essentials: 3^5 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) : C2 of order 1440]
+#F   E: |E| = 243, [ 3, 3, 3, 3, 3 ], |N_S(E)| = 2187, core 27, normal closure 2187, N_S(E) [ 3, 3, 3, 3, 3 ] |Z(N_S(E))| = 27
+#F   Aut_F(E): order 1440, contains Aut_S(E) true (|Aut_S(E)| = 9)
+#F   O^{3'}(Aut_F(E)): order 720, SL(2,9); A/K: C2; Z(A) 2
+#F   composition factors of E under Aut_F(E): [ 1, 4 ], indecomposable summands [ 4, 1 ]
+#F   under K: composition factors [ [ 1, true ], [ 4, false ] ], dim C_E(K) = 1, dim C_E(T) = 3
+#F   |Aut_F(S)| = 34992, |Out_F(S)| = 16
+#F   hyperfocal subgroup: order 19683, focal subgroup: order 19683, |O^3(Aut_F(E))| = 1440, dim [E, O^3(Aut_F(E))] = 5, |[S, O^3(Aut_F(S))]| = 19683
+#F system 2: |Out_F(S)| = 16 (QD16); essentials: 3^5 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) : C2 of order 1440]
+#F   E: |E| = 243, [ 3, 3, 3, 3, 3 ], |N_S(E)| = 2187, core 27, normal closure 2187, N_S(E) [ 3, 3, 3, 3, 3 ] |Z(N_S(E))| = 27
+#F   Aut_F(E): order 1440, contains Aut_S(E) true (|Aut_S(E)| = 9)
+#F   O^{3'}(Aut_F(E)): order 720, SL(2,9); A/K: C2; Z(A) 2
+#F   composition factors of E under Aut_F(E): [ 1, 4 ], indecomposable summands [ 1, 4 ]
+#F   under K: composition factors [ [ 1, true ], [ 4, false ] ], dim C_E(K) = 1, dim C_E(T) = 3
+#F   |Aut_F(S)| = 34992, |Out_F(S)| = 16
+#F   hyperfocal subgroup: order 19683, focal subgroup: order 19683, |O^3(Aut_F(E))| = 1440, dim [E, O^3(Aut_F(E))] = 5, |[S, O^3(Aut_F(S))]| = 19683
+#F system 3: |Out_F(S)| = 32 (C2 x QD16); essentials: 3^5 [1 S-class(es), N:E=9, Out_F(E) = order 2880 of order 2880]
+#F   E: |E| = 243, [ 3, 3, 3, 3, 3 ], |N_S(E)| = 2187, core 27, normal closure 2187, N_S(E) [ 3, 3, 3, 3, 3 ] |Z(N_S(E))| = 27
+#F   Aut_F(E): order 2880, contains Aut_S(E) true (|Aut_S(E)| = 9)
+#F   O^{3'}(Aut_F(E)): order 720, SL(2,9); A/K: C2 x C2; Z(A) 2
+#F   composition factors of E under Aut_F(E): [ 1, 4 ], indecomposable summands [ 4, 1 ]
+#F   under K: composition factors [ [ 1, true ], [ 4, false ] ], dim C_E(K) = 1, dim C_E(T) = 3
+#F   |Aut_F(S)| = 69984, |Out_F(S)| = 32
+#F   hyperfocal subgroup: order 19683, focal subgroup: order 19683, |O^3(Aut_F(E))| = 2880, dim [E, O^3(Aut_F(E))] = 5, |[S, O^3(Aut_F(S))]| = 19683
+#DONE
+#EXIT 0 16:23:02
