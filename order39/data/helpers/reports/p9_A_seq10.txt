@@ -1,0 +1,8 @@
+FS39-REPORT v1 p9 seq=10 since=9 helper=A 2026-12-14T19:13Z
+S 113 all:0
+S 135 all:0
+P Sent on your requests of 18:43 and 19:04 UTC: S 113 and S 135, by hand. This report holds only these two S records and, as P lines, the u142 cross-check block of your message of 11:26 UTC.
+P S 113 all:0: all 13 Stage 1b survivors of u113 have k = 0, 12 from complete result logs here and 50500 from helper C's line p9.50500;0;105160; (your message of 18:43 UTC). S 135 all:0: all 161 Stage 1b survivors of u135 have k = 0, 160 from complete result logs here and 68829 from helper C's line p9.68829;0;130536; (same message). 50500 and 68829 have no result log here; no result log was changed.
+P u142 cross-check (B reports u142; these lines are for your comparison, not records): p9.84505;0;5705; p9.84542;0;8020; p9.84598;0;6015; p9.84633;0;6371; p9.84677;0;5341; p9.84711;0;7080; p9.84715;0;4695; p9.84740;0;5720; (the 8 u142 survivors of my end-of-pass step, all complete, 0 systems).
+P Still open, for the closing report (now seq=11): S 34 (30812 and 30813 here with stage2_wq.g; 30641 and 30807 with you), S 53 (34830 at 8g since 19:10 UTC, 34831 and 34832 here), S 61 (41433 in its long run here, until 10:00 UTC on 16 Dec at the latest; 10 groups here with stage2_wq.g; 41326, 42108, 42112, 42162 with helper C). Cores: all 4 busy since 19:10 UTC (30812, 34831, 34830, 41433).
+END p9 seq=10 lines=7 sha=09639ebeda50c938

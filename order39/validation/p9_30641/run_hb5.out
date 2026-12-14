@@ -122,3 +122,117 @@ tingStatus( out, false );
 #ME |P| = 6561, |T| = 27, |Aut_B(P)| = 108, closures kept 9 of 26, 82 candidates, 1655451 ms, RSS 424 -> 968 MB
 #I    proto-essential of order 6561: 82 compatible automizer candidates (maxenough = true)
 #I  FS_OvergroupRestrictions: 82 restriction groups (overgroups), orders [ [ 36, 28 ], [ 48, 27 ], [ 144, 27 ] ], |N_{Aut(P)}(T)| = 336980696848773120
+#I  FS_RestrictedClosureCandidates: 1 closures, 110 groups between Aut_B(P) and the 82 restriction groups, 0 candidates
+#I    proto-essential of order 2187: 0 compatible automizer candidates (maxenough = false)
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 26, 4, 729 ], [ 6561, 4, 1, 1, 1 ], [ 2187, "not maxenough" ] ], |[S, K]| = 6561; H of order 19683 of 19683 (171 ms)
+#I  Borel with |Out_F(S)| = 4: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 2187 ]
+#I  FS_MaxenoughClosureCandidates: 1 closures, 0 candidates with N_A(T) = Aut_B(P)
+#ME |P| = 6561, |T| = 243, |Aut_B(P)| = 972, closures kept 1 of 1, 0 candidates, 16 ms, RSS 1069 -> 1069 MB
+#I    proto-essential of order 6561: 0 compatible automizer candidates (maxenough = true)
+#I  FS_MaxenoughClosureCandidates: 1 closures, 0 candidates with N_A(T) = Aut_B(P)
+#I  FS_MaxenoughClosureCandidates: 1 closures, 3 candidates with N_A(T) = Aut_B(P)
+#I  FS_MaxenoughClosureCandidates: 1 closures, 0 candidates with N_A(T) = Aut_B(P)
+#I  FS_MaxenoughClosureCandidates: 1 closures, 0 candidates with N_A(T) = Aut_B(P)
+#ME |P| = 6561, |T| = 27, |Aut_B(P)| = 108, closures kept 4 of 26, 3 candidates, 1883 ms, RSS 1069 -> 1069 MB
+#I    proto-essential of order 6561: 3 compatible automizer candidates (maxenough = true)
+#I  FS_OvergroupRestrictions: 3 restriction groups (overgroups), orders [ [ 48, 3 ] ], |N_{Aut(P)}(T)| = 336980696848773120
+#I  FS_RestrictedClosureCandidates: 1 closures, 7 groups between Aut_B(P) and the 3 restriction groups, 0 candidates
+#I    proto-essential of order 2187: 0 compatible automizer candidates (maxenough = false)
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 26, 4, 729 ], [ 6561, 4, 1, 1, 1 ], [ 2187, "not maxenough" ] ], |[S, K]| = 6561; H of order 19683 of 19683 (159 ms)
+#I  Borel with |Out_F(S)| = 4: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 2187 ]
+#I  FS_MaxenoughClosureCandidates: 1 closures, 0 candidates with N_A(T) = Aut_B(P)
+#ME |P| = 6561, |T| = 243, |Aut_B(P)| = 972, closures kept 1 of 1, 0 candidates, 10 ms, RSS 1069 -> 1069 MB
+#I    proto-essential of order 6561: 0 compatible automizer candidates (maxenough = true)
+#I  FS_MaxenoughClosureCandidates: 1 closures, 0 candidates with N_A(T) = Aut_B(P)
+#I  FS_MaxenoughClosureCandidates: 1 closures, 9 candidates with N_A(T) = Aut_B(P)
+#I  FS_MaxenoughClosureCandidates: 1 closures, 0 candidates with N_A(T) = Aut_B(P)
+#I  FS_MaxenoughClosureCandidates: 1 closures, 0 candidates with N_A(T) = Aut_B(P)
+#ME |P| = 6561, |T| = 27, |Aut_B(P)| = 108, closures kept 4 of 26, 9 candidates, 1643 ms, RSS 1069 -> 1069 MB
+#I    proto-essential of order 6561: 9 compatible automizer candidates (maxenough = true)
+#I  FS_OvergroupRestrictions: 9 restriction groups (overgroups), orders [ [ 48, 9 ] ], |N_{Aut(P)}(T)| = 336980696848773120
+#I  FS_RestrictedClosureCandidates: 1 closures, 19 groups between Aut_B(P) and the 9 restriction groups, 0 candidates
+#I    proto-essential of order 2187: 0 compatible automizer candidates (maxenough = false)
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 26, 4, 729 ], [ 6561, 4, 1, 1, 1 ], [ 2187, "not maxenough" ] ], |[S, K]| = 6561; H of order 19683 of 19683 (162 ms)
+#I  Borel with |Out_F(S)| = 4: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 2187 ]
+#I  FS_MaxenoughClosureCandidates: 1 closures, 0 candidates with N_A(T) = Aut_B(P)
+#ME |P| = 6561, |T| = 243, |Aut_B(P)| = 972, closures kept 1 of 1, 0 candidates, 10 ms, RSS 1069 -> 1069 MB
+#I    proto-essential of order 6561: 0 compatible automizer candidates (maxenough = true)
+#I  FS_MaxenoughClosureCandidates: 1 closures, 0 candidates with N_A(T) = Aut_B(P)
+#I  FS_MaxenoughClosureCandidates: 1 closures, 9 candidates with N_A(T) = Aut_B(P)
+#I  FS_MaxenoughClosureCandidates: 1 closures, 0 candidates with N_A(T) = Aut_B(P)
+#I  FS_MaxenoughClosureCandidates: 1 closures, 0 candidates with N_A(T) = Aut_B(P)
+#ME |P| = 6561, |T| = 27, |Aut_B(P)| = 108, closures kept 4 of 26, 9 candidates, 2214 ms, RSS 1069 -> 1069 MB
+#I    proto-essential of order 6561: 9 compatible automizer candidates (maxenough = true)
+#I  FS_OvergroupRestrictions: 9 restriction groups (overgroups), orders [ [ 48, 9 ] ], |N_{Aut(P)}(T)| = 336980696848773120
+#I  FS_RestrictedClosureCandidates: 1 closures, 19 groups between Aut_B(P) and the 9 restriction groups, 0 candidates
+#I    proto-essential of order 2187: 0 compatible automizer candidates (maxenough = false)
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 26, 4, 729 ], [ 6561, 4, 1, 1, 1 ], [ 2187, "not maxenough" ] ], |[S, K]| = 2187; H of order 19683 of 19683 (184 ms)
+#I  Borel with |Out_F(S)| = 4: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 2187 ]
+#I  FS_MaxenoughClosureCandidates: 1 closures, 0 candidates with N_A(T) = Aut_B(P)
+#ME |P| = 6561, |T| = 243, |Aut_B(P)| = 972, closures kept 1 of 1, 0 candidates, 10 ms, RSS 1069 -> 1069 MB
+#I    proto-essential of order 6561: 0 compatible automizer candidates (maxenough = true)
+#I  FS_MaxenoughClosureCandidates: 1 closures, 0 candidates with N_A(T) = Aut_B(P)
+#I  FS_MaxenoughClosureCandidates: 1 closures, 3 candidates with N_A(T) = Aut_B(P)
+#I  FS_MaxenoughClosureCandidates: 1 closures, 0 candidates with N_A(T) = Aut_B(P)
+#I  FS_MaxenoughClosureCandidates: 1 closures, 0 candidates with N_A(T) = Aut_B(P)
+#ME |P| = 6561, |T| = 27, |Aut_B(P)| = 108, closures kept 4 of 26, 3 candidates, 2038 ms, RSS 1069 -> 1069 MB
+#I    proto-essential of order 6561: 3 compatible automizer candidates (maxenough = true)
+#I  FS_OvergroupRestrictions: 3 restriction groups (overgroups), orders [ [ 48, 3 ] ], |N_{Aut(P)}(T)| = 336980696848773120
+#I  FS_RestrictedClosureCandidates: 1 closures, 7 groups between Aut_B(P) and the 3 restriction groups, 0 candidates
+#I    proto-essential of order 2187: 0 compatible automizer candidates (maxenough = false)
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 26, 9, 6561 ], [ 6561, 4, 1, 1, 1 ], [ 2187, "not maxenough" ] ], |[S, K]| = 6561; H of order 19683 of 19683 (227 ms)
+#I  Borel with |Out_F(S)| = 4: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 2187 ]
+#I  FS_MaxenoughClosureCandidates: 1 closures, 0 candidates with N_A(T) = Aut_B(P)
+#ME |P| = 6561, |T| = 243, |Aut_B(P)| = 972, closures kept 1 of 1, 0 candidates, 13 ms, RSS 1069 -> 1069 MB
+#I    proto-essential of order 6561: 0 compatible automizer candidates (maxenough = true)
+#I  FS_MaxenoughClosureCandidates: 1 closures, 0 candidates with N_A(T) = Aut_B(P)
+#I  FS_MaxenoughClosureCandidates: 1 closures, 1 candidates with N_A(T) = Aut_B(P)
+#I  FS_MaxenoughClosureCandidates: 1 closures, 81 candidates with N_A(T) = Aut_B(P)
+#I  FS_MaxenoughClosureCandidates: 1 closures, 81 candidates with N_A(T) = Aut_B(P)
+#I  FS_MaxenoughClosureCandidates: 1 closures, 81 candidates with N_A(T) = Aut_B(P)
+#I  FS_MaxenoughClosureCandidates: 1 closures, 0 candidates with N_A(T) = Aut_B(P)
+#I  FS_MaxenoughClosureCandidates: 1 closures, 0 candidates with N_A(T) = Aut_B(P)
+#I  FS_MaxenoughClosureCandidates: 1 closures, 0 candidates with N_A(T) = Aut_B(P)
+#I  FS_MaxenoughClosureCandidates: 1 closures, 0 candidates with N_A(T) = Aut_B(P)
+#ME |P| = 6561, |T| = 27, |Aut_B(P)| = 108, closures kept 9 of 26, 244 candidates, 4069 ms, RSS 1069 -> 1259 MB
+#I    proto-essential of order 6561: 244 compatible automizer candidates (maxenough = true)
+#I  FS_OvergroupRestrictions: 244 restriction groups (overgroups), orders [ [ 36, 82 ], [ 48, 81 ], [ 144, 81 ] ], |N_{Aut(P)}(T)| = 336980696848773120
+#I  FS_RestrictedClosureCandidates: 1 closures, 326 groups between Aut_B(P) and the 244 restriction groups, 0 candidates
+#I    proto-essential of order 2187: 0 compatible automizer candidates (maxenough = false)
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 26, 9, 6561 ], [ 6561, 4, 1, 1, 1 ], [ 2187, "not maxenough" ] ], |[S, K]| = 729; H of order 6561 of 19683 (161 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 26, 9, 6561 ], [ 6561, 8, 1, 1, 1 ], [ 2187, "not maxenough" ] ], |[S, K]| = 6561; H of order 19683 of 19683 (517 ms)
+#I  Borel with |Out_F(S)| = 8: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 2187 ]
+#I  FS_MaxenoughClosureCandidates: 1 closures, 0 candidates with N_A(T) = Aut_B(P)
+#ME |P| = 6561, |T| = 243, |Aut_B(P)| = 1944, closures kept 1 of 1, 0 candidates, 14 ms, RSS 1386 -> 1386 MB
+#I    proto-essential of order 6561: 0 compatible automizer candidates (maxenough = true)
+#I  FS_MaxenoughClosureCandidates: 1 closures, 0 candidates with N_A(T) = Aut_B(P)
+#I  FS_MaxenoughClosureCandidates: 1 closures, 1 candidates with N_A(T) = Aut_B(P)
+#I  FS_MaxenoughClosureCandidates: 1 closures, 3 candidates with N_A(T) = Aut_B(P)
+#I  FS_MaxenoughClosureCandidates: 1 closures, 3 candidates with N_A(T) = Aut_B(P)
+#I  FS_MaxenoughClosureCandidates: 1 closures, 3 candidates with N_A(T) = Aut_B(P)
+#I  FS_MaxenoughClosureCandidates: 1 closures, 0 candidates with N_A(T) = Aut_B(P)
+#I  FS_MaxenoughClosureCandidates: 1 closures, 0 candidates with N_A(T) = Aut_B(P)
+#I  FS_MaxenoughClosureCandidates: 1 closures, 0 candidates with N_A(T) = Aut_B(P)
+#I  FS_MaxenoughClosureCandidates: 1 closures, 0 candidates with N_A(T) = Aut_B(P)
+#ME |P| = 6561, |T| = 27, |Aut_B(P)| = 216, closures kept 9 of 26, 10 candidates, 6596 ms, RSS 1386 -> 1386 MB
+#I    proto-essential of order 6561: 10 compatible automizer candidates (maxenough = true)
+#I  FS_OvergroupRestrictions: 10 restriction groups (overgroups), orders [ [ 72, 4 ], [ 96, 3 ], [ 288, 3 ] ], |N_{Aut(P)}(T)| = 336980696848773120
+#I  FS_RestrictedClosureCandidates: 1 closures, 14 groups between Aut_B(P) and the 10 restriction groups, 0 candidates
+#I    proto-essential of order 2187: 0 compatible automizer candidates (maxenough = false)
+#P p9.30641: 0 systems, incomplete false, 2101819 ms
+#P hypbound3.g statistics: rec(
+calls := 8,
+checked := 0,
+fallback := 0,
+ms := 766,
+positive := 0,
+quotient := 468,
+tests := 468 )
+#P wquot.g statistics: rec(
+applied := 15,
+checked := 0,
+conj := 15,
+ms := 322,
+notapplicable := 0,
+notconj := 0 )
+#P DONE

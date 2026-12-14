@@ -226,7 +226,13 @@ then.  In Borel subgroup 9 (|Out_F(S)| = 4), run_hb4.g had spent 2009 s on the p
 closures 2-6 of the 26 closures of the class of order 6561 with |T| = 27 and |Aut_B(P)| = 108
 (|W| = 688747536 = 2^4 3^16): the tests of closures 2 and 4, both true, took 500904 and 1507975 ms
 (RepresentativeAction in W), the other three at most 91 ms.  With wquot.g the exact test of Lemma 4 decides both
-answers, and run_hb5.g passed all 26 tests of that class in about a minute.  The run continues (Borel subgroup 9 at 18:35 UTC).
+answers, and run_hb5.g passed all 26 tests of that class in about a minute.  The run ended at 19:25 UTC on 14 December with
+"#P p9.30641: 0 systems, incomplete false, 2101819 ms" (`run_hb5.out`).  Borel subgroup 9 took 1862554 ms, almost all
+of it in the maxenough step of that class ("#ME |P| = 6561, |T| = 27, |Aut_B(P)| = 108, closures kept 9 of 26, 82
+candidates, 1655451 ms, RSS 424 -> 968 MB"); Borel subgroups 10-16 took 0.2-74 s each, and the largest RSS in the
+#ME lines is 1386 MB.  The last line of `stage2_hb5.log` before "DONE" is "# 0 fusion systems (3855645 ms); systems
+rejected only by the complete saturation test in this run: 0".  So p9.30641 has no system; its result line
+"p9.30641;0;2101819;" is in `logs/stage2_p9.30641_result.log` and was sent to helper A for its S record of u34.
 
 `wquot.g`, in this directory, applies the same lemma inside the package: in FS_SameLayerInvariant and in
 FS_ClosureMeetsAutB, whose closure pairs have the same form, with W the full normalizer h.closureNT.W.  Its
