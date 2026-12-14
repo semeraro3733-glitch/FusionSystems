@@ -171,3 +171,54 @@ trivial Borel subgroups the H of `hypbound2.g` equals that of `hypbound.g`.
 
 `logs/stage2_q425.201465_result.log` is "q425.201465;0;5679745;", as for q425.201784 (13 December, 18:35 UTC). Both
 groups of helper C's unit 68 are now decided, with 0 systems.
+
+## An exact W-conjugacy test (`hypbound3.g`, 14 December 2026)
+
+For p9.30641 (helper A's handover, parent 2187#6478), `hypbound2.g` finished Borel subgroups 1-6 in about 1 s each,
+then stopped making progress in Borel subgroup 7.  The timed probe `validation/p9_30641/probe7.g` found the cause.
+The first test RepresentativeAction( W, N_{K0}(T), Z ) had not returned after 466 s of CPU time; here
+|W| = 688747536 = 2^4 3^16 and |N_{K0}(T)| = |Z| = 54 (`probe7.out`).  `hypbound3.g` replaces this test by an exact
+one in W/O_p(W).
+
+**Lemma 4.** Let M be a finite group, T a p-subgroup of M, W = N_M(T) and Q = O_p(W).  Let X and Y be subgroups of
+M in which T is a normal Sylow p-subgroup, and let H_X, H_Y be complements of T in X, Y.  Then the following are
+equivalent:
+* (i) X and Y are conjugate in M;
+* (ii) X and Y are conjugate in W;
+* (iii) |X| = |Y|, and the images of H_X and H_Y in W/Q are conjugate in W/Q.
+
+*Proof.*
+* (i) implies (ii): if X^m = Y, then T^m is a normal Sylow p-subgroup of Y, so T^m = T and m lies in W.
+* (ii) implies (iii): if X^w = Y with w in W, then |X| = |Y|, and H_X^w is a complement of T in Y.  By
+  Schur-Zassenhaus it is Y-conjugate to H_Y, and Y <= W.
+* (iii) implies (ii): suppose (H_X Q)^w = H_Y Q with w in W.  Q meets H_X^w and H_Y trivially, and
+  |H_X^w| = |X|/|T| = |Y|/|T| = |H_Y|.  So H_X^w and H_Y are complements of the normal p-subgroup Q in H_Y Q, and
+  by Schur-Zassenhaus H_X^(wq) = H_Y for some q in Q.  Since wq normalizes T,
+  X^(wq) = T^(wq) H_X^(wq) = T H_Y = Y.  QED
+
+In Lemma 3(b) the pairs tested are X = N_{K0}(T) and Y = T C0 <= Aut_B(P), with M the model of Out(P) (or Aut(P))
+and W = N_M(T).  T is a normal Sylow 3-subgroup of both.  `hypbound3.g` does the following:
+* if W is soluble, it computes W/Q through a pc presentation of W;
+* it takes the Hall 3'-subgroups of X and Y, maps them to W/Q, and tests conjugacy there.  The images of the
+  N_{K0}(T) do not depend on the Borel subgroup and are kept with the class data;
+* if W or X is not soluble, or a Hall subgroup is not found, it uses RepresentativeAction as before.
+
+For p9.30641, W/Q is small, and the whole bound of a Borel subgroup takes 0.1-0.7 s.
+
+**Check (`validation/p9_30641/hb3_check.g`, `hb3_check.out`, 14 December, 15:46-15:51 UTC).**  Stage 2 of
+p9.30641 from the start with a fresh checkpoint.  Only the 16 bounds are computed; the package search after the bound
+is skipped.  For the first 6 Borel subgroups (`FS39_HB3_CHECK := 6`):
+* each quotient decision was compared with RepresentativeAction( W, X, Y ): 75 comparisons, no difference;
+* the positive direction was tested on X itself and on a random W-conjugate of X: 150 tests, all true.
+
+The 6 bound lines are identical to those of `run_hb3.out` (`hypbound2.g`) apart from the timings: the same orders of
+H, the same closures used, and Borel subgroups 1, 4 and 6 skipped.  All 16 bounds took 138564 ms, setup included, with
+the statistics "calls := 16, tests := 743, quotient := 743, fallback := 0".  Borel subgroups 7 and 15 have H of
+order 6561 < S and are skipped; the other 8 of Borel subgroups 7-16 need the search.
+
+`validation/p9_30641/run_hb4.g` is `run_hb3.g` with `hypbound3.g`, resumed at 15:46 UTC from a copy of the
+checkpoint of Borel subgroups 1-6.  Its bound lines agree with those of the check.
+
+`wquot.g`, in this directory, applies the same lemma inside the package: in FS_SameLayerInvariant and in
+FS_ClosureMeetsAutB, whose closure pairs have the same form, with W the full normalizer h.closureNT.W.  It is
+written but not yet validated or used.

@@ -9,10 +9,10 @@ from the data files named, not stated in a source.  Running counts are from the 
 (between the progress markers), "Last update: 13 December 2026, 17:12 UTC" (commit 4073d05e; earlier tables
 differ, see section 6).  README log entries are cited by their heading ("README, 13 December 15:05 UTC"), since
 their line numbers move as entries are added at the top.  The groups of these families with saturated fusion
-systems F with O_3(F) = 1 and O^3(F) = F found so far (14 December, 14:22 UTC) are S_1 = p9.118925, isomorphic to
-known.4 = Syl_3(Alt(21)), with 72 systems, and S_2 = p9.119983, with 13 (section 4), and S_3, ..., S_26 (section 4a):
-S_3 = p9.89817 (parent 2187#9109), S_25 = p9.119950 and S_26 = p9.119975 (parent 2187#9107, as S_1 and S_2), all in
-part 8, and S_4, ..., S_24 (parent 2187#6576, part 6).  Every other "systems" entry for these families in the table
+systems F with O_3(F) = 1 and O^3(F) = F found so far (14 December, 15:50 UTC) are S_1 = p9.118925, isomorphic to
+known.4 = Syl_3(Alt(21)), with 72 systems, and S_2 = p9.119983, with 13 (section 4), and S_3, ..., S_27 (section 4a):
+S_3 = p9.89817 (parent 2187#9109), S_25 = p9.119950, S_26 = p9.119975 and S_27 = p9.118932 (parent 2187#9107, as S_1
+and S_2), all in part 8, and S_4, ..., S_24 (parent 2187#6576, part 6).  Every other "systems" entry for these families in the table
 is 0 or "no systems".  [changing]  (Until 14 December this sentence named only p9.118925, added 13 December 21:40 UTC.)
 
 ## 0. Setting and pipeline
@@ -657,8 +657,32 @@ limit) for a few groups of the families p9 and p3.  They are decided here as fol
     products"), and SmallGroup(81,8) = X is a Sylow 3-subgroup of no finite group, so its M1 = X_1 and M2 = X_2 are
     exotic.  So N' is exotic, a contradiction.
     So 8 exotic systems.
-* Running totals for Theorem Thmp^9 (14 December, 14:15 UTC; provisional): 44 groups and 483 systems, 245 realizable
-  and 238 exotic (with S_25 = p9.119950 and S_26 = p9.119975, 4 exotic systems each).  Before them, with the 22 groups
+* p9.118932 (22 systems), found by the p9 loop here (unit 184, parent 2187#9107 of part 8, so r5c3; d(S) = 5;
+  `validation/p9_118932_sys/notes.md`): "22 fusion systems (750804 ms)" at 14:36 UTC (`logs/stage2_p9.118932.log`,
+  recorded in `logs/stage2_p9.118932_result.log` and `data/systems/p9.118932.g`).  Rebuilt from res9x_2187_9107.txt
+  (line 459 = index - 118473), with code equal to the line of u184_codes.txt ("#CODE p9.118932 equal to the line of
+  u184_codes.txt: true"); Stage 2 with seed 2 gives the same number of systems ( + SEED2 + , `rerun.out`)
+  and the same descriptions, except that StructureDescription names one Out_F(E) of order 1536 differently in the
+  two runs; the two groups are isomorphic (`desc_iso.g`, `desc_iso.out`: "Out_F(E) of seed 1 and seed 2 isomorphic:
+  true").  In the theorem: S_27 = p9.118932.
+  * S = C3 x W x X with W = SmallGroup(81,7) = C3 wr C3 and X = SmallGroup(81,8) = B(3,4;0,0,2,0) ("direct factors
+    [ [ 3, [ 3, 1 ] ], [ 81, [ 81, 7 ] ], [ 81, [ 81, 8 ] ] ]", `explore.out`), so S = C x X with C = C3 x W =
+    SmallGroup(243,51), a Sylow 3-subgroup of Alt(12) (the factor C of the 3^8 addendum, section "Direct products",
+    with the systems C_1, ..., C_9).  |Z(S)| = 27, class 3, exponent 9, d(S) = 5, |S'| = 81, no abelian maximal
+    subgroup, 3-rank and sectional rank 6 (`invariants_fast.out`).
+  * The 22 systems are the 9 x 2 = 18 products C_i x X_j and the 4 diagonal systems (C_i x X_2)_diag of index 2,
+    i = 6, ..., 9 (the C_i with a normal subsystem of index 2: C_1 < C_6, C_2 < C_7, C_5 < C_8, C_4 < C_9; X_1 < X_2):
+    each constructed system is isomorphic to exactly one of the 22 found by Stage 2 ( + IDENT + ,
+    `ident_118932.g`, `ident_118932.out`; the test is IsomorphismFusionSystems, and for one product the stored
+    system has another StructureDescription string for an isomorphic Out_F(E) of order 1536).  Out_F(S) has order 8
+    (5 systems), 16 (13) or 32 (4).
+  * Exotic [final]: X_1 and X_2 are exotic (X is a Sylow 3-subgroup of no finite group), so by Proposition
+    p:products of the 3^8 addendum every product and diagonal system with a constituent X_j is exotic.  So 22
+    exotic systems.
+* Running totals for Theorem Thmp^9 (14 December, 15:50 UTC; provisional): 45 groups and 505 systems, 245 realizable
+  and 260 exotic (with S_27 = p9.118932, 22 exotic systems).  Before it (14 December, 14:15 UTC): 44 groups and 483
+  systems, 245 realizable and 238 exotic (with S_25 = p9.119950 and S_26 = p9.119975, 4 exotic systems each).  Before
+  them, with the 22 groups
   above (14 December, 12:22 UTC): 42 groups and
   475 systems, 245 realizable and 230 exotic (20 groups and 445 systems before; + p9.89817 with 3 and B's 21
   groups with 27, all exotic).  At 11:16 UTC (before 86644 and 86660): 40 groups and 472 systems, 245 realizable
