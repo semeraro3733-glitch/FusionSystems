@@ -65,3 +65,25 @@ Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
         FS39_ProtoRecord := First( Reversed( FS39_ProtoRecords ), r -> Length(\
  r.autreps ) = Length( pec ) and
                                              ^^^^^^^^^^^^^^^^^
+#U FS39_UTest: fail
+#U   pec: [ [ 2187, true ], [ 2187, false ], [ 243, false ] ]
+#U FS39_UBoundIncomplete for |P| = 2187: fail
+#U FS39_UTest: rec(
+classes := [ [ 2187, 1, 2 ], [ 2187, 1, 3 ], [ 243, 1, 3 ] ],
+logPhiMeet := 0,
+logZ := 3,
+ok := false,
+reason := "log_3 |Z(S)| > the sum of the bounds c over the S-classes of proto-essential subgroups, with the bound of FS39_UBoundIncomplete (validation/incomplete_r6c3/) for the classes with an incomplete enumeration",
+total := 8 )
+#U   pec: [ [ 2187, true ], [ 2187, false ], [ 243, false ] ]
+#U FS39_UBoundIncomplete for |P| = 2187: fail
+#U FS39_UTest: rec(
+classes := [ [ 2187, 1, 2 ], [ 2187, 1, 3 ], [ 243, 1, 3 ] ],
+logPhiMeet := 0,
+logZ := 3,
+ok := false,
+reason := "log_3 |Z(S)| > the sum of the bounds c over the S-classes of proto-essential subgroups, with the bound of FS39_UBoundIncomplete (validation/incomplete_r6c3/) for the classes with an incomplete enumeration",
+total := 8 )
+#U   pec: [ [ 2187, true ], [ 2187, false ], [ 243, false ] ]
+#P diagnostic: 0 systems, incomplete true, 214317 ms
+#P DONE
