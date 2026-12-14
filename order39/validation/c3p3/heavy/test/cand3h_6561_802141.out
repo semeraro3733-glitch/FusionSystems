@@ -1,0 +1,24 @@
+# parent 6561#802141: d = 5, m = 18, n = 6, |G_M| = 
+433811768034816/3^k (cand3h.g: not computed), |Aut(Q)| = 
+433811768034816, kernel of Aut(Q) -> G_M a 3-group: true (its 3'-part 
+1; cand3h.g: Aut(Q) as a permutation group of degree 6560) (3336 ms)
+# 1 upper candidates: [ [ "dep", 1 ] ] (4266 ms)
+# 890 classes of x of order 3 (k distribution 
+[ [ 0, 2 ], [ 3, 24 ], [ 4, 216 ], [ 5, 648 ] ], big 0), 
+485 distinct lower candidates: [ [ "V", 108 ], [ "dep", 377 ] ] (68455 ms)
+# dep upper: [ [ [ 2187, 3, true, "C3" ], 1 ] ]
+# dep lower: [ [ [ 729, 3, false, "C3" ], 324 ], 
+  [ [ 729, 9, true, "3^2" ], 40 ], [ [ 2187, 3, true, "C3" ], 13 ] ]
+# done (69307 ms)
+#L composition series of M/N: dims [ 0, 1, 5, 6, 8, 10, 12 ]; top level 
+0 (rows 1..6), top fibre 3^12, expected 152 orbits (13 ms)
+#L level 0: 13 nodes (141 ms)
+#L top: 
+13
+  nodes written to /home/user/fusionsystems/order39/validation/c3p3/heavy/test\
+/nodes3h_6561_802141.txt, mass check ok (
+364 truncated points); chi non-trivial on H at 13 nodes; dim T: 
+[ [ 2, 1 ], [ 3, 1 ], [ 4, 1 ], [ 5, 3 ], [ 6, 1 ], [ 7, 2 ], [ 9, 4 ] 
+ ]; |H|: [ [ 4016775629952, 1 ], [ 8033551259904, 2 ], [ 16067102519808, 1 ], 
+  [ 18075490334784, 3 ], [ 36150980669568, 3 ], [ 54226471004352, 1 ], 
+  [ 108452942008704, 1 ], [ 433811768034816, 1 ] ] (2392 ms)

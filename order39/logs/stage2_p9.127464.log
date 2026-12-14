@@ -1,0 +1,7 @@
+# Stage 2 for the group p9.127464 of order 3^9
+# 4 candidate essential subgroups from Stage 1a, orders [ 6561, 2187, 2187, 2187 ]
+# pattern32.g: the candidates of orders [ 2187 ] are excluded by the fusion-pattern test; 3 candidates are left
+# e34.g: the candidates of orders [ 2187 ] are excluded: (|P| = 3^7, |Z(P)| = 3^5, |Phi(P)| = 3, |N_S(P) : P| = 9) Out_S(P) acts non-trivially on P/Z(P) (no automizer candidate in GL_2(3) x GL_4(3)); 2 candidates are left
+# the setup gives the answer: 0 systems (13328 ms)
+# 0 fusion systems (13328 ms); systems rejected only by the complete saturation test in this run: 0
+DONE
