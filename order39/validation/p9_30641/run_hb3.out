@@ -224,3 +224,6 @@ tingStatus( out, false );
 #DBG maxenough result: false fail, 832 ms, RSS 	  867272 kB
 #I    proto-essential of order 6561: 81 compatible automizer candidates (maxenough = true)
 #I  FS_OvergroupRestrictions: 81 restriction groups (overgroups), orders [ [ 24, 81 ] ], |N_{Aut(P)}(T)| = 336980696848773120
+#I  FS_RestrictedClosureCandidates: 1 closures, 163 groups between Aut_B(P) and the 81 restriction groups, 0 candidates
+#I    proto-essential of order 2187: 0 compatible automizer candidates (maxenough = false)
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 2: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 2, 26, 4, 729 ], [ 6561, 2, 1, 1, 1 ], [ 2187, "not maxenough" ] ], |[S, K]| = 27; H of order 6561 of 19683 (952 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped

@@ -8,10 +8,12 @@ Conventions.  [final]: no longer changes.  [changing]: a snapshot of a running c
 from the data files named, not stated in a source.  Running counts are from the progress table of `README.md`
 (between the progress markers), "Last update: 13 December 2026, 17:12 UTC" (commit 4073d05e; earlier tables
 differ, see section 6).  README log entries are cited by their heading ("README, 13 December 15:05 UTC"), since
-their line numbers move as entries are added at the top.  Apart from
-p9.118925 (part 8), which is isomorphic to known.4 = Syl_3(Alt(21)) and has its 72 systems (added 21:40 UTC), no group
-of these families has given a saturated fusion system with O_3(F) = 1 and O^3(F) = F so far: every other "systems"
-entry for these families in the table is 0 or "no systems".  [changing]
+their line numbers move as entries are added at the top.  The groups of these families with saturated fusion
+systems F with O_3(F) = 1 and O^3(F) = F found so far (14 December, 14:22 UTC) are S_1 = p9.118925, isomorphic to
+known.4 = Syl_3(Alt(21)), with 72 systems, and S_2 = p9.119983, with 13 (section 4), and S_3, ..., S_26 (section 4a):
+S_3 = p9.89817 (parent 2187#9109), S_25 = p9.119950 and S_26 = p9.119975 (parent 2187#9107, as S_1 and S_2), all in
+part 8, and S_4, ..., S_24 (parent 2187#6576, part 6).  Every other "systems" entry for these families in the table
+is 0 or "no systems".  [changing]  (Until 14 December this sentence named only p9.118925, added 13 December 21:40 UTC.)
 
 ## 0. Setting and pipeline
 
