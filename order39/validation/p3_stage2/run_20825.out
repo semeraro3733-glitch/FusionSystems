@@ -90,3 +90,44 @@ tingStatus( out, false );
 #I  proto-essential of order 6561: 2 classes of automizer candidates (4130 ms)
 #I  outdata_smaller.g: Out(P) through a representation of degree 974 instead of 6552 (|Out(P)| = 154720246487040)
 #I  FS38_LayerClosures: the layer action is not the full product GL(4,3) x GL(2,3) (layer_matrix.g, without Out(P)/O_3)
+#I  FS39_FlagClosures: table closures checked against the descent: the same 6 closures of orders [ 3, 24, 24, 120, 192, 1920 ]
+#I  FS39_FlagClosures: |Out(P)| = 154720246487040, |O_3| = 1594323, layers of dimensions [ 4, 2 ], |Out(P)/O_3| = 97044480: 6 closures of Out(P)/O_3 of orders [ 3, 24, 24, 120, 192, 1920 ], 4 closures of Out(P) (478732 ms)
+#I  proto-essential of order 6561: 4 classes of automizer candidates (529767 ms)
+#I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(3,3) (layer_matrix.g, without Out(P)/O_3)
+#I  FS39_FlagClosures: table closures checked against the descent: the same 2 closures of orders [ 3, 24 ]
+#I  FS39_FlagClosures: |Out(P)| = 8264970432, |O_3| = 43046721, layers of dimensions [ 2, 1, 1, 1 ], |Out(P)/O_3| = 192: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (237 ms)
+#I  proto-essential of order 2187: 2 classes of automizer candidates (530618 ms)
+#I  16 Borel subgroups, |Out_F(S)| in [ 1, 2, 2, 2, 2, 2, 2, 2, 4, 4, 4, 4, 4, 4, 4, 8 ] (530791 ms)
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 2: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 2, 2, 1, 1 ], [ 6561, 2, 4, 1, 1 ], [ 2187, "not maxenough" ] ], |[S, K]| = 81; H of order 19683 of 19683 (866 ms)
+#I  Borel with |Out_F(S)| = 2: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 2187 ]
+#I    a subgroup of order 81 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 2: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 2, 2, 1, 1 ], [ 6561, 2, 4, 1, 1 ], [ 2187, "not maxenough" ] ], |[S, K]| = 243; H of order 6561 of 19683 (121 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 2: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 2, 2, 1, 1 ], [ 6561, 2, 4, 1, 1 ], [ 2187, "not maxenough" ] ], |[S, K]| = 243; H of order 19683 of 19683 (132 ms)
+#I  Borel with |Out_F(S)| = 2: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 2187 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 2: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 2, 2, 1, 1 ], [ 6561, 2, 4, 2, 243 ], [ 2187, "not maxenough" ] ], |[S, K]| = 9; H of order 6561 of 19683 (127 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 2: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 2, 2, 1, 1 ], [ 6561, 2, 4, 1, 1 ], [ 2187, "not maxenough" ] ], |[S, K]| = 729; H of order 19683 of 19683 (163 ms)
+#I  Borel with |Out_F(S)| = 2: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 2187 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 2: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 2, 2, 2, 243 ], [ 6561, 2, 4, 1, 1 ], [ 2187, "not maxenough" ] ], |[S, K]| = 27; H of order 6561 of 19683 (319 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 2: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 2, 2, 1, 1 ], [ 6561, 2, 4, 1, 1 ], [ 2187, "not maxenough" ] ], |[S, K]| = 27; H of order 19683 of 19683 (161 ms)
+#I  Borel with |Out_F(S)| = 2: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 2187 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 2, 243 ], [ 6561, 4, 4, 2, 243 ], [ 2187, "not maxenough" ] ], |[S, K]| = 243; H of order 6561 of 19683 (226 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 4, 2, 243 ], [ 2187, "not maxenough" ] ], |[S, K]| = 729; H of order 19683 of 19683 (219 ms)
+#I  Borel with |Out_F(S)| = 4: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 2187 ]
+#I    a subgroup of order 81 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 4, 2, 243 ], [ 2187, "not maxenough" ] ], |[S, K]| = 243; H of order 19683 of 19683 (442 ms)
+#I  Borel with |Out_F(S)| = 4: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 2187 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 4, 1, 1 ], [ 2187, "not maxenough" ] ], |[S, K]| = 729; H of order 19683 of 19683 (237 ms)
+#I  Borel with |Out_F(S)| = 4: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 2187 ]
+#I    a subgroup of order 81 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 4, 1, 1 ], [ 2187, "not maxenough" ] ], |[S, K]| = 729; H of order 19683 of 19683 (255 ms)
+#I  Borel with |Out_F(S)| = 4: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 2187 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 2, 243 ], [ 6561, 4, 4, 1, 1 ], [ 2187, "not maxenough" ] ], |[S, K]| = 81; H of order 19683 of 19683 (436 ms)
+#I  Borel with |Out_F(S)| = 4: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 2187 ]
+#I    a subgroup of order 81 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 2, 243 ], [ 6561, 4, 4, 1, 1 ], [ 2187, "not maxenough" ] ], |[S, K]| = 729; H of order 19683 of 19683 (251 ms)
+#I  Borel with |Out_F(S)| = 4: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 2187 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 243 ], [ 6561, 8, 4, 2, 243 ], [ 2187, "not maxenough" ] ], |[S, K]| = 729; H of order 19683 of 19683 (838 ms)
+#I  Borel with |Out_F(S)| = 8: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 2187 ]
+#I    a subgroup of order 81 is normal in every system with these candidates: Borel skipped
+#P p3.20825: 0 systems, incomplete false, 560978 ms (this run 560796 ms)
+#P DONE
