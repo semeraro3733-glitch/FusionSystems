@@ -488,6 +488,8 @@ def main():
             d2, sy, withsys, inc = stage2_counts(d, 'p3')
             units = set(re.search(r'u(\d+)\.txt\.gz$', f).group(1)
                         for f in glob.glob(os.path.join(d, 'data', 'stage1a', 'p3', 'u*.txt.gz')))
+            # (14 December 2026) the units of the helper sessions (A records) count as done too
+            units |= set(w[1] for w in helper_records(d, 'p3')['A'])
             c3r4 = os.path.exists(os.path.join(d, 'validation', 'c3p3', 'parents3_r4c3_C.txt'))
             txt += ('.  Family `p3`%s: %d groups of %d parents in %d units; Stage 1a %d units done, %d groups treated, %d survive'
                     % (' (what the filter leaves over here and in the r4c3 units 448-670)' if c3r4 else '',

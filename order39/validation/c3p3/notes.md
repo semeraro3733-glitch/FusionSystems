@@ -204,6 +204,19 @@ The data, the orbit ladder and the residual follow `../c3gen` exactly:
     The residual U are orbit representatives, so only their number is compared.
   - The four parents run in production with `heavy/run3h.sh PID x 4g` (started from a wrapper script in the
     scratchpad, `heavy7.sh`), under the usual file names, so `mkunits3s.py` takes their residual.  The run3allx.log line is marked `heavy7.sh`.
+  - Results (14 December 2026, all four finished by 04:55 UTC; `enum3x_6561_<PID>.log`). Each has COUNT OK (the orbit count of the enumeration
+    equals the count expected from the ladder):
+
+    | parent | nodes | orbits | residual |
+    |---|---:|---:|---:|
+    | 281158 | 67 | 3888 | 6 |
+    | 804320 | 8 | 295 | 16 |
+    | 803490 | 13 | 433 | 36 |
+    | 804447 | 2 | 69 | 3 |
+
+    With these, the filter has done every parent: the 4255 of r5c3 and the 7220 of the r4c3 units 448-670.
+    Helper C's T records cover the parents of its chunks, and the reruns here give the same residual files: for the
+    665 reruns finished by 05:00 UTC, the sha256 matches the T record.
 
 ## 5. Still to do
 

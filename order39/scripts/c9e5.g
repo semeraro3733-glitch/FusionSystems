@@ -50,9 +50,59 @@
 ##  it on; the candidates are only used where the package's enumeration is
 ##  incomplete (|GL_5(3)|), so the switch does not change any other case.
 ##
+##  (14 December 2026) Cache.  G6 is the full block diagonal group
+##  GL_1(3) x GL_5(3) for every such P (its order is checked), so the
+##  candidates in G6 depend only on T6 = rho(Aut_S(P)), and for T6' = T6^X
+##  (X in G6) they are the conjugates by X of those for T6 (N_G6(T6') =
+##  N_G6(T6)^X, and the M11 subgroups, lines and hyperplanes for T6' are the
+##  images of those for T6).  FS39_C9E5CandidatesG6 stores its result in the
+##  directory FS39_C9E5CacheDir (one file per computation, written to a
+##  temporary name and then renamed), and first looks there for a stored T6
+##  conjugate to the given one (FS39_C9E5ConjugateT); the conjugated
+##  candidates pass the same checks as computed ones.  FS39_C9E5CacheDir :=
+##  fail switches the cache off.  FS39_C9E5Setup( S, P ) returns the data up
+##  to T6 (fail if P is not of this kind, [] if Aut_S(P) meets R).
+##
 if not IsBound( FS39_USE_C9E5 ) then FS39_USE_C9E5 := false; fi;
 FS39_C9E5Modules := fail;
 FS39_C9E5Diag := rec();
+if not IsBound( FS39_C9E5CacheDir ) then FS39_C9E5CacheDir := FS39_Path( "validation/p9_29515/c9e5_cache" ); fi;
+if not IsBound( FS39_C9E5Name ) then FS39_C9E5Name := "unnamed"; fi;
+FS39_C9E5Cache := fail;
+FS39_C9E5CacheAdd := function( r ) Add( FS39_C9E5Cache, r ); end;
+
+# the stored computations (records with name, T: generators of T6, cands: records with src and gens, all as
+# integer matrices 0, 1, 2), read once per process
+FS39_C9E5CacheList := function()
+    local f;
+    if FS39_C9E5Cache <> fail then return FS39_C9E5Cache; fi;
+    FS39_C9E5Cache := [];
+    if FS39_C9E5CacheDir = fail or not IsDirectoryPath( FS39_C9E5CacheDir ) then return FS39_C9E5Cache; fi;
+    for f in SSortedList( DirectoryContents( FS39_C9E5CacheDir ) ) do
+        if Length( f ) > 2 and f{[ Length( f ) - 1 .. Length( f ) ]} = ".g" then
+            Read( Concatenation( FS39_C9E5CacheDir, "/", f ) );
+        fi;
+    od;
+    return FS39_C9E5Cache;
+end;
+
+FS39_C9E5CacheSave := function( T6, cands, diag )
+    local imat, s, f, c;
+    if FS39_C9E5CacheDir = fail then return; fi;
+    diag := ReplacedString( ReplacedString( diag, "\\", "/" ), "\"", "'" );
+    imat := m -> List( m, r -> List( r, IntFFE ) );
+    s := Concatenation( "FS39_C9E5CacheAdd( rec( name := \"", FS39_C9E5Name, "\", T := ",
+                        String( List( GeneratorsOfGroup( T6 ), imat ) ), ",\n  diag := \"", diag, "\",\n  cands := [\n" );
+    for c in cands do
+        Append( s, Concatenation( "    rec( src := \"", c[2], "\", order := ", String( Size( c[1] ) ), ", gens := ",
+                                  String( List( SmallGeneratingSet( c[1] ), imat ) ), " ),\n" ) );
+    od;
+    Append( s, "  ] ) );\n" );
+    Exec( Concatenation( "mkdir -p '", FS39_C9E5CacheDir, "'" ) );
+    f := Concatenation( FS39_C9E5CacheDir, "/", FS39_C9E5Name, "_", String( Runtime() ), "_", String( Random( [ 1 .. 10^9 ] ) ), ".g" );
+    PrintTo( Concatenation( f, ".tmp" ), s );
+    Exec( Concatenation( "mv '", f, ".tmp' '", f, "'" ) );
+end;
 
 # the absolutely irreducible GF(3)-modules of dimension 5 of M11, up to isomorphism, as lists of
 # matrices for the generators of MathieuGroup(11)
@@ -182,7 +232,7 @@ end;
 # the candidates in G6 (subgroups containing T6 as a Sylow 3-subgroup with a strongly 3-embedded subgroup),
 # up to N_G6(T6)-conjugacy
 FS39_C9E5CandidatesG6 := function( G6, T6, opts )
-    local F3, one, cands, W6, addc, mods, mats, M0, T0, g, M, N, c, CU, lines, v, G1, UT, comp, hyps, H, t0, i;
+    local F3, one, cands, W6, addc, mods, mats, M0, T0, g, M, N, c, CU, lines, v, G1, UT, comp, hyps, H, t0, i, e, X, tc;
     F3 := GF( 3 );
     one := One( F3 );
     cands := [];
@@ -195,6 +245,23 @@ FS39_C9E5CandidatesG6 := function( G6, T6, opts )
             Add( cands, [ c, src ] );
         od;
     end;
+    # (14 December 2026) a stored computation for a conjugate of T6
+    tc := Runtime();
+    for e in FS39_C9E5CacheList() do
+        X := FS39_C9E5ConjugateT( Group( List( e.T, m -> ImmutableMatrix( F3, m * one ) ) ), T6 );
+        if X <> fail then
+            for c in e.cands do
+                g := Group( List( c.gens, m -> ImmutableMatrix( F3, m * one )^X ), IdentityMat( 6, F3 ) );
+                if Size( g ) <> c.order then Error( "c9e5: wrong order of a stored candidate" ); fi;
+                addc( [ g ], Concatenation( c.src, " (stored for ", e.name, ")" ) );
+            od;
+            if Length( cands ) <> Length( e.cands ) then Error( "c9e5: stored candidates not distinct" ); fi;
+            FS39_C9E5Diag.cache := [ e.name, Length( cands ), Runtime() - tc ];
+            Info( InfoFusionSystems, 1, "c9e5.g: the ", Length( cands ), " candidates in G6 from the computation for ", e.name,
+                  " (T6 conjugate, ", Runtime() - tc, " ms)" );
+            return cands;
+        fi;
+    od;
     # (a) M11
     FS39_C9E5Diag.m11 := [];
     for mods in FS39_M11Modules5() do
@@ -254,20 +321,17 @@ FS39_C9E5CandidatesG6 := function( G6, T6, opts )
         Add( FS39_C9E5Diag.hyps, [ Size( G1 ), Length( c ), Runtime() - t0 ] );
         addc( c, "hyperplane" );
     od;
+    FS39_C9E5CacheSave( T6, cands, Concatenation( "m11 ", String( FS39_C9E5Diag.m11 ), " lines ",
+                        String( List( FS39_C9E5Diag.lines, x -> x{[ 2 .. 4 ]} ) ), " hyps ", String( FS39_C9E5Diag.hyps ) ) );
     return cands;
 end;
 
-FS39_C9E5Candidates := function( arg )
-    local S, P, opts, F3, N, h, outd, Mbar, T, Tbar, L, W, l, mpcgs, matOf, gensM, mats, rho, G6, R, T6, cands, W6,
-          A, CA, tr, aj, reps, res, x, OK, comps, Kc, TK, j, y, K, t0;
-    S := arg[1]; P := arg[2];
-    opts := rec();
-    if Length( arg ) > 2 then opts := arg[3]; fi;
-    if not FS39_USE_C9E5 then return fail; fi;
+# the data up to T6 = rho(Aut_S(P)): fail if P is not of this kind, [] if Aut_S(P) meets R
+FS39_C9E5Setup := function( S, P )
+    local F3, N, h, outd, Mbar, T, Tbar, L, W, l, mpcgs, matOf, gensM, mats, rho, G6, R, T6;
     if Size( P ) <> 3^7 or not IsAbelian( P ) or AbelianInvariants( P ) <> [ 3, 3, 3, 3, 3, 9 ] then return fail; fi;
     N := Normalizer( S, P );
     if Index( N, P ) <> 9 or IsCyclic( N / P ) then return fail; fi;
-    t0 := Runtime();
     F3 := GF( 3 );
     h := FS_AutHandle( P );
     outd := FS_OutData( P );
@@ -294,6 +358,19 @@ FS39_C9E5Candidates := function( arg )
     if Size( R ) * Size( G6 ) <> Size( Mbar ) or not IsPGroup( R ) then Error( "c9e5: wrong kernel" ); fi;
     T6 := Image( rho, Tbar );
     if Size( T6 ) <> 9 then return []; fi;      # T meets O_3(Aut(P)): no candidate
+    return rec( h := h, outd := outd, T := T, Tbar := Tbar, G6 := G6, rho := rho, R := R, T6 := T6 );
+end;
+
+FS39_C9E5Candidates := function( arg )
+    local S, P, opts, su, outd, Tbar, rho, G6, R, T6, cands, W6, A, CA, tr, aj, reps, res, x, OK, comps, Kc, TK, j, y, K, t0;
+    S := arg[1]; P := arg[2];
+    opts := rec();
+    if Length( arg ) > 2 then opts := arg[3]; fi;
+    if not FS39_USE_C9E5 then return fail; fi;
+    t0 := Runtime();
+    su := FS39_C9E5Setup( S, P );
+    if su = fail or su = [] then return su; fi;
+    outd := su.outd; Tbar := su.Tbar; rho := su.rho; G6 := su.G6; R := su.R; T6 := su.T6;
     cands := FS39_C9E5CandidatesG6( G6, T6, opts );
     FS39_C9E5Diag.G6cands := List( cands, c -> [ Size( c[1] ), c[2], StructureDescription( c[1] ) ] );
     # the lift through R as in FS_RadicalCandidates
