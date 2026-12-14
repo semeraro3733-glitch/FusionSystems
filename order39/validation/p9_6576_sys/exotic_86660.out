@@ -1,0 +1,30 @@
+#S p9.86660 invariants [ order, |Z|, class, exponent, |S'|, rank, abelian ]: [ 19683, 9, 3, 9, 243, 4, false ], direct factors [ 19683 ]
+#S 328 normal subgroups (0 ms)
+Syntax warning: Unbound global variable in validation/p9_6576_sys/exotic.g:29
+        auts := List( e.auts, imgs -> GroupHomomorphismByImagesNC( Ess, Ess, A\
+sList( pE ), List( imgs, el ) ) );
+                                                                   ^^^
+Syntax warning: Unbound global variable in validation/p9_6576_sys/exotic.g:29
+        auts := List( e.auts, imgs -> GroupHomomorphismByImagesNC( Ess, Ess, A\
+sList( pE ), List( imgs, el ) ) );
+                                                                        ^^^
+Syntax warning: Unbound global variable in validation/p9_6576_sys/exotic.g:29
+        auts := List( e.auts, imgs -> GroupHomomorphismByImagesNC( Ess, Ess, A\
+sList( pE ), List( imgs, el ) ) );
+                                                                              \
+       ^^
+Syntax warning: Unbound global variable in validation/p9_6576_sys/exotic.g:41
+            if not ForAll( e.auts, a -> IsSubset( N, Image( a, M ) ) ) then ok\
+ := false; break; fi;
+                                                               ^
+Syntax warning: Unbound global variable in validation/p9_6576_sys/exotic.g:47
+    o3 := Filtered( sc, N -> ForAll( essl, e -> IsSubset( e.E, N ) and ForAll(\
+ e.auts, a -> Image( a, N ) = N ) ) );
+                                     ^^^^
+#F system 1: |Out_F(S)| = 8 (C8); essentials: 3^5 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) of order 720]
+#F   essential classes: 1, orders [ 243 ]
+#F   O_3(F) has order 1
+#F   proper non-trivial strongly closed subgroups: 1
+#F     [ 2187, 27, 2, 3, 9, 5, false ], |N meet E| = [ 243 ], contains E [ true ], contains Z(S) true, direct factors [ 729, 3 ], abelian invariants [ 3, 3, 3, 3, 3 ]
+#F       IdGroup of the direct factors of order <= 3^6: [ [ 729, 469 ], [ 3, 1 ] ]
+#DONE
