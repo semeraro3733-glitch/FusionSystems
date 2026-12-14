@@ -78,3 +78,47 @@ Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
 #I  outdata_smaller.g: Out(P) through a representation of degree 1080 instead of 2160 (|Out(P)| = 1360488960)
 #I  automizer candidates for |P| = 2187: |Out(P)| = 1360488960, 0 candidates (317135 ms)
 #I  proto-essential of order 2187: 0 classes of automizer candidates (347282 ms)
+#I  outdata_smaller.g: Out(P) through a representation of degree 731 instead of 2184 (|Out(P)| = 168490348424386560)
+#I  c9e5.g: the 0 candidates in G6 from the computation for p9.89873 (T6 conjugate, 55 ms)
+#I  P = C9 x 3^5 with Aut_S(P) = 3^2: 0 candidates in GL_1(3) x GL_5(3) ([  ]), 0 after the lift through O_3(Aut(P)) (c9e5.g, 307 ms)
+#I  proto-essential of order 2187: 0 classes of automizer candidates (355811 ms)
+#I  proto-essential of order 243: 34 classes of automizer candidates (357043 ms)
+#I  16 Borel subgroups, |Out_F(S)| in [ 1, 2, 2, 2, 2, 2, 2, 2, 4, 4, 4, 4, 4, 4, 4, 8 ] (357197 ms)
+#I  Borel with |Out_F(S)| = 1: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I    focal subgroup cannot be S: Borel skipped
+#I  Borel with |Out_F(S)| = 2: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I    focal subgroup cannot be S: Borel skipped
+#I  Borel with |Out_F(S)| = 2: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I    focal subgroup cannot be S: Borel skipped
+#I  Borel with |Out_F(S)| = 2: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I    focal subgroup cannot be S: Borel skipped
+#I  Borel with |Out_F(S)| = 2: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I    proto-essential of order 243: 0 compatible automizer candidates (maxenough = true)
+#I  Borel with |Out_F(S)| = 2: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I    focal subgroup cannot be S: Borel skipped
+#I  Borel with |Out_F(S)| = 2: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I    proto-essential of order 243: 0 compatible automizer candidates (maxenough = true)
+#I  Borel with |Out_F(S)| = 2: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I    focal subgroup cannot be S: Borel skipped
+#I  Borel with |Out_F(S)| = 4: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I    proto-essential of order 243: 0 compatible automizer candidates (maxenough = true)
+#I  Borel with |Out_F(S)| = 4: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I    proto-essential of order 243: 0 compatible automizer candidates (maxenough = true)
+#I  Borel with |Out_F(S)| = 4: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I    proto-essential of order 243: 0 compatible automizer candidates (maxenough = true)
+#I  Borel with |Out_F(S)| = 4: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I    focal subgroup cannot be S: Borel skipped
+#I  Borel with |Out_F(S)| = 4: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I    focal subgroup cannot be S: Borel skipped
+#I  Borel with |Out_F(S)| = 4: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I    proto-essential of order 243: 0 compatible automizer candidates (maxenough = true)
+#I  Borel with |Out_F(S)| = 4: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I    proto-essential of order 243: 0 compatible automizer candidates (maxenough = true)
+#I  Borel with |Out_F(S)| = 8: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I    proto-essential of order 243: 0 compatible automizer candidates (maxenough = true)
+#P p9.86626: 0 systems, incomplete false, 360631 ms
+#D cache [ "p9.89873", 0, 55 ]
+#D lift [ [ "start", 216 ], [ "A, N_A(Tbar), transversal", 2754990144, 52488, 24, 306 ] ]
+#D G6cands [  ]
+#D lifted [  ]
+#P DONE

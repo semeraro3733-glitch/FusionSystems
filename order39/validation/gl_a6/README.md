@@ -105,15 +105,18 @@ run:
   `order38/data/stage2_a6_<k>.txt`;
 - 3^9: `FS39_RunStage2`.
 
-### Results (interim, 09:45 UTC 14 December)
+### Results (complete, 11:20 UTC 14 December)
 
 3^8 (`probe1.out`, all 70 groups): four groups have an E with T in a grown
 GL_6 row; the other 66 only use GL_5 row 1 or GL_6 rows 2 and 6.
 
+All four reruns give the old number of systems (logs in `order38/logs/stage2a6/`), so the
+correction of the tables changes no 3^8 result.
+
 | Group | Row | Old k | New k |
 |---|---|---|---|
 | 40881 | GL_6 row 9 | 0 | 0 (`stage2_a6_1.txt`, 16.6 s) |
-| 390249 | GL_6 row 7 | 0 | rerun running (`stage2_a6_3.txt`) |
+| 390249 | GL_6 row 7 | 0 | 0 (`stage2_a6_3.txt`, 1030.6 s; finished 11:13 UTC) |
 | 704128 = Syl_3(PSp_4(9)) | GL_6 row 5 | 25 | 25 (`stage2_a6_2.txt`, 73.9 s); the 25 descriptions equal the old ones |
 | 1387989 | GL_6 row 8 | 0 | 0 (`stage2_a6_2.txt`, 23.6 s) |
 
