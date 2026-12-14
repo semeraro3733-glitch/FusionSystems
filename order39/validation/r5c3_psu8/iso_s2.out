@@ -18,3 +18,8 @@ tau of order 3, tau^3 in L: true
 the 13 stored systems have pairwise different sorted descriptions: true
 stored systems with the same sorted description: (a) [ [ "C2", [ 1 ] ], [ "C2 x C2", [ 4 ] ], [ "C4", [ 7 ] ], [ "D8", [ 11 ] ] ]; (b) [ 10 ]
 pq runs start
+(a) Sylow 3-subgroup isomorphic to S_2 (ANUPQ standard presentations): true
+  K = C2: isomorphic to the stored system(s) [ 1 ]
+  K = C2 x C2: isomorphic to the stored system(s) [ 4 ]
+  K = C4: isomorphic to the stored system(s) [ 7 ]
+  K = D8: isomorphic to the stored system(s) [ 11 ]
