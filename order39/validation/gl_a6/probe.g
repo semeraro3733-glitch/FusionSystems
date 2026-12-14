@@ -28,9 +28,9 @@ for job in JOBS do
     cheap := FS38_Cheap( S );
     res := [];
     for c in cheap.cands do
-        E := SubgroupNC( S, GeneratorsOfGroup( c.E ) );
-        if IsElementaryAbelian( E ) and Size( E ) in [ 3^5, 3^6 ] then
-            x := ProbeRow( S, E );
+        Ec := SubgroupNC( S, GeneratorsOfGroup( c.E ) );
+        if IsElementaryAbelian( Ec ) and Size( Ec ) in [ 3^5, 3^6 ] then
+            x := ProbeRow( S, Ec );
             if x <> fail then Add( res, x ); fi;
         fi;
     od;

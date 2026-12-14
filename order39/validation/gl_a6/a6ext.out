@@ -1,0 +1,99 @@
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+ripts/layer_closures.g:100
+    if IsBound( FS39_LAYER_FLAGLIFT ) and FS39_LAYER_FLAGLIFT = true and IsBou\
+nd( FS39_FlagLift ) then
+                                          ^^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+ripts/layer_closures.g:101
+        cls := FS39_FlagLift( Mbar, R, nat, Kbars, tb );
+               ^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/scripts/r3a_rule.g:86
+        r := FS39_CheapPlain( S );
+             ^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/scripts/tables27.g:172
+    if ( not IsBound( FS39_USE_TRANSV32S ) or FS39_USE_TRANSV32S ) and FS39_Tr\
+ansvection32SectionExcluded( S, P ) then return []; fi;
+                                              ^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/scripts/tables27.g:175
+    if ( not IsBound( FS39_USE_QUADC9 ) or FS39_USE_QUADC9 ) and FS39_Quadrati\
+cC9Excluded( S, P ) then return []; fi;
+                                           ^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:126
+        if not IsBound( FS39_ProtoRecords ) or not IsList( FS39_ProtoRecords )\
+ then FS39_ProtoRecords := []; fi;
+                                                           ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:126
+        if not IsBound( FS39_ProtoRecords ) or not IsList( FS39_ProtoRecords )\
+ then FS39_ProtoRecords := []; fi;
+                                                                              \
+      ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:127
+        Add( FS39_ProtoRecords, r );
+             ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:345
+    FS39_PECRecord := []; FS39_ProtoRecord := fail; FS39_ProtoRecords := [];
+                                                    ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:361
+               and ForAny( FS39_PECRecord, x -> x.incomplete ) and IsList( FS3\
+9_ProtoRecords ) then
+                                                                           ^^^\
+^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:362
+                pr := First( Reversed( FS39_ProtoRecords ), r -> Length( r.aut\
+reps ) = Length( FS39_PECRecord ) and
+                                       ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:397
+            FS39_PECRecord := []; FS39_ProtoRecord := fail; FS39_ProtoRecords \
+:= [];
+                                                            ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:480
+    if IsBound( FS39_ProtoRecords ) and IsList( FS39_ProtoRecords ) then
+                                                ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:481
+        FS39_ProtoRecord := First( Reversed( FS39_ProtoRecords ), r -> Length(\
+ r.autreps ) = Length( pec ) and
+                                             ^^^^^^^^^^^^^^^^^
+#complement classes 9
+#GL_5(3)-classes of the complements: [ [ 1 ], [ 2, 3, 5, 9 ], [ 4, 6, 7, 8 ] ]
+#class [ 1 ]: indecomposable summands [ 4, 1 ], Jordan signatures of T# [ [ [ 2, 1, 0 ], 8 ] ]
+#class [ 2, 3, 5, 9 ]: indecomposable summands [ 5 ], Jordan signatures of T# [ [ [ 3, 1, 0 ], 8 ] ]
+#class [ 4, 6, 7, 8 ]: indecomposable summands [ 5 ], Jordan signatures of T# [ [ [ 2, 1, 0 ], 4 ], [ [ 3, 1, 0 ], 4 ] ]
+Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
+ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/h1/a6ext.g:48
+        cands := List( r.cands, H -> Group( List( H, m -> gm^-1 * m * gm ) ) )\
+;
+                                                          ^^
+Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
+ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/h1/a6ext.g:48
+        cands := List( r.cands, H -> Group( List( H, m -> gm^-1 * m * gm ) ) )\
+;
+                                                                      ^^
+Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
+ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/h1/a6ext.g:49
+        hits := Filtered( [ 1 .. Length( cands ) ], k -> Size( cands[k] ) = 36\
+0 and RepresentativeAction( P5, Image( iso, cands[k] ), Image( iso, C ) ) <> f\
+ail );
+                                                               ^^^^^
+Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
+ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/h1/a6ext.g:49
+        hits := Filtered( [ 1 .. Length( cands ) ], k -> Size( cands[k] ) = 36\
+0 and RepresentativeAction( P5, Image( iso, cands[k] ), Image( iso, C ) ) <> f\
+ail );
+                                                                              \
+                                            ^^^^^
+#class [ 1 ]: table row with |cands| = 27, A6 hits [ 1 ]
+#class [ 2, 3, 5, 9 ]: table row with |cands| = 2, A6 hits [  ]
+#class [ 4, 6, 7, 8 ]: table row with |cands| = 5, A6 hits [ 1 ]
+#DONE

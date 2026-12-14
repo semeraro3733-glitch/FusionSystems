@@ -208,6 +208,36 @@ FS38_ModuleConjugator := function( T0mats, Tmats )
     return fail;
 end;
 
+# (14 December 2026) The candidates with residuum A6 missing from the tables of
+# GL_5(3) and GL_6(3): gl5direct.g and gl6direct.g assumed that Ext^1 of the
+# trivial module by the natural module 4 of Omega_4^-(3) = A6 is
+# one-dimensional, but H^1(A6, 4) has dimension 2.  The missing classes
+# (order39/validation/gl_a6/gla6.g: 2 of the 5 classes of A6 in GL_5(3) with
+# composition factors 4, 1 and 5 of the 9 in GL_6(3) with factors 4, 1, 1)
+# have their Sylow 3-subgroup T in rows which the tables already have (GL_5:
+# rows 3, 4; GL_6: rows 5, 7, 8, 9, 10), so the admissible classes of T are
+# unchanged and only the candidate lists of these rows grow.  Set
+# FS38_NO_A6_EXTRA := true before reading this file for the old tables.
+FS38_A6ExtraRows := [];
+FS38_AddA6Extra := function( n )
+    local f, rows, r, row, F;
+    if IsBound( FS38_NO_A6_EXTRA ) and FS38_NO_A6_EXTRA = true then return; fi;
+    f := "/home/user/FusionSystems/order38/data/gl56_a6_extra.g";
+    if not IsExistingFile( f ) then Error( "FS38_AddA6Extra: ", f, " is missing" ); fi;
+    if not IsBound( GLA6_EXTRA ) then Read( f ); fi;
+    F := GF( 3 );
+    rows := ValueGlobal( "GLA6_EXTRA" ).( Concatenation( "n", String( n ) ) );
+    FS38_A6ExtraRows[n] := [];
+    for r in rows do
+        row := FS38_GLTables[n][r.oldrow];
+        if List( r.Tmats, m -> ImmutableMatrix( F, m * One( F ) ) ) <> row.Tmats then
+            Error( "FS38_AddA6Extra: the group T of row ", r.oldrow, " of GL_", n, "(3) does not match" );
+        fi;
+        Append( row.cands, List( r.cands, c -> List( c.gens, m -> ImmutableMatrix( F, m * One( F ) ) ) ) );
+        AddSet( FS38_A6ExtraRows[n], r.oldrow );
+    od;
+end;
+
 for n in [ 2 .. 6 ] do
     if n <= 4 then
         f := Concatenation( "/home/user/FusionSystems/order38/data/gl", String( n ), "_table.g" );
@@ -223,6 +253,7 @@ for n in [ 2 .. 6 ] do
             Tmats := List( r.Tmats, m -> ImmutableMatrix( GF( 3 ), m * One( GF( 3 ) ) ) ),
             T := Image( FS38_GLIso[n], Group( List( r.Tmats, m -> ImmutableMatrix( GF( 3 ), m * One( GF( 3 ) ) ) ) ) ),
             cands := List( r.cands, c -> List( c.gens, m -> ImmutableMatrix( GF( 3 ), m * One( GF( 3 ) ) ) ) ) ) );
+        if n >= 5 then FS38_AddA6Extra( n ); fi;
         FS38_GLAdmissible[n] := List( Filtered( FS38_GLTables[n], r -> Length( r.cands ) > 0 ), r -> r.T );
         FS38_GLAdmissibleMats[n] := List( Filtered( FS38_GLTables[n], r -> Length( r.cands ) > 0 ), r -> r.Tmats );
         if n <= 4 then
