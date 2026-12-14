@@ -343,3 +343,8 @@ subgroup skipped
 , 1 ], [ 2187, "not maxenough" ] ], |[S, K]| = 6561; H of order 19683 of 19683\
  (235408 ms)
 #I  Borel with |Out_F(S)| = 4: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 2187 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T\
+|, closures, closures used, |U(P)|] [ [ 6561, 8, 9, 9, 6561 ], [ 6561, 8, 1, 1\
+, 1 ], [ 2187, "not maxenough" ] ], |[S, K]| = 19683; H of order 19683 of 1968\
+3 (223046 ms)
+#I  Borel with |Out_F(S)| = 8: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 2187 ]

@@ -1,3 +1,5 @@
+% (14 December 2026: S_1 and S_2 of r5c3 added; the counts in brackets updated to 20 groups and 445 systems,
+% 245 realizable and 200 exotic.)
 % DRAFT (30 November 2026, 07:10 UTC; r6c3.52310 added; 12:00 UTC: the three groups of 3-class 2 with systems added,
 % which the first version left out: known.3 = UT_3(27), known.5 = 3^{1+2}_+ x UT_3(9), known.6 = (3^{1+2}_+)^3, from the first
 % campaign; their realizable counts are still to be determined, task 89) of the Results subsection of order39.tex.  Numbers for r3c4 and r4c4 are
@@ -6,12 +8,14 @@
 We name the groups of a family by their position in it: r$d$c$c$.$i$ is the $i$-th group of rank $d$ and $3$-class $c$,
 where the parents are taken in the order of the metadata of GRPS39 and the immediate descendants of each parent in the
 order in which anupq computes them.  The table gives the parent and the number of the group among its immediate
-descendants; the groups of $3$-class $2$ are named by their structure.
+descendants; the groups of $3$-class $2$ are named by their structure, and $S_1$ and $S_2$, of rank $5$ and
+$3$-class $3$, are the groups of Section~\ref{3^9.r4c3r5c3} (the descendants of their parent were not computed
+by anupq).
 
 \begin{Thm}\label{Thmp^9} Suppose that $\F$ is a saturated fusion system with $O_3(\F)=1$ and $\F=O^3(\F)$ on a group $S$
 of order $3^9$ which lies in one of the families of Table~\ref{t:3^9scope} treated by the computation, or has $3$-class $2$.
-Then $S$ is one of the [18] groups in the following table, and there are a total of [360] such fusion systems up to
-isomorphism.  Of these, [?] are fusion systems of finite groups and [?] are exotic.
+Then $S$ is one of the [20] groups in the following table, and there are a total of [445] such fusion systems up to
+isomorphism.  Of these, [245] are fusion systems of finite groups and [200] are exotic.
 
 \begin{table}[H]
 \renewcommand{\arraystretch}{1.4}
@@ -33,6 +37,8 @@ r4c4.6980491 & $5$ & no & $45$ & \ref{3^9.products} & $\PSp_4(3)\times\PGL_3(19)
 r4c4.6981759 & $4$ & no & $15$ & \ref{3^9.products} & $B(3,4;0,0,2,0)\times\PGL_3(19)$ & $-$ \\
 r4c4.6984357 & $4$ & no & $52$ & \ref{3^9.products} & $\PSL_3(19)\times\PGL_3(19)$ & $-$ \\
 r6c3.52310 & $7$ & no & $20$ & \ref{3^9.products} & $\PSL_3(3)\times\Alt(15)$ & $-$ \\
+$S_1$ & $7$ & no & $72$ & \ref{3^9.r4c3r5c3} & $\Alt(21)$ & $-$ \\
+$S_2$ & $5$ & no & $13$ & \ref{3^9.r4c3r5c3} & $(\PSU_3(8)\times\PSU_3(8)).\Sym(3)$ & $-$ \\
 $\mathrm{UT}_3(27)$ & $6$ & no & $2$ & \ref{3^9.pc2} & $\PSL_3(27)$ & $-$ \\
 $3^{1+2}_+\times\mathrm{UT}_3(9)$ & $6$ & no & $32$ & \ref{3^9.pc2} & $\PSL_3(3)\times\PSL_3(9)$ & $-$ \\
 $(3^{1+2}_+)^3$ & $6$ & no & $100$ & \ref{3^9.pc2} & $\PSL_3(3)^3$ & $-$ \\
@@ -54,6 +60,11 @@ $(3^{1+2}_+)^3$ & $6$ & no & $100$ & \ref{3^9.pc2} & $\PSL_3(3)^3$ & $-$ \\
 % product of PSL_3(3) and 2F4(2)' systems extended by a 2-group; identification run_known6.g running).  If known.6 confirms:
 % 66 + 4 + 2 + 32 + 100 = 204 realizable and 156 exotic of 360 (the exotic ones: 5 on r2c8.3, 56 on r4c5,
 % 95 on r4c4).  (r3c4 complete on 1 December; r4c4 still running.)
+% 14 December: S_1 = known.4 (72 systems: 36 realizable, 36 exotic; validation/c3gen/alt21/README.md) and
+% S_2 = p9.119983 (13 systems: 5 realizable, 8 exotic; validation/r5c3_psu8/iso_s2.out), so 204 + 36 + 5 = 245
+% realizable and 156 + 36 + 8 = 200 exotic of 445 on 20 groups (writeup/r4c3r5c3_facts.md, facts 4).  Sectional
+% ranks: S_1 7 = 1 + 3 + 3 (C3 x W x W), S_2 5 (<= 2 + 2 + 1 through Q = Y x Y, >= d(S_2) = 5);
+% validation/systems_invariants/sectional39_summary.txt.
 % 3-ranks: UT_3(27) 6 (two elementary abelian subgroups of order 3^6), 3^{1+2}_+ x UT_3(9) 2 + 4, (3^{1+2}_+)^3 3 x 2.
 % Subsections to write: 3^9.r2c8.3 (maximal class, the seven systems as for B = 243#26 and 2187#386), 3^9.r3c5.39817,
 % 3^9.r3c5.61011, 3^9.r3c5.115488 (from validation/r3c5_*), 3^9.products (products39_draft.tex).
