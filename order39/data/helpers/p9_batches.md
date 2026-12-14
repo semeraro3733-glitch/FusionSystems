@@ -33,3 +33,20 @@ These groups are Stage 1a survivors of units of this session, not of helper unit
   a Stage 1b survivor here, and that p9.118625 has the same result as here.
   - p9.118625 was verified and identified here before (`validation/p9_118625_sys`).
   - p9.128103 and p9.128128 are still running at B.
+
+## Helper A: finished groups of u34 (parent 2187#6478), u53 (2187#5878) and u61 (2187#6477), 14 December 2026
+
+- **Groups:** the Stage 1b survivors of these units whose Stage 2 A finished in its own tree.  These units are A's, but
+  some of their groups were held back for the memory problems of their Borel subgroups, so A sent no S records for them.
+  Instead A sent the raw result lines of the finished groups.
+- **Returned:** at 19:06 UTC: 156 lines, 2874 bytes, sha256 `35cbb2196a897cca…`, the text of A's
+  `logs/stage2_p9.N_result.log` files, sorted by N.  Per unit: u34 50 lines (54 Stage 1b survivors), u53 42 (45),
+  u61 64 (79).  k is 0 for all 156 lines, and none is INCOMPLETE.
+- **Open at A's count:** 22 groups.  u34: 30641, 30807, 30812, 30813.  u53: 34830, 34831, 34832.  u61: 41326, 41433,
+  42107, 42108, 42109, 42110, 42111, 42112, 42153, 42159, 42162, 42300, 42301, 42464, 42465.
+  - p9.30641 and p9.30807 run here; 30812-30813, 34830-34832, 42107, 42109-42111, 42153, 42159, 42300, 42301, 42464,
+    42465 and 41433 run at A; 41326, 42108, 42112 and 42162 run at helper C.
+- **Helper C's p9.42112:** "p9.42112;0;1300389;" (20 bytes with the newline, sha256 `6ae33b268aaa1117…`), complete,
+  run 18:41-19:03 UTC from its checkpoint with `scripts/stage2_wq.g`.  So 21 groups of these units are open.
+- **Ingested** at 19:06 UTC on 14 December with `scripts/ingest_raw_results.py`.  It checked the checksums, that every
+  ID is a Stage 1b survivor here, and that no result log was here before (all 157 lines are new).
