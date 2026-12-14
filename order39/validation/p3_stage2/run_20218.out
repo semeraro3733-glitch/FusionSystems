@@ -582,3 +582,28 @@ tingStatus( out, false );
 #I  Borel with |Out_F(S)| = 32: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
 # hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 32, 2, 2, 27 ], [ 6561, 32, 2, 2, 27 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 32, 2, 2, 243 ], [ 6561, 32, 2, 2, 243 ], [ 6561, 32, 5, 2, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (20321 ms)
 #I  Borel with |Out_F(S)| = 32: 6 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561, 6561, 6561 ]
+#I    essentials of orders [ 6561, 6561, 6561, 6561, 6561 ]: 1 automizer assignments (of 1)
+#I    essentials of orders [ 6561, 6561, 6561, 6561 ]: 1 automizer assignments (of 1)
+#I    essentials of orders [ 6561, 6561, 6561, 6561 ]: 1 automizer assignments (of 1)
+#I    essentials of orders [ 6561, 6561, 6561, 6561 ]: 1 automizer assignments (of 1)
+#I    essentials of orders [ 6561, 6561, 6561 ]: 1 automizer assignments (of 1)
+#I    essentials of orders [ 6561, 6561, 6561 ]: 1 automizer assignments (of 1)
+#I    essentials of orders [ 6561, 6561, 6561 ]: 1 automizer assignments (of 1)
+#I    essentials of orders [ 6561, 6561, 6561 ]: 1 automizer assignments (of 1)
+#I    essentials of orders [ 6561, 6561, 6561 ]: 1 automizer assignments (of 1)
+#I    essentials of orders [ 6561, 6561 ]: 1 automizer assignments (of 1)
+#I    essentials of orders [ 6561, 6561 ]: 1 automizer assignments (of 1)
+#I    essentials of orders [ 6561, 6561 ]: 1 automizer assignments (of 1)
+#I    essentials of orders [ 6561, 6561 ]: 1 automizer assignments (of 1)
+#I    essentials of orders [ 6561, 6561 ]: 1 automizer assignments (of 1)
+#I    14 candidate systems tested, 1 saturated
+#I    1 isomorphism classes
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 32, 5, 2, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (4099 ms)
+#I  Borel with |Out_F(S)| = 32: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 2, 2, 243 ], [ 6561, 16, 2, 2, 243 ], [ 6561, 32, 5, 2, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2668 ms)
+#I  Borel with |Out_F(S)| = 32: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+#I    a subgroup of order 27 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 32, 5, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (3616 ms)
+#I  Borel with |Out_F(S)| = 32: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 2, 2, 243 ], [ 6561, 16, 2, 2, 243 ], [ 6561, 32, 5, 2, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (4423 ms)
+#I  Borel with |Out_F(S)| = 32: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]

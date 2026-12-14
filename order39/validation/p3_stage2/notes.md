@@ -66,4 +66,23 @@ The result lines (`logs/stage2_p3.<ID>_result.log`) and the times of `queue_w1.l
 - p3.20218 (w1, from 20:21:18 UTC, 705 of 1400 Borel subgroups in the checkpoint): the first Borel subgroup of the
   run, 706, gave a system (741 s; |Out_F(S)| = 16, three essential classes of order 3^8).  So p3.20218 is the second
   p3 group with systems.  Its parent is 3^8#1379028, as for p3.20223.
-- p3.20226 (w2, from 20:45:29 UTC, 406 of 746 Borel subgroups in the checkpoint): running.
+- p3.20226 (w2, 20:45:29-21:11:21 UTC, 406 of 746 Borel subgroups in the checkpoint): no result.  The run
+  stopped in its setup with `Error, reached the pre-set memory limit (setup of stage2.g, U-test attempt)`: the
+  U-test attempt needed more than the 6 GB of `-o 6g` (`run_20226.out`).  The checkpoint is unchanged.  The U-test
+  only proves early that a group has no system, so the group is continued without it: `run_wq_nou.g` is `run_wq.g`
+  with `FS39_USE_UTEST := false` set before `scripts/stage2.g` is read, and `queue2.sh` is `queue.sh` with the GAP
+  file of the run as the variable `RUNG`.  `list_l3.txt` holds 20226, for a third worker here.
+- Worker w2 went on to p3.20217 at 21:11:21 UTC (19 Borel subgroups in the checkpoint).
+
+## Share of helper B (14 December, 21:20 UTC)
+
+Helper B had two free cores.  It takes the five groups at the end of the lists that have no checkpoint (their
+Stage 2 stopped in the setup, so nothing is lost by starting them on another machine):
+
+- `list_b1.txt`: p3.21759 and p3.21840.  Their U-test attempts reached the memory limit of the loop's batches
+  (`-o 3g`; the last line of their Stage 2 logs), so B runs them with `RUNG=validation/p3_stage2/run_wq_nou.g`.
+- `list_b2.txt`: p3.6010, p3.20231 and p3.21452, with `run_wq.g` (U-test on).
+
+The lock directories `work/p3/s2lock_<ID>` of these five groups were made here by hand at 21:17 UTC, so that w1
+and w2 skip them.  B reports the result lines (and the systems files, if any); they are recorded here with a
+provenance note.
