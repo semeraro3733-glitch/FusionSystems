@@ -158,3 +158,5 @@ tingStatus( out, false );
 #DBG   closure 4: |K| = 864, |N_K(T)| = 54, |W : N_W(K)| = 59049, meets Aut_B true (1507975 ms), RSS 	  865056 kB
 #DBG   closure 5: |K| = 216, |N_K(T)| = 54, |W : N_W(K)| = 177147, meets Aut_B true (91 ms), RSS 	  865056 kB
 #DBG   closure 6: |K| = 351, |N_K(T)| = 27, |W : N_W(K)| = 13122, meets Aut_B true (0 ms), RSS 	  865056 kB
+Terminated
+# 18:23 UTC 14 Dec: stopped by the main session (SIGSTOP at 18:17 UTC, then SIGTERM) in favour of run_hb5.g (resumed from a copy of stage2_hb4_ckpt.txt).

@@ -132,8 +132,11 @@ q469 (`probe2.out`): complete (#DONE, about 10:30 UTC). All 270 groups give
 only GL_5 row 1 (226 with one such E, 44 with two), so none is affected.
 
 Helpers (from their messages; their scans cover their own record files):
-- A, p9: 17347 hits (17318 rank 5, 29 rank 6). `probe.g` runs over the 9084
-  groups that are Stage 1b survivors or pending. A sends the affected ones.
+- A, p9: 17347 hits (17318 rank 5, 29 rank 6). `probe.g` ran over all 9084
+  groups that were Stage 1b survivors (8849) or pending (235) at 09:10 UTC, from 09:07
+  to 18:15 UTC on 14 December (A's message of 18:16 UTC). GL_5 row 1 for 9055 groups
+  (9004 with one such E, 45 with two, 6 with three; 9112 E in all), GL_6 row 6 for
+  29 groups (three E each; 87 E). No group has T in a grown row, so none is affected.
 - B, p9 u141/u142 (2187#6576): 4801 hits. `probe.g` runs over 4641 groups. So
   far all are GL_5 row 1 or have no such E, including the 3 groups with systems
   (86257, 86064, 86076).
