@@ -66,4 +66,18 @@ Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
  r.autreps ) = Length( pec ) and
                                              ^^^^^^^^^^^^^^^^^
 #S |Z(S)| = 27, exponent 9, class 3, rank 5, S/S' [ 3, 3, 3, 3, 3 ], |S'| = 81, |Phi(S)| = 81
-Error, Variable: 'E' is read only
+#C |E| = 2187, invariants [ 3, 3, 3, 3, 3, 3, 3 ], abelian true, |N_S(E):E| = 9, normal true, E >= Z(S) true
+#E T = Aut_S(E): order 9, elementary abelian true
+#E   rank(t-1) 4, rank (t-1)^2 2
+#E   rank(t-1) 4, rank (t-1)^2 2
+#E   rank(t-1) 4, rank (t-1)^2 2
+#E   rank(t-1) 4, rank (t-1)^2 2
+#E   rank(t-1) 4, rank (t-1)^2 2
+#E   rank(t-1) 4, rank (t-1)^2 2
+#E   rank(t-1) 4, rank (t-1)^2 2
+#E   rank(t-1) 4, rank (t-1)^2 2
+#E dim C_E(T) = 3, log_3 |E cap C_S(N_S(E))| = 3, dim [E, T] = 4
+#E FS39_UBoundIncomplete: fail (FS39_U_INCOMPLETE2 true, 3 true)
+#C |E| = 2187, invariants [ 3, 3, 3, 3, 3 ], abelian false, |N_S(E):E| = 9, normal true, E >= Z(S) true
+#C |E| = 243, invariants [ 3, 3, 3, 3, 3 ], abelian true, |N_S(E):E| = 9, normal false, E >= Z(S) true
+#DONE
