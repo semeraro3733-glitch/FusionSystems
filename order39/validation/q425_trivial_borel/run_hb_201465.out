@@ -308,3 +308,28 @@ ubgroup skipped
  1 ], [ 2187, "not maxenough" ] ], |[S, K]| = 6561; H of order 19683 of 19683 \
 (257 ms)
 #I  Borel with |Out_F(S)| = 2: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 2187 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T\
+|, closures, closures used, |U(P)|] [ [ 6561, 4, 9, 9, 6561 ], [ 6561, 4, 1, 1\
+, 1 ], [ 2187, "not maxenough" ] ], |[S, K]| = 6561; H of order 6561 of 19683 \
+(229881 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel \
+subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T\
+|, closures, closures used, |U(P)|] [ [ 6561, 4, 9, 4, 729 ], [ 6561, 4, 1, 1,\
+ 1 ], [ 2187, "not maxenough" ] ], |[S, K]| = 19683; H of order 19683 of 19683\
+ (775 ms)
+#I  Borel with |Out_F(S)| = 4: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 2187 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T\
+|, closures, closures used, |U(P)|] [ [ 6561, 4, 9, 4, 729 ], [ 6561, 4, 1, 1,\
+ 1 ], [ 2187, "not maxenough" ] ], |[S, K]| = 19683; H of order 19683 of 19683\
+ (925 ms)
+#I  Borel with |Out_F(S)| = 4: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 2187 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T\
+|, closures, closures used, |U(P)|] [ [ 6561, 4, 9, 4, 729 ], [ 6561, 4, 1, 1,\
+ 1 ], [ 2187, "not maxenough" ] ], |[S, K]| = 6561; H of order 19683 of 19683 \
+(976 ms)
+#I  Borel with |Out_F(S)| = 4: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 2187 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T\
+|, closures, closures used, |U(P)|] [ [ 6561, 4, 9, 4, 729 ], [ 6561, 4, 1, 1,\
+ 1 ], [ 2187, "not maxenough" ] ], |[S, K]| = 6561; H of order 19683 of 19683 \
+(952 ms)
+#I  Borel with |Out_F(S)| = 4: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 2187 ]

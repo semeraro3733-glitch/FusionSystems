@@ -154,8 +154,11 @@ $\sg(3^7,9131)$, the parent with the most descendants.
 % Facts 4.  S_1 = known.4: validation/c3gen/alt21/README.md (S/P_2(S) = 2187#9107, written there as S/P_3(S), the
 % index of GAP's PCentralSeries; reference implementation r3zlib.g: verdict FAIL, S kept; tier 1 on the U of S:
 % "T1=false;R3Z=false", ord3p = 64, mismatches 0).  Stage 2 on known.4: README, 13 December 15:05 UTC (72 systems;
-% |Out_F(S)| = 8, 16, 32, 64 for 15, 40, 15, 2; essential subgroups of order 3^7 or 3^8).  Alt(21), Sym(21): facts 4
-% and 6 (identification running, validation/known4_ident/).
+% |Out_F(S)| = 8, 16, 32, 64 for 15, 40, 15, 2; essential subgroups of order 3^7 or 3^8).  Identification: facts 4,
+% known.4 bullet [final, 14 December 00:07 UTC]: validation/known4_ident/run1.out (direct factors [3,1], [81,7], [81,7];
+% systems on [81,7]: 6, on [243,51]: 9; 54 products and 12 diagonal systems; not matched [54, 56, 57, 58, 71, 72]),
+% ref4.out (PSU8(2) [54], PSU8(2).2 (field) [58], POmega14-(2) [57], PSp14(2) [71] (also O14-(2)), Alt(22) [56],
+% Alt(23) [72] (also Sym(23))) and ref4_test.out (Alt(21) [56], Sym(21) [72]).
 % S_2: validation/r3c4_systems/README.md, lines 78-81, and realize_field_only_psu8.out (G/(L x L) = S3, saturated,
 % O_3(F) = 1, O^3(F) = F, |Out_F(S)| = 8 (D8), three F-classes of two S-classes of essential subgroups of order 3^7 with
 % Out_F(E) = C2 x SL(2,3)); validation/r5c3_psu8/id.out (rank 5, 3-class 3, |Z(S)| = 9, |P_2(S)| = 9), id3.out
@@ -163,8 +166,13 @@ $\sg(3^7,9131)$, the parent with the most descendants.
 \textit{Positive controls.}  Two groups in part~8 are known to support saturated fusion systems with $O_3(\F)=1$ and
 $O^3(\F)=\F$, and for both $S/Z\cong\sg(3^7,9107)$ (for the second, this was found by comparing invariants with the
 $25$ parents of part~8 and by an isomorphism test).  The first is $S_1=(C_3\wr C_3)^2\times C_3$, a Sylow
-$3$-subgroup of $\Alt(21)$.  Stage~2, applied to $S_1$ directly, finds $72$ such systems; \red{among them are the
-fusion systems of $\Alt(21)$ and $\Sym(21)$ (facts 4, 6, 13 Dec)}.  The second is the Sylow $3$-subgroup $S_2$ of
+$3$-subgroup of $\Alt(21)$.  Stage~2, applied to $S_1$ directly, finds $72$ such systems.  With $W=C_3\wr C_3$, so that
+$S_1\cong W\times(W\times C_3)$, $54$ of them are products $\F_1\times\F_2$ of systems on $W$ and on $W\times C_3$
+with $O_3(\F_i)=1$ and $O^3(\F_i)=\F_i$, and $12$ are diagonal systems $(\F_1\times\F_2)_\triangle$
+(Section~\ref{s:constructions}); they are realizable if and only if their constituents are
+(Proposition~\ref{p:products}).  The other six are the fusion systems of $\Alt(21)$ (which is also that of
+$\Alt(22)$), $\Sym(21)$ (also that of $\Alt(23)$ and $\Sym(23)$), $\PSU_8(2)$, $\PSU_8(2).2$ (with a field
+automorphism), $\mathrm{P}\Omega^-_{14}(2)$ and $\PSp_{14}(2)$.  The second is the Sylow $3$-subgroup $S_2$ of
 $G=(L\times L)\langle\sigma,t\rangle$, where $L=\PSU_3(8)$, $\varphi$ and $t$ are as in Section~\ref{3^9.r3c4}, and
 $\sigma=(\varphi,\varphi^{-1})$; here $G/(L\times L)\cong\Sym(3)$, and $Z(S_2)=Z$ has order $9$.  The fusion system of
 $G$ on $S_2$ has $O_3(\F)=1$, $O^3(\F)=\F$, $|\Out_\F(S_2)|=8$, and three $\F$-classes of essential subgroups $E$ of
@@ -178,14 +186,15 @@ order $3^7$, each of two $S_2$-classes, with $\Out_\F(E)\cong2\times\SL_2(3)$.
 % (find_known4_9107.out) scanned all 2 067 lines by 21:43 UTC: "# lines isomorphic to known.4: [ 452 ]" (the test is
 % the Krull-Schmidt decomposition C_3 x (C3 wr C3)^2, facts 2).  The search for S_2: find_psu8_9107.out (lines
 % 1-1436, ANUPQ), find_psu8b_9107.out (lines 1437-1509, |Aut(S)| filter, then ANUPQ) and find_psu8c_9107.out (from
-% line 1510; line 1510 = p9.119983 is isomorphic to S_2, facts 4, update 23:25 UTC).  Samples: facts 4 (last
-% bullet); validation/r4c3_425/notes.md (Lemma II.0: 13 of 13; I.2-4 first step: 12 + 60 = 72 samples, none kept;
+% line 1510; line 1510 = p9.119983 is isomorphic to S_2 and no other line is, facts 4, updates 23:25 UTC [final]).
+% Samples: facts 4 (last bullet); validation/r4c3_425/notes.md (Lemma II.0: 13 of 13; I.2-4 first step: 12 + 60 = 72
+% samples, none kept;
 % second step: 60 samples, none kept); validation/r4c3_big/notes.md, "Checks" (1 539 of 1 539).  Random-U checks:
 % c3gen notes, section 3, and c3p3 notes, section 3 (0 mismatches).
 The test on $U$ must keep $S_1$ and $S_2$, and exactly one of the groups left for $\sg(3^7,9107)$ must be isomorphic
 to each.  The test, and a reference implementation which works in the group, keep $S_1$.  Exactly one of the
 $2\,067$ groups left for this parent is isomorphic to $S_1$, and it is given the $72$ systems above.  One of them is
-isomorphic to $S_2$\red{, and no other (facts 4, 13 Dec)}, and Stage~2 must find the fusion system of $G$ on it:
+isomorphic to $S_2$, and no other, and Stage~2 must find the fusion system of $G$ on it:
 \red{?? (facts 4, 13 Dec)}.  For
 the $Z$-mover arguments and for the test on $U$ with $|Z|=3$ we know no positive control.  Instead, we ran Stage~1a
 and the tests before Stage~1b on samples of the excluded groups, and they rejected every group: $13$ groups excluded

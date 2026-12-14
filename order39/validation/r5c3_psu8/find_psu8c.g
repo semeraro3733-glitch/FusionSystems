@@ -1,16 +1,20 @@
 # find_psu8b.g with the standard presentation of S = S_2 kept on disk and two more invariants before ANUPQ
-# (13 December 2026, 23:15 UTC).  find_psu8b.g stopped at line 1510 of the 2187#9107 residual: the line has the
+# (13 December 2026, about 23:05 UTC).  find_psu8b.g stopped at line 1510 of the 2187#9107 residual: the line has the
 # invariants PSinv, |Aut| and MaxInv of S, and the pq process of its standard presentation was killed by the memory
 # limit of the machine (3.4 GB; dmesg, 23:05 UTC).  Here:
 #  * the standard presentation of S is read from psu8_S_sp.g (the letter representations of its relators), or computed
 #    and written there the first time it is needed, so that a rerun computes only the presentations of the lines;
 #  * a line with the invariants, |Aut| and MaxInv of S is compared first by ClassInv (over the conjugacy classes x:
-#    the order of x, the class size, and the abelian invariants and derived length of C(x)) and by Index9Inv (over the
-#    1 210 subgroups of index 9 containing Phi: centre, derived subgroup, exponent, rank, abelian invariants), both
-#    isomorphism invariants; only when these agree too are the standard presentations compared, as
+#    the order of x, the class size, and the abelian invariants, derived length and centre order of C(x)) and by
+#    Index9Inv (over the 1 210 subgroups of index 9 containing Phi: centre, derived subgroup, exponent, rank, abelian
+#    invariants), both isomorphism invariants; only when these agree too are the standard presentations compared, as
 #    IsPqIsomorphicPGroup (anupq/lib/anusp.gi) does: the relators of T, with the generators of T mapped to those of S,
 #    must be the relators of S, i.e. the letter representations must be equal.
 # Lines LFROM .. LTO (default: 1510 to the end).
+# Result (find_psu8c_9107.out, 23:31 UTC): line 1510 is isomorphic to S (standard presentations equal); of lines
+# 1510-2067, 9 have the invariants PSinv of S, and only line 1510 also has |Aut| and MaxInv of S.  With
+# find_psu8_9107.out (lines 1-1436) and find_psu8b_9107.out (lines 1437-1509): exactly one of the 2 067 lines is
+# isomorphic to S, line 1510 = p9.119983.
 #   run: gap -q -b -o 4g -l ";<repo>/gap" scripts/stage1a.g -c 'PORD := 2187; PID := 9107; LFROM := 1510;' \
 #            validation/c3gen/stage9.g validation/r5c3_psu8/find_psu8c.g
 if not IsBound( INFILE ) then INFILE := FS39_Path( Concatenation( "validation/c3gen/res9x_2187_", String( PID ), ".txt" ) ); fi;

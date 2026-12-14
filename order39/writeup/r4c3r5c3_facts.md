@@ -377,7 +377,20 @@ Source: `validation/r4c3_425/notes.md`, "Z-movers: the case list behind the filt
     abelian E of order 3^7 were classified by hand (32 groups; `validation/known4_a6/README.md`, `scripts/e3std7.g`).
   * The 72 systems are in the sources: `data/systems/known.4.g` ("The systems file reads back in GAP (72 records)",
     same entry), `logs/stage2_known.4_result.log` ("known.4;72;40246103;..."), the README table of known groups.
-    Identification is running (`validation/known4_ident/ident4.g`; `run1.out` has matched products up to "#3 x #5").
+    Identification [final, 14 December 00:07 UTC]: `validation/known4_ident/run1.out` (FSP_Identify3 of
+    `ident4.g`, ended 00:05 UTC) splits known.4 as "direct factors: [ [ 3, 1 ], [ 81, 7 ], [ 81, 7 ] ]", takes the
+    "systems on [ 81, 7 ]: 6, on [ 243, 51 ]: 9" (C3 wr C3 and (C3 wr C3) x C3) and ends with "known.4: 54 products and
+    12 diagonal systems among the stored ones; each stored system matched at most once: true; not matched (further):
+    [ 54, 56, 57, 58, 71, 72 ]".  `validation/known4_ident/ref4.out` matches these six with fusion systems of
+    simple groups (`ref4.g`): "PSU8(2)" "= stored [ 54 ]", "PSU8(2).2 (field)" "[ 58 ]", "POmega14-(2)" "[ 57 ]",
+    "PSp14(2)" "[ 71 ]" (also "O14-(2)"), "Alt(22)" "[ 56 ]", "Alt(23)" "[ 72 ]" (also "Sym(23)"); and
+    `ref4_test.out` (13 December): "Alt(21): degree 21" "= stored [ 56 ]", "Sym(21): degree 21" "= stored [ 72 ]".
+    So the fusion systems of Alt(21) and Sym(21) are stored systems 56 and 72 (those of Alt(22) and Alt(23)).  All 72
+    systems are identified: 54 products F1 x F2 and 12 diagonal systems (F1 x F2)_diag of systems on the factors (the
+    constructions of `validation/r4c4_products/README.md`, Proposition p:products of the addendum), and 6 fusion
+    systems of the simple groups above.  `run_ref4.sh` was stopped by hand at 00:07 UTC during "PSL14(2)" (no output
+    for 3 h 50 min after "PSL14(2): degree 16383, |G|_3 = 3^9"); the references after the six were cross-checks only
+    (note at the end of `ref4.out`).
 * SL_2(9) filter (`validation/p9_6576/notes.md`, "Checks"; README, 13 December 16:28 UTC).  In Syl_3(Sp_4(9)) x C_3
   the essential subgroup 9^{1+2} x C_3 satisfies the hypotheses and is kept.  The 21 groups with stored systems (441
   systems, 1417 essential subgroups) never meet the hypotheses.
@@ -399,7 +412,33 @@ Source: `validation/r4c3_425/notes.md`, "Z-movers: the case list behind the filt
   of `res9x_2187_9107.txt` is p9.119983 (unit 184, offset 118 473 in `validation/c3gen/units9s_manifest.txt`).
   Lines 1-1509 are not isomorphic to S_2: `find_psu8_9107.out` (lines 1-1436, ANUPQ for 1435 and 1436) and
   `find_psu8b_9107.out` (lines 1437-1509: the |Aut(S)| filter, ANUPQ for 1468; the run ended at line 1510 when the
-  memory limit killed pq).  `find_psu8c.g` checks lines 1511-2067 [changing].
+  memory limit killed pq).  Lines 1510-2067: `find_psu8c_9107.out`, final line (23:31 UTC): "# lines 1510 .. 2067: 9
+  with the invariants of S, 1 also with |Aut(S)| and its maximal subgroups, 1 compared by ANUPQ; isomorphic to S:
+  [ 1510 ]".  So exactly one of the 2 067 groups left for 2187#9107 is isomorphic to S_2 [final].
+  Stage 1a of p9.119983 (unit 184, `work/p9/u184.txt`, 23:32 UTC): "119983;survive;[ 9, 3, 5, 9, 81, 81 ]", with 6
+  candidates of order 6561 and 6 of order 2187; the prefilter before Stage 1b (`u184_pre1b.txt`, which lists only the
+  groups it rejects) keeps it [final].  Stage 1b and Stage 2: `validation/r5c3_psu8/s2_one.g`, started 23:33 UTC
+  (output `s2_one_119983.out`).  Stage 1b (`work/p9/psu8_1b2.txt`, added to `data/stage1b/p9.txt`):
+  "119983;survive;|Aut(S)|=1377495072;|Aut:O^3|=3;[6561,3,false,false,5,6][2187,3,false,false,5,6]" (|Aut(S)| =
+  2^5 3^16) [final].  Stage 2 (`logs/stage2_p9.119983.log`, finished 23:40 UTC): "65 Borel subgroups", "# 13 fusion
+  systems (170956 ms)", in Borel subgroups 54 (|Out_F(S)| = 8, 3 systems), 59 and 61 (16, 3 each) and 65 (32, 4);
+  `logs/stage2_p9.119983_result.log` begins "p9.119983;13;170956;"; the systems are in `data/systems/p9.119983.g`
+  [final].  System 1: "|Out_F(S)| = 8 (D8); essentials: 3^7 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3,
+  Out_F(E) = C2 x SL(2,3) of order 48]" three times, the description of F_S(G) in
+  `validation/r3c4_systems/realize_field_only_psu8.out`.  Systems 2 and 3: |Out_F(S)| = 8 with two and one of these
+  F-classes; systems 4-9: |Out_F(S)| = 16 (C2 x D8 or (C4 x C2):C2) with essential subgroups of order 3^7 in two
+  F-classes (2 S-classes, Out_F(E) = C2 x GL(2,3); 4 S-classes, C2 x SL(2,3)) or one of them; systems 10-13:
+  |Out_F(S)| = 32, the same pattern with Out_F(E) = C2 x C2 x GL(2,3) and C2 x C2 x SL(2,3), and in system 10 the
+  first class has order 3^8 (|Z| = 9).  `validation/r5c3_psu8/realize_s2.g` (14 December, `realize_s2.out`): "39
+  S-classes of proto-essential subgroups, 6 essential", "saturated: true; O_3(F) = 1: true; O^3(F) = F: true", the
+  description of system 1 above, and "S isomorphic to p9.119983: true" (IsIsomorphicPGroup); its next step,
+  IsomorphismGroups( F!.S, S0 ), stopped at 00:22 UTC with "Error, failed to find any more of line (iostream dead?)":
+  the memory-cgroup limit killed its pq process (kernel log: "Killed process 8906 (pq) total-vm:3453428kB,
+  anon-rss:3131872kB").  So the comparison with the 13 stored systems is not made there.  It is made by
+  `validation/r5c3_psu8/overgroups_s2.g` (started 00:23 UTC), which computes the fusion systems of all extensions
+  (L x L) Y K of the lemma in its header (G is the one with Y = <sigma>, K = <t>) and transports each to p9.119983
+  by an explicit isomorphism from ANUPQ standard presentations [changing].  Which of the 13 are realizable is not
+  decided [changing].
 * For the Z-mover filters (parts 4, 5) and for c3p3, no positive control (a group of the family with a known system)
   was found in the sources.  Their checks compare with Stage 1a: Lemma II.0, 13 of 13 sampled groups rejected; the
   two I.2-4 steps, none of 72 and none of 60 sampled groups kept; r4c3_big, "1 539 of 1 539" mask-0 samples rejected.
@@ -438,6 +477,7 @@ Computations not finished at 17:12 UTC  [changing]
     here", README, 13 December 15:05 UTC).  q469 Stage 1b (707 of 1 318); q453 units 22-23 and its backlog.
 12. c3gen on 9 r5c3 parents (part 8), the p9 units listed above, and the 2187#6576 backlog.
 13. known.4: the identification of the 72 systems, and the match in the production run of 2187#9107.
+    Update 14 December 00:07 UTC: both done (section 4: known.4 is p9.118925; all 72 systems identified).
 14. The text: "At the end of the campaign (about 17 December): rebuild with the final state of r4c3/r5c3"
     (`writeup/README.md`, lines 26-27).
 
