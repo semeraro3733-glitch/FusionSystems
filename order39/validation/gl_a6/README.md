@@ -105,13 +105,85 @@ run:
   `order38/data/stage2_a6_<k>.txt`;
 - 3^9: `FS39_RunStage2`.
 
-Results: (to be filled in)
+### Results (interim, 09:45 UTC 14 December)
+
+3^8 (`probe1.out`, all 70 groups): four groups have an E with T in a grown
+GL_6 row; the other 66 only use GL_5 row 1 or GL_6 rows 2 and 6.
+
+| Group | Row | Old k | New k |
+|---|---|---|---|
+| 40881 | GL_6 row 9 | 0 | 0 (`stage2_a6_1.txt`, 16.6 s) |
+| 390249 | GL_6 row 7 | 0 | rerun running (`stage2_a6_3.txt`) |
+| 704128 = Syl_3(PSp_4(9)) | GL_6 row 5 | 25 | 25 (`stage2_a6_2.txt`, 73.9 s); the 25 descriptions equal the old ones |
+| 1387989 | GL_6 row 8 | 0 | 0 (`stage2_a6_2.txt`, 23.6 s) |
+
+`probe1.out` stopped at the first r3c3 group with an error: here
+`data/groups/r3c3.txt` is empty, and the r3c3 codes are in
+`data/stage1a/r3c3/u*_codes.txt`. The 4 r3c3 groups and the 47 p9 groups are
+probed again in `probe1b.out`: the code lines are read from the unit files into
+`FS39_FamilyCache` first. `probe1b.out` is complete (#DONE, 10:10 UTC): all 51
+groups (r3c3 241624, 241625, 241700, 374093 and p9 131054-133371) have three
+classes of E with T in GL_6 row 6, which did not grow. So none is affected.
+
+q469 (`probe2.out`): 202 of the 270 groups done (10:10 UTC), all GL_5 row 1
+(158 with one such E, 44 with two), so not affected.
+
+Helpers (from their messages; their scans cover their own record files):
+- A, p9: 17347 hits (17318 rank 5, 29 rank 6). `probe.g` runs over the 9084
+  groups that are Stage 1b survivors or pending. A sends the affected ones.
+- B, p9 u141/u142 (2187#6576): 4801 hits. `probe.g` runs over 4641 groups. So
+  far all are GL_5 row 1 or have no such E, including the 3 groups with systems
+  (86257, 86064, 86076).
+- C, p9 u167/u168: 5022 hits, with 60 Stage 1b survivors. All 60, including
+  106293-106298, give only GL_5 row 1: not affected, and k = 0 stands.
+  C's q425 u51 block (126 hits): Stage 2 there was decided by Lemma U51 and the
+  e34 tables, not by these rows. `probe.g` gives GL_6 row 6, which did not
+  grow, for the 56 groups done so far.
+- No hits in r3c4, r4c3, r4c4, r3c5, q453 or p3.
+
+### The builder's other assumptions (`h1_others.g`, output `h1_others.out`)
+
+`gl5direct.g` and `gl6direct.g` also assume H^1 values for the other residua
+with modules of dimension at most 6 that have trivial composition factors.
+`h1_others.g` computes dim H^1 with `OneCocycles` in the affine group:
+
+| Residuum | Module | dim H^1 | Builder |
+|---|---|---|---|
+| A6 | 4 | 2 | assumed 1: the error above |
+| SL_2(9) | 4 (faithful) | 0 | 0 |
+| M11 | 5, 5' | 0, 1 | 0, 1 |
+
+The perfect groups of order 20160·2^k (k <= 4) whose quotient by the centre is
+L3(4) have no non-trivial irreducible GF(3)-module of dimension at most 5:
+- 20160#4, #5;
+- 40320#3, #4;
+- 80640#2, #3, #4;
+- 161280#2;
+- 322560#6.
+
+So there are no other missing candidates of this kind.
+
+### 7^6
+
+The 7^6 tables are unaffected. The GL_4(7) table with T = 7^2
+(`order76/scripts/noncyclic_tables.g`) is the only one with T non-cyclic. A
+group with Sylow 7-subgroup 7^2 and a strongly 7-embedded subgroup in GL_4(7)
+has O^{7'} = SL_2(49) or L_2(49) = Omega_4^-(7). Both act irreducibly on the
+4-dimensional space, so there are no trivial composition factors. An E of rank
+5 in a group of order 7^6 has T cyclic.
+
+### Publishing note
+
+PR 488 (bce45f5) contained only the order39 part of the correction, because
+`scripts/publish.sh` stages only order39. `publish.sh` now also stages
+`order38/scripts`, `order38/data/gl56_a6_extra.g`,
+`order38/data/stage2_a6_*.txt` and `order38/logs/stage2a6`. PR 489 (merge
+f4bbcde5) contains the order38 files.
 
 ## Other uses of the tables
 
 - `scripts/e7r4.g` (p9.89815) takes the GL_6(3) candidates of the hyperplane
   through `FS38_GLTables[6]`, so it now uses the corrected rows.
-- The 7^6 tables (GL_n(7), n <= 5) are not affected by this point. For
-  SL_2(49) the module with non-zero H^1 is L(5) (x) L(1)^(7), of dimension 12,
-  and the 4-dimensional module L(1) (x) L(1)^(7) has H^1 = 0. To be
-  rechecked against the builder of those tables.
+- The 7^6 tables (GL_n(7), n <= 5) are not affected: see the section 7^6
+  above. (For SL_2(49) the module with non-zero H^1 is L(5) (x) L(1)^(7), of
+  dimension 12; the 4-dimensional module L(1) (x) L(1)^(7) has H^1 = 0.)

@@ -493,6 +493,42 @@ Source: `validation/r4c3_425/notes.md`, "Z-movers: the case list behind the filt
   was found in the sources.  Their checks compare with Stage 1a: Lemma II.0, 13 of 13 sampled groups rejected; the
   two I.2-4 steps, none of 72 and none of 60 sampled groups kept; r4c3_big, "1 539 of 1 539" mask-0 samples rejected.
 
+## 4a. Groups with systems found by the computation (14 December)
+
+* p9.89817 (unit 145, parent 2187#9109 of part 8, so r5c3; d(S) = 5; `validation/p9_89817/notes.md`,
+  `invariants.out`).  Helper A's Stage 2 found 3 systems; Stage 2 here with seeds 1 and 2 gives the same 3
+  ("#P seed 1: 3 systems, incomplete false, 12931 ms", "#P seed 2: 3 systems, incomplete false, 9911 ms",
+  `rerun.out`), recorded as `logs/stage2_p9.89817_result.log` and `data/systems/p9.89817.g`.
+  * S: "|Z(S)| = 9, |S'| = 81, |Phi(S)| = 81, exponent 9, class 3", "direct factors: [ 19683 ]" (`ident.out`); no
+    abelian maximal subgroup (`invariants.out`).
+  * Each system has one class of essential subgroups E = 3^5, |N_S(E)| = 3^7, with O^{3'}(Aut_F(E)) = SL(2,9)
+    acting as natural 4 + trivial 1; Out_F(S) = C8 x C4, C8 : C4, C8 : Q8 (|Aut_F(E)| = 2880, 2880, 5760).
+  * Exotic [final]: O_3(F) = 1, and the proper non-trivial strongly closed subgroups are the same three in each system
+    (`exotic.out`: T1 of order 3^8, indecomposable, class 3; T2 = N_S(E) = 3 x X of order 3^7, exponent 3; T3 of
+    order 3^6, indecomposable, exponent 3).  If G realises F with O_{3'}(G) = 1, then S meet E(G) is S, T1, T2 or T3
+    (Lemma exoticbasic of the 3^8 addendum), and each case is impossible: no simple group with |L|_3 = 3^9 has a
+    Sylow 3-subgroup isomorphic to S (the list in the notes: all are decomposable, or have |Z| = 3 or 27, or exponent
+    81); T1 forces L = PSp_4(9) (Proposition prop:simple of the 3^8 addendum; Out(L) = 2^2, so S <= L); T2 needs a
+    simple group with |L|_3 = 3^7 and a non-abelian Sylow subgroup of exponent 3 (none: Suz, Co3, Ly and the groups of
+    Lie type in cross characteristic have elements of order 9, PSL_2(3^7) has abelian Sylow subgroups), or L_1 x L_2
+    with |L_1|_3 = 3 and L_2 = PSL_3(9) or PSU_3(9), whose outer automorphism groups have no element of order 3;
+    T3 gives L = PSL_3(9) or PSU_3(9) and |S : T3| = 27.  So 3 exotic systems.
+* Helper B's groups p9.86064 (2 systems), p9.86076 (1) and p9.86257 (1) (units 141/142, parent 2187#6576 of part 6,
+  so r4c3; d(S) = 4; `validation/p9_6576_sys/notes.md`).  Rebuilt here from res9x_2187_6576.txt (line = index -
+  72483); Stage 2 with seeds 1 and 2 gives B's numbers and the same descriptions ("#P p9.86064 seed 1: 2 systems,
+  incomplete false, 13987 ms", "seed 2: 2 systems, incomplete false, 7934 ms"; 86076: 1 and 1; 86257: 1 and 1;
+  `rerun.out`), recorded as `logs/stage2_p9.<index>_result.log` and `data/systems/p9.<index>.g`.
+  * S (all three): |Z(S)| = 9, |S'| = |Phi(S)| = 3^5, exponent 9, class 3, "direct factors [ 19683 ]".
+  * One class of essential subgroups E = 3^5, |N_S(E)| = 3^7, O^{3'}(Aut_F(E)) = SL(2,9) on E as 4 + 1;
+    Out_F(S) = C8 (Aut_F(E) = SL(2,9)) or QD16 (SL(2,9) : C2, only on 86064).
+  * Exotic [final]: O_3(F) = 1 and the only proper non-trivial strongly closed subgroup is N_S(E) = 3 x 729#469
+    (729#469 = Syl_3(PSL_3(9)) = Syl_3(PSU_3(9))) (`exotic_<index>.out`).  S meet E(G) = S is impossible as for
+    p9.89817; S meet E(G) = N_S(E) needs k = 2, |L_1|_3 = 3, L_2 = PSL_3(9) or PSU_3(9), and S/N_S(E) of order 9 in
+    Out(L_1) x Out(L_2), whose order is prime to 3.  So 4 exotic systems.
+* Running totals for Theorem Thmp^9 with these four groups (14 December, 10:10 UTC): 24 groups and 452 systems,
+  245 realizable and 207 exotic (20 groups and 445 systems before; + p9.89817 with 3, p9.86064 with 2, p9.86076 and
+  p9.86257 with 1 each, all exotic).
+
 ## 5. Open points (quoted)
 
 Proofs and filters

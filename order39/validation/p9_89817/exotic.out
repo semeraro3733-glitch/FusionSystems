@@ -1,0 +1,53 @@
+#S invariants [ order, |Z|, class, exponent, |S'|, rank, abelian ]: [ 19683, 9, 3, 9, 81, 5, false ]
+#S 2695 normal subgroups (4389 ms)
+Syntax warning: Unbound global variable in validation/p9_89817/exotic.g:29
+        auts := List( e.auts, imgs -> GroupHomomorphismByImagesNC( Ess, Ess, A\
+sList( pE ), List( imgs, el ) ) );
+                                                                   ^^^
+Syntax warning: Unbound global variable in validation/p9_89817/exotic.g:29
+        auts := List( e.auts, imgs -> GroupHomomorphismByImagesNC( Ess, Ess, A\
+sList( pE ), List( imgs, el ) ) );
+                                                                        ^^^
+Syntax warning: Unbound global variable in validation/p9_89817/exotic.g:29
+        auts := List( e.auts, imgs -> GroupHomomorphismByImagesNC( Ess, Ess, A\
+sList( pE ), List( imgs, el ) ) );
+                                                                              \
+       ^^
+Syntax warning: Unbound global variable in validation/p9_89817/exotic.g:41
+            if not ForAll( e.auts, a -> IsSubset( N, Image( a, M ) ) ) then ok\
+ := false; break; fi;
+                                                               ^
+Syntax warning: Unbound global variable in validation/p9_89817/exotic.g:48
+    o3 := Filtered( ns, N -> IsSubset( essl[1].E, N ) and ForAll( autS, a -> I\
+mage( a, N ) = N ) and
+                                       ^^^^
+Syntax warning: Unbound global variable in validation/p9_89817/exotic.g:48
+    o3 := Filtered( ns, N -> IsSubset( essl[1].E, N ) and ForAll( autS, a -> I\
+mage( a, N ) = N ) and
+                                                                  ^^^^
+Syntax warning: Unbound global variable in validation/p9_89817/exotic.g:49
+                             ForAll( essl[1].auts, a -> Image( a, N ) = N ) );
+                                     ^^^^
+#F system 1: |Out_F(S)| = 32 (C8 x C4); essentials: 3^5 [1 S-class(es), N:E=9, Out_F(E) = order 2880 of order 2880]
+#F   O_3(F) has order 1
+#F   proper non-trivial strongly closed subgroups: 3
+#F     [ 6561, 9, 3, 9, 81, 4, false ], contains E false, |N meet E| = 81, contains Z(S) true, direct factors [ 6561 ], abelian invariants [ 3, 3, 3, 3 ]
+#F       invariants of SmallGroup(6561,704128): [ 6561, 9, 3, 9, 81, 4, false ], classes 161; of N: classes 161
+#F       N isomorphic to SmallGroup(6561,704128): true
+#F     [ 2187, 27, 2, 3, 9, 5, false ], contains E true, |N meet E| = 243, contains Z(S) true, direct factors [ 3, 729 ], abelian invariants [ 3, 3, 3, 3, 3 ]
+#F       IdGroup of the direct factors [ [ 3, 1 ], [ 729, 469 ] ]
+#F     [ 729, 9, 2, 3, 9, 4, false ], contains E false, |N meet E| = 81, contains Z(S) true, direct factors [ 729 ], abelian invariants [ 3, 3, 3, 3 ]
+#F       IdGroup [ 729, 469 ]
+#F system 2: |Out_F(S)| = 32 (C8 : C4); essentials: 3^5 [1 S-class(es), N:E=9, Out_F(E) = order 2880 of order 2880]
+#F   O_3(F) has order 1
+#F   proper non-trivial strongly closed subgroups: 3
+#F     [ 6561, 9, 3, 9, 81, 4, false ], contains E false, |N meet E| = 81, contains Z(S) true, direct factors [ 6561 ], abelian invariants [ 3, 3, 3, 3 ]
+#F     [ 2187, 27, 2, 3, 9, 5, false ], contains E true, |N meet E| = 243, contains Z(S) true, direct factors [ 3, 729 ], abelian invariants [ 3, 3, 3, 3, 3 ]
+#F     [ 729, 9, 2, 3, 9, 4, false ], contains E false, |N meet E| = 81, contains Z(S) true, direct factors [ 729 ], abelian invariants [ 3, 3, 3, 3 ]
+#F system 3: |Out_F(S)| = 64 (C8 : Q8); essentials: 3^5 [1 S-class(es), N:E=9, Out_F(E) = order 5760 of order 5760]
+#F   O_3(F) has order 1
+#F   proper non-trivial strongly closed subgroups: 3
+#F     [ 6561, 9, 3, 9, 81, 4, false ], contains E false, |N meet E| = 81, contains Z(S) true, direct factors [ 6561 ], abelian invariants [ 3, 3, 3, 3 ]
+#F     [ 2187, 27, 2, 3, 9, 5, false ], contains E true, |N meet E| = 243, contains Z(S) true, direct factors [ 3, 729 ], abelian invariants [ 3, 3, 3, 3, 3 ]
+#F     [ 729, 9, 2, 3, 9, 4, false ], contains E false, |N meet E| = 81, contains Z(S) true, direct factors [ 729 ], abelian invariants [ 3, 3, 3, 3 ]
+#DONE

@@ -6,22 +6,22 @@ ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:2
 Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
 ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:3
   FS39_FamilyCache.r3c3[241624] := rec( idx := 241624, porder := 243, pid := 3\
-7, age := 241624, code := 362439096604639322493398341311852323952529152 );
+7, age := 0, code := 362439096604639322493398341311852323952529152 );
   ^^^^^^^^^^^^^^^^
 Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
 ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:4
   FS39_FamilyCache.r3c3[241625] := rec( idx := 241625, porder := 243, pid := 3\
-7, age := 241625, code := 7133888738469115784637559552041189766843525893889 );
+7, age := 0, code := 7133888738469115784637559552041189766843525893889 );
   ^^^^^^^^^^^^^^^^
 Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
 ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:5
   FS39_FamilyCache.r3c3[241700] := rec( idx := 241700, porder := 243, pid := 3\
-7, age := 241700, code := 7133888738469115784637559552041189819620084027137 );
+7, age := 0, code := 7133888738469115784637559552041189819620084027137 );
   ^^^^^^^^^^^^^^^^
 Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
 ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:6
   FS39_FamilyCache.r3c3[374093] := rec( idx := 374093, porder := 729, pid := 1\
-07, age := 12299, code := 120813032201546441994264966858630051265906433 );
+07, age := 0, code := 120813032201546441994264966858630051265906433 );
   ^^^^^^^^^^^^^^^^
 Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
 ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:7
@@ -30,380 +30,238 @@ ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:7
 Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
 ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:8
   FS39_FamilyCache.p9[131054] := rec( idx := 131054, porder := 2187, pid := 91\
-06, age := 512, code := 51980740647770179884340358332023552 );
+06, age := 0, code := 51980740647770179884340358332023552 );
   ^^^^^^^^^^^^^^^^
 Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
 ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:9
   FS39_FamilyCache.p9[131055] := rec( idx := 131055, porder := 2187, pid := 91\
-06, age := 32, code := 3069202852670459064760930876675723888384 );
+06, age := 0, code := 3069202852670459064760930876675723888384 );
   ^^^^^^^^^^^^^^^^
 Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
 ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:10
   FS39_FamilyCache.p9[131056] := rec( idx := 131056, porder := 2187, pid := 91\
-06, age := 32, code := 3068994950833956577073022335860921075456 );
+06, age := 0, code := 3068994950833956577073022335860921075456 );
   ^^^^^^^^^^^^^^^^
 Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
 ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:11
   FS39_FamilyCache.p9[131057] := rec( idx := 131057, porder := 2187, pid := 91\
-06, age := 32, code := 80544408544612410420082877733768987133087488 );
+06, age := 0, code := 80544408544612410420082877733768987133087488 );
   ^^^^^^^^^^^^^^^^
 Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
 ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:12
   FS39_FamilyCache.p9[131075] := rec( idx := 131075, porder := 2187, pid := 91\
-06, age := 128, code := 3069202852670459119291749784494286570241 );
+06, age := 0, code := 3069202852670459119291749784494286570241 );
   ^^^^^^^^^^^^^^^^
 Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
 ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:13
   FS39_FamilyCache.p9[131076] := rec( idx := 131076, porder := 2187, pid := 91\
-06, age := 16, code := 60411119749112645771689402445623853233735425 );
+06, age := 0, code := 60411119749112645771689402445623853233735425 );
   ^^^^^^^^^^^^^^^^
 Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
 ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:14
   FS39_FamilyCache.p9[131077] := rec( idx := 131077, porder := 2187, pid := 91\
-06, age := 8d, code := 80544408544612410688425636717481091401254657 );
+06, age := 0, code := 80544408544612410688425636717481091401254657 );
   ^^^^^^^^^^^^^^^^
-Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
-ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:14
-  FS39_FamilyCache.p9[131077] := rec( idx := 131077, porder := 2187, pid := 91\
-06, age := 8d, code := 80544408544612410688425636717481091401254657 );
-                                                                              \
-           ^^
 Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
 ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:15
   FS39_FamilyCache.p9[131078] := rec( idx := 131078, porder := 2187, pid := 91\
-06, age := 16, code := 60411119749112646039991261757067952184100609 );
+06, age := 0, code := 60411119749112646039991261757067952184100609 );
   ^^^^^^^^^^^^^^^^
 Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
 ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:16
   FS39_FamilyCache.p9[131079] := rec( idx := 131079, porder := 2187, pid := 91\
-06, age := 8, code := 1585355593383606074298491282433774989320459390721 );
+06, age := 0, code := 1585355593383606074298491282433774989320459390721 );
   ^^^^^^^^^^^^^^^^
 Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
 ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:17
   FS39_FamilyCache.p9[131080] := rec( idx := 131080, porder := 2187, pid := 91\
-06, age := 128, code := 3068994950833956631603841243679483757313 );
+06, age := 0, code := 3068994950833956631603841243679483757313 );
   ^^^^^^^^^^^^^^^^
 Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
 ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:18
   FS39_FamilyCache.p9[131081] := rec( idx := 131081, porder := 2187, pid := 91\
-06, age := 8d, code := 80542362478688471455845084813052209517823745 );
+06, age := 0, code := 80542362478688471455845084813052209517823745 );
   ^^^^^^^^^^^^^^^^
-Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
-ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:18
-  FS39_FamilyCache.p9[131081] := rec( idx := 131081, porder := 2187, pid := 91\
-06, age := 8d, code := 80542362478688471455845084813052209517823745 );
-                                                                              \
-           ^^
 Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
 ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:19
   FS39_FamilyCache.p9[131082] := rec( idx := 131082, porder := 2187, pid := 91\
-06, age := 16, code := 60407027617264767306528298636766089466873601 );
+06, age := 0, code := 60407027617264767306528298636766089466873601 );
   ^^^^^^^^^^^^^^^^
 Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
 ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:20
   FS39_FamilyCache.p9[131083] := rec( idx := 131083, porder := 2187, pid := 91\
-06, age := 16, code := 161083701924414972892885755197618134147663617 );
+06, age := 0, code := 161083701924414972892885755197618134147663617 );
   ^^^^^^^^^^^^^^^^
 Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
 ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:21
   FS39_FamilyCache.p9[131084] := rec( idx := 131084, porder := 2187, pid := 91\
-06, age := 8, code := 1585315320668025183664325474266744062749976301313 );
+06, age := 0, code := 1585315320668025183664325474266744062749976301313 );
   ^^^^^^^^^^^^^^^^
 Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
 ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:22
   FS39_FamilyCache.p9[132895] := rec( idx := 132895, porder := 2187, pid := 91\
-06, age := 32d, code := 1023136918170060409763799020623860605696 );
-  ^^^^^^^^^^^^^^^^
-Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
-ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:22
-  FS39_FamilyCache.p9[132895] := rec( idx := 132895, porder := 2187, pid := 91\
-06, age := 32d, code := 1023136918170060409763799020623860605696 );
-                                                                              \
-           ^^^
-Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
-ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:23
-  FS39_FamilyCache.p9[132896] := rec( idx := 132896, porder := 2187, pid := 91\
-06, age := 4d, code := 60411119749112646308238590249604232571791104 );
+06, age := 0, code := 1023136918170060409763799020623860605696 );
   ^^^^^^^^^^^^^^^^
 Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
 ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:23
   FS39_FamilyCache.p9[132896] := rec( idx := 132896, porder := 2187, pid := 91\
-06, age := 4d, code := 60411119749112646308238590249604232571791104 );
-                                                                              \
-           ^^
-Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
-ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:24
-  FS39_FamilyCache.p9[132897] := rec( idx := 132897, porder := 2187, pid := 91\
-06, age := 4d, code := 60407027617264767306473767817858270904198912 );
+06, age := 0, code := 60411119749112646308238590249604232571791104 );
   ^^^^^^^^^^^^^^^^
 Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
 ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:24
   FS39_FamilyCache.p9[132897] := rec( idx := 132897, porder := 2187, pid := 91\
-06, age := 4d, code := 60407027617264767306473767817858270904198912 );
-                                                                              \
-           ^^
-Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
-ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:25
-  FS39_FamilyCache.p9[132898] := rec( idx := 132898, porder := 2187, pid := 91\
-06, age := 4d, code := 20138403960341299045326325304047209536825088 );
+06, age := 0, code := 60407027617264767306473767817858270904198912 );
   ^^^^^^^^^^^^^^^^
 Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
 ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:25
   FS39_FamilyCache.p9[132898] := rec( idx := 132898, porder := 2187, pid := 91\
-06, age := 4d, code := 20138403960341299045326325304047209536825088 );
-                                                                              \
-           ^^
-Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
-ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:26
-  FS39_FamilyCache.p9[132899] := rec( idx := 132899, porder := 2187, pid := 91\
-06, age := 4d, code := 60414188848022319994297929267312083993110272 );
+06, age := 0, code := 20138403960341299045326325304047209536825088 );
   ^^^^^^^^^^^^^^^^
 Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
 ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:26
   FS39_FamilyCache.p9[132899] := rec( idx := 132899, porder := 2187, pid := 91\
-06, age := 4d, code := 60414188848022319994297929267312083993110272 );
-                                                                              \
-           ^^
-Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
-ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:27
-  FS39_FamilyCache.p9[132900] := rec( idx := 132900, porder := 2187, pid := 91\
-06, age := 2d, code := 1585355593383606079579208436501945476856229146368 );
+06, age := 0, code := 60414188848022319994297929267312083993110272 );
   ^^^^^^^^^^^^^^^^
 Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
 ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:27
   FS39_FamilyCache.p9[132900] := rec( idx := 132900, porder := 2187, pid := 91\
-06, age := 2d, code := 1585355593383606079579208436501945476856229146368 );
-                                                                              \
-           ^^
+06, age := 0, code := 1585355593383606079579208436501945476856229146368 );
+  ^^^^^^^^^^^^^^^^
 Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
 ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:28
   FS39_FamilyCache.p9[133076] := rec( idx := 133076, porder := 2187, pid := 91\
-06, age := 64, code := 60411119749112646308293121068512051134472961 );
+06, age := 0, code := 60411119749112646308293121068512051134472961 );
   ^^^^^^^^^^^^^^^^
 Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
 ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:29
   FS39_FamilyCache.p9[133077] := rec( idx := 133077, porder := 2187, pid := 91\
-06, age := 8, code := 1189072070021784217285060171882960125290341738241 );
+06, age := 0, code := 1189072070021784217285060171882960125290341738241 );
   ^^^^^^^^^^^^^^^^
 Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
 ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:30
   FS39_FamilyCache.p9[133078] := rec( idx := 133078, porder := 2187, pid := 91\
-06, age := 4d, code := 1585355593383606079579476779260929188960497313537 );
+06, age := 0, code := 1585355593383606079579476779260929188960497313537 );
   ^^^^^^^^^^^^^^^^
-Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
-ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:30
-  FS39_FamilyCache.p9[133078] := rec( idx := 133078, porder := 2187, pid := 91\
-06, age := 4d, code := 1585355593383606079579476779260929188960497313537 );
-                                                                              \
-           ^^
 Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
 ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:31
   FS39_FamilyCache.p9[133079] := rec( idx := 133079, porder := 2187, pid := 91\
-06, age := 8, code := 1189072070021784217285328473742271569389292103425 );
+06, age := 0, code := 1189072070021784217285328473742271569389292103425 );
   ^^^^^^^^^^^^^^^^
 Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
 ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:32
   FS39_FamilyCache.p9[133080] := rec( idx := 133080, porder := 2187, pid := 91\
-06, age := 4, code := 31204554144569518464357559655667792820976738025090817 );
+06, age := 0, code := 31204554144569518464357559655667792820976738025090817 );
   ^^^^^^^^^^^^^^^^
 Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
 ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:33
   FS39_FamilyCache.p9[133153] := rec( idx := 133153, porder := 2187, pid := 91\
-06, age := 32d, code := 60407027617264767306528298636766089466880769 );
-  ^^^^^^^^^^^^^^^^
-Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
-ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:33
-  FS39_FamilyCache.p9[133153] := rec( idx := 133153, porder := 2187, pid := 91\
-06, age := 32d, code := 60407027617264767306528298636766089466880769 );
-                                                                              \
-           ^^^
-Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
-ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:34
-  FS39_FamilyCache.p9[133154] := rec( idx := 133154, porder := 2187, pid := 91\
-06, age := 4d, code := 1585315320668025178383608279298901307208888755969 );
+06, age := 0, code := 60407027617264767306528298636766089466880769 );
   ^^^^^^^^^^^^^^^^
 Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
 ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:34
   FS39_FamilyCache.p9[133154] := rec( idx := 133154, porder := 2187, pid := 91\
-06, age := 4d, code := 1585315320668025178383608279298901307208888755969 );
-                                                                              \
-           ^^
-Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
-ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:35
-  FS39_FamilyCache.p9[133155] := rec( idx := 133155, porder := 2187, pid := 91\
-06, age := 4d, code := 1188991524590622414893323171958904361787124623105 );
+06, age := 0, code := 1585315320668025178383608279298901307208888755969 );
   ^^^^^^^^^^^^^^^^
 Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
 ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:35
   FS39_FamilyCache.p9[133155] := rec( idx := 133155, porder := 2187, pid := 91\
-06, age := 4d, code := 1188991524590622414893323171958904361787124623105 );
-                                                                              \
-           ^^
-Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
-ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:36
-  FS39_FamilyCache.p9[133156] := rec( idx := 133156, porder := 2187, pid := 91\
-06, age := 4d, code := 1188991524590622414893591473818215805886074988289 );
+06, age := 0, code := 1188991524590622414893323171958904361787124623105 );
   ^^^^^^^^^^^^^^^^
 Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
 ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:36
   FS39_FamilyCache.p9[133156] := rec( idx := 133156, porder := 2187, pid := 91\
-06, age := 4d, code := 1188991524590622414893591473818215805886074988289 );
-                                                                              \
-           ^^
-Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
-ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:37
-  FS39_FamilyCache.p9[133157] := rec( idx := 133157, porder := 2187, pid := 91\
-06, age := 4d, code := 3170610504978259906168879794478312401698026956545 );
+06, age := 0, code := 1188991524590622414893591473818215805886074988289 );
   ^^^^^^^^^^^^^^^^
 Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
 ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:37
   FS39_FamilyCache.p9[133157] := rec( idx := 133157, porder := 2187, pid := 91\
-06, age := 4d, code := 3170610504978259906168879794478312401698026956545 );
-                                                                              \
-           ^^
-Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
-ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:38
-  FS39_FamilyCache.p9[133158] := rec( idx := 133158, porder := 2187, pid := 91\
-06, age := 2d, code := 31203761456708739586124560688110165867215367874031361 )\
-;
+06, age := 0, code := 3170610504978259906168879794478312401698026956545 );
   ^^^^^^^^^^^^^^^^
 Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
 ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:38
   FS39_FamilyCache.p9[133158] := rec( idx := 133158, porder := 2187, pid := 91\
-06, age := 2d, code := 31203761456708739586124560688110165867215367874031361 )\
-;
-                                                                              \
-           ^^
+06, age := 0, code := 31203761456708739586124560688110165867215367874031361 );
+  ^^^^^^^^^^^^^^^^
 Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
 ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:39
   FS39_FamilyCache.p9[133289] := rec( idx := 133289, porder := 2187, pid := 91\
-06, age := 64, code := 60414188848022319994352460086219902555792129 );
+06, age := 0, code := 60414188848022319994352460086219902555792129 );
   ^^^^^^^^^^^^^^^^
 Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
 ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:40
   FS39_FamilyCache.p9[133290] := rec( idx := 133290, porder := 2187, pid := 91\
-06, age := 8, code := 2774347117974072576016364665626501450703155242753 );
+06, age := 0, code := 2774347117974072576016364665626501450703155242753 );
   ^^^^^^^^^^^^^^^^
 Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
 ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:41
   FS39_FamilyCache.p9[133291] := rec( idx := 133291, porder := 2187, pid := 91\
-06, age := 4d, code := 3170650777693840807364748294440340283449635514113 );
+06, age := 0, code := 3170650777693840807364748294440340283449635514113 );
   ^^^^^^^^^^^^^^^^
-Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
-ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:41
-  FS39_FamilyCache.p9[133291] := rec( idx := 133291, porder := 2187, pid := 91\
-06, age := 4d, code := 3170650777693840807364748294440340283449635514113 );
-                                                                              \
-           ^^
 Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
 ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:42
   FS39_FamilyCache.p9[133292] := rec( idx := 133292, porder := 2187, pid := 91\
-06, age := 8, code := 1189132479095623324448034443627815208915117287169 );
+06, age := 0, code := 1189132479095623324448034443627815208915117287169 );
   ^^^^^^^^^^^^^^^^
 Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
 ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:43
   FS39_FamilyCache.p9[133293] := rec( idx := 133293, porder := 2187, pid := 91\
-06, age := 4, code := 54607474323083670513730105042649108458779163558948609 );
+06, age := 0, code := 54607474323083670513730105042649108458779163558948609 );
   ^^^^^^^^^^^^^^^^
 Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
 ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:44
   FS39_FamilyCache.p9[133312] := rec( idx := 133312, porder := 2187, pid := 91\
-06, age := 64, code := 60408050650226737056969504244702579883778817 );
+06, age := 0, code := 60408050650226737056969504244702579883778817 );
   ^^^^^^^^^^^^^^^^
 Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
 ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:45
   FS39_FamilyCache.p9[133313] := rec( idx := 133313, porder := 2187, pid := 91\
-06, age := 8, code := 1981659253103374310927860408074768021706977584897 );
+06, age := 0, code := 1981659253103374310927860408074768021706977584897 );
   ^^^^^^^^^^^^^^^^
 Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
 ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:46
   FS39_FamilyCache.p9[133314] := rec( idx := 133314, porder := 2187, pid := 91\
-06, age := 4d, code := 1189011660948412865491391572869574024712404084481 );
+06, age := 0, code := 1189011660948412865491391572869574024712404084481 );
   ^^^^^^^^^^^^^^^^
-Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
-ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:46
-  FS39_FamilyCache.p9[133314] := rec( idx := 133314, porder := 2187, pid := 91\
-06, age := 4d, code := 1189011660948412865491391572869574024712404084481 );
-                                                                              \
-           ^^
 Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
 ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:47
   FS39_FamilyCache.p9[133315] := rec( idx := 133315, porder := 2187, pid := 91\
-06, age := 8, code := 1189011660948412865491525723799229746761879267073 );
+06, age := 0, code := 1189011660948412865491525723799229746761879267073 );
   ^^^^^^^^^^^^^^^^
 Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
 ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:48
   FS39_FamilyCache.p9[133316] := rec( idx := 133316, porder := 2187, pid := 91\
-06, age := 4, code := 39004999078833716561993075472956480064403299769003777 );
+06, age := 0, code := 39004999078833716561993075472956480064403299769003777 );
   ^^^^^^^^^^^^^^^^
 Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
 ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:49
   FS39_FamilyCache.p9[133366] := rec( idx := 133366, porder := 2187, pid := 91\
-06, age := 32d, code := 60413165815060350243911254478283412138894081 );
-  ^^^^^^^^^^^^^^^^
-Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
-ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:49
-  FS39_FamilyCache.p9[133366] := rec( idx := 133366, porder := 2187, pid := 91\
-06, age := 32d, code := 60413165815060350243911254478283412138894081 );
-                                                                              \
-           ^^^
-Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
-ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:50
-  FS39_FamilyCache.p9[133367] := rec( idx := 133367, porder := 2187, pid := 91\
-06, age := 4d, code := 3170691050409421708560616794402368165201244071681 );
+06, age := 0, code := 60413165815060350243911254478283412138894081 );
   ^^^^^^^^^^^^^^^^
 Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
 ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:50
   FS39_FamilyCache.p9[133367] := rec( idx := 133367, porder := 2187, pid := 91\
-06, age := 4d, code := 3170691050409421708560616794402368165201244071681 );
-                                                                              \
-           ^^
-Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
-ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:51
-  FS39_FamilyCache.p9[133368] := rec( idx := 133368, porder := 2187, pid := 91\
-06, age := 4d, code := 2774326981616282125418430415645487509827350963969 );
+06, age := 0, code := 3170691050409421708560616794402368165201244071681 );
   ^^^^^^^^^^^^^^^^
 Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
 ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:51
   FS39_FamilyCache.p9[133368] := rec( idx := 133368, porder := 2187, pid := 91\
-06, age := 4d, code := 2774326981616282125418430415645487509827350963969 );
-                                                                              \
-           ^^
-Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
-ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:52
-  FS39_FamilyCache.p9[133369] := rec( idx := 133369, porder := 2187, pid := 91\
-06, age := 4d, code := 1189112342737832873850100193646801268039313008385 );
+06, age := 0, code := 2774326981616282125418430415645487509827350963969 );
   ^^^^^^^^^^^^^^^^
 Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
 ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:52
   FS39_FamilyCache.p9[133369] := rec( idx := 133369, porder := 2187, pid := 91\
-06, age := 4d, code := 1189112342737832873850100193646801268039313008385 );
-                                                                              \
-           ^^
-Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
-ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:53
-  FS39_FamilyCache.p9[133370] := rec( idx := 133370, porder := 2187, pid := 91\
-06, age := 4d, code := 1189112342737832873849966042717145545989837825793 );
+06, age := 0, code := 1189112342737832873850100193646801268039313008385 );
   ^^^^^^^^^^^^^^^^
 Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
 ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:53
   FS39_FamilyCache.p9[133370] := rec( idx := 133370, porder := 2187, pid := 91\
-06, age := 4d, code := 1189112342737832873849966042717145545989837825793 );
-                                                                              \
-           ^^
-Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
-ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:54
-  FS39_FamilyCache.p9[133371] := rec( idx := 133371, porder := 2187, pid := 91\
-06, age := 2d, code := 62408711945208647489598619827495422655967095453921025 )\
-;
+06, age := 0, code := 1189112342737832873849966042717145545989837825793 );
   ^^^^^^^^^^^^^^^^
 Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
 ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/probe_jobs1b.g:54
   FS39_FamilyCache.p9[133371] := rec( idx := 133371, porder := 2187, pid := 91\
-06, age := 2d, code := 62408711945208647489598619827495422655967095453921025 )\
-;
-                                                                              \
-           ^^
+06, age := 0, code := 62408711945208647489598619827495422655967095453921025 );
+  ^^^^^^^^^^^^^^^^
 Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
 ripts/reduce.g:224
     if IsBound( FS38_NO_A6_EXTRA ) and FS38_NO_A6_EXTRA = true then return; fi\
@@ -476,4 +334,55 @@ Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
         FS39_ProtoRecord := First( Reversed( FS39_ProtoRecords ), r -> Length(\
  r.autreps ) = Length( pec ) and
                                              ^^^^^^^^^^^^^^^^^
-Error, Variable: '8d' must have an assigned value
+#R r3c3 241624 [ [ 6, 6, false ], [ 6, 6, false ], [ 6, 6, false ] ] (4296 ms)
+#R r3c3 241625 [ [ 6, 6, false ], [ 6, 6, false ], [ 6, 6, false ] ] (5686 ms)
+#R r3c3 241700 [ [ 6, 6, false ], [ 6, 6, false ], [ 6, 6, false ] ] (3926 ms)
+#R r3c3 374093 [ [ 6, 6, false ], [ 6, 6, false ], [ 6, 6, false ] ] (2506 ms)
+#R p9 131054 [ [ 6, 6, false ], [ 6, 6, false ], [ 6, 6, false ] ] (6744 ms)
+#R p9 131055 [ [ 6, 6, false ], [ 6, 6, false ], [ 6, 6, false ] ] (6871 ms)
+#R p9 131056 [ [ 6, 6, false ], [ 6, 6, false ], [ 6, 6, false ] ] (7252 ms)
+#R p9 131057 [ [ 6, 6, false ], [ 6, 6, false ], [ 6, 6, false ] ] (6981 ms)
+#R p9 131075 [ [ 6, 6, false ], [ 6, 6, false ], [ 6, 6, false ] ] (8951 ms)
+#R p9 131076 [ [ 6, 6, false ], [ 6, 6, false ], [ 6, 6, false ] ] (8791 ms)
+#R p9 131077 [ [ 6, 6, false ], [ 6, 6, false ], [ 6, 6, false ] ] (8534 ms)
+#R p9 131078 [ [ 6, 6, false ], [ 6, 6, false ], [ 6, 6, false ] ] (7602 ms)
+#R p9 131079 [ [ 6, 6, false ], [ 6, 6, false ], [ 6, 6, false ] ] (7344 ms)
+#R p9 131080 [ [ 6, 6, false ], [ 6, 6, false ], [ 6, 6, false ] ] (7126 ms)
+#R p9 131081 [ [ 6, 6, false ], [ 6, 6, false ], [ 6, 6, false ] ] (7070 ms)
+#R p9 131082 [ [ 6, 6, false ], [ 6, 6, false ], [ 6, 6, false ] ] (8962 ms)
+#R p9 131083 [ [ 6, 6, false ], [ 6, 6, false ], [ 6, 6, false ] ] (7281 ms)
+#R p9 131084 [ [ 6, 6, false ], [ 6, 6, false ], [ 6, 6, false ] ] (7409 ms)
+#R p9 132895 [ [ 6, 6, false ], [ 6, 6, false ], [ 6, 6, false ] ] (7425 ms)
+#R p9 132896 [ [ 6, 6, false ], [ 6, 6, false ], [ 6, 6, false ] ] (6549 ms)
+#R p9 132897 [ [ 6, 6, false ], [ 6, 6, false ], [ 6, 6, false ] ] (6597 ms)
+#R p9 132898 [ [ 6, 6, false ], [ 6, 6, false ], [ 6, 6, false ] ] (4445 ms)
+#R p9 132899 [ [ 6, 6, false ], [ 6, 6, false ], [ 6, 6, false ] ] (4476 ms)
+#R p9 132900 [ [ 6, 6, false ], [ 6, 6, false ], [ 6, 6, false ] ] (5492 ms)
+#R p9 133076 [ [ 6, 6, false ], [ 6, 6, false ], [ 6, 6, false ] ] (8269 ms)
+#R p9 133077 [ [ 6, 6, false ], [ 6, 6, false ], [ 6, 6, false ] ] (8531 ms)
+#R p9 133078 [ [ 6, 6, false ], [ 6, 6, false ], [ 6, 6, false ] ] (6333 ms)
+#R p9 133079 [ [ 6, 6, false ], [ 6, 6, false ], [ 6, 6, false ] ] (6921 ms)
+#R p9 133080 [ [ 6, 6, false ], [ 6, 6, false ], [ 6, 6, false ] ] (5710 ms)
+#R p9 133153 [ [ 6, 6, false ], [ 6, 6, false ], [ 6, 6, false ] ] (6707 ms)
+#R p9 133154 [ [ 6, 6, false ], [ 6, 6, false ], [ 6, 6, false ] ] (5459 ms)
+#R p9 133155 [ [ 6, 6, false ], [ 6, 6, false ], [ 6, 6, false ] ] (6480 ms)
+#R p9 133156 [ [ 6, 6, false ], [ 6, 6, false ], [ 6, 6, false ] ] (5016 ms)
+#R p9 133157 [ [ 6, 6, false ], [ 6, 6, false ], [ 6, 6, false ] ] (4808 ms)
+#R p9 133158 [ [ 6, 6, false ], [ 6, 6, false ], [ 6, 6, false ] ] (4861 ms)
+#R p9 133289 [ [ 6, 6, false ], [ 6, 6, false ], [ 6, 6, false ] ] (4985 ms)
+#R p9 133290 [ [ 6, 6, false ], [ 6, 6, false ], [ 6, 6, false ] ] (5492 ms)
+#R p9 133291 [ [ 6, 6, false ], [ 6, 6, false ], [ 6, 6, false ] ] (6216 ms)
+#R p9 133292 [ [ 6, 6, false ], [ 6, 6, false ], [ 6, 6, false ] ] (6879 ms)
+#R p9 133293 [ [ 6, 6, false ], [ 6, 6, false ], [ 6, 6, false ] ] (4733 ms)
+#R p9 133312 [ [ 6, 6, false ], [ 6, 6, false ], [ 6, 6, false ] ] (6955 ms)
+#R p9 133313 [ [ 6, 6, false ], [ 6, 6, false ], [ 6, 6, false ] ] (4994 ms)
+#R p9 133314 [ [ 6, 6, false ], [ 6, 6, false ], [ 6, 6, false ] ] (5424 ms)
+#R p9 133315 [ [ 6, 6, false ], [ 6, 6, false ], [ 6, 6, false ] ] (7175 ms)
+#R p9 133316 [ [ 6, 6, false ], [ 6, 6, false ], [ 6, 6, false ] ] (5830 ms)
+#R p9 133366 [ [ 6, 6, false ], [ 6, 6, false ], [ 6, 6, false ] ] (6110 ms)
+#R p9 133367 [ [ 6, 6, false ], [ 6, 6, false ], [ 6, 6, false ] ] (6799 ms)
+#R p9 133368 [ [ 6, 6, false ], [ 6, 6, false ], [ 6, 6, false ] ] (6990 ms)
+#R p9 133369 [ [ 6, 6, false ], [ 6, 6, false ], [ 6, 6, false ] ] (6811 ms)
+#R p9 133370 [ [ 6, 6, false ], [ 6, 6, false ], [ 6, 6, false ] ] (5837 ms)
+#R p9 133371 [ [ 6, 6, false ], [ 6, 6, false ], [ 6, 6, false ] ] (5872 ms)
+#DONE

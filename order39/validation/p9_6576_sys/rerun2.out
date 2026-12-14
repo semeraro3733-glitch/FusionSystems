@@ -1,0 +1,140 @@
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+ripts/reduce.g:224
+    if IsBound( FS38_NO_A6_EXTRA ) and FS38_NO_A6_EXTRA = true then return; fi\
+;
+                                       ^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+ripts/layer_closures.g:100
+    if IsBound( FS39_LAYER_FLAGLIFT ) and FS39_LAYER_FLAGLIFT = true and IsBou\
+nd( FS39_FlagLift ) then
+                                          ^^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+ripts/layer_closures.g:101
+        cls := FS39_FlagLift( Mbar, R, nat, Kbars, tb );
+               ^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/scripts/r3a_rule.g:86
+        r := FS39_CheapPlain( S );
+             ^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/scripts/tables27.g:172
+    if ( not IsBound( FS39_USE_TRANSV32S ) or FS39_USE_TRANSV32S ) and FS39_Tr\
+ansvection32SectionExcluded( S, P ) then return []; fi;
+                                              ^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/scripts/tables27.g:175
+    if ( not IsBound( FS39_USE_QUADC9 ) or FS39_USE_QUADC9 ) and FS39_Quadrati\
+cC9Excluded( S, P ) then return []; fi;
+                                           ^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:126
+        if not IsBound( FS39_ProtoRecords ) or not IsList( FS39_ProtoRecords )\
+ then FS39_ProtoRecords := []; fi;
+                                                           ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:126
+        if not IsBound( FS39_ProtoRecords ) or not IsList( FS39_ProtoRecords )\
+ then FS39_ProtoRecords := []; fi;
+                                                                              \
+      ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:127
+        Add( FS39_ProtoRecords, r );
+             ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:345
+    FS39_PECRecord := []; FS39_ProtoRecord := fail; FS39_ProtoRecords := [];
+                                                    ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:361
+               and ForAny( FS39_PECRecord, x -> x.incomplete ) and IsList( FS3\
+9_ProtoRecords ) then
+                                                                           ^^^\
+^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:362
+                pr := First( Reversed( FS39_ProtoRecords ), r -> Length( r.aut\
+reps ) = Length( FS39_PECRecord ) and
+                                       ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:397
+            FS39_PECRecord := []; FS39_ProtoRecord := fail; FS39_ProtoRecords \
+:= [];
+                                                            ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:480
+    if IsBound( FS39_ProtoRecords ) and IsList( FS39_ProtoRecords ) then
+                                                ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:481
+        FS39_ProtoRecord := First( Reversed( FS39_ProtoRecords ), r -> Length(\
+ r.autreps ) = Length( pec ) and
+                                             ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in validation/p9_6576_sys/rerun2.g:17
+    P9 := List( [ 1 .. m ], i -> [ IntChar( W9[2][2*i-1] ) - 48, IntChar( W9[2\
+][2*i] ) - 48 ] ) * one;
+                                            ^^
+Syntax warning: Unbound global variable in validation/p9_6576_sys/rerun2.g:17
+    P9 := List( [ 1 .. m ], i -> [ IntChar( W9[2][2*i-1] ) - 48, IntChar( W9[2\
+][2*i] ) - 48 ] ) * one;
+                                                                          ^^
+#CODE p9.86070 4683517216895617756044797175104653712396321483219223559056082746346255
+#CODE p9.86074 2341907314570962056561567094769779414593605472564998636194642517429007
+#CODE p9.86078 3022666390091021399598002302962120276837012963842565730863881
+#CODE p9.86250 2268153484362510384885744552328362941053819883535255701722096192050035647195919
+#CODE p9.86252 2268107394455100359065770541016312748152931339316312899102592153531864506313487
+#CODE p9.86254 453778195113994021304484795352870672906415849156853406569955080524229278051087
+#CODE p9.86256 2268222629761405263559243271190737222541056548897942600840140820838470630648591
+#CODE p9.86258 2268268719668815289379217282502787355035940508829930803924385226083051555662607
+#CODE p9.86654 1405968396879467818748562616454103930650082778203088252710499805119219993673588675590918
+#CODE p9.86658 175811899696546677698043854976600335366905598002452732527120516922282970372748854835974
+#S p9.86070: |Z(S)| = 9, exponent 9, nilpotency class 3, rank 4, abelian invariants [ 3, 3, 3, 3 ]
+#P p9.86070 seed 1: 1 systems, incomplete false, 13227 ms
+#P   |Out_F(S)| = 8 (C8); essentials: 3^5 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) of order 720]
+#P p9.86070 seed 2: 1 systems, incomplete false, 6928 ms
+#P   |Out_F(S)| = 8 (C8); essentials: 3^5 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) of order 720]
+#S p9.86074: |Z(S)| = 9, exponent 9, nilpotency class 3, rank 4, abelian invariants [ 3, 3, 3, 3 ]
+#P p9.86074 seed 1: 2 systems, incomplete false, 11445 ms
+#P   |Out_F(S)| = 8 (C8); essentials: 3^5 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) of order 720]
+#P   |Out_F(S)| = 16 (QD16); essentials: 3^5 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) : C2 of order 1440]
+#P p9.86074 seed 2: 2 systems, incomplete false, 7950 ms
+#P   |Out_F(S)| = 8 (C8); essentials: 3^5 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) of order 720]
+#P   |Out_F(S)| = 16 (QD16); essentials: 3^5 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) : C2 of order 1440]
+#S p9.86078: |Z(S)| = 9, exponent 9, nilpotency class 3, rank 4, abelian invariants [ 3, 3, 3, 3 ]
+#P p9.86078 seed 1: 2 systems, incomplete false, 13055 ms
+#P   |Out_F(S)| = 8 (C8); essentials: 3^5 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) of order 720]
+#P   |Out_F(S)| = 16 (QD16); essentials: 3^5 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) : C2 of order 1440]
+#P p9.86078 seed 2: 2 systems, incomplete false, 7109 ms
+#P   |Out_F(S)| = 8 (C8); essentials: 3^5 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) of order 720]
+#P   |Out_F(S)| = 16 (QD16); essentials: 3^5 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) : C2 of order 1440]
+#S p9.86250: |Z(S)| = 9, exponent 9, nilpotency class 3, rank 4, abelian invariants [ 3, 3, 3, 3 ]
+#P p9.86250 seed 1: 1 systems, incomplete false, 11606 ms
+#P   |Out_F(S)| = 8 (C8); essentials: 3^5 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) of order 720]
+#P p9.86250 seed 2: 1 systems, incomplete false, 6394 ms
+#P   |Out_F(S)| = 8 (C8); essentials: 3^5 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) of order 720]
+#S p9.86252: |Z(S)| = 9, exponent 9, nilpotency class 3, rank 4, abelian invariants [ 3, 3, 3, 3 ]
+#P p9.86252 seed 1: 1 systems, incomplete false, 10507 ms
+#P   |Out_F(S)| = 8 (C8); essentials: 3^5 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) of order 720]
+#P p9.86252 seed 2: 1 systems, incomplete false, 5874 ms
+#P   |Out_F(S)| = 8 (C8); essentials: 3^5 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) of order 720]
+#S p9.86254: |Z(S)| = 9, exponent 9, nilpotency class 3, rank 4, abelian invariants [ 3, 3, 3, 3 ]
+#P p9.86254 seed 1: 1 systems, incomplete false, 9967 ms
+#P   |Out_F(S)| = 8 (C8); essentials: 3^5 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) of order 720]
+#P p9.86254 seed 2: 1 systems, incomplete false, 5907 ms
+#P   |Out_F(S)| = 8 (C8); essentials: 3^5 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) of order 720]
+#S p9.86256: |Z(S)| = 9, exponent 9, nilpotency class 3, rank 4, abelian invariants [ 3, 3, 3, 3 ]
+#P p9.86256 seed 1: 1 systems, incomplete false, 10596 ms
+#P   |Out_F(S)| = 8 (C8); essentials: 3^5 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) of order 720]
+#P p9.86256 seed 2: 1 systems, incomplete false, 5915 ms
+#P   |Out_F(S)| = 8 (C8); essentials: 3^5 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) of order 720]
+#S p9.86258: |Z(S)| = 9, exponent 9, nilpotency class 3, rank 4, abelian invariants [ 3, 3, 3, 3 ]
+#P p9.86258 seed 1: 1 systems, incomplete false, 10549 ms
+#P   |Out_F(S)| = 8 (C8); essentials: 3^5 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) of order 720]
+#P p9.86258 seed 2: 1 systems, incomplete false, 6613 ms
+#P   |Out_F(S)| = 8 (C8); essentials: 3^5 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) of order 720]
+#S p9.86654: |Z(S)| = 9, exponent 9, nilpotency class 3, rank 4, abelian invariants [ 3, 3, 3, 3 ]
+#P p9.86654 seed 1: 1 systems, incomplete false, 10039 ms
+#P   |Out_F(S)| = 8 (C8); essentials: 3^5 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) of order 720]
+#P p9.86654 seed 2: 1 systems, incomplete false, 5386 ms
+#P   |Out_F(S)| = 8 (C8); essentials: 3^5 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) of order 720]
+#S p9.86658: |Z(S)| = 9, exponent 9, nilpotency class 3, rank 4, abelian invariants [ 3, 3, 3, 3 ]
