@@ -11,7 +11,8 @@ end of a run is not read), as GAP does; the lines after that point are reported 
 Checks: all checkpoints have the same header; a Borel subgroup in two checkpoints has the same key, the same
 number of systems and the same F: and D: lines there (else nothing is written); with --keys, every key file
 (logs/stage2_<label>_part<tag>_keys.txt of validation/borel_split/run_part.g) has the same header and the same
-nb keys, and every block has the key of its number there.
+nb lines (key and, from version 2 of run_part.g on, fingerprint of each Borel subgroup), and every block has the
+key of its number there.
 
 With --out, the union is written to OUT (the blocks in the order of their numbers, each block as it is in the
 first checkpoint that has it), through OUT.new and os.replace; an existing OUT is first copied to
@@ -105,8 +106,9 @@ def main(argv):
             bad = True
         kk = {}
         for x in kl[1:]:
-            j, key = x.split(" ", 1)
-            kk[int(j)] = key
+            # "<i> <key: two words> [<fingerprint>]" (run_part.g; the fingerprint from its version 2 on)
+            w = x.split(" ")
+            kk[int(w[0])] = (w[1] + " " + w[2], " ".join(w[3:]))
         if sorted(kk) != list(range(1, nb + 1)):
             print("ERROR: %s does not have the keys 1..%d" % (kf, nb))
             bad = True
@@ -121,7 +123,7 @@ def main(argv):
     src = {}
     for f, h, blocks, rest in parsed:
         for i, b in blocks.items():
-            if keys is not None and b["key"] != keys.get(i):
+            if keys is not None and b["key"] != keys.get(i, ("?", ""))[0]:
                 print("ERROR: %s Borel %d has the key %s, the key files %s" % (f, i, b["key"], keys.get(i)))
                 bad = True
             if i in union:

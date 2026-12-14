@@ -16708,3 +16708,391 @@ lattice := 0,
 reps := 638666,
 soluble := 10559 )
 #I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 553 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#DBG WQ3 call 10560: |N_A(T)| = 4608, |T| = 9, |Aut_B(P)| = 144, 577 representatives, 3697 ms, RSS 	 1750100 kB, stats rec(
+all := 2654,
+calls := 10560,
+checked := 14,
+lattice := 0,
+reps := 639243,
+soluble := 10560 )
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 577 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 211 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 119 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#DBG WQ3 call 10563: |N_A(T)| = 4608, |T| = 9, |Aut_B(P)| = 144, 401 representatives, 2426 ms, RSS 	 1750100 kB, stats rec(
+all := 2654,
+calls := 10563,
+checked := 14,
+lattice := 0,
+reps := 639974,
+soluble := 10563 )
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 401 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 465 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#DBG WQ3 call 10565: |N_A(T)| = 9216, |T| = 9, |Aut_B(P)| = 144, 571 representatives, 4002 ms, RSS 	 1750100 kB, stats rec(
+all := 2654,
+calls := 10565,
+checked := 14,
+lattice := 0,
+reps := 641010,
+soluble := 10565 )
+#I  FS_BorelCompatibleCandidates: |A| = 92160, |N_A(T)| = 9216, 571 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#DBG WQ3 call 10566: |N_A(T)| = 9216, |T| = 9, |Aut_B(P)| = 144, 423 representatives, 2722 ms, RSS 	 1750100 kB, stats rec(
+all := 2654,
+calls := 10566,
+checked := 14,
+lattice := 0,
+reps := 641433,
+soluble := 10566 )
+#I  FS_BorelCompatibleCandidates: |A| = 92160, |N_A(T)| = 9216, 423 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#DBG WQ3 call 10567: |N_A(T)| = 9216, |T| = 9, |Aut_B(P)| = 144, 427 representatives, 2354 ms, RSS 	 1750100 kB, stats rec(
+all := 2654,
+calls := 10567,
+checked := 14,
+lattice := 0,
+reps := 641860,
+soluble := 10567 )
+#I  FS_BorelCompatibleCandidates: |A| = 92160, |N_A(T)| = 9216, 427 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates:   1 conjugates under N_W(Aut_B(P)), 0 candidates so far
+#DBG WQ3 call 10568: |N_A(T)| = 9216, |T| = 9, |Aut_B(P)| = 144, 323 representatives, 2007 ms, RSS 	 1750100 kB, stats rec(
+all := 2654,
+calls := 10568,
+checked := 14,
+lattice := 0,
+reps := 642183,
+soluble := 10568 )
+#I  FS_BorelCompatibleCandidates: |A| = 92160, |N_A(T)| = 9216, 323 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates:   1 conjugates under N_W(Aut_B(P)), 0 candidates so far
+#DBG WQ3 call 10569: |N_A(T)| = 9216, |T| = 9, |Aut_B(P)| = 144, 1165 representatives, 8274 ms, RSS 	 1750100 kB, stats rec(
+all := 2654,
+calls := 10569,
+checked := 14,
+lattice := 0,
+reps := 643348,
+soluble := 10569 )
+#I  FS_BorelCompatibleCandidates: |A| = 92160, |N_A(T)| = 9216, 1165 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates:   1 conjugates under N_W(Aut_B(P)), 0 candidates so far
+#I  FS_BorelCompatibleCandidates:   1 conjugates under N_W(Aut_B(P)), 0 candidates so far
+#I  FS_BorelCompatibleCandidates: |A| = 92160, |N_A(T)| = 9216, 305 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 92160, |N_A(T)| = 9216, 287 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#DBG WQ3 call 10572: |N_A(T)| = 9216, |T| = 9, |Aut_B(P)| = 144, 323 representatives, 2886 ms, RSS 	 1750100 kB, stats rec(
+all := 2654,
+calls := 10572,
+checked := 14,
+lattice := 0,
+reps := 644263,
+soluble := 10572 )
+#I  FS_BorelCompatibleCandidates: |A| = 92160, |N_A(T)| = 9216, 323 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#DBG WQ3 call 10573: |N_A(T)| = 9216, |T| = 9, |Aut_B(P)| = 144, 423 representatives, 2421 ms, RSS 	 1750100 kB, stats rec(
+all := 2654,
+calls := 10573,
+checked := 14,
+lattice := 0,
+reps := 644686,
+soluble := 10573 )
+#I  FS_BorelCompatibleCandidates: |A| = 92160, |N_A(T)| = 9216, 423 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#DBG WQ3 call 10574: |N_A(T)| = 9216, |T| = 9, |Aut_B(P)| = 144, 675 representatives, 3205 ms, RSS 	 1750100 kB, stats rec(
+all := 2654,
+calls := 10574,
+checked := 14,
+lattice := 0,
+reps := 645361,
+soluble := 10574 )
+#I  FS_BorelCompatibleCandidates: |A| = 92160, |N_A(T)| = 9216, 675 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#DBG WQ3 call 10575: |N_A(T)| = 9216, |T| = 9, |Aut_B(P)| = 144, 621 representatives, 4306 ms, RSS 	 1750100 kB, stats rec(
+all := 2654,
+calls := 10575,
+checked := 14,
+lattice := 0,
+reps := 645982,
+soluble := 10575 )
+#I  FS_BorelCompatibleCandidates: |A| = 92160, |N_A(T)| = 9216, 621 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#DBG WQ3 call 10576: |N_A(T)| = 9216, |T| = 9, |Aut_B(P)| = 144, 317 representatives, 2405 ms, RSS 	 1750100 kB, stats rec(
+all := 2654,
+calls := 10576,
+checked := 14,
+lattice := 0,
+reps := 646299,
+soluble := 10576 )
+#I  FS_BorelCompatibleCandidates: |A| = 92160, |N_A(T)| = 9216, 317 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#DBG WQ3 call 10577: |N_A(T)| = 9216, |T| = 9, |Aut_B(P)| = 144, 491 representatives, 2997 ms, RSS 	 1750100 kB, stats rec(
+all := 2654,
+calls := 10577,
+checked := 14,
+lattice := 0,
+reps := 646790,
+soluble := 10577 )
+#I  FS_BorelCompatibleCandidates: |A| = 92160, |N_A(T)| = 9216, 491 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#DBG WQ3 call 10578: |N_A(T)| = 9216, |T| = 9, |Aut_B(P)| = 144, 951 representatives, 6116 ms, RSS 	 1750100 kB, stats rec(
+all := 2654,
+calls := 10578,
+checked := 14,
+lattice := 0,
+reps := 647741,
+soluble := 10578 )
+#I  FS_BorelCompatibleCandidates: |A| = 92160, |N_A(T)| = 9216, 951 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#DBG WQ3 call 10579: |N_A(T)| = 9216, |T| = 9, |Aut_B(P)| = 144, 371 representatives, 2211 ms, RSS 	 1750100 kB, stats rec(
+all := 2654,
+calls := 10579,
+checked := 14,
+lattice := 0,
+reps := 648112,
+soluble := 10579 )
+#I  FS_BorelCompatibleCandidates: |A| = 92160, |N_A(T)| = 9216, 371 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#DBG WQ3 call 10580: |N_A(T)| = 18432, |T| = 9, |Aut_B(P)| = 144, 1073 representatives, 7327 ms, RSS 	 1750100 kB, stats rec(
+all := 2654,
+calls := 10580,
+checked := 14,
+lattice := 0,
+reps := 649185,
+soluble := 10580 )
+#I  FS_BorelCompatibleCandidates: |A| = 184320, |N_A(T)| = 18432, 1073 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates:   1 conjugates under N_W(Aut_B(P)), 0 candidates so far
+#DBG BCC end: |P| = 729, 0 candidates, 766433 ms, RSS 	 1750100 kB, wquot2 rec(
+calls := 651830,
+exact := 651830,
+notapplicable := 0,
+notnormal := 0 ), wquot rec(
+applied := 651845,
+checked := 0,
+conj := 2675,
+ms := 8230644,
+notapplicable := 0,
+notconj := 649170 )
+#I    proto-essential of order 729: 0 compatible automizer candidates (maxenough = false)
+#DBG BCC start: |P| = 729, candidates list (311), maxenough false, bound none, RSS 	 1750100 kB, wquot2 rec(
+calls := 651830,
+exact := 651830,
+notapplicable := 0,
+notnormal := 0 )
+#I  FS_BorelCompatibleCandidates: |A| = 720, |N_A(T)| = 72, 1 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 1440, |N_A(T)| = 144, 3 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 1440, |N_A(T)| = 144, 3 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 1440, |N_A(T)| = 144, 3 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 1440, |N_A(T)| = 144, 3 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 1440, |N_A(T)| = 144, 3 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 1440, |N_A(T)| = 144, 3 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 1440, |N_A(T)| = 144, 3 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 1440, |N_A(T)| = 144, 3 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 2880, |N_A(T)| = 288, 11 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 2880, |N_A(T)| = 288, 11 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 2880, |N_A(T)| = 288, 5 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 2880, |N_A(T)| = 288, 7 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 2880, |N_A(T)| = 288, 5 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 2880, |N_A(T)| = 288, 11 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 2880, |N_A(T)| = 288, 11 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 2880, |N_A(T)| = 288, 11 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 2880, |N_A(T)| = 288, 5 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 2880, |N_A(T)| = 288, 5 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 2880, |N_A(T)| = 288, 7 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#DBG WQ3 call 10601: |N_A(T)| = 288, |T| = 9, |Aut_B(P)| = 72, 11 representatives, 35 ms, RSS 	 1750100 kB, stats rec(
+all := 2654,
+calls := 10601,
+checked := 14,
+lattice := 0,
+reps := 649310,
+soluble := 10601 )
+#I  FS_BorelCompatibleCandidates: |A| = 2880, |N_A(T)| = 288, 11 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 2880, |N_A(T)| = 288, 11 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 2880, |N_A(T)| = 288, 7 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 2880, |N_A(T)| = 288, 11 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 2880, |N_A(T)| = 288, 11 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 2880, |N_A(T)| = 288, 7 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 2880, |N_A(T)| = 288, 11 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 2880, |N_A(T)| = 288, 11 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 2880, |N_A(T)| = 288, 7 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 2880, |N_A(T)| = 288, 11 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 2880, |N_A(T)| = 288, 11 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 2880, |N_A(T)| = 288, 11 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 2880, |N_A(T)| = 288, 11 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 2880, |N_A(T)| = 288, 11 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 2880, |N_A(T)| = 288, 5 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 2880, |N_A(T)| = 288, 7 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 15 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 8 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 19 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 8 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 15 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 18 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 18 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 47 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 15 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 15 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 15 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 51 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 15 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 19 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 19 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 19 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 16 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 16 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 23 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 27 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 15 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 27 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 15 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 15 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 23 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 15 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 19 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 27 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 15 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 27 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 20 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 47 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 47 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 20 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 23 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |N_W(Aut_B(P))| = 1152
+#I  FS_BorelCompatibleCandidates:   1 conjugates under N_W(Aut_B(P)), 0 candidates so far
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 15 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 47 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 47 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 23 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 15 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 23 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 23 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 19 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 15 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 27 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 47 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 23 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 18 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 18 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 47 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 15 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 23 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 20 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 15 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 27 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 15 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 23 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 23 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 15 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 15 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 91 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates:   1 conjugates under N_W(Aut_B(P)), 0 candidates so far
+#I  FS_BorelCompatibleCandidates:   1 conjugates under N_W(Aut_B(P)), 0 candidates so far
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 235 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 91 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 59 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 31 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 91 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 83 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 59 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 31 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 91 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates:   1 conjugates under N_W(Aut_B(P)), 0 candidates so far
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 31 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates:   1 conjugates under N_W(Aut_B(P)), 0 candidates so far
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 43 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 31 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 59 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 59 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 31 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 31 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 87 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 31 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 31 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates:   1 conjugates under N_W(Aut_B(P)), 0 candidates so far
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 23 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 23 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 21 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 25 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#DBG WQ3 call 10701: |N_A(T)| = 1152, |T| = 9, |Aut_B(P)| = 72, 25 representatives, 210 ms, RSS 	 1750100 kB, stats rec(
+all := 2654,
+calls := 10701,
+checked := 14,
+lattice := 0,
+reps := 652217,
+soluble := 10701 )
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 25 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 55 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 43 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 75 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 51 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 25 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 47 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 35 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 91 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 91 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 31 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 39 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 45 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 45 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 39 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 73 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 73 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 73 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 43 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 43 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 59 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 39 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 39 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 59 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 43 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 43 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 63 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 43 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 35 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 39 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 27 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 51 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 75 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 115 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 31 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 27 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 39 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 39 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 43 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 59 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 43 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 59 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 31 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 31 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates:   1 conjugates under N_W(Aut_B(P)), 0 candidates so far
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 25 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 25 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 31 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 31 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 91 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates:   1 conjugates under N_W(Aut_B(P)), 0 candidates so far
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 31 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 59 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 91 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 43 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 31 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates:   1 conjugates under N_W(Aut_B(P)), 0 candidates so far
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 21 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 25 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 141 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates:   1 conjugates under N_W(Aut_B(P)), 0 candidates so far
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 137 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 203 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 65 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 109 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 129 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 47 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 61 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 89 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#DBG WQ3 call 10766: |N_A(T)| = 2304, |T| = 9, |Aut_B(P)| = 72, 335 representatives, 2685 ms, RSS 	 1750100 kB, stats rec(
+all := 2654,
+calls := 10766,
+checked := 14,
+lattice := 0,
+reps := 656186,
+soluble := 10766 )
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 335 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 99 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates:   1 conjugates under N_W(Aut_B(P)), 0 candidates so far
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 61 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 93 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 75 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 63 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 53 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 53 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 43 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 79 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 109 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 93 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 53 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 97 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 65 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
