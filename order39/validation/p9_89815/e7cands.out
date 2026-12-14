@@ -1,4 +1,9 @@
 Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+ripts/reduce.g:224
+    if IsBound( FS38_NO_A6_EXTRA ) and FS38_NO_A6_EXTRA = true then return; fi\
+;
+                                       ^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
 ripts/layer_closures.g:100
     if IsBound( FS39_LAYER_FLAGLIFT ) and FS39_LAYER_FLAGLIFT = true and IsBou\
 nd( FS39_FlagLift ) then
@@ -65,3 +70,6 @@ Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
         FS39_ProtoRecord := First( Reversed( FS39_ProtoRecords ), r -> Length(\
  r.autreps ) = Length( pec ) and
                                              ^^^^^^^^^^^^^^^^^
+#e7r4 hyperplane [ 0, 0, 1 ] c in C_V(T): true, table candidates 44 (93 ms)
+#e7r4 hyperplane [ 0, 1, 0 ] c in C_V(T): false, table candidates 21 (10571 ms)
+#e7r4   N_GL6(T) of order 139968 (11717 ms)

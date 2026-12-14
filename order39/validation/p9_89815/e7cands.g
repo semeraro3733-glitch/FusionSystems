@@ -4,7 +4,7 @@
 SetPrintFormattingStatus( "*stdout*", false );
 Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage2.g" ) );
 Read( FS39_Path( "scripts/e7r4.g" ) );
-FS39_USE_E7R4 := true;
+FS39_USE_E7R4 := true; FS39_E7R4_VERBOSE := true;
 S := PcGroupCode( 161085750692920207159391182270607384053940992, 3^9 );
 cheap := FS38_Cheap( S );
 Pc := First( List( cheap.cands, c -> SubgroupNC( S, GeneratorsOfGroup( c.E ) ) ), x -> IsElementaryAbelian( x ) and Size( x ) = 3^7 );

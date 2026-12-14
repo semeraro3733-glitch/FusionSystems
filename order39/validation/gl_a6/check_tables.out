@@ -1,0 +1,14 @@
+#T GL_5(3): rows with A6 extras [ 3, 4 ]; candidates per row [ [ "3^2", 34 ], [ "3^2", 27 ], [ "3^2", 7 ], [ "3^2", 7 ], [ "3^2", 5 ], [ "3^2", 5 ] ]
+#T   row 3: 7 candidates, sizes [ [ 360, 1 ], [ 720, 3 ], [ 1440, 1 ], [ 7920, 1 ], [ 15840, 1 ] ], Sylow T and strongly 3-embedded true, N(T)-conjugate pairs [  ]
+#T   row 4: 7 candidates, sizes [ [ 360, 1 ], [ 720, 3 ], [ 1440, 1 ], [ 7920, 1 ], [ 15840, 1 ] ], Sylow T and strongly 3-embedded true, N(T)-conjugate pairs [  ]
+#T GL_6(3): rows with A6 extras [ 5, 7, 8, 9, 10 ]; candidates per row [ [ "3^2", 238 ], [ "3^2", 16 ], [ "3^2", 16 ], [ "3^2", 10 ], [ "3^2", 44 ], [ "3^2", 311 ], [ "3^2", 21 ], [ "3^2", 21 ], [ "3^2", 10 ], [ "3^2", 10 ] ]
+#T   row 5: 44 candidates, sizes [ [ 360, 2 ], [ 720, 8 ], [ 1440, 10 ], [ 2880, 11 ], [ 5760, 7 ], [ 11520, 1 ], [ 40320, 1 ], [ 80640, 3 ], [ 161280, 1 ] ], Sylow T and strongly 3-embedded true, N(T)-conjugate pairs [  ]
+#T   row 7: 21 candidates, sizes [ [ 360, 1 ], [ 720, 7 ], [ 1440, 7 ], [ 2880, 1 ], [ 7920, 1 ], [ 15840, 3 ], [ 31680, 1 ] ], Sylow T and strongly 3-embedded true, N(T)-conjugate pairs [  ]
+#T   row 8: 21 candidates, sizes [ [ 360, 1 ], [ 720, 7 ], [ 1440, 7 ], [ 2880, 1 ], [ 7920, 1 ], [ 15840, 3 ], [ 31680, 1 ] ], Sylow T and strongly 3-embedded true, N(T)-conjugate pairs [  ]
+#T   row 9: 10 candidates, sizes [ [ 360, 1 ], [ 720, 3 ], [ 1440, 3 ], [ 2880, 1 ], [ 7920, 1 ], [ 15840, 1 ] ], Sylow T and strongly 3-embedded true, N(T)-conjugate pairs [  ]
+#T   row 10: 10 candidates, sizes [ [ 360, 1 ], [ 720, 3 ], [ 1440, 3 ], [ 2880, 1 ], [ 7920, 1 ], [ 15840, 1 ] ], Sylow T and strongly 3-embedded true, N(T)-conjugate pairs [  ]
+#DONE
+
+real	1m53.098s
+user	0m34.035s
+sys	0m0.179s
