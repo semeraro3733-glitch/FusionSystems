@@ -21,6 +21,12 @@ machines share such a loop.
   and stops.  (The log line `# nb Borel subgroups, m of them in the checkpoint` of a part run counts the Borel
   subgroups outside the part as well.)  `FS39_FullRun( fam, id, code, dir )` is a normal run with the log and
   checkpoint in `dir`, for tests.
+  Version 2 (23:55 UTC): each line of the key file also has a fingerprint of the Borel subgroup (a hash of the
+  generators of its model in Out(S) and of the images of the pcgs of S under its generators in Aut(S)), because
+  the key of the checkpoint can be coarse: for p9.34830 it is the order and the abelian invariants of Out_F(S)
+  (31 Borel subgroups have the key `4 2,2`), so a different order of Borel subgroups with the same keys would
+  not show in the checkpoint.  And FS39_PartRun builds S as FS39_RunStage2 does (PcGroupCode, FS39_PresetAut) and
+  computes nothing else with it before FS39_Stage2 (the `#S` line comes after the run).
 * `merge_ckpt.py`: reads checkpoints as FS39_ReadCheckpoint does (a block cut off by the end of a run is not read)
   and writes their union (`--out`, through a `.new` file and os.replace, after a copy of the old file to
   `.bak.<time>`).  It writes nothing if the headers differ, or if a Borel subgroup in two checkpoints has a different
@@ -59,7 +65,8 @@ computes nothing (`10 of them in the checkpoint`) and gives the same 2 systems; 
 normal run joined with part B, from which a normal run computes Borels 4-6 only and gives the same 2 systems; and a
 part run on a part checkpoint with another header, which stops with `#PART ERROR` and leaves the file as it was.
 The F: lines of the three normal runs are the same, and so are their checkpoints apart from the times
-(test_86661.out).
+(test_86661.out).  The test was run again with version 2 (23:53 UTC, the output now in test_86661.out): the same
+results, and the key files of parts A and B, fingerprints included, are equal.
 
 ## Use for p9.34830
 
