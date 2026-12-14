@@ -538,9 +538,18 @@ Source: `validation/r4c3_425/notes.md`, "Z-movers: the case list behind the filt
   subgroups, `exotic_<index>.out`); Out_F(S) = C8, and C8 or QD16 on 86661; exotic test as for the 13
   ("IdGroup of the direct factors of order <= 3^6: [ [ 729, 469 ], [ 3, 1 ] ]"), so the same argument applies:
   3 exotic systems.  Unit 142 then has 15 groups with 20 systems.
-* Running totals for Theorem Thmp^9 with these 16 groups (14 December, 11:06 UTC; provisional): 36 groups and
-  468 systems, 245 realizable and 223 exotic (20 groups and 445 systems before; + p9.89817 with 3 and B's 15
-  groups with 20, all exotic).  Before 86657 and 86661 (10:29 UTC): 34 groups and 465 systems, 245 realizable
+* Helper B's groups p9.86079, 86235, 86247 and 86259 (1 system each), unit 142 as above (B's message of 11:02 UTC):
+  rebuilt the same way, Stage 2 with seeds 1 and 2 gives B's numbers and the same descriptions ("#P p9.86079 seed 1:
+  1 systems, incomplete false, 9665 ms", "seed 2: 1 systems, incomplete false, 4852 ms"; 86235: 10136, 4909 ms; 86247:
+  8631, 5326 ms; 86259: 9656, 4743 ms; `rerun4.out`), recorded at 11:16 UTC as `logs/stage2_p9.<index>_result.log` and
+  `data/systems/p9.<index>.g`.  Same invariants as the others ("[ 19683, 9, 3, 9, 243, 4, false ], direct factors
+  [ 19683 ]", `exotic_<index>.out`); Out_F(S) = C8, Aut_F(E) = SL(2,9); exotic test as for the others ("IdGroup of
+  the direct factors of order <= 3^6: [ [ 729, 469 ], [ 3, 1 ] ]"), so 4 exotic systems.  Unit 142 then has 19 groups
+  with 24 systems.
+* Running totals for Theorem Thmp^9 with these 20 groups (14 December, 11:16 UTC; provisional): 40 groups and
+  472 systems, 245 realizable and 227 exotic (20 groups and 445 systems before; + p9.89817 with 3 and B's 19
+  groups with 24, all exotic).  At 11:06 UTC (before the four): 36 groups and 468 systems, 245 realizable and
+  223 exotic.  Before 86657 and 86661 (10:29 UTC): 34 groups and 465 systems, 245 realizable
   and 220 exotic; `writeup/totals39.py` at 10:27 UTC: p9 had 105 systems on 16 groups (p9.118925 72,
   p9.119983 13, p9.89817 3, B's 13 groups 17).
 

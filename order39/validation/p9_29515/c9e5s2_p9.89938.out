@@ -1,4 +1,9 @@
 Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+ripts/reduce.g:224
+    if IsBound( FS38_NO_A6_EXTRA ) and FS38_NO_A6_EXTRA = true then return; fi\
+;
+                                       ^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
 ripts/layer_closures.g:100
     if IsBound( FS39_LAYER_FLAGLIFT ) and FS39_LAYER_FLAGLIFT = true and IsBou\
 nd( FS39_FlagLift ) then
@@ -65,18 +70,10 @@ Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
         FS39_ProtoRecord := First( Reversed( FS39_ProtoRecords ), r -> Length(\
  r.autreps ) = Length( pec ) and
                                              ^^^^^^^^^^^^^^^^^
-#I  3 S-classes of S-centric candidates, 3 pass the tests not requiring Aut(P) (12 ms)
-#I  3 S-classes after the closure (2012 ms)
-#I  3 Aut(S)-classes, of which 0 are not closed under Aut(S) (2027 ms)
-#I  3 Aut(S)-classes and 3 S-classes of proto-essential subgroups (2039 ms)
-#I  3 Aut(S)-classes of proto-essential subgroups of orders [ 2187, 2187, 243 ] (2707 ms)
+#I  3 S-classes of S-centric candidates, 3 pass the tests not requiring Aut(P) (6 ms)
+#I  3 S-classes after the closure (1779 ms)
+#I  3 Aut(S)-classes, of which 0 are not closed under Aut(S) (1786 ms)
+#I  3 Aut(S)-classes and 3 S-classes of proto-essential subgroups (1797 ms)
+#I  3 Aut(S)-classes of proto-essential subgroups of orders [ 2187, 2187, 243 ] (2346 ms)
 #I  outdata_smaller.g: Out(P) through a representation of degree 731 instead of 2184 (|Out(P)| = 168490348424386560)
-#I  FS_RadicalCandidates: |G| = 7860602880, |O_p(G)| = 81, |G/O_p| = 97044480: 0 candidates of G/O_p
-#I  FS_RadicalCandidates: |G| = 7860602880, |O_p(G)| = 81, |G/O_p| = 97044480: 118 candidates of G/O_p
-#I  FS_RadicalCandidates: 118 candidates (233901 ms)
-#I  FS_RadicalCandidates: |G| = 7860602880, |O_p(G)| = 81, |G/O_p| = 97044480: 118 candidates of G/O_p
-#I  FS_RadicalCandidates: 118 candidates (226738 ms)
-#I  FS_RadicalCandidates: |G| = 7860602880, |O_p(G)| = 81, |G/O_p| = 97044480: 118 candidates of G/O_p
-#I  FS_RadicalCandidates: 118 candidates (289387 ms)
-#I  FS_RadicalCandidates: |G| = 7860602880, |O_p(G)| = 81, |G/O_p| = 97044480: 118 candidates of G/O_p
-#I  FS_RadicalCandidates: 118 candidates (239448 ms)
+#I  c9e5.g: the 118 candidates in G6 from the computation for p9.86614 (T6 conjugate, 21555 ms)

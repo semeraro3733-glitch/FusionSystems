@@ -253,8 +253,78 @@ system on $177$ (facts 2, 13 Dec)}.
 $4\,174$; Stage~2: no system on $105$ (facts 2, 13 Dec)}.
 \item Parts~2 and~7: \red{Stage~1a: $345$ of $2\,139$; Stage~1b: $0$ of $345$ (facts 2, 13 Dec)}.
 \end{itemize}
-\red{Apart from the groups isomorphic to $S_1$ and $S_2$, no group has been found so far to support such a
-system (facts intro, 2, 4, 14 Dec).}  \red{??: the groups with such systems, and their numbers.}
+% Facts 4a (14 December 2026) [final]: S_3 = p9.89817 (validation/p9_89817/notes.md; rerun.out, exotic.out,
+% invariants.out) and S_4, ..., S_22 = helper B's groups p9.86064, 86070, 86074, 86076, 86078, 86079, 86235, 86247,
+% 86250, 86252, 86254, 86256, 86257, 86258, 86259, 86654, 86657, 86658, 86661 of unit 142, in this order
+% (validation/p9_6576_sys/notes.md; rerun.out, rerun2.out, rerun3.out, rerun4.out, exotic_<index>.out,
+% invariants.out, invariants3.out, invariants4.out).  For each group Stage 2 with seeds 1 and 2 gives the same descriptions.  The
+% lists of simple groups in the proofs: validation/p9_89817/notes.md, "The argument".  The number of groups is a
+% snapshot: parts 2 and 4-8 are still being computed (facts 2).
+\textit{Groups with systems.}  Besides $S_1$ and $S_2$, the computation has found \red{$20$ (facts 4a, 14 Dec)} groups
+which support saturated fusion systems $\F$ with $O_3(\F)=1$ and $O^3(\F)=\F$.  One of them, $S_3$, is left for the
+parent $\sg(3^7,9109)$ of part~8 and has three such systems.  The other nineteen, $S_4,\dots,S_{22}$, are left for the
+parent $\sg(3^7,6576)$ of part~6; five of them have two systems and fourteen have one, $24$ in all.  For each of these
+groups a second run of Stage~2, with another random seed, gives the same systems.  The groups $S_3,\dots,S_{22}$ are
+directly indecomposable, of class~$3$ and exponent~$9$, with $|Z(S_i)|=9$, $d(S_3)=5$ and $d(S_i)=4$ for $i\ge4$.  Each
+of the $27$ systems has one $\F$-class of essential subgroups, represented by $E\cong3^5$ with $|N_{S_i}(E)|=3^7$, and
+$O^{3'}(\Aut_\F(E))\cong\SL_2(9)$ acts on $E$ as the natural module plus a trivial module.  In the three systems on
+$S_3$ the group $\Out_\F(S_3)$ is $C_8\times C_4$, $C_8\rtimes C_4$ and $C_8\rtimes\Quat(8)$; for $i\ge4$ it is cyclic of
+order~$8$, or semidihedral of order~$16$ for the second system on a group with two.
+
+\begin{Lem}\label{l:simple39}
+Let $L$ be a finite simple group with $|L|_3=3^9$ whose Sylow $3$-subgroups $T$ are non-abelian.  Then $T$ is
+directly decomposable, or $|Z(T)|\in\{3,27\}$, or $T$ has exponent~$81$.
+\end{Lem}
+
+\begin{proof}
+We have $\nu_3(n!)=9$ exactly for $21\le n\le23$, and then $T\cong(C_3\wr C_3)^2\times C_3$.  The sporadic groups with
+$|L|_3=3^9$ are $\Co_1$ and $\mathrm{Fi}_{22}$; a Sylow $3$-subgroup of $\mathrm{Fi}_{22}$ is one of $\Omega_7(3)$ and
+one of $\Co_1$ is one of $\PSp_6(3)$, and $|Z(T)|=3$ for both.  If $L$ is of Lie type in characteristic~$3$ over the
+field of $3^a$ elements, then $|L|_3=3^{aN}$, where $N$ is the number of positive roots, or $|L|_3=3^{3a}$ for
+$L={}^2G_2(3^a)$.  This gives $\PSL_2(3^9)$, with abelian Sylow $3$-subgroups, $\PSL_3(27)$, $\PSU_3(27)$ and
+${}^2G_2(27)$, with $|Z(T)|=27$, and $\PSp_6(3)$ and $\Omega_7(3)$, with $|Z(T)|=3$.  Let $L$ be of Lie type in
+characteristic prime to~$3$, over the field of $q$ elements.  If $L$ is classical, its Sylow $3$-subgroups of
+order~$3^9$ are isomorphic to $(C_3\wr C_3)^2\times C_3$ or to $(C_9\wr C_3)\times C_9$ \cite{Weir1955}.  Among the
+exceptional groups, the order formulas give $|L|_3=3^9$ only for $E_6(q)$ with $\nu_3(q-1)=1$, ${}^2E_6(q)$ with
+$\nu_3(q+1)=1$, $G_2(q)$ with $\nu_3(q^2-1)=4$ and ${}^2F_4(q)$ with $\nu_3(q+1)=4$.  In the first two cases $T$ is
+isomorphic to a Sylow $3$-subgroup of ${}^2E_6(2)$ \cite{BMO2012}, and so to one of $\mathrm{Fi}_{22}$, a subgroup of
+${}^2E_6(2)$ of index prime to~$3$; in the last two, $T$ contains $C_{81}\times C_{81}$.
+\end{proof}
+
+% The strongly closed subgroups: validation/p9_89817/exotic.out (S_3: T_1 of order 3^8, indecomposable, class 3;
+% N_S(E) = 3 x SmallGroup(729,469), exponent 3; T_3 = SmallGroup(729,469)) and validation/p9_6576_sys/exotic_<index>.out
+% (S_4, ..., S_22: only N_S(E) = 3 x SmallGroup(729,469), "IdGroup of the direct factors of order <= 3^6:
+% [ [ 729, 469 ], [ 3, 1 ] ]").  SmallGroup(729,469) is the Sylow 3-subgroup of PSL_3(9) and of PSU_3(9) (IdGroup of the
+% Sylow 3-subgroups of SL(3,9) and SU(3,9)).
+\begin{Prop}\label{p:3^9S3}
+Every saturated fusion system $\F$ with $O_3(\F)=1$ and $O^3(\F)=\F$ on one of $S_3,\dots,S_{22}$ is exotic.
+\end{Prop}
+
+\begin{proof}
+Let $\F$ be such a system on $S=S_i$, with essential subgroup $E$, and let $X=\sg(3^6,469)$, a Sylow $3$-subgroup of
+$\PSL_3(9)$ and of $\PSU_3(9)$.  By computation, $N_S(E)\cong C_3\times X$ is strongly closed in $\F$, and it is the
+only proper non-trivial strongly closed subgroup of $\F$ for $i\ge4$; for $i=3$ there are two more, a subgroup $T_1$
+of order $3^8$, directly indecomposable and of class~$3$, and a subgroup $T_3\cong X$.  Suppose that $\F=\F_S(G)$ with
+$O_{3'}(G)=1$, and let $E(G)=L_1\times\dots\times L_k$ as in Lemma~\ref{l:exoticbasic}.  Then $S\cap E(G)$ is $S$ or one
+of these subgroups, $S\cap E(G)=\prod_j(S\cap L_j)$, and $S/(S\cap E(G))$ embeds in $\Out(E(G))$.
+
+If $S\cap E(G)=S$, then $k=1$ as $S$ is indecomposable, and $L_1$ has a Sylow $3$-subgroup isomorphic to $S$, which is
+impossible by Lemma~\ref{l:simple39}: $S$ is indecomposable, $|Z(S)|=9$, and $S$ has exponent~$9$.  If $S\cap
+E(G)=T_1$, then $k=1$, and $L_1\cong\PSp_4(9)$ by Proposition~\ref{p:simple}; as $\Out(\PSp_4(9))$ is a $2$-group,
+$S\le L_1$, a contradiction.  If $S\cap E(G)=T_3$, then $k=1$, and $L_1$ has a non-abelian Sylow $3$-subgroup of
+order~$3^6$ and exponent~$3$, so that $L_1\cong\PSL_3(9)$ or $\PSU_3(9)$ (Section~\ref{s:3^8}); but $|S:T_3|=27$, and
+$\Out(L_1)$ is a $2$-group.
+
+Let $S\cap E(G)=N_S(E)\cong C_3\times X$.  No simple group $L$ with $|L|_3=3^7$ has a non-abelian Sylow $3$-subgroup of
+exponent~$3$: these groups are $\Suz$, $\Co_3$, $\Ly$, $\PSL_2(3^7)$ and groups of Lie type in characteristic prime
+to~$3$, and the Sylow $3$-subgroups of the first three and of the last ones contain elements of order~$9$.  So $k=2$, and
+by the Krull--Schmidt theorem we may take $|L_1|_3=3$ and $S\cap L_2\cong X$, so that $L_2\cong\PSL_3(9)$ or
+$\PSU_3(9)$.  Then $L_1\not\cong L_2$, so $S$ normalizes $L_1$ and $L_2$, and $S/N_S(E)$, of order~$9$, embeds in
+$\Out(L_1)\times\Out(L_2)$.  But $\Out(L_2)$ is a $2$-group, and $3\nmid|\Out(L_1)|$: a field automorphism of order~$3$
+of a group of Lie type in characteristic prime to $3$ over the field of $r^3$ elements forces $|L_1|_3\ge9$, as
+$\nu_3(r^6-1)\ge2$, and $\Out(L_1)$ is a $2$-group if $L_1$ is alternating or sporadic.  This contradiction shows
+that $\F$ is exotic.
+\end{proof}
 % TODO at the end of the campaign: replace every \red{}; add the groups with systems to Theorem Thmp^9
 % (results39_draft.tex) and Table t:3^9groups (parents39_draft.tex); update the scope sentence and the paragraph on
 % the computation in intro39_draft.tex; add this file to build_addendum.py in place of scope39_draft.tex.

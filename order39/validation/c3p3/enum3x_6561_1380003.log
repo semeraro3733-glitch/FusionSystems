@@ -1,0 +1,3 @@
+6561#1380003: m = 17, n = 5, F = 12, KER3 = 1, K3P = 1, 9 nodes, expected 2048 orbits
+6561#1380003 nodes 1..9: orbits 2048, points mod T 168399, aut3 1226, trivial on Z (not aut3) 300; tested 2048 (aut3 1226): complete in tier 1 2010, residual 38 (aut3 0), 122.6 distinct candidates per U (48.7 repeats), 87.7 us per U; reasons Udrop 85238 Ucert 73728 kPhi 13786 verb 393 Mov1 917 X1i 22 X1ia 231 GCo 65237 X2c 133 X2d 49 X2m 267 kO1F 7825 kQ 2844 X1F 268 res 72 (0.2 s)
+COUNT OK: all 9 nodes, 2048 orbits, expected 2048
