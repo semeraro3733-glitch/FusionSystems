@@ -1,1 +1,10 @@
 # p3.20825 start 19:32:43 worker w1, 1 Borel subgroups in the checkpoint, TL 10800
+# p3.20825 end 19:46:18 rc=0, 16 Borel subgroups in the checkpoint
+# p3.20825 result: p3.20825;0;560978;
+# p3.20829 start 19:46:18 worker w1, 16 Borel subgroups in the checkpoint, TL 10800
+# p3.20829 end 20:00:10 rc=0, 67 Borel subgroups in the checkpoint
+# p3.20829 result: p3.20829;0;674612;
+# p3.20833 start 20:00:10 worker w1, 2 Borel subgroups in the checkpoint, TL 10800
+# p3.20833 end 20:21:18 rc=0, 130 Borel subgroups in the checkpoint
+# p3.20833 result: p3.20833;0;1237579;
+# p3.20218 start 20:21:18 worker w1, 705 Borel subgroups in the checkpoint, TL 10800

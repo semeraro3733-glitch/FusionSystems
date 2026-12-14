@@ -1,4 +1,4 @@
-# Invariants of p9.118929 = S_31 (parent 2187#9107, 75 systems; the local p9 loop, resumed 14:46 UTC and finished 15:44 UTC
+# Invariants of p9.118929 = S_32 (parent 2187#9107, 75 systems; the local p9 loop, resumed 14:46 UTC and finished 15:44 UTC
 # 14 December 2026) and, for comparison, of S_27 = p9.118932, for the tables of Theorem Thmp^9 and t:3^9groups, by
 # ../systems_invariants/invariants_fast.g (checked against the reference values in
 # ../systems_invariants/invariants_fast_check.out), as ../p9_118932_sys/invariants_fast.g.  The codes are read from

@@ -278,3 +278,6 @@ r3c3.367883;rc=0;
 p3.20223;rc=124;stopped with the Stage 1b+2 batch after 3600 s, 1342 of 1816 Borel subgroups in the checkpoint; continued by validation/p3_20223/resume.g
 p3.23883;rc=0;Stage 2 at helper B (p3h job: loop with BATCH=0 W2=1 TLIMIT=21600 MEM2=4g from 19:06 UTC 14 Dec, with checkpoints); the result comes in B's final p3h block
 p3.20825;rc=124;Stage 2 not ended inside a Stage 1b+2 batch of the local p3 loop (3600 s), 1 Borel subgroups in the checkpoint; continued by validation/p3_stage2/queue.sh (scripts/stage2_wq.g, -o 6g)
+p3.20829;rc=124;Stage 2 not ended inside a Stage 1b+2 batch of the local p3 loop (3600 s), 16 Borel subgroups in the checkpoint; continued by validation/p3_stage2/queue.sh (scripts/stage2_wq.g, -o 6g)
+p3.20833;rc=124;Stage 2 not ended inside a Stage 1b+2 batch of the local p3 loop (3600 s), 2 Borel subgroups in the checkpoint; continued by validation/p3_stage2/queue.sh (scripts/stage2_wq.g, -o 6g)
+p3.20218;rc=124;Stage 2 not ended inside a Stage 1b+2 batch of the local p3 loop (3600 s), 705 Borel subgroups in the checkpoint; continued by validation/p3_stage2/queue.sh (scripts/stage2_wq.g, -o 6g)
