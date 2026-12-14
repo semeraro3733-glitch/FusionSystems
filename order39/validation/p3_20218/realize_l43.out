@@ -1,0 +1,96 @@
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/scripts/reduce.g:224
+    if IsBound( FS38_NO_A6_EXTRA ) and FS38_NO_A6_EXTRA = true then return; fi;
+                                       ^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/scripts/layer_closures.g:100
+    if IsBound( FS39_LAYER_FLAGLIFT ) and FS39_LAYER_FLAGLIFT = true and IsBound( FS39_FlagLift ) then
+                                          ^^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/scripts/layer_closures.g:101
+        cls := FS39_FlagLift( Mbar, R, nat, Kbars, tb );
+               ^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/scripts/r3a_rule.g:86
+        r := FS39_CheapPlain( S );
+             ^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/scripts/tables27.g:172
+    if ( not IsBound( FS39_USE_TRANSV32S ) or FS39_USE_TRANSV32S ) and FS39_Transvection32SectionExcluded( S, P ) then return []; fi;
+                                              ^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/scripts/tables27.g:175
+    if ( not IsBound( FS39_USE_QUADC9 ) or FS39_USE_QUADC9 ) and FS39_QuadraticC9Excluded( S, P ) then return []; fi;
+                                           ^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/scripts/stage2.g:126
+        if not IsBound( FS39_ProtoRecords ) or not IsList( FS39_ProtoRecords ) then FS39_ProtoRecords := []; fi;
+                                                           ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/scripts/stage2.g:126
+        if not IsBound( FS39_ProtoRecords ) or not IsList( FS39_ProtoRecords ) then FS39_ProtoRecords := []; fi;
+                                                                                    ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/scripts/stage2.g:127
+        Add( FS39_ProtoRecords, r );
+             ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/scripts/stage2.g:345
+    FS39_PECRecord := []; FS39_ProtoRecord := fail; FS39_ProtoRecords := [];
+                                                    ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/scripts/stage2.g:361
+               and ForAny( FS39_PECRecord, x -> x.incomplete ) and IsList( FS39_ProtoRecords ) then
+                                                                           ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/scripts/stage2.g:362
+                pr := First( Reversed( FS39_ProtoRecords ), r -> Length( r.autreps ) = Length( FS39_PECRecord ) and
+                                       ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/scripts/stage2.g:397
+            FS39_PECRecord := []; FS39_ProtoRecord := fail; FS39_ProtoRecords := [];
+                                                            ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/scripts/stage2.g:480
+    if IsBound( FS39_ProtoRecords ) and IsList( FS39_ProtoRecords ) then
+                                                ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/scripts/stage2.g:481
+        FS39_ProtoRecord := First( Reversed( FS39_ProtoRecords ), r -> Length( r.autreps ) = Length( pec ) and
+                                             ^^^^^^^^^^^^^^^^^
+#X SmallGroup(729,307): 10 systems
+#X  #1: |Out_F(S)| = 4 (C2 x C2); essentials: 3^5 (|Z|=9, cl 2, exp 3) #37 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; 3^5 (|Z|=9, cl 2, exp 3) #37 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; 3^5 (|Z|=3, cl 2, exp 3) #65 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]
+#X  #2: |Out_F(S)| = 8 (C4 x C2); essentials: 3^5 (|Z|=9, cl 2, exp 3) #37 [2 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; 3^5 (|Z|=3, cl 2, exp 3) #65 [1 S-class(es), N:E=3, Out_F(E) = (((C4 x C2) : C2) : C3) : C2 of order 96]
+#X  #3: |Out_F(S)| = 8 (C4 x C2); essentials: 3^5 (|Z|=9, cl 2, exp 3) #37 [2 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; 3^5 (|Z|=3, cl 2, exp 3) #65 [1 S-class(es), N:E=3, Out_F(E) = SL(2,5) : C2 of order 240]
+#X  #4: |Out_F(S)| = 8 (C2 x C2 x C2); essentials: 3^5 (|Z|=9, cl 2, exp 3) #37 [1 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]; 3^5 (|Z|=9, cl 2, exp 3) #37 [1 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]; 3^5 (|Z|=3, cl 2, exp 3) #65 [1 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]
+#X  #5: |Out_F(S)| = 8 (C2 x C2 x C2); essentials: 3^5 (|Z|=9, cl 2, exp 3) #37 [2 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; 3^5 (|Z|=3, cl 2, exp 3) #65 [1 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]
+#X  #6: |Out_F(S)| = 8 (C2 x C2 x C2); essentials: 3^5 (|Z|=9, cl 2, exp 3) #37 [2 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; 3^5 (|Z|=3, cl 2, exp 3) #65 [1 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]
+#X  #7: |Out_F(S)| = 8 (C2 x C2 x C2); essentials: 3^5 (|Z|=9, cl 2, exp 3) #37 [2 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; 3^5 (|Z|=3, cl 2, exp 3) #65 [1 S-class(es), N:E=3, Out_F(E) = ((Q8 x Q8) : C3) : C2 of order 384]
+#X  #8: |Out_F(S)| = 16 (C2 x D8); essentials: 3^5 (|Z|=9, cl 2, exp 3) #37 [2 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]; 3^5 (|Z|=3, cl 2, exp 3) #65 [1 S-class(es), N:E=3, Out_F(E) = (((C2 x Q8) : C2) : C3) : C2 of order 192]
+#X  #9: |Out_F(S)| = 16 (C2 x D8); essentials: 3^5 (|Z|=9, cl 2, exp 3) #37 [2 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]; 3^5 (|Z|=3, cl 2, exp 3) #65 [1 S-class(es), N:E=3, Out_F(E) = SL(2,5) : (C2 x C2) of order 480]
+#X  #10: |Out_F(S)| = 16 (C2 x D8); essentials: 3^5 (|Z|=9, cl 2, exp 3) #37 [2 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]; 3^5 (|Z|=3, cl 2, exp 3) #65 [1 S-class(es), N:E=3, Out_F(E) = (((C2 . ((C2 x C2 x C2) : C4) = (C4 x C2) . (C4 x C2)) : C2) : C3) : C2 of order 768]
+#L PSL(4,3): 40 points, order 6065280, Sylow 3-subgroup IdGroup [ 729, 307 ]
+#L Aut(PSL(4,3)): order 24261120 = 4 |L|, degree 130 (177 ms)
+#L Out(L) = C2 x C2
+Syntax warning: Unbound global variable in validation/p3_20218/realize_l43.g:70
+           List( inv, c -> Size( Centralizer( G, Representative( c ) ) ) ), "\n" );
+                                              ^
+Syntax warning: Unbound global variable in validation/p3_20218/realize_l43.g:77
+    ks := Filtered( [ 1 .. Length( sysQ ) ], k -> FS_IsomorphismFusionSystemsSameS( G1, sysQ[k] ) <> fail );
+                                                                                    ^^
+#G L.1 (index 1): 29 classes; outer involution classes with centralizer orders [  ]
+#G  4 S-classes of proto-essential subgroups, 3 of them essential in F_S(G) (1163 ms)
+#G  O_3(F) = 1: true, O^3(F) = F: true; |Out_F(S)| = 4 (C2 x C2); essentials: 3^5 (|Z|=3, cl 2, exp 3) #65 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; 3^5 (|Z|=9, cl 2, exp 3) #37 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; 3^5 (|Z|=9, cl 2, exp 3) #37 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]
+#G  F_S(L.1) is isomorphic to the systems [ 1 ] of AllFusionSystems( SmallGroup(729,307) ) (2371 ms in all)
+#G L.C2 (index 2): 49 classes; outer involution classes with centralizer orders [ 103680, 103680, 1152 ]
+#G  4 S-classes of proto-essential subgroups, 3 of them essential in F_S(G) (1209 ms)
+#G  O_3(F) = 1: true, O^3(F) = F: true; |Out_F(S)| = 8 (C2 x C2 x C2); essentials: 3^5 (|Z|=3, cl 2, exp 3) #65 [1 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]; 3^5 (|Z|=9, cl 2, exp 3) #37 [2 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]
+#G  F_S(L.C2) is isomorphic to the systems [ 5 ] of AllFusionSystems( SmallGroup(729,307) ) (3200 ms in all)
+#G L.C2 (index 2): 43 classes; outer involution classes with centralizer orders [ 11232 ]
+#G  4 S-classes of proto-essential subgroups, 3 of them essential in F_S(G) (1353 ms)
+#G  O_3(F) = 1: true, O^3(F) = F: true; |Out_F(S)| = 8 (C2 x C2 x C2); essentials: 3^5 (|Z|=3, cl 2, exp 3) #65 [1 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]; 3^5 (|Z|=9, cl 2, exp 3) #37 [1 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]; 3^5 (|Z|=9, cl 2, exp 3) #37 [1 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]
+#G  F_S(L.C2) is isomorphic to the systems [ 4 ] of AllFusionSystems( SmallGroup(729,307) ) (2463 ms in all)
+#G L.C2 (index 2): 34 classes; outer involution classes with centralizer orders [ 1440 ]
+#G  4 S-classes of proto-essential subgroups, 3 of them essential in F_S(G) (1179 ms)
+#G  O_3(F) = 1: true, O^3(F) = F: true; |Out_F(S)| = 8 (C4 x C2); essentials: 3^5 (|Z|=3, cl 2, exp 3) #65 [1 S-class(es), N:E=3, Out_F(E) = (((C4 x C2) : C2) : C3) : C2 of order 96]; 3^5 (|Z|=9, cl 2, exp 3) #37 [2 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]
+#G  F_S(L.C2) is isomorphic to the systems [ 2 ] of AllFusionSystems( SmallGroup(729,307) ) (2261 ms in all)
+#G L.C2 x C2 (index 4): 56 classes; outer involution classes with centralizer orders [ 103680, 22464, 2304, 2880 ]
+#G  4 S-classes of proto-essential subgroups, 3 of them essential in F_S(G) (1156 ms)
+#G  O_3(F) = 1: true, O^3(F) = F: true; |Out_F(S)| = 16 (C2 x D8); essentials: 3^5 (|Z|=3, cl 2, exp 3) #65 [1 S-class(es), N:E=3, Out_F(E) = ((C2 x SL(2,3)) : C2) : C2 of order 192]; 3^5 (|Z|=9, cl 2, exp 3) #37 [2 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]
+#G  F_S(L.C2 x C2) is isomorphic to the systems [ 8 ] of AllFusionSystems( SmallGroup(729,307) ) (3201 ms in all)
+Syntax warning: Unbound global variable in validation/p3_20218/realize_l43.g:88
+           SizesCentralizers( tbl ){ Filtered( [ 1 .. Length( ord ) ], i -> ord[i] = 2 and not i in fus ) }, "\n" );
+                                                                            ^^^
+Syntax warning: Unbound global variable in validation/p3_20218/realize_l43.g:88
+           SizesCentralizers( tbl ){ Filtered( [ 1 .. Length( ord ) ], i -> ord[i] = 2 and not i in fus ) }, "\n" );
+                                                                                                    ^^^
+#T L4(3).2_1: 43 classes; outer involution centralizer orders [ 11232 ]
+#T L4(3).2_2: 49 classes; outer involution centralizer orders [ 103680, 103680, 1152 ]
+#T L4(3).2_3: 34 classes; outer involution centralizer orders [ 1440 ]
+#T L4(3).2^2: 56 classes (no stored class fusion from L4(3))
+#DONE

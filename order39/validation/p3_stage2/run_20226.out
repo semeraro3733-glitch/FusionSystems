@@ -89,3 +89,9 @@ tingStatus( out, false );
 #I  4 Aut(S)-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 2187 ] (4257 ms)
 #I  FS39_FlagClosures: |Out(P)| = 2448880128, |O_3| = 531441, layers of dimensions [ 4, 1 ], |Out(P)/O_3| = 4608: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (198 ms)
 #I  proto-essential of order 6561: 2 classes of automizer candidates (4732 ms)
+#I  outdata_smaller.g: Out(P) through a representation of degree 2187 instead of 4608 (|Out(P)| = 3759701989635072)
+#I  FS38_LayerClosures: the layer action is not the full product GL(3,3) x GL(3,3) (layer_matrix.g, without Out(P)/O_3)
+#I  FS39_FlagClosures: table closures checked against the descent: the same 4 closures of orders [ 3, 12, 39, 39 ]
+Error, reached the pre-set memory limit
+(change it with the -o command line option)
+Error, reached the pre-set memory limit (setup of stage2.g, U-test attempt)

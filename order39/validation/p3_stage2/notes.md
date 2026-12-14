@@ -46,7 +46,24 @@ helper B (`data/helpers/p3_batches.md`).
 - `list1.txt` holds the 17 groups.  The order is: first those with few Borel subgroups left, then the setups, with
   the two memory cases last.
 - Worker w1 started at 19:32 UTC (`queue_w1.log`); the output of each run is in `run_<ID>.out`.
+- The Stage 1b worker ended at 20:43 UTC.  The part files were then merged by hand into `data/stage1b/p3.txt`
+  (3695 local lines, 259 of them survivors; no conflicting lines), and Stage 1b of family p3 is finished.
+- One more group had stopped in its Stage 2 setup inside the worker's last batch: p3.21452.  Its log ends after
+  `e34.g` (10 candidates, 5 left by `pattern32.g`, 2 by `e34.g`), with no checkpoint.
+- `list2.txt` is `list1.txt` with 21452 inserted after 20231.  Worker w2 started on it at 20:45:29 UTC
+  (`queue_w2.log`).  The locks keep it off the groups that w1 has taken or finished.
 
 ## Results
 
-(filled in as the runs end)
+The result lines (`logs/stage2_p3.<ID>_result.log`) and the times of `queue_w1.log`:
+
+| Group | Run (UTC, 14 Dec) | Borel subgroups | Result line |
+|---|---|---|---|
+| p3.20825 | 19:32:43-19:46:18 | 16 | `p3.20825;0;560978;` |
+| p3.20829 | 19:46:18-20:00:10 | 67 | `p3.20829;0;674612;` |
+| p3.20833 | 20:00:10-20:21:18 | 130 | `p3.20833;0;1237579;` |
+
+- p3.20218 (w1, from 20:21:18 UTC, 705 of 1400 Borel subgroups in the checkpoint): the first Borel subgroup of the
+  run, 706, gave a system (741 s; |Out_F(S)| = 16, three essential classes of order 3^8).  So p3.20218 is the second
+  p3 group with systems.  Its parent is 3^8#1379028, as for p3.20223.
+- p3.20226 (w2, from 20:45:29 UTC, 406 of 746 Borel subgroups in the checkpoint): running.
