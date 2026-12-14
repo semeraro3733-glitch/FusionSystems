@@ -349,7 +349,7 @@ Source: `validation/r4c3_425/notes.md`, "Z-movers: the case list behind the filt
   order 4 on M/l, has |<phi, P>|_3 >= 9, then E is not a fully normalized F-essential subgroup."  Proof by Henke's
   theorem (H1), a torus element of SL_2(9) extended to A by receptivity, and |Out_F(A)|_3 = 3.
 
-### 3.7 Routes for the INCOMPLETE groups of p9 and p3 (14 December; snapshot 12:13 UTC)  [changing]
+### 3.7 Routes for the INCOMPLETE groups of p9 and p3 (14 December; snapshot 13:32 UTC)  [changing]
 The package stops ("|G| = 951132948480: too large for the enumeration of automizer candidates", or the memory
 limit) for a few groups of the families p9 and p3.  They are decided here as follows.
 * Lemma C9E5 (`validation/p9_29515/notes.md`, "Lemma C9E5 (the automizer candidates)"; `scripts/c9e5.g`,
@@ -364,9 +364,11 @@ limit) for a few groups of the families p9 and p3.  They are decided here as fol
     p9.29516 (191 548 ms) [class 1]; p9.89873 (199 583 ms), p9.89819 (563 387 ms), p9.89866 (117 873 ms), p9.89880
     (49 478 ms) [class 2, helper A, u145]; p9.86594 (142 574 ms), p9.86604 (49 727 ms), p9.86626 (360 631 ms)
     [class 2, helper B, u142]; p3.6450 (68 691 ms) [class 2, helper C]; p3.6453 (623 012 ms) [class 3, helper C,
-    from the class-3 store: "#P p3.6453: 0 systems, incomplete false, 623012 ms", C's p3 report 5].
-  * Running at the snapshot: class 3: p9.86614 (it computed the class-3 store), then p9.86581 (B, u142); p9.89938,
-    p9.89929, p9.89887 (A, u145).
+    from the class-3 store: "#P p3.6453: 0 systems, incomplete false, 623012 ms", C's p3 report 5]; p9.89938
+    (747 192 ms) [class 3, helper A, u145, from the class-3 store; line "p9.89938 14.12:56 5100 s: #P p9.89938: 0
+    systems, incomplete false, 747192 ms [orbits]"].
+  * Running at the snapshot: class 3: p9.86614 (it computed the class-3 store), then p9.86581 (B, u142); p9.89929
+    (from the class-3 store), then p9.89887 (A, u145).
 * Lemma (automizers of E_1) (`validation/p9_89815/notes.md`; `scripts/e7r4.g`).  "Let V = GF(3)^7 and T <= GL(V)
   elementary abelian of order 9, every t in T# of Jordan type J3 + J3 + J1, and dim C_V(T) = 3.  Let A <= GL(V) have
   T as a Sylow 3-subgroup, a strongly 3-embedded subgroup and O_3(A) = 1, and let K = O^{3'}(A).  Then A leaves
@@ -374,18 +376,32 @@ limit) for a few groups of the families p9 and p3.  They are decided here as fol
   the T-invariant hyperplanes and the GL_6(3) table.
   * p9.89815 (helper A, u145): "#P p9.89815 seed 1: 0 systems, incomplete false, 713907 ms"; "seed 2: 0 systems,
     incomplete false, 675943 ms" (225 candidates for E_1, 497 Borel subgroups).
-  * p9.86633 (helper B, u142): seeds 1 and 2 running at the snapshot (`validation/p9_6576_sys/notes_86633.md`).
+  * p9.86633 (helper B, u142; `validation/p9_6576_sys/notes_86633.md`): the class of order 3^7 satisfies the
+    hypotheses (T = 3^2, "rank(t - 1) = 4 and rank (t - 1)^2 = 2", dim C_E(T) = 3); E/[E, T] has dimension 2, so 4
+    hyperplanes contain [E, T], one orbit under N(T).  "#P p9.86633 seed 1: 0 systems, incomplete false, 1607330 ms"
+    (11:04-12:10 UTC; "#P e7r4: 0 candidates for E1, 1540453 ms", 34 Borel subgroups); line "p9.86633;0;1607330;"
+    sent to B.  Seed 2 (12:10-13:01 UTC): "#P p9.86633 seed 2: 0 systems, incomplete false, 1544225 ms" (0
+    candidates for E1, the same 34 Borel subgroups).
   * p9.89799 (helper A, u145; Stage 2 there ended "p9.89799;0;51049;;INCOMPLETE", |G| = |GL_7(3)|):
     `validation/p9_89799/analyse.out` shows the hypotheses of the lemma ("rank(t-1) 4, rank (t-1)^2 2" for all 8
     elements of T#, "dim C_E(T) = 3"; |Aut(S)| = 12397455648 as in A's Stage 1b line).  Seed 1
     (`validation/p9_89799/stage2_e7r4_seed1.out`, 11:49-12:11 UTC): "#P e7r4: 0 candidates for E1, 420379 ms" (the 13
     hyperplanes containing [V, T] in 2 orbits, 9 + 4), the other classes as in A's run (34 Borel subgroups), "#P
     p9.89799 seed 1: 0 systems, incomplete false, 483992 ms"; line "p9.89799;0;483992;" sent to A at 12:11 UTC.  Seed 2
-    running at the snapshot (`validation/p9_89799/notes.md`).
+    (12:11-12:41 UTC): "#P p9.89799 seed 2: 0 systems, incomplete false, 799086 ms" (0 candidates for E1, the same 34
+    Borel subgroups).  `validation/p9_89799/e7cands.out`: on the 9 hyperplanes of the first orbit every t in T# has
+    type J3 + J3 and the GL_6(3) table has no candidate; on the 4 of the second orbit (type J3 + J2 + J1) the table
+    has 21 candidates, 83 Levi candidates, and none of them lifts to a group containing T ("lifts containing T: 0"
+    each); "#E 0 candidates (446577 ms)" (`validation/p9_89799/notes.md`).
 * Hyperfocal bound for every Borel subgroup (section 3.5; `scripts/hypbound2.g`): p9.30641 (helper A's handover,
   memory limit at 8 GB and at 7 GB in the Borel subgroup with |Out_F(S)| = 1): "H of order 6561 of 19683 (10069 ms):
-  hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped" (`validation/p9_30641/stage2_hb2.log`);
-  the other 15 Borel subgroups running at the snapshot.
+  hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped" (`validation/p9_30641/stage2_hb2.log`).
+  That run spent more than 45 minutes in Borel 2 building the coset actions of 11 closures K that meet Aut_B(P) in
+  no W-conjugate of N_K(T) (FS_ClosureMeetsAutB false; such K give no candidate, since N_A(T) = Aut_B(P) would contain
+  N_K(T)^w); it was stopped at 12:39 UTC.  Rerun `validation/p9_30641/run_hb3.g` (from 12:39 UTC) removes these closures
+  before FS_MaxenoughClosureCandidates (the same filter as `scripts/maxenough_meets.g`): Borel 1 skipped by the bound
+  again, Borel 2 "4 of 26 closures kept", maxenough step 75192 ms, 243 candidates; the other Borel subgroups running
+  at the snapshot.
 * p3.8051 (helper C, u1203; memory limit at 3 GB and 10 GB in the flag lift by elements of the second proto-essential
   class of order 6561, |C| = 3^10): rerun with `FS39_FLAG_CONJ_MAXC := 50000`, so that this lift takes the coset route
   (the two routes were validated against each other on 26 November).  Decided at helper C (run 11:44:54-11:58:25 UTC,

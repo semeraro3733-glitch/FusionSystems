@@ -126,3 +126,20 @@ tingStatus( out, false );
 #DBG   closure 12: |K| = 216, |N_K(T)| = 54, |W : N_W(K)| = 19683, meets Aut_B false (516 ms), RSS 	  434120 kB
 #DBG   closure 13: |K| = 864, |N_K(T)| = 54, |W : N_W(K)| = 177147, meets Aut_B false (1251 ms), RSS 	  435144 kB
 #DBG   closure 14: |K| = 6912, |N_K(T)| = 108, |W : N_W(K)| = 177147, meets Aut_B false (2360 ms), RSS 	  452544 kB
+#DBG   closure 15: |K| = 1728, |N_K(T)| = 108, |W : N_W(K)| = 531441, meets Aut_B false (852 ms), RSS 	  452552 kB
+#DBG   closure 16: |K| = 1728, |N_K(T)| = 108, |W : N_W(K)| = 1594323, meets Aut_B false (1155 ms), RSS 	  456736 kB
+#DBG   closure 17: |K| = 864, |N_K(T)| = 54, |W : N_W(K)| = 177147, meets Aut_B false (1066 ms), RSS 	  466888 kB
+#DBG   closure 18: |K| = 216, |N_K(T)| = 54, |W : N_W(K)| = 531441, meets Aut_B false (844 ms), RSS 	  471496 kB
+#DBG   closure 19: |K| = 1728, |N_K(T)| = 108, |W : N_W(K)| = 531441, meets Aut_B false (1504 ms), RSS 	  482752 kB
+#DBG   closure 20: |K| = 216, |N_K(T)| = 54, |W : N_W(K)| = 531441, meets Aut_B false (841 ms), RSS 	  486344 kB
+#DBG   closure 21: |K| = 2808, |N_K(T)| = 54, |W : N_W(K)| = 354294, meets Aut_B false (973 ms), RSS 	  491976 kB
+#DBG   closure 22: |K| = 22464, |N_K(T)| = 108, |W : N_W(K)| = 354294, meets Aut_B false (1888 ms), RSS 	  497608 kB
+#DBG   closure 23: |K| = 2808, |N_K(T)| = 54, |W : N_W(K)| = 354294, meets Aut_B false (918 ms), RSS 	  503752 kB
+#DBG   closure 24: |K| = 2808, |N_K(T)| = 54, |W : N_W(K)| = 354294, meets Aut_B false (846 ms), RSS 	  509896 kB
+#DBG   closure 25: |K| = 22464, |N_K(T)| = 108, |W : N_W(K)| = 354294, meets Aut_B false (1996 ms), RSS 	  520648 kB
+#DBG   closure 26: |K| = 2808, |N_K(T)| = 54, |W : N_W(K)| = 354294, meets Aut_B false (932 ms), RSS 	  530880 kB
+#DBG maxenough: 4 of 26 closures kept (the others meet Aut_B(P) in no W-conjugate of N_K(T))
+#I  FS_MaxenoughClosureCandidates: 4 closures, 243 candidates with N_A(T) = Aut_B(P)
+#DBG maxenough result: false fail, 75192 ms, RSS 	  750024 kB
+#I    proto-essential of order 6561: 243 compatible automizer candidates (maxenough = true)
+#I  FS_OvergroupRestrictions: 243 restriction groups (overgroups), orders [ [ 24, 243 ] ], |N_{Aut(P)}(T)| = 336980696848773120
