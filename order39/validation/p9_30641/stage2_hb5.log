@@ -4,3 +4,20 @@
 # 3 Aut(S)-classes (3 S-classes) of proto-essential subgroups of orders [ 6561, 6561, 2187 ]
 # 16 Borel subgroups, 8 of them in the checkpoint (setup 134224 ms)
 # hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 26, 9, 6561 ], [ 6561, 4, 1, 1, 1 ], [ 2187, "not maxenough" ] ], |[S, K]| = 2187; H of order 19683 of 19683 (10979 ms)
+# Borel 9/16 (|Out_F(S)| = 4): 0 systems (1862554 ms)
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 26, 4, 729 ], [ 6561, 4, 1, 1, 1 ], [ 2187, "not maxenough" ] ], |[S, K]| = 6561; H of order 19683 of 19683 (171 ms)
+# Borel 10/16 (|Out_F(S)| = 4): 0 systems (4472 ms)
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 26, 4, 729 ], [ 6561, 4, 1, 1, 1 ], [ 2187, "not maxenough" ] ], |[S, K]| = 6561; H of order 19683 of 19683 (159 ms)
+# Borel 11/16 (|Out_F(S)| = 4): 0 systems (4816 ms)
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 26, 4, 729 ], [ 6561, 4, 1, 1, 1 ], [ 2187, "not maxenough" ] ], |[S, K]| = 6561; H of order 19683 of 19683 (162 ms)
+# Borel 12/16 (|Out_F(S)| = 4): 0 systems (7629 ms)
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 26, 4, 729 ], [ 6561, 4, 1, 1, 1 ], [ 2187, "not maxenough" ] ], |[S, K]| = 2187; H of order 19683 of 19683 (184 ms)
+# Borel 13/16 (|Out_F(S)| = 4): 0 systems (4424 ms)
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 26, 9, 6561 ], [ 6561, 4, 1, 1, 1 ], [ 2187, "not maxenough" ] ], |[S, K]| = 6561; H of order 19683 of 19683 (227 ms)
+# Borel 14/16 (|Out_F(S)| = 4): 0 systems (74280 ms)
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 26, 9, 6561 ], [ 6561, 4, 1, 1, 1 ], [ 2187, "not maxenough" ] ], |[S, K]| = 729; H of order 6561 of 19683 (161 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# Borel 15/16 (|Out_F(S)| = 4): 0 systems (161 ms)
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 26, 9, 6561 ], [ 6561, 8, 1, 1, 1 ], [ 2187, "not maxenough" ] ], |[S, K]| = 6561; H of order 19683 of 19683 (517 ms)
+# Borel 16/16 (|Out_F(S)| = 8): 0 systems (9256 ms)
+# 0 fusion systems (3855645 ms); systems rejected only by the complete saturation test in this run: 0
+DONE

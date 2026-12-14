@@ -50,3 +50,10 @@ These groups are Stage 1a survivors of units of this session, not of helper unit
   run 18:41-19:03 UTC from its checkpoint with `scripts/stage2_wq.g`.  So 21 groups of these units are open.
 - **Ingested** at 19:06 UTC on 14 December with `scripts/ingest_raw_results.py`.  It checked the checksums, that every
   ID is a Stage 1b survivor here, and that no result log was here before (all 157 lines are new).
+- **p9.30641 here:** 0 systems, complete, at 19:25 UTC (`validation/p9_30641/run_hb5.g`, resumed from the checkpoint
+  of Borel subgroups 1-8 through `scripts/stage2_wq.g`; `validation/q425_trivial_borel/notes.md`).  Its result log
+  `logs/stage2_p9.30641_result.log` was written here at 19:26 UTC.  So 20 groups of these units are open.
+- **Helper C's p9.42108:** "p9.42108;0;1151691;" (20 bytes with the newline, sha256 `60c4ecabf498c5f9…`),
+  complete, run 19:02-19:22 UTC from scratch with `scripts/stage2_wq.g` at -o 8g (setup 431 s, 5 Borel subgroups,
+  peak RSS 1647 MB).  Its result log was written here at 19:35 UTC with `scripts/ingest_raw_results.py`.  So 19
+  groups of these units are open: p9.30807 here, 16 at A, and p9.41326 and p9.42162 at C.
