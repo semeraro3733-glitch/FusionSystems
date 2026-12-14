@@ -1,5 +1,4 @@
-# the extra A6 candidates of the GL_5(3) and GL_6(3) tables (validation/gl_a6/\
-gla6.g); Tmats as integer matrices
+# the extra A6 candidates of the GL_5(3) and GL_6(3) tables (validation/gl_a6/gla6.g); Tmats as integer matrices
 GLA6_EXTRA := rec( n5 := [ rec(
       Tmats := 
        [ 

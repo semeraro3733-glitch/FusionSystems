@@ -36,6 +36,8 @@
 ##  false) switches it on.  To be read after ../order38/scripts/reduce.g.
 ##
 if not IsBound( FS39_USE_E7R4 ) then FS39_USE_E7R4 := false; fi;
+# progress lines on stdout when true
+if not IsBound( FS39_E7R4_VERBOSE ) then FS39_E7R4_VERBOSE := false; fi;
 FS39_E7R4Diag := rec();
 
 # block diagonal diag( a, l ) for a 6 x 6 matrix a and a scalar l
@@ -110,6 +112,7 @@ FS39_E7R4CandidateMatrices := function( tgens )
         if ForAny( Tp, m -> ForAny( [ 1 .. 6 ], i -> m[i][7] <> Zero( F3 ) ) ) then Error( "e7r4: H is not T-invariant" ); fi;
         THg := List( Tp, m -> m{[ 1 .. 6 ]}{[ 1 .. 6 ]} );
         tab := FS39_E7R4TableCandidates( THg );
+        if FS39_E7R4_VERBOSE then Print( "#e7r4 hyperplane ", coeffs, " c in C_V(T): ", zc <> fail, ", table candidates ", Length( tab[1] ), " (", Runtime() - t0, " ms)\n" ); fi;
         Add( diagH, [ coeffs, zc <> fail, Length( tab[1] ), List( Filtered( AsList( Group( THg ) ), x -> not IsOne( x ) ), FS38_JordanSig ) ] );
         if Length( tab[1] ) = 0 then continue; fi;
         levis := Concatenation( List( tab[1], FS39_E7R4LeviCandidates ) );
@@ -131,6 +134,7 @@ FS39_E7R4CandidateMatrices := function( tgens )
             od;
             U := Group( Ugens );
             NH := Normalizer( GL( 6, 3 ), Group( THg ) );
+            if FS39_E7R4_VERBOSE then Print( "#e7r4   N_GL6(T) of order ", Size( NH ), " (", Runtime() - t0, " ms)\n" ); fi;
             Abig := Group( Concatenation( Ugens, List( GeneratorsOfGroup( NH ), n -> FS39_E7R4Block( n, one ) ),
                                           [ FS39_E7R4Block( IdentityMat( 6, F3 ), -one ) ] ) );
             Tpg := Group( Tp );
@@ -140,9 +144,11 @@ FS39_E7R4CandidateMatrices := function( tgens )
             tr := RightTransversal( Abig, ClosureGroup( CA, U ) );
             aj := List( tr, a -> a );
             reps := List( aj, a -> Tpg^a );
+            if FS39_E7R4_VERBOSE then Print( "#e7r4   transversal ", Length( aj ), ", ", Length( levis ), " Levi candidates (", Runtime() - t0, " ms)\n" ); fi;
             for Ag in levis do
                 OK := ClosureGroup( U, Group( Ag ) );
                 comps := ComplementClassesRepresentatives( OK, U );
+                if FS39_E7R4_VERBOSE then Print( "#e7r4     Levi candidate of order ", Size( Group( Ag ) ), ": ", Length( comps ), " complement classes (", Runtime() - t0, " ms)\n" ); fi;
                 for Kc in comps do
                     TK := Intersection( Kc, UT );
                     if Size( TK ) <> 9 then Error( "e7r4: no Sylow subgroup of the complement over Tbar" ); fi;
