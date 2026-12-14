@@ -112,6 +112,12 @@ The result lines (`logs/stage2_p3.<ID>_result.log`) and the times of `queue_w1.l
   |Z(S)| > the sum of the bounds c over the S-classes of proto-essential subgroups"): `p3.6165;0;31066;` (0 systems,
   complete).  The line `Error, FS39_UTEST_OK` of `run_6165.out` is the signal by which the U-test stops the setup
   (`scripts/stage2.g`), not a failure.  w1 then started p3.20827 at 23:22:00 UTC.
+- p3.20827 (w1, 23:22:00-23:31:24 UTC): 16 Borel subgroups, `p3.20827;0;455190;` (0 systems, complete).  w1 then
+  started p3.18009 at 23:31:24 UTC.
+- p3.18001 (w3, `-o 10g`, 23:08:09-23:34:43 UTC): the setup gave the answer (the class of order 2187 has no automizer
+  candidates, the other one leaves no Borel subgroup): `p3.18001;0;1400890;` (0 systems, complete).  w3 then started
+  p3.5988 at 23:34:43 UTC.  p3.5997, the last group of `list_l4.txt`, went to helper B (below), so these four
+  lanes end with p3.20218 (w4), p3.20230 (w2), p3.18009 (w1) and p3.5988 (w3).
 
 ## Share of helper B (14 December, 21:20 UTC)
 
@@ -132,3 +138,7 @@ provenance note.  Provenance of B's lines: `data/helpers/p3_batches.md`.
   without the U-test, in the computation of Out(P) for a proto-essential subgroup of order 2187 (|Out(P)| =
   2^10 3^24 13).  No checkpoint.  At 21:49 UTC B was asked to run it again at `-o 12g` in a lane b3 after lane b1
   (`list_b3.txt`: 21759, then 21840 if that one also fails in b1).
+- p3.21452: k = 0 (B, lane b2 with `run_wq.g`, 21:45:53-23:33:00 UTC; the U-test decided it after the long
+  LayerClosures step, as for p3.23883, so there is no checkpoint; recorded 23:37 UTC).
+- p3.5997: given to B at 23:30 UTC (lane b4, `list_b4.txt`, `run_wq.g`, `-o 6g`, TL 21600; from scratch, as B has no
+  checkpoint of it).  B started it at 23:32:48 UTC; the lock `work/p3/s2lock_5997` was made here, so that w3 skips it.

@@ -1,0 +1,72 @@
+== 1. reference run
+#P p9.86661: 2 systems, incomplete false, 9629 ms (this run 9630 ms)
+#P   |Out_F(S)| = 8 (C8); essentials: 3^5 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) of order 720]
+#P   |Out_F(S)| = 16 (QD16); essentials: 3^5 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) : C2 of order 1440]
+#P DONE
+== 2. part A (1-6) and part B (7-10)
+#PART p9.86661 part A: Borel subgroups [ 1 .. 6 ]
+#PART H 10 10944: 10 Borel subgroups; this part has 6 of them (0 already in its checkpoint)
+#PART p9.86661 part A: 0 systems in its Borel subgroups, incomplete false, 5528 ms (this run 5528 ms)
+#PART DONE
+#PART p9.86661 part B: Borel subgroups [ 7 .. 10 ]
+#PART H 10 10944: 10 Borel subgroups; this part has 4 of them (0 already in its checkpoint)
+#PART p9.86661 part B: 2 systems in its Borel subgroups, incomplete false, 9722 ms (this run 9723 ms)
+#PART   |Out_F(S)| = 8 (C8); essentials: 3^5 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) of order 720]
+#PART   |Out_F(S)| = 16 (QD16); essentials: 3^5 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) : C2 of order 1440]
+#PART DONE
+validation/borel_split/test_86661/stage2_p9.86661_partA.log:# 10 Borel subgroups, 4 of them in the checkpoint (setup 5319 ms)
+validation/borel_split/test_86661/stage2_p9.86661_partA.log:# Borel 1/10 (|Out_F(S)| = 1): 0 systems (2 ms)
+validation/borel_split/test_86661/stage2_p9.86661_partA.log:# Borel 2/10 (|Out_F(S)| = 2): 0 systems (133 ms)
+validation/borel_split/test_86661/stage2_p9.86661_partA.log:# Borel 3/10 (|Out_F(S)| = 2): 0 systems (1 ms)
+validation/borel_split/test_86661/stage2_p9.86661_partA.log:# Borel 4/10 (|Out_F(S)| = 4): 0 systems (28 ms)
+validation/borel_split/test_86661/stage2_p9.86661_partA.log:# Borel 5/10 (|Out_F(S)| = 4): 0 systems (19 ms)
+validation/borel_split/test_86661/stage2_p9.86661_partA.log:# Borel 6/10 (|Out_F(S)| = 4): 0 systems (26 ms)
+validation/borel_split/test_86661/stage2_p9.86661_partB.log:# 10 Borel subgroups, 6 of them in the checkpoint (setup 5243 ms)
+validation/borel_split/test_86661/stage2_p9.86661_partB.log:# Borel 7/10 (|Out_F(S)| = 8): 0 systems (165 ms)
+validation/borel_split/test_86661/stage2_p9.86661_partB.log:# Borel 8/10 (|Out_F(S)| = 8): 1 systems (3422 ms)
+validation/borel_split/test_86661/stage2_p9.86661_partB.log:# Borel 9/10 (|Out_F(S)| = 8): 0 systems (62 ms)
+validation/borel_split/test_86661/stage2_p9.86661_partB.log:# Borel 10/10 (|Out_F(S)| = 16): 1 systems (830 ms)
+== 3. merge A + B, normal run from the union
+validation/borel_split/test_86661/stage2_p9.86661_partA_ckpt.txt: H 10 10944, 6 blocks (1-6), 0 systems
+validation/borel_split/test_86661/stage2_p9.86661_partB_ckpt.txt: H 10 10944, 4 blocks (7-10), 2 systems
+validation/borel_split/test_86661/stage2_p9.86661_partB_keys.txt: the same 10 keys as validation/borel_split/test_86661/stage2_p9.86661_partA_keys.txt
+union: 10 of 10 Borel subgroups, 2 systems; with systems: 8 (1), 10 (1); incomplete: none
+missing: none
+time in the union: 0.0 h
+wrote validation/borel_split/test_86661/full/stage2_p9.86661_ckpt.txt: 10 blocks, 2590 bytes
+#P p9.86661: 2 systems, incomplete false, 9941 ms (this run 5253 ms)
+#P   |Out_F(S)| = 8 (C8); essentials: 3^5 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) of order 720]
+#P   |Out_F(S)| = 16 (QD16); essentials: 3^5 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) : C2 of order 1440]
+#P DONE
+# 10 Borel subgroups, 10 of them in the checkpoint (setup 5253 ms)
+== 4. main with Borels 1-3 (from ref) + part B, normal run
+validation/borel_split/test_86661/mixed/stage2_p9.86661_ckpt.txt: H 10 10944, 3 blocks (1-3), 0 systems
+validation/borel_split/test_86661/stage2_p9.86661_partB_ckpt.txt: H 10 10944, 4 blocks (7-10), 2 systems
+union: 7 of 10 Borel subgroups, 2 systems; with systems: 8 (1), 10 (1); incomplete: none
+missing: 4-6
+time in the union: 0.0 h
+copied validation/borel_split/test_86661/mixed/stage2_p9.86661_ckpt.txt to validation/borel_split/test_86661/mixed/stage2_p9.86661_ckpt.txt.bak.20261214T234429Z
+wrote validation/borel_split/test_86661/mixed/stage2_p9.86661_ckpt.txt: 7 blocks, 2531 bytes
+#P p9.86661: 2 systems, incomplete false, 10131 ms (this run 5514 ms)
+#P   |Out_F(S)| = 8 (C8); essentials: 3^5 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) of order 720]
+#P   |Out_F(S)| = 16 (QD16); essentials: 3^5 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) : C2 of order 1440]
+#P DONE
+# 10 Borel subgroups, 7 of them in the checkpoint (setup 5327 ms)
+# Borel 4/10 (|Out_F(S)| = 4): 0 systems (143 ms)
+# Borel 5/10 (|Out_F(S)| = 4): 0 systems (17 ms)
+# Borel 6/10 (|Out_F(S)| = 4): 0 systems (27 ms)
+== 5. part run on a part checkpoint with another header
+#PART p9.86661 part X: Borel subgroups [ 1 .. 2 ]
+#PART ERROR: /home/user/fusionsystems/order39/../order39/validation/borel_split/test_86661/bad/stage2_p9.86661_partX_ckpt.txt has the header H 10 1 (or a block with another key), this run H 10 10944
+exit status of the pipeline's GAP: see above
+H 10 1
+B 1 1 1 0 0 1
+E 1
+== reference vs union vs mixed: descriptions
+b1f5a4fbe10a83a8
+b1f5a4fbe10a83a8
+b1f5a4fbe10a83a8
+e458913e9221ced6
+e458913e9221ced6
+e458913e9221ced6
+== end
