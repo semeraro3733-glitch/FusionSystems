@@ -220,5 +220,13 @@ order 6561 < S and are skipped; the other 8 of Borel subgroups 7-16 need the sea
 checkpoint of Borel subgroups 1-6.  Its bound lines agree with those of the check.
 
 `wquot.g`, in this directory, applies the same lemma inside the package: in FS_SameLayerInvariant and in
-FS_ClosureMeetsAutB, whose closure pairs have the same form, with W the full normalizer h.closureNT.W.  It is
-written but not yet validated or used.
+FS_ClosureMeetsAutB, whose closure pairs have the same form, with W the full normalizer h.closureNT.W.  Its
+validation is complete (`../wquot/notes.md`): Stage 2 from scratch on nine groups with systems gives the recorded
+systems, and all 71 applications of the exact test agree with RepresentativeAction in W.
+
+`wquot2.g`, in this directory, puts the same test before the two calls of RepresentativeAction in
+FS_BorelCompatibleCandidates that wquot.g does not reach (candidates of a proto-essential subgroup that is not
+maxenough, and restriction groups), through a copy of the package function with two added tests
+(`../wquot/check_copy.out`: no other difference).  If T is not normal in the second group, the two are not
+W-conjugate; otherwise the lemma decides.  Its validation (`../wquot/test_wq2.g`) and the rerun of p9.30807 with it
+(`../p9_30807/run_hb5.g`) were started at 16:34-16:42 UTC on 14 December.

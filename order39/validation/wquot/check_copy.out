@@ -1,0 +1,11 @@
+candidates.gi sha256 prefix 9e3a7b8c0c047959
+package function: lines 1719 - 1880 ( 162 lines ); copy: 166 lines
+--- 
++++ 
+@@ -87,0 +88,2 @@
++                    # wquot2.g: the exact test of wquot.g first (T is a normal Sylow p-subgroup of NA)
++                    if FS39_WQ2_Conj( h.closureNT, NA, Y, p ) = false then continue; fi;
+@@ -140,0 +143,2 @@
++                # wquot2.g: the exact test of wquot.g first (T is a normal Sylow p-subgroup of sw and of Aut_B(P))
++                if FS39_WQ2_Conj( h.closureNT, sw, AutB, p ) = false then continue; fi;
+#C lines added 4 , removed 0 , all added lines are the wquot2.g tests: True

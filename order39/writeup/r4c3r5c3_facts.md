@@ -665,7 +665,7 @@ limit) for a few groups of the families p9 and p3.  They are decided here as fol
   `validation/p9_118932_sys/notes.md`): "22 fusion systems (750804 ms)" at 14:36 UTC (`logs/stage2_p9.118932.log`,
   recorded in `logs/stage2_p9.118932_result.log` and `data/systems/p9.118932.g`).  Rebuilt from res9x_2187_9107.txt
   (line 459 = index - 118473), with code equal to the line of u184_codes.txt ("#CODE p9.118932 equal to the line of
-  u184_codes.txt: true"); Stage 2 with seed 2 gives the same number of systems ( + SEED2 + , `rerun.out`)
+  u184_codes.txt: true"); Stage 2 with seed 2 gives the same number of systems ("#P p9.118932 seed 2: 22 systems, incomplete false, 721998 ms", `rerun.out`)
   and the same descriptions, except that StructureDescription names one Out_F(E) of order 1536 differently in the
   two runs; the two groups are isomorphic (`desc_iso.g`, `desc_iso.out`: "Out_F(E) of seed 1 and seed 2 isomorphic:
   true").  In the theorem: S_27 = p9.118932.
@@ -676,7 +676,8 @@ limit) for a few groups of the families p9 and p3.  They are decided here as fol
     subgroup, 3-rank and sectional rank 6 (`invariants_fast.out`).
   * The 22 systems are the 9 x 2 = 18 products C_i x X_j and the 4 diagonal systems (C_i x X_2)_diag of index 2,
     i = 6, ..., 9 (the C_i with a normal subsystem of index 2: C_1 < C_6, C_2 < C_7, C_5 < C_8, C_4 < C_9; X_1 < X_2):
-    each constructed system is isomorphic to exactly one of the 22 found by Stage 2 ( + IDENT + ,
+    each constructed system is isomorphic to exactly one of the 22 found by Stage 2 ("p9.118932: 18 products and 4 diagonal systems among the stored ones; each stored system matched at most once: true;
+    not matched (further): [  ]",
     `ident_118932.g`, `ident_118932.out`; the test is IsomorphismFusionSystems, and for one product the stored
     system has another StructureDescription string for an isomorphic Out_F(E) of order 1536).  Out_F(S) has order 8
     (5 systems), 16 (13) or 32 (4).
