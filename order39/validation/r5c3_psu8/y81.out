@@ -1,0 +1,65 @@
+7 fusion systems on SmallGroup(81,9) with O_3 = 1 = O^3
+Y
+1
+ : |Out_F(S)| = 2 (C2); essentials: 3^2 [1 S-class(es), N:E=3, Out_F(E) = SL(2,\
+3) of order 24]; 3^2 [1 S-class(es), N:E=3, Out_F(E) = SL(2,3) of order 24]; 3\
+^2 [1 S-class(es), N:E=3, Out_F(E) = SL(2,3) of order 24]
+Y
+2
+ : |Out_F(S)| = 2 (C2); essentials: 3^2 [1 S-class(es), N:E=3, Out_F(E) = SL(2,\
+3) of order 24]; 3^2 [1 S-class(es), N:E=3, Out_F(E) = SL(2,3) of order 24]
+Y
+3
+ : |Out_F(S)| = 2 (C2); essentials: 3^2 [1 S-class(es), N:E=3, Out_F(E) = SL(2,\
+3) of order 24]
+Y
+4
+ : |Out_F(S)| = 4 (C2 x C2); essentials: 3^{1+2}_+ [1 S-class(es), N:E=3, Out_F\
+(E) = GL(2,3) of order 48]; 3^2 [2 S-class(es), N:E=3, Out_F(E) = SL(2,3) of o\
+rder 24]
+Y
+5
+ : |Out_F(S)| = 4 (C2 x C2); essentials: 3^2 [1 S-class(es), N:E=3, Out_F(E) = \
+GL(2,3) of order 48]; 3^2 [2 S-class(es), N:E=3, Out_F(E) = SL(2,3) of order 2\
+4]
+Y
+6
+ : |Out_F(S)| = 4 (C2 x C2); essentials: 3^2 [1 S-class(es), N:E=3, Out_F(E) = \
+GL(2,3) of order 48]
+Y
+7
+ : |Out_F(S)| = 4 (C2 x C2); essentials: 3^2 [2 S-class(es), N:E=3, Out_F(E) = \
+SL(2,3) of order 24]
+PSL3(19): |G| = 5644682640, Sylow = SmallGroup[ 81, 9 ]
+   |Out_F(S)| = 2 (C2); essentials: 3^2 [1 S-class(es), N:E=3, Out_F(E) = SL(2\
+,3) of order 24]; 3^2 [1 S-class(es), N:E=3, Out_F(E) = SL(2,3) of order 24]; \
+3^2 [1 S-class(es), N:E=3, Out_F(E) = SL(2,3) of order 24]; saturated true, O_\
+3 = 1 true, O^3 = F true
+   = Y[ 1 ]
+PSU3(8): |G| = 5515776, Sylow = SmallGroup[ 81, 9 ]
+   |Out_F(S)| = 2 (C2); essentials: 3^2 [1 S-class(es), N:E=3, Out_F(E) = SL(2\
+,3) of order 24]; 3^2 [1 S-class(es), N:E=3, Out_F(E) = SL(2,3) of order 24]; \
+3^2 [1 S-class(es), N:E=3, Out_F(E) = SL(2,3) of order 24]; saturated true, O_\
+3 = 1 true, O^3 = F true
+   = Y[ 1 ]
+3D4(2): |G| = 211341312, Sylow = SmallGroup[ 81, 9 ]
+   |Out_F(S)| = 4 (C2 x C2); essentials: 3^{1+2}_+ [1 S-class(es), N:E=3, Out_\
+F(E) = GL(2,3) of order 48]; 3^2 [2 S-class(es), N:E=3, Out_F(E) = SL(2,3) of \
+order 24]; saturated true, O_3 = 1 true, O^3 = F true
+   = Y[ 4 ]
+|PrimitiveGroup(819,6) : PrimitiveGroup(819,5)| = 3, 819,5 normal: true
+tau of order 3, tau^3 in L: true
+|G : L x L| = 6
+invariants of Syl_3(G): [ 19683, 5, [ 19683, 81, 9, 1 ], [ 19683, 81, 9, 1 ], 
+  [ 19683, 81, 1 ], 9, [ 3, 3, 3, 3, 3 ], 9, [ 3, 3 ], 9 ]
+invariants of S_2:      [ 19683, 5, [ 19683, 81, 9, 1 ], [ 19683, 81, 9, 1 ], 
+  [ 19683, 81, 1 ], 9, [ 3, 3, 3, 3, 3 ], 9, [ 3, 3 ], 9 ]
+equal: true
+F_S(G): 39 proto-essential classes, 6 essential (
+57441 ms); saturated true, O_3 = 1 true, O^3 = F true
+   |Out_F(S)| = 32 ((C2 x C2 x C2 x C2) : C2); essentials: 3^8 (|Z|=9, cl 3, e\
+xp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x C2 x GL(2,3) of order 192]; 3^7 (\
+|Z|=27, cl 3, exp 9) [4 S-class(es), N:E=3, Out_F(E) = C2 x C2 x SL(2,3) of or\
+der 96]
+stored systems with this description: [ 10 ]
+DONE
