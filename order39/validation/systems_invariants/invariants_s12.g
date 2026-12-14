@@ -7,8 +7,9 @@
 # C3 x (C3 wr C3)^2 = S_1, whose 3-rank is 1 + 3 + 3 = 7.)
 # Run from order39/:  gap -q -b -o 2g validation/systems_invariants/invariants_s12.g > validation/systems_invariants/invariants_s12.out
 SetPrintFormattingStatus( "*stdout*", false );
-L := [ [ "S_1 = known.4", 259903703777976785330044350025367552 ],
-       [ "S_2 = p9.119983", 396404339464317693241067370986092901623816391433 ] ];
+# (S_2 first: its search is much shorter than the one for S_1)
+L := [ [ "S_2 = p9.119983", 396404339464317693241067370986092901623816391433 ],
+       [ "S_1 = known.4", 259903703777976785330044350025367552 ] ];
 ThreeRank := function( S )
     local best, seen, visit, E0;
     best := 0; seen := [];

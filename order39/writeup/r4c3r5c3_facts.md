@@ -434,11 +434,58 @@ Source: `validation/r4c3_425/notes.md`, "Z-movers: the case list behind the filt
   description of system 1 above, and "S isomorphic to p9.119983: true" (IsIsomorphicPGroup); its next step,
   IsomorphismGroups( F!.S, S0 ), stopped at 00:22 UTC with "Error, failed to find any more of line (iostream dead?)":
   the memory-cgroup limit killed its pq process (kernel log: "Killed process 8906 (pq) total-vm:3453428kB,
-  anon-rss:3131872kB").  So the comparison with the 13 stored systems is not made there.  It is made by
-  `validation/r5c3_psu8/overgroups_s2.g` (started 00:23 UTC), which computes the fusion systems of all extensions
-  (L x L) Y K of the lemma in its header (G is the one with Y = <sigma>, K = <t>) and transports each to p9.119983
-  by an explicit isomorphism from ANUPQ standard presentations [changing].  Which of the 13 are realizable is not
-  decided [changing].
+  anon-rss:3131872kB").  So the comparison with the 13 stored systems is not made there.  Update 14 December [final]:
+  the 13 systems are identified; 5 are realizable and 8 are exotic.  (a) Realizations.
+  `validation/r5c3_psu8/overgroups_s2.g` (finished 01:11 UTC, `overgroups_s2.out`) treats all groups L x L <= H <=
+  Aut(L x L) with |H : L x L|_3 = 3, L = PSU_3(8), by the lemma in its header: Out(L x L) = O : D with O = <delta_1,
+  phi_1, delta_2, phi_2> = 3^4 and D = <psi_1, psi_2, t> = D_8, and H/(L x L) is conjugate to Y K for a line Y of O
+  and a subgroup K of Stab_D(Y); O^3(F) = F needs an element of K inverting Y.  "40 lines of O in 12 D-orbits"; "Y = [
+  0, 1, 0, 2 ] (orbit length 1): invariants of S_2; Sylow isomorphic to S_2 (ANUPQ): true" (this Y is <sigma>); the
+  lines [ 0, 0, 0, 1 ] and [ 0, 1, 0, 1 ] have the invariants of S_2 but "Sylow isomorphic to S_2 (ANUPQ): false", and
+  the other 9 lines differ in the invariants.  Stab_D(<sigma>) = D, and 4 of the 8 classes of subgroups K of D contain
+  an element inverting sigma: K = <t> (H = G), C2 x C2, C4 and D8.  The four fusion systems are saturated with O_3(F)
+  = 1 and O^3(F) = F; for K = <t>: "isomorphic to the stored systems [ 1 ]"; for the other three: |Out_F(S)| = 16 (C2
+  x D8), 16 ((C4 x C2) : C2) and 32, two F-classes of essential subgroups of order 3^7 (4 S-classes with Out_F(E) = C2
+  x SL(2,3), or C2 x C2 x SL(2,3) for K = D8, and 2 S-classes with C2 x GL(2,3), or C2 x C2 x GL(2,3)), and
+  "isomorphic to the stored systems [  ]".  The empty lists come from the script: it tests isomorphism only with the
+  stored systems that have the same description string, and FS38_Describe lists the two classes in the other order
+  than the stored descriptions do.  With the classes sorted, the three descriptions are those of systems 4, 7 and 11.
+  `validation/r5c3_psu8/iso_s2.g` (`iso_s2.out`, finished 03:03 UTC) recomputes the four systems, compares sorted
+  descriptions and then tests isomorphism (an explicit isomorphism S -> p9.119983 from ANUPQ standard presentations,
+  then FS_IsomorphismFusionSystemsSameS): "(a) Sylow 3-subgroup isomorphic to S_2 (ANUPQ standard presentations):
+  true", and "K = C2: isomorphic to the stored system(s) [ 1 ]", "K = C2 x C2: ... [ 4 ]", "K = C4: ... [ 7 ]", "K =
+  D8: ... [ 11 ]".  It also computes F_S(G') for G' = (M x M)<sigma', t>, M = 3D4(2), the group of
+  `validation/r5c3_psu8/y81.g` (`y81.out`: "|G : L x L| = 6", the invariants of Syl_3(G') equal those of S_2,
+  "saturated true, O_3 = 1 true, O^3 = F true", |Out_F(S)| = 32 with essential subgroups of order 3^8 (2 S-classes,
+  Out_F(E) = C2 x C2 x GL(2,3)) and 3^7 (4 S-classes, C2 x C2 x SL(2,3)), "stored systems with this description: [ 10
+  ]"): "(b) Sylow 3-subgroup isomorphic to S_2 (ANUPQ standard presentations): true", "F_S(G) is isomorphic to the
+  stored system(s) [ 10 ]".  "The 13 stored systems have pairwise different sorted descriptions: true", so each of the
+  five groups gives exactly one of the stored systems.  So systems 1, 4, 7, 10 and 11 are realizable [final].  (b)
+  Exotic systems.  `validation/r5c3_psu8/sc_s2.g` (`sc_s2.out`): in all 13 systems the normal subgroup Q of order 3^8
+  with abelian invariants [ 3, 3, 3, 3 ] and |Z(Q)| = 9 is strongly closed ("proper non-trivial strongly closed
+  subgroups: [ 6561 ]", and "[ 6561, 2187, 729 ]" in systems 3, 5, 8 and 12).  `validation/r5c3_psu8/nfy1.g`
+  (`nfy1.out`): "18 normal subgroups SmallGroup(81,9) of S in Q; 81 pairs with trivial intersection", so Q = Y_1 x Y_2
+  with Y_i normal in S and Y_i = SmallGroup(81,9), a Sylow 3-subgroup of PSU_3(8).  `y81.out`: "7 fusion systems on
+  SmallGroup(81,9) with O_3 = 1 = O^3": Y[1] with three classes of V = C3 x C3 with Out_F(V) = SL(2,3) (the system of
+  PSU_3(8) and of PSL_3(19)), Y[2] and Y[3] with two and one such classes, Y[4] with 3^{1+2}_+ (Out_F = GL(2,3)) and
+  two classes of V with SL(2,3) (the system of 3D4(2)), Y[5] with one class of V with GL(2,3) and two with SL(2,3),
+  Y[6] with one class of V with GL(2,3), Y[7] with two classes of V with SL(2,3) and |Out_F(S)| = 4.  In the notation
+  of the addendum (Y_j = F(3^4, 9, j) of [PS]), Y[1], Y[4] and Y[5] are the realizable systems Y_1, Y_4 and Y_5, and
+  Y[2], Y[3], Y[6] and Y[7] are the exotic systems Y_3, Y_2, Y_6 and Y_7.  If F = F_S(H) for a finite group H, then
+  N_F(Y_1) = F_S(N_H(Y_1)), N_F(Y_1)/Y_1 = F_{S/Y_1}(N_H(Y_1)/Y_1), and O^3(N_F(Y_1)/Y_1) is the fusion system of
+  O^3(N_H(Y_1)/Y_1), so it is realizable.  nfy1.g computes N = N_F(Y_i)/Y_i on S/Y_i (Aut_N(R/Y_i) induced by the
+  stabilizer of Y_i in Aut_F(R)), its hyperfocal subgroup T ("hyp(N_F(Y)/Y) of order 81 = SmallGroup[ 81, 9 ]" in all
+  26 cases, 13 systems and i = 1, 2), and for each T-class of subgroups P = V and P = 3^{1+2}_+ of T the bounds LB =
+  O^3(Aut_N(P)) Aut_T(P) <= Aut_{O^3(N)}(P) <= UB = Aut_N(P).  In all 182 cases LB and UB have the same order and
+  induce the same group on P/Phi(P) (S3, C6, D12, SL(2,3) or GL(2,3)), so the essential subgroups of O^3(N) among them
+  are determined.  O^3(N) is saturated on T with O^3 equal to itself, and O_3(O^3(N)) = 1 because an essential V
+  exists (O_3 is contained in V and normalized by Aut(V) >= SL(2,3), and V is not normal in T).  So O^3(N) is one of
+  Y[1]-Y[7], and the numbers [ nV, nE0 ] of T-classes of essential V and 3^{1+2}_+ decide it up to: [ 3, 0 ]: Y[1] or
+  Y[5]; [ 2, 1 ]: Y[4]; [ 2, 0 ]: Y[2] or Y[7]; [ 1, 0 ]: Y[3] or Y[6].  "summary" (the same numbers for Y_1 and Y_2):
+  [ 3, 0 ] for systems 1, 4, 7 and 11, [ 2, 1 ] for system 10, [ 2, 0 ] for systems 2, 6, 9 and 13, [ 1, 0 ] for
+  systems 3, 5, 8 and 12.  So systems 2, 3, 5, 6, 8, 9, 12 and 13 are exotic [final], and the numbers for the other
+  five agree with (a).  So S_2 has 13 systems with O_3(F) = 1 and O^3(F) = F: 5 realizable (1, 4, 7, 10, 11) and 8
+  exotic [final].
 * For the Z-mover filters (parts 4, 5) and for c3p3, no positive control (a group of the family with a known system)
   was found in the sources.  Their checks compare with Stage 1a: Lemma II.0, 13 of 13 sampled groups rejected; the
   two I.2-4 steps, none of 72 and none of 60 sampled groups kept; r4c3_big, "1 539 of 1 539" mask-0 samples rejected.
@@ -478,6 +525,8 @@ Computations not finished at 17:12 UTC  [changing]
 12. c3gen on 9 r5c3 parents (part 8), the p9 units listed above, and the 2187#6576 backlog.
 13. known.4: the identification of the 72 systems, and the match in the production run of 2187#9107.
     Update 14 December 00:07 UTC: both done (section 4: known.4 is p9.118925; all 72 systems identified).
+    Update 14 December 03:06 UTC: the 13 systems on S_2 = p9.119983 are identified as well (section 4: 5 realizable,
+    8 exotic).
 14. The text: "At the end of the campaign (about 17 December): rebuild with the final state of r4c3/r5c3"
     (`writeup/README.md`, lines 26-27).
 
