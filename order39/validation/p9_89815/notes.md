@@ -145,7 +145,13 @@ E_1 and the usual candidates for the other classes.
 * `e7cands.g`, `e7cands.out`: the candidates of E_1 from `scripts/e7r4.g`, per hyperplane.
 * `stage2_e7r4.g`, `stage2_e7r4_seed<s>.out`, `stage2_e7r4_seed<s>.log`: Stage 2 with the e7r4 candidates for E_1.
 * `e7cands_full.g`, `e7cands_full_v2.out`: the candidates over all 13 hyperplanes containing [V, T]
-  (FS39_E7R4_ORBITS := false), as a check of the orbit reduction (running).
+  (FS39_E7R4_ORBITS := false), as a check of the orbit reduction.  Finished at 12:29 UTC: "#E 1840 candidates
+  (3046674 ms)".  `compare_full.py`, `compare_full.out` (12:32 UTC): the orbit run has 225 = 193 + 32 candidates (193
+  Levi candidates for the representative [0,0,1] with c in C_V(T), 32 lifts for [0,1,0]); in the full run each of the
+  4 hyperplanes of the second orbit gives 32 lifts, and the multiset of [order, structure] of the 1840 candidates is
+  9 copies of the first block plus 4 copies of the second (1865) minus 25 equal groups, which the final step removes
+  (groups that leave two of the hyperplanes invariant: 5 of type A6, 10 A6.C2, 5 C2 x A6, 5 C2 x (A6.C2)); no type
+  occurs more often than the copies allow.  So the full run is consistent with the orbit reduction.
 
 ## Result (14 December 2026, 11:10 UTC)
 

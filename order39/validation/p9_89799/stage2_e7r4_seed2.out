@@ -75,3 +75,48 @@ Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
 #I  E = 3^7 with Aut_S(E) = 3^2, all of T# of type J3 + J3 + J1, dim C_E(T) = 3: 0 automizer candidates through the T-invariant hyperplanes and the GL_6(3) table (e7r4.g, 406594 ms)
 #I  proto-essential of order 2187: 0 classes of automizer candidates (430710 ms)
 #I  outdata_smaller.g: Out(P) through a representation of degree 1080 instead of 2178 (|Out(P)| = 1360488960)
+#I  proto-essential of order 2187: 0 classes of automizer candidates (792947 ms)
+#I  proto-essential of order 243: 34 classes of automizer candidates (794019 ms)
+#I  34 Borel subgroups, |Out_F(S)| in [ 1, 2, 2, 2, 2, 2, 4, 4, 4, 4, 4, 4, 4, 4, 4, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 16, 16, 16, 16, 16, 16, 16, 32 ] (794233 ms)
+#I  Borel with |Out_F(S)| = 1: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I    focal subgroup cannot be S: Borel skipped
+#I  Borel with |Out_F(S)| = 2: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I    focal subgroup cannot be S: Borel skipped
+#I  Borel with |Out_F(S)| = 2: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I    focal subgroup cannot be S: Borel skipped
+#I  Borel with |Out_F(S)| = 2: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I  Borel with |Out_F(S)| = 2: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I    focal subgroup cannot be S: Borel skipped
+#I  Borel with |Out_F(S)| = 2: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I  Borel with |Out_F(S)| = 4: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I  Borel with |Out_F(S)| = 4: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I  Borel with |Out_F(S)| = 4: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I  Borel with |Out_F(S)| = 4: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I  Borel with |Out_F(S)| = 4: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I  Borel with |Out_F(S)| = 4: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I  Borel with |Out_F(S)| = 4: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I    focal subgroup cannot be S: Borel skipped
+#I  Borel with |Out_F(S)| = 4: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I  Borel with |Out_F(S)| = 4: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I  Borel with |Out_F(S)| = 8: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I  Borel with |Out_F(S)| = 8: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I  Borel with |Out_F(S)| = 8: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I  Borel with |Out_F(S)| = 8: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I  Borel with |Out_F(S)| = 8: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I  Borel with |Out_F(S)| = 8: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I  Borel with |Out_F(S)| = 8: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I  Borel with |Out_F(S)| = 8: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I  Borel with |Out_F(S)| = 8: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I  Borel with |Out_F(S)| = 8: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I  Borel with |Out_F(S)| = 8: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I  Borel with |Out_F(S)| = 16: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I  Borel with |Out_F(S)| = 16: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I  Borel with |Out_F(S)| = 16: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I  Borel with |Out_F(S)| = 16: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I  Borel with |Out_F(S)| = 16: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I  Borel with |Out_F(S)| = 16: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I  Borel with |Out_F(S)| = 16: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I  Borel with |Out_F(S)| = 32: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#P p9.89799 seed 2: 0 systems, incomplete false, 799086 ms
+#P e7r4: 0 candidates for E1, 406594 ms; orbits [ [ [ 0, 0, 1 ], [ 1, 0, 1 ], [ 1, 2, 1 ], [ 1, 1, 1 ], [ 1, 2, 2 ], [ 0, 1, 2 ], [ 1, 0, 2 ], [ 1, 1, 2 ], [ 0, 1, 1 ] ], [ [ 0, 1, 0 ], [ 1, 1, 0 ], [ 1, 0, 0 ], [ 1, 2, 0 ] ] ]
+#P DONE
