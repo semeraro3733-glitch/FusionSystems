@@ -19,3 +19,17 @@ These groups are Stage 1a survivors of units of this session, not of helper unit
 - **Ingested** at 16:02 UTC on 14 December, after checking the checksums and that every ID is a Stage 1a survivor of u184/u187 here.
   - p9.119950 and p9.119975 were also computed here with seeds 1 and 2 (`validation/p9_9107_sys`).
   - Their result logs and system files here come from the local seed-1 run. They have the same k and descriptions as B's.
+
+## Helper B: 10 heavy groups of u184 (parent 2187#9107) and u188 (2187#9106), 14 December 2026
+
+- **Groups:** p9.118486, 118515, 118528, 118625, 118688 (u184) and p9.127369, 127411, 127430, 128103, 128128 (u188).
+  All are Stage 1b survivors here whose local Stage 2 runs did not finish.
+- **Setup:** the worktree of the section above.  The Stage 1a lines and codes of the 10 groups were sent as blocks with
+  sha256 prefixes, and B checked them.  The run command was `BATCH=0 W2=1 TLIMIT=21600 MEM2=6g sh scripts/helper_follow.sh p9`
+  (from 17:21 UTC with `W2=2`).  So Stage 2 had 6 GB and 6 h per group.
+- **Returned:** the result lines of the first 8 groups, at 17:35 UTC: 8 lines, 3154 bytes, sha256 `470d275fd6518013…`.
+  k is 0 for 7 groups and 10 for p9.118625.  None is INCOMPLETE.
+- **Ingested** at 18:45 UTC on 14 December with `scripts/ingest_raw_results.py`.  It checked the checksum, that every ID is
+  a Stage 1b survivor here, and that p9.118625 has the same result as here.
+  - p9.118625 was verified and identified here before (`validation/p9_118625_sys`).
+  - p9.128103 and p9.128128 are still running at B.
