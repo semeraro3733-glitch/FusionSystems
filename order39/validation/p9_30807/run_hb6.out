@@ -86,3 +86,69 @@ tingStatus( out, false );
 #I  4 Aut(S)-classes, of which 0 are not closed under Aut(S) (6460 ms)
 #I  4 Aut(S)-classes and 6 S-classes of proto-essential subgroups (6472 ms)
 #I  4 Aut(S)-classes of proto-essential subgroups of orders [ 6561, 2187, 729, 729 ] (6846 ms)
+#I  outdata_smaller.g: Out(P) through a representation of degree 3240 instead of 6552 (|Out(P)| = 23803114844160)
+#I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(4,3) (layer_matrix.g, without Out(P)/O_3)
+#I  FS39_FlagClosures: table closures checked against the descent: the same 5 closures of orders [ 3, 24, 24, 24, 192 ]
+#I  FS39_FlagClosures: |Out(P)| = 23803114844160, |O_3| = 43046721, layers of dimensions [ 2, 4 ], |Out(P)/O_3| = 552960: 5 closures of Out(P)/O_3 of orders [ 3, 24, 24, 24, 192 ], 5 closures of Out(P) (74489 ms)
+#I  automizer candidates for |P| = 6561: 5 closures from the look-up table (108547 ms)
+#I  proto-essential of order 6561: 5 classes of automizer candidates (503825 ms)
+#I  outdata_smaller.g: Out(P) through a representation of degree 729 instead of 1941 (|Out(P)| = 77360123243520)
+#I  closures32.g: |P| = 2187, Out_S(P) = 3^2, |Out(P)/O_3(Out(P))| = 48522240: 34 candidates there, 1 closures O^{3'} of orders [ 720 ], 0 closures in Out(P) (1 complement classes, 0 over a conjugate of Tbar, R-test by RepresentativeAction; 18298 ms)
+#I  automizer candidates for |P| = 2187: 0 closures from the look-up table (18305 ms)
+#I  proto-essential of order 2187: 0 classes of automizer candidates (530119 ms)
+#I  proto-essential of order 729: 311 classes of automizer candidates (543457 ms)
+#I  proto-essential of order 729: 0 classes of automizer candidates (543565 ms)
+#I  34 Borel subgroups, |Out_F(S)| in [ 1, 2, 2, 2, 2, 2, 4, 4, 4, 4, 4, 4, 4, 4, 4, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 16, 16, 16, 16, 16, 16, 16, 32 ] (544805 ms)
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 5, 2, 6561 ], [ 729, "not maxenough" ], [ 729, "not maxenough" ], [ 729, "not maxenough" ] ], |[S, K]| = 6561; H of order 19683 of 19683 (27995 ms)
+#I  Borel with |Out_F(S)| = 4: 4 B-classes of proto-essential subgroups of orders [ 6561, 729, 729, 729 ]
+#DBG BCC start: |P| = 6561, candidates closures (5), maxenough true, bound none, RSS 	 1758772 kB, wquot2 rec(
+calls := 0,
+exact := 0,
+notapplicable := 0,
+notnormal := 0 )
+#DBG maxenough: |P| = 6561, |T| = 243, |Aut_B(P)| = 972, |W| = 918330048, 5 closures, RSS 	 1758772 kB
+#DBG   closure 2: |K| = 1944, |N_K(T)| = 486, |W : N_W(K)| = 729, meets Aut_B false (783 ms), RSS 	 1758772 kB
+#DBG   closure 3: |K| = 1944, |N_K(T)| = 486, |W : N_W(K)| = 2187, meets Aut_B true (1446 ms), RSS 	 1758772 kB
+#DBG   closure 4: |K| = 1944, |N_K(T)| = 486, |W : N_W(K)| = 6561, meets Aut_B false (1413 ms), RSS 	 1758772 kB
+#DBG   closure 5: |K| = 15552, |N_K(T)| = 972, |W : N_W(K)| = 19683, meets Aut_B false (1752 ms), RSS 	 1758772 kB
+#DBG maxenough: 2 of 5 closures kept (the others meet Aut_B(P) in no W-conjugate of N_K(T))
+#I  FS_MaxenoughClosureCandidates: 2 closures, 3 candidates with N_A(T) = Aut_B(P)
+#DBG maxenough result: false fail, 5219 ms, RSS 	 1758772 kB
+#DBG BCC end: |P| = 6561, 3 candidates, 37908 ms, RSS 	 1758772 kB, wquot2 rec(
+calls := 0,
+exact := 0,
+notapplicable := 0,
+notnormal := 0 ), wquot rec(
+applied := 1,
+checked := 0,
+conj := 1,
+ms := 69,
+notapplicable := 0,
+notconj := 0 )
+#I    proto-essential of order 6561: 3 compatible automizer candidates (maxenough = true)
+#DBG BCC start: |P| = 729, candidates list (311), maxenough false, bound none, RSS 	 1758772 kB, wquot2 rec(
+calls := 0,
+exact := 0,
+notapplicable := 0,
+notnormal := 0 )
+#DBG WQ3 call 1: |N_A(T)| = 72, |T| = 9, |Aut_B(P)| = 36, 1 representatives, 34 ms, RSS 	 1758772 kB, stats rec(
+all := 1,
+calls := 1,
+checked := 1,
+lattice := 0,
+reps := 1,
+soluble := 1 )
+#DBG WQ3 call 9: |N_A(T)| = 9216, |T| = 9, |Aut_B(P)| = 36, 125 representatives, 414710 ms, RSS 	 1758772 kB, stats rec(
+all := 1167,
+calls := 9,
+checked := 9,
+lattice := 0,
+reps := 147,
+soluble := 9 )
+#DBG WQ3 call 10: |N_A(T)| = 9216, |T| = 9, |Aut_B(P)| = 36, 61 representatives, 39004 ms, RSS 	 1758772 kB, stats rec(
+all := 1314,
+calls := 10,
+checked := 10,
+lattice := 0,
+reps := 208,
+soluble := 10 )

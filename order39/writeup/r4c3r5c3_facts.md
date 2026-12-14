@@ -9,9 +9,9 @@ from the data files named, not stated in a source.  Running counts are from the 
 (between the progress markers), "Last update: 13 December 2026, 17:12 UTC" (commit 4073d05e; earlier tables
 differ, see section 6).  README log entries are cited by their heading ("README, 13 December 15:05 UTC"), since
 their line numbers move as entries are added at the top.  The groups of these families with saturated fusion
-systems F with O_3(F) = 1 and O^3(F) = F found so far (14 December, 16:24 UTC) are S_1 = p9.118925, isomorphic to
-known.4 = Syl_3(Alt(21)), with 72 systems, and S_2 = p9.119983, with 13 (section 4), and S_3, ..., S_30 (section 4a):
-S_3 = p9.89817, S_28 = p9.89816, S_29 = p9.90082 and S_30 = p9.90184 (parent 2187#9109), S_25 = p9.119950, S_26 = p9.119975 and S_27 = p9.118932 (parent 2187#9107, as S_1
+systems F with O_3(F) = 1 and O^3(F) = F found so far (14 December, 18:03 UTC) are S_1 = p9.118925, isomorphic to
+known.4 = Syl_3(Alt(21)), with 72 systems, and S_2 = p9.119983, with 13 (section 4), and S_3, ..., S_31 (section 4a):
+S_3 = p9.89817, S_28 = p9.89816, S_29 = p9.90082 and S_30 = p9.90184 (parent 2187#9109), S_25 = p9.119950, S_26 = p9.119975, S_27 = p9.118932 and S_31 = p9.118625 (parent 2187#9107, as S_1
 and S_2), all in part 8, and S_4, ..., S_24 (parent 2187#6576, part 6).  Every other "systems" entry for these families in the table
 is 0 or "no systems".  [changing]  (Until 14 December this sentence named only p9.118925, added 13 December 21:40 UTC.)
 
@@ -708,7 +708,31 @@ limit) for a few groups of the families p9 and p3.  They are decided here as fol
     SmallGroup(6561,704128): true") and not for the other two ("false"); by Proposition prop:simple of the 3^8
     addendum the case S meet E(G) = T1 gives L = PSp_4(9) in both cases, and then a contradiction (Out(L) = 2^2), or
     a contradiction at once.  The other cases are as for p9.89817.  So 8 exotic systems.
-* Running totals for Theorem Thmp^9 (14 December, 16:24 UTC; provisional): 48 groups and 513 systems, 245 realizable
+* p9.118625 (10 systems), helper B's job p9k (unit 184, parent 2187#9107 of part 8, so r5c3; d(S) = 5;
+  `validation/p9_118625_sys/notes.md`).  B's line has k = 10; the batch here had stopped at Borel 150 of 238
+  (time limit).  Seed 1 here, resumed from that checkpoint: "#P p9.118625 seed 1 (here, resumed from Borel 151):
+  10 systems, incomplete false", "same descriptions in the same order: true" as B's line; seed 2 from scratch:
+  "#P p9.118625 seed 2: 10 systems, incomplete false, 245553 ms", the descriptions the same up to the order of the
+  direct factors in names of Out_F(E): in some places seed 2 has GL(2,3) x D8 and GL(2,3) x QD16 where seed 1 has
+  D8 x GL(2,3) and QD16 x GL(2,3) (`rerun.out`); recorded as
+  `logs/stage2_p9.118625_result.log` and `data/systems/p9.118625.g`.  In the theorem: S_31 = p9.118625.
+  * S = 3^{1+2}_+ x X with X = SmallGroup(729,149) ("direct factors: [ [ 27, 3 ], [ 729, 149 ] ]",
+    `ident_118625.out`).  |Z(S)| = 27, class 3, exponent 9, d(S) = 5, |S'| = 81, no abelian maximal subgroup,
+    3-rank and sectional rank 6 (`invariants_fast.out`).  X is a Sylow 3-subgroup of G_2(3) (`realize_g23.out`:
+    "Sylow IdGroup [ 729, 149 ]" for G_2(3) and G_2(3).2 on 756 points).
+  * The 10 systems are the 4 x 2 = 8 products E_i x X_j and the 2 diagonal systems (E_3 x X_2)_diag and
+    (E_4 x X_2)_diag (E_1 < E_3, E_2 < E_4 and X_1 < X_2 of index 2): "p9.118625: 8 products and 2 diagonal systems
+    among the stored ones; each stored system matched at most once: true; not matched (further): [  ]"
+    (`ident_118625.g`, `ident_118625.out`; the test is IsomorphismFusionSystems).  Seed 2: the same result ("8 products and 2 diagonal systems among the stored ones; each stored system matched at most once: true; not matched (further): [  ]"), with the same stored numbers
+    (`ident_118625_seed2.out`).  Out_F(S) has order 16 (1 system), 32 (4), 64 (4) or 128 (1).
+  * Realizable [final]: X_1 = F_S(G_2(3)) and X_2 = F_S(G_2(3):2) ("F_S((G2(3).2)') is isomorphic to the systems
+    [ 1 ]", "F_S(G2(3).2) is isomorphic to the systems [ 2 ]", `realize_g23.out`, with G_2(3) the derived
+    subgroup of the ATLAS group G2(3).2), and E_1, ..., E_4 are the systems of PSL_3(3), 2F4(2)', Aut(PSL_3(3)) and
+    2F4(2); by Proposition p:products of the 3^8 addendum all 10 systems are realizable (by L_i x G_j and by
+    subgroups of index 2 of (Aut(PSL_3(3)) or 2F4(2)) x G_2(3):2 for the diagonal systems).
+* Running totals for Theorem Thmp^9 (14 December, 18:03 UTC; provisional): 49 groups and 523 systems, 255 realizable
+  and 268 exotic (with S_31 = p9.118625: 10 realizable systems).  Before it (14 December, 16:24 UTC): 48 groups
+  and 513 systems, 245 realizable
   and 268 exotic (with S_28 = p9.89816, S_29 = p9.90082 and S_30 = p9.90184: 4, 3 and 1 exotic systems).  Before
   them (14 December, 15:50 UTC): 45 groups and 505 systems, 245 realizable and 260 exotic (with S_27 = p9.118932, 22
   exotic systems).  Before it (14 December, 14:15 UTC): 44 groups and 483
