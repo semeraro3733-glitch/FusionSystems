@@ -219,6 +219,15 @@ order 6561 < S and are skipped; the other 8 of Borel subgroups 7-16 need the sea
 `validation/p9_30641/run_hb4.g` is `run_hb3.g` with `hypbound3.g`, resumed at 15:46 UTC from a copy of the
 checkpoint of Borel subgroups 1-6.  Its bound lines agree with those of the check.
 
+`validation/p9_30641/run_hb5.g` resumes the same run through `scripts/stage2_wq.g` (hypbound.g, hypbound2.g,
+hypbound3.g, wquot.g and wquot2.g of this directory and `scripts/maxenough_meets.g`; wquot3.g was added to it only
+later), from a copy of the checkpoint of Borel subgroups 1-8, from 18:17 UTC on 14 December; run_hb4.g was stopped
+then.  In Borel subgroup 9 (|Out_F(S)| = 4), run_hb4.g had spent 2009 s on the package's FS_ClosureMeetsAutB for
+closures 2-6 of the 26 closures of the class of order 6561 with |T| = 27 and |Aut_B(P)| = 108
+(|W| = 688747536 = 2^4 3^16): the tests of closures 2 and 4, both true, took 500904 and 1507975 ms
+(RepresentativeAction in W), the other three at most 91 ms.  With wquot.g the exact test of Lemma 4 decides both
+answers, and run_hb5.g passed all 26 tests of that class in about a minute.  The run continues (Borel subgroup 9 at 18:36 UTC).
+
 `wquot.g`, in this directory, applies the same lemma inside the package: in FS_SameLayerInvariant and in
 FS_ClosureMeetsAutB, whose closure pairs have the same form, with W the full normalizer h.closureNT.W.  Its
 validation is complete (`../wquot/notes.md`): Stage 2 from scratch on nine groups with systems gives the recorded
