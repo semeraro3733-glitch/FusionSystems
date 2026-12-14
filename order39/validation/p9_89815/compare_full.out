@@ -1,0 +1,11 @@
+representatives: [(('0', '0', '1'), 'true', 0), (('0', '1', '0'), 'false', 32)]
+all hyperplanes: Counter({'true': 9, 'false': 4}) lifts per false hyperplane [32]
+orbit run 225 = 193 (true block) + 32 (false block); full run 1840 after removing equal groups; 9 * 193 + 4 * 32 = 1865
+types more frequent in the full run than 9 + 4 copies allow: none
+equal groups removed in the full run: 25
+    #C [ 1440, "C2 x (A6 . C2)" ] 5
+    #C [ 360, "A6" ] 5
+    #C [ 720, "A6 . C2" ] 10
+    #C [ 720, "C2 x A6" ] 5
+first block of the full run identical (in order) to the true block: True
+RESULT consistent
