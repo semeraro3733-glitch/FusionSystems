@@ -1,0 +1,6 @@
+# Stage 2 for p9.30641
+# 4 candidate essential subgroups from Stage 1a, orders [ 6561, 6561, 2187, 2187 ]
+# pattern32.g: the candidates of orders [ 2187 ] are excluded by the fusion-pattern test; 3 candidates are left
+# 3 Aut(S)-classes (3 S-classes) of proto-essential subgroups of orders [ 6561, 6561, 2187 ]
+# 16 Borel subgroups, 8 of them in the checkpoint (setup 134224 ms)
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 26, 9, 6561 ], [ 6561, 4, 1, 1, 1 ], [ 2187, "not maxenough" ] ], |[S, K]| = 2187; H of order 19683 of 19683 (10979 ms)
