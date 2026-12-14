@@ -1,0 +1,19 @@
+FS39-REPORT v1 p9 seq=2 since=1 helper=C 2026-12-14T05:05Z
+B 167 2999 9df22406581e3c4f 106293-106337,106384,106386,106388,108401,108481,108564,108634-108636,108679-108681,108724-108726
+I 106293 2 INCOMPLETE
+I 106294 2 INCOMPLETE
+I 106295 2 INCOMPLETE
+I 106296 2 INCOMPLETE
+I 106297 2 INCOMPLETE
+I 106298 2 NOT RUN (C9E5 type, decided by the main session)
+B 168 2023 626d03fa1654ed8f -
+S 178 all:0
+B 182 134 d504613add413918 117222-117228,117249-117251,117257,117258,117260,117262-117266,117275-117277,117282,117284,117285,117287-117290,117295,117296,117298,117299,117301-117303,117546-117554,117574-117576,117581-117583,117589-117591,117595,117601-117603,117609-117611,117615,117697-117700,117714,117726,117727,117731-117734,117744,117748,117749,117753-117759
+S 182 all:0
+B 183 93 54b873d523dc4f0c 118144,118147,118149,118151,118153,118157,118162,118166,118170,118173,118175,118178,118180,118182,118184,118188,118193,118197,118201,118204,118206,118209,118211,118213,118215,118219,118224,118228,118232,118235
+S 183 all:0
+P helper C p9 Stage 1b/2 of the 17 units, in the follow loop scripts/helper_follow.sh p9 (BATCH=1, CHUNK 40, B2 20, TB 3600 s, MEM1B2 4g, MEM2 3g, TLIMIT 7200 s; W1B=4 W2=4 from 00:59:58Z 14 Dec, W1B=5 from 04:07:37Z). Stage 1b finished 04:32:11Z: 5385 lines, one for each Stage 1a survivor; 5150 reject (the 188 of u178, u181, u182, u183 by the prefilter in Stage 1a, then 2939 of u167 and all 2023 of u168), 235 survive (u167 60, u178 33, u181 30, u182 82, u183 30).
+P Stage 2 of the 235 Stage 1b survivors: 229 complete results, all with 0 systems (22119 s in all by the result logs, max 3341 s for 106302; the last, 106304, finished 05:04:21Z with 0 systems after 1414 s); 5 INCOMPLETE with 0 systems (106293-106297, I records); 106298 not run (I record). S 167 is left out until the main session sends the k values of 106293-106298 (C9E5 type); the other 54 Stage 1b survivors of u167 have complete results with 0 systems.
+P 106293-106297 (INCOMPLETE): the Stage 2 logs do not name the candidate, but the warning (two messages per group) has |G| = 951132948480 = 2|GL_5(3)|. That fits only the order-2187 abelian candidate of rank 6, [2187,9,3^2,false,true,6] (C9 x 3^5; G6 = GL_1(3) x GL_5(3) in scripts/c9e5.g): for the other two candidates, [243,9,3^2,true,true,5] (elementary abelian 3^5, G = GL_5(3)) and [2187,9,3^2,false,false,5] (rank 5), the 3'-part of |Aut(P)| divides |GL_5(3)|_3' = 8053760, while |G|_3' = 16107520. The setup lists the order-243 class as the only proto-essential class; 2 or 5 Borel subgroups, 0 systems, U-test fail, setup 60-794 s.
+P Follow loop changes: 04:07:37Z restart with W1B=5 (worker 3 of 4 had the dense start of u167; part files merged first, as the script does; 108401 lost about 16 min of Stage 2 setup). 04:37:20-04:37:54Z, on the main's 04:35Z message: 106298 has a line in logs/stage2_unfinished.txt, so the loop does not run it again, was taken out of work/p9/stage2_todo.txt, and its Stage 2 batch (started 04:32:17Z, still in the setup) was stopped; its first run, 02:20:56-03:07Z in a Stage 1b/2 batch, had been cut by TB without finishing the setup. 04:40:18Z: the batch of 106304 and 108401 was stopped and the list rewritten to 106304, 106323, 108401, so that the one-by-one step ran the three at the same time (106304 lost about 8 min of setup).
+END p9 seq=2 lines=18 sha=dc65ab2e8f040b59

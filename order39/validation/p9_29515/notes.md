@@ -92,3 +92,42 @@ did not finish is `RepresentativeAction( G6, T0, T6 )`, a backtrack search for a
   order 4 |M11| is checked.
 
 Results below.
+
+## The eight groups and the cache (14 December 2026)
+
+Helper C's INCOMPLETE groups p9.106293-106297 (u167, parent 2187#6581; lines 1-5 of `../c3gen/res9x_2187_6581.txt`)
+and p9.106298 (line 6; not run there) have a candidate of the same kind: |G| = 951 132 948 480 in the warning, and
+an abelian candidate of order 3^7 with invariants [3, 3, 3, 3, 3, 9].
+
+The candidates in G6 depend only on the G6-conjugacy class of T6 = rho(Aut_S(P)).  Let T6' = T6^X with X in G6.
+X maps the T6-invariant lines and hyperplanes of U to the T6'-invariant ones and their stabilizers G1 to those of
+T6'.  It maps the conjugates of M11 with Sylow subgroup T6 to those with T6', and N_G6(T6) to N_G6(T6').  So the
+X-conjugates of the candidates for T6, up to N_G6(T6)-conjugacy, are the candidates for T6', up to
+N_G6(T6')-conjugacy.  Only the lift through R uses the group itself.
+
+`t6classes.g` (output `t6classes.out`) builds the eight groups from their codes and computes T6 for each.  The codes
+of 106293-106298 come from `../c3gen/res9x_2187_6581.txt` through `setup9.g` (with the node check of
+`nodes9x_2187_6581.txt`).  It then sorts T6 into G6-classes with `FS39_C9E5ConjugateT`.  All eight are in one class:
+
+* dim C_{L+U}(T6) = 3, so U has 4 T6-invariant lines (C_U(T6) has dimension 2);
+* dim [U, T6] = 4, so [U, T6] is the only T6-invariant hyperplane;
+* |Out(P)| = 168 490 348 424 386 560 and |R| = 3^11 in each.
+
+`scripts/c9e5.g` (from 14 December 2026, 04:53 UTC) stores the candidates in G6 when it has computed them: T6 and the
+generators of each candidate as integer matrices, with the source and the order, in
+`c9e5_cache/<name>_<time>_<random>.g`.  For a later group it looks for a stored T6 that is conjugate to its own
+(`FS39_C9E5ConjugateT`).  If it finds one, it conjugates the stored candidates, checks each order, and dedups them as
+the computation does (N_G6(T6)-conjugacy).  It then lifts them through R for the group itself.  `FS39_C9E5CacheDir
+:= fail` switches the cache off.
+
+`c9e5all.sh` runs Stage 2 for the eight groups with `FS39_USE_C9E5 := true` (`stage2_c9e5.g`, one GAP process per
+group, -o 5g, 12-hour limit).  The output goes to `c9e5s2_<name>.out`, the log to `stage2c_<name>.log`, and the
+summary lines to `c9e5s2_runs.txt`.  p9.29515 comes first and computes the candidates in G6; the other seven take
+them from the cache.  At about 05:13 UTC the loop of `c9e5all.sh` was stopped (its GAP process for p9.29515 goes on) and
+`c9e5par.sh 2` started: it waits until the cache has a file, then runs the other seven groups two at a time, with
+the same output files.
+
+The container restarted at about 05:17 UTC and stopped both, before the run for p9.29515 had written the cache (its
+first class of order 3^7, |Out(P)| = 1 360 488 960, had taken 1002 s and given 0 candidates; it had then started on the
+C9E5 class).  At 05:20 UTC the same Stage 2 run for p9.29515 (the command of `c9e5all.sh` for this one group, with a new
+log) and `c9e5par.sh 2` were started again.

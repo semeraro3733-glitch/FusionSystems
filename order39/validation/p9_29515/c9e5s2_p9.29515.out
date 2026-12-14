@@ -66,8 +66,8 @@ Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
  r.autreps ) = Length( pec ) and
                                              ^^^^^^^^^^^^^^^^^
 #I  3 S-classes of S-centric candidates, 3 pass the tests not requiring Aut(P) (5 ms)
-#I  3 S-classes after the closure (1482 ms)
-#I  3 Aut(S)-classes, of which 0 are not closed under Aut(S) (1487 ms)
-#I  3 Aut(S)-classes and 3 S-classes of proto-essential subgroups (1500 ms)
-#I  3 Aut(S)-classes of proto-essential subgroups of orders [ 2187, 2187, 243 ] (1857 ms)
+#I  3 S-classes after the closure (1564 ms)
+#I  3 Aut(S)-classes, of which 0 are not closed under Aut(S) (1569 ms)
+#I  3 Aut(S)-classes and 3 S-classes of proto-essential subgroups (1577 ms)
+#I  3 Aut(S)-classes of proto-essential subgroups of orders [ 2187, 2187, 243 ] (1859 ms)
 #I  outdata_smaller.g: Out(P) through a representation of degree 1080 instead of 2178 (|Out(P)| = 1360488960)
