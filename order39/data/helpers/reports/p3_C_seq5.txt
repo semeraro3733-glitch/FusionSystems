@@ -1,0 +1,5 @@
+FS39-REPORT v1 p3 seq=5 since=4 helper=C 2026-12-14T11:45Z
+S 1103 all:0
+P helper C, 11:45Z: p3.6453 (u1103) is done with the class-3 store of 937d277 (c9e5list2.sh with scripts/c9e5_orbits.g, cache c9e5_cache_u145, 11:34:04-11:44:51Z): "#P p3.6453: 0 systems, incomplete false, 623012 ms" and "#D cache [ "p9.86614", 118, 25205 ]". Its result log is now "p3.6453;0;623012;" (the INCOMPLETE one is kept as stage2_p3.6453_result_incomplete.log), so S 1103 is complete; it supersedes the I record of 6453 in report 3.
+P p3.8051 (u1203) has run since 11:44:54Z in the p3 tree with FS39_FLAG_CONJ_MAXC := 50000 (the coset route of FS39_FlagLift), -o 6g, timeout 14400 s, from scratch, as agreed at 11:43Z; the setting is appended to its log, and S 1203 follows in a later report with the setting in its P line.
+END p3 seq=5 lines=4 sha=11df060cebd3a114
