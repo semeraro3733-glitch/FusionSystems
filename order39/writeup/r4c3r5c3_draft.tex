@@ -254,19 +254,20 @@ $4\,174$; Stage~2: no system on $105$ (facts 2, 13 Dec)}.
 \item Parts~2 and~7: \red{Stage~1a: $345$ of $2\,139$; Stage~1b: $0$ of $345$ (facts 2, 13 Dec)}.
 \end{itemize}
 % Facts 4a (14 December 2026) [final]: S_3 = p9.89817 (validation/p9_89817/notes.md; rerun.out, exotic.out,
-% invariants.out) and S_4, ..., S_22 = helper B's groups p9.86064, 86070, 86074, 86076, 86078, 86079, 86235, 86247,
-% 86250, 86252, 86254, 86256, 86257, 86258, 86259, 86654, 86657, 86658, 86661 of unit 142, in this order
-% (validation/p9_6576_sys/notes.md; rerun.out, rerun2.out, rerun3.out, rerun4.out, exotic_<index>.out,
-% invariants.out, invariants3.out, invariants4.out).  For each group Stage 2 with seeds 1 and 2 gives the same descriptions.  The
+% invariants.out) and S_4, ..., S_24 = helper B's groups of unit 142, the six with two systems first (as in
+% results39_draft.tex): S_4..S_9 = p9.86064, 86074, 86078, 86644, 86658, 86661; S_10..S_24 = p9.86070, 86076, 86079,
+% 86235, 86247, 86250, 86252, 86254, 86256, 86257, 86258, 86259, 86654, 86657, 86660
+% (validation/p9_6576_sys/notes.md; rerun.out, rerun2.out, rerun3.out, rerun4.out, rerun5.out, exotic_<index>.out,
+% ident_<index>.out, invariants_fast.out, invariants_fast5.out).  For each group Stage 2 with seeds 1 and 2 gives the same descriptions.  The
 % lists of simple groups in the proofs: validation/p9_89817/notes.md, "The argument".  The number of groups is a
 % snapshot: parts 2 and 4-8 are still being computed (facts 2).
-\textit{Groups with systems.}  Besides $S_1$ and $S_2$, the computation has found \red{$20$ (facts 4a, 14 Dec)} groups
+\textit{Groups with systems.}  Besides $S_1$ and $S_2$, the computation has found \red{$22$ (facts 4a, 14 Dec)} groups
 which support saturated fusion systems $\F$ with $O_3(\F)=1$ and $O^3(\F)=\F$.  One of them, $S_3$, is left for the
-parent $\sg(3^7,9109)$ of part~8 and has three such systems.  The other nineteen, $S_4,\dots,S_{22}$, are left for the
-parent $\sg(3^7,6576)$ of part~6; five of them have two systems and fourteen have one, $24$ in all.  For each of these
-groups a second run of Stage~2, with another random seed, gives the same systems.  The groups $S_3,\dots,S_{22}$ are
+parent $\sg(3^7,9109)$ of part~8 and has three such systems.  The other twenty-one, $S_4,\dots,S_{24}$, are left for the
+parent $\sg(3^7,6576)$ of part~6; six of them have two systems and fifteen have one, $27$ in all.  For each of these
+groups a second run of Stage~2, with another random seed, gives the same systems.  The groups $S_3,\dots,S_{24}$ are
 directly indecomposable, of class~$3$ and exponent~$9$, with $|Z(S_i)|=9$, $d(S_3)=5$ and $d(S_i)=4$ for $i\ge4$.  Each
-of the $27$ systems has one $\F$-class of essential subgroups, represented by $E\cong3^5$ with $|N_{S_i}(E)|=3^7$, and
+of the $30$ systems has one $\F$-class of essential subgroups, represented by $E\cong3^5$ with $|N_{S_i}(E)|=3^7$, and
 $O^{3'}(\Aut_\F(E))\cong\SL_2(9)$ acts on $E$ as the natural module plus a trivial module.  In the three systems on
 $S_3$ the group $\Out_\F(S_3)$ is $C_8\times C_4$, $C_8\rtimes C_4$ and $C_8\rtimes\Quat(8)$; for $i\ge4$ it is cyclic of
 order~$8$, or semidihedral of order~$16$ for the second system on a group with two.
@@ -293,11 +294,11 @@ ${}^2E_6(2)$ of index prime to~$3$; in the last two, $T$ contains $C_{81}\times 
 
 % The strongly closed subgroups: validation/p9_89817/exotic.out (S_3: T_1 of order 3^8, indecomposable, class 3;
 % N_S(E) = 3 x SmallGroup(729,469), exponent 3; T_3 = SmallGroup(729,469)) and validation/p9_6576_sys/exotic_<index>.out
-% (S_4, ..., S_22: only N_S(E) = 3 x SmallGroup(729,469), "IdGroup of the direct factors of order <= 3^6:
+% (S_4, ..., S_24: only N_S(E) = 3 x SmallGroup(729,469), "IdGroup of the direct factors of order <= 3^6:
 % [ [ 729, 469 ], [ 3, 1 ] ]").  SmallGroup(729,469) is the Sylow 3-subgroup of PSL_3(9) and of PSU_3(9) (IdGroup of the
 % Sylow 3-subgroups of SL(3,9) and SU(3,9)).
 \begin{Prop}\label{p:3^9S3}
-Every saturated fusion system $\F$ with $O_3(\F)=1$ and $O^3(\F)=\F$ on one of $S_3,\dots,S_{22}$ is exotic.
+Every saturated fusion system $\F$ with $O_3(\F)=1$ and $O^3(\F)=\F$ on one of $S_3,\dots,S_{24}$ is exotic.
 \end{Prop}
 
 \begin{proof}

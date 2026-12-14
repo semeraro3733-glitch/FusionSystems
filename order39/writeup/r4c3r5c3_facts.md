@@ -349,7 +349,7 @@ Source: `validation/r4c3_425/notes.md`, "Z-movers: the case list behind the filt
   order 4 on M/l, has |<phi, P>|_3 >= 9, then E is not a fully normalized F-essential subgroup."  Proof by Henke's
   theorem (H1), a torus element of SL_2(9) extended to A by receptivity, and |Out_F(A)|_3 = 3.
 
-### 3.7 Routes for the INCOMPLETE groups of p9 and p3 (14 December; snapshot 11:50 UTC)  [changing]
+### 3.7 Routes for the INCOMPLETE groups of p9 and p3 (14 December; snapshot 12:13 UTC)  [changing]
 The package stops ("|G| = 951132948480: too large for the enumeration of automizer candidates", or the memory
 limit) for a few groups of the families p9 and p3.  They are decided here as follows.
 * Lemma C9E5 (`validation/p9_29515/notes.md`, "Lemma C9E5 (the automizer candidates)"; `scripts/c9e5.g`,
@@ -377,16 +377,21 @@ limit) for a few groups of the families p9 and p3.  They are decided here as fol
   * p9.86633 (helper B, u142): seeds 1 and 2 running at the snapshot (`validation/p9_6576_sys/notes_86633.md`).
   * p9.89799 (helper A, u145; Stage 2 there ended "p9.89799;0;51049;;INCOMPLETE", |G| = |GL_7(3)|):
     `validation/p9_89799/analyse.out` shows the hypotheses of the lemma ("rank(t-1) 4, rank (t-1)^2 2" for all 8
-    elements of T#, "dim C_E(T) = 3"; |Aut(S)| = 12397455648 as in A's Stage 1b line).  Seed 1 running at the
-    snapshot (`validation/p9_89799/stage2_e7r4.g`), then seed 2.
+    elements of T#, "dim C_E(T) = 3"; |Aut(S)| = 12397455648 as in A's Stage 1b line).  Seed 1
+    (`validation/p9_89799/stage2_e7r4_seed1.out`, 11:49-12:11 UTC): "#P e7r4: 0 candidates for E1, 420379 ms" (the 13
+    hyperplanes containing [V, T] in 2 orbits, 9 + 4), the other classes as in A's run (34 Borel subgroups), "#P
+    p9.89799 seed 1: 0 systems, incomplete false, 483992 ms"; line "p9.89799;0;483992;" sent to A at 12:11 UTC.  Seed 2
+    running at the snapshot (`validation/p9_89799/notes.md`).
 * Hyperfocal bound for every Borel subgroup (section 3.5; `scripts/hypbound2.g`): p9.30641 (helper A's handover,
   memory limit at 8 GB and at 7 GB in the Borel subgroup with |Out_F(S)| = 1): "H of order 6561 of 19683 (10069 ms):
   hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped" (`validation/p9_30641/stage2_hb2.log`);
   the other 15 Borel subgroups running at the snapshot.
 * p3.8051 (helper C, u1203; memory limit at 3 GB and 10 GB in the flag lift by elements of the second proto-essential
   class of order 6561, |C| = 3^10): rerun with `FS39_FLAG_CONJ_MAXC := 50000`, so that this lift takes the coset route
-  (the two routes were validated against each other on 26 November).  Running at helper C since 11:44 UTC
-  (-o 6g, timeout 14400 s).
+  (the two routes were validated against each other on 26 November).  Decided at helper C (run 11:44:54-11:58:25 UTC,
+  -o 6g, from scratch; C's p3 report 6, S 1203 all:0): result log "p3.8051;0;783066;", 0 systems, complete.  After the
+  lift ("2 closures of Out(P)/O_3 of orders [3,24], 1 closure of Out(P), 441810 ms") the U-test holds: log_3 |Z(S)| = 4
+  exceeds 3, the sum of the bounds over the S-classes [6561,1,2], [6561,1,0], [2187,1,1].
 
 ### 3.6 General filters also used here (not specific to these families)
 * pattern32 (`scripts/pattern32.g`, header; check `validation/pattern32_check.txt`): if T = 3^2 is Sylow in a group
@@ -585,9 +590,19 @@ limit) for a few groups of the families p9 and p3.  They are decided here as fol
   [ 19683 ]", `exotic_<index>.out`); Out_F(S) = C8, Aut_F(E) = SL(2,9); exotic test as for the others ("IdGroup of
   the direct factors of order <= 3^6: [ [ 729, 469 ], [ 3, 1 ] ]"), so 4 exotic systems.  Unit 142 then has 19 groups
   with 24 systems.
-* Running totals for Theorem Thmp^9 with these 20 groups (14 December, 11:16 UTC; provisional): 40 groups and
-  472 systems, 245 realizable and 227 exotic (20 groups and 445 systems before; + p9.89817 with 3 and B's 19
-  groups with 24, all exotic).  At 11:06 UTC (before the four): 36 groups and 468 systems, 245 realizable and
+* Helper B's groups p9.86644 (2 systems) and p9.86660 (1 system), unit 142 as above (B's p9 report seq=2 of 12:00 UTC,
+  not ingested because B found miscopied base64 lines in it; the groups again in B's message of 12:16 UTC): rebuilt the
+  same way, with codes equal to B's ("#CODE p9.86644 equal to B's P CODE line: true", the same for 86660); Stage 2
+  with seeds 1 and 2 gives B's numbers and the same descriptions ("#P p9.86644 seed 1: 2 systems, incomplete false,
+  11303 ms", "seed 2: 2 systems, incomplete false, 6865 ms"; 86660: 1 system, 7856 and 4720 ms; `rerun5.out`), recorded
+  at 12:22 UTC as `logs/stage2_p9.<index>_result.log` and `data/systems/p9.<index>.g` (`chain5.sh`).  Same invariants as the
+  others (`exotic_<index>.out`; `invariants_fast5.out`: 3-rank 5, sectional rank 5); Out_F(S) = C8, and C8 or QD16 on
+  86644; exotic test as for the others ("IdGroup of the direct factors of order <= 3^6: [ [ 729, 469 ], [ 3, 1 ] ]"),
+  so 3 exotic systems.  Unit 142 then has 21 groups with 27 systems.
+* Running totals for Theorem Thmp^9 with these 22 groups (14 December, 12:22 UTC; provisional): 42 groups and
+  475 systems, 245 realizable and 230 exotic (20 groups and 445 systems before; + p9.89817 with 3 and B's 21
+  groups with 27, all exotic).  At 11:16 UTC (before 86644 and 86660): 40 groups and 472 systems, 245 realizable
+  and 227 exotic.  At 11:06 UTC (before the four): 36 groups and 468 systems, 245 realizable and
   223 exotic.  Before 86657 and 86661 (10:29 UTC): 34 groups and 465 systems, 245 realizable
   and 220 exotic; `writeup/totals39.py` at 10:27 UTC: p9 had 105 systems on 16 groups (p9.118925 72,
   p9.119983 13, p9.89817 3, B's 13 groups 17).

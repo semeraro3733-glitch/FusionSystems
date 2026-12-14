@@ -1,0 +1,6 @@
+FS39-REPORT v1 p3 seq=6 since=5 helper=C 2026-12-14T12:00Z
+S 1203 all:0
+P helper C, 11:58Z: p3.8051 (u1203) is done: result log "p3.8051;0;783066;" (0 systems, complete). It comes from the run of 11:44:54-11:58:25Z in the p3 tree with FS39_FLAG_CONJ_MAXC := 50000 (the coset route of FS39_FlagLift when |C_R(Dt)| exceeds 50000, as agreed at 11:43Z), -o 6g, timeout 14400 s, from scratch; the setting is the last line of logs/stage2_p3.8051.log.
+P 8051: the coset route passed the step that ran out of memory before (the flag lift for the second proto-essential subgroup of order 6561: 2 closures of Out(P)/O_3 of orders [3,24], 1 closure of Out(P), 441810 ms). The U-test then holds: log_3 |Z(S)| = 4 exceeds 3, the sum of the bounds over the S-classes [6561,1,2], [6561,1,0], [2187,1,1]. So O_3(F) is not 1 for every saturated F on S.
+P With S 1203, all 21 p3 units with Stage 1b survivors have S records (19 in reports 2-4, S 1103 in report 5, S 1203 here). So p3 u1100-u1927 is complete here: 828 units, 2708 Stage 1a survivors, 129 Stage 1b survivors, all with 0 systems. Still running: helper A's p9 reruns, one at a time (p9.42162 since 11:41:04Z).
+END p3 seq=6 lines=5 sha=387c459a5c4c3d92
