@@ -1,0 +1,3 @@
+6561#1352102: m = 16, n = 4, F = 12, KER3 = 1, K3P = 1, 7 nodes, expected 2002 orbits
+6561#1352102 nodes 1..7: orbits 2002, points mod T 67797, aut3 951, trivial on Z (not aut3) 65; tested 2002 (aut3 951): complete in tier 1 1950, residual 52 (aut3 0), 90.8 distinct candidates per U (53.4 repeats), 38.6 us per U; reasons Udrop 25878 Ucert 62439 rk 6606 kPhi 9725 kO1 1066 verb 1897 verbO 270 iiiO 77 iiiV 782 Mov1 333 X1i 83 GCo 66776 X2c 135 X2d 40 X2m 433 kO1F 3087 kQ 1919 X1F 96 res 85 (0.1 s)
+COUNT OK: all 7 nodes, 2002 orbits, expected 2002

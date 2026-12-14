@@ -172,3 +172,65 @@ C9 x 3^5 type); |Aut(S)| = 37 192 366 944.  p3.6453 (same unit) also survives St
 INCOMPLETE group.  C runs its p3 groups of this kind with `c9e5list.sh` (arguments NAME:CODE, added 07:40 UTC) in
 one lane, with a store directory holding all published store files, so that c9e5.g finds the class of T6 itself or
 computes a new one.
+
+## Helper B's u142 groups of 2187#6576 (14 December 2026, 10:35 UTC)
+
+Helper B reported p9.86594, 86604 and 86614 (unit 142, parent 2187#6576) INCOMPLETE with |G| = 951 132 948 480 =
+2|GL_5(3)| and the Stage 1b candidates [2187,9,false,false,5], [2187,9,false,true,6], [243,9,true,true,5]; two more
+u142 Stage 1a survivors have the same candidate of order 2187 and rank 6 (86581, 86626).  `t6u142.g` (output
+`t6u142.out`) builds the five from `../c3gen/res9x_2187_6576.txt` (p9.<i> is line i - 72483; unit 142 is lines
+12001-14185) and compares T6 with p9.29515, p9.89873 and p9.89887 (dim C_{L+U}(T6) = 3, dim [U, T6] = 3,
+|Out(P)| = 168 490 348 424 386 560 and |R| = 3^11 in each):
+* class 2 (store `c9e5_cache_u145`, empty list of p9.89873): 86594, 86604, 86626;
+* class 3 (store being computed by p9.89938): 86614, 86581.
+The `#CODE` lines of `t6u142.out` give the codes used by `c9e5list.sh` (arguments NAME:CODE).
+
+Results (Stage 2 with `stage2_c9e5.g`; lines of `c9e5s2_runs.txt`; sent to helper B as "p9.<i>;k;ms;"):
+* p9.86594: 0 systems, incomplete false, 142 574 ms (10:21-10:32 UTC; `#D cache [ "p9.89873", 0, 43 ]`, so the
+  stored empty list of class 2 is used, and `#D G6cands [ ]`).
+* p9.86604: 0 systems, incomplete false, 49 727 ms (10:32-10:37 UTC; stored list of p9.89873).
+* p9.86626: running (from 10:37 UTC).
+* p9.86614 and p9.86581: wait for the class-3 store.
+
+## Class 3: why the store took so long, and the new route (14 December 2026, 10:58 UTC)
+
+The run of p9.89938 (class 3, from 06:58 UTC, `c9e5s2_p9.89938_oldroute.out`) printed the four line stabilizers
+(0, 118, 118, 118 candidates; 234, 227 and 289 s of CPU for the last three) and the first hyperplane stabilizer
+(118 candidates, 239 s) by 10:40 UTC, but by 10:54 UTC the process had used 9950 s of CPU, of which about 1000 s in
+`FS_RadicalCandidates`.  The rest is `addc`, which keeps one candidate per W6-conjugacy class with
+`RepresentativeAction( W6, K1, K2 )`: for subgroups of a matrix group GAP has no method for this and uses the orbit
+algorithm ("trace transversal": the W6-orbit of K1 as a list of matrix groups, compared by equality), so that every
+test of two candidates which are not conjugate runs through a whole orbit.  For class 1 the same step cost about
+570 s (21 + 70 candidates); for class 3 there are 118 candidates per line and per hyperplane.  The stored path of
+`c9e5.g` uses `addc` as well, so a store of class 3 would also have been slow to read.
+
+`scripts/c9e5_orbits.g` (read after `c9e5.g` through `C9E5FILE`; runner `c9e5list2.sh`) changes three steps; the
+candidates are the same up to W6-conjugacy:
+1. W6 = N_G6(T6) permutes the T6-invariant lines and hyperplanes of U, and conjugate subspaces have conjugate
+   stabilizers and W6-conjugate candidates, so one line and one hyperplane of each W6-orbit suffice (class 3:
+   orbits {1}, {2,3,4} on the lines and {1,3,4}, {2} on the hyperplanes, `dual3.out`).
+2. The hyperplane stabilizers by duality: tau: g -> (g^-1)^T is an automorphism of G6 which maps Stab(H), for
+   H = ker(x -> x v^T), onto Stab(<v>), and `FS_RadicalCandidates` is defined in terms of the pair (group, Sylow
+   subgroup), so its result for (Stab(<v>), tau(T6)) mapped by tau is a result for (Stab(H), T6); each image is
+   checked to stabilize H and to contain T6 as a Sylow 3-subgroup.  `dual3.g` (class 3, killed at 10:57 UTC
+   after two hyperplanes): hyperplane 1, 118 candidates by duality in 220 s (orders 360, 720 (15), 1440 (43),
+   2880 (43), 5760 (15), 11520), as the direct computation of the old run (118, 239 s); hyperplane 2, 0
+   candidates in 13 s.  tau(T6) is G6-conjugate to T6 for class 3.
+3. The W6-conjugacy test in the faithful permutation action of G6 on the 728 nonzero vectors of GF(3)^6, where
+   `RepresentativeAction` on permutation groups is a partition backtrack (`ConjugatorPermGroup`), after a
+   comparison of the order and of the orbit lengths on the vectors.
+
+Runs (14 December, from 10:56 UTC; the old run of p9.89938 and the waiter for 86614/86581 were killed at 10:56):
+* lane 1 (`c9e5list2.sh`): p9.86614, then p9.86581 (helper B); the run of 86614 computes the class-3 store in
+  `c9e5_cache_u145`;
+* `wait_store3.sh`: when the store exists, p9.89938, 89929, 89887 (helper A);
+* `orbits_check.g` (output `orbits_check.out`): the new code on class 1 (p9.29515), (A) the 21 stored candidates
+  through the new conjugacy test, (B) a new computation without the store (store directory
+  `c9e5_cache_check1`), (C) the two lists must correspond one to one under W6-conjugacy.
+
+The conjugacy test outside the acting group (14 December, 11:10 UTC): in `c9e5_orbits.g` the two subgroups compared
+lie in the image of G6 but not necessarily in W6p, the image of W6.  `conjtest_sym6.g` (output `conjtest_sym6.out`)
+checks `RepresentativeAction( G, H1, H2 )` for permutation groups against a brute-force search over the elements of
+G, with G and H1 random conjugates of subgroups of Sym(6) and H2 = H1^g for g random in G or in Sym(6):
+"#T 3000 tests (2054 conjugate, 2938 with H1 not in G), 0 bad".  The class-1 check `orbits_check.g` gives for (A)
+"stored path: 21 candidates, ... dedup [ tests, ms ] [ 3, 157 ]" (the invariants separate all but 3 pairs).

@@ -1,0 +1,21 @@
+# Stage 2 for the group p3.6017 of order 3^9
+# 5 candidate essential subgroups from Stage 1a, orders [ 6561, 6561, 6561, 2187, 2187 ]
+# e34.g: the candidates of orders [ 2187 ] are excluded: (|P| = 3^7, |Z(P)| = 3^5, |Phi(P)| = 3, |N_S(P) : P| = 9) Out_S(P) acts non-trivially on P/Z(P) (no automizer candidate in GL_2(3) x GL_4(3)); 4 candidates are left
+# the setup gives the answer: 0 systems (341043 ms)
+# 0 fusion systems (341043 ms); systems rejected only by the complete saturation test in this run: 0
+# U-test with the bound for incomplete classes: rec(
+classes := [ [ 6561, 1, 0 ], [ 6561, 1, 0 ], [ 6561, 1, 0 ], [ 2187, 1, 1 ] ],
+logPhiMeet := 0,
+logZ := 3,
+ok := true,
+reason := "log_3 |Z(S)| > the sum of the bounds c over the S-classes of proto-essential subgroups, with the bound of FS39_UBoundIncomplete (validation/incomplete_r6c3/) for the classes with an incomplete enumeration",
+total := 1 )
+# the enumeration of automizer candidates was incomplete for the proto-essential subgroups of orders [ 2187 ] (|G| = 134068444202678083338240: too large for the enumeration of automizer candidates; |G| = 134068444202678083338240: too large for the enumeration of automizer candidates)
+# but the U-test with the bound of FS39_UBoundIncomplete for these classes holds (rec(
+classes := [ [ 6561, 1, 0 ], [ 6561, 1, 0 ], [ 6561, 1, 0 ], [ 2187, 1, 1 ] ],
+logPhiMeet := 0,
+logZ := 3,
+ok := true,
+reason := "log_3 |Z(S)| > the sum of the bounds c over the S-classes of proto-essential subgroups, with the bound of FS39_UBoundIncomplete (validation/incomplete_r6c3/) for the classes with an incomplete enumeration",
+total := 1 )): U <> 1 for every saturated F on S, so O_3(F) <> 1, and the result 0 is complete
+DONE

@@ -125,8 +125,8 @@ probed again in `probe1b.out`: the code lines are read from the unit files into
 groups (r3c3 241624, 241625, 241700, 374093 and p9 131054-133371) have three
 classes of E with T in GL_6 row 6, which did not grow. So none is affected.
 
-q469 (`probe2.out`): 202 of the 270 groups done (10:10 UTC), all GL_5 row 1
-(158 with one such E, 44 with two), so not affected.
+q469 (`probe2.out`): complete (#DONE, about 10:30 UTC). All 270 groups give
+only GL_5 row 1 (226 with one such E, 44 with two), so none is affected.
 
 Helpers (from their messages; their scans cover their own record files):
 - A, p9: 17347 hits (17318 rank 5, 29 rank 6). `probe.g` runs over the 9084
