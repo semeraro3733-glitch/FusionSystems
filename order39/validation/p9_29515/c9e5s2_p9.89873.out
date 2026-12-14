@@ -1,0 +1,128 @@
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+ripts/layer_closures.g:100
+    if IsBound( FS39_LAYER_FLAGLIFT ) and FS39_LAYER_FLAGLIFT = true and IsBou\
+nd( FS39_FlagLift ) then
+                                          ^^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+ripts/layer_closures.g:101
+        cls := FS39_FlagLift( Mbar, R, nat, Kbars, tb );
+               ^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/scripts/r3a_rule.g:86
+        r := FS39_CheapPlain( S );
+             ^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/scripts/tables27.g:172
+    if ( not IsBound( FS39_USE_TRANSV32S ) or FS39_USE_TRANSV32S ) and FS39_Tr\
+ansvection32SectionExcluded( S, P ) then return []; fi;
+                                              ^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/scripts/tables27.g:175
+    if ( not IsBound( FS39_USE_QUADC9 ) or FS39_USE_QUADC9 ) and FS39_Quadrati\
+cC9Excluded( S, P ) then return []; fi;
+                                           ^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:126
+        if not IsBound( FS39_ProtoRecords ) or not IsList( FS39_ProtoRecords )\
+ then FS39_ProtoRecords := []; fi;
+                                                           ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:126
+        if not IsBound( FS39_ProtoRecords ) or not IsList( FS39_ProtoRecords )\
+ then FS39_ProtoRecords := []; fi;
+                                                                              \
+      ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:127
+        Add( FS39_ProtoRecords, r );
+             ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:345
+    FS39_PECRecord := []; FS39_ProtoRecord := fail; FS39_ProtoRecords := [];
+                                                    ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:361
+               and ForAny( FS39_PECRecord, x -> x.incomplete ) and IsList( FS3\
+9_ProtoRecords ) then
+                                                                           ^^^\
+^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:362
+                pr := First( Reversed( FS39_ProtoRecords ), r -> Length( r.aut\
+reps ) = Length( FS39_PECRecord ) and
+                                       ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:397
+            FS39_PECRecord := []; FS39_ProtoRecord := fail; FS39_ProtoRecords \
+:= [];
+                                                            ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:480
+    if IsBound( FS39_ProtoRecords ) and IsList( FS39_ProtoRecords ) then
+                                                ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:481
+        FS39_ProtoRecord := First( Reversed( FS39_ProtoRecords ), r -> Length(\
+ r.autreps ) = Length( pec ) and
+                                             ^^^^^^^^^^^^^^^^^
+#I  3 S-classes of S-centric candidates, 3 pass the tests not requiring Aut(P) (6 ms)
+#I  3 S-classes after the closure (1642 ms)
+#I  3 Aut(S)-classes, of which 0 are not closed under Aut(S) (1655 ms)
+#I  3 Aut(S)-classes and 3 S-classes of proto-essential subgroups (1666 ms)
+#I  3 Aut(S)-classes of proto-essential subgroups of orders [ 2187, 2187, 243 ] (2194 ms)
+#I  outdata_smaller.g: Out(P) through a representation of degree 731 instead of 2184 (|Out(P)| = 168490348424386560)
+#I  FS_RadicalCandidates: |G| = 7860602880, |O_p(G)| = 81, |G/O_p| = 97044480: 0 candidates of G/O_p
+#I  FS_RadicalCandidates: |G| = 7860602880, |O_p(G)| = 81, |G/O_p| = 97044480: 0 candidates of G/O_p
+#I  FS_RadicalCandidates: |G| = 7860602880, |O_p(G)| = 81, |G/O_p| = 97044480: 0 candidates of G/O_p
+#I  FS_RadicalCandidates: |G| = 7860602880, |O_p(G)| = 81, |G/O_p| = 97044480: 0 candidates of G/O_p
+#I  FS_RadicalCandidates: |G| = 7860602880, |O_p(G)| = 81, |G/O_p| = 97044480: 0 candidates of G/O_p
+#I  FS_RadicalCandidates: |G| = 7860602880, |O_p(G)| = 81, |G/O_p| = 97044480: 0 candidates of G/O_p
+#I  FS_RadicalCandidates: |G| = 7860602880, |O_p(G)| = 81, |G/O_p| = 97044480: 0 candidates of G/O_p
+#I  FS_RadicalCandidates: |G| = 7860602880, |O_p(G)| = 81, |G/O_p| = 97044480: 0 candidates of G/O_p
+#I  P = C9 x 3^5 with Aut_S(P) = 3^2: 0 candidates in GL_1(3) x GL_5(3) ([  ]), 0 after the lift through O_3(Aut(P)) (c9e5.g, 128581 ms)
+#I  proto-essential of order 2187: 0 classes of automizer candidates (140035 ms)
+#I  outdata_smaller.g: Out(P) through a representation of degree 1080 instead of 2178 (|Out(P)| = 1360488960)
+#I  automizer candidates for |P| = 2187: |Out(P)| = 1360488960, 0 candidates (29629 ms)
+#I  proto-essential of order 2187: 0 classes of automizer candidates (193370 ms)
+#I  proto-essential of order 243: 34 classes of automizer candidates (194610 ms)
+#I  16 Borel subgroups, |Out_F(S)| in [ 1, 2, 2, 2, 2, 2, 2, 2, 4, 4, 4, 4, 4, 4, 4, 8 ] (194745 ms)
+#I  Borel with |Out_F(S)| = 1: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I    focal subgroup cannot be S: Borel skipped
+#I  Borel with |Out_F(S)| = 2: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I    focal subgroup cannot be S: Borel skipped
+#I  Borel with |Out_F(S)| = 2: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I    proto-essential of order 243: 0 compatible automizer candidates (maxenough = true)
+#I  Borel with |Out_F(S)| = 2: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I    focal subgroup cannot be S: Borel skipped
+#I  Borel with |Out_F(S)| = 2: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I    focal subgroup cannot be S: Borel skipped
+#I  Borel with |Out_F(S)| = 2: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I    proto-essential of order 243: 0 compatible automizer candidates (maxenough = true)
+#I  Borel with |Out_F(S)| = 2: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I    focal subgroup cannot be S: Borel skipped
+#I  Borel with |Out_F(S)| = 2: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I    focal subgroup cannot be S: Borel skipped
+#I  Borel with |Out_F(S)| = 4: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I    proto-essential of order 243: 0 compatible automizer candidates (maxenough = true)
+#I  Borel with |Out_F(S)| = 4: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I    proto-essential of order 243: 0 compatible automizer candidates (maxenough = true)
+#I  Borel with |Out_F(S)| = 4: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I    focal subgroup cannot be S: Borel skipped
+#I  Borel with |Out_F(S)| = 4: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I    proto-essential of order 243: 0 compatible automizer candidates (maxenough = true)
+#I  Borel with |Out_F(S)| = 4: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I    proto-essential of order 243: 0 compatible automizer candidates (maxenough = true)
+#I  Borel with |Out_F(S)| = 4: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I    focal subgroup cannot be S: Borel skipped
+#I  Borel with |Out_F(S)| = 4: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I    proto-essential of order 243: 0 compatible automizer candidates (maxenough = true)
+#I  Borel with |Out_F(S)| = 8: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I    proto-essential of order 243: 0 compatible automizer candidates (maxenough = true)
+#P p9.89873: 0 systems, incomplete false, 199583 ms
+#D lines [ [ [ 0*Z(3), 0*Z(3), 0*Z(3), 0*Z(3), 0*Z(3), Z(3)^0 ], 7860602880, 0, 16225 ], [ [ 0*Z(3), 0*Z(3), Z(3)^0, 0*Z(3), 0*Z(3), 0*Z(3) ], 7860602880, 0, 14105 ], [ [ 0*Z(3), 0*Z(3), Z(3)^0, 0*Z(3), 0*Z(3), Z(3)^0 ], 7860602880, 0, 17355 ], [ [ 0*Z(3), 0*Z(3), Z(3)^0, 0*Z(3), 0*Z(3), Z(3) ], 7860602880, 0, 19209 ] ]
+#D lift [ [ "start", 128426 ], [ "A, N_A(Tbar), transversal", 2754990144, 472392, 8, 128580 ] ]
+#D m11 [ [ "T not conjugate to a Sylow subgroup of this M11", 98 ], [ "T not conjugate to a Sylow subgroup of this M11", 260 ] ]
+#D hyps [ [ 7860602880, 0, 15813 ], [ 7860602880, 0, 15062 ], [ 7860602880, 0, 15366 ], [ 7860602880, 0, 14187 ] ]
+#D G6cands [  ]
+#D lifted [  ]
+#P DONE

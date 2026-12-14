@@ -131,3 +131,19 @@ The container restarted at about 05:17 UTC and stopped both, before the run for 
 first class of order 3^7, |Out(P)| = 1 360 488 960, had taken 1002 s and given 0 candidates; it had then started on the
 C9E5 class).  At 05:20 UTC the same Stage 2 run for p9.29515 (the command of `c9e5all.sh` for this one group, with a new
 log) and `c9e5par.sh 2` were started again.
+
+## The u145 groups of 2187#9109 (14 December 2026, 06:45 UTC)
+
+Helper A reported a third INCOMPLETE result of this kind: p9.89873 (unit 145, parent 2187#9109), with the Stage 1b
+candidates of p9.29515/29516 (orders 2187, 2187, 243) and the warning |G| = 951 132 948 480 = 2|GL_5(3)|; six more u145
+survivors of Stage 1a have the same Stage 1a line (89819, 89866, 89880, 89887, 89929, 89938).  `t6u145.g` (output
+`t6u145.out`) builds the seven from `../c3gen/res9x_2187_9109.txt` (unit 145 is lines 1-1621, offset 88572; the code
+of p9.89873 equals helper A's) and sorts T6 into G6-classes together with p9.29515: three classes, none of the u145
+groups in the class of p9.29515 (dim [U, T6] = 3 against 4; |Out(P)| and |R| = 3^11 as before):
+* class 2: 89873, 89819, 89866, 89880;
+* class 3: 89887, 89929, 89938.
+So the store of p9.29515 does not apply.  `c9e5list.sh CACHEDIR NAME...` runs the same Stage 2 (stage2_c9e5.g) for the
+named groups one after the other with the store in CACHEDIR; class 2 runs from 06:45 UTC with the store
+`c9e5_cache_u145` (a directory of its own, so that `c9e5par.sh`, which starts on the first file in `c9e5_cache`, is not
+triggered by it): p9.89873 first, then 89819, 89866, 89880.  Class 3 follows when one of its groups has survived
+Stage 1b with helper A.
