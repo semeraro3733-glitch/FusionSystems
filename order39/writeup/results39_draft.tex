@@ -7,7 +7,9 @@
 % validation/p9_9107_sys/notes.md); counts 44 groups, 483 systems, 245 realizable, 238 exotic.
 % 15:50 UTC: S_27 = p9.118932 = C3 x (C3 wr C3) x SmallGroup(81,8) (p9 loop here, u184, parent 3^7#9107; 22 systems,
 % the products and diagonal systems of Section 3^9.products, all exotic, validation/p9_118932_sys/notes.md); counts
-% 45 groups, 505 systems, 245 realizable, 260 exotic.)
+% 45 groups, 505 systems, 245 realizable, 260 exotic.
+% 16:19 UTC: S_28 = p9.89816, S_29 = p9.90082, S_30 = p9.90184 (helper A, u145, parent 3^7#9109, as S_3; 4, 3 and 1 systems,
+% all exotic, validation/p9_u145_sys/notes.md); counts 48 groups, 513 systems, 245 realizable, 268 exotic.)
 % DRAFT (30 November 2026, 07:10 UTC; r6c3.52310 added; 12:00 UTC: the three groups of 3-class 2 with systems added,
 % which the first version left out: known.3 = UT_3(27), known.5 = 3^{1+2}_+ x UT_3(9), known.6 = (3^{1+2}_+)^3, from the first
 % campaign; their realizable counts are still to be determined, task 89) of the Results subsection of order39.tex.  Numbers for r3c4 and r4c4 are
@@ -16,14 +18,14 @@
 We name the groups of a family by their position in it: r$d$c$c$.$i$ is the $i$-th group of rank $d$ and $3$-class $c$,
 where the parents are taken in the order of the metadata of GRPS39 and the immediate descendants of each parent in the
 order in which anupq computes them.  The table gives the parent and the number of the group among its immediate
-descendants; the groups of $3$-class $2$ are named by their structure, and $S_1,\dots,S_{27}$, of $3$-class $3$
-and of rank $5$ ($S_1$, $S_2$, $S_3$, $S_{25}$, $S_{26}$, $S_{27}$) or $4$ ($S_4,\dots,S_{24}$), are the groups of Section~\ref{3^9.r4c3r5c3}
+descendants; the groups of $3$-class $2$ are named by their structure, and $S_1,\dots,S_{30}$, of $3$-class $3$
+and of rank $5$ ($S_1$, $S_2$, $S_3$, $S_{25},\dots,S_{30}$) or $4$ ($S_4,\dots,S_{24}$), are the groups of Section~\ref{3^9.r4c3r5c3}
 (the descendants of their parents were not computed by anupq).
 
 \begin{Thm}\label{Thmp^9} Suppose that $\F$ is a saturated fusion system with $O_3(\F)=1$ and $\F=O^3(\F)$ on a group $S$
 of order $3^9$ which lies in one of the families of Table~\ref{t:3^9scope} treated by the computation, or has $3$-class $2$.
-Then $S$ is one of the [45] groups in the following table, and there are a total of [505] such fusion systems up to
-isomorphism.  Of these, [245] are fusion systems of finite groups and [260] are exotic.
+Then $S$ is one of the [48] groups in the following table, and there are a total of [513] such fusion systems up to
+isomorphism.  Of these, [245] are fusion systems of finite groups and [268] are exotic.
 
 \begin{table}[H]
 \renewcommand{\arraystretch}{1.4}
@@ -53,6 +55,9 @@ $S_{10},\dots,S_{24}$ & $5$ & no & $1$ each & \ref{3^9.r4c3r5c3} & $-$ & $-$ \\
 $S_{25}$ & $6$ & no & $4$ & \ref{3^9.r4c3r5c3} & $-$ & $-$ \\
 $S_{26}$ & $5$ & no & $4$ & \ref{3^9.r4c3r5c3} & $-$ & $-$ \\
 $S_{27}$ & $6$ & no & $22$ & \ref{3^9.products} & $\Alt(12)\times B(3,4;0,0,2,0)$ & $-$ \\
+$S_{28}$ & $6$ & no & $4$ & \ref{3^9.r4c3r5c3} & $-$ & $-$ \\
+$S_{29}$ & $5$ & no & $3$ & \ref{3^9.r4c3r5c3} & $-$ & $-$ \\
+$S_{30}$ & $5$ & no & $1$ & \ref{3^9.r4c3r5c3} & $-$ & $-$ \\
 $\mathrm{UT}_3(27)$ & $6$ & no & $2$ & \ref{3^9.pc2} & $\PSL_3(27)$ & $-$ \\
 $3^{1+2}_+\times\mathrm{UT}_3(9)$ & $6$ & no & $32$ & \ref{3^9.pc2} & $\PSL_3(3)\times\PSL_3(9)$ & $-$ \\
 $(3^{1+2}_+)^3$ & $6$ & no & $100$ & \ref{3^9.pc2} & $\PSL_3(3)^3$ & $-$ \\
@@ -100,6 +105,11 @@ $(3^{1+2}_+)^3$ & $6$ & no & $100$ & \ref{3^9.pc2} & $\PSL_3(3)^3$ & $-$ \\
 % validation/p9_118932_sys/notes.md): 22 systems, 18 products C_i x X_j and 4 diagonal systems, all exotic as X_1 and
 % X_2 are (Prop p:products); d(S) = 5, sectional rank 6, 3-rank 6, no abelian maximal subgroup (invariants_fast.out).
 % So 245 realizable and 238 + 22 = 260 exotic of 505 on 45 groups.
+% 14 December, 16:19 UTC: S_28 = p9.89816 (4 systems), S_29 = p9.90082 (3) and S_30 = p9.90184 (1), helper A's groups of
+% unit 145 (parent 3^7#9109, as S_3; validation/p9_u145_sys/notes.md: rerun.out with seeds 1 and 2, exotic_<index>.out,
+% invariants_fast.out, readback.out): all 8 systems exotic by the argument for S_3 (O_3(F) = 1; strongly closed T1 of
+% order 3^8, T2 = 3 x 729#469, T3 = 729#469); d(S) = 5, |Z(S)| = 9, class 3, exponent 9, no abelian maximal subgroup;
+% sectional rank 6, 5, 5 and 3-rank 6, 5, 5.  So 245 realizable and 260 + 8 = 268 exotic of 513 on 48 groups.
 % 3-ranks: UT_3(27) 6 (two elementary abelian subgroups of order 3^6), 3^{1+2}_+ x UT_3(9) 2 + 4, (3^{1+2}_+)^3 3 x 2.
 % Subsections to write: 3^9.r2c8.3 (maximal class, the seven systems as for B = 243#26 and 2187#386), 3^9.r3c5.39817,
 % 3^9.r3c5.61011, 3^9.r3c5.115488 (from validation/r3c5_*), 3^9.products (products39_draft.tex).

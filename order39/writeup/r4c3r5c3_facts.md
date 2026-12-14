@@ -9,9 +9,9 @@ from the data files named, not stated in a source.  Running counts are from the 
 (between the progress markers), "Last update: 13 December 2026, 17:12 UTC" (commit 4073d05e; earlier tables
 differ, see section 6).  README log entries are cited by their heading ("README, 13 December 15:05 UTC"), since
 their line numbers move as entries are added at the top.  The groups of these families with saturated fusion
-systems F with O_3(F) = 1 and O^3(F) = F found so far (14 December, 15:50 UTC) are S_1 = p9.118925, isomorphic to
-known.4 = Syl_3(Alt(21)), with 72 systems, and S_2 = p9.119983, with 13 (section 4), and S_3, ..., S_27 (section 4a):
-S_3 = p9.89817 (parent 2187#9109), S_25 = p9.119950, S_26 = p9.119975 and S_27 = p9.118932 (parent 2187#9107, as S_1
+systems F with O_3(F) = 1 and O^3(F) = F found so far (14 December, 16:24 UTC) are S_1 = p9.118925, isomorphic to
+known.4 = Syl_3(Alt(21)), with 72 systems, and S_2 = p9.119983, with 13 (section 4), and S_3, ..., S_30 (section 4a):
+S_3 = p9.89817, S_28 = p9.89816, S_29 = p9.90082 and S_30 = p9.90184 (parent 2187#9109), S_25 = p9.119950, S_26 = p9.119975 and S_27 = p9.118932 (parent 2187#9107, as S_1
 and S_2), all in part 8, and S_4, ..., S_24 (parent 2187#6576, part 6).  Every other "systems" entry for these families in the table
 is 0 or "no systems".  [changing]  (Until 14 December this sentence named only p9.118925, added 13 December 21:40 UTC.)
 
@@ -370,9 +370,13 @@ limit) for a few groups of the families p9 and p3.  They are decided here as fol
     (747 192 ms) [class 3, helper A, u145, from the class-3 store; line "p9.89938 14.12:56 5100 s: #P p9.89938: 0
     systems, incomplete false, 747192 ms [orbits]"]; p9.86614 (5 163 335 ms) [class 3, helper B, u142; this run computed
     the class-3 store; line "p9.86614 14.13:38 9717 s: #P p9.86614: 0 systems, incomplete false, 5163335 ms [orbits]";
-    line "p9.86614;0;5163335;" sent to B at 13:39 UTC].
-  * Running at the snapshot: p9.86581 (B, u142; from 13:38 UTC); p9.89929 (from the class-3 store), then p9.89887 (A,
-    u145).
+    line "p9.86614;0;5163335;" sent to B at 13:39 UTC]; p9.89929 (1 902 589 ms) [class 3, helper A, u145, from the
+    class-3 store; line "p9.89929 14.15:07 7916 s: #P p9.89929: 0 systems, incomplete false, 1902589 ms [orbits]";
+    line "p9.89929;0;1902589;" sent to A at 15:08 UTC]; p9.86581 (4 903 555 ms) [class 3, helper B, u142, from the
+    class-3 store; line "p9.86581 14.15:26 6445 s: #P p9.86581: 0 systems, incomplete false, 4903555 ms [orbits]";
+    line "p9.86581;0;4903555;" sent to B at 15:40 UTC]; p9.89887 (1 844 184 ms) [class 3, helper A, u145, from the
+    class-3 store; line "p9.89887 14.16:23 4528 s: #P p9.89887: 0 systems, incomplete false, 1844184 ms [orbits]"].
+  * No C9E5 run is left here (14 December, 16:24 UTC).
 * Lemma (automizers of E_1) (`validation/p9_89815/notes.md`; `scripts/e7r4.g`).  "Let V = GF(3)^7 and T <= GL(V)
   elementary abelian of order 9, every t in T# of Jordan type J3 + J3 + J1, and dim C_V(T) = 3.  Let A <= GL(V) have
   T as a Sylow 3-subgroup, a strongly 3-embedded subgroup and O_3(A) = 1, and let K = O^{3'}(A).  Then A leaves
@@ -679,8 +683,34 @@ limit) for a few groups of the families p9 and p3.  They are decided here as fol
   * Exotic [final]: X_1 and X_2 are exotic (X is a Sylow 3-subgroup of no finite group), so by Proposition
     p:products of the 3^8 addendum every product and diagonal system with a constituent X_j is exotic.  So 22
     exotic systems.
-* Running totals for Theorem Thmp^9 (14 December, 15:50 UTC; provisional): 45 groups and 505 systems, 245 realizable
-  and 260 exotic (with S_27 = p9.118932, 22 exotic systems).  Before it (14 December, 14:15 UTC): 44 groups and 483
+* p9.89816 (4 systems), p9.90082 (3) and p9.90184 (1), helper A's groups of unit 145 (parent 2187#9109 of part 8, so
+  r5c3, as p9.89817; d(S) = 5; `validation/p9_u145_sys/notes.md`; the D records of A's first seq=8 report of 15:09 UTC, which was not
+  recorded: they come again with S 145 in seq=9).
+  Rebuilt here from res9x_2187_9109.txt (line = index - 88572); Stage 2 with seeds 1 and 2 gives A's numbers and the
+  same descriptions ("#P p9.89816 seed 1: 4 systems, incomplete false, 11748 ms", "seed 2: 4 systems, incomplete
+  false, 8026 ms", "#P p9.90082 seed 1: 3 systems, incomplete false, 13760 ms", "seed 2: 3 systems, incomplete
+  false, 8267 ms", "#P p9.90184 seed 1: 1 systems, incomplete false, 8372 ms", "seed 2: 1 systems, incomplete
+  false, 5445 ms"; `rerun.out`), recorded at 16:10 UTC as `logs/stage2_p9.<index>_result.log` and
+  `data/systems/p9.<index>.g` (read back in GAP: `readback.out`, "same descriptions true, same data true").
+  In the theorem: S_28 = p9.89816, S_29 = p9.90082, S_30 = p9.90184.
+  * S (all three): |Z(S)| = 9, |S'| = |Phi(S)| = 81, exponent 9, class 3, d(S) = 5, "direct factors [ 19683 ]", 2695
+    normal subgroups (`exotic_<index>.out`, `ident_<index>.out`), no abelian maximal subgroup; 3-rank and sectional
+    rank 6 for p9.89816, 5 for p9.90082 and p9.90184 (`invariants_fast.out`).
+  * One class of essential subgroups E = 3^5, |N_S(E)| = 3^7, O^{3'}(Aut_F(E)) = SL(2,9) with composition factors
+    1 and 4 on E ("O^{3'}(Aut_F(E)): order 720, SL(2,9)", "under K: composition factors [ [ 1, true ], [ 4, false ] ]",
+    `ident_<index>.out`).  Out_F(S): QD16, C2 x QD16, C8 x C4, (C2 x QD16) : C2 on p9.89816 (|Out_F(E)| = 1440, 2880,
+    2880, 5760); QD16, QD16, C2 x QD16 on p9.90082 (1440, 1440, 2880); C8 : C4 on p9.90184 (2880).
+  * Exotic [final]: in each of the 8 systems O_3(F) = 1 and the proper non-trivial strongly closed subgroups are the
+    three of p9.89817 (`exotic_<index>.out`): T1 of order 3^8, indecomposable, class 3, exponent 9, 161 classes; T2 of
+    order 3^7, "IdGroup of the direct factors of order <= 3^6: [ [ 3, 1 ], [ 729, 469 ] ]"; T3 with "IdGroup
+    [ 729, 469 ]".  T1 is isomorphic to SmallGroup(6561,704128) = Syl_3(PSp_4(9)) for p9.89816 ("N isomorphic to
+    SmallGroup(6561,704128): true") and not for the other two ("false"); by Proposition prop:simple of the 3^8
+    addendum the case S meet E(G) = T1 gives L = PSp_4(9) in both cases, and then a contradiction (Out(L) = 2^2), or
+    a contradiction at once.  The other cases are as for p9.89817.  So 8 exotic systems.
+* Running totals for Theorem Thmp^9 (14 December, 16:24 UTC; provisional): 48 groups and 513 systems, 245 realizable
+  and 268 exotic (with S_28 = p9.89816, S_29 = p9.90082 and S_30 = p9.90184: 4, 3 and 1 exotic systems).  Before
+  them (14 December, 15:50 UTC): 45 groups and 505 systems, 245 realizable and 260 exotic (with S_27 = p9.118932, 22
+  exotic systems).  Before it (14 December, 14:15 UTC): 44 groups and 483
   systems, 245 realizable and 238 exotic (with S_25 = p9.119950 and S_26 = p9.119975, 4 exotic systems each).  Before
   them, with the 22 groups
   above (14 December, 12:22 UTC): 42 groups and

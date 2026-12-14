@@ -1,0 +1,38 @@
+# Stage 2 for the group p3.20452 of order 3^9
+# 29 candidate essential subgroups from Stage 1a, orders [ 6561, 6561, 6561, 6561, 6561, 2187, 2187, 2187, 2187, 729, 729, 729, 729, 729, 729, 729, 729, 729, 2187, 729, 729, 2187, 729, 2187, 729, 2187, 729, 729, 729 ]
+# pattern32.g: the candidates of orders [ 2187, 2187, 2187, 2187, 2187, 2187, 2187 ] are excluded by the fusion-pattern test; 22 candidates are left
+# e34.g: the candidates of orders [ 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 729, 2187, 729, 729, 729 ] are excluded: (|P| = 3^7, |Z(P)| = 3^5, |Phi(P)| = 3, |N_S(P) : P| = 9) Out_S(P) = 3^2 trivial on P/Z(P), on Z(P)/Phi(P) in a class of GL_4(3) without candidates; elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; 5 candidates are left
+# 2 Aut(S)-classes (5 S-classes) of proto-essential subgroups of orders [ 6561, 6561 ]
+# 30 Borel subgroups, 0 of them in the checkpoint (setup 1907 ms)
+# Borel 1/30 (|Out_F(S)| = 1): 0 systems (177 ms)
+# Borel 2/30 (|Out_F(S)| = 2): 0 systems (185 ms)
+# Borel 3/30 (|Out_F(S)| = 2): 0 systems (86 ms)
+# Borel 4/30 (|Out_F(S)| = 2): 0 systems (64 ms)
+# Borel 5/30 (|Out_F(S)| = 2): 0 systems (95 ms)
+# Borel 6/30 (|Out_F(S)| = 2): 0 systems (73 ms)
+# Borel 7/30 (|Out_F(S)| = 4): 0 systems (97 ms)
+# Borel 8/30 (|Out_F(S)| = 4): 0 systems (176 ms)
+# Borel 9/30 (|Out_F(S)| = 4): 0 systems (167 ms)
+# Borel 10/30 (|Out_F(S)| = 4): 0 systems (83 ms)
+# Borel 11/30 (|Out_F(S)| = 4): 0 systems (102 ms)
+# Borel 12/30 (|Out_F(S)| = 4): 0 systems (227 ms)
+# Borel 13/30 (|Out_F(S)| = 4): 0 systems (83 ms)
+# Borel 14/30 (|Out_F(S)| = 8): 0 systems (119 ms)
+# Borel 15/30 (|Out_F(S)| = 8): 0 systems (150 ms)
+# Borel 16/30 (|Out_F(S)| = 8): 0 systems (366 ms)
+# Borel 17/30 (|Out_F(S)| = 8): 0 systems (117 ms)
+# Borel 18/30 (|Out_F(S)| = 8): 0 systems (94 ms)
+# Borel 19/30 (|Out_F(S)| = 8): 0 systems (520 ms)
+# Borel 20/30 (|Out_F(S)| = 8): 0 systems (658 ms)
+# Borel 21/30 (|Out_F(S)| = 8): 0 systems (113 ms)
+# Borel 22/30 (|Out_F(S)| = 8): 0 systems (163 ms)
+# Borel 23/30 (|Out_F(S)| = 16): 0 systems (59 ms)
+# Borel 24/30 (|Out_F(S)| = 16): 0 systems (338 ms)
+# Borel 25/30 (|Out_F(S)| = 16): 0 systems (280 ms)
+# Borel 26/30 (|Out_F(S)| = 16): 0 systems (670 ms)
+# Borel 27/30 (|Out_F(S)| = 16): 0 systems (42 ms)
+# Borel 28/30 (|Out_F(S)| = 16): 0 systems (42 ms)
+# Borel 29/30 (|Out_F(S)| = 16): 0 systems (43 ms)
+# Borel 30/30 (|Out_F(S)| = 32): 0 systems (327 ms)
+# 0 fusion systems (7623 ms); systems rejected only by the complete saturation test in this run: 0
+DONE

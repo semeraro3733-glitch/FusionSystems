@@ -153,3 +153,4 @@ tingStatus( out, false );
 #I  FS_MaxenoughClosureCandidates: 2 closures, 3 candidates with N_A(T) = Aut_B(P)
 #DBG maxenough result: false fail, 5147 ms, RSS 	 1752544 kB
 #I    proto-essential of order 6561: 3 compatible automizer candidates (maxenough = true)
+# 15:57 UTC 14 Dec: run_hb3.g (gap 13088, RSS about 4.1 GB and growing about 150 MB a minute in Borel 7/34, the class of order 729) stopped by the main session; replaced by run_hb4.g (hypbound3.g + wquot.g), resumed from a copy of stage2_hb3_ckpt.txt.

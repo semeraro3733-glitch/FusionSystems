@@ -139,3 +139,19 @@ tingStatus( out, false );
 #DBG   closure 25: |K| = 22464, |N_K(T)| = 108, |W : N_W(K)| = 354294, meets Aut_B false (1827 ms), RSS 	  523240 kB
 #DBG   closure 26: |K| = 2808, |N_K(T)| = 54, |W : N_W(K)| = 354294, meets Aut_B false (1019 ms), RSS 	  529896 kB
 #DBG maxenough: 4 of 26 closures kept (the others meet Aut_B(P) in no W-conjugate of N_K(T))
+#I  FS_MaxenoughClosureCandidates: 4 closures, 243 candidates with N_A(T) = Aut_B(P)
+#DBG maxenough result: false fail, 65733 ms, RSS 	  746472 kB
+#I    proto-essential of order 6561: 243 compatible automizer candidates (maxenough = true)
+#I  FS_OvergroupRestrictions: 243 restriction groups (overgroups), orders [ [ 24, 243 ] ], |N_{Aut(P)}(T)| = 336980696848773120
+#I  FS_RestrictedClosureCandidates: 1 closures, 487 groups between Aut_B(P) and the 243 restriction groups, 0 candidates
+#I    proto-essential of order 2187: 0 compatible automizer candidates (maxenough = false)
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 26, 9, 6561 ], [ 6561, 4, 1, 1, 1 ], [ 2187, "not maxenough" ] ], |[S, K]| = 2187; H of order 19683 of 19683 (210 ms)
+#I  Borel with |Out_F(S)| = 4: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 2187 ]
+#DBG maxenough: |P| = 6561, |T| = 243, |Aut_B(P)| = 972, |W| = 1033121304, 1 closures, RSS 	  865056 kB
+#DBG maxenough: 1 of 1 closures kept (the others meet Aut_B(P) in no W-conjugate of N_K(T))
+#I  FS_MaxenoughClosureCandidates: 1 closures, 0 candidates with N_A(T) = Aut_B(P)
+#DBG maxenough result: false fail, 9 ms, RSS 	  865056 kB
+#I    proto-essential of order 6561: 0 compatible automizer candidates (maxenough = true)
+#DBG maxenough: |P| = 6561, |T| = 27, |Aut_B(P)| = 108, |W| = 688747536, 26 closures, RSS 	  865056 kB
+#DBG   closure 2: |K| = 216, |N_K(T)| = 54, |W : N_W(K)| = 81, meets Aut_B true (500904 ms), RSS 	  865056 kB
+#DBG   closure 3: |K| = 108, |N_K(T)| = 27, |W : N_W(K)| = 6561, meets Aut_B true (0 ms), RSS 	  865056 kB

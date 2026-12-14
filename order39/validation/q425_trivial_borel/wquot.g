@@ -23,7 +23,10 @@
 ##     Sylow p-subgroup of Y1 and Y2, the exact test above.  So these RepresentativeAction calls run only for
 ##     conjugate pairs (a search that has to fail can take very long: p9.30641, validation/p9_30641/probe7.out).
 ##   * FS_ClosureMeetsAutB( h, NKT, T, AutB ): a boolean; replaced by the same function with the exact test in
-##     place of RepresentativeAction (the RepresentativeAction path is kept where the test does not apply).
+##     place of RepresentativeAction, after the package's invariant test (the RepresentativeAction path is kept
+##     where the exact test does not apply).
+##  The positive answers still go to RepresentativeAction in the package (it needs the conjugating element); a
+##  search that succeeds is usually short, one that has to fail enumerates an orbit of W.
 ##
 ##  FS39_WQ_CHECK (validation): a non-negative integer c; the first c applications of the exact test are compared
 ##  with RepresentativeAction( W, Y1, Y2 ) (Error on a difference).  Counters in FS39_WQ_STATS.
@@ -130,11 +133,13 @@ if not IsBound( FS39_WQ_OrigSameLayerInvariant ) then
             Zs := List( Zs, U -> PreImage( hom, U ) );
         fi;
         for Z in Zs do
+            # the package test first (so that in the check mode RepresentativeAction runs only where the package
+            # itself would run it), then the exact test
+            if not FS39_WQ_OrigSameLayerInvariant( h, NKT, Z ) then continue; fi;
             if h.closureNT.T = T and Size( T ) > 1 then
                 r := FS39_WQ_Conj( h.closureNT, NKT, Z, PrimePGroup( T ) );
                 if r = true then return true; elif r = false then continue; fi;
             fi;
-            if not FS39_WQ_OrigSameLayerInvariant( h, NKT, Z ) then continue; fi;
             if RepresentativeAction( W, NKT, Z ) <> fail then return true; fi;
         od;
         return false;
