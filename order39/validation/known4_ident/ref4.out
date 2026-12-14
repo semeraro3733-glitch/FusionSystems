@@ -55,3 +55,5 @@ O14-(2): degree 8127, |G|_3 = 3^9 (119 ms)
 DONE
 # 13 Dec 20:13:06 end O14-(2) (exit 0)
 # 13 Dec 20:13:06 start PSL14(2) (log validation/known4_ident/logs/9.log)
+
+# 14 Dec 00:07:26: run_ref4.sh stopped by hand during PSL14(2) (no output for 3 h 50 min after "|G|_3 = 3^9" on 16383 points): with run1.out (54 products, 12 diagonal systems; not matched [ 54, 56, 57, 58, 71, 72 ]) the references above already identify all 72 stored systems (54 = PSU8(2), 56 = Alt(22), 57 = POmega14-(2), 58 = PSU8(2).2, 71 = PSp14(2) = O14-(2), 72 = Alt(23) = Sym(23)); the further references were cross-checks only.

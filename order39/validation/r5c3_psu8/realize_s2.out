@@ -1,0 +1,7 @@
+stored systems on p9.119983: 13
+G = (PSU_3(8) x PSU_3(8))<sigma, t> on 1026 points: |G : L x L| = 6, G/(L x L) = S3
+39 S-classes of proto-essential subgroups, 6 essential (55029 ms)
+saturated: true; O_3(F) = 1: true; O^3(F) = F: true
+|Out_F(S)| = 8 (D8); essentials: 3^7 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x SL(2,3) of order 48]; 3^7 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x SL(2,3) of order 48]; 3^7 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x SL(2,3) of order 48]
+S isomorphic to p9.119983: true
+# 14 Dec 00:22 UTC: IsomorphismGroups stopped: "Error, failed to find any more of line (iostream dead?)" (the memory-cgroup limit killed pq 8906 at 3.1 GB, kernel log); the comparison is done by overgroups_s2.g instead
