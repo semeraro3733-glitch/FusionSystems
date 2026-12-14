@@ -143,3 +143,18 @@ E_1 and the usual candidates for the other classes.
 * `analyse.g`, `analyse.out`: the classes and the action of T on E_1.
 * `udiag.g`, `udiag.out`, `udiag.log`: the U-test diagnostic (bounds 2 + 3 + 3 against 3).
 * `e7cands.g`, `e7cands.out`: the candidates of E_1 from `scripts/e7r4.g`, per hyperplane.
+* `stage2_e7r4.g`, `stage2_e7r4_seed<s>.out`, `stage2_e7r4_seed<s>.log`: Stage 2 with the e7r4 candidates for E_1.
+* `e7cands_full.g`, `e7cands_full_v2.out`: the candidates over all 13 hyperplanes containing [V, T]
+  (FS39_E7R4_ORBITS := false), as a check of the orbit reduction (running).
+
+## Result (14 December 2026, 11:10 UTC)
+
+Stage 2 with the e7r4 candidates for E_1 (225 candidates, one hyperplane per orbit of N(T)) and the usual candidates
+for the other classes, 497 Borel subgroups, gives the same result with both random seeds:
+
+* "#P p9.89815 seed 1: 0 systems, incomplete false, 713907 ms"
+* "#P p9.89815 seed 2: 0 systems, incomplete false, 675943 ms"
+
+So p9.89815 has no saturated fusion system F with O_3(F) = 1 and O^3(F) = F; the result line for helper A is
+"p9.89815;0;713907;". Helper B's p9.86633 (unit 142) has an elementary abelian class of order 3^7 of the same kind and
+is decided in the same way (`../p9_6576_sys/notes_86633.md`).

@@ -138,3 +138,10 @@ Syntax warning: Unbound global variable in validation/p9_6576_sys/rerun2.g:17
 #P p9.86654 seed 2: 1 systems, incomplete false, 5386 ms
 #P   |Out_F(S)| = 8 (C8); essentials: 3^5 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) of order 720]
 #S p9.86658: |Z(S)| = 9, exponent 9, nilpotency class 3, rank 4, abelian invariants [ 3, 3, 3, 3 ]
+#P p9.86658 seed 1: 2 systems, incomplete false, 10147 ms
+#P   |Out_F(S)| = 8 (C8); essentials: 3^5 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) of order 720]
+#P   |Out_F(S)| = 16 (QD16); essentials: 3^5 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) : C2 of order 1440]
+#P p9.86658 seed 2: 2 systems, incomplete false, 6699 ms
+#P   |Out_F(S)| = 8 (C8); essentials: 3^5 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) of order 720]
+#P   |Out_F(S)| = 16 (QD16); essentials: 3^5 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) : C2 of order 1440]
+#P DONE

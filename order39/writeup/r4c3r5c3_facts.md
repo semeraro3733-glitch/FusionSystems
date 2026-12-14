@@ -513,21 +513,36 @@ Source: `validation/r4c3_425/notes.md`, "Z-movers: the case list behind the filt
     Lie type in cross characteristic have elements of order 9, PSL_2(3^7) has abelian Sylow subgroups), or L_1 x L_2
     with |L_1|_3 = 3 and L_2 = PSL_3(9) or PSU_3(9), whose outer automorphism groups have no element of order 3;
     T3 gives L = PSL_3(9) or PSU_3(9) and |S : T3| = 27.  So 3 exotic systems.
-* Helper B's groups p9.86064 (2 systems), p9.86076 (1) and p9.86257 (1) (units 141/142, parent 2187#6576 of part 6,
-  so r4c3; d(S) = 4; `validation/p9_6576_sys/notes.md`).  Rebuilt here from res9x_2187_6576.txt (line = index -
-  72483); Stage 2 with seeds 1 and 2 gives B's numbers and the same descriptions ("#P p9.86064 seed 1: 2 systems,
-  incomplete false, 13987 ms", "seed 2: 2 systems, incomplete false, 7934 ms"; 86076: 1 and 1; 86257: 1 and 1;
-  `rerun.out`), recorded as `logs/stage2_p9.<index>_result.log` and `data/systems/p9.<index>.g`.
-  * S (all three): |Z(S)| = 9, |S'| = |Phi(S)| = 3^5, exponent 9, class 3, "direct factors [ 19683 ]".
+* Helper B's 13 groups with systems in unit 142 (parent 2187#6576 of part 6, so r4c3; d(S) = 4;
+  `validation/p9_6576_sys/notes.md`): with 1 system p9.86070, 86076, 86250, 86252, 86254, 86256, 86257, 86258, 86654;
+  with 2 systems p9.86064, 86074, 86078, 86658; 17 systems (B's messages of 09:41 and 09:45 UTC; the message of 09:21
+  named only the first three).  Rebuilt here from res9x_2187_6576.txt (line = index - 72483); Stage 2 with seeds 1 and
+  2 gives B's numbers and the same descriptions for every group ("#P p9.86064 seed 1: 2 systems, incomplete false,
+  13987 ms", "seed 2: 2 systems, incomplete false, 7934 ms", and so on; `rerun.out` for 86064, 86076, 86257,
+  `rerun2.out` for the other ten), recorded as `logs/stage2_p9.<index>_result.log` and `data/systems/p9.<index>.g`.
+  * S (all 13): |Z(S)| = 9, |S'| = |Phi(S)| = 3^5, exponent 9, class 3, d(S) = 4, 328 normal subgroups,
+    "direct factors [ 19683 ]" (`exotic_<index>.out`).
   * One class of essential subgroups E = 3^5, |N_S(E)| = 3^7, O^{3'}(Aut_F(E)) = SL(2,9) on E as 4 + 1;
-    Out_F(S) = C8 (Aut_F(E) = SL(2,9)) or QD16 (SL(2,9) : C2, only on 86064).
-  * Exotic [final]: O_3(F) = 1 and the only proper non-trivial strongly closed subgroup is N_S(E) = 3 x 729#469
-    (729#469 = Syl_3(PSL_3(9)) = Syl_3(PSU_3(9))) (`exotic_<index>.out`).  S meet E(G) = S is impossible as for
-    p9.89817; S meet E(G) = N_S(E) needs k = 2, |L_1|_3 = 3, L_2 = PSL_3(9) or PSU_3(9), and S/N_S(E) of order 9 in
-    Out(L_1) x Out(L_2), whose order is prime to 3.  So 4 exotic systems.
-* Running totals for Theorem Thmp^9 with these four groups (14 December, 10:10 UTC): 24 groups and 452 systems,
-  245 realizable and 207 exotic (20 groups and 445 systems before; + p9.89817 with 3, p9.86064 with 2, p9.86076 and
-  p9.86257 with 1 each, all exotic).
+    Out_F(S) = C8 (Aut_F(E) = SL(2,9)), or QD16 (SL(2,9) : C2) for the second system on 86064, 86074, 86078, 86658.
+  * Exotic [final]: in each of the 17 systems O_3(F) = 1 and the only proper non-trivial strongly closed subgroup is
+    N_S(E) = 3 x 729#469 (729#469 = Syl_3(PSL_3(9)) = Syl_3(PSU_3(9))) ("IdGroup of the direct factors of order <=
+    3^6: [ [ 729, 469 ], [ 3, 1 ] ]", `exotic_<index>.out`).  S meet E(G) = S is impossible as for p9.89817;
+    S meet E(G) = N_S(E) needs k = 2, |L_1|_3 = 3, L_2 = PSL_3(9) or PSU_3(9), and S/N_S(E) of order 9 in
+    Out(L_1) x Out(L_2), whose order is prime to 3.  So 17 exotic systems.
+* Helper B's groups p9.86657 (1 system) and p9.86661 (2 systems), unit 142 as above (B's messages of 10:17 and
+  10:30 UTC): rebuilt the same way, Stage 2 with seeds 1 and 2 gives B's numbers and the same descriptions
+  ("#P p9.86657 seed 1: 1 systems, incomplete false, 7910 ms", "seed 2: 1 systems, incomplete false, 4939 ms",
+  "#P p9.86661 seed 1: 2 systems, incomplete false, 9421 ms", "seed 2: 2 systems, incomplete false, 6407 ms";
+  `rerun3.out`), recorded at 11:05 UTC as `logs/stage2_p9.<index>_result.log` and `data/systems/p9.<index>.g`.
+  Same invariants as the 13 ("[ 19683, 9, 3, 9, 243, 4, false ], direct factors [ 19683 ]", 328 normal
+  subgroups, `exotic_<index>.out`); Out_F(S) = C8, and C8 or QD16 on 86661; exotic test as for the 13
+  ("IdGroup of the direct factors of order <= 3^6: [ [ 729, 469 ], [ 3, 1 ] ]"), so the same argument applies:
+  3 exotic systems.  Unit 142 then has 15 groups with 20 systems.
+* Running totals for Theorem Thmp^9 with these 16 groups (14 December, 11:06 UTC; provisional): 36 groups and
+  468 systems, 245 realizable and 223 exotic (20 groups and 445 systems before; + p9.89817 with 3 and B's 15
+  groups with 20, all exotic).  Before 86657 and 86661 (10:29 UTC): 34 groups and 465 systems, 245 realizable
+  and 220 exotic; `writeup/totals39.py` at 10:27 UTC: p9 had 105 systems on 16 groups (p9.118925 72,
+  p9.119983 13, p9.89817 3, B's 13 groups 17).
 
 ## 5. Open points (quoted)
 

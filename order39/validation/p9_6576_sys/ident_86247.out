@@ -1,0 +1,31 @@
+#S |S| = 19683, |Z(S)| = 9, |S'| = 243, |Phi(S)| = 243, exponent 9, class 3
+#S lower central series [ 19683, 243, 9, 1 ], upper central series [ 19683, 243, 9, 1 ]
+#S Z(S) [ 3, 3 ], S' [ 3, 3, 3, 3, 3 ] abelian true, Omega_1(Z(S)) 9, agemo 9
+#S direct factors: [ 19683 ]
+#S abelian normal subgroups: max order 243, those of that order: [ [ 3, 3, 3, 3, 3 ] ]
+Syntax warning: Unbound global variable in validation/p9_6576_sys/ident.g:32
+    tomat := imgs -> List( imgs, v -> ExponentsOfPcElement( pE, el( v ) ) * On\
+e( GF(3) ) );
+                                                            ^^
+Syntax warning: Unbound global variable in validation/p9_6576_sys/ident.g:35
+    Tm := List( GeneratorsOfGroup( N ), g -> List( pE, x -> ExponentsOfPcEleme\
+nt( pE, x^g ) * One( GF(3) ) ) );
+                                                   ^^
+Syntax warning: Unbound global variable in validation/p9_6576_sys/ident.g:35
+    Tm := List( GeneratorsOfGroup( N ), g -> List( pE, x -> ExponentsOfPcEleme\
+nt( pE, x^g ) * One( GF(3) ) ) );
+                                                                              \
+    ^^
+Syntax warning: Unbound global variable in validation/p9_6576_sys/ident.g:65
+    H3 := Subgroup( S, List( W, v -> PcElementByExponents( pE, List( v, IntFFE\
+ ) ) ) );
+                                                           ^^
+#F system 1: |Out_F(S)| = 8 (C8); essentials: 3^5 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) of order 720]
+#F   E: |E| = 243, [ 3, 3, 3, 3, 3 ], |N_S(E)| = 2187, core 27, normal closure 2187, N_S(E) [ 3, 3, 3, 3, 3 ] |Z(N_S(E))| = 27
+#F   Aut_F(E): order 720, contains Aut_S(E) true (|Aut_S(E)| = 9)
+#F   O^{3'}(Aut_F(E)): order 720, SL(2,9); A/K: 1; Z(A) 2
+#F   composition factors of E under Aut_F(E): [ 1, 4 ], indecomposable summands [ 1, 4 ]
+#F   under K: composition factors [ [ 1, true ], [ 4, false ] ], dim C_E(K) = 1, dim C_E(T) = 3
+#F   |Aut_F(S)| = 17496, |Out_F(S)| = 8
+#F   hyperfocal subgroup: order 19683, focal subgroup: order 19683, |O^3(Aut_F(E))| = 720, dim [E, O^3(Aut_F(E))] = 4, |[S, O^3(Aut_F(S))]| = 19683
+#DONE

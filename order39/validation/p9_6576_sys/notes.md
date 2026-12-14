@@ -1,34 +1,57 @@
-# Helper B's groups with systems in units 141/142 (parent 2187#6576): all 4 systems are exotic (14 December 2026)
+# Helper B's groups with systems in unit 142 (parent 2187#6576): all 24 systems are exotic (14 December 2026)
 
-Helper B's Stage 2 found systems on three groups of the family p9 (parent 2187#6576, part 6 of
-`writeup/r4c3r5c3_facts.md`, so r4c3; d(S) = 4): p9.86064 (2 systems), p9.86076 (1) and p9.86257 (1)
-(B's message of 09:21 UTC). Here each group is rebuilt from `validation/c3gen/res9x_2187_6576.txt`
-(line = index - 72483, units 141/142 of `units9s_manifest.txt`), and Stage 2 is run with the random
-seeds 1 and 2 (`rerun.g`, `rerun.out`, `systems_<index>_seed<s>.g`). Both seeds give B's numbers and
-the same descriptions:
+Helper B's Stage 2 found systems on 13 groups of the family p9 in unit 142 (parent 2187#6576, part 6 of
+`writeup/r4c3r5c3_facts.md`, so r4c3; d(S) = 4). B's first message (09:21 UTC) named three of them,
+p9.86064 (2 systems), p9.86076 (1) and p9.86257 (1); the messages of 09:41 and 09:45 UTC give all 13, with
+17 systems. Here each group is rebuilt from `validation/c3gen/res9x_2187_6576.txt` (line = index - 72483,
+unit 142 of `units9s_manifest.txt`), and Stage 2 is run with the random seeds 1 and 2: `rerun.g`
+(`rerun.out`) for the first three, `rerun2.g` (`rerun2.out`) for the next ten, with the systems in
+`systems_<index>_seed<s>.g`. For every group both seeds give B's number and the same descriptions:
 
 | Group | Systems | Out_F(S) | Aut_F(E) | ms (seed 1, seed 2) |
 |---|---|---|---|---|
-| p9.86064 | 2 | C8 | SL(2,9) | 13987, 7934 |
-| | | QD16 | SL(2,9) : C2 | |
+| p9.86064 | 2 | C8; QD16 | SL(2,9); SL(2,9) : C2 | 13987, 7934 |
+| p9.86070 | 1 | C8 | SL(2,9) | 13227, 6928 |
+| p9.86074 | 2 | C8; QD16 | SL(2,9); SL(2,9) : C2 | 11445, 7950 |
 | p9.86076 | 1 | C8 | SL(2,9) | 10798, 5697 |
+| p9.86078 | 2 | C8; QD16 | SL(2,9); SL(2,9) : C2 | 13055, 7109 |
+| p9.86250 | 1 | C8 | SL(2,9) | 11606, 6394 |
+| p9.86252 | 1 | C8 | SL(2,9) | 10507, 5874 |
+| p9.86254 | 1 | C8 | SL(2,9) | 9967, 5907 |
+| p9.86256 | 1 | C8 | SL(2,9) | 10596, 5915 |
 | p9.86257 | 1 | C8 | SL(2,9) | 11783, 6537 |
+| p9.86258 | 1 | C8 | SL(2,9) | 10549, 6613 |
+| p9.86654 | 1 | C8 | SL(2,9) | 10039, 5386 |
+| p9.86658 | 2 | C8; QD16 | SL(2,9); SL(2,9) : C2 | 10147, 6699 |
+| p9.86657 | 1 | C8 | SL(2,9) | 7910, 4939 |
+| p9.86661 | 2 | C8; QD16 | SL(2,9); SL(2,9) : C2 | 9421, 6407 |
+| p9.86079 | 1 | C8 | SL(2,9) | 9665, 4852 |
+| p9.86235 | 1 | C8 | SL(2,9) | 10136, 4909 |
+| p9.86247 | 1 | C8 | SL(2,9) | 8631, 5326 |
+| p9.86259 | 1 | C8 | SL(2,9) | 9656, 4743 |
 
-The results are recorded as `logs/stage2_p9.<index>_result.log` and `data/systems/p9.<index>.g`.
+The results are recorded as `logs/stage2_p9.<index>_result.log` and `data/systems/p9.<index>.g` (the first three at
+10:05 UTC, the other ten at 10:26 UTC by `record_b2.py` in the scratch directory: seed 1 and seed 2 descriptions
+equal, k equal to B's; each data file read back in GAP). The two groups p9.86657 (1 system) and p9.86661 (2) of B's messages of 10:17 and 10:30 UTC were rerun
+in the same way by `chain3.sh` (`rerun3.g`, `rerun3.out`; seeds 1 and 2 agree with B) and recorded at 11:05 UTC
+by `record_b3.py`. The four groups p9.86079, 86235, 86247 and 86259 (1 system each) of B's message of 11:02 UTC
+were rerun by `chain4.sh` (`rerun4.g`, `rerun4.out`; seeds 1 and 2 agree with B) and recorded at 11:15 UTC by
+`record_b4.py`. With them unit 142 has 19 groups with systems and 24 systems.
 
 ## The groups and the systems (`ident.g`, `ident_<index>.out`)
 
-All three groups have the same invariants: |S| = 3^9, |Z(S)| = 9, |S'| = |Phi(S)| = 3^5, exponent 9,
-class 3, d(S) = 4, directly indecomposable (`exotic_<index>.out`). (They are not isomorphic: the
-residual lists one group per isomorphism class.)
+All 19 groups have the same invariants: |S| = 3^9, |Z(S)| = 9, |S'| = |Phi(S)| = 3^5, exponent 9,
+class 3, d(S) = 4, 328 normal subgroups, directly indecomposable (`exotic_<index>.out`). (They are not
+isomorphic: the residual lists one group per isomorphism class.)
 
 Each system has one class of essential subgroups, E = 3^5 elementary abelian with |N_S(E)| = 3^7,
-and K = O^{3'}(Aut_F(E)) = SL(2,9) acts on E as natural 4 + trivial 1 (E = [E, K] x C_E(K)).
+and K = O^{3'}(Aut_F(E)) = SL(2,9) acts on E as natural 4 + trivial 1 (E = [E, K] x C_E(K); checked by
+`ident.g` for 86064, 86076, 86257; the other ten are in `ident_<index>.out` as they finish).
 
 ## Strongly closed subgroups (`exotic.g`, `exotic_<index>.out`)
 
 As for p9.89817, with one representative of each F-class of essential subgroups (here one class):
-in every system O_3(F) = 1, and the only proper non-trivial strongly closed subgroup is
+in every one of the 24 systems O_3(F) = 1, and the only proper non-trivial strongly closed subgroup is
 T2 = N_S(E) = 3 x X with X = SmallGroup(729, 469), the Sylow 3-subgroup of PSL_3(9) and of PSU_3(9)
 (order 3^7, |Z| = 27, class 2, exponent 3, abelian invariants 3^5, contains E).
 
@@ -48,4 +71,9 @@ and non-trivial, so it is S or T2.
   S/T2 (order 9) embeds in Out(L_1) x Out(L_2). This group has order prime to 3 (Out(PSL_3(9)) = 2^2,
   Out(PSU_3(9)) = C_4, and 3 does not divide |Out(L_1)| when |L_1|_3 = 3), a contradiction.
 
-So none of the 4 systems is realisable: all 4 are exotic.
+So none of the 24 systems is realisable: all 24 are exotic.
+
+## Invariants for the table (`invariants.g`, `invariants.out`)
+
+Sectional rank, 3-rank and abelian maximal subgroups of the 13 groups, as for p9.89817; running from 10:29 UTC (`invariants.g`, `invariants.out`); for 86657 and 86661 `invariants3.g` (`invariants3.out`, from 11:04 UTC); for 86079, 86235, 86247, 86259
+`invariants4.g` (`invariants4.out`, from 11:12 UTC).
