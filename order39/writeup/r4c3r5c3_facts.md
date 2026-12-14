@@ -139,6 +139,11 @@ r5c3 (rank 5): 4 280 parents, 684 890 930 groups (byorder.out line 10).  There i
     Update 14 December 03:51 UTC: q425.201465 has finished all 16 Borel subgroups with 0 systems (3 of them skipped
     by the bound of `hypbound2.g`); `logs/stage2_q425.201465_result.log` is "q425.201465;0;5679745;"
     (`validation/q425_trivial_borel/notes.md`, last section).
+* (e) Update 14 December 19:00 UTC, table of README.md "Last update: 14 December 2026, 18:56 UTC": "Stage 1a 112 of
+  112 units done, 333157 of 333 157 groups treated, 27190 survive; Stage 1b 27190 done, 2914 survive; Stage 2 2914
+  done, no systems".  So part 4 is finished, with no systems.  [final]  My checks: `logs/stage2_unfinished.txt` has
+  no q425 line; none of the 1841 result logs `logs/stage2_q425.*_result.log` here is INCOMPLETE or has k > 0 (the
+  other 1073 groups are in the S records of the helpers, `data/helpers/q425.txt`).
 
 ### Part 5: r4c3, 729#469, #453, #440 (60 557 120 groups) -> q469, q453, q440
 * (a) Reductions (`validation/r4c3_big/notes.md`; lemmas in sections 3.1, 3.3): the Z-mover filter, with cases A,
@@ -170,6 +175,12 @@ r5c3 (rank 5): 4 280 parents, 684 890 930 groups (byorder.out line 10).  There i
   Stage 2 122 done, no systems" [changing]; q453 "Stage 1a 21 of 23 units done, 11096 groups treated, 7543 survive;
   Stage 1b 2191 done, 181 survive; Stage 2 177 done, no systems" [changing]; q440 "Stage 1a 7 of 7 units done, 3084
   groups treated, 493 survive; Stage 1b 493 done, 0 survive", so q440 is finished, with no systems [final].
+* (e) Update 14 December 19:00 UTC, table of README.md "Last update: 14 December 2026, 18:56 UTC": q469 "Stage 1a 3
+  of 3 units done, 1318 groups treated, 1318 survive; Stage 1b 1318 done, 270 survive; Stage 2 270 done, no systems";
+  q453 "Stage 1a 23 of 23 units done, 11293 groups treated, 7670 survive; Stage 1b 7670 done, 513 survive; Stage 2
+  513 done, no systems".  With q440, part 5 is finished, with no systems.  [final]  My checks:
+  `logs/stage2_unfinished.txt` has no q469, q453 or q440 line; none of the result logs here (270 of q469, 345 of
+  q453) is INCOMPLETE or has k > 0 (the other 168 of q453 are in `data/helpers/q453.txt`).
 
 ### Part 6: r4c3, |P_2(S)| = 9 (281 parents of order 3^7, 68 652 567 groups) -> p9
 * (a) The U-level filter of `validation/c3gen/notes.md`: Lemma R3Z (section 1), decided by the tier-1 tests

@@ -116,3 +116,9 @@ tingStatus( out, false );
 #I  FS_MaxenoughClosureCandidates: 1 closures, 27 candidates with N_A(T) = Aut_B(P)
 #I  FS_MaxenoughClosureCandidates: 1 closures, 27 candidates with N_A(T) = Aut_B(P)
 #I  FS_MaxenoughClosureCandidates: 1 closures, 0 candidates with N_A(T) = Aut_B(P)
+#I  FS_MaxenoughClosureCandidates: 1 closures, 0 candidates with N_A(T) = Aut_B(P)
+#I  FS_MaxenoughClosureCandidates: 1 closures, 0 candidates with N_A(T) = Aut_B(P)
+#I  FS_MaxenoughClosureCandidates: 1 closures, 0 candidates with N_A(T) = Aut_B(P)
+#ME |P| = 6561, |T| = 27, |Aut_B(P)| = 108, closures kept 9 of 26, 82 candidates, 1655451 ms, RSS 424 -> 968 MB
+#I    proto-essential of order 6561: 82 compatible automizer candidates (maxenough = true)
+#I  FS_OvergroupRestrictions: 82 restriction groups (overgroups), orders [ [ 36, 28 ], [ 48, 27 ], [ 144, 27 ] ], |N_{Aut(P)}(T)| = 336980696848773120
