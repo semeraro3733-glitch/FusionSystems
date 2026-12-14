@@ -147,3 +147,28 @@ named groups one after the other with the store in CACHEDIR; class 2 runs from 0
 `c9e5_cache_u145` (a directory of its own, so that `c9e5par.sh`, which starts on the first file in `c9e5_cache`, is not
 triggered by it): p9.89873 first, then 89819, 89866, 89880.  Class 3 follows when one of its groups has survived
 Stage 1b with helper A.
+
+Results of class 2 (Stage 2 with `stage2_c9e5.g`, store `c9e5_cache_u145`; lines of `c9e5s2_runs.txt`): all four
+groups have 0 systems, and each result is complete.
+* p9.89873 (computes the candidates in G6, 06:49-06:55 UTC): 199 583 ms.  T6 is not conjugate to a Sylow subgroup of
+  this M11 for either module; the 4 line stabilizers and the 4 hyperplane stabilizers (each of order 7 860 602 880)
+  give 0 candidates (about 15 s each).  So there are no candidates in G6, and `#D lifted [ ]`.
+* p9.89819: 563 387 ms; p9.89866: 117 873 ms; p9.89880: 49 478 ms.  Each takes the stored (empty) list of
+  p9.89873 (`#D cache [ "p9.89873", 0, 7 ]`, T6 conjugate) and spends its time in the other classes of Stage 2.
+Class 3 runs from 06:58 UTC (`c9e5list.sh ... p9.89938 p9.89929 p9.89887`).  Helper A's stand-alone Stage 1b (07:16
+UTC, same code as production) has all three class-3 groups surviving: 89938 (|Aut(S)| = 6 198 727 824), 89887 and
+89929 (|Aut(S)| = 1 549 681 956), each with the three candidates [2187,9,false,true,6], [2187,9,false,false,5],
+[243,9,true,true,5].  Unlike class 2, the line stabilizers of class 3 have candidates (118 of G/O_p, all 118 lifted in
+234 s for the second line).
+
+## The same kind in family p3 (14 December 2026, 07:35 UTC)
+
+Helper C reports that p3.6450 (unit 1103) ended Stage 2 INCOMPLETE with 0 systems (79 517 ms), with the warning
+"|G| = 951132948480: too large for the enumeration of automizer candidates" (twice) and "U-test with the bound for
+incomplete classes: fail".  Its Stage 1a candidates are [2187,9,3^2,false,false,6] and [2187,9,3^2,false,true,6] (the
+C9 x 3^5 type); |Aut(S)| = 37 192 366 944.  p3.6453 (same unit) also survives Stage 1b, and its Stage 2 is running.
+258 Stage 1a survivors of C's p3 units have the candidate [2187,9,3^2,false,true,6]; of the 107 with Stage 1b so far,
+105 are rejected (103 by e34.g, 2 by pattern32.g).  The local p3 results (10 Stage 2 results so far) have no
+INCOMPLETE group.  C runs its p3 groups of this kind with `c9e5list.sh` (arguments NAME:CODE, added 07:40 UTC) in
+one lane, with a store directory holding all published store files, so that c9e5.g finds the class of T6 itself or
+computes a new one.

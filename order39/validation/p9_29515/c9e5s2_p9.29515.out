@@ -81,3 +81,26 @@ Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
 #I  FS_RadicalCandidates: |G| = 7860602880, |O_p(G)| = 81, |G/O_p| = 97044480: 118 candidates of G/O_p
 #I  FS_RadicalCandidates: 31 candidates (943242 ms)
 #I  FS_RadicalCandidates: |G| = 7860602880, |O_p(G)| = 81, |G/O_p| = 97044480: 149 candidates of G/O_p
+#I  FS_RadicalCandidates: 0 candidates (4976415 ms)
+#I  P = C9 x 3^5 with Aut_S(P) = 3^2: 21 candidates in GL_1(3) x GL_5(3) ([ "M11", "M11", "M11", "M11", "M11", "M11", "M11", "M11", "M11", "M11", "M11", "M11", "M11", "M11", "M11", "M11", "M11", "M11", "M11", "M11", "M11" ]), 0 after the lift through O_3(Aut(P)) (c9e5.g, 7562785 ms)
+#I  proto-essential of order 2187: 0 classes of automizer candidates (8581499 ms)
+#I  proto-essential of order 243: 34 classes of automizer candidates (8582631 ms)
+#I  5 Borel subgroups, |Out_F(S)| in [ 1, 2, 2, 2, 4 ] (8582707 ms)
+#I  Borel with |Out_F(S)| = 1: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I    focal subgroup cannot be S: Borel skipped
+#I  Borel with |Out_F(S)| = 2: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I    focal subgroup cannot be S: Borel skipped
+#I  Borel with |Out_F(S)| = 2: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I    proto-essential of order 243: 0 compatible automizer candidates (maxenough = true)
+#I  Borel with |Out_F(S)| = 2: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I    focal subgroup cannot be S: Borel skipped
+#I  Borel with |Out_F(S)| = 4: 1 B-classes of proto-essential subgroups of orders [ 243 ]
+#I    proto-essential of order 243: 0 compatible automizer candidates (maxenough = true)
+#P p9.29515: 0 systems, incomplete false, 8585341 ms
+#D lines [ [ [ 0*Z(3), 0*Z(3), 0*Z(3), 0*Z(3), 0*Z(3), Z(3)^0 ], 7860602880, 0, 12569 ], [ [ 0*Z(3), 0*Z(3), 0*Z(3), 0*Z(3), Z(3)^0, 0*Z(3) ], 7860602880, 0, 12682 ], [ [ 0*Z(3), 0*Z(3), 0*Z(3), 0*Z(3), Z(3)^0, Z(3)^0 ], 7860602880, 39, 925502 ], [ [ 0*Z(3), 0*Z(3), 0*Z(3), 0*Z(3), Z(3)^0, Z(3) ], 7860602880, 31, 943302 ] ]
+#D lift [ [ "start", 7448675 ], [ "A, N_A(Tbar), transversal", 918330048, 26244, 16, 7448871 ], [ "complements", 360, 5, 7450781 ], [ "complements", 720, 5, 7467823 ], [ "complements", 720, 1, 7484140 ], [ "complements", 720, 5, 7485113 ], [ "complements", 720, 1, 7502624 ], [ "complements", 720, 1, 7503280 ], [ "complements", 720, 5, 7504891 ], [ "complements", 720, 1, 7522732 ], [ "complements", 1440, 1, 7524433 ], [ "complements", 1440, 1, 7526793 ], [ "complements", 1440, 1, 7527898 ], [ "complements", 1440, 1, 7528811 ], [ "complements", 1440, 1, 7530198 ], [ "complements", 1440, 1, 7531484 ], [ "complements", 1440, 5, 7533372 ], [ "complements", 2880, 1, 7556203 ], [ "complements", 7920, 3, 7556639 ], [ "complements", 15840, 1, 7557779 ], [ "complements", 15840, 1, 7558575 ], [ "complements", 15840, 3, 7559840 ], [ "complements", 31680, 1, 7562740 ] ]
+#D m11 [ [ 31680, 21, 24453 ], [ "T not conjugate to a Sylow subgroup of this M11", 159 ] ]
+#D hyps [ [ 7860602880, 0, 4976445 ] ]
+#D G6cands [ [ 360, "M11", "A6" ], [ 720, "M11", "A6 . C2" ], [ 720, "M11", "A6 . C2" ], [ 720, "M11", "A6 . C2" ], [ 720, "M11", "C2 x A6" ], [ 720, "M11", "C2 x A6" ], [ 720, "M11", "C2 x A6" ], [ 720, "M11", "A6 . C2" ], [ 1440, "M11", "C2 x (A6 . C2)" ], [ 1440, "M11", "C2 x C2 x A6" ], [ 1440, "M11", "C2 x (A6 . C2)" ], [ 1440, "M11", "C2 x (A6 . C2)" ], [ 1440, "M11", "C2 x (A6 . C2)" ], [ 1440, "M11", "C2 x (A6 . C2)" ], [ 1440, "M11", "C2 x (A6 . C2)" ], [ 2880, "M11", "C2 x C2 x (A6 . C2)" ], [ 7920, "M11", "M11" ], [ 15840, "M11", "C2 x M11" ], [ 15840, "M11", "C2 x M11" ], [ 15840, "M11", "C2 x M11" ], [ 31680, "M11", "C2 x C2 x M11" ] ]
+#D lifted [  ]
+#P DONE
