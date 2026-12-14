@@ -73,6 +73,11 @@ for f in order39/pclass2/fibre/a2.txt order39/pclass2/fibre/a2_groups.txt order3
   [ -f "$f" ] && git add -f "$f"
 done
 git add order39/README.md order39/RESULTS.md order39/HELPERS.md order39/logs/snapshot order39/data order39/scripts .gitignore
+# order38 files of the GL_5(3)/GL_6(3) table correction (A6 modules with dim H^1 = 2, 14 December 2026):
+# the scripts, the extra table rows, and the Stage 2 reruns of the affected groups of order 3^8
+git add order38/scripts 2>/dev/null
+for f in order38/data/gl56_a6_extra.g order38/data/stage2_a6_*.txt; do [ -f "$f" ] && git add -f "$f"; done
+[ -d order38/logs/stage2a6 ] && git add -f order38/logs/stage2a6
 # changes and deletions of tracked files (e.g. results moved to logs/superseded/ for a rerun)
 git add -u order39
 if git diff --cached --quiet; then echo "nothing to commit"; else
