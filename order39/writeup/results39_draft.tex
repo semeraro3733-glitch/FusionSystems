@@ -2,7 +2,9 @@
 % 245 realizable and 200 exotic.  12:04 UTC: S_3 = p9.89817 (helper A, u145) and S_4,...,S_22 (helper B, u142)
 % added, all 3 + 24 systems exotic; counts 40 groups, 472 systems, 245 realizable, 227 exotic, provisional while
 % the families p9 and p3 are running.  12:22 UTC: helper B's p9.86644 (2 systems) and p9.86660 (1) added, all exotic; the
-% rows are now S_4..S_9 (2 each) and S_10..S_24 (1 each); counts 42 groups, 475 systems, 245 realizable, 230 exotic.)
+% rows are now S_4..S_9 (2 each) and S_10..S_24 (1 each); counts 42 groups, 475 systems, 245 realizable, 230 exotic.
+% 14:15 UTC: S_25 = p9.119950 and S_26 = p9.119975 (helper B, u184, parent 3^7#9107; 4 systems each, all exotic,
+% validation/p9_9107_sys/notes.md); counts 44 groups, 483 systems, 245 realizable, 238 exotic.)
 % DRAFT (30 November 2026, 07:10 UTC; r6c3.52310 added; 12:00 UTC: the three groups of 3-class 2 with systems added,
 % which the first version left out: known.3 = UT_3(27), known.5 = 3^{1+2}_+ x UT_3(9), known.6 = (3^{1+2}_+)^3, from the first
 % campaign; their realizable counts are still to be determined, task 89) of the Results subsection of order39.tex.  Numbers for r3c4 and r4c4 are
@@ -11,14 +13,14 @@
 We name the groups of a family by their position in it: r$d$c$c$.$i$ is the $i$-th group of rank $d$ and $3$-class $c$,
 where the parents are taken in the order of the metadata of GRPS39 and the immediate descendants of each parent in the
 order in which anupq computes them.  The table gives the parent and the number of the group among its immediate
-descendants; the groups of $3$-class $2$ are named by their structure, and $S_1,\dots,S_{24}$, of $3$-class $3$
-and of rank $5$ ($S_1$, $S_2$, $S_3$) or $4$ ($S_4,\dots,S_{24}$), are the groups of Section~\ref{3^9.r4c3r5c3}
+descendants; the groups of $3$-class $2$ are named by their structure, and $S_1,\dots,S_{26}$, of $3$-class $3$
+and of rank $5$ ($S_1$, $S_2$, $S_3$, $S_{25}$, $S_{26}$) or $4$ ($S_4,\dots,S_{24}$), are the groups of Section~\ref{3^9.r4c3r5c3}
 (the descendants of their parents were not computed by anupq).
 
 \begin{Thm}\label{Thmp^9} Suppose that $\F$ is a saturated fusion system with $O_3(\F)=1$ and $\F=O^3(\F)$ on a group $S$
 of order $3^9$ which lies in one of the families of Table~\ref{t:3^9scope} treated by the computation, or has $3$-class $2$.
-Then $S$ is one of the [42] groups in the following table, and there are a total of [475] such fusion systems up to
-isomorphism.  Of these, [245] are fusion systems of finite groups and [230] are exotic.
+Then $S$ is one of the [44] groups in the following table, and there are a total of [483] such fusion systems up to
+isomorphism.  Of these, [245] are fusion systems of finite groups and [238] are exotic.
 
 \begin{table}[H]
 \renewcommand{\arraystretch}{1.4}
@@ -45,6 +47,8 @@ $S_2$ & $5$ & no & $13$ & \ref{3^9.r4c3r5c3} & $(\PSU_3(8)\times\PSU_3(8)).\Sym(
 $S_3$ & $6$ & no & $3$ & \ref{3^9.r4c3r5c3} & $-$ & $-$ \\
 $S_4,\dots,S_9$ & $5$ & no & $2$ each & \ref{3^9.r4c3r5c3} & $-$ & $-$ \\
 $S_{10},\dots,S_{24}$ & $5$ & no & $1$ each & \ref{3^9.r4c3r5c3} & $-$ & $-$ \\
+$S_{25}$ & $6$ & no & $4$ & \ref{3^9.r4c3r5c3} & $-$ & $-$ \\
+$S_{26}$ & $5$ & no & $4$ & \ref{3^9.r4c3r5c3} & $-$ & $-$ \\
 $\mathrm{UT}_3(27)$ & $6$ & no & $2$ & \ref{3^9.pc2} & $\PSL_3(27)$ & $-$ \\
 $3^{1+2}_+\times\mathrm{UT}_3(9)$ & $6$ & no & $32$ & \ref{3^9.pc2} & $\PSL_3(3)\times\PSL_3(9)$ & $-$ \\
 $(3^{1+2}_+)^3$ & $6$ & no & $100$ & \ref{3^9.pc2} & $\PSL_3(3)^3$ & $-$ \\
@@ -84,6 +88,10 @@ $(3^{1+2}_+)^3$ & $6$ & no & $100$ & \ref{3^9.pc2} & $\PSL_3(3)^3$ & $-$ \\
 % S_4..S_9 = p9.86064, 86074, 86078, 86644, 86658, 86661; S_10..S_24 = p9.86070, 86076, 86079, 86235, 86247, 86250,
 % 86252, 86254, 86256, 86257, 86258, 86259, 86654, 86657, 86660.  So 245 realizable and 227 + 3 = 230 exotic of 475
 % on 42 groups.
+% 14 December, 14:15 UTC: S_25 = p9.119950 and S_26 = p9.119975, helper B's groups of unit 184 (parent 3^7#9107, the
+% parent of S_1 and S_2; validation/p9_9107_sys/notes.md): 4 systems each, all exotic (constituent argument as for
+% S_2, nfy_w2_<index>.out); d(S) = 5, sectional rank 6 and 5, 3-rank 6 and 5, no abelian maximal subgroup
+% (invariants_fast.out).  So 245 realizable and 230 + 8 = 238 exotic of 483 on 44 groups.
 % 3-ranks: UT_3(27) 6 (two elementary abelian subgroups of order 3^6), 3^{1+2}_+ x UT_3(9) 2 + 4, (3^{1+2}_+)^3 3 x 2.
 % Subsections to write: 3^9.r2c8.3 (maximal class, the seven systems as for B = 243#26 and 2187#386), 3^9.r3c5.39817,
 % 3^9.r3c5.61011, 3^9.r3c5.115488 (from validation/r3c5_*), 3^9.products (products39_draft.tex).

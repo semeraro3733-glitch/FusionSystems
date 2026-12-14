@@ -6,3 +6,9 @@
 # hypbound2.g, Borel subgroup with |Out_F(S)| = 1: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 1, 26, 4, 729 ], [ 6561, 1, 1, 1, 1 ], [ 2187, "not maxenough" ] ], |[S, K]| = 1; H of order 6561 of 19683 (10583 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
 # Borel 1/16 (|Out_F(S)| = 1): 0 systems (10583 ms)
 # hypbound2.g, Borel subgroup with |Out_F(S)| = 2: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 2, 26, 4, 729 ], [ 6561, 2, 1, 1, 1 ], [ 2187, "not maxenough" ] ], |[S, K]| = 6561; H of order 19683 of 19683 (978 ms)
+# Borel 2/16 (|Out_F(S)| = 2): 0 systems (1052468 ms)
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 2: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 2, 26, 4, 729 ], [ 6561, 2, 1, 1, 1 ], [ 2187, "not maxenough" ] ], |[S, K]| = 729; H of order 19683 of 19683 (679 ms)
+# Borel 3/16 (|Out_F(S)| = 2): 0 systems (108778 ms)
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 2: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 2, 26, 4, 729 ], [ 6561, 2, 1, 1, 1 ], [ 2187, "not maxenough" ] ], |[S, K]| = 729; H of order 6561 of 19683 (1010 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# Borel 4/16 (|Out_F(S)| = 2): 0 systems (1010 ms)
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 2: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 2, 26, 4, 729 ], [ 6561, 2, 1, 1, 1 ], [ 2187, "not maxenough" ] ], |[S, K]| = 2187; H of order 19683 of 19683 (930 ms)

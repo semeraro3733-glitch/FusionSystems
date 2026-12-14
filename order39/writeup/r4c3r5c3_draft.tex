@@ -261,10 +261,12 @@ $4\,174$; Stage~2: no system on $105$ (facts 2, 13 Dec)}.
 % ident_<index>.out, invariants_fast.out, invariants_fast5.out).  For each group Stage 2 with seeds 1 and 2 gives the same descriptions.  The
 % lists of simple groups in the proofs: validation/p9_89817/notes.md, "The argument".  The number of groups is a
 % snapshot: parts 2 and 4-8 are still being computed (facts 2).
-\textit{Groups with systems.}  Besides $S_1$ and $S_2$, the computation has found \red{$22$ (facts 4a, 14 Dec)} groups
+\textit{Groups with systems.}  Besides $S_1$ and $S_2$, the computation has found \red{$24$ (facts 4a, 14 Dec)} groups
 which support saturated fusion systems $\F$ with $O_3(\F)=1$ and $O^3(\F)=\F$.  One of them, $S_3$, is left for the
-parent $\sg(3^7,9109)$ of part~8 and has three such systems.  The other twenty-one, $S_4,\dots,S_{24}$, are left for the
-parent $\sg(3^7,6576)$ of part~6; six of them have two systems and fifteen have one, $27$ in all.  For each of these
+parent $\sg(3^7,9109)$ of part~8 and has three such systems.  Twenty-one, $S_4,\dots,S_{24}$, are left for the
+parent $\sg(3^7,6576)$ of part~6; six of them have two systems and fifteen have one, $27$ in all.  The last two,
+$S_{25}$ and $S_{26}$, are left for $\sg(3^7,9107)$, the parent of $S_1$ and $S_2$, and have four systems each
+(Proposition~\ref{p:3^9S25}).  For each of these
 groups a second run of Stage~2, with another random seed, gives the same systems.  The groups $S_3,\dots,S_{24}$ are
 directly indecomposable, of class~$3$ and exponent~$9$, with $|Z(S_i)|=9$, $d(S_3)=5$ and $d(S_i)=4$ for $i\ge4$.  Each
 of the $30$ systems has one $\F$-class of essential subgroups, represented by $E\cong3^5$ with $|N_{S_i}(E)|=3^7$, and
@@ -325,6 +327,53 @@ $\Out(L_1)\times\Out(L_2)$.  But $\Out(L_2)$ is a $2$-group, and $3\nmid|\Out(L_
 of a group of Lie type in characteristic prime to $3$ over the field of $r^3$ elements forces $|L_1|_3\ge9$, as
 $\nu_3(r^6-1)\ge2$, and $\Out(L_1)$ is a $2$-group if $L_1$ is alternating or sporadic.  This contradiction shows
 that $\F$ is exotic.
+\end{proof}
+
+% Facts 4a (14 December 2026): S_25 = p9.119950 and S_26 = p9.119975, helper B's groups of unit 184 (parent
+% 2187#9107; validation/p9_9107_sys/notes.md: rerun.out (seeds 1 and 2), explore.out, invariants_fast.out,
+% sc_nfy_<index>.out, nfy_w_<index>.out and nfy_w2_<index>.out).  The reference systems on SmallGroup(81,7) and
+% SmallGroup(81,8) are computed by AllFusionSystems in nfy_w.g; those of Alt(9), Sym(9), PSp_4(3) and PSp_4(3).2 are
+% four different ones of the six on SmallGroup(81,7), each with an essential subgroup of order 27, so they are
+% W_1, W_3, W_4, W_5, and the remaining two, with one class of essential subgroups V = 3^2, are W_2 and W_6.
+The groups $S_{25}$ and $S_{26}$, left for $\sg(3^7,9107)$, the parent of $S_1$ and $S_2$, each support four
+saturated fusion systems $\F$ with $O_3(\F)=1$ and $O^3(\F)=\F$; again a second run of Stage~2 gives the same
+systems.  Like $S_2$, they are directly indecomposable, of class~$3$ and exponent~$9$, with $|Z(S_i)|=9$,
+$d(S_i)=5$, $S_i'$ elementary abelian of order~$3^4$ and no abelian maximal subgroup; the $3$-rank is $6$ for
+$S_{25}$ and $5$ for $S_{26}$.  Where $S_2$ has normal subgroups $Y_1$, $Y_2$ isomorphic to $\sg(3^4,9)$ with
+$Y_1\cap Y_2=1$, $S_{25}$ has two such normal subgroups $W_1$, $W_2$ isomorphic to $\sg(3^4,7)\cong C_3\wr C_3$, and
+$S_{26}$ two isomorphic to $\sg(3^4,8)$.  Neither group is a Sylow $3$-subgroup of an extension of $\PSU_3(8)\times\PSU_3(8)$, as it has no normal
+subgroup isomorphic to $\sg(3^4,9)$.  The four systems on each group have $|\Out_\F(S_i)|=8$, $16$, $16$ and~$32$,
+and one $\F$-class of essential subgroups $E$, of order~$3^7$, consisting of two $S_i$-classes, with
+$\Out_\F(E)\cong C_2\times\SL_2(3)$, $C_2\times\GL_2(3)$, $C_2\times\GL_2(3)$ and $C_2\times C_2\times\GL_2(3)$.
+
+\begin{Prop}\label{p:3^9S25}
+Every saturated fusion system $\F$ with $O_3(\F)=1$ and $O^3(\F)=\F$ on $S_{25}$ or $S_{26}$ is exotic.
+\end{Prop}
+
+\begin{proof}
+Let $S=S_{25}$ or $S_{26}$, and let $W=W_1$.  As $W$ is normal in $S$, the normalizer $N_\F(W)$ is saturated; let
+$\mathcal N=N_\F(W)/W$ and $\mathcal E=O^3(\mathcal N)$, a saturated fusion system on $T=\mathrm{hyp}(\mathcal N)$.  If
+$\F=\F_S(H)$ for a finite group $H$, then $\mathcal N$ is the fusion system of $N_H(W)/W$, and $\mathcal E$ is the
+fusion system of $O^3(N_H(W)/W)$, so that $\mathcal E$ is realizable and $O^3(\mathcal E)=\mathcal E$.  By
+computation, $T\cong W$, and among the subgroups $P$ of $T$ the group $\Aut_{\mathcal N}(P)$ is $3$-closed except
+for one $T$-class of subgroups $V\cong C_3\times C_3$, for which $C_T(V)=V$, $|N_T(V)|=27$ and
+$\Aut_{\mathcal N}(V)=O^3(\Aut_{\mathcal N}(V))\Aut_T(V)$ is isomorphic to $\SL_2(3)$ or $\GL_2(3)$.  As
+$O^3(\Aut_{\mathcal N}(P))\Aut_T(P)\le\Aut_{\mathcal E}(P)\le\Aut_{\mathcal N}(P)$ for all $P\le T$, we have
+$\Aut_{\mathcal E}(V)=\Aut_{\mathcal N}(V)$, and every subgroup $P$ of $T$ for which $\Aut_{\mathcal E}(P)$ is not
+$3$-closed is $T$-conjugate to $V$.  In particular every $\mathcal E$-conjugate $V'$ of $V$ is $T$-conjugate to $V$,
+so that $C_T(V')=V'$; thus $V$ is $\mathcal E$-centric and, as $O_3(\Aut_{\mathcal E}(V))=1$, $\mathcal E$-radical,
+and the $\mathcal E$-essential subgroups are $T$-conjugates of $V$.  Now $O_3(\mathcal E)\le V$ is normalized by
+$\Aut_{\mathcal E}(V)\ge\SL_2(3)$, which acts irreducibly on $V$, and $V$ is not normal in $T$; so
+$O_3(\mathcal E)=1$.  Hence $\mathcal E$ is one of the systems $\mathcal W_j$ or
+$\mathcal X_j$ of Section~\ref{3^8.528387}.  If $S=S_{26}$, then $T\cong\sg(3^4,8)$, and $\mathcal X_1$ and $\mathcal
+X_2$ are exotic.  If $S=S_{25}$, then $T\cong C_3\wr C_3$, and $\mathcal W_1$, $\mathcal W_3$, $\mathcal W_4$ and
+$\mathcal W_5$, the fusion systems of $\Alt(9)$, $\PSp_4(3)$, $\PSp_4(3).2$ and $\Sym(9)$, have an essential subgroup
+of order~$27$; so $\mathcal E$ is $\mathcal W_2$ or $\mathcal W_6$, which are exotic.  This contradiction shows that
+$\F$ is exotic.  (The computation also gives $\mathcal E$ directly: with $\Aut_{\mathcal E}(T)=\Aut_{\mathcal N}(T)$
+the generated fusion system is not saturated, as $|\Aut_{\mathcal N}(T)|_3=81>|\Inn(T)|$, so
+$\Aut_{\mathcal E}(T)=O^3(\Aut_{\mathcal N}(T))\Aut_T(T)$, and $\mathcal E$ is $\mathcal W_2$ or $\mathcal W_6$ for
+$S_{25}$ and $\mathcal X_1$ or $\mathcal X_2$ for $S_{26}$, according as $\Aut_{\mathcal N}(V)$ is $\SL_2(3)$ or
+$\GL_2(3)$, for both choices $W=W_1$ and $W=W_2$.)
 \end{proof}
 % TODO at the end of the campaign: replace every \red{}; add the groups with systems to Theorem Thmp^9
 % (results39_draft.tex) and Table t:3^9groups (parents39_draft.tex); update the scope sentence and the paragraph on
