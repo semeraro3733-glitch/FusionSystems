@@ -29,3 +29,10 @@ These groups are Stage 1a survivors of units of this session, not of helper unit
   - p3.6010 (lane b2, 21:20:53-21:25:54 UTC, 67 Borel subgroups): `p3.6010;0;290064;` (1 line, 18 bytes, sha256
     `09d2160cd164e7f0…`).  The Stage 2 log ends with Borel 67/67, 0 fusion systems and DONE.  Recorded here at
     21:37 UTC as `logs/stage2_p3.6010_result.log` after checking the checksum.
+  - p3.20231 (lane b2, 21:25:54-21:45:53 UTC, 130 Borel subgroups): `p3.20231;0;1167201;` (1 line, 20 bytes,
+    sha256 `6941102e5664075b…`).  The Stage 2 log ends with Borel 130/130, 0 fusion systems and DONE.  Recorded
+    here at 21:47 UTC as `logs/stage2_p3.20231_result.log` with `scripts/ingest_raw_results.py`.
+  - p3.21759 (lane b1, 21:20:51-21:40:27 UTC, without the U-test): no result.  The setup stopped with `Error,
+    reached the pre-set memory limit` at `-o 5g`, while Out(P) was computed for a proto-essential subgroup of
+    order 2187 with |Out(P)| = 2^10 3^24 13 (`outdata_smaller.g`, a representation of degree 2187); no checkpoint.
+    To be run again with more memory.

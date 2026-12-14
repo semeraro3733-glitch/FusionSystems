@@ -65,3 +65,8 @@ These groups are Stage 1a survivors of units of this session, not of helper unit
   sent at 21:07 UTC.  It came from run 1 of A's 4g rerun with `scripts/stage2_wq.g`, 18:45:37-20:12:47 UTC (cpu
   5103 s).  Its result log was written here at 21:12 UTC with `scripts/ingest_raw_results.py`.  So 18 groups of these
   units are open: p9.30807 here, 15 at A, and p9.41326 and p9.42162 at C.
+- **Helper A's p9.42107:** "p9.42107;0;2991700;" (20 bytes with the newline, sha256 `a1708e976326a42c…`), complete
+  (the log ends with DONE, all 16 Borel subgroups done), sent at 21:46 UTC.  It came from run 1 of A's 4g rerun with
+  `scripts/stage2_wq.g`, 20:52:13-21:42:58 UTC, resumed from the checkpoint of 13 December (8 of the 16 Borel
+  subgroups).  Its result log was written here at 21:47 UTC with `scripts/ingest_raw_results.py`.  So 17 groups of
+  these units are open: p9.30807 here, 14 at A, and p9.41326 and p9.42162 at C.
