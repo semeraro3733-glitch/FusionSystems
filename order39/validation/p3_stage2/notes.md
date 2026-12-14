@@ -75,6 +75,19 @@ The result lines (`logs/stage2_p3.<ID>_result.log`) and the times of `queue_w1.l
   Worker w3 (`RUNG=validation/p3_stage2/run_wq_nou.g MEM=6g TL=21600 sh validation/p3_stage2/queue2.sh
   validation/p3_stage2/list_l3.txt w3`) started it at 21:30:26 UTC from the 406 Borel subgroups of the
   checkpoint, after the hand-made lock `work/p3/s2lock_20226` was removed.
+  It stopped at 21:50:14 UTC (rc 0, checkpoint unchanged) with `Error, reached the pre-set memory limit` at the
+  same place as the run of w2: right after `FS39_FlagClosures: table closures checked against the descent: the
+  same 4 closures of orders [ 3, 12, 39, 39 ]` for the third proto-essential class (order 6561, |Out(P)| =
+  3759701989635072 = 2^10 3^24 13, through a representation of degree 2187), so in the lift of these closures to
+  Out(P) (`FS39_FlagLift`).  So the setup itself needs more than 6 GB; the words "U-test attempt" of the first
+  error only name the `CALL_WITH_CATCH` around the setup in `scripts/stage2.g`.  p3.8051 ran out of memory in the
+  same step (at helper C, under -o 3g and -o 10g) and ended in 13 minutes at -o 6g with the coset route of the lift
+  (`FS39_FLAG_CONJ_MAXC := 50000`; `data/helpers/p3_reports.txt`).  `run_wq_maxc.g` is `run_wq.g` (with the
+  U-test) with that setting and the progress lines of the lift (`FS39_FLAG_DEBUG := true`); the two routes of the
+  lift give the same complements, the setting only chooses the route.  Worker w3 (`RUNG=validation/p3_stage2/
+  run_wq_maxc.g MEM=10g TL=21600 sh validation/p3_stage2/queue2.sh validation/p3_stage2/list_l3.txt w3`) started
+  it again at 21:54:23 UTC from the 406 Borel subgroups of the checkpoint.  A guard script stops only this run if
+  the free memory of the machine falls below 1.2 GB.
 - Worker w2 went on to p3.20217 at 21:11:21 UTC (19 Borel subgroups in the checkpoint).
 
 ## Share of helper B (14 December, 21:20 UTC)
@@ -91,3 +104,7 @@ and w2 skip them.  B reports the result lines (and the systems files, if any); t
 provenance note.  Provenance of B's lines: `data/helpers/p3_batches.md`.
 
 - p3.6010: k = 0 (B, lane b2 with `run_wq.g`, 21:20:53-21:25:54 UTC, 67 Borel subgroups; recorded 21:37 UTC).
+- p3.20231: k = 0 (B, lane b2 with `run_wq.g`, 21:25:54-21:45:53 UTC, 130 Borel subgroups; recorded 21:47 UTC).
+- p3.21759 (B, lane b1 with `run_wq_nou.g`, 21:20:51-21:40:27 UTC): the setup reached the limit of `-o 5g` even
+  without the U-test, in the computation of Out(P) for a proto-essential subgroup of order 2187 (|Out(P)| =
+  2^10 3^24 13).  No checkpoint.  It is run again with a higher limit (below).
