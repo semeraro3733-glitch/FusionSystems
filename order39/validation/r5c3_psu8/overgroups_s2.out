@@ -1,3 +1,49 @@
 stored systems on p9.119983: 13
 |Aut(L x L) : L x L| = 648 (expected 2 * 18^2 = 648)
 40 lines of O in 12 D-orbits
+Y = [ 0, 0, 0, 1 ] (orbit length 2): invariants of S_2; Sylow isomorphic to S_2 (ANUPQ): false
+Y = [ 0, 0, 1, 0 ] (orbit length 2): Sylow not isomorphic to S_2 (invariants)
+Y = [ 0, 0, 1, 1 ] (orbit length 4): Sylow not isomorphic to S_2 (invariants)
+Y = [ 0, 1, 0, 1 ] (orbit length 1): invariants of S_2; Sylow isomorphic to S_2 (ANUPQ): false
+Y = [ 0, 1, 0, 2 ] (orbit length 1): invariants of S_2; Sylow isomorphic to S_2 (ANUPQ): true
+  K = 1 [  ]: no element inverts Y, skipped
+  K = C2 [ [ [ 2, 0, 0, 0 ], [ 0, 1, 0, 0 ], [ 0, 0, 1, 0 ], [ 0, 0, 0, 1 ] ] ]: no element inverts Y, skipped
+  K = C2 [ [ [ 2, 0, 0, 0 ], [ 0, 1, 0, 0 ], [ 0, 0, 2, 0 ], [ 0, 0, 0, 1 ] ] ]: no element inverts Y, skipped
+  K = C2 (H/(L x L) of order 6): 39 proto-essential classes, 6 essential (56508 ms); saturated true, O_3(F) = 1 true, O^3(F) = F true
+    |Out_F(S)| = 8 (D8); essentials: 3^7 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x SL(2,3) of order 48]; 3^7 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x SL(2,3) of order 48]; 3^7 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x SL(2,3) of order 48]
+    isomorphic to the stored systems [ 1 ]
+  K = C2 x C2 [ [ [ 1, 0, 0, 0 ], [ 0, 1, 0, 0 ], [ 0, 0, 2, 0 ], [ 0, 0, 0, 1 ] ], [ [ 2, 0, 0, 0 ], [ 0, 1, 0, 0 ], [ 0, 0, 1, 0 ], [ 0, 0, 0, 1 ] ] ]: no element inverts Y, skipped
+  K = C2 x C2 (H/(L x L) of order 12): 39 proto-essential classes, 6 essential (47880 ms); saturated true, O_3(F) = 1 true, O^3(F) = F true
+    |Out_F(S)| = 16 (C2 x D8); essentials: 3^7 (|Z|=27, cl 3, exp 9) [4 S-class(es), N:E=3, Out_F(E) = C2 x SL(2,3) of order 48]; 3^7 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]
+    isomorphic to the stored systems [  ]
+  K = C4 (H/(L x L) of order 12): 39 proto-essential classes, 6 essential (49139 ms); saturated true, O_3(F) = 1 true, O^3(F) = F true
+    |Out_F(S)| = 16 ((C4 x C2) : C2); essentials: 3^7 (|Z|=27, cl 3, exp 9) [4 S-class(es), N:E=3, Out_F(E) = C2 x SL(2,3) of order 48]; 3^7 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]
+    isomorphic to the stored systems [  ]
+  K = D8 (H/(L x L) of order 24): 39 proto-essential classes, 6 essential (46491 ms); saturated true, O_3(F) = 1 true, O^3(F) = F true
+    |Out_F(S)| = 32 ((C2 x C2 x C2 x C2) : C2); essentials: 3^7 (|Z|=27, cl 3, exp 9) [4 S-class(es), N:E=3, Out_F(E) = C2 x C2 x SL(2,3) of order 96]; 3^7 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x C2 x GL(2,3) of order 192]
+    isomorphic to the stored systems [  ]
+Y = [ 0, 1, 1, 0 ] (orbit length 4): Sylow not isomorphic to S_2 (invariants)
+Y = [ 0, 1, 1, 1 ] (orbit length 4): Sylow not isomorphic to S_2 (invariants)
+Y = [ 0, 1, 1, 2 ] (orbit length 4): Sylow not isomorphic to S_2 (invariants)
+Y = [ 1, 0, 1, 0 ] (orbit length 2): Sylow not isomorphic to S_2 (invariants)
+Y = [ 1, 0, 1, 1 ] (orbit length 8): Sylow not isomorphic to S_2 (invariants)
+Y = [ 1, 1, 1, 1 ] (orbit length 4): Sylow not isomorphic to S_2 (invariants)
+Y = [ 1, 1, 1, 2 ] (orbit length 4): Sylow not isomorphic to S_2 (invariants)
+summary: [ rec(
+      K := "C2",
+      Y := [ 0, 1, 0, 2 ],
+      match := [ 1 ],
+      order := 6 ), rec(
+      K := "C2 x C2",
+      Y := [ 0, 1, 0, 2 ],
+      match := [  ],
+      order := 12 ), rec(
+      K := "C4",
+      Y := [ 0, 1, 0, 2 ],
+      match := [  ],
+      order := 12 ), rec(
+      K := "D8",
+      Y := [ 0, 1, 0, 2 ],
+      match := [  ],
+      order := 24 ) ]
+DONE

@@ -1,0 +1,3 @@
+6561#1379315: m = 14, n = 2, F = 12, KER3 = 1, K3P = 1, 3 nodes, expected 1932 orbits
+6561#1379315 nodes 1..3: orbits 1932, points mod T 59049, aut3 1326, trivial on Z (not aut3) 45; tested 1932 (aut3 1326): complete in tier 1 1925, residual 7 (aut3 0), 39.3 distinct candidates per U (39.9 repeats), 21.3 us per U; reasons Udrop 24069 Ucert 24048 kPhi 387 kO1 14 verb 45 iiiV 6 Mov1 279 X1i 15 GCo 23503 X2c 171 kO1F 2450 kQ 963 res 9 (0.0 s)
+COUNT OK: all 3 nodes, 1932 orbits, expected 1932
