@@ -1,0 +1,139 @@
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+ripts/reduce.g:224
+    if IsBound( FS38_NO_A6_EXTRA ) and FS38_NO_A6_EXTRA = true then return; fi\
+;
+                                       ^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+ripts/layer_closures.g:100
+    if IsBound( FS39_LAYER_FLAGLIFT ) and FS39_LAYER_FLAGLIFT = true and IsBou\
+nd( FS39_FlagLift ) then
+                                          ^^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+ripts/layer_closures.g:101
+        cls := FS39_FlagLift( Mbar, R, nat, Kbars, tb );
+               ^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/scripts/r3a_rule.g:86
+        r := FS39_CheapPlain( S );
+             ^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/scripts/tables27.g:172
+    if ( not IsBound( FS39_USE_TRANSV32S ) or FS39_USE_TRANSV32S ) and FS39_Tr\
+ansvection32SectionExcluded( S, P ) then return []; fi;
+                                              ^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/scripts/tables27.g:175
+    if ( not IsBound( FS39_USE_QUADC9 ) or FS39_USE_QUADC9 ) and FS39_Quadrati\
+cC9Excluded( S, P ) then return []; fi;
+                                           ^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:126
+        if not IsBound( FS39_ProtoRecords ) or not IsList( FS39_ProtoRecords )\
+ then FS39_ProtoRecords := []; fi;
+                                                           ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:126
+        if not IsBound( FS39_ProtoRecords ) or not IsList( FS39_ProtoRecords )\
+ then FS39_ProtoRecords := []; fi;
+                                                                              \
+      ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:127
+        Add( FS39_ProtoRecords, r );
+             ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:345
+    FS39_PECRecord := []; FS39_ProtoRecord := fail; FS39_ProtoRecords := [];
+                                                    ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:361
+               and ForAny( FS39_PECRecord, x -> x.incomplete ) and IsList( FS3\
+9_ProtoRecords ) then
+                                                                           ^^^\
+^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:362
+                pr := First( Reversed( FS39_ProtoRecords ), r -> Length( r.aut\
+reps ) = Length( FS39_PECRecord ) and
+                                       ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:397
+            FS39_PECRecord := []; FS39_ProtoRecord := fail; FS39_ProtoRecords \
+:= [];
+                                                            ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:480
+    if IsBound( FS39_ProtoRecords ) and IsList( FS39_ProtoRecords ) then
+                                                ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:481
+        FS39_ProtoRecord := First( Reversed( FS39_ProtoRecords ), r -> Length(\
+ r.autreps ) = Length( pec ) and
+                                             ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/validation/q425_trivial_borel/hypbound.g:126
+                out := OutputTextFile( FS39_HB_LOGFILE, true ); SetPrintFormat\
+tingStatus( out, false );
+                                       ^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/validation/q425_trivial_borel/hypbound2.g:181
+                out := OutputTextFile( FS39_HB_LOGFILE, true ); SetPrintFormat\
+tingStatus( out, false );
+                                       ^^^^^^^^^^^^^^^
+#S |Z(S)| = 27, exponent 9, class 3, rank 4, S/S' [ 3, 3, 3, 3 ]
+#I  candidate of order 2187 with Out_S(P) = 3^2: the Jordan types [ [ 2, 1, 1 ], [ 5, 1, 0 ], [ 0, 2, 1 ], [ 0, 2, 1 ] ] on P/Phi(P) of the subgroups of order 3 of Out_S(P) admit no group with a strongly 3-embedded subgroup (pattern32.g): no automizer candidate
+#I  3 S-classes of S-centric candidates, 3 pass the tests not requiring Aut(P) (6 ms)
+#I  4 S-classes after the closure (9122 ms)
+#I  4 Aut(S)-classes, of which 0 are not closed under Aut(S) (9133 ms)
+#I  4 Aut(S)-classes and 4 S-classes of proto-essential subgroups (9170 ms)
+#I  4 Aut(S)-classes of proto-essential subgroups of orders [ 6561, 6561, 2187, 2187 ] (9595 ms)
+#I  outdata_smaller.g: Out(P) through a representation of degree 2916 instead of 6558 (|Out(P)| = 327545237337007472640)
+#I  layer_matrix.g: full product GL(5,3) x GL(2,3), |O_3| = 14348907; the closures of the product next
+#I  layer_matrix.g: 33 closures of the product of orders [ 3, 24, 12, 96, 24, 39, 312, 39, 312, 24, 192, 48, 24, 96, 768, 192, 192, 192, 192, 192, 96, 24, 192, 48, 24, 312, 2496, 624, 312, 312, 2496, 624, 312 ]; the lift next
+#I  FS38_LayerClosures: |Out(P)| = 327545237337007472640, |O_3| = 14348907, Out/O_3 = GL(5,3) x GL(2,3): 33 closures of the product, 26 closures of Out(P) (layer_matrix.g)
+#I  automizer candidates for |P| = 6561: 26 closures from the look-up table (22704 ms)
+#I  proto-essential of order 6561: 26 classes of automizer candidates (96970 ms)
+#I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(3,3) (layer_matrix.g, without Out(P)/O_3)
+#I  FS39_FlagClosures: table closures checked against the descent: the same 2 closures of orders [ 3, 24 ]
+#I  FS39_FlagClosures: |Out(P)| = 24794911296, |O_3| = 129140163, layers of dimensions [ 2, 1, 1, 1 ], |Out(P)/O_3| = 192: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 1 closures of Out(P) (263 ms)
+#I  automizer candidates for |P| = 6561: 1 closures from the look-up table (296 ms)
+#I  proto-essential of order 6561: 1 classes of automizer candidates (97297 ms)
+#I  transvection.g: |P| = 3^7, Out_S(P) generated by a transvection: one t-closure, SL(2,3) + 1^5
+#I  automizer candidates for |P| = 2187: 1 closures from the look-up table (11 ms)
+#I  proto-essential of order 2187: 1 classes of automizer candidates (116240 ms)
+#I  candidate of order 2187 with Out_S(P) = 3^2: the Jordan types [ [ 2, 1, 1 ], [ 5, 1, 0 ], [ 0, 2, 1 ], [ 0, 2, 1 ] ] on P/Phi(P) of the subgroups of order 3 of Out_S(P) admit no group with a strongly 3-embedded subgroup (pattern32.g): no automizer candidate
+#I  proto-essential of order 2187: 0 classes of automizer candidates (133129 ms)
+#I  16 Borel subgroups, |Out_F(S)| in [ 1, 2, 2, 2, 2, 2, 2, 2, 4, 4, 4, 4, 4, 4, 4, 8 ] (133814 ms)
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 1: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 1, 26, 4, 729 ], [ 6561, 1, 1, 1, 1 ], [ 2187, "not maxenough" ] ], |[S, K]| = 1; H of order 6561 of 19683 (10069 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 2: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 2, 26, 4, 729 ], [ 6561, 2, 1, 1, 1 ], [ 2187, "not maxenough" ] ], |[S, K]| = 6561; H of order 19683 of 19683 (1081 ms)
+#I  Borel with |Out_F(S)| = 2: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 2187 ]
+#DBG maxenough: |P| = 6561, |T| = 243, |Aut_B(P)| = 486, |W| = 1033121304, 1 closures, RSS 	  429076 kB
+#I  FS_MaxenoughClosureCandidates: 1 closures, 0 candidates with N_A(T) = Aut_B(P)
+#DBG maxenough result: false fail, 11 ms, RSS 	  429076 kB
+#I    proto-essential of order 6561: 0 compatible automizer candidates (maxenough = true)
+#DBG maxenough: |P| = 6561, |T| = 27, |Aut_B(P)| = 54, |W| = 688747536, 26 closures, RSS 	  429076 kB
+#DBG   closure 2: |K| = 216, |N_K(T)| = 54, |W : N_W(K)| = 81, meets Aut_B false (1123 ms), RSS 	  429076 kB
+#DBG   closure 3: |K| = 108, |N_K(T)| = 27, |W : N_W(K)| = 6561, meets Aut_B true (991 ms), RSS 	  429076 kB
+#DBG   closure 4: |K| = 864, |N_K(T)| = 54, |W : N_W(K)| = 59049, meets Aut_B false (2053 ms), RSS 	  429076 kB
+#DBG   closure 5: |K| = 216, |N_K(T)| = 54, |W : N_W(K)| = 177147, meets Aut_B false (1407 ms), RSS 	  429076 kB
+#DBG   closure 6: |K| = 351, |N_K(T)| = 27, |W : N_W(K)| = 13122, meets Aut_B true (1208 ms), RSS 	  429076 kB
+#DBG   closure 7: |K| = 2808, |N_K(T)| = 54, |W : N_W(K)| = 118098, meets Aut_B false (1173 ms), RSS 	  429076 kB
+#DBG   closure 8: |K| = 351, |N_K(T)| = 27, |W : N_W(K)| = 13122, meets Aut_B true (862 ms), RSS 	  429076 kB
+#DBG   closure 9: |K| = 2808, |N_K(T)| = 54, |W : N_W(K)| = 118098, meets Aut_B false (1430 ms), RSS 	  429076 kB
+#DBG   closure 10: |K| = 216, |N_K(T)| = 54, |W : N_W(K)| = 2187, meets Aut_B false (573 ms), RSS 	  429076 kB
+#DBG   closure 11: |K| = 1728, |N_K(T)| = 108, |W : N_W(K)| = 19683, meets Aut_B false (1029 ms), RSS 	  429076 kB
+#DBG   closure 12: |K| = 216, |N_K(T)| = 54, |W : N_W(K)| = 19683, meets Aut_B false (511 ms), RSS 	  429076 kB
+#DBG   closure 13: |K| = 864, |N_K(T)| = 54, |W : N_W(K)| = 177147, meets Aut_B false (895 ms), RSS 	  434708 kB
+#DBG   closure 14: |K| = 6912, |N_K(T)| = 108, |W : N_W(K)| = 177147, meets Aut_B false (2158 ms), RSS 	  446484 kB
+#DBG   closure 15: |K| = 1728, |N_K(T)| = 108, |W : N_W(K)| = 531441, meets Aut_B false (880 ms), RSS 	  450068 kB
+#DBG   closure 16: |K| = 1728, |N_K(T)| = 108, |W : N_W(K)| = 1594323, meets Aut_B false (1190 ms), RSS 	  460484 kB
+#DBG   closure 17: |K| = 864, |N_K(T)| = 54, |W : N_W(K)| = 177147, meets Aut_B false (927 ms), RSS 	  462356 kB
+#DBG   closure 18: |K| = 216, |N_K(T)| = 54, |W : N_W(K)| = 531441, meets Aut_B false (764 ms), RSS 	  471572 kB
+#DBG   closure 19: |K| = 1728, |N_K(T)| = 108, |W : N_W(K)| = 531441, meets Aut_B false (1356 ms), RSS 	  476180 kB
+#DBG   closure 20: |K| = 216, |N_K(T)| = 54, |W : N_W(K)| = 531441, meets Aut_B false (707 ms), RSS 	  477716 kB
+#DBG   closure 21: |K| = 2808, |N_K(T)| = 54, |W : N_W(K)| = 354294, meets Aut_B false (807 ms), RSS 	  495120 kB
+#DBG   closure 22: |K| = 22464, |N_K(T)| = 108, |W : N_W(K)| = 354294, meets Aut_B false (1765 ms), RSS 	  497684 kB
+#DBG   closure 23: |K| = 2808, |N_K(T)| = 54, |W : N_W(K)| = 354294, meets Aut_B false (934 ms), RSS 	  505876 kB
+#DBG   closure 24: |K| = 2808, |N_K(T)| = 54, |W : N_W(K)| = 354294, meets Aut_B false (906 ms), RSS 	  511508 kB
+#DBG   closure 25: |K| = 22464, |N_K(T)| = 108, |W : N_W(K)| = 354294, meets Aut_B false (2120 ms), RSS 	  520212 kB
+#DBG   closure 26: |K| = 2808, |N_K(T)| = 54, |W : N_W(K)| = 354294, meets Aut_B false (1022 ms), RSS 	  533012 kB

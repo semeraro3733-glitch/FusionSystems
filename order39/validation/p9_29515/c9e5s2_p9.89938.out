@@ -70,10 +70,10 @@ Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
         FS39_ProtoRecord := First( Reversed( FS39_ProtoRecords ), r -> Length(\
  r.autreps ) = Length( pec ) and
                                              ^^^^^^^^^^^^^^^^^
-#I  3 S-classes of S-centric candidates, 3 pass the tests not requiring Aut(P) (6 ms)
-#I  3 S-classes after the closure (1779 ms)
-#I  3 Aut(S)-classes, of which 0 are not closed under Aut(S) (1786 ms)
-#I  3 Aut(S)-classes and 3 S-classes of proto-essential subgroups (1797 ms)
-#I  3 Aut(S)-classes of proto-essential subgroups of orders [ 2187, 2187, 243 ] (2346 ms)
+#I  3 S-classes of S-centric candidates, 3 pass the tests not requiring Aut(P) (5 ms)
+#I  3 S-classes after the closure (1528 ms)
+#I  3 Aut(S)-classes, of which 0 are not closed under Aut(S) (1536 ms)
+#I  3 Aut(S)-classes and 3 S-classes of proto-essential subgroups (1548 ms)
+#I  3 Aut(S)-classes of proto-essential subgroups of orders [ 2187, 2187, 243 ] (2072 ms)
 #I  outdata_smaller.g: Out(P) through a representation of degree 731 instead of 2184 (|Out(P)| = 168490348424386560)
-#I  c9e5.g: the 118 candidates in G6 from the computation for p9.86614 (T6 conjugate, 21555 ms)
+#I  c9e5.g: the 118 candidates in G6 from the computation for p9.86614 (T6 conjugate, 23622 ms)

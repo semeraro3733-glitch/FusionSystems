@@ -349,6 +349,45 @@ Source: `validation/r4c3_425/notes.md`, "Z-movers: the case list behind the filt
   order 4 on M/l, has |<phi, P>|_3 >= 9, then E is not a fully normalized F-essential subgroup."  Proof by Henke's
   theorem (H1), a torus element of SL_2(9) extended to A by receptivity, and |Out_F(A)|_3 = 3.
 
+### 3.7 Routes for the INCOMPLETE groups of p9 and p3 (14 December; snapshot 11:50 UTC)  [changing]
+The package stops ("|G| = 951132948480: too large for the enumeration of automizer candidates", or the memory
+limit) for a few groups of the families p9 and p3.  They are decided here as follows.
+* Lemma C9E5 (`validation/p9_29515/notes.md`, "Lemma C9E5 (the automizer candidates)"; `scripts/c9e5.g`,
+  `scripts/c9e5_orbits.g`).  Setting: P = C9 x 3^5 abelian, normal in S, T = Out_S(P) = 3^2, every t in T# of Jordan
+  type [3, 2] on U = Omega_1(P)/Agemo_1(P).  "Let A <= Aut(P) have T as a Sylow 3-subgroup and a strongly 3-embedded
+  subgroup.  Then O_3(A) = 1 ..."; conclusion: "every candidate is found, up to N_G6(T)-conjugacy, among the
+  candidates in N_G6(M11) (the subgroup lattice), for the conjugates of M11 that contain T as a Sylow subgroup, and
+  in the stabilizers G1" (of a T-invariant line or hyperplane of U).  The candidates in G6 depend only on the
+  T6-class of T and are stored per class (class 1: `c9e5_cache/`, 21 candidates; class 2: `c9e5_cache_u145/`,
+  0 candidates; class 3: `c9e5_cache_u145/p9.86614_*`, 118 candidates).
+  * Decided with 0 systems, complete (lines of `validation/p9_29515/c9e5s2_runs.txt`): p9.29515 (8 585 341 ms),
+    p9.29516 (191 548 ms) [class 1]; p9.89873 (199 583 ms), p9.89819 (563 387 ms), p9.89866 (117 873 ms), p9.89880
+    (49 478 ms) [class 2, helper A, u145]; p9.86594 (142 574 ms), p9.86604 (49 727 ms), p9.86626 (360 631 ms)
+    [class 2, helper B, u142]; p3.6450 (68 691 ms) [class 2, helper C]; p3.6453 (623 012 ms) [class 3, helper C,
+    from the class-3 store: "#P p3.6453: 0 systems, incomplete false, 623012 ms", C's p3 report 5].
+  * Running at the snapshot: class 3: p9.86614 (it computed the class-3 store), then p9.86581 (B, u142); p9.89938,
+    p9.89929, p9.89887 (A, u145).
+* Lemma (automizers of E_1) (`validation/p9_89815/notes.md`; `scripts/e7r4.g`).  "Let V = GF(3)^7 and T <= GL(V)
+  elementary abelian of order 9, every t in T# of Jordan type J3 + J3 + J1, and dim C_V(T) = 3.  Let A <= GL(V) have
+  T as a Sylow 3-subgroup, a strongly 3-embedded subgroup and O_3(A) = 1, and let K = O^{3'}(A).  Then A leaves
+  invariant a hyperplane H of V (which contains [V, T], as V/H is a trivial T-module)."  So the candidates come from
+  the T-invariant hyperplanes and the GL_6(3) table.
+  * p9.89815 (helper A, u145): "#P p9.89815 seed 1: 0 systems, incomplete false, 713907 ms"; "seed 2: 0 systems,
+    incomplete false, 675943 ms" (225 candidates for E_1, 497 Borel subgroups).
+  * p9.86633 (helper B, u142): seeds 1 and 2 running at the snapshot (`validation/p9_6576_sys/notes_86633.md`).
+  * p9.89799 (helper A, u145; Stage 2 there ended "p9.89799;0;51049;;INCOMPLETE", |G| = |GL_7(3)|):
+    `validation/p9_89799/analyse.out` shows the hypotheses of the lemma ("rank(t-1) 4, rank (t-1)^2 2" for all 8
+    elements of T#, "dim C_E(T) = 3"; |Aut(S)| = 12397455648 as in A's Stage 1b line).  Seed 1 running at the
+    snapshot (`validation/p9_89799/stage2_e7r4.g`), then seed 2.
+* Hyperfocal bound for every Borel subgroup (section 3.5; `scripts/hypbound2.g`): p9.30641 (helper A's handover,
+  memory limit at 8 GB and at 7 GB in the Borel subgroup with |Out_F(S)| = 1): "H of order 6561 of 19683 (10069 ms):
+  hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped" (`validation/p9_30641/stage2_hb2.log`);
+  the other 15 Borel subgroups running at the snapshot.
+* p3.8051 (helper C, u1203; memory limit at 3 GB and 10 GB in the flag lift by elements of the second proto-essential
+  class of order 6561, |C| = 3^10): rerun with `FS39_FLAG_CONJ_MAXC := 50000`, so that this lift takes the coset route
+  (the two routes were validated against each other on 26 November).  Running at helper C since 11:44 UTC
+  (-o 6g, timeout 14400 s).
+
 ### 3.6 General filters also used here (not specific to these families)
 * pattern32 (`scripts/pattern32.g`, header; check `validation/pattern32_check.txt`): if T = 3^2 is Sylow in a group
   with a strongly 3-embedded subgroup acting on a GF(3)-module with 3'-kernel, the Jordan types of the four
