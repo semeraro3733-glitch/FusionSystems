@@ -349,7 +349,7 @@ Source: `validation/r4c3_425/notes.md`, "Z-movers: the case list behind the filt
   order 4 on M/l, has |<phi, P>|_3 >= 9, then E is not a fully normalized F-essential subgroup."  Proof by Henke's
   theorem (H1), a torus element of SL_2(9) extended to A by receptivity, and |Out_F(A)|_3 = 3.
 
-### 3.7 Routes for the INCOMPLETE groups of p9 and p3 (14 December; snapshot 13:32 UTC)  [changing]
+### 3.7 Routes for the INCOMPLETE groups of p9 and p3 (14 December; snapshot 13:39 UTC)  [changing]
 The package stops ("|G| = 951132948480: too large for the enumeration of automizer candidates", or the memory
 limit) for a few groups of the families p9 and p3.  They are decided here as follows.
 * Lemma C9E5 (`validation/p9_29515/notes.md`, "Lemma C9E5 (the automizer candidates)"; `scripts/c9e5.g`,
@@ -366,9 +366,11 @@ limit) for a few groups of the families p9 and p3.  They are decided here as fol
     [class 2, helper B, u142]; p3.6450 (68 691 ms) [class 2, helper C]; p3.6453 (623 012 ms) [class 3, helper C,
     from the class-3 store: "#P p3.6453: 0 systems, incomplete false, 623012 ms", C's p3 report 5]; p9.89938
     (747 192 ms) [class 3, helper A, u145, from the class-3 store; line "p9.89938 14.12:56 5100 s: #P p9.89938: 0
-    systems, incomplete false, 747192 ms [orbits]"].
-  * Running at the snapshot: class 3: p9.86614 (it computed the class-3 store), then p9.86581 (B, u142); p9.89929
-    (from the class-3 store), then p9.89887 (A, u145).
+    systems, incomplete false, 747192 ms [orbits]"]; p9.86614 (5 163 335 ms) [class 3, helper B, u142; this run computed
+    the class-3 store; line "p9.86614 14.13:38 9717 s: #P p9.86614: 0 systems, incomplete false, 5163335 ms [orbits]";
+    line "p9.86614;0;5163335;" sent to B at 13:39 UTC].
+  * Running at the snapshot: p9.86581 (B, u142; from 13:38 UTC); p9.89929 (from the class-3 store), then p9.89887 (A,
+    u145).
 * Lemma (automizers of E_1) (`validation/p9_89815/notes.md`; `scripts/e7r4.g`).  "Let V = GF(3)^7 and T <= GL(V)
   elementary abelian of order 9, every t in T# of Jordan type J3 + J3 + J1, and dim C_V(T) = 3.  Let A <= GL(V) have
   T as a Sylow 3-subgroup, a strongly 3-embedded subgroup and O_3(A) = 1, and let K = O^{3'}(A).  Then A leaves
@@ -615,7 +617,47 @@ limit) for a few groups of the families p9 and p3.  They are decided here as fol
   others (`exotic_<index>.out`; `invariants_fast5.out`: 3-rank 5, sectional rank 5); Out_F(S) = C8, and C8 or QD16 on
   86644; exotic test as for the others ("IdGroup of the direct factors of order <= 3^6: [ [ 729, 469 ], [ 3, 1 ] ]"),
   so 3 exotic systems.  Unit 142 then has 21 groups with 27 systems.
-* Running totals for Theorem Thmp^9 with these 22 groups (14 December, 12:22 UTC; provisional): 42 groups and
+* Helper B's groups p9.119950 (4 systems) and p9.119975 (4 systems) in unit 184 (parent 2187#9107 of part 8, so r5c3;
+  d(S) = 5; B's progress message of 13:35 UTC; `validation/p9_9107_sys/notes.md`).  Rebuilt from res9x_2187_9107.txt
+  (line = index - 118473), with codes equal to the lines of u184_codes.txt ("#CODE p9.119950 equal to the line of
+  u184_codes.txt: true", the same for p9.119975); Stage 2 with seeds 1 and 2 gives B's numbers and the same
+  descriptions ("#P p9.119950 seed 1: 4 systems, incomplete false, 44638 ms", "seed 2: 4 systems, incomplete false,
+  31205 ms"; p9.119975: 41266 and 31028 ms; `rerun.out`), recorded at 13:50 UTC as `logs/stage2_p9.<index>_result.log`
+  and `data/systems/p9.<index>.g` (`record_b6.py`; both files read back in GAP at 14:01 UTC).  In the theorem: S_25 =
+  p9.119950 and S_26 = p9.119975.
+  * S: |Z(S)| = 9, class 3, exponent 9, d(S) = 5, S' = SmallGroup(81,15), no abelian maximal subgroup, 3103 normal
+    subgroups, "direct factors [ 19683 ]"; 3-rank and sectional rank 6 for p9.119950 and 5 for p9.119975
+    (`invariants_fast.out`, `explore.out`).  As S_2 = p9.119983, except for the normal subgroups of order 81:
+    p9.119950 has 18 isomorphic to SmallGroup(81,7) = C3 wr C3, p9.119975 18 isomorphic to SmallGroup(81,8), and
+    neither has one isomorphic to SmallGroup(81,9) (S_2 has 18); so neither is a Sylow 3-subgroup of an extension of
+    PSU_3(8) x PSU_3(8).  The Aut_F(S)-invariant normal subgroup Q of order 3^8 with abelian invariants [3,3,3,3] and
+    |Z(Q)| = 9 is W_1 x W_2 with W_i normal in S and isomorphic to SmallGroup(81,7), resp. (81,8) ("Q = W1 x W2:
+    true", `nfy_w_<index>.out`).
+  * The 4 systems (both groups): |Out_F(S)| = 8 (D8), 16 (C2 x D8), 16 ((C4 x C2) : C2), 32 ((C2)^4 : C2); one
+    Aut_F(S)-class of essential subgroups E of order 3^7 (|Z(E)| = 27, class 3, exponent 9; 2 S-classes,
+    |N_S(E) : E| = 3) with Out_F(E) = C2 x SL(2,3), C2 x GL(2,3), C2 x GL(2,3), C2 x C2 x GL(2,3).  Proper
+    non-trivial strongly closed subgroups "[ 6561, 2187, 729 ]" in each system (`sc_nfy_<index>.out`), as in systems
+    3, 5, 8 and 12 of S_2.
+  * Exotic [final], by the constituent argument used for S_2 (section 4): if F = F_S(G), then N' = O^3(N_F(W)/W) is
+    the fusion system of O^3(N_G(W)/W), so realizable with O^3(N') = N'.
+    In all 16 cases (4 systems, W = W_1 and W = W_2; `nfy_w2.g`, run at 14:06 UTC,
+    `nfy_w2_<index>.out`) T = hyp(N_F(W)/W) is isomorphic to W (SmallGroup(81,7), resp. (81,8)).  With N = N_F(W)/W,
+    LB(P) = O^3(Aut_N(P)) Aut_T(P) <= Aut_{N'}(P) <= UB(P) = Aut_N(P), and UB(P) is not 3-closed for exactly one of the
+    T-classes of non-trivial subgroups (19 for p9.119950, 13 for p9.119975): a class of subgroups V of order 9 with
+    C_T(V) = V and |N_T(V)| = 27, where |LB| = |UB| = 24 (system 1) or 48 (systems 2-4).  The bounds differ at T
+    (|UB : LB| = 3) and at 2 classes of proper subgroups with UB 3-closed, which are not N'-essential.  So N' is
+    generated by Aut_N(V) and Aut_{N'}(T) = LB(T) or UB(T).  With UB(T) the generated system is not saturated (the
+    3-part of |UB(T)| is 81, |Inn(T)| = 27); with LB(T) it is saturated, with O_3 = 1 and O^3 = itself, and it is M2
+    (system 1) or M6 (systems 2-4) of the 6 reference systems on C3 wr C3 for p9.119950, and M1 (system 1) or M2
+    (systems 2-4) of the 2 on SmallGroup(81,8) for p9.119975, for W = W_1 and W = W_2 (summary lines of
+    `nfy_w2_<index>.out`).  The fusion systems of Alt(9), Sym(9), PSp_4(3) and PSp_4(3).2 are M1, M5, M3 and M4, the
+    four realizable ones of [PS], so M2 and M6 are the exotic W_2 < W_6 of the 3^8 addendum (section "Direct
+    products"), and SmallGroup(81,8) = X is a Sylow 3-subgroup of no finite group, so its M1 = X_1 and M2 = X_2 are
+    exotic.  So N' is exotic, a contradiction.
+    So 8 exotic systems.
+* Running totals for Theorem Thmp^9 (14 December, 14:15 UTC; provisional): 44 groups and 483 systems, 245 realizable
+  and 238 exotic (with S_25 = p9.119950 and S_26 = p9.119975, 4 exotic systems each).  Before them, with the 22 groups
+  above (14 December, 12:22 UTC): 42 groups and
   475 systems, 245 realizable and 230 exotic (20 groups and 445 systems before; + p9.89817 with 3 and B's 21
   groups with 27, all exotic).  At 11:16 UTC (before 86644 and 86660): 40 groups and 472 systems, 245 realizable
   and 227 exotic.  At 11:06 UTC (before the four): 36 groups and 468 systems, 245 realizable and

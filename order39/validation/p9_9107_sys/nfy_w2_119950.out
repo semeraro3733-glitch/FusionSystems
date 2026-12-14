@@ -1,0 +1,86 @@
+p9.119950: 4 systems; factor SmallGroup(81,7)
+reference: 6 saturated fusion systems on SmallGroup(81,7) with O_3 = 1 and O^3 = F (3212 ms)
+  M1: |Out_F(S)| = 2 (C2); essentials: 3^3 [1 S-class(es), N:E=3, Out_F(E) = S4 of order 24]; 3^2 [1 S-class(es), N:E=3, Out_F(E) = SL(2,3) of order 24]
+  M2: |Out_F(S)| = 2 (C2); essentials: 3^2 [1 S-class(es), N:E=3, Out_F(E) = SL(2,3) of order 24]
+  M3: |Out_F(S)| = 2 (C2); essentials: 3^{1+2}_+ [1 S-class(es), N:E=3, Out_F(E) = SL(2,3) of order 24]; 3^3 [1 S-class(es), N:E=3, Out_F(E) = S4 of order 24]
+  M4: |Out_F(S)| = 4 (C2 x C2); essentials: 3^{1+2}_+ [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; 3^3 [1 S-class(es), N:E=3, Out_F(E) = C2 x S4 of order 48]
+  M5: |Out_F(S)| = 4 (C2 x C2); essentials: 3^3 [1 S-class(es), N:E=3, Out_F(E) = C2 x S4 of order 48]; 3^2 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]
+  M6: |Out_F(S)| = 4 (C2 x C2); essentials: 3^2 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]
+  F(Alt(9)): Sylow SmallGroup[ 81, 7 ], O_3 = 1 true, O^3 = F true; isomorphic to M[ 1 ]
+  F(Sym(9)): Sylow SmallGroup[ 81, 7 ], O_3 = 1 true, O^3 = F true; isomorphic to M[ 5 ]
+  F(PSp4(3)): Sylow SmallGroup[ 81, 7 ], O_3 = 1 true, O^3 = F true; isomorphic to M[ 3 ]
+  F(PSp4(3).2): Sylow SmallGroup[ 81, 7 ], O_3 = 1 true, O^3 = F true; isomorphic to M[ 4 ]
+realized reference systems: [ true, false, true, true, true, false ]
+Q: 1 candidate(s)
+18 normal subgroups SmallGroup(81,7) of S in Q; 81 pairs with trivial intersection
+Q = W1 x W2: true
+system 1 (W1): |S/W| = 243, 74 subgroup classes; hyp(N_F(W)/W) of order 81 = SmallGroup(81,7)
+   system 1 (W1) P of order 9 (SmallGroup[ 9, 2 ], |N_T(P)| = 27, |C_T(P)| = 9): |UB| = 24, |LB| = 24, UB 3-closed false
+   system 1 (W1) P of order 81 (SmallGroup[ 81, 7 ], |N_T(P)| = 81, |C_T(P)| = 3): |UB| = 162, |LB| = 54, UB 3-closed true
+   system 1 (W1): |LB| = |UB| for all 19 T-classes of non-trivial subgroups: false
+   system 1 (W1): the bounds differ at 2 T-classes of proper subgroups with UB 3-closed (not needed), at 0 with UB not 3-closed, and at T: true
+   system 1 (W1): the bounds differ only at T, |UB : LB| = 3 prime, so Aut_{N'}(T) is LB or UB; both are tried
+   system 1 (W1): Aut(T) of order 54: 1 T-classes with automizer not 3-closed (orders [ 9 ]); saturated true, O_3 = 1 true, O^3 = itself true; |Out_F(S)| = 2 (C2); essentials: 3^2 [1 S-class(es), N:E=3, Out_F(E) = SL(2,3) of order 24]; isomorphic to M[ 2 ] (7171 ms)
+   system 1 (W1): Aut(T) of order 162: 1 T-classes with automizer not 3-closed (orders [ 9 ]); saturated false, O_3 = 1 fail, O^3 = itself fail; 3-part of |Aut(T)| 81, |Inn(T)| = |T/Z(T)| = 27; isomorphic to M[  ] (7173 ms)
+system 1 (W2): |S/W| = 243, 74 subgroup classes; hyp(N_F(W)/W) of order 81 = SmallGroup(81,7)
+   system 1 (W2) P of order 9 (SmallGroup[ 9, 2 ], |N_T(P)| = 27, |C_T(P)| = 9): |UB| = 24, |LB| = 24, UB 3-closed false
+   system 1 (W2) P of order 81 (SmallGroup[ 81, 7 ], |N_T(P)| = 81, |C_T(P)| = 3): |UB| = 162, |LB| = 54, UB 3-closed true
+   system 1 (W2): |LB| = |UB| for all 19 T-classes of non-trivial subgroups: false
+   system 1 (W2): the bounds differ at 2 T-classes of proper subgroups with UB 3-closed (not needed), at 0 with UB not 3-closed, and at T: true
+   system 1 (W2): the bounds differ only at T, |UB : LB| = 3 prime, so Aut_{N'}(T) is LB or UB; both are tried
+   system 1 (W2): Aut(T) of order 54: 1 T-classes with automizer not 3-closed (orders [ 9 ]); saturated true, O_3 = 1 true, O^3 = itself true; |Out_F(S)| = 2 (C2); essentials: 3^2 [1 S-class(es), N:E=3, Out_F(E) = SL(2,3) of order 24]; isomorphic to M[ 2 ] (5822 ms)
+   system 1 (W2): Aut(T) of order 162: 1 T-classes with automizer not 3-closed (orders [ 9 ]); saturated false, O_3 = 1 fail, O^3 = itself fail; 3-part of |Aut(T)| 81, |Inn(T)| = |T/Z(T)| = 27; isomorphic to M[  ] (5824 ms)
+system 1: |Out_F(S)| = 8 (D8); essentials: 3^7 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x SL(2,3) of order 48]: constituents M[ 2 ] and M[ 2 ] (candidates [ |Aut(T)|, saturated, O_3 = 1, O^3 = itself, matches ]: W1 [ [ 54, true, true, true, [ 2 ] ], [ 162, false, fail, fail, [  ] ] ], W2 [ [ 54, true, true, true, [ 2 ] ], [ 162, false, fail, fail, [  ] ] ])
+system 2 (W1): |S/W| = 243, 74 subgroup classes; hyp(N_F(W)/W) of order 81 = SmallGroup(81,7)
+   system 2 (W1) P of order 9 (SmallGroup[ 9, 2 ], |N_T(P)| = 27, |C_T(P)| = 9): |UB| = 48, |LB| = 48, UB 3-closed false
+   system 2 (W1) P of order 81 (SmallGroup[ 81, 7 ], |N_T(P)| = 81, |C_T(P)| = 3): |UB| = 324, |LB| = 108, UB 3-closed true
+   system 2 (W1): |LB| = |UB| for all 19 T-classes of non-trivial subgroups: false
+   system 2 (W1): the bounds differ at 2 T-classes of proper subgroups with UB 3-closed (not needed), at 0 with UB not 3-closed, and at T: true
+   system 2 (W1): the bounds differ only at T, |UB : LB| = 3 prime, so Aut_{N'}(T) is LB or UB; both are tried
+   system 2 (W1): Aut(T) of order 108: 1 T-classes with automizer not 3-closed (orders [ 9 ]); saturated true, O_3 = 1 true, O^3 = itself true; |Out_F(S)| = 4 (C2 x C2); essentials: 3^2 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; isomorphic to M[ 6 ] (5065 ms)
+   system 2 (W1): Aut(T) of order 324: 1 T-classes with automizer not 3-closed (orders [ 9 ]); saturated false, O_3 = 1 fail, O^3 = itself fail; 3-part of |Aut(T)| 81, |Inn(T)| = |T/Z(T)| = 27; isomorphic to M[  ] (5066 ms)
+system 2 (W2): |S/W| = 243, 74 subgroup classes; hyp(N_F(W)/W) of order 81 = SmallGroup(81,7)
+   system 2 (W2) P of order 9 (SmallGroup[ 9, 2 ], |N_T(P)| = 27, |C_T(P)| = 9): |UB| = 48, |LB| = 48, UB 3-closed false
+   system 2 (W2) P of order 81 (SmallGroup[ 81, 7 ], |N_T(P)| = 81, |C_T(P)| = 3): |UB| = 324, |LB| = 108, UB 3-closed true
+   system 2 (W2): |LB| = |UB| for all 19 T-classes of non-trivial subgroups: false
+   system 2 (W2): the bounds differ at 2 T-classes of proper subgroups with UB 3-closed (not needed), at 0 with UB not 3-closed, and at T: true
+   system 2 (W2): the bounds differ only at T, |UB : LB| = 3 prime, so Aut_{N'}(T) is LB or UB; both are tried
+   system 2 (W2): Aut(T) of order 108: 1 T-classes with automizer not 3-closed (orders [ 9 ]); saturated true, O_3 = 1 true, O^3 = itself true; |Out_F(S)| = 4 (C2 x C2); essentials: 3^2 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; isomorphic to M[ 6 ] (5822 ms)
+   system 2 (W2): Aut(T) of order 324: 1 T-classes with automizer not 3-closed (orders [ 9 ]); saturated false, O_3 = 1 fail, O^3 = itself fail; 3-part of |Aut(T)| 81, |Inn(T)| = |T/Z(T)| = 27; isomorphic to M[  ] (5824 ms)
+system 2: |Out_F(S)| = 16 (C2 x D8); essentials: 3^7 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]: constituents M[ 6 ] and M[ 6 ] (candidates [ |Aut(T)|, saturated, O_3 = 1, O^3 = itself, matches ]: W1 [ [ 108, true, true, true, [ 6 ] ], [ 324, false, fail, fail, [  ] ] ], W2 [ [ 108, true, true, true, [ 6 ] ], [ 324, false, fail, fail, [  ] ] ])
+system 3 (W1): |S/W| = 243, 74 subgroup classes; hyp(N_F(W)/W) of order 81 = SmallGroup(81,7)
+   system 3 (W1) P of order 9 (SmallGroup[ 9, 2 ], |N_T(P)| = 27, |C_T(P)| = 9): |UB| = 48, |LB| = 48, UB 3-closed false
+   system 3 (W1) P of order 81 (SmallGroup[ 81, 7 ], |N_T(P)| = 81, |C_T(P)| = 3): |UB| = 324, |LB| = 108, UB 3-closed true
+   system 3 (W1): |LB| = |UB| for all 19 T-classes of non-trivial subgroups: false
+   system 3 (W1): the bounds differ at 2 T-classes of proper subgroups with UB 3-closed (not needed), at 0 with UB not 3-closed, and at T: true
+   system 3 (W1): the bounds differ only at T, |UB : LB| = 3 prime, so Aut_{N'}(T) is LB or UB; both are tried
+   system 3 (W1): Aut(T) of order 108: 1 T-classes with automizer not 3-closed (orders [ 9 ]); saturated true, O_3 = 1 true, O^3 = itself true; |Out_F(S)| = 4 (C2 x C2); essentials: 3^2 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; isomorphic to M[ 6 ] (4593 ms)
+   system 3 (W1): Aut(T) of order 324: 1 T-classes with automizer not 3-closed (orders [ 9 ]); saturated false, O_3 = 1 fail, O^3 = itself fail; 3-part of |Aut(T)| 81, |Inn(T)| = |T/Z(T)| = 27; isomorphic to M[  ] (4595 ms)
+system 3 (W2): |S/W| = 243, 74 subgroup classes; hyp(N_F(W)/W) of order 81 = SmallGroup(81,7)
+   system 3 (W2) P of order 9 (SmallGroup[ 9, 2 ], |N_T(P)| = 27, |C_T(P)| = 9): |UB| = 48, |LB| = 48, UB 3-closed false
+   system 3 (W2) P of order 81 (SmallGroup[ 81, 7 ], |N_T(P)| = 81, |C_T(P)| = 3): |UB| = 324, |LB| = 108, UB 3-closed true
+   system 3 (W2): |LB| = |UB| for all 19 T-classes of non-trivial subgroups: false
+   system 3 (W2): the bounds differ at 2 T-classes of proper subgroups with UB 3-closed (not needed), at 0 with UB not 3-closed, and at T: true
+   system 3 (W2): the bounds differ only at T, |UB : LB| = 3 prime, so Aut_{N'}(T) is LB or UB; both are tried
+   system 3 (W2): Aut(T) of order 108: 1 T-classes with automizer not 3-closed (orders [ 9 ]); saturated true, O_3 = 1 true, O^3 = itself true; |Out_F(S)| = 4 (C2 x C2); essentials: 3^2 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; isomorphic to M[ 6 ] (6353 ms)
+   system 3 (W2): Aut(T) of order 324: 1 T-classes with automizer not 3-closed (orders [ 9 ]); saturated false, O_3 = 1 fail, O^3 = itself fail; 3-part of |Aut(T)| 81, |Inn(T)| = |T/Z(T)| = 27; isomorphic to M[  ] (6356 ms)
+system 3: |Out_F(S)| = 16 ((C4 x C2) : C2); essentials: 3^7 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]: constituents M[ 6 ] and M[ 6 ] (candidates [ |Aut(T)|, saturated, O_3 = 1, O^3 = itself, matches ]: W1 [ [ 108, true, true, true, [ 6 ] ], [ 324, false, fail, fail, [  ] ] ], W2 [ [ 108, true, true, true, [ 6 ] ], [ 324, false, fail, fail, [  ] ] ])
+system 4 (W1): |S/W| = 243, 74 subgroup classes; hyp(N_F(W)/W) of order 81 = SmallGroup(81,7)
+   system 4 (W1) P of order 9 (SmallGroup[ 9, 2 ], |N_T(P)| = 27, |C_T(P)| = 9): |UB| = 48, |LB| = 48, UB 3-closed false
+   system 4 (W1) P of order 81 (SmallGroup[ 81, 7 ], |N_T(P)| = 81, |C_T(P)| = 3): |UB| = 324, |LB| = 108, UB 3-closed true
+   system 4 (W1): |LB| = |UB| for all 19 T-classes of non-trivial subgroups: false
+   system 4 (W1): the bounds differ at 2 T-classes of proper subgroups with UB 3-closed (not needed), at 0 with UB not 3-closed, and at T: true
+   system 4 (W1): the bounds differ only at T, |UB : LB| = 3 prime, so Aut_{N'}(T) is LB or UB; both are tried
+   system 4 (W1): Aut(T) of order 108: 1 T-classes with automizer not 3-closed (orders [ 9 ]); saturated true, O_3 = 1 true, O^3 = itself true; |Out_F(S)| = 4 (C2 x C2); essentials: 3^2 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; isomorphic to M[ 6 ] (4371 ms)
+   system 4 (W1): Aut(T) of order 324: 1 T-classes with automizer not 3-closed (orders [ 9 ]); saturated false, O_3 = 1 fail, O^3 = itself fail; 3-part of |Aut(T)| 81, |Inn(T)| = |T/Z(T)| = 27; isomorphic to M[  ] (4374 ms)
+system 4 (W2): |S/W| = 243, 74 subgroup classes; hyp(N_F(W)/W) of order 81 = SmallGroup(81,7)
+   system 4 (W2) P of order 9 (SmallGroup[ 9, 2 ], |N_T(P)| = 27, |C_T(P)| = 9): |UB| = 48, |LB| = 48, UB 3-closed false
+   system 4 (W2) P of order 81 (SmallGroup[ 81, 7 ], |N_T(P)| = 81, |C_T(P)| = 3): |UB| = 324, |LB| = 108, UB 3-closed true
+   system 4 (W2): |LB| = |UB| for all 19 T-classes of non-trivial subgroups: false
+   system 4 (W2): the bounds differ at 2 T-classes of proper subgroups with UB 3-closed (not needed), at 0 with UB not 3-closed, and at T: true
+   system 4 (W2): the bounds differ only at T, |UB : LB| = 3 prime, so Aut_{N'}(T) is LB or UB; both are tried
+   system 4 (W2): Aut(T) of order 108: 1 T-classes with automizer not 3-closed (orders [ 9 ]); saturated true, O_3 = 1 true, O^3 = itself true; |Out_F(S)| = 4 (C2 x C2); essentials: 3^2 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; isomorphic to M[ 6 ] (7380 ms)
+   system 4 (W2): Aut(T) of order 324: 1 T-classes with automizer not 3-closed (orders [ 9 ]); saturated false, O_3 = 1 fail, O^3 = itself fail; 3-part of |Aut(T)| 81, |Inn(T)| = |T/Z(T)| = 27; isomorphic to M[  ] (7384 ms)
+system 4: |Out_F(S)| = 32 ((C2 x C2 x C2 x C2) : C2); essentials: 3^7 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x C2 x GL(2,3) of order 192]: constituents M[ 6 ] and M[ 6 ] (candidates [ |Aut(T)|, saturated, O_3 = 1, O^3 = itself, matches ]: W1 [ [ 108, true, true, true, [ 6 ] ], [ 324, false, fail, fail, [  ] ] ], W2 [ [ 108, true, true, true, [ 6 ] ], [ 324, false, fail, fail, [  ] ] ])
+summary [ system, constituents on W1, constituents on W2 ] (union of the matches of the saturated candidates with O_3 = 1 and O^3 = itself; Mj as listed above; realized: [ true, false, true, true, true, false ]): [ [ 1, [ 2 ], [ 2 ] ], [ 2, [ 6 ], [ 6 ] ], [ 3, [ 6 ], [ 6 ] ], [ 4, [ 6 ], [ 6 ] ] ]
+DONE

@@ -143,3 +143,84 @@ tingStatus( out, false );
 #DBG maxenough result: false fail, 75192 ms, RSS 	  750024 kB
 #I    proto-essential of order 6561: 243 compatible automizer candidates (maxenough = true)
 #I  FS_OvergroupRestrictions: 243 restriction groups (overgroups), orders [ [ 24, 243 ] ], |N_{Aut(P)}(T)| = 336980696848773120
+#I  FS_RestrictedClosureCandidates: 1 closures, 487 groups between Aut_B(P) and the 243 restriction groups, 0 candidates
+#I    proto-essential of order 2187: 0 compatible automizer candidates (maxenough = false)
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 2: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 2, 26, 4, 729 ], [ 6561, 2, 1, 1, 1 ], [ 2187, "not maxenough" ] ], |[S, K]| = 729; H of order 19683 of 19683 (679 ms)
+#I  Borel with |Out_F(S)| = 2: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 2187 ]
+#DBG maxenough: |P| = 6561, |T| = 243, |Aut_B(P)| = 486, |W| = 1033121304, 1 closures, RSS 	  867272 kB
+#DBG maxenough: 1 of 1 closures kept (the others meet Aut_B(P) in no W-conjugate of N_K(T))
+#I  FS_MaxenoughClosureCandidates: 1 closures, 0 candidates with N_A(T) = Aut_B(P)
+#DBG maxenough result: false fail, 8 ms, RSS 	  867272 kB
+#I    proto-essential of order 6561: 0 compatible automizer candidates (maxenough = true)
+#DBG maxenough: |P| = 6561, |T| = 27, |Aut_B(P)| = 54, |W| = 688747536, 26 closures, RSS 	  867272 kB
+#DBG   closure 2: |K| = 216, |N_K(T)| = 54, |W : N_W(K)| = 81, meets Aut_B false (56 ms), RSS 	  867272 kB
+#DBG   closure 3: |K| = 108, |N_K(T)| = 27, |W : N_W(K)| = 6561, meets Aut_B true (1 ms), RSS 	  867272 kB
+#DBG   closure 4: |K| = 864, |N_K(T)| = 54, |W : N_W(K)| = 59049, meets Aut_B false (16 ms), RSS 	  867272 kB
+#DBG   closure 5: |K| = 216, |N_K(T)| = 54, |W : N_W(K)| = 177147, meets Aut_B false (16 ms), RSS 	  867272 kB
+#DBG   closure 6: |K| = 351, |N_K(T)| = 27, |W : N_W(K)| = 13122, meets Aut_B true (1 ms), RSS 	  867272 kB
+#DBG   closure 7: |K| = 2808, |N_K(T)| = 54, |W : N_W(K)| = 118098, meets Aut_B false (15 ms), RSS 	  867272 kB
+#DBG   closure 8: |K| = 351, |N_K(T)| = 27, |W : N_W(K)| = 13122, meets Aut_B true (0 ms), RSS 	  867272 kB
+#DBG   closure 9: |K| = 2808, |N_K(T)| = 54, |W : N_W(K)| = 118098, meets Aut_B false (15 ms), RSS 	  867272 kB
+#DBG   closure 10: |K| = 216, |N_K(T)| = 54, |W : N_W(K)| = 2187, meets Aut_B false (1 ms), RSS 	  867272 kB
+#DBG   closure 11: |K| = 1728, |N_K(T)| = 108, |W : N_W(K)| = 19683, meets Aut_B false (0 ms), RSS 	  867272 kB
+#DBG   closure 12: |K| = 216, |N_K(T)| = 54, |W : N_W(K)| = 19683, meets Aut_B false (26 ms), RSS 	  867272 kB
+#DBG   closure 13: |K| = 864, |N_K(T)| = 54, |W : N_W(K)| = 177147, meets Aut_B false (1 ms), RSS 	  867272 kB
+#DBG   closure 14: |K| = 6912, |N_K(T)| = 108, |W : N_W(K)| = 177147, meets Aut_B false (0 ms), RSS 	  867272 kB
+#DBG   closure 15: |K| = 1728, |N_K(T)| = 108, |W : N_W(K)| = 531441, meets Aut_B false (1 ms), RSS 	  867272 kB
+#DBG   closure 16: |K| = 1728, |N_K(T)| = 108, |W : N_W(K)| = 1594323, meets Aut_B false (0 ms), RSS 	  867272 kB
+#DBG   closure 17: |K| = 864, |N_K(T)| = 54, |W : N_W(K)| = 177147, meets Aut_B false (18 ms), RSS 	  867272 kB
+#DBG   closure 18: |K| = 216, |N_K(T)| = 54, |W : N_W(K)| = 531441, meets Aut_B false (0 ms), RSS 	  867272 kB
+#DBG   closure 19: |K| = 1728, |N_K(T)| = 108, |W : N_W(K)| = 531441, meets Aut_B false (0 ms), RSS 	  867272 kB
+#DBG   closure 20: |K| = 216, |N_K(T)| = 54, |W : N_W(K)| = 531441, meets Aut_B false (18 ms), RSS 	  867272 kB
+#DBG   closure 21: |K| = 2808, |N_K(T)| = 54, |W : N_W(K)| = 354294, meets Aut_B false (0 ms), RSS 	  867272 kB
+#DBG   closure 22: |K| = 22464, |N_K(T)| = 108, |W : N_W(K)| = 354294, meets Aut_B false (1 ms), RSS 	  867272 kB
+#DBG   closure 23: |K| = 2808, |N_K(T)| = 54, |W : N_W(K)| = 354294, meets Aut_B false (17 ms), RSS 	  867272 kB
+#DBG   closure 24: |K| = 2808, |N_K(T)| = 54, |W : N_W(K)| = 354294, meets Aut_B false (0 ms), RSS 	  867272 kB
+#DBG   closure 25: |K| = 22464, |N_K(T)| = 108, |W : N_W(K)| = 354294, meets Aut_B false (1 ms), RSS 	  867272 kB
+#DBG   closure 26: |K| = 2808, |N_K(T)| = 54, |W : N_W(K)| = 354294, meets Aut_B false (17 ms), RSS 	  867272 kB
+#DBG maxenough: 4 of 26 closures kept (the others meet Aut_B(P) in no W-conjugate of N_K(T))
+#I  FS_MaxenoughClosureCandidates: 4 closures, 81 candidates with N_A(T) = Aut_B(P)
+#DBG maxenough result: false fail, 803 ms, RSS 	  867272 kB
+#I    proto-essential of order 6561: 81 compatible automizer candidates (maxenough = true)
+#I  FS_OvergroupRestrictions: 81 restriction groups (overgroups), orders [ [ 24, 81 ] ], |N_{Aut(P)}(T)| = 336980696848773120
+#I  FS_RestrictedClosureCandidates: 1 closures, 163 groups between Aut_B(P) and the 81 restriction groups, 0 candidates
+#I    proto-essential of order 2187: 0 compatible automizer candidates (maxenough = false)
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 2: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 2, 26, 4, 729 ], [ 6561, 2, 1, 1, 1 ], [ 2187, "not maxenough" ] ], |[S, K]| = 729; H of order 6561 of 19683 (1010 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 2: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 2, 26, 4, 729 ], [ 6561, 2, 1, 1, 1 ], [ 2187, "not maxenough" ] ], |[S, K]| = 2187; H of order 19683 of 19683 (930 ms)
+#I  Borel with |Out_F(S)| = 2: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 2187 ]
+#DBG maxenough: |P| = 6561, |T| = 243, |Aut_B(P)| = 486, |W| = 1033121304, 1 closures, RSS 	  867272 kB
+#DBG maxenough: 1 of 1 closures kept (the others meet Aut_B(P) in no W-conjugate of N_K(T))
+#I  FS_MaxenoughClosureCandidates: 1 closures, 0 candidates with N_A(T) = Aut_B(P)
+#DBG maxenough result: false fail, 12 ms, RSS 	  867272 kB
+#I    proto-essential of order 6561: 0 compatible automizer candidates (maxenough = true)
+#DBG maxenough: |P| = 6561, |T| = 27, |Aut_B(P)| = 54, |W| = 688747536, 26 closures, RSS 	  867272 kB
+#DBG   closure 2: |K| = 216, |N_K(T)| = 54, |W : N_W(K)| = 81, meets Aut_B false (17 ms), RSS 	  867272 kB
+#DBG   closure 3: |K| = 108, |N_K(T)| = 27, |W : N_W(K)| = 6561, meets Aut_B true (1 ms), RSS 	  867272 kB
+#DBG   closure 4: |K| = 864, |N_K(T)| = 54, |W : N_W(K)| = 59049, meets Aut_B false (1 ms), RSS 	  867272 kB
+#DBG   closure 5: |K| = 216, |N_K(T)| = 54, |W : N_W(K)| = 177147, meets Aut_B false (0 ms), RSS 	  867272 kB
+#DBG   closure 6: |K| = 351, |N_K(T)| = 27, |W : N_W(K)| = 13122, meets Aut_B true (0 ms), RSS 	  867272 kB
+#DBG   closure 7: |K| = 2808, |N_K(T)| = 54, |W : N_W(K)| = 118098, meets Aut_B false (1 ms), RSS 	  867272 kB
+#DBG   closure 8: |K| = 351, |N_K(T)| = 27, |W : N_W(K)| = 13122, meets Aut_B true (1 ms), RSS 	  867272 kB
+#DBG   closure 9: |K| = 2808, |N_K(T)| = 54, |W : N_W(K)| = 118098, meets Aut_B false (0 ms), RSS 	  867272 kB
+#DBG   closure 10: |K| = 216, |N_K(T)| = 54, |W : N_W(K)| = 2187, meets Aut_B false (1 ms), RSS 	  867272 kB
+#DBG   closure 11: |K| = 1728, |N_K(T)| = 108, |W : N_W(K)| = 19683, meets Aut_B false (1 ms), RSS 	  867272 kB
+#DBG   closure 12: |K| = 216, |N_K(T)| = 54, |W : N_W(K)| = 19683, meets Aut_B false (2 ms), RSS 	  867272 kB
+#DBG   closure 13: |K| = 864, |N_K(T)| = 54, |W : N_W(K)| = 177147, meets Aut_B false (0 ms), RSS 	  867272 kB
+#DBG   closure 14: |K| = 6912, |N_K(T)| = 108, |W : N_W(K)| = 177147, meets Aut_B false (1 ms), RSS 	  867272 kB
+#DBG   closure 15: |K| = 1728, |N_K(T)| = 108, |W : N_W(K)| = 531441, meets Aut_B false (0 ms), RSS 	  867272 kB
+#DBG   closure 16: |K| = 1728, |N_K(T)| = 108, |W : N_W(K)| = 1594323, meets Aut_B false (0 ms), RSS 	  867272 kB
+#DBG   closure 17: |K| = 864, |N_K(T)| = 54, |W : N_W(K)| = 177147, meets Aut_B false (0 ms), RSS 	  867272 kB
+#DBG   closure 18: |K| = 216, |N_K(T)| = 54, |W : N_W(K)| = 531441, meets Aut_B false (0 ms), RSS 	  867272 kB
+#DBG   closure 19: |K| = 1728, |N_K(T)| = 108, |W : N_W(K)| = 531441, meets Aut_B false (1 ms), RSS 	  867272 kB
+#DBG   closure 20: |K| = 216, |N_K(T)| = 54, |W : N_W(K)| = 531441, meets Aut_B false (0 ms), RSS 	  867272 kB
+#DBG   closure 21: |K| = 2808, |N_K(T)| = 54, |W : N_W(K)| = 354294, meets Aut_B false (1 ms), RSS 	  867272 kB
+#DBG   closure 22: |K| = 22464, |N_K(T)| = 108, |W : N_W(K)| = 354294, meets Aut_B false (0 ms), RSS 	  867272 kB
+#DBG   closure 23: |K| = 2808, |N_K(T)| = 54, |W : N_W(K)| = 354294, meets Aut_B false (0 ms), RSS 	  867272 kB
+#DBG   closure 24: |K| = 2808, |N_K(T)| = 54, |W : N_W(K)| = 354294, meets Aut_B false (0 ms), RSS 	  867272 kB
+#DBG   closure 25: |K| = 22464, |N_K(T)| = 108, |W : N_W(K)| = 354294, meets Aut_B false (0 ms), RSS 	  867272 kB
+#DBG   closure 26: |K| = 2808, |N_K(T)| = 54, |W : N_W(K)| = 354294, meets Aut_B false (0 ms), RSS 	  867272 kB
+#DBG maxenough: 4 of 26 closures kept (the others meet Aut_B(P) in no W-conjugate of N_K(T))
+#I  FS_MaxenoughClosureCandidates: 4 closures, 81 candidates with N_A(T) = Aut_B(P)
+#DBG maxenough result: false fail, 832 ms, RSS 	  867272 kB
+#I    proto-essential of order 6561: 81 compatible automizer candidates (maxenough = true)
+#I  FS_OvergroupRestrictions: 81 restriction groups (overgroups), orders [ [ 24, 81 ] ], |N_{Aut(P)}(T)| = 336980696848773120
