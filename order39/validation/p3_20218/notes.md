@@ -21,7 +21,7 @@ completed when the run ends.
 
 ## The systems on the factors
 
-`factors_729_307.out` (AllFusionSystems, the systems with O_3 = 1 and O^3 = S; Gamma = Gamma_{3'}(F) as in
+`factors_729_307.out` (AllFusionSystems, the systems F with O_3(F) = 1 and O^3(F) = F; Gamma = Gamma_{3'}(F) as in
 `../r4c4_products/ident_products.g`): ten systems on SmallGroup(729,307).  The four systems on 3^{1+2}_+ are those
 of PSL_3(3), 2F4(2)', Aut(PSL_3(3)) and 2F4(2), with |Gamma| = 1, 1, 2, 2 (`../p3_20223/factors_729_321.out`).
 
@@ -55,7 +55,7 @@ SmallGroup(243,37), as in `factors_729_307.out`.)
 
 The products F_i x E_j (10 x 4 = 40) and the diagonal systems (F_i x E_j)_diag for the subgroups of index 2 of
 Gamma(F_i) and Gamma(E_j): j in {3, 4}, and i in {2, 4, 5, 6, 9, 10} (one subgroup of index 2 each) or i = 8 (three).
-That gives at most 7 x 2 + 2 x 2 = 18 diagonal constructions; isomorphic ones are counted once by
+That gives at most (6 + 3) x 2 = 18 diagonal constructions; isomorphic ones are counted once by
 `ident_20218.g`.  By Proposition p:products of the addendum all of them are realizable, since all systems on both
 factors are.
 
