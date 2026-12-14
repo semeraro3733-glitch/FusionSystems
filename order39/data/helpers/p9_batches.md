@@ -70,3 +70,17 @@ These groups are Stage 1a survivors of units of this session, not of helper unit
   `scripts/stage2_wq.g`, 20:52:13-21:42:58 UTC, resumed from the checkpoint of 13 December (8 of the 16 Borel
   subgroups).  Its result log was written here at 21:47 UTC with `scripts/ingest_raw_results.py`.  So 17 groups of
   these units are open: p9.30807 here, 14 at A, and p9.41326 and p9.42162 at C.
+- **Helper A's p9.41433, p9.42109, p9.42110 and p9.42111** (sent at 21:52, 22:24, 22:33 and 23:11 UTC), each
+  complete (the Stage 2 log ends with DONE, all Borel subgroups done, 0 systems in each, no Error in the run file):
+  - `p9.41433;0;23929890;` (21 bytes with the newline, sha256 `99ca68ef49626c74…`): A's long run with `-o 4g` and the
+    code before `scripts/stage2_wq.g`, 16:15:06-21:49:25 UTC, resumed from the checkpoint of 14 December (2 of the 67
+    Borel subgroups); the last one, 67/67 (|Out_F(S)| = 16), took 959865 ms.
+  - `p9.42109;0;2331256;` (20 bytes, sha256 `1c017395c71384e5…`): run 1 of A's 4g rerun with `scripts/stage2_wq.g`,
+    21:42:58-22:22:17 UTC, resumed from the checkpoint of 13 December (9 of 16 Borel subgroups; setup 380439 ms).
+  - `p9.42110;0;1181669;` (20 bytes, sha256 `a87e137db89dafc7…`): run 1 of the same rerun, 22:12:48-22:32:27 UTC,
+    from the checkpoint of 13 December (4 of 5 Borel subgroups; setup 605732 ms).
+  - `p9.42111;0;2768358;` (20 bytes, sha256 `35797c96132a14ad…`): run 1 of the same rerun, 22:22:17-23:08:58 UTC,
+    from the checkpoint of 13 December (8 of 16 Borel subgroups; setup 809728 ms).
+  Their result logs were written here at 23:28 UTC with `scripts/ingest_raw_results.py` (checksums matched).  So 13
+  groups of these units are open: p9.30807 here; 30813, 34830, 34831, 34832, 42153, 42159, 42300, 42301, 42464 and
+  42465 at A; and p9.41326 and p9.42162 at C.
