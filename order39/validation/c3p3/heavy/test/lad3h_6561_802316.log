@@ -1,0 +1,294 @@
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/scripts/radical_chains.g:86
+            if IsBound( FS39_KERNEL_CM ) and FS39_KERNEL_CM = true then
+                                             ^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/scripts/radical_chains.g:87
+                C2 := FS39_CentralizingPart( N, C, L[i], L[j] );
+                      ^^^^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/scripts/r3a_rule.g:86
+        r := FS39_CheapPlain( S );
+             ^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/scripts/stage1a_keep.g:80
+        if IsBound( FS39_AT_Aut ) then b := FS39_AT_Aut( a.lazyE, a.lazyC, a.l\
+azyKey, a.lazyH ); else b := AutomorphismGroupPGroup( a.lazyE ); fi;
+                                            ^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/scripts/stage1a_keep.g:143
+        if IsBound( FS39_AT_Aut ) then a := FS39_AT_Aut( E, c, key1, h1 ); els\
+e a := AutomorphismGroupPGroup( E ); fi;   # (4)
+                                            ^^^^^^^^^^^
+Syntax warning: Unbound global variable in scripts/unit1a.g:163
+        if IsBound( FS39_UnitCurFile ) then PrintTo( FS39_UnitCurFile, "G ", o\
+ffsets[k] + seg[2], " ", x[3], "\n" ); fi;
+                                                     ^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in scripts/unit1a.g:168
+            if IsBound( FS39_UnitCurFile ) then PrintTo( FS39_UnitCurFile, "S \
+", idx, "\n" ); fi;
+                                                         ^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/validation/c3gen/r3zlib.g:84
+        if ASAMP = fail then ASAMP := AutomorphismGroup( S ); fi;
+           ^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/validation/c3gen/r3zlib.g:84
+        if ASAMP = fail then ASAMP := AutomorphismGroup( S ); fi;
+                             ^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/validation/c3gen/r3zlib.g:85
+        return SylowSubgroup( Stabilizer( ASAMP, Ec, ACT ), 2 );
+                                          ^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/c3p3/heavy/cand3h.g:376
+        if Eb = Qb or ForAny( UPPER, X -> X = Eb ) then continue; fi;
+                                              ^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/c3p3/heavy/cand3h.g:394
+    gens := Pcgs( Ch ); imgs := List( gens, g -> Comm( g, xh ) );
+                                                          ^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/c3p3/heavy/cand3h.g:406
+            if Length( Jb ) = 0 then Jg := TrivialSubgroup( Mg ); else Jg := S\
+ubgroupNC( Qs, List( Jb, a -> eltM( a * Ib ) ) ); fi;
+                                                                              \
+                                        ^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/c3p3/heavy/cand3h.g:719
+        ts := Image( natU, sig( t ) );
+                     ^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/c3p3/heavy/cand3h.g:729
+        ts := Image( natU, sig( t ) );
+                     ^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/c3p3/heavy/cand3h.g:740
+        ts := Image( natU, sig( t ) );
+                     ^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/c3p3/heavy/cand3h.g:790
+    AZL := List( GeneratorsOfGroup( StU ), g -> ( g * P )[prw][1] / P[prw][1] \
+);
+                                                      ^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/c3p3/heavy/cand3h.g:790
+    AZL := List( GeneratorsOfGroup( StU ), g -> ( g * P )[prw][1] / P[prw][1] \
+);
+                                                          ^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/c3p3/heavy/cand3h.g:790
+    AZL := List( GeneratorsOfGroup( StU ), g -> ( g * P )[prw][1] / P[prw][1] \
+);
+                                                                    ^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/c3p3/heavy/cand3h.g:790
+    AZL := List( GeneratorsOfGroup( StU ), g -> ( g * P )[prw][1] / P[prw][1] \
+);
+                                                                      ^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/c3p3/heavy/cand3h.g:791
+    if ForAny( [ 1 .. Length( AZL ) ], i -> GeneratorsOfGroup( StU )[i] * P <>\
+ P * AZL[i] ) then Error( "g P <> P a_g" ); fi;
+                                                               ^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/c3p3/heavy/cand3h.g:791
+    if ForAny( [ 1 .. Length( AZL ) ], i -> GeneratorsOfGroup( StU )[i] * P <>\
+ P * AZL[i] ) then Error( "g P <> P a_g" ); fi;
+                                                                          ^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/c3p3/heavy/cand3h.g:791
+    if ForAny( [ 1 .. Length( AZL ) ], i -> GeneratorsOfGroup( StU )[i] * P <>\
+ P * AZL[i] ) then Error( "g P <> P a_g" ); fi;
+                                                                              \
+ ^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/c3p3/heavy/cand3h.g:791
+    if ForAny( [ 1 .. Length( AZL ) ], i -> GeneratorsOfGroup( StU )[i] * P <>\
+ P * AZL[i] ) then Error( "g P <> P a_g" ); fi;
+                                                                              \
+     ^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/c3p3/heavy/cand3h.g:822
+    lowP := List( low, e -> Image( natU, PreImage( natM, CL[ e[1] ].Eb ) ) );
+                                   ^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/c3p3/heavy/cand3h.g:823
+    if Length( lowS ) <> Length( lowP ) or ForAny( lowS, YY -> not YY in lowP \
+) or ForAny( lowP, YY -> not YY in lowS ) then
+                                                                         ^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/c3p3/heavy/cand3h.g:823
+    if Length( lowS ) <> Length( lowP ) or ForAny( lowS, YY -> not YY in lowP \
+) or ForAny( lowP, YY -> not YY in lowS ) then
+                                                                              \
+                                   ^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/c3p3/heavy/cand3h.g:853
+            if v.kq <> ForAll( GeneratorsOfGroup( Ec ), e -> Comm( Comm( e, ts\
+ ), ts ) in FrattiniSubgroup( Ec ) ) then Mis( k, " kQ ", R.size, " ", v.kq );\
+ fi;
+                                                                            ^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/c3p3/heavy/cand3h.g:853
+            if v.kq <> ForAll( GeneratorsOfGroup( Ec ), e -> Comm( Comm( e, ts\
+ ), ts ) in FrattiniSubgroup( Ec ) ) then Mis( k, " kQ ", R.size, " ", v.kq );\
+ fi;
+                                                                              \
+    ^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/c3p3/heavy/cand3h.g:853
+            if v.kq <> ForAll( GeneratorsOfGroup( Ec ), e -> Comm( Comm( e, ts\
+ ), ts ) in FrattiniSubgroup( Ec ) ) then Mis( k, " kQ ", R.size, " ", v.kq );\
+ fi;
+                                                                              \
+                              ^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/c3p3/heavy/cand3h.g:859
+            if v.qn <> ForAll( GeneratorsOfGroup( NE ), e -> Comm( Comm( e, ts\
+ ), ts ) in FrattiniSubgroup( NE ) ) then Mis( k, " X1F/kQn ", R.size, " ", v.\
+qn ); fi;
+                                                                            ^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/c3p3/heavy/cand3h.g:859
+            if v.qn <> ForAll( GeneratorsOfGroup( NE ), e -> Comm( Comm( e, ts\
+ ), ts ) in FrattiniSubgroup( NE ) ) then Mis( k, " X1F/kQn ", R.size, " ", v.\
+qn ); fi;
+                                                                              \
+    ^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/c3p3/heavy/cand3h.g:859
+            if v.qn <> ForAll( GeneratorsOfGroup( NE ), e -> Comm( Comm( e, ts\
+ ), ts ) in FrattiniSubgroup( NE ) ) then Mis( k, " X1F/kQn ", R.size, " ", v.\
+qn ); fi;
+                                                                              \
+                              ^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/c3p3/heavy/cand3h.g:870
+            gm := List( R.GTtau, x -> List( pe, e -> ExponentsOfPcElement( pe,\
+ ImagesRepresentative( hEc, PreImagesRepresentative( hEc, e )^Image( natU, sig\
+( x ) ) ) ) * one ) );
+                                            ^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/c3p3/heavy/cand3h.g:870
+            gm := List( R.GTtau, x -> List( pe, e -> ExponentsOfPcElement( pe,\
+ ImagesRepresentative( hEc, PreImagesRepresentative( hEc, e )^Image( natU, sig\
+( x ) ) ) ) * one ) );
+                                                                           ^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/c3p3/heavy/cand3h.g:870
+            gm := List( R.GTtau, x -> List( pe, e -> ExponentsOfPcElement( pe,\
+ ImagesRepresentative( hEc, PreImagesRepresentative( hEc, e )^Image( natU, sig\
+( x ) ) ) ) * one ) );
+                                                                              \
+                       ^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/c3p3/heavy/cand3h.g:870
+            gm := List( R.GTtau, x -> List( pe, e -> ExponentsOfPcElement( pe,\
+ ImagesRepresentative( hEc, PreImagesRepresentative( hEc, e )^Image( natU, sig\
+( x ) ) ) ) * one ) );
+                                                                              \
+                                                     ^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/c3p3/heavy/cand3h.g:870
+            gm := List( R.GTtau, x -> List( pe, e -> ExponentsOfPcElement( pe,\
+ ImagesRepresentative( hEc, PreImagesRepresentative( hEc, e )^Image( natU, sig\
+( x ) ) ) ) * one ) );
+                                                                              \
+                                                                     ^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/c3p3/heavy/cand3h.g:872
+            adm := ForAny( Filtered( FS38_GLTables[ Length( pe ) ], r -> r.Tty\
+pe = "3^2" and IsList( r.cands ) and Length( r.cands ) > 0 ), r -> FS38_Module\
+Conjugator( r.Tmats, gm ) <> fail );
+                                                                              \
+                                                                              \
+                     ^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/c3p3/heavy/cand3h.g:893
+                tt := First( GeneratorsOfGroup( S ), g -> not g in Ec );
+                                                                   ^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/c3p3/heavy/cand3h.g:894
+                if v.gc3 <> ForAll( Pcgs( O1E ), w -> IsOne( Comm( Comm( w, tt\
+ ), tt ) ) ) then Mis( k, " GC3 ", R.size ); fi;
+                                                                            ^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/c3p3/heavy/cand3h.g:894
+                if v.gc3 <> ForAll( Pcgs( O1E ), w -> IsOne( Comm( Comm( w, tt\
+ ), tt ) ) ) then Mis( k, " GC3 ", R.size ); fi;
+                                                                              \
+    ^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/c3p3/heavy/cand3h.g:898
+                cm := SubgroupNC( O1E, List( Pcgs( O1E ), w -> Comm( w, tt ) )\
+ );
+                                                                        ^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/c3p3/heavy/cand3h.g:920
+                     List( pz, x -> ExponentsOfPcElement( pz, Image( a, x ) ) \
+) * one ) ) ) then Mis( k, " detok ", detok ); fi;
+                           ^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/c3p3/heavy/cand3h.g:920
+                     List( pz, x -> ExponentsOfPcElement( pz, Image( a, x ) ) \
+) * one ) ) ) then Mis( k, " detok ", detok ); fi;
+                                                          ^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/c3p3/heavy/ladder3h.g:124
+        perms := List( gH, h -> PermOfAffine( AffineOn( nd.P{[ 1 .. b ]}, MatI\
+nvP( h ), a, b ), V ) );
+                                                                    ^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/c3p3/heavy/ladder3h.g:124
+        perms := List( gH, h -> PermOfAffine( AffineOn( nd.P{[ 1 .. b ]}, MatI\
+nvP( h ), a, b ), V ) );
+                                                                              \
+          ^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/c3p3/heavy/ladder3h.g:124
+        perms := List( gH, h -> PermOfAffine( AffineOn( nd.P{[ 1 .. b ]}, MatI\
+nvP( h ), a, b ), V ) );
+                                                                              \
+             ^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/c3p3/heavy/ladder3h.g:124
+        perms := List( gH, h -> PermOfAffine( AffineOn( nd.P{[ 1 .. b ]}, MatI\
+nvP( h ), a, b ), V ) );
+                                                                              \
+                  ^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/c3p3/heavy/ladder3h.g:151
+    ChiOf := h -> ( MatInvP( h ) * nd.P )[piv][1];
+                                          ^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/c3p3/heavy/ladder3h.g:166
+        if ForAny( GensOf( K ), h -> not IsOne( ChiOf( h ) ) ) then Error( "la\
+dder3: translation with chi = -1" ); fi;
+                                                ^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/c3p3/heavy/ladder3h.g:171
+                w := List( [ 1 .. 4 ], k -> Random( [ 1 .. Length( gH ) ] ) );
+                                                                   ^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/c3p3/heavy/ladder3h.g:172
+                if AffineOn( nd.P, MatInvP( Product( List( w, k -> gH[k] ) ) )\
+, a, m )[1] <> Product( Reversed( List( w, k -> afs[k][1] ) ) ) then Error( "l\
+adder3: linear parts" ); fi;
+                                                                   ^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/c3p3/heavy/ladder3h.g:172
+                if AffineOn( nd.P, MatInvP( Product( List( w, k -> gH[k] ) ) )\
+, a, m )[1] <> Product( Reversed( List( w, k -> afs[k][1] ) ) ) then Error( "l\
+adder3: linear parts" ); fi;
+                                                                              \
+                                                ^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/c3p3/heavy/ladder3h.g:180
+            w := List( [ 1 .. 4 ], k -> Random( [ 1 .. Length( gH ) ] ) );
+                                                               ^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/va\
+lidation/c3p3/heavy/ladder3h.g:181
+            if ChiOf( Product( List( w, k -> gH[k] ) ) ) <> Product( chiH{w} )\
+ then Error( "ladder3: chi is not a homomorphism" ); fi;
+                                             ^^

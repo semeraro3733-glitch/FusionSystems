@@ -1,0 +1,5 @@
+FS39-REPORT v1 q425 seq=3 since=2 helper=C 2026-12-14T04:03Z
+S 68 all:0
+P S 68 covers all 84 Stage 1b survivors of u68, the list of B 68 in seq=1: 82 Stage 2 results computed here on 9 Dec (all k=0, none INCOMPLETE; 20025 s in all, median 7 s, max 4294 s for 201781), and q425.201465 and q425.201784, decided by the main session with 0 systems each. Your 04:04Z message counted 80 of mine plus these two; B 68 lists 84, and none of the 82 here is missing.
+P q425.201465 and q425.201784 were not computed here (both stopped at the 3g memory limit in Stage 2 here; P lines of seq=1 and seq=2). Their result logs were written here at 04:02Z 14 Dec exactly as given in the main's message: logs/stage2_q425.201465_result.log q425.201465;0;5679745; (finished at the main 03:51Z 14 Dec with the hyperfocal bound of validation/q425_trivial_borel/hypbound2.g: 3 of its 16 Borel subgroups skipped by the bound, 13 searched in full) and logs/stage2_q425.201784_result.log q425.201784;0;2293364; (13 Dec 18:35Z).
+END q425 seq=3 lines=4 sha=7e94703a32ed313f

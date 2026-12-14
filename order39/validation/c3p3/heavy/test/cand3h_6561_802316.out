@@ -1,0 +1,21 @@
+# parent 6561#802316: d = 5, m = 17, n = 5, |G_M| = 
+330598817280/3^k (cand3h.g: not computed), |Aut(Q)| = 
+330598817280, kernel of Aut(Q) -> G_M a 3-group: true (its 3'-part 
+1; cand3h.g: Aut(Q) as a permutation group of degree 6560) (2406 ms)
+# 50 upper candidates: [ [ "V", 40 ], [ "dep", 10 ] ] (7494 ms)
+# 266 classes of x of order 3 (k distribution [ [ 0, 2 ], [ 4, 264 ] ], big 
+0), 1178 distinct lower candidates: 
+[ [ "V", 40 ], [ "dep", 10 ], [ "kst0", 1008 ], [ "rank", 120 ] ] (55269 ms)
+# dep upper: [ [ [ 729, 9, true, "3^2" ], 10 ] ]
+# dep lower: [ [ [ 243, 27, true, "3^3" ], 10 ] ]
+# done (55345 ms)
+#L composition series of M/N: dims [ 0, 4, 8, 12 ]; top level 0 (rows 1..
+5), top fibre 3^12, expected 44 orbits (8 ms)
+#L level 0: 3 nodes (4332 ms)
+#L top: 
+3
+  nodes written to /home/user/fusionsystems/order39/validation/c3p3/heavy/test/\
+nodes3h_6561_802316.txt, mass check ok (
+121 truncated points); chi non-trivial on H at 3 nodes; dim T: 
+[ [ 4, 1 ], [ 5, 1 ], [ 9, 1 ] ]; |H|: 
+[ [ 4132485216, 1 ], [ 8264970432, 1 ], [ 330598817280, 1 ] ] (8746 ms)
