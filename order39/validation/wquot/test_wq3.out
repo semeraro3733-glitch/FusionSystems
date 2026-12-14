@@ -100,3 +100,10 @@ checked := 1375,
 lattice := 0,
 reps := 4403,
 soluble := 1375 ) (131285 ms)
+#T order 288: 1663 tests so far, 6673 representatives, 8021 subgroups in the package's lists, stats rec(
+all := 8021,
+calls := 1663,
+checked := 1663,
+lattice := 0,
+reps := 6673,
+soluble := 1663 ) (313245 ms)

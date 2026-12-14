@@ -155,3 +155,6 @@ tingStatus( out, false );
 #DBG maxenough: |P| = 6561, |T| = 27, |Aut_B(P)| = 108, |W| = 688747536, 26 closures, RSS 	  865056 kB
 #DBG   closure 2: |K| = 216, |N_K(T)| = 54, |W : N_W(K)| = 81, meets Aut_B true (500904 ms), RSS 	  865056 kB
 #DBG   closure 3: |K| = 108, |N_K(T)| = 27, |W : N_W(K)| = 6561, meets Aut_B true (0 ms), RSS 	  865056 kB
+#DBG   closure 4: |K| = 864, |N_K(T)| = 54, |W : N_W(K)| = 59049, meets Aut_B true (1507975 ms), RSS 	  865056 kB
+#DBG   closure 5: |K| = 216, |N_K(T)| = 54, |W : N_W(K)| = 177147, meets Aut_B true (91 ms), RSS 	  865056 kB
+#DBG   closure 6: |K| = 351, |N_K(T)| = 27, |W : N_W(K)| = 13122, meets Aut_B true (0 ms), RSS 	  865056 kB
