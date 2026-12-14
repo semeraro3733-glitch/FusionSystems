@@ -1,0 +1,3 @@
+6561#803404: m = 14, n = 2, F = 12, KER3 = 1, K3P = 1, 3 nodes, expected 801 orbits
+6561#803404 nodes 1..3: orbits 801, points mod T 59049, aut3 152, trivial on Z (not aut3) 484; tested 801 (aut3 152): complete in tier 1 795, residual 6 (aut3 0), 29.9 distinct candidates per U (69.8 repeats), 70.8 us per U; reasons Udrop 1359 Ucert 10557 kPhi 3042 kO1 207 Mov1 530 X1i 48 X1ia 23 GCo 6771 X2d 39 X2m 87 kO1F 1079 kQ 148 X1F 70 GLT 1 res 8 (0.1 s)
+COUNT OK: all 3 nodes, 801 orbits, expected 801
