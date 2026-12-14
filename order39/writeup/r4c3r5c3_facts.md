@@ -134,6 +134,9 @@ r5c3 (rank 5): 4 280 parents, 684 890 930 groups (byorder.out line 10).  There i
     13 December 16:50 UTC).  There are no result logs yet (my check of `logs/`).  Update 21:40 UTC:
     `logs/stage2_q425.201784_result.log` is "q425.201784;0;2293364;" (0 systems, written 18:35 UTC); q425.201465 has
     finished 6 of its 16 Borel subgroups, 0 systems so far (`validation/q425_trivial_borel/stage2_201465.log`).
+    Update 14 December 03:51 UTC: q425.201465 has finished all 16 Borel subgroups with 0 systems (3 of them skipped
+    by the bound of `hypbound2.g`); `logs/stage2_q425.201465_result.log` is "q425.201465;0;5679745;"
+    (`validation/q425_trivial_borel/notes.md`, last section).
 
 ### Part 5: r4c3, 729#469, #453, #440 (60 557 120 groups) -> q469, q453, q440
 * (a) Reductions (`validation/r4c3_big/notes.md`; lemmas in sections 3.1, 3.3): the Z-mover filter, with cases A,
@@ -522,6 +525,8 @@ Computations not finished at 17:12 UTC  [changing]
     (`validation/c3p3/notes.md`, section 4); p3 Stage 1a 672 of 672 units at 18:55 UTC.
 11. q425 units 9-60, and Stage 2 of q425.201465 and q425.201784 ("Open: q425.201465 and 201784 ... are to be decided
     here", README, 13 December 15:05 UTC).  q469 Stage 1b (707 of 1 318); q453 units 22-23 and its backlog.
+    Update 14 December 03:58 UTC: q425.201465 and q425.201784 have 0 systems each, and helper B's last q425 report
+    (seq=4: Stage 1a of units 36-40, Stage 1b/2 of units 21-23, 25, 26 and 35-40) is recorded.
 12. c3gen on 9 r5c3 parents (part 8), the p9 units listed above, and the 2187#6576 backlog.
 13. known.4: the identification of the 72 systems, and the match in the production run of 2187#9107.
     Update 14 December 00:07 UTC: both done (section 4: known.4 is p9.118925; all 72 systems identified).

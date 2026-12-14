@@ -156,3 +156,18 @@ p-perfect systems, systems with foc(F) not in H [S, S], trivial Borel subgroups 
 So foc(F) <= H [S, S] holds for all 351 systems found, and no p-perfect system lies in a Borel subgroup that the
 bound would skip (a p-perfect F has foc(F) = S, so H [S, S] = S, and then H = S since [S, S] <= Phi(S)). On the
 trivial Borel subgroups the H of `hypbound2.g` equals that of `hypbound.g`.
+
+## Result for q425.201465 (14 December 2026)
+
+`run_hb2.g` with `hypbound2.g` resumed from the checkpoint of Borel subgroups 1-4 (0 systems each, with
+`hypbound.g`) and finished at 03:51 UTC (`run_hb_201465.out`, `stage2_201465.log`, 5 680 s in this run):
+
+* Borel subgroups 5, 7 and 9 (|Out_F(S)| = 2, 2, 4): H of order 6561 < S = 19683, so no system with O^3(F) = F;
+  skipped.
+* Borel subgroups 6, 8 and 10-16: H = S; the search ran in full and gave 0 systems in each (the longest, 6, took
+  1 170 s).
+* "# 0 fusion systems (5679745 ms); systems rejected only by the complete saturation test in this run: 0"; the
+  result line is "q425.201465: 0 systems, incomplete false".
+
+`logs/stage2_q425.201465_result.log` is "q425.201465;0;5679745;", as for q425.201784 (13 December, 18:35 UTC). Both
+groups of helper C's unit 68 are now decided, with 0 systems.

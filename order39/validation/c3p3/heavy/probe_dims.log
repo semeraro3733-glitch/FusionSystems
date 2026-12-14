@@ -1,0 +1,44 @@
+Syntax warning: Unbound global variable in validation/c3p3/heavy/probe_dims.g:\
+16
+    gl := Group( List( AQ.glAutos, a -> List( Pcgs( Q ){[ 1 .. d ]}, g -> Expo\
+nentsOfPcElement( Pcgs( Q ), ImagesRepresentative( a, g ) ){[ 1 .. d ]} * One(\
+ GF( 3 ) ) ) ) );
+                                                    ^
+Syntax warning: Unbound global variable in validation/c3p3/heavy/probe_dims.g:\
+16
+    gl := Group( List( AQ.glAutos, a -> List( Pcgs( Q ){[ 1 .. d ]}, g -> Expo\
+nentsOfPcElement( Pcgs( Q ), ImagesRepresentative( a, g ) ){[ 1 .. d ]} * One(\
+ GF( 3 ) ) ) ) );
+                                                               ^
+Syntax warning: Unbound global variable in validation/c3p3/heavy/probe_dims.g:\
+16
+    gl := Group( List( AQ.glAutos, a -> List( Pcgs( Q ){[ 1 .. d ]}, g -> Expo\
+nentsOfPcElement( Pcgs( Q ), ImagesRepresentative( a, g ) ){[ 1 .. d ]} * One(\
+ GF( 3 ) ) ) ) );
+                                                                              \
+                        ^
+Syntax warning: Unbound global variable in validation/c3p3/heavy/probe_dims.g:\
+16
+    gl := Group( List( AQ.glAutos, a -> List( Pcgs( Q ){[ 1 .. d ]}, g -> Expo\
+nentsOfPcElement( Pcgs( Q ), ImagesRepresentative( a, g ) ){[ 1 .. d ]} * One(\
+ GF( 3 ) ) ) ) );
+                                                                              \
+                                                                   ^
+Error, usage: Group(<gen>,...), Group(<gens>), Group(<gens>,<id>)
+Stack trace:
+*[1] Error( "usage: Group(<gen>,...), Group(<gens>), Group(<gens>,<id>)" );
+   @ /opt/gapenv/lib/python3.11/site-packages/gap/lib/grp.gi:5004
+ [2] Group( List( AQ.glAutos, function ( a )
+        return List( Pcgs( Q ){[ 1 .. d ]}, function ( g )
+                return 
+                 ExponentsOfPcElement( Pcgs( Q ), 
+                       ImagesRepresentative( a, g ) ){[ 1 .. d ]} 
+                  * One( GF( 3 ) );
+            end );
+    end ) )
+   @ validation/c3p3/heavy/probe_dims.g:16
+<function "unknown">( <arguments> )
+ called from read-eval loop at validation/c3p3/heavy/probe_dims.g:21
+you can 'quit;' to quit to outer loop, or
+you can 'return;' to continue
+[1m[34m[0m[31m
