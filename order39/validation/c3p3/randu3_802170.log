@@ -1,0 +1,201 @@
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/scripts/radical_chains.g:86
+            if IsBound( FS39_KERNEL_CM ) and FS39_KERNEL_CM = true then
+                                             ^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/scripts/radical_chains.g:87
+                C2 := FS39_CentralizingPart( N, C, L[i], L[j] );
+                      ^^^^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/scripts/r3a_rule.g:86
+        r := FS39_CheapPlain( S );
+             ^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/scripts/stage1a_keep.g:80
+        if IsBound( FS39_AT_Aut ) then b := FS39_AT_Aut( a.lazyE, a.lazyC, a.l\
+azyKey, a.lazyH ); else b := AutomorphismGroupPGroup( a.lazyE ); fi;
+                                            ^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/scripts/stage1a_keep.g:143
+        if IsBound( FS39_AT_Aut ) then a := FS39_AT_Aut( E, c, key1, h1 ); els\
+e a := AutomorphismGroupPGroup( E ); fi;   # (4)
+                                            ^^^^^^^^^^^
+Syntax warning: Unbound global variable in scripts/unit1a.g:163
+        if IsBound( FS39_UnitCurFile ) then PrintTo( FS39_UnitCurFile, "G ", o\
+ffsets[k] + seg[2], " ", x[3], "\n" ); fi;
+                                                     ^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in scripts/unit1a.g:168
+            if IsBound( FS39_UnitCurFile ) then PrintTo( FS39_UnitCurFile, "S \
+", idx, "\n" ); fi;
+                                                         ^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/validation/c3gen/r3zlib.g:84
+        if ASAMP = fail then ASAMP := AutomorphismGroup( S ); fi;
+           ^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/validation/c3gen/r3zlib.g:84
+        if ASAMP = fail then ASAMP := AutomorphismGroup( S ); fi;
+                             ^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/validation/c3gen/r3zlib.g:85
+        return SylowSubgroup( Stabilizer( ASAMP, Ec, ACT ), 2 );
+                                          ^^^^^
+Syntax warning: Unbound global variable in validation/c3p3/cand3.g:355
+        if Eb = Qb or ForAny( UPPER, X -> X = Eb ) then continue; fi;
+                                              ^^
+Syntax warning: Unbound global variable in validation/c3p3/cand3.g:373
+    gens := Pcgs( Ch ); imgs := List( gens, g -> Comm( g, xh ) );
+                                                          ^^
+Syntax warning: Unbound global variable in validation/c3p3/cand3.g:385
+            if Length( Jb ) = 0 then Jg := TrivialSubgroup( Mg ); else Jg := S\
+ubgroupNC( Qs, List( Jb, a -> eltM( a * Ib ) ) ); fi;
+                                                                              \
+                                        ^^
+Syntax warning: Unbound global variable in validation/c3p3/cand3.g:698
+        ts := Image( natU, sig( t ) );
+                     ^^^^
+Syntax warning: Unbound global variable in validation/c3p3/cand3.g:708
+        ts := Image( natU, sig( t ) );
+                     ^^^^
+Syntax warning: Unbound global variable in validation/c3p3/cand3.g:719
+        ts := Image( natU, sig( t ) );
+                     ^^^^
+Syntax warning: Unbound global variable in validation/c3p3/cand3.g:768
+    AZL := List( GeneratorsOfGroup( StU ), g -> ( g * P )[prw][1] / P[prw][1] \
+);
+                                                      ^
+Syntax warning: Unbound global variable in validation/c3p3/cand3.g:768
+    AZL := List( GeneratorsOfGroup( StU ), g -> ( g * P )[prw][1] / P[prw][1] \
+);
+                                                          ^^^
+Syntax warning: Unbound global variable in validation/c3p3/cand3.g:768
+    AZL := List( GeneratorsOfGroup( StU ), g -> ( g * P )[prw][1] / P[prw][1] \
+);
+                                                                    ^
+Syntax warning: Unbound global variable in validation/c3p3/cand3.g:768
+    AZL := List( GeneratorsOfGroup( StU ), g -> ( g * P )[prw][1] / P[prw][1] \
+);
+                                                                      ^^^
+Syntax warning: Unbound global variable in validation/c3p3/cand3.g:769
+    if ForAny( [ 1 .. Length( AZL ) ], i -> GeneratorsOfGroup( StU )[i] * P <>\
+ P * AZL[i] ) then Error( "g P <> P a_g" ); fi;
+                                                               ^^^
+Syntax warning: Unbound global variable in validation/c3p3/cand3.g:769
+    if ForAny( [ 1 .. Length( AZL ) ], i -> GeneratorsOfGroup( StU )[i] * P <>\
+ P * AZL[i] ) then Error( "g P <> P a_g" ); fi;
+                                                                          ^
+Syntax warning: Unbound global variable in validation/c3p3/cand3.g:769
+    if ForAny( [ 1 .. Length( AZL ) ], i -> GeneratorsOfGroup( StU )[i] * P <>\
+ P * AZL[i] ) then Error( "g P <> P a_g" ); fi;
+                                                                              \
+ ^
+Syntax warning: Unbound global variable in validation/c3p3/cand3.g:769
+    if ForAny( [ 1 .. Length( AZL ) ], i -> GeneratorsOfGroup( StU )[i] * P <>\
+ P * AZL[i] ) then Error( "g P <> P a_g" ); fi;
+                                                                              \
+     ^^^
+Syntax warning: Unbound global variable in validation/c3p3/cand3.g:800
+    lowP := List( low, e -> Image( natU, PreImage( natM, CL[ e[1] ].Eb ) ) );
+                                   ^^^^
+Syntax warning: Unbound global variable in validation/c3p3/cand3.g:801
+    if Length( lowS ) <> Length( lowP ) or ForAny( lowS, YY -> not YY in lowP \
+) or ForAny( lowP, YY -> not YY in lowS ) then
+                                                                         ^^^^
+Syntax warning: Unbound global variable in validation/c3p3/cand3.g:801
+    if Length( lowS ) <> Length( lowP ) or ForAny( lowS, YY -> not YY in lowP \
+) or ForAny( lowP, YY -> not YY in lowS ) then
+                                                                              \
+                                   ^^^^
+Syntax warning: Unbound global variable in validation/c3p3/cand3.g:831
+            if v.kq <> ForAll( GeneratorsOfGroup( Ec ), e -> Comm( Comm( e, ts\
+ ), ts ) in FrattiniSubgroup( Ec ) ) then Mis( k, " kQ ", R.size, " ", v.kq );\
+ fi;
+                                                                            ^^
+Syntax warning: Unbound global variable in validation/c3p3/cand3.g:831
+            if v.kq <> ForAll( GeneratorsOfGroup( Ec ), e -> Comm( Comm( e, ts\
+ ), ts ) in FrattiniSubgroup( Ec ) ) then Mis( k, " kQ ", R.size, " ", v.kq );\
+ fi;
+                                                                              \
+    ^^
+Syntax warning: Unbound global variable in validation/c3p3/cand3.g:831
+            if v.kq <> ForAll( GeneratorsOfGroup( Ec ), e -> Comm( Comm( e, ts\
+ ), ts ) in FrattiniSubgroup( Ec ) ) then Mis( k, " kQ ", R.size, " ", v.kq );\
+ fi;
+                                                                              \
+                              ^^
+Syntax warning: Unbound global variable in validation/c3p3/cand3.g:837
+            if v.qn <> ForAll( GeneratorsOfGroup( NE ), e -> Comm( Comm( e, ts\
+ ), ts ) in FrattiniSubgroup( NE ) ) then Mis( k, " X1F/kQn ", R.size, " ", v.\
+qn ); fi;
+                                                                            ^^
+Syntax warning: Unbound global variable in validation/c3p3/cand3.g:837
+            if v.qn <> ForAll( GeneratorsOfGroup( NE ), e -> Comm( Comm( e, ts\
+ ), ts ) in FrattiniSubgroup( NE ) ) then Mis( k, " X1F/kQn ", R.size, " ", v.\
+qn ); fi;
+                                                                              \
+    ^^
+Syntax warning: Unbound global variable in validation/c3p3/cand3.g:837
+            if v.qn <> ForAll( GeneratorsOfGroup( NE ), e -> Comm( Comm( e, ts\
+ ), ts ) in FrattiniSubgroup( NE ) ) then Mis( k, " X1F/kQn ", R.size, " ", v.\
+qn ); fi;
+                                                                              \
+                              ^^
+Syntax warning: Unbound global variable in validation/c3p3/cand3.g:848
+            gm := List( R.GTtau, x -> List( pe, e -> ExponentsOfPcElement( pe,\
+ ImagesRepresentative( hEc, PreImagesRepresentative( hEc, e )^Image( natU, sig\
+( x ) ) ) ) * one ) );
+                                            ^^
+Syntax warning: Unbound global variable in validation/c3p3/cand3.g:848
+            gm := List( R.GTtau, x -> List( pe, e -> ExponentsOfPcElement( pe,\
+ ImagesRepresentative( hEc, PreImagesRepresentative( hEc, e )^Image( natU, sig\
+( x ) ) ) ) * one ) );
+                                                                           ^^
+Syntax warning: Unbound global variable in validation/c3p3/cand3.g:848
+            gm := List( R.GTtau, x -> List( pe, e -> ExponentsOfPcElement( pe,\
+ ImagesRepresentative( hEc, PreImagesRepresentative( hEc, e )^Image( natU, sig\
+( x ) ) ) ) * one ) );
+                                                                              \
+                       ^^^
+Syntax warning: Unbound global variable in validation/c3p3/cand3.g:848
+            gm := List( R.GTtau, x -> List( pe, e -> ExponentsOfPcElement( pe,\
+ ImagesRepresentative( hEc, PreImagesRepresentative( hEc, e )^Image( natU, sig\
+( x ) ) ) ) * one ) );
+                                                                              \
+                                                     ^^^
+Syntax warning: Unbound global variable in validation/c3p3/cand3.g:848
+            gm := List( R.GTtau, x -> List( pe, e -> ExponentsOfPcElement( pe,\
+ ImagesRepresentative( hEc, PreImagesRepresentative( hEc, e )^Image( natU, sig\
+( x ) ) ) ) * one ) );
+                                                                              \
+                                                                     ^^^^
+Syntax warning: Unbound global variable in validation/c3p3/cand3.g:850
+            adm := ForAny( Filtered( FS38_GLTables[ Length( pe ) ], r -> r.Tty\
+pe = "3^2" and IsList( r.cands ) and Length( r.cands ) > 0 ), r -> FS38_Module\
+Conjugator( r.Tmats, gm ) <> fail );
+                                                                              \
+                                                                              \
+                     ^^
+Syntax warning: Unbound global variable in validation/c3p3/cand3.g:871
+                tt := First( GeneratorsOfGroup( S ), g -> not g in Ec );
+                                                                   ^^
+Syntax warning: Unbound global variable in validation/c3p3/cand3.g:872
+                if v.gc3 <> ForAll( Pcgs( O1E ), w -> IsOne( Comm( Comm( w, tt\
+ ), tt ) ) ) then Mis( k, " GC3 ", R.size ); fi;
+                                                                            ^^
+Syntax warning: Unbound global variable in validation/c3p3/cand3.g:872
+                if v.gc3 <> ForAll( Pcgs( O1E ), w -> IsOne( Comm( Comm( w, tt\
+ ), tt ) ) ) then Mis( k, " GC3 ", R.size ); fi;
+                                                                              \
+    ^^
+Syntax warning: Unbound global variable in validation/c3p3/cand3.g:876
+                cm := SubgroupNC( O1E, List( Pcgs( O1E ), w -> Comm( w, tt ) )\
+ );
+                                                                        ^^
+Syntax warning: Unbound global variable in validation/c3p3/cand3.g:898
+                     List( pz, x -> ExponentsOfPcElement( pz, Image( a, x ) ) \
+) * one ) ) ) then Mis( k, " detok ", detok ); fi;
+                           ^^
+Syntax warning: Unbound global variable in validation/c3p3/cand3.g:898
+                     List( pz, x -> ExponentsOfPcElement( pz, Image( a, x ) ) \
+) * one ) ) ) then Mis( k, " detok ", detok ); fi;
+                                                          ^^
