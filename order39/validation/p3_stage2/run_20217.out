@@ -560,3 +560,973 @@ tingStatus( out, false );
 #I    a subgroup of order 2187 is normal in every system with these candidates: Borel skipped
 # hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 8, 12, 9, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (811 ms)
 #I  Borel with |Out_F(S)| = 8: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+#I    a subgroup of order 2187 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 2, 2, 1, 1 ], [ 6561, 2, 2, 1, 1 ], [ 6561, 2, 2, 1, 1 ], [ 6561, 2, 2, 1, 1 ], [ 6561, 8, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (496 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 8, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (790 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 8, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (737 ms)
+#I  Borel with |Out_F(S)| = 8: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 8, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (965 ms)
+#I  Borel with |Out_F(S)| = 8: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 8, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1365 ms)
+#I  Borel with |Out_F(S)| = 8: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 2, 2, 1, 1 ], [ 6561, 2, 2, 1, 1 ], [ 6561, 2, 2, 1, 1 ], [ 6561, 2, 2, 1, 1 ], [ 6561, 8, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (437 ms)
+#I  Borel with |Out_F(S)| = 8: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 8, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1065 ms)
+#I  Borel with |Out_F(S)| = 8: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 8, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (899 ms)
+#I  Borel with |Out_F(S)| = 8: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 8, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (627 ms)
+#I  Borel with |Out_F(S)| = 8: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 8, 12, 5, 729 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (1195 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 8, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (759 ms)
+#I  Borel with |Out_F(S)| = 8: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 12, 5, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (1536 ms)
+#I  Borel with |Out_F(S)| = 8: 5 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 8, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1398 ms)
+#I  Borel with |Out_F(S)| = 8: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 2, 2, 1, 1 ], [ 6561, 2, 2, 1, 1 ], [ 6561, 2, 2, 1, 1 ], [ 6561, 2, 2, 1, 1 ], [ 6561, 8, 12, 4, 729 ] ], |[S, K]| = 243; H of order 6561 of 19683 (499 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 8, 12, 4, 729 ] ], |[S, K]| = 243; H of order 6561 of 19683 (682 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 8, 12, 9, 729 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (1042 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 8, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (578 ms)
+#I  Borel with |Out_F(S)| = 8: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 8, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (665 ms)
+#I  Borel with |Out_F(S)| = 8: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 8, 12, 5, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (797 ms)
+#I  Borel with |Out_F(S)| = 8: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 8, 12, 9, 729 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (856 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 8, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (1456 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 8, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1163 ms)
+#I  Borel with |Out_F(S)| = 8: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 8, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (876 ms)
+#I  Borel with |Out_F(S)| = 8: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 8, 12, 12, 729 ] ], |[S, K]| = 2187; H of order 6561 of 19683 (1087 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 8, 12, 5, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (1230 ms)
+#I  Borel with |Out_F(S)| = 8: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+#I    a subgroup of order 2187 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 8, 12, 5, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (1169 ms)
+#I  Borel with |Out_F(S)| = 8: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+#I    a subgroup of order 2187 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 8, 12, 9, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (1052 ms)
+#I  Borel with |Out_F(S)| = 8: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+#I    a subgroup of order 2187 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 8, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (868 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 8, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (960 ms)
+#I  Borel with |Out_F(S)| = 8: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 8, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1214 ms)
+#I  Borel with |Out_F(S)| = 8: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 8, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (1198 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 8, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (876 ms)
+#I  Borel with |Out_F(S)| = 8: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 8, 12, 5, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (997 ms)
+#I  Borel with |Out_F(S)| = 8: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 8, 12, 9, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (865 ms)
+#I  Borel with |Out_F(S)| = 8: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 2, 2, 1, 1 ], [ 6561, 2, 2, 1, 1 ], [ 6561, 2, 2, 1, 1 ], [ 6561, 2, 2, 1, 1 ], [ 6561, 8, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (438 ms)
+#I  Borel with |Out_F(S)| = 8: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 8, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (866 ms)
+#I  Borel with |Out_F(S)| = 8: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 8, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1107 ms)
+#I  Borel with |Out_F(S)| = 8: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 8, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (1061 ms)
+#I  Borel with |Out_F(S)| = 8: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 8, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (873 ms)
+#I  Borel with |Out_F(S)| = 8: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 8, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (854 ms)
+#I  Borel with |Out_F(S)| = 8: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 2, 2, 1, 1 ], [ 6561, 2, 2, 1, 1 ], [ 6561, 2, 2, 1, 1 ], [ 6561, 2, 2, 1, 1 ], [ 6561, 8, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (443 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 8, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (870 ms)
+#I  Borel with |Out_F(S)| = 8: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (1816 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 9, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1012 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 2, 81 ], [ 6561, 4, 2, 2, 81 ], [ 6561, 4, 2, 2, 81 ], [ 6561, 4, 2, 2, 81 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (581 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (665 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (668 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (960 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (454 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (654 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1363 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 9, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1547 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1736 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (684 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 2187; H of order 19683 of 19683 (833 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 16, 12, 5, 729 ] ], |[S, K]| = 2187; H of order 19683 of 19683 (2011 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 5, 729 ] ], |[S, K]| = 2187; H of order 19683 of 19683 (695 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 729; H of order 6561 of 19683 (706 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 12, 12, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (5189 ms)
+#I  Borel with |Out_F(S)| = 16: 5 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 2, 81 ], [ 6561, 4, 2, 2, 81 ], [ 6561, 4, 2, 2, 81 ], [ 6561, 4, 2, 2, 81 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 2187; H of order 19683 of 19683 (562 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 2187; H of order 19683 of 19683 (798 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 5, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (2086 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (664 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (863 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 9, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (456 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 9, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1320 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (627 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (915 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1989 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1581 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (627 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 9, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2704 ms)
+#I  Borel with |Out_F(S)| = 16: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1505 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (670 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 5, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (664 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (853 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (534 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (612 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (548 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (512 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1607 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (696 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1427 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (723 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (563 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (532 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (655 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (803 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1067 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1488 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 5, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (2067 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (590 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 243; H of order 6561 of 19683 (611 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 2, 81 ], [ 6561, 4, 2, 2, 81 ], [ 6561, 4, 2, 2, 81 ], [ 6561, 4, 2, 2, 81 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 243; H of order 6561 of 19683 (812 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 9, 729 ] ], |[S, K]| = 243; H of order 6561 of 19683 (448 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 16, 12, 9, 729 ] ], |[S, K]| = 243; H of order 6561 of 19683 (1246 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (2037 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (3394 ms)
+#I  Borel with |Out_F(S)| = 16: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1724 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2060 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (549 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (477 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1857 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (639 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1244 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (2026 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (2160 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 729; H of order 6561 of 19683 (687 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 2, 81 ], [ 6561, 4, 2, 2, 81 ], [ 6561, 4, 2, 2, 81 ], [ 6561, 4, 2, 2, 81 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 729; H of order 6561 of 19683 (662 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 729; H of order 6561 of 19683 (555 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 729; H of order 6561 of 19683 (1780 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1973 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (716 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 2, 81 ], [ 6561, 4, 2, 2, 81 ], [ 6561, 4, 2, 2, 81 ], [ 6561, 4, 2, 2, 81 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (596 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (1123 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 9, 729 ] ], |[S, K]| = 243; H of order 6561 of 19683 (705 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 9, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1624 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (737 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1801 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 12, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1701 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1510 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (959 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (528 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (434 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 2, 81 ], [ 6561, 4, 2, 2, 81 ], [ 6561, 4, 2, 2, 81 ], [ 6561, 4, 2, 2, 81 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (547 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1430 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1718 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (717 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (631 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1177 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (476 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (927 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (611 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 9, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1038 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (789 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (824 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (734 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (869 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (990 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (676 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (1855 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 9, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2361 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1590 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 9, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (3009 ms)
+#I  Borel with |Out_F(S)| = 16: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+#I    a subgroup of order 2187 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (678 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1688 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1015 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 9, 729 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (2157 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 9, 729 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (485 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (727 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (654 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (3616 ms)
+#I  Borel with |Out_F(S)| = 16: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+#I    a subgroup of order 2187 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1161 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (637 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 9, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (3426 ms)
+#I  Borel with |Out_F(S)| = 16: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2753 ms)
+#I  Borel with |Out_F(S)| = 16: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2484 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1857 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2167 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1718 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1550 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (655 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1093 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 12, 729 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (2457 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 5, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (3383 ms)
+#I  Borel with |Out_F(S)| = 16: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1751 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (3254 ms)
+#I  Borel with |Out_F(S)| = 16: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 5, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (846 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (563 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (670 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1966 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1757 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1661 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (610 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2008 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2333 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 9, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (1864 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 9, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (647 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (1060 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 9, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (481 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (711 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (709 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 5, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (867 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 5, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (1085 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (822 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 729; H of order 6561 of 19683 (790 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 5, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (569 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2137 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (647 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 5, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (2045 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (976 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (720 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 5, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (693 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (854 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 5, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (2324 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 9, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (624 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 12, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (1375 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 12, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (3061 ms)
+#I  Borel with |Out_F(S)| = 16: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1838 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (836 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 5, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (922 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (3115 ms)
+#I  Borel with |Out_F(S)| = 16: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 243; H of order 6561 of 19683 (648 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (656 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 2, 81 ], [ 6561, 4, 2, 2, 81 ], [ 6561, 4, 2, 2, 81 ], [ 6561, 4, 2, 2, 81 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (893 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 5, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (566 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (2103 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (2048 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 9, 729 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (1717 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1269 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (686 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (889 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (696 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 5, 729 ] ], |[S, K]| = 2187; H of order 19683 of 19683 (848 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (763 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2096 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 9, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1270 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 16, 12, 5, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (1718 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (590 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (623 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 9, 729 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (2757 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 9, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (3186 ms)
+#I  Borel with |Out_F(S)| = 16: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+#I    a subgroup of order 2187 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1733 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1815 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (2195 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (522 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (704 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (867 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (3640 ms)
+#I  Borel with |Out_F(S)| = 16: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+#I    a subgroup of order 2187 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2047 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (3009 ms)
+#I  Borel with |Out_F(S)| = 16: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2328 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 9, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1988 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 9, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (3044 ms)
+#I  Borel with |Out_F(S)| = 16: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (808 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (555 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (648 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (1756 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 12, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (3178 ms)
+#I  Borel with |Out_F(S)| = 16: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 5, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (2064 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 5, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (2046 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1483 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 12, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2714 ms)
+#I  Borel with |Out_F(S)| = 16: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+#I    a subgroup of order 2187 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (797 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 9, 729 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (1485 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 9, 729 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (608 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (1011 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (821 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2983 ms)
+#I  Borel with |Out_F(S)| = 16: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+#I    a subgroup of order 2187 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 9, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (1676 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1867 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (3458 ms)
+#I  Borel with |Out_F(S)| = 16: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+#I    a subgroup of order 2187 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (712 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (891 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1875 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1514 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1156 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1418 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1770 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (2096 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (855 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2163 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2937 ms)
+#I  Borel with |Out_F(S)| = 16: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2072 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 5, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (1540 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (710 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (657 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (1018 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 2, 81 ], [ 6561, 4, 2, 2, 81 ], [ 6561, 4, 2, 2, 81 ], [ 6561, 4, 2, 2, 81 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 27; H of order 6561 of 19683 (551 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1844 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2162 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 9, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (989 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (665 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (816 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ], [ 6561, 16, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1141 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 16, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2926 ms)
+#I  Borel with |Out_F(S)| = 16: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1617 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 32, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2052 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2642 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2311 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2288 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2285 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 9, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2292 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2710 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 5, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (2574 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2723 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 9, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2305 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 32, 12, 9, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (7373 ms)
+#I  Borel with |Out_F(S)| = 32: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (3088 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (2250 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 32, 2, 2, 81 ], [ 6561, 32, 2, 2, 81 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 32, 12, 12, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (14403 ms)
+#I  Borel with |Out_F(S)| = 32: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2509 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (2572 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2119 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 9, 729 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (2166 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 32, 12, 9, 729 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (2077 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 9, 729 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (1760 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 32, 12, 9, 729 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (6806 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1520 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2721 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (2217 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2476 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 12, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2026 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 32, 12, 5, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (2374 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2069 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 12, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (2988 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (2353 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2197 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2623 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2020 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 9, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2642 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 32, 12, 12, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (7596 ms)
+#I  Borel with |Out_F(S)| = 32: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 12, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (3211 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2929 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2642 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1805 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2276 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2306 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 9, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1777 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 32, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2710 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 32, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (7091 ms)
+#I  Borel with |Out_F(S)| = 32: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2979 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 9, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2960 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2406 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (3092 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (3215 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 9, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2565 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2980 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 32, 12, 12, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (6353 ms)
+#I  Borel with |Out_F(S)| = 32: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (2736 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2320 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 32, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (6300 ms)
+#I  Borel with |Out_F(S)| = 32: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2334 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 9, 729 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (2593 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2515 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 32, 12, 9, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (7570 ms)
+#I  Borel with |Out_F(S)| = 32: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2333 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 9, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1814 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 32, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (7254 ms)
+#I  Borel with |Out_F(S)| = 32: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1771 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2486 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2187 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 32, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2214 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2538 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1553 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1834 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2524 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 32, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (7493 ms)
+#I  Borel with |Out_F(S)| = 32: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 9, 729 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (2775 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2618 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2158 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2611 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2613 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 32, 12, 9, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (6922 ms)
+#I  Borel with |Out_F(S)| = 32: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 729; H of order 6561 of 19683 (1915 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2125 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2157 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 32, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (7164 ms)
+#I  Borel with |Out_F(S)| = 32: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 32, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (7752 ms)
+#I  Borel with |Out_F(S)| = 32: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1881 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2255 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 32, 12, 9, 729 ] ], |[S, K]| = 243; H of order 6561 of 19683 (1730 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 32, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (8015 ms)
+#I  Borel with |Out_F(S)| = 32: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (2660 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 9, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2080 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 9, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2863 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 9, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1958 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2352 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2229 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 32, 12, 9, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (7354 ms)
+#I  Borel with |Out_F(S)| = 32: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 32, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (8419 ms)
+#I  Borel with |Out_F(S)| = 32: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2611 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 9, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2134 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 32, 12, 12, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (8128 ms)
+#I  Borel with |Out_F(S)| = 32: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1928 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 9, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2009 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1864 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (2174 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 5, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (2912 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 32, 12, 9, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1842 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2188 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2210 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 9, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1442 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 32, 12, 5, 729 ] ], |[S, K]| = 2187; H of order 19683 of 19683 (2660 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2176 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 32, 12, 9, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (5532 ms)
+#I  Borel with |Out_F(S)| = 32: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 5, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (2792 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 32, 12, 5, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (2184 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (2144 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2231 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (2219 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (2536 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (1715 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2387 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 5, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (2162 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1922 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 32, 12, 5, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (7459 ms)
+#I  Borel with |Out_F(S)| = 32: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2006 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2525 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 9, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (2135 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 32, 12, 9, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (2039 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 5, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (2709 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 32, 12, 5, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (1838 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 5, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (2500 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 8, 2, 2, 81 ], [ 6561, 32, 12, 5, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (2627 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 12, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (2001 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 32, 12, 12, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (7548 ms)
+#I  Borel with |Out_F(S)| = 32: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (2256 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (2887 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 9, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2269 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2563 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 32, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (7060 ms)
+#I  Borel with |Out_F(S)| = 32: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2946 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2126 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2472 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 5, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (2608 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1723 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2791 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1793 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2921 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 32, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (6930 ms)
+#I  Borel with |Out_F(S)| = 32: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1743 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2122 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 9, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (2516 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1945 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2417 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1798 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2728 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1919 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2655 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2461 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2165 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2380 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 32, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (8145 ms)
+#I  Borel with |Out_F(S)| = 32: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2186 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2218 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 4, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2166 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2623 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ], [ 6561, 32, 12, 5, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (2878 ms)
+#I  Borel with |Out_F(S)| = 32: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 64: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 64, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (10482 ms)
+#I  Borel with |Out_F(S)| = 64: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 64: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 64, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (10791 ms)
+#I  Borel with |Out_F(S)| = 64: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 64: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 64, 12, 12, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (7845 ms)
+#I  Borel with |Out_F(S)| = 64: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 64: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 64, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (9987 ms)
+#I  Borel with |Out_F(S)| = 64: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 64: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 64, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (9062 ms)
+#I  Borel with |Out_F(S)| = 64: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 64: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 64, 12, 5, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (9355 ms)
+#I  Borel with |Out_F(S)| = 64: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 64: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 64, 12, 9, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (9273 ms)
+#I  Borel with |Out_F(S)| = 64: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 64: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 64, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (9513 ms)
+#I  Borel with |Out_F(S)| = 64: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 64: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 64, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (9900 ms)
+#I  Borel with |Out_F(S)| = 64: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 64: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 64, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (9737 ms)
+#I  Borel with |Out_F(S)| = 64: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 64: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 64, 12, 9, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (9602 ms)
+#I  Borel with |Out_F(S)| = 64: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 64: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 64, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (9291 ms)
+#I  Borel with |Out_F(S)| = 64: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 64: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 64, 12, 12, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (10459 ms)
+#I  Borel with |Out_F(S)| = 64: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 64: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 64, 12, 12, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (9434 ms)
+#I  Borel with |Out_F(S)| = 64: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 64: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 64, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (10865 ms)
+#I  Borel with |Out_F(S)| = 64: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 64: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 64, 12, 12, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (10014 ms)
+#I  Borel with |Out_F(S)| = 64: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 64: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 64, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (10347 ms)
+#I  Borel with |Out_F(S)| = 64: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 64: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 64, 12, 9, 729 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (9573 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 64: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 64, 12, 9, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (8437 ms)
+#I  Borel with |Out_F(S)| = 64: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 64: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 64, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (9916 ms)
+#I  Borel with |Out_F(S)| = 64: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 64: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 64, 12, 12, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (15471 ms)
+#I  Borel with |Out_F(S)| = 64: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 64: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 64, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (11136 ms)
+#I  Borel with |Out_F(S)| = 64: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 64: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 64, 12, 9, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (7351 ms)
+#I  Borel with |Out_F(S)| = 64: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 64: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 64, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (9748 ms)
+#I  Borel with |Out_F(S)| = 64: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 64: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 64, 12, 9, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (9799 ms)
+#I  Borel with |Out_F(S)| = 64: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 64: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 64, 12, 9, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (9713 ms)
+#I  Borel with |Out_F(S)| = 64: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 64: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 64, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (9700 ms)
+#I  Borel with |Out_F(S)| = 64: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 64: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 16, 2, 2, 81 ], [ 6561, 64, 12, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (8892 ms)
+#I  Borel with |Out_F(S)| = 64: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 64: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 64, 12, 9, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (9770 ms)
+#I  Borel with |Out_F(S)| = 64: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 64: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 64, 12, 12, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (10130 ms)
+#I  Borel with |Out_F(S)| = 64: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 64: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 32, 2, 2, 81 ], [ 6561, 32, 2, 2, 81 ], [ 6561, 32, 2, 2, 81 ], [ 6561, 32, 2, 2, 81 ], [ 6561, 64, 12, 12, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (42027 ms)
+#I  Borel with |Out_F(S)| = 64: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 128: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 32, 2, 2, 81 ], [ 6561, 32, 2, 2, 81 ], [ 6561, 32, 2, 2, 81 ], [ 6561, 32, 2, 2, 81 ], [ 6561, 128, 12, 12, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (59016 ms)
+#I  Borel with |Out_F(S)| = 128: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+#P p3.20217: 0 systems, incomplete false, 5174526 ms (this run 5174586 ms)
+#P DONE

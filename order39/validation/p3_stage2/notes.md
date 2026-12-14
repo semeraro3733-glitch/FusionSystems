@@ -88,7 +88,14 @@ The result lines (`logs/stage2_p3.<ID>_result.log`) and the times of `queue_w1.l
   run_wq_maxc.g MEM=10g TL=21600 sh validation/p3_stage2/queue2.sh validation/p3_stage2/list_l3.txt w3`) started
   it again at 21:54:23 UTC from the 406 Borel subgroups of the checkpoint.  A guard script stops only this run if
   the free memory of the machine falls below 1.2 GB.
-- Worker w2 went on to p3.20217 at 21:11:21 UTC (19 Borel subgroups in the checkpoint).
+  The progress lines show that the setting did not change the route here: for the third class (|R| = |O_3(Out(P))|
+  = 3^20, |Out(P)/O_3| = 1078272, layers of dimensions [3, 2, 1]) all three closures that need a lift (orders 12, 39,
+  39) have |C_R(Dt)| = 243 and |R : C_R(Dt)| = 3^15, so they take the lift by elements under either bound.  The step
+  passed because of the higher limit: `#FLAG lifted: 3 (222778 ms, ... VmRSS: 8664188 kB)`, so it needs about
+  8.7 GB; the class took 1193 s in all (`proto-essential of order 6561: 4 classes of automizer candidates`).
+- Worker w2 went on to p3.20217 at 21:11:21 UTC (19 Borel subgroups in the checkpoint).  It ended at 22:40:23 UTC
+  with rc 0 and all 746 Borel subgroups in the checkpoint: `p3.20217;0;5174526;` (0 systems, complete).  w2 then
+  started p3.20230 at 22:40:27 UTC (24 Borel subgroups in the checkpoint).
 
 ## Share of helper B (14 December, 21:20 UTC)
 
