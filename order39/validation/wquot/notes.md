@@ -153,21 +153,41 @@ pc representation and, for every third group, also in a permutation representati
 No Error: all 1663 tests pass, and the representatives are 6673 of the 8021 subgroups.  The run was started with
 `timeout 3000` and was stopped by it at 18:01 UTC during the order 576 (no output after the line for 288).
 
+### Check in a Stage 2 run (`../p9_30807/run_hb6.g`, `run_hb6.out`)
+
+`../p9_30807/run_hb6.g` is run_hb5.g with wquot3.g as well, resumed at 17:16 UTC from the checkpoint of Borels 1-6
+of p9.30807 (at -o 7g), with two checks:
+
+- FS39_WQ3_CHECK = 14: the first 14 calls of FS39_WQ3_Subs in the check mode of the unit test.  No Error.  The
+  first 11 calls had 2645 subgroups sw in the package's lists and 311 representatives, the 14 calls 2654 subgroups.
+  The check mode is slow: the calls with |N_A(T)| = 9216, 9216 and 18432 took 414710, 39004 and 472044 ms.
+- A comparison in the first class of order 729 of Borel 7 (311 candidates A, maxenough false): for the first 8 and
+  the last 3 of the 311 (orders 720, 1440 seven times, 92160, 92160, 184320), the candidates of wquot2.g (all
+  subgroups sw) and of wquot3.g (one sw per class), compared as sets: "wquot2.g 0 candidates (50768 ms), wquot3.g 0
+  candidates (931361 ms, with the first 11 checked calls), same set true".
+
+After the checks, the outermost call of FS_BorelCompatibleCandidates for that class, on all 311 candidates, took
+220339 ms in all (0 candidates); run_hb5.g (wquot2.g alone) had needed about 1.5 minutes per candidate of order
+23040.  Single calls of FS39_WQ3_Subs after the checks: 44, 249, 468 and 105 ms (|N_A(T)| = 576, 2304, 4608, 576;
+calls 101, 201, 301, 401).  The memory stayed at 1758772 kB from 17:41 UTC on (`../p9_30807/run_hb6_rss.txt`),
+where run_hb5.g had grown to 2.33 GB.
+
 ## Use
 
-- p9.30807 (helper A's handover): `../p9_30807/run_hb4.g` (hypbound3.g and wquot.g, from 15:58 UTC on 14 December)
-  and `../p9_30807/run_hb5.g` (with wquot2.g as well and diagnostic lines around FS_BorelCompatibleCandidates, from
-  16:34 UTC), both resumed from the checkpoint of Borels 1-6.
-- To be read, after `scripts/stage2.g`, in the reruns of the groups whose Stage 2 ran out of memory in a Borel
-  subgroup with several proto-essential classes. These are helper A's p9.41433 and helper C's p9.42162 and
-  p9.42112, and helper A's p9.30812:
+- p9.30807 (helper A's handover): `../p9_30807/run_hb4.g` (hypbound3.g and wquot.g, from 15:58 UTC on 14 December),
+  `../p9_30807/run_hb5.g` (with wquot2.g as well and diagnostic lines around FS_BorelCompatibleCandidates, from
+  16:34 UTC) and `../p9_30807/run_hb6.g` (with wquot3.g as well, from 17:16 UTC), all resumed from the checkpoint
+  of Borels 1-6.
+- p9.30641 (helper A's handover): `../p9_30641/run_hb5.g`, through `scripts/stage2_wq.g` as it was at 18:17 UTC
+  (without wquot3.g), resumed from the checkpoint of Borels 1-8.
+- `scripts/stage2_wq.g` reads hypbound.g, hypbound2.g, hypbound3.g, wquot.g, wquot2.g, wquot3.g (in
+  `../q425_trivial_borel/`) and `scripts/maxenough_meets.g`; wquot3.g was added at 18:32 UTC on 14 December, after
+  the checks above.  It is read after `scripts/stage2.g` in the reruns of the groups whose Stage 2 ran out of memory
+  or time in a Borel subgroup with several proto-essential classes: helper A's 15 held p9 groups (among them
+  p9.30812) and helper C's p9.42162, p9.42112 and p9.42108.
 
 ```
-Read( FS39_Path( "validation/q425_trivial_borel/hypbound2.g" ) );
-Read( FS39_Path( "validation/q425_trivial_borel/hypbound3.g" ) );
-Read( FS39_Path( "scripts/maxenough_meets.g" ) );
-Read( FS39_Path( "validation/q425_trivial_borel/wquot.g" ) );
-Read( FS39_Path( "validation/q425_trivial_borel/wquot2.g" ) );   # once its validation has passed
+Read( FS39_Path( "scripts/stage2_wq.g" ) );
 ```
 
-(Written 17:30 UTC.)
+(Updated 18:35 UTC.)
