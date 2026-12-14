@@ -72,6 +72,9 @@ The result lines (`logs/stage2_p3.<ID>_result.log`) and the times of `queue_w1.l
   only proves early that a group has no system, so the group is continued without it: `run_wq_nou.g` is `run_wq.g`
   with `FS39_USE_UTEST := false` set before `scripts/stage2.g` is read, and `queue2.sh` is `queue.sh` with the GAP
   file of the run as the variable `RUNG`.  `list_l3.txt` holds 20226, for a third worker here.
+  Worker w3 (`RUNG=validation/p3_stage2/run_wq_nou.g MEM=6g TL=21600 sh validation/p3_stage2/queue2.sh
+  validation/p3_stage2/list_l3.txt w3`) started it at 21:30:26 UTC from the 406 Borel subgroups of the
+  checkpoint, after the hand-made lock `work/p3/s2lock_20226` was removed.
 - Worker w2 went on to p3.20217 at 21:11:21 UTC (19 Borel subgroups in the checkpoint).
 
 ## Share of helper B (14 December, 21:20 UTC)

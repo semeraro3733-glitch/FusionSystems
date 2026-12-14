@@ -9,10 +9,11 @@ from the data files named, not stated in a source.  Running counts are from the 
 (between the progress markers), "Last update: 13 December 2026, 17:12 UTC" (commit 4073d05e; earlier tables
 differ, see section 6).  README log entries are cited by their heading ("README, 13 December 15:05 UTC"), since
 their line numbers move as entries are added at the top.  The groups of these families with saturated fusion
-systems F with O_3(F) = 1 and O^3(F) = F found so far (14 December, 20:45 UTC) are S_1 = p9.118925, isomorphic to
-known.4 = Syl_3(Alt(21)), with 72 systems, and S_2 = p9.119983, with 13 (section 4), and S_3, ..., S_32 (section 4a):
+systems F with O_3(F) = 1 and O^3(F) = F found so far (14 December, 21:33 UTC) are S_1 = p9.118925, isomorphic to
+known.4 = Syl_3(Alt(21)), with 72 systems, and S_2 = p9.119983, with 13 (section 4), and S_3, ..., S_33 (section 4a):
 S_3 = p9.89817, S_28 = p9.89816, S_29 = p9.90082 and S_30 = p9.90184 (parent 2187#9109), S_25 = p9.119950, S_26 = p9.119975, S_27 = p9.118932, S_31 = p9.118625 and S_32 = p9.118929 (parent 2187#9107, as S_1
-and S_2), all in part 8, and S_4, ..., S_24 (parent 2187#6576, part 6).  Every other "systems" entry for these families in the table
+and S_2), all in part 8, S_4, ..., S_24 (parent 2187#6576, part 6), and S_33 = p3.20223 (parent 3^8#1379028, part 7,
+family p3).  Every other "systems" entry for these families in the table
 is 0 or "no systems".  [changing]  (Until 14 December this sentence named only p9.118925, added 13 December 21:40 UTC.)
 
 ## 0. Setting and pipeline
@@ -762,7 +763,29 @@ limit) for a few groups of the families p9 and p3.  They are decided here as fol
     (#i x #5)_diag, i = 6, 7, 9, are realizable (the latter by the subgroup of index 2 of G1 x PSL_3(19):2 that maps
     onto the diagonal of C2 x C2, G1 = PSU_5(2):2, SO_8^+(2) or Sym(12)), and the other 54 systems have an exotic
     constituent and are exotic.  So 21 realizable and 54 exotic systems.
-* Running totals for Theorem Thmp^9 (14 December, 20:45 UTC; provisional): 50 groups and 598 systems, 276 realizable
+* p3.20223 (78 systems), the p3 Stage 2 here (unit 2111, parent 3^8#1379028 of part 7, so r5c3; d(S) = 5;
+  `validation/p3_20223/notes.md`).  The time limit of a Stage 1b+2 batch of the local p3 loop (3600 s) stopped
+  Stage 2 with 1342 of its 1816 Borel subgroups in the checkpoint; `resume.sh` continued it from the checkpoint, and it
+  ended at 21:10:07 UTC: "p3.20223: 78 systems, incomplete false, 10889396 ms (this run 9054879 ms)" (`resume.out`),
+  recorded as `logs/stage2_p3.20223_result.log` and `data/systems/p3.20223.g`.  Seed 2 from scratch (`rerun_seed2.g`)
+  runs at helper B.  [changing]  In the theorem: S_33 = p3.20223.
+  * S = 3^{1+2}_+ x SmallGroup(729,321) ("direct factors: [ [ 729, 321 ], [ 27, 3 ] ]", `explore.out`), a Sylow
+    3-subgroup of PSL_3(3) x PSU_4(3) (the Sylow 3-subgroup of PSU(4,3) has IdGroup [729,321], `syl_u43.out`).
+    "#I p3.20223: |Z(S)| = 9, class 3, exponent 9, d(S) = 5, |S'| = 81, abelian maximal subgroups: 0, 3-rank 6,
+    sectional rank 6" (`invariants_fast.out`).
+  * The 78 systems are the 4 x 13 = 52 products E_i x F_j of the systems on 3^{1+2}_+ and on SmallGroup(729,321) and
+    26 diagonal systems (30 constructions, i = 3, 4; four stored systems are matched by two each): "p3.20223: 52
+    products and 26 diagonal systems among the stored ones; each stored system matched at most once: true; not
+    matched (further): [  ]" (`ident_20223.g`, `ident_20223.out`; the test is IsomorphismFusionSystems).  |Out_F(S)|
+    is 16 (1 system), 32 (10), 64 (26), 128 (27), 256 (12) or 512 (2).
+  * Realizable [final]: the 13 systems F_j on SmallGroup(729,321) are those of [PS, Table 18], determined in [BFM19]
+    (Baccanelli, Franchi, Mainardis, J. Group Theory 22 (2019)), all realizable: by PSU_4(3), its extensions .2_1,
+    .2_2, .2_3, .(2^2)_122, .(2^2)_133, .4, .D8, and PSU_6(2), PSU_6(2):2, McL, McL:2, Co_2 (the matching with
+    `factors_729_321.out` is in the notes); E_1, ..., E_4 are the systems of PSL_3(3), 2F4(2)', Aut(PSL_3(3)) and
+    2F4(2).  By Proposition p:products of the 3^8 addendum all 78 systems are realizable.
+* Running totals for Theorem Thmp^9 (14 December, 21:33 UTC; provisional): 51 groups and 676 systems, 354 realizable
+  and 322 exotic (with S_33 = p3.20223: 78 realizable systems).  Before it (14 December, 20:45 UTC): 50 groups and
+  598 systems, 276 realizable
   and 322 exotic (with S_32 = p9.118929: 21 realizable and 54 exotic systems).  Before it (14 December, 18:03
   UTC): 49 groups and 523 systems, 255 realizable
   and 268 exotic (with S_31 = p9.118625: 10 realizable systems).  Before it (14 December, 16:24 UTC): 48 groups
