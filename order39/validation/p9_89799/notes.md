@@ -49,15 +49,35 @@ Seed 1 ran 11:49-12:11 UTC (`stage2_e7r4_seed1.out`, `stage2_e7r4_seed1.log`):
   complete saturation test in this run: 0".
 * "#P p9.89799 seed 1: 0 systems, incomplete false, 483992 ms"
 
-Seed 2 started at 12:11 UTC (`stage2_e7r4_seed2.out`).
+Seed 2 ran 12:11-12:41 UTC (`stage2_e7r4_seed2.out`, `stage2_e7r4_seed2.log`):
+
+* "#P e7r4: 0 candidates for E1, 406594 ms", with the same two orbits of hyperplanes.
+* The same 34 Borel subgroups, each with "0 systems". The log ends "# 0 fusion systems (799083 ms); systems
+  rejected only by the complete saturation test in this run: 0".
+* "#P p9.89799 seed 2: 0 systems, incomplete false, 799086 ms"
+
+The two seeds agree.
 
 So p9.89799 has no saturated fusion system F with O_3(F) = 1 and O^3(F) = F. The result line for helper A is
 "p9.89799;0;483992;"; it was sent at 12:11 UTC and replaces the INCOMPLETE line.
 
 p9.89815, decided by the same lemma, has 225 candidates for its class of the same kind, against 0 here. Both modules
 have the same Jordan types, so the difference lies in the structure of the T-modules on the hyperplanes. `e7cands.g`
-(`../p9_89815/e7cands.g` with the code of p9.89799; started 12:13 UTC) prints the table candidates per hyperplane for
-this comparison.
+(`../p9_89815/e7cands.g` with the code of p9.89799; started 12:13 UTC, ended before 13:30 UTC) prints the table
+candidates per hyperplane for this comparison. `e7cands.out`:
+
+* "#e7r4 orbits of N(T) on the hyperplanes containing [V, T]: [ 9, 4 ], representatives [ [ 0, 0, 1 ], [ 0, 1, 0 ] ]".
+* Orbit of 9 (representative [0, 0, 1]): a complement vector lies in C_V(T). Every element of T# acts on the
+  hyperplane H with "rank(t-1) 4, rank (t-1)^2 2" (type J3 + J3), and the GL_6(3) table has no candidate for this
+  T on H ("table candidates 0").
+* Orbit of 4 (representative [0, 1, 0]): no complement vector in C_V(T). Every element of T# acts on H with
+  "rank(t-1) 3, rank (t-1)^2 1" (type J3 + J2 + J1). The table has 21 candidates, which give 83 Levi candidates
+  (orders 360 to 63360; |N_GL6(T)| = 139968, transversal of length 16). For each of the 83 the lift to GL_7(3) gives
+  "lifts containing T: 0".
+* "#E 0 candidates (446577 ms)", in agreement with the "0 candidates for E1" of both Stage 2 runs.
+
+So here no automizer candidate for E_1 survives: through the 9 hyperplanes because T acts on them as J3 + J3, and
+through the other 4 because no Levi candidate lifts to a group containing T.
 
 ## Files
 

@@ -1,0 +1,216 @@
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+ripts/reduce.g:224
+    if IsBound( FS38_NO_A6_EXTRA ) and FS38_NO_A6_EXTRA = true then return; fi\
+;
+                                       ^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+ripts/layer_closures.g:100
+    if IsBound( FS39_LAYER_FLAGLIFT ) and FS39_LAYER_FLAGLIFT = true and IsBou\
+nd( FS39_FlagLift ) then
+                                          ^^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+ripts/layer_closures.g:101
+        cls := FS39_FlagLift( Mbar, R, nat, Kbars, tb );
+               ^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/scripts/r3a_rule.g:86
+        r := FS39_CheapPlain( S );
+             ^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/scripts/tables27.g:172
+    if ( not IsBound( FS39_USE_TRANSV32S ) or FS39_USE_TRANSV32S ) and FS39_Tr\
+ansvection32SectionExcluded( S, P ) then return []; fi;
+                                              ^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/scripts/tables27.g:175
+    if ( not IsBound( FS39_USE_QUADC9 ) or FS39_USE_QUADC9 ) and FS39_Quadrati\
+cC9Excluded( S, P ) then return []; fi;
+                                           ^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:126
+        if not IsBound( FS39_ProtoRecords ) or not IsList( FS39_ProtoRecords )\
+ then FS39_ProtoRecords := []; fi;
+                                                           ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:126
+        if not IsBound( FS39_ProtoRecords ) or not IsList( FS39_ProtoRecords )\
+ then FS39_ProtoRecords := []; fi;
+                                                                              \
+      ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:127
+        Add( FS39_ProtoRecords, r );
+             ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:345
+    FS39_PECRecord := []; FS39_ProtoRecord := fail; FS39_ProtoRecords := [];
+                                                    ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:361
+               and ForAny( FS39_PECRecord, x -> x.incomplete ) and IsList( FS3\
+9_ProtoRecords ) then
+                                                                           ^^^\
+^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:362
+                pr := First( Reversed( FS39_ProtoRecords ), r -> Length( r.aut\
+reps ) = Length( FS39_PECRecord ) and
+                                       ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:397
+            FS39_PECRecord := []; FS39_ProtoRecord := fail; FS39_ProtoRecords \
+:= [];
+                                                            ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:480
+    if IsBound( FS39_ProtoRecords ) and IsList( FS39_ProtoRecords ) then
+                                                ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:481
+        FS39_ProtoRecord := First( Reversed( FS39_ProtoRecords ), r -> Length(\
+ r.autreps ) = Length( pec ) and
+                                             ^^^^^^^^^^^^^^^^^
+#ME |P| = 6561, |T| = 3, |Aut_B(P)| = 3, closures kept 1 of 2, 0 candidates, 9 ms, RSS 193 -> 193 MB
+#ME |P| = 6561, |T| = 3, |Aut_B(P)| = 6, closures kept 2 of 2, 27 candidates, 42 ms, RSS 197 -> 203 MB
+#ME |P| = 6561, |T| = 3, |Aut_B(P)| = 6, closures kept 1 of 2, 0 candidates, 7 ms, RSS 203 -> 203 MB
+#ME |P| = 6561, |T| = 3, |Aut_B(P)| = 6, closures kept 1 of 2, 0 candidates, 5 ms, RSS 203 -> 203 MB
+#ME |P| = 6561, |T| = 3, |Aut_B(P)| = 12, closures kept 2 of 2, 1 candidates, 21 ms, RSS 203 -> 203 MB
+#P r2c8.3: 7 systems, incomplete false, 21944 ms
+#T r2c8.3: recorded 7 systems; same number true; same descriptions true
+#ME |P| = 729, |T| = 81, |Aut_B(P)| = 81, closures kept 1 of 2, 0 candidates, 32 ms, RSS 231 -> 231 MB
+#ME |P| = 729, |T| = 81, |Aut_B(P)| = 162, closures kept 1 of 2, 0 candidates, 36 ms, RSS 231 -> 231 MB
+#ME |P| = 729, |T| = 81, |Aut_B(P)| = 162, closures kept 1 of 2, 0 candidates, 32 ms, RSS 231 -> 231 MB
+#ME |P| = 729, |T| = 81, |Aut_B(P)| = 324, closures kept 2 of 2, 1 candidates, 152 ms, RSS 231 -> 231 MB
+#P r3c4.124374: 1 systems, incomplete false, 20824 ms
+#T r3c4.124374: recorded 1 systems; same number true; same descriptions true
+#ME |P| = 729, |T| = 81, |Aut_B(P)| = 81, closures kept 1 of 2, 0 candidates, 34 ms, RSS 252 -> 252 MB
+#ME |P| = 729, |T| = 81, |Aut_B(P)| = 162, closures kept 1 of 2, 0 candidates, 23 ms, RSS 252 -> 252 MB
+#ME |P| = 729, |T| = 81, |Aut_B(P)| = 162, closures kept 1 of 2, 0 candidates, 19 ms, RSS 252 -> 252 MB
+#ME |P| = 729, |T| = 81, |Aut_B(P)| = 162, closures kept 1 of 2, 0 candidates, 18 ms, RSS 252 -> 252 MB
+#ME |P| = 729, |T| = 81, |Aut_B(P)| = 162, closures kept 1 of 2, 0 candidates, 28 ms, RSS 252 -> 252 MB
+#ME |P| = 729, |T| = 81, |Aut_B(P)| = 162, closures kept 1 of 2, 0 candidates, 40 ms, RSS 252 -> 252 MB
+#ME |P| = 729, |T| = 81, |Aut_B(P)| = 162, closures kept 1 of 2, 0 candidates, 19 ms, RSS 252 -> 252 MB
+#ME |P| = 729, |T| = 81, |Aut_B(P)| = 162, closures kept 1 of 2, 0 candidates, 36 ms, RSS 252 -> 252 MB
+#ME |P| = 729, |T| = 81, |Aut_B(P)| = 162, closures kept 1 of 2, 0 candidates, 36 ms, RSS 252 -> 252 MB
+#ME |P| = 729, |T| = 81, |Aut_B(P)| = 324, closures kept 1 of 2, 0 candidates, 50 ms, RSS 252 -> 252 MB
+#ME |P| = 729, |T| = 81, |Aut_B(P)| = 324, closures kept 2 of 2, 1 candidates, 134 ms, RSS 252 -> 252 MB
+#ME |P| = 729, |T| = 81, |Aut_B(P)| = 324, closures kept 1 of 2, 0 candidates, 41 ms, RSS 252 -> 252 MB
+#ME |P| = 729, |T| = 81, |Aut_B(P)| = 324, closures kept 2 of 2, 1 candidates, 99 ms, RSS 252 -> 252 MB
+#ME |P| = 729, |T| = 81, |Aut_B(P)| = 324, closures kept 1 of 2, 0 candidates, 38 ms, RSS 252 -> 252 MB
+#ME |P| = 729, |T| = 81, |Aut_B(P)| = 324, closures kept 1 of 2, 0 candidates, 39 ms, RSS 252 -> 252 MB
+#ME |P| = 729, |T| = 81, |Aut_B(P)| = 324, closures kept 1 of 2, 0 candidates, 39 ms, RSS 252 -> 252 MB
+#ME |P| = 729, |T| = 81, |Aut_B(P)| = 324, closures kept 1 of 2, 0 candidates, 45 ms, RSS 252 -> 252 MB
+#ME |P| = 729, |T| = 81, |Aut_B(P)| = 162, closures kept 1 of 2, 0 candidates, 29 ms, RSS 252 -> 252 MB
+#ME |P| = 729, |T| = 81, |Aut_B(P)| = 162, closures kept 1 of 2, 0 candidates, 34 ms, RSS 252 -> 252 MB
+#ME |P| = 729, |T| = 81, |Aut_B(P)| = 324, closures kept 2 of 2, 1 candidates, 146 ms, RSS 252 -> 252 MB
+#ME |P| = 729, |T| = 81, |Aut_B(P)| = 324, closures kept 1 of 2, 0 candidates, 83 ms, RSS 252 -> 252 MB
+#ME |P| = 729, |T| = 81, |Aut_B(P)| = 648, closures kept 2 of 2, 1 candidates, 184 ms, RSS 252 -> 252 MB
+#ME |P| = 729, |T| = 81, |Aut_B(P)| = 648, closures kept 2 of 2, 1 candidates, 179 ms, RSS 252 -> 252 MB
+#ME |P| = 729, |T| = 81, |Aut_B(P)| = 324, closures kept 1 of 2, 0 candidates, 103 ms, RSS 252 -> 252 MB
+#ME |P| = 729, |T| = 81, |Aut_B(P)| = 324, closures kept 1 of 2, 0 candidates, 96 ms, RSS 252 -> 252 MB
+#ME |P| = 729, |T| = 81, |Aut_B(P)| = 324, closures kept 1 of 2, 0 candidates, 69 ms, RSS 252 -> 252 MB
+#ME |P| = 729, |T| = 81, |Aut_B(P)| = 648, closures kept 2 of 2, 1 candidates, 88 ms, RSS 252 -> 252 MB
+#P r3c4.116444: 3 systems, incomplete false, 30819 ms
+#T r3c4.116444: recorded 3 systems; same number true; same descriptions true
+#P known.3: 2 systems, incomplete false, 250054 ms
+#T known.3: recorded 2 systems; same number true; same descriptions true
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 729, closures kept 1 of 2, 0 candidates, 38 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 729, closures kept 1 of 2, 0 candidates, 11 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 729, closures kept 1 of 2, 0 candidates, 12 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 729, closures kept 1 of 2, 0 candidates, 15 ms, RSS 460 -> 460 MB
+#ME |P| = 243, |T| = 27, |Aut_B(P)| = 27, closures kept 1 of 2, 0 candidates, 28 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 1458, closures kept 1 of 2, 0 candidates, 106 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 729, closures kept 1 of 2, 0 candidates, 33 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 1458, closures kept 1 of 2, 0 candidates, 34 ms, RSS 460 -> 460 MB
+#ME |P| = 243, |T| = 27, |Aut_B(P)| = 54, closures kept 1 of 2, 0 candidates, 27 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 1458, closures kept 1 of 2, 0 candidates, 34 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 1458, closures kept 1 of 2, 0 candidates, 26 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 1458, closures kept 1 of 2, 0 candidates, 32 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 1458, closures kept 1 of 2, 0 candidates, 21 ms, RSS 460 -> 460 MB
+#ME |P| = 243, |T| = 27, |Aut_B(P)| = 54, closures kept 1 of 2, 0 candidates, 7 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 1458, closures kept 1 of 2, 0 candidates, 59 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 1458, closures kept 1 of 2, 0 candidates, 46 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 1458, closures kept 1 of 2, 0 candidates, 57 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 1458, closures kept 1 of 2, 0 candidates, 36 ms, RSS 460 -> 460 MB
+#ME |P| = 243, |T| = 27, |Aut_B(P)| = 54, closures kept 2 of 2, 1 candidates, 58 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 1458, closures kept 1 of 2, 0 candidates, 29 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 729, closures kept 1 of 2, 0 candidates, 29 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 1458, closures kept 2 of 2, 1 candidates, 80 ms, RSS 460 -> 460 MB
+#ME |P| = 243, |T| = 27, |Aut_B(P)| = 54, closures kept 1 of 2, 0 candidates, 12 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 1458, closures kept 1 of 2, 0 candidates, 40 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 1458, closures kept 1 of 2, 0 candidates, 49 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 1458, closures kept 1 of 2, 0 candidates, 40 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 1458, closures kept 1 of 2, 0 candidates, 50 ms, RSS 460 -> 460 MB
+#ME |P| = 243, |T| = 27, |Aut_B(P)| = 54, closures kept 1 of 2, 0 candidates, 11 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 2916, closures kept 1 of 2, 0 candidates, 96 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 1458, closures kept 1 of 2, 0 candidates, 57 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 2916, closures kept 1 of 2, 0 candidates, 81 ms, RSS 460 -> 460 MB
+#ME |P| = 243, |T| = 27, |Aut_B(P)| = 108, closures kept 1 of 2, 0 candidates, 25 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 2916, closures kept 2 of 2, 1 candidates, 111 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 1458, closures kept 1 of 2, 0 candidates, 49 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 2916, closures kept 1 of 2, 0 candidates, 66 ms, RSS 460 -> 460 MB
+#ME |P| = 243, |T| = 27, |Aut_B(P)| = 108, closures kept 2 of 2, 1 candidates, 54 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 2916, closures kept 1 of 2, 0 candidates, 69 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 1458, closures kept 1 of 2, 0 candidates, 51 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 2916, closures kept 2 of 2, 1 candidates, 78 ms, RSS 460 -> 460 MB
+#ME |P| = 243, |T| = 27, |Aut_B(P)| = 108, closures kept 1 of 2, 0 candidates, 14 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 2916, closures kept 1 of 2, 0 candidates, 75 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 2916, closures kept 1 of 2, 0 candidates, 72 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 2916, closures kept 1 of 2, 0 candidates, 89 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 2916, closures kept 1 of 2, 0 candidates, 78 ms, RSS 460 -> 460 MB
+#ME |P| = 243, |T| = 27, |Aut_B(P)| = 108, closures kept 2 of 2, 1 candidates, 72 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 1458, closures kept 1 of 2, 0 candidates, 57 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 1458, closures kept 1 of 2, 0 candidates, 60 ms, RSS 460 -> 460 MB
+#ME |P| = 243, |T| = 27, |Aut_B(P)| = 108, closures kept 1 of 2, 0 candidates, 26 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 2916, closures kept 2 of 2, 1 candidates, 112 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 1458, closures kept 1 of 2, 0 candidates, 58 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 2916, closures kept 2 of 2, 1 candidates, 88 ms, RSS 460 -> 460 MB
+#ME |P| = 243, |T| = 27, |Aut_B(P)| = 108, closures kept 1 of 2, 0 candidates, 29 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 1458, closures kept 1 of 2, 0 candidates, 80 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 1458, closures kept 1 of 2, 0 candidates, 60 ms, RSS 460 -> 460 MB
+#ME |P| = 243, |T| = 27, |Aut_B(P)| = 108, closures kept 1 of 2, 0 candidates, 17 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 1458, closures kept 1 of 2, 0 candidates, 111 ms, RSS 460 -> 460 MB
+#ME |P| = 243, |T| = 27, |Aut_B(P)| = 216, closures kept 1 of 2, 0 candidates, 42 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 2916, closures kept 1 of 2, 0 candidates, 172 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 2916, closures kept 1 of 2, 0 candidates, 157 ms, RSS 460 -> 460 MB
+#ME |P| = 243, |T| = 27, |Aut_B(P)| = 216, closures kept 2 of 2, 1 candidates, 81 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 5832, closures kept 2 of 2, 1 candidates, 127 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 2916, closures kept 1 of 2, 0 candidates, 158 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 5832, closures kept 2 of 2, 1 candidates, 305 ms, RSS 460 -> 460 MB
+#ME |P| = 243, |T| = 27, |Aut_B(P)| = 216, closures kept 2 of 2, 1 candidates, 59 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 1458, closures kept 1 of 2, 0 candidates, 100 ms, RSS 460 -> 460 MB
+#ME |P| = 243, |T| = 27, |Aut_B(P)| = 216, closures kept 1 of 2, 0 candidates, 53 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 1458, closures kept 1 of 2, 0 candidates, 98 ms, RSS 460 -> 460 MB
+#ME |P| = 243, |T| = 27, |Aut_B(P)| = 216, closures kept 1 of 2, 0 candidates, 27 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 2916, closures kept 1 of 2, 0 candidates, 183 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 2916, closures kept 2 of 2, 1 candidates, 221 ms, RSS 460 -> 460 MB
+#ME |P| = 243, |T| = 27, |Aut_B(P)| = 216, closures kept 1 of 2, 0 candidates, 31 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 2916, closures kept 2 of 2, 1 candidates, 185 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 2916, closures kept 2 of 2, 1 candidates, 198 ms, RSS 460 -> 460 MB
+#ME |P| = 243, |T| = 27, |Aut_B(P)| = 216, closures kept 1 of 2, 0 candidates, 59 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 1458, closures kept 1 of 2, 0 candidates, 119 ms, RSS 460 -> 460 MB
+#ME |P| = 243, |T| = 27, |Aut_B(P)| = 216, closures kept 1 of 2, 0 candidates, 27 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 2916, closures kept 1 of 2, 0 candidates, 170 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 2916, closures kept 1 of 2, 0 candidates, 131 ms, RSS 460 -> 460 MB
+#ME |P| = 243, |T| = 27, |Aut_B(P)| = 216, closures kept 1 of 2, 0 candidates, 39 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 2916, closures kept 1 of 2, 0 candidates, 112 ms, RSS 460 -> 460 MB
+#ME |P| = 243, |T| = 27, |Aut_B(P)| = 432, closures kept 2 of 2, 1 candidates, 314 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 2916, closures kept 2 of 2, 1 candidates, 92 ms, RSS 460 -> 460 MB
+#ME |P| = 243, |T| = 27, |Aut_B(P)| = 432, closures kept 1 of 2, 0 candidates, 44 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 2916, closures kept 2 of 2, 1 candidates, 86 ms, RSS 460 -> 460 MB
+#ME |P| = 243, |T| = 27, |Aut_B(P)| = 432, closures kept 1 of 2, 0 candidates, 45 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 5832, closures kept 2 of 2, 1 candidates, 176 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 5832, closures kept 2 of 2, 1 candidates, 178 ms, RSS 460 -> 460 MB
+#ME |P| = 243, |T| = 27, |Aut_B(P)| = 432, closures kept 2 of 2, 1 candidates, 96 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 2916, closures kept 1 of 2, 0 candidates, 76 ms, RSS 460 -> 460 MB
+#ME |P| = 243, |T| = 27, |Aut_B(P)| = 432, closures kept 1 of 2, 0 candidates, 69 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 2916, closures kept 1 of 2, 0 candidates, 76 ms, RSS 460 -> 460 MB
+#ME |P| = 243, |T| = 27, |Aut_B(P)| = 432, closures kept 1 of 2, 0 candidates, 77 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 2916, closures kept 1 of 2, 0 candidates, 109 ms, RSS 460 -> 460 MB
+#ME |P| = 243, |T| = 27, |Aut_B(P)| = 432, closures kept 2 of 2, 1 candidates, 126 ms, RSS 460 -> 460 MB
+#ME |P| = 6561, |T| = 729, |Aut_B(P)| = 5832, closures kept 2 of 2, 1 candidates, 166 ms, RSS 460 -> 460 MB
+#ME |P| = 243, |T| = 27, |Aut_B(P)| = 864, closures kept 2 of 2, 1 candidates, 145 ms, RSS 460 -> 460 MB
+#P r4c5.23638: 4 systems, incomplete false, 150831 ms
+#T r4c5.23638: recorded 4 systems; same number true; same descriptions false
+#DONE
+#EXIT 0 13:31
