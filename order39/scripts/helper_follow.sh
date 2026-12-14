@@ -34,6 +34,7 @@ case "$FAM" in
   r[0-9]*c[0-9]*) R=$(echo "$FAM" | sed 's/r\([0-9]*\)c.*/\1/'); C=$(echo "$FAM" | sed 's/.*c\([0-9]*\)/\1/') ;;
   *) R="\"$FAM\""; C=0 ;;
 esac
+case "$FAM" in r[0-9]*c[0-9]*) R1B="$R" ;; *) R1B="$FAM" ;; esac
 OUTD="$DIR/data/stage1a/$FAM"; S1A="$DIR/data/stage1a/$FAM.txt"; S1B="$DIR/data/stage1b/$FAM.txt"
 GRP="$DIR/data/groups/$FAM.txt"; UNF="$DIR/logs/stage2_unfinished.txt"
 MEM2=${MEM2:-3g}; TLIMIT=${TLIMIT:-7200}; W1B=${W1B:-1}; W2=${W2:-1}
@@ -91,7 +92,9 @@ while :; do
       run_1b2
     else
       echo "1b: $n1 groups $(date -u)"
-      MEM=4g CHUNK=40 sh scripts/run_stage1b_par.sh "$R" "$C" "$W1B"
+      # (run_stage1b_par.sh takes the bare name of a named family and quotes it itself: R holds the quoted name
+      # for the GAP calls; fixed 14 December 2026 after helper B found that BATCH=0 never wrote a line for p9)
+      MEM=4g CHUNK=40 sh scripts/run_stage1b_par.sh "$R1B" "$C" "$W1B"
     fi
   fi
   # Stage 2
