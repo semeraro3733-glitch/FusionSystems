@@ -1,0 +1,103 @@
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+ripts/reduce.g:224
+    if IsBound( FS38_NO_A6_EXTRA ) and FS38_NO_A6_EXTRA = true then return; fi\
+;
+                                       ^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+ripts/layer_closures.g:100
+    if IsBound( FS39_LAYER_FLAGLIFT ) and FS39_LAYER_FLAGLIFT = true and IsBou\
+nd( FS39_FlagLift ) then
+                                          ^^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+ripts/layer_closures.g:101
+        cls := FS39_FlagLift( Mbar, R, nat, Kbars, tb );
+               ^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/scripts/r3a_rule.g:86
+        r := FS39_CheapPlain( S );
+             ^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/scripts/tables27.g:172
+    if ( not IsBound( FS39_USE_TRANSV32S ) or FS39_USE_TRANSV32S ) and FS39_Tr\
+ansvection32SectionExcluded( S, P ) then return []; fi;
+                                              ^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/scripts/tables27.g:175
+    if ( not IsBound( FS39_USE_QUADC9 ) or FS39_USE_QUADC9 ) and FS39_Quadrati\
+cC9Excluded( S, P ) then return []; fi;
+                                           ^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:126
+        if not IsBound( FS39_ProtoRecords ) or not IsList( FS39_ProtoRecords )\
+ then FS39_ProtoRecords := []; fi;
+                                                           ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:126
+        if not IsBound( FS39_ProtoRecords ) or not IsList( FS39_ProtoRecords )\
+ then FS39_ProtoRecords := []; fi;
+                                                                              \
+      ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:127
+        Add( FS39_ProtoRecords, r );
+             ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:345
+    FS39_PECRecord := []; FS39_ProtoRecord := fail; FS39_ProtoRecords := [];
+                                                    ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:361
+               and ForAny( FS39_PECRecord, x -> x.incomplete ) and IsList( FS3\
+9_ProtoRecords ) then
+                                                                           ^^^\
+^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:362
+                pr := First( Reversed( FS39_ProtoRecords ), r -> Length( r.aut\
+reps ) = Length( FS39_PECRecord ) and
+                                       ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:397
+            FS39_PECRecord := []; FS39_ProtoRecord := fail; FS39_ProtoRecords \
+:= [];
+                                                            ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:480
+    if IsBound( FS39_ProtoRecords ) and IsList( FS39_ProtoRecords ) then
+                                                ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:481
+        FS39_ProtoRecord := First( Reversed( FS39_ProtoRecords ), r -> Length(\
+ r.autreps ) = Length( pec ) and
+                                             ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in validation/p9_29515/t6u142.g:21
+    P9 := List( [ 1 .. m ], i -> [ IntChar( W9[2][2*i-1] ) - 48, IntChar( W9[2\
+][2*i] ) - 48 ] ) * one;
+                                            ^^
+Syntax warning: Unbound global variable in validation/p9_29515/t6u142.g:21
+    P9 := List( [ 1 .. m ], i -> [ IntChar( W9[2][2*i-1] ) - 48, IntChar( W9[2\
+][2*i] ) - 48 ] ) * one;
+                                                                          ^^
+#CODE p9.29515 2377963077522874334691445475461536319768586224392
+#CODE p9.89873 2377962969086889204806777125372517982186933715720
+#CODE p9.89887 1981679441633247326265780308551231849810865292040
+#CODE p9.86594 35715524182465953236782286124603929642231058228632776678625834916185394256994515713
+#CODE p9.86604 703015450827660169628566675034177072460643072553595154066888251058510209223777947892486
+#CODE p9.86614 1054478531042254060066962436530931746895757609530071539459538502604112073167097443531526
+#CODE p9.86581 71429687583450041029486352684454692522259297506551441565314933474165256764509797121
+#CODE p9.86626 1230254712946556973118103884943982450651472630622260999103334929246892568425040432741126
+Syntax warning: Unbound global variable in validation/p9_29515/t6u142.g:39
+        k9 := First( [ 1 .. Length( T6S ) ], j -> FS39_C9E5ConjugateT( T6S[j][\
+2], T69 ) <> fail );
+                                                                              \
+    ^^^
+#T6 p9.29515: class 1 (first p9.29515), dim C_{L+U}(T6) 3, dim [U, T6] 4, |Out(P)| = 168490348424386560, |R| = 177147 (13043 ms)
+#T6 p9.89873: class 2 (first p9.89873), dim C_{L+U}(T6) 3, dim [U, T6] 3, |Out(P)| = 168490348424386560, |R| = 177147 (15440 ms)
+#T6 p9.89887: class 3 (first p9.89887), dim C_{L+U}(T6) 3, dim [U, T6] 3, |Out(P)| = 168490348424386560, |R| = 177147 (16267 ms)
+#T6 p9.86594: class 2 (first p9.89873), dim C_{L+U}(T6) 3, dim [U, T6] 3, |Out(P)| = 168490348424386560, |R| = 177147 (13207 ms)
+#T6 p9.86604: class 2 (first p9.89873), dim C_{L+U}(T6) 3, dim [U, T6] 3, |Out(P)| = 168490348424386560, |R| = 177147 (14812 ms)
+#T6 p9.86614: class 3 (first p9.89887), dim C_{L+U}(T6) 3, dim [U, T6] 3, |Out(P)| = 168490348424386560, |R| = 177147 (15173 ms)
+#T6 p9.86581: class 3 (first p9.89887), dim C_{L+U}(T6) 3, dim [U, T6] 3, |Out(P)| = 168490348424386560, |R| = 177147 (13466 ms)
+#T6 p9.86626: class 2 (first p9.89873), dim C_{L+U}(T6) 3, dim [U, T6] 3, |Out(P)| = 168490348424386560, |R| = 177147 (16213 ms)
+#T6 classes: 3: [ "p9.29515", "p9.89873", "p9.89887" ]
+#T6 DONE

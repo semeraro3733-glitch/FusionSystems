@@ -18,7 +18,7 @@ if not IsBound( FS38_A6ExtraRows ) or not IsBound( FS38_A6ExtraRows[6] ) then
     Error( "rerun_stage2_a6.g: the tables do not contain the A6 candidates" );
 fi;
 FS38_RerunStage2A6 := function( ids, k )
-    local outfile, done, f, line, id, S, t, r, newline;
+    local outfile, done, f, line, id, S, t, r, newline, out;
     outfile := Concatenation( "/home/user/FusionSystems/order38/data/stage2_a6_", String( k ), ".txt" );
     # resumable: skip the ids already in the output file
     done := [];
@@ -44,6 +44,10 @@ FS38_RerunStage2A6 := function( ids, k )
         else
             newline := Concatenation( String( id ), ";error;", String( r[2] ) );
         fi;
-        AppendTo( outfile, newline, "\n" );
+        # without line wrapping (the first runs, 40881, 704128, 1387989 and 390249, wrote wrapped lines; the files
+        # were joined afterwards)
+        out := OutputTextFile( outfile, true ); SetPrintFormattingStatus( out, false );
+        AppendTo( out, newline, "\n" );
+        CloseStream( out );
     od;
 end;

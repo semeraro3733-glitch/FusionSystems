@@ -74,3 +74,399 @@ Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
 #e7r4 hyperplane [ 0, 0, 1 ] c in C_V(T): true, table candidates 44 (2125 ms)
 #e7r4 hyperplane [ 0, 1, 0 ] c in C_V(T): false, table candidates 21 (12857 ms)
 #e7r4   N_GL6(T) of order 139968 (14047 ms)
+#e7r4   transversal 2, 83 Levi candidates (116013 ms)
+#e7r4     Levi candidate of order 15840: 1 complement classes (117837 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 7920: 1 complement classes (118447 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 63360: 1 complement classes (121064 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 31680: 1 complement classes (122521 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 31680: 1 complement classes (123944 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 31680: 1 complement classes (125843 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 31680: 1 complement classes (127626 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 31680: 1 complement classes (147192 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 15840: 1 complement classes (162597 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 15840: 1 complement classes (171340 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 31680: 1 complement classes (172849 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 15840: 1 complement classes (173973 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 15840: 1 complement classes (174877 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 31680: 1 complement classes (176326 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 15840: 1 complement classes (177499 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 15840: 1 complement classes (178133 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 720: 1 complement classes (179310 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 360: 3 complement classes (179963 ms)
+#e7r4       lifts containing T: 2
+#e7r4     Levi candidate of order 1440: 1 complement classes (182900 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 720: 1 complement classes (183541 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 720: 3 complement classes (184232 ms)
+#e7r4       lifts containing T: 2
+#e7r4     Levi candidate of order 1440: 1 complement classes (186710 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 720: 3 complement classes (187771 ms)
+#e7r4       lifts containing T: 2
+#e7r4     Levi candidate of order 720: 1 complement classes (188721 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 1440: 1 complement classes (190096 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 720: 1 complement classes (191648 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 720: 3 complement classes (193088 ms)
+#e7r4       lifts containing T: 2
+#e7r4     Levi candidate of order 1440: 1 complement classes (195559 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 720: 1 complement classes (196729 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 720: 3 complement classes (197507 ms)
+#e7r4       lifts containing T: 2
+#e7r4     Levi candidate of order 1440: 1 complement classes (215442 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 720: 3 complement classes (229208 ms)
+#e7r4       lifts containing T: 2
+#e7r4     Levi candidate of order 720: 1 complement classes (238158 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 1440: 1 complement classes (239729 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 720: 1 complement classes (240487 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 720: 3 complement classes (241488 ms)
+#e7r4       lifts containing T: 2
+#e7r4     Levi candidate of order 1440: 1 complement classes (242951 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 720: 3 complement classes (243869 ms)
+#e7r4       lifts containing T: 2
+#e7r4     Levi candidate of order 720: 1 complement classes (245459 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 2880: 1 complement classes (247036 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 1440: 1 complement classes (248257 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 1440: 1 complement classes (249731 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 1440: 3 complement classes (250938 ms)
+#e7r4       lifts containing T: 2
+#e7r4     Levi candidate of order 1440: 1 complement classes (251991 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 2880: 1 complement classes (254473 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 1440: 1 complement classes (255910 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 1440: 1 complement classes (256924 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 1440: 1 complement classes (259279 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 1440: 3 complement classes (261367 ms)
+#e7r4       lifts containing T: 2
+#e7r4     Levi candidate of order 2880: 1 complement classes (264151 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 1440: 3 complement classes (266074 ms)
+#e7r4       lifts containing T: 2
+#e7r4     Levi candidate of order 1440: 1 complement classes (267918 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 1440: 1 complement classes (269003 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 1440: 1 complement classes (270365 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 2880: 1 complement classes (272316 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 1440: 1 complement classes (273772 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 1440: 1 complement classes (275544 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 1440: 3 complement classes (277716 ms)
+#e7r4       lifts containing T: 2
+#e7r4     Levi candidate of order 1440: 1 complement classes (280108 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 2880: 1 complement classes (282593 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 1440: 1 complement classes (284079 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 1440: 1 complement classes (286122 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 1440: 3 complement classes (287679 ms)
+#e7r4       lifts containing T: 2
+#e7r4     Levi candidate of order 1440: 1 complement classes (291061 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 2880: 1 complement classes (310338 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 1440: 1 complement classes (327817 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 1440: 3 complement classes (342856 ms)
+#e7r4       lifts containing T: 2
+#e7r4     Levi candidate of order 1440: 1 complement classes (352606 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 1440: 1 complement classes (363977 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 2880: 1 complement classes (366329 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 1440: 1 complement classes (367717 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 1440: 1 complement classes (369049 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 1440: 3 complement classes (371094 ms)
+#e7r4       lifts containing T: 2
+#e7r4     Levi candidate of order 1440: 1 complement classes (374356 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 5760: 1 complement classes (377128 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 2880: 1 complement classes (379294 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 2880: 1 complement classes (381379 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 2880: 1 complement classes (383888 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 2880: 1 complement classes (386517 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 2880: 1 complement classes (388576 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 2880: 1 complement classes (391075 ms)
+#e7r4       lifts containing T: 0
+#e7r4     Levi candidate of order 2880: 3 complement classes (394193 ms)
+#e7r4       lifts containing T: 2
+#e7r4     Levi candidate of order 2880: 1 complement classes (396951 ms)
+#e7r4       lifts containing T: 0
+#E 225 candidates (575852 ms)
+#H [ [ 0, 0, 1 ], true, 44, [ [ 4, 2, 0 ], [ 4, 2, 0 ], [ 4, 2, 0 ], [ 4, 2, 0 ], [ 4, 2, 0 ], [ 4, 2, 0 ], [ 4, 2, 0 ], [ 4, 2, 0 ] ] ]
+#H [ [ 0, 1, 0 ], false, 21, [ [ 3, 1, 0 ], [ 3, 1, 0 ], [ 3, 1, 0 ], [ 3, 1, 0 ], [ 3, 1, 0 ], [ 3, 1, 0 ], [ 3, 1, 0 ], [ 3, 1, 0 ] ] ]
+#C [ 720, "C2 x A6" ]
+#C [ 360, "A6" ]
+#C [ 23040, "C2 x ((A6 : C2) : QD16)" ]
+#C [ 11520, "(A6 : C2) : QD16" ]
+#C [ 11520, "(A6 : C2) : QD16" ]
+#C [ 11520, "(A6 : C2) : QD16" ]
+#C [ 11520, "(A6 : C2) : QD16" ]
+#C [ 11520, "(A6 : C2) : QD16" ]
+#C [ 11520, "(A6 : C2) : QD16" ]
+#C [ 11520, "(A6 : C2) : QD16" ]
+#C [ 11520, "(A6 : C2) : QD16" ]
+#C [ 1440, "C2 x (A6 : C2)" ]
+#C [ 720, "A6 : C2" ]
+#C [ 720, "A6 : C2" ]
+#C [ 1440, "C2 x (A6 : C2)" ]
+#C [ 720, "A6 : C2" ]
+#C [ 720, "A6 : C2" ]
+#C [ 1440, "C2 x S6" ]
+#C [ 720, "S6" ]
+#C [ 720, "S6" ]
+#C [ 1440, "C2 x (A6 . C2)" ]
+#C [ 720, "A6 . C2" ]
+#C [ 720, "A6 . C2" ]
+#C [ 1440, "C2 x C2 x A6" ]
+#C [ 720, "C2 x A6" ]
+#C [ 720, "C2 x A6" ]
+#C [ 2880, "C2 x ((A6 . C2) : C2)" ]
+#C [ 1440, "(A6 . C2) : C2" ]
+#C [ 1440, "(A6 . C2) : C2" ]
+#C [ 1440, "(A6 . C2) : C2" ]
+#C [ 1440, "(A6 . C2) : C2" ]
+#C [ 2880, "C2 x C2 x S6" ]
+#C [ 1440, "C2 x S6" ]
+#C [ 1440, "C2 x S6" ]
+#C [ 1440, "C2 x S6" ]
+#C [ 1440, "C2 x S6" ]
+#C [ 2880, "C2 x C2 x (A6 . C2)" ]
+#C [ 1440, "C2 x (A6 . C2)" ]
+#C [ 1440, "C2 x (A6 . C2)" ]
+#C [ 1440, "C2 x (A6 . C2)" ]
+#C [ 1440, "C2 x (A6 . C2)" ]
+#C [ 2880, "C2 x ((A6 . C2) : C2)" ]
+#C [ 1440, "(A6 . C2) : C2" ]
+#C [ 1440, "(A6 . C2) : C2" ]
+#C [ 1440, "(A6 . C2) : C2" ]
+#C [ 1440, "(A6 . C2) : C2" ]
+#C [ 2880, "C2 x (A6 : C4)" ]
+#C [ 1440, "A6 : C4" ]
+#C [ 1440, "A6 : C4" ]
+#C [ 2880, "C2 x (A6 : C4)" ]
+#C [ 1440, "A6 : C4" ]
+#C [ 1440, "A6 : C4" ]
+#C [ 2880, "C2 x C4 x A6" ]
+#C [ 1440, "C4 x A6" ]
+#C [ 1440, "C4 x A6" ]
+#C [ 2880, "C2 x (A6 : C4)" ]
+#C [ 1440, "A6 : C4" ]
+#C [ 1440, "A6 : C4" ]
+#C [ 2880, "C2 x C2 x (A6 : C2)" ]
+#C [ 1440, "C2 x (A6 : C2)" ]
+#C [ 1440, "C2 x (A6 : C2)" ]
+#C [ 1440, "C2 x (A6 : C2)" ]
+#C [ 1440, "C2 x (A6 : C2)" ]
+#C [ 5760, "C2 x (C4 : (A6 . C2))" ]
+#C [ 2880, "C4 : (A6 . C2)" ]
+#C [ 2880, "C4 : (A6 . C2)" ]
+#C [ 2880, "C4 : (A6 . C2)" ]
+#C [ 2880, "C4 : (A6 . C2)" ]
+#C [ 5760, "C2 x C2 x ((A6 . C2) : C2)" ]
+#C [ 2880, "C2 x ((A6 . C2) : C2)" ]
+#C [ 2880, "C2 x ((A6 . C2) : C2)" ]
+#C [ 2880, "C2 x ((A6 . C2) : C2)" ]
+#C [ 2880, "C2 x ((A6 . C2) : C2)" ]
+#C [ 2880, "C2 x ((A6 . C2) : C2)" ]
+#C [ 2880, "C2 x ((A6 . C2) : C2)" ]
+#C [ 2880, "C2 x ((A6 . C2) : C2)" ]
+#C [ 2880, "C2 x ((A6 . C2) : C2)" ]
+#C [ 5760, "C2 x ((C2 x (A6 . C2)) : C2)" ]
+#C [ 2880, "(C2 x (A6 . C2)) : C2" ]
+#C [ 2880, "(C2 x (A6 . C2)) : C2" ]
+#C [ 2880, "(C2 x (A6 . C2)) : C2" ]
+#C [ 2880, "(C2 x (A6 . C2)) : C2" ]
+#C [ 5760, "C2 x C4 x (A6 : C2)" ]
+#C [ 2880, "C4 x (A6 : C2)" ]
+#C [ 2880, "C4 x (A6 : C2)" ]
+#C [ 2880, "C4 x (A6 : C2)" ]
+#C [ 2880, "C4 x (A6 : C2)" ]
+#C [ 5760, "C2 x (A6 : (C4 x C2))" ]
+#C [ 2880, "A6 : (C4 x C2)" ]
+#C [ 2880, "A6 : (C4 x C2)" ]
+#C [ 2880, "A6 : (C4 x C2)" ]
+#C [ 2880, "A6 : (C4 x C2)" ]
+#C [ 5760, "C2 x C8 x A6" ]
+#C [ 2880, "C8 x A6" ]
+#C [ 2880, "C8 x A6" ]
+#C [ 5760, "C2 x (A6 : D8)" ]
+#C [ 2880, "A6 : D8" ]
+#C [ 2880, "A6 : D8" ]
+#C [ 2880, "A6 : D8" ]
+#C [ 2880, "A6 : D8" ]
+#C [ 5760, "C2 x (C2 . ((A6 : C2) : C2) = (C2 x A6) . (C2 x C2))" ]
+#C [ 2880, "C2 . ((A6 : C2) : C2) = (C2 x A6) . (C2 x C2)" ]
+#C [ 2880, "C2 . ((A6 : C2) : C2) = (C2 x A6) . (C2 x C2)" ]
+#C [ 2880, "C2 . ((A6 : C2) : C2) = (C2 x A6) . (C2 x C2)" ]
+#C [ 2880, "C2 . ((A6 : C2) : C2) = (C2 x A6) . (C2 x C2)" ]
+#C [ 5760, "C2 x (A6 : Q8)" ]
+#C [ 2880, "A6 : Q8" ]
+#C [ 2880, "A6 : Q8" ]
+#C [ 2880, "A6 : Q8" ]
+#C [ 2880, "A6 : Q8" ]
+#C [ 5760, "C2 x (A6 : C8)" ]
+#C [ 2880, "A6 : C8" ]
+#C [ 2880, "A6 : C8" ]
+#C [ 5760, "C2 x (A6 : Q8)" ]
+#C [ 2880, "A6 : Q8" ]
+#C [ 2880, "A6 : Q8" ]
+#C [ 2880, "A6 : Q8" ]
+#C [ 2880, "A6 : Q8" ]
+#C [ 11520, "C2 x (A6 : QD16)" ]
+#C [ 5760, "A6 : QD16" ]
+#C [ 5760, "A6 : QD16" ]
+#C [ 5760, "A6 : QD16" ]
+#C [ 5760, "A6 : QD16" ]
+#C [ 11520, "C2 x C8 x (A6 : C2)" ]
+#C [ 5760, "C8 x (A6 : C2)" ]
+#C [ 5760, "C8 x (A6 : C2)" ]
+#C [ 5760, "C8 x (A6 : C2)" ]
+#C [ 5760, "C8 x (A6 : C2)" ]
+#C [ 11520, "C2 x ((A6 : C2) : Q8)" ]
+#C [ 5760, "(A6 : C2) : Q8" ]
+#C [ 5760, "(A6 : C2) : Q8" ]
+#C [ 5760, "(A6 : C2) : Q8" ]
+#C [ 5760, "(A6 : C2) : Q8" ]
+#C [ 5760, "(A6 : C2) : Q8" ]
+#C [ 5760, "(A6 : C2) : Q8" ]
+#C [ 5760, "(A6 : C2) : Q8" ]
+#C [ 5760, "(A6 : C2) : Q8" ]
+#C [ 11520, "C2 x (C8 : (A6 . C2))" ]
+#C [ 5760, "C8 : (A6 . C2)" ]
+#C [ 5760, "C8 : (A6 . C2)" ]
+#C [ 5760, "C8 : (A6 . C2)" ]
+#C [ 5760, "C8 : (A6 . C2)" ]
+#C [ 11520, "C2 x ((A6 : C2) : D8)" ]
+#C [ 5760, "(A6 : C2) : D8" ]
+#C [ 5760, "(A6 : C2) : D8" ]
+#C [ 5760, "(A6 : C2) : D8" ]
+#C [ 5760, "(A6 : C2) : D8" ]
+#C [ 5760, "(A6 : C2) : D8" ]
+#C [ 5760, "(A6 : C2) : D8" ]
+#C [ 5760, "(A6 : C2) : D8" ]
+#C [ 5760, "(A6 : C2) : D8" ]
+#C [ 11520, "C2 x (A6 : QD16)" ]
+#C [ 5760, "A6 : QD16" ]
+#C [ 5760, "A6 : QD16" ]
+#C [ 5760, "A6 : QD16" ]
+#C [ 5760, "A6 : QD16" ]
+#C [ 11520, "C2 x (C2 . ((A6 : C4) : C2) = (C4 x A6) . (C2 x C2))" ]
+#C [ 5760, "C2 . ((A6 : C4) : C2) = (C4 x A6) . (C2 x C2)" ]
+#C [ 5760, "C2 . ((A6 : C4) : C2) = (C4 x A6) . (C2 x C2)" ]
+#C [ 5760, "C2 . ((A6 : C4) : C2) = (C4 x A6) . (C2 x C2)" ]
+#C [ 5760, "C2 . ((A6 : C4) : C2) = (C4 x A6) . (C2 x C2)" ]
+#C [ 80640, "C2 x (C2 . PSL(3,4))" ]
+#C [ 40320, "C2 . PSL(3,4)" ]
+#C [ 322560, "C2 x (C2 . (PSL(3,4) : (C2 x C2)) = (C2 . PSL(3,4)) . (C2 x C2))" ]
+#C [ 161280, "C2 . (PSL(3,4) : (C2 x C2)) = (C2 . PSL(3,4)) . (C2 x C2)" ]
+#C [ 161280, "C2 . (PSL(3,4) : (C2 x C2)) = (C2 . PSL(3,4)) . (C2 x C2)" ]
+#C [ 161280, "C2 . (PSL(3,4) : (C2 x C2)) = (C2 . PSL(3,4)) . (C2 x C2)" ]
+#C [ 161280, "C2 . (PSL(3,4) : (C2 x C2)) = (C2 . PSL(3,4)) . (C2 x C2)" ]
+#C [ 161280, "C2 x (C2 . (PSL(3,4) : C2) = (C2 . PSL(3,4)) . C2)" ]
+#C [ 80640, "C2 . (PSL(3,4) : C2) = (C2 . PSL(3,4)) . C2" ]
+#C [ 80640, "C2 . (PSL(3,4) : C2) = (C2 . PSL(3,4)) . C2" ]
+#C [ 161280, "C2 x (C2 . (PSL(3,4) : C2) = (C2 . PSL(3,4)) . C2)" ]
+#C [ 80640, "C2 . (PSL(3,4) : C2) = (C2 . PSL(3,4)) . C2" ]
+#C [ 80640, "C2 . (PSL(3,4) : C2) = (C2 . PSL(3,4)) . C2" ]
+#C [ 161280, "C2 x (C2 . (PSL(3,4) : C2) = (C2 . PSL(3,4)) . C2)" ]
+#C [ 80640, "C2 . (PSL(3,4) : C2) = (C2 . PSL(3,4)) . C2" ]
+#C [ 80640, "C2 . (PSL(3,4) : C2) = (C2 . PSL(3,4)) . C2" ]
+#C [ 720, "C2 x A6" ]
+#C [ 360, "A6" ]
+#C [ 1440, "C2 x (A6 . C2)" ]
+#C [ 720, "A6 . C2" ]
+#C [ 720, "A6 . C2" ]
+#C [ 1440, "C2 x (A6 . C2)" ]
+#C [ 720, "A6 . C2" ]
+#C [ 720, "A6 . C2" ]
+#C [ 1440, "C2 x C2 x A6" ]
+#C [ 720, "C2 x A6" ]
+#C [ 720, "C2 x A6" ]
+#C [ 2880, "C2 x C2 x (A6 . C2)" ]
+#C [ 1440, "C2 x (A6 . C2)" ]
+#C [ 1440, "C2 x (A6 . C2)" ]
+#C [ 1440, "C2 x (A6 . C2)" ]
+#C [ 1440, "C2 x (A6 . C2)" ]
+#C [ 360, "A6" ]
+#C [ 360, "A6" ]
+#C [ 720, "A6 . C2" ]
+#C [ 720, "A6 . C2" ]
+#C [ 720, "A6 . C2" ]
+#C [ 720, "A6 . C2" ]
+#C [ 720, "A6 . C2" ]
+#C [ 720, "A6 . C2" ]
+#C [ 720, "C2 x A6" ]
+#C [ 720, "C2 x A6" ]
+#C [ 720, "C2 x A6" ]
+#C [ 720, "C2 x A6" ]
+#C [ 720, "C2 x A6" ]
+#C [ 720, "C2 x A6" ]
+#C [ 720, "A6 . C2" ]
+#C [ 720, "A6 . C2" ]
+#C [ 1440, "C2 x (A6 . C2)" ]
+#C [ 1440, "C2 x (A6 . C2)" ]
+#C [ 1440, "C2 x C2 x A6" ]
+#C [ 1440, "C2 x C2 x A6" ]
+#C [ 1440, "C2 x (A6 . C2)" ]
+#C [ 1440, "C2 x (A6 . C2)" ]
+#C [ 1440, "C2 x (A6 . C2)" ]
+#C [ 1440, "C2 x (A6 . C2)" ]
+#C [ 1440, "C2 x (A6 . C2)" ]
+#C [ 1440, "C2 x (A6 . C2)" ]
+#C [ 1440, "C2 x (A6 . C2)" ]
+#C [ 1440, "C2 x (A6 . C2)" ]
+#C [ 1440, "C2 x (A6 . C2)" ]
+#C [ 1440, "C2 x (A6 . C2)" ]
+#C [ 2880, "C2 x C2 x (A6 . C2)" ]
+#C [ 2880, "C2 x C2 x (A6 . C2)" ]
+#DONE
