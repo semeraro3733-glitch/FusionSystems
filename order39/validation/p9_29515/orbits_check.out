@@ -79,3 +79,12 @@ Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
 #I  FS_RadicalCandidates: 42 candidates (1174362 ms)
 #I  FS_RadicalCandidates: |G| = 7860602880, |O_p(G)| = 81, |G/O_p| = 97044480: 149 candidates of G/O_p
 Killed
+#I  FS_RadicalCandidates: 0 candidates (5900720 ms)
+#B new computation: 21 candidates, sources [ [ "M11", 21 ] ] (7127286 ms)
+#B m11 [ [ 31680, 21, 34223 ], [ "T not conjugate to a Sylow subgroup of this M11", 170 ] ]
+#B lines [ |G1|, candidates, ms, orbit length ] [ [ 7860602880, 0, 15141, 2 ], [ 7860602880, 42, 1174422, 2 ] ]
+#B hyps [ |G1|, candidates, ms, orbit length ] [ [ 7860602880, 0, 5900785, 1 ] ]
+#B dedup [ tests, ms ] [ 49, 1730 ]
+#C orders A [ [ 360, 1 ], [ 720, 7 ], [ 1440, 7 ], [ 2880, 1 ], [ 7920, 1 ], [ 15840, 3 ], [ 31680, 1 ] ], B [ [ 360, 1 ], [ 720, 7 ], [ 1440, 7 ], [ 2880, 1 ], [ 7920, 1 ], [ 15840, 3 ], [ 31680, 1 ] ]
+#C each candidate of B is W6-conjugate to exactly one of A: true; one to one: true
+#DONE

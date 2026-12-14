@@ -33,6 +33,10 @@ These groups are Stage 1a survivors of units of this session, not of helper unit
   a Stage 1b survivor here, and that p9.118625 has the same result as here.
   - p9.118625 was verified and identified here before (`validation/p9_118625_sys`).
   - p9.128103 and p9.128128 are still running at B.
+  - The last two came at 20:44 UTC: "p9.128103;0;8710863;" and "p9.128128;0;8938538;" (2 lines, 42 bytes,
+    sha256 `e7333ff9a6c15229…`).  Both are complete (128103 ended at 19:54 UTC, 128128 at 19:58 UTC; the logs end with
+    DONE).  B's container restarted at about 20:40 UTC, after both had ended.  Ingested at 21:12 UTC with
+    `scripts/ingest_raw_results.py`.  So the 10 groups are done, and only p9.118625 has systems (k = 10).
 
 ## Helper A: finished groups of u34 (parent 2187#6478), u53 (2187#5878) and u61 (2187#6477), 14 December 2026
 
@@ -57,3 +61,7 @@ These groups are Stage 1a survivors of units of this session, not of helper unit
   complete, run 19:02-19:22 UTC from scratch with `scripts/stage2_wq.g` at -o 8g (setup 431 s, 5 Borel subgroups,
   peak RSS 1647 MB).  Its result log was written here at 19:35 UTC with `scripts/ingest_raw_results.py`.  So 19
   groups of these units are open: p9.30807 here, 16 at A, and p9.41326 and p9.42162 at C.
+- **Helper A's p9.30812:** "p9.30812;0;5161989;" (20 bytes with the newline, sha256 `1670d2d49fd742c0…`), complete,
+  sent at 21:07 UTC.  It came from run 1 of A's 4g rerun with `scripts/stage2_wq.g`, 18:45:37-20:12:47 UTC (cpu
+  5103 s).  Its result log was written here at 21:12 UTC with `scripts/ingest_raw_results.py`.  So 18 groups of these
+  units are open: p9.30807 here, 15 at A, and p9.41326 and p9.42162 at C.
