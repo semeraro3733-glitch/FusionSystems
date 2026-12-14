@@ -14,6 +14,14 @@ These groups are Stage 1a survivors of units of this session, not of helper unit
   - (b) The result lines of 16 of the 17 survivors: 296 bytes, sha256 `3f4080ac675d2ce1…`. k is 0 for all 16. None is INCOMPLETE.
   - (c) p3.23883 is still in Stage 2 at B (10 candidates; pattern32 leaves 5 and e34 leaves 2). Its line in `logs/stage2_unfinished.txt` keeps the local loop off it until B's result comes.
 - **Ingested** at 19:14 UTC on 14 December, after checking the checksums and that every ID is a Stage 1a survivor here with no Stage 1b line.
+- **p3.23883** (the 17th survivor): `p3.23883;0;7707189;` (1 line, 20 bytes, sha256 `ab3dafd0e75b9a0b…`), sent at
+  22:56 UTC.  It came from B's p3h loop of 20:42:32 UTC (BATCH=0 W2=1 TLIMIT=21600 MEM2=4g).  The setup spent about
+  2 h in FS38_LayerClosures (layer action not the full product GL(2,3) x GL(4,3)); then the U-test of
+  `scripts/utest.g` decided the group (classes [6561, 1, 0] and [2187, 1, 1]: log_3 |Z(S)| = 2 exceeds the sum 1 of
+  the bounds), so no Borel subgroups were enumerated.  B's Stage 2 log (876 bytes, sha256 `9f764ad463033aaa…`) ends
+  with `# 0 fusion systems (7707189 ms)` and DONE.  Recorded here at 23:28 UTC with
+  `scripts/ingest_raw_results.py`.  So all 17 survivors of B's 730 groups have k = 0, and B's p3h job is finished
+  (its loop stopped at 22:55 UTC).
 
 ## Helper B: five groups of the p3 Stage 2 queue (`validation/p3_stage2`), 14 December 2026
 

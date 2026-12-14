@@ -93,9 +93,25 @@ The result lines (`logs/stage2_p3.<ID>_result.log`) and the times of `queue_w1.l
   39) have |C_R(Dt)| = 243 and |R : C_R(Dt)| = 3^15, so they take the lift by elements under either bound.  The step
   passed because of the higher limit: `#FLAG lifted: 3 (222778 ms, ... VmRSS: 8664188 kB)`, so it needs about
   8.7 GB; the class took 1193 s in all (`proto-essential of order 6561: 4 classes of automizer candidates`).
+  The setup ended after 1631 s (`logs/stage2_p3.20226.log`); the U-test did not decide the group, and the Borel
+  loop went on from Borel subgroup 407.  The run ended at 23:07:26 UTC with rc 0 and all 746 Borel subgroups in the
+  checkpoint: `p3.20226;0;5426935;` ("p3.20226: 0 systems, incomplete false, 5426935 ms (this run 4286236 ms)").
+- Worker w3 then took the remaining queued groups in a third lane at a higher limit: `list_l4.txt` (18001, 6165,
+  20827, 18009, 5988, 5997), `MEM=10g TL=21600 sh validation/p3_stage2/queue2.sh validation/p3_stage2/list_l4.txt w3`
+  (`run_wq.g`, U-test on), from 23:08:09 UTC.  The lanes skip each other's groups through the locks, so w1 and w2
+  take the other groups of these lists in their order.  A guard script stops the current GAP run of w3 if the free
+  memory of the machine falls below 1.2 GB (the group is then run again later).
 - Worker w2 went on to p3.20217 at 21:11:21 UTC (19 Borel subgroups in the checkpoint).  It ended at 22:40:23 UTC
   with rc 0 and all 746 Borel subgroups in the checkpoint: `p3.20217;0;5174526;` (0 systems, complete).  w2 then
   started p3.20230 at 22:40:27 UTC (24 Borel subgroups in the checkpoint).
+- p3.20218 reached the time limit of w1 (TL 10800) at 23:21:18 UTC (rc 124) with 1271 of its 1400 Borel subgroups
+  in the checkpoint.  The lanes read their lists in order, so it was continued in a fourth lane: `list_r1.txt`
+  (20218), `MEM=6g TL=21600 sh validation/p3_stage2/queue.sh validation/p3_stage2/list_r1.txt w4`, from 23:21:29
+  UTC with the 1271 Borel subgroups of the checkpoint (`queue_w4.log`).
+- Worker w1 went on to p3.6165 at 23:21:18 UTC.  The U-test decided it after the automizer candidates (31 s; "log_3
+  |Z(S)| > the sum of the bounds c over the S-classes of proto-essential subgroups"): `p3.6165;0;31066;` (0 systems,
+  complete).  The line `Error, FS39_UTEST_OK` of `run_6165.out` is the signal by which the U-test stops the setup
+  (`scripts/stage2.g`), not a failure.  w1 then started p3.20827 at 23:22:00 UTC.
 
 ## Share of helper B (14 December, 21:20 UTC)
 
@@ -114,4 +130,5 @@ provenance note.  Provenance of B's lines: `data/helpers/p3_batches.md`.
 - p3.20231: k = 0 (B, lane b2 with `run_wq.g`, 21:25:54-21:45:53 UTC, 130 Borel subgroups; recorded 21:47 UTC).
 - p3.21759 (B, lane b1 with `run_wq_nou.g`, 21:20:51-21:40:27 UTC): the setup reached the limit of `-o 5g` even
   without the U-test, in the computation of Out(P) for a proto-essential subgroup of order 2187 (|Out(P)| =
-  2^10 3^24 13).  No checkpoint.  It is run again with a higher limit (below).
+  2^10 3^24 13).  No checkpoint.  At 21:49 UTC B was asked to run it again at `-o 12g` in a lane b3 after lane b1
+  (`list_b3.txt`: 21759, then 21840 if that one also fails in b1).

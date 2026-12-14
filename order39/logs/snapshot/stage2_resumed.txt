@@ -21,3 +21,7 @@ p3.20829;rc=124;resumed from the checkpoint (16 Borel subgroups) by validation/p
 p3.20833;rc=124;resumed from the checkpoint (2 Borel subgroups) by validation/p3_stage2/queue.sh Mon Dec 14 20:21:18 UTC 2026
 p3.20223;rc=124;resumed from the checkpoint (1342 -> 1816 Borel subgroups) Mon Dec 14 21:10:07 UTC 2026
 p3.20217;rc=124;resumed from the checkpoint (19 Borel subgroups) by validation/p3_stage2/queue.sh Mon Dec 14 22:40:23 UTC 2026
+p3.20226;rc=124;resumed from the checkpoint (406 Borel subgroups) by validation/p3_stage2/queue2.sh (run_wq_maxc.g) Mon Dec 14 23:07:26 UTC 2026
+p3.6165;rc=124;resumed from the checkpoint (0 Borel subgroups) by validation/p3_stage2/queue.sh Mon Dec 14 23:22:00 UTC 2026
+p3.23883;rc=0;result from helper B's p3h loop (U-test, 7707189 ms), recorded with scripts/ingest_raw_results.py Mon Dec 14 23:28:13 UTC 2026
+p3.20827;rc=124;resumed from the checkpoint (0 Borel subgroups) by validation/p3_stage2/queue.sh Mon Dec 14 23:31:24 UTC 2026
