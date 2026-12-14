@@ -13,3 +13,8 @@
 |PrimitiveGroup(819,6) : PrimitiveGroup(819,5)| = 3, 819,5 normal: true
 tau of order 3, tau^3 in L: true
 |G : L x L| = 6
+  F_S(G): 6 essential classes; saturated true, O_3(F) = 1 true, O^3(F) = F true
+    |Out_F(S)| = 32 ((C2 x C2 x C2 x C2) : C2); essentials: 3^8 (|Z|=9, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x C2 x GL(2,3) of order 192]; 3^7 (|Z|=27, cl 3, exp 9) [4 S-class(es), N:E=3, Out_F(E) = C2 x C2 x SL(2,3) of order 96]
+the 13 stored systems have pairwise different sorted descriptions: true
+stored systems with the same sorted description: (a) [ [ "C2", [ 1 ] ], [ "C2 x C2", [ 4 ] ], [ "C4", [ 7 ] ], [ "D8", [ 11 ] ] ]; (b) [ 10 ]
+pq runs start
