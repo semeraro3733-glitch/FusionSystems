@@ -88,4 +88,6 @@ Stage 2 stopped in the setup, so nothing is lost by starting them on another mac
 
 The lock directories `work/p3/s2lock_<ID>` of these five groups were made here by hand at 21:17 UTC, so that w1
 and w2 skip them.  B reports the result lines (and the systems files, if any); they are recorded here with a
-provenance note.
+provenance note.  Provenance of B's lines: `data/helpers/p3_batches.md`.
+
+- p3.6010: k = 0 (B, lane b2 with `run_wq.g`, 21:20:53-21:25:54 UTC, 67 Borel subgroups; recorded 21:37 UTC).

@@ -14,3 +14,18 @@ These groups are Stage 1a survivors of units of this session, not of helper unit
   - (b) The result lines of 16 of the 17 survivors: 296 bytes, sha256 `3f4080ac675d2ce1…`. k is 0 for all 16. None is INCOMPLETE.
   - (c) p3.23883 is still in Stage 2 at B (10 candidates; pattern32 leaves 5 and e34 leaves 2). Its line in `logs/stage2_unfinished.txt` keeps the local loop off it until B's result comes.
 - **Ingested** at 19:14 UTC on 14 December, after checking the checksums and that every ID is a Stage 1a survivor here with no Stage 1b line.
+
+## Helper B: five groups of the p3 Stage 2 queue (`validation/p3_stage2`), 14 December 2026
+
+- **Groups:** p3.21759 and p3.21840 (`list_b1.txt`, with `run_wq_nou.g`, no U-test), p3.6010, p3.20231 and
+  p3.21452 (`list_b2.txt`, with `run_wq.g`).  Their Stage 2 had stopped in the setup inside the local loop's batches,
+  so they had no checkpoint here.  Their lock directories were made here by hand at 21:17 UTC, so that the local
+  queue skips them.
+- **Setup:** a worktree of 8fc56718 (the merge of
+  [PR 515](https://github.com/semeraro3733-glitch/fusionsystems/pull/515)).  B checked the sha256 prefixes of
+  `queue2.sh` (`e6ebaa0404e0fd0e`) and `run_wq_nou.g` (`f4533fe55cf8d4de`), and that `scripts/stage2.g`, `common.g`
+  and `gap/` equal those of d5658dd9.  Two lanes from 21:20:51 UTC (b1) and 21:20:53 UTC (b2), `MEM=5g TL=21600`.
+- **Returned:**
+  - p3.6010 (lane b2, 21:20:53-21:25:54 UTC, 67 Borel subgroups): `p3.6010;0;290064;` (1 line, 18 bytes, sha256
+    `09d2160cd164e7f0…`).  The Stage 2 log ends with Borel 67/67, 0 fusion systems and DONE.  Recorded here at
+    21:37 UTC as `logs/stage2_p3.6010_result.log` after checking the checksum.
