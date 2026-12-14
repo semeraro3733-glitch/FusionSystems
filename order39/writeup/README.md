@@ -21,7 +21,9 @@ no longer exist (s:computation, s:lookup, s:proto, l:reduction, p:three, l:c9). 
   paragraph with the r4c3/r5c3 reductions) in place of `<name>`.  Test build in the scratchpad: 27 pages, no errors,
   no undefined references, no overfull boxes; the numbers still open are `\red{}` (29 of them).  `pieces()` now drops
   full-line comments, and the "rank" quotes of the section introduction are closed (the published text has
-  ``` ``rank of the families ```).  Still to do at the end: the rows of S_1 and S_2 (and any other group) in
+  ``` ``rank of the families ```).  Test build of 14 December, 18:06 UTC (with S_31): 30 pages, no errors, no
+  undefined references, no overfull boxes, 23 `\red{}` left; the table of Theorem Thmp^9 in the final form has
+  `\tabcolsep` 2.5pt (with 3pt it was 5pt too wide since the rows of S_1 and S_2).  Still to do at the end: the rows of S_1 and S_2 (and any other group) in
   `results39_draft.tex` and `parents39_draft.tex`, every `\red{}`, and `totals39.py` for the r4c3/r5c3 families.
 * **Interim amendment published (13 December 2026).** The working files were copied over `addendum_v2.tex` and
   `addendum_v2.bib` and the PDF was compiled there (25 pages, no errors, no undefined references, no overfull

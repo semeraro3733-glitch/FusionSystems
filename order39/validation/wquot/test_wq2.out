@@ -102,3 +102,20 @@ Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
 #W r4c5.23638: applied 0 (conjugate 0, not conjugate 0), checked 0, not applicable 0, 0 ms in the test
 #W2 r4c5.23638: wquot2.g calls 0 (T not normal 0, exact test 0, not applicable 0)
 #T r4c5.23638: recorded 4 systems; same number true; same descriptions false
+#P p9.118932: 22 systems, incomplete false, 703441 ms
+#W p9.118932: applied 0 (conjugate 0, not conjugate 0), checked 0, not applicable 0, 0 ms in the test
+#W2 p9.118932: wquot2.g calls 0 (T not normal 0, exact test 0, not applicable 0)
+#T p9.118932: recorded 22 systems; same number true; same descriptions false
+#W total: rec(
+applied := 77,
+checked := 77,
+conj := 43,
+ms := 758,
+notapplicable := 0,
+notconj := 34 )
+#W2 total: rec(
+calls := 17,
+exact := 17,
+notapplicable := 0,
+notnormal := 0 )
+#DONE
