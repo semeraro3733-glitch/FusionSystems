@@ -154,7 +154,56 @@ provenance note.  Provenance of B's lines: `data/helpers/p3_batches.md`.
   (rc 137) in the setup, at the automizer candidates of the second proto-essential subgroup of order 6561
   (|Out(P)| = 3759701989635072, FS39_FlagClosures).  The limit was not GAP's: all processes of B's session share a
   memory cgroup of 13.35 GiB, and p3.21759 had 10.30 GiB (and growing) beside lane b1 and a part of p9.34830.  So
-  its setup needs more than 10.3 GiB.  No checkpoint; not run again at B.  (Corrected on 15 December, 02:00 UTC: this
+  its setup needs more than 10.3 GiB.  No checkpoint; not run again at B.  (Corrected on 15 December, 02:30 UTC: this
   note said that the machine here has no such cgroup limit.  It has: the processes of this session share a memory
   cgroup of 13.35 GiB too, `memory.limit_in_bytes` 14338273280, which killed a run of p9.34830 at about 01:51 UTC.)
   p3.21759 is run here when it can have nearly all of that memory to itself.
+
+## p3.5988: the setup of its second class of order 6561 (15 December)
+
+Lane w3 started p3.5988 at 23:34:43 UTC (14 December) and again at 00:29:09 UTC after the container restart
+(`queue_w3.log`).  Its first class of order 6561 was done at about 00:32 UTC; after that the run printed nothing (at
+Info level 1) until it was stopped at 02:12:57 UTC (rc 143, no checkpoint).  The setup alone was then run with the
+part-run driver (`validation/borel_split/run_part.g`, empty list of Borel subgroups) at Info level 2 with the flag
+diagnostics (`s5988/`):
+
+- `run_diag2.sh`, `run_diag2.out` (02:05-02:12 UTC): the first class takes about 2 minutes (its layer action is not
+  the full product GL(3,3) x GL(2,3), so `scripts/flag_closures.g` gives 2 closures).  For the second class the layer
+  action is the full product GL(5,3) x GL(2,3), with |O_3(Out(P))| = 3^15 and |Out(P)| = 2^14 3^26 5 11^2 13 =
+  327545237337007472640.  `scripts/layer_matrix.g` finds 8 closures of the product, of orders [3, 12, 39, 39, 24,
+  96, 60, 960], and FS39_FlagLift lifts 5 of them by the coset method and passes 2 (orders 60 and 960) to
+  FS_LiftClosures; then nothing more was printed.
+- `run_diag3.sh`, `run_diag3.out` (02:13-02:20 UTC), with `lift_timed.g` (a copy of the package's FS_LiftClosures
+  with a timed `#LT` line per step): the two lifts by FS_LiftClosures took 3.3 s (A5: 27 classes of complements, one
+  with a conjugate of t) and 0.3 s ((C2^4):A5: one complement), ending at 02:16:54 UTC; then again nothing until the
+  run was stopped at 02:20:31 UTC.
+
+So the time goes into the step after the lift, `FS_DedupConjugates( Concatenation( [ Tbar ], cls ), Centralizer(
+Mbar, tb ) )`, which removes C_Out(P)(t)-conjugates among all the lifts.  It calls RepresentativeAction only for two
+groups with the same order and the same class statistics.  The lifts have the orders of their images, and here the
+only pair of equal orders is the two lifts of order 39, so the run of lane w3 spent about 1 h 40 min in
+RepresentativeAction( C_Out(P)(t), K1, K2 ) for these two groups without an answer.  This is the step that stalled
+r6c3.52915 on 29 November in `scripts/flag_closures.g`, which since then removes conjugates only among the lifts of
+the same closure of the image (FS39_FLAG_DEDUP_ORIGIN); the full-product branch of `scripts/layer_matrix.g` still had
+the dedup over all lifts.
+
+Change (`scripts/layer_matrix.g`, FS39_LAYER_DEDUP_ORIGIN, on by default; installed at 02:25 UTC on 15 December):
+the conjugates are removed only among the lifts of the same closure of the product (FS39_FlagLiftOrigin, set by
+FS39_FlagLift).  A lift K of a closure Kbar of the product maps onto Kbar, and the image of C_Out(P)(t) lies in
+C_Prod(x) = C(t1) x C(t2) (x = (t1, t2) the image of t), up to which CC_ProductClosures gives its closures.  So lifts
+of closures of the product that are not conjugate under C_Prod(x) are not conjugate under C_Out(P)(t), and <t> is
+the only closure of order 3 (FS39_FlagLift skips the closure of order 3).  The kept lifts stay in their order in the
+list, so the list is that of the old dedup whenever the old dedup removes no lift of another closure of the product.
+CC_ProductClosures can list a class of the product twice (it takes every normal 3'-subgroup N1, N2, not one per orbit;
+`validation/flag_closures/product_fix/README.md`); then two conjugate lifts can remain, which costs time later but
+loses no closure.  The final systems are compared up to isomorphism anyway.  With FS39_LAYER_DEDUP_ORIGIN := false
+the old dedup is used.  p9.34830 and p9.30807 do not reach this branch (their layer actions are not full products).
+
+- `run_diag4.sh`, `run_diag4.out` (02:20-02:24 UTC), with the first version of the change and `dedup_timed.g` (a copy
+  of FS_DedupConjugates with a line per call that compares groups): the second class took 68 s (`8 closures of the
+  product, 8 closures of Out(P)`; every closure of the product has one lift, so no RepresentativeAction was called).
+  The whole setup took 195 s, and p3.5988 has 746 Borel subgroups (`stage2_p3.5988_partdiag4.log`).  The first
+  version appended the lifts origin by origin; the installed one keeps their order (the only difference).
+- Lane w3 runs p3.5988 again from 02:26:17 UTC with the installed files: `list_l5.txt` (5988), `RUNG=run_wq.g MEM=6g
+  TL=43200 sh validation/p3_stage2/queue2.sh validation/p3_stage2/list_l5.txt w3` (`queue_w3.log`, `run_5988.out`).
+  `scripts/stage2_wq.g` reads wquot4.g and wquot5.g since 02:25 UTC as well (`validation/wquot/notes.md`).

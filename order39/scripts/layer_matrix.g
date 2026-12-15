@@ -47,11 +47,27 @@ if not IsBound( FS39_LAYER_MATRIX ) then FS39_LAYER_MATRIX := true; fi;
 # phi is R, so phi is a natural homomorphism onto Out(P)/R (r6c3.52310: Out(P) of order 3.3 * 10^20 with
 # Out(P)/O_3 = GL(2,3) x GL(5,3), where the abstract quotient did not finish)
 if not IsBound( FS39_LAYER_MATRIX_FULL ) then FS39_LAYER_MATRIX_FULL := true; fi;
+# (FS39_LAYER_DEDUP_ORIGIN, 15 December 2026, about 02:20 UTC) In the full-product branch, after FS39_FlagLift the
+# conjugates under C_Out(P)(t) are removed only among the lifts of the same closure of the product (FS39_FlagLiftOrigin),
+# as FS39_FLAG_DEDUP_ORIGIN does in flag_closures.g since 29 November.  A lift K of the closure Kbar maps onto Kbar
+# (K R/R = Kbar), and the image of C_Out(P)(t) lies in C_Prod(x), x the image of t; CC_ProductClosures gives the closures
+# of the product up to C_Prod(x) = C(t1) x C(t2).  So lifts of non-conjugate closures of the product are not conjugate,
+# and <t> is the only closure of order 3.  CC_ProductClosures may list a class of the product twice (it takes every
+# normal 3'-subgroup N1, N2, not one per orbit; validation/flag_closures/product_fix/README.md): then conjugate lifts
+# can remain, which is extra work downstream but loses no closure.  p3.5988: the second class of order 6561 (|Out(P)| =
+# 3.3 * 10^20, Out(P)/O_3 = GL(5,3) x GL(2,3)) has closures of the product of orders [3, 12, 39, 39, 24, 96, 60, 960];
+# the lift took 4 s, and FS_DedupConjugates over all lifts ran for more than 1 h 40 min (most likely proving the two
+# lifts of order 39 not conjugate under C_Out(P)(t), as for r6c3.52915).  The kept lifts stay in their order, so the
+# list is the one of the old dedup whenever that removes no lift of another closure of the product (then also the
+# numbering of the Borel subgroups, which matters for a run resumed from a checkpoint).  FS39_LAYER_DEDUP_ORIGIN :=
+# false: as before.
+if not IsBound( FS39_LAYER_DEDUP_ORIGIN ) then FS39_LAYER_DEDUP_ORIGIN := true; fi;
 # the function of layer_closures.g (the guard keeps it when this file is read twice)
 if not IsBound( FS39_LayerClosuresOriginal ) then FS39_LayerClosuresOriginal := FS38_LayerClosures; fi;
 
 FS38_LayerClosures := function( S, P )
-    local F, h, outd, Mbar, T, Tbar, tb, R, Phi, nphi, V, pcgsV, n, W, Wbasis, k, comp, B, Binv, matOf, gens, imgs, Prod, full, m,
+    local orig, Ct, dd, o, idx, K,
+          F, h, outd, Mbar, T, Tbar, tb, R, Phi, nphi, V, pcgsV, n, W, Wbasis, k, comp, B, Binv, matOf, gens, imgs, Prod, full, m,
           nat, xb, tn, t1, t2, Kbars, Kgens, Kb, cls;
     if not FS39_LAYER_MATRIX then return FS39_LayerClosuresOriginal( S, P ); fi;
     F := GF( 3 );
@@ -127,10 +143,26 @@ FS38_LayerClosures := function( S, P )
     Info( InfoFusionSystems, 2, "layer_matrix.g: ", Length( Kbars ), " closures of the product of orders ", List( Kbars, Size ), "; the lift next" );
     if IsBound( FS39_LAYER_FLAGLIFT ) and FS39_LAYER_FLAGLIFT = true and IsBound( FS39_FlagLift ) then
         cls := FS39_FlagLift( Mbar, R, nat, Kbars, tb );
+        orig := FS39_FlagLiftOrigin;
     else
         cls := FS_LiftClosures( Mbar, R, nat, Kbars, tb );
+        orig := fail;
     fi;
-    cls := FS_DedupConjugates( Concatenation( [ Tbar ], cls ), Centralizer( Mbar, tb ) );
+    if FS39_LAYER_DEDUP_ORIGIN and IsList( orig ) and Length( orig ) = Length( cls ) then
+        # (FS39_LAYER_DEDUP_ORIGIN) conjugates removed among the lifts of each closure of the product only
+        Ct := Centralizer( Mbar, tb );
+        dd := [];
+        for o in Set( orig ) do
+            idx := Filtered( [ 1 .. Length( cls ) ], i -> orig[i] = o );
+            for K in FS_DedupConjugates( cls{ idx }, Ct ) do
+                Add( dd, idx[ PositionProperty( idx, i -> IsIdenticalObj( cls[i], K ) ) ] );
+            od;
+        od;
+        # the kept lifts in their order in cls, after <t> (as FS_DedupConjugates( [ <t>, cls ... ] ) orders them)
+        cls := Concatenation( [ Tbar ], cls{ Set( dd ) } );
+    else
+        cls := FS_DedupConjugates( Concatenation( [ Tbar ], cls ), Centralizer( Mbar, tb ) );
+    fi;
     Info( InfoFusionSystems, 1, "FS38_LayerClosures: |Out(P)| = ", Size( Mbar ), ", |O_3| = ", Size( R ), ", Out/O_3 = GL(", k, ",3) x GL(", n - k, ",3): ",
           Length( Kbars ), " closures of the product, ", Length( cls ), " closures of Out(P) (layer_matrix.g)" );
     return rec( kind := "closures", closures := List( cls, K -> PreImage( outd.q, K ) ), extra := [] );

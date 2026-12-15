@@ -1,0 +1,143 @@
+02:20:30 Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+02:20:30 ripts/reduce.g:224
+02:20:30     if IsBound( FS38_NO_A6_EXTRA ) and FS38_NO_A6_EXTRA = true then return; fi\
+02:20:30 ;
+02:20:30                                        ^^^^^^^^^^^^^^^^
+02:20:31 Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+02:20:31 ripts/layer_closures.g:100
+02:20:31     if IsBound( FS39_LAYER_FLAGLIFT ) and FS39_LAYER_FLAGLIFT = true and IsBou\
+02:20:31 nd( FS39_FlagLift ) then
+02:20:31                                           ^^^^^^^^^^^^^^^^^^^
+02:20:31 Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+02:20:31 ripts/layer_closures.g:101
+02:20:31         cls := FS39_FlagLift( Mbar, R, nat, Kbars, tb );
+02:20:31                ^^^^^^^^^^^^^
+02:20:31 Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+02:20:31 /order39/scripts/r3a_rule.g:86
+02:20:31         r := FS39_CheapPlain( S );
+02:20:31              ^^^^^^^^^^^^^^^
+02:20:31 Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+02:20:31 /order39/scripts/tables27.g:172
+02:20:31     if ( not IsBound( FS39_USE_TRANSV32S ) or FS39_USE_TRANSV32S ) and FS39_Tr\
+02:20:31 ansvection32SectionExcluded( S, P ) then return []; fi;
+02:20:31                                               ^^^^^^^^^^^^^^^^^^
+02:20:31 Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+02:20:31 /order39/scripts/tables27.g:175
+02:20:31     if ( not IsBound( FS39_USE_QUADC9 ) or FS39_USE_QUADC9 ) and FS39_Quadrati\
+02:20:31 cC9Excluded( S, P ) then return []; fi;
+02:20:31                                            ^^^^^^^^^^^^^^^
+02:20:31 Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+02:20:31 /gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:126
+02:20:31         if not IsBound( FS39_ProtoRecords ) or not IsList( FS39_ProtoRecords )\
+02:20:31  then FS39_ProtoRecords := []; fi;
+02:20:31                                                            ^^^^^^^^^^^^^^^^^
+02:20:31 Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+02:20:31 /gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:126
+02:20:31         if not IsBound( FS39_ProtoRecords ) or not IsList( FS39_ProtoRecords )\
+02:20:31  then FS39_ProtoRecords := []; fi;
+02:20:31                                                                               \
+02:20:31       ^^^^^^^^^^^^^^^^^
+02:20:31 Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+02:20:31 /gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:127
+02:20:31         Add( FS39_ProtoRecords, r );
+02:20:31              ^^^^^^^^^^^^^^^^^
+02:20:31 Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+02:20:31 /gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:345
+02:20:31     FS39_PECRecord := []; FS39_ProtoRecord := fail; FS39_ProtoRecords := [];
+02:20:31                                                     ^^^^^^^^^^^^^^^^^
+02:20:31 Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+02:20:31 /gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:361
+02:20:31                and ForAny( FS39_PECRecord, x -> x.incomplete ) and IsList( FS3\
+02:20:31 9_ProtoRecords ) then
+02:20:31                                                                            ^^^\
+02:20:31 ^^^^^^^^^^^^^^
+02:20:31 Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+02:20:31 /gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:362
+02:20:31                 pr := First( Reversed( FS39_ProtoRecords ), r -> Length( r.aut\
+02:20:31 reps ) = Length( FS39_PECRecord ) and
+02:20:31                                        ^^^^^^^^^^^^^^^^^
+02:20:31 Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+02:20:31 /gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:397
+02:20:31             FS39_PECRecord := []; FS39_ProtoRecord := fail; FS39_ProtoRecords \
+02:20:31 := [];
+02:20:31                                                             ^^^^^^^^^^^^^^^^^
+02:20:31 Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+02:20:31 /gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:480
+02:20:31     if IsBound( FS39_ProtoRecords ) and IsList( FS39_ProtoRecords ) then
+02:20:31                                                 ^^^^^^^^^^^^^^^^^
+02:20:31 Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+02:20:31 /gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:481
+02:20:31         FS39_ProtoRecord := First( Reversed( FS39_ProtoRecords ), r -> Length(\
+02:20:31  r.autreps ) = Length( pec ) and
+02:20:31                                              ^^^^^^^^^^^^^^^^^
+02:20:31 Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+02:20:31 /order39/validation/q425_trivial_borel/hypbound.g:126
+02:20:31                 out := OutputTextFile( FS39_HB_LOGFILE, true ); SetPrintFormat\
+02:20:31 tingStatus( out, false );
+02:20:31                                        ^^^^^^^^^^^^^^^
+02:20:31 Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+02:20:31 /order39/validation/q425_trivial_borel/hypbound2.g:181
+02:20:31                 out := OutputTextFile( FS39_HB_LOGFILE, true ); SetPrintFormat\
+02:20:31 tingStatus( out, false );
+02:20:31                                        ^^^^^^^^^^^^^^^
+02:20:31 #I stage2_wq.g: hypbound.g, hypbound2.g, hypbound3.g, wquot.g, wquot2.g, wquot3.g and maxenough_meets.g read
+02:20:31 #I dedup_timed.g read
+02:20:31 #I FS39_LAYER_DEDUP_ORIGIN = true
+02:20:31 #CODE p3.5988 134212279164862931421626632
+02:20:31 #PART p3.5988 part diag4: Borel subgroups [  ]
+02:20:38 #I  candidate of order 2187 with Out_S(P) = 3^2: the Jordan types [ [ 5, 1, 0 ], [ 4, 0, 1 ], [ 2, 1, 1 ], [ 2, 1, 1 ] ] on P/Phi(P) of the subgroups of order 3 of Out_S(P) admit no group with a strongly 3-embedded subgroup (pattern32.g): no automizer candidate
+02:20:38 #I  candidate of order 2187 with Out_S(P) = 3^2: the Jordan types [ [ 5, 1, 0 ], [ 4, 0, 1 ], [ 2, 1, 1 ], [ 2, 1, 1 ] ] on P/Phi(P) of the subgroups of order 3 of Out_S(P) admit no group with a strongly 3-embedded subgroup (pattern32.g): no automizer candidate
+02:20:38 #I  candidate of order 2187 with Out_S(P) = 3^2: the Jordan types [ [ 5, 1, 0 ], [ 4, 0, 1 ], [ 2, 1, 1 ], [ 2, 1, 1 ] ] on P/Phi(P) of the subgroups of order 3 of Out_S(P) admit no group with a strongly 3-embedded subgroup (pattern32.g): no automizer candidate
+02:20:38 #I  candidate of order 2187 with Out_S(P) = 3^2: the Jordan types [ [ 5, 1, 0 ], [ 4, 0, 1 ], [ 2, 1, 1 ], [ 2, 1, 1 ] ] on P/Phi(P) of the subgroups of order 3 of Out_S(P) admit no group with a strongly 3-embedded subgroup (pattern32.g): no automizer candidate
+02:20:40 #I  5 S-classes of S-centric candidates, 5 pass the tests not requiring Aut(P) (6 ms)
+02:20:45 #I  5 S-classes after the closure (2966 ms)
+02:20:45 #I  2 Aut(S)-classes, of which 0 are not closed under Aut(S) (2984 ms)
+02:20:45 #I  2 Aut(S)-classes and 5 S-classes of proto-essential subgroups (2999 ms)
+02:20:45 #I  2 Aut(S)-classes of proto-essential subgroups of orders [ 6561, 6561 ] (3788 ms)
+02:22:51 #I  outdata_smaller.g: Out(P) through a representation of degree 972 instead of 6066 (|Out(P)| = 1934003081088)
+02:22:51 #I  FS38_LayerClosures: the layer action is not the full product GL(3,3) x GL(2,3) (layer_matrix.g, without Out(P)/O_3)
+02:22:51 #FLAG PCore, 20 generators (1 ms, [ "VmRSS:\t  377212 kB" ])
+02:22:51 #FLAG matrices of R (10 ms, [ "VmRSS:\t  377212 kB" ])
+02:22:51 #FLAG flag of dimensions [ 3, 1, 1 ] (10 ms, [ "VmRSS:\t  377212 kB" ])
+02:22:51 #FLAG image of order 44928 (14 ms, [ "VmRSS:\t  377212 kB" ])
+02:22:51 #FLAG psi (14 ms, [ "VmRSS:\t  377212 kB" ])
+02:22:51 #FLAG ImageElm( psi, t ) (19 ms, [ "VmRSS:\t  377212 kB" ])
+02:22:51 #FLAG table closures: true (22 ms, [ "VmRSS:\t  377212 kB" ])
+02:22:52 #DD call: 4 groups of orders [ 3, 3, 24, 24 ], |C| = 432
+02:22:52 #DD   RepresentativeAction( C, K1, K2 ) for two groups of order 3 ...
+02:22:52 #DD   ... true (0 ms)
+02:22:52 #DD   RepresentativeAction( C, K1, K2 ) for two groups of order 24 ...
+02:22:52 #DD   ... true (1 ms)
+02:22:52 #DD done: 2 of 4 (4 ms)
+02:22:52 #I  FS39_FlagClosures: table closures checked against the descent: the same 2 closures of orders [ 3, 24 ]
+02:22:52 #FLAG closures of the image of orders [ 3, 24 ] (1064 ms, [ "VmRSS:\t  377220 kB" ])
+02:22:52 #FLAG lift: |A| = 18596183472, |C_A(t)| = 229582512, 1 conjugates t_j, |R| = 43046721
+02:22:52 #FLAG lift: Kbar of order 24, |D| = 8, |R : C_R(Dt)| = 6561, bound 100000000
+02:22:52 #FLAG lift: 1 complements by the coset method, 0 closures passed to FS_LiftClosures
+02:22:52 #FLAG lifted: 1 (1548 ms, [ "VmRSS:\t  377220 kB" ])
+02:22:52 #FLAG centralizer of t in Out(P) (1556 ms, [ "VmRSS:\t  377220 kB" ])
+02:22:52 #FLAG conjugates removed (1557 ms, [ "VmRSS:\t  377220 kB" ])
+02:22:52 #I  FS39_FlagClosures: |Out(P)| = 1934003081088, |O_3| = 43046721, layers of dimensions [ 3, 1, 1 ], |Out(P)/O_3| = 44928: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (1557 ms)
+02:22:52 #I  automizer candidates for |P| = 6561: 2 closures from the look-up table (1817 ms)
+02:22:52 #I  proto-essential of order 6561: 2 classes of automizer candidates (116180 ms)
+02:23:54 #I  outdata_smaller.g: Out(P) through a representation of degree 2916 instead of 6558 (|Out(P)| = 327545237337007472640)
+02:23:56 #I  layer_matrix.g: full product GL(5,3) x GL(2,3), |O_3| = 14348907; the closures of the product next
+02:23:56 #I  layer_matrix.g: 8 closures of the product of orders [ 3, 12, 39, 39, 24, 96, 60, 960 ]; the lift next
+02:23:56 #FLAG lift: |A| = 48201307559424, |C_A(t)| = 66119763456, 1 conjugates t_j, |R| = 14348907
+02:23:56 #FLAG lift: Kbar of order 12, |D| = 4, |R : C_R(Dt)| = 19683, bound 100000000
+02:23:56 #FLAG lift: Kbar of order 39, |D| = 13, |R : C_R(Dt)| = 19683, bound 100000000
+02:23:57 #FLAG lift: Kbar of order 39, |D| = 13, |R : C_R(Dt)| = 19683, bound 100000000
+02:23:57 #FLAG lift: Kbar of order 24, |D| = 8, |R : C_R(Dt)| = 531441, bound 100000000
+02:23:57 #FLAG lift by elements: |C| = 27, 27 C-orbits on n0 C
+02:23:57 #FLAG lift by elements: class of t under R: 729 elements (too large: false)
+02:23:57 #FLAG lift: Kbar of order 96, |D| = 32, |R : C_R(Dt)| = 531441, bound 100000000
+02:23:57 #FLAG lift by elements: |C| = 27, 27 C-orbits on n0 C
+02:23:58 #FLAG lift: 5 complements by the coset method, 2 closures passed to FS_LiftClosures
+02:24:02 #I  FS38_LayerClosures: |Out(P)| = 327545237337007472640, |O_3| = 14348907, Out/O_3 = GL(5,3) x GL(2,3): 8 closures of the product, 8 closures of Out(P) (layer_matrix.g)
+02:24:02 #I  automizer candidates for |P| = 6561: 8 closures from the look-up table (7238 ms)
+02:24:02 #I  proto-essential of order 6561: 8 classes of automizer candidates (184466 ms)
+02:24:07 #I  746 Borel subgroups, |Out_F(S)| in [ 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 128 ] (189812 ms)
+02:24:08 #PART H 746 100715212: 746 Borel subgroups; this part has 0 of them (0 already in its checkpoint)
+02:24:08 #PART p3.5988 part diag4: 0 systems in its Borel subgroups, incomplete false, 195066 ms (this run 195066 ms)
+02:24:08 #S p3.5988: |Z(S)| = 81, exponent 9, class 3, rank 5, S/S' [ 3, 3, 3, 3, 9 ]
+02:24:08 #PART DONE
