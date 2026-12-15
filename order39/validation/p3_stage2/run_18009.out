@@ -95,3 +95,5 @@ tingStatus( out, false );
 #I  closures32.g: |P| = 2187, Out_S(P) = 3^2, |Out(P)/O_3(Out(P))| = 4976640: 0 candidates there, 0 closures O^{3'} of orders [  ], 0 closures in Out(P) (0 complement classes, 0 over a conjugate of Tbar, R-test by RepresentativeAction; 9685 ms)
 #I  proto-essential of order 2187: 0 classes of automizer candidates (624386 ms)
 #I  Many (531441) complements!
+#P p3.18009: 0 systems, incomplete false, 1756608 ms (this run 1756608 ms)
+#P DONE

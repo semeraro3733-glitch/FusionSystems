@@ -74,7 +74,10 @@ Open numbers for the final text:
   On 30 November: 13 (12 in `data/stage1a/r3c5_reruns.txt`, the descendants of 3^8#239230 and #239231; 1 in
   `data/stage1a/q9302_reruns.txt`, q9302.1073); none in the r3c4/r4c4 units of this session or in the helper data.
   To be counted again at the end (`grep -c "Aut(E) not computed"` over `data/stage1a` and `data/helpers`, `zcat` for
-  the unit files).
+  the unit files).  Counted again on 15 December, 00:05 UTC, over all 5232 files of `data/stage1a` and
+  `data/helpers` (all Stage 1a units are done): 14 lines, which are the same 13 groups (q9302.1073 is in both
+  `q9302.txt` and `q9302_reruns.txt`).  So the final number is 13: the 12 descendants of 3^8#239230 and #239231
+  (rank 3, 3-class 5) and q9302.1073 (rank 6, 3-class 3).
 * r2c8.3: settled (`validation/r2c8_3/README.md`, `strongly_closed.g`/`.out`, 30 November): two of the seven
   systems are realizable, F1 = F(2F4(2^27)) and F7 = F(PGL_3(q):2) with 3^4 || q - 1; F2-F6 are exotic. As in the
   3^8 report for SmallGroup(243,26): only F7 has a proper non-trivial strongly closed subgroup (order 3^8), so a
