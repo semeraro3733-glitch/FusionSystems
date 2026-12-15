@@ -1,0 +1,37 @@
+# test of validation/borel_split/redirect.g (15 December 2026, 00:20 UTC), in a copy of the published tree 1d9ffa92
+# (git archive) outside the checkout, called <copy> below; one line added to <copy>/order38/scripts/reduce.g:
+#   FS39_REDIRECT_PROBE := "reduce.g of the scratch tree";
+# run in <copy>/order39 with -l ";<copy>/gap":
+#   redirect.g run_part.g -c 'FS39_RedirectReport(); Print( "#PROBE ", IsBound( FS39_REDIRECT_PROBE ), " ", FS39_Path( "x" ), "\n" ); QUIT;'
+#REDIRECT /home/user/FusionSystems/ -> <copy>/
+#REDIRECT 24 paths rewritten to <copy>/
+#REDIRECT   <copy>/order38/data/fingerprints.g
+#REDIRECT   <copy>/order38/data/gl2_table.g
+#REDIRECT   <copy>/order38/data/gl3_table.g
+#REDIRECT   <copy>/order38/data/gl4_table.g
+#REDIRECT   <copy>/order38/data/gl56_a6_extra.g
+#REDIRECT   <copy>/order38/data/gl5_3x3_table.g
+#REDIRECT   <copy>/order38/data/gl5_c3_table.g
+#REDIRECT   <copy>/order38/data/gl6_3x3_table.g
+#REDIRECT   <copy>/order38/data/gl6_c3_table.g
+#REDIRECT   <copy>/order38/scripts/cyclic_closures.g
+#REDIRECT   <copy>/order38/scripts/known_groups.g
+#REDIRECT   <copy>/order38/scripts/layer_closures.g
+#REDIRECT   <copy>/order38/scripts/reduce.g
+#REDIRECT   <copy>/order38/scripts/stage2.g
+#REDIRECT A6 rows of the GL tables: n = 5 [ 3, 4 ], n = 6 [ 5, 7, 8, 9, 10 ]
+#PROBE true <copy>/order39/x
+#
+# p9.86661 as one part with all Borel subgroups, in the same copy:
+#   redirect.g run_part.g -c 'FS39_RedirectReport(); FS39_PartRun( "p9", 86661, C, [ 1 .. 10 ], "R", "rtest" ); QUIT;'
+#REDIRECT 24 paths rewritten to <copy>/
+#REDIRECT A6 rows of the GL tables: n = 5 [ 3, 4 ], n = 6 [ 5, 7, 8, 9, 10 ]
+#PART p9.86661 part R: Borel subgroups [ 1 .. 10 ]
+#PART H 10 10944: 10 Borel subgroups; this part has 10 of them (0 already in its checkpoint)
+#PART p9.86661 part R: 2 systems in its Borel subgroups, incomplete false, 9354 ms (this run 9356 ms)
+#PART   |Out_F(S)| = 8 (C8); essentials: 3^5 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) of order 720]
+#PART   |Out_F(S)| = 16 (QD16); essentials: 3^5 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) : C2 of order 1440]
+#PART DONE
+# grep "^F: " of the part log | sha256sum: b1f5a4fbe10a83a8 (the reference run of test_86661.sh: b1f5a4fbe10a83a8)
+# E lines in the part checkpoint: 10
+# key file of part R = key file of part A of test_86661.sh (fingerprints included): equal

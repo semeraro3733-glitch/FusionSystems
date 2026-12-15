@@ -114,6 +114,9 @@ The result lines (`logs/stage2_p3.<ID>_result.log`) and the times of `queue_w1.l
   (`scripts/stage2.g`), not a failure.  w1 then started p3.20827 at 23:22:00 UTC.
 - p3.20827 (w1, 23:22:00-23:31:24 UTC): 16 Borel subgroups, `p3.20827;0;455190;` (0 systems, complete).  w1 then
   started p3.18009 at 23:31:24 UTC.
+- p3.20230 (w2, from 22:40:27 UTC with 24 Borel subgroups in the checkpoint): it ended at 23:53 UTC with rc 0 and all 746
+  Borel subgroups in the checkpoint: `p3.20230;0;3938474;` (0 systems, complete).  Lane w2 then ended (`list2.txt` done
+  at 23:53:25 UTC).
 - p3.18001 (w3, `-o 10g`, 23:08:09-23:34:43 UTC): the setup gave the answer (the class of order 2187 has no automizer
   candidates, the other one leaves no Borel subgroup): `p3.18001;0;1400890;` (0 systems, complete).  w3 then started
   p3.5988 at 23:34:43 UTC.  p3.5997, the last group of `list_l4.txt`, went to helper B (below), so these four

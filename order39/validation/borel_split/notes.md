@@ -78,3 +78,32 @@ The run of the group goes on as it is; other machines take parts from the end of
 When the run of the group stops (its time limit) or reaches the first Borel subgroup of a part, it is stopped; the
 part checkpoints and key files go to its machine, `merge_ckpt.py --keys ... --out <ckpt> <ckpt> <parts>` joins
 them, and the group's usual runner continues from the joined checkpoint and writes the result.
+
+## Parts on another machine: the order38 paths (`redirect.g`, 15 December, 00:20 UTC)
+
+The order38 scripts read their own files and the order38 data through the absolute prefix
+`/home/user/FusionSystems/` (`order38/scripts/stage2_ckpt.g`, `stage2.g`, `reduce.g`, `known_groups.g`,
+`layer_closures.g`: the GL tables, `gl56_a6_extra.g`, `fingerprints.g`, `d4_sylow_model.g`, `cyclic_closures.g`).
+On a helper machine that path can lead to another clone at another commit, and a part run in a worktree at the
+published commit then takes those files from that clone.  Helper B's parts b1 (Borels 112-133) and b2 (91-111) of
+p9.34830 did so on 15 December: its `/home/user/FusionSystems` is an older clone whose `reduce.g` has no A6 rows in
+the GL_5(3)/GL_6(3) tables (`validation/gl_a6`).  p9.34830 needs those tables: its three candidates of order 729
+are elementary abelian of rank 6 with Aut_S(E) of type 3^2 (FS38_Cheap, 2.8 s).  Both parts were stopped in their
+setup and are not used.  Helper A's run and the parts on this machine use the new `reduce.g` (sha256-16
+f59248c3fd641a00; at helper A after the path prefix is normalized).
+
+`redirect.g`, read before `run_part.g`, replaces Read, ReadAsFunction, InputTextFile, IsExistingFile and
+IsReadableFile by versions that rewrite the prefix to the root of the checkout GAP runs in (the parent of its
+`order39` directory, from PWD); other paths are passed on unchanged.  `FS39_RedirectReport()` lists the rewritten
+paths and the A6 rows of the loaded tables.  Test (`test_redirect.out`): a copy of the published tree 1d9ffa92
+outside the checkout, with one line added to its `order38/scripts/reduce.g` that sets a marker variable, run from
+its `order39` directory with `redirect.g`:
+- the 14 order38 files above were read from the copy (24 reads), the marker is set, FS39_Path points into the copy,
+  and the A6 rows are loaded (n = 5: rows 3, 4; n = 6: rows 5, 7, 8, 9, 10);
+- p9.86661 as one part with all 10 Borel subgroups: 2 systems, the F: lines with sha256-16 b1f5a4fbe10a83a8 as in
+  the reference run of `test_86661.sh`, and a key file (fingerprints included) equal to that of its part A.
+
+Command for a part in a worktree (in its `order39` directory):
+
+    gap -q -b -o 8g -l ";<worktree>/gap" validation/borel_split/redirect.g validation/borel_split/run_part.g \
+        -c 'FS39_RedirectReport(); FS39_PartRun( "p9", 34830, CODE, [ ... ], "x1", DIR ); QUIT;'
