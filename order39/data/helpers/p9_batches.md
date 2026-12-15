@@ -84,3 +84,13 @@ These groups are Stage 1a survivors of units of this session, not of helper unit
   Their result logs were written here at 23:28 UTC with `scripts/ingest_raw_results.py` (checksums matched).  So 13
   groups of these units are open: p9.30807 here; 30813, 34830, 34831, 34832, 42153, 42159, 42300, 42301, 42464 and
   42465 at A; and p9.41326 and p9.42162 at C.
+- **Helper A's p9.34831:** "p9.34831;0;13796625;" (21 bytes with the newline, sha256 `fa4713531843fdb5…`), complete
+  (the log ends with "# 0 fusion systems (13796625 ms)" and DONE, all 27 Borel subgroups done), sent at 01:19 UTC on
+  15 December.  Run 2 of A's long run with `scripts/stage2_wq.g` at -o 4g, restarted after A's outage at 00:14:38 UTC
+  from the checkpoint of 23 of the 27 Borel subgroups (setup 1226374 ms; Borel subgroups 24-27: 653753, 435, 611407
+  and 1227622 ms).  Borel subgroups 1-12 come from the follow-loop chunk of 13 December (the code before
+  `scripts/stage2_wq.g`, -o 3g), 13-15 from run 1 of A's runner v2 (`scripts/stage2_wq.g`; it timed out) and 16-23
+  from run 2 before the outage; all 27 have k 0.  The ms of the line is the sum of the 27 Borel times and the last
+  setup.  Its result log was written here at 01:23 UTC on 15 December with `scripts/ingest_raw_results.py` (checksum
+  matched).  So 12 groups of these units are open: p9.30807 here; 30813, 34830 (its Borel loop split between A, B and
+  this session), 34832, 42153, 42159, 42300, 42301, 42464 and 42465 at A; and p9.41326 and p9.42162 at C.

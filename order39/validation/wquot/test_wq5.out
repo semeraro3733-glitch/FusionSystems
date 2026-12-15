@@ -1,0 +1,102 @@
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+ripts/reduce.g:224
+    if IsBound( FS38_NO_A6_EXTRA ) and FS38_NO_A6_EXTRA = true then return; fi\
+;
+                                       ^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+ripts/layer_closures.g:100
+    if IsBound( FS39_LAYER_FLAGLIFT ) and FS39_LAYER_FLAGLIFT = true and IsBou\
+nd( FS39_FlagLift ) then
+                                          ^^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+ripts/layer_closures.g:101
+        cls := FS39_FlagLift( Mbar, R, nat, Kbars, tb );
+               ^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/scripts/r3a_rule.g:86
+        r := FS39_CheapPlain( S );
+             ^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/scripts/tables27.g:172
+    if ( not IsBound( FS39_USE_TRANSV32S ) or FS39_USE_TRANSV32S ) and FS39_Tr\
+ansvection32SectionExcluded( S, P ) then return []; fi;
+                                              ^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/scripts/tables27.g:175
+    if ( not IsBound( FS39_USE_QUADC9 ) or FS39_USE_QUADC9 ) and FS39_Quadrati\
+cC9Excluded( S, P ) then return []; fi;
+                                           ^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:126
+        if not IsBound( FS39_ProtoRecords ) or not IsList( FS39_ProtoRecords )\
+ then FS39_ProtoRecords := []; fi;
+                                                           ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:126
+        if not IsBound( FS39_ProtoRecords ) or not IsList( FS39_ProtoRecords )\
+ then FS39_ProtoRecords := []; fi;
+                                                                              \
+      ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:127
+        Add( FS39_ProtoRecords, r );
+             ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:345
+    FS39_PECRecord := []; FS39_ProtoRecord := fail; FS39_ProtoRecords := [];
+                                                    ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:361
+               and ForAny( FS39_PECRecord, x -> x.incomplete ) and IsList( FS3\
+9_ProtoRecords ) then
+                                                                           ^^^\
+^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:362
+                pr := First( Reversed( FS39_ProtoRecords ), r -> Length( r.aut\
+reps ) = Length( FS39_PECRecord ) and
+                                       ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:397
+            FS39_PECRecord := []; FS39_ProtoRecord := fail; FS39_ProtoRecords \
+:= [];
+                                                            ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:480
+    if IsBound( FS39_ProtoRecords ) and IsList( FS39_ProtoRecords ) then
+                                                ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:481
+        FS39_ProtoRecord := First( Reversed( FS39_ProtoRecords ), r -> Length(\
+ r.autreps ) = Length( pec ) and
+                                             ^^^^^^^^^^^^^^^^^
+#I wquot4.g read: FS_BorelCompatibleCandidates gives N_X(T) to the conjugates (FS39_WQ4_CHECK = 1000000000)
+#I wquot5.g read: FS_BorelCompatibleCandidates with the conjugating elements from W/O_p(W) (FS39_WQ4_CHECK = 1000000000, FS39_WQ5_CHECK = 1000000000)
+#P p9.86644: 2 systems, incomplete false, 11617 ms
+#W4 p9.86644: N_X(T) set for 2 conjugates (already known for 0), checked against Normalizer( X, T ): 2
+#W5 p9.86644: 2 calls of FS39_WQ5_Conjugator (2 elements from W/O_p(W), 0 not conjugate, 0 by RepresentativeAction), checked against RepresentativeAction: 2
+#T p9.86644: recorded 2 systems; same number true; same descriptions true
+#P p9.86660: 1 systems, incomplete false, 8374 ms
+#W4 p9.86660: N_X(T) set for 1 conjugates (already known for 0), checked against Normalizer( X, T ): 1
+#W5 p9.86660: 1 calls of FS39_WQ5_Conjugator (1 elements from W/O_p(W), 0 not conjugate, 0 by RepresentativeAction), checked against RepresentativeAction: 1
+#T p9.86660: recorded 1 systems; same number true; same descriptions true
+#P p9.89817: 3 systems, incomplete false, 11127 ms
+#W4 p9.89817: N_X(T) set for 6 conjugates (already known for 0), checked against Normalizer( X, T ): 6
+#W5 p9.89817: 6 calls of FS39_WQ5_Conjugator (6 elements from W/O_p(W), 0 not conjugate, 0 by RepresentativeAction), checked against RepresentativeAction: 6
+#T p9.89817: recorded 3 systems; same number true; same descriptions true
+#P r2c8.3: 7 systems, incomplete false, 22086 ms
+#W4 r2c8.3: N_X(T) set for 0 conjugates (already known for 11), checked against Normalizer( X, T ): 0
+#W5 r2c8.3: 11 calls of FS39_WQ5_Conjugator (11 elements from W/O_p(W), 0 not conjugate, 0 by RepresentativeAction), checked against RepresentativeAction: 11
+#T r2c8.3: recorded 7 systems; same number true; same descriptions true
+#P r3c4.124374: 1 systems, incomplete false, 18843 ms
+#W4 r3c4.124374: N_X(T) set for 0 conjugates (already known for 0), checked against Normalizer( X, T ): 0
+#W5 r3c4.124374: 0 calls of FS39_WQ5_Conjugator (0 elements from W/O_p(W), 0 not conjugate, 0 by RepresentativeAction), checked against RepresentativeAction: 0
+#T r3c4.124374: recorded 1 systems; same number true; same descriptions true
+#P r3c4.116444: 3 systems, incomplete false, 27250 ms
+#W4 r3c4.116444: N_X(T) set for 0 conjugates (already known for 0), checked against Normalizer( X, T ): 0
+#W5 r3c4.116444: 0 calls of FS39_WQ5_Conjugator (0 elements from W/O_p(W), 0 not conjugate, 0 by RepresentativeAction), checked against RepresentativeAction: 0
+#T r3c4.116444: recorded 3 systems; same number true; same descriptions true
+#P known.3: 2 systems, incomplete false, 239905 ms
+#W4 known.3: N_X(T) set for 4 conjugates (already known for 0), checked against Normalizer( X, T ): 4
+#W5 known.3: 4 calls of FS39_WQ5_Conjugator (4 elements from W/O_p(W), 0 not conjugate, 0 by RepresentativeAction), checked against RepresentativeAction: 4
+#T known.3: recorded 2 systems; same number true; same descriptions true
