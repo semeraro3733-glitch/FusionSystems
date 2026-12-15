@@ -121,6 +121,9 @@ The result lines (`logs/stage2_p3.<ID>_result.log`) and the times of `queue_w1.l
   candidates, the other one leaves no Borel subgroup): `p3.18001;0;1400890;` (0 systems, complete).  w3 then started
   p3.5988 at 23:34:43 UTC.  p3.5997, the last group of `list_l4.txt`, went to helper B (below), so these four
   lanes end with p3.20218 (w4), p3.20230 (w2), p3.18009 (w1) and p3.5988 (w3).
+- p3.18009 (w1, 23:31:24-00:08:44 UTC): the class of order 2187 has no automizer candidates (`closures32.g`), and the
+  setup gives the answer with the class of order 6561 alone: `p3.18009;0;1756608;` (0 systems, complete).  Lane w1
+  then ended (`list1.txt` done at 00:08:44 UTC).
 
 ## Share of helper B (14 December, 21:20 UTC)
 
