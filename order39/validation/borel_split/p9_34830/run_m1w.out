@@ -114,3 +114,14 @@
 02:16:18 #DBG WQ5T: 302 candidates; ms: subgroups sw 244917, exact test 728844, conjugator 446, normalizer and transversal 14, 6 conjugates 156
 02:16:18 #I    proto-essential of order 729: 0 compatible automizer candidates (maxenough = false)
 02:16:18 #DBG BCC start: |P| = 729, candidates list (311), maxenough false, bound none, RSS 	 5237292 kB
+02:32:34 #DBG BCC end: |P| = 729, 0 candidates, 849072 ms, RSS 	 5054460 kB
+02:32:34 #DBG WQ5T: 310 candidates; ms: subgroups sw 233411, exact test 610800, conjugator 791, normalizer and transversal 125, 15 conjugates 278
+02:32:34 #I    proto-essential of order 729: 0 compatible automizer candidates (maxenough = false)
+02:32:36 # hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 32, 3, 2, 6561 ], [ 729, "not maxenough" ], [ 729, "not maxenough" ], [ 729, "not maxenough" ] ], |[S, K]| = 19683; H of order 19683 of 19683 (1693 ms)
+02:32:36 #I  Borel with |Out_F(S)| = 32: 3 B-classes of proto-essential subgroups of orders [ 6561, 729, 729 ]
+02:32:36 #DBG BCC start: |P| = 6561, candidates closures (3), maxenough true, bound none, RSS 	 5054460 kB
+02:32:36 #I  FS_MaxenoughClosureCandidates: 2 closures, 1 candidates with N_A(T) = Aut_B(P)
+02:32:37 #DBG BCC end: |P| = 6561, 1 candidates, 809 ms, RSS 	 5054460 kB
+02:32:37 #DBG WQ5T: 0 candidates; ms: subgroups sw 0, exact test 0, conjugator 0, normalizer and transversal 0, 0 conjugates 0
+02:32:37 #I    proto-essential of order 6561: 1 compatible automizer candidates (maxenough = true)
+02:32:37 #DBG BCC start: |P| = 729, candidates list (311), maxenough false, bound none, RSS 	 5054460 kB

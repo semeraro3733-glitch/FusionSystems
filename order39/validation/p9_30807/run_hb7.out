@@ -1659,3 +1659,1026 @@ soluble := 573 )
 #I  FS_BorelCompatibleCandidates:   6 conjugates under N_W(Aut_B(P)), 0 candidates so far
 #I  FS39_WQ5T: |A| = 46080: 2955 ms (subgroups sw 504, exact test 2320, conjugator 39, normalizer and transversal 30, 6 conjugates 62)
 #I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 187 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 46080: 4338 ms (subgroups sw 1290, exact test 3048, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 187 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 46080: 3989 ms (subgroups sw 1302, exact test 2686, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 119 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 46080: 2492 ms (subgroups sw 873, exact test 1619, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 187 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates:   3 conjugates under N_W(Aut_B(P)), 0 candidates so far
+#I  FS39_WQ5T: |A| = 46080: 4167 ms (subgroups sw 1383, exact test 2701, conjugator 28, normalizer and transversal 25, 3 conjugates 30)
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 149 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 46080: 3186 ms (subgroups sw 1122, exact test 2064, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 79 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 46080: 1394 ms (subgroups sw 453, exact test 941, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 149 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates:   1 conjugates under N_W(Aut_B(P)), 0 candidates so far
+#I  FS39_WQ5T: |A| = 46080: 2683 ms (subgroups sw 836, exact test 1812, conjugator 24, normalizer and transversal 1, 1 conjugates 9)
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 83 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 46080: 1698 ms (subgroups sw 501, exact test 1197, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 105 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 46080: 1915 ms (subgroups sw 572, exact test 1343, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 133 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 46080: 2895 ms (subgroups sw 954, exact test 1941, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#DBG WQ3 call 596: |N_A(T)| = 4608, |T| = 9, |Aut_B(P)| = 72, 541 representatives, 4643 ms, RSS 	 1768380 kB, stats rec(
+all := 0,
+calls := 596,
+checked := 0,
+lattice := 0,
+reps := 55737,
+soluble := 596 )
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 541 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 46080: 12147 ms (subgroups sw 4644, exact test 7501, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 137 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 46080: 3143 ms (subgroups sw 1120, exact test 2023, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 133 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 46080: 2910 ms (subgroups sw 873, exact test 2037, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 159 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 46080: 3486 ms (subgroups sw 1301, exact test 2184, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#DBG WQ3 call 600: |N_A(T)| = 4608, |T| = 9, |Aut_B(P)| = 72, 269 representatives, 2159 ms, RSS 	 1768380 kB, stats rec(
+all := 0,
+calls := 600,
+checked := 0,
+lattice := 0,
+reps := 56435,
+soluble := 600 )
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 269 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 46080: 5833 ms (subgroups sw 2159, exact test 3673, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#DBG WQ3 call 601: |N_A(T)| = 4608, |T| = 9, |Aut_B(P)| = 72, 313 representatives, 2593 ms, RSS 	 1768380 kB, stats rec(
+all := 0,
+calls := 601,
+checked := 0,
+lattice := 0,
+reps := 56748,
+soluble := 601 )
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 313 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 46080: 7508 ms (subgroups sw 2593, exact test 4911, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 131 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates:   3 conjugates under N_W(Aut_B(P)), 0 candidates so far
+#I  FS39_WQ5T: |A| = 46080: 2811 ms (subgroups sw 838, exact test 1857, conjugator 30, normalizer and transversal 55, 3 conjugates 30)
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 79 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 46080: 1601 ms (subgroups sw 585, exact test 1016, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 201 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 46080: 4292 ms (subgroups sw 1433, exact test 2859, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#DBG WQ3 call 605: |N_A(T)| = 4608, |T| = 9, |Aut_B(P)| = 72, 265 representatives, 2140 ms, RSS 	 1768380 kB, stats rec(
+all := 0,
+calls := 605,
+checked := 0,
+lattice := 0,
+reps := 57424,
+soluble := 605 )
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 265 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 46080: 6290 ms (subgroups sw 2141, exact test 4149, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#DBG WQ3 call 606: |N_A(T)| = 9216, |T| = 9, |Aut_B(P)| = 72, 283 representatives, 2211 ms, RSS 	 1768380 kB, stats rec(
+all := 0,
+calls := 606,
+checked := 0,
+lattice := 0,
+reps := 57707,
+soluble := 606 )
+#I  FS_BorelCompatibleCandidates: |A| = 92160, |N_A(T)| = 9216, 283 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 92160: 6210 ms (subgroups sw 2211, exact test 3999, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 92160, |N_A(T)| = 9216, 225 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 92160: 5025 ms (subgroups sw 1839, exact test 3186, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 92160, |N_A(T)| = 9216, 201 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 92160: 4746 ms (subgroups sw 1773, exact test 2972, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 92160, |N_A(T)| = 9216, 163 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 92160: 3611 ms (subgroups sw 1313, exact test 2298, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#DBG WQ3 call 610: |N_A(T)| = 9216, |T| = 9, |Aut_B(P)| = 72, 491 representatives, 4247 ms, RSS 	 1768380 kB, stats rec(
+all := 0,
+calls := 610,
+checked := 0,
+lattice := 0,
+reps := 58787,
+soluble := 610 )
+#I  FS_BorelCompatibleCandidates: |A| = 92160, |N_A(T)| = 9216, 491 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates:   3 conjugates under N_W(Aut_B(P)), 0 candidates so far
+#I  FS39_WQ5T: |A| = 92160: 11648 ms (subgroups sw 4247, exact test 7311, conjugator 30, normalizer and transversal 14, 3 conjugates 45)
+#I  FS_BorelCompatibleCandidates: |A| = 92160, |N_A(T)| = 9216, 167 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates:   3 conjugates under N_W(Aut_B(P)), 0 candidates so far
+#I  FS39_WQ5T: |A| = 92160: 3759 ms (subgroups sw 1248, exact test 2435, conjugator 30, normalizer and transversal 14, 3 conjugates 31)
+#I  FS_BorelCompatibleCandidates: |A| = 92160, |N_A(T)| = 9216, 155 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 92160: 3440 ms (subgroups sw 1182, exact test 2257, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 92160, |N_A(T)| = 9216, 183 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates:   3 conjugates under N_W(Aut_B(P)), 0 candidates so far
+#I  FS39_WQ5T: |A| = 92160: 4041 ms (subgroups sw 1338, exact test 2617, conjugator 43, normalizer and transversal 13, 3 conjugates 29)
+#I  FS_BorelCompatibleCandidates: |A| = 92160, |N_A(T)| = 9216, 205 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 92160: 5050 ms (subgroups sw 1749, exact test 3301, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#DBG WQ3 call 615: |N_A(T)| = 9216, |T| = 9, |Aut_B(P)| = 72, 345 representatives, 2757 ms, RSS 	 1768380 kB, stats rec(
+all := 0,
+calls := 615,
+checked := 0,
+lattice := 0,
+reps := 59842,
+soluble := 615 )
+#I  FS_BorelCompatibleCandidates: |A| = 92160, |N_A(T)| = 9216, 345 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 92160: 7961 ms (subgroups sw 2757, exact test 5204, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#DBG WQ3 call 616: |N_A(T)| = 9216, |T| = 9, |Aut_B(P)| = 72, 283 representatives, 2366 ms, RSS 	 1768380 kB, stats rec(
+all := 0,
+calls := 616,
+checked := 0,
+lattice := 0,
+reps := 60125,
+soluble := 616 )
+#I  FS_BorelCompatibleCandidates: |A| = 92160, |N_A(T)| = 9216, 283 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates:   1 conjugates under N_W(Aut_B(P)), 0 candidates so far
+#I  FS39_WQ5T: |A| = 92160: 6607 ms (subgroups sw 2367, exact test 4192, conjugator 33, normalizer and transversal 1, 1 conjugates 11)
+#I  FS_BorelCompatibleCandidates: |A| = 92160, |N_A(T)| = 9216, 167 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates:   3 conjugates under N_W(Aut_B(P)), 0 candidates so far
+#I  FS39_WQ5T: |A| = 92160: 3980 ms (subgroups sw 1567, exact test 2342, conjugator 28, normalizer and transversal 13, 3 conjugates 30)
+#I  FS_BorelCompatibleCandidates: |A| = 92160, |N_A(T)| = 9216, 239 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates:   3 conjugates under N_W(Aut_B(P)), 0 candidates so far
+#I  FS39_WQ5T: |A| = 92160: 4985 ms (subgroups sw 1533, exact test 3357, conjugator 30, normalizer and transversal 32, 3 conjugates 30)
+#DBG WQ3 call 619: |N_A(T)| = 9216, |T| = 9, |Aut_B(P)| = 72, 443 representatives, 3693 ms, RSS 	 1768380 kB, stats rec(
+all := 0,
+calls := 619,
+checked := 0,
+lattice := 0,
+reps := 60974,
+soluble := 619 )
+#I  FS_BorelCompatibleCandidates: |A| = 92160, |N_A(T)| = 9216, 443 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 92160: 10165 ms (subgroups sw 3694, exact test 6470, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 92160, |N_A(T)| = 9216, 215 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates:   3 conjugates under N_W(Aut_B(P)), 0 candidates so far
+#I  FS39_WQ5T: |A| = 92160: 4559 ms (subgroups sw 1444, exact test 3040, conjugator 30, normalizer and transversal 14, 3 conjugates 29)
+#DBG WQ3 call 621: |N_A(T)| = 18432, |T| = 9, |Aut_B(P)| = 72, 439 representatives, 3828 ms, RSS 	 1768380 kB, stats rec(
+all := 0,
+calls := 621,
+checked := 0,
+lattice := 0,
+reps := 61628,
+soluble := 621 )
+#I  FS_BorelCompatibleCandidates: |A| = 184320, |N_A(T)| = 18432, 439 subgroups of N_A(T) of order |Aut_B(P)| = 72, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates:   3 conjugates under N_W(Aut_B(P)), 0 candidates so far
+#I  FS39_WQ5T: |A| = 184320: 10225 ms (subgroups sw 3828, exact test 6318, conjugator 25, normalizer and transversal 21, 3 conjugates 33)
+#DBG BCC end: |P| = 729, 0 candidates, 532251 ms, RSS 	 1768380 kB, wquot2 rec(
+calls := 61628,
+exact := 61628,
+notapplicable := 0,
+notnormal := 0 ), wquot rec(
+applied := 61629,
+checked := 0,
+conj := 46,
+ms := 951043,
+notapplicable := 0,
+notconj := 61583 )
+#I    proto-essential of order 729: 0 compatible automizer candidates (maxenough = false)
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 5, 2, 6561 ], [ 729, "not maxenough" ], [ 729, "not maxenough" ], [ 729, "not maxenough" ] ], |[S, K]| = 6561; H of order 19683 of 19683 (501 ms)
+#I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 729, 729 ]
+#DBG BCC start: |P| = 6561, candidates closures (5), maxenough true, bound none, RSS 	 1768380 kB, wquot2 rec(
+calls := 61628,
+exact := 61628,
+notapplicable := 0,
+notnormal := 0 )
+#DBG maxenough: |P| = 6561, |T| = 243, |Aut_B(P)| = 3888, |W| = 918330048, 5 closures, RSS 	 1768380 kB
+#DBG   closure 2: |K| = 1944, |N_K(T)| = 486, |W : N_W(K)| = 729, meets Aut_B false (97 ms), RSS 	 1768380 kB
+#DBG   closure 3: |K| = 1944, |N_K(T)| = 486, |W : N_W(K)| = 2187, meets Aut_B true (116 ms), RSS 	 1768380 kB
+#DBG   closure 4: |K| = 1944, |N_K(T)| = 486, |W : N_W(K)| = 6561, meets Aut_B false (128 ms), RSS 	 1768380 kB
+#DBG   closure 5: |K| = 15552, |N_K(T)| = 972, |W : N_W(K)| = 19683, meets Aut_B false (133 ms), RSS 	 1768380 kB
+#DBG maxenough: 2 of 5 closures kept (the others meet Aut_B(P) in no W-conjugate of N_K(T))
+#I  FS_MaxenoughClosureCandidates: 2 closures, 1 candidates with N_A(T) = Aut_B(P)
+#DBG maxenough result: false fail, 42 ms, RSS 	 1768380 kB
+#DBG BCC end: |P| = 6561, 1 candidates, 588 ms, RSS 	 1768380 kB, wquot2 rec(
+calls := 61628,
+exact := 61628,
+notapplicable := 0,
+notnormal := 0 ), wquot rec(
+applied := 61630,
+checked := 0,
+conj := 47,
+ms := 951050,
+notapplicable := 0,
+notconj := 61583 )
+#I    proto-essential of order 6561: 1 compatible automizer candidates (maxenough = true)
+#DBG BCC start: |P| = 729, candidates list (311), maxenough false, bound none, RSS 	 1768380 kB, wquot2 rec(
+calls := 61628,
+exact := 61628,
+notapplicable := 0,
+notnormal := 0 )
+#I  FS_BorelCompatibleCandidates: |A| = 1440, |N_A(T)| = 144, 1 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 1440: 29 ms (subgroups sw 10, exact test 19, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 1440, |N_A(T)| = 144, 1 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 1440: 27 ms (subgroups sw 11, exact test 16, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 1440, |N_A(T)| = 144, 1 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 1440: 23 ms (subgroups sw 8, exact test 15, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 1440, |N_A(T)| = 144, 1 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 1440: 40 ms (subgroups sw 9, exact test 31, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 1440, |N_A(T)| = 144, 1 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 1440: 27 ms (subgroups sw 12, exact test 15, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 1440, |N_A(T)| = 144, 1 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 1440: 27 ms (subgroups sw 12, exact test 15, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 1440, |N_A(T)| = 144, 1 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 1440: 23 ms (subgroups sw 8, exact test 15, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 1440, |N_A(T)| = 144, 1 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 1440: 22 ms (subgroups sw 8, exact test 14, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 2880, |N_A(T)| = 288, 7 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 2880: 158 ms (subgroups sw 32, exact test 125, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 2880, |N_A(T)| = 288, 7 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 2880: 143 ms (subgroups sw 23, exact test 119, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 2880, |N_A(T)| = 288, 3 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 2880: 68 ms (subgroups sw 22, exact test 46, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 2880, |N_A(T)| = 288, 3 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 2880: 86 ms (subgroups sw 25, exact test 61, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 2880, |N_A(T)| = 288, 3 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 2880: 66 ms (subgroups sw 23, exact test 43, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 2880, |N_A(T)| = 288, 7 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 2880: 153 ms (subgroups sw 25, exact test 128, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 2880, |N_A(T)| = 288, 7 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 2880: 173 ms (subgroups sw 34, exact test 139, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 2880, |N_A(T)| = 288, 7 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 2880: 163 ms (subgroups sw 37, exact test 126, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 2880, |N_A(T)| = 288, 3 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 2880: 89 ms (subgroups sw 24, exact test 65, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 2880, |N_A(T)| = 288, 3 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 2880: 73 ms (subgroups sw 25, exact test 48, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 2880, |N_A(T)| = 288, 3 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 2880: 90 ms (subgroups sw 43, exact test 47, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 2880, |N_A(T)| = 288, 7 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 2880: 153 ms (subgroups sw 27, exact test 126, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 2880, |N_A(T)| = 288, 7 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 2880: 140 ms (subgroups sw 24, exact test 116, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 2880, |N_A(T)| = 288, 3 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 2880: 79 ms (subgroups sw 22, exact test 56, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 2880, |N_A(T)| = 288, 7 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 2880: 155 ms (subgroups sw 37, exact test 118, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 2880, |N_A(T)| = 288, 7 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 2880: 152 ms (subgroups sw 33, exact test 119, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 2880, |N_A(T)| = 288, 3 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 2880: 80 ms (subgroups sw 36, exact test 44, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 2880, |N_A(T)| = 288, 7 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 2880: 150 ms (subgroups sw 27, exact test 123, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 2880, |N_A(T)| = 288, 7 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 2880: 150 ms (subgroups sw 32, exact test 118, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 2880, |N_A(T)| = 288, 3 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 2880: 78 ms (subgroups sw 23, exact test 55, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 2880, |N_A(T)| = 288, 7 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 2880: 154 ms (subgroups sw 36, exact test 118, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 2880, |N_A(T)| = 288, 7 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 2880: 163 ms (subgroups sw 45, exact test 118, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 2880, |N_A(T)| = 288, 7 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 2880: 152 ms (subgroups sw 35, exact test 117, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 2880, |N_A(T)| = 288, 7 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 2880: 147 ms (subgroups sw 22, exact test 125, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 2880, |N_A(T)| = 288, 7 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 2880: 164 ms (subgroups sw 45, exact test 119, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 2880, |N_A(T)| = 288, 3 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 2880: 89 ms (subgroups sw 33, exact test 55, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 2880, |N_A(T)| = 288, 3 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 2880: 75 ms (subgroups sw 24, exact test 51, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 7 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 5760: 169 ms (subgroups sw 50, exact test 119, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 5 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 5760: 128 ms (subgroups sw 45, exact test 83, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 15 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 5760: 335 ms (subgroups sw 93, exact test 242, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 5 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 5760: 131 ms (subgroups sw 55, exact test 76, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 11 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 5760: 280 ms (subgroups sw 83, exact test 197, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 15 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 5760: 673 ms (subgroups sw 111, exact test 562, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 15 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 5760: 345 ms (subgroups sw 88, exact test 257, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 43 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 5760: 919 ms (subgroups sw 171, exact test 748, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 11 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 5760: 231 ms (subgroups sw 74, exact test 156, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 7 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 5760: 179 ms (subgroups sw 46, exact test 133, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 7 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 5760: 149 ms (subgroups sw 48, exact test 101, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 43 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 5760: 826 ms (subgroups sw 158, exact test 668, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 7 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 5760: 180 ms (subgroups sw 47, exact test 132, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 15 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 5760: 325 ms (subgroups sw 77, exact test 248, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 15 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 5760: 326 ms (subgroups sw 78, exact test 248, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 15 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 5760: 360 ms (subgroups sw 107, exact test 253, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 11 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 5760: 256 ms (subgroups sw 78, exact test 178, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 11 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 5760: 256 ms (subgroups sw 73, exact test 183, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 19 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 5760: 417 ms (subgroups sw 93, exact test 324, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 19 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 5760: 417 ms (subgroups sw 88, exact test 328, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 7 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 5760: 146 ms (subgroups sw 50, exact test 96, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 19 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 5760: 449 ms (subgroups sw 120, exact test 329, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 11 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 5760: 264 ms (subgroups sw 80, exact test 184, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 11 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 5760: 255 ms (subgroups sw 77, exact test 178, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 19 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 5760: 414 ms (subgroups sw 117, exact test 297, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 7 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 5760: 144 ms (subgroups sw 43, exact test 100, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 15 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 5760: 291 ms (subgroups sw 72, exact test 218, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 19 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 5760: 412 ms (subgroups sw 102, exact test 310, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 11 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 5760: 265 ms (subgroups sw 86, exact test 179, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 19 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 5760: 424 ms (subgroups sw 102, exact test 322, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 15 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 5760: 390 ms (subgroups sw 111, exact test 279, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 43 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 5760: 988 ms (subgroups sw 201, exact test 787, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 43 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 5760: 960 ms (subgroups sw 188, exact test 772, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 15 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 5760: 367 ms (subgroups sw 107, exact test 260, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 19 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 5760: 466 ms (subgroups sw 140, exact test 326, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 7 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 5760: 459 ms (subgroups sw 64, exact test 395, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 43 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 5760: 902 ms (subgroups sw 165, exact test 737, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 43 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 5760: 807 ms (subgroups sw 121, exact test 686, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 19 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 5760: 459 ms (subgroups sw 99, exact test 360, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 11 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 5760: 235 ms (subgroups sw 74, exact test 161, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 19 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 5760: 481 ms (subgroups sw 155, exact test 326, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 19 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 5760: 453 ms (subgroups sw 115, exact test 338, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 15 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 5760: 321 ms (subgroups sw 77, exact test 244, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 7 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 5760: 181 ms (subgroups sw 48, exact test 133, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#DBG WQ3 call 701: |N_A(T)| = 576, |T| = 9, |Aut_B(P)| = 144, 19 representatives, 91 ms, RSS 	 1768380 kB, stats rec(
+all := 0,
+calls := 701,
+checked := 0,
+lattice := 0,
+reps := 62552,
+soluble := 701 )
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 19 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 5760: 382 ms (subgroups sw 91, exact test 291, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 43 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 5760: 875 ms (subgroups sw 187, exact test 688, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 19 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 5760: 446 ms (subgroups sw 134, exact test 312, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 15 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 5760: 304 ms (subgroups sw 76, exact test 228, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 15 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 5760: 339 ms (subgroups sw 102, exact test 237, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 43 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 5760: 916 ms (subgroups sw 190, exact test 726, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 11 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 5760: 271 ms (subgroups sw 74, exact test 197, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 19 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 5760: 429 ms (subgroups sw 98, exact test 331, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 15 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 5760: 351 ms (subgroups sw 106, exact test 245, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 7 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 5760: 167 ms (subgroups sw 50, exact test 117, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 19 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 5760: 426 ms (subgroups sw 110, exact test 316, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 11 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 5760: 282 ms (subgroups sw 93, exact test 189, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 19 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 5760: 398 ms (subgroups sw 123, exact test 275, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 19 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 5760: 418 ms (subgroups sw 104, exact test 314, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 11 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 5760: 263 ms (subgroups sw 78, exact test 185, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 5760, |N_A(T)| = 576, 11 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 5760: 253 ms (subgroups sw 78, exact test 175, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 107 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 2643 ms (subgroups sw 935, exact test 1708, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 283 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 5365 ms (subgroups sw 1135, exact test 4230, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 107 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 2509 ms (subgroups sw 635, exact test 1874, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 59 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 1438 ms (subgroups sw 389, exact test 1049, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 31 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 721 ms (subgroups sw 217, exact test 504, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 107 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 2465 ms (subgroups sw 831, exact test 1633, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 83 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 1818 ms (subgroups sw 438, exact test 1379, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 59 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 1397 ms (subgroups sw 397, exact test 1000, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 31 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 640 ms (subgroups sw 163, exact test 476, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 107 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 2366 ms (subgroups sw 557, exact test 1808, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 31 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 748 ms (subgroups sw 209, exact test 539, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 43 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 952 ms (subgroups sw 227, exact test 725, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 31 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 681 ms (subgroups sw 223, exact test 458, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 59 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 1457 ms (subgroups sw 369, exact test 1088, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 59 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 1767 ms (subgroups sw 711, exact test 1056, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 31 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 754 ms (subgroups sw 267, exact test 486, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 31 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 734 ms (subgroups sw 221, exact test 513, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 85 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 1930 ms (subgroups sw 571, exact test 1359, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 31 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 674 ms (subgroups sw 228, exact test 446, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 31 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 621 ms (subgroups sw 183, exact test 438, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 22 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 449 ms (subgroups sw 150, exact test 299, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 22 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 431 ms (subgroups sw 125, exact test 306, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 20 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 401 ms (subgroups sw 122, exact test 279, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 22 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 443 ms (subgroups sw 155, exact test 287, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 22 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 459 ms (subgroups sw 155, exact test 303, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 53 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 1069 ms (subgroups sw 250, exact test 819, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 41 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 922 ms (subgroups sw 268, exact test 654, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 81 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 2030 ms (subgroups sw 432, exact test 1598, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 49 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 907 ms (subgroups sw 247, exact test 660, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 22 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 545 ms (subgroups sw 204, exact test 341, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 45 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 868 ms (subgroups sw 147, exact test 721, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 33 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 714 ms (subgroups sw 182, exact test 532, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 107 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 2259 ms (subgroups sw 521, exact test 1738, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 107 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 2456 ms (subgroups sw 682, exact test 1774, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 31 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 766 ms (subgroups sw 214, exact test 552, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 39 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 874 ms (subgroups sw 231, exact test 642, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 51 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 1157 ms (subgroups sw 333, exact test 824, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 51 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 1413 ms (subgroups sw 356, exact test 1057, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 39 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 887 ms (subgroups sw 232, exact test 655, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 81 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 1623 ms (subgroups sw 365, exact test 1258, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 81 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 1545 ms (subgroups sw 401, exact test 1144, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 81 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 1698 ms (subgroups sw 398, exact test 1300, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 43 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 975 ms (subgroups sw 227, exact test 747, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 43 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 1021 ms (subgroups sw 303, exact test 717, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 59 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 1362 ms (subgroups sw 356, exact test 1005, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 39 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 895 ms (subgroups sw 235, exact test 660, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 39 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 898 ms (subgroups sw 238, exact test 660, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 59 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 1624 ms (subgroups sw 381, exact test 1242, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 43 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 894 ms (subgroups sw 206, exact test 688, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 41 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 899 ms (subgroups sw 259, exact test 640, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 61 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 1421 ms (subgroups sw 490, exact test 931, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 43 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 933 ms (subgroups sw 230, exact test 703, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 33 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 808 ms (subgroups sw 234, exact test 574, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 37 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 833 ms (subgroups sw 220, exact test 613, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 25 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 585 ms (subgroups sw 186, exact test 399, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 49 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 1084 ms (subgroups sw 273, exact test 811, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 81 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 1813 ms (subgroups sw 437, exact test 1376, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 115 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 2601 ms (subgroups sw 543, exact test 2058, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 31 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 713 ms (subgroups sw 186, exact test 527, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 25 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 574 ms (subgroups sw 161, exact test 413, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 39 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 903 ms (subgroups sw 199, exact test 704, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 39 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 860 ms (subgroups sw 218, exact test 642, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 43 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 827 ms (subgroups sw 133, exact test 693, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 59 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 1191 ms (subgroups sw 306, exact test 885, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 43 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 905 ms (subgroups sw 184, exact test 721, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 59 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 1395 ms (subgroups sw 390, exact test 1005, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 31 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates: |N_W(Aut_B(P))| = 1152
+#I  FS_BorelCompatibleCandidates:   1 conjugates under N_W(Aut_B(P)), 0 candidates so far
+#I  FS39_WQ5T: |A| = 11520: 919 ms (subgroups sw 214, exact test 544, conjugator 59, normalizer and transversal 2, 1 conjugates 7)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 31 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 738 ms (subgroups sw 213, exact test 525, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 22 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 523 ms (subgroups sw 171, exact test 352, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 22 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 518 ms (subgroups sw 163, exact test 354, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 31 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 749 ms (subgroups sw 205, exact test 544, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 31 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 747 ms (subgroups sw 192, exact test 555, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 107 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 2619 ms (subgroups sw 914, exact test 1705, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 31 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 660 ms (subgroups sw 171, exact test 489, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 59 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 1558 ms (subgroups sw 347, exact test 1211, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 107 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 2244 ms (subgroups sw 592, exact test 1652, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 43 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 893 ms (subgroups sw 195, exact test 698, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 31 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 771 ms (subgroups sw 237, exact test 534, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 20 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 476 ms (subgroups sw 166, exact test 310, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 11520, |N_A(T)| = 1152, 22 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 11520: 547 ms (subgroups sw 211, exact test 336, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 189 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 4543 ms (subgroups sw 1238, exact test 3304, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 193 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 4508 ms (subgroups sw 1353, exact test 3155, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 275 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 6154 ms (subgroups sw 1687, exact test 4467, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 81 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 2064 ms (subgroups sw 715, exact test 1349, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#DBG WQ3 call 801: |N_A(T)| = 2304, |T| = 9, |Aut_B(P)| = 144, 141 representatives, 447 ms, RSS 	 1768380 kB, stats rec(
+all := 0,
+calls := 801,
+checked := 0,
+lattice := 0,
+reps := 67950,
+soluble := 801 )
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 141 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 2675 ms (subgroups sw 447, exact test 2227, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 157 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 3348 ms (subgroups sw 880, exact test 2468, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 55 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 1178 ms (subgroups sw 349, exact test 829, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 77 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 1696 ms (subgroups sw 475, exact test 1221, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 113 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 2951 ms (subgroups sw 875, exact test 2076, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#DBG WQ3 call 806: |N_A(T)| = 2304, |T| = 9, |Aut_B(P)| = 144, 487 representatives, 2760 ms, RSS 	 1768380 kB, stats rec(
+all := 0,
+calls := 806,
+checked := 0,
+lattice := 0,
+reps := 68839,
+soluble := 806 )
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 487 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 10360 ms (subgroups sw 2760, exact test 7598, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 155 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 3735 ms (subgroups sw 1277, exact test 2458, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 77 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 1700 ms (subgroups sw 443, exact test 1257, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 125 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 2568 ms (subgroups sw 817, exact test 1751, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 83 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 1646 ms (subgroups sw 415, exact test 1231, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 71 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 1568 ms (subgroups sw 458, exact test 1110, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 61 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 1413 ms (subgroups sw 437, exact test 976, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 61 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 1470 ms (subgroups sw 393, exact test 1077, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 51 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 1416 ms (subgroups sw 658, exact test 758, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 97 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 2207 ms (subgroups sw 723, exact test 1484, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 157 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 3379 ms (subgroups sw 972, exact test 2407, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 109 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 2377 ms (subgroups sw 572, exact test 1805, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 63 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 1463 ms (subgroups sw 479, exact test 984, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 125 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 3144 ms (subgroups sw 883, exact test 2261, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 73 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 1411 ms (subgroups sw 385, exact test 1026, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 51 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 1117 ms (subgroups sw 310, exact test 806, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 101 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 2174 ms (subgroups sw 526, exact test 1648, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 275 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 5975 ms (subgroups sw 1679, exact test 4295, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 101 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 2392 ms (subgroups sw 825, exact test 1567, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 189 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 4072 ms (subgroups sw 1132, exact test 2940, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 61 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 1358 ms (subgroups sw 387, exact test 971, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 109 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 2461 ms (subgroups sw 757, exact test 1703, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 213 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 4805 ms (subgroups sw 1247, exact test 3556, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 81 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 1721 ms (subgroups sw 448, exact test 1273, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 87 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 1807 ms (subgroups sw 533, exact test 1274, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 115 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 2600 ms (subgroups sw 789, exact test 1811, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 155 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 3400 ms (subgroups sw 944, exact test 2456, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 155 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 3494 ms (subgroups sw 1221, exact test 2273, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 147 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 2952 ms (subgroups sw 548, exact test 2404, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 129 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 2866 ms (subgroups sw 883, exact test 1982, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 155 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 3226 ms (subgroups sw 841, exact test 2385, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 279 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 6319 ms (subgroups sw 1945, exact test 4374, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 155 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 3407 ms (subgroups sw 934, exact test 2473, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 155 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 3560 ms (subgroups sw 842, exact test 2718, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 155 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates:   1 conjugates under N_W(Aut_B(P)), 0 candidates so far
+#I  FS39_WQ5T: |A| = 23040: 3543 ms (subgroups sw 885, exact test 2566, conjugator 82, normalizer and transversal 1, 1 conjugates 9)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 155 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 3387 ms (subgroups sw 874, exact test 2513, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 147 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 3365 ms (subgroups sw 963, exact test 2401, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 61 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 1550 ms (subgroups sw 375, exact test 1175, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 71 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 1363 ms (subgroups sw 330, exact test 1033, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 107 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 2103 ms (subgroups sw 551, exact test 1551, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 117 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 2482 ms (subgroups sw 662, exact test 1820, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 71 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 1465 ms (subgroups sw 414, exact test 1051, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#DBG WQ3 call 848: |N_A(T)| = 2304, |T| = 9, |Aut_B(P)| = 144, 355 representatives, 2217 ms, RSS 	 1768380 kB, stats rec(
+all := 0,
+calls := 848,
+checked := 0,
+lattice := 0,
+reps := 74099,
+soluble := 848 )
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 355 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 8134 ms (subgroups sw 2217, exact test 5917, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 71 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 1580 ms (subgroups sw 420, exact test 1160, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 107 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 2190 ms (subgroups sw 570, exact test 1620, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 61 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 1340 ms (subgroups sw 354, exact test 986, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 155 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates:   1 conjugates under N_W(Aut_B(P)), 0 candidates so far
+#I  FS_BorelCompatibleCandidates:   1 conjugates under N_W(Aut_B(P)), 0 candidates so far
+#I  FS39_WQ5T: |A| = 23040: 3827 ms (subgroups sw 952, exact test 2728, conjugator 128, normalizer and transversal 3, 2 conjugates 16)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 147 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 3643 ms (subgroups sw 1260, exact test 2383, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 79 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 1750 ms (subgroups sw 489, exact test 1261, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 155 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 3319 ms (subgroups sw 903, exact test 2414, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 107 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 1966 ms (subgroups sw 365, exact test 1600, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 94 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 2086 ms (subgroups sw 615, exact test 1471, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 94 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 2434 ms (subgroups sw 961, exact test 1472, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 94 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 1998 ms (subgroups sw 588, exact test 1410, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 94 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 2070 ms (subgroups sw 610, exact test 1460, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 115 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 2555 ms (subgroups sw 767, exact test 1788, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#DBG WQ3 call 862: |N_A(T)| = 2304, |T| = 9, |Aut_B(P)| = 144, 643 representatives, 4399 ms, RSS 	 1768380 kB, stats rec(
+all := 0,
+calls := 862,
+checked := 0,
+lattice := 0,
+reps := 76115,
+soluble := 862 )
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 643 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 13859 ms (subgroups sw 4399, exact test 9460, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 155 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 3799 ms (subgroups sw 953, exact test 2845, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 227 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 4455 ms (subgroups sw 1061, exact test 3394, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 113 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 2334 ms (subgroups sw 617, exact test 1716, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 155 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates:   1 conjugates under N_W(Aut_B(P)), 0 candidates so far
+#I  FS39_WQ5T: |A| = 23040: 3483 ms (subgroups sw 954, exact test 2466, conjugator 45, normalizer and transversal 10, 1 conjugates 7)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 71 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 1848 ms (subgroups sw 435, exact test 1413, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 23040, |N_A(T)| = 2304, 71 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 23040: 1488 ms (subgroups sw 375, exact test 1112, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 253 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 46080: 5714 ms (subgroups sw 1664, exact test 4050, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 129 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 46080: 2959 ms (subgroups sw 820, exact test 2139, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#DBG WQ3 call 871: |N_A(T)| = 4608, |T| = 9, |Aut_B(P)| = 144, 803 representatives, 5538 ms, RSS 	 1768380 kB, stats rec(
+all := 0,
+calls := 871,
+checked := 0,
+lattice := 0,
+reps := 78092,
+soluble := 871 )
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 803 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates:   1 conjugates under N_W(Aut_B(P)), 0 candidates so far
+#I  FS_BorelCompatibleCandidates:   1 conjugates under N_W(Aut_B(P)), 0 candidates so far
+#I  FS39_WQ5T: |A| = 46080: 18821 ms (subgroups sw 5538, exact test 13152, conjugator 110, normalizer and transversal 2, 2 conjugates 16)
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 203 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 46080: 4241 ms (subgroups sw 1143, exact test 3098, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 149 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 46080: 3660 ms (subgroups sw 1258, exact test 2402, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 147 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 46080: 3872 ms (subgroups sw 1219, exact test 2653, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 167 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 46080: 3659 ms (subgroups sw 1256, exact test 2402, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 189 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 46080: 4191 ms (subgroups sw 1140, exact test 3050, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 101 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 46080: 2357 ms (subgroups sw 629, exact test 1728, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 183 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 46080: 4516 ms (subgroups sw 1615, exact test 2900, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 239 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 46080: 5392 ms (subgroups sw 1725, exact test 3667, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 215 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 46080: 4816 ms (subgroups sw 1237, exact test 3579, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#DBG WQ3 call 881: |N_A(T)| = 4608, |T| = 9, |Aut_B(P)| = 144, 221 representatives, 2202 ms, RSS 	 1768380 kB, stats rec(
+all := 0,
+calls := 881,
+checked := 0,
+lattice := 0,
+reps := 79906,
+soluble := 881 )
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 221 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 46080: 5783 ms (subgroups sw 2202, exact test 3581, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#DBG WQ3 call 882: |N_A(T)| = 4608, |T| = 9, |Aut_B(P)| = 144, 285 representatives, 2334 ms, RSS 	 1768380 kB, stats rec(
+all := 0,
+calls := 882,
+checked := 0,
+lattice := 0,
+reps := 80191,
+soluble := 882 )
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 285 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 46080: 6916 ms (subgroups sw 2334, exact test 4581, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#DBG WQ3 call 883: |N_A(T)| = 4608, |T| = 9, |Aut_B(P)| = 144, 357 representatives, 2820 ms, RSS 	 1768380 kB, stats rec(
+all := 0,
+calls := 883,
+checked := 0,
+lattice := 0,
+reps := 80548,
+soluble := 883 )
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 357 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 46080: 8332 ms (subgroups sw 2820, exact test 5512, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#DBG WQ3 call 884: |N_A(T)| = 4608, |T| = 9, |Aut_B(P)| = 144, 497 representatives, 3420 ms, RSS 	 1768380 kB, stats rec(
+all := 0,
+calls := 884,
+checked := 0,
+lattice := 0,
+reps := 81045,
+soluble := 884 )
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 497 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 46080: 11055 ms (subgroups sw 3421, exact test 7633, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 255 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates:   1 conjugates under N_W(Aut_B(P)), 0 candidates so far
+#I  FS_BorelCompatibleCandidates:   1 conjugates under N_W(Aut_B(P)), 0 candidates so far
+#I  FS39_WQ5T: |A| = 46080: 5605 ms (subgroups sw 1343, exact test 4117, conjugator 123, normalizer and transversal 2, 2 conjugates 19)
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 287 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 46080: 6027 ms (subgroups sw 1473, exact test 4554, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#DBG WQ3 call 887: |N_A(T)| = 4608, |T| = 9, |Aut_B(P)| = 144, 345 representatives, 2349 ms, RSS 	 1768380 kB, stats rec(
+all := 0,
+calls := 887,
+checked := 0,
+lattice := 0,
+reps := 81932,
+soluble := 887 )
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 345 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 46080: 8209 ms (subgroups sw 2350, exact test 5859, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 161 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 46080: 3987 ms (subgroups sw 1362, exact test 2625, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 167 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 46080: 3897 ms (subgroups sw 1175, exact test 2722, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 211 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 46080: 4788 ms (subgroups sw 1419, exact test 3368, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 211 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 46080: 5023 ms (subgroups sw 1320, exact test 3702, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 119 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 46080: 2681 ms (subgroups sw 834, exact test 1847, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 169 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 46080: 3936 ms (subgroups sw 1219, exact test 2717, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 349 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 46080: 7793 ms (subgroups sw 1942, exact test 5851, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 277 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 46080: 6043 ms (subgroups sw 1604, exact test 4438, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 355 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 46080: 7995 ms (subgroups sw 1738, exact test 6257, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#DBG WQ3 call 897: |N_A(T)| = 4608, |T| = 9, |Aut_B(P)| = 144, 355 representatives, 2315 ms, RSS 	 1768380 kB, stats rec(
+all := 0,
+calls := 897,
+checked := 0,
+lattice := 0,
+reps := 84306,
+soluble := 897 )
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 355 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 46080: 7915 ms (subgroups sw 2316, exact test 5598, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 183 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 46080: 4236 ms (subgroups sw 1359, exact test 2877, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 355 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 46080: 7657 ms (subgroups sw 1600, exact test 6057, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 249 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 46080: 6133 ms (subgroups sw 1968, exact test 4165, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#DBG WQ3 call 901: |N_A(T)| = 4608, |T| = 9, |Aut_B(P)| = 144, 119 representatives, 861 ms, RSS 	 1768380 kB, stats rec(
+all := 0,
+calls := 901,
+checked := 0,
+lattice := 0,
+reps := 85212,
+soluble := 901 )
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 119 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 46080: 2740 ms (subgroups sw 862, exact test 1878, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 229 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 46080: 5103 ms (subgroups sw 1467, exact test 3636, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 111 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 46080: 2683 ms (subgroups sw 866, exact test 1816, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 149 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 46080: 3466 ms (subgroups sw 1187, exact test 2279, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 197 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 46080: 3919 ms (subgroups sw 1299, exact test 2620, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#DBG WQ3 call 906: |N_A(T)| = 4608, |T| = 9, |Aut_B(P)| = 144, 1017 representatives, 7721 ms, RSS 	 1768380 kB, stats rec(
+all := 0,
+calls := 906,
+checked := 0,
+lattice := 0,
+reps := 86915,
+soluble := 906 )
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 1017 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 46080: 24282 ms (subgroups sw 7721, exact test 16561, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 213 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 46080: 5296 ms (subgroups sw 1580, exact test 3715, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 177 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 46080: 4102 ms (subgroups sw 987, exact test 3115, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 243 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 46080: 5342 ms (subgroups sw 1515, exact test 3826, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#DBG WQ3 call 910: |N_A(T)| = 4608, |T| = 9, |Aut_B(P)| = 144, 553 representatives, 4442 ms, RSS 	 1768380 kB, stats rec(
+all := 0,
+calls := 910,
+checked := 0,
+lattice := 0,
+reps := 88101,
+soluble := 910 )
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 553 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 46080: 12564 ms (subgroups sw 4442, exact test 8121, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#DBG WQ3 call 911: |N_A(T)| = 4608, |T| = 9, |Aut_B(P)| = 144, 577 representatives, 4137 ms, RSS 	 1768380 kB, stats rec(
+all := 0,
+calls := 911,
+checked := 0,
+lattice := 0,
+reps := 88678,
+soluble := 911 )
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 577 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 46080: 12883 ms (subgroups sw 4137, exact test 8744, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 211 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 46080: 4750 ms (subgroups sw 1407, exact test 3343, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 119 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 46080: 2856 ms (subgroups sw 852, exact test 2004, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#DBG WQ3 call 914: |N_A(T)| = 4608, |T| = 9, |Aut_B(P)| = 144, 401 representatives, 3442 ms, RSS 	 1768380 kB, stats rec(
+all := 0,
+calls := 914,
+checked := 0,
+lattice := 0,
+reps := 89409,
+soluble := 914 )
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 401 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 46080: 9880 ms (subgroups sw 3442, exact test 6437, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#DBG WQ3 call 915: |N_A(T)| = 4608, |T| = 9, |Aut_B(P)| = 144, 465 representatives, 3274 ms, RSS 	 1768380 kB, stats rec(
+all := 0,
+calls := 915,
+checked := 0,
+lattice := 0,
+reps := 89874,
+soluble := 915 )
+#I  FS_BorelCompatibleCandidates: |A| = 46080, |N_A(T)| = 4608, 465 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates:   1 conjugates under N_W(Aut_B(P)), 0 candidates so far
+#I  FS39_WQ5T: |A| = 46080: 10962 ms (subgroups sw 3274, exact test 7622, conjugator 53, normalizer and transversal 1, 1 conjugates 10)
+#DBG WQ3 call 916: |N_A(T)| = 9216, |T| = 9, |Aut_B(P)| = 144, 571 representatives, 4793 ms, RSS 	 1768380 kB, stats rec(
+all := 0,
+calls := 916,
+checked := 0,
+lattice := 0,
+reps := 90445,
+soluble := 916 )
+#I  FS_BorelCompatibleCandidates: |A| = 92160, |N_A(T)| = 9216, 571 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 92160: 13751 ms (subgroups sw 4794, exact test 8957, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#DBG WQ3 call 917: |N_A(T)| = 9216, |T| = 9, |Aut_B(P)| = 144, 423 representatives, 3330 ms, RSS 	 1768380 kB, stats rec(
+all := 0,
+calls := 917,
+checked := 0,
+lattice := 0,
+reps := 90868,
+soluble := 917 )
+#I  FS_BorelCompatibleCandidates: |A| = 92160, |N_A(T)| = 9216, 423 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 92160: 10542 ms (subgroups sw 3331, exact test 7210, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#DBG WQ3 call 918: |N_A(T)| = 9216, |T| = 9, |Aut_B(P)| = 144, 427 representatives, 3212 ms, RSS 	 1768380 kB, stats rec(
+all := 0,
+calls := 918,
+checked := 0,
+lattice := 0,
+reps := 91295,
+soluble := 918 )
+#I  FS_BorelCompatibleCandidates: |A| = 92160, |N_A(T)| = 9216, 427 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 92160: 10287 ms (subgroups sw 3212, exact test 7074, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#DBG WQ3 call 919: |N_A(T)| = 9216, |T| = 9, |Aut_B(P)| = 144, 323 representatives, 3056 ms, RSS 	 1768380 kB, stats rec(
+all := 0,
+calls := 919,
+checked := 0,
+lattice := 0,
+reps := 91618,
+soluble := 919 )
+#I  FS_BorelCompatibleCandidates: |A| = 92160, |N_A(T)| = 9216, 323 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 92160: 8249 ms (subgroups sw 3056, exact test 5192, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#DBG WQ3 call 920: |N_A(T)| = 9216, |T| = 9, |Aut_B(P)| = 144, 1165 representatives, 8683 ms, RSS 	 1768380 kB, stats rec(
+all := 0,
+calls := 920,
+checked := 0,
+lattice := 0,
+reps := 92783,
+soluble := 920 )
+#I  FS_BorelCompatibleCandidates: |A| = 92160, |N_A(T)| = 9216, 1165 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates:   1 conjugates under N_W(Aut_B(P)), 0 candidates so far
+#I  FS_BorelCompatibleCandidates:   1 conjugates under N_W(Aut_B(P)), 0 candidates so far
+#I  FS39_WQ5T: |A| = 92160: 27572 ms (subgroups sw 8684, exact test 18746, conjugator 116, normalizer and transversal 2, 2 conjugates 24)
+#DBG WQ3 call 921: |N_A(T)| = 9216, |T| = 9, |Aut_B(P)| = 144, 305 representatives, 2015 ms, RSS 	 1768380 kB, stats rec(
+all := 0,
+calls := 921,
+checked := 0,
+lattice := 0,
+reps := 93088,
+soluble := 921 )
+#I  FS_BorelCompatibleCandidates: |A| = 92160, |N_A(T)| = 9216, 305 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 92160: 6530 ms (subgroups sw 2016, exact test 4513, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#DBG WQ3 call 922: |N_A(T)| = 9216, |T| = 9, |Aut_B(P)| = 144, 287 representatives, 2371 ms, RSS 	 1768380 kB, stats rec(
+all := 0,
+calls := 922,
+checked := 0,
+lattice := 0,
+reps := 93375,
+soluble := 922 )
+#I  FS_BorelCompatibleCandidates: |A| = 92160, |N_A(T)| = 9216, 287 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates:   1 conjugates under N_W(Aut_B(P)), 0 candidates so far
+#I  FS39_WQ5T: |A| = 92160: 6838 ms (subgroups sw 2371, exact test 4400, conjugator 54, normalizer and transversal 1, 1 conjugates 11)
+#DBG WQ3 call 923: |N_A(T)| = 9216, |T| = 9, |Aut_B(P)| = 144, 323 representatives, 2159 ms, RSS 	 1768380 kB, stats rec(
+all := 0,
+calls := 923,
+checked := 0,
+lattice := 0,
+reps := 93698,
+soluble := 923 )
+#I  FS_BorelCompatibleCandidates: |A| = 92160, |N_A(T)| = 9216, 323 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 92160: 7389 ms (subgroups sw 2159, exact test 5230, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#DBG WQ3 call 924: |N_A(T)| = 9216, |T| = 9, |Aut_B(P)| = 144, 423 representatives, 3607 ms, RSS 	 1768380 kB, stats rec(
+all := 0,
+calls := 924,
+checked := 0,
+lattice := 0,
+reps := 94121,
+soluble := 924 )
+#I  FS_BorelCompatibleCandidates: |A| = 92160, |N_A(T)| = 9216, 423 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS_BorelCompatibleCandidates:   1 conjugates under N_W(Aut_B(P)), 0 candidates so far
+#I  FS39_WQ5T: |A| = 92160: 10383 ms (subgroups sw 3607, exact test 6679, conjugator 84, normalizer and transversal 1, 1 conjugates 11)
+#DBG WQ3 call 925: |N_A(T)| = 9216, |T| = 9, |Aut_B(P)| = 144, 675 representatives, 5196 ms, RSS 	 1768380 kB, stats rec(
+all := 0,
+calls := 925,
+checked := 0,
+lattice := 0,
+reps := 94796,
+soluble := 925 )
+#I  FS_BorelCompatibleCandidates: |A| = 92160, |N_A(T)| = 9216, 675 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
+#I  FS39_WQ5T: |A| = 92160: 16151 ms (subgroups sw 5196, exact test 10952, conjugator 0, normalizer and transversal 0, 0 conjugates 0)
+#DBG WQ3 call 926: |N_A(T)| = 9216, |T| = 9, |Aut_B(P)| = 144, 621 representatives, 5263 ms, RSS 	 1768380 kB, stats rec(
+all := 0,
+calls := 926,
+checked := 0,
+lattice := 0,
+reps := 95417,
+soluble := 926 )
+#I  FS_BorelCompatibleCandidates: |A| = 92160, |N_A(T)| = 9216, 621 subgroups of N_A(T) of order |Aut_B(P)| = 144, |W| = 3265173504
