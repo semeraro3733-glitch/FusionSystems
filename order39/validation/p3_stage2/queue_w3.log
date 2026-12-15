@@ -9,3 +9,5 @@
 # p3.18001 end 23:34:43 rc=0, 0 Borel subgroups in the checkpoint
 # p3.18001 result: p3.18001;0;1400890;
 # p3.5988 start 23:34:43 worker w3, 0 Borel subgroups in the checkpoint, TL 21600, run_wq.g
+# 00:29:03 container restart at about 00:27 UTC stopped this lane in the setup of p3.5988; restarted (stale lock s2lock_5988 removed)
+# p3.5988 start 00:29:09 worker w3, 0 Borel subgroups in the checkpoint, TL 21600, run_wq.g

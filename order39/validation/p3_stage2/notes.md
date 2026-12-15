@@ -148,3 +148,11 @@ provenance note.  Provenance of B's lines: `data/helpers/p3_batches.md`.
   LayerClosures step, as for p3.23883, so there is no checkpoint; recorded 23:37 UTC).
 - p3.5997: given to B at 23:30 UTC (lane b4, `list_b4.txt`, `run_wq.g`, `-o 6g`, TL 21600; from scratch, as B has no
   checkpoint of it).  B started it at 23:32:48 UTC; the lock `work/p3/s2lock_5997` was made here, so that w3 skips it.
+- p3.5997: k = 0 (B, lane b4 with `run_wq.g`, 23:32:48-00:31:24 UTC, 374 Borel subgroups; the result line
+  `p3.5997;0;3355757;`; recorded 00:52 UTC).
+- p3.21759, second attempt (B, lane b3 with `run_wq_nou.g` at `-o 12g`, 00:12:06-00:32:34 UTC): killed by the kernel
+  (rc 137) in the setup, at the automizer candidates of the second proto-essential subgroup of order 6561
+  (|Out(P)| = 3759701989635072, FS39_FlagClosures).  The limit was not GAP's: all processes of B's session share a
+  memory cgroup of 13.35 GiB, and p3.21759 had 10.30 GiB (and growing) beside lane b1 and a part of p9.34830.  So
+  its setup needs more than 10.3 GiB.  No checkpoint; not run again at B.  The machine here has no such cgroup limit
+  (16 GB); p3.21759 is run here when a run can have most of the memory to itself.

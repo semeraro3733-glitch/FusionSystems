@@ -44,3 +44,16 @@ These groups are Stage 1a survivors of units of this session, not of helper unit
     reached the pre-set memory limit` at `-o 5g`, while Out(P) was computed for a proto-essential subgroup of
     order 2187 with |Out(P)| = 2^10 3^24 13 (`outdata_smaller.g`, a representation of degree 2187); no checkpoint.
     To be run again with more memory.
+  - p3.21452 (lane b2, 21:45:53-23:33:00 UTC): `p3.21452;0;6257825;` (recorded here at 23:37 UTC as
+    `logs/stage2_p3.21452_result.log`).  The U-test decided it after the long LayerClosures step, so it has no
+    checkpoint.
+- **Later (15 December):**
+  - p3.5997 (lane b4, `list_b4.txt`, `run_wq.g`, `-o 6g`, TL 21600; from scratch at 23:32:48 UTC on 14 December, ended
+    00:31:24 UTC, rc 0): `p3.5997;0;3355757;` (1 line, 19 bytes, sha256 `c615e63998adf8df…`).  B's checkpoint has 374
+    E lines and no F: line (sha256 `8c2406444d329b31…`); its Stage 2 log has 374 `# Borel` lines and ends with
+    `# 0 fusion systems (3355757 ms)` and DONE.  Recorded here at 00:52 UTC as `logs/stage2_p3.5997_result.log`
+    with `scripts/ingest_raw_results.py` (the checksum matched).
+  - p3.21759, second attempt (lane b3, `list_b3.txt`, `run_wq_nou.g`, `-o 12g`, 00:12:06-00:32:34 UTC): no result.
+    The kernel killed GAP (rc 137, `Memory cgroup out of memory`) in the setup, at the automizer candidates of the
+    second proto-essential subgroup of order 6561: every process of B's session is in one memory cgroup with a
+    limit of 13.35 GiB, and GAP had 10.30 GiB of anonymous memory beside B's other runs.  Not run again at B.
