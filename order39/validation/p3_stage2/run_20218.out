@@ -1677,3 +1677,34 @@ tingStatus( out, false );
 # hypbound2.g, Borel subgroup with |Out_F(S)| = 64: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 64, 2, 2, 27 ], [ 6561, 64, 2, 2, 27 ], [ 6561, 32, 2, 1, 1 ], [ 6561, 32, 2, 1, 1 ], [ 6561, 32, 2, 2, 243 ], [ 6561, 32, 2, 2, 243 ], [ 6561, 64, 5, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (42825 ms)
 #I  Borel with |Out_F(S)| = 64: 5 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561, 6561 ]
 #I    essentials of orders [ 6561, 6561, 6561, 6561 ]: 3 automizer assignments (of 3)
+#I    essentials of orders [ 6561, 6561, 6561 ]: 1 automizer assignments (of 1)
+#I    essentials of orders [ 6561, 6561, 6561 ]: 3 automizer assignments (of 3)
+#I    essentials of orders [ 6561, 6561, 6561 ]: 3 automizer assignments (of 3)
+#I    essentials of orders [ 6561, 6561 ]: 1 automizer assignments (of 1)
+#I    essentials of orders [ 6561, 6561 ]: 1 automizer assignments (of 1)
+#I    essentials of orders [ 6561, 6561 ]: 3 automizer assignments (of 3)
+#I    essentials of orders [ 6561, 6561 ]: 3 automizer assignments (of 3)
+#I    essentials of orders [ 6561 ]: 1 automizer assignments (of 1)
+#I    19 candidate systems tested, 3 saturated
+#I    3 isomorphism classes
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 64: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 32, 2, 1, 1 ], [ 6561, 32, 2, 1, 1 ], [ 6561, 64, 5, 2, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (6403 ms)
+#I  Borel with |Out_F(S)| = 64: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 64: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 32, 2, 1, 1 ], [ 6561, 32, 2, 1, 1 ], [ 6561, 64, 5, 2, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (5701 ms)
+#I  Borel with |Out_F(S)| = 64: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 64: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 32, 2, 2, 243 ], [ 6561, 32, 2, 2, 243 ], [ 6561, 64, 5, 2, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (4906 ms)
+#I  Borel with |Out_F(S)| = 64: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+#I    a subgroup of order 27 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 64: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 32, 2, 1, 1 ], [ 6561, 32, 2, 1, 1 ], [ 6561, 64, 5, 2, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (6912 ms)
+#I  Borel with |Out_F(S)| = 64: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 64: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 32, 2, 2, 243 ], [ 6561, 32, 2, 2, 243 ], [ 6561, 64, 5, 2, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (10366 ms)
+#I  Borel with |Out_F(S)| = 64: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+#I    a subgroup of order 27 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 64: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 32, 2, 1, 1 ], [ 6561, 32, 2, 1, 1 ], [ 6561, 64, 5, 2, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (6413 ms)
+#I  Borel with |Out_F(S)| = 64: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 64: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 32, 2, 2, 243 ], [ 6561, 32, 2, 2, 243 ], [ 6561, 64, 5, 2, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (6932 ms)
+#I  Borel with |Out_F(S)| = 64: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+#I    a subgroup of order 27 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 64: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 16, 2, 1, 1 ], [ 6561, 32, 2, 1, 1 ], [ 6561, 32, 2, 1, 1 ], [ 6561, 64, 5, 2, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (7284 ms)
+#I  Borel with |Out_F(S)| = 64: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 64: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 32, 2, 1, 1 ], [ 6561, 32, 2, 1, 1 ], [ 6561, 32, 2, 1, 1 ], [ 6561, 32, 2, 1, 1 ], [ 6561, 32, 2, 2, 243 ], [ 6561, 32, 2, 2, 243 ], [ 6561, 64, 5, 2, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (15652 ms)
+#I  Borel with |Out_F(S)| = 64: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
