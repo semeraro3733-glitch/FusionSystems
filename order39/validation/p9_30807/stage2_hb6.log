@@ -2,53 +2,5 @@
 # 6 candidate essential subgroups from Stage 1a, orders [ 6561, 2187, 729, 729, 729, 729 ]
 # e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; 5 candidates are left
 # 2 Aut(S)-classes (4 S-classes) of proto-essential subgroups of orders [ 6561, 729 ]
-# 34 Borel subgroups, 6 of them in the checkpoint (setup 548305 ms)
-# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 5, 2, 6561 ], [ 729, "not maxenough" ], [ 729, "not maxenough" ], [ 729, "not maxenough" ] ], |[S, K]| = 6561; H of order 19683 of 19683 (27995 ms)
-# Borel 7/34 (|Out_F(S)| = 4): 0 systems (1722995 ms)
-# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 5, 1, 1 ], [ 729, "not maxenough" ], [ 729, "not maxenough" ], [ 729, "not maxenough" ] ], |[S, K]| = 6561; H of order 19683 of 19683 (243 ms)
-# Borel 8/34 (|Out_F(S)| = 4): 0 systems (760 ms)
-# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 5, 1, 1 ], [ 729, "not maxenough" ], [ 729, "not maxenough" ], [ 729, "not maxenough" ] ], |[S, K]| = 2187; H of order 19683 of 19683 (250 ms)
-# Borel 9/34 (|Out_F(S)| = 4): 0 systems (1212 ms)
-# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 5, 2, 6561 ], [ 729, "not maxenough" ], [ 729, "not maxenough" ], [ 729, "not maxenough" ] ], |[S, K]| = 729; H of order 6561 of 19683 (215 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
-# Borel 10/34 (|Out_F(S)| = 4): 0 systems (215 ms)
-# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 5, 2, 6561 ], [ 729, "not maxenough" ], [ 729, "not maxenough" ], [ 729, "not maxenough" ] ], |[S, K]| = 729; H of order 6561 of 19683 (158 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
-# Borel 11/34 (|Out_F(S)| = 4): 0 systems (158 ms)
-# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 5, 2, 6561 ], [ 729, "not maxenough" ], [ 729, "not maxenough" ], [ 729, "not maxenough" ] ], |[S, K]| = 6561; H of order 19683 of 19683 (199 ms)
-# Borel 12/34 (|Out_F(S)| = 4): 0 systems (2151969 ms)
-# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 5, 2, 6561 ], [ 729, "not maxenough" ], [ 729, "not maxenough" ], [ 729, "not maxenough" ] ], |[S, K]| = 6561; H of order 19683 of 19683 (154 ms)
-# Borel 13/34 (|Out_F(S)| = 4): 0 systems (1992695 ms)
-# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 5, 2, 6561 ], [ 729, "not maxenough" ], [ 729, "not maxenough" ], [ 729, "not maxenough" ] ], |[S, K]| = 6561; H of order 19683 of 19683 (118 ms)
-# Borel 14/34 (|Out_F(S)| = 4): 0 systems (587709 ms)
-# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 5, 2, 6561 ], [ 729, "not maxenough" ], [ 729, "not maxenough" ], [ 729, "not maxenough" ] ], |[S, K]| = 729; H of order 6561 of 19683 (90 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
-# Borel 15/34 (|Out_F(S)| = 4): 0 systems (90 ms)
-# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 5, 2, 6561 ], [ 729, "not maxenough" ], [ 729, "not maxenough" ], [ 729, "not maxenough" ] ], |[S, K]| = 6561; H of order 19683 of 19683 (327 ms)
-# Borel 16/34 (|Out_F(S)| = 8): 0 systems (1392961 ms)
-# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 5, 2, 6561 ], [ 729, "not maxenough" ], [ 729, "not maxenough" ], [ 729, "not maxenough" ] ], |[S, K]| = 6561; H of order 19683 of 19683 (215 ms)
-# Borel 17/34 (|Out_F(S)| = 8): 0 systems (1478171 ms)
-# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 5, 2, 6561 ], [ 729, "not maxenough" ], [ 729, "not maxenough" ], [ 729, "not maxenough" ] ], |[S, K]| = 6561; H of order 19683 of 19683 (250 ms)
-# Borel 18/34 (|Out_F(S)| = 8): 0 systems (658161 ms)
-# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 5, 2, 6561 ], [ 729, "not maxenough" ], [ 729, "not maxenough" ], [ 729, "not maxenough" ] ], |[S, K]| = 6561; H of order 19683 of 19683 (254 ms)
-# Borel 19/34 (|Out_F(S)| = 8): 0 systems (662695 ms)
-# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 5, 2, 6561 ], [ 729, "not maxenough" ], [ 729, "not maxenough" ], [ 729, "not maxenough" ] ], |[S, K]| = 729; H of order 6561 of 19683 (111 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
-# Borel 20/34 (|Out_F(S)| = 8): 0 systems (111 ms)
-# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 5, 2, 6561 ], [ 729, "not maxenough" ], [ 729, "not maxenough" ], [ 729, "not maxenough" ] ], |[S, K]| = 6561; H of order 19683 of 19683 (273 ms)
-# Borel 21/34 (|Out_F(S)| = 8): 0 systems (673122 ms)
-# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 5, 2, 6561 ], [ 729, "not maxenough" ], [ 729, "not maxenough" ], [ 729, "not maxenough" ] ], |[S, K]| = 729; H of order 6561 of 19683 (207 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
-# Borel 22/34 (|Out_F(S)| = 8): 0 systems (207 ms)
-# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 5, 2, 6561 ], [ 729, "not maxenough" ], [ 729, "not maxenough" ], [ 729, "not maxenough" ] ], |[S, K]| = 6561; H of order 19683 of 19683 (318 ms)
-# Borel 23/34 (|Out_F(S)| = 8): 0 systems (635065 ms)
-# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 5, 2, 6561 ], [ 729, "not maxenough" ], [ 729, "not maxenough" ], [ 729, "not maxenough" ] ], |[S, K]| = 6561; H of order 19683 of 19683 (134 ms)
-# Borel 24/34 (|Out_F(S)| = 8): 0 systems (627578 ms)
-# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 5, 2, 6561 ], [ 729, "not maxenough" ], [ 729, "not maxenough" ], [ 729, "not maxenough" ] ], |[S, K]| = 729; H of order 6561 of 19683 (327 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
-# Borel 25/34 (|Out_F(S)| = 8): 0 systems (327 ms)
-# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 5, 2, 6561 ], [ 729, "not maxenough" ], [ 729, "not maxenough" ], [ 729, "not maxenough" ] ], |[S, K]| = 6561; H of order 19683 of 19683 (558 ms)
-# Borel 26/34 (|Out_F(S)| = 8): 0 systems (607600 ms)
-# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 5, 2, 6561 ], [ 729, "not maxenough" ], [ 729, "not maxenough" ], [ 729, "not maxenough" ] ], |[S, K]| = 6561; H of order 19683 of 19683 (410 ms)
-# Borel 27/34 (|Out_F(S)| = 16): 0 systems (2204037 ms)
-# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 5, 2, 6561 ], [ 729, "not maxenough" ], [ 729, "not maxenough" ], [ 729, "not maxenough" ] ], |[S, K]| = 6561; H of order 19683 of 19683 (453 ms)
-# Borel 28/34 (|Out_F(S)| = 16): 0 systems (1179462 ms)
-# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 5, 2, 6561 ], [ 729, "not maxenough" ], [ 729, "not maxenough" ], [ 729, "not maxenough" ] ], |[S, K]| = 729; H of order 6561 of 19683 (446 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
-# Borel 29/34 (|Out_F(S)| = 16): 0 systems (446 ms)
-# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 5, 2, 6561 ], [ 729, "not maxenough" ], [ 729, "not maxenough" ], [ 729, "not maxenough" ] ], |[S, K]| = 6561; H of order 19683 of 19683 (473 ms)
-# Borel 30/34 (|Out_F(S)| = 16): 0 systems (1244049 ms)
-# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 5, 2, 6561 ], [ 729, "not maxenough" ], [ 729, "not maxenough" ], [ 729, "not maxenough" ] ], |[S, K]| = 6561; H of order 19683 of 19683 (1610 ms)
+# 34 Borel subgroups, 31 of them in the checkpoint (setup 622232 ms)
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 5, 2, 6561 ], [ 729, "not maxenough" ], [ 729, "not maxenough" ], [ 729, "not maxenough" ] ], |[S, K]| = 6561; H of order 19683 of 19683 (31297 ms)

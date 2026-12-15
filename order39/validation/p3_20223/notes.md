@@ -19,9 +19,22 @@ factors, and all 78 are realizable.  In Theorem Thmp^9 the group is S_33.
 - Result: "p3.20223: 78 systems, incomplete false, 10889396 ms (this run 9054879 ms)" (`resume.out`);
   `logs/stage2_p3.20223_result.log` and `data/systems/p3.20223.g`.  |Out_F(S)| is 16 (1 system), 32 (10), 64 (26),
   128 (27), 256 (12) or 512 (2).
-- A second run with the random seed 2 from scratch (`rerun_seed2.g`) runs at helper B: run 1 from 19:08:47 UTC
+- A second run with the random seed 2 from scratch (`rerun_seed2.g`) ran at helper B: run 1 from 19:08:47 UTC
   reached Borel subgroup 1342 of 1816 (checkpoint 20:05 UTC); after B's container restart it was resumed from its
-  checkpoint at 20:42:32 UTC.  Its result is still open; this note is completed when it arrives.
+  checkpoint at 20:42:32 UTC, and B reported its result at 23:53 UTC: 78 systems (B's seed-2 file, 687202 bytes,
+  sha256-16 e2b6ad4302a034ae).
+- The two runs agree.  `compare_seed2.g` reads both files, compares the descriptions with the names of the groups
+  Out_F(S) and Out_F(E) left out (the keys), and, in each key where the full descriptions differ, tests the systems of
+  the two runs for isomorphism (IsomorphismFusionSystems) and looks for a bijection.  Helper B ran it on 15 December
+  at 00:24 UTC in a clean worktree at the published commit d08e1286 (and again with
+  `validation/borel_split/redirect.g` read first, so that every order38 file came from that worktree; the same #C
+  lines):
+  "#C RESULT: 78 and 78 systems; keys agree: true; every key with differing descriptions has a bijection by
+  isomorphism: true (3 keys, 164 isomorphism tests, 99396 ms)".
+  The descriptions differ only in the names (StructureDescription) of Out_F(E) for the essential 3^8 with |Z| = 9,
+  in 8 of the 78 systems (seed-2 positions 29, 35, 37, 51, 52, 57, 59 and 60).  The 3 keys with such differences hold
+  6, 8 and 8 systems; in each, system i of seed 1 is isomorphic to system i of seed 2 and to no other system of the
+  key, so the two runs give the same 78 isomorphism classes.
 
 ## The group
 
@@ -95,3 +108,4 @@ C2 x C2, with H_3 = Aut(PSL_3(3)), H_4 = 2F4(2) and G_j the example group of the
 - `resume.sh`, `resume.g`, `resume.out`: the continuation of Stage 2 from the checkpoint of the local p3 loop.
 - `ident_20223.g`, `ident_20223.out`: the identification above.
 - `rerun_seed2.g`: Stage 2 with the random seed 2 (run at helper B).
+- `compare_seed2.g`: the comparison of the seed-2 run with the stored systems (run at helper B; result above).
