@@ -768,7 +768,11 @@ limit) for a few groups of the families p9 and p3.  They are decided here as fol
   Stage 2 with 1342 of its 1816 Borel subgroups in the checkpoint; `resume.sh` continued it from the checkpoint, and it
   ended at 21:10:07 UTC: "p3.20223: 78 systems, incomplete false, 10889396 ms (this run 9054879 ms)" (`resume.out`),
   recorded as `logs/stage2_p3.20223_result.log` and `data/systems/p3.20223.g`.  Seed 2 from scratch (`rerun_seed2.g`)
-  runs at helper B.  [changing]  In the theorem: S_33 = p3.20223.
+  ran at helper B (result reported 23:53 UTC 14 Dec: 78 systems); `compare_seed2.g` (helper B, 00:24 UTC 15 Dec):
+  "#C RESULT: 78 and 78 systems; keys agree: true; every key with differing descriptions has a bijection by
+  isomorphism: true (3 keys, 164 isomorphism tests, 99396 ms)", so both runs give the same 78 isomorphism classes
+  (the descriptions differ only in the names of Out_F(E) in 8 systems; `validation/p3_20223/notes.md`).  [final]
+  In the theorem: S_33 = p3.20223.
   * S = 3^{1+2}_+ x SmallGroup(729,321) ("direct factors: [ [ 729, 321 ], [ 27, 3 ] ]", `explore.out`), a Sylow
     3-subgroup of PSL_3(3) x PSU_4(3) (the Sylow 3-subgroup of PSU(4,3) has IdGroup [729,321], `syl_u43.out`).
     "#I p3.20223: |Z(S)| = 9, class 3, exponent 9, d(S) = 5, |S'| = 81, abelian maximal subgroups: 0, 3-rank 6,
