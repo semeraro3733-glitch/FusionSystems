@@ -1,4 +1,4 @@
-# test_wq4.g (15 December 2026, 01:15 UTC): validation of validation/q425_trivial_borel/wquot4.g (FS_BorelCompatibleCandidates
+# test_wq4.g (15 December 2026, 01:09 UTC): validation of validation/q425_trivial_borel/wquot4.g (FS_BorelCompatibleCandidates
 # gives each conjugate X = A^(w n) that it tests the group N_A(T)^(w n) as N_X(T), instead of FS_CoreCompatible computing
 # Normalizer( X, T )).  As test_wq2.g: Stage 2 from scratch with the random seed 1 for the nine groups, now with wquot.g,
 # wquot2.g, wquot3.g and wquot4.g read (no hyperfocal bound, so that every Borel subgroup is computed), and with

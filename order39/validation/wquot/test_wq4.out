@@ -95,3 +95,11 @@ Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
 #P r4c5.23638: 4 systems, incomplete false, 127972 ms
 #W4 r4c5.23638: N_X(T) set for 0 conjugates (already known for 0), checked against Normalizer( X, T ): 0
 #T r4c5.23638: recorded 4 systems; same number true; same descriptions false
+#P p9.118932: 22 systems, incomplete false, 769280 ms
+#W4 p9.118932: N_X(T) set for 0 conjugates (already known for 0), checked against Normalizer( X, T ): 0
+#T p9.118932: recorded 22 systems; same number true; same descriptions false
+#W4 total: rec(
+checked := 15,
+had := 11,
+set := 15 )
+#DONE

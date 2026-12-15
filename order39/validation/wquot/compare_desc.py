@@ -2,7 +2,7 @@
 # stage2_<label>.log) with the recorded result (logs/stage2_<label>_result.log, descriptions joined by " | ").
 # Prints the differing descriptions, and whether they agree after the direct factors of every structure
 # description (top-level " x ", outside brackets) are sorted.
-#   run (from order39/): python3 -I validation/wquot/compare_desc.py <label>
+#   run (from order39/): python3 -I validation/wquot/compare_desc.py <label> [<directory of the log>]
 import re, sys
 
 def split_top(s, sep=' x '):
@@ -29,7 +29,9 @@ def normalize(d):
     return d
 
 label = sys.argv[1]
-new = [l[3:].rstrip('\n') for l in open('validation/wquot/stage2_' + label + '.log') if l.startswith('F: ')]
+# optional second argument (15 December 2026): the directory of the run's log, default validation/wquot
+logdir = sys.argv[2] if len(sys.argv) > 2 else 'validation/wquot'
+new = [l[3:].rstrip('\n') for l in open(logdir + '/stage2_' + label + '.log') if l.startswith('F: ')]
 rec = open('logs/stage2_' + label + '_result.log').read().rstrip('\n').split(';', 3)
 old = rec[3].split(' | ') if rec[1] != '0' else []
 print('#C', label, ': new run', len(new), 'systems, recorded', rec[1])
