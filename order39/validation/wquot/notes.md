@@ -172,6 +172,119 @@ After the checks, the outermost call of FS_BorelCompatibleCandidates for that cl
 calls 101, 201, 301, 401).  The memory stayed at 1758772 kB from 17:41 UTC on (`../p9_30807/run_hb6_rss.txt`),
 where run_hb5.g had grown to 2.33 GB.
 
+## wquot4.g: N_X(T) of the conjugates by conjugation
+
+`../q425_trivial_borel/wquot4.g` (15 December, 01:06 UTC) changes the plain-list branch of
+FS_BorelCompatibleCandidates once more.  For each conjugate X = A^(w n) that it tests (w and n in W = N_M(T),
+T = Aut_S(P)), FS_CoreCompatible computes N_X(T) as Normalizer( X, T ).  As T^w = T and T^n = T,
+N_X(T) = N_A(T)^(w n), so wquot4.g sets the attribute FSSylowNormalizer of X to that group before the test (with
+restriction groups: to the group Y, which is N_A(T)^w and is normalized by n).  The candidates are the same.  With
+FS39_WQ4_CHECK = k, the first k conjugates also compute Normalizer( X, T ) and compare (an Error on a difference).
+
+The reason is helper A's p9.34830: in Borel subgroup 19 the first class of order 729 (311 candidates A, not
+maxenough) tests 81 to 972 conjugates for each candidate that gets this far (180 of the 311), about 11 ms each,
+most of it in Normalizer( X, T ) for new subgroups X of the model.
+
+### Validation (`test_wq4.g`, `test_wq4.out`, `wq4/`)
+
+Stage 2 from scratch with random seed 1 on the nine groups of `test.g`, with wquot.g, wquot2.g, wquot3.g and
+wquot4.g read and FS39_WQ4_CHECK = 10^9 (every conjugate checked):
+
+| Group | Systems | ms | Conjugates given N_X(T) (all checked) | Already known |
+|---|---:|---:|---:|---:|
+| p9.86644 | 2 | 11883 | 2 | 0 |
+| p9.86660 | 1 | 8511 | 1 | 0 |
+| p9.89817 | 3 | 12212 | 6 | 0 |
+| r2c8.3 | 7 | 23126 | 0 | 11 |
+| r3c4.124374 | 1 | 18593 | 0 | 0 |
+| r3c4.116444 | 3 | 25907 | 0 | 0 |
+| known.3 | 2 | 240825 | 6 | 0 |
+| r4c5.23638 | 4 | 127972 | 0 | 0 |
+| p9.118932 | 22 | 769280 | 0 | 0 |
+
+Every group has its recorded number of systems, and no Error.  The descriptions are the recorded ones for seven
+groups.  For r4c5.23638 they differ only in the order of the direct factors (`compare_desc.py r4c5.23638 wq4`:
+the same after sorting).  For p9.118932 system 20 has the name `C2 x C2 x (((((C2 x C2 x C2) : (C2 x C2)) : C3) : C2)
+: C2)` where the recorded one is `C2 x C2 x (((((C2 x C2 x C2 x C2) : C2) : C2) : C3) : C2)`: the same pair of names
+as for system 22 of the run of wquot.g above, two names of one group of order 1536 (`../p9_118932_sys/desc_iso.out`).
+Only 15 conjugates went through the new code in these groups; the check mode also runs in the first 5000
+conjugates of part m1w of p9.34830 (`../borel_split/p9_34830/launch_m1w.sh`).
+
+## wquot5.g: the conjugating elements from W/O_p(W)
+
+`../q425_trivial_borel/wquot5.g` (15 December, 01:40 UTC, written by `../q425_trivial_borel/make_wquot5.py` from
+the function of wquot4.g) replaces the three calls RepresentativeAction( W, X, Y ) of FS_BorelCompatibleCandidates
+(X = N_A(T) and Y a subgroup of a restriction group; X a class representative of N_A(T) and Y = Aut_B(P) in the
+maxenough case; X = sw <= N_A(T) and Y = Aut_B(P) otherwise) by FS39_WQ5_Conjugator.  When T is a normal Sylow
+p-subgroup of X and of Y and both are soluble (otherwise it calls RepresentativeAction), it builds the conjugating
+element as in the proof of the lemma of wquot.g:
+
+- Q = O_p(W) in the pc group W^iso; H_X, H_Y Hall p'-subgroups of X and Y; an element bar(w) of W/Q with
+  bar(H_X)^bar(w) = bar(H_Y) (RepresentativeAction in the small pc group W/Q), or fail, and then X and Y are not
+  conjugate (the lemma);
+- w1 a preimage of bar(w): H_X^w1 and H_Y are complements of the normal p-subgroup Q in K = Q H_Y, so they are
+  conjugate by an element c of K (Schur-Zassenhaus), found by RepresentativeAction in the pc group K;
+- w = (w1 c)^(iso^-1); then H_X^w = H_Y and T^w = T, so X^w = T H_Y = Y.
+
+Every element found is checked (X^w = Y, an Error otherwise).  Any element w with X^w = Y gives the same orbit
+A^(w N_W(Y)), so the candidates are the same; and the answer fail is the one of the exact test of wquot.g.
+
+The reason is Borel subgroup 19 of p9.34830 (`../borel_split/notes.md`): in its second class of order 729 the call
+RepresentativeAction( W, sw, Aut_B(P) ) for a candidate of order 2880 (W a permutation group of order 3265173504)
+ran for minutes in the partition backtrack of ConjugatorPermGroup, in two runs (with and without wquot4.g), where the
+calls of the first class had taken 31 ms per candidate in the median and at most 396 ms.
+
+### Unit test (`test_wq5unit.g`, `test_wq5unit.out`)
+
+For five soluble permutation groups W with a normal 3-subgroup T, 40 pairs each of X = T H and Y = T H' (H, H'
+3'-subgroups of W of the same order; Y also a random W-conjugate of X), FS39_WQ5_Conjugator must agree with
+RepresentativeAction( W, X, Y ) on whether X and Y are conjugate, and its element is checked:
+
+| W | \|W\| | \|T\| | \|O_3(W)\| | Conjugate | Not conjugate |
+|---|---:|---:|---:|---:|---:|
+| S3 wr S4 | 31104 | 81 | 81 | 28 | 12 |
+| AGL(2,3) | 432 | 9 | 9 | 37 | 3 |
+| (S3 wr S4) x AGL(2,3) | 13436928 | 729 | 729 | 27 | 13 |
+| S4 wr S2, T = 1 | 1152 | 1 | 1 | 28 | 12 |
+| S3 x S3 x S4, T = A3 x 1 x 1 | 864 | 3 | 9 | 28 | 12 |
+
+All 200 tests agree (148 conjugate, 52 not), 1871 ms in FS39_WQ5_Conjugator in all, and no Error.  The last group
+has T smaller than O_3(W).
+
+### Validation in Stage 2 (`test_wq5.g`, `test_wq5.out`, `wq5/`)
+
+Stage 2 from scratch with random seed 1 on the nine groups of `test.g`, with wquot.g to wquot5.g read and
+FS39_WQ4_CHECK = FS39_WQ5_CHECK = 10^9: every conjugate also computes Normalizer( X, T ), and every call of
+FS39_WQ5_Conjugator also runs RepresentativeAction( W, X, Y ) and compares whether an element exists (an Error on a
+difference):
+
+| Group | Systems | ms | Calls of FS39_WQ5_Conjugator (all checked) |
+|---|---:|---:|---:|
+| p9.86644 | 2 | 11617 | 2 |
+| p9.86660 | 1 | 8374 | 1 |
+| p9.89817 | 3 | 11127 | 6 |
+| r2c8.3 | 7 | 22086 | 11 |
+| r3c4.124374 | 1 | 18843 | 0 |
+| r3c4.116444 | 3 | 27250 | 0 |
+| known.3 | 2 | 239905 | 4 |
+| r4c5.23638 | 4 | 134206 | 0 |
+| p9.118932 | 22 | 764031 | 0 |
+
+All nine groups give the recorded number of systems (the `#T` lines), and no check stopped the run (`#DONE`).
+Totals: wquot4.g `rec( checked := 13, had := 11, set := 13 )`; wquot5.g `rec( calls := 24, checked := 24,
+fallback := 0, ms := 547, notconj := 0, pc := 24 )`.  So all 24 calls found a conjugating element by the route of
+the lemma, none fell back to RepresentativeAction, and every answer agreed with RepresentativeAction in W.  In
+Stage 2 these groups exercise only positive answers; the negative ones were tested in the unit test above (52 of
+200).
+
+The descriptions agree with the recorded ones except in the two known ways (`compare_desc.py` on the logs in
+`wq5/`):
+
+- in r4c5.23638 the direct factors of Out_F(E) are printed in the other order (the same after sorting);
+- in p9.118932, system 20 prints its group Out_F(E) of order 1536 with the other of the two strings of
+  `../p9_118932_sys/desc_iso.out` (system 22 in the runs above).  FS39_WQ5_Conjugator is not called for this
+  group, so the difference comes from StructureDescription, not from wquot5.g.
+
 ## Use
 
 - p9.30807 (helper A's handover): `../p9_30807/run_hb4.g` (hypbound3.g and wquot.g, from 15:58 UTC on 14 December),
@@ -190,4 +303,18 @@ where run_hb5.g had grown to 2.33 GB.
 Read( FS39_Path( "scripts/stage2_wq.g" ) );
 ```
 
-(Updated 18:35 UTC.)
+From 15 December:
+
+- `scripts/stage2_wq.g` reads wquot4.g and wquot5.g as well, after the files above (since 02:25 UTC on 15 December,
+  after the tests above).  So the p3 lanes here use them from then on (`../p3_stage2/run_wq.g`; p3.5988 from 02:26:17
+  UTC).  Both files have install guards, so a run that reads them again after `scripts/stage2_wq.g` (the part runs of
+  p9.34830) installs them once.
+- p9.34830: the parts read wquot5.g (which reads wquot4.g) after `../borel_split/run_part.g`: part m1w here from 01:43
+  UTC (`../borel_split/p9_34830/launch_m1w.sh`), part r2 when it starts (`launch_r2.sh`), and the parts of helpers A
+  and B (`../borel_split/notes.md`).
+- p9.30807: `../p9_30807/run_hb7.g` (wquot4.g, wquot5.g and the timers of wquot5t.g, from 01:51 UTC), resumed from
+  the checkpoint of Borels 1-31.
+- Helper C: the Stage 2 of its p9h tree reads wquot5.g since its restart at 02:09:51 UTC on 15 December, and so do its
+  reruns of p9.41326 and p9.42162 (C's message of 02:10 UTC).
+
+(Updated 02:30 UTC on 15 December.)

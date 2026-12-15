@@ -107,3 +107,47 @@ Command for a part in a worktree (in its `order39` directory):
 
     gap -q -b -o 8g -l ";<worktree>/gap" validation/borel_split/redirect.g validation/borel_split/run_part.g \
         -c 'FS39_RedirectReport(); FS39_PartRun( "p9", 34830, CODE, [ ... ], "x1", DIR ); QUIT;'
+
+## Borel subgroup 19 of p9.34830: where the time goes (15 December)
+
+Helper A's run of p9.34830 had spent more than 4 hours in Borel subgroup 19 (|Out_F(S)| = 4; three B-classes of
+proto-essential subgroups, of orders 6561, 729 and 729; the two of order 729 are not maxenough and have 311 classes
+of automizer candidates each).  Borel subgroup 19 alone was run here as a part, with a line at the start and the end
+of each outermost call of FS_BorelCompatibleCandidates (`dbg_bcc.g`) and one line per candidate (`p9_34830/borel19/`,
+each output line with the time at which it was written):
+
+| Run | Code | Class 6561 | First class 729 | Second class 729 |
+|---|---|---|---|---|
+| d19 (from 00:47 UTC) | `scripts/stage2_wq.g` (wquot3.g) | 13179 ms, 1 candidate | 872654 ms, 0 candidates | no output after 01:10:49 UTC, 20 s into the class, at a candidate of order 2880 (5 subgroups sw of order 18); stopped at 01:16 |
+| w19t (from 01:17 UTC) | with wquot4.g and the timers of wquot4t.g | 15022 ms, 1 candidate | 543971 ms, 0 candidates | at the same candidate, the step RepresentativeAction( W, sw, Aut_B(P) ) began at 01:38:16 and had not ended at 01:42:13 (stopped) |
+| w19u (from 01:42 UTC) | with wquot5.g | | | killed at about 01:51 UTC, in the setup, by the memory cgroup of this session (below) |
+
+In w19t, the 311 candidates of the first class of order 729 took 543971 ms.  The subgroups sw took 66072 ms, the
+exact conjugacy test 122058 ms, RepresentativeAction 6565 ms (180 candidates reached it: 31 ms per candidate in the
+median, at most 396 ms), the normalizers and transversals 14703 ms, and the 68931 conjugates X = A^(w n) that were
+tested 332588 ms (81 to 972 for each of the 180 candidates).  For example, a candidate of order 46080 took 2440 ms:
+the subgroups sw 330, the exact conjugacy test 677, RepresentativeAction 30, the normalizer and the transversal 88,
+and its 243 conjugates 1313 ms (about 5 ms each; about 11 ms each in d19, where FS_CoreCompatible
+computes Normalizer( X, T ) for every conjugate).  W is a permutation group of order 3265173504 and |N_W(Aut_B(P))| =
+4478976.  The two changes (`../wquot/notes.md`): wquot4.g gives each conjugate X its N_X(T) = N_A(T)^(w n), and
+wquot5.g builds the conjugating element from W/O_3(W) instead of RepresentativeAction in W.
+
+The setup of p9.34830 holds about 5.25 GB (the resident memory at the start of the Borel loop in d19 and w19t).  All
+processes of this session share one memory cgroup of 13.35 GiB (memory.limit_in_bytes 14338273280), as at helper B;
+with two such setups, the p3 lane w4 (3.7 GB) and the other runs, the cgroup killed the GAP process of w19u.
+
+### The parts of p9.34830 from 15 December
+
+All parts read `../q425_trivial_borel/wquot5.g` (which reads wquot4.g) after `run_part.g`:
+
+| Borel subgroups | Part | Where |
+|---|---|---|
+| 1-18 | the group's own run | helper A (done, 0 systems) |
+| 19-54, 55-90 | a1, a2 | helper A |
+| 91-111 | r2 (`p9_34830/launch_r2.sh`, with one line per candidate in the classes that are not maxenough) | here, when the memory cgroup has room for it |
+| 112-133 | r1 | helper B |
+| 134-149 | m1w (`p9_34830/launch_m1w.sh`, from 01:43 UTC) | here |
+
+The checkpoints and key files of the parts are joined with `merge_ckpt.py --keys` (with helper A's checkpoint of
+Borel subgroups 1-18), and a last normal run here writes the result from the joined checkpoint.
+

@@ -1,3 +1,6 @@
 # Stage 2 for p9.30807
 # 6 candidate essential subgroups from Stage 1a, orders [ 6561, 2187, 729, 729, 729, 729 ]
 # e34.g: the candidates of orders [ 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables; 5 candidates are left
+# 2 Aut(S)-classes (4 S-classes) of proto-essential subgroups of orders [ 6561, 729 ]
+# 34 Borel subgroups, 31 of them in the checkpoint (setup 595234 ms)
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 5, 2, 6561 ], [ 729, "not maxenough" ], [ 729, "not maxenough" ], [ 729, "not maxenough" ] ], |[S, K]| = 6561; H of order 19683 of 19683 (31246 ms)

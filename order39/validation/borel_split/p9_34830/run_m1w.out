@@ -110,3 +110,7 @@
 01:53:37 #DBG WQ5T: 0 candidates; ms: subgroups sw 0, exact test 0, conjugator 0, normalizer and transversal 0, 0 conjugates 0
 01:53:37 #I    proto-essential of order 6561: 1 compatible automizer candidates (maxenough = true)
 01:53:37 #DBG BCC start: |P| = 729, candidates list (311), maxenough false, bound none, RSS 	 5237292 kB
+02:16:18 #DBG BCC end: |P| = 729, 0 candidates, 976246 ms, RSS 	 5237292 kB
+02:16:18 #DBG WQ5T: 302 candidates; ms: subgroups sw 244917, exact test 728844, conjugator 446, normalizer and transversal 14, 6 conjugates 156
+02:16:18 #I    proto-essential of order 729: 0 compatible automizer candidates (maxenough = false)
+02:16:18 #DBG BCC start: |P| = 729, candidates list (311), maxenough false, bound none, RSS 	 5237292 kB

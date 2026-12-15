@@ -100,3 +100,23 @@ Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
 #W4 known.3: N_X(T) set for 4 conjugates (already known for 0), checked against Normalizer( X, T ): 4
 #W5 known.3: 4 calls of FS39_WQ5_Conjugator (4 elements from W/O_p(W), 0 not conjugate, 0 by RepresentativeAction), checked against RepresentativeAction: 4
 #T known.3: recorded 2 systems; same number true; same descriptions true
+#P r4c5.23638: 4 systems, incomplete false, 134206 ms
+#W4 r4c5.23638: N_X(T) set for 0 conjugates (already known for 0), checked against Normalizer( X, T ): 0
+#W5 r4c5.23638: 0 calls of FS39_WQ5_Conjugator (0 elements from W/O_p(W), 0 not conjugate, 0 by RepresentativeAction), checked against RepresentativeAction: 0
+#T r4c5.23638: recorded 4 systems; same number true; same descriptions false
+#P p9.118932: 22 systems, incomplete false, 764031 ms
+#W4 p9.118932: N_X(T) set for 0 conjugates (already known for 0), checked against Normalizer( X, T ): 0
+#W5 p9.118932: 0 calls of FS39_WQ5_Conjugator (0 elements from W/O_p(W), 0 not conjugate, 0 by RepresentativeAction), checked against RepresentativeAction: 0
+#T p9.118932: recorded 22 systems; same number true; same descriptions false
+#W4 total: rec(
+checked := 13,
+had := 11,
+set := 13 )
+#W5 total: rec(
+calls := 24,
+checked := 24,
+fallback := 0,
+ms := 547,
+notconj := 0,
+pc := 24 )
+#DONE
