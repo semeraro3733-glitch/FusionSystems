@@ -125,3 +125,22 @@
 02:32:37 #DBG WQ5T: 0 candidates; ms: subgroups sw 0, exact test 0, conjugator 0, normalizer and transversal 0, 0 conjugates 0
 02:32:37 #I    proto-essential of order 6561: 1 compatible automizer candidates (maxenough = true)
 02:32:37 #DBG BCC start: |P| = 729, candidates list (311), maxenough false, bound none, RSS 	 5054460 kB
+02:48:56 #DBG BCC end: |P| = 729, 0 candidates, 943507 ms, RSS 	 5233708 kB
+02:48:56 #DBG WQ5T: 302 candidates; ms: subgroups sw 232059, exact test 710473, conjugator 446, normalizer and transversal 74, 20 conjugates 317
+02:48:56 #I    proto-essential of order 729: 0 compatible automizer candidates (maxenough = false)
+02:48:56 #DBG BCC start: |P| = 729, candidates list (311), maxenough false, bound none, RSS 	 5233708 kB
+03:03:33 #DBG BCC end: |P| = 729, 0 candidates, 856891 ms, RSS 	 4727212 kB
+03:03:33 #DBG WQ5T: 310 candidates; ms: subgroups sw 241869, exact test 613598, conjugator 546, normalizer and transversal 104, 33 conjugates 598
+03:03:33 #I    proto-essential of order 729: 0 compatible automizer candidates (maxenough = false)
+03:03:35 # hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 32, 3, 2, 6561 ], [ 729, "not maxenough" ], [ 729, "not maxenough" ], [ 729, "not maxenough" ] ], |[S, K]| = 6561; H of order 19683 of 19683 (1763 ms)
+03:03:35 #I  Borel with |Out_F(S)| = 32: 3 B-classes of proto-essential subgroups of orders [ 6561, 729, 729 ]
+03:03:35 #DBG BCC start: |P| = 6561, candidates closures (3), maxenough true, bound none, RSS 	 4727212 kB
+03:03:35 #I  FS_MaxenoughClosureCandidates: 2 closures, 1 candidates with N_A(T) = Aut_B(P)
+03:03:36 #DBG BCC end: |P| = 6561, 1 candidates, 811 ms, RSS 	 4727212 kB
+03:03:36 #DBG WQ5T: 0 candidates; ms: subgroups sw 0, exact test 0, conjugator 0, normalizer and transversal 0, 0 conjugates 0
+03:03:36 #I    proto-essential of order 6561: 1 compatible automizer candidates (maxenough = true)
+03:03:36 #DBG BCC start: |P| = 729, candidates list (311), maxenough false, bound none, RSS 	 4727212 kB
+03:20:04 #DBG BCC end: |P| = 729, 0 candidates, 963938 ms, RSS 	 4827340 kB
+03:20:04 #DBG WQ5T: 302 candidates; ms: subgroups sw 239281, exact test 723943, conjugator 471, normalizer and transversal 26, 6 conjugates 112
+03:20:04 #I    proto-essential of order 729: 0 compatible automizer candidates (maxenough = false)
+03:20:04 #DBG BCC start: |P| = 729, candidates list (311), maxenough false, bound none, RSS 	 4827340 kB
