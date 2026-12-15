@@ -16,3 +16,6 @@
 # 02:26:17 p3.5988 restarted with the new scripts/layer_matrix.g (FS39_LAYER_DEDUP_ORIGIN: the setup of its second class of order 6561 stalled in FS_DedupConjugates over all lifts; timed run  diag4: setup 195 s, 746 Borel subgroups) and scripts/stage2_wq.g with wquot4.g/wquot5.g
 # p3.5988 start 02:26:17 worker w3, 0 Borel subgroups in the checkpoint, TL 43200, run_wq.g
 # 02:30:28 note to the line of 02:26:17 above: "timed run  diag4" means the timed run diag4 in the scratch directory, kept as validation/p3_stage2/s5988/run_diag4.out (validation/p3_stage2/notes.md, section p3.5988)
+# p3.5988 end 03:28:44 rc=0, 746 Borel subgroups in the checkpoint
+# p3.5988 result: p3.5988;0;3630269;
+# queue validation/p3_stage2/list_l5.txt worker w3 done 03:28:44

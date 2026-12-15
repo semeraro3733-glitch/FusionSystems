@@ -2094,3 +2094,15 @@ tingStatus( out, false );
 # hypbound2.g, Borel subgroup with |Out_F(S)| = 128: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 32, 2, 2, 27 ], [ 6561, 32, 2, 2, 27 ], [ 6561, 32, 2, 2, 27 ], [ 6561, 32, 2, 2, 27 ], [ 6561, 64, 2, 1, 1 ], [ 6561, 64, 2, 1, 1 ], [ 6561, 128, 5, 2, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (30597 ms)
 #I  Borel with |Out_F(S)| = 128: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
 #I    a subgroup of order 243 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 256: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 64, 2, 2, 27 ], [ 6561, 64, 2, 2, 27 ], [ 6561, 64, 2, 2, 27 ], [ 6561, 64, 2, 2, 27 ], [ 6561, 128, 2, 2, 243 ], [ 6561, 128, 2, 2, 243 ], [ 6561, 256, 5, 5, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (171301 ms)
+#I  Borel with |Out_F(S)| = 256: 3 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561 ]
+#I    essentials of orders [ 6561, 6561, 6561 ]: 3 automizer assignments (of 3)
+#I    essentials of orders [ 6561, 6561 ]: 1 automizer assignments (of 1)
+#I    essentials of orders [ 6561, 6561 ]: 3 automizer assignments (of 3)
+#I    essentials of orders [ 6561, 6561 ]: 3 automizer assignments (of 3)
+#I    essentials of orders [ 6561 ]: 1 automizer assignments (of 1)
+#I    essentials of orders [ 6561 ]: 1 automizer assignments (of 1)
+#I    12 candidate systems tested, 3 saturated
+#I    3 isomorphism classes
+#P p3.20218: 58 systems, incomplete false, 21175085 ms (this run 8104578 ms)
+#P DONE

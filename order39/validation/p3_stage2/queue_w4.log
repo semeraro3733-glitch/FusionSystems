@@ -1,3 +1,6 @@
 # p3.20218 start 23:21:29 worker w4, 1271 Borel subgroups in the checkpoint, TL 21600
 # 00:29:03 container restart at about 00:27 UTC stopped this lane; restarted (stale lock s2lock_20218 removed)
 # p3.20218 start 00:29:05 worker w4, 1337 Borel subgroups in the checkpoint, TL 21600
+# p3.20218 end 03:02:21 rc=0, 1400 Borel subgroups in the checkpoint
+# p3.20218 result: p3.20218;58;21175085;|Out_F(S)| = 16 (C2 x C2 x C2 x C2); essentials: 3^8 (|Z|=27, cl 3, exp 9) [1 S-class(es), N:E=3, Out_F(E) = C2 x C2 x GL(2,3) of order 192]; 3^8 (|Z|=27, cl 3, exp 9) [1 S-class(
+# queue validation/p3_stage2/list_r1.txt worker w4 done 03:02:21
