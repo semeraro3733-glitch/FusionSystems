@@ -18,9 +18,10 @@ tables of the groups of order 3^8 there (order38/scripts/addendum_v2_tables.py):
 (wide tables in a smaller font, on landscape pages if necessary, and large
 ones as floats, so that no table breaks across pages and no page is
 stretched in front of a table: the class uses \\flushbottom).  The S-classes
-of an F-class after the first are recorded as "P\\sim_\\F Q", an exotic
-system has "$-$" in the Example(s) column, a system whose realizability was
-not determined has "$?$" there.
+of an F-class after the first are recorded as "P\\sim_\\F Q", and an exotic
+system has "$-$" in the Example(s) column.  (Until 20 December 2026 a "$?$"
+marked the systems whose realizability had not been determined; none remain,
+see below.)
 
 Sources:
   * data/stage2.txt          the systems: Out_F(S) and the automizers of the
@@ -38,10 +39,18 @@ Sources:
 The realizing groups of the systems on 7^{1+2}_+ are those of Ruiz and Viruel
 (Math. Z. 248 (2004)), matched with the 13 systems by
 |Out_F(S)| and the numbers and automizers of the classes of essential
-subgroups, which are pairwise different; a product of two realizable systems
-is realized by the direct product of the groups (order76/README.md).
-Realizability of the other systems on SmallGroup(7^6,262) and of the systems
-on SmallGroup(7^6,794) was not determined.
+subgroups, which are pairwise different.  A system on SmallGroup(7^6,262)
+built from constituents E_a, E_b is realizable if and only if both
+constituents are (the proposition on direct products of the addendum): the
+products by the direct products of the groups, the diagonal systems and the
+systems of wreath type by the corresponding subgroups of G_a x G_b and of
+G_a wr 2 containing G_a' x G_b', where G' < G realizes the normal subsystem
+of index k used in the construction (PSL_3(7) < PSL_3(7).2, He < He:2,
+O'N < O'N:2, Fi_24' < Fi_24, PGL_3(7) < PGL_3(7).2, PSL_3(7) < PGL_3(7),
+PSL_3(7) < PGL_3(7).2); this gives 95 realizable and 47 exotic systems.  On
+SmallGroup(7^6,794) exactly the systems nos. 2, 29, 50 and 69 are realizable,
+by PSL_7(8).k for k = 1, 2, 3, 6 (order76/README.md, scripts/psl78_sylow.g,
+scripts/strongly_closed_794.g).
 
     gap -q -b -o 1g scripts/addendum_data.g -c 'FS76_AddendumData(); QUIT;'   (in order76)
     python3 -I scripts/addendum_tables.py
@@ -471,13 +480,32 @@ def out262(e, fs):
     return "(%s).%s" % (base, top)
 
 
+# the normal subsystems of index k prime to 7 used in the constructions, as in
+# tables262: (constituent, k) -> subsystem
+SUBSYS = {(4, 2): 1, (6, 2): 2, (9, 2): 3, (12, 2): 5, (13, 2): 8, (11, 2): 7, (7, 3): 1, (11, 6): 1}
+# the two systems realized by groups of shape (PSL_3(7) x PSL_3(7)).Sym(3): in
+# (E_11 x E_11)_{triangle 6} the group Sym(3) normalizes the two factors
+# (subscript a), in (E_7 wr 2)_{Sym(3)} its involutions interchange them (b)
+QUOT = {"C2": "2", "C3": "3", "S3": "\\Sym(3)_a"}
+XQUOT = {"C4": "4", "C2 x C2": "(2^2)", "C6": "6", "S3": "\\Sym(3)_b", "D12": "\\Dih(12)"}
+
+
 def realization(e):
+    """a finite group realizing the system, or $-$ if it is exotic: the system
+    is realizable if and only if its constituents are"""
     f1, f2 = e["f"][0], e["f"][1]
+    a, b = min(f1, f2), max(f1, f2)
+    if not (RV_GROUPS[a] and RV_GROUPS[b]):
+        return "$-$"
     if e["kind"] == "product":
-        a, b = min(f1, f2), max(f1, f2)
-        if RV_GROUPS[a] and RV_GROUPS[b]:
-            return math("%s\\times %s" % (RV_GROUPS[a], RV_GROUPS[b]))
-    return "$?$"
+        return math("%s\\times %s" % (RV_GROUPS[a], RV_GROUPS[b]))
+    if e["kind"] == "wreath":
+        g = RV_GROUPS[a]
+        return math("%s\\wr 2" % (g if not is_composite(g) else "(%s)" % g))
+    sa, sb = RV_GROUPS[SUBSYS[(a, e["q"])]], RV_GROUPS[SUBSYS[(b, e["q"])]]
+    assert sa and sb, e["k"]
+    top = QUOT[e["Q"]] if e["kind"] == "diagonal" else XQUOT[e["X"]]
+    return math("(%s\\times %s).%s" % (sa, sb, top))
 
 
 def automizer262(e, fs, side, c):
@@ -600,8 +628,12 @@ def tables262(st, data, fs):
         e["row"] = row
         e["j"] = j
         rows.append(row)
-    nreal = sum(1 for r in rows if r[-1] not in ("$-$", "$?$"))
-    assert nreal == 55, nreal
+    # 55 products, 17 diagonal systems and 23 systems of wreath type are realizable
+    real = collections.Counter(("wreath" if e["kind"].startswith("wreath") else e["kind"])
+                               for e in entries if e["row"][-1] != "$-$")
+    assert real == {"product": 55, "diagonal": 17, "wreath": 23}, real
+    assert not any("?" in r[-1] for r in rows)
+    assert len(set(r[-1] for r in rows if r[-1] != "$-$")) == 95
     heads = ["$\\F$", "Description", "$\\Out_\\F(V^{(1)})$", "$\\Out_\\F(W^{(1)})$", "$\\Out_\\F(V^{(2)})$",
              "$\\Out_\\F(W^{(2)})$", "$\\Out_\\F(S)$", "Example(s)"]
     parts = [(0, 46, "products, I", F7, "1", "3pt", 30), (46, 91, "products, II", F7, "1", "3pt", 30),
@@ -765,9 +797,16 @@ def tables_lines(st, data):
     assert used <= set([("V", i) for i in range(7)] + [("E", 0)]), used
     cols = [("V", i) for i in range(7)] + [("E", 0)]
     cap = "Saturated fusion systems on $7^5{:}7$, a Sylow $7$-subgroup of $\\PSL_7(q)$, $7\\,\\|\\,q-1$"
+    # the fusion systems of PSL_7(8).k, k = 1, 2, 3, 6: Out_F(A) = k x Sym(7) and all seven
+    # S-classes of subgroups V_i essential (order76/README.md); the other 75 systems are exotic
+    EX794 = {2: math("\\PSL_7(8)"), 29: math("\\PSL_7(8).2"), 50: math("\\PSL_7(8).3"), 69: math("\\PSL_7(8).6")}
+    for k, expect in ((2, "S7"), (29, "C2 x S7"), (50, "C3 x S7"), (69, "C6 x S7")):
+        out, outdesc, ess = st[794][k - 1]
+        assert sum(e[1] for e in ess if e[0].strip() == "7^2") == 7, k
+        assert [e[2] for e in ess if e[0].strip() not in ("7^2", "7^{1+2}_+")] == [expect], (k, ess)
     for n, (a, b) in enumerate([(0, 48), (48, 79)], 1):
         lines_table(st, data, 794, ["A"], cols, lab794, "sys_794_%d.tex" % n, "7^6.794t%d" % n,
-                    cap + (", $|\\Out_\\F(S)|\\le 12$" if n == 1 else ", $|\\Out_\\F(S)|\\ge 18$"), a, b, {}, "$?$",
+                    cap + (", $|\\Out_\\F(S)|\\le 12$" if n == 1 else ", $|\\Out_\\F(S)|\\ge 18$"), a, b, EX794, "$-$",
                     placement="p")
     # 807: E_1, E_2, V_0, ..., V_5; the systems of G_2(7) and of the Monster (README)
     lab807 = lambda t, l: "V_%d" % l
