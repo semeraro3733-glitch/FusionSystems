@@ -18,7 +18,6 @@
 \documentclass[12pt]{amsart}
 \usepackage{amsmath,amsfonts,amsthm,amssymb,amscd, verbatim, graphicx,textcomp, hyperref}
 \usepackage[margin=2cm]{geometry}
-\usepackage{pdflscape}
 \usepackage{afterpage}
 \usepackage{latexsym}
 \usepackage{mathtools}
@@ -74,22 +73,18 @@
 \newcommand{\F}{\mathcal{F}}
 \newcommand{\E}{\mathcal{E}}
 \newcommand{\FDRV}{\F_{\mathrm{DRV}}}
-% a table cell of two lines
-\newcommand{\twolines}[2]{{\renewcommand{\arraystretch}{1}\begin{tabular}{@{}c@{}}#1\\#2\end{tabular}}}
 
-% Tables. There are three ways in which a table is placed:
-%   \placetable{...}                        the table stands at this place in the text; if
-%                                           there is no room for it on the page, a new page
-%                                           is started first;
-%   \afterpage{<table>}                     a long table, printed at the top of the next page;
-%   \afterpage{\begin{landscape}<table>...}  a wide table, printed on a landscape page of its
-%                                           own after the current page.
+% Tables. There are two ways in which a table is placed:
+%   \placetable{...}      the table stands at this place in the text; if there is no room
+%                         for it on the page, a new page is started first;
+%   \afterpage{<table>}   a long table, printed at the top of the next page.
 % In this way the tables are always numbered in the order in which they are printed.
 \makeatletter
 \newsavebox{\PT@box}
 \newcount\PT@count
 \long\def\placetable#1{%
-  \par\penalty\z@\penalty\z@             % the page builder now knows the page so far
+  \par\penalty\z@\vskip\z@skip\penalty\z@   % the page builder now knows the page so far,
+                                          % with the depth of its last line
   \begingroup
     \PT@count\c@table\let\label\@gobble    % a trial run, to measure the table
     \setbox\PT@box\vbox{#1}%
@@ -168,8 +163,8 @@ We use the terminology and notation of \cite{PS21} without further comment. As i
 
 % ---- Table: the groups of order 3^8 (Theorem 1.1)
 \begin{table}[H]
-\footnotesize
-\renewcommand{\arraystretch}{1.3}\setlength{\tabcolsep}{4pt}
+\fontsize{9}{11}\selectfont
+\renewcommand{\arraystretch}{1.3}\setlength{\tabcolsep}{2.5pt}
 \begin{tabular}{|c|c|c|c|c|c|c|c|}
 \hline
 group \# & sec. rank & ab. ind. $p$ & \# s.f.s & \# exotic & reference & type  & citation(s) \\ \hline
@@ -179,12 +174,12 @@ $2224$ & $2$ & yes & $2$ & $2$ & \ref{3^8.2224} & $B(3,8;0,0,2,0)$ & \cite{DRV07
 $2225$ & $2$ & no & $1$ & $1$ & \ref{3^8.2225} & $B(3,8;0,1,0,0)$ & \cite{PS19} \\
 $2226$ & $2$ & no & $3$ & $3$ & \ref{3^8.2226} & $B(3,8;0,1,1,0)$ & \cite{PS19} \\
 $528387$ & $6$ & no & $45$ & $18$ & \ref{3^8.528387} & $\Alt(18)$, $(3\wr 3)^2$ & $-$ \\
-$528389$ & $5$ & no & $15$ & $15$ & \ref{3^8.528389} & $B(3,4;0,0,2,0)\times \PSp_4(3)$ & $-$ \\
+$528389$ & $5$ & no & $15$ & $15$ & \ref{3^8.528389} & $\PSp_4(3)\times B(3,4;0,0,2,0)$ & $-$ \\
 $528391$ & $5$ & no & $51$ & $37$ & \ref{3^8.528391} & $\PSp_4(3)\times\PSL_3(19)$ & $-$ \\
 $528436$ & $4$ & no & $8$ & $8$ & \ref{3^8.528436} & $B(3,4;0,0,2,0)^2$ & $-$ \\
-$528438$ & $4$ & no & $17$ & $17$ & \ref{3^8.528438} & $\PSL_3(19)\times B(3,4;0,0,2,0)$ & $-$ \\
+$528438$ & $4$ & no & $17$ & $17$ & \ref{3^8.528438} & $B(3,4;0,0,2,0)\times\PSL_3(19)$ & $-$ \\
 $528472$ & $4$ & no & $47$ & $35$ & \ref{3^8.528472} & $\PSL_3(19)^2$ & $-$ \\
-$704128$ & $6$ & no & $25$ & $20$ & \ref{3^8.704128} & $\PSp_4(9)$ & \twolines{\cite{CP10}, \cite{HS},}{\cite{GPSvB}\blue{, \cite{vB24a}}} \\
+$704128$ & $6$ & no & $25$ & $20$ & \ref{3^8.704128} & $\PSp_4(9)$ & \cite{CP10}, \cite{HS}, \cite{GPSvB}\blue{, \cite{vB24a}} \\
 $704148$ & $4$ & no & $5$ & $5$ & \ref{3^8.704148} & $-$ & \cite{TP26}, \cite{vBG} \\
 $704154$ & $4$ & no & $3$ & $3$ & \ref{3^8.704154} & $-$ & \cite{TP26}, \cite{vBG} \\
 $798624$ & $4$ & no & $30$ & $20$ & \ref{3^8.798624} & $\PSL_3(3)\times\PGL_3(19)$ & $-$ \\
@@ -198,8 +193,8 @@ $1387745$ & $6$ & no & $44$ & $14$ & \ref{3^8.1387745} & $\PSL_3(3)\times\Alt(12
 
 % ---- Table: the groups of order 5^7 (Theorem 1.2)
 \begin{table}[H]
-\footnotesize
-\renewcommand{\arraystretch}{1.3}\setlength{\tabcolsep}{4pt}
+\fontsize{9}{11}\selectfont
+\renewcommand{\arraystretch}{1.3}\setlength{\tabcolsep}{2.5pt}
 \begin{tabular}{|c|c|c|c|c|c|c|c|}
 \hline
 group \# & sec. rank & ab. ind. $p$ & \# s.f.s & \# exotic & reference & type  & citation(s) \\ \hline
@@ -221,8 +216,8 @@ $32953$ & $5$ & no & $107$ & $86$ & \ref{5^7.32953} & $\PSL_3(5)\times\PSp_4(5)$
 
 % ---- Table: the groups of order 7^6 (Theorem 1.3)
 \begin{table}[H]
-\footnotesize
-\renewcommand{\arraystretch}{1.3}\setlength{\tabcolsep}{4pt}
+\fontsize{9}{11}\selectfont
+\renewcommand{\arraystretch}{1.3}\setlength{\tabcolsep}{2.5pt}
 \begin{tabular}{|c|c|c|c|c|c|c|c|}
 \hline
 group \# & sec. rank & ab. ind. $p$ & \# s.f.s & \# exotic & reference & type  & citation(s) \\ \hline
@@ -230,7 +225,7 @@ $262$ & $4$ & no & $142$ & $47$ & \ref{7^6.262} & $\PSL_3(7)^2$ & \blue{\cite{vB
 $302$ & $4$ & no & $10$ & $0$ & \ref{7^6.302} & $\PSL_3(49)$ & \cite{Cle07}\blue{, \cite{vB24a}, \cite{vB24b}} \\
 $773$ & $4$ & no & $5$ & $0$ & \ref{7^6.773} & $\PSL_4(7)$ & \blue{\cite{Mon18}} \\
 $780$ & $4$ & no & $8$ & $0$ & \ref{7^6.780} & $\PSU_4(7)$ & \cite{Mon18}\blue{, \cite{vB24a}} \\
-$794$ & $5$ & yes & $79$ & $75$ & \ref{7^6.794} & \twolines{$B(7,6;0,0,0,0)$,}{$\PSL_7(q)$, $7\,\|\,q-1$} & \cite{Oli14}, \cite{COS17}, \cite{GP25} \\
+$794$ & $5$ & yes & $79$ & $75$ & \ref{7^6.794} & $\PSL_7(8)$, $B(7,6;0,0,0,0)$ & \cite{Oli14}, \cite{COS17}, \cite{GP25} \\
 $807$ & $4$ & no & $29$ & $27$ & \ref{7^6.807} & $\Gee_2(7)$ & \cite{PS18}\blue{, \cite{vB24a}} \\
 \hline
 \end{tabular}
@@ -283,7 +278,7 @@ We use the notation of \cite[Appendix A]{PS21}. In particular, for $r\ge 4$ and 
 $$V_i:=\langle s s_1^i,s_{r-1} \rangle \mbox{ and } E_i:=\langle s s_1^i,s_{r-2},s_{r-1} \rangle.$$
 For a $p$-group $S$ of maximal class, $\gamma_2(S)=[S,S]$, $\gamma_j(S)=[\gamma_{j-1}(S),S]$ for $j\ge 3$, and $\gamma_1(S)=C_S(\gamma_2(S)/\gamma_4(S))$. We indicate that $X$ and $Y$ are $\F$-conjugate by $X\sim_\F Y$.
 
-In the first column of every table is a number $j$ which allows us to specify a fusion system $\F(p^n,i,j)$ on $\texttt{SmallGroup($p^n,i$)}$. The further columns give the groups $\Out_\F(P)$ for representatives $P$ of the $S$-conjugacy classes of subgroups which are essential in some fusion system of the table, with $-$ if $P$ is not essential in $\F$, and the group $\Out_\F(S)$. The last column gives finite groups realizing $\F$, and $-$ if $\F$ is exotic. As in \cite{PS21}, $\FDRV(3^n,i)$ is the exotic fusion system called $\F(3^n,i)$ in \cite[Theorem 5.10]{DRV07}.
+In the first column of every table is a number $j$ which allows us to specify a fusion system $\F(p^n,i,j)$ on $\texttt{SmallGroup($p^n,i$)}$. The further columns give the groups $\Out_\F(P)$ for representatives $P$ of the $S$-conjugacy classes of subgroups which are essential in some fusion system of the table, with $-$ if $P$ is not essential in $\F$, and the group $\Out_\F(S)$. The last column gives finite groups realizing $\F$, and $-$ if $\F$ is exotic. The fusion systems on the direct products of two non-abelian groups which are built from fusion systems on the factors are not listed in tables: as in \cite[A.5.9, A.5.12, A.6.4--A.6.6]{PS21}, they are described by their constituents (Section~\ref{s:constructions}). As in \cite{PS21}, $\FDRV(3^n,i)$ is the exotic fusion system called $\F(3^n,i)$ in \cite[Theorem 5.10]{DRV07}.
 
 The groups in the tables are described as in \cite[Section A.1]{PS21}, following \cite{CCN+85}. Thus $r^n$ is the direct product of $n$ cyclic groups of order $r$, with $n$ suppressed if the group is cyclic, $A{:}B$ is a split extension, $A^{\;.}B$ a non-split one and $A.B$ an extension of undetermined type, and $\Dih(n)$, $\SDih(n)$ and $\mathrm Q_n$ are the dihedral, semidihedral and quaternion groups of order $n$. Unless stated otherwise, the groups $\Out_\F(P)$ and $\Out_\F(S)$ are given by the structure descriptions computed by GAP, which do not always determine the group up to isomorphism.
 
@@ -294,7 +289,9 @@ Suppose that $\F_i'$ is a normal subsystem of $\F_i$ on $S_i$ of index $k>1$ pri
 
 If $S_1=S_2$ and $\F_1=\F_2$, the fusion systems of \textit{wreath type} are $\F_1\wr 2$, generated by $\F_1\times\F_1$ and the automorphism of $S$ which interchanges the factors, and, for $\F_1'$ as above, the subsystems $(\F_1\wr 2)_X$ of $\F_1\wr 2$ which contain $(\F_1\times\F_1)_{\triangle k}$ with index $2$ and are not contained in $\F_1\times\F_1$. Here $X=\Out_\F(S)/(\Out_{\F_1'}(S_1)\times\Out_{\F_1'}(S_2))$ is a group of order $2k$, which distinguishes them. For $k=2$ these are $(\F_1\wr 2)_4$ and $(\F_1\wr 2)_{2\times 2}$.
 
-We call $\F_1$ and $\F_2$ the \textit{constituents} of a fusion system $\F$ built in one of these ways. The essential subgroups of $\F$ are the subgroups $E^{(i)}$ with $E$ essential in $\F_i$, and their automizers are determined by the constituents. In $\F_1\times\F_2$ and $\F_1\wr 2$ we have $\Out_\F(E^{(1)})=\Out_{\F_1}(E)\times\Out_{\F_2}(S_2)$. In the other cases $\Out_\F(E^{(1)})$ is the subgroup of index $k$ of this group of the pairs whose images in the quotients of order $k$ correspond, and we write $(A\times B)_\triangle$ for such a subgroup of $A\times B$.
+We call $\F_1$ and $\F_2$ the \textit{constituents} of a fusion system $\F$ built in one of these ways. The essential subgroups of $\F$ are the subgroups $E^{(i)}$ with $E$ essential in $\F_i$, and their automizers and $\Out_\F(S)$ are determined by the constituents. In $\F_1\times\F_2$ we have $\Out_\F(E^{(1)})=\Out_{\F_1}(E)\times\Out_{\F_2}(S_2)$ and $\Out_\F(S)=\Out_{\F_1}(S_1)\times\Out_{\F_2}(S_2)$. In $\F_1\wr 2$ the first of these holds as well, $E^{(1)}\sim_\F E^{(2)}$, and $\Out_\F(S)=\Out_{\F_1}(S_1)\wr 2$. In the other cases $\Out_\F(E^{(1)})$ is the subgroup of index $k$ of $\Out_{\F_1}(E)\times\Out_{\F_2}(S_2)$ of the pairs whose images in the quotients of order $k$ correspond, and $\Out_\F(S)$ is a subgroup of index $k$ of $\Out_{\F_1}(S_1)\times\Out_{\F_2}(S_2)$, respectively of $\Out_{\F_1}(S_1)\wr 2$.
+
+Ten of the groups of Theorems~\ref{Thmp^8}, \ref{Thmp^7} and~\ref{Thmp^6} are direct products $S_1\times S_2$ of two non-abelian groups. For these our computations show that, with the exception of six fusion systems on a Sylow $3$-subgroup of $\Alt(18)$ (Section~\ref{3^8.528387}), the saturated fusion systems $\F$ on $S$ with $O_p(\F)=1$ and $O^p(\F)=\F$ are exactly the fusion systems built in these ways from saturated fusion systems $\F_i$ on $S_i$ with $O_p(\F_i)=1$ and $O^p(\F_i)=\F_i$, and that different constructions give non-isomorphic fusion systems (up to interchanging the factors if $S_1\cong S_2$). As in \cite[A.5.9, A.5.12, A.6.4--A.6.6]{PS21} we therefore do not list the fusion systems on these ten groups individually: we name the fusion systems on the factors and the pairs $\F_i'<\F_i$, and count the fusion systems of each kind. \blue{\textbf{Tables listing them individually, with all their automizers, are in the directory \texttt{order38/addendum\_v2} of \cite{PS26}.}}
 
 \begin{Prop}\label{p:products}
 Let $\F$ be a fusion system on $S=S_1\times S_2$ built in one of these ways, with constituents $\F_1$ and $\F_2$.
@@ -310,7 +307,7 @@ Let $\F$ be a fusion system on $S=S_1\times S_2$ built in one of these ways, wit
 (2) Put $G_i'=G_i$ and $\F_i'=\F_i$ if $\F$ is $\F_1\times\F_2$ or $\F_1\wr 2$, and let $\hat G$ be $G_1\wr 2$ if $\F$ is of wreath type and $G_1\times G_2$ otherwise. In each case $\F$ is generated by $\F_1'\times\F_2'$ and $\Aut_\F(S)$ (for the fusion systems of wreath type by \cite[Theorem I.7.7]{AKO11}), and $\Aut_{\F_1'}(S_1)\times\Aut_{\F_2'}(S_2)\le\Aut_\F(S)\le\Aut_{\hat G}(S)$. Let $N=G_1'\times G_2'$, a normal subgroup of $\hat G$ containing $S$, let $N_0$ be the preimage of $\Aut_\F(S)$ in $N_{\hat G}(S)$, and let $H=NN_0$. Then $N_H(S)=N_N(S)N_0$, so that $\Aut_H(S)=\Aut_\F(S)$, and $H=NN_H(S)$, so that $\F_S(H)$ is generated by $\F_S(N)=\F_1'\times\F_2'$ and $\Aut_H(S)$. Hence $\F_S(H)=\F$.
 \end{proof}
 
-In all the cases below, whenever $\F_i'$ and $\F_i$ are both realizable they are realized by a group $G_i$ and a normal subgroup $G_i'$ of it. So a fusion system built from the factors is realizable if and only if its constituents are, and the Example column of the tables gives the group of Proposition~\ref{p:products}(2).
+In all the cases below, whenever $\F_i'$ and $\F_i$ are both realizable they are realized by a group $G_i$ and a normal subgroup $G_i'$ of index $k$ of it. So a fusion system built from the factors is realizable if and only if its constituents are. Then $\F_1\times\F_2=\F_S(G_1\times G_2)$ and $\F_1\wr 2=\F_S(G_1\wr 2)$, and $(\F_1\times\F_2)_{\triangle k}$ and $(\F_1\wr 2)_X$ are realized by groups of shape $(G_1'\times G_2').\Gamma$ and $(G_1'\times G_1').X$, where $\Gamma\cong G_i/G_i'$.
 
 \subsection{Realizability}\label{s:realizability}
 The following standard lemma is our main tool for showing that the remaining fusion systems are exotic.
@@ -347,12 +344,36 @@ Here $\PSL^+_n=\PSL_n$ and $\PSL^-_n=\PSU_n$.
 We have $\nu_3(n!)=8$ exactly for $n\in\{18,19,20\}$, and no sporadic simple group has $|L|_3=3^8$. For a group of Lie type in characteristic $3$ we have $|L|_3=q^N$ with $q=3^a$ and $N$ the number of positive roots, and $aN=8$ only for $\PSL_2(3^8)$, with abelian Sylow subgroups, and $\PSp_4(9)$. In characteristic prime to $3$, the $3$-part of $|L|$ follows from the order formula and $(q^i-1)_3=(q-1)_3 i_3$ for $3\mid q-1$, respectively $(q^{2i}-1)_3=(q^2-1)_3 i_3$ and $(q^{2i+1}-1)_3=1$ for $3\mid q+1$. With $e=\nu_3(q^2-1)$ one finds $\nu_3(|L|)=2e+1$ for $\Gee_2(q)$, $2e+2$ for $^3\mathrm D_4(q)$, $4e+2$ or $6e+3$ for $\mathrm F_4(q)$, $\mathrm E_6(q)$ and $^2\mathrm E_6(q)$, $7e+4$ for $\mathrm E_7(q)$, $8e+5$ for $\mathrm E_8(q)$, and an odd number for $^2\mathrm F_4(q)$; so among the exceptional groups only $^3\mathrm D_4(q)$ with $e=3$ occurs. For the classical groups one finds the groups of (1), the groups $\PSL_3^\epsilon(q)$ with $3^4\,\|\,q-\epsilon$, and groups with abelian Sylow $3$-subgroups. By Weir \cite{Wei55} the Sylow $3$-subgroups of the groups of (1) are isomorphic to those of $\Sym(18)$. The Sylow $3$-subgroups of $\PSL_3(q)$ with $3^4\,\|\,q-1$ and of $\PSU_3(q)$ with $3^4\,\|\,q+1$ are isomorphic to $B(3,8;0,0,0,0)$, and so is that of $^3\mathrm D_4(q)$ with $3^3\,\|\,q^2-1$, as an explicit model obtained from the centralizer $(C_{q^2\pm q+1}\circ\SL^\pm_3(q)).3$ of a $3$-central element of order $3$ \cite{Kle88} shows.
 \end{proof}
 
-The second concerns the eight groups of Theorem~\ref{Thmp^8} which are direct products $S_1\times S_2$. Their factors are groups whose fusion systems are described in \cite{PS21}: the groups $W=\sg(3^4,7)\cong 3\wr 3$, of type $\PSp_4(3)$, $X=\sg(3^4,8)=B(3,4;0,0,2,0)$ and $Y=\sg(3^4,9)=B(3,4;0,0,0,0)$, of type $\PSL_3(19)$ \cite[A.3.1, A.3.2, A.3.3]{PS21}; the extraspecial group $3^{1+2}_+$, of type $\PSL_3(3)$; $B=\sg(3^5,26)=B(3,5;0,0,0,0)$, of type $\PGL_3(19)$ \cite[A.4.1]{PS21}; and $C=\sg(3^5,51)\cong (3\wr 3)\times 3$, of type $\Alt(12)$ \cite[A.4.2]{PS21}. The subgroups of $W$, $X$, $Y$, $B$ and $C$ are named as there, and $V_1$, $V_2$, $V_3$, $V_4$ are the elementary abelian subgroups of order $9$ of $3^{1+2}_+$, with $V_1$ and $V_2$ essential in the fusion system of $\PSL_3(3)$. We write
+The second concerns the eight groups of Theorem~\ref{Thmp^8} which are direct products $S_1\times S_2$. Their factors are the extraspecial group $3^{1+2}_+$, of type $\PSL_3(3)$, and groups whose fusion systems are described in \cite{PS21}: the groups $W=\sg(3^4,7)\cong 3\wr 3$, of type $\PSp_4(3)$, $X=\sg(3^4,8)=B(3,4;0,0,2,0)$ and $Y=\sg(3^4,9)=B(3,4;0,0,0,0)$, of type $\PSL_3(19)$ \cite[A.3.1, A.3.2, A.3.3]{PS21}; $B=\sg(3^5,26)=B(3,5;0,0,0,0)$, of type $\PGL_3(19)$ \cite[A.4.1]{PS21}; and $C=\sg(3^5,51)\cong (3\wr 3)\times 3$, of type $\Alt(12)$ \cite[A.4.2]{PS21}. We write $\mathcal E_1$, $\mathcal E_2$, $\mathcal E_3$, $\mathcal E_4$ for the fusion systems $\F$ on $3^{1+2}_+$ with $O_3(\F)=1$ \cite{RV04}, and
 $$\mathcal W_j=\F(3^4,7,j),\quad \mathcal X_j=\F(3^4,8,j),\quad \mathcal Y_j=\F(3^4,9,j),\quad \mathcal B_j=\F(3^5,26,j),\quad \mathcal C_j=\F(3^5,51,j)$$
-for the fusion systems of \cite[Tables 1, 2, 3, 6 and 7]{PS21}, and $\mathcal E_1$, $\mathcal E_2$, $\mathcal E_3$, $\mathcal E_4$ for the fusion systems $\F$ on $3^{1+2}_+$ with $O_3(\F)=1$, those of $\PSL_3(3)$, $^2\mathrm F_4(2)'$, $\PSL_3(3).2$ and $^2\mathrm F_4(2)$ \cite{RV04}. The realizable ones among them are $\mathcal W_1$, $\mathcal W_3$, $\mathcal W_4$, $\mathcal W_5$, $\mathcal Y_1$, $\mathcal Y_4$, $\mathcal Y_5$, $\mathcal B_1$, $\mathcal B_7$, $\mathcal C_1$, $\mathcal C_2$, $\mathcal C_5$, $\mathcal C_6$, $\mathcal C_7$, $\mathcal C_8$ and $\mathcal E_1,\dots,\mathcal E_4$, with the examples given in \cite{PS21}; the others are exotic. The pairs $\F'<\F$ of index $2$ which are used in the constructions of Section~\ref{s:constructions} are
-$$\mathcal W_1<\mathcal W_5,\ \mathcal W_3<\mathcal W_4,\ \mathcal W_2<\mathcal W_6;\quad \mathcal X_1<\mathcal X_2;\quad \mathcal Y_1<\mathcal Y_5,\ \mathcal Y_3<\mathcal Y_7,\ \mathcal Y_2<\mathcal Y_6;\quad \mathcal E_1<\mathcal E_3,\ \mathcal E_2<\mathcal E_4;$$
-$$\mathcal C_1<\mathcal C_6,\ \mathcal C_2<\mathcal C_7,\ \mathcal C_4<\mathcal C_9,\ \mathcal C_5<\mathcal C_8;\quad \F_B(\PGL_3(19))<\mathcal B_7,$$
-where $\F_B(\PGL_3(19))$ is not among the $\mathcal B_j$, as $O^3(\F_B(\PGL_3(19)))\ne\F_B(\PGL_3(19))$. In each pair both fusion systems are realizable, by a group and a normal subgroup of index $2$, or both are exotic. By Proposition~\ref{p:products}, a fusion system on one of the eight groups which is built from the factors is therefore realizable if and only if its constituents are. In the tables for these groups the Description column gives the construction.
+for the fusion systems of \cite[Tables 1, 2, 3, 6 and 7]{PS21}. Table~\ref{t:factors38} gives a group realizing each of them, as in \cite{RV04,PS21}, and $-$ for the exotic ones.
+
+% ---- Table: the fusion systems on the factors of the direct products of order 3^8
+\placetable{%
+\begin{table}[H]
+\caption{Groups realizing the fusion systems on the factors, with $-$ for the exotic ones}
+\label{t:factors38}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+$j$ & $\mathcal E_j$ & $\mathcal W_j$ & $\mathcal X_j$ & $\mathcal Y_j$ & $\mathcal B_j$ & $\mathcal C_j$ \\ \hline
+$1$ & $\PSL_3(3)$ & $\Alt(9)$ & $-$ & $\PSU_3(8)$ & ${}^2\mathrm F_4(8)$ & $\Omega_8^+(2)$ \\
+$2$ & ${}^2\mathrm F_4(2)'$ & $-$ & $-$ & $-$ & $-$ & $\PSU_5(2)$ \\
+$3$ & $\PSL_3(3).2$ & $\PSp_4(3)$ & & $-$ & $-$ & $-$ \\
+$4$ & ${}^2\mathrm F_4(2)$ & $\PSp_4(3).2$ & & ${}^3\mathrm D_4(2)$ & $-$ & $-$ \\
+$5$ & & $\Sym(9)$ & & $\PSU_3(8).2$ & $-$ & $\Alt(12)$ \\
+$6$ & & $-$ & & $-$ & $-$ & $\mathrm O_8^+(2)$ \\
+$7$ & & & & $-$ & $\PGL_3(19).2$ & $\PSU_5(2).2$ \\
+$8$ & & & & & & $\Sym(12)$ \\
+$9$ & & & & & & $-$ \\ \hline
+\end{tabular}
+\end{table}
+}
+
+\noindent The pairs $\F'<\F$ of index $2$ which are used in the constructions of Section~\ref{s:constructions} are
+$$\mathcal E_1<\mathcal E_3,\ \mathcal E_2<\mathcal E_4;\quad \mathcal W_3<\mathcal W_4,\ \mathcal W_1<\mathcal W_5,\ \mathcal W_2<\mathcal W_6;\quad \mathcal X_1<\mathcal X_2;\quad \mathcal Y_1<\mathcal Y_5,\ \mathcal Y_2<\mathcal Y_6,\ \mathcal Y_3<\mathcal Y_7;$$
+$$\F_B(\PGL_3(19))<\mathcal B_7;\quad \mathcal C_1<\mathcal C_6,\ \mathcal C_2<\mathcal C_7,\ \mathcal C_5<\mathcal C_8,\ \mathcal C_4<\mathcal C_9,$$
+where $\F_B(\PGL_3(19))$ is not among the $\mathcal B_j$, as $O^3(\F_B(\PGL_3(19)))\ne\F_B(\PGL_3(19))$. In each pair both fusion systems are exotic, or both are realizable, by the groups of Table~\ref{t:factors38} (and $\PGL_3(19)$ for $\F_B(\PGL_3(19))$), the first of which is a normal subgroup of index $2$ of the second. By Proposition~\ref{p:products}, a fusion system on one of the eight groups which is built from the factors is therefore realizable if and only if its constituents are.
 
 \subsection{\sgsec{3}{8}{2221}}\label{3^8.2221} This is the maximal class group $B(3,8;0,0,0,0)$. It is isomorphic to a Sylow $3$-subgroup of $\PSL_3(163)$. Where appropriate, we indicate in the Example column how these fusion systems correspond to the exotic examples discovered in \cite[Theorem 5.10, Table 4]{DRV07}.
 
@@ -444,294 +465,41 @@ $ 3$ & $-$ & $\SL_2(3)$ & $2$ & $-$ \\ \hline
 \end{table}
 }
 
-\subsection{\sgsec{3}{8}{528387}}\label{3^8.528387} This group is $W\times W$. It is isomorphic to a Sylow $3$-subgroup of $\Alt(18)$ and of $\PSp_4(3)\times\PSp_4(3)$. Let $T=A^{(1)}\cap A^{(2)}\cong 3^6$. There are $21$ products, $6$ diagonal fusion systems and $12$ fusion systems of wreath type, and six further fusion systems, those with $j\ge 40$, which are not built from the factors. These six are realizable, and so $27$ of the $45$ fusion systems are. In the column $\Out_\F(T)$, the group $2\wr\Sym(6)$ acts on $T$ by signed permutation matrices, $2^5{:}\Sym(6)$ is its subgroup of matrices with product of signs $1$, and $2^{5\;.}\Sym(6)=(2\wr\Sym(6))\cap\SL_6(3)$. The fusion systems with $j=40$ and $j=41$ have the same entries in Table~\ref{528387.t} as those with $j=30$ and $j=37$, but they are not isomorphic to them.
+\subsection{\sgsec{3}{8}{528387}}\label{3^8.528387} This group is $W\times W$. It is isomorphic to a Sylow $3$-subgroup of $\Alt(18)$ and of $\PSp_4(3)\times\PSp_4(3)$. As $W$ supports $6$ fusion systems, of which $\mathcal W_4$, $\mathcal W_5$ and $\mathcal W_6$ have a subsystem of index $2$, there are $21$ products $\mathcal W_a\times\mathcal W_b$ with $a\le b$, $6$ diagonal fusion systems $(\mathcal W_a\times\mathcal W_b)_\triangle$ with $a\le b$ in $\{4,5,6\}$, and $12$ fusion systems of wreath type: $\mathcal W_a\wr 2$ for $1\le a\le 6$, and $(\mathcal W_a\wr 2)_4$ and $(\mathcal W_a\wr 2)_{2\times 2}$ for $a\in\{4,5,6\}$. Of these $39$ fusion systems, the $21$ whose constituents are among $\mathcal W_1$, $\mathcal W_3$, $\mathcal W_4$ and $\mathcal W_5$ are realizable.
 
-\blue{\textbf{The fusion system with $j=45$ is that of \cite[Example 6.1]{PS21} for $p=3$. No other direct product of two non-abelian groups in Theorems~\ref{Thmp^8}, \ref{Thmp^7} and~\ref{Thmp^6} supports a fusion system which is not built from the factors. For $p=2$ a Sylow $2$-subgroup of $\Alt(14)$ plays the same role among the groups of order $2^{10}$ \cite{BGLvB26}.}}
+There are six further fusion systems on $S$, which are not built from the factors. They are given in Table~\ref{528387.t}, where $A$, $V_0$ and $E_0$ are the subgroups of $W$ of \cite[A.3.1]{PS21} and $T=A^{(1)}\cap A^{(2)}\cong 3^6$. In each of them, $P^{(1)}$ and $P^{(2)}$ are $\F$-conjugate for every $P\in\{A,V_0,E_0\}$ for which they are essential. In the column $\Out_\F(T)$, the group $2\wr\Sym(6)$ acts on $T$ by signed permutation matrices, $2^5{:}\Sym(6)$ is its subgroup of matrices with product of signs $1$, and $2^{5\;.}\Sym(6)=(2\wr\Sym(6))\cap\SL_6(3)$. All six are realizable, so that $27$ of the $45$ fusion systems on $S$ are. The first two have the same automizers as $\mathcal W_3\wr 2$ and $(\mathcal W_4\wr 2)_{2\times 2}$, but they are not isomorphic to them.
 
-% ---- Table: SmallGroup(3^8,528387)
-\afterpage{%
-\begin{landscape}
-\begin{table}[p]
-\caption{Saturated fusion systems on a Sylow $3$-subgroup of $\Alt(18)$}
+\blue{\textbf{The last of the six is the fusion system of \cite[Example 6.1]{PS21} for $p=3$. For $p=2$ a Sylow $2$-subgroup of $\Alt(14)$ plays the same role among the groups of order $2^{10}$ \cite{BGLvB26}.}}
+
+% ---- Table: SmallGroup(3^8,528387), the six fusion systems which are not built from the factors
+\placetable{%
+\begin{table}[H]
+\caption{Saturated fusion systems on $W\times W$ which are not built from the factors}
 \label{528387.t}
-\fontsize{7}{8.5}\selectfont
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1}
-\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|}
+\footnotesize
+\renewcommand{\arraystretch}{1.4}\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{|c|c|c|c|c|c|c|}
 \hline
-$\F$ & Description & $\Out_\F(E_0^{(1)})$ & $\Out_\F(E_0^{(2)})$ & $\Out_\F(A^{(1)})$ & $\Out_\F(A^{(2)})$ & $\Out_\F(V_0^{(1)})$ & $\Out_\F(V_0^{(2)})$ & $\Out_\F(T)$ & $\Out_\F(S)$ & Example(s) \\ \hline
-$ 1$ & $\mathcal W_1\times \mathcal W_1$ & $-$ & $-$ & $2\times \Sym(4)$ & $2\times \Sym(4)$ & $2\times \SL_2(3)$ & $2\times \SL_2(3)$ & $-$ & $2^2$ & $\Alt(9)\times \Alt(9)$ \\
-$ 2$ & $\mathcal W_1\times \mathcal W_2$ & $-$ & $-$ & $2\times \Sym(4)$ & $-$ & $2\times \SL_2(3)$ & $2\times \SL_2(3)$ & $-$ & $2^2$ & $-$ \\
-$ 3$ & $\mathcal W_1\times \mathcal W_3$ & $-$ & $2\times \SL_2(3)$ & $2\times \Sym(4)$ & $2\times \Sym(4)$ & $2\times \SL_2(3)$ & $-$ & $-$ & $2^2$ & $\Alt(9)\times \PSp_4(3)$ \\
-$ 4$ & $\mathcal W_1\times \mathcal W_4$ & $-$ & $2\times \GL_2(3)$ & $2^2\times \Sym(4)$ & $2^2\times \Sym(4)$ & $2^2\times \SL_2(3)$ & $-$ & $-$ & $2^3$ & $\Alt(9)\times \mathrm{PSU}_4(2){:}2$ \\
-$ 5$ & $\mathcal W_1\times \mathcal W_5$ & $-$ & $-$ & $2^2\times \Sym(4)$ & $2^2\times \Sym(4)$ & $2^2\times \SL_2(3)$ & $2\times \GL_2(3)$ & $-$ & $2^3$ & $\Alt(9)\times \Sym(9)$ \\
-$ 6$ & $\mathcal W_1\times \mathcal W_6$ & $-$ & $-$ & $2^2\times \Sym(4)$ & $-$ & $2^2\times \SL_2(3)$ & $2\times \GL_2(3)$ & $-$ & $2^3$ & $-$ \\
-$ 7$ & $\mathcal W_2\times \mathcal W_2$ & $-$ & $-$ & $-$ & $-$ & $2\times \SL_2(3)$ & $2\times \SL_2(3)$ & $-$ & $2^2$ & $-$ \\
-$ 8$ & $\mathcal W_2\times \mathcal W_3$ & $-$ & $2\times \SL_2(3)$ & $-$ & $2\times \Sym(4)$ & $2\times \SL_2(3)$ & $-$ & $-$ & $2^2$ & $-$ \\
-$ 9$ & $\mathcal W_2\times \mathcal W_4$ & $-$ & $2\times \GL_2(3)$ & $-$ & $2^2\times \Sym(4)$ & $2^2\times \SL_2(3)$ & $-$ & $-$ & $2^3$ & $-$ \\
-$ 10$ & $\mathcal W_2\times \mathcal W_5$ & $-$ & $-$ & $-$ & $2^2\times \Sym(4)$ & $2^2\times \SL_2(3)$ & $2\times \GL_2(3)$ & $-$ & $2^3$ & $-$ \\
-$ 11$ & $\mathcal W_2\times \mathcal W_6$ & $-$ & $-$ & $-$ & $-$ & $2^2\times \SL_2(3)$ & $2\times \GL_2(3)$ & $-$ & $2^3$ & $-$ \\
-$ 12$ & $\mathcal W_3\times \mathcal W_3$ & $2\times \SL_2(3)$ & $2\times \SL_2(3)$ & $2\times \Sym(4)$ & $2\times \Sym(4)$ & $-$ & $-$ & $-$ & $2^2$ & $\PSp_4(3)\times \PSp_4(3)$ \\
-$ 13$ & $\mathcal W_3\times \mathcal W_4$ & $2^2\times \SL_2(3)$ & $2\times \GL_2(3)$ & $2^2\times \Sym(4)$ & $2^2\times \Sym(4)$ & $-$ & $-$ & $-$ & $2^3$ & $\PSp_4(3)\times \mathrm{PSU}_4(2){:}2$ \\
-$ 14$ & $\mathcal W_3\times \mathcal W_5$ & $2^2\times \SL_2(3)$ & $-$ & $2^2\times \Sym(4)$ & $2^2\times \Sym(4)$ & $-$ & $2\times \GL_2(3)$ & $-$ & $2^3$ & $\PSp_4(3)\times \Sym(9)$ \\
-$ 15$ & $\mathcal W_3\times \mathcal W_6$ & $2^2\times \SL_2(3)$ & $-$ & $2^2\times \Sym(4)$ & $-$ & $-$ & $2\times \GL_2(3)$ & $-$ & $2^3$ & $-$ \\
-$ 16$ & $\mathcal W_4\times \mathcal W_4$ & $2^2\times \GL_2(3)$ & $2^2\times \GL_2(3)$ & $2^3\times \Sym(4)$ & $2^3\times \Sym(4)$ & $-$ & $-$ & $-$ & $2^4$ & $\mathrm{PSU}_4(2){:}2\times \mathrm{PSU}_4(2){:}2$ \\
-$ 17$ & $\mathcal W_4\times \mathcal W_5$ & $2^2\times \GL_2(3)$ & $-$ & $2^3\times \Sym(4)$ & $2^3\times \Sym(4)$ & $-$ & $2^2\times \GL_2(3)$ & $-$ & $2^4$ & $\mathrm{PSU}_4(2){:}2\times \Sym(9)$ \\
-$ 18$ & $\mathcal W_4\times \mathcal W_6$ & $2^2\times \GL_2(3)$ & $-$ & $2^3\times \Sym(4)$ & $-$ & $-$ & $2^2\times \GL_2(3)$ & $-$ & $2^4$ & $-$ \\
-$ 19$ & $\mathcal W_5\times \mathcal W_5$ & $-$ & $-$ & $2^3\times \Sym(4)$ & $2^3\times \Sym(4)$ & $2^2\times \GL_2(3)$ & $2^2\times \GL_2(3)$ & $-$ & $2^4$ & $\Sym(9)\times \Sym(9)$ \\
-$ 20$ & $\mathcal W_5\times \mathcal W_6$ & $-$ & $-$ & $2^3\times \Sym(4)$ & $-$ & $2^2\times \GL_2(3)$ & $2^2\times \GL_2(3)$ & $-$ & $2^4$ & $-$ \\
-$ 21$ & $\mathcal W_6\times \mathcal W_6$ & $-$ & $-$ & $-$ & $-$ & $2^2\times \GL_2(3)$ & $2^2\times \GL_2(3)$ & $-$ & $2^4$ & $-$ \\
-$ 22$ & $(\mathcal W_5\times \mathcal W_5)_{\triangle}$ & $-$ & $-$ & $2^2\times \Sym(4)$ & $2^2\times \Sym(4)$ & $2\times \GL_2(3)$ & $2\times \GL_2(3)$ & $-$ & $2^3$ & $(\Alt(9)\times \Alt(9)).2$ \\
-$ 23$ & $(\mathcal W_5\times \mathcal W_4)_{\triangle}$ & $-$ & $2\times \GL_2(3)$ & $2^2\times \Sym(4)$ & $2^2\times \Sym(4)$ & $2\times \GL_2(3)$ & $-$ & $-$ & $2^3$ & $(\Alt(9)\times \PSp_4(3)).2$ \\
-$ 24$ & $(\mathcal W_5\times \mathcal W_6)_{\triangle}$ & $-$ & $-$ & $2^2\times \Sym(4)$ & $-$ & $2\times \GL_2(3)$ & $2\times \GL_2(3)$ & $-$ & $2^3$ & $-$ \\
-$ 25$ & $(\mathcal W_4\times \mathcal W_4)_{\triangle}$ & $2\times \GL_2(3)$ & $2\times \GL_2(3)$ & $2^2\times \Sym(4)$ & $2^2\times \Sym(4)$ & $-$ & $-$ & $-$ & $2^3$ & $(\PSp_4(3)\times \PSp_4(3)).2$ \\
-$ 26$ & $(\mathcal W_4\times \mathcal W_6)_{\triangle}$ & $2\times \GL_2(3)$ & $-$ & $2^2\times \Sym(4)$ & $-$ & $-$ & $2\times \GL_2(3)$ & $-$ & $2^3$ & $-$ \\
-$ 27$ & $(\mathcal W_6\times \mathcal W_6)_{\triangle}$ & $-$ & $-$ & $-$ & $-$ & $2\times \GL_2(3)$ & $2\times \GL_2(3)$ & $-$ & $2^3$ & $-$ \\
-$ 28$ & $\mathcal W_1\wr 2$ & $-$ & $-$ & $2\times \Sym(4)$ & $A^{(1)}\sim_\F A^{(2)}$ & $2\times \SL_2(3)$ & $V_0^{(1)}\sim_\F V_0^{(2)}$ & $-$ & $\Dih(8)$ & $\Alt(9)\wr 2$ \\
-$ 29$ & $\mathcal W_2\wr 2$ & $-$ & $-$ & $-$ & $-$ & $2\times \SL_2(3)$ & $V_0^{(1)}\sim_\F V_0^{(2)}$ & $-$ & $\Dih(8)$ & $-$ \\
-$ 30$ & $\mathcal W_3\wr 2$ & $2\times \SL_2(3)$ & $E_0^{(1)}\sim_\F E_0^{(2)}$ & $2\times \Sym(4)$ & $A^{(1)}\sim_\F A^{(2)}$ & $-$ & $-$ & $-$ & $\Dih(8)$ & $\PSp_4(3)\wr 2$ \\
-$ 31$ & $\mathcal W_4\wr 2$ & $2^2\times \GL_2(3)$ & $E_0^{(1)}\sim_\F E_0^{(2)}$ & $2^3\times \Sym(4)$ & $A^{(1)}\sim_\F A^{(2)}$ & $-$ & $-$ & $-$ & $2^2\wr2$ & $\mathrm{PSU}_4(2){:}2\wr 2$ \\
-$ 32$ & $\mathcal W_5\wr 2$ & $-$ & $-$ & $2^3\times \Sym(4)$ & $A^{(1)}\sim_\F A^{(2)}$ & $2^2\times \GL_2(3)$ & $V_0^{(1)}\sim_\F V_0^{(2)}$ & $-$ & $2^2\wr2$ & $\Sym(9)\wr 2$ \\
-$ 33$ & $\mathcal W_6\wr 2$ & $-$ & $-$ & $-$ & $-$ & $2^2\times \GL_2(3)$ & $V_0^{(1)}\sim_\F V_0^{(2)}$ & $-$ & $2^2\wr2$ & $-$ \\
-$ 34$ & $(\mathcal W_5\wr 2)_{4}$ & $-$ & $-$ & $2^2\times \Sym(4)$ & $A^{(1)}\sim_\F A^{(2)}$ & $2\times \GL_2(3)$ & $V_0^{(1)}\sim_\F V_0^{(2)}$ & $-$ & $2^2{:}4$ & $(\Alt(9)\times \Alt(9)).4$ \\
-$ 35$ & $(\mathcal W_5\wr 2)_{2\times 2}$ & $-$ & $-$ & $2^2\times \Sym(4)$ & $A^{(1)}\sim_\F A^{(2)}$ & $2\times \GL_2(3)$ & $V_0^{(1)}\sim_\F V_0^{(2)}$ & $-$ & $2\times \Dih(8)$ & $(\Alt(9)\times \Alt(9)).(2^2)$ \\
-$ 36$ & $(\mathcal W_4\wr 2)_{4}$ & $2\times \GL_2(3)$ & $E_0^{(1)}\sim_\F E_0^{(2)}$ & $2^2\times \Sym(4)$ & $A^{(1)}\sim_\F A^{(2)}$ & $-$ & $-$ & $-$ & $2^2{:}4$ & $(\PSp_4(3)\times \PSp_4(3)).4$ \\
-$ 37$ & $(\mathcal W_4\wr 2)_{2\times 2}$ & $2\times \GL_2(3)$ & $E_0^{(1)}\sim_\F E_0^{(2)}$ & $2^2\times \Sym(4)$ & $A^{(1)}\sim_\F A^{(2)}$ & $-$ & $-$ & $-$ & $2\times \Dih(8)$ & $(\PSp_4(3)\times \PSp_4(3)).(2^2)$ \\
-$ 38$ & $(\mathcal W_6\wr 2)_{4}$ & $-$ & $-$ & $-$ & $-$ & $2\times \GL_2(3)$ & $V_0^{(1)}\sim_\F V_0^{(2)}$ & $-$ & $2^2{:}4$ & $-$ \\
-$ 39$ & $(\mathcal W_6\wr 2)_{2\times 2}$ & $-$ & $-$ & $-$ & $-$ & $2\times \GL_2(3)$ & $V_0^{(1)}\sim_\F V_0^{(2)}$ & $-$ & $2\times \Dih(8)$ & $-$ \\
-$ 40$ & $-$ & $2\times \SL_2(3)$ & $E_0^{(1)}\sim_\F E_0^{(2)}$ & $2\times \Sym(4)$ & $A^{(1)}\sim_\F A^{(2)}$ & $-$ & $-$ & $-$ & $\Dih(8)$ & $\PSU_7(2)$, $\PSL_7(4)$ \\
-$ 41$ & $-$ & $2\times \GL_2(3)$ & $E_0^{(1)}\sim_\F E_0^{(2)}$ & $2^2\times \Sym(4)$ & $A^{(1)}\sim_\F A^{(2)}$ & $-$ & $-$ & $-$ & $2\times \Dih(8)$ & $\PSU_7(2).2$, $\PSL_7(4).2$ \\
-$ 42$ & $-$ & $2\times \GL_2(3)$ & $E_0^{(1)}\sim_\F E_0^{(2)}$ & $2^2\times \Sym(4)$ & $A^{(1)}\sim_\F A^{(2)}$ & $-$ & $-$ & $2^5{:}\Sym(6)$ & $2\times \Dih(8)$ & $\mathrm{P}\Omega_{12}^+(2)$ \\
-$ 43$ & $-$ & $-$ & $-$ & $2^2\times \Sym(4)$ & $A^{(1)}\sim_\F A^{(2)}$ & $2\times \GL_2(3)$ & $V_0^{(1)}\sim_\F V_0^{(2)}$ & $2^{5\;.}\Sym(6)$ & $2^2{:}4$ & $\Alt(18)$, $\Alt(19)$ \\
-$ 44$ & $-$ & $2^2\times \GL_2(3)$ & $E_0^{(1)}\sim_\F E_0^{(2)}$ & $2^3\times \Sym(4)$ & $A^{(1)}\sim_\F A^{(2)}$ & $-$ & $-$ & $2\wr \Sym(6)$ & $2^2\wr2$ & $\PSp_{12}(2)$, $\mathrm{P}\Omega_{14}^+(2)$, $\PSL_{12}(2)$ \\
-$ 45$ & $-$ & $-$ & $-$ & $2^3\times \Sym(4)$ & $A^{(1)}\sim_\F A^{(2)}$ & $2^2\times \GL_2(3)$ & $V_0^{(1)}\sim_\F V_0^{(2)}$ & $2\wr \Sym(6)$ & $2^2\wr2$ & $\Sym(18)$, $\Sym(19)$, $\Alt(20)$, $\Sym(20)$ \\ \hline
-\end{tabular}
-\end{table}
-\end{landscape}
-}
-
-\subsection{\sgsec{3}{8}{528389}}\label{3^8.528389} This group is $X\times W$. There are $12$ products and $3$ diagonal fusion systems. As $\mathcal X_1$ and $\mathcal X_2$ are exotic, they are all exotic.
-
-% ---- Table: SmallGroup(3^8,528389)
-\placetable{%
-\begin{table}[H]
-\caption{Saturated fusion systems on the group $X\times W$}
-\label{528389.t}
-\small
-\renewcommand{\arraystretch}{1.4}
-\begin{tabular}{|c|c|c|c|c|c|c|c|}
-\hline
-$\F$ & Description & $\Out_\F(V_0^{(1)})$ & $\Out_\F(E_0^{(2)})$ & $\Out_\F(A^{(2)})$ & $\Out_\F(V_0^{(2)})$ & $\Out_\F(S)$ & Example(s) \\ \hline
-$ 1$ & $\mathcal X_1\times \mathcal W_1$ & $2\times \SL_2(3)$ & $-$ & $2\times \Sym(4)$ & $2\times \SL_2(3)$ & $2^2$ & $-$ \\
-$ 2$ & $\mathcal X_1\times \mathcal W_2$ & $2\times \SL_2(3)$ & $-$ & $-$ & $2\times \SL_2(3)$ & $2^2$ & $-$ \\
-$ 3$ & $\mathcal X_1\times \mathcal W_3$ & $2\times \SL_2(3)$ & $2\times \SL_2(3)$ & $2\times \Sym(4)$ & $-$ & $2^2$ & $-$ \\
-$ 4$ & $\mathcal X_1\times \mathcal W_4$ & $2^2\times \SL_2(3)$ & $2\times \GL_2(3)$ & $2^2\times \Sym(4)$ & $-$ & $2^3$ & $-$ \\
-$ 5$ & $\mathcal X_1\times \mathcal W_5$ & $2^2\times \SL_2(3)$ & $-$ & $2^2\times \Sym(4)$ & $2\times \GL_2(3)$ & $2^3$ & $-$ \\
-$ 6$ & $\mathcal X_1\times \mathcal W_6$ & $2^2\times \SL_2(3)$ & $-$ & $-$ & $2\times \GL_2(3)$ & $2^3$ & $-$ \\
-$ 7$ & $\mathcal X_2\times \mathcal W_1$ & $2\times \GL_2(3)$ & $-$ & $2^2\times \Sym(4)$ & $2^2\times \SL_2(3)$ & $2^3$ & $-$ \\
-$ 8$ & $\mathcal X_2\times \mathcal W_2$ & $2\times \GL_2(3)$ & $-$ & $-$ & $2^2\times \SL_2(3)$ & $2^3$ & $-$ \\
-$ 9$ & $\mathcal X_2\times \mathcal W_3$ & $2\times \GL_2(3)$ & $2^2\times \SL_2(3)$ & $2^2\times \Sym(4)$ & $-$ & $2^3$ & $-$ \\
-$ 10$ & $\mathcal X_2\times \mathcal W_4$ & $2^2\times \GL_2(3)$ & $2^2\times \GL_2(3)$ & $2^3\times \Sym(4)$ & $-$ & $2^4$ & $-$ \\
-$ 11$ & $\mathcal X_2\times \mathcal W_5$ & $2^2\times \GL_2(3)$ & $-$ & $2^3\times \Sym(4)$ & $2^2\times \GL_2(3)$ & $2^4$ & $-$ \\
-$ 12$ & $\mathcal X_2\times \mathcal W_6$ & $2^2\times \GL_2(3)$ & $-$ & $-$ & $2^2\times \GL_2(3)$ & $2^4$ & $-$ \\
-$ 13$ & $(\mathcal X_2\times \mathcal W_5)_{\triangle}$ & $2\times \GL_2(3)$ & $-$ & $2^2\times \Sym(4)$ & $2\times \GL_2(3)$ & $2^3$ & $-$ \\
-$ 14$ & $(\mathcal X_2\times \mathcal W_4)_{\triangle}$ & $2\times \GL_2(3)$ & $2\times \GL_2(3)$ & $2^2\times \Sym(4)$ & $-$ & $2^3$ & $-$ \\
-$ 15$ & $(\mathcal X_2\times \mathcal W_6)_{\triangle}$ & $2\times \GL_2(3)$ & $-$ & $-$ & $2\times \GL_2(3)$ & $2^3$ & $-$ \\ \hline
+$\F$ & $\Out_\F(A^{(1)})$ & $\Out_\F(V_0^{(1)})$ & $\Out_\F(E_0^{(1)})$ & $\Out_\F(T)$ & $\Out_\F(S)$ & Example(s) \\ \hline
+$1$ & $2\times \Sym(4)$ & $-$ & $2\times \SL_2(3)$ & $-$ & $\Dih(8)$ & $\PSU_7(2)$, $\PSL_7(4)$ \\
+$2$ & $2^2\times \Sym(4)$ & $-$ & $2\times \GL_2(3)$ & $-$ & $2\times \Dih(8)$ & $\PSU_7(2).2$, $\PSL_7(4).2$ \\
+$3$ & $2^2\times \Sym(4)$ & $-$ & $2\times \GL_2(3)$ & $2^5{:}\Sym(6)$ & $2\times \Dih(8)$ & $\mathrm{P}\Omega_{12}^+(2)$ \\
+$4$ & $2^2\times \Sym(4)$ & $2\times \GL_2(3)$ & $-$ & $2^{5\;.}\Sym(6)$ & $2^2{:}4$ & $\Alt(18)$, $\Alt(19)$ \\
+$5$ & $2^3\times \Sym(4)$ & $-$ & $2^2\times \GL_2(3)$ & $2\wr \Sym(6)$ & $2^2\wr2$ & $\PSp_{12}(2)$, $\mathrm{P}\Omega_{14}^+(2)$, $\PSL_{12}(2)$ \\
+$6$ & $2^3\times \Sym(4)$ & $2^2\times \GL_2(3)$ & $-$ & $2\wr \Sym(6)$ & $2^2\wr2$ & $\Sym(18)$, $\Sym(19)$, $\Alt(20)$, $\Sym(20)$ \\ \hline
 \end{tabular}
 \end{table}
 }
 
-\subsection{\sgsec{3}{8}{528391}}\label{3^8.528391} This group is $W\times Y$, of type $\PSp_4(3)\times\PSL_3(19)$. There are $42$ products and $9$ diagonal fusion systems, of which $14$ are realizable.
+\subsection{\sgsec{3}{8}{528389}}\label{3^8.528389} This group is $W\times X$. There are $12$ products $\mathcal W_a\times\mathcal X_b$ and $3$ diagonal fusion systems $(\mathcal W_a\times\mathcal X_2)_\triangle$ with $a\in\{4,5,6\}$. As $\mathcal X_1$ and $\mathcal X_2$ are exotic, all $15$ are exotic.
 
-% ---- Table: SmallGroup(3^8,528391)
-\afterpage{%
-\begin{landscape}
-\begin{table}[p]
-\caption{Saturated fusion systems on a Sylow $3$-subgroup of $\PSp_4(3)\times\PSL_3(19)$}
-\label{528391.t}
-\fontsize{6.8}{8.1}\selectfont
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{0.95}
-\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|}
-\hline
-$\F$ & Description & $\Out_\F(E_0^{(1)})$ & $\Out_\F(A^{(1)})$ & $\Out_\F(V_0^{(1)})$ & $\Out_\F(V_0^{(2)})$ & $\Out_\F(V_1^{(2)})$ & $\Out_\F(V_2^{(2)})$ & $\Out_\F(E_0^{(2)})$ & $\Out_\F(S)$ & Example(s) \\ \hline
-$ 1$ & $\mathcal W_1\times \mathcal Y_1$ & $-$ & $2\times \Sym(4)$ & $2\times \SL_2(3)$ & $2\times \SL_2(3)$ & $2\times \SL_2(3)$ & $2\times \SL_2(3)$ & $-$ & $2^2$ & $\Alt(9)\times \PSU_3(8)$ \\
-$ 2$ & $\mathcal W_1\times \mathcal Y_2$ & $-$ & $2\times \Sym(4)$ & $2\times \SL_2(3)$ & $-$ & $2\times \SL_2(3)$ & $2\times \SL_2(3)$ & $-$ & $2^2$ & $-$ \\
-$ 3$ & $\mathcal W_1\times \mathcal Y_3$ & $-$ & $2\times \Sym(4)$ & $2\times \SL_2(3)$ & $2\times \SL_2(3)$ & $-$ & $-$ & $-$ & $2^2$ & $-$ \\
-$ 4$ & $\mathcal W_1\times \mathcal Y_4$ & $-$ & $2^2\times \Sym(4)$ & $2^2\times \SL_2(3)$ & $-$ & $2\times \SL_2(3)$ & $V_1^{(2)}\sim_\F V_2^{(2)}$ & $2\times \GL_2(3)$ & $2^3$ & $\Alt(9)\times {}^3\mathrm D_4(2)$ \\
-$ 5$ & $\mathcal W_1\times \mathcal Y_5$ & $-$ & $2^2\times \Sym(4)$ & $2^2\times \SL_2(3)$ & $2\times \GL_2(3)$ & $2\times \SL_2(3)$ & $V_1^{(2)}\sim_\F V_2^{(2)}$ & $-$ & $2^3$ & $\Alt(9)\times \PSU_3(8).2$ \\
-$ 6$ & $\mathcal W_1\times \mathcal Y_6$ & $-$ & $2^2\times \Sym(4)$ & $2^2\times \SL_2(3)$ & $-$ & $2\times \SL_2(3)$ & $V_1^{(2)}\sim_\F V_2^{(2)}$ & $-$ & $2^3$ & $-$ \\
-$ 7$ & $\mathcal W_1\times \mathcal Y_7$ & $-$ & $2^2\times \Sym(4)$ & $2^2\times \SL_2(3)$ & $2\times \GL_2(3)$ & $-$ & $-$ & $-$ & $2^3$ & $-$ \\
-$ 8$ & $\mathcal W_2\times \mathcal Y_1$ & $-$ & $-$ & $2\times \SL_2(3)$ & $2\times \SL_2(3)$ & $2\times \SL_2(3)$ & $2\times \SL_2(3)$ & $-$ & $2^2$ & $-$ \\
-$ 9$ & $\mathcal W_2\times \mathcal Y_2$ & $-$ & $-$ & $2\times \SL_2(3)$ & $-$ & $2\times \SL_2(3)$ & $2\times \SL_2(3)$ & $-$ & $2^2$ & $-$ \\
-$ 10$ & $\mathcal W_2\times \mathcal Y_3$ & $-$ & $-$ & $2\times \SL_2(3)$ & $2\times \SL_2(3)$ & $-$ & $-$ & $-$ & $2^2$ & $-$ \\
-$ 11$ & $\mathcal W_2\times \mathcal Y_4$ & $-$ & $-$ & $2^2\times \SL_2(3)$ & $-$ & $2\times \SL_2(3)$ & $V_1^{(2)}\sim_\F V_2^{(2)}$ & $2\times \GL_2(3)$ & $2^3$ & $-$ \\
-$ 12$ & $\mathcal W_2\times \mathcal Y_5$ & $-$ & $-$ & $2^2\times \SL_2(3)$ & $2\times \GL_2(3)$ & $2\times \SL_2(3)$ & $V_1^{(2)}\sim_\F V_2^{(2)}$ & $-$ & $2^3$ & $-$ \\
-$ 13$ & $\mathcal W_2\times \mathcal Y_6$ & $-$ & $-$ & $2^2\times \SL_2(3)$ & $-$ & $2\times \SL_2(3)$ & $V_1^{(2)}\sim_\F V_2^{(2)}$ & $-$ & $2^3$ & $-$ \\
-$ 14$ & $\mathcal W_2\times \mathcal Y_7$ & $-$ & $-$ & $2^2\times \SL_2(3)$ & $2\times \GL_2(3)$ & $-$ & $-$ & $-$ & $2^3$ & $-$ \\
-$ 15$ & $\mathcal W_3\times \mathcal Y_1$ & $2\times \SL_2(3)$ & $2\times \Sym(4)$ & $-$ & $2\times \SL_2(3)$ & $2\times \SL_2(3)$ & $2\times \SL_2(3)$ & $-$ & $2^2$ & $\PSp_4(3)\times \PSU_3(8)$ \\
-$ 16$ & $\mathcal W_3\times \mathcal Y_2$ & $2\times \SL_2(3)$ & $2\times \Sym(4)$ & $-$ & $-$ & $2\times \SL_2(3)$ & $2\times \SL_2(3)$ & $-$ & $2^2$ & $-$ \\
-$ 17$ & $\mathcal W_3\times \mathcal Y_3$ & $2\times \SL_2(3)$ & $2\times \Sym(4)$ & $-$ & $2\times \SL_2(3)$ & $-$ & $-$ & $-$ & $2^2$ & $-$ \\
-$ 18$ & $\mathcal W_3\times \mathcal Y_4$ & $2^2\times \SL_2(3)$ & $2^2\times \Sym(4)$ & $-$ & $-$ & $2\times \SL_2(3)$ & $V_1^{(2)}\sim_\F V_2^{(2)}$ & $2\times \GL_2(3)$ & $2^3$ & $\PSp_4(3)\times {}^3\mathrm D_4(2)$ \\
-$ 19$ & $\mathcal W_3\times \mathcal Y_5$ & $2^2\times \SL_2(3)$ & $2^2\times \Sym(4)$ & $-$ & $2\times \GL_2(3)$ & $2\times \SL_2(3)$ & $V_1^{(2)}\sim_\F V_2^{(2)}$ & $-$ & $2^3$ & $\PSp_4(3)\times \PSU_3(8).2$ \\
-$ 20$ & $\mathcal W_3\times \mathcal Y_6$ & $2^2\times \SL_2(3)$ & $2^2\times \Sym(4)$ & $-$ & $-$ & $2\times \SL_2(3)$ & $V_1^{(2)}\sim_\F V_2^{(2)}$ & $-$ & $2^3$ & $-$ \\
-$ 21$ & $\mathcal W_3\times \mathcal Y_7$ & $2^2\times \SL_2(3)$ & $2^2\times \Sym(4)$ & $-$ & $2\times \GL_2(3)$ & $-$ & $-$ & $-$ & $2^3$ & $-$ \\
-$ 22$ & $\mathcal W_4\times \mathcal Y_1$ & $2\times \GL_2(3)$ & $2^2\times \Sym(4)$ & $-$ & $2^2\times \SL_2(3)$ & $2^2\times \SL_2(3)$ & $2^2\times \SL_2(3)$ & $-$ & $2^3$ & $\mathrm{PSU}_4(2){:}2\times \PSU_3(8)$ \\
-$ 23$ & $\mathcal W_4\times \mathcal Y_2$ & $2\times \GL_2(3)$ & $2^2\times \Sym(4)$ & $-$ & $-$ & $2^2\times \SL_2(3)$ & $2^2\times \SL_2(3)$ & $-$ & $2^3$ & $-$ \\
-$ 24$ & $\mathcal W_4\times \mathcal Y_3$ & $2\times \GL_2(3)$ & $2^2\times \Sym(4)$ & $-$ & $2^2\times \SL_2(3)$ & $-$ & $-$ & $-$ & $2^3$ & $-$ \\
-$ 25$ & $\mathcal W_4\times \mathcal Y_4$ & $2^2\times \GL_2(3)$ & $2^3\times \Sym(4)$ & $-$ & $-$ & $2^2\times \SL_2(3)$ & $V_1^{(2)}\sim_\F V_2^{(2)}$ & $2^2\times \GL_2(3)$ & $2^4$ & $\mathrm{PSU}_4(2){:}2\times {}^3\mathrm D_4(2)$ \\
-$ 26$ & $\mathcal W_4\times \mathcal Y_5$ & $2^2\times \GL_2(3)$ & $2^3\times \Sym(4)$ & $-$ & $2^2\times \GL_2(3)$ & $2^2\times \SL_2(3)$ & $V_1^{(2)}\sim_\F V_2^{(2)}$ & $-$ & $2^4$ & $\mathrm{PSU}_4(2){:}2\times \PSU_3(8).2$ \\
-$ 27$ & $\mathcal W_4\times \mathcal Y_6$ & $2^2\times \GL_2(3)$ & $2^3\times \Sym(4)$ & $-$ & $-$ & $2^2\times \SL_2(3)$ & $V_1^{(2)}\sim_\F V_2^{(2)}$ & $-$ & $2^4$ & $-$ \\
-$ 28$ & $\mathcal W_4\times \mathcal Y_7$ & $2^2\times \GL_2(3)$ & $2^3\times \Sym(4)$ & $-$ & $2^2\times \GL_2(3)$ & $-$ & $-$ & $-$ & $2^4$ & $-$ \\
-$ 29$ & $\mathcal W_5\times \mathcal Y_1$ & $-$ & $2^2\times \Sym(4)$ & $2\times \GL_2(3)$ & $2^2\times \SL_2(3)$ & $2^2\times \SL_2(3)$ & $2^2\times \SL_2(3)$ & $-$ & $2^3$ & $\Sym(9)\times \PSU_3(8)$ \\
-$ 30$ & $\mathcal W_5\times \mathcal Y_2$ & $-$ & $2^2\times \Sym(4)$ & $2\times \GL_2(3)$ & $-$ & $2^2\times \SL_2(3)$ & $2^2\times \SL_2(3)$ & $-$ & $2^3$ & $-$ \\
-$ 31$ & $\mathcal W_5\times \mathcal Y_3$ & $-$ & $2^2\times \Sym(4)$ & $2\times \GL_2(3)$ & $2^2\times \SL_2(3)$ & $-$ & $-$ & $-$ & $2^3$ & $-$ \\
-$ 32$ & $\mathcal W_5\times \mathcal Y_4$ & $-$ & $2^3\times \Sym(4)$ & $2^2\times \GL_2(3)$ & $-$ & $2^2\times \SL_2(3)$ & $V_1^{(2)}\sim_\F V_2^{(2)}$ & $2^2\times \GL_2(3)$ & $2^4$ & $\Sym(9)\times {}^3\mathrm D_4(2)$ \\
-$ 33$ & $\mathcal W_5\times \mathcal Y_5$ & $-$ & $2^3\times \Sym(4)$ & $2^2\times \GL_2(3)$ & $2^2\times \GL_2(3)$ & $2^2\times \SL_2(3)$ & $V_1^{(2)}\sim_\F V_2^{(2)}$ & $-$ & $2^4$ & $\Sym(9)\times \PSU_3(8).2$ \\
-$ 34$ & $\mathcal W_5\times \mathcal Y_6$ & $-$ & $2^3\times \Sym(4)$ & $2^2\times \GL_2(3)$ & $-$ & $2^2\times \SL_2(3)$ & $V_1^{(2)}\sim_\F V_2^{(2)}$ & $-$ & $2^4$ & $-$ \\
-$ 35$ & $\mathcal W_5\times \mathcal Y_7$ & $-$ & $2^3\times \Sym(4)$ & $2^2\times \GL_2(3)$ & $2^2\times \GL_2(3)$ & $-$ & $-$ & $-$ & $2^4$ & $-$ \\
-$ 36$ & $\mathcal W_6\times \mathcal Y_1$ & $-$ & $-$ & $2\times \GL_2(3)$ & $2^2\times \SL_2(3)$ & $2^2\times \SL_2(3)$ & $2^2\times \SL_2(3)$ & $-$ & $2^3$ & $-$ \\
-$ 37$ & $\mathcal W_6\times \mathcal Y_2$ & $-$ & $-$ & $2\times \GL_2(3)$ & $-$ & $2^2\times \SL_2(3)$ & $2^2\times \SL_2(3)$ & $-$ & $2^3$ & $-$ \\
-$ 38$ & $\mathcal W_6\times \mathcal Y_3$ & $-$ & $-$ & $2\times \GL_2(3)$ & $2^2\times \SL_2(3)$ & $-$ & $-$ & $-$ & $2^3$ & $-$ \\
-$ 39$ & $\mathcal W_6\times \mathcal Y_4$ & $-$ & $-$ & $2^2\times \GL_2(3)$ & $-$ & $2^2\times \SL_2(3)$ & $V_1^{(2)}\sim_\F V_2^{(2)}$ & $2^2\times \GL_2(3)$ & $2^4$ & $-$ \\
-$ 40$ & $\mathcal W_6\times \mathcal Y_5$ & $-$ & $-$ & $2^2\times \GL_2(3)$ & $2^2\times \GL_2(3)$ & $2^2\times \SL_2(3)$ & $V_1^{(2)}\sim_\F V_2^{(2)}$ & $-$ & $2^4$ & $-$ \\
-$ 41$ & $\mathcal W_6\times \mathcal Y_6$ & $-$ & $-$ & $2^2\times \GL_2(3)$ & $-$ & $2^2\times \SL_2(3)$ & $V_1^{(2)}\sim_\F V_2^{(2)}$ & $-$ & $2^4$ & $-$ \\
-$ 42$ & $\mathcal W_6\times \mathcal Y_7$ & $-$ & $-$ & $2^2\times \GL_2(3)$ & $2^2\times \GL_2(3)$ & $-$ & $-$ & $-$ & $2^4$ & $-$ \\
-$ 43$ & $(\mathcal W_5\times \mathcal Y_5)_{\triangle}$ & $-$ & $2^2\times \Sym(4)$ & $2\times \GL_2(3)$ & $2\times \GL_2(3)$ & $2\times \SL_2(3)$ & $V_1^{(2)}\sim_\F V_2^{(2)}$ & $-$ & $2^3$ & $(\Alt(9)\times \PSU_3(8)).2$ \\
-$ 44$ & $(\mathcal W_5\times \mathcal Y_7)_{\triangle}$ & $-$ & $2^2\times \Sym(4)$ & $2\times \GL_2(3)$ & $2\times \GL_2(3)$ & $-$ & $-$ & $-$ & $2^3$ & $-$ \\
-$ 45$ & $(\mathcal W_5\times \mathcal Y_6)_{\triangle}$ & $-$ & $2^2\times \Sym(4)$ & $2\times \GL_2(3)$ & $-$ & $2\times \SL_2(3)$ & $V_1^{(2)}\sim_\F V_2^{(2)}$ & $-$ & $2^3$ & $-$ \\
-$ 46$ & $(\mathcal W_4\times \mathcal Y_5)_{\triangle}$ & $2\times \GL_2(3)$ & $2^2\times \Sym(4)$ & $-$ & $2\times \GL_2(3)$ & $2\times \SL_2(3)$ & $V_1^{(2)}\sim_\F V_2^{(2)}$ & $-$ & $2^3$ & $(\PSp_4(3)\times \PSU_3(8)).2$ \\
-$ 47$ & $(\mathcal W_4\times \mathcal Y_7)_{\triangle}$ & $2\times \GL_2(3)$ & $2^2\times \Sym(4)$ & $-$ & $2\times \GL_2(3)$ & $-$ & $-$ & $-$ & $2^3$ & $-$ \\
-$ 48$ & $(\mathcal W_4\times \mathcal Y_6)_{\triangle}$ & $2\times \GL_2(3)$ & $2^2\times \Sym(4)$ & $-$ & $-$ & $2\times \SL_2(3)$ & $V_1^{(2)}\sim_\F V_2^{(2)}$ & $-$ & $2^3$ & $-$ \\
-$ 49$ & $(\mathcal W_6\times \mathcal Y_5)_{\triangle}$ & $-$ & $-$ & $2\times \GL_2(3)$ & $2\times \GL_2(3)$ & $2\times \SL_2(3)$ & $V_1^{(2)}\sim_\F V_2^{(2)}$ & $-$ & $2^3$ & $-$ \\
-$ 50$ & $(\mathcal W_6\times \mathcal Y_7)_{\triangle}$ & $-$ & $-$ & $2\times \GL_2(3)$ & $2\times \GL_2(3)$ & $-$ & $-$ & $-$ & $2^3$ & $-$ \\
-$ 51$ & $(\mathcal W_6\times \mathcal Y_6)_{\triangle}$ & $-$ & $-$ & $2\times \GL_2(3)$ & $-$ & $2\times \SL_2(3)$ & $V_1^{(2)}\sim_\F V_2^{(2)}$ & $-$ & $2^3$ & $-$ \\ \hline
-\end{tabular}
-\end{table}
-\end{landscape}
-}
+\subsection{\sgsec{3}{8}{528391}}\label{3^8.528391} This group is $W\times Y$, of type $\PSp_4(3)\times\PSL_3(19)$. There are $42$ products $\mathcal W_a\times\mathcal Y_b$ and $9$ diagonal fusion systems $(\mathcal W_a\times\mathcal Y_b)_\triangle$ with $a\in\{4,5,6\}$ and $b\in\{5,6,7\}$. The $14$ of them with $a\in\{1,3,4,5\}$ and $b\in\{1,4,5\}$ are realizable.
 
-\subsection{\sgsec{3}{8}{528436}}\label{3^8.528436} This group is $X\times X$. There are $3$ products, one diagonal fusion system and $4$ fusion systems of wreath type, all exotic.
+\subsection{\sgsec{3}{8}{528436}}\label{3^8.528436} This group is $X\times X$. There are $3$ products $\mathcal X_a\times\mathcal X_b$ with $a\le b$, the diagonal fusion system $(\mathcal X_2\times\mathcal X_2)_\triangle$, and $4$ fusion systems of wreath type: $\mathcal X_1\wr 2$, $\mathcal X_2\wr 2$, $(\mathcal X_2\wr 2)_4$ and $(\mathcal X_2\wr 2)_{2\times 2}$. All $8$ are exotic.
 
-% ---- Table: SmallGroup(3^8,528436)
-\placetable{%
-\begin{table}[H]
-\caption{Saturated fusion systems on the group $X\times X$}
-\label{528436.t}
-\renewcommand{\arraystretch}{1.4}
-\begin{tabular}{|c|c|c|c|c|c|}
-\hline
-$\F$ & Description & $\Out_\F(V_0^{(1)})$ & $\Out_\F(V_0^{(2)})$ & $\Out_\F(S)$ & Example(s) \\ \hline
-$ 1$ & $\mathcal X_1\times \mathcal X_1$ & $2\times \SL_2(3)$ & $2\times \SL_2(3)$ & $2^2$ & $-$ \\
-$ 2$ & $\mathcal X_1\times \mathcal X_2$ & $2^2\times \SL_2(3)$ & $2\times \GL_2(3)$ & $2^3$ & $-$ \\
-$ 3$ & $\mathcal X_2\times \mathcal X_2$ & $2^2\times \GL_2(3)$ & $2^2\times \GL_2(3)$ & $2^4$ & $-$ \\
-$ 4$ & $(\mathcal X_2\times \mathcal X_2)_{\triangle}$ & $2\times \GL_2(3)$ & $2\times \GL_2(3)$ & $2^3$ & $-$ \\
-$ 5$ & $\mathcal X_1\wr 2$ & $2\times \SL_2(3)$ & $V_0^{(1)}\sim_\F V_0^{(2)}$ & $\Dih(8)$ & $-$ \\
-$ 6$ & $\mathcal X_2\wr 2$ & $2^2\times \GL_2(3)$ & $V_0^{(1)}\sim_\F V_0^{(2)}$ & $2^2\wr2$ & $-$ \\
-$ 7$ & $(\mathcal X_2\wr 2)_{4}$ & $2\times \GL_2(3)$ & $V_0^{(1)}\sim_\F V_0^{(2)}$ & $2^2{:}4$ & $-$ \\
-$ 8$ & $(\mathcal X_2\wr 2)_{2\times 2}$ & $2\times \GL_2(3)$ & $V_0^{(1)}\sim_\F V_0^{(2)}$ & $2\times \Dih(8)$ & $-$ \\ \hline
-\end{tabular}
-\end{table}
-}
+\subsection{\sgsec{3}{8}{528438}}\label{3^8.528438} This group is $X\times Y$. There are $14$ products $\mathcal X_a\times\mathcal Y_b$ and $3$ diagonal fusion systems $(\mathcal X_2\times\mathcal Y_b)_\triangle$ with $b\in\{5,6,7\}$. All $17$ are exotic.
 
-\subsection{\sgsec{3}{8}{528438}}\label{3^8.528438} This group is $Y\times X$. There are $14$ products and $3$ diagonal fusion systems, all exotic.
-
-% ---- Table: SmallGroup(3^8,528438)
-\placetable{%
-\begin{table}[H]
-\caption{Saturated fusion systems on the group $Y\times X$}
-\label{528438.t}
-\scriptsize
-\renewcommand{\arraystretch}{1.4}
-\begin{tabular}{|c|c|c|c|c|c|c|c|c|}
-\hline
-$\F$ & Description & $\Out_\F(V_0^{(1)})$ & $\Out_\F(V_1^{(1)})$ & $\Out_\F(V_2^{(1)})$ & $\Out_\F(E_0^{(1)})$ & $\Out_\F(V_0^{(2)})$ & $\Out_\F(S)$ & Example(s) \\ \hline
-$ 1$ & $\mathcal Y_1\times \mathcal X_1$ & $2\times \SL_2(3)$ & $2\times \SL_2(3)$ & $2\times \SL_2(3)$ & $-$ & $2\times \SL_2(3)$ & $2^2$ & $-$ \\
-$ 2$ & $\mathcal Y_1\times \mathcal X_2$ & $2^2\times \SL_2(3)$ & $2^2\times \SL_2(3)$ & $2^2\times \SL_2(3)$ & $-$ & $2\times \GL_2(3)$ & $2^3$ & $-$ \\
-$ 3$ & $\mathcal Y_2\times \mathcal X_1$ & $-$ & $2\times \SL_2(3)$ & $2\times \SL_2(3)$ & $-$ & $2\times \SL_2(3)$ & $2^2$ & $-$ \\
-$ 4$ & $\mathcal Y_2\times \mathcal X_2$ & $-$ & $2^2\times \SL_2(3)$ & $2^2\times \SL_2(3)$ & $-$ & $2\times \GL_2(3)$ & $2^3$ & $-$ \\
-$ 5$ & $\mathcal Y_3\times \mathcal X_1$ & $2\times \SL_2(3)$ & $-$ & $-$ & $-$ & $2\times \SL_2(3)$ & $2^2$ & $-$ \\
-$ 6$ & $\mathcal Y_3\times \mathcal X_2$ & $2^2\times \SL_2(3)$ & $-$ & $-$ & $-$ & $2\times \GL_2(3)$ & $2^3$ & $-$ \\
-$ 7$ & $\mathcal Y_4\times \mathcal X_1$ & $-$ & $2\times \SL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $2\times \GL_2(3)$ & $2^2\times \SL_2(3)$ & $2^3$ & $-$ \\
-$ 8$ & $\mathcal Y_4\times \mathcal X_2$ & $-$ & $2^2\times \SL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $2^2\times \GL_2(3)$ & $2^2\times \GL_2(3)$ & $2^4$ & $-$ \\
-$ 9$ & $\mathcal Y_5\times \mathcal X_1$ & $2\times \GL_2(3)$ & $2\times \SL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $-$ & $2^2\times \SL_2(3)$ & $2^3$ & $-$ \\
-$ 10$ & $\mathcal Y_5\times \mathcal X_2$ & $2^2\times \GL_2(3)$ & $2^2\times \SL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $-$ & $2^2\times \GL_2(3)$ & $2^4$ & $-$ \\
-$ 11$ & $\mathcal Y_6\times \mathcal X_1$ & $-$ & $2\times \SL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $-$ & $2^2\times \SL_2(3)$ & $2^3$ & $-$ \\
-$ 12$ & $\mathcal Y_6\times \mathcal X_2$ & $-$ & $2^2\times \SL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $-$ & $2^2\times \GL_2(3)$ & $2^4$ & $-$ \\
-$ 13$ & $\mathcal Y_7\times \mathcal X_1$ & $2\times \GL_2(3)$ & $-$ & $-$ & $-$ & $2^2\times \SL_2(3)$ & $2^3$ & $-$ \\
-$ 14$ & $\mathcal Y_7\times \mathcal X_2$ & $2^2\times \GL_2(3)$ & $-$ & $-$ & $-$ & $2^2\times \GL_2(3)$ & $2^4$ & $-$ \\
-$ 15$ & $(\mathcal Y_5\times \mathcal X_2)_{\triangle}$ & $2\times \GL_2(3)$ & $2\times \SL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $-$ & $2\times \GL_2(3)$ & $2^3$ & $-$ \\
-$ 16$ & $(\mathcal Y_7\times \mathcal X_2)_{\triangle}$ & $2\times \GL_2(3)$ & $-$ & $-$ & $-$ & $2\times \GL_2(3)$ & $2^3$ & $-$ \\
-$ 17$ & $(\mathcal Y_6\times \mathcal X_2)_{\triangle}$ & $-$ & $2\times \SL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $-$ & $2\times \GL_2(3)$ & $2^3$ & $-$ \\ \hline
-\end{tabular}
-\end{table}
-}
-
-\subsection{\sgsec{3}{8}{528472}}\label{3^8.528472} This group is $Y\times Y$, of type $\PSL_3(19)\times\PSL_3(19)$. There are $28$ products, $6$ diagonal fusion systems and $13$ fusion systems of wreath type, of which $12$ are realizable.
-
-% ---- Table: SmallGroup(3^8,528472)
-\afterpage{%
-\begin{landscape}
-\begin{table}[p]
-\caption{Saturated fusion systems on a Sylow $3$-subgroup of $\PSL_3(19)\times\PSL_3(19)$}
-\label{528472.t}
-\fontsize{7}{8.5}\selectfont
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1}
-\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|}
-\hline
-$\F$ & Description & $\Out_\F(V_0^{(1)})$ & $\Out_\F(V_1^{(1)})$ & $\Out_\F(V_2^{(1)})$ & $\Out_\F(E_0^{(1)})$ & $\Out_\F(V_0^{(2)})$ & $\Out_\F(V_1^{(2)})$ & $\Out_\F(V_2^{(2)})$ & $\Out_\F(E_0^{(2)})$ & $\Out_\F(S)$ & Example(s) \\ \hline
-$ 1$ & $\mathcal Y_1\times \mathcal Y_1$ & $2\times \SL_2(3)$ & $2\times \SL_2(3)$ & $2\times \SL_2(3)$ & $-$ & $2\times \SL_2(3)$ & $2\times \SL_2(3)$ & $2\times \SL_2(3)$ & $-$ & $2^2$ & $\PSU_3(8)\times \PSU_3(8)$ \\
-$ 2$ & $\mathcal Y_1\times \mathcal Y_2$ & $2\times \SL_2(3)$ & $2\times \SL_2(3)$ & $2\times \SL_2(3)$ & $-$ & $-$ & $2\times \SL_2(3)$ & $2\times \SL_2(3)$ & $-$ & $2^2$ & $-$ \\
-$ 3$ & $\mathcal Y_1\times \mathcal Y_3$ & $2\times \SL_2(3)$ & $2\times \SL_2(3)$ & $2\times \SL_2(3)$ & $-$ & $2\times \SL_2(3)$ & $-$ & $-$ & $-$ & $2^2$ & $-$ \\
-$ 4$ & $\mathcal Y_1\times \mathcal Y_4$ & $2^2\times \SL_2(3)$ & $2^2\times \SL_2(3)$ & $2^2\times \SL_2(3)$ & $-$ & $-$ & $2\times \SL_2(3)$ & $V_1^{(2)}\sim_\F V_2^{(2)}$ & $2\times \GL_2(3)$ & $2^3$ & $\PSU_3(8)\times {}^3\mathrm D_4(2)$ \\
-$ 5$ & $\mathcal Y_1\times \mathcal Y_5$ & $2^2\times \SL_2(3)$ & $2^2\times \SL_2(3)$ & $2^2\times \SL_2(3)$ & $-$ & $2\times \GL_2(3)$ & $2\times \SL_2(3)$ & $V_1^{(2)}\sim_\F V_2^{(2)}$ & $-$ & $2^3$ & $\PSU_3(8)\times \PSU_3(8).2$ \\
-$ 6$ & $\mathcal Y_1\times \mathcal Y_6$ & $2^2\times \SL_2(3)$ & $2^2\times \SL_2(3)$ & $2^2\times \SL_2(3)$ & $-$ & $-$ & $2\times \SL_2(3)$ & $V_1^{(2)}\sim_\F V_2^{(2)}$ & $-$ & $2^3$ & $-$ \\
-$ 7$ & $\mathcal Y_1\times \mathcal Y_7$ & $2^2\times \SL_2(3)$ & $2^2\times \SL_2(3)$ & $2^2\times \SL_2(3)$ & $-$ & $2\times \GL_2(3)$ & $-$ & $-$ & $-$ & $2^3$ & $-$ \\
-$ 8$ & $\mathcal Y_2\times \mathcal Y_2$ & $-$ & $2\times \SL_2(3)$ & $2\times \SL_2(3)$ & $-$ & $-$ & $2\times \SL_2(3)$ & $2\times \SL_2(3)$ & $-$ & $2^2$ & $-$ \\
-$ 9$ & $\mathcal Y_2\times \mathcal Y_3$ & $-$ & $2\times \SL_2(3)$ & $2\times \SL_2(3)$ & $-$ & $2\times \SL_2(3)$ & $-$ & $-$ & $-$ & $2^2$ & $-$ \\
-$ 10$ & $\mathcal Y_2\times \mathcal Y_4$ & $-$ & $2^2\times \SL_2(3)$ & $2^2\times \SL_2(3)$ & $-$ & $-$ & $2\times \SL_2(3)$ & $V_1^{(2)}\sim_\F V_2^{(2)}$ & $2\times \GL_2(3)$ & $2^3$ & $-$ \\
-$ 11$ & $\mathcal Y_2\times \mathcal Y_5$ & $-$ & $2^2\times \SL_2(3)$ & $2^2\times \SL_2(3)$ & $-$ & $2\times \GL_2(3)$ & $2\times \SL_2(3)$ & $V_1^{(2)}\sim_\F V_2^{(2)}$ & $-$ & $2^3$ & $-$ \\
-$ 12$ & $\mathcal Y_2\times \mathcal Y_6$ & $-$ & $2^2\times \SL_2(3)$ & $2^2\times \SL_2(3)$ & $-$ & $-$ & $2\times \SL_2(3)$ & $V_1^{(2)}\sim_\F V_2^{(2)}$ & $-$ & $2^3$ & $-$ \\
-$ 13$ & $\mathcal Y_2\times \mathcal Y_7$ & $-$ & $2^2\times \SL_2(3)$ & $2^2\times \SL_2(3)$ & $-$ & $2\times \GL_2(3)$ & $-$ & $-$ & $-$ & $2^3$ & $-$ \\
-$ 14$ & $\mathcal Y_3\times \mathcal Y_3$ & $2\times \SL_2(3)$ & $-$ & $-$ & $-$ & $2\times \SL_2(3)$ & $-$ & $-$ & $-$ & $2^2$ & $-$ \\
-$ 15$ & $\mathcal Y_3\times \mathcal Y_4$ & $2^2\times \SL_2(3)$ & $-$ & $-$ & $-$ & $-$ & $2\times \SL_2(3)$ & $V_1^{(2)}\sim_\F V_2^{(2)}$ & $2\times \GL_2(3)$ & $2^3$ & $-$ \\
-$ 16$ & $\mathcal Y_3\times \mathcal Y_5$ & $2^2\times \SL_2(3)$ & $-$ & $-$ & $-$ & $2\times \GL_2(3)$ & $2\times \SL_2(3)$ & $V_1^{(2)}\sim_\F V_2^{(2)}$ & $-$ & $2^3$ & $-$ \\
-$ 17$ & $\mathcal Y_3\times \mathcal Y_6$ & $2^2\times \SL_2(3)$ & $-$ & $-$ & $-$ & $-$ & $2\times \SL_2(3)$ & $V_1^{(2)}\sim_\F V_2^{(2)}$ & $-$ & $2^3$ & $-$ \\
-$ 18$ & $\mathcal Y_3\times \mathcal Y_7$ & $2^2\times \SL_2(3)$ & $-$ & $-$ & $-$ & $2\times \GL_2(3)$ & $-$ & $-$ & $-$ & $2^3$ & $-$ \\
-$ 19$ & $\mathcal Y_4\times \mathcal Y_4$ & $-$ & $2^2\times \SL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $2^2\times \GL_2(3)$ & $-$ & $2^2\times \SL_2(3)$ & $V_1^{(2)}\sim_\F V_2^{(2)}$ & $2^2\times \GL_2(3)$ & $2^4$ & ${}^3\mathrm D_4(2)\times {}^3\mathrm D_4(2)$ \\
-$ 20$ & $\mathcal Y_4\times \mathcal Y_5$ & $-$ & $2^2\times \SL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $2^2\times \GL_2(3)$ & $2^2\times \GL_2(3)$ & $2^2\times \SL_2(3)$ & $V_1^{(2)}\sim_\F V_2^{(2)}$ & $-$ & $2^4$ & ${}^3\mathrm D_4(2)\times \PSU_3(8).2$ \\
-$ 21$ & $\mathcal Y_4\times \mathcal Y_6$ & $-$ & $2^2\times \SL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $2^2\times \GL_2(3)$ & $-$ & $2^2\times \SL_2(3)$ & $V_1^{(2)}\sim_\F V_2^{(2)}$ & $-$ & $2^4$ & $-$ \\
-$ 22$ & $\mathcal Y_4\times \mathcal Y_7$ & $-$ & $2^2\times \SL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $2^2\times \GL_2(3)$ & $2^2\times \GL_2(3)$ & $-$ & $-$ & $-$ & $2^4$ & $-$ \\
-$ 23$ & $\mathcal Y_5\times \mathcal Y_5$ & $2^2\times \GL_2(3)$ & $2^2\times \SL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $-$ & $2^2\times \GL_2(3)$ & $2^2\times \SL_2(3)$ & $V_1^{(2)}\sim_\F V_2^{(2)}$ & $-$ & $2^4$ & $\PSU_3(8).2\times \PSU_3(8).2$ \\
-$ 24$ & $\mathcal Y_5\times \mathcal Y_6$ & $2^2\times \GL_2(3)$ & $2^2\times \SL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $-$ & $-$ & $2^2\times \SL_2(3)$ & $V_1^{(2)}\sim_\F V_2^{(2)}$ & $-$ & $2^4$ & $-$ \\
-$ 25$ & $\mathcal Y_5\times \mathcal Y_7$ & $2^2\times \GL_2(3)$ & $2^2\times \SL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $-$ & $2^2\times \GL_2(3)$ & $-$ & $-$ & $-$ & $2^4$ & $-$ \\
-$ 26$ & $\mathcal Y_6\times \mathcal Y_6$ & $-$ & $2^2\times \SL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $-$ & $-$ & $2^2\times \SL_2(3)$ & $V_1^{(2)}\sim_\F V_2^{(2)}$ & $-$ & $2^4$ & $-$ \\
-$ 27$ & $\mathcal Y_6\times \mathcal Y_7$ & $-$ & $2^2\times \SL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $-$ & $2^2\times \GL_2(3)$ & $-$ & $-$ & $-$ & $2^4$ & $-$ \\
-$ 28$ & $\mathcal Y_7\times \mathcal Y_7$ & $2^2\times \GL_2(3)$ & $-$ & $-$ & $-$ & $2^2\times \GL_2(3)$ & $-$ & $-$ & $-$ & $2^4$ & $-$ \\
-$ 29$ & $(\mathcal Y_5\times \mathcal Y_5)_{\triangle}$ & $2\times \GL_2(3)$ & $2\times \SL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $-$ & $2\times \GL_2(3)$ & $2\times \SL_2(3)$ & $V_1^{(2)}\sim_\F V_2^{(2)}$ & $-$ & $2^3$ & $(\PSU_3(8)\times \PSU_3(8)).2$ \\
-$ 30$ & $(\mathcal Y_5\times \mathcal Y_7)_{\triangle}$ & $2\times \GL_2(3)$ & $2\times \SL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $-$ & $2\times \GL_2(3)$ & $-$ & $-$ & $-$ & $2^3$ & $-$ \\
-$ 31$ & $(\mathcal Y_5\times \mathcal Y_6)_{\triangle}$ & $2\times \GL_2(3)$ & $2\times \SL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $-$ & $-$ & $2\times \SL_2(3)$ & $V_1^{(2)}\sim_\F V_2^{(2)}$ & $-$ & $2^3$ & $-$ \\
-$ 32$ & $(\mathcal Y_7\times \mathcal Y_7)_{\triangle}$ & $2\times \GL_2(3)$ & $-$ & $-$ & $-$ & $2\times \GL_2(3)$ & $-$ & $-$ & $-$ & $2^3$ & $-$ \\
-$ 33$ & $(\mathcal Y_7\times \mathcal Y_6)_{\triangle}$ & $2\times \GL_2(3)$ & $-$ & $-$ & $-$ & $-$ & $2\times \SL_2(3)$ & $V_1^{(2)}\sim_\F V_2^{(2)}$ & $-$ & $2^3$ & $-$ \\
-$ 34$ & $(\mathcal Y_6\times \mathcal Y_6)_{\triangle}$ & $-$ & $2\times \SL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $-$ & $-$ & $2\times \SL_2(3)$ & $V_1^{(2)}\sim_\F V_2^{(2)}$ & $-$ & $2^3$ & $-$ \\
-$ 35$ & $\mathcal Y_1\wr 2$ & $2\times \SL_2(3)$ & $2\times \SL_2(3)$ & $2\times \SL_2(3)$ & $-$ & $V_0^{(1)}\sim_\F V_0^{(2)}$ & $V_1^{(1)}\sim_\F V_1^{(2)}$ & $V_2^{(1)}\sim_\F V_2^{(2)}$ & $-$ & $\Dih(8)$ & $\PSU_3(8)\wr 2$ \\
-$ 36$ & $\mathcal Y_2\wr 2$ & $-$ & $2\times \SL_2(3)$ & $2\times \SL_2(3)$ & $-$ & $-$ & $V_1^{(1)}\sim_\F V_1^{(2)}$ & $V_2^{(1)}\sim_\F V_2^{(2)}$ & $-$ & $\Dih(8)$ & $-$ \\
-$ 37$ & $\mathcal Y_3\wr 2$ & $2\times \SL_2(3)$ & $-$ & $-$ & $-$ & $V_0^{(1)}\sim_\F V_0^{(2)}$ & $-$ & $-$ & $-$ & $\Dih(8)$ & $-$ \\
-$ 38$ & $\mathcal Y_4\wr 2$ & $-$ & $2^2\times \SL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $2^2\times \GL_2(3)$ & $-$ & $V_1^{(1)}\sim_\F V_1^{(2)}$ & $V_1^{(1)}\sim_\F V_2^{(2)}$ & $E_0^{(1)}\sim_\F E_0^{(2)}$ & $2^2\wr2$ & ${}^3\mathrm D_4(2)\wr 2$ \\
-$ 39$ & $\mathcal Y_5\wr 2$ & $2^2\times \GL_2(3)$ & $2^2\times \SL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $-$ & $V_0^{(1)}\sim_\F V_0^{(2)}$ & $V_1^{(1)}\sim_\F V_1^{(2)}$ & $V_1^{(1)}\sim_\F V_2^{(2)}$ & $-$ & $2^2\wr2$ & $\PSU_3(8).2\wr 2$ \\
-$ 40$ & $\mathcal Y_6\wr 2$ & $-$ & $2^2\times \SL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $-$ & $-$ & $V_1^{(1)}\sim_\F V_1^{(2)}$ & $V_1^{(1)}\sim_\F V_2^{(2)}$ & $-$ & $2^2\wr2$ & $-$ \\
-$ 41$ & $\mathcal Y_7\wr 2$ & $2^2\times \GL_2(3)$ & $-$ & $-$ & $-$ & $V_0^{(1)}\sim_\F V_0^{(2)}$ & $-$ & $-$ & $-$ & $2^2\wr2$ & $-$ \\
-$ 42$ & $(\mathcal Y_5\wr 2)_{4}$ & $2\times \GL_2(3)$ & $2\times \SL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $-$ & $V_0^{(1)}\sim_\F V_0^{(2)}$ & $V_1^{(1)}\sim_\F V_1^{(2)}$ & $V_1^{(1)}\sim_\F V_2^{(2)}$ & $-$ & $2^2{:}4$ & $(\PSU_3(8)\times \PSU_3(8)).4$ \\
-$ 43$ & $(\mathcal Y_5\wr 2)_{2\times 2}$ & $2\times \GL_2(3)$ & $2\times \SL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $-$ & $V_0^{(1)}\sim_\F V_0^{(2)}$ & $V_1^{(1)}\sim_\F V_1^{(2)}$ & $V_1^{(1)}\sim_\F V_2^{(2)}$ & $-$ & $2\times \Dih(8)$ & $(\PSU_3(8)\times \PSU_3(8)).(2^2)$ \\
-$ 44$ & $(\mathcal Y_7\wr 2)_{4}$ & $2\times \GL_2(3)$ & $-$ & $-$ & $-$ & $V_0^{(1)}\sim_\F V_0^{(2)}$ & $-$ & $-$ & $-$ & $2^2{:}4$ & $-$ \\
-$ 45$ & $(\mathcal Y_7\wr 2)_{2\times 2}$ & $2\times \GL_2(3)$ & $-$ & $-$ & $-$ & $V_0^{(1)}\sim_\F V_0^{(2)}$ & $-$ & $-$ & $-$ & $2\times \Dih(8)$ & $-$ \\
-$ 46$ & $(\mathcal Y_6\wr 2)_{4}$ & $-$ & $2\times \SL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $-$ & $-$ & $V_1^{(1)}\sim_\F V_1^{(2)}$ & $V_1^{(1)}\sim_\F V_2^{(2)}$ & $-$ & $2^2{:}4$ & $-$ \\
-$ 47$ & $(\mathcal Y_6\wr 2)_{2\times 2}$ & $-$ & $2\times \SL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $-$ & $-$ & $V_1^{(1)}\sim_\F V_1^{(2)}$ & $V_1^{(1)}\sim_\F V_2^{(2)}$ & $-$ & $2\times \Dih(8)$ & $-$ \\ \hline
-\end{tabular}
-\end{table}
-\end{landscape}
-}
+\subsection{\sgsec{3}{8}{528472}}\label{3^8.528472} This group is $Y\times Y$, of type $\PSL_3(19)\times\PSL_3(19)$. There are $28$ products $\mathcal Y_a\times\mathcal Y_b$ with $a\le b$, $6$ diagonal fusion systems $(\mathcal Y_a\times\mathcal Y_b)_\triangle$ with $a\le b$ in $\{5,6,7\}$, and $13$ fusion systems of wreath type: $\mathcal Y_a\wr 2$ for $1\le a\le 7$, and $(\mathcal Y_a\wr 2)_4$ and $(\mathcal Y_a\wr 2)_{2\times 2}$ for $a\in\{5,6,7\}$. The $12$ of them whose constituents are among $\mathcal Y_1$, $\mathcal Y_4$ and $\mathcal Y_5$ are realizable.
 
 \subsection{\sgsec{3}{8}{704128}}\label{3^8.704128} This group is isomorphic to a Sylow $3$-subgroup $S$ of $\PSp_4(9)$. The essential subgroups of its fusion systems are among $E_1$, the unipotent radical of the stabilizer of a point, of type $\PSL_3(9)$; $E_2\cong 3^6$, the unipotent radical of the stabilizer of a maximal totally isotropic subspace; and $E_3\cong 3^4$, the product of a short root subgroup with $Z(E_1)$, with $N_S(E_3)=E_1$. The $25$ fusion systems on $S$ are given in Table~\ref{704128.t}.
 
@@ -744,7 +512,7 @@ The automizers in Tables~\ref{704128.t}, \ref{704148.t} and~\ref{704154.t} are w
 \begin{table}[H]
 \caption{Saturated fusion systems on a Sylow $3$-subgroup of $\PSp_4(9)$}
 \label{704128.t}
-\renewcommand{\arraystretch}{1.4}
+\renewcommand{\arraystretch}{1.3}
 \begin{tabular}{|c|c|c|c|c|c|}
 \hline
 $\F$ & $\Out_\F(E_1)$ & $\Out_\F(E_2)$ & $\Out_\F(E_3)$ & $\Out_\F(S)$ & Example(s) \\ \hline
@@ -786,7 +554,6 @@ Let $G$ realize $\F$ with $O_{3'}(G)=1$. By computation, (a) $\F$ has at most on
 \end{proof}
 
 
-
 \subsection{\sgsec{3}{8}{704148}}\label{3^8.704148} This group is a split extension of a group of type $\PSL_3(9)$ by an elementary abelian group of order $9$. In each of its fusion systems the essential subgroups form one $S$-conjugacy class, of subgroups $E\cong 3^4$ with $N_S(E)$ of type $\PSL_3(9)$, and the automizers are written as for $E_3$ in Section~\ref{3^8.704128}. These fusion systems are exotic by Proposition~\ref{p:psp49}. Those with $j=3$ and $j=4$ have the same entries, but their groups $\Aut_\F(S)$ are not conjugate in $\Aut(S)$. In the notation of \cite{TP26}, $S$ is the group $S_c$ for a non-zero square $c$ of $\mathbb F_9$, the fusion system with $j=1$ is the simple fusion system $\F_c$, and the others are its extensions $\F_{c,\Theta}$.
 
 % ---- Table: SmallGroup(3^8,704148)
@@ -825,117 +592,9 @@ $ 3$ & $\SL_2(9).\langle \delta\varphi\rangle$ & $8{:}4$ & $-$ \\ \hline
 \end{table}
 }
 
-\subsection{\sgsec{3}{8}{798624}}\label{3^8.798624} This group is $3^{1+2}_+\times B$, of type $\PSL_3(3)\times\PGL_3(19)$. There are $28$ products and $2$ diagonal fusion systems, of which $10$ are realizable.
+\subsection{\sgsec{3}{8}{798624}}\label{3^8.798624} This group is $3^{1+2}_+\times B$, of type $\PSL_3(3)\times\PGL_3(19)$. There are $28$ products $\mathcal E_a\times\mathcal B_b$ and the two diagonal fusion systems $(\mathcal E_3\times\mathcal B_7)_\triangle$ and $(\mathcal E_4\times\mathcal B_7)_\triangle$. The $10$ of them with $b\in\{1,7\}$ are realizable.
 
-% ---- Table: SmallGroup(3^8,798624)
-\afterpage{%
-\begin{landscape}
-\begin{table}[p]
-\caption{Saturated fusion systems on a Sylow $3$-subgroup of $\PSL_3(3)\times\PGL_3(19)$}
-\label{798624.t}
-\fontsize{7}{8.5}\selectfont
-\setlength{\tabcolsep}{2pt}
-\renewcommand{\arraystretch}{1}
-\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|}
-\hline
-$\F$ & Description & $\Out_\F(V_1^{(1)})$ & $\Out_\F(V_2^{(1)})$ & $\Out_\F(V_3^{(1)})$ & $\Out_\F(V_4^{(1)})$ & $\Out_\F(\gamma_1(B)^{(2)})$ & $\Out_\F(E_0^{(2)})$ & $\Out_\F(E_1^{(2)})$ & $\Out_\F(E_2^{(2)})$ & $\Out_\F(V_0^{(2)})$ & $\Out_\F(S)$ & Example(s) \\ \hline
-$ 1$ & $\mathcal E_1\times \mathcal B_1$ & $2^2\times \GL_2(3)$ & $2^2\times \GL_2(3)$ & $-$ & $-$ & $2^2\times \GL_2(3)$ & $2^2\times \GL_2(3)$ & $2^2\times \SL_2(3)$ & $E_1^{(2)}\sim_\F E_2^{(2)}$ & $-$ & $2^4$ & \begin{tabular}{@{}c@{}}$\PSL_3(3)\times$\\ ${}^2\mathrm F_4(8)$\end{tabular} \\
-$ 2$ & $\mathcal E_1\times \mathcal B_2$ & $2^2\times \GL_2(3)$ & $2^2\times \GL_2(3)$ & $-$ & $-$ & $2^2\times \GL_2(3)$ & $-$ & $2^2\times \SL_2(3)$ & $E_1^{(2)}\sim_\F E_2^{(2)}$ & $2^2\times \GL_2(3)$ & $2^4$ & $-$ \\
-$ 3$ & $\mathcal E_1\times \mathcal B_3$ & $2^2\times \GL_2(3)$ & $2^2\times \GL_2(3)$ & $-$ & $-$ & $-$ & $-$ & $2^2\times \SL_2(3)$ & $E_1^{(2)}\sim_\F E_2^{(2)}$ & $2^2\times \GL_2(3)$ & $2^4$ & $-$ \\
-$ 4$ & $\mathcal E_1\times \mathcal B_4$ & $2^2\times \GL_2(3)$ & $2^2\times \GL_2(3)$ & $-$ & $-$ & $2^2\times \GL_2(3)$ & $2^2\times \GL_2(3)$ & $-$ & $-$ & $-$ & $2^4$ & $-$ \\
-$ 5$ & $\mathcal E_1\times \mathcal B_5$ & $2^2\times \GL_2(3)$ & $2^2\times \GL_2(3)$ & $-$ & $-$ & $2^2\times \GL_2(3)$ & $-$ & $2^2\times \SL_2(3)$ & $E_1^{(2)}\sim_\F E_2^{(2)}$ & $-$ & $2^4$ & $-$ \\
-$ 6$ & $\mathcal E_1\times \mathcal B_6$ & $2^2\times \GL_2(3)$ & $2^2\times \GL_2(3)$ & $-$ & $-$ & $2^2\times \GL_2(3)$ & $-$ & $-$ & $-$ & $2^2\times \GL_2(3)$ & $2^4$ & $-$ \\
-$ 7$ & $\mathcal E_1\times \mathcal B_7$ & $2^2\times \GL_2(3)$ & $2^2\times \GL_2(3)$ & $-$ & $-$ & $-$ & $-$ & $-$ & $-$ & $2^2\times \GL_2(3)$ & $2^4$ & \begin{tabular}{@{}c@{}}$\PSL_3(3)\times$\\ $\PGL_3(19).2$\end{tabular} \\
-$ 8$ & $\mathcal E_2\times \mathcal B_1$ & $2^2\times \GL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $2^2\times \GL_2(3)$ & $V_3^{(1)}\sim_\F V_4^{(1)}$ & \begin{tabular}{@{}c@{}}$\Dih(8)\times$\\ $\GL_2(3)$\end{tabular} & \begin{tabular}{@{}c@{}}$\Dih(8)\times$\\ $\GL_2(3)$\end{tabular} & \begin{tabular}{@{}c@{}}$\Dih(8)\times$\\ $\SL_2(3)$\end{tabular} & $E_1^{(2)}\sim_\F E_2^{(2)}$ & $-$ & $2^2\times \Dih(8)$ & \begin{tabular}{@{}c@{}}${}^2\mathrm F_4(2)'\times$\\ ${}^2\mathrm F_4(8)$\end{tabular} \\
-$ 9$ & $\mathcal E_2\times \mathcal B_2$ & $2^2\times \GL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $2^2\times \GL_2(3)$ & $V_3^{(1)}\sim_\F V_4^{(1)}$ & \begin{tabular}{@{}c@{}}$\Dih(8)\times$\\ $\GL_2(3)$\end{tabular} & $-$ & \begin{tabular}{@{}c@{}}$\Dih(8)\times$\\ $\SL_2(3)$\end{tabular} & $E_1^{(2)}\sim_\F E_2^{(2)}$ & \begin{tabular}{@{}c@{}}$\Dih(8)\times$\\ $\GL_2(3)$\end{tabular} & $2^2\times \Dih(8)$ & $-$ \\
-$ 10$ & $\mathcal E_2\times \mathcal B_3$ & $2^2\times \GL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $2^2\times \GL_2(3)$ & $V_3^{(1)}\sim_\F V_4^{(1)}$ & $-$ & $-$ & \begin{tabular}{@{}c@{}}$\Dih(8)\times$\\ $\SL_2(3)$\end{tabular} & $E_1^{(2)}\sim_\F E_2^{(2)}$ & \begin{tabular}{@{}c@{}}$\Dih(8)\times$\\ $\GL_2(3)$\end{tabular} & $2^2\times \Dih(8)$ & $-$ \\
-$ 11$ & $\mathcal E_2\times \mathcal B_4$ & $2^2\times \GL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $2^2\times \GL_2(3)$ & $V_3^{(1)}\sim_\F V_4^{(1)}$ & \begin{tabular}{@{}c@{}}$\Dih(8)\times$\\ $\GL_2(3)$\end{tabular} & \begin{tabular}{@{}c@{}}$\Dih(8)\times$\\ $\GL_2(3)$\end{tabular} & $-$ & $-$ & $-$ & $2^2\times \Dih(8)$ & $-$ \\
-$ 12$ & $\mathcal E_2\times \mathcal B_5$ & $2^2\times \GL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $2^2\times \GL_2(3)$ & $V_3^{(1)}\sim_\F V_4^{(1)}$ & \begin{tabular}{@{}c@{}}$\Dih(8)\times$\\ $\GL_2(3)$\end{tabular} & $-$ & \begin{tabular}{@{}c@{}}$\Dih(8)\times$\\ $\SL_2(3)$\end{tabular} & $E_1^{(2)}\sim_\F E_2^{(2)}$ & $-$ & $2^2\times \Dih(8)$ & $-$ \\
-$ 13$ & $\mathcal E_2\times \mathcal B_6$ & $2^2\times \GL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $2^2\times \GL_2(3)$ & $V_3^{(1)}\sim_\F V_4^{(1)}$ & \begin{tabular}{@{}c@{}}$\Dih(8)\times$\\ $\GL_2(3)$\end{tabular} & $-$ & $-$ & $-$ & \begin{tabular}{@{}c@{}}$\Dih(8)\times$\\ $\GL_2(3)$\end{tabular} & $2^2\times \Dih(8)$ & $-$ \\
-$ 14$ & $\mathcal E_2\times \mathcal B_7$ & $2^2\times \GL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $2^2\times \GL_2(3)$ & $V_3^{(1)}\sim_\F V_4^{(1)}$ & $-$ & $-$ & $-$ & $-$ & \begin{tabular}{@{}c@{}}$\Dih(8)\times$\\ $\GL_2(3)$\end{tabular} & $2^2\times \Dih(8)$ & \begin{tabular}{@{}c@{}}${}^2\mathrm F_4(2)'\times$\\ $\PGL_3(19).2$\end{tabular} \\
-$ 15$ & $\mathcal E_3\times \mathcal B_1$ & $2^2\times \GL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $-$ & $-$ & \begin{tabular}{@{}c@{}}$\Dih(8)\times$\\ $\GL_2(3)$\end{tabular} & \begin{tabular}{@{}c@{}}$\Dih(8)\times$\\ $\GL_2(3)$\end{tabular} & \begin{tabular}{@{}c@{}}$\Dih(8)\times$\\ $\SL_2(3)$\end{tabular} & $E_1^{(2)}\sim_\F E_2^{(2)}$ & $-$ & $2^2\times \Dih(8)$ & \begin{tabular}{@{}c@{}}$\PSL_3(3).2\times$\\ ${}^2\mathrm F_4(8)$\end{tabular} \\
-$ 16$ & $\mathcal E_3\times \mathcal B_2$ & $2^2\times \GL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $-$ & $-$ & \begin{tabular}{@{}c@{}}$\Dih(8)\times$\\ $\GL_2(3)$\end{tabular} & $-$ & \begin{tabular}{@{}c@{}}$\Dih(8)\times$\\ $\SL_2(3)$\end{tabular} & $E_1^{(2)}\sim_\F E_2^{(2)}$ & \begin{tabular}{@{}c@{}}$\Dih(8)\times$\\ $\GL_2(3)$\end{tabular} & $2^2\times \Dih(8)$ & $-$ \\
-$ 17$ & $\mathcal E_3\times \mathcal B_3$ & $2^2\times \GL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $-$ & $-$ & $-$ & $-$ & \begin{tabular}{@{}c@{}}$\Dih(8)\times$\\ $\SL_2(3)$\end{tabular} & $E_1^{(2)}\sim_\F E_2^{(2)}$ & \begin{tabular}{@{}c@{}}$\Dih(8)\times$\\ $\GL_2(3)$\end{tabular} & $2^2\times \Dih(8)$ & $-$ \\
-$ 18$ & $\mathcal E_3\times \mathcal B_4$ & $2^2\times \GL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $-$ & $-$ & \begin{tabular}{@{}c@{}}$\Dih(8)\times$\\ $\GL_2(3)$\end{tabular} & \begin{tabular}{@{}c@{}}$\Dih(8)\times$\\ $\GL_2(3)$\end{tabular} & $-$ & $-$ & $-$ & $2^2\times \Dih(8)$ & $-$ \\
-$ 19$ & $\mathcal E_3\times \mathcal B_5$ & $2^2\times \GL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $-$ & $-$ & \begin{tabular}{@{}c@{}}$\Dih(8)\times$\\ $\GL_2(3)$\end{tabular} & $-$ & \begin{tabular}{@{}c@{}}$\Dih(8)\times$\\ $\SL_2(3)$\end{tabular} & $E_1^{(2)}\sim_\F E_2^{(2)}$ & $-$ & $2^2\times \Dih(8)$ & $-$ \\
-$ 20$ & $\mathcal E_3\times \mathcal B_6$ & $2^2\times \GL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $-$ & $-$ & \begin{tabular}{@{}c@{}}$\Dih(8)\times$\\ $\GL_2(3)$\end{tabular} & $-$ & $-$ & $-$ & \begin{tabular}{@{}c@{}}$\Dih(8)\times$\\ $\GL_2(3)$\end{tabular} & $2^2\times \Dih(8)$ & $-$ \\
-$ 21$ & $\mathcal E_3\times \mathcal B_7$ & $2^2\times \GL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $-$ & $-$ & $-$ & $-$ & $-$ & $-$ & \begin{tabular}{@{}c@{}}$\Dih(8)\times$\\ $\GL_2(3)$\end{tabular} & $2^2\times \Dih(8)$ & \begin{tabular}{@{}c@{}}$\PSL_3(3).2\times$\\ $\PGL_3(19).2$\end{tabular} \\
-$ 22$ & $\mathcal E_4\times \mathcal B_1$ & $2^2\times \GL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $V_1^{(1)}\sim_\F V_3^{(1)}$ & $V_1^{(1)}\sim_\F V_4^{(1)}$ & \begin{tabular}{@{}c@{}}$\SDih(16)\times$\\ $\GL_2(3)$\end{tabular} & \begin{tabular}{@{}c@{}}$\SDih(16)\times$\\ $\GL_2(3)$\end{tabular} & \begin{tabular}{@{}c@{}}$\SDih(16)\times$\\ $\SL_2(3)$\end{tabular} & $E_1^{(2)}\sim_\F E_2^{(2)}$ & $-$ & $2^2\times \SDih(16)$ & \begin{tabular}{@{}c@{}}${}^2\mathrm F_4(2)\times$\\ ${}^2\mathrm F_4(8)$\end{tabular} \\
-$ 23$ & $\mathcal E_4\times \mathcal B_2$ & $2^2\times \GL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $V_1^{(1)}\sim_\F V_3^{(1)}$ & $V_1^{(1)}\sim_\F V_4^{(1)}$ & \begin{tabular}{@{}c@{}}$\SDih(16)\times$\\ $\GL_2(3)$\end{tabular} & $-$ & \begin{tabular}{@{}c@{}}$\SDih(16)\times$\\ $\SL_2(3)$\end{tabular} & $E_1^{(2)}\sim_\F E_2^{(2)}$ & \begin{tabular}{@{}c@{}}$\SDih(16)\times$\\ $\GL_2(3)$\end{tabular} & $2^2\times \SDih(16)$ & $-$ \\
-$ 24$ & $\mathcal E_4\times \mathcal B_3$ & $2^2\times \GL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $V_1^{(1)}\sim_\F V_3^{(1)}$ & $V_1^{(1)}\sim_\F V_4^{(1)}$ & $-$ & $-$ & \begin{tabular}{@{}c@{}}$\SDih(16)\times$\\ $\SL_2(3)$\end{tabular} & $E_1^{(2)}\sim_\F E_2^{(2)}$ & \begin{tabular}{@{}c@{}}$\SDih(16)\times$\\ $\GL_2(3)$\end{tabular} & $2^2\times \SDih(16)$ & $-$ \\
-$ 25$ & $\mathcal E_4\times \mathcal B_4$ & $2^2\times \GL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $V_1^{(1)}\sim_\F V_3^{(1)}$ & $V_1^{(1)}\sim_\F V_4^{(1)}$ & \begin{tabular}{@{}c@{}}$\SDih(16)\times$\\ $\GL_2(3)$\end{tabular} & \begin{tabular}{@{}c@{}}$\SDih(16)\times$\\ $\GL_2(3)$\end{tabular} & $-$ & $-$ & $-$ & $2^2\times \SDih(16)$ & $-$ \\
-$ 26$ & $\mathcal E_4\times \mathcal B_5$ & $2^2\times \GL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $V_1^{(1)}\sim_\F V_3^{(1)}$ & $V_1^{(1)}\sim_\F V_4^{(1)}$ & \begin{tabular}{@{}c@{}}$\SDih(16)\times$\\ $\GL_2(3)$\end{tabular} & $-$ & \begin{tabular}{@{}c@{}}$\SDih(16)\times$\\ $\SL_2(3)$\end{tabular} & $E_1^{(2)}\sim_\F E_2^{(2)}$ & $-$ & $2^2\times \SDih(16)$ & $-$ \\
-$ 27$ & $\mathcal E_4\times \mathcal B_6$ & $2^2\times \GL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $V_1^{(1)}\sim_\F V_3^{(1)}$ & $V_1^{(1)}\sim_\F V_4^{(1)}$ & \begin{tabular}{@{}c@{}}$\SDih(16)\times$\\ $\GL_2(3)$\end{tabular} & $-$ & $-$ & $-$ & \begin{tabular}{@{}c@{}}$\SDih(16)\times$\\ $\GL_2(3)$\end{tabular} & $2^2\times \SDih(16)$ & $-$ \\
-$ 28$ & $\mathcal E_4\times \mathcal B_7$ & $2^2\times \GL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $V_1^{(1)}\sim_\F V_3^{(1)}$ & $V_1^{(1)}\sim_\F V_4^{(1)}$ & $-$ & $-$ & $-$ & $-$ & \begin{tabular}{@{}c@{}}$\SDih(16)\times$\\ $\GL_2(3)$\end{tabular} & $2^2\times \SDih(16)$ & \begin{tabular}{@{}c@{}}${}^2\mathrm F_4(2)\times$\\ $\PGL_3(19).2$\end{tabular} \\
-$ 29$ & $(\mathcal E_3\times \mathcal B_7)_{\triangle}$ & $2\times \GL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $-$ & $-$ & $-$ & $-$ & $-$ & $-$ & $(2^2\times\SL_2(3)){:}2$ & $2\times \Dih(8)$ & $(\PSL_3(3)\times \PGL_3(19)).2$ \\
-$ 30$ & $(\mathcal E_4\times \mathcal B_7)_{\triangle}$ & $2\times \GL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $V_1^{(1)}\sim_\F V_3^{(1)}$ & $V_1^{(1)}\sim_\F V_4^{(1)}$ & $-$ & $-$ & $-$ & $-$ & $(\SL_2(3){:}\mathrm Q_8){:}2$ & $2\times \SDih(16)$ & $({}^2\mathrm F_4(2)'\times \PGL_3(19)).2$ \\ \hline
-\end{tabular}
-\end{table}
-\end{landscape}
-}
-
-\subsection{\sgsec{3}{8}{1387745}}\label{3^8.1387745} This group is $3^{1+2}_+\times C$, of type $\PSL_3(3)\times\Alt(12)$. There are $36$ products and $8$ diagonal fusion systems, of which $30$ are realizable.
-
-% ---- Table: SmallGroup(3^8,1387745)
-\afterpage{%
-\begin{landscape}
-\begin{table}[p]
-\caption{Saturated fusion systems on a Sylow $3$-subgroup of $\PSL_3(3)\times\Alt(12)$}
-\label{1387745.t}
-\fontsize{7}{8.5}\selectfont
-\setlength{\tabcolsep}{2pt}
-\renewcommand{\arraystretch}{1}
-\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|}
-\hline
-$\F$ & Description & $\Out_\F(V_1^{(1)})$ & $\Out_\F(V_2^{(1)})$ & $\Out_\F(V_3^{(1)})$ & $\Out_\F(V_4^{(1)})$ & $\Out_\F(E_0^{(2)})$ & $\Out_\F(A^{(2)})$ & $\Out_\F(V_0^{(2)})$ & $\Out_\F(S)$ & Example(s) \\ \hline
-$ 1$ & $\mathcal E_1\times \mathcal C_1$ & $2^2\times \GL_2(3)$ & $2^2\times \GL_2(3)$ & $-$ & $-$ & $2^2\times \GL_2(3)$ & $2^2\times (2^3{:}\Sym(4))$ & $-$ & $2^4$ & $\PSL_3(3)\times \Omega_8^+(2)$ \\
-$ 2$ & $\mathcal E_1\times \mathcal C_2$ & $2^2\times \GL_2(3)$ & $2^2\times \GL_2(3)$ & $-$ & $-$ & $2^3\times \SL_2(3)$ & $2^2\times \Sym(5)$ & $-$ & $2^4$ & $\PSL_3(3)\times \PSU_5(2)$ \\
-$ 3$ & $\mathcal E_1\times \mathcal C_3$ & $2^2\times \GL_2(3)$ & $2^2\times \GL_2(3)$ & $-$ & $-$ & $-$ & $2^2\times \GL_2(3)$ & $2^2\times \GL_2(3)$ & $2^4$ & $-$ \\
-$ 4$ & $\mathcal E_1\times \mathcal C_4$ & $2^2\times \GL_2(3)$ & $2^2\times \GL_2(3)$ & $-$ & $-$ & $-$ & $2^3\times \Alt(5)$ & $2^2\times \GL_2(3)$ & $2^4$ & $-$ \\
-$ 5$ & $\mathcal E_1\times \mathcal C_5$ & $2^2\times \GL_2(3)$ & $2^2\times \GL_2(3)$ & $-$ & $-$ & $-$ & $2^2\times (2^{3\;.}\Sym(4))$ & $2^2\times \GL_2(3)$ & $2^4$ & $\PSL_3(3)\times \Alt(12)$ \\
-$ 6$ & $\mathcal E_1\times \mathcal C_6$ & $2^3\times \GL_2(3)$ & $2^3\times \GL_2(3)$ & $-$ & $-$ & $2^3\times \GL_2(3)$ & $2^2\times (2\wr \Sym(4))$ & $-$ & $2^5$ & $\PSL_3(3)\times \mathrm O_8^+(2)$ \\
-$ 7$ & $\mathcal E_1\times \mathcal C_7$ & $2^3\times \GL_2(3)$ & $2^3\times \GL_2(3)$ & $-$ & $-$ & $2^3\times \GL_2(3)$ & $2^3\times \Sym(5)$ & $-$ & $2^5$ & $\PSL_3(3)\times \PSU_5(2).2$ \\
-$ 8$ & $\mathcal E_1\times \mathcal C_8$ & $2^3\times \GL_2(3)$ & $2^3\times \GL_2(3)$ & $-$ & $-$ & $-$ & $2^2\times (2\wr \Sym(4))$ & $2^3\times \GL_2(3)$ & $2^5$ & $\PSL_3(3)\times \Sym(12)$ \\
-$ 9$ & $\mathcal E_1\times \mathcal C_9$ & $2^3\times \GL_2(3)$ & $2^3\times \GL_2(3)$ & $-$ & $-$ & $-$ & $2^3\times \Sym(5)$ & $2^3\times \GL_2(3)$ & $2^5$ & $-$ \\
-$ 10$ & $\mathcal E_2\times \mathcal C_1$ & $2^2\times \GL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $2^2\times \GL_2(3)$ & $V_3^{(1)}\sim_\F V_4^{(1)}$ & $\Dih(8)\times \GL_2(3)$ & $\Dih(8)\times (2^3{:}\Sym(4))$ & $-$ & $2^2\times \Dih(8)$ & ${}^2\mathrm F_4(2)'\times \Omega_8^+(2)$ \\
-$ 11$ & $\mathcal E_2\times \mathcal C_2$ & $2^2\times \GL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $2^2\times \GL_2(3)$ & $V_3^{(1)}\sim_\F V_4^{(1)}$ & $2\times \Dih(8)\times \SL_2(3)$ & $\Dih(8)\times \Sym(5)$ & $-$ & $2^2\times \Dih(8)$ & ${}^2\mathrm F_4(2)'\times \PSU_5(2)$ \\
-$ 12$ & $\mathcal E_2\times \mathcal C_3$ & $2^2\times \GL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $2^2\times \GL_2(3)$ & $V_3^{(1)}\sim_\F V_4^{(1)}$ & $-$ & $\Dih(8)\times \GL_2(3)$ & $\Dih(8)\times \GL_2(3)$ & $2^2\times \Dih(8)$ & $-$ \\
-$ 13$ & $\mathcal E_2\times \mathcal C_4$ & $2^2\times \GL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $2^2\times \GL_2(3)$ & $V_3^{(1)}\sim_\F V_4^{(1)}$ & $-$ & $2\times \Dih(8)\times \Alt(5)$ & $\Dih(8)\times \GL_2(3)$ & $2^2\times \Dih(8)$ & $-$ \\
-$ 14$ & $\mathcal E_2\times \mathcal C_5$ & $2^2\times \GL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $2^2\times \GL_2(3)$ & $V_3^{(1)}\sim_\F V_4^{(1)}$ & $-$ & $\Dih(8)\times (2^{3\;.}\Sym(4))$ & $\Dih(8)\times \GL_2(3)$ & $2^2\times \Dih(8)$ & ${}^2\mathrm F_4(2)'\times \Alt(12)$ \\
-$ 15$ & $\mathcal E_2\times \mathcal C_6$ & $2^3\times \GL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $2^3\times \GL_2(3)$ & $V_3^{(1)}\sim_\F V_4^{(1)}$ & $2\times \Dih(8)\times \GL_2(3)$ & $\Dih(8)\times (2\wr \Sym(4))$ & $-$ & $2^3\times \Dih(8)$ & ${}^2\mathrm F_4(2)'\times \mathrm O_8^+(2)$ \\
-$ 16$ & $\mathcal E_2\times \mathcal C_7$ & $2^3\times \GL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $2^3\times \GL_2(3)$ & $V_3^{(1)}\sim_\F V_4^{(1)}$ & $2\times \Dih(8)\times \GL_2(3)$ & $2\times \Dih(8)\times \Sym(5)$ & $-$ & $2^3\times \Dih(8)$ & ${}^2\mathrm F_4(2)'\times \PSU_5(2).2$ \\
-$ 17$ & $\mathcal E_2\times \mathcal C_8$ & $2^3\times \GL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $2^3\times \GL_2(3)$ & $V_3^{(1)}\sim_\F V_4^{(1)}$ & $-$ & $\Dih(8)\times (2\wr \Sym(4))$ & $2\times \Dih(8)\times \GL_2(3)$ & $2^3\times \Dih(8)$ & ${}^2\mathrm F_4(2)'\times \Sym(12)$ \\
-$ 18$ & $\mathcal E_2\times \mathcal C_9$ & $2^3\times \GL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $2^3\times \GL_2(3)$ & $V_3^{(1)}\sim_\F V_4^{(1)}$ & $-$ & $2\times \Dih(8)\times \Sym(5)$ & $2\times \Dih(8)\times \GL_2(3)$ & $2^3\times \Dih(8)$ & $-$ \\
-$ 19$ & $\mathcal E_3\times \mathcal C_1$ & $2^2\times \GL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $-$ & $-$ & $\Dih(8)\times \GL_2(3)$ & $\Dih(8)\times (2^3{:}\Sym(4))$ & $-$ & $2^2\times \Dih(8)$ & $\PSL_3(3).2\times \Omega_8^+(2)$ \\
-$ 20$ & $\mathcal E_3\times \mathcal C_2$ & $2^2\times \GL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $-$ & $-$ & $2\times \Dih(8)\times \SL_2(3)$ & $\Dih(8)\times \Sym(5)$ & $-$ & $2^2\times \Dih(8)$ & $\PSL_3(3).2\times \PSU_5(2)$ \\
-$ 21$ & $\mathcal E_3\times \mathcal C_3$ & $2^2\times \GL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $-$ & $-$ & $-$ & $\Dih(8)\times \GL_2(3)$ & $\Dih(8)\times \GL_2(3)$ & $2^2\times \Dih(8)$ & $-$ \\
-$ 22$ & $\mathcal E_3\times \mathcal C_4$ & $2^2\times \GL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $-$ & $-$ & $-$ & $2\times \Dih(8)\times \Alt(5)$ & $\Dih(8)\times \GL_2(3)$ & $2^2\times \Dih(8)$ & $-$ \\
-$ 23$ & $\mathcal E_3\times \mathcal C_5$ & $2^2\times \GL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $-$ & $-$ & $-$ & $\Dih(8)\times (2^{3\;.}\Sym(4))$ & $\Dih(8)\times \GL_2(3)$ & $2^2\times \Dih(8)$ & $\PSL_3(3).2\times \Alt(12)$ \\
-$ 24$ & $\mathcal E_3\times \mathcal C_6$ & $2^3\times \GL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $-$ & $-$ & $2\times \Dih(8)\times \GL_2(3)$ & $\Dih(8)\times (2\wr \Sym(4))$ & $-$ & $2^3\times \Dih(8)$ & $\PSL_3(3).2\times \mathrm O_8^+(2)$ \\
-$ 25$ & $\mathcal E_3\times \mathcal C_7$ & $2^3\times \GL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $-$ & $-$ & $2\times \Dih(8)\times \GL_2(3)$ & $2\times \Dih(8)\times \Sym(5)$ & $-$ & $2^3\times \Dih(8)$ & $\PSL_3(3).2\times \PSU_5(2).2$ \\
-$ 26$ & $\mathcal E_3\times \mathcal C_8$ & $2^3\times \GL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $-$ & $-$ & $-$ & $\Dih(8)\times (2\wr \Sym(4))$ & $2\times \Dih(8)\times \GL_2(3)$ & $2^3\times \Dih(8)$ & $\PSL_3(3).2\times \Sym(12)$ \\
-$ 27$ & $\mathcal E_3\times \mathcal C_9$ & $2^3\times \GL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $-$ & $-$ & $-$ & $2\times \Dih(8)\times \Sym(5)$ & $2\times \Dih(8)\times \GL_2(3)$ & $2^3\times \Dih(8)$ & $-$ \\
-$ 28$ & $\mathcal E_4\times \mathcal C_1$ & $2^2\times \GL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $V_1^{(1)}\sim_\F V_3^{(1)}$ & $V_1^{(1)}\sim_\F V_4^{(1)}$ & $\SDih(16)\times \GL_2(3)$ & $\SDih(16)\times (2^3{:}\Sym(4))$ & $-$ & $2^2\times \SDih(16)$ & ${}^2\mathrm F_4(2)\times \Omega_8^+(2)$ \\
-$ 29$ & $\mathcal E_4\times \mathcal C_2$ & $2^2\times \GL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $V_1^{(1)}\sim_\F V_3^{(1)}$ & $V_1^{(1)}\sim_\F V_4^{(1)}$ & $2\times \SDih(16)\times \SL_2(3)$ & $\SDih(16)\times \Sym(5)$ & $-$ & $2^2\times \SDih(16)$ & ${}^2\mathrm F_4(2)\times \PSU_5(2)$ \\
-$ 30$ & $\mathcal E_4\times \mathcal C_3$ & $2^2\times \GL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $V_1^{(1)}\sim_\F V_3^{(1)}$ & $V_1^{(1)}\sim_\F V_4^{(1)}$ & $-$ & $\SDih(16)\times \GL_2(3)$ & $\SDih(16)\times \GL_2(3)$ & $2^2\times \SDih(16)$ & $-$ \\
-$ 31$ & $\mathcal E_4\times \mathcal C_4$ & $2^2\times \GL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $V_1^{(1)}\sim_\F V_3^{(1)}$ & $V_1^{(1)}\sim_\F V_4^{(1)}$ & $-$ & $2\times \SDih(16)\times \Alt(5)$ & $\SDih(16)\times \GL_2(3)$ & $2^2\times \SDih(16)$ & $-$ \\
-$ 32$ & $\mathcal E_4\times \mathcal C_5$ & $2^2\times \GL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $V_1^{(1)}\sim_\F V_3^{(1)}$ & $V_1^{(1)}\sim_\F V_4^{(1)}$ & $-$ & \begin{tabular}{@{}c@{}}$\SDih(16)\times$\\ $(2^{3\;.}\Sym(4))$\end{tabular} & $\SDih(16)\times \GL_2(3)$ & $2^2\times \SDih(16)$ & ${}^2\mathrm F_4(2)\times \Alt(12)$ \\
-$ 33$ & $\mathcal E_4\times \mathcal C_6$ & $2^3\times \GL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $V_1^{(1)}\sim_\F V_3^{(1)}$ & $V_1^{(1)}\sim_\F V_4^{(1)}$ & $2\times \SDih(16)\times \GL_2(3)$ & $\SDih(16)\times (2\wr \Sym(4))$ & $-$ & $2^3\times \SDih(16)$ & ${}^2\mathrm F_4(2)\times \mathrm O_8^+(2)$ \\
-$ 34$ & $\mathcal E_4\times \mathcal C_7$ & $2^3\times \GL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $V_1^{(1)}\sim_\F V_3^{(1)}$ & $V_1^{(1)}\sim_\F V_4^{(1)}$ & $2\times \SDih(16)\times \GL_2(3)$ & $2\times \SDih(16)\times \Sym(5)$ & $-$ & $2^3\times \SDih(16)$ & ${}^2\mathrm F_4(2)\times \PSU_5(2).2$ \\
-$ 35$ & $\mathcal E_4\times \mathcal C_8$ & $2^3\times \GL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $V_1^{(1)}\sim_\F V_3^{(1)}$ & $V_1^{(1)}\sim_\F V_4^{(1)}$ & $-$ & $\SDih(16)\times (2\wr \Sym(4))$ & $2\times \SDih(16)\times \GL_2(3)$ & $2^3\times \SDih(16)$ & ${}^2\mathrm F_4(2)\times \Sym(12)$ \\
-$ 36$ & $\mathcal E_4\times \mathcal C_9$ & $2^3\times \GL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $V_1^{(1)}\sim_\F V_3^{(1)}$ & $V_1^{(1)}\sim_\F V_4^{(1)}$ & $-$ & $2\times \SDih(16)\times \Sym(5)$ & $2\times \SDih(16)\times \GL_2(3)$ & $2^3\times \SDih(16)$ & $-$ \\
-$ 37$ & $(\mathcal E_3\times \mathcal C_6)_{\triangle}$ & $2^2\times \GL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $-$ & $-$ & $\Dih(8)\times \GL_2(3)$ & $(\Dih(8)\times (2\wr \Sym(4)))_{\triangle}$ & $-$ & $2^2\times \Dih(8)$ & $(\PSL_3(3)\times \Omega_8^+(2)).2$ \\
-$ 38$ & $(\mathcal E_3\times \mathcal C_7)_{\triangle}$ & $2^2\times \GL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $-$ & $-$ & $2\times ((\SL_2(3){:}4){:}2)$ & $\Dih(8)\times \Sym(5)$ & $-$ & $2^2\times \Dih(8)$ & $(\PSL_3(3)\times \PSU_5(2)).2$ \\
-$ 39$ & $(\mathcal E_3\times \mathcal C_9)_{\triangle}$ & $2^2\times \GL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $-$ & $-$ & $-$ & $2\times (\Alt(5){:}\Dih(8))$ & $\Dih(8)\times \GL_2(3)$ & $2^2\times \Dih(8)$ & $-$ \\
-$ 40$ & $(\mathcal E_3\times \mathcal C_8)_{\triangle}$ & $2^2\times \GL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $-$ & $-$ & $-$ & $(\Dih(8)\times (2\wr \Sym(4)))_{\triangle}$ & $\Dih(8)\times \GL_2(3)$ & $2^2\times \Dih(8)$ & $(\PSL_3(3)\times \Alt(12)).2$ \\
-$ 41$ & $(\mathcal E_4\times \mathcal C_6)_{\triangle}$ & $2^2\times \GL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $V_1^{(1)}\sim_\F V_3^{(1)}$ & $V_1^{(1)}\sim_\F V_4^{(1)}$ & $\SDih(16)\times \GL_2(3)$ & $(\SDih(16)\times (2\wr \Sym(4)))_{\triangle}$ & $-$ & $2^2\times \SDih(16)$ & $({}^2\mathrm F_4(2)'\times \Omega_8^+(2)).2$ \\
-$ 42$ & $(\mathcal E_4\times \mathcal C_7)_{\triangle}$ & $2^2\times \GL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $V_1^{(1)}\sim_\F V_3^{(1)}$ & $V_1^{(1)}\sim_\F V_4^{(1)}$ & \begin{tabular}{@{}c@{}}$2\times$\\ $((\SL_2(3){:}\mathrm Q_8){:}2)$\end{tabular} & $\SDih(16)\times \Sym(5)$ & $-$ & $2^2\times \SDih(16)$ & $({}^2\mathrm F_4(2)'\times \PSU_5(2)).2$ \\
-$ 43$ & $(\mathcal E_4\times \mathcal C_9)_{\triangle}$ & $2^2\times \GL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $V_1^{(1)}\sim_\F V_3^{(1)}$ & $V_1^{(1)}\sim_\F V_4^{(1)}$ & $-$ & $2\times (\Alt(5){:}\SDih(16))$ & $\SDih(16)\times \GL_2(3)$ & $2^2\times \SDih(16)$ & $-$ \\
-$ 44$ & $(\mathcal E_4\times \mathcal C_8)_{\triangle}$ & $2^2\times \GL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $V_1^{(1)}\sim_\F V_3^{(1)}$ & $V_1^{(1)}\sim_\F V_4^{(1)}$ & $-$ & $(\SDih(16)\times (2\wr \Sym(4)))_{\triangle}$ & $\SDih(16)\times \GL_2(3)$ & $2^2\times \SDih(16)$ & $({}^2\mathrm F_4(2)'\times \Alt(12)).2$ \\ \hline
-\end{tabular}
-\end{table}
-\end{landscape}
-}
+\subsection{\sgsec{3}{8}{1387745}}\label{3^8.1387745} This group is $3^{1+2}_+\times C$, of type $\PSL_3(3)\times\Alt(12)$. There are $36$ products $\mathcal E_a\times\mathcal C_b$ and $8$ diagonal fusion systems $(\mathcal E_a\times\mathcal C_b)_\triangle$ with $a\in\{3,4\}$ and $b\in\{6,7,8,9\}$. The $30$ of them with $b\notin\{3,4,9\}$ are realizable.
 
 \section{\texorpdfstring{Groups of order $5^7$}{Groups of order 5\textasciicircum 7}}\label{s:5^7}
 
@@ -977,9 +636,9 @@ and the commutators $[s_i,s_j]$ with $1\le i<j\le 6$ are trivial except for thos
 % ---- Table: the groups of maximal class of order 5^7
 \placetable{%
 \begin{table}[H]
-\caption{The non-trivial commutators $[s_i,s_j]$, $1\le i<j\le 6$, in the groups of maximal class}
+\caption{The non-trivial commutators $[s_i,s_j]$ in the groups of maximal class}
 \label{t:maxclass57}
-\renewcommand{\arraystretch}{1.4}
+\renewcommand{\arraystretch}{1.3}
 \begin{tabular}{|c|c|c|c|c|c|}
 \hline
 group $\#$ & name & $[s_1,s_2]$ & $[s_1,s_3]$ & $[s_1,s_4]$ & $[s_2,s_3]$ \\ \hline
@@ -996,7 +655,7 @@ $1384$ & $\mathcal M_4$ & $s_4s_5^{-1}$ & $s_5s_6^2$ & $s_6^4$ & $s_6^{-3}$ \\ \
 
 \noindent As in Section~\ref{s:notation}, we set $V_0=\langle s,s_6\rangle\cong 5^2$ and $E_0=\langle s,s_5,s_6\rangle\cong 5^{1+2}_+$. These are pearls in the sense of Grazian \cite{Gra18}, and each of the eleven fusion systems on the seven groups has an essential pearl. They are exotic by Lemma~\ref{l:exotic5}.
 
-\subsection{\sgsec{5}{7}{1287}}\label{5^7.1287} This is $B(5,7;0,0,0,0)$. It has the abelian subgroup $\gamma_1=\gamma_1(S)\cong 25^2\times 5^2$ of index $5$.
+\subsection{\sgsec{5}{7}{1287}}\label{5^7.1287} This is $B(5,7;0,0,0,0)$. It has the abelian subgroup $A=\gamma_1(S)\cong 25^2\times 5^2$ of index $5$.
 
 % ---- Table: SmallGroup(5^7,1287)
 \placetable{%
@@ -1006,12 +665,12 @@ $1384$ & $\mathcal M_4$ & $s_4s_5^{-1}$ & $s_5s_6^2$ & $s_6^4$ & $s_6^{-3}$ \\ \
 \renewcommand{\arraystretch}{1.4}
 \begin{tabular}{|c|c|c|c|c|c|}
 \hline
-$\F$ & $\Out_\F(V_0)$ & $\Out_\F(E_0)$ & $\Out_\F(\gamma_1)$ & $\Out_\F(S)$ & Example(s) \\ \hline
-$1$ & $\SL_2(5)$ & $-$ & $-$ & $4$ & $-$ \\
-$2$ & $\SL_2(5){:}2$ & $-$ & $-$ & $4\times 2$ & $-$ \\
-$3$ & $-$ & $\GL_2(5)$ & $\GL_2(5)$ & $4\times 4$ & $-$ \\
-$4$ & $\GL_2(5)$ & $-$ & $\GL_2(5)$ & $4\times 4$ & $-$ \\
-$5$ & $\GL_2(5)$ & $-$ & $-$ & $4\times 4$ & $-$ \\ \hline
+$\F$ & $\Out_\F(A)$ & $\Out_\F(V_0)$ & $\Out_\F(E_0)$ & $\Out_\F(S)$ & Example(s) \\ \hline
+$1$ & $-$ & $\SL_2(5)$ & $-$ & $4$ & $-$ \\
+$2$ & $-$ & $\SL_2(5){:}2$ & $-$ & $4\times 2$ & $-$ \\
+$3$ & $\GL_2(5)$ & $-$ & $\GL_2(5)$ & $4\times 4$ & $-$ \\
+$4$ & $\GL_2(5)$ & $\GL_2(5)$ & $-$ & $4\times 4$ & $-$ \\
+$5$ & $-$ & $\GL_2(5)$ & $-$ & $4\times 4$ & $-$ \\ \hline
 \end{tabular}
 \end{table}
 }
@@ -1021,25 +680,20 @@ $5$ & $\GL_2(5)$ & $-$ & $-$ & $4\times 4$ & $-$ \\ \hline
 % ---- Table: SmallGroup(5^7,i), i = 1297, 1321, 1360, 1363, 1374, 1384
 \placetable{%
 \begin{table}[H]
-\caption{Saturated fusion systems on the groups $\mathcal M'$ and $\mathcal M_f$}
+\caption{Saturated fusion systems on the groups $\mathcal M'$ and $\mathcal M_f$, $0\le f\le 4$}
 \label{5^7.1297t}
 \renewcommand{\arraystretch}{1.4}
-\begin{tabular}{|c|c|c|c|c|c|}
+\begin{tabular}{|c|c|c|c|}
 \hline
-group $\#$ & name & $\F$ & $\Out_\F(V_0)$ & $\Out_\F(S)$ & Example(s) \\ \hline
-$1297$ & $\mathcal M'$ & $1$ & $\SL_2(5)$ & $4$ & $-$ \\
-$1321$ & $\mathcal M_0$ & $1$ & $\SL_2(5)$ & $4$ & $-$ \\
-$1360$ & $\mathcal M_1$ & $1$ & $\SL_2(5)$ & $4$ & $-$ \\
-$1363$ & $\mathcal M_2$ & $1$ & $\SL_2(5)$ & $4$ & $-$ \\
-$1374$ & $\mathcal M_3$ & $1$ & $\SL_2(5)$ & $4$ & $-$ \\
-$1384$ & $\mathcal M_4$ & $1$ & $\SL_2(5)$ & $4$ & $-$ \\ \hline
+$\F$ & $\Out_\F(V_0)$ & $\Out_\F(S)$ & Example(s) \\ \hline
+$1$ & $\SL_2(5)$ & $4$ & $-$ \\ \hline
 \end{tabular}
 \end{table}
 }
 
 \subsection{\sgsec{5}{7}{23224}}\label{5^7.23224} This group is $S\cong(5\wr 5)\times 5$, a Sylow $5$-subgroup of $\Alt(30)$. We have $Z(S)\cong 5^2$, $S$ has a unique abelian subgroup $A\cong 5^6$ of index $5$, and the centralizers of the elements of order $5$ in $S\setminus A$ form a single $S$-conjugacy class. For such an element $x$ we put
-$$E=C_S(x)=\langle x\rangle\times Z(S)\cong 5^3\quad\mbox{ and }\quad Q=\langle x\rangle Z_2(S)\cong 5^{1+2}_+\times 5 .$$
-In each of the $29$ fusion systems on $S$, the essential subgroups are $A$ and exactly one of $Q$ and $E$, and each of these two $\F$-conjugacy classes is a single $S$-conjugacy class.
+$$V_0=C_S(x)=\langle x\rangle\times Z(S)\cong 5^3\quad\mbox{ and }\quad E_0=\langle x\rangle Z_2(S)\cong 5^{1+2}_+\times 5 .$$
+In each of the $29$ fusion systems on $S$, the essential subgroups are $A$ and exactly one of $V_0$ and $E_0$, and each of these two $\F$-conjugacy classes is a single $S$-conjugacy class.
 
 As $A$ is abelian, $\Out_\F(A)=\Aut_\F(A)$ is a subgroup of $\GL(A)\cong\GL_6(5)$, which we describe through a suitable basis $e_1,\dots,e_6$ of $A$ (written additively). Let $Z=\langle 2I\rangle\cong 4$ be the group of scalar matrices and $G(4,1,6)=4\wr\Sym(6)$ the group of monomial matrices with respect to the basis, and for $g\in G(4,1,6)$ let $\nu(g)\in\mathbb F_5^\times$ be the product of the non-zero entries of $g$ and $\pi(g)\in\Sym(6)$ its underlying permutation. As in Shephard and Todd \cite{ST54}, $G(4,2,6)$ and $G(4,4,6)$ are the subgroups of $G(4,1,6)$ defined by $\nu(g)=\pm 1$ and by $\nu(g)=1$, and $W(B_6)=G(2,1,6)$ and $W(D_6)=G(2,2,6)$ are the groups of signed permutation matrices and of those with $\nu(g)=1$; their diagonal subgroups are denoted $2^6$ and $2^5$. Let $G(4,1,6)^+$ be the subgroup of index $2$ of $G(4,1,6)$ of the elements $g$ for which $\nu(g)$ is a square if and only if $\pi(g)$ is even. The normalizer of $W(D_6)$ in $\GL_6(5)$ is $ZW(B_6)$, and $ZW(B_6)/W(D_6)\cong 2^2$; with $r=\mathrm{diag}(-1,1,1,1,1,1)$, the three groups strictly between $W(D_6)$ and $ZW(B_6)$ are $W(B_6)$, $ZW(D_6)$ and $W(D_6)\langle 2r\rangle$. We index the basis by the points of the projective line $\mathbb P^1(\mathbb F_5)$, let $\Sigma\cong\PGL_2(5)\cong\Sym(5)$ be the transitive subgroup of $\Sym(6)$ induced by $\PGL_2(5)$, and write $X_\Sigma=\{g\in X\mid \pi(g)\in\Sigma\}$ for $X\le G(4,1,6)$. Let $\Gamma\le G(4,1,6)_\Sigma$ be the image of the monomial representation of $\GL_2(5)$ in which $g$ maps $e_\ell$ to $c\,e_{g\ell}$ if $gv_\ell=c\,v_{g\ell}$, where $v_\ell$ spans the line $\ell$ of $\mathbb F_5^2$; so $\Gamma\cong\GL_2(5)$, $\pi(\Gamma)=\Sigma$, and the diagonal matrices in $\Gamma$ are the scalars. Finally $W(A_6)\cong\Sym(7)$ acts on $A$ as on the vectors of coordinate sum $0$ in $\mathbb F_5^7$, and $W(E_6)$ as on its root lattice modulo $5$; both are absolutely irreducible, with normalizers $Z\times W(A_6)$ and $Z\times W(E_6)$ in $\GL_6(5)$, and we write $2\times W(A_6)$ and $2\times W(E_6)$ for their subgroups of index $2$ containing $-I$.
 
@@ -1053,58 +707,58 @@ In the Example column of Table~\ref{5^7.23224t}, $\varphi$ is the field automorp
 \renewcommand{\arraystretch}{1.3}
 \begin{tabular}{|c|c|c|c|c|c|}
 \hline
-$\F$ & $\Out_\F(A)$ & $\Out_\F(Q)$ & $\Out_\F(E)$ & $\Out_\F(S)$ & Example(s) \\ \hline
-$1$ & $W(D_6)_\Sigma$ & $\SL_2(5){:}2$ & $-$ & $4\times 2$ & $-$ \\
-$2$ & $W(D_6)$ & $\SL_2(5){:}2$ & $-$ & $4\times 2$ & $\Omega^+_{12}(16)$ \\
-$3$ & $W(A_6)$ & $2\times\SL_2(5)$ & $-$ & $4\times 2$ & $\PSL_7(16)$ \\
-$4$ & $W(E_6)$ & $2\times\SL_2(5)$ & $-$ & $4\times 2$ & $\mathrm E_6(16)$ \\
-$5$ & $(W(D_6)\langle 2r\rangle)_\Sigma$ & $\GL_2(5)$ & $-$ & $4\times 4$ & $-$ \\
-$6$ & $W(D_6)\langle 2r\rangle$ & $\GL_2(5)$ & $-$ & $4\times 4$ & $\Omega^+_{12}(16).\langle\varphi\gamma\rangle$ \\
-$7$ & $G(4,4,6)_\Sigma$ & $\GL_2(5)$ & $-$ & $4\times 4$ & $-$ \\
-$8$ & $G(4,4,6)$ & $\GL_2(5)$ & $-$ & $4\times 4$ & $-$ \\
-$9$ & $W(B_6)_\Sigma$ & $2\times(\SL_2(5){:}2)$ & $-$ & $4\times 2\times 2$ & $-$ \\
-$10$ & $2\times W(A_6)$ & $2\times(\SL_2(5){:}2)$ & $-$ & $4\times 2\times 2$ & $\PSL_7(16).\langle\gamma\rangle$ \\
-$11$ & $W(B_6)$ & $2\times(\SL_2(5){:}2)$ & $-$ & $4\times 2\times 2$ & $\PSp_{12}(11)$, $\Omega^+_{12}(16).\langle\gamma\rangle$ \\
-$12$ & $2\times W(E_6)$ & $2\times(\SL_2(5){:}2)$ & $-$ & $4\times 2\times 2$ & $\mathrm E_6(16).\langle\gamma\rangle$ \\
-$13$ & $\Gamma$ & $-$ & $\GL_2(5)$ & $4\times 4$ & $-$ \\
-$14$ & $2^5\Gamma$ & $-$ & $\GL_2(5)$ & $4\times 4$ & $-$ \\
-$15$ & $(ZW(D_6))_\Sigma$ & $\GL_2(5)$ & $-$ & $4\times 4$ & $-$ \\
-$16$ & $ZW(D_6)$ & $\GL_2(5)$ & $-$ & $4\times 4$ & $\Omega^+_{12}(16).\langle\varphi\rangle$ \\
-$17$ & $(ZW(B_6))_\Sigma$ & $2\times\GL_2(5)$ & $-$ & $4\times 4\times 2$ & $-$ \\
-$18$ & $Z\times W(A_6)$ & $2\times\GL_2(5)$ & $-$ & $4\times 4\times 2$ & $\PSL_7(16).\langle\varphi\rangle$ \\
-$19$ & $ZW(B_6)$ & $2\times\GL_2(5)$ & $-$ & $4\times 4\times 2$ & $\Omega^+_{12}(16).\langle\varphi,\gamma\rangle$ \\
-$20$ & $Z\times W(E_6)$ & $2\times\GL_2(5)$ & $-$ & $4\times 4\times 2$ & $\mathrm E_6(16).\langle\varphi\rangle$ \\
-$21$ & $G(4,2,6)_\Sigma$ & $2\times\GL_2(5)$ & $-$ & $4\times 4\times 2$ & $-$ \\
-$22$ & $G(4,2,6)$ & $2\times\GL_2(5)$ & $-$ & $4\times 4\times 2$ & $\Omega^+_{24}(2)$ \\
-$23$ & $2^6\Gamma$ & $-$ & $2\times\GL_2(5)$ & $4\times 4\times 2$ & $-$ \\
-$24$ & $G(4,1,6)^+_\Sigma$ & $-$ & $2\times\GL_2(5)$ & $4\times 4\times 2$ & $-$ \\
-$25$ & $G(4,1,6)^+$ & $-$ & $2\times\GL_2(5)$ & $4\times 4\times 2$ & $\Alt(30)$ \\
-$26$ & $G(4,1,6)_\Sigma$ & $4\times\GL_2(5)$ & $-$ & $4\times 4\times 4$ & $-$ \\
-$27$ & $G(4,1,6)$ & $4\times\GL_2(5)$ & $-$ & $4\times 4\times 4$ & $\PSL_{24}(2)$, $\Sp_{24}(2)$, $\mathrm O^+_{24}(2)$ \\
-$28$ & $G(4,1,6)_\Sigma$ & $-$ & $4\times\GL_2(5)$ & $4\times 4\times 4$ & $-$ \\
-$29$ & $G(4,1,6)$ & $-$ & $4\times\GL_2(5)$ & $4\times 4\times 4$ & $\Sym(30)$ \\ \hline
+$\F$ & $\Out_\F(A)$ & $\Out_\F(V_0)$ & $\Out_\F(E_0)$ & $\Out_\F(S)$ & Example(s) \\ \hline
+$1$ & $W(D_6)_\Sigma$ & $-$ & $\SL_2(5){:}2$ & $4\times 2$ & $-$ \\
+$2$ & $W(D_6)$ & $-$ & $\SL_2(5){:}2$ & $4\times 2$ & $\Omega^+_{12}(16)$ \\
+$3$ & $W(A_6)$ & $-$ & $2\times\SL_2(5)$ & $4\times 2$ & $\PSL_7(16)$ \\
+$4$ & $W(E_6)$ & $-$ & $2\times\SL_2(5)$ & $4\times 2$ & $\mathrm E_6(16)$ \\
+$5$ & $(W(D_6)\langle 2r\rangle)_\Sigma$ & $-$ & $\GL_2(5)$ & $4\times 4$ & $-$ \\
+$6$ & $W(D_6)\langle 2r\rangle$ & $-$ & $\GL_2(5)$ & $4\times 4$ & $\Omega^+_{12}(16).\langle\varphi\gamma\rangle$ \\
+$7$ & $G(4,4,6)_\Sigma$ & $-$ & $\GL_2(5)$ & $4\times 4$ & $-$ \\
+$8$ & $G(4,4,6)$ & $-$ & $\GL_2(5)$ & $4\times 4$ & $-$ \\
+$9$ & $W(B_6)_\Sigma$ & $-$ & $2\times(\SL_2(5){:}2)$ & $4\times 2\times 2$ & $-$ \\
+$10$ & $2\times W(A_6)$ & $-$ & $2\times(\SL_2(5){:}2)$ & $4\times 2\times 2$ & $\PSL_7(16).\langle\gamma\rangle$ \\
+$11$ & $W(B_6)$ & $-$ & $2\times(\SL_2(5){:}2)$ & $4\times 2\times 2$ & $\PSp_{12}(11)$, $\Omega^+_{12}(16).\langle\gamma\rangle$ \\
+$12$ & $2\times W(E_6)$ & $-$ & $2\times(\SL_2(5){:}2)$ & $4\times 2\times 2$ & $\mathrm E_6(16).\langle\gamma\rangle$ \\
+$13$ & $\Gamma$ & $\GL_2(5)$ & $-$ & $4\times 4$ & $-$ \\
+$14$ & $2^5\Gamma$ & $\GL_2(5)$ & $-$ & $4\times 4$ & $-$ \\
+$15$ & $(ZW(D_6))_\Sigma$ & $-$ & $\GL_2(5)$ & $4\times 4$ & $-$ \\
+$16$ & $ZW(D_6)$ & $-$ & $\GL_2(5)$ & $4\times 4$ & $\Omega^+_{12}(16).\langle\varphi\rangle$ \\
+$17$ & $(ZW(B_6))_\Sigma$ & $-$ & $2\times\GL_2(5)$ & $4\times 4\times 2$ & $-$ \\
+$18$ & $Z\times W(A_6)$ & $-$ & $2\times\GL_2(5)$ & $4\times 4\times 2$ & $\PSL_7(16).\langle\varphi\rangle$ \\
+$19$ & $ZW(B_6)$ & $-$ & $2\times\GL_2(5)$ & $4\times 4\times 2$ & $\Omega^+_{12}(16).\langle\varphi,\gamma\rangle$ \\
+$20$ & $Z\times W(E_6)$ & $-$ & $2\times\GL_2(5)$ & $4\times 4\times 2$ & $\mathrm E_6(16).\langle\varphi\rangle$ \\
+$21$ & $G(4,2,6)_\Sigma$ & $-$ & $2\times\GL_2(5)$ & $4\times 4\times 2$ & $-$ \\
+$22$ & $G(4,2,6)$ & $-$ & $2\times\GL_2(5)$ & $4\times 4\times 2$ & $\Omega^+_{24}(2)$ \\
+$23$ & $2^6\Gamma$ & $2\times\GL_2(5)$ & $-$ & $4\times 4\times 2$ & $-$ \\
+$24$ & $G(4,1,6)^+_\Sigma$ & $2\times\GL_2(5)$ & $-$ & $4\times 4\times 2$ & $-$ \\
+$25$ & $G(4,1,6)^+$ & $2\times\GL_2(5)$ & $-$ & $4\times 4\times 2$ & $\Alt(30)$ \\
+$26$ & $G(4,1,6)_\Sigma$ & $-$ & $4\times\GL_2(5)$ & $4\times 4\times 4$ & $-$ \\
+$27$ & $G(4,1,6)$ & $-$ & $4\times\GL_2(5)$ & $4\times 4\times 4$ & $\PSL_{24}(2)$, $\Sp_{24}(2)$, $\mathrm O^+_{24}(2)$ \\
+$28$ & $G(4,1,6)_\Sigma$ & $4\times\GL_2(5)$ & $-$ & $4\times 4\times 4$ & $-$ \\
+$29$ & $G(4,1,6)$ & $4\times\GL_2(5)$ & $-$ & $4\times 4\times 4$ & $\Sym(30)$ \\ \hline
 \end{tabular}
 \end{table}
 }
 
 \begin{Prop}\label{p:23224}
-Let $\F$ be a saturated fusion system on $S=\sg(5^7,23224)$ with $O_5(\F)=1$ and $O^5(\F)=\F$. Then $\F$ is realizable if and only if either $Q$ is essential and $\Out_\F(A)$ is conjugate in $\GL(A)$ to one of
+Let $\F$ be a saturated fusion system on $S=\sg(5^7,23224)$ with $O_5(\F)=1$ and $O^5(\F)=\F$. Then $\F$ is realizable if and only if either $E_0$ is essential and $\Out_\F(A)$ is conjugate in $\GL(A)$ to one of
 \begin{gather*}
 W(A_6),\ 2\times W(A_6),\ Z\times W(A_6),\ W(E_6),\ 2\times W(E_6),\ Z\times W(E_6),\\
 W(D_6),\ W(B_6),\ ZW(D_6),\ W(D_6)\langle 2r\rangle,\ ZW(B_6),\ G(4,2,6),\ G(4,1,6),
 \end{gather*}
-or $E$ is essential and $\Out_\F(A)$ is conjugate to $G(4,1,6)^+$ or $G(4,1,6)$. These are the $15$ fusion systems $\F(5^7,23224,j)$ with $j\in\{2,3,4,6,10,11,12,16,18,19,20,22,25,27,29\}$, and they are realized by the groups in Table~\ref{5^7.23224t}. The other $14$ fusion systems on $S$, those for which $\Out_\F(A)$ is $G(4,4,6)$ or has underlying permutation group $\Sigma$, are exotic.
+or $V_0$ is essential and $\Out_\F(A)$ is conjugate to $G(4,1,6)^+$ or $G(4,1,6)$. These are the $15$ fusion systems $\F(5^7,23224,j)$ with $j\in\{2,3,4,6,10,11,12,16,18,19,20,22,25,27,29\}$, and they are realized by the groups in Table~\ref{5^7.23224t}. The other $14$ fusion systems on $S$, those for which $\Out_\F(A)$ is $G(4,4,6)$ or has underlying permutation group $\Sigma$, are exotic.
 \end{Prop}
 
 \begin{proof}
-By computation, (a) each of the $29$ fusion systems has only $1$ and $S$ as strongly closed subgroups, and (b) $\Out_\F(A)$, $\Out_\F(Q)$, $\Out_\F(E)$ and $\Out_\F(S)$ are as in Table~\ref{5^7.23224t}; in particular the conjugacy class of $\Out_\F(A)$ in $\GL(A)$, together with the knowledge of which of $Q$ and $E$ is essential, determines $\F$.
+By computation, (a) each of the $29$ fusion systems has only $1$ and $S$ as strongly closed subgroups, and (b) $\Out_\F(A)$, $\Out_\F(V_0)$, $\Out_\F(E_0)$ and $\Out_\F(S)$ are as in Table~\ref{5^7.23224t}; in particular the conjugacy class of $\Out_\F(A)$ in $\GL(A)$, together with the knowledge of which of $V_0$ and $E_0$ is essential, determines $\F$.
 
-Let $G$ be a finite group realizing $\F$ with $O_{5'}(G)=1$, and let $L_1,\dots,L_k$ be the components of $G$ (Lemma~\ref{l:exoticbasic}). For each $G$-orbit of components the intersection of $S$ with their product is a non-trivial strongly closed subgroup, so by (a) $G$ is transitive on the components and $S=\prod_i(S\cap L_i)$ is a direct product of $k$ isomorphic groups. As $5\wr 5$ is directly indecomposable, the Krull--Schmidt theorem gives $k=1$; so $L=E(G)$ is simple, $L\le G\le\Aut(L)$, and $S\le L$ by the argument in the proof of Lemma~\ref{l:exotic5}. Hence $L$ is one of the groups of Proposition~\ref{p:simple5}, and $\Out_L(A)$ is as follows. For $\Alt(n)$ it is $G(4,1,6)^+$ if $n\in\{30,31\}$ and $G(4,1,6)$ if $n\ge 32$, as the fusion systems of these groups are those of $\Alt(30)$ and $\Sym(30)$, in which the essential subgroups are $A$ and $E$. For $L$ of Lie type, $A$ is the group of elements of order dividing $5$ of a torus $T$ (of a covering group of $L$ of order prime to $5$), and $\Aut_L(A)$ is the group $N_L(T)/C_L(T)$, which is computed in the usual way from the decomposition of the natural module into the subspaces on which $T$ acts as a cyclic group of order divisible by $5$: with $e\in\{1,2,4\}$ the order of $q$ modulo $5$, it is $W(A_6)$ for $\PSL^\epsilon_7(q)$, $W(E_6)$ for $\mathrm E^\epsilon_6(q)$ (a Sylow $\Phi_e$-torus, $e\in\{1,2\}$, being a maximal torus with relative Weyl group $W(\mathrm E_6)$), $W(B_6)$ for $\PSL^\epsilon_{12}(q)$, $\PSL^\epsilon_{13}(q)$, $\PSp_{12}(q)$, $\Omega_{13}(q)$ and $\mathrm P\Omega^{-\epsilon}_{14}(q)$, $W(D_6)$ for $\mathrm P\Omega^+_{12}(q)$, $G(4,2,6)$ for $\mathrm P\Omega^+_{24}(q)$, and $G(4,1,6)$ for the other groups in (2) and (4) of Proposition~\ref{p:simple5}. (For instance, for $\mathrm P\Omega^+_{24}(q)$ with $5\,\|\,q^2+1$ the torus lies in a subgroup $\mathrm O^-_4(q)\wr\Sym(6)$ of $\mathrm O^+_{24}(q)$, and $N_{\mathrm O^-_4(q)}(T_i)$ induces $\mathbb F_5^\times$ on $\Omega_1(T_i)\cong 5$, the elements inducing non-squares having determinant $-1$; elements of the torus of non-trivial spinor norm show that $\Omega^+_{24}(q)$ induces all of $G(4,2,6)$.) Now $\Out_G(A)$ normalizes $\Out_L(A)$, and the normalizers are $Z\times W(A_6)$, $Z\times W(E_6)$, $ZW(B_6)$, $ZW(B_6)$, $G(4,1,6)$ and $G(4,1,6)$, respectively. Moreover, if $L$ is of Lie type, $E$ is not essential in $\F_S(G)$. Only the case $\Out_G(A)=G(4,1,6)$ matters here, in which $L$ is one of the classical groups of Proposition~\ref{p:simple5}(2) and (4) with natural module $V$, and $V=V_1\oplus\dots\oplus V_6\oplus V_0$ with $\dim V_i=4$ for $1\le i\le 6$, where $x$ permutes $V_1,\dots,V_5$ cyclically, $Z(S)=\langle z_1\rangle\times\langle z_2\rangle$ with $z_1$ acting fixed point freely on $V_1\oplus\dots\oplus V_5$ and trivially on $V_6$, and $z_2$ fixed point freely on $V_6$ and trivially on $V_1\oplus\dots\oplus V_5$, and $V_0=C_V(S)$. Then $\dim C_V(g)-\dim V_0$ is $20$ for $g\in\langle z_2\rangle\setminus 1$, $8$ for $g\in\langle x,z_1\rangle\setminus\langle z_1\rangle$, and at most $4$ for the other non-trivial elements of $E$, and this dimension is invariant under $\Aut(L)$. So $\Aut_G(E)$ normalizes $\langle z_1\rangle\times\langle z_2\rangle=Z(S)$, and as $\Aut_S(E)$ acts trivially on $Z(S)$ and on $E/Z(S)$, $\Out_S(E)$ is normal in $\Out_G(E)$.
+Let $G$ be a finite group realizing $\F$ with $O_{5'}(G)=1$, and let $L_1,\dots,L_k$ be the components of $G$ (Lemma~\ref{l:exoticbasic}). For each $G$-orbit of components the intersection of $S$ with their product is a non-trivial strongly closed subgroup, so by (a) $G$ is transitive on the components and $S=\prod_i(S\cap L_i)$ is a direct product of $k$ isomorphic groups. As $5\wr 5$ is directly indecomposable, the Krull--Schmidt theorem gives $k=1$; so $L=E(G)$ is simple, $L\le G\le\Aut(L)$, and $S\le L$ by the argument in the proof of Lemma~\ref{l:exotic5}. Hence $L$ is one of the groups of Proposition~\ref{p:simple5}, and $\Out_L(A)$ is as follows. For $\Alt(n)$ it is $G(4,1,6)^+$ if $n\in\{30,31\}$ and $G(4,1,6)$ if $n\ge 32$, as the fusion systems of these groups are those of $\Alt(30)$ and $\Sym(30)$, in which the essential subgroups are $A$ and $V_0$. For $L$ of Lie type, $A$ is the group of elements of order dividing $5$ of a torus $T$ (of a covering group of $L$ of order prime to $5$), and $\Aut_L(A)$ is the group $N_L(T)/C_L(T)$, which is computed in the usual way from the decomposition of the natural module into the subspaces on which $T$ acts as a cyclic group of order divisible by $5$: with $e\in\{1,2,4\}$ the order of $q$ modulo $5$, it is $W(A_6)$ for $\PSL^\epsilon_7(q)$, $W(E_6)$ for $\mathrm E^\epsilon_6(q)$ (a Sylow $\Phi_e$-torus, $e\in\{1,2\}$, being a maximal torus with relative Weyl group $W(\mathrm E_6)$), $W(B_6)$ for $\PSL^\epsilon_{12}(q)$, $\PSL^\epsilon_{13}(q)$, $\PSp_{12}(q)$, $\Omega_{13}(q)$ and $\mathrm P\Omega^{-\epsilon}_{14}(q)$, $W(D_6)$ for $\mathrm P\Omega^+_{12}(q)$, $G(4,2,6)$ for $\mathrm P\Omega^+_{24}(q)$, and $G(4,1,6)$ for the other groups in (2) and (4) of Proposition~\ref{p:simple5}. (For instance, for $\mathrm P\Omega^+_{24}(q)$ with $5\,\|\,q^2+1$ the torus lies in a subgroup $\mathrm O^-_4(q)\wr\Sym(6)$ of $\mathrm O^+_{24}(q)$, and $N_{\mathrm O^-_4(q)}(T_i)$ induces $\mathbb F_5^\times$ on $\Omega_1(T_i)\cong 5$, the elements inducing non-squares having determinant $-1$; elements of the torus of non-trivial spinor norm show that $\Omega^+_{24}(q)$ induces all of $G(4,2,6)$.) Now $\Out_G(A)$ normalizes $\Out_L(A)$, and the normalizers are $Z\times W(A_6)$, $Z\times W(E_6)$, $ZW(B_6)$, $ZW(B_6)$, $G(4,1,6)$ and $G(4,1,6)$, respectively. Moreover, if $L$ is of Lie type, $V_0$ is not essential in $\F_S(G)$. Only the case $\Out_G(A)=G(4,1,6)$ matters here, in which $L$ is one of the classical groups of Proposition~\ref{p:simple5}(2) and (4) with natural module $M$, and $M=M_1\oplus\dots\oplus M_6\oplus M_0$ with $\dim M_i=4$ for $1\le i\le 6$, where $x$ permutes $M_1,\dots,M_5$ cyclically, $Z(S)=\langle z_1\rangle\times\langle z_2\rangle$ with $z_1$ acting fixed point freely on $M_1\oplus\dots\oplus M_5$ and trivially on $M_6$, and $z_2$ fixed point freely on $M_6$ and trivially on $M_1\oplus\dots\oplus M_5$, and $M_0=C_M(S)$. Then $\dim C_M(g)-\dim M_0$ is $20$ for $g\in\langle z_2\rangle\setminus 1$, $8$ for $g\in\langle x,z_1\rangle\setminus\langle z_1\rangle$, and at most $4$ for the other non-trivial elements of $V_0$, and this dimension is invariant under $\Aut(L)$. So $\Aut_G(V_0)$ normalizes $\langle z_1\rangle\times\langle z_2\rangle=Z(S)$, and as $\Aut_S(V_0)$ acts trivially on $Z(S)$ and on $V_0/Z(S)$, $\Out_S(V_0)$ is normal in $\Out_G(V_0)$.
 
-So $\F=\F_S(G)$ has $\Out_\F(A)$ in the list of the proposition, with $E$ essential exactly if $L$ is alternating; and each group in the list occurs, as the following automorphisms show. The graph automorphism $\gamma$ of $\PSL_7(q)$ or $\mathrm E_6(q)$ acts on $A$ as $-I$, that of $\mathrm P\Omega_{12}^+(q)$ as $r$, and an element of $\mathrm{PGO}_{24}^+(q)\setminus\mathrm{PSO}_{24}^+(q)$ normalizing $T$ induces an element of $G(4,1,6)\setminus G(4,2,6)$; and for $q=16$, the field automorphism $\varphi$ of order $4$, induced by $\lambda\mapsto\lambda^2$, acts on $A$ as the scalar $2$. Conversely, for each group $G$ in Table~\ref{5^7.23224t}, $\F_S(G)$ is one of our fusion systems: $O^5(\F_S(G))=\F_S(G)$ by the hyperfocal subgroup theorem, as $S\le L=O^5(L)$; and if $R=O_5(\F_S(G))\ne 1$ then $R\cap A\ne 1$ is invariant under the irreducible group $\Out_G(A)$, so $R\ge A$, and as $\Out_G(A)$ has no normal Sylow $5$-subgroup $R=A$, which is impossible as $A$ is not strongly closed in $\F_S(G)$ (an element of order $5$ of $S\setminus A$ is $L$-conjugate to an element of $A$, as one sees by comparing eigenvalues on the natural module, or for $\mathrm E_6(q)$ on that of a subgroup $\SL_6(q)$, and for $\Sym(30)$ by comparing cycle types). By (b), $\F_S(G)$ is then the fusion system given in the table.
+So $\F=\F_S(G)$ has $\Out_\F(A)$ in the list of the proposition, with $V_0$ essential exactly if $L$ is alternating; and each group in the list occurs, as the following automorphisms show. The graph automorphism $\gamma$ of $\PSL_7(q)$ or $\mathrm E_6(q)$ acts on $A$ as $-I$, that of $\mathrm P\Omega_{12}^+(q)$ as $r$, and an element of $\mathrm{PGO}_{24}^+(q)\setminus\mathrm{PSO}_{24}^+(q)$ normalizing $T$ induces an element of $G(4,1,6)\setminus G(4,2,6)$; and for $q=16$, the field automorphism $\varphi$ of order $4$, induced by $\lambda\mapsto\lambda^2$, acts on $A$ as the scalar $2$. Conversely, for each group $G$ in Table~\ref{5^7.23224t}, $\F_S(G)$ is one of our fusion systems: $O^5(\F_S(G))=\F_S(G)$ by the hyperfocal subgroup theorem, as $S\le L=O^5(L)$; and if $R=O_5(\F_S(G))\ne 1$ then $R\cap A\ne 1$ is invariant under the irreducible group $\Out_G(A)$, so $R\ge A$, and as $\Out_G(A)$ has no normal Sylow $5$-subgroup $R=A$, which is impossible as $A$ is not strongly closed in $\F_S(G)$ (an element of order $5$ of $S\setminus A$ is $L$-conjugate to an element of $A$, as one sees by comparing eigenvalues on the natural module, or for $\mathrm E_6(q)$ on that of a subgroup $\SL_6(q)$, and for $\Sym(30)$ by comparing cycle types). By (b), $\F_S(G)$ is then the fusion system given in the table.
 \end{proof}
 
-\blue{\textbf{The exotic fusion systems on $S$ thus form a family. For each of the eight monomial groups $X=\Out_\F(A)$ with $Q$ essential and $\pi(X)=\Sym(6)$ in Table~\ref{5^7.23224t} (all realizable except $G(4,4,6)$), the subgroup $X_\Sigma$ of index $6$ is the automizer of $A$ in a fusion system with $Q$ essential, and the five fusion systems with $E$ essential and $\pi(\Out_\F(A))=\Sigma$ have $\Out_\F(A)$ equal to $\Gamma$, $2^5\Gamma$, $2^6\Gamma$, $G(4,1,6)^+_\Sigma$ and $G(4,1,6)_\Sigma$. A Sylow $5$-subgroup of $\Sigma$ is one of $\Sym(6)$, with the same normalizer; so fusion systems with $\Out_\F(A)=X$ and $\Out_\F(A)=X_\Sigma$ have the same group $\Out_\F(S)$.}}
+\blue{\textbf{The exotic fusion systems on $S$ thus form a family. For each of the eight monomial groups $X=\Out_\F(A)$ with $E_0$ essential and $\pi(X)=\Sym(6)$ in Table~\ref{5^7.23224t} (all realizable except $G(4,4,6)$), the subgroup $X_\Sigma$ of index $6$ is the automizer of $A$ in a fusion system with $E_0$ essential, and the five fusion systems with $V_0$ essential and $\pi(\Out_\F(A))=\Sigma$ have $\Out_\F(A)$ equal to $\Gamma$, $2^5\Gamma$, $2^6\Gamma$, $G(4,1,6)^+_\Sigma$ and $G(4,1,6)_\Sigma$. A Sylow $5$-subgroup of $\Sigma$ is one of $\Sym(6)$, with the same normalizer; so fusion systems with $\Out_\F(A)=X$ and $\Out_\F(A)=X_\Sigma$ have the same group $\Out_\F(S)$.}}
 
 \begin{itemize}
 \item[\blue{$\bullet$}] \blue{\textbf{[Your words: a comment on this family, and on how it compares with the fusion systems on $5\wr 5$ in \cite[A.5.17]{PS21} and with the classification in \cite{COS17}.]}}
@@ -1112,134 +766,7 @@ So $\F=\F_S(G)$ has $\Out_\F(A)$ in the list of the proposition, with $E$ essent
 
 \subsection{\sgsec{5}{7}{32953}}\label{5^7.32953} This group is $S=S_1\times S_2$ with $S_1\cong 5^{1+2}_+$, a Sylow $5$-subgroup of $\PSL_3(5)$, and $S_2\cong\sg(5^4,7)$, a Sylow $5$-subgroup of $\PSp_4(5)$. We write $\mathcal L_1$, $\mathcal L_2$ and $\mathcal L_3$ for the saturated fusion systems $\F$ on $5^{1+2}_+$ with $O_5(\F)=1$, those of $\PSL_3(5)$, $\PSL_3(5).2$ and $\Th$ \cite{RV04}, and $\F(5^4,7,j)$, $1\le j\le 30$, for the fusion systems on $\sg(5^4,7)$ of \cite[Table 4]{PS21}. Of the latter, those with $j\in\{1,11,21,22,23,26\}$ are realizable, by $\PSU_5(4)$, $\PSU_5(4).2$, $\PSp_4(5)$, $\Co_1$, $\PSU_5(4).4$ and $\PSp_4(5).2$, and the others are exotic.
 
-% ---- Table: SmallGroup(5^7,32953)
-\afterpage{%
-\begin{table}[H]
-\caption{Saturated fusion systems on a Sylow $5$-subgroup of $\PSL_3(5)\times\PSp_4(5)$}
-\label{5^7.32953t}
-\fontsize{7}{8.5}\selectfont
-\setlength{\tabcolsep}{2pt}
-\renewcommand{\arraystretch}{1.3}
-\begin{tabular}[t]{|c|c|c|c|}
-\hline
-$\F$ & Description & $\Out_\F(S)$ & Example(s) \\ \hline
-$1$ & $\mathcal L_1\times\F(5^4,7,1)$ & $4^3$ & $\PSL_3(5)\times \PSU_5(4)$ \\
-$2$ & $\mathcal L_1\times\F(5^4,7,3)$ & $4^3$ & $-$ \\
-$3$ & $\mathcal L_1\times\F(5^4,7,2)$ & $4^3$ & $-$ \\
-$4$ & $\mathcal L_1\times\F(5^4,7,4)$ & $4^3$ & $-$ \\
-$5$ & $\mathcal L_1\times\F(5^4,7,5)$ & $4^3$ & $-$ \\
-$6$ & $\mathcal L_1\times\F(5^4,7,6)$ & $4^3$ & $-$ \\
-$7$ & $\mathcal L_1\times\F(5^4,7,7)$ & $4^3$ & $-$ \\
-$8$ & $\mathcal L_1\times\F(5^4,7,8)$ & $4^3$ & $-$ \\
-$9$ & $\mathcal L_1\times\F(5^4,7,9)$ & $4^3$ & $-$ \\
-$10$ & $\mathcal L_1\times\F(5^4,7,10)$ & $4^3$ & $-$ \\
-$11$ & $\mathcal L_1\times\F(5^4,7,21)$ & $4^3\times 2$ & $\PSL_3(5)\times \PSp_4(5)$ \\
-$12$ & $\mathcal L_1\times\F(5^4,7,11)$ & $4^3\times 2$ & $\PSL_3(5)\times \PSU_5(4).2$ \\
-$13$ & $\mathcal L_1\times\F(5^4,7,14)$ & $4^3\times 2$ & $-$ \\
-$14$ & $\mathcal L_1\times\F(5^4,7,13)$ & $4^3\times 2$ & $-$ \\
-$15$ & $\mathcal L_1\times\F(5^4,7,12)$ & $4^3\times 2$ & $-$ \\
-$16$ & $\mathcal L_1\times\F(5^4,7,16)$ & $4^3\times 2$ & $-$ \\
-$17$ & $\mathcal L_1\times\F(5^4,7,17)$ & $4^3\times 2$ & $-$ \\
-$18$ & $\mathcal L_1\times\F(5^4,7,15)$ & $4^3\times 2$ & $-$ \\
-$19$ & $\mathcal L_1\times\F(5^4,7,18)$ & $4^3\times 2$ & $-$ \\
-$20$ & $\mathcal L_1\times\F(5^4,7,19)$ & $4^3\times 2$ & $-$ \\
-$21$ & $\mathcal L_1\times\F(5^4,7,20)$ & $4^3\times 2$ & $-$ \\
-$22$ & $\mathcal L_2\times\F(5^4,7,1)$ & $4\times ((4\times 4){:}2)$ & $\PSL_3(5).2\times \PSU_5(4)$ \\
-$23$ & $\mathcal L_2\times\F(5^4,7,2)$ & $4\times ((4\times 4){:}2)$ & $-$ \\
-$24$ & $\mathcal L_2\times\F(5^4,7,3)$ & $4\times ((4\times 4){:}2)$ & $-$ \\
-$25$ & $\mathcal L_2\times\F(5^4,7,4)$ & $4\times ((4\times 4){:}2)$ & $-$ \\
-$26$ & $\mathcal L_2\times\F(5^4,7,5)$ & $4\times ((4\times 4){:}2)$ & $-$ \\
-$27$ & $\mathcal L_2\times\F(5^4,7,6)$ & $4\times ((4\times 4){:}2)$ & $-$ \\
-$28$ & $\mathcal L_2\times\F(5^4,7,7)$ & $4\times ((4\times 4){:}2)$ & $-$ \\
-$29$ & $\mathcal L_2\times\F(5^4,7,9)$ & $4\times ((4\times 4){:}2)$ & $-$ \\
-$30$ & $\mathcal L_2\times\F(5^4,7,8)$ & $4\times ((4\times 4){:}2)$ & $-$ \\
-$31$ & $\mathcal L_2\times\F(5^4,7,10)$ & $4\times ((4\times 4){:}2)$ & $-$ \\
-$32$ & $(\mathcal L_2\times\F(5^4,7,11))_{\triangle}$ & $4\times ((4\times 4){:}2)$ & $(\PSL_3(5)\times \PSU_5(4)).2$ \\
-$33$ & $(\mathcal L_2\times\F(5^4,7,13))_{\triangle}$ & $4\times ((4\times 4){:}2)$ & $-$ \\
-$34$ & $(\mathcal L_2\times\F(5^4,7,14))_{\triangle}$ & $4\times ((4\times 4){:}2)$ & $-$ \\
-$35$ & $(\mathcal L_2\times\F(5^4,7,12))_{\triangle}$ & $4\times ((4\times 4){:}2)$ & $-$ \\
-$36$ & $(\mathcal L_2\times\F(5^4,7,16))_{\triangle}$ & $4\times ((4\times 4){:}2)$ & $-$ \\
-$37$ & $(\mathcal L_2\times\F(5^4,7,17))_{\triangle}$ & $4\times ((4\times 4){:}2)$ & $-$ \\
-$38$ & $(\mathcal L_2\times\F(5^4,7,15))_{\triangle}$ & $4\times ((4\times 4){:}2)$ & $-$ \\
-$39$ & $(\mathcal L_2\times\F(5^4,7,18))_{\triangle}$ & $4\times ((4\times 4){:}2)$ & $-$ \\
-$40$ & $(\mathcal L_2\times\F(5^4,7,20))_{\triangle}$ & $4\times ((4\times 4){:}2)$ & $-$ \\
-$41$ & $(\mathcal L_2\times\F(5^4,7,19))_{\triangle}$ & $4\times ((4\times 4){:}2)$ & $-$ \\
-$42$ & $\mathcal L_2\times\F(5^4,7,21)$ & $2\times 4\times ((4\times 4){:}2)$ & $\PSL_3(5).2\times \PSp_4(5)$ \\
-$43$ & $\mathcal L_2\times\F(5^4,7,11)$ & $2\times 4\times ((4\times 4){:}2)$ & $\PSL_3(5).2\times \PSU_5(4).2$ \\
-$44$ & $\mathcal L_2\times\F(5^4,7,13)$ & $2\times 4\times ((4\times 4){:}2)$ & $-$ \\
-$45$ & $\mathcal L_2\times\F(5^4,7,14)$ & $2\times 4\times ((4\times 4){:}2)$ & $-$ \\
-$46$ & $\mathcal L_2\times\F(5^4,7,12)$ & $2\times 4\times ((4\times 4){:}2)$ & $-$ \\
-$47$ & $\mathcal L_2\times\F(5^4,7,16)$ & $2\times 4\times ((4\times 4){:}2)$ & $-$ \\
-$48$ & $\mathcal L_2\times\F(5^4,7,17)$ & $2\times 4\times ((4\times 4){:}2)$ & $-$ \\
-$49$ & $\mathcal L_2\times\F(5^4,7,15)$ & $2\times 4\times ((4\times 4){:}2)$ & $-$ \\
-$50$ & $\mathcal L_2\times\F(5^4,7,18)$ & $2\times 4\times ((4\times 4){:}2)$ & $-$ \\
-$51$ & $\mathcal L_2\times\F(5^4,7,20)$ & $2\times 4\times ((4\times 4){:}2)$ & $-$ \\
-$52$ & $\mathcal L_2\times\F(5^4,7,19)$ & $2\times 4\times ((4\times 4){:}2)$ & $-$ \\
-$53$ & $(\mathcal L_2\times\F(5^4,7,23))_{\triangle}$ & $4\times ((4{:}4){:}4)$ & $(\PSL_3(5)\times \PSU_5(4).2).2$ \\
-$54$ & $(\mathcal L_2\times\F(5^4,7,25))_{\triangle}$ & $4\times ((4{:}4){:}4)$ & $-$ \\ \hline
-\end{tabular}
-\hfill
-\begin{tabular}[t]{|c|c|c|c|}
-\hline
-$\F$ & Description & $\Out_\F(S)$ & Example(s) \\ \hline
-$55$ & $(\mathcal L_2\times\F(5^4,7,28))_{\triangle}$ & $4\times ((4{:}4){:}4)$ & $-$ \\
-$56$ & $(\mathcal L_2\times\F(5^4,7,24))_{\triangle}$ & $4\times ((4{:}4){:}4)$ & $-$ \\
-$57$ & $(\mathcal L_2\times\F(5^4,7,30))_{\triangle}$ & $4\times ((4{:}4){:}4)$ & $-$ \\
-$58$ & $(\mathcal L_2\times\F(5^4,7,29))_{\triangle}$ & $4\times ((4{:}4){:}4)$ & $-$ \\
-$59$ & $(\mathcal L_2\times\F(5^4,7,26))_{\triangle}$ & $4\times ((4{:}4){:}4)$ & $(\PSL_3(5)\times \PSp_4(5)).2$ \\
-$60$ & $\mathcal L_1\times\F(5^4,7,22)$ & $4^4$ & $\PSL_3(5)\times \Co_1$ \\
-$61$ & $\mathcal L_1\times\F(5^4,7,23)$ & $4^4$ & $\PSL_3(5)\times \PSU_5(4).4$ \\
-$62$ & $\mathcal L_1\times\F(5^4,7,26)$ & $4^4$ & $\PSL_3(5)\times \PSp_4(5).2$ \\
-$63$ & $\mathcal L_1\times\F(5^4,7,25)$ & $4^4$ & $-$ \\
-$64$ & $\mathcal L_1\times\F(5^4,7,28)$ & $4^4$ & $-$ \\
-$65$ & $\mathcal L_1\times\F(5^4,7,24)$ & $4^4$ & $-$ \\
-$66$ & $\mathcal L_1\times\F(5^4,7,27)$ & $4^4$ & $-$ \\
-$67$ & $\mathcal L_1\times\F(5^4,7,30)$ & $4^4$ & $-$ \\
-$68$ & $\mathcal L_1\times\F(5^4,7,29)$ & $4^4$ & $-$ \\
-$69$ & $\mathcal L_3\times\F(5^4,7,1)$ & $4\times (\SL_2(3){:}4)$ & $\Th\times \PSU_5(4)$ \\
-$70$ & $\mathcal L_3\times\F(5^4,7,2)$ & $4\times (\SL_2(3){:}4)$ & $-$ \\
-$71$ & $\mathcal L_3\times\F(5^4,7,3)$ & $4\times (\SL_2(3){:}4)$ & $-$ \\
-$72$ & $\mathcal L_3\times\F(5^4,7,4)$ & $4\times (\SL_2(3){:}4)$ & $-$ \\
-$73$ & $\mathcal L_3\times\F(5^4,7,5)$ & $4\times (\SL_2(3){:}4)$ & $-$ \\
-$74$ & $\mathcal L_3\times\F(5^4,7,6)$ & $4\times (\SL_2(3){:}4)$ & $-$ \\
-$75$ & $\mathcal L_3\times\F(5^4,7,7)$ & $4\times (\SL_2(3){:}4)$ & $-$ \\
-$76$ & $\mathcal L_3\times\F(5^4,7,9)$ & $4\times (\SL_2(3){:}4)$ & $-$ \\
-$77$ & $\mathcal L_3\times\F(5^4,7,8)$ & $4\times (\SL_2(3){:}4)$ & $-$ \\
-$78$ & $\mathcal L_3\times\F(5^4,7,10)$ & $4\times (\SL_2(3){:}4)$ & $-$ \\
-$79$ & $\mathcal L_2\times\F(5^4,7,22)$ & $4\times 4\times ((4\times 4){:}2)$ & $\PSL_3(5).2\times \Co_1$ \\
-$80$ & $\mathcal L_2\times\F(5^4,7,23)$ & $4\times 4\times ((4\times 4){:}2)$ & $\PSL_3(5).2\times \PSU_5(4).4$ \\
-$81$ & $\mathcal L_2\times\F(5^4,7,26)$ & $4\times 4\times ((4\times 4){:}2)$ & $\PSL_3(5).2\times \PSp_4(5).2$ \\
-$82$ & $\mathcal L_2\times\F(5^4,7,24)$ & $4\times 4\times ((4\times 4){:}2)$ & $-$ \\
-$83$ & $\mathcal L_2\times\F(5^4,7,28)$ & $4\times 4\times ((4\times 4){:}2)$ & $-$ \\
-$84$ & $\mathcal L_2\times\F(5^4,7,27)$ & $4\times 4\times ((4\times 4){:}2)$ & $-$ \\
-$85$ & $\mathcal L_2\times\F(5^4,7,25)$ & $4\times 4\times ((4\times 4){:}2)$ & $-$ \\
-$86$ & $\mathcal L_2\times\F(5^4,7,30)$ & $4\times 4\times ((4\times 4){:}2)$ & $-$ \\
-$87$ & $\mathcal L_2\times\F(5^4,7,29)$ & $4\times 4\times ((4\times 4){:}2)$ & $-$ \\
-$88$ & $\mathcal L_3\times\F(5^4,7,11)$ & $2\times 4\times (\SL_2(3){:}4)$ & $\Th\times \PSU_5(4).2$ \\
-$89$ & $\mathcal L_3\times\F(5^4,7,13)$ & $2\times 4\times (\SL_2(3){:}4)$ & $-$ \\
-$90$ & $\mathcal L_3\times\F(5^4,7,14)$ & $2\times 4\times (\SL_2(3){:}4)$ & $-$ \\
-$91$ & $\mathcal L_3\times\F(5^4,7,12)$ & $2\times 4\times (\SL_2(3){:}4)$ & $-$ \\
-$92$ & $\mathcal L_3\times\F(5^4,7,16)$ & $2\times 4\times (\SL_2(3){:}4)$ & $-$ \\
-$93$ & $\mathcal L_3\times\F(5^4,7,17)$ & $2\times 4\times (\SL_2(3){:}4)$ & $-$ \\
-$94$ & $\mathcal L_3\times\F(5^4,7,15)$ & $2\times 4\times (\SL_2(3){:}4)$ & $-$ \\
-$95$ & $\mathcal L_3\times\F(5^4,7,18)$ & $2\times 4\times (\SL_2(3){:}4)$ & $-$ \\
-$96$ & $\mathcal L_3\times\F(5^4,7,20)$ & $2\times 4\times (\SL_2(3){:}4)$ & $-$ \\
-$97$ & $\mathcal L_3\times\F(5^4,7,19)$ & $2\times 4\times (\SL_2(3){:}4)$ & $-$ \\
-$98$ & $\mathcal L_3\times\F(5^4,7,21)$ & $2\times 4\times (\SL_2(3){:}4)$ & $\Th\times \PSp_4(5)$ \\
-$99$ & $\mathcal L_3\times\F(5^4,7,22)$ & $4\times 4\times (\SL_2(3){:}4)$ & $\Th\times \Co_1$ \\
-$100$ & $\mathcal L_3\times\F(5^4,7,23)$ & $4\times 4\times (\SL_2(3){:}4)$ & $\Th\times \PSU_5(4).4$ \\
-$101$ & $\mathcal L_3\times\F(5^4,7,26)$ & $4\times 4\times (\SL_2(3){:}4)$ & $\Th\times \PSp_4(5).2$ \\
-$102$ & $\mathcal L_3\times\F(5^4,7,24)$ & $4\times 4\times (\SL_2(3){:}4)$ & $-$ \\
-$103$ & $\mathcal L_3\times\F(5^4,7,28)$ & $4\times 4\times (\SL_2(3){:}4)$ & $-$ \\
-$104$ & $\mathcal L_3\times\F(5^4,7,27)$ & $4\times 4\times (\SL_2(3){:}4)$ & $-$ \\
-$105$ & $\mathcal L_3\times\F(5^4,7,25)$ & $4\times 4\times (\SL_2(3){:}4)$ & $-$ \\
-$106$ & $\mathcal L_3\times\F(5^4,7,30)$ & $4\times 4\times (\SL_2(3){:}4)$ & $-$ \\
-$107$ & $\mathcal L_3\times\F(5^4,7,29)$ & $4\times 4\times (\SL_2(3){:}4)$ & $-$ \\ \hline
-\end{tabular}
-\end{table}
-}
-
-There are $90$ products $\mathcal L_i\times\F(5^4,7,j)$ and $17$ diagonal fusion systems $(\mathcal L_2\times\F(5^4,7,j))_\triangle$, with $j\in\{11,\dots,20\}\cup\{23,24,25,26,28,29,30\}$, built from $\mathcal L_1<\mathcal L_2$ and the subsystem of index $2$ of $\F(5^4,7,j)$. This accounts for all the fusion systems. By Proposition~\ref{p:products}, $21$ of them are realizable and $86$ are exotic. Their essential subgroups and automizers are determined by the constituents as in Section~\ref{s:constructions} \cite[Tables 1.1 and 1.2]{RV04}, \cite[Table 4]{PS21}, and Table~\ref{5^7.32953t} gives only $\Out_\F(S)$.
+There are $90$ products $\mathcal L_a\times\F(5^4,7,b)$ and $17$ diagonal fusion systems $(\mathcal L_2\times\F(5^4,7,b))_\triangle$ with $b\in\{11,\dots,20\}\cup\{23,24,25,26,28,29,30\}$, built from $\mathcal L_1<\mathcal L_2$ and the subsystem of index $2$ of $\F(5^4,7,b)$, which for $b\in\{11,23,26\}$ is realized by $\PSU_5(4)$, $\PSU_5(4).2$ and $\PSp_4(5)$, respectively. This accounts for all $107$ fusion systems. By Proposition~\ref{p:products}, the $21$ of them with $b\in\{1,11,21,22,23,26\}$ are realizable and the other $86$ are exotic.
 
 \section{\texorpdfstring{Groups of order $7^6$}{Groups of order 7\textasciicircum 6}}\label{s:7^6}
 
@@ -1249,7 +776,7 @@ The six groups of Theorem~\ref{Thmp^6} are $7^{1+2}_+\times 7^{1+2}_+$, Sylow $7
 \item[\blue{$\bullet$}] \blue{\textbf{[Your words: what stands out among the groups of order $7^6$.]}}
 \end{itemize}
 
-\subsection{\sgsec{7}{6}{262}}\label{7^6.262} This group is $S=S_1\times S_2$ with $S_1\cong S_2\cong 7^{1+2}_+$, of type $\PSL_3(7)\times\PSL_3(7)$. We write $\mathcal E_1,\dots,\mathcal E_{13}$ for the $13$ saturated fusion systems $\F$ on $7^{1+2}_+$ with $O_7(\F)=1$ \cite{RV04}, numbered as in Table~\ref{7^6.262t0}. Their essential subgroups are elementary abelian of order $49$, and the table gives $\Out_\F(S)$, representatives $V$ and $W$ of the (at most two) $\F$-classes of essential subgroups with the numbers $|V^\F|$ and $|W^\F|$ of their members, and groups realizing them. The normal subsystems of index $k>1$ prime to $7$ which are used in the constructions of Section~\ref{s:constructions} are $\mathcal E_1<\mathcal E_4$, $\mathcal E_2<\mathcal E_6$, $\mathcal E_3<\mathcal E_9$, $\mathcal E_5<\mathcal E_{12}$, $\mathcal E_8<\mathcal E_{13}$ and $\mathcal E_7<\mathcal E_{11}$ of index $2$, $\mathcal E_1<\mathcal E_7$ of index $3$ and $\mathcal E_1<\mathcal E_{11}$ of index $6$. In each pair both fusion systems are realizable, by a group and a normal subgroup of it, or both are exotic.
+\subsection{\sgsec{7}{6}{262}}\label{7^6.262} This group is $S=S_1\times S_2$ with $S_1\cong S_2\cong 7^{1+2}_+$, of type $\PSL_3(7)\times\PSL_3(7)$. We write $\mathcal E_1,\dots,\mathcal E_{13}$ for the $13$ saturated fusion systems $\F$ on $7^{1+2}_+$ with $O_7(\F)=1$ \cite{RV04}, numbered as in Table~\ref{7^6.262t0}. Their essential subgroups are elementary abelian of order $49$, and the table gives representatives $V$ and $W$ of the (at most two) $\F$-classes of essential subgroups, with the numbers $|V^\F|$ and $|W^\F|$ of their members, the group $\Out_\F(S)$, and groups realizing them. The normal subsystems of index $k>1$ prime to $7$ which are used in the constructions of Section~\ref{s:constructions} are $\mathcal E_1<\mathcal E_4$, $\mathcal E_2<\mathcal E_6$, $\mathcal E_3<\mathcal E_9$, $\mathcal E_5<\mathcal E_{12}$, $\mathcal E_8<\mathcal E_{13}$ and $\mathcal E_7<\mathcal E_{11}$ of index $2$, $\mathcal E_1<\mathcal E_7$ of index $3$ and $\mathcal E_1<\mathcal E_{11}$ of index $6$. In each pair both fusion systems are exotic, or both are realizable, by the groups of Table~\ref{7^6.262t0}, the first of which is a normal subgroup of index $k$ of the second.
 
 % ---- Table: the fusion systems on 7^{1+2}_+
 \placetable{%
@@ -1259,220 +786,25 @@ The six groups of Theorem~\ref{Thmp^6} are $7^{1+2}_+\times 7^{1+2}_+$, Sylow $7
 \renewcommand{\arraystretch}{1.3}
 \begin{tabular}{|c|c|c|c|c|c|c|}
 \hline
-$\F$ & $\Out_\F(S)$ & $|V^\F|$ & $\Out_\F(V)$ & $|W^\F|$ & $\Out_\F(W)$ & Example(s) \\ \hline
-$ 1$ & $2\times 6$ & $1$ & $\SL_2(7){:}2$ & $1$ & $\SL_2(7){:}2$ & $\PSL_3(7)$ \\
-$ 2$ & $3\times \Sym(3)$ & $3$ & $\SL_2(7)$ & $-$ & $-$ & $\mathrm{He}$ \\
-$ 3$ & $3\times \Dih(8)$ & $2$ & $\SL_2(7){:}2$ & $2$ & $\SL_2(7){:}2$ & $\mathrm{O'N}$ \\
-$ 4$ & $3\times \Dih(8)$ & $2$ & $\SL_2(7){:}2$ & $-$ & $-$ & $\PSL_3(7).2$ \\
-$ 5$ & $6\times \Sym(3)$ & $3$ & $\SL_2(7){:}2$ & $3$ & $\SL_2(7){:}2$ & $\mathrm{Fi}_{24}'$ \\
-$ 6$ & $6\times \Sym(3)$ & $3$ & $\SL_2(7){:}2$ & $-$ & $-$ & $\mathrm{He}{:}2$ \\
-$ 7$ & $6^2$ & $1$ & $\GL_2(7)$ & $1$ & $\GL_2(7)$ & $\PGL_3(7)$ \\
-$ 8$ & $3\times \Dih(16)$ & $4$ & $\SL_2(7){:}2$ & $4$ & $\SL_2(7){:}2$ & $-$ \\
-$ 9$ & $3\times \Dih(16)$ & $4$ & $\SL_2(7){:}2$ & $-$ & $-$ & $\mathrm{O'N}{:}2$ \\
-$ 10$ & $3\times ((2\times 6){:}2)$ & $2$ & $\GL_2(7)$ & $6$ & $\SL_2(7){:}2$ & $-$ \\
-$ 11$ & $3\times ((2\times 6){:}2)$ & $2$ & $\GL_2(7)$ & $-$ & $-$ & $\PGL_3(7).2$ \\
-$ 12$ & $3\times ((2\times 6){:}2)$ & $6$ & $\SL_2(7){:}2$ & $-$ & $-$ & $\mathrm{Fi}_{24}$ \\
-$ 13$ & $3\times \SDih(32)$ & $8$ & $\SL_2(7){:}2$ & $-$ & $-$ & $-$ \\ \hline
+$\F$ & $\Out_\F(V)$ & $|V^\F|$ & $\Out_\F(W)$ & $|W^\F|$ & $\Out_\F(S)$ & Example(s) \\ \hline
+$ 1$ & $\SL_2(7){:}2$ & $1$ & $\SL_2(7){:}2$ & $1$ & $2\times 6$ & $\PSL_3(7)$ \\
+$ 2$ & $\SL_2(7)$ & $3$ & $-$ & $-$ & $3\times \Sym(3)$ & $\mathrm{He}$ \\
+$ 3$ & $\SL_2(7){:}2$ & $2$ & $\SL_2(7){:}2$ & $2$ & $3\times \Dih(8)$ & $\mathrm{O'N}$ \\
+$ 4$ & $\SL_2(7){:}2$ & $2$ & $-$ & $-$ & $3\times \Dih(8)$ & $\PSL_3(7).2$ \\
+$ 5$ & $\SL_2(7){:}2$ & $3$ & $\SL_2(7){:}2$ & $3$ & $6\times \Sym(3)$ & $\mathrm{Fi}_{24}'$ \\
+$ 6$ & $\SL_2(7){:}2$ & $3$ & $-$ & $-$ & $6\times \Sym(3)$ & $\mathrm{He}{:}2$ \\
+$ 7$ & $\GL_2(7)$ & $1$ & $\GL_2(7)$ & $1$ & $6^2$ & $\PGL_3(7)$ \\
+$ 8$ & $\SL_2(7){:}2$ & $4$ & $\SL_2(7){:}2$ & $4$ & $3\times \Dih(16)$ & $-$ \\
+$ 9$ & $\SL_2(7){:}2$ & $4$ & $-$ & $-$ & $3\times \Dih(16)$ & $\mathrm{O'N}{:}2$ \\
+$ 10$ & $\GL_2(7)$ & $2$ & $\SL_2(7){:}2$ & $6$ & $3\times ((2\times 6){:}2)$ & $-$ \\
+$ 11$ & $\GL_2(7)$ & $2$ & $-$ & $-$ & $3\times ((2\times 6){:}2)$ & $\PGL_3(7).2$ \\
+$ 12$ & $\SL_2(7){:}2$ & $6$ & $-$ & $-$ & $3\times ((2\times 6){:}2)$ & $\mathrm{Fi}_{24}$ \\
+$ 13$ & $\SL_2(7){:}2$ & $8$ & $-$ & $-$ & $3\times \SDih(32)$ & $-$ \\ \hline
 \end{tabular}
 \end{table}
 }
 
 The $142$ fusion systems on $S$ are the $91$ products $\mathcal E_a\times\mathcal E_b$ with $a\le b$, the $21$ diagonal fusion systems $(\mathcal E_a\times\mathcal E_b)_\triangle$ with $a\le b$ in $\{4,6,9,11,12,13\}$, the diagonal fusion systems $(\mathcal E_7\times\mathcal E_7)_{\triangle 3}$ and $(\mathcal E_{11}\times\mathcal E_{11})_{\triangle 6}$, the $13$ fusion systems $\mathcal E_a\wr 2$, the $12$ fusion systems $(\mathcal E_a\wr 2)_4$ and $(\mathcal E_a\wr 2)_{2\times2}$ with $a\in\{4,6,9,11,12,13\}$, and $(\mathcal E_7\wr 2)_{\Sym(3)}$, $(\mathcal E_7\wr 2)_6$ and $(\mathcal E_{11}\wr 2)_{\Dih(12)}$. By Proposition~\ref{p:products}, the $95$ fusion systems whose constituents are among the ten realizable fusion systems on $7^{1+2}_+$ are realizable. The other $47$, those with a constituent $\mathcal E_8$, $\mathcal E_{10}$ or $\mathcal E_{13}$, are exotic.
-
-In Tables~\ref{7^6.262t1}, \ref{7^6.262t2} and~\ref{7^6.262t3} the Description column gives the construction, with constituents $\mathcal E_a$ and $\mathcal E_b$, $a\le b$, on $S_1$ and $S_2$. The subgroups $V^{(i)}$ and $W^{(i)}$ are as in Section~\ref{s:constructions}, for the subgroups $V$ and $W$ of Table~\ref{7^6.262t0} of the constituent on $S_i$, with $-$ if this constituent has only one class of essential subgroups. The group $\Out_\F(S)$ of a diagonal fusion system, or of one of wreath type with $k>1$, is given as an extension of $\Out_{\mathcal E_a'}(S_1)\times\Out_{\mathcal E_b'}(S_2)$ by the quotient of order $k$, respectively by $X$. In the Example column, $(\PSL_3(7)\times\PSL_3(7)).\Sym(3)_a$ and $(\PSL_3(7)\times\PSL_3(7)).\Sym(3)_b$ are two groups of this shape: in the first $\Sym(3)$ normalizes both factors, in the second its involutions interchange them.
-
-% ---- Table: SmallGroup(7^6,262), products, I
-\afterpage{%
-\begin{landscape}
-\begin{table}[p]
-\caption{Saturated fusion systems on $7^{1+2}_+\times 7^{1+2}_+$, a Sylow $7$-subgroup of $\PSL_3(7)\times\PSL_3(7)$: products, I}
-\label{7^6.262t1}
-\fontsize{7}{8.5}\selectfont
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1}
-\begin{tabular}{|c|c|c|c|c|c|c|c|}
-\hline
-$\F$ & Description & $\Out_\F(V^{(1)})$ & $\Out_\F(W^{(1)})$ & $\Out_\F(V^{(2)})$ & $\Out_\F(W^{(2)})$ & $\Out_\F(S)$ & Example(s) \\ \hline
-$ 1$ & $\mathcal E_1\times \mathcal E_1$ & $2\times 6\times (\SL_2(7){:}2)$ & $2\times 6\times (\SL_2(7){:}2)$ & $2\times 6\times (\SL_2(7){:}2)$ & $2\times 6\times (\SL_2(7){:}2)$ & $2^2\times 6^2$ & $\PSL_3(7)\times \PSL_3(7)$ \\
-$ 2$ & $\mathcal E_1\times \mathcal E_2$ & $3\times \Sym(3)\times (\SL_2(7){:}2)$ & $3\times \Sym(3)\times (\SL_2(7){:}2)$ & $2\times 6\times \SL_2(7)$ & $-$ & $2\times 3\times 6\times \Sym(3)$ & $\PSL_3(7)\times \mathrm{He}$ \\
-$ 3$ & $\mathcal E_1\times \mathcal E_3$ & $3\times \Dih(8)\times (\SL_2(7){:}2)$ & $3\times \Dih(8)\times (\SL_2(7){:}2)$ & $2\times 6\times (\SL_2(7){:}2)$ & $2\times 6\times (\SL_2(7){:}2)$ & $2\times 3\times 6\times \Dih(8)$ & $\PSL_3(7)\times \mathrm{O'N}$ \\
-$ 4$ & $\mathcal E_1\times \mathcal E_4$ & $3\times \Dih(8)\times (\SL_2(7){:}2)$ & $3\times \Dih(8)\times (\SL_2(7){:}2)$ & $2\times 6\times (\SL_2(7){:}2)$ & $-$ & $2\times 3\times 6\times \Dih(8)$ & $\PSL_3(7)\times \PSL_3(7).2$ \\
-$ 5$ & $\mathcal E_1\times \mathcal E_5$ & $6\times \Sym(3)\times (\SL_2(7){:}2)$ & $6\times \Sym(3)\times (\SL_2(7){:}2)$ & $2\times 6\times (\SL_2(7){:}2)$ & $2\times 6\times (\SL_2(7){:}2)$ & $2\times 6^2\times \Sym(3)$ & $\PSL_3(7)\times \mathrm{Fi}_{24}'$ \\
-$ 6$ & $\mathcal E_1\times \mathcal E_6$ & $6\times \Sym(3)\times (\SL_2(7){:}2)$ & $6\times \Sym(3)\times (\SL_2(7){:}2)$ & $2\times 6\times (\SL_2(7){:}2)$ & $-$ & $2\times 6^2\times \Sym(3)$ & $\PSL_3(7)\times \mathrm{He}{:}2$ \\
-$ 7$ & $\mathcal E_1\times \mathcal E_7$ & $6^2\times (\SL_2(7){:}2)$ & $6^2\times (\SL_2(7){:}2)$ & $2\times 6\times \GL_2(7)$ & $2\times 6\times \GL_2(7)$ & $2\times 6^3$ & $\PSL_3(7)\times \PGL_3(7)$ \\
-$ 8$ & $\mathcal E_1\times \mathcal E_8$ & $3\times \Dih(16)\times (\SL_2(7){:}2)$ & $3\times \Dih(16)\times (\SL_2(7){:}2)$ & $2\times 6\times (\SL_2(7){:}2)$ & $2\times 6\times (\SL_2(7){:}2)$ & $2\times 3\times 6\times \Dih(16)$ & $-$ \\
-$ 9$ & $\mathcal E_1\times \mathcal E_9$ & $3\times \Dih(16)\times (\SL_2(7){:}2)$ & $3\times \Dih(16)\times (\SL_2(7){:}2)$ & $2\times 6\times (\SL_2(7){:}2)$ & $-$ & $2\times 3\times 6\times \Dih(16)$ & $\PSL_3(7)\times \mathrm{O'N}{:}2$ \\
-$ 10$ & $\mathcal E_1\times \mathcal E_{10}$ & $3\times ((2\times 6){:}2)\times (\SL_2(7){:}2)$ & $3\times ((2\times 6){:}2)\times (\SL_2(7){:}2)$ & $2\times 6\times \GL_2(7)$ & $2\times 6\times (\SL_2(7){:}2)$ & $2\times 3\times 6\times ((2\times 6){:}2)$ & $-$ \\
-$ 11$ & $\mathcal E_1\times \mathcal E_{11}$ & $3\times ((2\times 6){:}2)\times (\SL_2(7){:}2)$ & $3\times ((2\times 6){:}2)\times (\SL_2(7){:}2)$ & $2\times 6\times \GL_2(7)$ & $-$ & $2\times 3\times 6\times ((2\times 6){:}2)$ & $\PSL_3(7)\times \PGL_3(7).2$ \\
-$ 12$ & $\mathcal E_1\times \mathcal E_{12}$ & $3\times ((2\times 6){:}2)\times (\SL_2(7){:}2)$ & $3\times ((2\times 6){:}2)\times (\SL_2(7){:}2)$ & $2\times 6\times (\SL_2(7){:}2)$ & $-$ & $2\times 3\times 6\times ((2\times 6){:}2)$ & $\PSL_3(7)\times \mathrm{Fi}_{24}$ \\
-$ 13$ & $\mathcal E_1\times \mathcal E_{13}$ & $3\times \SDih(32)\times (\SL_2(7){:}2)$ & $3\times \SDih(32)\times (\SL_2(7){:}2)$ & $2\times 6\times (\SL_2(7){:}2)$ & $-$ & $2\times 3\times 6\times \SDih(32)$ & $-$ \\
-$ 14$ & $\mathcal E_2\times \mathcal E_2$ & $3\times \Sym(3)\times \SL_2(7)$ & $-$ & $3\times \Sym(3)\times \SL_2(7)$ & $-$ & $3^2\times \Sym(3)^2$ & $\mathrm{He}\times \mathrm{He}$ \\
-$ 15$ & $\mathcal E_2\times \mathcal E_3$ & $3\times \Dih(8)\times \SL_2(7)$ & $-$ & $3\times \Sym(3)\times (\SL_2(7){:}2)$ & $3\times \Sym(3)\times (\SL_2(7){:}2)$ & $3^2\times \Dih(8)\times \Sym(3)$ & $\mathrm{He}\times \mathrm{O'N}$ \\
-$ 16$ & $\mathcal E_2\times \mathcal E_4$ & $3\times \Dih(8)\times \SL_2(7)$ & $-$ & $3\times \Sym(3)\times (\SL_2(7){:}2)$ & $-$ & $3^2\times \Dih(8)\times \Sym(3)$ & $\mathrm{He}\times \PSL_3(7).2$ \\
-$ 17$ & $\mathcal E_2\times \mathcal E_5$ & $6\times \Sym(3)\times \SL_2(7)$ & $-$ & $3\times \Sym(3)\times (\SL_2(7){:}2)$ & $3\times \Sym(3)\times (\SL_2(7){:}2)$ & $3\times 6\times \Sym(3)^2$ & $\mathrm{He}\times \mathrm{Fi}_{24}'$ \\
-$ 18$ & $\mathcal E_2\times \mathcal E_6$ & $6\times \Sym(3)\times \SL_2(7)$ & $-$ & $3\times \Sym(3)\times (\SL_2(7){:}2)$ & $-$ & $3\times 6\times \Sym(3)^2$ & $\mathrm{He}\times \mathrm{He}{:}2$ \\
-$ 19$ & $\mathcal E_2\times \mathcal E_7$ & $6^2\times \SL_2(7)$ & $-$ & $3\times \Sym(3)\times \GL_2(7)$ & $3\times \Sym(3)\times \GL_2(7)$ & $3\times 6^2\times \Sym(3)$ & $\mathrm{He}\times \PGL_3(7)$ \\
-$ 20$ & $\mathcal E_2\times \mathcal E_8$ & $3\times \Dih(16)\times \SL_2(7)$ & $-$ & $3\times \Sym(3)\times (\SL_2(7){:}2)$ & $3\times \Sym(3)\times (\SL_2(7){:}2)$ & $3^2\times \Dih(16)\times \Sym(3)$ & $-$ \\
-$ 21$ & $\mathcal E_2\times \mathcal E_9$ & $3\times \Dih(16)\times \SL_2(7)$ & $-$ & $3\times \Sym(3)\times (\SL_2(7){:}2)$ & $-$ & $3^2\times \Dih(16)\times \Sym(3)$ & $\mathrm{He}\times \mathrm{O'N}{:}2$ \\
-$ 22$ & $\mathcal E_2\times \mathcal E_{10}$ & $3\times ((2\times 6){:}2)\times \SL_2(7)$ & $-$ & $3\times \Sym(3)\times \GL_2(7)$ & $3\times \Sym(3)\times (\SL_2(7){:}2)$ & $3^2\times \Sym(3)\times ((2\times 6){:}2)$ & $-$ \\
-$ 23$ & $\mathcal E_2\times \mathcal E_{11}$ & $3\times ((2\times 6){:}2)\times \SL_2(7)$ & $-$ & $3\times \Sym(3)\times \GL_2(7)$ & $-$ & $3^2\times \Sym(3)\times ((2\times 6){:}2)$ & $\mathrm{He}\times \PGL_3(7).2$ \\
-$ 24$ & $\mathcal E_2\times \mathcal E_{12}$ & $3\times ((2\times 6){:}2)\times \SL_2(7)$ & $-$ & $3\times \Sym(3)\times (\SL_2(7){:}2)$ & $-$ & $3^2\times \Sym(3)\times ((2\times 6){:}2)$ & $\mathrm{He}\times \mathrm{Fi}_{24}$ \\
-$ 25$ & $\mathcal E_2\times \mathcal E_{13}$ & $3\times \SDih(32)\times \SL_2(7)$ & $-$ & $3\times \Sym(3)\times (\SL_2(7){:}2)$ & $-$ & $3^2\times \SDih(32)\times \Sym(3)$ & $-$ \\
-$ 26$ & $\mathcal E_3\times \mathcal E_3$ & $3\times \Dih(8)\times (\SL_2(7){:}2)$ & $3\times \Dih(8)\times (\SL_2(7){:}2)$ & $3\times \Dih(8)\times (\SL_2(7){:}2)$ & $3\times \Dih(8)\times (\SL_2(7){:}2)$ & $3^2\times \Dih(8)^2$ & $\mathrm{O'N}\times \mathrm{O'N}$ \\
-$ 27$ & $\mathcal E_3\times \mathcal E_4$ & $3\times \Dih(8)\times (\SL_2(7){:}2)$ & $3\times \Dih(8)\times (\SL_2(7){:}2)$ & $3\times \Dih(8)\times (\SL_2(7){:}2)$ & $-$ & $3^2\times \Dih(8)^2$ & $\mathrm{O'N}\times \PSL_3(7).2$ \\
-$ 28$ & $\mathcal E_3\times \mathcal E_5$ & $6\times \Sym(3)\times (\SL_2(7){:}2)$ & $6\times \Sym(3)\times (\SL_2(7){:}2)$ & $3\times \Dih(8)\times (\SL_2(7){:}2)$ & $3\times \Dih(8)\times (\SL_2(7){:}2)$ & $3\times 6\times \Dih(8)\times \Sym(3)$ & $\mathrm{O'N}\times \mathrm{Fi}_{24}'$ \\
-$ 29$ & $\mathcal E_3\times \mathcal E_6$ & $6\times \Sym(3)\times (\SL_2(7){:}2)$ & $6\times \Sym(3)\times (\SL_2(7){:}2)$ & $3\times \Dih(8)\times (\SL_2(7){:}2)$ & $-$ & $3\times 6\times \Dih(8)\times \Sym(3)$ & $\mathrm{O'N}\times \mathrm{He}{:}2$ \\
-$ 30$ & $\mathcal E_3\times \mathcal E_7$ & $6^2\times (\SL_2(7){:}2)$ & $6^2\times (\SL_2(7){:}2)$ & $3\times \Dih(8)\times \GL_2(7)$ & $3\times \Dih(8)\times \GL_2(7)$ & $3\times 6^2\times \Dih(8)$ & $\mathrm{O'N}\times \PGL_3(7)$ \\
-$ 31$ & $\mathcal E_3\times \mathcal E_8$ & $3\times \Dih(16)\times (\SL_2(7){:}2)$ & $3\times \Dih(16)\times (\SL_2(7){:}2)$ & $3\times \Dih(8)\times (\SL_2(7){:}2)$ & $3\times \Dih(8)\times (\SL_2(7){:}2)$ & $3^2\times \Dih(16)\times \Dih(8)$ & $-$ \\
-$ 32$ & $\mathcal E_3\times \mathcal E_9$ & $3\times \Dih(16)\times (\SL_2(7){:}2)$ & $3\times \Dih(16)\times (\SL_2(7){:}2)$ & $3\times \Dih(8)\times (\SL_2(7){:}2)$ & $-$ & $3^2\times \Dih(16)\times \Dih(8)$ & $\mathrm{O'N}\times \mathrm{O'N}{:}2$ \\
-$ 33$ & $\mathcal E_3\times \mathcal E_{10}$ & $3\times ((2\times 6){:}2)\times (\SL_2(7){:}2)$ & $3\times ((2\times 6){:}2)\times (\SL_2(7){:}2)$ & $3\times \Dih(8)\times \GL_2(7)$ & $3\times \Dih(8)\times (\SL_2(7){:}2)$ & $3^2\times \Dih(8)\times ((2\times 6){:}2)$ & $-$ \\
-$ 34$ & $\mathcal E_3\times \mathcal E_{11}$ & $3\times ((2\times 6){:}2)\times (\SL_2(7){:}2)$ & $3\times ((2\times 6){:}2)\times (\SL_2(7){:}2)$ & $3\times \Dih(8)\times \GL_2(7)$ & $-$ & $3^2\times \Dih(8)\times ((2\times 6){:}2)$ & $\mathrm{O'N}\times \PGL_3(7).2$ \\
-$ 35$ & $\mathcal E_3\times \mathcal E_{12}$ & $3\times ((2\times 6){:}2)\times (\SL_2(7){:}2)$ & $3\times ((2\times 6){:}2)\times (\SL_2(7){:}2)$ & $3\times \Dih(8)\times (\SL_2(7){:}2)$ & $-$ & $3^2\times \Dih(8)\times ((2\times 6){:}2)$ & $\mathrm{O'N}\times \mathrm{Fi}_{24}$ \\
-$ 36$ & $\mathcal E_3\times \mathcal E_{13}$ & $3\times \SDih(32)\times (\SL_2(7){:}2)$ & $3\times \SDih(32)\times (\SL_2(7){:}2)$ & $3\times \Dih(8)\times (\SL_2(7){:}2)$ & $-$ & $3^2\times \Dih(8)\times \SDih(32)$ & $-$ \\
-$ 37$ & $\mathcal E_4\times \mathcal E_4$ & $3\times \Dih(8)\times (\SL_2(7){:}2)$ & $-$ & $3\times \Dih(8)\times (\SL_2(7){:}2)$ & $-$ & $3^2\times \Dih(8)^2$ & $\PSL_3(7).2\times \PSL_3(7).2$ \\
-$ 38$ & $\mathcal E_4\times \mathcal E_5$ & $6\times \Sym(3)\times (\SL_2(7){:}2)$ & $-$ & $3\times \Dih(8)\times (\SL_2(7){:}2)$ & $3\times \Dih(8)\times (\SL_2(7){:}2)$ & $3\times 6\times \Dih(8)\times \Sym(3)$ & $\PSL_3(7).2\times \mathrm{Fi}_{24}'$ \\
-$ 39$ & $\mathcal E_4\times \mathcal E_6$ & $6\times \Sym(3)\times (\SL_2(7){:}2)$ & $-$ & $3\times \Dih(8)\times (\SL_2(7){:}2)$ & $-$ & $3\times 6\times \Dih(8)\times \Sym(3)$ & $\PSL_3(7).2\times \mathrm{He}{:}2$ \\
-$ 40$ & $\mathcal E_4\times \mathcal E_7$ & $6^2\times (\SL_2(7){:}2)$ & $-$ & $3\times \Dih(8)\times \GL_2(7)$ & $3\times \Dih(8)\times \GL_2(7)$ & $3\times 6^2\times \Dih(8)$ & $\PSL_3(7).2\times \PGL_3(7)$ \\
-$ 41$ & $\mathcal E_4\times \mathcal E_8$ & $3\times \Dih(16)\times (\SL_2(7){:}2)$ & $-$ & $3\times \Dih(8)\times (\SL_2(7){:}2)$ & $3\times \Dih(8)\times (\SL_2(7){:}2)$ & $3^2\times \Dih(16)\times \Dih(8)$ & $-$ \\
-$ 42$ & $\mathcal E_4\times \mathcal E_9$ & $3\times \Dih(16)\times (\SL_2(7){:}2)$ & $-$ & $3\times \Dih(8)\times (\SL_2(7){:}2)$ & $-$ & $3^2\times \Dih(16)\times \Dih(8)$ & $\PSL_3(7).2\times \mathrm{O'N}{:}2$ \\
-$ 43$ & $\mathcal E_4\times \mathcal E_{10}$ & $3\times ((2\times 6){:}2)\times (\SL_2(7){:}2)$ & $-$ & $3\times \Dih(8)\times \GL_2(7)$ & $3\times \Dih(8)\times (\SL_2(7){:}2)$ & $3^2\times \Dih(8)\times ((2\times 6){:}2)$ & $-$ \\
-$ 44$ & $\mathcal E_4\times \mathcal E_{11}$ & $3\times ((2\times 6){:}2)\times (\SL_2(7){:}2)$ & $-$ & $3\times \Dih(8)\times \GL_2(7)$ & $-$ & $3^2\times \Dih(8)\times ((2\times 6){:}2)$ & $\PSL_3(7).2\times \PGL_3(7).2$ \\
-$ 45$ & $\mathcal E_4\times \mathcal E_{12}$ & $3\times ((2\times 6){:}2)\times (\SL_2(7){:}2)$ & $-$ & $3\times \Dih(8)\times (\SL_2(7){:}2)$ & $-$ & $3^2\times \Dih(8)\times ((2\times 6){:}2)$ & $\PSL_3(7).2\times \mathrm{Fi}_{24}$ \\
-$ 46$ & $\mathcal E_4\times \mathcal E_{13}$ & $3\times \SDih(32)\times (\SL_2(7){:}2)$ & $-$ & $3\times \Dih(8)\times (\SL_2(7){:}2)$ & $-$ & $3^2\times \Dih(8)\times \SDih(32)$ & $-$ \\ \hline
-\end{tabular}
-\end{table}
-\end{landscape}
-}
-
-% ---- Table: SmallGroup(7^6,262), products, II
-\afterpage{%
-\begin{landscape}
-\begin{table}[p]
-\caption{Saturated fusion systems on $7^{1+2}_+\times 7^{1+2}_+$, a Sylow $7$-subgroup of $\PSL_3(7)\times\PSL_3(7)$: products, II}
-\label{7^6.262t2}
-\fontsize{7}{8.5}\selectfont
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1}
-\begin{tabular}{|c|c|c|c|c|c|c|c|}
-\hline
-$\F$ & Description & $\Out_\F(V^{(1)})$ & $\Out_\F(W^{(1)})$ & $\Out_\F(V^{(2)})$ & $\Out_\F(W^{(2)})$ & $\Out_\F(S)$ & Example(s) \\ \hline
-$ 47$ & $\mathcal E_5\times \mathcal E_5$ & $6\times \Sym(3)\times (\SL_2(7){:}2)$ & $6\times \Sym(3)\times (\SL_2(7){:}2)$ & $6\times \Sym(3)\times (\SL_2(7){:}2)$ & $6\times \Sym(3)\times (\SL_2(7){:}2)$ & $6^2\times \Sym(3)^2$ & $\mathrm{Fi}_{24}'\times \mathrm{Fi}_{24}'$ \\
-$ 48$ & $\mathcal E_5\times \mathcal E_6$ & $6\times \Sym(3)\times (\SL_2(7){:}2)$ & $6\times \Sym(3)\times (\SL_2(7){:}2)$ & $6\times \Sym(3)\times (\SL_2(7){:}2)$ & $-$ & $6^2\times \Sym(3)^2$ & $\mathrm{Fi}_{24}'\times \mathrm{He}{:}2$ \\
-$ 49$ & $\mathcal E_5\times \mathcal E_7$ & $6^2\times (\SL_2(7){:}2)$ & $6^2\times (\SL_2(7){:}2)$ & $6\times \Sym(3)\times \GL_2(7)$ & $6\times \Sym(3)\times \GL_2(7)$ & $6^3\times \Sym(3)$ & $\mathrm{Fi}_{24}'\times \PGL_3(7)$ \\
-$ 50$ & $\mathcal E_5\times \mathcal E_8$ & $3\times \Dih(16)\times (\SL_2(7){:}2)$ & $3\times \Dih(16)\times (\SL_2(7){:}2)$ & $6\times \Sym(3)\times (\SL_2(7){:}2)$ & $6\times \Sym(3)\times (\SL_2(7){:}2)$ & $3\times 6\times \Dih(16)\times \Sym(3)$ & $-$ \\
-$ 51$ & $\mathcal E_5\times \mathcal E_9$ & $3\times \Dih(16)\times (\SL_2(7){:}2)$ & $3\times \Dih(16)\times (\SL_2(7){:}2)$ & $6\times \Sym(3)\times (\SL_2(7){:}2)$ & $-$ & $3\times 6\times \Dih(16)\times \Sym(3)$ & $\mathrm{Fi}_{24}'\times \mathrm{O'N}{:}2$ \\
-$ 52$ & $\mathcal E_5\times \mathcal E_{10}$ & $3\times ((2\times 6){:}2)\times (\SL_2(7){:}2)$ & $3\times ((2\times 6){:}2)\times (\SL_2(7){:}2)$ & $6\times \Sym(3)\times \GL_2(7)$ & $6\times \Sym(3)\times (\SL_2(7){:}2)$ & $3\times 6\times \Sym(3)\times ((2\times 6){:}2)$ & $-$ \\
-$ 53$ & $\mathcal E_5\times \mathcal E_{11}$ & $3\times ((2\times 6){:}2)\times (\SL_2(7){:}2)$ & $3\times ((2\times 6){:}2)\times (\SL_2(7){:}2)$ & $6\times \Sym(3)\times \GL_2(7)$ & $-$ & $3\times 6\times \Sym(3)\times ((2\times 6){:}2)$ & $\mathrm{Fi}_{24}'\times \PGL_3(7).2$ \\
-$ 54$ & $\mathcal E_5\times \mathcal E_{12}$ & $3\times ((2\times 6){:}2)\times (\SL_2(7){:}2)$ & $3\times ((2\times 6){:}2)\times (\SL_2(7){:}2)$ & $6\times \Sym(3)\times (\SL_2(7){:}2)$ & $-$ & $3\times 6\times \Sym(3)\times ((2\times 6){:}2)$ & $\mathrm{Fi}_{24}'\times \mathrm{Fi}_{24}$ \\
-$ 55$ & $\mathcal E_5\times \mathcal E_{13}$ & $3\times \SDih(32)\times (\SL_2(7){:}2)$ & $3\times \SDih(32)\times (\SL_2(7){:}2)$ & $6\times \Sym(3)\times (\SL_2(7){:}2)$ & $-$ & $3\times 6\times \SDih(32)\times \Sym(3)$ & $-$ \\
-$ 56$ & $\mathcal E_6\times \mathcal E_6$ & $6\times \Sym(3)\times (\SL_2(7){:}2)$ & $-$ & $6\times \Sym(3)\times (\SL_2(7){:}2)$ & $-$ & $6^2\times \Sym(3)^2$ & $\mathrm{He}{:}2\times \mathrm{He}{:}2$ \\
-$ 57$ & $\mathcal E_6\times \mathcal E_7$ & $6^2\times (\SL_2(7){:}2)$ & $-$ & $6\times \Sym(3)\times \GL_2(7)$ & $6\times \Sym(3)\times \GL_2(7)$ & $6^3\times \Sym(3)$ & $\mathrm{He}{:}2\times \PGL_3(7)$ \\
-$ 58$ & $\mathcal E_6\times \mathcal E_8$ & $3\times \Dih(16)\times (\SL_2(7){:}2)$ & $-$ & $6\times \Sym(3)\times (\SL_2(7){:}2)$ & $6\times \Sym(3)\times (\SL_2(7){:}2)$ & $3\times 6\times \Dih(16)\times \Sym(3)$ & $-$ \\
-$ 59$ & $\mathcal E_6\times \mathcal E_9$ & $3\times \Dih(16)\times (\SL_2(7){:}2)$ & $-$ & $6\times \Sym(3)\times (\SL_2(7){:}2)$ & $-$ & $3\times 6\times \Dih(16)\times \Sym(3)$ & $\mathrm{He}{:}2\times \mathrm{O'N}{:}2$ \\
-$ 60$ & $\mathcal E_6\times \mathcal E_{10}$ & $3\times ((2\times 6){:}2)\times (\SL_2(7){:}2)$ & $-$ & $6\times \Sym(3)\times \GL_2(7)$ & $6\times \Sym(3)\times (\SL_2(7){:}2)$ & $3\times 6\times \Sym(3)\times ((2\times 6){:}2)$ & $-$ \\
-$ 61$ & $\mathcal E_6\times \mathcal E_{11}$ & $3\times ((2\times 6){:}2)\times (\SL_2(7){:}2)$ & $-$ & $6\times \Sym(3)\times \GL_2(7)$ & $-$ & $3\times 6\times \Sym(3)\times ((2\times 6){:}2)$ & $\mathrm{He}{:}2\times \PGL_3(7).2$ \\
-$ 62$ & $\mathcal E_6\times \mathcal E_{12}$ & $3\times ((2\times 6){:}2)\times (\SL_2(7){:}2)$ & $-$ & $6\times \Sym(3)\times (\SL_2(7){:}2)$ & $-$ & $3\times 6\times \Sym(3)\times ((2\times 6){:}2)$ & $\mathrm{He}{:}2\times \mathrm{Fi}_{24}$ \\
-$ 63$ & $\mathcal E_6\times \mathcal E_{13}$ & $3\times \SDih(32)\times (\SL_2(7){:}2)$ & $-$ & $6\times \Sym(3)\times (\SL_2(7){:}2)$ & $-$ & $3\times 6\times \SDih(32)\times \Sym(3)$ & $-$ \\
-$ 64$ & $\mathcal E_7\times \mathcal E_7$ & $6^2\times \GL_2(7)$ & $6^2\times \GL_2(7)$ & $6^2\times \GL_2(7)$ & $6^2\times \GL_2(7)$ & $6^4$ & $\PGL_3(7)\times \PGL_3(7)$ \\
-$ 65$ & $\mathcal E_7\times \mathcal E_8$ & $3\times \Dih(16)\times \GL_2(7)$ & $3\times \Dih(16)\times \GL_2(7)$ & $6^2\times (\SL_2(7){:}2)$ & $6^2\times (\SL_2(7){:}2)$ & $3\times 6^2\times \Dih(16)$ & $-$ \\
-$ 66$ & $\mathcal E_7\times \mathcal E_9$ & $3\times \Dih(16)\times \GL_2(7)$ & $3\times \Dih(16)\times \GL_2(7)$ & $6^2\times (\SL_2(7){:}2)$ & $-$ & $3\times 6^2\times \Dih(16)$ & $\PGL_3(7)\times \mathrm{O'N}{:}2$ \\
-$ 67$ & $\mathcal E_7\times \mathcal E_{10}$ & $3\times ((2\times 6){:}2)\times \GL_2(7)$ & $3\times ((2\times 6){:}2)\times \GL_2(7)$ & $6^2\times \GL_2(7)$ & $6^2\times (\SL_2(7){:}2)$ & $3\times 6^2\times ((2\times 6){:}2)$ & $-$ \\
-$ 68$ & $\mathcal E_7\times \mathcal E_{11}$ & $3\times ((2\times 6){:}2)\times \GL_2(7)$ & $3\times ((2\times 6){:}2)\times \GL_2(7)$ & $6^2\times \GL_2(7)$ & $-$ & $3\times 6^2\times ((2\times 6){:}2)$ & $\PGL_3(7)\times \PGL_3(7).2$ \\
-$ 69$ & $\mathcal E_7\times \mathcal E_{12}$ & $3\times ((2\times 6){:}2)\times \GL_2(7)$ & $3\times ((2\times 6){:}2)\times \GL_2(7)$ & $6^2\times (\SL_2(7){:}2)$ & $-$ & $3\times 6^2\times ((2\times 6){:}2)$ & $\PGL_3(7)\times \mathrm{Fi}_{24}$ \\
-$ 70$ & $\mathcal E_7\times \mathcal E_{13}$ & $3\times \SDih(32)\times \GL_2(7)$ & $3\times \SDih(32)\times \GL_2(7)$ & $6^2\times (\SL_2(7){:}2)$ & $-$ & $3\times 6^2\times \SDih(32)$ & $-$ \\
-$ 71$ & $\mathcal E_8\times \mathcal E_8$ & $3\times \Dih(16)\times (\SL_2(7){:}2)$ & $3\times \Dih(16)\times (\SL_2(7){:}2)$ & $3\times \Dih(16)\times (\SL_2(7){:}2)$ & $3\times \Dih(16)\times (\SL_2(7){:}2)$ & $3^2\times \Dih(16)^2$ & $-$ \\
-$ 72$ & $\mathcal E_8\times \mathcal E_9$ & $3\times \Dih(16)\times (\SL_2(7){:}2)$ & $3\times \Dih(16)\times (\SL_2(7){:}2)$ & $3\times \Dih(16)\times (\SL_2(7){:}2)$ & $-$ & $3^2\times \Dih(16)^2$ & $-$ \\
-$ 73$ & $\mathcal E_8\times \mathcal E_{10}$ & $3\times ((2\times 6){:}2)\times (\SL_2(7){:}2)$ & $3\times ((2\times 6){:}2)\times (\SL_2(7){:}2)$ & $3\times \Dih(16)\times \GL_2(7)$ & $3\times \Dih(16)\times (\SL_2(7){:}2)$ & $3^2\times \Dih(16)\times ((2\times 6){:}2)$ & $-$ \\
-$ 74$ & $\mathcal E_8\times \mathcal E_{11}$ & $3\times ((2\times 6){:}2)\times (\SL_2(7){:}2)$ & $3\times ((2\times 6){:}2)\times (\SL_2(7){:}2)$ & $3\times \Dih(16)\times \GL_2(7)$ & $-$ & $3^2\times \Dih(16)\times ((2\times 6){:}2)$ & $-$ \\
-$ 75$ & $\mathcal E_8\times \mathcal E_{12}$ & $3\times ((2\times 6){:}2)\times (\SL_2(7){:}2)$ & $3\times ((2\times 6){:}2)\times (\SL_2(7){:}2)$ & $3\times \Dih(16)\times (\SL_2(7){:}2)$ & $-$ & $3^2\times \Dih(16)\times ((2\times 6){:}2)$ & $-$ \\
-$ 76$ & $\mathcal E_8\times \mathcal E_{13}$ & $3\times \SDih(32)\times (\SL_2(7){:}2)$ & $3\times \SDih(32)\times (\SL_2(7){:}2)$ & $3\times \Dih(16)\times (\SL_2(7){:}2)$ & $-$ & $3^2\times \Dih(16)\times \SDih(32)$ & $-$ \\
-$ 77$ & $\mathcal E_9\times \mathcal E_9$ & $3\times \Dih(16)\times (\SL_2(7){:}2)$ & $-$ & $3\times \Dih(16)\times (\SL_2(7){:}2)$ & $-$ & $3^2\times \Dih(16)^2$ & $\mathrm{O'N}{:}2\times \mathrm{O'N}{:}2$ \\
-$ 78$ & $\mathcal E_9\times \mathcal E_{10}$ & $3\times ((2\times 6){:}2)\times (\SL_2(7){:}2)$ & $-$ & $3\times \Dih(16)\times \GL_2(7)$ & $3\times \Dih(16)\times (\SL_2(7){:}2)$ & $3^2\times \Dih(16)\times ((2\times 6){:}2)$ & $-$ \\
-$ 79$ & $\mathcal E_9\times \mathcal E_{11}$ & $3\times ((2\times 6){:}2)\times (\SL_2(7){:}2)$ & $-$ & $3\times \Dih(16)\times \GL_2(7)$ & $-$ & $3^2\times \Dih(16)\times ((2\times 6){:}2)$ & $\mathrm{O'N}{:}2\times \PGL_3(7).2$ \\
-$ 80$ & $\mathcal E_9\times \mathcal E_{12}$ & $3\times ((2\times 6){:}2)\times (\SL_2(7){:}2)$ & $-$ & $3\times \Dih(16)\times (\SL_2(7){:}2)$ & $-$ & $3^2\times \Dih(16)\times ((2\times 6){:}2)$ & $\mathrm{O'N}{:}2\times \mathrm{Fi}_{24}$ \\
-$ 81$ & $\mathcal E_9\times \mathcal E_{13}$ & $3\times \SDih(32)\times (\SL_2(7){:}2)$ & $-$ & $3\times \Dih(16)\times (\SL_2(7){:}2)$ & $-$ & $3^2\times \Dih(16)\times \SDih(32)$ & $-$ \\
-$ 82$ & $\mathcal E_{10}\times \mathcal E_{10}$ & $3\times ((2\times 6){:}2)\times \GL_2(7)$ & $3\times ((2\times 6){:}2)\times (\SL_2(7){:}2)$ & $3\times ((2\times 6){:}2)\times \GL_2(7)$ & $3\times ((2\times 6){:}2)\times (\SL_2(7){:}2)$ & $3^2\times ((2\times 6){:}2)^2$ & $-$ \\
-$ 83$ & $\mathcal E_{10}\times \mathcal E_{11}$ & $3\times ((2\times 6){:}2)\times \GL_2(7)$ & $3\times ((2\times 6){:}2)\times (\SL_2(7){:}2)$ & $3\times ((2\times 6){:}2)\times \GL_2(7)$ & $-$ & $3^2\times ((2\times 6){:}2)^2$ & $-$ \\
-$ 84$ & $\mathcal E_{10}\times \mathcal E_{12}$ & $3\times ((2\times 6){:}2)\times \GL_2(7)$ & $3\times ((2\times 6){:}2)\times (\SL_2(7){:}2)$ & $3\times ((2\times 6){:}2)\times (\SL_2(7){:}2)$ & $-$ & $3^2\times ((2\times 6){:}2)^2$ & $-$ \\
-$ 85$ & $\mathcal E_{10}\times \mathcal E_{13}$ & $3\times \SDih(32)\times \GL_2(7)$ & $3\times \SDih(32)\times (\SL_2(7){:}2)$ & $3\times ((2\times 6){:}2)\times (\SL_2(7){:}2)$ & $-$ & $3^2\times \SDih(32)\times ((2\times 6){:}2)$ & $-$ \\
-$ 86$ & $\mathcal E_{11}\times \mathcal E_{11}$ & $3\times ((2\times 6){:}2)\times \GL_2(7)$ & $-$ & $3\times ((2\times 6){:}2)\times \GL_2(7)$ & $-$ & $3^2\times ((2\times 6){:}2)^2$ & $\PGL_3(7).2\times \PGL_3(7).2$ \\
-$ 87$ & $\mathcal E_{11}\times \mathcal E_{12}$ & $3\times ((2\times 6){:}2)\times \GL_2(7)$ & $-$ & $3\times ((2\times 6){:}2)\times (\SL_2(7){:}2)$ & $-$ & $3^2\times ((2\times 6){:}2)^2$ & $\PGL_3(7).2\times \mathrm{Fi}_{24}$ \\
-$ 88$ & $\mathcal E_{11}\times \mathcal E_{13}$ & $3\times \SDih(32)\times \GL_2(7)$ & $-$ & $3\times ((2\times 6){:}2)\times (\SL_2(7){:}2)$ & $-$ & $3^2\times \SDih(32)\times ((2\times 6){:}2)$ & $-$ \\
-$ 89$ & $\mathcal E_{12}\times \mathcal E_{12}$ & $3\times ((2\times 6){:}2)\times (\SL_2(7){:}2)$ & $-$ & $3\times ((2\times 6){:}2)\times (\SL_2(7){:}2)$ & $-$ & $3^2\times ((2\times 6){:}2)^2$ & $\mathrm{Fi}_{24}\times \mathrm{Fi}_{24}$ \\
-$ 90$ & $\mathcal E_{12}\times \mathcal E_{13}$ & $3\times \SDih(32)\times (\SL_2(7){:}2)$ & $-$ & $3\times ((2\times 6){:}2)\times (\SL_2(7){:}2)$ & $-$ & $3^2\times \SDih(32)\times ((2\times 6){:}2)$ & $-$ \\
-$ 91$ & $\mathcal E_{13}\times \mathcal E_{13}$ & $3\times \SDih(32)\times (\SL_2(7){:}2)$ & $-$ & $3\times \SDih(32)\times (\SL_2(7){:}2)$ & $-$ & $3^2\times \SDih(32)^2$ & $-$ \\ \hline
-\end{tabular}
-\end{table}
-\end{landscape}
-}
-
-% ---- Table: SmallGroup(7^6,262), diagonal and wreath type
-\afterpage{%
-\begin{landscape}
-\begin{table}[p]
-\caption{Saturated fusion systems on $7^{1+2}_+\times 7^{1+2}_+$, a Sylow $7$-subgroup of $\PSL_3(7)\times\PSL_3(7)$: diagonal fusion systems and fusion systems of wreath type}
-\label{7^6.262t3}
-\fontsize{6.8}{8.1}\selectfont
-\setlength{\tabcolsep}{2pt}
-\renewcommand{\arraystretch}{0.95}
-\begin{tabular}{|c|c|c|c|c|c|c|c|}
-\hline
-$\F$ & Description & $\Out_\F(V^{(1)})$ & $\Out_\F(W^{(1)})$ & $\Out_\F(V^{(2)})$ & $\Out_\F(W^{(2)})$ & $\Out_\F(S)$ & Example(s) \\ \hline
-$ 92$ & $(\mathcal E_4\times \mathcal E_4)_{\triangle}$ & $(3\times \Dih(8)\times (\SL_2(7){:}2))_{\triangle}$ & $-$ & $(3\times \Dih(8)\times (\SL_2(7){:}2))_{\triangle}$ & $-$ & $(2^2\times 6^2).2$ & $(\PSL_3(7)\times \PSL_3(7)).2$ \\
-$ 93$ & $(\mathcal E_4\times \mathcal E_6)_{\triangle}$ & $(6\times \Sym(3)\times (\SL_2(7){:}2))_{\triangle}$ & $-$ & $(3\times \Dih(8)\times (\SL_2(7){:}2))_{\triangle}$ & $-$ & $(2\times 3\times 6\times \Sym(3)).2$ & $(\PSL_3(7)\times \mathrm{He}).2$ \\
-$ 94$ & $(\mathcal E_4\times \mathcal E_9)_{\triangle}$ & $(3\times \Dih(16)\times (\SL_2(7){:}2))_{\triangle}$ & $-$ & $(3\times \Dih(8)\times (\SL_2(7){:}2))_{\triangle}$ & $-$ & $(2\times 3\times 6\times \Dih(8)).2$ & $(\PSL_3(7)\times \mathrm{O'N}).2$ \\
-$ 95$ & $(\mathcal E_4\times \mathcal E_{11})_{\triangle}$ & $(3\times ((2\times 6){:}2)\times (\SL_2(7){:}2))_{\triangle}$ & $-$ & $(3\times \Dih(8)\times \GL_2(7))_{\triangle}$ & $-$ & $(2\times 6^3).2$ & $(\PSL_3(7)\times \PGL_3(7)).2$ \\
-$ 96$ & $(\mathcal E_4\times \mathcal E_{12})_{\triangle}$ & $(3\times ((2\times 6){:}2)\times (\SL_2(7){:}2))_{\triangle}$ & $-$ & $(3\times \Dih(8)\times (\SL_2(7){:}2))_{\triangle}$ & $-$ & $(2\times 6^2\times \Sym(3)).2$ & $(\PSL_3(7)\times \mathrm{Fi}_{24}').2$ \\
-$ 97$ & $(\mathcal E_4\times \mathcal E_{13})_{\triangle}$ & $(3\times \SDih(32)\times (\SL_2(7){:}2))_{\triangle}$ & $-$ & $(3\times \Dih(8)\times (\SL_2(7){:}2))_{\triangle}$ & $-$ & $(2\times 3\times 6\times \Dih(16)).2$ & $-$ \\
-$ 98$ & $(\mathcal E_6\times \mathcal E_6)_{\triangle}$ & $(6\times \Sym(3)\times (\SL_2(7){:}2))_{\triangle}$ & $-$ & $(6\times \Sym(3)\times (\SL_2(7){:}2))_{\triangle}$ & $-$ & $(3^2\times \Sym(3)^2).2$ & $(\mathrm{He}\times \mathrm{He}).2$ \\
-$ 99$ & $(\mathcal E_6\times \mathcal E_9)_{\triangle}$ & $(3\times \Dih(16)\times (\SL_2(7){:}2))_{\triangle}$ & $-$ & $(6\times \Sym(3)\times (\SL_2(7){:}2))_{\triangle}$ & $-$ & $(3^2\times \Dih(8)\times \Sym(3)).2$ & $(\mathrm{He}\times \mathrm{O'N}).2$ \\
-$ 100$ & $(\mathcal E_6\times \mathcal E_{11})_{\triangle}$ & $(3\times ((2\times 6){:}2)\times (\SL_2(7){:}2))_{\triangle}$ & $-$ & $(6\times \Sym(3)\times \GL_2(7))_{\triangle}$ & $-$ & $(3\times 6^2\times \Sym(3)).2$ & $(\mathrm{He}\times \PGL_3(7)).2$ \\
-$ 101$ & $(\mathcal E_6\times \mathcal E_{12})_{\triangle}$ & $(3\times ((2\times 6){:}2)\times (\SL_2(7){:}2))_{\triangle}$ & $-$ & $(6\times \Sym(3)\times (\SL_2(7){:}2))_{\triangle}$ & $-$ & $(3\times 6\times \Sym(3)^2).2$ & $(\mathrm{He}\times \mathrm{Fi}_{24}').2$ \\
-$ 102$ & $(\mathcal E_6\times \mathcal E_{13})_{\triangle}$ & $(3\times \SDih(32)\times (\SL_2(7){:}2))_{\triangle}$ & $-$ & $(6\times \Sym(3)\times (\SL_2(7){:}2))_{\triangle}$ & $-$ & $(3^2\times \Dih(16)\times \Sym(3)).2$ & $-$ \\
-$ 103$ & $(\mathcal E_7\times \mathcal E_7)_{\triangle 3}$ & $(6^2\times \GL_2(7))_{\triangle}$ & $(6^2\times \GL_2(7))_{\triangle}$ & $(6^2\times \GL_2(7))_{\triangle}$ & $(6^2\times \GL_2(7))_{\triangle}$ & $(2^2\times 6^2).3$ & $(\PSL_3(7)\times \PSL_3(7)).3$ \\
-$ 104$ & $(\mathcal E_9\times \mathcal E_9)_{\triangle}$ & $(3\times \Dih(16)\times (\SL_2(7){:}2))_{\triangle}$ & $-$ & $(3\times \Dih(16)\times (\SL_2(7){:}2))_{\triangle}$ & $-$ & $(3^2\times \Dih(8)^2).2$ & $(\mathrm{O'N}\times \mathrm{O'N}).2$ \\
-$ 105$ & $(\mathcal E_9\times \mathcal E_{11})_{\triangle}$ & $(3\times ((2\times 6){:}2)\times (\SL_2(7){:}2))_{\triangle}$ & $-$ & $(3\times \Dih(16)\times \GL_2(7))_{\triangle}$ & $-$ & $(3\times 6^2\times \Dih(8)).2$ & $(\mathrm{O'N}\times \PGL_3(7)).2$ \\
-$ 106$ & $(\mathcal E_9\times \mathcal E_{12})_{\triangle}$ & $(3\times ((2\times 6){:}2)\times (\SL_2(7){:}2))_{\triangle}$ & $-$ & $(3\times \Dih(16)\times (\SL_2(7){:}2))_{\triangle}$ & $-$ & $(3\times 6\times \Dih(8)\times \Sym(3)).2$ & $(\mathrm{O'N}\times \mathrm{Fi}_{24}').2$ \\
-$ 107$ & $(\mathcal E_9\times \mathcal E_{13})_{\triangle}$ & $(3\times \SDih(32)\times (\SL_2(7){:}2))_{\triangle}$ & $-$ & $(3\times \Dih(16)\times (\SL_2(7){:}2))_{\triangle}$ & $-$ & $(3^2\times \Dih(16)\times \Dih(8)).2$ & $-$ \\
-$ 108$ & $(\mathcal E_{11}\times \mathcal E_{11})_{\triangle}$ & $(3\times ((2\times 6){:}2)\times \GL_2(7))_{\triangle}$ & $-$ & $(3\times ((2\times 6){:}2)\times \GL_2(7))_{\triangle}$ & $-$ & $(6^4).2$ & $(\PGL_3(7)\times \PGL_3(7)).2$ \\
-$ 109$ & $(\mathcal E_{11}\times \mathcal E_{11})_{\triangle 6}$ & $(3\times ((2\times 6){:}2)\times \GL_2(7))_{\triangle}$ & $-$ & $(3\times ((2\times 6){:}2)\times \GL_2(7))_{\triangle}$ & $-$ & $(2^2\times 6^2).\Sym(3)$ & $(\PSL_3(7)\times \PSL_3(7)).\Sym(3)_a$ \\
-$ 110$ & $(\mathcal E_{11}\times \mathcal E_{12})_{\triangle}$ & $(3\times ((2\times 6){:}2)\times \GL_2(7))_{\triangle}$ & $-$ & $(3\times ((2\times 6){:}2)\times (\SL_2(7){:}2))_{\triangle}$ & $-$ & $(6^3\times \Sym(3)).2$ & $(\PGL_3(7)\times \mathrm{Fi}_{24}').2$ \\
-$ 111$ & $(\mathcal E_{11}\times \mathcal E_{13})_{\triangle}$ & $(3\times \SDih(32)\times \GL_2(7))_{\triangle}$ & $-$ & $(3\times ((2\times 6){:}2)\times (\SL_2(7){:}2))_{\triangle}$ & $-$ & $(3\times 6^2\times \Dih(16)).2$ & $-$ \\
-$ 112$ & $(\mathcal E_{12}\times \mathcal E_{12})_{\triangle}$ & $(3\times ((2\times 6){:}2)\times (\SL_2(7){:}2))_{\triangle}$ & $-$ & $(3\times ((2\times 6){:}2)\times (\SL_2(7){:}2))_{\triangle}$ & $-$ & $(6^2\times \Sym(3)^2).2$ & $(\mathrm{Fi}_{24}'\times \mathrm{Fi}_{24}').2$ \\
-$ 113$ & $(\mathcal E_{12}\times \mathcal E_{13})_{\triangle}$ & $(3\times \SDih(32)\times (\SL_2(7){:}2))_{\triangle}$ & $-$ & $(3\times ((2\times 6){:}2)\times (\SL_2(7){:}2))_{\triangle}$ & $-$ & $(3\times 6\times \Dih(16)\times \Sym(3)).2$ & $-$ \\
-$ 114$ & $(\mathcal E_{13}\times \mathcal E_{13})_{\triangle}$ & $(3\times \SDih(32)\times (\SL_2(7){:}2))_{\triangle}$ & $-$ & $(3\times \SDih(32)\times (\SL_2(7){:}2))_{\triangle}$ & $-$ & $(3^2\times \Dih(16)^2).2$ & $-$ \\
-$ 115$ & $\mathcal E_1\wr 2$ & $2\times 6\times (\SL_2(7){:}2)$ & $2\times 6\times (\SL_2(7){:}2)$ & $V^{(1)}\sim_\F V^{(2)}$ & $W^{(1)}\sim_\F W^{(2)}$ & $(2\times 6)\wr 2$ & $\PSL_3(7)\wr 2$ \\
-$ 116$ & $\mathcal E_2\wr 2$ & $3\times \Sym(3)\times \SL_2(7)$ & $-$ & $V^{(1)}\sim_\F V^{(2)}$ & $-$ & $(3\times \Sym(3))\wr 2$ & $\mathrm{He}\wr 2$ \\
-$ 117$ & $\mathcal E_3\wr 2$ & $3\times \Dih(8)\times (\SL_2(7){:}2)$ & $3\times \Dih(8)\times (\SL_2(7){:}2)$ & $V^{(1)}\sim_\F V^{(2)}$ & $W^{(1)}\sim_\F W^{(2)}$ & $(3\times \Dih(8))\wr 2$ & $\mathrm{O'N}\wr 2$ \\
-$ 118$ & $\mathcal E_4\wr 2$ & $3\times \Dih(8)\times (\SL_2(7){:}2)$ & $-$ & $V^{(1)}\sim_\F V^{(2)}$ & $-$ & $(3\times \Dih(8))\wr 2$ & $(\PSL_3(7).2)\wr 2$ \\
-$ 119$ & $(\mathcal E_4\wr 2)_{2\times 2}$ & $(3\times \Dih(8)\times (\SL_2(7){:}2))_{\triangle}$ & $-$ & $V^{(1)}\sim_\F V^{(2)}$ & $-$ & $(2^2\times 6^2).2^2$ & $(\PSL_3(7)\times \PSL_3(7)).(2^2)$ \\
-$ 120$ & $(\mathcal E_4\wr 2)_{4}$ & $(3\times \Dih(8)\times (\SL_2(7){:}2))_{\triangle}$ & $-$ & $V^{(1)}\sim_\F V^{(2)}$ & $-$ & $(2^2\times 6^2).4$ & $(\PSL_3(7)\times \PSL_3(7)).4$ \\
-$ 121$ & $\mathcal E_5\wr 2$ & $6\times \Sym(3)\times (\SL_2(7){:}2)$ & $6\times \Sym(3)\times (\SL_2(7){:}2)$ & $V^{(1)}\sim_\F V^{(2)}$ & $W^{(1)}\sim_\F W^{(2)}$ & $(6\times \Sym(3))\wr 2$ & $\mathrm{Fi}_{24}'\wr 2$ \\
-$ 122$ & $\mathcal E_6\wr 2$ & $6\times \Sym(3)\times (\SL_2(7){:}2)$ & $-$ & $V^{(1)}\sim_\F V^{(2)}$ & $-$ & $(6\times \Sym(3))\wr 2$ & $(\mathrm{He}{:}2)\wr 2$ \\
-$ 123$ & $(\mathcal E_6\wr 2)_{2\times 2}$ & $(6\times \Sym(3)\times (\SL_2(7){:}2))_{\triangle}$ & $-$ & $V^{(1)}\sim_\F V^{(2)}$ & $-$ & $(3^2\times \Sym(3)^2).2^2$ & $(\mathrm{He}\times \mathrm{He}).(2^2)$ \\
-$ 124$ & $(\mathcal E_6\wr 2)_{4}$ & $(6\times \Sym(3)\times (\SL_2(7){:}2))_{\triangle}$ & $-$ & $V^{(1)}\sim_\F V^{(2)}$ & $-$ & $(3^2\times \Sym(3)^2).4$ & $(\mathrm{He}\times \mathrm{He}).4$ \\
-$ 125$ & $\mathcal E_7\wr 2$ & $6^2\times \GL_2(7)$ & $6^2\times \GL_2(7)$ & $V^{(1)}\sim_\F V^{(2)}$ & $W^{(1)}\sim_\F W^{(2)}$ & $6^2\wr 2$ & $\PGL_3(7)\wr 2$ \\
-$ 126$ & $(\mathcal E_7\wr 2)_{6}$ & $(6^2\times \GL_2(7))_{\triangle}$ & $(6^2\times \GL_2(7))_{\triangle}$ & $V^{(1)}\sim_\F V^{(2)}$ & $W^{(1)}\sim_\F W^{(2)}$ & $(2^2\times 6^2).6$ & $(\PSL_3(7)\times \PSL_3(7)).6$ \\
-$ 127$ & $(\mathcal E_7\wr 2)_{\Sym(3)}$ & $(6^2\times \GL_2(7))_{\triangle}$ & $(6^2\times \GL_2(7))_{\triangle}$ & $V^{(1)}\sim_\F V^{(2)}$ & $W^{(1)}\sim_\F W^{(2)}$ & $(2^2\times 6^2).\Sym(3)$ & $(\PSL_3(7)\times \PSL_3(7)).\Sym(3)_b$ \\
-$ 128$ & $\mathcal E_8\wr 2$ & $3\times \Dih(16)\times (\SL_2(7){:}2)$ & $3\times \Dih(16)\times (\SL_2(7){:}2)$ & $V^{(1)}\sim_\F V^{(2)}$ & $W^{(1)}\sim_\F W^{(2)}$ & $(3\times \Dih(16))\wr 2$ & $-$ \\
-$ 129$ & $\mathcal E_9\wr 2$ & $3\times \Dih(16)\times (\SL_2(7){:}2)$ & $-$ & $V^{(1)}\sim_\F V^{(2)}$ & $-$ & $(3\times \Dih(16))\wr 2$ & $(\mathrm{O'N}{:}2)\wr 2$ \\
-$ 130$ & $(\mathcal E_9\wr 2)_{2\times 2}$ & $(3\times \Dih(16)\times (\SL_2(7){:}2))_{\triangle}$ & $-$ & $V^{(1)}\sim_\F V^{(2)}$ & $-$ & $(3^2\times \Dih(8)^2).2^2$ & $(\mathrm{O'N}\times \mathrm{O'N}).(2^2)$ \\
-$ 131$ & $(\mathcal E_9\wr 2)_{4}$ & $(3\times \Dih(16)\times (\SL_2(7){:}2))_{\triangle}$ & $-$ & $V^{(1)}\sim_\F V^{(2)}$ & $-$ & $(3^2\times \Dih(8)^2).4$ & $(\mathrm{O'N}\times \mathrm{O'N}).4$ \\
-$ 132$ & $\mathcal E_{10}\wr 2$ & $3\times ((2\times 6){:}2)\times \GL_2(7)$ & $3\times ((2\times 6){:}2)\times (\SL_2(7){:}2)$ & $V^{(1)}\sim_\F V^{(2)}$ & $W^{(1)}\sim_\F W^{(2)}$ & $(3\times ((2\times 6){:}2))\wr 2$ & $-$ \\
-$ 133$ & $\mathcal E_{11}\wr 2$ & $3\times ((2\times 6){:}2)\times \GL_2(7)$ & $-$ & $V^{(1)}\sim_\F V^{(2)}$ & $-$ & $(3\times ((2\times 6){:}2))\wr 2$ & $(\PGL_3(7).2)\wr 2$ \\
-$ 134$ & $(\mathcal E_{11}\wr 2)_{2\times 2}$ & $(3\times ((2\times 6){:}2)\times \GL_2(7))_{\triangle}$ & $-$ & $V^{(1)}\sim_\F V^{(2)}$ & $-$ & $(6^4).2^2$ & $(\PGL_3(7)\times \PGL_3(7)).(2^2)$ \\
-$ 135$ & $(\mathcal E_{11}\wr 2)_{4}$ & $(3\times ((2\times 6){:}2)\times \GL_2(7))_{\triangle}$ & $-$ & $V^{(1)}\sim_\F V^{(2)}$ & $-$ & $(6^4).4$ & $(\PGL_3(7)\times \PGL_3(7)).4$ \\
-$ 136$ & $(\mathcal E_{11}\wr 2)_{\Dih(12)}$ & $(3\times ((2\times 6){:}2)\times \GL_2(7))_{\triangle}$ & $-$ & $V^{(1)}\sim_\F V^{(2)}$ & $-$ & $(2^2\times 6^2).\Dih(12)$ & $(\PSL_3(7)\times \PSL_3(7)).\Dih(12)$ \\
-$ 137$ & $\mathcal E_{12}\wr 2$ & $3\times ((2\times 6){:}2)\times (\SL_2(7){:}2)$ & $-$ & $V^{(1)}\sim_\F V^{(2)}$ & $-$ & $(3\times ((2\times 6){:}2))\wr 2$ & $\mathrm{Fi}_{24}\wr 2$ \\
-$ 138$ & $(\mathcal E_{12}\wr 2)_{2\times 2}$ & $(3\times ((2\times 6){:}2)\times (\SL_2(7){:}2))_{\triangle}$ & $-$ & $V^{(1)}\sim_\F V^{(2)}$ & $-$ & $(6^2\times \Sym(3)^2).2^2$ & $(\mathrm{Fi}_{24}'\times \mathrm{Fi}_{24}').(2^2)$ \\
-$ 139$ & $(\mathcal E_{12}\wr 2)_{4}$ & $(3\times ((2\times 6){:}2)\times (\SL_2(7){:}2))_{\triangle}$ & $-$ & $V^{(1)}\sim_\F V^{(2)}$ & $-$ & $(6^2\times \Sym(3)^2).4$ & $(\mathrm{Fi}_{24}'\times \mathrm{Fi}_{24}').4$ \\
-$ 140$ & $\mathcal E_{13}\wr 2$ & $3\times \SDih(32)\times (\SL_2(7){:}2)$ & $-$ & $V^{(1)}\sim_\F V^{(2)}$ & $-$ & $(3\times \SDih(32))\wr 2$ & $-$ \\
-$ 141$ & $(\mathcal E_{13}\wr 2)_{2\times 2}$ & $(3\times \SDih(32)\times (\SL_2(7){:}2))_{\triangle}$ & $-$ & $V^{(1)}\sim_\F V^{(2)}$ & $-$ & $(3^2\times \Dih(16)^2).2^2$ & $-$ \\
-$ 142$ & $(\mathcal E_{13}\wr 2)_{4}$ & $(3\times \SDih(32)\times (\SL_2(7){:}2))_{\triangle}$ & $-$ & $V^{(1)}\sim_\F V^{(2)}$ & $-$ & $(3^2\times \Dih(16)^2).4$ & $-$ \\ \hline
-\end{tabular}
-\end{table}
-\end{landscape}
-}
 
 \subsection{\sgsec{7}{6}{302}}\label{7^6.302} This group is isomorphic to a Sylow $7$-subgroup of $L=\PSL_3(49)$, and the fusion systems are in bijection with the classes of subgroups of $\Out(L)\cong\Dih(12)$. They are realized by the subgroups of $\Aut(L)$ containing $L$. This agrees with \cite{Cle07}.
 
@@ -1503,7 +835,7 @@ $ 10$ & $\Gamma\mathrm L_2(49)$ & $E_1\sim_\F E_2$ & $3\times (3{:}(((16{:}\math
 
 \subsection{\sgsec{7}{6}{773}}\label{7^6.773} This group is isomorphic to a Sylow $7$-subgroup of $L=\PSL_4(7)$, and the fusion systems are in bijection with the classes of subgroups of $\Out(L)\cong 2\times 2$. They are realized by the subgroups of $\Aut(L)$ containing $L$.
 
-The essential subgroups $E_1$, $E_2$ and $E_3$ are the unipotent radicals of the three minimal parabolic subgroups containing $S$, in the order of the Dynkin diagram, with $E_2\cong 7^{1+4}_+$, and $E_1$ and $E_3$ of order $7^5$ with centre of order $49$. In the examples, $\delta$ is the diagonal automorphism of order $2$ and $\gamma$ the graph automorphism, the transpose-inverse map followed by conjugation with the antidiagonal matrix, so that $\Aut(L)=\PGL_4(7).\langle\gamma\rangle$.
+As in \cite[A.5.7]{PS21}, the essential subgroups $Q_1$, $Q_2$ and $Q_3$ are the unipotent radicals of the three minimal parabolic subgroups containing $S$, in the order of the Dynkin diagram, with $Q_2\cong 7^{1+4}_+$, and $Q_1$ and $Q_3$ of order $7^5$ with centre of order $49$. In the examples, $\delta$ is the diagonal automorphism of order $2$ and $\gamma$ the graph automorphism, the transpose-inverse map followed by conjugation with the antidiagonal matrix, so that $\Aut(L)=\PGL_4(7).\langle\gamma\rangle$.
 
 % ---- Table: SmallGroup(7^6,773)
 \placetable{%
@@ -1514,19 +846,19 @@ The essential subgroups $E_1$, $E_2$ and $E_3$ are the unipotent radicals of the
 \renewcommand{\arraystretch}{1.4}
 \begin{tabular}{|c|c|c|c|c|c|}
 \hline
-$\F$ & $\Out_\F(E_1)$ & $\Out_\F(E_2)$ & $\Out_\F(E_3)$ & $\Out_\F(S)$ & Example(s) \\ \hline
+$\F$ & $\Out_\F(Q_1)$ & $\Out_\F(Q_2)$ & $\Out_\F(Q_3)$ & $\Out_\F(S)$ & Example(s) \\ \hline
 $ 1$ & $3^2\times (\SL_2(7){:}2)$ & $3^2\times (\SL_2(7){:}2)$ & $3^2\times (\SL_2(7){:}2)$ & $3\times 6^2$ & $\PSL_4(7)$ \\
-$ 2$ & $3^2\times (\SL_2(7){:}2)$ & $3\times ((\SL_2(7){:}2){:}\Sym(3))$ & $E_1\sim_\F E_3$ & $3\times 6\times (3{:}4)$ & $\PSL_4(7).\langle\gamma\delta\rangle$ \\
-$ 3$ & $3^2\times (\SL_2(7){:}2)$ & $3\times \Sym(3)\times (\SL_2(7){:}2)$ & $E_1\sim_\F E_3$ & $6^2\times \Sym(3)$ & $\PSL_4(7).\langle\gamma\rangle$ \\
+$ 2$ & $3^2\times (\SL_2(7){:}2)$ & $3\times ((\SL_2(7){:}2){:}\Sym(3))$ & $Q_1\sim_\F Q_3$ & $3\times 6\times (3{:}4)$ & $\PSL_4(7).\langle\gamma\delta\rangle$ \\
+$ 3$ & $3^2\times (\SL_2(7){:}2)$ & $3\times \Sym(3)\times (\SL_2(7){:}2)$ & $Q_1\sim_\F Q_3$ & $6^2\times \Sym(3)$ & $\PSL_4(7).\langle\gamma\rangle$ \\
 $ 4$ & $3\times 6\times (\SL_2(7){:}2)$ & $3\times 6\times (\SL_2(7){:}2)$ & $3\times 6\times (\SL_2(7){:}2)$ & $6^3$ & $\PGL_4(7)$ \\
-$ 5$ & $3\times 6\times (\SL_2(7){:}2)$ & $3\times (3{:}((\SL_2(7)^{\;.}2){:}(2\times 2)))$ & $E_1\sim_\F E_3$ & $3\times 6\times ((2\times 6){:}2)$ & $\PGL_4(7).\langle\gamma\rangle$ \\ \hline
+$ 5$ & $3\times 6\times (\SL_2(7){:}2)$ & $3\times (3{:}((\SL_2(7)^{\;.}2){:}(2\times 2)))$ & $Q_1\sim_\F Q_3$ & $3\times 6\times ((2\times 6){:}2)$ & $\PGL_4(7).\langle\gamma\rangle$ \\ \hline
 \end{tabular}
 \end{table}
 }
 
 \subsection{\sgsec{7}{6}{780}}\label{7^6.780} This group is isomorphic to a Sylow $7$-subgroup of $L=\PSU_4(7)$, and the fusion systems are in bijection with the classes of subgroups of $\Out(L)\cong\Dih(8)$. They are realized by the subgroups of $\Aut(L)$ containing $L$.
 
-The essential subgroups $E_1\cong 7^{1+4}_+$ and $E_2\cong 7^4$ are the unipotent radicals of the stabilizers of an isotropic point and of a totally isotropic line of the natural module. An automizer of $E_2$ contains $\Omega_4^-(7)\cong\PSL_2(49)$, and as for $\PSL_2(9)\cong\Alt(6)$ in \cite{CCN+85} we write $\PSL_2(49).2_1=\mathrm{P\Sigma L}_2(49)$, $\PSL_2(49).2_2=\PGL_2(49)$ and $\PSL_2(49).2_3$ for the third extension, which is not split. In the examples, $\delta$ is the image of $\mathrm{diag}(a,1,1,a^{-7})$ for a generator $a$ of $\mathbb F_{49}^\times$, for the hermitian form with antidiagonal Gram matrix, which has order $4$ in $\Out(L)$, and $\varphi$ is the field automorphism, so that $L.\langle\delta\rangle=\mathrm{PGU}_4(7)$ and $\Out(L)=\langle\delta\rangle{:}\langle\varphi\rangle$.
+As in \cite[A.5.8]{PS21}, the essential subgroups are $Q\cong 7^4$ and $R\cong 7^{1+4}_+$, the unipotent radicals of the stabilizers of a totally isotropic line and of an isotropic point of the natural module. An automizer of $Q$ contains $\Omega_4^-(7)\cong\PSL_2(49)$, and as for $\PSL_2(9)\cong\Alt(6)$ in \cite{CCN+85} we write $\PSL_2(49).2_1=\mathrm{P\Sigma L}_2(49)$, $\PSL_2(49).2_2=\PGL_2(49)$ and $\PSL_2(49).2_3$ for the third extension, which is not split. In the examples, $\delta$ is the image of $\mathrm{diag}(a,1,1,a^{-7})$ for a generator $a$ of $\mathbb F_{49}^\times$, for the hermitian form with antidiagonal Gram matrix, which has order $4$ in $\Out(L)$, and $\varphi$ is the field automorphism, so that $L.\langle\delta\rangle=\mathrm{PGU}_4(7)$ and $\Out(L)=\langle\delta\rangle{:}\langle\varphi\rangle$.
 
 % ---- Table: SmallGroup(7^6,780)
 \placetable{%
@@ -1536,15 +868,15 @@ The essential subgroups $E_1\cong 7^{1+4}_+$ and $E_2\cong 7^4$ are the unipoten
 \renewcommand{\arraystretch}{1.4}
 \begin{tabular}{|c|c|c|c|c|}
 \hline
-$\F$ & $\Out_\F(E_1)$ & $\Out_\F(E_2)$ & $\Out_\F(S)$ & Example(s) \\ \hline
-$ 1$ & $3\times (\SL_2(7)^{\;.}4)$ & $3\times \PSL_2(49)$ & $3\times 24$ & $\PSU_4(7)$ \\
-$ 2$ & $3\times (((\SL_2(7)^{\;.}2){:}2){:}2)$ & $3\times\PSL_2(49).2_3$ & $3^2\times \mathrm Q_{16}$ & $\PSU_4(7).\langle\varphi\delta\rangle$ \\
-$ 3$ & $3\times (((2\times \SL_2(7)){:}2){:}2)$ & $3\times\PSL_2(49).2_1$ & $3^2\times \Dih(16)$ & $\PSU_4(7).\langle\varphi\rangle$ \\
-$ 4$ & $3\times ((\SL_2(7)^{\;.}2){:}4)$ & $6\times \PSL_2(49)$ & $6\times 24$ & $\PSU_4(7).\langle\delta^2\rangle$ \\
-$ 5$ & $3\times ((\SL_2(7)^{\;.}2){:}\Dih(8))$ & $6\times\PSL_2(49).2_1$ & $3\times 6\times \Dih(16)$ & $\PSU_4(7).\langle\delta^2,\varphi\rangle$ \\
-$ 6$ & $3\times ((\SL_2(7)^{\;.}2){:}\Dih(8))$ & $6\times\PSL_2(49).2_3$ & $3\times 6\times \mathrm Q_{16}$ & $\PSU_4(7).\langle\delta^2,\varphi\delta\rangle$ \\
-$ 7$ & $3\times ((\SL_2(7)^{\;.}2){:}8)$ & $3\times (\PSL_2(49){:}4)$ & $6\times 48$ & $\mathrm{PGU}_4(7)$ \\
-$ 8$ & $3\times ((\SL_2(7)^{\;.}2){:}\Dih(16))$ & $3\times ((\PSL_2(49){:}4){:}2)$ & $3\times 6\times \SDih(32)$ & $\mathrm{PGU}_4(7).\langle\varphi\rangle$ \\ \hline
+$\F$ & $\Out_\F(Q)$ & $\Out_\F(R)$ & $\Out_\F(S)$ & Example(s) \\ \hline
+$ 1$ & $3\times \PSL_2(49)$ & $3\times (\SL_2(7)^{\;.}4)$ & $3\times 24$ & $\PSU_4(7)$ \\
+$ 2$ & $3\times\PSL_2(49).2_3$ & $3\times (((\SL_2(7)^{\;.}2){:}2){:}2)$ & $3^2\times \mathrm Q_{16}$ & $\PSU_4(7).\langle\varphi\delta\rangle$ \\
+$ 3$ & $3\times\PSL_2(49).2_1$ & $3\times (((2\times \SL_2(7)){:}2){:}2)$ & $3^2\times \Dih(16)$ & $\PSU_4(7).\langle\varphi\rangle$ \\
+$ 4$ & $6\times \PSL_2(49)$ & $3\times ((\SL_2(7)^{\;.}2){:}4)$ & $6\times 24$ & $\PSU_4(7).\langle\delta^2\rangle$ \\
+$ 5$ & $6\times\PSL_2(49).2_1$ & $3\times ((\SL_2(7)^{\;.}2){:}\Dih(8))$ & $3\times 6\times \Dih(16)$ & $\PSU_4(7).\langle\delta^2,\varphi\rangle$ \\
+$ 6$ & $6\times\PSL_2(49).2_3$ & $3\times ((\SL_2(7)^{\;.}2){:}\Dih(8))$ & $3\times 6\times \mathrm Q_{16}$ & $\PSU_4(7).\langle\delta^2,\varphi\delta\rangle$ \\
+$ 7$ & $3\times (\PSL_2(49){:}4)$ & $3\times ((\SL_2(7)^{\;.}2){:}8)$ & $6\times 48$ & $\mathrm{PGU}_4(7)$ \\
+$ 8$ & $3\times ((\PSL_2(49){:}4){:}2)$ & $3\times ((\SL_2(7)^{\;.}2){:}\Dih(16))$ & $3\times 6\times \SDih(32)$ & $\mathrm{PGU}_4(7).\langle\varphi\rangle$ \\ \hline
 \end{tabular}
 \end{table}
 }
@@ -1558,7 +890,7 @@ The essential subgroups of the $79$ fusion systems are among $A$, the $V_i$ and 
 % ---- Table: SmallGroup(7^6,794), I
 \afterpage{%
 \begin{table}[H]
-\caption{Saturated fusion systems on $7^5{:}7$, a Sylow $7$-subgroup of $\PSL_7(q)$, $7\,\|\,q-1$, $|\Out_\F(S)|\le 12$}
+\caption{Saturated fusion systems on the group $B(7,6;0,0,0,0)$, $|\Out_\F(S)|\le 12$}
 \label{7^6.794t1}
 \fontsize{7}{8.5}\selectfont
 \setlength{\tabcolsep}{2pt}
@@ -1619,7 +951,7 @@ $ 48$ & $-$ & $-$ & $\SL_2(7)$ & $-$ & $-$ & $-$ & $-$ & $V_1\sim_\F V_6$ & $-$ 
 % ---- Table: SmallGroup(7^6,794), II
 \afterpage{%
 \begin{table}[H]
-\caption{Saturated fusion systems on $7^5{:}7$, a Sylow $7$-subgroup of $\PSL_7(q)$, $7\,\|\,q-1$, $|\Out_\F(S)|\ge 18$}
+\caption{Saturated fusion systems on the group $B(7,6;0,0,0,0)$, $|\Out_\F(S)|\ge 18$}
 \label{7^6.794t2}
 \fontsize{7}{8.5}\selectfont
 \setlength{\tabcolsep}{2pt}
@@ -1664,7 +996,6 @@ $ 79$ & $-$ & $-$ & $\SL_2(7)$ & $V_1\sim_\F V_2$ & $V_1\sim_\F V_3$ & $V_1\sim_
 }
 
 
-
 \begin{Prop}\label{p:794}
 Exactly four of the $79$ fusion systems on $S=\sg(7^6,794)$ are realizable: $\F(7^6,794,j)$ with $j\in\{2,29,50,69\}$, the fusion systems of $\PSL_7(8)$ and of its extensions $\PSL_7(8).2$, $\PSL_7(8).3$ and $\PSL_7(8).6$ by a graph automorphism, a field automorphism of order $3$, and both. The other $75$ fusion systems are exotic.
 \end{Prop}
@@ -1683,7 +1014,7 @@ Conversely, let $G$ realize $\F$ with $O_{7'}(G)=1$. By computation, $1$ and $S$
 
 \subsection{\sgsec{7}{6}{807}}\label{7^6.807} This group is isomorphic to a Sylow $7$-subgroup $S$ of $\Gee_2(7)$ and of the Monster $\mathrm M$. The fusion systems were classified in \cite{PS18}: $\F(7^6,807,25)$ and $\F(7^6,807,22)$ are those of $\Gee_2(7)$ and of the Monster, and the other $27$ are exotic.
 
-The essential subgroups are $E_1\cong 7^{1+4}_+$ and $E_2$, of order $7^5$ and class $3$ with centre of order $49$, the unipotent radicals of the two maximal parabolic subgroups of $\Gee_2(7)$ containing $S$, and pearls $V\cong 7^2$, which form six $S$-classes. The images of $E_1$ and $E_2$ in $S/\Phi(S)\cong 7^2$ are lines $\langle u\rangle$ and $\langle w\rangle$, and we write $V_k$, $k\in\mathbb Z/6$, for the $S$-class of pearls with image $\langle u+3^kw\rangle$. A maximal torus of $\Gee_2(7)$ acts on $S/\Phi(S)$ by all diagonal matrices with respect to $u$ and $w$, so that it permutes the classes $V_k$ by all translations $k\mapsto k+l$, and in each of the $29$ fusion systems $\Out_\F(S)$ acts on $S/\Phi(S)$ by diagonal matrices. For each fusion system we choose $u$ and $w$ such that the list of the indices of the essential pearls is lexicographically smallest.
+As in \cite{PS18} and \cite[A.5.26]{PS21}, $Q$ and $R$ are the unipotent radicals of the two maximal parabolic subgroups of $\Gee_2(7)$ containing $S$, with $Q\cong 7^{1+4}_+$ extraspecial and $R$ of order $7^5$ and class $3$ with centre of order $49$. The essential subgroups are among $Q$, $R$ and the pearls $V\cong 7^2$, which form six $S$-classes. The images of $Q$ and $R$ in $S/\Phi(S)\cong 7^2$ are lines $\langle u\rangle$ and $\langle w\rangle$, and we write $V_k$, $k\in\mathbb Z/6$, for the $S$-class of pearls with image $\langle u+3^kw\rangle$. A maximal torus of $\Gee_2(7)$ acts on $S/\Phi(S)$ by all diagonal matrices with respect to $u$ and $w$, so that it permutes the classes $V_k$ by all translations $k\mapsto k+l$, and in each of the $29$ fusion systems $\Out_\F(S)$ acts on $S/\Phi(S)$ by diagonal matrices. For each fusion system we choose $u$ and $w$ such that the list of the indices of the essential pearls is lexicographically smallest.
 
 % ---- Table: SmallGroup(7^6,807)
 \placetable{%
@@ -1695,7 +1026,7 @@ The essential subgroups are $E_1\cong 7^{1+4}_+$ and $E_2$, of order $7^5$ and c
 \renewcommand{\arraystretch}{1}
 \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|}
 \hline
-$\F$ & $\Out_\F(E_1)$ & $\Out_\F(E_2)$ & $\Out_\F(V_0)$ & $\Out_\F(V_1)$ & $\Out_\F(V_2)$ & $\Out_\F(V_3)$ & $\Out_\F(V_4)$ & $\Out_\F(V_5)$ & $\Out_\F(S)$ & Example(s) \\ \hline
+$\F$ & $\Out_\F(Q)$ & $\Out_\F(R)$ & $\Out_\F(V_0)$ & $\Out_\F(V_1)$ & $\Out_\F(V_2)$ & $\Out_\F(V_3)$ & $\Out_\F(V_4)$ & $\Out_\F(V_5)$ & $\Out_\F(S)$ & Example(s) \\ \hline
 $ 1$ & $-$ & $-$ & $\SL_2(7)$ & $\SL_2(7)$ & $\SL_2(7)$ & $\SL_2(7)$ & $\SL_2(7)$ & $\SL_2(7)$ & $6$ & $-$ \\
 $ 2$ & $-$ & $-$ & $\SL_2(7)$ & $\SL_2(7)$ & $\SL_2(7)$ & $\SL_2(7)$ & $\SL_2(7)$ & $-$ & $6$ & $-$ \\
 $ 3$ & $-$ & $-$ & $\SL_2(7)$ & $\SL_2(7)$ & $\SL_2(7)$ & $\SL_2(7)$ & $-$ & $-$ & $6$ & $-$ \\
