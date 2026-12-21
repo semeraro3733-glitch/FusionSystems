@@ -11,7 +11,7 @@ groups and 204 exotic.
 * `paper/paper.pdf` the paper (sources `paper/*.tex`, generated tables in
   `paper/tables/`, built with `pdflatex paper.tex` in `paper/`)
 * `addendum_v3/addendum_v3.pdf` the addendum to [PS] for the orders 3^8, 5^7
-  and 7^6 as a single self-contained file listing all fusion systems (20
+  and 7^6 as a single self-contained file describing all fusion systems (21
   December 2026; see `addendum_v3/README.md`); `addendum_v2/` is the shorter
   announcement, which also has the interim results for the order 3^9
 * `report.tex`     the working report kept during the computation (status
