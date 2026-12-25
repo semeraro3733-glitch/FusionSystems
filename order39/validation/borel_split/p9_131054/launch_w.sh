@@ -18,7 +18,9 @@ w[1-8]) j=${1#w} ;;
 esac
 a=$((38 + j)); b=$((a + 8 * ((1816 - a) / 8)))
 L="[ $a, $((a + 8)) .. $b ]"
-M=${MEM:-4500m}
+# Helper A's w3 at -o 6g (15:13:46-15:30:58 UTC) passed the setup with C's header and a peak RSS of 5.53 GB (the setup
+# needs about 5.3 GiB), so the default is 6g since 15:37 UTC.
+M=${MEM:-6g}
 # UTEST=0 runs the setup without the U-test attempt of stage2.g (FS39_USE_UTEST := false; w1 reached -o 4500m
 # in that attempt too, at 15:08:57 UTC); the Borel subgroups are found after the U-test, so the header shows whether the
 # list is the same as in C's run
