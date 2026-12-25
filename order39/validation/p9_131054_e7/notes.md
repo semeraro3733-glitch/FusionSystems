@@ -161,6 +161,12 @@ e7r4.g.
   * Result: 225 candidates, as in `../p9_89815/e7cands_v2.out`. The hyperplanes give 44 table
     candidates with 193 Levi candidates, and 21 table candidates with 115 complement classes and
     32 lifts.
+  * Without the check (labels only): the same counts, in 398 s. FS39_E7R4CandidateMatrices of
+    e7r4.g also gives 225.
+  * The multisets of [order, StructureDescription] are equal in both comparisons.
+  * 193 of the 225 groups are equal to groups of e7r4.g: all those of the hyperplane with c in
+    C_V(T). The other 32 lifts differ by the choice of the conjugating element in U.
+    `check89815b.g` checks that each of them is conjugate under C_GL(V)(T) to a lift of e7r4.g.
 * `cands.g` (`cands.out`), p9.131054: the candidates, the cache `cands_cache.g`, and two checks on
   every candidate:
   * it has an invariant line in C_E(T), or it is M11 × Q;
