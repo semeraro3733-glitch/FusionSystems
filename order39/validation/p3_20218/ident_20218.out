@@ -1,0 +1,124 @@
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+ripts/reduce.g:224
+    if IsBound( FS38_NO_A6_EXTRA ) and FS38_NO_A6_EXTRA = true then return; fi\
+;
+                                       ^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+ripts/layer_closures.g:100
+    if IsBound( FS39_LAYER_FLAGLIFT ) and FS39_LAYER_FLAGLIFT = true and IsBou\
+nd( FS39_FlagLift ) then
+                                          ^^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+ripts/layer_closures.g:101
+        cls := FS39_FlagLift( Mbar, R, nat, Kbars, tb );
+               ^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/scripts/r3a_rule.g:86
+        r := FS39_CheapPlain( S );
+             ^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/scripts/tables27.g:172
+    if ( not IsBound( FS39_USE_TRANSV32S ) or FS39_USE_TRANSV32S ) and FS39_Tr\
+ansvection32SectionExcluded( S, P ) then return []; fi;
+                                              ^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/scripts/tables27.g:175
+    if ( not IsBound( FS39_USE_QUADC9 ) or FS39_USE_QUADC9 ) and FS39_Quadrati\
+cC9Excluded( S, P ) then return []; fi;
+                                           ^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/stage2.g:126
+        if not IsBound( FS39_ProtoRecords ) or not IsList( FS39_ProtoRecords )\
+ then FS39_ProtoRecords := []; fi;
+                                                           ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/stage2.g:126
+        if not IsBound( FS39_ProtoRecords ) or not IsList( FS39_ProtoRecords )\
+ then FS39_ProtoRecords := []; fi;
+                                                                              \
+      ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/stage2.g:127
+        Add( FS39_ProtoRecords, r );
+             ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/stage2.g:345
+    FS39_PECRecord := []; FS39_ProtoRecord := fail; FS39_ProtoRecords := [];
+                                                    ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/stage2.g:361
+               and ForAny( FS39_PECRecord, x -> x.incomplete ) and IsList( FS3\
+9_ProtoRecords ) then
+                                                                           ^^^\
+^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/stage2.g:362
+                pr := First( Reversed( FS39_ProtoRecords ), r -> Length( r.aut\
+reps ) = Length( FS39_PECRecord ) and
+                                       ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/stage2.g:397
+            FS39_PECRecord := []; FS39_ProtoRecord := fail; FS39_ProtoRecords \
+:= [];
+                                                            ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/stage2.g:480
+    if IsBound( FS39_ProtoRecords ) and IsList( FS39_ProtoRecords ) then
+                                                ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/sc\
+ripts/stage2.g:481
+        FS39_ProtoRecord := First( Reversed( FS39_ProtoRecords ), r -> Length(\
+ r.autreps ) = Length( pec ) and
+                                             ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in validation/p3_20218/ident_20218.g:1\
+00
+    stored := List( FS39_SYSTEMS, r -> FS39_SystemFromData( S, r.data ) );
+                    ^^^^^^^^^^^^
+Syntax warning: Unbound global variable in validation/p3_20218/ident_20218.g:1\
+03
+    keys := List( FS39_SYSTEMS, r -> FSP_LineKey( r.desc ) );
+                  ^^^^^^^^^^^^
+p3.20218: 58 stored systems
+  direct factors: [ [ 27, 3 ], [ 729, 307 ] ]
+  systems on [ 27, 3 ]: 4, on [ 729, 307 ]: 10
+    [ 27, 3 ] #1: |Out_F(S)| = 4 (C2 x C2); essentials: 3^2 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; 3^2 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; |Gamma_3'| = 1
+    [ 27, 3 ] #2: |Out_F(S)| = 8 (D8); essentials: 3^2 [2 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; 3^2 [2 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; |Gamma_3'| = 1
+    [ 27, 3 ] #3: |Out_F(S)| = 8 (D8); essentials: 3^2 [2 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; |Gamma_3'| = 2
+    [ 27, 3 ] #4: |Out_F(S)| = 16 (QD16); essentials: 3^2 [4 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; |Gamma_3'| = 2
+    [ 729, 307 ] #1: |Out_F(S)| = 4 (C2 x C2); essentials: 3^5 (|Z|=9, cl 2, exp 3) #37 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; 3^5 (|Z|=9, cl 2, exp 3) #37 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; 3^5 (|Z|=3, cl 2, exp 3) #65 [1 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; |Gamma_3'| = 1
+    [ 729, 307 ] #2: |Out_F(S)| = 8 (C4 x C2); essentials: 3^5 (|Z|=9, cl 2, exp 3) #37 [2 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; 3^5 (|Z|=3, cl 2, exp 3) #65 [1 S-class(es), N:E=3, Out_F(E) = (((C4 x C2) : C2) : C3) : C2 of order 96]; |Gamma_3'| = 2
+    [ 729, 307 ] #3: |Out_F(S)| = 8 (C4 x C2); essentials: 3^5 (|Z|=9, cl 2, exp 3) #37 [2 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; 3^5 (|Z|=3, cl 2, exp 3) #65 [1 S-class(es), N:E=3, Out_F(E) = SL(2,5) : C2 of order 240]; |Gamma_3'| = 1
+    [ 729, 307 ] #4: |Out_F(S)| = 8 (C2 x C2 x C2); essentials: 3^5 (|Z|=9, cl 2, exp 3) #37 [1 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]; 3^5 (|Z|=9, cl 2, exp 3) #37 [1 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]; 3^5 (|Z|=3, cl 2, exp 3) #65 [1 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]; |Gamma_3'| = 2
+    [ 729, 307 ] #5: |Out_F(S)| = 8 (C2 x C2 x C2); essentials: 3^5 (|Z|=9, cl 2, exp 3) #37 [2 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; 3^5 (|Z|=3, cl 2, exp 3) #65 [1 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]; |Gamma_3'| = 2
+    [ 729, 307 ] #6: |Out_F(S)| = 8 (C2 x C2 x C2); essentials: 3^5 (|Z|=9, cl 2, exp 3) #37 [2 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; 3^5 (|Z|=3, cl 2, exp 3) #65 [1 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]; |Gamma_3'| = 2
+    [ 729, 307 ] #7: |Out_F(S)| = 8 (C2 x C2 x C2); essentials: 3^5 (|Z|=9, cl 2, exp 3) #37 [2 S-class(es), N:E=3, Out_F(E) = GL(2,3) of order 48]; 3^5 (|Z|=3, cl 2, exp 3) #65 [1 S-class(es), N:E=3, Out_F(E) = ((Q8 x Q8) : C3) : C2 of order 384]; |Gamma_3'| = 1
+    [ 729, 307 ] #8: |Out_F(S)| = 16 (C2 x D8); essentials: 3^5 (|Z|=9, cl 2, exp 3) #37 [2 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]; 3^5 (|Z|=3, cl 2, exp 3) #65 [1 S-class(es), N:E=3, Out_F(E) = ((((C4 x C2) : C2) : C3) : C2) : C2 of order 192]; |Gamma_3'| = 4
+    [ 729, 307 ] #9: |Out_F(S)| = 16 (C2 x D8); essentials: 3^5 (|Z|=9, cl 2, exp 3) #37 [2 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]; 3^5 (|Z|=3, cl 2, exp 3) #65 [1 S-class(es), N:E=3, Out_F(E) = SL(2,5) : (C2 x C2) of order 480]; |Gamma_3'| = 2
+    [ 729, 307 ] #10: |Out_F(S)| = 16 (C2 x D8); essentials: 3^5 (|Z|=9, cl 2, exp 3) #37 [2 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]; 3^5 (|Z|=3, cl 2, exp 3) #65 [1 S-class(es), N:E=3, Out_F(E) = (((Q8 x Q8) : C3) : C2) : C2 of order 768]; |Gamma_3'| = 2
+  product #1 x #1: stored [ 1 ]
+    (matched only with a different description: constructed [ "|Out_F(S)| = 32 (C4 x C2 x C2 x C2)", [ "3^8 (|Z|=27, cl 2, exp 3) [2 S-class(es), N:E=3, Out_F(E) = C2 x C2 x GL(2,3) of order 192]", "3^8 (|Z|=27, cl 3, exp 9) [1 S-class(es), N:E=3, Out_F(E) = C2 x C4 x GL(2,3) of order 384]", "3^8 (|Z|=27, cl 3, exp 9) [1 S-class(es), N:E=3, Out_F(E) = C2 x C4 x GL(2,3) of order 384]", "3^8 (|Z|=9, cl 2, exp 3) [1 S-class(es), N:E=3, Out_F(E) = C2 x C2 x ((((C4 x C2) : C2) : C3) : C2) of order 384]" ] ]; stored [ [ "|Out_F(S)| = 32 (C4 x C2 x C2 x C2)", [ "3^8 (|Z|=27, cl 2, exp 3) [2 S-class(es), N:E=3, Out_F(E) = C2 x C2 x GL(2,3) of order 192]", "3^8 (|Z|=27, cl 3, exp 9) [1 S-class(es), N:E=3, Out_F(E) = C2 x C4 x GL(2,3) of order 384]", "3^8 (|Z|=27, cl 3, exp 9) [1 S-class(es), N:E=3, Out_F(E) = C2 x C4 x GL(2,3) of order 384]", "3^8 (|Z|=9, cl 2, exp 3) [1 S-class(es), N:E=3, Out_F(E) = C2 x C2 x ((C2 . S4 = SL(2,3) . C2) : C2) of order 384]" ] ] ])
+  product #1 x #2: stored [ 12 ]
+  product #1 x #3: stored [ 13 ]
+  product #1 x #4: stored [ 3 ]
+  product #1 x #5: stored [ 10 ]
+  product #1 x #6: stored [ 9 ]
+  product #1 x #7: stored [ 11 ]
+    (matched only with a different description: constructed [ "|Out_F(S)| = 64 (C2 x C2 x C2 x D8)", [ "3^8 (|Z|=27, cl 2, exp 3) [2 S-class(es), N:E=3, Out_F(E) = C2 x C2 x C2 x GL(2,3) of order 384]", "3^8 (|Z|=27, cl 3, exp 9) [1 S-class(es), N:E=3, Out_F(E) = C2 x D8 x GL(2,3) of order 768]", "3^8 (|Z|=27, cl 3, exp 9) [1 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) x D8 of order 768]", "3^8 (|Z|=9, cl 2, exp 3) [1 S-class(es), N:E=3, Out_F(E) = C2 x C2 x (((((C4 x C2) : C2) : C3) : C2) : C2) of order 768]" ] ]; stored [ [ "|Out_F(S)| = 64 (C2 x C2 x C2 x D8)", [ "3^8 (|Z|=27, cl 2, exp 3) [2 S-class(es), N:E=3, Out_F(E) = C2 x C2 x C2 x GL(2,3) of order 384]", "3^8 (|Z|=27, cl 3, exp 9) [1 S-class(es), N:E=3, Out_F(E) = C2 x D8 x GL(2,3) of order 768]", "3^8 (|Z|=27, cl 3, exp 9) [1 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) x D8 of order 768]", "3^8 (|Z|=9, cl 2, exp 3) [1 S-class(es), N:E=3, Out_F(E) = C2 x C2 x ((C2 x GL(2,3)) : C2) of order 768]" ] ] ])
+  product #1 x #8: stored [ 31 ]
+  product #1 x #9: stored [ 32 ]
+  product #1 x #10: stored [ 33 ]
+  product #2 x #1: stored [ 7 ]
+    (matched only with a different description: constructed [ "|Out_F(S)| = 64 (C2 x C4 x D8)", [ "3^8 (|Z|=27, cl 2, exp 3) [2 S-class(es), N:E=3, Out_F(E) = D8 x GL(2,3) of order 384]", "3^8 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x C4 x GL(2,3) of order 384]", "3^8 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x C4 x GL(2,3) of order 384]", "3^8 (|Z|=9, cl 2, exp 3) [1 S-class(es), N:E=3, Out_F(E) = ((((C4 x C2) : C2) : C3) : C2) x D8 of order 768]" ] ]; stored [ [ "|Out_F(S)| = 64 (C2 x C4 x D8)", [ "3^8 (|Z|=27, cl 2, exp 3) [2 S-class(es), N:E=3, Out_F(E) = D8 x GL(2,3) of order 384]", "3^8 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x C4 x GL(2,3) of order 384]", "3^8 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x C4 x GL(2,3) of order 384]", "3^8 (|Z|=9, cl 2, exp 3) [1 S-class(es), N:E=3, Out_F(E) = (GL(2,3) : C2) x D8 of order 768]" ] ] ])
+  product #2 x #2: stored [ 35 ]
+  product #2 x #3: stored [ 36 ]
+  product #2 x #4: stored [ 29 ]
+  product #2 x #5: stored [ 21 ]
+  product #2 x #6: stored [ 20 ]
+  product #2 x #7: stored [ 22 ]
+    (matched only with a different description: constructed [ "|Out_F(S)| = 128 (C2 x D8 x D8)", [ "3^8 (|Z|=27, cl 2, exp 3) [2 S-class(es), N:E=3, Out_F(E) = C2 x D8 x GL(2,3) of order 768]", "3^8 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x D8 x GL(2,3) of order 768]", "3^8 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) x D8 of order 768]", "3^8 (|Z|=9, cl 2, exp 3) [1 S-class(es), N:E=3, Out_F(E) = ((GL(2,3) : C2) : C2) x D8 of order 1536]" ] ]; stored [ [ "|Out_F(S)| = 128 (C2 x D8 x D8)", [ "3^8 (|Z|=27, cl 2, exp 3) [2 S-class(es), N:E=3, Out_F(E) = C2 x D8 x GL(2,3) of order 768]", "3^8 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x D8 x GL(2,3) of order 768]", "3^8 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x D8 x GL(2,3) of order 768]", "3^8 (|Z|=9, cl 2, exp 3) [1 S-class(es), N:E=3, Out_F(E) = ((C2 x GL(2,3)) : C2) x D8 of order 1536]" ] ] ])
+  product #2 x #8: stored [ 46 ]
+    (matched only with a different description: constructed [ "|Out_F(S)| = 128 (C2 x D8 x D8)", [ "3^8 (|Z|=27, cl 2, exp 3) [2 S-class(es), N:E=3, Out_F(E) = C2 x D8 x GL(2,3) of order 768]", "3^8 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x D8 x GL(2,3) of order 768]", "3^8 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) x D8 of order 768]", "3^8 (|Z|=9, cl 2, exp 3) [1 S-class(es), N:E=3, Out_F(E) = order 3840 of order 3840]" ] ]; stored [ [ "|Out_F(S)| = 128 (C2 x D8 x D8)", [ "3^8 (|Z|=27, cl 2, exp 3) [2 S-class(es), N:E=3, Out_F(E) = C2 x D8 x GL(2,3) of order 768]", "3^8 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x D8 x GL(2,3) of order 768]", "3^8 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x D8 x GL(2,3) of order 768]", "3^8 (|Z|=9, cl 2, exp 3) [1 S-class(es), N:E=3, Out_F(E) = order 3840 of order 3840]" ] ] ])
+  product #2 x #9: stored [ 47 ]
+    (matched only with a different description: constructed [ "|Out_F(S)| = 128 (C2 x D8 x D8)", [ "3^8 (|Z|=27, cl 2, exp 3) [2 S-class(es), N:E=3, Out_F(E) = C2 x D8 x GL(2,3) of order 768]", "3^8 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x D8 x GL(2,3) of order 768]", "3^8 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) x D8 of order 768]", "3^8 (|Z|=9, cl 2, exp 3) [1 S-class(es), N:E=3, Out_F(E) = order 6144 of order 6144]" ] ]; stored [ [ "|Out_F(S)| = 128 (C2 x D8 x D8)", [ "3^8 (|Z|=27, cl 2, exp 3) [2 S-class(es), N:E=3, Out_F(E) = C2 x D8 x GL(2,3) of order 768]", "3^8 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x D8 x GL(2,3) of order 768]", "3^8 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x D8 x GL(2,3) of order 768]", "3^8 (|Z|=9, cl 2, exp 3) [1 S-class(es), N:E=3, Out_F(E) = order 6144 of order 6144]" ] ] ])
+  product #2 x #10: stored [ 48 ]
+  product #3 x #1: stored [ 8 ]
