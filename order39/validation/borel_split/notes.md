@@ -382,3 +382,26 @@ few of those with |Out_F(S)| = 4 take 13-23 minutes.
 Parts e2 (helper A, from 18:14:45 UTC) and e3 (helper B, from 18:14:30 UTC) run in trees at 7e37f81b. Part e4 goes
 to helper C when p9.131082 ends there.  The parts e5-e8 start as cores become free.  Each part's header and key
 file must be those of e1.
+
+## Setups at about 2 GB: `scripts/small_complements.g` (25 December 2026, 21:05 UTC)
+
+The setups of the parts of p9.131054 (e) and p9.131075 (v) peaked at 5.3-5.5 million kB (v1 of p9.131075 failed at
+-o 3500m and -o 4g).  Helper B found the step: ComplementClassesRepresentatives( N, C ) at the end of the package's
+FS_ComplementsThroughPPrimeCore, with N (order 9720) and C (order 81) on the 77760 points of Out(P).  B's file
+`scripts/small_complements.g` (sha256-16 e7b8ccc0c5820409) computes the same classes through a faithful action of N
+on a few of its orbits (720 points).  The argument and B's checks are in `validation/small_complements/notes.md`.
+With it, B's complete setups at -o 3500m peaked at 2003640 kB (p9.131054, with `e7hook.g`) and 2119892 kB
+(p9.131075), with the same headers, key files and B lines as before.
+
+* **Launchers:** `p9_131054/launch_ec.sh` (sha256-16 5005261c5b0d8bdf) and `p9_131075/launch_vc.sh` (8beb113dbeccd370)
+  are launch_e.sh and launch_v.sh with the file read after `run_part.g` and -o 3500m.  A part that started without
+  the file can go on from its checkpoint with the new launcher, since the header and the keys are the same:
+  FS39_PartRun checks both and stops with "#PART ERROR" otherwise.
+* **Here:**
+  * e5 started at 21:01:29 UTC with launch_ec.sh.
+  * e1 is restarted with launch_ec.sh right after its next E line (stopped by PID after a check of its last line), to
+    free about 3.4 GB.
+  * e6 starts when part y6 of p9.42162 ends, and v1 of p9.131075 when u1 of p9.131080 ends.  Each waits for at least
+    2.8 GB of free memory.
+* **Helpers:** e7 and e8, then v2-v8, as their cores become free.  Their parts e2-e4 are restarted with the file
+  after an E line where the memory is needed.

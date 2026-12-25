@@ -1,0 +1,90 @@
+21:01:29 launch_ec.sh e5: start, Borel subgroups [ 5, 13 .. 1813 ], -o 3500m, cache sha256 d1a5cba5bef11acd
+21:01:32 Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+21:01:32 ripts/reduce.g:224
+21:01:32     if IsBound( FS38_NO_A6_EXTRA ) and FS38_NO_A6_EXTRA = true then return; fi\
+21:01:32 ;
+21:01:32                                        ^^^^^^^^^^^^^^^^
+21:01:32 Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+21:01:32 ripts/layer_closures.g:100
+21:01:32     if IsBound( FS39_LAYER_FLAGLIFT ) and FS39_LAYER_FLAGLIFT = true and IsBou\
+21:01:32 nd( FS39_FlagLift ) then
+21:01:32                                           ^^^^^^^^^^^^^^^^^^^
+21:01:32 Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+21:01:32 ripts/layer_closures.g:101
+21:01:32         cls := FS39_FlagLift( Mbar, R, nat, Kbars, tb );
+21:01:32                ^^^^^^^^^^^^^
+21:01:32 Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+21:01:32 /order39/scripts/r3a_rule.g:86
+21:01:32         r := FS39_CheapPlain( S );
+21:01:32              ^^^^^^^^^^^^^^^
+21:01:32 Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+21:01:32 /order39/scripts/tables27.g:172
+21:01:32     if ( not IsBound( FS39_USE_TRANSV32S ) or FS39_USE_TRANSV32S ) and FS39_Tr\
+21:01:32 ansvection32SectionExcluded( S, P ) then return []; fi;
+21:01:32                                               ^^^^^^^^^^^^^^^^^^
+21:01:32 Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+21:01:32 /order39/scripts/tables27.g:175
+21:01:32     if ( not IsBound( FS39_USE_QUADC9 ) or FS39_USE_QUADC9 ) and FS39_Quadrati\
+21:01:32 cC9Excluded( S, P ) then return []; fi;
+21:01:32                                            ^^^^^^^^^^^^^^^
+21:01:32 Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+21:01:32 /gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:126
+21:01:32         if not IsBound( FS39_ProtoRecords ) or not IsList( FS39_ProtoRecords )\
+21:01:32  then FS39_ProtoRecords := []; fi;
+21:01:32                                                            ^^^^^^^^^^^^^^^^^
+21:01:32 Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+21:01:32 /gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:126
+21:01:32         if not IsBound( FS39_ProtoRecords ) or not IsList( FS39_ProtoRecords )\
+21:01:32  then FS39_ProtoRecords := []; fi;
+21:01:32                                                                               \
+21:01:32       ^^^^^^^^^^^^^^^^^
+21:01:32 Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+21:01:32 /gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:127
+21:01:32         Add( FS39_ProtoRecords, r );
+21:01:32              ^^^^^^^^^^^^^^^^^
+21:01:32 Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+21:01:32 /gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:345
+21:01:32     FS39_PECRecord := []; FS39_ProtoRecord := fail; FS39_ProtoRecords := [];
+21:01:32                                                     ^^^^^^^^^^^^^^^^^
+21:01:32 Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+21:01:32 /gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:361
+21:01:32                and ForAny( FS39_PECRecord, x -> x.incomplete ) and IsList( FS3\
+21:01:32 9_ProtoRecords ) then
+21:01:32                                                                            ^^^\
+21:01:32 ^^^^^^^^^^^^^^
+21:01:32 Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+21:01:32 /gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:362
+21:01:32                 pr := First( Reversed( FS39_ProtoRecords ), r -> Length( r.aut\
+21:01:32 reps ) = Length( FS39_PECRecord ) and
+21:01:32                                        ^^^^^^^^^^^^^^^^^
+21:01:32 Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+21:01:32 /gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:397
+21:01:32             FS39_PECRecord := []; FS39_ProtoRecord := fail; FS39_ProtoRecords \
+21:01:32 := [];
+21:01:32                                                             ^^^^^^^^^^^^^^^^^
+21:01:32 Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+21:01:32 /gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:480
+21:01:32     if IsBound( FS39_ProtoRecords ) and IsList( FS39_ProtoRecords ) then
+21:01:32                                                 ^^^^^^^^^^^^^^^^^
+21:01:32 Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+21:01:32 /gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:481
+21:01:32         FS39_ProtoRecord := First( Reversed( FS39_ProtoRecords ), r -> Length(\
+21:01:32  r.autreps ) = Length( pec ) and
+21:01:32                                              ^^^^^^^^^^^^^^^^^
+21:01:32 Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+21:01:32 /order39/validation/q425_trivial_borel/hypbound.g:126
+21:01:32                 out := OutputTextFile( FS39_HB_LOGFILE, true ); SetPrintFormat\
+21:01:32 tingStatus( out, false );
+21:01:32                                        ^^^^^^^^^^^^^^^
+21:01:32 Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+21:01:32 /order39/validation/q425_trivial_borel/hypbound2.g:181
+21:01:32                 out := OutputTextFile( FS39_HB_LOGFILE, true ); SetPrintFormat\
+21:01:32 tingStatus( out, false );
+21:01:32                                        ^^^^^^^^^^^^^^^
+21:01:32 #I wquot4.g read: FS_BorelCompatibleCandidates gives N_X(T) to the conjugates (FS39_WQ4_CHECK = 0)
+21:01:32 #I wquot5.g read: FS_BorelCompatibleCandidates with the conjugating elements from W/O_p(W) (FS39_WQ4_CHECK = 0, FS39_WQ5_CHECK = 0)
+21:01:32 #I stage2_wq.g: hypbound.g, hypbound2.g, hypbound3.g, wquot.g, wquot2.g, wquot3.g, maxenough_meets.g, wquot4.g and wquot5.g read
+21:01:32 #CODE p9.131054 51980740647770179884340358332023552
+21:01:32 #PART p9.131054 part e5: Borel subgroups [ 5, 13 .. 1813 ]
+21:01:46 #I  3 Aut(S)-classes and 5 S-classes of proto-essential subgroups (7093 ms)
+21:01:46 #I  3 Aut(S)-classes of proto-essential subgroups of orders [ 6561, 2187, 729 ] (8157 ms)
