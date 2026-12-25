@@ -102,8 +102,10 @@ These groups are Stage 1a survivors of units of this session, not of helper unit
   part x6 of p9.34830 (`validation/borel_split/notes.md`).  **p9.42464:** "p9.42464;0;4200770;" (sha256-16
   `e0e0bb8f9ab51695`, checked), finished 09:01:04 UTC (wall 4237 s, peak RSS 2.0 GB, 8 Borel subgroups, all with
   0 systems); held in `p9a_hold/a_results_0901.txt`, ingested at 09:02 UTC; A then started 34832 in that slot.
-  So 9 groups of these units are open: 34830 (parts), 34832, 42153, 42159, 42300, 42301 and 42465 at A, and p9.41326
-  and p9.42162 at C.
+  **p9.42301:** "p9.42301;0;4391443;" (sha256-16 `9598d6612f63332c`, checked), finished 09:08:00 UTC (wall 4413 s,
+  peak RSS 2.9 GB, 16 Borel subgroups, all with 0 systems); held in `p9a_hold/a_results_0908.txt`, ingested at
+  09:09 UTC; A then started 42465.  So 8 groups of these units are open: 34830 (parts), 34832, 42153, 42159, 42300
+  and 42465 at A, and p9.41326 and p9.42162 at C.
 
 ## Helper C: the 538 Stage 1a survivors of units 188-190 (IDs 128145-135430, parent 2187#9106), from 25 December 2026
 
