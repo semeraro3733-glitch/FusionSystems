@@ -38,6 +38,10 @@
 ##  basis Pcgs(P), and Aut_S(P) must agree.
 ##  To be read after scripts/stage2.g (it reads scripts/e7r4.g).
 ##
+##  25 December 2026, 17:22 UTC: U Abar is made from its generators with its
+##  known order instead of by ClosureGroup (about 8 times faster on the Levi
+##  candidates of p9.131054; validation/p9_131054_e7/notes.md).
+##
 if not IsBound( FS39_E7R4Block ) then Read( FS39_Path( "scripts/e7r4.g" ) ); fi;
 if not IsBound( FS39_USE_E7GEN ) then FS39_USE_E7GEN := false; fi;
 if not IsBound( FS39_E7GEN_VERBOSE ) then FS39_E7GEN_VERBOSE := false; fi;
@@ -167,7 +171,14 @@ FS39_E7GenHypMatrices := function( tgens, diag )
             fi;
             reps := List( aj, a -> Tpg^a );
             for Ag in levis do
-                OK := ClosureGroup( U, Group( Ag ) );
+                # U Abar from its generators, with its order |U| |Abar| (Abar is block diagonal, so it meets U trivially
+                # and normalizes it); ClosureGroup( U, Group( Ag ) ) took most of the time (25 December 2026: 14 of
+                # 15 s for a Levi candidate of order 23040 of p9.131054, 1.5-3 s for those of order 2880)
+                if not ForAll( Ag, m -> IsZero( m[7]{[ 1 .. 6 ]} ) and ForAll( [ 1 .. 6 ], i -> IsZero( m[i][7] ) ) ) then
+                    Error( "e7gen: a Levi candidate is not block diagonal" );
+                fi;
+                OK := Group( Concatenation( Ugens, Ag ) );
+                SetSize( OK, Size( U ) * Size( Group( Ag ) ) );
                 iso := IsomorphismPermGroup( OK );
                 OKp := Image( iso );
                 Up := Image( iso, U );

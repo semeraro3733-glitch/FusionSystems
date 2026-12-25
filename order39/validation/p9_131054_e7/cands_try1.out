@@ -1,0 +1,1111 @@
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+ripts/reduce.g:224
+    if IsBound( FS38_NO_A6_EXTRA ) and FS38_NO_A6_EXTRA = true then return; fi\
+;
+                                       ^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+ripts/layer_closures.g:100
+    if IsBound( FS39_LAYER_FLAGLIFT ) and FS39_LAYER_FLAGLIFT = true and IsBou\
+nd( FS39_FlagLift ) then
+                                          ^^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+ripts/layer_closures.g:101
+        cls := FS39_FlagLift( Mbar, R, nat, Kbars, tb );
+               ^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/scripts/r3a_rule.g:86
+        r := FS39_CheapPlain( S );
+             ^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/scripts/tables27.g:172
+    if ( not IsBound( FS39_USE_TRANSV32S ) or FS39_USE_TRANSV32S ) and FS39_Tr\
+ansvection32SectionExcluded( S, P ) then return []; fi;
+                                              ^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/scripts/tables27.g:175
+    if ( not IsBound( FS39_USE_QUADC9 ) or FS39_USE_QUADC9 ) and FS39_Quadrati\
+cC9Excluded( S, P ) then return []; fi;
+                                           ^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:126
+        if not IsBound( FS39_ProtoRecords ) or not IsList( FS39_ProtoRecords )\
+ then FS39_ProtoRecords := []; fi;
+                                                           ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:126
+        if not IsBound( FS39_ProtoRecords ) or not IsList( FS39_ProtoRecords )\
+ then FS39_ProtoRecords := []; fi;
+                                                                              \
+      ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:127
+        Add( FS39_ProtoRecords, r );
+             ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:345
+    FS39_PECRecord := []; FS39_ProtoRecord := fail; FS39_ProtoRecords := [];
+                                                    ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:361
+               and ForAny( FS39_PECRecord, x -> x.incomplete ) and IsList( FS3\
+9_ProtoRecords ) then
+                                                                           ^^^\
+^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:362
+                pr := First( Reversed( FS39_ProtoRecords ), r -> Length( r.aut\
+reps ) = Length( FS39_PECRecord ) and
+                                       ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:397
+            FS39_PECRecord := []; FS39_ProtoRecord := fail; FS39_ProtoRecords \
+:= [];
+                                                            ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:480
+    if IsBound( FS39_ProtoRecords ) and IsList( FS39_ProtoRecords ) then
+                                                ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:481
+        FS39_ProtoRecord := First( Reversed( FS39_ProtoRecords ), r -> Length(\
+ r.autreps ) = Length( pec ) and
+                                             ^^^^^^^^^^^^^^^^^
+#e7gen orbits of N(T) on the 40 hyperplanes containing [V, T]: [ 2, 2, 36 ], representatives [ [ 0, 0, 0, 1 ], [ 0, 0, 1, 0 ], [ 0, 1, 0, 0 ] ] (1802 ms)
+#e7gen hyperplane [ 0, 0, 0, 1 ] c in C_V(T): false, table candidates 0 (1845 ms)
+#e7gen hyperplane [ 0, 0, 1, 0 ] c in C_V(T): false, table candidates 238 (1889 ms)
+#e7gen   N_GL6(T) of order 3359232, transversal 4, 1631 Levi candidates (106405 ms)
+#e7gen   labels of the 4 transversal conjugates (109073 ms)
+#e7gen     Levi candidate of order 720: 1 complement classes (110734 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 360: 9 complement classes (111242 ms)
+#e7gen       lifts containing T: 4
+#e7gen     Levi candidate of order 1440: 1 complement classes (127095 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 720: 3 complement classes (141505 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 720: 3 complement classes (149896 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 1 complement classes (152252 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 720: 1 complement classes (154140 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 720: 9 complement classes (156232 ms)
+#e7gen       lifts containing T: 4
+#e7gen     Levi candidate of order 1440: 1 complement classes (157700 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 720: 3 complement classes (158320 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 720: 3 complement classes (159181 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 1440: 1 complement classes (160703 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 720: 1 complement classes (161496 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 720: 9 complement classes (162571 ms)
+#e7gen       lifts containing T: 4
+#e7gen     Levi candidate of order 1440: 1 complement classes (165282 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 720: 3 complement classes (166453 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 720: 3 complement classes (168346 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 1440: 1 complement classes (173420 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 720: 3 complement classes (177695 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 720: 3 complement classes (179770 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 1 complement classes (199164 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 720: 9 complement classes (212204 ms)
+#e7gen       lifts containing T: 4
+#e7gen     Levi candidate of order 720: 1 complement classes (220876 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 1 complement classes (224695 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 720: 9 complement classes (228044 ms)
+#e7gen       lifts containing T: 4
+#e7gen     Levi candidate of order 720: 1 complement classes (229921 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 1 complement classes (232104 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 720: 3 complement classes (233844 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 720: 3 complement classes (235305 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 1 complement classes (236920 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 720: 1 complement classes (238373 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 720: 9 complement classes (239725 ms)
+#e7gen       lifts containing T: 4
+#e7gen     Levi candidate of order 1440: 1 complement classes (242804 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 720: 3 complement classes (244439 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 720: 3 complement classes (245842 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 2880: 1 complement classes (252015 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 3 complement classes (257312 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 1440: 3 complement classes (262936 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 1440: 1 complement classes (266151 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 1 complement classes (268799 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (274077 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 1 complement classes (277563 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 9 complement classes (282083 ms)
+#e7gen       lifts containing T: 4
+#e7gen     Levi candidate of order 1440: 1 complement classes (284606 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 1 complement classes (286484 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (289308 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 1 complement classes (291262 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 3 complement classes (293577 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 3 complement classes (295647 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 1 complement classes (297356 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (299196 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 1 complement classes (300404 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 3 complement classes (301684 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 1440: 3 complement classes (303107 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 1440: 1 complement classes (304247 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (309051 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 3 complement classes (312889 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 3 complement classes (316699 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 1 complement classes (318907 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 1 complement classes (321284 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (323252 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 1 complement classes (324749 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 3 complement classes (326568 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 1440: 3 complement classes (328336 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 1440: 1 complement classes (329836 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (331745 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 1 complement classes (333243 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 1 complement classes (334353 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (335954 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 3 complement classes (337169 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 1440: 1 complement classes (338549 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 1 complement classes (339553 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 3 complement classes (340497 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 2880: 1 complement classes (344094 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 1 complement classes (346331 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 3 complement classes (348993 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 1 complement classes (351003 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 3 complement classes (352885 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (355005 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 1 complement classes (356269 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 1 complement classes (357707 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 3 complement classes (359405 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 1440: 3 complement classes (360654 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 2880: 1 complement classes (375647 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 3 complement classes (396176 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 1440: 3 complement classes (409776 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 1440: 1 complement classes (418706 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 1 complement classes (427358 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (429525 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 1 complement classes (430939 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 1 complement classes (432406 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 1 complement classes (433614 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 9 complement classes (435083 ms)
+#e7gen       lifts containing T: 4
+#e7gen     Levi candidate of order 2880: 1 complement classes (439266 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 1 complement classes (442217 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 3 complement classes (445305 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 3 complement classes (447191 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 1 complement classes (448945 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (452735 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 1 complement classes (455637 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 3 complement classes (458640 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 1 complement classes (460554 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 3 complement classes (462415 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (466282 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 3 complement classes (469643 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 1 complement classes (472775 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 1 complement classes (474736 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 3 complement classes (476550 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (490355 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 1 complement classes (503780 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 9 complement classes (517549 ms)
+#e7gen       lifts containing T: 4
+#e7gen     Levi candidate of order 1440: 1 complement classes (526434 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 1 complement classes (535203 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (548896 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 3 complement classes (562161 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 3 complement classes (575386 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 1 complement classes (584266 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 1 complement classes (593174 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (609629 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 9 complement classes (626418 ms)
+#e7gen       lifts containing T: 4
+#e7gen     Levi candidate of order 1440: 1 complement classes (644582 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 1 complement classes (660938 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 1 complement classes (672209 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (673932 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 1 complement classes (674912 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 1 complement classes (676578 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 3 complement classes (677879 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 1440: 3 complement classes (679069 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 2880: 1 complement classes (681119 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 1 complement classes (682145 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 1 complement classes (683942 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (685762 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 1 complement classes (686968 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 3 complement classes (688533 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 1440: 3 complement classes (690445 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 1440: 1 complement classes (692335 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (694014 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 1 complement classes (695303 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 1 complement classes (696662 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 3 complement classes (697952 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 1440: 3 complement classes (699308 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 2880: 1 complement classes (702081 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 9 complement classes (705167 ms)
+#e7gen       lifts containing T: 4
+#e7gen     Levi candidate of order 1440: 1 complement classes (707778 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (709149 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 3 complement classes (710157 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 3 complement classes (711089 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (712472 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 1 complement classes (714130 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 9 complement classes (716442 ms)
+#e7gen       lifts containing T: 4
+#e7gen     Levi candidate of order 2880: 1 complement classes (740046 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 1 complement classes (759881 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 9 complement classes (778434 ms)
+#e7gen       lifts containing T: 4
+#e7gen     Levi candidate of order 1440: 1 complement classes (794132 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 1 complement classes (808214 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (810797 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 1 complement classes (812388 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 1 complement classes (813855 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (816274 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 1 complement classes (817853 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 3 complement classes (819706 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 1440: 3 complement classes (821067 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 1440: 1 complement classes (822247 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (839136 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 1 complement classes (859735 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 3 complement classes (880583 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 1 complement classes (897546 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 3 complement classes (911068 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (937101 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 3 complement classes (962169 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 3 complement classes (986411 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 1 complement classes (998410 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 1 complement classes (1007851 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1009078 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 3 complement classes (1010023 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 1440: 3 complement classes (1011207 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 2880: 1 complement classes (1012336 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 1 complement classes (1013067 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 1 complement classes (1014063 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1017757 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 1 complement classes (1021737 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 3 complement classes (1027283 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 3 complement classes (1030442 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 1 complement classes (1032299 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1046784 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 3 complement classes (1067451 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 1440: 3 complement classes (1089010 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 1440: 1 complement classes (1103514 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 1 complement classes (1117366 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1123598 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 1 complement classes (1128682 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 3 complement classes (1134217 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 1 complement classes (1137941 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 1440: 3 complement classes (1140951 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 5760: 1 complement classes (1145287 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1148632 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1152593 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1155913 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1158618 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 5760: 1 complement classes (1178408 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1191651 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1205225 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1215331 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1224556 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 3 complement classes (1238289 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 2880: 3 complement classes (1252742 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 2880: 1 complement classes (1264323 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1274886 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 5760: 1 complement classes (1277909 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 3 complement classes (1280614 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 3 complement classes (1283349 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1286413 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1289090 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 5760: 1 complement classes (1290657 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1291943 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 3 complement classes (1293310 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1294620 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 3 complement classes (1296268 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 5760: 1 complement classes (1310861 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1323792 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1332447 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1341726 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1355505 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 5760: 1 complement classes (1358565 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1361327 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1364334 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1366284 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1367897 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 5760: 1 complement classes (1371130 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1373856 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1376778 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1379649 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1382249 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 5760: 1 complement classes (1383959 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 3 complement classes (1384949 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 3 complement classes (1385774 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 5760: 1 complement classes (1388469 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 9 complement classes (1390827 ms)
+#e7gen       lifts containing T: 4
+#e7gen     Levi candidate of order 2880: 1 complement classes (1395452 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 5760: 1 complement classes (1399293 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1401276 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1403120 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1404761 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 3 complement classes (1406463 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 2880: 1 complement classes (1408612 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1410749 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 3 complement classes (1412844 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 2880: 1 complement classes (1414817 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 5760: 1 complement classes (1416338 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1417550 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1418962 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 3 complement classes (1420277 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 2880: 3 complement classes (1422089 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 5760: 1 complement classes (1424893 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 3 complement classes (1427328 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 2880: 3 complement classes (1430060 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 2880: 1 complement classes (1432612 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1435013 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 5760: 1 complement classes (1449419 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1463006 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 3 complement classes (1477381 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 2880: 1 complement classes (1487588 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1498765 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1513636 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 3 complement classes (1527600 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 2880: 1 complement classes (1536906 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1546547 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 5760: 1 complement classes (1561620 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1582044 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 3 complement classes (1604121 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1617663 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 3 complement classes (1629117 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1642723 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1656369 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1667601 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1678479 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 5760: 1 complement classes (1679938 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1680859 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 3 complement classes (1682433 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 2880: 3 complement classes (1684317 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 2880: 1 complement classes (1685435 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 5760: 1 complement classes (1686727 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 3 complement classes (1687732 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 2880: 1 complement classes (1689105 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1690295 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 3 complement classes (1691331 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 5760: 1 complement classes (1694089 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1696175 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1698370 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1700402 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1702082 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 5760: 1 complement classes (1706746 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1710167 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1712437 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1714868 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1718517 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 5760: 1 complement classes (1720039 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1721086 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 3 complement classes (1722427 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1723693 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 3 complement classes (1724963 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 5760: 1 complement classes (1727599 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 3 complement classes (1730056 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 2880: 3 complement classes (1732556 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 2880: 1 complement classes (1735077 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1737385 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 5760: 1 complement classes (1738818 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1739899 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1741410 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 3 complement classes (1742684 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 2880: 3 complement classes (1743939 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 5760: 1 complement classes (1761250 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 3 complement classes (1777462 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1795422 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1805606 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1815970 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 3 complement classes (1832521 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1848421 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1863304 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1874345 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 5760: 1 complement classes (1879318 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1883115 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1887327 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1890334 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1892598 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 3 complement classes (1897212 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 2880: 3 complement classes (1902378 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 2880: 1 complement classes (1904938 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1907640 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 5760: 1 complement classes (1910515 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1913070 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 9 complement classes (1915906 ms)
+#e7gen       lifts containing T: 4
+#e7gen     Levi candidate of order 2880: 1 complement classes (1918654 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1921059 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 5760: 1 complement classes (1924204 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 3 complement classes (1926850 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 3 complement classes (1929482 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1932540 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1935433 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 5760: 1 complement classes (1936970 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1938260 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1939717 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 3 complement classes (1941433 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 2880: 3 complement classes (1942715 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 5760: 1 complement classes (1947555 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 9 complement classes (1951859 ms)
+#e7gen       lifts containing T: 4
+#e7gen     Levi candidate of order 2880: 1 complement classes (1956534 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1960620 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1964772 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 5760: 1 complement classes (1967998 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1970543 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 9 complement classes (1973475 ms)
+#e7gen       lifts containing T: 4
+#e7gen     Levi candidate of order 2880: 1 complement classes (1976174 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (1979013 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 5760: 1 complement classes (1995848 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2014551 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 3 complement classes (2030023 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2039728 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2049586 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 3 complement classes (2074130 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2095210 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2105821 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2115894 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 5760: 1 complement classes (2119351 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2122010 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2124796 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2126542 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2128186 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 5760: 1 complement classes (2130145 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2131370 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 3 complement classes (2133080 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 3 complement classes (2134765 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2136087 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 5760: 1 complement classes (2151474 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2165199 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2178728 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2194580 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2206604 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 5760: 1 complement classes (2208406 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2209410 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 3 complement classes (2211237 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 2880: 3 complement classes (2213097 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 2880: 1 complement classes (2214703 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 5760: 1 complement classes (2215874 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 3 complement classes (2216552 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 2880: 3 complement classes (2217771 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 5760: 1 complement classes (2219534 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2220614 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2221890 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2223320 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2224739 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 5760: 1 complement classes (2225883 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2226892 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 9 complement classes (2228108 ms)
+#e7gen       lifts containing T: 4
+#e7gen     Levi candidate of order 5760: 1 complement classes (2244500 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 9 complement classes (2259813 ms)
+#e7gen       lifts containing T: 4
+#e7gen     Levi candidate of order 2880: 1 complement classes (2275705 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2286540 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2297064 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 5760: 1 complement classes (2312575 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2326362 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 3 complement classes (2340623 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2351935 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 3 complement classes (2364063 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2377686 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2391281 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2402635 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2414186 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 5760: 1 complement classes (2428717 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2442693 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2456965 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2467917 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2479070 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 5760: 1 complement classes (2492405 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 3 complement classes (2505917 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 3 complement classes (2519546 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2529023 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2538453 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 5760: 1 complement classes (2542241 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2545246 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2548443 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2550458 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2552243 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 5760: 1 complement classes (2556846 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2560554 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2564110 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2566948 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2569053 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 3 complement classes (2573239 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2576975 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 3 complement classes (2580071 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2582769 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 5760: 1 complement classes (2599551 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 3 complement classes (2615415 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 2880: 1 complement classes (2630450 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2640704 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2651024 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 3 complement classes (2667994 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 2880: 1 complement classes (2683650 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2695239 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2705594 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 5760: 1 complement classes (2720113 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2733278 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2746770 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2758482 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2770403 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 5760: 1 complement classes (2773062 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2774269 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2776009 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2777586 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2779171 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 3 complement classes (2781555 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 2880: 1 complement classes (2783445 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 3 complement classes (2785561 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 2880: 1 complement classes (2787387 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 5760: 1 complement classes (2789200 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2790283 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2791457 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2792828 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2793929 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 5760: 1 complement classes (2796248 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2797855 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2799343 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2800834 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2802300 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 5760: 1 complement classes (2803959 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2805259 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2807143 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 9 complement classes (2808393 ms)
+#e7gen       lifts containing T: 4
+#e7gen     Levi candidate of order 2880: 1 complement classes (2810388 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 5760: 1 complement classes (2814070 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2817296 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 3 complement classes (2821165 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2823250 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 3 complement classes (2825600 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 5760: 1 complement classes (2829105 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2831947 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 3 complement classes (2835233 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 3 complement classes (2837311 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2839436 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 5760: 1 complement classes (2843088 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 3 complement classes (2846012 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2849398 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 3 complement classes (2851117 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2853380 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 5760: 1 complement classes (2867022 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2879760 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 9 complement classes (2893727 ms)
+#e7gen       lifts containing T: 4
+#e7gen     Levi candidate of order 2880: 1 complement classes (2903010 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2912487 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 5760: 1 complement classes (2915956 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2918705 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2921581 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2923337 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2925132 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 5760: 1 complement classes (2929197 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2933012 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2936464 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2939107 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 3 complement classes (2941551 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 3 complement classes (2945899 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2949866 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2952474 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (2955380 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 5760: 1 complement classes (2968545 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 3 complement classes (2981558 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 2880: 3 complement classes (2994761 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 2880: 1 complement classes (3003412 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (3011706 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 5760: 1 complement classes (3026224 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (3039911 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (3054718 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (3064082 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 1 complement classes (3073251 ms)
+#e7gen       lifts containing T: 0
+#e7gen     Levi candidate of order 2880: 3 complement classes (3087047 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 2880: 3 complement classes (3101000 ms)
+#e7gen       lifts containing T: 2
+#e7gen     Levi candidate of order 2880: 1 complement classes (3110525 ms)
+#e7gen       lifts containing T: 0

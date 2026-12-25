@@ -70,3 +70,7 @@ Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
         FS39_ProtoRecord := First( Reversed( FS39_ProtoRecords ), r -> Length(\
  r.autreps ) = Length( pec ) and
                                              ^^^^^^^^^^^^^^^^^
+#C |C_GL(V)(T)| = 944784
+#C not equal: 32 of the label lift, 32 of e7r4.g
+#C each conjugate under C(T) to one of e7r4.g: true, matches [ 1, 2, 4, 3, 6, 5, 8, 7, 9, 10, 11, 12, 13, 14, 15, 16, 18, 17, 20, 19, 22, 21, 24, 23, 25, 26, 28, 27, 30, 29, 32, 31 ], distinct true
+#DONE
