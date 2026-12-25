@@ -313,3 +313,12 @@ These groups are Stage 1a survivors of units of this session, not of helper unit
   - e3 at helper B from 18:14:30 UTC (worktree `/home/user/fse` at 7e37f81b);
   - e4 at helper C, started by a waiter when p9.131082 ends (about 20:15 UTC).
   The helpers checked the sha256-16 of e7gen.g, e7hook.g, launch_e.sh, run_part.g and the cache before the start.
+- **p9.133077** (helper C, message of 18:22 UTC): `p9.133077;0;830493;` (20 bytes, `dddbb3d9f544bb01`, checked;
+  `p9h_hold/c_results_1822.txt`, ingested at 18:41 UTC): 16 Borel subgroups, 0 systems, setup 752 s, VmHWM 860 MB
+  (its batch process had reached its 3600 s limit in the setup at about 15:10 UTC).  133156 joined C's queue as a
+  memory case (its batch reached the 3600 s limit in the setup at about 18:06 UTC).  C's waiter for part e4 of
+  p9.131054 is armed since 18:21:18 UTC (worktree `/home/user/fse4` at 7e37f81b, the five sha256-16 checked).
+- **p9.131054, setups of e2 and e3** (A at 18:35 UTC, B at 18:32 UTC): both "H 1816 642961271", the counts 3, 467 and
+  311, key file 62486 bytes `6582fb2445ce64df` (the same as e1, and for A also as its stopped part w3), RSS after the
+  setup 5470784 kB (e2) and 5478048 kB (e3); setups 1185232 ms (e2) and 1009788 ms (e3).  A's list of |Out_F(S)|
+  over the 1816 Borel subgroups: 1 once, 2 17 times, 4 87, 8 238, 16 420, 32 472, 64 370, 128 179, 256 31, 512 once.
