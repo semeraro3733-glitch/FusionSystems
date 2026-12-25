@@ -122,3 +122,6 @@ The largest RSS in the FLAG lines was 2436028 kB without the switch, against 152
 1065 s; the load on B's machine was not the same).  sha256-16 of B's files: checkpoint `1acb1df11f684dfd`
 (1619 bytes), log `de88c384f0fd6659` (3955 bytes), result line `78f40cd2ed1e6c77` (19 bytes), run output
 `c63ba9ff9f3dc9ef` (31173 bytes).
+Checked here (by 14:08 UTC): B sent the checkpoint and the log (gzip and base64); their sha256-16 are as above, the
+checkpoint equals that of the run with the switch once the times of the B lines are removed (135 lines; all B lines
+with 0 systems), and the two logs are equal once the times are removed.  Copies in `validation/p3_stage2/b21840off/`.
