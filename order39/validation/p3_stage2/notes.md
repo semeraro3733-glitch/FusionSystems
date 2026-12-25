@@ -233,6 +233,10 @@ The setup stalled in `RightTransversal( R, C )` of the flag lift (|R| = 3^21, |C
   1525644 kB; the class route was taken once (first class of order 6561, 18 s).  The files are in `b21840/` (sent by B
   compressed; sha256-16 checked here: checkpoint `ee5ccf6326f18be4`, log `c59ec217f569941f`, run output
   `74615ffae1cf2705`, result line `35e6d8d7013e61ae`).
-- **Provisional:** the result goes to `logs/` only when the check of FS39_OUTDATA_SMALLER2 passes
+- **Recorded (10:48 UTC):** the checks of FS39_OUTDATA_SMALLER2 passed (`validation/outdata_smaller2/notes.md`:
+  Stage 2 of the nine groups with systems and of ten groups with 0 systems with the switch on, the same results and
+  Info lines as without it; B's direct check of Out(P) in this group's setup).  So the result is in `logs/`
+  (`stage2_p3.21840_result.log`, `.log` and `_ckpt.txt`, copied from `b21840/`, checksums as above).
+- (Before the checks:) the result was to go to `logs/` only when the check of FS39_OUTDATA_SMALLER2 passed
   (`validation/outdata_smaller2/`).  B also tests the switch on this group directly (order of the image of Out(P) from
   the permutations, and Inn(P) mapped to 1), and can run the group without the switch (about 2.5 GB) when x3 or x4 ends.

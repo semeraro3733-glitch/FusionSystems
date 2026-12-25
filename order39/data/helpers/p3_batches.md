@@ -57,3 +57,10 @@ These groups are Stage 1a survivors of units of this session, not of helper unit
     The kernel killed GAP (rc 137, `Memory cgroup out of memory`) in the setup, at the automizer candidates of the
     second proto-essential subgroup of order 6561: every process of B's session is in one memory cgroup with a
     limit of 13.35 GiB, and GAP had 10.30 GiB of anonymous memory beside B's other runs.  Not run again at B.
+- p3.21840 (helper B, 25 December 2026): `run_wq_nou_maxc.g`, then `scripts/flaglift_class.g` (the lift through the
+  class of t under R, `validation/flag_closures/classroute_notes.md`), with FS39_OUTDATA_SMALLER2 := true, -o 1800m,
+  from scratch, 09:35:15-09:53:05 UTC: `p3.21840;0;1064710;` (0 systems, complete, 67 Borel subgroups).  B sent the
+  files compressed; their sha256-16 were checked here (checkpoint `ee5ccf6326f18be4`, log `c59ec217f569941f`, run output
+  `74615ffae1cf2705`, result line `35e6d8d7013e61ae`; `validation/p3_stage2/b21840/`).  Recorded at 10:48 UTC as
+  `logs/stage2_p3.21840_result.log` (with the log and checkpoint), after the checks of the switch passed
+  (`validation/outdata_smaller2/notes.md`).
