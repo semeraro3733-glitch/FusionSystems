@@ -222,3 +222,8 @@ container went away, and the automatic publication of 03:33 UTC took the two res
 Still open: p3.21759 and p3.21840 (no checkpoint anywhere).  From 25 December, p3.21840 goes to helper B with
 `run_wq_nou_maxc.g` at -o 10g (its silent setup may be the dedup stall that FS39_LAYER_DEDUP_ORIGIN removed for
 p3.5988), and p3.21759 runs here when this machine is free (its setup needed more than 10.3 GiB before that change).
+
+## p3.21840 with the lift through the class (25 December 2026)
+
+The setup stalled in `RightTransversal( R, C )` of the flag lift (|R| = 3^21, |C| = 3^11).  Helper B runs it from
+08:48:24 UTC with `scripts/flaglift_class.g` read after the driver (`validation/flag_closures/classroute_notes.md`).
