@@ -206,3 +206,8 @@
 08:42:57 #I  outdata_smaller.g: Out(P) through a representation of degree 731 instead of 2184 (|Out(P)| = 168490348424386560)
 08:42:57 #I  transvection.g: P = C9 x 3^5, Out_S(P) = 3^2 is quadratic on Omega_1(P)/Agemo_1(P) but not on P/Phi(P): no automizer candidate
 08:42:57 #I  proto-essential of order 2187: 0 classes of automizer candidates (438104 ms)
+08:43:12 #I  proto-essential of order 729: 311 classes of automizer candidates (452879 ms)
+08:43:14 #I  149 Borel subgroups, |Out_F(S)| in [ 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 64 ] (454575 ms)
+08:43:14 #PART H 149 3420009: 149 Borel subgroups; this part has 25 of them (5 already in its checkpoint)
+08:43:20 # hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 3, 2, 6561 ], [ 729, "not maxenough" ], [ 729, "not maxenough" ], [ 729, "not maxenough" ] ], |[S, K]| = 6561; H of order 19683 of 19683 (5672 ms)
+08:43:20 #I  Borel with |Out_F(S)| = 4: 4 B-classes of proto-essential subgroups of orders [ 6561, 729, 729, 729 ]
