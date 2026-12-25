@@ -88,3 +88,9 @@
 14:40:54 #PART p9.131054 part w1: Borel subgroups [ 39, 47 .. 1815 ]
 14:41:07 #I  3 Aut(S)-classes and 5 S-classes of proto-essential subgroups (6481 ms)
 14:41:07 #I  3 Aut(S)-classes of proto-essential subgroups of orders [ 6561, 2187, 729 ] (7481 ms)
+14:51:26 #I  outdata_smaller.g: Out(P) through a representation of degree 3240 instead of 6552 (|Out(P)| = 23803114844160)
+14:52:24 #I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(4,3) (layer_matrix.g, without Out(P)/O_3)
+14:53:46 Error, reached the pre-set memory limit
+14:53:46 (change it with the -o command line option)
+14:53:46 Error, reached the pre-set memory limit (setup of stage2.g, U-test attempt)
+14:53:46 launch_w.sh w1: GAP ended

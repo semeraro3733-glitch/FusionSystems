@@ -215,7 +215,10 @@ Its Borel loop is split in the same way:
 | y3-y5 | 93, ..., 147; 94, ..., 148; 95, ..., 149 | helper B: y3 from 13:45:59 UTC (on the core of x4; setup 506 s, RSS 1.72 GB,
 header H 149 3409703, key file sha256-16 7d7a8281d493b313 as y1 and y2; 2 of 10 at 14:28 UTC), y4 from 14:01:11 UTC (on
 the core of B's comparison run of p3.21840 without FS39_OUTDATA_SMALLER2, which ended at 14:00; setup 502 s, RSS
-1.73 GB, the same header and key file; at 94 at 14:28 UTC), y5 from 14:28:45 UTC (on the core of x3) |
+1.73 GB, the same header and key file; at 94 at 14:28 UTC), y5 from 14:28:45 UTC (on the core of x3; setup 531 s, RSS
+1.73 GB, the same header and key file).  B's memory at 14:38 UTC: y2-y5 6.92 GB in all, container 7.17 GB of 14.34 GB
+(B's guard acts above 12.84 GB); with the final run of p9.34830 on y2's core about 10.8 GB.  B's guard stops the y parts
+before the final run |
 | y6 | 96, 102, ..., 144 | here, when part y1 ends (about 17:15 UTC; from 13:25 UTC: the cores and memory freed by x1/x2 go to p9.131054 first, and C's part of 1-90 ends later than y6 even so) |
 
 y1's setup ended at 11:41:22 UTC (about 9 min, VmHWM 1688 MB): its header is "H 149 3409703", the same as C's, and its
