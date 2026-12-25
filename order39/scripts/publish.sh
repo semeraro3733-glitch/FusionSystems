@@ -34,6 +34,10 @@ if [ -f order39/logs/stage1b_done.txt ]; then
     [ -f "order39/data/stage1b/$fam.txt" ] && git add -f "order39/data/stage1b/$fam.txt"
   done
 fi
+# (25 December 2026) every Stage 1b file, also of the families still running: in the stop of 15-25 December the
+# git-ignored Stage 1b files of p9, p3, q425, q453, q469, q440 and q9302 were lost with the container
+# (scripts/lost15dec.py, data/stage1b/<fam>_lost15dec.txt)
+for f in order39/data/stage1b/*.txt; do [ -f "$f" ] && git add -f "$f"; done
 mkdir -p order39/logs/snapshot
 for f in campaign3.log campaign3_done.txt family_runs.txt stage1a_done.txt stage1b_done.txt stage2_done.txt stage2_unfinished.txt stage2_resumed.txt stage2_pc2fibre_killed.txt stage2_utest_only.txt stage2_reseed.txt follow_done.txt; do
   [ -f "order39/logs/$f" ] && cp "order39/logs/$f" order39/logs/snapshot/

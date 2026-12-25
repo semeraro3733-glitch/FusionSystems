@@ -207,3 +207,18 @@ the old dedup is used.  p9.34830 and p9.30807 do not reach this branch (their la
 - Lane w3 runs p3.5988 again from 02:26:17 UTC with the installed files: `list_l5.txt` (5988), `RUNG=run_wq.g MEM=6g
   TL=43200 sh validation/p3_stage2/queue2.sh validation/p3_stage2/list_l5.txt w3` (`queue_w3.log`, `run_5988.out`).
   `scripts/stage2_wq.g` reads wquot4.g and wquot5.g since 02:25 UTC as well (`validation/wquot/notes.md`).
+
+## Results before the stop of 15-25 December, and the two open groups (25 December)
+
+All sessions stopped at about 02:36 UTC on 15 December (weekly usage limit); the processes here ran on until the
+container went away, and the automatic publication of 03:33 UTC took the two results that had ended:
+
+- p3.20218 (lane w4, `list_r1.txt`): 58 systems, `p3.20218;58;21175085;...` (1400 Borel subgroups; ended 03:02:21
+  UTC, `queue_w4.log`; systems in `data/systems/p3.20218.g`).  S = SmallGroup(729,307) x 3^{1+2}_+; the systems are
+  to be identified (products and diagonals, as for r6c3.52310).
+- p3.5988 (lane w3, `list_l5.txt`, with FS39_LAYER_DEDUP_ORIGIN): 0 systems, complete, `p3.5988;0;3630269;` (746
+  Borel subgroups; ended 03:28:44 UTC, `queue_w3.log`).
+
+Still open: p3.21759 and p3.21840 (no checkpoint anywhere).  From 25 December, p3.21840 goes to helper B with
+`run_wq_nou_maxc.g` at -o 10g (its silent setup may be the dedup stall that FS39_LAYER_DEDUP_ORIGIN removed for
+p3.5988), and p3.21759 runs here when this machine is free (its setup needed more than 10.3 GiB before that change).
