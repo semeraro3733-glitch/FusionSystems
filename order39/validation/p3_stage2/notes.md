@@ -240,6 +240,8 @@ The setup stalled in `RightTransversal( R, C )` of the flag lift (|R| = 3^21, |C
 - (Before the checks:) the result was to go to `logs/` only when the check of FS39_OUTDATA_SMALLER2 passed
   (`validation/outdata_smaller2/`).  B also tests the switch on this group directly (order of the image of Out(P) from
   the permutations, and Inn(P) mapped to 1), and can run the group without the switch (about 2.5 GB) when x3 or x4 ends.
+- B's run without the switch (13:45:59-14:00 UTC): `p3.21840;0;884200;`, the same H line and the same checkpoint
+  apart from the times (`validation/outdata_smaller2/notes.md`, section 4).
 
 ## p3.21759 with the lift through the class and FS39_OUTDATA_SMALLER2 (25 December 2026)
 
