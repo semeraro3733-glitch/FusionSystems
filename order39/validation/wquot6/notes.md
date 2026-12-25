@@ -1,6 +1,8 @@
 # `validation/q425_trivial_borel/wquot6.g` (helper B, 25 December 2026): under validation
 
-**Status (22:50 UTC, 25 Dec):** reviewed here, checks running; **not used for any result yet**.
+**Status (23:50 UTC, 25 Dec):** accepted for the open p9 groups (reviewed here; all checks below agree).  Helper B's
+comparison runs on groups with recorded systems (test_wq6m.g and 14 further groups) continue; a difference there
+would withdraw the acceptance and the results computed with wquot6.g would be recomputed.
 
 **Files.**
 * `validation/q425_trivial_borel/make_wquot6.py` (14784 bytes, sha256-16 `dd2711909bbee9d2`, helper B) writes
@@ -48,15 +50,45 @@ wquot5.g when W is not soluble, |Wbar| > 100000, or T is not a normal Sylow p-su
 **Checks so far.**
 * Helper B's full test t6u of p9.131080 (small_complements.g and wquot6.g; all 238 Borel subgroups, 777 s against
   about 45000 s for the old code):
-  * header "H 238 9152939", key file 3a4d27b647c1101e, 0 systems, not INCOMPLETE;
+  * header "H 238 9152939" (as in part u1 and helper C's run), 0 systems, not INCOMPLETE;
   * checkpoint 6388 bytes, `a2dd6fb4c6645e8a`, in `data/helpers/wq6_hold/b_t6u_ckpt_131080.txt`;
   * its B lines agree here with all 42 of part u1 and all 25 of helper C's run (|Out_F(S)|, type, systems,
     incomplete); at B they also agree with B's parts u4, u4b and u4c.
 * B's run with FS39_WQ6_CHECK on the second class of order 729 of Borel subgroup 33 of p9.131080: all 311 candidates
   skipped by step 1 went through the function of wquot5.g, which gave nothing for each.  Step 2 alone gave wquot5.g's
   list for all 311.
-* Running here: `check_e.sh c1` (from 22:26:53 UTC) runs p9.131054 with `e7hook.g`, small_complements.g and
-  wquot6.g with FS39_WQ6_CHECK = 10^6, on Borel subgroups 49 and 209, which part e1 ran with the old code (1105 and
-  1850 s).
-* Running at B: t6v (all 746 of p9.131075), t6e (all 1816 of p9.131054), the nine groups of test_wq5.g, and 14
-  finished groups with recorded systems, all with every check on.
+* Here, `check_e.sh c1` (22:26:53-23:43:25 UTC): p9.131054 with `e7hook.g`, small_complements.g and wquot6.g with
+  FS39_WQ6_CHECK = 10^6, on Borel subgroups 49 and 209, which part e1 ran with the old code.
+  * The lines are e1's (|Out_F(S)|, type, systems, incomplete): `B 49 4 4 0 0` (1229 s, e1 1105 s) and
+    `B 209 8 8 0 0` (2455 s, e1 1850 s).  The checks make the run slower than the old code.
+  * Statistics: step 1 was set up 5 times (no failure of (i)-(iii)) and skipped 1555 candidates.  All 1555 went
+    through the function of wquot5.g, which found nothing for any of them.  Step 2 was not reached.
+* Helper B's full test t6v of p9.131075 (all 746 Borel subgroups, Borel loop 2031 s):
+  * header "H 746 100303718", key file c2ae1a61103217e6 (at B), 0 systems, not INCOMPLETE;
+  * checkpoint 21143 bytes, `16f7816ef7bca8fb`, in `data/helpers/wq6_hold/b_t6v_ckpt_131075.txt`;
+  * all 93 lines of helper C's run agree here; at B also the 12 lines of B's low-memory test.
+  * The counters of wquot6.g were those of t6u: step 1 tested 67445 candidates and skipped 62524; step 2 had the
+    other 4921 and skipped all of them (no fallback, 97 orbits).
+* Helper B's t6e (all 1816 Borel subgroups of p9.131054): at 22:59 UTC, 901 done, 0 systems, all 85 reference
+  lines of parts e1, e3, e5, e6 and the low-memory test agree.
+* The nine groups of test_wq5.g at B, with FS39_WQ4/5/6_CHECK = 10^9: the recorded number of systems for all nine.
+  * The descriptions are the recorded ones for seven.  r4c5.23638 and p9.118932 show the two known printing
+    differences of the wq4 and wq5 runs.
+  * The new steps were used only in r2c8.3.  Step 1 skipped 6 of 9 candidates, all checked; step 2 kept 2
+    subgroups for 3 candidates, and the 3 lists were checked equal.
+* test_wq6m.g at B (7081 bytes, `973a4da08ce0364c`, from 22:55 UTC) wraps FS_BorelCompatibleCandidates.  For every
+  call with a plain list of at most 100 candidates, it compares the complete results of wquot5.g and wquot6.g
+  (candidates and their order).  It compares the call itself, and the same class with maxenough set to false (the
+  branch that wquot6.g changes).  It runs on the 23 groups with recorded systems that took under 2000 s.
+  * First group r2c8.3: 7 systems as recorded.  24 calls compared, 11 of them with candidates (15 candidates), all
+    equal.
+  * r4c5.23620 and r4c5.23622 (14 further groups, checks of test_wq5.g): 10 systems each, as recorded.
+
+**Use (from 23:50 UTC, 25 Dec).**
+* `validation/wquot6/run_whole.sh FAM ID CODE`: a normal Stage 2 run (FS39_RunStage2 through
+  `validation/borel_split/final.g`, with its checkpoint) with small_complements.g and wquot6.g.
+* `validation/borel_split/final_x.sh`: final.sh with more files (EXTRA) read after run_part.g.
+* p9.131080 and p9.131075: final runs here from B's whole checkpoints.  These were joined with the old-code lines by
+  merge_ckpt.py: for 131080, part u1 (47 lines) and helper C's 25 lines, with u1's key file; for 131075, helper
+  C's 93 lines.  The joined files are `validation/wquot6/p9_131080/joined.txt` and `validation/wquot6/p9_131075/joined.txt`.
+* The other open p9 groups go to run_whole.sh, split between this session and the helpers.
