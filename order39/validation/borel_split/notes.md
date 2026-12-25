@@ -248,3 +248,19 @@ subgroups, 372 s in all), so the cost is the time of single Borel subgroups in t
   header check covers this.
 - **Checks:** each part checkpoint must have C's header, and its key file the keys of C's B lines for 1-38; at the
   end merge_ckpt.py --keys joins C's checkpoint and the part checkpoints, and a last normal run writes the result.
+
+## Use for p9.131075 (25 December 2026)
+
+p9.131075 (parent 2187#9106; 3'-part of |Aut(S)| 128) is another of the 13 survivors of helper C's rerun of units
+188-190.  It has 746 Borel subgroups.  C's run in a p9h batch process (stopped by the 3600 s limit of that process)
+has Borel subgroups 1-93 in its checkpoint (header "H 746 100303718"; setup 662 s; |Out_F(S)| 1, 2 and 4; all with
+0 systems; 2034118 ms in all, of which Borel subgroups 47, 65 and 72 took 787, 598 and 584 s, the others less than
+60 s; copy in `data/helpers/p9h_hold/c_ckpts_1255.txt`).  C holds it for this session since 13:06 UTC.
+
+- **Parts v1-v8** (`p9_131075/launch_v.sh`, -o 3500m, timeout 72 h; sha256-16 393f30497f6fa747) take 94-746,
+  interleaved by 8: part vj has 93 + j, 101 + j, ... (81 or 82 Borel subgroups; the union is exactly 94-746,
+  checked).  Code: the line of p9.131075 in data/groups/p9.txt (sha256-16 with its newline e9595a339d157824).
+- **Placement:** after the parts of p9.131054 that have started, as cores free up here and at the helpers; the times
+  of the first parts of p9.131054 for |Out_F(S)| of 8 and more decide the order.
+- **Checks and end:** as for p9.131054 (header, keys of 1-93 against C's B lines, merge_ckpt.py --keys, last normal
+  run).
