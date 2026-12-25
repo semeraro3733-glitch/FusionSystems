@@ -227,3 +227,12 @@ p3.5988), and p3.21759 runs here when this machine is free (its setup needed mor
 
 The setup stalled in `RightTransversal( R, C )` of the flag lift (|R| = 3^21, |C| = 3^11).  Helper B runs it from
 08:48:24 UTC with `scripts/flaglift_class.g` read after the driver (`validation/flag_closures/classroute_notes.md`).
+- That run stopped at 08:58:38 UTC at its limit of 1800 MB, in the setup before the flag lift (Out(P) of degree 118098).
+- Second start, 09:35:15 UTC: the same with `FS39_OUTDATA_SMALLER2 := true` (Out(P) moved to degree 39366).  Finished at
+  09:53:05 UTC: **0 systems, complete, all 67 Borel subgroups** (`p3.21840;0;1064710;`), setup 935 s, largest RSS seen
+  1525644 kB; the class route was taken once (first class of order 6561, 18 s).  The files are in `b21840/` (sent by B
+  compressed; sha256-16 checked here: checkpoint `ee5ccf6326f18be4`, log `c59ec217f569941f`, run output
+  `74615ffae1cf2705`, result line `35e6d8d7013e61ae`).
+- **Provisional:** the result goes to `logs/` only when the check of FS39_OUTDATA_SMALLER2 passes
+  (`validation/outdata_smaller2/`).  B also tests the switch on this group directly (order of the image of Out(P) from
+  the permutations, and Inn(P) mapped to 1), and can run the group without the switch (about 2.5 GB) when x3 or x4 ends.
