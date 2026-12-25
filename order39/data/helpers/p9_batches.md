@@ -244,3 +244,16 @@ These groups are Stage 1a survivors of units of this session, not of helper unit
   `1745905bf9202624`, checked) is in `p9h_hold/c_ckpt_131080_1318.txt`; launch_u.sh now takes 26-238.  VmRSS of
   C's batch process after the setup of 131080: 1725 MB (-o 4g, not reached).  No times yet for Borel subgroups of
   131055 with |Out_F(S)| of 8 or more; C sends them from its run.
+- **Stage 1b lines, block 6** (C's message of 14:28 UTC, gzip/base64): 76 lines, IDs 131501-132898 (17 survive, 59
+  reject, 0 errors), 19693 bytes, sha256-16 `7f9b160962112014` (checked after decoding; all among the 538, rebuilt
+  here with `validation/c3gen/mk_p9h.py`, unit file `9ef4492f7672c159` as at C; none already here; copy
+  `p9h_hold/c_stage1b_1428.txt`): lines 348-423 of `data/stage1b/p9.txt`, so 423 of the 538 lines are here (147
+  survive, 276 reject).  C's state at 14:28 UTC: 131083 at E 20 of 27, 42162 at E 43, x5 at B 19 of 23.
+- **Results ingested** at 14:53 UTC with `scripts/ingest_raw_results.py`: `p9h_hold/c_results_1428.txt` (16 lines,
+  300 bytes, `ae8b03569bafb648`, C's message of 14:28 UTC) and `p9h_hold/c_results_1447.txt` (p9.132898, C's message
+  of 14:49 UTC, `1e84961ef3aa36c4`), all with k = 0, none INCOMPLETE; they are the 17 survivors of block 6.
+  p9.132898 ("H 5 2458", setup 660446 ms, VmRSS 2290 MB, |Out_F(S)| 1, 2, 4 occurring 1, 3, 1 times) was flagged as
+  slow at 14:43 UTC and finished in its batch at 14:47:55 UTC (1174328 ms, the longest Stage 2 of a finished group of
+  the range); p9.132896 took 740106 ms.  So 132 groups of the range are done at C, all with k = 0.  C's Stage 1b is
+  at 424 of 538 (worker 2 alone; worker 1 on 131083, E 21 of 27); C's no-limit queue: 131081, 131084, 131079,
+  131076, 131078, 128146, 131056, 131055, 131057, 131077.
