@@ -210,7 +210,8 @@ Its Borel loop is split in the same way:
 |---|---|---|
 | y1 | 91, 97, ..., 145 | here, from 11:32:19 UTC (the core and memory of the second-seed run of p3.20218, stopped at 11:32:11 UTC; it resumes later from its checkpoint) |
 | y2 | 92, 98, ..., 146 | helper B, from 11:37:13 UTC on its idle core; 4 of 10 at 13:47 UTC (92-110, 25-27 min each), 0 systems |
-| y3-y5 | 93, ..., 147; 94, ..., 148; 95, ..., 149 | helper B: y3 from 13:45:59 UTC (on the core of x4), y4 when x3 ends,
+| y3-y5 | 93, ..., 147; 94, ..., 148; 95, ..., 149 | helper B: y3 from 13:45:59 UTC (on the core of x4; setup 506 s, RSS 1.72 GB,
+header H 149 3409703, key file sha256-16 7d7a8281d493b313 as y1 and y2), y4 when x3 ends,
 y5 when B's comparison run of p3.21840 (without FS39_OUTDATA_SMALLER2, started 13:45:59 UTC) ends |
 | y6 | 96, 102, ..., 144 | here, when part y1 ends (about 17:15 UTC; from 13:25 UTC: the cores and memory freed by x1/x2 go to p9.131054 first, and C's part of 1-90 ends later than y6 even so) |
 
