@@ -164,7 +164,7 @@ The other 147 Borel subgroups are interleaved over six parts (`p9_34830/launch_x
 |---|---|---|
 | m1w | 134, 135 | done (15 December), 0 systems |
 | r1 | 112, 113 | done (15 December, helper B), 0 systems; checkpoint rebuilt by B from its messages (`p9_34830/stage2_p9.34830_partr1_ckpt.txt`, 76 bytes, sha256-16 93a60a272f67f62d; key file that of m1) |
-| x1, x2 | 25 each | here, from 07:37 UTC on 25 December; at 11:20 UTC 17 of 25 each, all with 0 systems (left: x1 103, 109, ..., 147; x2 104, 110, ..., 148); at 14:37 UTC x1 24 of 25 (147 running since 13:57 UTC) and x2 24 of 25 (148 left; 142 took 2330379 ms), all with 0 systems.  **x1 ended at 14:40:19 UTC: 25 of 25, 0 systems** ("#PART p9.34830 part x1: 0 systems in its Borel subgroups, incomplete false, 22079476 ms"; checkpoint 51 lines, sha256-16 79a0db4dda9f36b7; 147 took 2399340 ms); x2 in 148 (4 B-classes of proto-essential subgroups, orders 6561, 729, 729, 729) since 14:22:37 UTC |
+| x1, x2 | 25 each | here, from 07:37 UTC on 25 December; at 11:20 UTC 17 of 25 each, all with 0 systems (left: x1 103, 109, ..., 147; x2 104, 110, ..., 148); at 14:37 UTC x1 24 of 25 (147 running since 13:57 UTC) and x2 24 of 25 (148 left; 142 took 2330379 ms), all with 0 systems.  **x1 ended at 14:40:19 UTC: 25 of 25, 0 systems** ("#PART p9.34830 part x1: 0 systems in its Borel subgroups, incomplete false, 22079476 ms"; checkpoint 51 lines, sha256-16 79a0db4dda9f36b7; 147 took 2399340 ms); **x2 ended at 15:16:32 UTC: 25 of 25, 0 systems** ("#PART p9.34830 part x2: 0 systems in its Borel subgroups, incomplete false, 24598077 ms (this run 23281674 ms)"; checkpoint 51 lines, 721 bytes, sha256-16 5c61abaae4358efa, header "H 149 3420009"; 148, with |Out_F(S)| 32 and 4 B-classes of proto-essential subgroups of orders 6561, 729, 729, 729, took 3145352 ms); its core went to part u1 of p9.131080 at 15:17 UTC |
 | x3, x4 | 25, 24 | helper B, from 07:45:09 UTC (x4 includes 112, as a check of r1); setups ended about 07:54, key files 65ee3b819c21aae0; at 08:40 UTC x3 had 12 Borels done (3, 9, ..., 69) and x4 8 (4, 10, ..., 46); at 09:36 UTC x3 had 15 of 25 (to 87) and x4 11 of 24 (to 64); at 10:19 UTC x3 had 17 of 25 (to 99) and x4 15 of 24 (to 88), all with 0 systems, key files unchanged.  **x4 ended at 13:45 UTC: 24 of 24, 0 systems** ("#PART p9.34830 part x4: 0 systems
 in its Borel subgroups, incomplete false"; checkpoint 49 lines, sha256-16 b9d375b7dd26abfe, rebuilt here from B's
 messages and checked, `p9_34830/stage2_p9.34830_partx4_ckpt.txt`).  **x3 ended at 14:28 UTC: 25 of 25, 0
@@ -252,8 +252,16 @@ subgroups, 372 s in all), so the cost is the time of single Borel subgroups in t
   memory limit (setup of stage2.g, U-test attempt)" after FS38_LayerClosures (Out(P) through a representation of
   degree 3240 instead of 6552); its output is kept as `run_w1_try1.out` and `stage2_p9.131054_partw1_try1.log`.  C's
   batch run had passed the setup under -o 4g, so the default of launch_w.sh is 4500m since 14:57 UTC (sha256-16
-  b6731852188d3b10), and w1 runs again from 14:56:40 UTC with -o 4500m.  Helper A was told at 14:57 UTC to start w3
-  with MEM=4500m.
+  b6731852188d3b10), and w1 ran again from 14:56:40 UTC with -o 4500m.  It stopped in the same way at 15:08:57 UTC
+  (`run_w1_try2.out`), about 1.5 min after the FS38_LayerClosures line.  A third run without the U-test attempt
+  (UTEST=0 in launch_w.sh, that is FS39_USE_UTEST := false; 15:12:00-15:24:38 UTC, `run_w1_try3.out`) reached
+  -o 4500m as well, so the memory goes to the setup itself, not to the U-test.  Part u1 of p9.131080, with the same
+  Out(P) of degree 3240 and the same FS38_LayerClosures line, passed this point with 1.8 GB; the 3'-part of
+  |Aut(S)| is 512 for p9.131054 and 128 for p9.131080.  So w1 runs with C's settings and -o 8g from 15:24:58 UTC,
+  with its memory sampled every 20 s, to find the size of the setup.  Helper A holds w3 (message of 15:12 UTC).
+  The container of this session restarted at about 15:31 UTC, with this run still in its setup (RSS 408 MB at
+  15:30:40 UTC; `run_w1_try4.out`); w1 started again at 15:32:05 UTC with -o 8g.  Parts u1 of p9.131080 and y1 of
+  p9.42162 were started again at the same time and resume from their checkpoints.
 - **Placement:** w1 here when the first of the parts x1/x2 of p9.34830 ends (alone: the other x part still holds about
   5 GB, and the memory of the session must stay below 13.35 GiB), w2 when the second
   ends (about 15:30 UTC; waiting script `after_x12g.sh` in the scratch directory, from 13:25 UTC); the others as cores
@@ -301,5 +309,10 @@ checked, copy in `data/helpers/p9h_hold/c_ckpt_131080_1318.txt`; its first 31 li
   before any part started.)  Memory: C's batch process had VmRSS 1725 MB after the setup (in Borel 16).  Code: the line of p9.131080 in data/groups/p9.txt (sha256-16 with its newline ba58118635c7535e).
 - **Placement:** with the parts of p9.131054 and p9.131075, as cores free up here and at the helpers (helper B from
   about 18:00 UTC).
+- **u1 here from 15:16:56 UTC** (started by `slot2.sh` of `after_x12g.sh` on the core of part x2 of p9.34830, in place
+  of part w2 of p9.131054, whose setup needs more than -o 4500m); RSS 1.8 GB at 15:24 UTC, past the
+  FS38_LayerClosures line, Borel subgroups with |Out_F(S)| = 4 from 15:22:55 UTC.  Checked at 15:27 UTC: its header is
+  C's "H 238 9152939", and the keys of 1-25 in its keys file (238 lines, sha256-16 3a4d27b647c1101e) are those of C's
+  B lines.
 - **Checks and end:** as for p9.131054 (header, keys of 1-25 against C's B lines, merge_ckpt.py --keys, last normal
   run).

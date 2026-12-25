@@ -37,3 +37,15 @@ lines and to record the reasons.  A group that survives now would have to go to 
 
 Test on p3.1 and p3.14: both rejected (e34.g and a characteristic subgroup of order 9), 11 s for both, peak
 216 MB.  The first 40 groups: all rejected (32 by e34.g, 8 by pattern32.g), about 2.2 s per group.
+
+**p3 finished** at 15:03:21 UTC (25 December): 3436 lines, all reject, for exactly the 3436 groups inferred as
+rejected (3113 by e34.g, 323 by pattern32.g, 0 otherwise).  They are in `data/stage1b/p3.txt` (sha256-16
+3e409984b2da597b, a copy of `p3_stage1b_redo.txt`), which `scripts/progress.py` reads in place of the inferred
+lines; the counts of the family do not change.
+
+## q440 (from 25 December 2026, 15:04 UTC)
+
+Finished at 15:33:19 UTC: 493 lines, all reject, for exactly the 493 groups inferred as rejected (388 by e34.g, 105 by
+pattern32.g, 0 otherwise); in `data/stage1b/q440.txt` (sha256-16 b6271c5ca5ea1ee1).  The container of this
+session restarted at about 15:31 UTC; run_all.sh was started again at 15:32 UTC (with nice 19 and oom_score_adj
+1000 set by hand on its processes) and resumed q440 at line 469.  q469 from 15:33:19 UTC.
