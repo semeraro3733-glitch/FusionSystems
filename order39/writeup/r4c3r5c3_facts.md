@@ -421,6 +421,29 @@ limit) for a few groups of the families p9 and p3.  They are decided here as fol
     type J3 + J3 and the GL_6(3) table has no candidate; on the 4 of the second orbit (type J3 + J2 + J1) the table
     has 21 candidates, 83 Levi candidates, and none of them lifts to a group containing T ("lifts containing T: 0"
     each); "#E 0 candidates (446577 ms)" (`validation/p9_89799/notes.md`).
+* Lemma (automizers of a class 3^7 with dim C_E(T) = 4) (`validation/p9_131054_e7/notes.md`; `scripts/e7gen.g`).
+  For p9.131054 (parent 2187#9106): E = 3^7 elementary abelian, normal in S, T = Aut_S(E) = 3^2, every t in T# of type
+  J3 + J2 + 2 J1, dim C_E(T) = 4, |Aut(S)|_{3'} = 2^9.  The package gives E no candidates ("too large for the
+  enumeration", |GL_7(3)|), and the U-test for incomplete classes fails; so the earlier runs (C's Borel subgroups 1-38,
+  parts w1-w3) could only end INCOMPLETE and were stopped on 25 December.  Lemma: "V = GF(3)^7, T <= GL(V) elementary
+  abelian of order 9 with rank(t - 1) <= 3 for t in T# and dim C_V(T) = 4; A <= GL(V) with T as a Sylow 3-subgroup, a
+  strongly 3-embedded subgroup, O_3(A) = 1, and A/K a 2-group for K = O^{3'}(A).  Then (L) A leaves a line in C_V(T)
+  invariant, or (M) V = V0 + M' with dim V0 = 2, K = M11 on the 5-dimensional M', and A = K x Q with Q a 2-group
+  irreducible on V0."  (K perfect with one non-trivial composition factor M, by part 4 of
+  `validation/incomplete_r6c3/README.md`; V/C_V(K) = M in each of the cases A6, SL(2,9), M11; A/K is a 2-group since
+  |Aut(S)|_{3'} = 2^9 and N_A(T) extends to S.)
+  * Enumeration (`scripts/e7gen.g`): (L) by duality, the hyperplanes of V* containing [V*, T] (40, in N(T)-orbits
+    [2, 2, 36]) with the GL_6(3) table and a lift of each Levi candidate by complement classes, matched by a
+    cohomology label; (M) from the GL_5(3) table row with M11 subgroups (18 2-subgroups Q).  On p9.89815 the line
+    method gives the same 225 candidates as `scripts/e7r4.g` up to conjugation under C(T) (`check89815b.out`,
+    `check89815c.out`).
+  * p9.131054 (`validation/p9_131054_e7/cands.out`, 25 December, ended 17:51 UTC): 467 candidates (449 of kind (L),
+    18 of kind (M)); orders 360·2^a (a = 0..6) and 7920·2^b (b = 0..5); cache `cands_cache.g` (sha256-16
+    d1a5cba5bef11acd).  A first run, stopped after 517 of the 1631 Levi candidates, gave the same numbers of
+    complement classes and lifts for each of them (`cands_try1.out`).
+  * The Borel loop of p9.131054 (1816 Borel subgroups, "H 1816 642961271") runs again in parts e1-e8
+    (`validation/borel_split/p9_131054/launch_e.sh`): setup "proto-essential of order 2187: 467 classes of
+    automizer candidates" (e1, 25 December 18:11 UTC). [Result to be added.]
 * Hyperfocal bound for every Borel subgroup (section 3.5; `scripts/hypbound2.g`): p9.30641 (helper A's handover,
   memory limit at 8 GB and at 7 GB in the Borel subgroup with |Out_F(S)| = 1): "H of order 6561 of 19683 (10069 ms):
   hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped" (`validation/p9_30641/stage2_hb2.log`).
