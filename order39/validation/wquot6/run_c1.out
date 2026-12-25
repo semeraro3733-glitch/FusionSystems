@@ -1,0 +1,103 @@
+22:26:53 check_e.sh c1: start, Borel subgroups [ 49, 209 ]
+22:26:56 Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+22:26:56 ripts/reduce.g:224
+22:26:56     if IsBound( FS38_NO_A6_EXTRA ) and FS38_NO_A6_EXTRA = true then return; fi\
+22:26:56 ;
+22:26:56                                        ^^^^^^^^^^^^^^^^
+22:26:56 Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+22:26:56 ripts/layer_closures.g:100
+22:26:56     if IsBound( FS39_LAYER_FLAGLIFT ) and FS39_LAYER_FLAGLIFT = true and IsBou\
+22:26:56 nd( FS39_FlagLift ) then
+22:26:56                                           ^^^^^^^^^^^^^^^^^^^
+22:26:56 Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+22:26:56 ripts/layer_closures.g:101
+22:26:56         cls := FS39_FlagLift( Mbar, R, nat, Kbars, tb );
+22:26:56                ^^^^^^^^^^^^^
+22:26:56 Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+22:26:56 /order39/scripts/r3a_rule.g:86
+22:26:56         r := FS39_CheapPlain( S );
+22:26:56              ^^^^^^^^^^^^^^^
+22:26:56 Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+22:26:56 /order39/scripts/tables27.g:172
+22:26:56     if ( not IsBound( FS39_USE_TRANSV32S ) or FS39_USE_TRANSV32S ) and FS39_Tr\
+22:26:56 ansvection32SectionExcluded( S, P ) then return []; fi;
+22:26:56                                               ^^^^^^^^^^^^^^^^^^
+22:26:56 Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+22:26:56 /order39/scripts/tables27.g:175
+22:26:56     if ( not IsBound( FS39_USE_QUADC9 ) or FS39_USE_QUADC9 ) and FS39_Quadrati\
+22:26:56 cC9Excluded( S, P ) then return []; fi;
+22:26:56                                            ^^^^^^^^^^^^^^^
+22:26:56 Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+22:26:56 /gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:126
+22:26:56         if not IsBound( FS39_ProtoRecords ) or not IsList( FS39_ProtoRecords )\
+22:26:56  then FS39_ProtoRecords := []; fi;
+22:26:56                                                            ^^^^^^^^^^^^^^^^^
+22:26:56 Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+22:26:56 /gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:126
+22:26:56         if not IsBound( FS39_ProtoRecords ) or not IsList( FS39_ProtoRecords )\
+22:26:56  then FS39_ProtoRecords := []; fi;
+22:26:56                                                                               \
+22:26:56       ^^^^^^^^^^^^^^^^^
+22:26:56 Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+22:26:56 /gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:127
+22:26:56         Add( FS39_ProtoRecords, r );
+22:26:56              ^^^^^^^^^^^^^^^^^
+22:26:56 Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+22:26:56 /gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:345
+22:26:56     FS39_PECRecord := []; FS39_ProtoRecord := fail; FS39_ProtoRecords := [];
+22:26:56                                                     ^^^^^^^^^^^^^^^^^
+22:26:56 Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+22:26:56 /gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:361
+22:26:56                and ForAny( FS39_PECRecord, x -> x.incomplete ) and IsList( FS3\
+22:26:56 9_ProtoRecords ) then
+22:26:56                                                                            ^^^\
+22:26:56 ^^^^^^^^^^^^^^
+22:26:56 Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+22:26:56 /gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:362
+22:26:56                 pr := First( Reversed( FS39_ProtoRecords ), r -> Length( r.aut\
+22:26:56 reps ) = Length( FS39_PECRecord ) and
+22:26:56                                        ^^^^^^^^^^^^^^^^^
+22:26:56 Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+22:26:56 /gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:397
+22:26:56             FS39_PECRecord := []; FS39_ProtoRecord := fail; FS39_ProtoRecords \
+22:26:56 := [];
+22:26:56                                                             ^^^^^^^^^^^^^^^^^
+22:26:56 Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+22:26:56 /gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:480
+22:26:56     if IsBound( FS39_ProtoRecords ) and IsList( FS39_ProtoRecords ) then
+22:26:56                                                 ^^^^^^^^^^^^^^^^^
+22:26:56 Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+22:26:56 /gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:481
+22:26:56         FS39_ProtoRecord := First( Reversed( FS39_ProtoRecords ), r -> Length(\
+22:26:56  r.autreps ) = Length( pec ) and
+22:26:56                                              ^^^^^^^^^^^^^^^^^
+22:26:56 Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+22:26:56 /order39/validation/q425_trivial_borel/hypbound.g:126
+22:26:56                 out := OutputTextFile( FS39_HB_LOGFILE, true ); SetPrintFormat\
+22:26:56 tingStatus( out, false );
+22:26:56                                        ^^^^^^^^^^^^^^^
+22:26:56 Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+22:26:56 /order39/validation/q425_trivial_borel/hypbound2.g:181
+22:26:56                 out := OutputTextFile( FS39_HB_LOGFILE, true ); SetPrintFormat\
+22:26:56 tingStatus( out, false );
+22:26:56                                        ^^^^^^^^^^^^^^^
+22:26:56 #I wquot4.g read: FS_BorelCompatibleCandidates gives N_X(T) to the conjugates (FS39_WQ4_CHECK = 0)
+22:26:56 #I wquot5.g read: FS_BorelCompatibleCandidates with the conjugating elements from W/O_p(W) (FS39_WQ4_CHECK = 0, FS39_WQ5_CHECK = 0)
+22:26:56 #I stage2_wq.g: hypbound.g, hypbound2.g, hypbound3.g, wquot.g, wquot2.g, wquot3.g, maxenough_meets.g, wquot4.g and wquot5.g read
+22:26:56 #I wquot6.g read: FS_BorelCompatibleCandidates with the two steps before the subgroups of N_A(T) (FS39_WQ6_CHECK = 1000000)
+22:26:56 #CODE p9.131054 51980740647770179884340358332023552
+22:26:56 #PART p9.131054 part c1: Borel subgroups [ 49, 209 ]
+22:27:17 #I  3 Aut(S)-classes and 5 S-classes of proto-essential subgroups (11989 ms)
+22:27:17 #I  3 Aut(S)-classes of proto-essential subgroups of orders [ 6561, 2187, 729 ] (13116 ms)
+22:37:39 #I  outdata_smaller.g: Out(P) through a representation of degree 3240 instead of 6552 (|Out(P)| = 23803114844160)
+22:38:39 #I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(4,3) (layer_matrix.g, without Out(P)/O_3)
+22:39:21 #I  small_complements.g: 1 classes of complements of C (order 81) in N (order 9720) through 720 of the 77760 points (694 ms)
+22:39:23 #I  FS39_FlagClosures: |Out(P)| = 23803114844160, |O_3| = 43046721, layers of dimensions [ 2, 4 ], |Out(P)/O_3| = 552960: 3 closures of Out(P)/O_3 of orders [ 3, 24, 120 ], 3 closures of Out(P) (43140 ms)
+22:39:23 #I  proto-essential of order 6561: 3 classes of automizer candidates (733316 ms)
+22:40:14 #I  E = 3^7 normal with Aut_S(E) = 3^2, ranks <= 3, dim C_E(T) = 4, |Aut(S)|_3' a power of 2: 467 automizer candidates through the invariant lines in C_E(T) and M11 x Q (e7gen.g, 25521 ms)
+22:40:53 #I  proto-essential of order 2187: 467 classes of automizer candidates (822162 ms)
+22:41:09 #I  proto-essential of order 729: 311 classes of automizer candidates (838574 ms)
+22:41:30 #I  1816 Borel subgroups, |Out_F(S)| in [ 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 512 ] (858890 ms)
+22:41:31 #PART H 1816 642961271: 1816 Borel subgroups; this part has 2 of them (0 already in its checkpoint)
+22:41:37 # hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 3, 2, 6561 ], [ 2187, "not closures" ], [ 729, "not maxenough" ], [ 729, "not maxenough" ], [ 729, "not maxenough" ] ], |[S, K]| = 19683; H of order 19683 of 19683 (5864 ms)
+22:41:37 #I  Borel with |Out_F(S)| = 4: 4 B-classes of proto-essential subgroups of orders [ 6561, 2187, 729, 729 ]
