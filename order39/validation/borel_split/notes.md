@@ -244,7 +244,8 @@ subgroups, 372 s in all), so the cost is the time of single Borel subgroups in t
   and at the helpers.  The first parts show the times for the larger orders of Out_F(S); the number of parts in use
   is chosen from them.
 - **w3 at helper A** from about 14:50 UTC, on the core that part x6 of p9.34830 frees (message of 13:20 UTC).  A's
-  tree (at d5b8ac77) has the same run_part.g and stamp.py; A copies launch_w.sh (sha256-16 138b0ec03164c037) and
+  tree (a git archive of 682ef1cf; between it and af4e5219 nothing read by Stage 2 changed, A checked) has the same
+  run_part.g and stamp.py; A has copied launch_w.sh (sha256-16 138b0ec03164c037, A's message of 13:22 UTC) and
   sends the #PART and H lines, the setup time and RSS, the sha256-16 of its keys file (compared with that of w1
   here) and then its B lines.  data/aut/p9.txt has no line for 131054, so each run computes Aut(S) with autpgrp; the
   header check covers this.
