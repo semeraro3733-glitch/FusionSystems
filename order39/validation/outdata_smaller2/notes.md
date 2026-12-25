@@ -70,4 +70,38 @@ random seed 1 and the production stack (scripts/stage2.g, then scripts/stage2_wq
 afresh from the permutations alone: q maps the generators of Inn(P) to 1, and the image of the model has order
 |model|/|Inn(P)| = |Mbar|.  `compare2.py` compares the results and the Info lines that do not depend on the
 representation of Out(P) (B-classes, classes of automizer candidates, automizer assignments, systems tested), without
-their times.  Started at 10:26 UTC (on, then off; -o 3g each).  Results: below when done.
+their times.  The runs: `test2_on` 10:26:40-10:35:19 UTC, `test2_off` 10:35:19-10:43:34 UTC, -o 3g each (`test2.g`
+`ace4c334536b30dd`, `test2_on.g` `dc8df16543cf2401`, `test2_off.g` `9ddcbf316b9cde53`, `compare2.py` `a2d91d75c1c50f1b`,
+`test2_on.out` `b615fa2b3be577e2`, `test2_off.out` `4c2a76d58be67ada`; checkpoints and logs in `t2_on/`, `t2_off/`).
+
+| Group | Systems (on, off, recorded) | Invariant lines | Out(P) moved (on) | ms on / off |
+|---|---|---|---|---|
+| r4c4.14062291 | 0, 0, 0 | 9, the same | 1128 -> 972 | 103464 / 98031 |
+| r4c5.17736 | 0, 0, 0 | 4, the same | - | 3952 / 4016 |
+| r4c5.885 | 0, 0, 0 | 10, the same | - | 10781 / 10712 |
+| r4c5.1282 | 0, 0, 0 | 5, the same | - | 5920 / 5845 |
+| r4c5.18990 | 0, 0, 0 | 6, the same | - | 4889 / 5042 |
+| r4c5.211 | 0, 0, 0 | 5, the same | - | 4413 / 4172 |
+| r4c5.883 | 0, 0, 0 | 6, the same | - | 20491 / 20122 |
+| r4c5.18167 | 0, 0, 0 | 5, the same | 13122 -> 864 | 254615 / 241308 |
+| r4c5.18074 | 0, 0, 0 | 5, the same | 486 -> 407 | 86570 / 82760 |
+| r6c4.70 | 0, 0, 0 | 4, the same | - | 19705 / 18750 |
+
+`compare2.py`: "ALL SAME".  The first step was taken 5 times in each run (models of degree 6309, 2184, 5910 (twice) and
+2421).  In the on run the second step moved Out(P) 3 times (table); in the other 2 cases SmallerDegreePermutation-
+Representation of Out(P) found no smaller degree.  In both runs, 98 calls of FS_OutData computed 26 records afresh, and
+all 26 passed the check (0 failed).  The degrees of the 15 permutation groups among them are the same in both runs
+except at the three moves: 972 against 1128 and 864 against 13122 (the moves of the table), and in r4c5.18074 407 against
+2499.  There the first step itself gave Out(P) on 486 points in the on run (moved to 407) and on 2499 points in the off
+run: the permutation representation of the quotient that the first step takes is not unique, and depends on the state
+of the random sources and on what is already stored with the model.
+
+## Conclusion
+
+The second step gives a faithful copy of Out(P) wherever it acted in these checks: 4 times in p9.118932, 3 times in
+the ten groups of check 3 (the exact check of check 3 passed there), and once in p3.21840 (check 2).  The results
+did not change: 9 groups with 1-22 systems, the same systems; 10 groups with 0 systems, the same Info lines.  So
+FS39_OUTDATA_SMALLER2 is validated (25 December 2026, 10:48 UTC).  It stays off by default.  It is used where Out(P)
+has a large degree: p3.21840 (helper B), and p3.21759 here (`validation/p3_stage2/run_class_s2.g`, with `od_check.g`).
+The result of p3.21840 is no longer provisional (`validation/p3_stage2/notes.md`).  Helper B's run of p3.21840
+without the switch, when it comes, is a further check.
