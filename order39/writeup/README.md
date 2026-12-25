@@ -25,6 +25,11 @@ no longer exist (s:computation, s:lookup, s:proto, l:reduction, p:three, l:c9). 
   undefined references, no overfull boxes, 23 `\red{}` left; the table of Theorem Thmp^9 in the final form has
   `\tabcolsep` 2.5pt (with 3pt it was 5pt too wide since the rows of S_1 and S_2).  Still to do at the end: the rows of S_1 and S_2 (and any other group) in
   `results39_draft.tex` and `parents39_draft.tex`, every `\red{}`, and `totals39.py` for the r4c3/r5c3 families.
+  Test build of 25 December, 11:45 UTC (pdflatex, three passes, bibtex, in a scratch copy of `order38/addendum_v2`;
+  rows S_1..S_34, 52 groups): 31 pages, no errors, no undefined references or citations, no overfull boxes; 17
+  `\red{}` left, in the abstract count, Theorem Thmp^9 ("$\red{??}$" systems on "\red{twenty}" groups), the
+  computation paragraph and Subsection 3^9.r4c3r5c3 (parts 6/8, the number of groups with systems, the second-seed
+  check of S_34).
 * **Interim amendment published (13 December 2026).** The working files were copied over `addendum_v2.tex` and
   `addendum_v2.bib` and the PDF was compiled there (25 pages, no errors, no undefined references, no overfull
   boxes). Changes made for it: the abstract names the 3^9 scope and counts (`intro39_draft.tex`, pieces
