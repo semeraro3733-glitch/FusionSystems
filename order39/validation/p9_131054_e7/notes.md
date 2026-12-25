@@ -1,0 +1,174 @@
+# p9.131054: the elementary abelian class of order 3^7 (25 December 2026)
+
+## The problem
+
+p9.131054 (parent 2187#9106; code 51980740647770179884340358332023552) has Stage 1a candidates of orders
+6561, 2187, 729, 729, 729. The one of order 2187 is the following subgroup E:
+
+* E is elementary abelian of order 3^7 and normal in S.
+* T = Aut_S(E) is elementary abelian of order 9.
+* Every element of T# has Jordan type J3 + J2 + 2 J1 (rank 3).
+* dim C_E(T) = 4, dim [E, T] = 4 and dim ([E, T] ∩ C_E(T)) = 2.
+* |Z(S)| = 3^4 and |Aut(S)|_{3'} = 2^9.
+
+Sources: `../borel_split/p9_131054/e7cands.out` and `e7probe.out`.
+
+The package stops for E because |GL_7(3)| is above perfectBound: "too large for the enumeration of
+automizer candidates", so E gets no candidates. stage2.g then tries the U-test with the bound for
+incomplete classes (FS39_UBoundIncomplete = 2 here), and the test fails. So every run of the group made
+so far could only end INCOMPLETE:
+
+* helper C's Borel subgroups 1-38;
+* the parts w1-w3 of `../borel_split/p9_131054/launch_w.sh`.
+
+Their Borel loop covered only the systems in which E is not essential. They were stopped on
+25 December: w1 here at 16:08:46 UTC, and helper A was asked to stop w3 at 16:09 UTC.
+
+The other 13 heavy groups of parent 2187#9106 were checked with `../borel_split/e7scan.g`
+(`e7scan.out`). None of them has such a class:
+
+* p9.128146 has an elementary abelian class of order 3^7 with |N_S(P) : P| = 9, but its T has
+  transvections, and the transvection rule of tables27.g excludes it.
+* The other twelve groups have no elementary abelian class of order 3^7.
+
+## Lemma
+
+**Hypotheses.**
+
+* V = GF(3)^7.
+* T ≤ GL(V) is elementary abelian of order 9, rank(t - 1) ≤ 3 for every t in T#, and dim C_V(T) = 4.
+* A ≤ GL(V) has T as a Sylow 3-subgroup, has a strongly 3-embedded subgroup, and O_3(A) = 1.
+* With K = O^{3'}(A), the quotient A/K is a 2-group.
+
+**Conclusion.** One of the following holds:
+
+* **(L)** A leaves a line ℓ ⊆ C_V(T) invariant.
+* **(M)** V = V0 ⊕ M' as A-modules, where
+  * V0 = C_V(K) has dimension 2 and A acts irreducibly on it;
+  * M' = [V, K] has dimension 5, and K acts on it as M11 (the 5-dimensional module with
+    dim C_{M'}(T) = 2);
+  * A = K × Q, where Q = A ∩ (GL(V0) × ⟨-1_{M'}⟩) is a 2-group with irreducible projection to GL(V0).
+
+**Proof.**
+
+*The composition factor M.* By the lemma of part 4 of `../incomplete_r6c3/README.md` ("all ranks at
+most 3"), K is perfect and V has exactly one non-trivial composition factor M for K. The pair
+(K/C_K(M), M) is one of the following:
+
+* A6 on the module of dimension 4 (dim C_M(T) = 1, H^1(M) = H^1(M*) = 2);
+* SL(2,9) on GF(9)^2 (dim C_M(T) = 2, H^1(M) = H^1(M*) = 0);
+* M11 on M_a of dimension 5 (dim C_M(T) = 2, H^1(M_a) = 0, H^1(M_a*) = 1);
+* M11 on M_b = M_a* (dim C_M(T) = 1).
+
+The numbers are from `../incomplete_r6c3/h1_modules.txt`.
+
+*The submodules V0, V1 and V_b.* Let V0 = C_V(K) and V1 = [V, K]; both are A-invariant.
+
+1. C_{V/V0}(K) = 0. If v + V0 is K-fixed, then k ↦ (k - 1)v is a homomorphism from the perfect
+   group K to V0, so it is trivial.
+2. [V1, K] = V1, so V1 has no trivial quotient. On V/[V, K, K], K stabilizes a flag of length 2,
+   so its image there is abelian, hence trivial.
+3. By (1), the socle of V/V0 is the only non-trivial factor M. Let V_b be its preimage. K is
+   perfect and acts unipotently on V/V_b, so it acts trivially there. Hence V1 ⊆ V_b, and
+   V_b = V0 + V1.
+4. K acts faithfully on M. Its kernel on M acts trivially on V0, V_b/V0 and V/V_b. That kernel is
+   a 3-subgroup, normal in A, hence trivial.
+
+*Fixed points.* By (1) and Step 3 of the README (restriction from K to T is injective on H^1(K, M)),
+C_{V/V0}(T) ≅ C_M(T). Hence 4 = dim C_V(T) ≤ a + dim C_M(T), where a = dim V0. Let b = dim V/V_b, so
+a + dim M + b = 7. The four cases:
+
+* **A6:** a ≥ 3 and a + b = 3, so a = 3 and b = 0.
+* **SL(2,9):** H^1(K, M) = 0, so V/V0 = (V_b/V0) ⊕ (a K-trivial complement). By (1) the complement
+  is 0, so b = 0 and a = 3.
+* **M11 on M_b:** a ≥ 3 but a + b = 2. This case does not occur.
+* **M11 on M_a:** a ≥ 2, so a = 2 and b = 0.
+
+So V/V0 ≅ M in every case.
+
+*A/K a 2-group.* K acts trivially on V0, so A acts on V0 through the 2-group A/K. The module V0 is
+therefore semisimple, with irreducible constituents of dimension a power of 2.
+
+* **A6 and SL(2,9):** dim V0 = 3, so V0 contains an A-invariant line ℓ. Since T ≤ K,
+  ℓ ⊆ V0 ⊆ C_V(T). This is (L).
+* **M11:** V1/(V0 ∩ V1) ≅ M_a, and V1 has no trivial quotient (2). So the classes of the extension
+  in Ext^1(M_a, k) ≅ H^1(K, M_a*) are linearly independent, and dim (V0 ∩ V1) ≤ 1.
+  * If V0 ∩ V1 ≠ 0, it is an A-invariant line in V0: case (L).
+  * Otherwise V = V0 ⊕ V1. If A is reducible on V0, there is a line in V0: case (L).
+  * Otherwise:
+    * K|_{V1} ≅ M11. Its normalizer in GL(V1) is K|_{V1} × ⟨-1⟩, since M11 has no outer
+      automorphisms and M_a is absolutely irreducible.
+    * So A ≤ GL(V0) × (K|_{V1} × ⟨-1⟩) and A ⊇ K. Hence A = K × Q with
+      Q = A ∩ (GL(V0) × ⟨-1⟩) ≅ A/K.
+    * This is (M). □
+
+**A/K is a 2-group here.** E is normal in S. For A = Aut_F(E) in a saturated F, every α in N_A(T)
+extends to S by the extension axiom (N_α = S). So N_A(T) is the restriction of the stabilizer of E
+in Aut_F(S), and |N_A(T)|_{3'} divides |Aut(S)|_{3'} = 2^9. By the Frattini argument,
+A/K ≅ N_A(T)/N_K(T), which is a quotient of the 2-group N_A(T)/T.
+
+## Enumeration: `scripts/e7gen.g`
+
+**(L)**
+
+* Duality: A leaves a line ℓ ⊆ C_V(T) invariant if and only if A* = {(a^-1)^tr} leaves the
+  hyperplane ℓ^⊥ of V* invariant. That hyperplane contains [V*, T*] = C_V(T)^⊥.
+* The image of A on V/ℓ has a kernel of order at most 2. The kernel meets the unipotent radical in
+  a normal 3-subgroup of A, which is trivial.
+* So that image has Sylow subgroup T|_{V/ℓ} ≅ 3^2, has a strongly 3-embedded subgroup, and is not
+  3-soluble. It is therefore a candidate of the GL_6(3) table, with the A6 correction of
+  `../gl_a6/README.md`.
+* This is the situation of `scripts/e7r4.g` (`../p9_89815/notes.md`), applied to T* on V*.
+  FS39_E7GenHypMatrices is that method for a [V, T] of any dimension:
+  * the hyperplanes containing [V, T], up to orbits of a subgroup of N(T);
+  * the Levi candidates, from the table candidates and the characters to GL_1(3);
+  * the lifts.
+  FS39_E7GenLineMatrices applies it to T* and dualizes the result back.
+* The general lift (c not in C_{V*}(T*), that is ℓ ⊆ [V, T]) uses one label per U-class of
+  complements to U in U Tbar:
+  * The label is the class in H^1(Tbar, U).
+  * To compute it, the values v_i of the cocycle on the generators t_i of Tbar (row 7 of the
+    element over t_i) are sifted modulo the coboundaries {(w (t_i - 1))_i : w ∈ GF(3)^6}.
+  * Each complement class of U in U Abar is matched to the transversal conjugates of T by one
+    lookup.
+  * The conjugating element of U is obtained by solving w (t_i - 1) = v_i(TK) - v_i(T^a).
+  * e7r4.g instead tries RepresentativeAction against every element of the transversal. That took
+    about 19 s per Levi candidate for a transversal of 5832 in the hyperplane probe
+    (`../borel_split/p9_131054/e7probe.out`).
+  * The labels give the same lifts up to conjugation by C(T): two conjugating elements differ by
+    an element of C_U(TK).
+
+**(M)**
+
+* The decompositions V = V0 ⊕ M' with T trivial on V0, and T|_{M'} of the type of a row of the
+  GL_5(3) table (up to Aut(T)), are N(T)-conjugate. Take g with g^-1 T0 g = T, where
+  T0 = diag(1_2, row matrices). Any two such g differ by an element of N(T).
+* In each row with an M11 candidate, K0 is the perfect residuum of order 7920. The M11 subgroups
+  of GL_5(3) containing T|_{M'} as a Sylow subgroup form one orbit of N(T|_{M'}) for each of the
+  two classes, and only M_a matches dim C(T) = 2.
+* Q runs over the classes of 2-subgroups of GL_2(3) × ⟨-1⟩ with irreducible projection to GL_2(3).
+  These elements centralize K0 and T.
+
+The candidates are complete up to N_{GL(V)}(T)-conjugacy, which is what the package needs, as for
+e7r4.g.
+
+## Validation
+
+* `check89815.g` (`check89815.out`), on p9.89815, the e7r4.g case (lifts in one hyperplane orbit):
+  * Check mode (FS39_E7GEN_LABELS = "check"): for each of the 115 complement classes of the general
+    lift, the label lookup and the RepresentativeAction loop of e7r4.g gave the same transversal
+    element.
+  * Result: 225 candidates, as in `../p9_89815/e7cands_v2.out`. The hyperplanes give 44 table
+    candidates with 193 Levi candidates, and 21 table candidates with 115 complement classes and
+    32 lifts.
+* `cands.g` (`cands.out`), p9.131054: the candidates, the cache `cands_cache.g`, and two checks on
+  every candidate:
+  * it has an invariant line in C_E(T), or it is M11 × Q;
+  * rereading the cache gives the same generators.
+
+## Runs
+
+* The cache `cands_cache.g` and its sha256 (`cands_cache.sha`) are read by
+  `../borel_split/p9_131054/e7hook.g`. The parts e1-e8 are started by `launch_e.sh`.
+* Every part and the final run must read the same cache.
+* The earlier part checkpoints (w1-w3, C's 1-38) are not used.
