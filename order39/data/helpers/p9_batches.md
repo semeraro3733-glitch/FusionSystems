@@ -106,6 +106,18 @@ These groups are Stage 1a survivors of units of this session, not of helper unit
   peak RSS 2.9 GB, 16 Borel subgroups, all with 0 systems); held in `p9a_hold/a_results_0908.txt`, ingested at
   09:09 UTC; A then started 42465.  So 8 groups of these units are open: 34830 (parts), 34832, 42153, 42159, 42300
   and 42465 at A, and p9.41326 and p9.42162 at C.
+  **Helper C's p9.41326:** "p9.41326;0;9901226;" (20 bytes with the newline, sha256-16 `a73009bef5168ebd`, checked),
+  complete (the Stage 2 log ends with "# 0 fusion systems (9901226 ms) ..." and DONE; all 67 Borel subgroups 0 systems).
+  Run from scratch with the tip code (run_wq.g: stage2.g `b0d24335cded0afd`, stage2_wq.g `3fddd85eba700b2d`), -o 8g,
+  07:42:07-10:27:38 UTC (9931 s), rc 0, peak RSS 2051 MB.  The ms of the line is the setup (208014) plus the 67 Borel
+  times; Borel subgroups by |Out_F(S)|: 1 (1), 2 (15), 4 (35), 8 (15), 16 (1); the longest, 40 (|Out_F(S)| = 4), took
+  2201301 ms.  Sent at 10:28 UTC, held in `p9c_hold/c_result_41326_1028.txt`, ingested at 11:23 UTC with
+  `scripts/ingest_raw_results.py` (unit u61).  **p9.42162** started at C at 10:27:38 UTC on the same core, from
+  scratch, the same way: setup 578800 ms, RSS 1702 MB; 149 Borel subgroups by |Out_F(S)|: 1 (1), 2 (11), 4 (31),
+  8 (47), 16 (43), 32 (15), 64 (1).  Borel subgroups 1-14 took 71.8 s in all; Borel 15, where the run of 14 December
+  had reached its 8g limit (and a later one the cgroup limit at about 7.6 GB), ended at about 10:57 UTC with 0
+  systems in 1113040 ms at 1702 MB (VmHWM), so the wquot5 code passes it at no extra memory.  So 7 groups of these
+  units are open: 34830 (parts), 34832, 42153, 42159, 42300 and 42465 at A, and p9.42162 at C.
 
 ## Helper C: the 538 Stage 1a survivors of units 188-190 (IDs 128145-135430, parent 2187#9106), from 25 December 2026
 
