@@ -381,3 +381,19 @@ These groups are Stage 1a survivors of units of this session, not of helper unit
   tree (files of c4831468 checked: e7b8ccc0c5820409, 5005261c5b0d8bdf, 8beb113dbeccd370).  A's scripts then start e7
   after p9.42153 and v2/v3 after u2/u3, each with at least 3 GiB headroom.  At 21:21 UTC: 42153 E 59 of 67; u2 31 and
   u3 29 of 53; e2 24 of 227; all 0 systems.
+- **Memory of p9.131078** (helper C, 21:38 UTC): its queue run (Stage 1a orders [ 6561, 729, 729, 729 ], H 67 609069)
+  reached VmHWM 5674 MB in the setup (RSS from 1.1 to 5.4 GB between 21:22:22 and 21:25:23 UTC, as in the first
+  setup of e4), while p9.131076 with the same header needed 1822 MB.  C's queue tree (682ef1cf) does not read
+  small_complements.g.
+- **Helper B, 22:16 UTC**: the time of the slow Borel subgroups (99.5 percent of B's Borel time in p9.131080 and e3)
+  lies in FS_BorelCompatibleCandidates for the classes of order 729 (311 candidates, not maxenough): about 9000
+  conjugacy tests per class and Borel subgroup, nearly all negative.  B's proposal `validation/q425_trivial_borel/
+  wquot6.g` (8aacfafc208340b5, from wquot5.g by make_wquot6.py) adds two steps: a necessary condition of
+  FS_CoreCompatible on the largest Inn(S)- and Aut_F(S)-invariant subgroup X0 of Core_S(P), and a membership test in
+  the orbit of the image of Aut_B(P) in W/O_p(W).  B's full test t6u of p9.131080 (small_complements.g and wquot6.g,
+  -o 2500m) took 777 s for all 238 Borel subgroups, with the header "H 238 9152939", the key file 3a4d27b647c1101e, 0
+  systems, not INCOMPLETE; all 100 of its B lines with a reference (C 1-25, u1, u4, u4b, u4c) agree except for the
+  times.  Full tests of p9.131075 (t6v) and p9.131054 (t6e) run at B.  Under review here; not used yet.
+  e3 resumed with launch_ec.sh at B: stopped at 21:21:18 UTC after E 267, started at 21:21:32 UTC, "(34 already in
+  its checkpoint)", key file 6582fb2445ce64df, RSS 2003636 kB.  New B lines (0 systems): u4 133; u4b 185; u4c 209;
+  e3 259, 267, 275.

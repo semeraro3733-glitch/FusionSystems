@@ -433,3 +433,14 @@ of y6 at 21:16:48 UTC, by `chain_after.sh`, with launch_ec.sh.
   file `6582fb2445ce64df`; VmHWM 2029636 kB.
 * **e1 restarted (here):** stopped by PID at 21:29:23 UTC, right after "E 249" (32 E lines; the last line checked
   while the process was stopped).  Started again with launch_ec.sh at 21:29:27 UTC from its checkpoint.
+* **e1 resumed (here):** setup with the file done at 21:44:48 UTC: "#PART H 1816 642961271 ... (32 already in its
+  checkpoint)", key file `6582fb2445ce64df` (62486 bytes, rewritten by the new run, unchanged), VmHWM 2080892 kB.
+  Memory here at 21:45 UTC: e1, e5 and e6 at about 2.0-2.1 GB each, u1 at 1.8 GB.
+* **e2 resumed (helper A):** stopped at 21:25:08 UTC right after E 194 (25 E lines), launch_ec.sh from 21:25:09 UTC in
+  A's tree; setup done at 21:39:50 UTC (872623 ms): "(25 already in its checkpoint)", 3/467/311, key file
+  `6582fb2445ce64df`, VmHWM 2017300 kB (before 5470784 kB).
+* **e4 resumed (helper C):** stopped at 21:23:48 UTC right after E 84 (11 E lines; checkpoint 281 bytes,
+  `07652e510027ad40`; the first run's part log kept as `stage2_p9.131054_parte4_try1.log`), launch_ec.sh from
+  21:23:48 UTC in C's tree (7e37f81b plus the two files of c4831468); setup done at 21:37:49 UTC (830763 ms):
+  "(11 already in its checkpoint)", 3/467/311, key file `6582fb2445ce64df` (byte-identical to the first run's),
+  VmHWM 2076780 kB (before 5474956 kB).
