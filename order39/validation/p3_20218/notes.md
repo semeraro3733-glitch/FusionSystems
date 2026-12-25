@@ -59,6 +59,33 @@ That gives at most (6 + 3) x 2 = 18 diagonal constructions; isomorphic ones are 
 `ident_20218.g`.  By Proposition p:products of the addendum all of them are realizable, since all systems on both
 factors are.
 
+## Identification (25 December 2026)
+
+Stage 2 (seed 1) ended at 03:02:21 UTC on 15 December with 58 systems (`logs/stage2_p3.20218_result.log`,
+`data/systems/p3.20218.g`; `validation/p3_stage2/notes.md`).  `ident_20218.g` ran here on 25 December from 07:47 to
+08:01:59 UTC (`gap -q -b -o 2g`, rc 0; output `ident_20218.out`).  Its last line:
+
+    p3.20218: 40 products and 18 diagonal systems among the stored ones; each stored system matched at most once: true; not matched (further): [  ]
+
+- The 40 products are F_j x E_i for the ten systems F_1, ..., F_10 on SmallGroup(729,307) (table above) and the four
+  systems E_1, ..., E_4 on 3^{1+2}_+ (in `ident_20218.out` the product of E_i and F_j is "product #i x #j").
+- The 18 diagonal systems are the 18 constructions of "What to expect": E_i with i in {3, 4} and F_j with j in
+  {2, 4, 5, 6, 9, 10} (one subgroup of index 2 of Gamma(F_j) each) or j = 8 (three).  Each lies in the product, as it
+  should, and no two constructions are isomorphic.
+- The matched stored numbers are 1, ..., 58, each once (checked from `ident_20218.out`), so every stored system is a
+  product or a diagonal system, and the constructions give pairwise non-isomorphic systems.  In 19 matches the
+  constructed and stored descriptions differ only in the names of isomorphic groups (lines "matched only with a
+  different description"); the test is IsomorphismFusionSystems.
+- |Out_F(S)| is 16 (1 system), 32 (12), 64 (25), 128 (17) or 256 (3).
+
+Realizability: all ten systems on SmallGroup(729,307) are realizable (the table above: PSL_4(3) and its extensions
+.2_1, .2_2, .2_3, .2^2, HN, Aut(HN), Omega_8^+(2):Sym(3), F_4(2), Aut(F_4(2))), and so are E_1, ..., E_4 (PSL_3(3),
+2F4(2)', Aut(PSL_3(3)), 2F4(2)).  By Proposition p:products of the 3^8 addendum, all 58 systems on S are realizable.
+In Theorem Thmp^9: S_34 = p3.20218, of type PSL_3(3) x PSL_4(3).
+
+Seed 2: `rerun_seed2.g` (Stage 2 from scratch with the random seed 2, the check made for S_33 = p3.20223) runs here
+from 08:03:30 UTC on 25 December (`gap -q -b -o 2500m`, beside the two parts of p9.34830; output `rerun_seed2.out`).
+
 ## Files
 
 - `explore.g`, `explore.out`: the group, its direct factors.
@@ -66,5 +93,6 @@ factors are.
 - `factors_729_307.g`, `factors_729_307.out`: the ten systems on SmallGroup(729,307) and their groups Gamma.
 - `realize_l43.g`, `realize_l43.out`: the fusion systems of PSL_4(3), PSL_4(3).2_1, .2_2, .2_3 and .2^2 (inside
   Aut(PSL(4,3)) of GAP on 80 points), matched with the systems #1, #4, #5, #2 and #8.
-- `ident_20218.g`: identification of the stored systems as products and diagonal systems (copy of
-  `../p3_20223/ident_20223.g` for this group); run it when Stage 2 has ended.
+- `ident_20218.g`, `ident_20218.out`: identification of the stored systems as products and diagonal systems (copy of
+  `../p3_20223/ident_20223.g` for this group); run on 25 December (section "Identification").
+- `rerun_seed2.g`, `rerun_seed2.out`: Stage 2 with the random seed 2 (from 25 December, 08:03 UTC).
