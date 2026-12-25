@@ -151,3 +151,20 @@ All parts read `../q425_trivial_borel/wquot5.g` (which reads wquot4.g) after `ru
 The checkpoints and key files of the parts are joined with `merge_ckpt.py --keys` (with helper A's checkpoint of
 Borel subgroups 1-18), and a last normal run here writes the result from the joined checkpoint.
 
+
+### The parts of p9.34830 from 25 December
+
+All sessions stopped at about 02:36 UTC on 15 December and every container was replaced; of the parts above only the
+checkpoint of m1w was published (Borel subgroups 134 and 135, 0 systems, `p9_34830/stage2_p9.34830_partm1w_ckpt.txt`).
+The other 147 Borel subgroups are interleaved over six parts (`p9_34830/launch_x.sh`: part x_j has the j-th,
+(j+6)-th, ... of 1-133 and 136-149), with the code of the tip of 25 December (682ef1cf, order39 as in 5fc3ea6:
+`scripts/stage2_wq.g` with wquot4.g and wquot5.g; no timing or check additions):
+
+| Part | Borel subgroups | Where |
+|---|---|---|
+| m1w | 134, 135 | done (15 December), 0 systems |
+| x1, x2 | 25 each | here, from 07:37 UTC on 25 December |
+| x3, x4 | 25, 24 | offered to helper B |
+| x5, x6 | 24 each | the first machine that is free |
+
+The checkpoints and key files are joined with `merge_ckpt.py --keys`, and a last normal run here writes the result.

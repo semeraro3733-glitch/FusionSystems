@@ -117,6 +117,16 @@ def stage1b_counts(d, fam):
                 n += 1
                 if w[0].isdigit(): here[int(w[0])] = len(w) > 1 and w[1] == 'survive'
                 if len(w) > 1 and w[1] == 'survive': s += 1
+    # (25 December 2026) the lines lost in the stop of 15-25 December 2026, inferred by scripts/lost15dec.py from the
+    # Stage 2 results and the counts published at 03:33 UTC on 15 December: counted only for the groups that have no
+    # real line here (a recomputed line replaces the inferred one)
+    lf = os.path.join(d, 'data', 'stage1b', fam + '_lost15dec.txt')
+    if os.path.exists(lf):
+        for line in open(lf):
+            w = line.split(';')
+            if not w[0].isdigit() or int(w[0]) in here: continue
+            n += 1; here[int(w[0])] = len(w) > 1 and w[1] == 'survive'
+            if here[int(w[0])]: s += 1
     # the Stage 1b records of the helper sessions, less the lines of the same groups here (13 December 2026: a
     # helper's B record can cover a unit whose Stage 1a was computed here, and whose Stage 1b lines are here in part;
     # the survivors of such a unit, which has no helper A record, are read from its unit file here).  A unit whose
