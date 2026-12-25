@@ -128,7 +128,13 @@ These groups are Stage 1a survivors of units of this session, not of helper unit
     the range were not yet done at C.
   - Block 2 (08:47 UTC, sent as `gzip -9nc | base64 -w 0`): 129 lines, IDs 128191-131056 (27 survive, 102 reject),
     35005 bytes, sha256-16 `848fcba632aaeb31` (checked after decoding): lines 101-229 of `data/stage1b/p9.txt`.
+  - Block 3 (09:43 UTC, gzip/base64): 109 lines, IDs 128263-131076 (37 survive, 72 reject), 30490 bytes, sha256-16
+    `bad1bcf271beb4e3` (checked after decoding; no ID in blocks 1-2, all among the 538): lines 230-338.  So 338 of the
+    538 lines are here (121 survive, 217 reject).
 - **Results ingested** at 08:49 UTC with `scripts/ingest_raw_results.py` (checksums, form, Stage 1b survivors here, no
   result log before): `p9h_hold/c_results_0835.txt` (67 lines, `6aaaa6de6f0edb0a`) and `p9h_hold/c_results_0847.txt`
-  (14 lines, 08:47 UTC, `cb609466ed58b07c`).  So 81 groups of the range are done, all with k = 0, none INCOMPLETE.
+  (14 lines, 08:47 UTC, `cb609466ed58b07c`); at 09:45 UTC `p9h_hold/c_results_0943.txt` (34 lines, 09:43 UTC,
+  `f2d51e25556e48e8`, every ID a survivor of blocks 1-3).  So 115 groups of the range are done, all with k = 0, none
+  INCOMPLETE.  (p9.129611, whose Stage 2 reached 4 GB in the U-test of its setup on 14 December, ended in 111899 ms
+  with the current code.)  At 09:43 UTC C had 6 survivors in Stage 2, and p9.41326 at Borel 39 of 67 (0 systems so far).
   Later result lines are held in `p9h_hold/` and ingested the same way once their Stage 1b lines are here.
