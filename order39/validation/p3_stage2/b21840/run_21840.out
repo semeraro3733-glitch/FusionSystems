@@ -1,0 +1,235 @@
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+ripts/reduce.g:224
+    if IsBound( FS38_NO_A6_EXTRA ) and FS38_NO_A6_EXTRA = true then return; fi\
+;
+                                       ^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+ripts/layer_closures.g:100
+    if IsBound( FS39_LAYER_FLAGLIFT ) and FS39_LAYER_FLAGLIFT = true and IsBou\
+nd( FS39_FlagLift ) then
+                                          ^^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+ripts/layer_closures.g:101
+        cls := FS39_FlagLift( Mbar, R, nat, Kbars, tb );
+               ^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fs34830x/order39/../orde\
+r39/scripts/r3a_rule.g:86
+        r := FS39_CheapPlain( S );
+             ^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fs34830x/order39/../orde\
+r39/scripts/tables27.g:172
+    if ( not IsBound( FS39_USE_TRANSV32S ) or FS39_USE_TRANSV32S ) and FS39_Tr\
+ansvection32SectionExcluded( S, P ) then return []; fi;
+                                              ^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fs34830x/order39/../orde\
+r39/scripts/tables27.g:175
+    if ( not IsBound( FS39_USE_QUADC9 ) or FS39_USE_QUADC9 ) and FS39_Quadrati\
+cC9Excluded( S, P ) then return []; fi;
+                                           ^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fs34830x/order39/../gap/\
+pkg/FusionSystems/../../../order39/scripts/stage2.g:126
+        if not IsBound( FS39_ProtoRecords ) or not IsList( FS39_ProtoRecords )\
+ then FS39_ProtoRecords := []; fi;
+                                                           ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fs34830x/order39/../gap/\
+pkg/FusionSystems/../../../order39/scripts/stage2.g:126
+        if not IsBound( FS39_ProtoRecords ) or not IsList( FS39_ProtoRecords )\
+ then FS39_ProtoRecords := []; fi;
+                                                                              \
+      ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fs34830x/order39/../gap/\
+pkg/FusionSystems/../../../order39/scripts/stage2.g:127
+        Add( FS39_ProtoRecords, r );
+             ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fs34830x/order39/../gap/\
+pkg/FusionSystems/../../../order39/scripts/stage2.g:345
+    FS39_PECRecord := []; FS39_ProtoRecord := fail; FS39_ProtoRecords := [];
+                                                    ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fs34830x/order39/../gap/\
+pkg/FusionSystems/../../../order39/scripts/stage2.g:361
+               and ForAny( FS39_PECRecord, x -> x.incomplete ) and IsList( FS3\
+9_ProtoRecords ) then
+                                                                           ^^^\
+^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fs34830x/order39/../gap/\
+pkg/FusionSystems/../../../order39/scripts/stage2.g:362
+                pr := First( Reversed( FS39_ProtoRecords ), r -> Length( r.aut\
+reps ) = Length( FS39_PECRecord ) and
+                                       ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fs34830x/order39/../gap/\
+pkg/FusionSystems/../../../order39/scripts/stage2.g:397
+            FS39_PECRecord := []; FS39_ProtoRecord := fail; FS39_ProtoRecords \
+:= [];
+                                                            ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fs34830x/order39/../gap/\
+pkg/FusionSystems/../../../order39/scripts/stage2.g:480
+    if IsBound( FS39_ProtoRecords ) and IsList( FS39_ProtoRecords ) then
+                                                ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fs34830x/order39/../gap/\
+pkg/FusionSystems/../../../order39/scripts/stage2.g:481
+        FS39_ProtoRecord := First( Reversed( FS39_ProtoRecords ), r -> Length(\
+ r.autreps ) = Length( pec ) and
+                                             ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fs34830x/order39/../orde\
+r39/validation/q425_trivial_borel/hypbound.g:126
+                out := OutputTextFile( FS39_HB_LOGFILE, true ); SetPrintFormat\
+tingStatus( out, false );
+                                       ^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fs34830x/order39/../orde\
+r39/validation/q425_trivial_borel/hypbound2.g:181
+                out := OutputTextFile( FS39_HB_LOGFILE, true ); SetPrintFormat\
+tingStatus( out, false );
+                                       ^^^^^^^^^^^^^^^
+#I wquot4.g read: FS_BorelCompatibleCandidates gives N_X(T) to the conjugates (FS39_WQ4_CHECK = 0)
+#I wquot5.g read: FS_BorelCompatibleCandidates with the conjugating elements from W/O_p(W) (FS39_WQ4_CHECK = 0, FS39_WQ5_CHECK = 0)
+#I stage2_wq.g: hypbound.g, hypbound2.g, hypbound3.g, wquot.g, wquot2.g, wquot3.g, maxenough_meets.g, wquot4.g and wquot5.g read
+#NOU FS39_USE_UTEST = false
+#MAXC FS39_FLAG_CONJ_MAXC = 50000, FS39_FLAG_DEBUG = true
+#CLASSROUTE flaglift_class.g read: FS39_FLAG_CLASSROUTE = true
+#HEADER p3.21840, normal run from the beginning (helper B, commit 682ef1cf, -o 1800m): FS39_OUTDATA_SMALLER2 = true, FS39_OUTDATA_DEGREE = 1000, FS39_OUTDATA_DEGREE2 = 10000, FS39_FLAG_CLASSROUTE = true, FS39_FLAG_CONJ_MAXC = 50000, FS39_USE_UTEST = false; sha256-16: flaglift_class.g 943e3845e9d01ee9, scripts/outdata_smaller.g 422cf02df1669f18, scripts/flag_closures.g 477af9e4e2ed0786, scripts/layer_matrix.g 8749ecaae94b5094, scripts/stage2.g b0d24335cded0afd, scripts/stage2_wq.g 3fddd85eba700b2d, validation/p3_stage2/run_wq_nou_maxc.g 813de158f342faf1, validation/p3_stage2/run_wq_nou.g f4533fe55cf8d4de, validation/p3_stage2/run_wq.g 305322a22cd36326
+#CODE p3.21840 307095747135046683575522975008612454783010154684893718281
+#S p3.21840: |Z(S)| = 81, exponent 9, class 3, rank 5, S/S' [ 3, 3, 3, 3, 3 ]
+#I  candidate of order 2187 with Out_S(P) = 3^2: the Jordan types [ [ 2, 1, 1 ], [ 5, 1, 0 ], [ 2, 1, 1 ], [ 2, 1, 1 ] ] on P/Phi(P) of the subgroups of order 3 of Out_S(P) admit no group with a strongly 3-embedded subgroup (pattern32.g): no automizer candidate
+#I  candidate of order 2187 with Out_S(P) = 3^2: the Jordan types [ [ 2, 1, 1 ], [ 5, 1, 0 ], [ 2, 1, 1 ], [ 2, 1, 1 ] ] on P/Phi(P) of the subgroups of order 3 of Out_S(P) admit no group with a strongly 3-embedded subgroup (pattern32.g): no automizer candidate
+#I  candidate of order 2187 with Out_S(P) = 3^2: the Jordan types [ [ 2, 1, 1 ], [ 5, 1, 0 ], [ 2, 1, 1 ], [ 2, 1, 1 ] ] on P/Phi(P) of the subgroups of order 3 of Out_S(P) admit no group with a strongly 3-embedded subgroup (pattern32.g): no automizer candidate
+#I  candidate of order 2187 with Out_S(P) = 3^2: the Jordan types [ [ 1, 3, 0 ], [ 5, 1, 0 ], [ 1, 3, 0 ], [ 3, 2, 0 ] ] on P/Phi(P) of the subgroups of order 3 of Out_S(P) admit no group with a strongly 3-embedded subgroup (pattern32.g): no automizer candidate
+#I  2 Aut(S)-classes and 2 S-classes of proto-essential subgroups (3632 ms)
+#I  2 Aut(S)-classes of proto-essential subgroups of orders [ 6561, 6561 ] (4693 ms)
+#I  outdata_smaller.g: Out(P) through a representation of degree 2187 instead of 5094 (|Out(P)| = 469962748704384)
+#I  outdata_smaller.g: Out(P) moved from degree 118098 to degree 39366
+#I  FS38_LayerClosures: the layer action is not the full product GL(3,3) x GL(3,3) (layer_matrix.g, without Out(P)/O_3)
+#FLAG PCore, 42 generators (25 ms, [ "VmRSS:\t 1525492 kB" ])
+#FLAG matrices of R (73 ms, [ "VmRSS:\t 1525492 kB" ])
+#FLAG flag of dimensions [ 3, 1, 1, 1 ] (75 ms, [ "VmRSS:\t 1525492 kB" ])
+#FLAG image of order 44928 (83 ms, [ "VmRSS:\t 1525492 kB" ])
+#FLAG psi (83 ms, [ "VmRSS:\t 1525492 kB" ])
+#FLAG ImageElm( psi, t ) (147 ms, [ "VmRSS:\t 1525492 kB" ])
+#FLAG table closures: true (151 ms, [ "VmRSS:\t 1525492 kB" ])
+#I  FS39_FlagClosures: table closures checked against the descent: the same 2 closures of orders [ 3, 24 ]
+#FLAG closures of the image of orders [ 3, 24 ] (1364 ms, [ "VmRSS:\t 1525500 kB" ])
+#FLAG lift: |A| = 4518872583696, |C_A(t)| = 3099363912, 2 conjugates t_j, |R| = 10460353203
+#FLAG lift: Kbar of order 24, |D| = 8, |R : C_R(Dt)| = 59049, bound 100000000
+#FLAG lift by the class: |C| = 177147, class of t under R: 729 elements, 3 of the class of t_1 in N, 1 C-classes
+#FLAG lift by the class: |C| = 177147, class of t under R: 729 elements, 3 of the class of t_2 in N, 1 C-classes
+#FLAG lift: 2 complements by the coset method, 0 closures passed to FS_LiftClosures
+#FLAG lifted: 2 (18414 ms, [ "VmRSS:\t 1525592 kB" ])
+#FLAG centralizer of t in Out(P) (18876 ms, [ "VmRSS:\t 1525592 kB" ])
+#FLAG conjugates removed (40465 ms, [ "VmRSS:\t 1525644 kB" ])
+#I  FS39_FlagClosures: |Out(P)| = 469962748704384, |O_3| = 10460353203, layers of dimensions [ 3, 1, 1, 1 ], |Out(P)/O_3| = 44928: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (40465 ms)
+#I  proto-essential of order 6561: 2 classes of automizer candidates (862341 ms)
+#I  outdata_smaller.g: Out(P) through a representation of degree 2916 instead of 6558 (|Out(P)| = 327545237337007472640)
+#FLAG lift: |A| = 433811768034816, |C_A(t)| = 6198727824, 96 conjugates t_j, |R| = 14348907
+#FLAG lift: Kbar of order 24, |D| = 8, |R : C_R(Dt)| = 729, bound 100000000
+#I  You are calculating `Orbits' with a large set of seeds.
+#I  If you gave a domain and not seeds consider `OrbitsDomain' instead.
+#FLAG lift by elements: |C| = 19683, 729 C-orbits on n0 C
+#FLAG lift by elements: class of t under R: 729 elements (too large: false)
+#FLAG lift: Kbar of order 192, |D| = 64, |R : C_R(Dt)| = 531441, bound 100000000
+#FLAG lift by elements: |C| = 27, 27 C-orbits on n0 C
+#FLAG lift: Kbar of order 24, |D| = 8, |R : C_R(Dt)| = 531441, bound 100000000
+#FLAG lift by elements: |C| = 27, 27 C-orbits on n0 C
+#FLAG lift: 24 complements by the coset method, 2 closures passed to FS_LiftClosures
+#I  FS38_LayerClosures: |Out(P)| = 327545237337007472640, |O_3| = 14348907, Out/O_3 = GL(5,3) x GL(2,3): 6 closures of the product, 2 closures of Out(P) (layer_matrix.g)
+#I  proto-essential of order 6561: 2 classes of automizer candidates (935001 ms)
+#I  67 Borel subgroups, |Out_F(S)| in [ 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 16 ] (935149 ms)
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 1: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 1, 2, 1, 1 ], [ 6561, 1, 2, 1, 1 ] ], |[S, K]| = 1; H of order 1 of 19683 (22768 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 2: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 2, 2, 1, 1 ], [ 6561, 2, 2, 1, 1 ] ], |[S, K]| = 243; H of order 243 of 19683 (532 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 2: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 2, 2, 1, 1 ], [ 6561, 2, 2, 1, 1 ] ], |[S, K]| = 27; H of order 27 of 19683 (123 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 2: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 2, 2, 1, 1 ], [ 6561, 2, 2, 1, 1 ] ], |[S, K]| = 27; H of order 27 of 19683 (136 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 2: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 2, 2, 1, 1 ], [ 6561, 2, 2, 1, 1 ] ], |[S, K]| = 3; H of order 3 of 19683 (139 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 2: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 2, 2, 1, 1 ], [ 6561, 2, 2, 1, 1 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (130 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 2: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 2, 2, 1, 1 ], [ 6561, 2, 2, 1, 1 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (132 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 2: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 2, 2, 1, 1 ], [ 6561, 2, 2, 1, 1 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (127 ms)
+#I  Borel with |Out_F(S)| = 2: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 2: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 2, 2, 1, 1 ], [ 6561, 2, 2, 1, 1 ] ], |[S, K]| = 729; H of order 729 of 19683 (314 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 2: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 2, 2, 1, 1 ], [ 6561, 2, 2, 1, 1 ] ], |[S, K]| = 2187; H of order 2187 of 19683 (135 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 2: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 2, 2, 1, 1 ], [ 6561, 2, 2, 1, 1 ] ], |[S, K]| = 2187; H of order 2187 of 19683 (135 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 2: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 2, 2, 1, 1 ], [ 6561, 2, 2, 1, 1 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (126 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 2: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 2, 2, 1, 1 ], [ 6561, 2, 2, 1, 1 ] ], |[S, K]| = 81; H of order 81 of 19683 (131 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 2: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 2, 2, 2, 243 ], [ 6561, 2, 2, 1, 1 ] ], |[S, K]| = 9; H of order 243 of 19683 (134 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 2: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 2, 2, 1, 1 ], [ 6561, 2, 2, 2, 729 ] ], |[S, K]| = 9; H of order 729 of 19683 (134 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 2: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 2, 2, 1, 1 ], [ 6561, 2, 2, 1, 1 ] ], |[S, K]| = 2187; H of order 2187 of 19683 (143 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (250 ms)
+#I  Borel with |Out_F(S)| = 4: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 2, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (436 ms)
+#I  Borel with |Out_F(S)| = 4: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (249 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 2, 243 ], [ 6561, 4, 2, 1, 1 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (235 ms)
+#I  Borel with |Out_F(S)| = 4: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 2, 729 ] ], |[S, K]| = 2187; H of order 6561 of 19683 (247 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 2, 243 ], [ 6561, 4, 2, 1, 1 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (242 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 2, 729 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (430 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (244 ms)
+#I  Borel with |Out_F(S)| = 4: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 2, 243 ], [ 6561, 4, 2, 1, 1 ] ], |[S, K]| = 2187; H of order 6561 of 19683 (240 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (251 ms)
+#I  Borel with |Out_F(S)| = 4: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 2, 243 ], [ 6561, 4, 2, 1, 1 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (427 ms)
+#I  Borel with |Out_F(S)| = 4: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (264 ms)
+#I  Borel with |Out_F(S)| = 4: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 2, 729 ] ], |[S, K]| = 27; H of order 729 of 19683 (233 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (334 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (427 ms)
+#I  Borel with |Out_F(S)| = 4: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 2, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (242 ms)
+#I  Borel with |Out_F(S)| = 4: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (245 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 2, 243 ], [ 6561, 4, 2, 1, 1 ] ], |[S, K]| = 27; H of order 243 of 19683 (233 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (420 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (239 ms)
+#I  Borel with |Out_F(S)| = 4: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 2, 243 ], [ 6561, 4, 2, 2, 729 ] ], |[S, K]| = 81; H of order 2187 of 19683 (221 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 2, 243 ], [ 6561, 4, 2, 1, 1 ] ], |[S, K]| = 243; H of order 729 of 19683 (240 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (256 ms)
+#I  Borel with |Out_F(S)| = 4: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (257 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ] ], |[S, K]| = 2187; H of order 2187 of 19683 (263 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (254 ms)
+#I  Borel with |Out_F(S)| = 4: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (250 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (406 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (266 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ] ], |[S, K]| = 243; H of order 243 of 19683 (235 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (267 ms)
+#I  Borel with |Out_F(S)| = 4: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ] ], |[S, K]| = 243; H of order 243 of 19683 (393 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (245 ms)
+#I  Borel with |Out_F(S)| = 4: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 2, 729 ] ], |[S, K]| = 243; H of order 2187 of 19683 (234 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 2, 1, 1 ], [ 6561, 4, 2, 1, 1 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (244 ms)
+#I  Borel with |Out_F(S)| = 4: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 243 ], [ 6561, 8, 2, 1, 1 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (852 ms)
+#I  Borel with |Out_F(S)| = 8: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 2, 729 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (877 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 243 ], [ 6561, 8, 2, 1, 1 ] ], |[S, K]| = 6561; H of order 6561 of 19683 (669 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 243 ], [ 6561, 8, 2, 1, 1 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (832 ms)
+#I  Borel with |Out_F(S)| = 8: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 243 ], [ 6561, 8, 2, 2, 729 ] ], |[S, K]| = 243; H of order 2187 of 19683 (816 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (723 ms)
+#I  Borel with |Out_F(S)| = 8: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 2, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (711 ms)
+#I  Borel with |Out_F(S)| = 8: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 2, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (883 ms)
+#I  Borel with |Out_F(S)| = 8: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (898 ms)
+#I  Borel with |Out_F(S)| = 8: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 243 ], [ 6561, 8, 2, 1, 1 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (676 ms)
+#I  Borel with |Out_F(S)| = 8: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (738 ms)
+#I  Borel with |Out_F(S)| = 8: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 2, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (900 ms)
+#I  Borel with |Out_F(S)| = 8: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 1, 1 ], [ 6561, 8, 2, 1, 1 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (921 ms)
+#I  Borel with |Out_F(S)| = 8: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 243 ], [ 6561, 8, 2, 2, 729 ] ], |[S, K]| = 6561; H of order 19683 of 19683 (654 ms)
+#I  Borel with |Out_F(S)| = 8: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I    a subgroup of order 2187 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 243 ], [ 6561, 8, 2, 2, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (850 ms)
+#I  Borel with |Out_F(S)| = 8: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I    a subgroup of order 2187 is normal in every system with these candidates: Borel skipped
+# hypbound2.g, Borel subgroup with |Out_F(S)| = 16: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 16, 2, 2, 243 ], [ 6561, 16, 2, 2, 729 ] ], |[S, K]| = 19683; H of order 19683 of 19683 (3341 ms)
+#I  Borel with |Out_F(S)| = 16: 2 B-classes of proto-essential subgroups of orders [ 6561, 6561 ]
+#I    a subgroup of order 2187 is normal in every system with these candidates: Borel skipped
+#P p3.21840: 0 systems, incomplete false, 1064710 ms (this run 1064714 ms)
+#P DONE
