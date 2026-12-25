@@ -219,7 +219,7 @@ container went away, and the automatic publication of 03:33 UTC took the two res
 - p3.5988 (lane w3, `list_l5.txt`, with FS39_LAYER_DEDUP_ORIGIN): 0 systems, complete, `p3.5988;0;3630269;` (746
   Borel subgroups; ended 03:28:44 UTC, `queue_w3.log`).
 
-Still open: p3.21759 and p3.21840 (no checkpoint anywhere).  From 25 December, p3.21840 goes to helper B with
+Still open at that time (closed on 25 December, below): p3.21759 and p3.21840 (no checkpoint anywhere).  From 25 December, p3.21840 goes to helper B with
 `run_wq_nou_maxc.g` at -o 10g (its silent setup may be the dedup stall that FS39_LAYER_DEDUP_ORIGIN removed for
 p3.5988), and p3.21759 runs here when this machine is free (its setup needed more than 10.3 GiB before that change).
 
@@ -240,3 +240,30 @@ The setup stalled in `RightTransversal( R, C )` of the flag lift (|R| = 3^21, |C
 - (Before the checks:) the result was to go to `logs/` only when the check of FS39_OUTDATA_SMALLER2 passed
   (`validation/outdata_smaller2/`).  B also tests the switch on this group directly (order of the image of Out(P) from
   the permutations, and Inn(P) mapped to 1), and can run the group without the switch (about 2.5 GB) when x3 or x4 ends.
+
+## p3.21759 with the lift through the class and FS39_OUTDATA_SMALLER2 (25 December 2026)
+
+The same route as p3.21840: `run_class_s2.g` (`run_wq_nou_maxc.g`, then `scripts/flaglift_class.g`, `od_check.g`
+(helper B's check of every fresh Out(P) of a model of large degree), FS39_OUTDATA_SMALLER2 := true).  Planned here with
+`-o 10g` once one of the parts x1/x2 of p9.34830 had ended.  Since p3.21840 needed only about 1.5 GB on this route, it
+started early, at 10:53:00 UTC, with `-o 2200m` on a free core beside x1 and x2 (queue2.sh, worker t1, output
+`run_21759.out`).  If it stops at that limit, the planned run continues from its checkpoint (queue2.sh skips a group
+whose lock is held, so the two never run together).  A guard stops this GAP if the memory cgroup passes 13.9e9 bytes.
+
+**Result: 0 systems, complete** (`p3.21759;0;781824;`, 374 Borel subgroups, ended 11:06:07 UTC, rc 0; setup 436133 ms;
+largest RSS seen about 600 MB).  `logs/stage2_p3.21759_result.log` (sha256-16 `46d35e59fbe827d7`), `.log`
+(`2cfe3369d7a64f46`), `_ckpt.txt` (`63777aba30db57e9`, header `H 374 22739376`); run output `run_21759.out`
+(`132dda8ec76e0d4e`); drivers `run_class.g` (`ed762b2448522050`) and `run_class_s2.g` (`883bd040fc61f195`).
+- Setup: 18 candidates from Stage 1a, 4 of order 2187 excluded by pattern32.g; 6 Aut(S)-classes of proto-essential
+  subgroups (orders 6561, 6561, 6561, 2187, 2187, 2187); the three classes of order 6561 gave 2, 1 and 2 classes of
+  automizer candidates.
+- What made the difference to the runs at helper B (10.3 GiB and still growing on 15 December, with `run_wq_nou.g`)
+  is the coset route of the flag lift (`FS39_FLAG_CONJ_MAXC := 50000` of `run_wq_nou_maxc.g`; both routes give the same
+  complements, `validation/flag_closures/conj_run1.out`): the three lifts had |R : C_R(Dt)| = 729, 729 and 59049
+  (8, 32 and 0 lifts).  Neither the class route nor the second step of `outdata_smaller.g` was taken (no Out(P) of
+  degree above 10000); the first step of `outdata_smaller.g` was taken 3 times (model degree 5094 -> 1458, 6552 -> 2187, 2184 -> 972).
+- `od_check.g` checked the 3 fresh Out(P) of models of large degree (orders 154720246487040, 3759701989635072 and
+  618880985948160): image order = |model|/|Inn(P)|, the same group as Mbar, Inn(P) mapped to 1, 30 random products
+  respected; all true.
+
+So all 388 survivors of p3 have their Stage 2 result (`writeup/totals39.py`: p3 388 of 388).
