@@ -343,6 +343,16 @@ r1 and x1-x6: all headers "H 149 3420009", 112 in r1 and x4 with the same result
 0 systems, none missing, 37.7 h in all.  Joined checkpoint `p9_34830/stage2_p9.34830_merged_ckpt.txt` (299 lines,
 4143 bytes, sha256-16 c811e9d5afac515b).  The last normal run goes to helper B (final.sh, -o 8g).
 
+**Result.**  Helper B's last normal run (final.sh, in a new worktree at 20385bf3 with the expected sha256-16 of
+final.sh, final.g, run_part.g, stage2.g and stage2_wq.g) started at 17:08:51 UTC and ended at 17:16:28 UTC: setup
+451907 ms, "149 Borel subgroups, 149 of them in the checkpoint", 0 fusion systems, not INCOMPLETE, no error.  The
+classes of automizer candidates (3 of order 6561, 0 of order 2187 by the transvection rule, 311 of order 729) are those
+of the setups of x3 and x4, and the checkpoint was byte for byte the joined one after the run.  Result line
+`p9.34830;0;136304510;` (the time is the sum over the checkpoint), in `logs/stage2_p9.34830_result.log`; the log in
+`logs/stage2_p9.34830.log`, the joined checkpoint as `logs/stage2_p9.34830_ckpt.txt`, and B's output as
+`p9_34830/run_final.out` (7861 bytes, sha256-16 d92d045999887ca0; all checked here).  **p9.34830 has 0 saturated
+fusion systems with O_3(F) = 1, complete.**
+
 ## p9.42162: part y1 done, y6 started (25 December 2026)
 
 y1 (here) ended at 16:59:43 UTC: 10 of 10, 0 systems (the Borel subgroups with |Out_F(S)| = 16 took 1571-2824 s

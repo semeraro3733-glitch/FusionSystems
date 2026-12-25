@@ -202,5 +202,33 @@ e7r4.g.
   containing T must be the same in both runs, over the 517 of the first run.
   * The two runs give the same numbers for the first 127 of the 1631 Levi candidates (checked at
     17:26 UTC; 285 classes and 78 lifts in both).
-* `check89815c.g` (`check89815c.out`) repeats `check89815b.g` with the changed code.
+  * Checked at 17:33 UTC: the same numbers for all 517 Levi candidates of the first run (937
+    complement classes and 212 lifts containing T in both).
+* `check89815c.g` (`check89815c.out`) repeats `check89815b.g` with the changed code. Result: the same
+  as before. |C_GL(V)(T)| = 944784; 32 of the label lift's candidates are not equal to one of
+  `e7r4.g`; each of them is conjugate under C(T) to one of those 32 of `e7r4.g`, and to distinct ones.
+  The pairing differs from that of `check89815b.out`, since the order of the candidates is not
+  fixed.
+
+## The candidates of p9.131054 (`cands.out`, 25 December 2026)
+
+* The run ended at 17:51 UTC (1709 s for the candidates). All 1631 Levi candidates of the second
+  orbit of hyperplanes were done; the first 517 agree with `cands_try1.out` (937 complement classes
+  and 212 lifts containing T in both).
+* Line case, by the orbits [2, 2, 36] of N(T) on the 40 hyperplanes of V* containing [V*, T]:
+  * first orbit: c not in C_V(T), 0 table candidates;
+  * second orbit: c not in C_V(T), 238 table candidates, 2367 complement classes, 368 lifts
+    containing T;
+  * third orbit: c in C_V(T), 21 table candidates, 83 lifts.
+* M11 case: one row of the GL_5(3) table with M11 subgroups, and 18 2-subgroups Q (orders 4 to 32).
+* **467 candidates** (raw 469). By order:
+  * 360·2^a for a = 0..6: 5, 47, 111, 119, 104, 43, 4;
+  * 7920·2^b for b = 0..5: 1, 7, 9, 9, 7, 1.
+* Reading the cache back gives 467 candidates with the same generators.
+* 449 candidates leave a line in C_E(T) invariant, and 18 are M11 x Q without such a line.
+* The cache is `cands_cache.g` (404122 bytes); `cands_cache.sha` holds its sha256 (d1a5cba5bef11acd...).
+* `filter_cache.g` is not used. All orders are 360·2^a or 7920·2^b, so the filter would remove few
+  candidates, if any, and the Borel loop gets the full list.
+* Part e1 of the Borel loop started at 17:52:08 UTC
+  (`validation/borel_split/p9_131054/launch_e.sh e1`, -o 6g).
 
