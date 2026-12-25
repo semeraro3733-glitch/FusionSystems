@@ -1,0 +1,23 @@
+#I wquot4.g read: FS_BorelCompatibleCandidates gives N_X(T) to the conjugates (FS39_WQ4_CHECK = 0)
+#I wquot5.g read: FS_BorelCompatibleCandidates with the conjugating elements from W/O_p(W) (FS39_WQ4_CHECK = 0, FS39_WQ5_CHECK = 0)
+#I stage2_wq.g: hypbound.g, hypbound2.g, hypbound3.g, wquot.g, wquot2.g, wquot3.g, maxenough_meets.g, wquot4.g and wquot5.g read
+#ODC od_check.g read
+#ODC od_check.g read
+#T with the record of FS_OutData
+#I  outdata_smaller.g: Out(P) through a representation of degree 2187 instead of 5094 (|Out(P)| = 469962748704384)
+#I  outdata_smaller.g: Out(P) moved from degree 59049 to degree 19683
+#ODC |P| = 6561: model of degree 5094 and order 12688994215018368, |Inn(P)| = 27; Out(P) on 19683 points, order as set 469962748704384, computed afresh 469962748704384
+#ODC   order = |model|/|Inn(P)|: true; same group as Mbar: true; Inn(P) mapped to 1: true; 30 random products respected: true (979 ms)
+#T negative control
+#I  outdata_smaller.g: Out(P) through a representation of degree 2187 instead of 5094 (|Out(P)| = 469962748704384)
+#ODC |P| = 6561: model of degree 5094 and order 12688994215018368, |Inn(P)| = 27; Out(P) on 54 points, order as set 469962748704384, computed afresh 44928
+#ODC   order = |model|/|Inn(P)|: false; same group as Mbar: true; Inn(P) mapped to 1: true; 30 random products respected: true (155 ms)
+#T with the record of FS_OutData
+#I  outdata_smaller.g: Out(P) through a representation of degree 2916 instead of 6558 (|Out(P)| = 327545237337007472640)
+#ODC |P| = 6561: model of degree 6558 and order 2947907136033067253760, |Inn(P)| = 9; Out(P) on 1215 points, order as set 327545237337007472640, computed afresh 327545237337007472640
+#ODC   order = |model|/|Inn(P)|: true; same group as Mbar: true; Inn(P) mapped to 1: true; 30 random products respected: true (330 ms)
+#T negative control
+#I  outdata_smaller.g: Out(P) through a representation of degree 2916 instead of 6558 (|Out(P)| = 327545237337007472640)
+#ODC |P| = 6561: model of degree 6558 and order 2947907136033067253760, |Inn(P)| = 9; Out(P) on 1218 points, order as set 327545237337007472640, computed afresh 22827190763520
+#ODC   order = |model|/|Inn(P)|: false; same group as Mbar: true; Inn(P) mapped to 1: true; 30 random products respected: true (222 ms)
+#T DONE

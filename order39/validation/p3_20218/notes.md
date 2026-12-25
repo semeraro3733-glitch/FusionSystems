@@ -85,6 +85,11 @@ In Theorem Thmp^9: S_34 = p3.20218, of type PSL_3(3) x PSL_4(3).
 
 Seed 2: `rerun_seed2.g` (Stage 2 from scratch with the random seed 2, the check made for S_33 = p3.20223) runs here
 from 08:03:30 UTC on 25 December (`gap -q -b -o 2500m`, beside the two parts of p9.34830; output `rerun_seed2.out`).
+It was restarted from its checkpoint at 08:35:16 after the machine restart of 08:33 UTC.  At 10:02:08 UTC it stopped at
+its memory limit of 2500 MB ("reached the pre-set memory limit"), with 1241 of the 1400 Borel subgroups done (all
+lines of the checkpoint `stage2_20218_seed2_ckpt.txt` kept; 13 of them with systems).  The last Borel subgroups
+before the stop have three classes of essential candidates of order 6561 each.  The run is continued from the
+checkpoint with a larger limit when memory here allows (after the two parts of p9.34830).
 
 ## Files
 
