@@ -163,8 +163,10 @@ The other 147 Borel subgroups are interleaved over six parts (`p9_34830/launch_x
 | Part | Borel subgroups | Where |
 |---|---|---|
 | m1w | 134, 135 | done (15 December), 0 systems |
+| r1 | 112, 113 | done (15 December, helper B), 0 systems; checkpoint rebuilt by B from its messages (`p9_34830/stage2_p9.34830_partr1_ckpt.txt`, 76 bytes, sha256-16 93a60a272f67f62d; key file that of m1) |
 | x1, x2 | 25 each | here, from 07:37 UTC on 25 December |
-| x3, x4 | 25, 24 | offered to helper B |
-| x5, x6 | 24 each | the first machine that is free |
+| x3, x4 | 25, 24 | helper B, from 07:45:09 UTC (x4 includes 112, as a check of r1) |
+| x5 | 23 (without 113, since 07:55 UTC) | open: the first machine that is free |
+| x6 | 24 | helper A (agreed 08:27 UTC): starts when the first of its three group runs ends |
 
 The checkpoints and key files are joined with `merge_ckpt.py --keys`, and a last normal run here writes the result.
