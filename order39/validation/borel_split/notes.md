@@ -405,3 +405,31 @@ With it, B's complete setups at -o 3500m peaked at 2003640 kB (p9.131054, with `
     2.8 GB of free memory.
 * **Helpers:** e7 and e8, then v2-v8, as their cores become free.  Their parts e2-e4 are restarted with the file
   after an E line where the memory is needed.
+* **e5 setup (here):** done at 21:14:29 UTC (13 minutes):
+  * "small_complements.g: 1 classes of complements of C (order 81) in N (order 9720) through 720 of the 77760 points
+    (480 ms)";
+  * 3, 467 and 311 classes of automizer candidates; "#PART H 1816 642961271";
+  * key file 62486 bytes, `6582fb2445ce64df`, as e1;
+  * VmHWM 2030724 kB (e1 without the file: 5469364 kB).
+
+## p9.42162: parts y1-y6 done (25 December 2026, 21:16 UTC)
+
+Part y6 (here) ended at 21:16:37 UTC: "0 systems in its Borel subgroups, incomplete false", 15308725 ms. Borel
+subgroup 144 (|Out_F(S)| 32) took 2044899 ms.  Its checkpoint has 300 bytes, sha256-16 `37a82b83be1f0f25`, 9 B lines.
+All six y parts have the header "H 149 3409703" and together cover Borel subgroups 91-149, all with 0 systems:
+
+| part | E lines | sha256-16 |
+|---|---|---|
+| y1 | 10 | 4cca4379af2659bd |
+| y2 | 10 | 0f85f56c2bda390d |
+| y3 | 10 | b3bdf8944369f053 |
+| y4 | 10 | ce863f704591c88b |
+| y5 | 10 | b17ab90f1f821794 |
+| y6 | 9 | 37a82b83be1f0f25 |
+
+Next: helper C's Borel subgroups 1-90, then merge_ckpt.py --keys and final.sh.  Part e6 of p9.131054 took the core
+of y6 at 21:16:48 UTC, by `chain_after.sh`, with launch_ec.sh.
+* **e6 setup (here, from 21:16:48 UTC):** done at 21:30:49 UTC; 3, 467 and 311 classes; "#PART H 1816 642961271"; key
+  file `6582fb2445ce64df`; VmHWM 2029636 kB.
+* **e1 restarted (here):** stopped by PID at 21:29:23 UTC, right after "E 249" (32 E lines; the last line checked
+  while the process was stopped).  Started again with launch_ec.sh at 21:29:27 UTC from its checkpoint.
