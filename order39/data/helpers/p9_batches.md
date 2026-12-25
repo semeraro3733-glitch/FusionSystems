@@ -370,3 +370,14 @@ These groups are Stage 1a survivors of units of this session, not of helper unit
 - **Helper C** (message of 20:43 UTC): no Out(P) of degree above 6558 in C's runs since the morning (degrees 3240,
   2916, 972 and 731 after outdata_smaller.g), so small_complements.g does not act there.  p9.131076 runs at C
   (setup done 20:39:00 UTC, 67 Borel subgroups, VmHWM 1822 MB); p9.131079 waits for about 6 GB of free memory.
+- **p9.131084** (helper C, message of 21:17 UTC): 0 systems, complete (queue run without a time limit, ended 21:16:49
+  UTC; setup 3708826 ms; Borel subgroups 6, 7, 8 took 1601509, 602938 and 618347 ms; peak RSS 1821 MB).  Line
+  "p9.131084;0;6551469;" (21 bytes, `8ddf4f70d7ec902a`, `p9h_hold/c_results_2117.txt`), ingested; checkpoint
+  "H 8 6190", 8 B lines with 0 systems (186 bytes, `1a026bbe2b96b653`, `p9h_hold/c_ckpt_131084_2117.txt`).  182 results
+  of the range at C.  `open_stage2.py p9` at 21:38 UTC: 23 groups open.  C's runner then took p9.131078 (H 67 609069,
+  26 E lines); p9.131079 (about 4.4 GB) waits for the room that the restart of e4 with small_complements.g frees.
+- **Restarts with small_complements.g** (A at 21:22, C at 21:17 UTC): A and C each run a script that stops e2 or e4
+  right after its next E line (SIGSTOP, check of the last line, SIGKILL).  It then starts launch_ec.sh in the same
+  tree (files of c4831468 checked: e7b8ccc0c5820409, 5005261c5b0d8bdf, 8beb113dbeccd370).  A's scripts then start e7
+  after p9.42153 and v2/v3 after u2/u3, each with at least 3 GiB headroom.  At 21:21 UTC: 42153 E 59 of 67; u2 31 and
+  u3 29 of 53; e2 24 of 227; all 0 systems.
