@@ -206,9 +206,13 @@ Its Borel loop is split in the same way:
 | part | Borel subgroups | where, when |
 |---|---|---|
 | y1 | 91, 97, ..., 145 | here, from 11:32:19 UTC (the core and memory of the second-seed run of p3.20218, stopped at 11:32:11 UTC; it resumes later from its checkpoint) |
-| y2 | 92, 98, ..., 146 | helper B, from about 11:40 UTC on its idle core (agreed 11:37 UTC) |
+| y2 | 92, 98, ..., 146 | helper B, from 11:37:13 UTC on its idle core |
 | y3-y5 | 93, ..., 147; 94, ..., 148; 95, ..., 149 | helper B, as x3 and x4 of p9.34830 end (about 13:40-14:40 UTC) |
 | y6 | 96, 102, ..., 144 | here, when x5t1 of p9.34830 ends (about 16:20 UTC) |
+
+y1's setup ended at 11:41:22 UTC (about 9 min, VmHWM 1688 MB): its header is "H 149 3409703", the same as C's, and its
+key file (4698 bytes, sha256-16 7d7a8281d493b313) has the same keys as C's checkpoint for Borel subgroups 1-22.  Helper
+B started y2 at 11:37:13 UTC (a new detached worktree at 279d18e6, launch_y.sh `3c00416d25592893` checked, -o 2500m).
 
 At the end merge_ckpt.py --keys joins C's checkpoint and the part checkpoints, and a last normal run (setup about 10
 min) writes the result.
