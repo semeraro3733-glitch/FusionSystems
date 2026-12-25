@@ -138,6 +138,12 @@ These groups are Stage 1a survivors of units of this session, not of helper unit
   its slot at 13:03:34 UTC.  At 13:04 UTC 42465 had 18 of 19 Borel subgroups done and part x6 of p9.34830 20 of 24
   (B 120: |Out_F(S)| = 16, 1510124 ms), all with 0 systems.  The 3'-part of |Aut(S)| (the fourth field of the code
   line) is 16 for 42300, 42159 and 42153, so each has at most a few dozen Borel subgroups.
+  **p9.42300** (A's message of 13:15 UTC): run 1 from 13:03:34 UTC at -o 4g, setup 565519 ms, RSS 2.17 GB after the
+  setup, header "H 27 88799"; |Out_F(S)| of the 27 Borel subgroups: 1 once, 2 seven times, 4 eleven times, 8 seven
+  times, 16 once.  Borel subgroups 1-15 took 68-14776 ms each, all with 0 systems (1 skipped by the hyperfocal bound);
+  16 (|Out_F(S)| = 4) in a full search from 13:13:30 UTC; 12 left after it, at most about 5 h.  Not split (reply of
+  13:20 UTC): at worst the 6 h limit of A's runs costs one resume with a new setup.  A's free core from about 14:50
+  UTC takes part w3 of p9.131054 instead (`validation/borel_split/notes.md`).
 
 ## Helper C: the 538 Stage 1a survivors of units 188-190 (IDs 128145-135430, parent 2187#9106), from 25 December 2026
 
