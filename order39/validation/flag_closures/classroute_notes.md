@@ -51,6 +51,13 @@ the new branch was not reached.  The cause was Out(P) of degree 118098; in B's t
   alone at -o 1800m (09:14-09:28 UTC): 873686 ms, largest RSS seen 1506668 kB.  In both classes of order 6561 the class
   of t under R has 729 elements, 3 of them in N, 1 C-class; 2 lifts; 2 classes of automizer candidates per class.  So
   p3.21840 has 67 Borel subgroups (key file `65c848e411b9266d`, 2029 bytes).
-- The full run starts at B with this switch (agreed at 09:34 UTC).  The switch had not been validated before.  The
+- The full run started at B at 09:35:15 UTC with this switch (agreed at 09:34 UTC): from the beginning, -o 1800m, the
+  same guard.  Its header line: FS39_OUTDATA_SMALLER2 = true, FS39_OUTDATA_DEGREE = 1000, FS39_OUTDATA_DEGREE2 = 10000,
+  FS39_FLAG_CLASSROUTE = true, FS39_FLAG_CONJ_MAXC = 50000, FS39_USE_UTEST = false; commit 682ef1cf; sha256-16
+  flaglift_class.g 943e3845e9d01ee9, outdata_smaller.g 422cf02df1669f18, flag_closures.g 477af9e4e2ed0786,
+  layer_matrix.g 8749ecaae94b5094, stage2.g b0d24335cded0afd, stage2_wq.g 3fddd85eba700b2d, run_wq_nou_maxc.g
+  813de158f342faf1, run_wq_nou.g f4533fe55cf8d4de, run_wq.g 305322a22cd36326.  B compared the first class: without
+  the switch (classroute_cosets.out) and with it, 2 closures of Out(P) of orders 3 and 24, and the same counts in the
+  class route.  The switch had not been validated before.  The
   check is in `validation/outdata_smaller2/` (the nine groups with systems of `validation/wquot/test.g`, with the
   thresholds lowered so that the step fires).  The result of p3.21840 counts only if that check passes.
