@@ -1,0 +1,25 @@
+#CLASSROUTE flaglift_class.g read: FS39_FLAG_CLASSROUTE = true
+#C r4c4.14062291 |P| = 6561, |Out(P)| = 1934003081088: as it is [ 3, 24 ], through the class of t [ 3, 24 ] (branch used: true): same true
+#C r4c4.14062291 |P| = 2187, |Out(P)| = 618880985948160: as it is [ 3, 24 ], through the class of t [ 3, 24 ] (branch used: true): same true
+#C r4c5.17736 |P| = 729, |Out(P)| = 3779136: as it is [ 3, 24 ], through the class of t [ 3, 24 ] (branch used: true): same true
+#C r4c5.885 |P| = 6561, |Out(P)| = 153055008: as it is [ 3, 24 ], through the class of t [ 3, 24 ] (branch used: true): same true
+#C r4c5.885 |P| = 2187, |Out(P)| = 306110016: as it is [ 3 ], through the class of t [ 3 ] (branch used: true): same true
+#C r4c5.1282 |P| = 6561, |Out(P)| = 306110016: as it is [ 3 ], through the class of t [ 3 ] (branch used: true): same true
+#C r4c5.1282 |P| = 729, |Out(P)| = 10611813888: as it is [ 3, 24 ], through the class of t [ 3, 24 ] (branch used: true): same true
+#C r4c5.18990 |P| = 6561, |Out(P)| = 306110016: as it is [ 3, 24 ], through the class of t [ 3, 24 ] (branch used: true): same true
+#C r4c5.18990 |P| = 729, |Out(P)| = 10611813888: as it is [ 3, 24 ], through the class of t [ 3, 24 ] (branch used: true): same true
+#C r4c5.211 |P| = 729, |Out(P)| = 10611813888: as it is [ 3, 24 ], through the class of t [ 3, 24 ] (branch used: true): same true
+#C r4c5.211 |P| = 729, |Out(P)| = 45349632: as it is [ 3, 24 ], through the class of t [ 3, 24 ] (branch used: true): same true
+#C r4c5.883 |P| = 6561, |Out(P)| = 153055008: as it is [ 3, 24 ], through the class of t [ 3, 24 ] (branch used: true): same true
+#C r4c5.883 |P| = 6561, |Out(P)| = 11337408: as it is [ 3 ], through the class of t [ 3 ] (branch used: true): same true
+#C r4c5.883 |P| = 2187, |Out(P)| = 306110016: as it is [ 3 ], through the class of t [ 3 ] (branch used: true): same true
+#C r4c5.883 |P| = 729, |Out(P)| = 50388480: as it is [ 3, 24 ], through the class of t [ 3, 24 ] (branch used: true): same true
+#C r4c5.18167 |P| = 6561, |Out(P)| = 23876581248: as it is [ 3 ], through the class of t [ 3 ] (branch used: true): same true
+#C r4c5.18167 |P| = 729, |Out(P)| = 10611813888: as it is [ 3, 24 ], through the class of t [ 3, 24 ] (branch used: true): same true
+#C r4c5.18074 |P| = 6561, |Out(P)| = 23876581248: as it is [ 3, 24 ], through the class of t [ 3, 24 ] (branch used: true): same true
+#C r4c5.18074 |P| = 729, |Out(P)| = 10611813888: as it is [ 3, 24 ], through the class of t [ 3, 24 ] (branch used: true): same true
+#C r6c4.70 |P| = 6561, |Out(P)| = 208872332757504: as it is [ 3 ], through the class of t [ 3 ] (branch used: true): same true
+#C r6c4.70 |P| = 2187, |Out(P)| = 3673320192: as it is [ 3, 24 ], through the class of t [ 3, 24 ] (branch used: true): same true
+#C r6c4.70 |P| = 2187, |Out(P)| = 3673320192: as it is [ 3, 24 ], through the class of t [ 3, 24 ] (branch used: true): same true
+#C r6c4.70 |P| = 2187, |Out(P)| = 3673320192: as it is [ 3, 24 ], through the class of t [ 3, 24 ] (branch used: true): same true
+#C total: 10 groups, 23 candidates, branch used for 23; same 23, different 0, failed 0
