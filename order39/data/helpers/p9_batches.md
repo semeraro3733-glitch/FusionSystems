@@ -397,3 +397,34 @@ These groups are Stage 1a survivors of units of this session, not of helper unit
   e3 resumed with launch_ec.sh at B: stopped at 21:21:18 UTC after E 267, started at 21:21:32 UTC, "(34 already in
   its checkpoint)", key file 6582fb2445ce64df, RSS 2003636 kB.  New B lines (0 systems): u4 133; u4b 185; u4c 209;
   e3 259, 267, 275.
+
+### 25 December, 23:00-23:50 UTC: p9.42153 and p9.131076 done; wquot6.g accepted
+
+* Helper A (23:05): **p9.42153: 0 systems** (`p9.42153;0;28393830;`, result log 21 bytes, `77201fb4ced96805`).
+  * The hand run at -o 4g started 20:58:18 from run 1's checkpoint (E 0-59), with RSS 2853368 kB at 22:25.
+  * The checkpoint here was rebuilt from A's 67 B lines: 1705 bytes, `7b1e4d78389fd377` as at A
+    (`p9h_hold/a_ckpt_42153_2305.txt`).  Its B ms add up to 27906030; with the setup of run 2 (487800 ms) that is
+    the time of the result line.
+  * Ingested from `p9h_hold/a_results_2305.txt`.  All 8 groups held by A are done, all with 0 systems.
+* Helper A (23:20): part e7 of p9.131054 started 23:03:38 (Borel subgroups 7, 15, ..., 1815).
+  * Setup check: "H 1816 642961271", key file `6582fb2445ce64df`, 3/467/311 classes, small_complements.g line, setup
+    895041 ms, VmHWM 2000460 kB.
+  * New lines, all 0 systems: u2 151-175, u3 144-184, e2 210-266, e7 7, 15, 23.
+* Helper C (23:12): **p9.131076: 0 systems** (`p9.131076;0;12139260;`, 22 bytes, `cf41677426d5348b`; old runner, peak
+  RSS 1822 MB).
+  * Checkpoint: 1644 bytes, `625867dff4a03a10`, in `p9h_hold/c_ckpt_131076_2312.txt`.
+  * Ingested from `p9h_hold/c_results_2312.txt`.
+  * C's runner r3sc (with small_complements.g) started p9.131079 at 23:12:05 (8 E lines in its checkpoint).
+  * 131078 at E 60 of 67, e4 at 21 E lines, 42162 at 79 E lines.
+* Helper B (22:59, 23:02): t6v (p9.131075, all 746 Borel subgroups with wquot6.g) complete with 0 systems.
+  * Checkpoint 21143 bytes, `16f7816ef7bca8fb` (one character of the base64 text corrected as B said), in
+    `wq6_hold/b_t6v_ckpt_131075.txt`.
+  * t6e at 901 of 1816; the nine groups of test_wq5.g as recorded; test_wq6m.g running (validation/wquot6/notes.md).
+  * Old parts at B: e3 stopped 22:47:29 after E 283, u4b 22:54:02 after E 189, u4 after its next E line.  u4c was
+    ended at 22:41:23 by B's memory guard; its checkpoint still ends with E 209.
+  * New lines, all 0 systems: `B 137 16 2,2,2 0 0` (u4), `B 189 32 2,2,2,2 0 0` (u4b), `B 283 8 2,2 0 0` (e3).
+* Here (23:49): the parts u1 (p9.131080), e1, e5 and e6 (p9.131054) stop after their next E lines (stop_after_e.sh).
+  * u1's core then runs the final run of p9.131080, e5's the final run of p9.131075 (final_x.sh, joined checkpoints of
+    validation/wquot6).
+  * e1's and e6's cores run p9.133155 and p9.133292 with validation/wquot6/run_whole.sh.
+  * The chain that would have started part v1 of p9.131075 after u1 was stopped at 23:48.
