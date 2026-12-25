@@ -151,6 +151,10 @@ These groups are Stage 1a survivors of units of this session, not of helper unit
   checked; the B times and the setup add up to the ms of the line.  Held in `p9a_hold/a_results_1329.txt` (checkpoint
   `p9a_hold/a_ckpt_42465.txt`) and ingested at 13:30 UTC (unit u61).  A started 42159 in its slot at 13:29:08 UTC.
   Part x6 of p9.34830 had 21 of 24 done at 13:29 UTC (B 126: |Out_F(S)| = 16, 1517941 ms), 0 systems.
+  **p9.42159** (A's message of 13:35 UTC): run 1 from 13:29:08 UTC at -o 4g, setup 298921 ms, RSS 0.99 GB after the
+  setup, header "H 27 84073"; the same list of |Out_F(S)| as p9.42300 (1 once, 2 seven times, 4 eleven times, 8 seven
+  times, 16 once).  Borel subgroups 1-3 with 0 systems (45924, 273 and 138 ms); 4 (|Out_F(S)| = 2) in a full search
+  from 13:34:58 UTC.
 
 ## Helper C: the 538 Stage 1a survivors of units 188-190 (IDs 128145-135430, parent 2187#9106), from 25 December 2026
 
