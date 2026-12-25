@@ -149,6 +149,12 @@ $|\Aut(S)|_{3'}$ from the orbit computation.
 % candidates of P = C9 x 3^5 with Aut_S(P) = 3^2 in G6 = GL_1(3) x GL_5(3) by M11 and the stabilizers of the
 % T6-invariant lines and hyperplanes of U, lifted through R = O_3(Out(P)) (3^11); the candidates in G6 depend only on
 % the G6-class of T6 (stored per class).
+% Also not printed: the two lemmas for an elementary abelian class E of order 3^7 with Aut_S(E) = T = 3^2, where the
+% package gives no automizer candidates (|GL_7(3)| above perfectBound): if dim C_E(T) = 3 and every t in T# has type
+% J3 + J3 + J1, then A = Aut_F(E) leaves a hyperplane invariant (scripts/e7r4.g; validation/p9_89815/notes.md;
+% p9.89815, p9.86633, p9.89799); if dim C_E(T) = 4, rank(t - 1) <= 3 for t in T# and |Aut(S)|_{3'} is a power of 2,
+% then A leaves a line of C_E(T) invariant or A = M11 x Q with Q a 2-group (scripts/e7gen.g, 467 candidates;
+% validation/p9_131054_e7/notes.md; p9.131054).
 \textit{Parts~2, 6, 7 and~8.}  Here a test on $U$ shows for most groups that $Z$ is normal in every saturated fusion
 system on $S$.  It takes the candidates $E_0$ for essential subgroups from Gautam's theorem
 \cite[Theorem~3.6]{Gautam}, for a series of normal subgroups of $S$ through $[S,S]\cap Z$.  Each candidate must fail a
