@@ -34,3 +34,23 @@ and is not read by the default drivers.
 
 **Use.**  p3.21840 at helper B from 08:48:24 UTC on 25 December: `run_wq_nou_maxc.g`, then `flaglift_class.g`,
 -o 1800m, `FS39_FLAG_DEBUG` on, with a guard that stops only this run when the cgroup's memory passes 12838224128 bytes.
+
+**Files of the checks** (sent by helper B at 09:30 UTC, compressed; the checksums and sizes were checked here).  B
+rewrote both scripts so that they stand alone and take their paths from `FS39_Path`, and ran them again with
+`flaglift_class.g` `943e3845e9d01ee9`: the same results as above.  In the outputs, only the lines starting with # matter
+(the rest are GAP syntax warnings).
+- `classroute_check.g` (`196a97e37acad3d7`) and `classroute_check.out` (`5da488b42961469d`): 10 groups, 23 candidates,
+  the branch taken for all 23; 23 the same, 0 different, 0 failed.
+- `classroute_cosets.g` (`bf5f1f71802c72d2`) and `classroute_cosets.out` (`4b7d1822d5b57a23`): the lift of p3.21840
+  against all 59049 cosets, for t_1 and t_2: "the class route agrees with all cosets: true".
+
+**p3.21840, second start (25 December).**  The run of 08:48:24 UTC stopped at 08:58:38 UTC at its limit of 1800 MB.
+This was in the setup, after the line of `outdata_smaller.g` (|Out(P)| = 469962748704384) and before the flag lift, so
+the new branch was not reached.  The cause was Out(P) of degree 118098; in B's tests it had 59049 points.
+- With `FS39_OUTDATA_SMALLER2 := true` (`scripts/outdata_smaller.g`), Out(P) moves to degree 39366.  B ran the setup
+  alone at -o 1800m (09:14-09:28 UTC): 873686 ms, largest RSS seen 1506668 kB.  In both classes of order 6561 the class
+  of t under R has 729 elements, 3 of them in N, 1 C-class; 2 lifts; 2 classes of automizer candidates per class.  So
+  p3.21840 has 67 Borel subgroups (key file `65c848e411b9266d`, 2029 bytes).
+- The full run starts at B with this switch (agreed at 09:34 UTC).  The switch had not been validated before.  The
+  check is in `validation/outdata_smaller2/` (the nine groups with systems of `validation/wquot/test.g`, with the
+  thresholds lowered so that the step fires).  The result of p3.21840 counts only if that check passes.
