@@ -94,6 +94,13 @@ These groups are Stage 1a survivors of units of this session, not of helper unit
   setup.  Its result log was written here at 01:23 UTC on 15 December with `scripts/ingest_raw_results.py` (checksum
   matched).  So 12 groups of these units are open: p9.30807 here; 30813, 34830 (its Borel loop split between A, B and
   this session), 34832, 42153, 42159, 42300, 42301, 42464 and 42465 at A; and p9.41326 and p9.42162 at C.
+- **25 December 2026 (after the stop of 15-25 December):** p9.30807 has its result here (k = 0).  A restarted its 8
+  held groups from scratch at 07:46 UTC (tree `/home/user/fsp9h` at 682ef1cf, `scripts/stage2_wq.g` `3fddd85eba700b2d`,
+  -o 4g, up to 3 at a time).  **p9.30813:** "p9.30813;0;4040680;" (20 bytes, sha256-16 `33fd50eaf780172f`, checked),
+  finished 08:54:17 UTC, one fresh run (wall 4071 s, peak RSS 3.0 GB), 8 Borel subgroups, all with 0 systems; held in
+  `p9a_hold/a_results_0855.txt` and ingested at 08:59 UTC with `scripts/ingest_raw_results.py`.  Its slot now runs
+  part x6 of p9.34830 (`validation/borel_split/notes.md`).  So 10 groups of these units are open: 34830 (parts), 34832,
+  42153, 42159, 42300, 42301, 42464 and 42465 at A, and p9.41326 and p9.42162 at C.
 
 ## Helper C: the 538 Stage 1a survivors of units 188-190 (IDs 128145-135430, parent 2187#9106), from 25 December 2026
 
