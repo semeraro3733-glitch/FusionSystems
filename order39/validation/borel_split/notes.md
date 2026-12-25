@@ -212,7 +212,8 @@ Its Borel loop is split in the same way:
 | y2 | 92, 98, ..., 146 | helper B, from 11:37:13 UTC on its idle core; 5 of 10 at 14:01 UTC (92-116, 25-27 min each), 0 systems |
 | y3-y5 | 93, ..., 147; 94, ..., 148; 95, ..., 149 | helper B: y3 from 13:45:59 UTC (on the core of x4; setup 506 s, RSS 1.72 GB,
 header H 149 3409703, key file sha256-16 7d7a8281d493b313 as y1 and y2; 1 of 10 at 14:01 UTC), y4 from 14:01:11 UTC (on
-the core of B's comparison run of p3.21840 without FS39_OUTDATA_SMALLER2, which ended at 14:00), y5 when x3 ends |
+the core of B's comparison run of p3.21840 without FS39_OUTDATA_SMALLER2, which ended at 14:00; setup 502 s, RSS
+1.73 GB, the same header and key file), y5 when x3 ends |
 | y6 | 96, 102, ..., 144 | here, when part y1 ends (about 17:15 UTC; from 13:25 UTC: the cores and memory freed by x1/x2 go to p9.131054 first, and C's part of 1-90 ends later than y6 even so) |
 
 y1's setup ended at 11:41:22 UTC (about 9 min, VmHWM 1688 MB): its header is "H 149 3409703", the same as C's, and its
@@ -276,15 +277,18 @@ has Borel subgroups 1-93 in its checkpoint (header "H 746 100303718"; setup 662 
 ## Use for p9.131080 (25 December 2026)
 
 p9.131080 (parent 2187#9106; 3'-part of |Aut(S)| 128) is another of the survivors of helper C's rerun of units 188-190.
-It has 238 Borel subgroups.  C's run in a p9h batch process (stopped by the 3600 s limit of that process) has Borel
-subgroups 1-15 in its checkpoint (header "H 238 9152939"; setup 1195 s; |Out_F(S)| 1, 2 and 4; all with 0 systems,
-each less than 17 s; copy in `data/helpers/p9h_hold/c_ckpts_1255.txt`).  The other 223 have |Out_F(S)| from 4 to 128
-(C's message of 14:03 UTC).  C asked at 14:03 UTC whether to split it; it is held for this session since then.
+It has 238 Borel subgroups.  C's run in a p9h batch process (stopped by the 3600 s limit of that process at 13:21 UTC)
+has Borel subgroups 1-25 in its checkpoint (header "H 238 9152939"; setup 1195 s; |Out_F(S)| 1, 2 and 4; all with 0
+systems; 16 and 25 took 1192986 and 976442 ms, the others less than 17 s; 51 lines, sha256-16 1745905bf9202624,
+checked, copy in `data/helpers/p9h_hold/c_ckpt_131080_1318.txt`; its first 31 lines are those of the snapshot of
+12:55 UTC).  The other 213 have |Out_F(S)| from 4 to 128 (C's messages of 14:03 and 14:09 UTC).  C asked at
+14:03 UTC whether to split it; it is held for this session since 14:09 UTC.
 
-- **Parts u1-u4** (`p9_131080/launch_u.sh`, -o 3500m by default, timeout 72 h; sha256-16 f23a2212de04d4e8) take
-  16-238, interleaved by 4: part uj has 15 + j, 19 + j, ... (u1-u3 56 Borel subgroups, u4 55; the union is exactly
-  16-238, checked).  Code: the line of p9.131080 in data/groups/p9.txt (sha256-16 with its newline ba58118635c7535e).
+- **Parts u1-u4** (`p9_131080/launch_u.sh`, -o 3500m by default, timeout 72 h; sha256-16 28a17e21f0deae94) take
+  26-238, interleaved by 4: part uj has 25 + j, 29 + j, ... (u1 54 Borel subgroups, u2-u4 53; the union is exactly
+  26-238, checked).  (First written at 14:08 UTC for 16-238, from C's snapshot of 12:55 UTC; changed at 14:11 UTC,
+  before any part started.)  Memory: C's batch process had VmRSS 1725 MB after the setup (in Borel 16).  Code: the line of p9.131080 in data/groups/p9.txt (sha256-16 with its newline ba58118635c7535e).
 - **Placement:** with the parts of p9.131054 and p9.131075, as cores free up here and at the helpers (helper B from
   about 18:00 UTC).
-- **Checks and end:** as for p9.131054 (header, keys of 1-15 against C's B lines, merge_ckpt.py --keys, last normal
+- **Checks and end:** as for p9.131054 (header, keys of 1-25 against C's B lines, merge_ckpt.py --keys, last normal
   run).

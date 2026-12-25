@@ -238,3 +238,9 @@ These groups are Stage 1a survivors of units of this session, not of helper unit
   5 min after the setup), and C sends the setup data.
   Reply (14:08 UTC): 131080 is split here into parts u1-u4 (`validation/borel_split/p9_131080/launch_u.sh`) and held
   for this session; 131055 stays in C's queue (one Borel subgroup of 24 heavy so far: 23, |Out_F(S)| = 4, 1904805 ms).
+  C's message of 14:09 UTC: 131080 is out of C's queue (held line: at this session, parts u1-u4).  Its checkpoint at
+  C has E 1-25, not 1-15: the batch process did 16-25 after the snapshot of 12:55 UTC, before its limit at 13:21 UTC
+  (all 0 systems; 16 and 25 took 1192986 and 976442 ms).  The whole checkpoint (51 lines, 576 bytes, sha256-16
+  `1745905bf9202624`, checked) is in `p9h_hold/c_ckpt_131080_1318.txt`; launch_u.sh now takes 26-238.  VmRSS of
+  C's batch process after the setup of 131080: 1725 MB (-o 4g, not reached).  No times yet for Borel subgroups of
+  131055 with |Out_F(S)| of 8 or more; C sends them from its run.
