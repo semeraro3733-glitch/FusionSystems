@@ -94,3 +94,19 @@ These groups are Stage 1a survivors of units of this session, not of helper unit
   setup.  Its result log was written here at 01:23 UTC on 15 December with `scripts/ingest_raw_results.py` (checksum
   matched).  So 12 groups of these units are open: p9.30807 here; 30813, 34830 (its Borel loop split between A, B and
   this session), 34832, 42153, 42159, 42300, 42301, 42464 and 42465 at A; and p9.41326 and p9.42162 at C.
+
+## Helper C: the 538 Stage 1a survivors of units 188-190 (IDs 128145-135430, parent 2187#9106), from 25 December 2026
+
+- **Why:** the Stage 1b lines and results of this range were lost in the stop of 15-25 December (no publication
+  had taken them; `scripts/lost15dec.py` leaves the range out).  C's earlier work on 203 of these groups was lost with
+  its container as well; of its results only 19 result lines had reached this session by message (all k = 0).
+- **Setup** (C, 07:43 UTC): `validation/c3gen/mk_p9h.py` (sent to C by message), run by C in a worktree at 682ef1cf, gave the same files
+  (538 groups; unit file sha256-16 `9ef4492f7672c159`, codes file `c8419616f33377bd`).  Tree `/home/user/fsp9h` at C,
+  with only `u188h.txt.gz` and `u188h_codes.txt` in `data/stage1a/p9`, no `data/groups/p9.txt` and no p9 result logs;
+  its `scripts/stage2.g` reads `scripts/stage2_wq.g` at the end (stage2_wq.g `3fddd85eba700b2d`).  The loop
+  `scripts/helper_follow.sh p9` (BATCH 1, W1B=3 W2=3, CHUNK 40, TB 3600, MEM1B2 4g, MEM2 3g) started at 07:42:07 UTC.
+- **Returned so far:** at 08:36 UTC, 67 result lines (IDs 128145-129526), all k = 0, none INCOMPLETE: 67 lines,
+  sha256-16 `6aaaa6de6f0edb0a` (checked here), held in `p9h_hold/c_results_0835.txt`.  All 67 IDs are among the 538,
+  and none had a result log here.  C reported 133 of the 538 Stage 1b lines done at that time (69 survive).
+- **To ingest:** C's Stage 1b lines (in blocks with checksums) go into a Stage 1b part file first; then the held
+  result lines with `scripts/ingest_raw_results.py`, which checks that every ID is a Stage 1b survivor.
