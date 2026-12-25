@@ -200,3 +200,9 @@
 08:35:34 #I  3 Aut(S)-classes and 5 S-classes of proto-essential subgroups (5573 ms)
 08:35:34 #I  3 Aut(S)-classes of proto-essential subgroups of orders [ 6561, 2187, 729 ] (6021 ms)
 08:38:23 #I  outdata_smaller.g: Out(P) through a representation of degree 3240 instead of 6552 (|Out(P)| = 23803114844160)
+08:39:28 #I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(4,3) (layer_matrix.g, without Out(P)/O_3)
+08:42:49 #I  FS39_FlagClosures: |Out(P)| = 23803114844160, |O_3| = 43046721, layers of dimensions [ 2, 4 ], |Out(P)/O_3| = 552960: 3 closures of Out(P)/O_3 of orders [ 3, 24, 120 ], 3 closures of Out(P) (196382 ms)
+08:42:50 #I  proto-essential of order 6561: 3 classes of automizer candidates (430886 ms)
+08:42:57 #I  outdata_smaller.g: Out(P) through a representation of degree 731 instead of 2184 (|Out(P)| = 168490348424386560)
+08:42:57 #I  transvection.g: P = C9 x 3^5, Out_S(P) = 3^2 is quadratic on Omega_1(P)/Agemo_1(P) but not on P/Phi(P): no automizer candidate
+08:42:57 #I  proto-essential of order 2187: 0 classes of automizer candidates (438104 ms)
