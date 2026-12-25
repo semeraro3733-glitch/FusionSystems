@@ -129,6 +129,15 @@ These groups are Stage 1a survivors of units of this session, not of helper unit
   `42153;2187;6477;16;396384205151137919734605743801441105563700440832` (`9b856dea64aae27a`).  If one of them has many
   Borel subgroups (p9.42162 has 149), its top range is split off to parts here (from about 15:30 UTC) and on A's
   fourth core (from about 14:50 UTC) with `validation/borel_split/run_part.g`, as for p9.34830.
+  **p9.34832:** "p9.34832;0;14487816;" (21 bytes with the newline, sha256-16 `72034b0585182a03`, checked), complete:
+  all 19 Borel subgroups with 0 systems (|Out_F(S)| 1, 2, 4, 8 and 16; the longest, 5, took 2088784 ms), setup
+  997837 ms, run 1 at -o 4g, 09:01:04-13:03:34 UTC, peak RSS 1.83 GB (A's message of 13:04 UTC).  Its checkpoint (39
+  lines, sha256-16 `347fed14738025cb`) was rebuilt here from the B lines of the message and checked; the B times and
+  the setup add up to the ms of the line.  Held in `p9a_hold/a_results_1304.txt` (checkpoint `p9a_hold/
+  a_ckpt_34832.txt`) and ingested at 13:06 UTC with `scripts/ingest_raw_results.py` (unit u53).  A started 42300 in
+  its slot at 13:03:34 UTC.  At 13:04 UTC 42465 had 18 of 19 Borel subgroups done and part x6 of p9.34830 20 of 24
+  (B 120: |Out_F(S)| = 16, 1510124 ms), all with 0 systems.  The 3'-part of |Aut(S)| (the fourth field of the code
+  line) is 16 for 42300, 42159 and 42153, so each has at most a few dozen Borel subgroups.
 
 ## Helper C: the 538 Stage 1a survivors of units 188-190 (IDs 128145-135430, parent 2187#9106), from 25 December 2026
 
