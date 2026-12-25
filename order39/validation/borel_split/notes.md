@@ -212,7 +212,9 @@ Its Borel loop is split in the same way:
 
 y1's setup ended at 11:41:22 UTC (about 9 min, VmHWM 1688 MB): its header is "H 149 3409703", the same as C's, and its
 key file (4698 bytes, sha256-16 7d7a8281d493b313) has the same keys as C's checkpoint for Borel subgroups 1-22.  Helper
-B started y2 at 11:37:13 UTC (a new detached worktree at 279d18e6, launch_y.sh `3c00416d25592893` checked, -o 2500m).
+B started y2 at 11:37:13 UTC (a new detached worktree at 279d18e6, launch_y.sh `3c00416d25592893` checked, -o 2500m).  Its setup
+ended at 11:45:42 UTC (about 8.5 min, RSS 1733 MB), with the same header "H 149 3409703" and the same key file
+(7d7a8281d493b313) as y1 (B's message of 11:46 UTC).
 
 At the end merge_ckpt.py --keys joins C's checkpoint and the part checkpoints, and a last normal run (setup about 10
 min) writes the result.
