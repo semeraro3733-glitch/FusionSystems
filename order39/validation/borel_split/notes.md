@@ -164,9 +164,16 @@ The other 147 Borel subgroups are interleaved over six parts (`p9_34830/launch_x
 |---|---|---|
 | m1w | 134, 135 | done (15 December), 0 systems |
 | r1 | 112, 113 | done (15 December, helper B), 0 systems; checkpoint rebuilt by B from its messages (`p9_34830/stage2_p9.34830_partr1_ckpt.txt`, 76 bytes, sha256-16 93a60a272f67f62d; key file that of m1) |
-| x1, x2 | 25 each | here, from 07:37 UTC on 25 December |
+| x1, x2 | 25 each | here, from 07:37 UTC on 25 December; at 11:20 UTC 17 of 25 each, all with 0 systems (left: x1 103, 109, ..., 147; x2 104, 110, ..., 148) |
 | x3, x4 | 25, 24 | helper B, from 07:45:09 UTC (x4 includes 112, as a check of r1); setups ended about 07:54, key files 65ee3b819c21aae0; at 08:40 UTC x3 had 12 Borels done (3, 9, ..., 69) and x4 8 (4, 10, ..., 46); at 09:36 UTC x3 had 15 of 25 (to 87) and x4 11 of 24 (to 64); at 10:19 UTC x3 had 17 of 25 (to 99) and x4 15 of 24 (to 88), all with 0 systems, all with 0 systems, key files unchanged (copies of B's checkpoints in `p9_34830/stage2_p9.34830_partx3_ckpt.txt` and `..._partx4_ckpt.txt`) |
-| x5 | 23 (without 113, since 07:55 UTC) | here, when x1 and x2 have ended (helper C had no room at 10:10 UTC: all 4 cores busy, 8.2 of 13.7 GB used) |
+| x5 | 23 (without 113, since 07:55 UTC) | here, when x1 and x2 have ended (helper C had no room at 10:10 UTC: all 4 cores busy, 8.2 of 13.7 GB used); at 11:19 UTC helper C was asked to run it now (see below) |
 | x6 | 24 | helper A (agreed 08:27 UTC): started 08:54:25 UTC in the slot freed by p9.30813 (`launch_x.sh` of d5b8ac77, sha256-16 90b566b32ccf1e85, -o 8g, timeout 172800 s; first lines as in `run_x1.out`); setup 8 min 45 s, key file 65ee3b819c21aae0 at 09:03:10, Borel loop from 09:03:16 UTC |
 
 The checkpoints and key files are joined with `merge_ckpt.py --keys`, and a last normal run here writes the result.
+
+Times (25 December, 11:20 UTC; the B lines of x1-x4 here): Borel subgroups 1-90 take 0-1800 s each (many 0 s),
+those from 91 on 1300-2900 s.  Of the 149, 70 were done at 11:20 UTC (all 0 systems); the 79 left are mostly of index
+above 90.  So x1 and x2 end around 15:00 UTC, and x5 (15 Borel subgroups below 90 and 8 above) needs about 6.5 h:
+started here after x1/x2 it would end late on 25 December, so it became the critical path, and helper C was asked at
+11:19 UTC to start it beside its p9h work.  Around 14:30-15:00 UTC (B's x3/x4 and x1/x2 here end), the Borel subgroups
+of x5 and x6 not yet begun can be moved to new parts in the freed slots.

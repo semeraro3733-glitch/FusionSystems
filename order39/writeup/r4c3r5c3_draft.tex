@@ -37,6 +37,11 @@ which work with $U$ rather than $S$; the table gives what they leave.
 % can only lower it).  Parts 2, 7: table of README.md, 17:12 UTC.  Part 8: the update of 23:05 UTC in facts 2 (all
 % 25 parents done, 584 439 916 groups, 26 521 U) [final]; it was 6 869 from 16 parents at 16:58 UTC, 9 539 from 21
 % parents at 20:40 UTC and 12 889 from 23 parents at 21:25 UTC.
+% Parts 2 and 7 [final, 25 Dec]: validation/c3p3/units3s_manifest.txt (2396 units, one per parent with residual,
+% 25 486 groups = family p3), split by the parent lists parents3_r4c3_C.txt (r4c3: 373 parents, 1 881 groups) and
+% parents3_all.txt (r5c3: 2 023 parents, 23 605 groups); the res3x_6561_<id>.txt files give the same split (their
+% 8 further parents with 79 groups are the rank-4 validation parents of part 1).  Sum of the last column:
+% 1 341 000 + 1 881 + 287 791 + 258 920 + 15 695 + 105 154 + 23 605 + 26 521 = 2 060 567.
 \begin{table}[ht]
 \small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
 \caption{The parts of r4c3 and r5c3, with $3^n\#k=\sg(3^n,k)$.  The last column gives the number of groups left
@@ -45,14 +50,14 @@ for the computation.  The parent $3^8\#274983$ has descendants in parts~1 and~2.
 \hline
 part & $d(S)$ & parents $Q$ & $|Z|$ & groups & reduction & left \\ \hline
 $1$ & $4$ & $9\,973$ of order $3^8$ & $3$ & $1\,341\,000$ & none & $1\,341\,000$ \\
-$2$ & $4$ & $7\,220$ of order $3^8$ & $3$ & $666\,055$ & tests on $U$ & \red{$1\,409$ (facts 2, 13 Dec)} \\
+$2$ & $4$ & $7\,220$ of order $3^8$ & $3$ & $666\,055$ & tests on $U$ & $1\,881$ \\
 $3$ & $4$ & $3^6\#416$, $3^6\#419$ & $27$ & $287\,791$ & none & $287\,791$ \\
 $4$ & $4$ & $3^6\#425$ & $27$ & $117\,484\,863$ & $Z$-movers & $258\,920$ \\
 $5$ & $4$ & $3^6\#k$, $k=440,453,469$ & $27$ & $60\,557\,120$ & $Z$-movers, $\Aut(S)$ & $15\,695$ \\
 $6$ & $4$ & $281$ of order $3^7$ & $9$ & $68\,652\,567$ & tests on $U$ & $105\,154$ \\
-$7$ & $5$ & $4\,255$ of order $3^8$ & $3$ & $100\,451\,014$ & tests on $U$ & \red{$854$ (facts 2, 13 Dec)} \\
+$7$ & $5$ & $4\,255$ of order $3^8$ & $3$ & $100\,451\,014$ & tests on $U$ & $23\,605$ \\
 $8$ & $5$ & $25$ of order $3^7$ & $9$ & $584\,439\,916$ & tests on $U$ & $26\,521$ \\ \hline
-all & & $21\,759$ & & $933\,880\,326$ & & \red{??} \\ \hline
+all & & $21\,759$ & & $933\,880\,326$ & & $2\,060\,567$ \\ \hline
 \end{tabular}
 \end{table}
 
@@ -251,7 +256,8 @@ Stage~2 finds no system on the survivors of Stage~1b in parts~4 and~5.  The othe
 \begin{itemize}
 \item Parts~6 and~8, with $3\,780$ groups of r3c3: \red{Stage~1a: $28\,612$ of $92\,283$; Stage~1b: $105$ of
 $4\,174$; Stage~2: no system on $105$ (facts 2, 13 Dec)}.
-\item Parts~2 and~7: \red{Stage~1a: $345$ of $2\,139$; Stage~1b: $0$ of $345$ (facts 2, 13 Dec)}.
+\item Parts~2 and~7 (finished on 25 December 2026): $6\,403$ of the $25\,486$ groups survive Stage~1a and $388$
+survive Stage~1b; Stage~2 finds $136$ systems, all on two groups: $78$ on $S_{33}$ and $58$ on $S_{34}$ (below).
 \end{itemize}
 % Facts 4a (14 December 2026) [final]: S_3 = p9.89817 (validation/p9_89817/notes.md; rerun.out, exotic.out,
 % invariants.out) and S_4, ..., S_24 = helper B's groups of unit 142, the six with two systems first (as in

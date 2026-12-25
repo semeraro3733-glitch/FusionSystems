@@ -97,6 +97,8 @@ r5c3 (rank 5): 4 280 parents, 684 890 930 groups (byorder.out line 10).  There i
 * (a) The U-level filter in codimension 1: Lemma R3Z, decided by the tier-1 tests (section 3.4;
   `validation/c3p3/notes.md`, sections 1-4).  It runs on `parents3_r4c3_C.txt` from 8 December 23:52 UTC (section 4).
 * (b) The residual U become the groups of family p3: 1 409 so far (table, r4c3 row).  [changing]
+  * [final, 25 December] 1 881 groups from 373 parents (`units3s_manifest.txt`, parents in `parents3_r4c3_C.txt`;
+    the same from the `res3x_6561_<id>.txt` files).
 * (c) One U per Aut(Q)-orbit, so one group per isomorphism class, with COUNT OK for each parent; then `mkunits3s.py`,
   `run3s.sh`, `helper_follow.sh p3`.  A unit counts as done once all its parents are COUNT OK (section 4).
 * (d) "129 of 223 units done, 1409 groups left over so far" (table).  [changing]  My count at about 16:40 UTC: 3 712
@@ -196,6 +198,8 @@ r5c3 (rank 5): 4 280 parents, 684 890 930 groups (byorder.out line 10).  There i
 ### Part 7: r5c3, |P_2(S)| = 3 (4 255 parents of order 3^8, 100 451 014 groups) -> p3
 * (a), (c) As in part 2.  The parent list is `parents3_all.txt`, "with the 911 parents that have 78 732 descendants
   each first" (c3p3 notes, introduction).
+* [final, 25 December] (b), (d): 23 605 groups from 2 023 parents (`units3s_manifest.txt`, parents in
+  `parents3_all.txt`; the same from the `res3x_6561_<id>.txt` files).  All 4 255 parents done (c3p3 notes, section 4).
 * (b), (d) "1564 of 4255 parents done (91557977 groups), 854 left over for the family `p3`" (table).  [changing]  My
   arithmetic: 2 691 parents and 8 893 037 groups remain.
 * Validation (c3p3 notes, section 3): ten parents, all COUNT OK, "48 of the 152 503 groups (0.03%) are left over".
@@ -255,6 +259,10 @@ r5c3 (rank 5): 4 280 parents, 684 890 930 groups (byorder.out line 10).  There i
     13 December 16:50 UTC).
 * p3 (table): "2263 groups of 672 parents in 672 units; Stage 1a 583 units done, 2139 groups treated, 345 survive;
   Stage 1b 345 done, 0 survive".  [changing]  2 263 = 854 (r5c3) + 1 409 (r4c3).
+  * [final, 25 December] p3 has 25 486 groups (2 396 units) = 1 881 (r4c3) + 23 605 (r5c3): Stage 1a 25 486 done,
+    6 403 survive, 0 errors; Stage 1b 6 403 done, 388 survive; Stage 2 388 done (the last two, p3.21840 and
+    p3.21759, on 25 December, `validation/p3_stage2/notes.md`), 136 systems, on p3.20218 and p3.20223
+    (`writeup/totals39.py`).
 
 ## 3. Lemmas used only in these families
 
