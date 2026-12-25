@@ -187,6 +187,13 @@ These groups are Stage 1a survivors of units of this session, not of helper unit
   the others).  Division (this session's message of 13:04 UTC): 131054 here, in parts w1-w8
   (`validation/borel_split/notes.md`); 131075 held for parts as well; the other 11 at C without a time limit,
   resuming from these checkpoints, one per core as C's cores free up.
+  C's message of 13:14 UTC: all 13 have "held" lines in its `logs/stage2_unfinished.txt` (131075 since 13:06:12
+  UTC), so the p9h loop (now only Stage 1b of the last 193 groups and Stage 2 of new survivors) runs none of them.
+  131083 goes on without a time limit in the batch process that holds its setup (1964 s; E 1-15 of 27 at 13:14 UTC).
+  The other 10 wait in a queue in a new worktree at C (at 682ef1cf; their codes checked against unit u188h), one
+  run_wq.g run each, -o 8g, no time limit, resuming from the p9h checkpoint; a supervisor starts a run when a core
+  and 3.5 GiB are free.  C sends each result line with its checkpoint and the number of Borel subgroups it found in
+  the checkpoint at its start (to show that it resumed).
 - **Stage 1b lines, block 4** (12:55 UTC, gzip/base64): 7 lines (131075, 131077-131081, 131083; all survive), 857
   bytes, sha256-16 `b566416d1f5d1aff` (checked after decoding; copy `p9h_hold/c_stage1b_1255.txt`): lines 339-345
   of `data/stage1b/p9.txt`, so 345 of the 538 lines are here (128 survive, 217 reject).

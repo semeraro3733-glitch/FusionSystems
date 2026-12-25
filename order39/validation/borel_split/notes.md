@@ -219,6 +219,10 @@ ended at 11:45:42 UTC (about 8.5 min, RSS 1733 MB), with the same header "H 149 
 At the end merge_ckpt.py --keys joins C's checkpoint and the part checkpoints, and a last normal run (setup about 10
 min) writes the result.
 
+C's message of 13:14 UTC: C's run of 42162 had E 1-38 at 13:10 UTC; Borel subgroup 36 (|Out_F(S)| = 4) took
+1875503 ms, so this group too has single slow Borel subgroups among the fast ones.  (Part x5 of p9.34830 at C had E 89,
+15 of 23; Borel subgroup 83, |Out_F(S)| = 8, took 960828 ms.)
+
 ## Use for p9.131054 (25 December 2026)
 
 p9.131054 (parent 2187#9106; 3'-part of |Aut(S)| 512) is one of the 13 survivors of helper C's rerun of units 188-190
