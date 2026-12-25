@@ -211,6 +211,13 @@ These groups are Stage 1a survivors of units of this session, not of helper unit
   run_wq.g run each, -o 8g, no time limit, resuming from the p9h checkpoint; a supervisor starts a run when a core
   and 3.5 GiB are free.  C sends each result line with its checkpoint and the number of Borel subgroups it found in
   the checkpoint at its start (to show that it resumed).
+  C's message of 13:37 UTC: **p9.131082** (a new survivor; 4 candidate classes of orders 6561, 2187, 729, 729;
+  |Aut(S)| = 167365651248) began its Stage 2 at 13:21:20 UTC in a p9h batch process at -o 4g; after 14 min of setup
+  the U-test attempt raised the memory limit from 4 GB to 8 GB, so stage2.g ended the process (as it does since 13
+  December when the setup goes over the limit).  No checkpoint.  C holds the group and runs it with -o 10g when x5
+  has ended (about 18:30 UTC), ahead of its queue (reply of 13:39 UTC); this session has no room for it before then.
+  The Stage 1b lines of 131082 and 131084 (both survive; 268 bytes, sha256-16 `3faf02b27a5c5db2`, checked; copy in
+  `p9h_hold/c_stage1b_1337.txt`) were added to `data/stage1b/p9.txt` (347 lines: 130 survive, 217 reject).
 - **Stage 1b lines, block 4** (12:55 UTC, gzip/base64): 7 lines (131075, 131077-131081, 131083; all survive), 857
   bytes, sha256-16 `b566416d1f5d1aff` (checked after decoding; copy `p9h_hold/c_stage1b_1255.txt`): lines 339-345
   of `data/stage1b/p9.txt`, so 345 of the 538 lines are here (128 survive, 217 reject).
