@@ -225,3 +225,7 @@
 15:41:10 #I  Borel with |Out_F(S)| = 32: 3 B-classes of proto-essential subgroups of orders [ 6561, 729, 729 ]
 16:18:17 # hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 32, 5, 2, 6561 ], [ 729, "not maxenough" ], [ 729, "not maxenough" ], [ 729, "not maxenough" ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2189 ms)
 16:18:17 #I  Borel with |Out_F(S)| = 32: 3 B-classes of proto-essential subgroups of orders [ 6561, 729, 729 ]
+16:59:43 #PART p9.42162 part y1: 0 systems in its Borel subgroups, incomplete false, 18329385 ms (this run 5146767 ms)
+16:59:43 #S p9.42162: |Z(S)| = 27, exponent 9, class 3, rank 4, S/S' [ 3, 3, 3, 3 ]
+16:59:43 #PART DONE
+16:59:44 launch_y.sh y1: GAP ended

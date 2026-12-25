@@ -1,0 +1,5 @@
+131484;reject;|Aut(S)|=not computed;e34.g: the candidates of orders [ 729, 729, 729, 729 ] are excluded: elementary abelian of order 729: no automizer candidate in the GL_n(3) tables, 2 candidates are left, a characteristic subgroup of S lies in all 2 remaining candidates and is characteristic in each (FS_CharacteristicSubgroupTest);;7268
+131502;survive;|Aut(S)|=83682825624;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,9,false,false,6,1][2187,3,false,false,6,2][2187,9,false,false,6,2];12471
+131504;survive;|Aut(S)|=41841412812;|Aut:O^3|=1;[6561,3,false,false,6,1][2187,3,false,false,6,1][2187,9,false,false,6,1][2187,9,false,false,6,1][2187,3,false,false,6,1];12858
+133289;survive;|Aut(S)|=669462604992;|Aut:O^3|=1;[6561,3,false,false,6,1][729,9,true,true,6,3][729,27,true,true,6,1];6620
+133291;survive;|Aut(S)|=41841412812;|Aut:O^3|=1;[6561,3,false,false,6,1][729,9,true,true,6,3][729,27,true,true,6,1];11036

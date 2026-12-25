@@ -324,3 +324,28 @@ checked, copy in `data/helpers/p9h_hold/c_ckpt_131080_1318.txt`; its first 31 li
   B lines.
 - **Checks and end:** as for p9.131054 (header, keys of 1-25 against C's B lines, merge_ckpt.py --keys, last normal
   run).
+
+## The last normal run of a split group: final.sh (25 December 2026)
+
+`final.sh FAM ID CODE JOINED SHA16` checks the sha256-16 of the joined checkpoint, keeps a differing
+`logs/stage2_<label>_ckpt.txt` as `.bak.<time>`, copies the joined checkpoint there and runs `FS39_RunStage2` through
+`final.g` (after `run_part.g`, so with `scripts/stage2_wq.g` as the parts).  The code given is put in the family list
+when the session has no line for the group (the helper sessions' `data/groups/p9.txt` does not have every group).
+Test (`test_final/`): the checkpoint of the normal run of p9.86661 under the test label tst.86661 gave "10 Borel
+subgroups, 10 of them in the checkpoint", the same two systems and the same systems file up to the label.
+
+## p9.34830 joined (25 December 2026, 17:00 UTC)
+
+Part x5 (helper C) ended at 16:29:02 UTC with 23 of 23 Borel subgroups and 0 systems (checkpoint 47 lines, 634 bytes,
+sha256-16 dc39a72115d9bab0, checked; `p9_34830/stage2_p9.34830_partx5_ckpt.txt`; key file unchanged).
+`merge_ckpt.py --keys` (key files of m1, m1w, x1, x2, x3, x4, x6, all 65ee3b819c21aae0) over the checkpoints of m1w,
+r1 and x1-x6: all headers "H 149 3420009", 112 in r1 and x4 with the same result, union 149 of 149 Borel subgroups,
+0 systems, none missing, 37.7 h in all.  Joined checkpoint `p9_34830/stage2_p9.34830_merged_ckpt.txt` (299 lines,
+4143 bytes, sha256-16 c811e9d5afac515b).  The last normal run goes to helper B (final.sh, -o 8g).
+
+## p9.42162: part y1 done, y6 started (25 December 2026)
+
+y1 (here) ended at 16:59:43 UTC: 10 of 10, 0 systems (the Borel subgroups with |Out_F(S)| = 16 took 1571-2824 s
+each, except 109 with less than a second; 139 and 145, with 32, took 2217 and 2436 s).  y2 (helper B) ended at 16:05:25 UTC: 10 of 10, 0
+systems (checkpoint at B: 21 lines, 332 bytes, sha256-16 0f85f56c2bda390d; B sends it).  y6 started here at
+17:00:19 UTC (`after_y1.sh`).

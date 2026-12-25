@@ -438,3 +438,7 @@ Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
 #e7gen       lifts containing T: 0
 #e7gen   hyperplane [ 0, 1, 0 ]: 115 complement classes, 32 lifts containing T (387247 ms)
 #N labels: 225 candidates, hyperplanes [ [ [ 0, 0, 1 ], true, 44, 0, 193 ], [ [ 0, 1, 0 ], false, 21, 115, 32 ] ], 398412 ms
+#O e7r4.g: 225 candidates, hyperplanes [ [ [ 0, 0, 1 ], true, 44, [ [ 4, 2, 0 ], [ 4, 2, 0 ], [ 4, 2, 0 ], [ 4, 2, 0 ], [ 4, 2, 0 ], [ 4, 2, 0 ], [ 4, 2, 0 ], [ 4, 2, 0 ] ] ], [ [ 0, 1, 0 ], false, 21, [ [ 3, 1, 0 ], [ 3, 1, 0 ], [ 3, 1, 0 ], [ 3, 1, 0 ], [ 3, 1, 0 ], [ 3, 1, 0 ], [ 3, 1, 0 ], [ 3, 1, 0 ] ] ] ], 642800 ms
+#R multisets equal (check mode / e7r4.g): true, (labels / e7r4.g): true
+#R equal groups: 193 of 225
+#DONE

@@ -268,3 +268,25 @@ These groups are Stage 1a survivors of units of this session, not of helper unit
   ones), 2 Aut(S)-classes of proto-essential subgroups (orders 6561, 729); |Out_F(S)| = 1 once, 2 15 times, 4 35, 8 15,
   16 once; Borel subgroups 1-16 with 0 systems by 15:07 UTC.  At 15:07 UTC 42300 had 20 of 27 and 42159 13 of 27 done,
   all with 0 systems.
+- **Blocks 8-10 and 20 results** (C's messages of 15:47, 16:21 and 16:33 UTC, read here at 16:57 UTC): Stage 1b block 8
+  (4 lines, 133079, 133153, 133155, 133157, all survive; 533 bytes, sha256-16 `478c21ad0cfeed19`), block 9 (5 lines:
+  131484 reject; 131502, 131504, 133289, 133291 survive; 911 bytes, `9c9072dc352609fb`) and block 10 (73 lines, IDs
+  131554-133313, 15 survive, 58 reject; 19611 bytes, `eb830a033fa684f2`), all checked after decoding, all among the 538
+  (`mk_p9h.py`, unit file `9ef4492f7672c159`) and new; copies `p9h_hold/c_stage1b_1547.txt`, `_1621.txt`, `_1633.txt`:
+  lines 426-507 of `data/stage1b/p9.txt`, so 507 of the 538 lines are here.  Results, ingested at 17:00 UTC with
+  `scripts/ingest_raw_results.py`, all k = 0, none INCOMPLETE: `p9h_hold/c_results_1547.txt` (133079, 133153;
+  `4976da77ae4603c5`), `c_results_1621.txt` (131083, 131502, 131504, 133157, 133289; `1a7997dee1f24ab9`) and
+  `c_results_1633.txt` (13 groups 131600-131836; `e9734c0fea66f8ee`): 153 results of the range at C, all k = 0.
+  p9.131083: 27 Borel subgroups, "H 27 84073", setup 1964063 ms, Borels 12188868 ms (11 took 712-1699 s); checkpoint
+  55 lines, 660 bytes, `c03fbf8e89ae90b3` (`p9h_hold/c_ckpt_131083_1621.txt`).  133079 ("H 16 29118", setup 452 s,
+  VmRSS 1733 MB) and 133157 ("H 5 2458") finished in their batches after being flagged.
+- **Held at C** (messages of 16:33 and 16:45 UTC): p9.131082 runs alone with all its Borel subgroups at -o 10g from
+  16:29:03 UTC (setup done 16:43:41 UTC, "H 27 84073" as 131083, VmHWM 4208 MB; key file 788 bytes,
+  `fe76df628c1325f4`; expected end about 20:05 UTC).  133155, 133291 and 133293 reached the 4g limit of their batch
+  processes in the U-test attempt of the setup; they go to the end of C's queue with -o 8g in fresh processes (14
+  groups in the queue).
+- **p9.42300** (helper A, message of 16:55 UTC): `p9.42300;0;13789234;` (21 bytes, `c8ce15f83a9354ce`, checked;
+  `p9a_hold/a_results_1655.txt`, ingested at 17:00 UTC).  Checkpoint rebuilt here from A's 27 B lines with their E
+  lines: 55 lines, 667 bytes, `eb3c1bd7cccbfa59` as at A (`p9a_hold/a_ckpt_42300.txt`); "H 27 88799", 0 systems in
+  all 27; setup 565519 ms.  A's message of 16:11 UTC: none of its 8 held groups (42300, 42159, 42153, 30813, 42464,
+  42301, 34832, 42465) has a class of order 2187 or a "too large for the enumeration" line.
