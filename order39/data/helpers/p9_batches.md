@@ -114,5 +114,9 @@ These groups are Stage 1a survivors of units of this session, not of helper unit
   - Block 1 (08:39 UTC): 100 lines, IDs 128145-129472 (57 survive, 43 reject), sha256-16 `879b6e272a2fd100` (checked):
     lines 1-100 of `data/stage1b/p9.txt`.  All 56 held results with IDs in this range are survivors; 48 of the 148 IDs of
     the range were not yet done at C.
-- **To ingest:** the held
-  result lines with `scripts/ingest_raw_results.py`, which checks that every ID is a Stage 1b survivor.
+  - Block 2 (08:47 UTC, sent as `gzip -9nc | base64 -w 0`): 129 lines, IDs 128191-131056 (27 survive, 102 reject),
+    35005 bytes, sha256-16 `848fcba632aaeb31` (checked after decoding): lines 101-229 of `data/stage1b/p9.txt`.
+- **Results ingested** at 08:49 UTC with `scripts/ingest_raw_results.py` (checksums, form, Stage 1b survivors here, no
+  result log before): `p9h_hold/c_results_0835.txt` (67 lines, `6aaaa6de6f0edb0a`) and `p9h_hold/c_results_0847.txt`
+  (14 lines, 08:47 UTC, `cb609466ed58b07c`).  So 81 groups of the range are done, all with k = 0, none INCOMPLETE.
+  Later result lines are held in `p9h_hold/` and ingested the same way once their Stage 1b lines are here.
