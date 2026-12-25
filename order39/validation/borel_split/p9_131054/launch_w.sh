@@ -8,6 +8,8 @@
 # of C's B lines; merge_ckpt.py joins them with C's checkpoint, and a last normal run writes the result.  The code is
 # the line of p9.131054 in data/groups/p9.txt ("131054;2187;9106;512;" and the code; sha256-16 of the line with its
 # newline 02b9945b74d4999f).  Memory limit 3500m (C ran the group at -o 4g in a batch process without reaching it).
+# Part w1's first run here (14:40:54-14:53:46 UTC, 25 December) reached the limit of -o 3500m in the setup (the U-test
+# attempt of stage2.g, after FS38_LayerClosures); so the default is 4500m since 14:57 UTC (C's batch run stayed under 4g).
 #   usage (in order39): nohup sh validation/borel_split/p9_131054/launch_w.sh w1 > /dev/null 2>&1 &
 cd "$(dirname "$0")/../../.." || exit 1
 case "$1" in
@@ -16,7 +18,7 @@ w[1-8]) j=${1#w} ;;
 esac
 a=$((38 + j)); b=$((a + 8 * ((1816 - a) / 8)))
 L="[ $a, $((a + 8)) .. $b ]"
-M=${MEM:-3500m}
+M=${MEM:-4500m}
 D=validation/borel_split/p9_131054
 echo "$(date -u +%T) launch_w.sh $1: start, Borel subgroups $L, -o $M" >> $D/run_$1.out
 timeout 259200 gap -q -b -o $M -l ";$PWD/../gap" validation/borel_split/run_part.g \

@@ -248,6 +248,12 @@ subgroups, 372 s in all), so the cost is the time of single Borel subgroups in t
 
 - **Parts w1-w8** (`p9_131054/launch_w.sh`, -o 3500m, timeout 72 h) take 39-1816, interleaved by 8: part wj has
   38 + j, 46 + j, ... (222 or 223 Borel subgroups each), so that each part meets all orders of Out_F(S).
+- **Memory:** w1's first run here (from 14:40:54 UTC) stopped at 14:53:46 UTC in the setup, with "reached the pre-set
+  memory limit (setup of stage2.g, U-test attempt)" after FS38_LayerClosures (Out(P) through a representation of
+  degree 3240 instead of 6552); its output is kept as `run_w1_try1.out` and `stage2_p9.131054_partw1_try1.log`.  C's
+  batch run had passed the setup under -o 4g, so the default of launch_w.sh is 4500m since 14:57 UTC (sha256-16
+  b6731852188d3b10), and w1 runs again from 14:56:40 UTC with -o 4500m.  Helper A was told at 14:57 UTC to start w3
+  with MEM=4500m.
 - **Placement:** w1 here when the first of the parts x1/x2 of p9.34830 ends (alone: the other x part still holds about
   5 GB, and the memory of the session must stay below 13.35 GiB), w2 when the second
   ends (about 15:30 UTC; waiting script `after_x12g.sh` in the scratch directory, from 13:25 UTC); the others as cores
