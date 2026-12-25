@@ -228,3 +228,13 @@ These groups are Stage 1a survivors of units of this session, not of helper unit
 - **Stage 1b lines, block 4** (12:55 UTC, gzip/base64): 7 lines (131075, 131077-131081, 131083; all survive), 857
   bytes, sha256-16 `b566416d1f5d1aff` (checked after decoding; copy `p9h_hold/c_stage1b_1255.txt`): lines 339-345
   of `data/stage1b/p9.txt`, so 345 of the 538 lines are here (128 survive, 217 reject).
+- **p9.131084 and C's queue** (C's message of 14:03 UTC): setup of 131084 in its batch process "H 8 6190", 8 Borel
+  subgroups, setup 1224795 ms (ended 13:57:15 UTC), VmRSS 1893 MB; |Out_F(S)| = 1, 2, 4, 8 occur 1, 3, 3, 1 times;
+  Borel subgroups 1-5 done there, 0 systems each (7070, 138, 12371, 124, 146 ms).  C stopped the batch process at
+  14:02:16 UTC (its worker went on with 131501, 131503, ...); left 6, 7 (|Out_F(S)| = 4) and 8 (8).  C's no-limit
+  queue: 131081 (3 left), 131084 (3 left), 131079 (8), 131076 (36), 131078 (41), 128146 (53), 131056 (63), 131055
+  (94 of 118), 131080 (223 of 238), 131057, 131077; 131082 runs before all of them, when x5 ends.  From 14:03 UTC a
+  script at C handles each new slow survivor (held line, place in the queue, setup data, stop of its batch process
+  5 min after the setup), and C sends the setup data.
+  Reply (14:08 UTC): 131080 is split here into parts u1-u4 (`validation/borel_split/p9_131080/launch_u.sh`) and held
+  for this session; 131055 stays in C's queue (one Borel subgroup of 24 heavy so far: 23, |Out_F(S)| = 4, 1904805 ms).

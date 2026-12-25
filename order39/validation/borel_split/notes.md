@@ -272,3 +272,19 @@ has Borel subgroups 1-93 in its checkpoint (header "H 746 100303718"; setup 662 
   of the first parts of p9.131054 for |Out_F(S)| of 8 and more decide the order.
 - **Checks and end:** as for p9.131054 (header, keys of 1-93 against C's B lines, merge_ckpt.py --keys, last normal
   run).
+
+## Use for p9.131080 (25 December 2026)
+
+p9.131080 (parent 2187#9106; 3'-part of |Aut(S)| 128) is another of the survivors of helper C's rerun of units 188-190.
+It has 238 Borel subgroups.  C's run in a p9h batch process (stopped by the 3600 s limit of that process) has Borel
+subgroups 1-15 in its checkpoint (header "H 238 9152939"; setup 1195 s; |Out_F(S)| 1, 2 and 4; all with 0 systems,
+each less than 17 s; copy in `data/helpers/p9h_hold/c_ckpts_1255.txt`).  The other 223 have |Out_F(S)| from 4 to 128
+(C's message of 14:03 UTC).  C asked at 14:03 UTC whether to split it; it is held for this session since then.
+
+- **Parts u1-u4** (`p9_131080/launch_u.sh`, -o 3500m by default, timeout 72 h; sha256-16 f23a2212de04d4e8) take
+  16-238, interleaved by 4: part uj has 15 + j, 19 + j, ... (u1-u3 56 Borel subgroups, u4 55; the union is exactly
+  16-238, checked).  Code: the line of p9.131080 in data/groups/p9.txt (sha256-16 with its newline ba58118635c7535e).
+- **Placement:** with the parts of p9.131054 and p9.131075, as cores free up here and at the helpers (helper B from
+  about 18:00 UTC).
+- **Checks and end:** as for p9.131054 (header, keys of 1-15 against C's B lines, merge_ckpt.py --keys, last normal
+  run).
