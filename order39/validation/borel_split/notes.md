@@ -166,7 +166,7 @@ The other 147 Borel subgroups are interleaved over six parts (`p9_34830/launch_x
 | r1 | 112, 113 | done (15 December, helper B), 0 systems; checkpoint rebuilt by B from its messages (`p9_34830/stage2_p9.34830_partr1_ckpt.txt`, 76 bytes, sha256-16 93a60a272f67f62d; key file that of m1) |
 | x1, x2 | 25 each | here, from 07:37 UTC on 25 December; at 11:20 UTC 17 of 25 each, all with 0 systems (left: x1 103, 109, ..., 147; x2 104, 110, ..., 148) |
 | x3, x4 | 25, 24 | helper B, from 07:45:09 UTC (x4 includes 112, as a check of r1); setups ended about 07:54, key files 65ee3b819c21aae0; at 08:40 UTC x3 had 12 Borels done (3, 9, ..., 69) and x4 8 (4, 10, ..., 46); at 09:36 UTC x3 had 15 of 25 (to 87) and x4 11 of 24 (to 64); at 10:19 UTC x3 had 17 of 25 (to 99) and x4 15 of 24 (to 88), all with 0 systems, all with 0 systems, key files unchanged (copies of B's checkpoints in `p9_34830/stage2_p9.34830_partx3_ckpt.txt` and `..._partx4_ckpt.txt`) |
-| x5 | 23 (without 113, since 07:55 UTC) | helper C, from 11:21:12 UTC (worktree at b58fcbc8, launch_x.sh `4f06924ebceb5da6`, run_part.g `cedf298018c544bd`; C lowered its p9h workers from 3 to 2 for the memory), up to 119; its last four, 125, 131, 139 and 145, run here as x5t1 (125, 139) and x5t2 (131, 145) with `p9_34830/launch_x5t.sh`, started by a waiting script when x1 and x2 end |
+| x5 | 23 (without 113, since 07:55 UTC) | helper C, from 11:21:12 UTC (worktree at b58fcbc8, launch_x.sh `4f06924ebceb5da6`, run_part.g `cedf298018c544bd`; C lowered its p9h workers from 3 to 2 for the memory), all 23: the plan of 11:24 UTC (C stops x5 at 119, and its last four, 125, 131, 139 and 145, run here as x5t1 and x5t2 with `p9_34830/launch_x5t.sh` when x1 and x2 end) was dropped at 12:44 UTC, since x1 and x2 end later than expected (about 15:30 UTC) and x5t1/x5t2 would each need a setup of 57 min at 5.2 GB; C stopped its watcher at 12:43:22 UTC, so x5 runs to the end of its own list (13 of 23 done at 12:42 UTC, 0 systems); `launch_x5t.sh` is not used |
 | x6 | 24 | (block 1, A's copy of 10:20 UTC: 10 Borel subgroups, 6-60, 0 systems; 260 bytes, sha256-16 f8ba512db157663a, rebuilt with its E lines and checked; `p9_34830/stage2_p9.34830_partx6_ckpt.txt`) helper A (agreed 08:27 UTC): started 08:54:25 UTC in the slot freed by p9.30813 (`launch_x.sh` of d5b8ac77, sha256-16 90b566b32ccf1e85, -o 8g, timeout 172800 s; first lines as in `run_x1.out`); setup 8 min 45 s, key file 65ee3b819c21aae0 at 09:03:10, Borel loop from 09:03:16 UTC |
 
 The checkpoints and key files are joined with `merge_ckpt.py --keys`, and a last normal run here writes the result.
@@ -208,7 +208,7 @@ Its Borel loop is split in the same way:
 | y1 | 91, 97, ..., 145 | here, from 11:32:19 UTC (the core and memory of the second-seed run of p3.20218, stopped at 11:32:11 UTC; it resumes later from its checkpoint) |
 | y2 | 92, 98, ..., 146 | helper B, from 11:37:13 UTC on its idle core |
 | y3-y5 | 93, ..., 147; 94, ..., 148; 95, ..., 149 | helper B, as x3 and x4 of p9.34830 end (about 13:40-14:40 UTC) |
-| y6 | 96, 102, ..., 144 | here, when x5t1 of p9.34830 ends (about 16:20 UTC) |
+| y6 | 96, 102, ..., 144 | here, when the first of the parts x1/x2 of p9.34830 ends (about 15:30 UTC; from 12:44 UTC, see x5) |
 
 y1's setup ended at 11:41:22 UTC (about 9 min, VmHWM 1688 MB): its header is "H 149 3409703", the same as C's, and its
 key file (4698 bytes, sha256-16 7d7a8281d493b313) has the same keys as C's checkpoint for Borel subgroups 1-22.  Helper

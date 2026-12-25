@@ -150,3 +150,9 @@ These groups are Stage 1a survivors of units of this session, not of helper unit
   INCOMPLETE.  (p9.129611, whose Stage 2 reached 4 GB in the U-test of its setup on 14 December, ended in 111899 ms
   with the current code.)  At 09:43 UTC C had 6 survivors in Stage 2, and p9.41326 at Borel 39 of 67 (0 systems so far).
   Later result lines are held in `p9h_hold/` and ingested the same way once their Stage 1b lines are here.
+- **State at 12:43 UTC** (C's message): 345 Stage 1b lines done at C (128 survive, 217 reject; 7 survivors more than
+  the 338 lines here: 131075, 131077-131081, 131083), 115 Stage 2 results (all 0 systems, none INCOMPLETE), two
+  workers since 11:20:53 UTC.  13 survivors have no result yet: 128146, 131054-131057, 131075-131081, 131083, all on
+  the pending list of the run of 15 December; several have many Borel subgroups (131054: 1816, 131075: 746, 131055:
+  118).  193 groups of the 538 still need Stage 1b.  Asked C at 12:46 UTC for the state of each of the 13, to take
+  131054 (or a range of its Borel subgroups) here.

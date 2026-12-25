@@ -1,4 +1,6 @@
 #!/bin/sh
+# NOT USED (25 December 2026, 12:44 UTC): helper C's part x5 runs to the end of its own list, 125, 131, 139 and 145
+# included, since x1 and x2 here end later than expected (validation/borel_split/notes.md, row x5).
 # launch_x5t.sh (25 December 2026, 11:23 UTC): the last four Borel subgroups of part x5 of p9.34830 (125, 131, 139, 145,
 # all with |Out_F(S)| = 32, about 1300-2900 s each), as two parts here in the slots that x1 and x2 free (about 15:00
 # UTC): x5t1 = 125, 139 and x5t2 = 131, 145.  Helper C runs x5 from 11:21 UTC (launch_x.sh x5, all 23) and stops it
