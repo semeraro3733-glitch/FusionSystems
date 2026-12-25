@@ -167,3 +167,17 @@ These groups are Stage 1a survivors of units of this session, not of helper unit
   the pending list of the run of 15 December; several have many Borel subgroups (131054: 1816, 131075: 746, 131055:
   118).  193 groups of the 538 still need Stage 1b.  Asked C at 12:46 UTC for the state of each of the 13, to take
   131054 (or a range of its Borel subgroups) here.
+- **The 13 heavy survivors** (C's message of 12:55 UTC): the checkpoints of C's snapshot of 12:55 UTC are in
+  `p9h_hold/c_ckpts_1255.txt` (one block "== p9.ID" a group, 606 lines, sha256-16 `9cbd977859f1f820`, checked); all
+  Borel subgroups in them have 0 systems and none is INCOMPLETE.  Done of the total (setup): 128146 14 of 67 (169 s),
+  131054 38 of 1816 (436 s), 131055 24 of 118 (474 s), 131056 15 of 78 (2002 s), 131057 none (setup not ended in
+  60 min), 131075 93 of 746 (662 s), 131076 31 of 67 (1449 s), 131077 none (setup not ended in 40 min), 131078 26 of
+  67 (1402 s), 131079 8 of 16 (879 s), 131080 15 of 238 (1195 s), 131081 13 of 16 (1381 s), 131083 14 of 27 (1964 s).
+  Most Borel subgroups take seconds; in most groups one with |Out_F(S)| = 4 (in 128146 one with 2) took 13-34 min.
+  The fourth field of the code line is the 3'-part of |Aut(S)| (512 for 131054, 128 for 131075 and 131080, 8-32 for
+  the others).  Division (this session's message of 13:04 UTC): 131054 here, in parts w1-w8
+  (`validation/borel_split/notes.md`); 131075 held for parts as well; the other 11 at C without a time limit,
+  resuming from these checkpoints, one per core as C's cores free up.
+- **Stage 1b lines, block 4** (12:55 UTC, gzip/base64): 7 lines (131075, 131077-131081, 131083; all survive), 857
+  bytes, sha256-16 `b566416d1f5d1aff` (checked after decoding; copy `p9h_hold/c_stage1b_1255.txt`): lines 339-345
+  of `data/stage1b/p9.txt`, so 345 of the 538 lines are here (128 survive, 217 reject).

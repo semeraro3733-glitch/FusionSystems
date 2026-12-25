@@ -218,3 +218,24 @@ ended at 11:45:42 UTC (about 8.5 min, RSS 1733 MB), with the same header "H 149 
 
 At the end merge_ckpt.py --keys joins C's checkpoint and the part checkpoints, and a last normal run (setup about 10
 min) writes the result.
+
+## Use for p9.131054 (25 December 2026)
+
+p9.131054 (parent 2187#9106; 3'-part of |Aut(S)| 512) is one of the 13 survivors of helper C's rerun of units 188-190
+(`data/helpers/p9_batches.md`) whose Stage 2 did not end within the limits of C's batch processes.  It has 1816 Borel
+subgroups.  C's only run (08:46:52-09:41 UTC, stopped by the 3600 s limit) has Borel subgroups 1-38 in its
+checkpoint (header "H 1816 642961271"; setup 436124 ms; |Out_F(S)| 1, 2 and 4; all with 0 systems; 2728720 ms in all,
+of which Borel subgroups 31 and 32, both with |Out_F(S)| = 4, took 1328974 and 1369548 ms, the other 36 between 0.1
+and 26 s).  Copy: `data/helpers/p9h_hold/c_ckpts_1255.txt` (the 13 checkpoints of C's snapshot of 12:55 UTC, 606
+lines, sha256-16 9cbd977859f1f820).  C gave the group to this session at 12:51 UTC (a "held" line in its
+`logs/stage2_unfinished.txt`).  Other parents with as many Borel subgroups end in minutes (p9.118474: 1400 Borel
+subgroups, 372 s in all), so the cost is the time of single Borel subgroups in this parent, not their number.
+
+- **Parts w1-w8** (`p9_131054/launch_w.sh`, -o 3500m, timeout 72 h) take 39-1816, interleaved by 8: part wj has
+  38 + j, 46 + j, ... (222 or 223 Borel subgroups each), so that each part meets all orders of Out_F(S).
+- **Placement:** w1 here when the first of the parts x1/x2 of p9.34830 ends (with y6 of p9.42162), w2 when the second
+  ends (about 15:30 UTC; waiting script `after_x12f.sh` in the scratch directory); the others as cores free up here
+  and at the helpers.  The first parts show the times for the larger orders of Out_F(S); the number of parts in use
+  is chosen from them.
+- **Checks:** each part checkpoint must have C's header, and its key file the keys of C's B lines for 1-38; at the
+  end merge_ckpt.py --keys joins C's checkpoint and the part checkpoints, and a last normal run writes the result.

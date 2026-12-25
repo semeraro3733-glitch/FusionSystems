@@ -1,0 +1,25 @@
+#!/bin/sh
+# launch_w.sh (25 December 2026, 13:02 UTC): parts w1-w8 of the Borel loop of p9.131054 (1816 Borel subgroups; Aut(S)
+# has 3'-part of order 512).  Helper C's run of 08:46:52-09:41 UTC (stopped by the 3600 s limit of its batch process)
+# has Borel subgroups 1-38 in its checkpoint, with the header "H 1816 642961271" (C's message of 12:55 UTC; copy in
+# data/helpers/p9h_hold/c_ckpts_1255.txt).  C has given the group to this session (a "held" line in its
+# logs/stage2_unfinished.txt), so no p9h worker of C runs it.  The parts take 39-1816, interleaved by 8: part wj has
+# 38 + j, 46 + j, ... (222 or 223 Borel subgroups).  The part checkpoints must have C's header and, for 1-38, the keys
+# of C's B lines; merge_ckpt.py joins them with C's checkpoint, and a last normal run writes the result.  The code is
+# the line of p9.131054 in data/groups/p9.txt ("131054;2187;9106;512;" and the code; sha256-16 of the line with its
+# newline 02b9945b74d4999f).  Memory limit 3500m (C ran the group at -o 4g in a batch process without reaching it).
+#   usage (in order39): nohup sh validation/borel_split/p9_131054/launch_w.sh w1 > /dev/null 2>&1 &
+cd "$(dirname "$0")/../../.." || exit 1
+case "$1" in
+w[1-8]) j=${1#w} ;;
+*) echo "launch_w.sh: unknown part $1"; exit 1 ;;
+esac
+a=$((38 + j)); b=$((a + 8 * ((1816 - a) / 8)))
+L="[ $a, $((a + 8)) .. $b ]"
+M=${MEM:-3500m}
+D=validation/borel_split/p9_131054
+echo "$(date -u +%T) launch_w.sh $1: start, Borel subgroups $L, -o $M" >> $D/run_$1.out
+timeout 259200 gap -q -b -o $M -l ";$PWD/../gap" validation/borel_split/run_part.g \
+    -c "FS39_PartRun( \"p9\", 131054, 51980740647770179884340358332023552, $L, \"$1\", \"$D\" ); QUIT;" \
+    < /dev/null 2>&1 | python3 -I -u validation/borel_split/stamp.py $D/run_$1.out
+echo "$(date -u +%T) launch_w.sh $1: GAP ended" >> $D/run_$1.out
