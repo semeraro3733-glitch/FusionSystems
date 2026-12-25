@@ -118,6 +118,17 @@ These groups are Stage 1a survivors of units of this session, not of helper unit
   had reached its 8g limit (and a later one the cgroup limit at about 7.6 GB), ended at about 10:57 UTC with 0
   systems in 1113040 ms at 1702 MB (VmHWM), so the wquot5 code passes it at no extra memory.  So 7 groups of these
   units are open: 34830 (parts), 34832, 42153, 42159, 42300 and 42465 at A, and p9.42162 at C.
+  **State at A, 12:47 UTC** (A's message): p9.34832 (from 09:01:04 UTC, -o 4g, setup 997837 ms, RSS 1.83 GB) has
+  18 of 19 Borel subgroups done, 0 systems, on 19 since 12:36:32 UTC; p9.42465 (from 09:08:00 UTC, setup 1022747 ms,
+  RSS 2.81 GB) 17 of 19, 0 systems, on 18 since 12:46:18 UTC.  Their Borel subgroups take up to 35 min (34832:
+  2088784 ms for 5; 42465: 2027039 ms for 9).  42300, 42159 and 42153 (all with parent 2187#6477, as p9.42162) have not
+  started; A starts them when 34832, 42465 and part x6 end (about 13:00, 13:30-14:00 and 14:50 UTC), from scratch
+  with -o 4g.  Their code lines, from A's `data/stage1a/p9/uheld_codes.txt` (sha256-16 of each line with its
+  newline, checked here): `42300;2187;6477;16;396384205151137922375098492215018205383719395072` (`1126c3a3bc40e629`),
+  `42159;2187;6477;16;23402920178518244077282708869730269839503083414236929` (`22ecc76385e87705`),
+  `42153;2187;6477;16;396384205151137919734605743801441105563700440832` (`9b856dea64aae27a`).  If one of them has many
+  Borel subgroups (p9.42162 has 149), its top range is split off to parts here (from about 15:30 UTC) and on A's
+  fourth core (from about 14:50 UTC) with `validation/borel_split/run_part.g`, as for p9.34830.
 
 ## Helper C: the 538 Stage 1a survivors of units 188-190 (IDs 128145-135430, parent 2187#9106), from 25 December 2026
 
