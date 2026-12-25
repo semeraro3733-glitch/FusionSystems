@@ -241,5 +241,10 @@ subgroups, 372 s in all), so the cost is the time of single Borel subgroups in t
   ends (about 15:30 UTC; waiting script `after_x12f.sh` in the scratch directory); the others as cores free up here
   and at the helpers.  The first parts show the times for the larger orders of Out_F(S); the number of parts in use
   is chosen from them.
+- **w3 at helper A** from about 14:50 UTC, on the core that part x6 of p9.34830 frees (message of 13:20 UTC).  A's
+  tree (at d5b8ac77) has the same run_part.g and stamp.py; A copies launch_w.sh (sha256-16 138b0ec03164c037) and
+  sends the #PART and H lines, the setup time and RSS, the sha256-16 of its keys file (compared with that of w1
+  here) and then its B lines.  data/aut/p9.txt has no line for 131054, so each run computes Aut(S) with autpgrp; the
+  header check covers this.
 - **Checks:** each part checkpoint must have C's header, and its key file the keys of C's B lines for 1-38; at the
   end merge_ckpt.py --keys joins C's checkpoint and the part checkpoints, and a last normal run writes the result.
