@@ -208,7 +208,7 @@ Its Borel loop is split in the same way:
 | y1 | 91, 97, ..., 145 | here, from 11:32:19 UTC (the core and memory of the second-seed run of p3.20218, stopped at 11:32:11 UTC; it resumes later from its checkpoint) |
 | y2 | 92, 98, ..., 146 | helper B, from 11:37:13 UTC on its idle core |
 | y3-y5 | 93, ..., 147; 94, ..., 148; 95, ..., 149 | helper B, as x3 and x4 of p9.34830 end (about 13:40-14:40 UTC) |
-| y6 | 96, 102, ..., 144 | here, when the first of the parts x1/x2 of p9.34830 ends (about 15:30 UTC; from 12:44 UTC, see x5) |
+| y6 | 96, 102, ..., 144 | here, when part y1 ends (about 17:15 UTC; from 13:25 UTC: the cores and memory freed by x1/x2 go to p9.131054 first, and C's part of 1-90 ends later than y6 even so) |
 
 y1's setup ended at 11:41:22 UTC (about 9 min, VmHWM 1688 MB): its header is "H 149 3409703", the same as C's, and its
 key file (4698 bytes, sha256-16 7d7a8281d493b313) has the same keys as C's checkpoint for Borel subgroups 1-22.  Helper
@@ -237,8 +237,10 @@ subgroups, 372 s in all), so the cost is the time of single Borel subgroups in t
 
 - **Parts w1-w8** (`p9_131054/launch_w.sh`, -o 3500m, timeout 72 h) take 39-1816, interleaved by 8: part wj has
   38 + j, 46 + j, ... (222 or 223 Borel subgroups each), so that each part meets all orders of Out_F(S).
-- **Placement:** w1 here when the first of the parts x1/x2 of p9.34830 ends (with y6 of p9.42162), w2 when the second
-  ends (about 15:30 UTC; waiting script `after_x12f.sh` in the scratch directory); the others as cores free up here
+- **Placement:** w1 here when the first of the parts x1/x2 of p9.34830 ends (alone: the other x part still holds about
+  5 GB, and the memory of the session must stay below 13.35 GiB), w2 when the second
+  ends (about 15:30 UTC; waiting script `after_x12g.sh` in the scratch directory, from 13:25 UTC); the others as cores
+  free up here
   and at the helpers.  The first parts show the times for the larger orders of Out_F(S); the number of parts in use
   is chosen from them.
 - **w3 at helper A** from about 14:50 UTC, on the core that part x6 of p9.34830 frees (message of 13:20 UTC).  A's
