@@ -257,3 +257,14 @@ These groups are Stage 1a survivors of units of this session, not of helper unit
   the range); p9.132896 took 740106 ms.  So 132 groups of the range are done at C, all with k = 0.  C's Stage 1b is
   at 424 of 538 (worker 2 alone; worker 1 on 131083, E 21 of 27); C's no-limit queue: 131081, 131084, 131079,
   131076, 131078, 128146, 131056, 131055, 131057, 131077.
+- **Block 7 and p9.132900** (C's message of 15:06 UTC, read here at 15:35 UTC after the restart of this session's
+  container): Stage 1b block 7, 2 lines (132900 and 133077, both survive), 288 bytes, sha256-16 `5e83ab2b677a4922`
+  (checked; both among the 538 and new; `p9h_hold/c_stage1b_1506.txt`): 425 of the 538 lines are here.
+  `p9.132900;0;1070988;` (sha256-16 `79e0f1e1d49e350d`, `p9h_hold/c_results_1506.txt`, ingested at 15:36 UTC; "H 2
+  394", setup 696082 ms, VmRSS 2290 MB, both Borel subgroups complete): 133 results of the range at C, all k = 0.
+  133077 in Stage 2 at C.
+- **p9.42153 at A** (A's message of 15:07 UTC): run 1 from 14:57:59 UTC at -o 4g, setup 417876 ms, "H 67 609069",
+  RSS 2.73 GB after the setup; 5 candidates (orders 6561 and four of 729; e34.g excludes the elementary abelian
+  ones), 2 Aut(S)-classes of proto-essential subgroups (orders 6561, 729); |Out_F(S)| = 1 once, 2 15 times, 4 35, 8 15,
+  16 once; Borel subgroups 1-16 with 0 systems by 15:07 UTC.  At 15:07 UTC 42300 had 20 of 27 and 42159 13 of 27 done,
+  all with 0 systems.
