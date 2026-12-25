@@ -345,3 +345,28 @@ These groups are Stage 1a survivors of units of this session, not of helper unit
 - **p9.131080, part u4 cut** (reply of 20:06 UTC to B's offer of 19:03/19:58 UTC): u4 runs up to Borel 161; new
   parts u4b (165-201) and u4c (205-237) at B with -o 3500m (header H 238 9152939, key file 3a4d27b647c1101e to be
   checked).  u4 at 19:42 UTC: 24 of 53 done, 0 systems.
+- **Block 12 and 11 results** (helper C, message of 20:19 UTC, read here at 20:39 UTC): Stage 1b block 12 (14 lines,
+  IDs 133158-135430, all survive; 2262 bytes, sha256-16 `4441092d77d5d874`, checked after decoding; all among the 538
+  of `mk_p9h.py` (unit file `9ef4492f7672c159`) and new; copy `p9h_hold/c_stage1b_2019.txt`): lines 525-538 of
+  `data/stage1b/p9.txt`.  **Stage 1b of the 538 p9h groups is complete** (203 survivors at C, 0 errors).  Results (11
+  lines, 218 bytes, `c2dbf78acf0bb910`, `p9h_hold/c_results_2019.txt`), ingested, all k = 0, none INCOMPLETE:
+  131082 (27 Borel subgroups, -o 10g, setup 868 s, peak RSS 4208 MB; ended 20:18:09 UTC), 133158, 133290, 133367,
+  133369, 133371, 135395, 135409, 135411, 135422, 135430 (181 results of the range at C).  Checkpoint of 131082
+  ("H 27 84073", 27 B lines, 0 systems): 55 lines, 662 bytes, `1cf660eedec53254` (`p9h_hold/c_ckpt_131082_2019.txt`).
+  `scripts/open_stage2.py p9` at 20:40 UTC: 24 groups without a Stage 2 result (42153 at A; 42162 split; 131054,
+  131075, 131080 split; 131084 and a queue of 18 at C: 131079 131076 131078 128146 131056 131055 131057 131077 133155
+  133291 133293 133366 132899 133156 133292 133312 133314 133316).
+- **p9.131054, part e4** (helper C, message of 20:37 UTC): started 20:18:09 UTC (worktree at 7e37f81b, -o 6g),
+  "#PART H 1816 642961271", the counts 3, 467 and 311 (e7gen.g 21853 ms), key file 62486 bytes `6582fb2445ce64df`
+  (1817 lines, byte for byte w1's), VmHWM after the setup 5474956 kB, setup 1020318 ms.
+- **small_complements.g** (helper B, messages of 20:42 and 20:54 UTC): the memory of the e and v setups, about
+  2.0-2.1 million kB instead of 5.5 (validation/small_complements/notes.md).  Also from B: p9.131080 u4 26 of 53, u4b
+  5 of 10 (header H 238 9152939, keys 3a4d27b647c1101e, RSS 1829556 kB), u4c 1 of 9 (same header and keys; paused
+  20:31:59-20:53:20 UTC for B's test), and e3 of p9.131054 32 of 227; all B lines with 0 systems.
+- **Helper A** (message of 20:59 UTC): p9.42153 ended its first 6-h run at 20:58:00 UTC with E 0-59 (peak RSS 2725608
+  kB, -o 4g) and was restarted by hand from its checkpoint at 20:58:18 UTC (until 02:58:18 UTC on 26 Dec at the
+  latest); left: B 60-67.  e2 of p9.131054 24 of 227 (B 10 took 2392292 ms); u2 and u3 of p9.131080 30 and 26 of 53;
+  all with 0 systems.
+- **Helper C** (message of 20:43 UTC): no Out(P) of degree above 6558 in C's runs since the morning (degrees 3240,
+  2916, 972 and 731 after outdata_smaller.g), so small_complements.g does not act there.  p9.131076 runs at C
+  (setup done 20:39:00 UTC, 67 Borel subgroups, VmHWM 1822 MB); p9.131079 waits for about 6 GB of free memory.
