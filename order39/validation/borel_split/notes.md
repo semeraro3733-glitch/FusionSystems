@@ -181,6 +181,10 @@ of x5 and x6 not yet begun can be moved to new parts in the freed slots.
 Merge check at 11:24 UTC (`merge_ckpt.py --keys`, no output written): the checkpoints of m1w, r1, x1-x4 (x3/x4 as
 reported at 10:19 UTC) and x6 (block 1) have the same header, and the key files of x1-x4, x6, m1w and r1 the same 149
 keys; the union has 80 of the 149 Borel subgroups (13.5 h of Borel time), 0 systems, none incomplete.
+At 11:30 UTC helper C reported the setup of x5 done: its key file (4710 bytes) has sha256-16 65ee3b819c21aae0, the same
+bytes as that of x1, and its header is H 149 3420009.  At 11:35 UTC helper B sent the new lines of x3 (105, 111) and
+x4 (94, 100, 106, 112), all with 0 systems, appended to the copies here; the merge check at 11:36 UTC: 88 of 149 Borel
+subgroups (15.5 h), 0 systems, none incomplete.
 
 ## Use for p9.42162 (25 December 2026)
 
@@ -202,8 +206,9 @@ Its Borel loop is split in the same way:
 | part | Borel subgroups | where, when |
 |---|---|---|
 | y1 | 91, 97, ..., 145 | here, from 11:32:19 UTC (the core and memory of the second-seed run of p3.20218, stopped at 11:32:11 UTC; it resumes later from its checkpoint) |
-| y2, y3 | 92, 98, ..., 146 and 93, 99, ..., 147 | helper B, asked at 11:33 UTC, for when x3 and x4 of p9.34830 end |
-| y4-y6 | 94, ..., 148; 95, ..., 149; 96, ..., 144 | here, when x5t1 and x5t2 of p9.34830 end (about 16:15 UTC) |
+| y2 | 92, 98, ..., 146 | helper B, from about 11:40 UTC on its idle core (agreed 11:37 UTC) |
+| y3-y5 | 93, ..., 147; 94, ..., 148; 95, ..., 149 | helper B, as x3 and x4 of p9.34830 end (about 13:40-14:40 UTC) |
+| y6 | 96, 102, ..., 144 | here, when x5t1 of p9.34830 ends (about 16:20 UTC) |
 
 At the end merge_ckpt.py --keys joins C's checkpoint and the part checkpoints, and a last normal run (setup about 10
 min) writes the result.
