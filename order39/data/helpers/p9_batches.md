@@ -145,7 +145,7 @@ These groups are Stage 1a survivors of units of this session, not of helper unit
   13:20 UTC): at worst the 6 h limit of A's runs costs one resume with a new setup.  A's free core from about 14:50
   UTC takes part w3 of p9.131054 instead (`validation/borel_split/notes.md`).
   **p9.42465:** "p9.42465;0;15583352;" (21 bytes with the newline, sha256-16 `5eef0c571cac9baf`, checked), complete:
-  all 19 Borel subgroups with 0 systems (|Out_F(S)| 1, 2 three times, 4 seven times, 8 seven times, 16 once; nine took
+  all 19 Borel subgroups with 0 systems (|Out_F(S)| 1, 2 three times, 4 seven times, 8 seven times, 16 once; eleven took
   13-34 min each), setup 1022747 ms, run 1 at -o 4g, 09:08:00-13:29:08 UTC, peak RSS 2.81 GB (A's message of 13:29
   UTC).  Checkpoint (39 lines, sha256-16 `7d8dbd0e1d029fb2`) rebuilt here from the B lines of the message and
   checked; the B times and the setup add up to the ms of the line.  Held in `p9a_hold/a_results_1329.txt` (checkpoint
