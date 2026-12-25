@@ -359,3 +359,26 @@ y1 (here) ended at 16:59:43 UTC: 10 of 10, 0 systems (the Borel subgroups with |
 each, except 109 with less than a second; 139 and 145, with 32, took 2217 and 2436 s).  y2 (helper B) ended at 16:05:25 UTC: 10 of 10, 0
 systems (checkpoint at B: 21 lines, 332 bytes, sha256-16 0f85f56c2bda390d; B sends it).  y6 started here at
 17:00:19 UTC (`after_y1.sh`).
+
+y2's whole checkpoint came from helper B at 17:10 UTC (332 bytes, 0f85f56c2bda390d, checked;
+`p9_42162/stage2_p9.42162_party2_ckpt.txt`).  y3 (helper B) ended at 18:05:32 UTC: 10 of 10, 0 systems, "incomplete
+false", 15546023 ms; its whole checkpoint (325 bytes, b3bdf8944369f053, checked; header "H 149 3409703" as y1, y2 and
+y6) is `p9_42162/stage2_p9.42162_party3_ckpt.txt`.  B's key file of the y parts is 7d7a8281d493b313, the same as
+that of y1 and y6 here.  At 18:06 UTC y4 had 7 and y5 8 of their 10 Borel subgroups (B), and y6 1 of 9 (here).
+
+## p9.131054: parts e1-e8 with the candidates of `scripts/e7gen.g` (25 December 2026)
+
+The class E = 3^7 now gets the 467 candidates of the cache `validation/p9_131054_e7/cands_cache.g` (sha256-16
+d1a5cba5bef11acd; `validation/p9_131054_e7/notes.md`).  Part e1 started here at 17:52:08 UTC.  Its setup ended
+at 18:12:20 UTC with RSS 5469364 kB and these counts of classes of automizer candidates:
+* order 6561: 3;
+* order 2187: 467;
+* order 729: 311.
+The header is "#PART H 1816 642961271: 1816 Borel subgroups; this part has 227 of them". The key file is 62486 bytes
+with sha256-16 6582fb2445ce64df. Both are byte for byte those of the stopped part w1, so the Borel list did not
+change.  The first Borel subgroups took 0.1-26 s each.  The earlier runs (C's Borel subgroups 1-38, w1) show that a
+few of those with |Out_F(S)| = 4 take 13-23 minutes.
+
+Parts e2 (helper A, from 18:14:45 UTC) and e3 (helper B, from 18:14:30 UTC) run in trees at 7e37f81b. Part e4 goes
+to helper C when p9.131082 ends there.  The parts e5-e8 start as cores become free.  Each part's header and key
+file must be those of e1.

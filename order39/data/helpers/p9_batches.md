@@ -290,3 +290,26 @@ These groups are Stage 1a survivors of units of this session, not of helper unit
   lines: 55 lines, 667 bytes, `eb3c1bd7cccbfa59` as at A (`p9a_hold/a_ckpt_42300.txt`); "H 27 88799", 0 systems in
   all 27; setup 565519 ms.  A's message of 16:11 UTC: none of its 8 held groups (42300, 42159, 42153, 30813, 42464,
   42301, 34832, 42465) has a class of order 2187 or a "too large for the enumeration" line.
+- **Block 11 and 15 results** (C's message of 18:04 UTC, read here at 18:18 UTC): Stage 1b block 11 (17 lines,
+  IDs 132895-135423, all survive; 2792 bytes, sha256-16 `7ce3a6a099ac6192`, checked after decoding; all among the 538
+  of `mk_p9h.py` (unit file `9ef4492f7672c159`) and new; copy `p9h_hold/c_stage1b_1804.txt`): lines 508-524 of
+  `data/stage1b/p9.txt`, so 524 of the 538 lines are here.  The 14 left are all in C's worker 1 chunk: 133158, 133290,
+  133292, 133312, 133314, 133316, 133367, 133369, 133371, 135395, 135409, 135411, 135422, 135430.  Results (15 lines,
+  299 bytes, `a7e5136cdc0ffec1`, `p9h_hold/c_results_1804.txt`), ingested with `scripts/ingest_raw_results.py`, all
+  k = 0, none INCOMPLETE: 132895, 132897, 133076, 133078, 133080, 133154, 133313, 133315, 133368, 133370, 135394,
+  135408, 135410, 135421, 135423 (168 results of the range at C).  Held at C since 17:10 UTC: 133366 (stopped by C's
+  memory guard for 131082 at 17:01 UTC, in its setup) and 132899 (4g limit in the U-test attempt); both go to the end
+  of C's queue at -o 8g, which now has 16 groups.  133156 was in its Stage 2 setup in a batch at 18:01 UTC.
+- **p9.42159** (helper A, messages of 18:08 and 18:15 UTC): `p9.42159;0;16660529;` (21 bytes, `7e6d7e942c535d8f`,
+  checked; `p9a_hold/a_results_1808.txt`, ingested at 18:19 UTC).  Run 1 at -o 4g from 13:29:08 UTC, ended 18:08:19
+  UTC, peak RSS 1036532 kB.  Checkpoint rebuilt here from A's 27 B lines with their E lines: 55 lines, 677 bytes,
+  `44df878e7a43408c` as at A (`p9a_hold/a_ckpt_42159.txt`); "H 27 84073", 0 systems in all 27, setup 298921 ms, the
+  B times add up to 16361608 ms.  Log rebuilt from A's message: 34 lines, 1974 bytes, `4d95f36c1b761625` as at A
+  (`p9a_hold/a_log_42159.txt`).
+- **p9.131054, parts e1-e4** (`validation/borel_split/p9_131054/launch_e.sh`, cache `cands_cache.g` with sha256-16
+  `d1a5cba5bef11acd`, published in PR 596 at 7e37f81b):
+  - e1 here from 17:52:08 UTC;
+  - e2 at helper A from 18:14:45 UTC (`/home/user/fsp9e`, a git archive of 7e37f81b);
+  - e3 at helper B from 18:14:30 UTC (worktree `/home/user/fse` at 7e37f81b);
+  - e4 at helper C, started by a waiter when p9.131082 ends (about 20:15 UTC).
+  The helpers checked the sha256-16 of e7gen.g, e7hook.g, launch_e.sh, run_part.g and the cache before the start.
