@@ -178,6 +178,32 @@ started here after x1/x2 it would end late on 25 December, so it became the crit
 11:19 UTC to start it beside its p9h work.  Around 14:30-15:00 UTC (B's x3/x4 and x1/x2 here end), the Borel subgroups
 of x5 and x6 not yet begun can be moved to new parts in the freed slots.
 
-Merge check at 11:25 UTC (`merge_ckpt.py --keys`, no output written): the checkpoints of m1w, r1, x1-x4 (x3/x4 as
+Merge check at 11:24 UTC (`merge_ckpt.py --keys`, no output written): the checkpoints of m1w, r1, x1-x4 (x3/x4 as
 reported at 10:19 UTC) and x6 (block 1) have the same header, and the key files of x1-x4, x6, m1w and r1 the same 149
 keys; the union has 80 of the 149 Borel subgroups (13.5 h of Borel time), 0 systems, none incomplete.
+
+## Use for p9.42162 (25 December 2026)
+
+Helper C started p9.42162 from scratch at 10:27:38 UTC (a normal run, tree `fsp9rr` at 682ef1cf, -o 8g; setup 578800
+ms, RSS 1702 MB).  It has 149 Borel subgroups with the same orders of Out_F(S) by index as p9.34830 (1, 2 for 2-12, 4
+for 13-43, 8 for 44-90, 16 for 91-133, 32 for 134-148, 64 for 149), so it would take about 40 h on one core: in
+p9.34830 the 51 Borel subgroups done in 23-90 took 586 s on average, and those in 91-149 mostly 1300-2900 s.
+Its Borel loop is split in the same way:
+
+- **C's run** computes 1-90 in increasing order; a watcher at C stops it once "E 90" is in its checkpoint.  At 11:29 UTC
+  (C's message): 22 Borel subgroups done (2734893 ms; 15, 21, 16 and 17 took 1113, 876, 332 and 338 s, the others at
+  most 38 s), all with 0 systems, on 23 since 11:23:02 UTC; header `H 149 3409703`.  That checkpoint, 514 bytes,
+  sha256-16 `eb9b49acf826615f` (checked), is `p9_42162/c_ckpt_1129.txt`.
+- **The parts y1-y6** (`p9_42162/launch_y.sh`, -o 2500m) take 91-149, interleaved by 6 (y6 has 9 Borel subgroups, the
+  others 10).  The code is line 2 of C's `data/stage1a/p9/uheld_codes.txt` (from the two lines this session sent at
+  07:41 UTC; sha256-16 of the code with a newline `884f97d42bfec189`, checked).  The part checkpoints must have C's
+  header (the hash of the 149 keys), and the key files the same keys as C's checkpoint where both have them.
+
+| part | Borel subgroups | where, when |
+|---|---|---|
+| y1 | 91, 97, ..., 145 | here, from 11:32:19 UTC (the core and memory of the second-seed run of p3.20218, stopped at 11:32:11 UTC; it resumes later from its checkpoint) |
+| y2, y3 | 92, 98, ..., 146 and 93, 99, ..., 147 | helper B, asked at 11:33 UTC, for when x3 and x4 of p9.34830 end |
+| y4-y6 | 94, ..., 148; 95, ..., 149; 96, ..., 144 | here, when x5t1 and x5t2 of p9.34830 end (about 16:15 UTC) |
+
+At the end merge_ckpt.py --keys joins C's checkpoint and the part checkpoints, and a last normal run (setup about 10
+min) writes the result.

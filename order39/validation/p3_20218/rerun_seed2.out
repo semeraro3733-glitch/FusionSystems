@@ -2037,3 +2037,9 @@ Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
 #I  Borel with |Out_F(S)| = 64: 4 B-classes of proto-essential subgroups of orders [ 6561, 6561, 6561, 6561 ]
 #I  outdata_smaller.g: Out(P) through a representation of degree 972 instead of 2184 (|Out(P)| = 618880985948160)
 #I    essentials of orders [ 6561, 6561, 6561, 6561 ]: 3 automizer assignments (of 12)
+#I    essentials of orders [ 6561, 6561, 6561 ]: 1 automizer assignments (of 3)
+#I    essentials of orders [ 6561, 6561, 6561 ]: 3 automizer assignments (of 4)
+#I    essentials of orders [ 6561, 6561, 6561 ]: 3 automizer assignments (of 12)
+Terminated
+# end 11:32:11 rc=143
+# stopped 11:32:11 UTC by the main session (kill of the GAP process; 1241 of 1400 Borel subgroups in the checkpoint): its core and memory go to part y1 of p9.42162; restart later from the checkpoint

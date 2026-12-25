@@ -90,6 +90,11 @@ its memory limit of 2500 MB ("reached the pre-set memory limit"), with 1241 of t
 lines of the checkpoint `stage2_20218_seed2_ckpt.txt` kept; 13 of them with systems).  The last Borel subgroups
 before the stop have three classes of essential candidates of order 6561 each.  The run is continued from the
 checkpoint with a larger limit when memory here allows (after the two parts of p9.34830).
+It was restarted from the checkpoint at 11:09:14 UTC with -o 2900m (and oom_score_adj 1000, so that the kernel stops it
+first if memory runs short) and was in Borel subgroup 1242 (|Out_F(S)| = 64, four essential candidates of order 6561,
+three automizer assignments of 12) when this session stopped it at 11:32:11 UTC, so that its core and memory go to
+part y1 of p9.42162 (`validation/borel_split/notes.md`), whose result is not known.  The check resumes from the
+checkpoint (1241 Borel subgroups) with a larger limit, about 6g, when memory here allows.
 
 ## Files
 
