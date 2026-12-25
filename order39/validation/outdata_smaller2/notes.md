@@ -104,4 +104,21 @@ did not change: 9 groups with 1-22 systems, the same systems; 10 groups with 0 s
 FS39_OUTDATA_SMALLER2 is validated (25 December 2026, 10:48 UTC).  It stays off by default.  It is used where Out(P)
 has a large degree: p3.21840 (helper B), and p3.21759 here (`validation/p3_stage2/run_class_s2.g`, with `od_check.g`).
 The result of p3.21840 is no longer provisional (`validation/p3_stage2/notes.md`).  Helper B's run of p3.21840
-without the switch, when it comes, is a further check.
+without the switch is a further check; it agrees (section 4).
+
+## 4. p3.21840 without the switch (helper B, 25 December 2026)
+
+Helper B ran p3.21840 from scratch without FS39_OUTDATA_SMALLER2, from 13:45:59 to 14:00 UTC (B's message of 14:01 UTC):
+`p3.21840;0;884200;`, 0 systems, complete, the same result as the run with the switch (`p3.21840;0;1064710;`,
+`validation/p3_stage2/b21840/`).  B compared the two runs:
+- the H line is the same (`H 67 609069`, 67 Borel subgroups);
+- the checkpoints have 135 lines each and are equal once the times of the B lines are removed (67 of 67 Borel
+  subgroups, each with 0 systems);
+- the two classes of order 6561 gave 2 and 2 classes of automizer candidates, as with the switch;
+- with the times removed, the run outputs differ only in the header line, the line of the switch (Out(P) moved from
+  degree 118098 to 39366, printed only with the switch) and the memory figures;
+- the same nine code files (checksums in both header lines).
+The largest RSS in the FLAG lines was 2436028 kB without the switch, against 1525644 kB with it (884 s against
+1065 s; the load on B's machine was not the same).  sha256-16 of B's files: checkpoint `1acb1df11f684dfd`
+(1619 bytes), log `de88c384f0fd6659` (3955 bytes), result line `78f40cd2ed1e6c77` (19 bytes), run output
+`c63ba9ff9f3dc9ef` (31173 bytes).
