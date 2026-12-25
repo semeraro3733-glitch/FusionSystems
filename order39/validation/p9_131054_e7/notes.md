@@ -167,6 +167,9 @@ e7r4.g.
   * 193 of the 225 groups are equal to groups of e7r4.g: all those of the hyperplane with c in
     C_V(T). The other 32 lifts differ by the choice of the conjugating element in U.
     `check89815b.g` checks that each of them is conjugate under C_GL(V)(T) to a lift of e7r4.g.
+    Result (`check89815b.out`): |C_GL(V)(T)| = 944784; 32 lifts of each method are not equal to a
+    lift of the other; each of the 32 is conjugate under C_GL(V)(T) to one of e7r4.g, and the 32
+    matches are distinct.
 * `cands.g` (`cands.out`), p9.131054: the candidates, the cache `cands_cache.g`, and two checks on
   every candidate:
   * it has an invariant line in C_E(T), or it is M11 × Q;
@@ -178,3 +181,26 @@ e7r4.g.
   `../borel_split/p9_131054/e7hook.g`. The parts e1-e8 are started by `launch_e.sh`.
 * Every part and the final run must read the same cache.
 * The earlier part checkpoints (w1-w3, C's 1-38) are not used.
+
+## Speed-up of the lift and the restart of `cands.g` (25 December 2026)
+
+* The first run of `cands.g` started at 16:29:39 UTC. On the second hyperplane of V* it took
+  about 12 s of CPU for each of the 1631 Levi candidates.
+* A profile of five Levi candidates (orders 2880 to 23040) showed that most of the time went into
+  `ClosureGroup( U, Group( Ag ) )`: 1.5-3 s for order 2880 and 14 s for order 23040. The
+  complement classes took 0.4-1 s.
+* Change in `scripts/e7gen.g` (17:22 UTC):
+  * U Abar is now made from its generators, with its order |U| |Abar| set.
+  * Abar is block diagonal, so it meets U trivially and normalizes it. The code checks this for
+    every Levi candidate.
+  * The time per Levi candidate fell to about 1-1.5 s, with the same number of complement
+    classes for the five candidates profiled.
+* The first run was stopped at 17:22:23 UTC, after 517 of the 1631 Levi candidates. Its output is
+  kept as `cands_try1.out`.
+* `cands.g` was started again at 17:22:26 UTC with the changed code (`cands.out`).
+* **Check:** for every Levi candidate, the number of complement classes and the number of lifts
+  containing T must be the same in both runs, over the 517 of the first run.
+  * The two runs give the same numbers for the first 127 of the 1631 Levi candidates (checked at
+    17:26 UTC; 285 classes and 78 lifts in both).
+* `check89815c.g` (`check89815c.out`) repeats `check89815b.g` with the changed code.
+
