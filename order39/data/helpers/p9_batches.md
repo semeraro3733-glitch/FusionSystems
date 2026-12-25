@@ -322,3 +322,26 @@ These groups are Stage 1a survivors of units of this session, not of helper unit
   311, key file 62486 bytes `6582fb2445ce64df` (the same as e1, and for A also as its stopped part w3), RSS after the
   setup 5470784 kB (e2) and 5478048 kB (e3); setups 1185232 ms (e2) and 1009788 ms (e3).  A's list of |Out_F(S)|
   over the 1816 Borel subgroups: 1 once, 2 17 times, 4 87, 8 238, 16 420, 32 472, 64 370, 128 179, 256 31, 512 once.
+- **p9.131081** (helper C, message of 19:28 UTC): `p9.131081;0;5914365;` (21 bytes, `ec8fb56bcfb42949`, checked;
+  `p9h_hold/c_results_1928.txt`, ingested at 20:05 UTC): 16 Borel subgroups, 0 systems; the queue run from its 13 E
+  lines (setup 855 s, VmHWM 4161 MB in a fresh process; Borel 14 took 2162 s, 16 took 929 s).  170 results of the range
+  at C.  C's queue run of 131084 started at 19:27 UTC from its 5 E lines ("H 8 6190").  C's batch: 133292, 133312,
+  133314 and 133316 were stopped by C's memory guard (for 131081/131082) in their setups at about 1.65-1.72 GB; all
+  four have the candidates [ 6561, 729, 729, 729 ] after e34, like 133291 and 133293, and are held for C's queue as
+  memory cases.  Stage 1b at C: 531 of 538 (left: 133367 in its setup, 133369, 133371, 135395, 135409, 135411,
+  135422, 135430).  C's Borels 1-90 of p9.42162: E 1-60 done at 19:37 UTC, 0 systems (mean 1005 s for 41-60; stop at
+  E 90 expected about 02:00-04:00 UTC 26 December).
+- **p9.42162, parts y4 and y5** (helper B, messages of 19:34 and 18:54 UTC): both complete, 10 Borel subgroups each,
+  0 systems ("#PART p9.42162 part y4: 0 systems in its Borel subgroups, incomplete false, 19910243 ms"; y5 15827477
+  ms).  Checkpoints decoded and checked: `stage2_p9.42162_party4_ckpt.txt` 332 bytes `ce863f704591c88b`,
+  `party5_ckpt.txt` 334 bytes `b17ab90f1f821794` (in `validation/borel_split/p9_42162/`); key file 7d7a8281d493b313
+  as before.  So y1-y5 are complete; y6 runs here and C's 1-90 at C.
+- **p9.131075, part v1** (helper B, messages of 19:03 and 19:45 UTC): the setup stopped at the memory limit in the
+  U-test attempt (the whole setup with the U-test hook), at -o 3500m (19:01 UTC) and at -o 4g (19:41 UTC), in the
+  flag closures of the class of order 6561; no header, no key file.  B measured two waves of memory in that setup
+  (the first to about 1.78 million kB, as in u4 of p9.131080, then a second past 3.5 million kB) and looks for its
+  step with the progress lines of `scripts/flag_closures.g`.  No v part runs until then.  B's test with
+  FS39_FLAG_CLASS_MAXBYTES = 300000000 stopped at the same step (withdrawn, message of 19:58 UTC).
+- **p9.131080, part u4 cut** (reply of 20:06 UTC to B's offer of 19:03/19:58 UTC): u4 runs up to Borel 161; new
+  parts u4b (165-201) and u4c (205-237) at B with -o 3500m (header H 238 9152939, key file 3a4d27b647c1101e to be
+  checked).  u4 at 19:42 UTC: 24 of 53 done, 0 systems.
