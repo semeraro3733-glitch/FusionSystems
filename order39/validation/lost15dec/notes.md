@@ -87,3 +87,15 @@ Their outputs are joined here into `q425_stage1b_redo.txt`.
 
 The sha256-16 of `run_redo1b_list.sh` given to helper C at 02:29 UTC (e98cd518acfcca1e) was that of a draft.  The
 committed file, with the time in its first comment line corrected, is 7db04f558951dab8, and C runs that file.
+
+## q453 finished (26 December 2026, 03:39 UTC)
+
+**q453** finished at 03:26:29 UTC: 3229 lines, all reject, for exactly the 3229 groups inferred as rejected.  The
+reasons:
+* 2584 by FS_CharacteristicSubgroupTest (a characteristic subgroup of S lies in all remaining candidates and is
+  characteristic in each);
+* 332 by e34.g;
+* 313 by pattern32.g.
+
+The lines were copied to `data/stage1b/q453.txt` (sha256-16 7a61d77fca533a66).  The output of `scripts/progress.py` is
+the same before and after the copy.
