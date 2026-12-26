@@ -21,6 +21,19 @@ conjugating element w (new group objects in each call, random methods) changes o
 (repeated calls, conjugating elements, each class alone), a run with FS39_WQ6_CHECK = 10^9, and the comparison of the
 last 7 groups with an order-insensitive test.
 
+Update (05:01 UTC, 26 Dec): cause found (B's diag2, which repeats the calls).  The order changes between two calls
+of wquot5.g itself: positions of the candidates in the first wquot6.g list were [2, 3, 1], [3, 1, 2], [3, 1, 2] in three
+calls of wquot5.g and [1, 2, 3] in a second call of wquot6.g.  The conjugating elements w of the two calls differ by an
+element of N_W(Aut_B(P)) (|W| = 472392, |N_W(Aut_B(P))| = 157464, |Aut_B(P)| = 26244), so A^w differs and the
+transversal gives the same three conjugates in another order.  Each class alone: the class kept by step 2 gives
+the same 3 candidates in both (another order); the class skipped by step 1 and the two skipped by step 2 give 0
+candidates in wquot5.g, too; the fifth stops at the order test in both.  diag (all 63 calls of r3c5.61011 compared,
+all forced, none of the run's own calls has maxenough = false): 1 difference of order, 0 as sets; 3 systems with
+the recorded descriptions.  r3c5.115488, r3c5.39817 and known.2 (test_wq6m2.g, the same test, strict): no
+difference at all; 4, 6, 6 systems with the recorded descriptions.  Left: r4c4.6984357, r4c4.6980491 and
+p9.118929 with the order-insensitive test (test_wq6s.g, from 05:00), and r3c5.61011 with FS39_WQ6_CHECK = 10^9.
+The acceptance is restored when they agree.
+
 Earlier status (23:50 UTC, 25 Dec): accepted for the open p9 groups (reviewed here; all checks below agree).  Helper B's
 comparison runs on groups with recorded systems (test_wq6m.g and 14 further groups) continue; a difference there
 would withdraw the acceptance and the results computed with wquot6.g would be recomputed.
@@ -99,7 +112,8 @@ wquot5.g when W is not soluble, |Wbar| > 100000, or T is not a normal Sylow p-su
     subgroups for 3 candidates, and the 3 lists were checked equal.
 * test_wq6m.g at B (7081 bytes, `973a4da08ce0364c`, from 22:55 UTC) wraps FS_BorelCompatibleCandidates.  For every
   call with a plain list of at most 100 candidates, it compares the complete results of wquot5.g and wquot6.g
-  (candidates and their order).  It compares the call itself, and the same class with maxenough set to false (the
+  (candidates and their order; the order is not fixed even between two calls of wquot5.g, see the update of
+  05:01 UTC).  It compares the call itself, and the same class with maxenough set to false (the
   branch that wquot6.g changes).  It runs on the 23 groups with recorded systems that took under 2000 s.
   * First group r2c8.3: 7 systems as recorded.  24 calls compared, 11 of them with candidates (15 candidates), all
     equal.
