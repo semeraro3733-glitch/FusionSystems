@@ -12,7 +12,9 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.normpath(os.path.join(HERE, '..', '..', 'order38', 'addendum_v2', 'order39.tex'))
+# Since the final version (26 December 2026) order38/addendum_v2/order39.tex is the built working copy; the source it was
+# built from is kept as writeup/order39_source.tex (order38/addendum_v2/order39.tex as of commit 1d10926).
+SRC = os.path.join(HERE, 'order39_source.tex')
 OUT = os.path.join(HERE, 'order39_working.tex')
 
 
