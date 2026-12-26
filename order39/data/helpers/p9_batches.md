@@ -565,3 +565,33 @@ These groups are Stage 1a survivors of units of this session, not of helper unit
   * Helper B's q425 share started at 02:43:04, helper C's at 02:43:01.
   * p9.128146: k4b here has been in Borel 56 since 02:14:52, and k3b at B in Borel 59 (Borel 55 took 2229 s).  So
     the later Borel subgroups of both run once more on the free cores: k4c = 60, 64 (A) and k3c = 63, 67 (C).
+
+### 26 December, 02:58-03:17 UTC: p9.131079 with 0 systems; p9.131055 joined; p9.131056 split
+
+* Part m3a of p9.131055 (A) done at 02:58:25: 62, 68, ..., 116, all 0 systems.  Checkpoint 301 bytes,
+  `ff6ced26f0ee5d9b`, `wq6_hold/a_ckpt_131055_m3a.txt`.
+* Part k3b of p9.128146 (B) done at 03:02:35: 55, 59, 63, 67, all 0 systems.  Borel 55 took 2228980 ms; Borel 59
+  took 887377 ms.  Checkpoint 130 bytes, `b2d2466250637e0b`, `wq6_hold/b_ckpt_128146_k3b.txt`.  Key file
+  4c80ed4c85a12800.  This makes C's part k3c (63, 67, started 02:52:59) redundant, and C stops it.
+* Part m2 of p9.131055 (B) done at 03:06:16: 61, 64, ..., 118, all 0 systems.  Checkpoint 588 bytes,
+  `8346c0dbaf2b8255`, `wq6_hold/b_ckpt_131055_m2.txt`.  Key file 3178fec3c409091e.
+* **p9.131079 (C, whole run): 0 systems.**
+  * The run ended at 03:10:17, after a restart from 8 E lines with SC and W6.  Setup 3300956 ms; Borel 9
+    took 1605784 ms.
+  * Result line `p9.131079;0;5218220;`, `95f210efc939d6d5`, in `p9h_hold/c_results_0310.txt` and
+    `logs/stage2_p9.131079_result.log`.
+  * Checkpoint E 1-16 (H 16 29118), 375 bytes, `b3346ff356bb2689`, in `wq6_hold/c_ckpt_131079.txt` and
+    `logs/stage2_p9.131079_ckpt.txt`.
+* p9.131055 joined: B's 1-59, m1, m2, m3a, m3b.
+  * 118 of 118, 0 systems.  `validation/wquot6/p9_131055/joined.txt`, 3078 bytes, `a06c48b274b5283d`.
+  * Key file of the helpers: `keys_helpers.txt`, 3178fec3c409091e.
+  * Final run here (`final_x.sh`, MEM 3g, small_complements.g and wquot6.g) from 03:16:19.
+* p9.131056: the whole run here (from 00:48:09) took 2 h for its setup (C's old run: 2002 s).  It has E 1-10, and
+  Borel 11 has run since 02:48; it took 107 ms in C's old run.
+  * C's snapshot of 12:55 UTC (`p9h_hold/c_ckpts_1255.txt`) has E 1-15 under the same header, H 78 860394.
+  * So Borel subgroups 16-78 go to five parts with step 5: n1 = 16, 21, ..., 76 (A); n2 = 17, ..., 77 and
+    n3 = 18, ..., 78 (B); n4 = 19, ..., 74 and n5 = 20, ..., 75 (C).
+  * The run here goes on.  When the union is complete, a final run reads the joined checkpoint (or the run here
+    ends first).
+* Part k4b here (56, 60, 64): 56 done (0 systems).  Its GAP process runs at nice 19 from 03:16, because A's k4c
+  (60, 64) started 60 at 02:55:51, earlier than k4b.

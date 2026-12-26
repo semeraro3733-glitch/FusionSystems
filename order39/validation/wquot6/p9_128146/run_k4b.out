@@ -101,3 +101,5 @@
 02:14:52 #PART H 67 609069: 67 Borel subgroups; this part has 3 of them (0 already in its checkpoint)
 02:15:06 # hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 19, 9, 6561 ], [ 2187, "not maxenough" ] ], |[S, K]| = 6561; H of order 19683 of 19683 (9628 ms)
 02:15:06 #I  Borel with |Out_F(S)| = 8: 2 B-classes of proto-essential subgroups of orders [ 6561, 2187 ]
+03:14:19 # hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 19, 6, 729 ], [ 2187, "not maxenough" ] ], |[S, K]| = 6561; H of order 19683 of 19683 (496 ms)
+03:14:19 #I  Borel with |Out_F(S)| = 8: 2 B-classes of proto-essential subgroups of orders [ 6561, 2187 ]
