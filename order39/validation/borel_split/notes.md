@@ -543,6 +543,12 @@ bytes; the same at helpers A, B and C).
   put in place of logs/stage2_p9.131056_ckpt.txt at 05:14 UTC (copy and os.replace; the log of the final run had no line
   "... in the checkpoint" yet).  Missing: 34-35, 39-40, 44-45, 49-50, 54-55, 59-60, 64-65, 69-70, 74-75 (helper C's
   n4 and n5; at 05:12 n4 had 19-44 and n5 20-35 done, all 0 systems).
+* Helper C's part n4 (19, 24, ..., 74) ended at 05:20:21, 12 Borel subgroups, 0 systems
+  (`data/helpers/wq6_hold/c_ckpt_131056_partn4.txt`, `17502d323b9caf1b`; #WQ6 calls 6528, listed 1080, kept 1395, skipped
+  5448, step 1 not usable in 21 of 21).  Third joined checkpoint `joined.txt` (`c5bf95df3a00d04c`, 69 of 78 blocks,
+  0 systems; merge_ckpt.py with the helpers' key file and the key file of part t1 here, the same 78 keys), put in place
+  of the final run's checkpoint at 05:21 UTC (no line "... in the checkpoint" in the log yet).  Missing: 35, 40, 45, 50,
+  55, 60, 65, 70, 75 (helper C's part n5).
 * The final run re-creates logs/stage2_p9.131056.log, so the per-Borel lines of the whole run are not in it; their times
   are in the B lines of `whole_ckpt_1to31.txt`.
 
