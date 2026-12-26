@@ -95,6 +95,10 @@ first if memory runs short) and was in Borel subgroup 1242 (|Out_F(S)| = 64, fou
 three automizer assignments of 12) when this session stopped it at 11:32:11 UTC, so that its core and memory go to
 part y1 of p9.42162 (`validation/borel_split/notes.md`), whose result is not known.  The check resumes from the
 checkpoint (1241 Borel subgroups) with a larger limit, about 6g, when memory here allows.
+It was restarted from the checkpoint (1241 Borel subgroups) at 00:29:59 UTC on 26 December with -o 6g and
+oom_score_adj 1000, beside three runs of p9 groups (`validation/wquot6/run_whole.sh`), with the same code as before
+(`rerun_seed2.g`; output appended to `rerun_seed2.out`).  In the seed-1 run the remaining 159 Borel subgroups
+(|Out_F(S)| = 64, 128, 256) took about 3.5 hours.
 
 ## Files
 
