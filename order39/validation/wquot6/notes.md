@@ -1,6 +1,16 @@
 # `validation/q425_trivial_borel/wquot6.g` (helper B, 25 December 2026): under validation
 
-**Status (23:50 UTC, 25 Dec):** accepted for the open p9 groups (reviewed here; all checks below agree).  Helper B's
+**Status (04:49 UTC, 26 Dec): acceptance suspended.**  Helper B's test_wq6m.g stopped at 04:44 UTC with "the results
+of wquot5.g and wquot6.g differ" in r3c5.61011, the 17th of its 23 groups (groups 1-16 equal; Borel subgroups 1-14 of
+the 16 of r3c5.61011 done).  The message does not say whether the difference is in a call of the run itself or in the
+same class with maxenough forced to false, nor whether only the representatives differ.  In B's 14-group test with
+all checks on, the real run of r3c5.61011 used neither step (0 calls) and gave its 3 recorded systems.  B reruns the
+group with a report of each difference.  Until it is explained, the results computed with wquot6.g are held.  In the
+runs here the steps were not used at all (all counters 0: p9.133155, 133156, 133291, 133292, 133293, 133312, 133314,
+133316, 133366 and parts k4b, t1 of p9.128146), so those results are the ones wquot5.g gives; the steps were used in
+B's whole runs of p9.131054, p9.131075, p9.131080 and in helper A's p9.131077 (step 2), among others.
+
+Earlier status (23:50 UTC, 25 Dec): accepted for the open p9 groups (reviewed here; all checks below agree).  Helper B's
 comparison runs on groups with recorded systems (test_wq6m.g and 14 further groups) continue; a difference there
 would withdraw the acceptance and the results computed with wquot6.g would be recomputed.
 
