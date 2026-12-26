@@ -51,6 +51,12 @@ p9.118932); 75 systems with the recorded descriptions.  r4c4.6984357: 6 of 67 Bo
 an Error; the forced wquot5.g calls are slow in this group (up to about 11 min per Borel subgroup against under a
 second in a plain run), so B restarts it as 4 parts (run_part.g, Borel subgroups by residue mod 4), merged at the end
 with merge_ckpt.py --keys.  The acceptance waits for these parts.
+B stopped the single run at 05:49 after 9 of the 67 Borel subgroups (no Error) and started the 4 parts at 05:50
+(validation/wquot6/launch_part.sh with MEM=3g in B's worktree at 0ee47558; parts z1, z2, z3 with 17 Borel subgroups,
+z0 with 16; EXTRA = B's wq6s_wrapper.g, 4583 bytes, `7f4139d77dd79c62`, which holds T6_Compare and T6_Function of
+test_wq6s.g and prints the counters after each part; outputs to validation/wquot6/r4c4_6984357/).  B's checksums of
+wquot.g to wquot6.g, run_part.g, scripts/stage2_wq.g, small_complements.g and launch_part.sh agree with the files here.
+The wrapper is to be reviewed here.
 
 Earlier status (23:50 UTC, 25 Dec): accepted for the open p9 groups (reviewed here; all checks below agree).  Helper B's
 comparison runs on groups with recorded systems (test_wq6m.g and 14 further groups) continue; a difference there
