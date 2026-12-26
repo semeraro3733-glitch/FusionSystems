@@ -92,3 +92,17 @@ wquot5.g when W is not soluble, |Wbar| > 100000, or T is not a normal Sylow p-su
   merge_ckpt.py: for 131080, part u1 (47 lines) and helper C's 25 lines, with u1's key file; for 131075, helper
   C's 93 lines.  The joined files are `validation/wquot6/p9_131080/joined.txt` and `validation/wquot6/p9_131075/joined.txt`.
 * The other open p9 groups go to run_whole.sh, split between this session and the helpers.
+
+## Parts with wquot6.g: launch_part.sh (26 December 2026, 01:25 UTC)
+
+`launch_part.sh FAM ID CODE TAG "i1, i2, ..."` runs one part of the Borel loop (`validation/borel_split/run_part.g`)
+with `scripts/small_complements.g` and `wquot6.g` read as in `run_whole.sh`.  The part files go to
+`validation/wquot6/<fam>_<id>/`.  Test here (01:21-01:25 UTC): Borel subgroup 1 of p9.128146 gives `H 67 609069` and
+the line `B 1 1 1 0 0` (8775 ms), as in helper B's whole run of the group (8526 ms).
+
+Splits started at 01:26 UTC (interleaved lists):
+* p9.128146 (67 Borel subgroups; setup about 2-4 min): B's whole run stops after E 20; parts k1 = 21, 25, ..., 65 and
+  k2 = 22, 26, ..., 66 at helper C, k3 = 23, 27, ..., 67 at helper B, k4 = 24, 28, ..., 64 here.
+* p9.131057 (34 Borel subgroups; setup about 34 min, 2.5 GB): A's whole run stops after E 17; parts a1 = 18, 21, ..., 33
+  and a2 = 19, 22, ..., 34 at helper A, a3 = 20, 23, 26, 29, 32 at helper C.
+The checkpoints are joined with `merge_ckpt.py` and the result comes from a final run (`final.sh`).
