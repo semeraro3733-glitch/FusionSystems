@@ -513,3 +513,25 @@ These groups are Stage 1a survivors of units of this session, not of helper unit
   * Helper A: parts a1 and a2 of p9.131057 have "#PART H 34 151384" (setups 2065 s and 2069 s, VmHWM 2.35 GB).
     Their key files are identical (5ee8a3a6c71bb45c).  Part m1 of p9.131055 started at A at 02:06:14.
   * Helper B: part m2 of p9.131055 started at 02:06:13.  B's whole run of p9.131055 stops after E 59.
+
+### 26 December, 02:13-02:23 UTC: p9.131077 with 0 systems; part a2 of p9.131057 done; parts moved
+
+* Helper A: **p9.131077** done (whole run with `run_whole.sh` and wquot6.g, 00:11:02 to 02:15:24):
+  `p9.131077;0;7425135;` (`8bbdd0d04a042ade`; `p9h_hold/a_results_0217.txt`, copied to
+  `logs/stage2_p9.131077_result.log`).
+  * Setup 4209330 ms (FS39_FlagClosures 3585991 ms).  16 Borel subgroups, all 0 systems; Borel 9 took 1518 s, 12
+    took 1498 s and 16 took 143 s.  VmHWM 1116636 kB.
+  * Checkpoint 377 bytes, `2f16991854e9f513` (H 16 29118, E 1-16), `wq6_hold/a_ckpt_131077.txt`.
+  * #WQ6 rec( calls := 1866, checked := 0, core := 6, corechecked := 0, corefail := 6, coreskipped := 0,
+    coretests := 0, fallback := 0, kept := 957, listed := 909, ms := 299069, orbits := 5, skipped := 957 ).
+* Helper A: part a2 of p9.131057 (Borel subgroups 19, 22, 25, 28, 31, 34) done at 02:19:08, all 0 systems.
+  * Checkpoint 183 bytes, `ee9bf41817eb2299`, in `wq6_hold/a_ckpt_131057_a2.txt`.
+  * Key file `wq6_hold/a_keys_131057_a2.txt`, 1009 bytes, `5ee8a3a6c71bb45c`; a1's key file is the same.
+* Helper C: part a3 of p9.131057 has "#PART H 34 151384" (02:18:16; setup 31 min, RSS 2318 MB).
+* Helper A: part m1 of p9.131055 has "#PART H 118 2026498" (02:18:08; setup 694 s, VmHWM 1106232 kB).  Its key
+  file is 3178fec3c409091e.
+* Parts moved at 02:22-02:23:
+  * C's parts k1 and k2 of p9.128146 repeat Borel subgroups that helper B's whole run has done (B covers 1-54), so C
+    is asked to stop them.  The missing 57, 61, 65 and 58, 62, 66 run at helper A as k1b and k2b.
+  * Part m3 of p9.131055 is split in two: m3a = 62, 68, ..., 116 (helper A, when a1 ends) and m3b = 65, 71, ...,
+    113 (helper C).  The chain that would have started m3 here after the seed-2 run was stopped.
