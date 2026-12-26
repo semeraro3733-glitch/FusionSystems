@@ -3,6 +3,8 @@
 
 The drafts stay the sources; rerun this script after changing them.  At the end of the campaign the working copy
 (with the final numbers, and no \\red left except where intended) replaces order38/addendum_v2/order39.tex.
+Since 26 December 2026 it builds the final version: r3c3, r4c3 and r5c3 treated, r4c3r5c3_draft.tex in place of
+scope39_draft.tex.
 
     python3 writeup/build_working.py            (from order39/)
 """
@@ -34,8 +36,8 @@ s = open(SRC).read()
 start = s.index('\\section{Groups of order $3^9$}')
 header = ('%' * 77 + '\n'
           '%%  The groups of order 3^9.  WORKING COPY built by order39/writeup/build_working.py from\n'
-          '%%  order38/addendum_v2/order39.tex and the drafts in order39/writeup/.  Numbers marked \\red\n'
-          '%%  are filled in at the end of the computation (r4c4 is still running).\n'
+          '%%  order38/addendum_v2/order39.tex and the drafts in order39/writeup/ (final version, at the\n'
+          '%%  end of the computation in December 2026).\n'
           + '%' * 77 + '\n\n')
 s = header + s[start:]
 
@@ -43,11 +45,33 @@ s = header + s[start:]
 s = replace_once(s, 'which reduces them to a list of $2\\,006$ groups and $\\mathrm{UT}_3(27)$',
                  'which reduces them to a list of $2\\,247$ groups and $\\mathrm{UT}_3(27)$', 'scope: 2006')
 s = replace_once(
-    s, '\\red{[Final statement of what is covered; the descendants of $2187\\#9302$; CPU time.]}',
-    'So Theorem~\\ref{Thmp^9} covers all groups of order $3^9$ except the $1\\,022\\,837\\,842$ groups of $3$-class $3$ '
-    'and rank $3$, $4$ and $5$ (Section~\\ref{3^9.notcovered}). The computation took about \\red{??} years of CPU time, '
-    'most of it in Stage 1a of the two families of $3$-class $4$ and rank $3$ and $4$.',
+    s, 'the families of $3$-class $3$ and rank $3$, $4$ and $5$, about $1.02\\cdot10^9$ groups, are not treated. '
+       '\\red{[Final statement of what is covered; the descendants of $2187\\#9302$; CPU time.]}',
+    'the families of $3$-class $3$ and rank $3$, $4$ and $5$, about $1.02\\cdot10^9$ groups, were reduced before the '
+    'computation by arguments on the essential subgroups and by tests on the level of the relevant module of the '
+    '$p$-group generation algorithm (Sections~\\ref{3^9.r3c3_122} and~\\ref{3^9.r4c3r5c3}). So Theorem~\\ref{Thmp^9} '
+    'covers all groups of order $3^9$. The computation took several months of CPU time, on up to sixteen cores in '
+    'November and December 2026.',
     'scope: final statement')
+
+# 2a. Table t:3^9scope: the families of 3-class 3 and rank 3, 4 and 5 are treated too (after the reductions).
+i = s.index('\\label{t:3^9scope}')
+j = s.index('\\end{tabular}', i)
+t = s[i:j]
+for n in ['88\\,957\\,516', '248\\,989\\,396', '684\\,890\\,930']:
+    t = replace_once(t, '& $' + n + '$ &', '& $\\mathbf{' + n + '}$ &', 'scope table: ' + n)
+s = s[:i] + t + s[j:]
+s = replace_once(s, 'bold: treated by the computation; $3$-class $2$: Section~\\ref{s:3^9pc2}}',
+                 'bold: treated by the computation ($3$-class $3$ and rank $3$, $4$ and $5$: after the reductions of '
+                 'Sections~\\ref{3^9.r3c3_122} and~\\ref{3^9.r4c3r5c3}); $3$-class $2$: Section~\\ref{s:3^9pc2}}',
+                 'scope table: caption')
+
+# 2b. The second part of (R2): the rejections checked afterwards, without a final number.
+s = replace_once(s, 'before the program tested this ($4\\,989$ by 23 November 2026, among them $4\\,127$ fibre products of '
+                    'Section~\\ref{s:3^9pc2}; \\red{final number})',
+                 'without this test ($4\\,989$ by 23 November 2026, among them $4\\,127$ fibre products of '
+                 'Section~\\ref{s:3^9pc2}, and later those of the runs which did not apply it themselves)',
+                 'R2: final number')
 
 # 3. The closures through a flag: the third item is replaced by the two items of flag_draft.tex.
 i = s.index('\\textit{The closures through a flag.}')
@@ -78,7 +102,7 @@ s = replace_once(
 i = s.index('\\subsection{Results}\\label{s:3^9results}')
 results = '\n'.join([draft('results39_draft.tex'), draft('r2c8_draft.tex'), draft('r3c5_draft.tex'),
                      draft('r3c4_draft.tex'), draft('products39_draft.tex'), draft('pc2_known_draft.tex'),
-                     draft('r3c3_draft.tex'), draft('scope39_draft.tex')])
+                     draft('r3c3_draft.tex'), draft('r4c3r5c3_draft.tex')])
 s = s[:i] + results
 
 open(OUT, 'w').write(s)

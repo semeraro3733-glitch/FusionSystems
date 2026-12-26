@@ -1,24 +1,24 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%  The groups of order 3^9.  WORKING COPY built by order39/writeup/build_working.py from
-%%  order38/addendum_v2/order39.tex and the drafts in order39/writeup/.  Numbers marked \red
-%%  are filled in at the end of the computation (r4c4 is still running).
+%%  order38/addendum_v2/order39.tex and the drafts in order39/writeup/ (final version, at the
+%%  end of the computation in December 2026).
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \section{Groups of order $3^9$}\label{s:3^9}
 
-There are $5\,937\,876\,645$ groups of order $3^9$ \cite{GRPS39}, far too many for the method of Section~\ref{s:computation}. Table~\ref{t:3^9scope} gives their numbers by rank and $3$-class (the length of the lower exponent-$3$ central series). We treated the families in bold face by the computation, and all groups of $3$-class $2$ by the argument of Section~\ref{s:3^9pc2}, which reduces them to a list of $2\,247$ groups and $\mathrm{UT}_3(27)$; the families of $3$-class $3$ and rank $3$, $4$ and $5$, about $1.02\cdot10^9$ groups, are not treated. So Theorem~\ref{Thmp^9} covers all groups of order $3^9$ except the $1\,022\,837\,842$ groups of $3$-class $3$ and rank $3$, $4$ and $5$ (Section~\ref{3^9.notcovered}). The computation took about \red{??} years of CPU time, most of it in Stage 1a of the two families of $3$-class $4$ and rank $3$ and $4$.
+There are $5\,937\,876\,645$ groups of order $3^9$ \cite{GRPS39}, far too many for the method of Section~\ref{s:computation}. Table~\ref{t:3^9scope} gives their numbers by rank and $3$-class (the length of the lower exponent-$3$ central series). We treated the families in bold face by the computation, and all groups of $3$-class $2$ by the argument of Section~\ref{s:3^9pc2}, which reduces them to a list of $2\,247$ groups and $\mathrm{UT}_3(27)$; the families of $3$-class $3$ and rank $3$, $4$ and $5$, about $1.02\cdot10^9$ groups, were reduced before the computation by arguments on the essential subgroups and by tests on the level of the relevant module of the $p$-group generation algorithm (Sections~\ref{3^9.r3c3_122} and~\ref{3^9.r4c3r5c3}). So Theorem~\ref{Thmp^9} covers all groups of order $3^9$. The computation took several months of CPU time, on up to sixteen cores in November and December 2026.
 
 \begin{table}[H]
 \renewcommand{\arraystretch}{1.2}
-\caption{The groups of order $3^9$ by rank and $3$-class \cite{GRPS39}; bold: treated by the computation; $3$-class $2$: Section~\ref{s:3^9pc2}}\label{t:3^9scope}
+\caption{The groups of order $3^9$ by rank and $3$-class \cite{GRPS39}; bold: treated by the computation ($3$-class $3$ and rank $3$, $4$ and $5$: after the reductions of Sections~\ref{3^9.r3c3_122} and~\ref{3^9.r4c3r5c3}); $3$-class $2$: Section~\ref{s:3^9pc2}}\label{t:3^9scope}
 \begin{tabular}{|c|r|r|r|r|r|r|r|r|r|r|}
 \hline
 rank $\backslash$ class & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & $8$ & $9$ & all \\ \hline
 $1$ & & & & & & & & & $\mathbf{1}$ & $1$ \\
 $2$ & & & $\mathbf{11}$ & $\mathbf{1\,419}$ & $\mathbf{11\,051}$ & $\mathbf{4\,126}$ & $\mathbf{984}$ & $\mathbf{8}$ & & $17\,599$ \\
-$3$ & & $\mathbf{1}$ & $88\,957\,516$ & $\mathbf{2\,781\,287}$ & $\mathbf{126\,766}$ & $\mathbf{3\,990}$ & $\mathbf{25}$ & & & $91\,869\,585$ \\
-$4$ & & $66\,667$ & $248\,989\,396$ & $\mathbf{14\,849\,264}$ & $\mathbf{27\,607}$ & $\mathbf{50}$ & & & & $263\,932\,984$ \\
-$5$ & & $3\,676\,421\,905$ & $684\,890\,930$ & $\mathbf{518\,018}$ & $\mathbf{79}$ & & & & & $4\,361\,830\,932$ \\
+$3$ & & $\mathbf{1}$ & $\mathbf{88\,957\,516}$ & $\mathbf{2\,781\,287}$ & $\mathbf{126\,766}$ & $\mathbf{3\,990}$ & $\mathbf{25}$ & & & $91\,869\,585$ \\
+$4$ & & $66\,667$ & $\mathbf{248\,989\,396}$ & $\mathbf{14\,849\,264}$ & $\mathbf{27\,607}$ & $\mathbf{50}$ & & & & $263\,932\,984$ \\
+$5$ & & $3\,676\,421\,905$ & $\mathbf{684\,890\,930}$ & $\mathbf{518\,018}$ & $\mathbf{79}$ & & & & & $4\,361\,830\,932$ \\
 $6$ & & $1\,220\,110\,640$ & $\mathbf{113\,021}$ & $\mathbf{110}$ & & & & & & $1\,220\,223\,771$ \\
 $7$ & & $1\,713$ & $\mathbf{47}$ & & & & & & & $1\,760$ \\
 $8$ & & $\mathbf{12}$ & & & & & & & & $12$ \\
@@ -39,9 +39,9 @@ Stage 1a, Stage 1b and Stage 2 are those of Section~\ref{s:computation}, with th
 
 \textit{The reduction (R3) after the enumeration of automizers.} If the automizer candidates of a class of proto-essential subgroups are enumerated completely and there are none, the class cannot contain essential subgroups. If the enumeration was not completed for some classes (for elementary abelian subgroups of order $3^7$ or $3^8$, whose automizers lie in $\GL_7(3)$ or $\GL_8(3)$), (R3) of Lemma~\ref{l:reduction} is applied to the classes which can still contain essential subgroups; if it holds, the result is complete.
 
-\textit{The second part of (R2).} Its proof uses the closure computation of Section~\ref{s:proto}, which was not repeated for the order $3^9$. Here a group with a single candidate $E$, normal in $S$, is rejected only if $E$ is characteristic in $S$; then (R3) holds with $W=E$, whatever the closure is. The same applies when the tests below leave a single candidate. For the groups rejected in this way before the program tested this ($4\,989$ by 23 November 2026, among them $4\,127$ fibre products of Section~\ref{s:3^9pc2}; \red{final number}), the rejection was checked afterwards: in each case either $E$ is characteristic in $S$ (by invariants of the subgroups of the same index containing $\Phi(S)$, or by generators of $\Aut(S)$ computed with AutPGrp), or the group is now rejected earlier by (R3).
+\textit{The second part of (R2).} Its proof uses the closure computation of Section~\ref{s:proto}, which was not repeated for the order $3^9$. Here a group with a single candidate $E$, normal in $S$, is rejected only if $E$ is characteristic in $S$; then (R3) holds with $W=E$, whatever the closure is. The same applies when the tests below leave a single candidate. For the groups rejected in this way without this test ($4\,989$ by 23 November 2026, among them $4\,127$ fibre products of Section~\ref{s:3^9pc2}, and later those of the runs which did not apply it themselves), the rejection was checked afterwards: in each case either $E$ is characteristic in $S$ (by invariants of the subgroups of the same index containing $\Phi(S)$, or by generators of $\Aut(S)$ computed with AutPGrp), or the group is now rejected earlier by (R3).
 
-\textit{Large candidates in Stage 1a.} For \red{??} groups (among them $12$ descendants of $\sgb(3^8,239230)$ and $\sgb(3^8,239231)$ of rank $3$ and $3$-class $5$) the computation of $\Aut(E)$ by AutPGrp, for candidates $E$ of order $3^8$ and rank at least $6$, exceeded the memory. These candidates were then kept without the tests that use $\Aut(E)$, and in (R3) only subgroups $W$ which are characteristic in $E$ by construction were used. As (R2)--(R4) only become harder to satisfy for a larger set of candidates, the rejections obtained in this way are valid.
+\textit{Large candidates in Stage 1a.} For $13$ groups (the $12$ descendants of $\sgb(3^8,239230)$ and $\sgb(3^8,239231)$ of rank $3$ and $3$-class $5$, and one of the descendants of $\mathrm{SmallGroup}(2187,9302)$ of rank $6$ and $3$-class $3$) the computation of $\Aut(E)$ by AutPGrp, for candidates $E$ of order $3^8$ and rank at least $6$, exceeded the memory. These candidates were then kept without the tests that use $\Aut(E)$, and in (R3) only subgroups $W$ which are characteristic in $E$ by construction were used. As (R2)--(R4) only become harder to satisfy for a larger set of candidates, the rejections obtained in this way are valid.
 
 \textit{A shortcut in Stage 1a.} Since 23 November 2026, for a candidate $E$ that is not elementary abelian, has order greater than $3^6$ and satisfies $|N_S(E):E|=3$, the program tests, before computing $\Aut(E)$, whether some element of $N_S(E)\setminus E$ acts trivially on all factors of a series of characteristic subgroups of $E$, taken from a list obtained from the characteristic subgroups used in (R2) by $\Omega_1$, $\mho_1$, preimages of centres of quotients, intersections and products. The automorphisms acting trivially on the factors of such a series form a normal $3$-subgroup of $\Aut(E)$, which then meets $\Aut_S(E)$ in more than $\Inn(E)$; and as $N_S(E)/E$ acts faithfully on $E/\Phi(E)$, the radical test of (R2) rejects such a candidate anyway. So the shortcut only saves the computation of $\Aut(E)$: the results of Stage 1a are the same with and without it (as was also checked on samples).
 
@@ -217,6 +217,8 @@ None of the three tests removes an essential subgroup of the fusion systems of o
 
 \textit{Before Stage 1b.} The test for $\Out_S(E)\cong3^2$ and the three tests above use only $S$ and the candidates, not $\Aut(S)$. Since 7 December 2026, for groups of $3$-class at least $3$ whose Stage 1b and Stage 2 run in one batch, they are applied to the candidates of Stage 1a before Stage 1b, each followed by (R3) and the second part of (R2). A group rejected in this way gets no Stage 1b and no Stage 2. The tests and (R3) depend only on the set of candidates, which is $\Aut(S)$-invariant, so it makes no difference that they are applied to $S$-classes and not to $\Aut(S)$-classes. On samples of $113$ groups of $3$-class $3$ and $4$, all of which are rejected in this way, every rejection agrees with the results of Stage 1b and Stage 2 (no fusion system with $O_3(\F)=1$, or rejection in Stage 1b); and none of the $15$ stored groups with fusion systems that were tried is rejected.
 
+Since 8 December 2026 the step before Stage 1b ends, for groups of $3$-class at least $3$, with the test by which the setup of Stage 2 rejects a group when a characteristic subgroup lies in all candidates, applied to the candidates that the tests above leave. If a non-trivial subgroup $W$ of their intersection is characteristic in $S$ and in each of them, then $W$ is normal in $S$, hence characteristic in each $S$-conjugate of a candidate as well, so it is invariant under $\Aut_\F(S)$ and under $\Aut_\F(E)$ for every fully normalized essential subgroup $E$; by Alperin's theorem $W\trianglelefteq\F$, and $O_3(\F)\ne1$. The subgroups $W$ run through all characteristic subgroups of $S$ in the intersection, found with generators of $\Aut(S)$. For the descendants of $3^6\#425$, Stage 1b kept most survivors of Stage 1a, and Stage 2 then rejected each of them in its setup by this test. On a sample of $80$ of them the step before Stage 1b now rejects all, in $5.7$ seconds on average instead of $12.8$; none of the $17$ stored groups of $3$-class at least $3$ with fusion systems is rejected.
+
 \subsection{Groups of $3$-class $2$}\label{s:3^9pc2}
 The groups of order $3^9$ of $3$-class $2$, that is, with $\Phi(S)\le Z(S)$ and $\Phi(S)$ elementary abelian, are about $4.9\cdot 10^9$ of the $5.9\cdot10^9$ groups of order $3^9$, and they cannot be listed. We reduce them to a list of fibre products. Let $S$ be such a group, of rank $d$, put $W=\Phi(S)$, of dimension $9-d$, and let $\F$ be a saturated fusion system on $S$ with $O_3(\F)=1$. For an essential subgroup $E$ of $\F$ let $T=\Out_S(E)$, $X=\Out_\F(E)$, $K=O^{3'}(X)$, $V_E=E/\Phi(E)$ and $U_E=W\Phi(E)/\Phi(E)$. As $E$ has class at most $2$ and $\Phi(E)\le W$ is central of exponent $3$, the commutator map $c_E\colon V_E\times V_E\to\Phi(E)$ is bilinear and alternating and the cube map $q_E\colon V_E\to\Phi(E)$ is linear, and both are $\Aut(E)$-equivariant.
 
@@ -319,12 +321,14 @@ The groups $3^5\times W$, $3^5\times X$ and $3^5\times Y$ have an abelian subgro
 We name the groups of a family by their position in it: r$d$c$c$.$i$ is the $i$-th group of rank $d$ and $3$-class $c$,
 where the parents are taken in the order of the metadata of GRPS39 and the immediate descendants of each parent in the
 order in which anupq computes them.  The table gives the parent and the number of the group among its immediate
-descendants; the groups of $3$-class $2$ are named by their structure.
+descendants; the groups of $3$-class $2$ are named by their structure, and $S_1,\dots,S_{34}$, of $3$-class $3$
+and of rank $5$ ($S_1$, $S_2$, $S_3$, $S_{25},\dots,S_{34}$) or $4$ ($S_4,\dots,S_{24}$), are the groups of Section~\ref{3^9.r4c3r5c3}
+(the descendants of their parents were not computed by anupq).
 
 \begin{Thm}\label{Thmp^9} Suppose that $\F$ is a saturated fusion system with $O_3(\F)=1$ and $\F=O^3(\F)$ on a group $S$
-of order $3^9$ which lies in one of the families of Table~\ref{t:3^9scope} treated by the computation, or has $3$-class $2$.
-Then $S$ is one of the [18] groups in the following table, and there are a total of [360] such fusion systems up to
-isomorphism.  Of these, [?] are fusion systems of finite groups and [?] are exotic.
+of order $3^9$.
+Then $S$ is one of the $\red{52}$ groups in the following table, and there are a total of $\red{734}$ such fusion systems up to
+isomorphism.  Of these, $\red{412}$ are fusion systems of finite groups and $\red{322}$ are exotic.
 
 \begin{table}[H]
 \renewcommand{\arraystretch}{1.4}
@@ -346,6 +350,21 @@ r4c4.6980491 & $5$ & no & $45$ & \ref{3^9.products} & $\PSp_4(3)\times\PGL_3(19)
 r4c4.6981759 & $4$ & no & $15$ & \ref{3^9.products} & $B(3,4;0,0,2,0)\times\PGL_3(19)$ & $-$ \\
 r4c4.6984357 & $4$ & no & $52$ & \ref{3^9.products} & $\PSL_3(19)\times\PGL_3(19)$ & $-$ \\
 r6c3.52310 & $7$ & no & $20$ & \ref{3^9.products} & $\PSL_3(3)\times\Alt(15)$ & $-$ \\
+$S_1$ & $7$ & no & $72$ & \ref{3^9.r4c3r5c3} & $\Alt(21)$ & $-$ \\
+$S_2$ & $5$ & no & $13$ & \ref{3^9.r4c3r5c3} & $(\PSU_3(8)\times\PSU_3(8)).\Sym(3)$ & $-$ \\
+$S_3$ & $6$ & no & $3$ & \ref{3^9.r4c3r5c3} & $-$ & $-$ \\
+$S_4,\dots,S_9$ & $5$ & no & $2$ each & \ref{3^9.r4c3r5c3} & $-$ & $-$ \\
+$S_{10},\dots,S_{24}$ & $5$ & no & $1$ each & \ref{3^9.r4c3r5c3} & $-$ & $-$ \\
+$S_{25}$ & $6$ & no & $4$ & \ref{3^9.r4c3r5c3} & $-$ & $-$ \\
+$S_{26}$ & $5$ & no & $4$ & \ref{3^9.r4c3r5c3} & $-$ & $-$ \\
+$S_{27}$ & $6$ & no & $22$ & \ref{3^9.products} & $\Alt(12)\times B(3,4;0,0,2,0)$ & $-$ \\
+$S_{28}$ & $6$ & no & $4$ & \ref{3^9.r4c3r5c3} & $-$ & $-$ \\
+$S_{29}$ & $5$ & no & $3$ & \ref{3^9.r4c3r5c3} & $-$ & $-$ \\
+$S_{30}$ & $5$ & no & $1$ & \ref{3^9.r4c3r5c3} & $-$ & $-$ \\
+$S_{31}$ & $6$ & no & $10$ & \ref{3^9.products} & $\PSL_3(3)\times G_2(3)$ & $-$ \\
+$S_{32}$ & $6$ & no & $75$ & \ref{3^9.products} & $\Alt(12)\times\PSL_3(19)$ & $-$ \\
+$S_{33}$ & $6$ & no & $78$ & \ref{3^9.products} & $\PSL_3(3)\times\PSU_4(3)$ & $-$ \\
+$S_{34}$ & $6$ & no & $58$ & \ref{3^9.products} & $\PSL_3(3)\times\PSL_4(3)$ & $-$ \\
 $\mathrm{UT}_3(27)$ & $6$ & no & $2$ & \ref{3^9.pc2} & $\PSL_3(27)$ & $-$ \\
 $3^{1+2}_+\times\mathrm{UT}_3(9)$ & $6$ & no & $32$ & \ref{3^9.pc2} & $\PSL_3(3)\times\PSL_3(9)$ & $-$ \\
 $(3^{1+2}_+)^3$ & $6$ & no & $100$ & \ref{3^9.pc2} & $\PSL_3(3)^3$ & $-$ \\
@@ -440,14 +459,23 @@ interchange of the factors inverts $\sigma$, r3c4.124374 supports one system, wh
 automorphisms $(g,g)$ also invert $(d,d)$, which gives three.
 
 \subsubsection{Direct products}\label{3^9.products}
-All groups of order $3^9$ with fusion systems found in the families of rank $4$, and the group r6c3.52310 of rank $6$, are direct products
-$S_1\times S_2$ of two groups whose fusion systems are known: $3^{1+2}_+$ (the systems $\mathcal E_1,\dots,\mathcal E_4$),
-the groups $W$, $X$, $Y$ of order $3^4$ and $B$ of order $3^5$ of Section~\ref{3^8.528387}, and the maximal class
+All groups of order $3^9$ with fusion systems found in the families of rank $4$, the group r6c3.52310 of rank $6$ and
+the groups $S_{27}$, $S_{31}$, $S_{32}$, $S_{33}$ and $S_{34}$ of Section~\ref{3^9.r4c3r5c3}, of rank $5$, are direct products
+$T_1\times T_2$ of two groups whose fusion systems are known: $3^{1+2}_+$ (the systems $\mathcal E_1,\dots,\mathcal E_4$),
+the groups $W$, $X$, $Y$ of order $3^4$ and $B$, $C$ of order $3^5$ of Section~\ref{3^8.528387}, and the maximal class
 groups $M_k=\sg(3^6,k)$, $k\in\{95,97,98,99,100\}$, whose systems are those of \cite[Section A.5]{PS}
-(for $M_{95}$, a Sylow $3$-subgroup of $\PSL_3(q)$ with $3^3\,\|\,q-1$, seven systems as in Table~\ref{3^8.2221t}), and
+(for $M_{95}$, a Sylow $3$-subgroup of $\PSL_3(q)$ with $3^3\,\|\,q-1$, seven systems as in Table~\ref{3^8.2221t}),
 $\sg(3^6,479)=C_3^2\times(C_3\wr C_3)$, a Sylow $3$-subgroup of $\Alt(15)$, whose four systems are those of $\Alt(15)$,
-$\Sym(15)$, $\Omega^-_{10}(2)$ and $\Sp_{10}(2)$ (r6c3.52310 $=3^{1+2}_+\times\sg(3^6,479)$).
-In each case the systems are exactly the products $\F_1\times\F_2$ of the systems $\F_i$ on $S_i$ with
+$\Sym(15)$, $\Omega^-_{10}(2)$ and $\Sp_{10}(2)$ (r6c3.52310 $=3^{1+2}_+\times\sg(3^6,479)$), and $\sg(3^6,149)$, a
+Sylow $3$-subgroup of $G_2(3)$, whose two systems are those of $G_2(3)$ and $\Aut(G_2(3))=G_2(3){:}2$
+($S_{31}=3^{1+2}_+\times\sg(3^6,149)$), and $\sg(3^6,321)$, a Sylow $3$-subgroup of $\PSU_4(3)$, whose
+thirteen systems are those of $\PSU_4(3)$, its extensions in $\Aut(\PSU_4(3))$, $\PSU_6(2)$, $\PSU_6(2){:}2$,
+$\McL$, $\McL{:}2$ and $\Co_2$ \cite{BFM19}, \cite[Table~18]{PS}
+($S_{33}=3^{1+2}_+\times\sg(3^6,321)$), and $\sg(3^6,307)$, a Sylow $3$-subgroup of $\PSL_4(3)$, whose ten systems
+are those of $\PSL_4(3)$, its extensions $\PSL_4(3).2_1$, $\PSL_4(3).2_2$, $\PSL_4(3).2_3$ and $\PSL_4(3).2^2$,
+$\HN$, $\Aut(\HN)$, $\Omega_8^+(2){:}\Sym(3)$, $F_4(2)$ and $\Aut(F_4(2))$ \cite[Table~17]{PS}
+($S_{34}=3^{1+2}_+\times\sg(3^6,307)$).
+In each case the systems are exactly the products $\F_1\times\F_2$ of the systems $\F_i$ on $T_i$ with
 $O_3(\F_i)=1$ and $O^3(\F_i)=\F_i$, and the diagonal systems $(\F_1\times\F_2)_\triangle$ of
 Section~\ref{s:constructions} with $k=2$, for the pairs in which both $\F_i$ have a normal subsystem of index $2$; no
 further system occurs.
@@ -456,7 +484,7 @@ and each was found isomorphic to exactly one of the systems found by the classif
 if its constituents are.
 
 \begin{table}[ht]
-\caption{The fusion systems on the direct products of order $3^9$ (so far)}
+\caption{The fusion systems on the direct products of order $3^9$ in Theorem~\ref{Thmp^9}}
 \label{t:products39}
 \small
 \renewcommand{\arraystretch}{1.4}
@@ -471,7 +499,12 @@ r4c5.23640 & $\PSL_3(3)\times M_{100}$ & $12$ & $0$ & $12$ & $0$ \\
 r4c4.6980491 & $\PSp_4(3)\times\PGL_3(19)$ & $42$ & $3$ & $45$ & $10$ \\
 r4c4.6981759 & $B(3,4;0,0,2,0)\times\PGL_3(19)$ & $14$ & $1$ & $15$ & $0$ \\
 r4c4.6984357 & $\PSL_3(19)\times\PGL_3(19)$ & $49$ & $3$ & $52$ & $7$ \\
-r6c3.52310 & $\PSL_3(3)\times\Alt(15)$ & $16$ & $4$ & $20$ & $20$ \\ \hline
+r6c3.52310 & $\PSL_3(3)\times\Alt(15)$ & $16$ & $4$ & $20$ & $20$ \\
+$S_{27}$ & $\Alt(12)\times B(3,4;0,0,2,0)$ & $18$ & $4$ & $22$ & $0$ \\
+$S_{31}$ & $\PSL_3(3)\times G_2(3)$ & $8$ & $2$ & $10$ & $10$ \\
+$S_{32}$ & $\Alt(12)\times\PSL_3(19)$ & $63$ & $12$ & $75$ & $21$ \\
+$S_{33}$ & $\PSL_3(3)\times\PSU_4(3)$ & $52$ & $26$ & $78$ & $78$ \\
+$S_{34}$ & $\PSL_3(3)\times\PSL_4(3)$ & $40$ & $18$ & $58$ & $58$ \\ \hline
 \end{tabular}
 \end{table}
 
@@ -634,11 +667,277 @@ on any of them.)
 
 Result: of the $724\,379$ groups, $144$ survive Stage~1a, and Stage~2 finds no saturated fusion system $\F$ with $O_3(\F)=1$ on any of them. Hence none of the $87\,994\,384$ descendants of $\sg(3^6,122)$ of order $3^9$ supports such a fusion system. (Stage~1a took $32$ CPU-hours, Stage~2 $37$ CPU-minutes.)
 
-\subsubsection{What is not covered}\label{3^9.notcovered}
-Theorem~\ref{Thmp^9} says nothing about the $1\,022\,837\,842$ groups $S$ of order $3^9$ and $3$-class $3$ with
-$d(S)\in\{3,4,5\}$ (Table~\ref{t:3^9scope}).  Their parents are the groups of order at most $3^8$ and $3$-class $2$, and
-the groups themselves would first have to be computed; at the speed of Stage 1a on the families of $3$-class $4$
-(about \red{$0.3$} seconds per group) the tests alone would take about \red{ten} years of CPU time.  These families
-do contain groups which support such fusion systems, for example $(C_3\wr C_3)^2\times C_3$, a Sylow $3$-subgroup of
-$\Alt(21)$, with $d(S)=5$ and $3$-class $3$; so Theorem~\ref{Thmp^9} does not list all groups of order $3^9$ which
-support saturated fusion systems with $O_3(\F)=1$ and $O^3(\F)=\F$.
+\subsubsection{The families r4c3 and r5c3}\label{3^9.r4c3r5c3}
+The families r4c3 and r5c3 of Table~\ref{t:3^9scope} consist of the $933\,880\,326$ groups $S$ of order $3^9$ and
+$3$-class $3$ with $d(S)=4$ ($248\,989\,396$ groups) or $d(S)=5$ ($684\,890\,930$ groups).  Let $Z=P_2(S)$ be the last
+non-trivial term of the lower exponent-$3$ central series.  It is elementary abelian, central and characteristic,
+and it lies in every essential subgroup of a saturated fusion system on $S$, as these are centric.  The parent
+$Q=S/Z$ has $3$-class $2$ and order $3^6$, $3^7$ or $3^8$, so $|Z|=27$, $9$ or $3$.  In the $p$-group generation
+algorithm \cite{OBrien1990}, $S=Q^*/U$, where $Q^*$ is the $3$-covering group of $Q$, $M\le Z(Q^*)$ its multiplicator
+(written additively), $N\le M$ its nucleus, and $U$ an allowable subgroup: $U+N=M$ and $|M:U|=|Z|$.  Two such groups
+are isomorphic if and only if their subgroups $U$ lie in one orbit of the group $G_M$ induced by $\Aut(Q)$ on $M$.
+
+Table~\ref{t:r4c3r5c3} divides the two families into eight parts by the parent.  Part~1 consists of the groups
+r4c3.$i$ with $246\,982\,342\le i\le 248\,323\,341$, and part~2 of the other descendants of parents of order $3^8$ in
+r4c3.  Parts~1 and~3 went to the computation directly.  The other parts were first reduced by the arguments below,
+which work with $U$ rather than $S$; the table gives what they leave.
+
+\begin{table}[ht]
+\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\caption{The parts of r4c3 and r5c3, with $3^n\#k=\sg(3^n,k)$.  The last column gives the number of groups left
+for the computation.  The parent $3^8\#274983$ has descendants in parts~1 and~2.}\label{t:r4c3r5c3}
+\begin{tabular}{|c|c|l|c|r|l|r|}
+\hline
+part & $d(S)$ & parents $Q$ & $|Z|$ & groups & reduction & left \\ \hline
+$1$ & $4$ & $9\,973$ of order $3^8$ & $3$ & $1\,341\,000$ & none & $1\,341\,000$ \\
+$2$ & $4$ & $7\,220$ of order $3^8$ & $3$ & $666\,055$ & tests on $U$ & $1\,881$ \\
+$3$ & $4$ & $3^6\#416$, $3^6\#419$ & $27$ & $287\,791$ & none & $287\,791$ \\
+$4$ & $4$ & $3^6\#425$ & $27$ & $117\,484\,863$ & $Z$-movers & $258\,920$ \\
+$5$ & $4$ & $3^6\#k$, $k=440,453,469$ & $27$ & $60\,557\,120$ & $Z$-movers, $\Aut(S)$ & $15\,695$ \\
+$6$ & $4$ & $281$ of order $3^7$ & $9$ & $68\,652\,567$ & tests on $U$ & $105\,154$ \\
+$7$ & $5$ & $4\,255$ of order $3^8$ & $3$ & $100\,451\,014$ & tests on $U$ & $23\,605$ \\
+$8$ & $5$ & $25$ of order $3^7$ & $9$ & $584\,439\,916$ & tests on $U$ & $26\,521$ \\ \hline
+all & & $21\,759$ & & $933\,880\,326$ & & $2\,060\,567$ \\ \hline
+\end{tabular}
+\end{table}
+
+The computation described in the introduction has three stages: the elementary criteria (Stage~1a), the tests which
+use $\Aut(S)$ (Stage~1b, after cheaper tests on the candidates for essential subgroups), and the enumeration of the
+fusion systems (Stage~2).  The reductions treat one group in each isomorphism class.  For each parent, the
+$G_M$-orbits on the subgroups $U$ are computed level by level, with their stabilizers, and one representative of each
+orbit on the last level is tested.  For every parent the number of orbits agrees with its number of descendants in
+GRPS39 \cite{GRPS39}.
+
+\textit{$Z$-movers.}  Let $\F$ be a saturated fusion system on $S$.  A fully normalized $\F$-essential subgroup $E$ is
+a \emph{$Z$-mover} if $O^{3'}(\Aut_\F(E))$ does not normalize $Z$.
+
+\begin{Lem}\label{l:zmover}
+Let $\F$ be a saturated fusion system on $S$.
+\begin{itemize}
+\item[(a)] If $O_3(\F)=1$, then $\F$ has a $Z$-mover.
+\item[(b)] Let $E$ be fully normalized and $\F$-essential, and let $1=X_0\le X_1\le\dots\le X_k$ be characteristic
+subgroups of $E$ with $Z\le X_k$ and $[X_i,N_S(E)]\le X_{i-1}$ for $1\le i\le k$.  Then $O^{3'}(\Aut_\F(E))$
+centralizes $Z$, so $E$ is not a $Z$-mover.
+\end{itemize}
+\end{Lem}
+
+\begin{proof}
+(a) $\F$ is generated by $\Aut_\F(S)$ and the groups $O^{3'}(\Aut_\F(E))$ with $E$ fully normalized and essential
+\cite[Theorem~I.3.5]{AschbacherKessarOliver2011}.  These $E$ contain $Z$, and $\Aut_\F(S)$ normalizes $Z$.  So if there
+is no $Z$-mover, $Z$ is normal in $\F$.  (b) The elements of the image of $\Aut_\F(E)$ in $\Aut(X_k)$ which act
+trivially on every factor $X_i/X_{i-1}$ form a normal $3$-subgroup.  It contains the image of the Sylow $3$-subgroup
+$\Aut_S(E)$, so it equals this image and contains that of $O^{3'}(\Aut_\F(E))$.  As $\Aut_S(E)$ centralizes
+$Z\le Z(S)$, so does $O^{3'}(\Aut_\F(E))$.
+\end{proof}
+
+\textit{Parts~4 and~5.}  Here $Q=\sg(3^6,k)$ with $k\in\{425,440,453,469\}$.  For each $Q$ we listed the possible
+$Z$-movers in terms of the parameters of $S$, and derived necessary conditions for them from
+Lemma~\ref{l:zmover}(b), Henke's theorem \cite[Theorem~5.6]{Henke2010} (in the form of \cite[Lemma~2.41]{vanBeek2022}),
+the list of groups with a strongly $3$-embedded subgroup and elementary arguments.  By Lemma~\ref{l:zmover}(a), a
+group in which no possible $Z$-mover satisfies them supports no saturated fusion system with $O_3(\F)=1$.  For
+$k\ne425$ a program checks that the case analysis is complete; for $k=425$ it assumes $C_S(R)=R$ for the preimage $R$
+of $Z(Q)$, and other groups are kept.
+
+For $k=425$ the conditions leave $425\,047$ of the $117\,484\,863$ groups.  In $91\,890$ of them the only possible
+$Z$-mover is $R$, which is abelian, normal and self-centralizing, with $S/R$ elementary abelian of order $27$.  Such an
+$R$ is not essential: otherwise $O^{3'}(\Aut_\F(R))\cong\SL_2(27)$ acts on $R$ as on its natural module, its central
+involution gives $H^2(\Aut_\F(R),R)=0$, the model of $N_\F(R)$ splits, and $S\cong\mathrm{UT}_3(27)$, which has
+$3$-class $2$.  Two further arguments, one with Henke's theorem and a computer check, show that certain subgroups of
+order $3^7$ of the preimage of the abelian maximal subgroup of $Q$ are not essential.  They exclude $74\,237$ more
+groups, and $258\,920$ are left.
+
+For $k\in\{440,453,469\}$ the conditions leave $134\,209$ of the $60\,557\,120$ groups.  If $E$ is an essential
+elementary abelian normal subgroup of order $3^6$ with $C_S(E)=E$ and $S/E\cong3^{1+2}_+$, then
+$O^{3'}(\Aut_\F(E))$ involves $\mathrm{U}_3(3)$, and one shows that $|C_E(S)|=9$.  As $Z\le C_E(S)$ has order $27$,
+this excludes $22\,704$ of the $134\,209$ groups, all descendants of $\sg(3^6,440)$.  If $\Aut(S)$ is a $3$-group,
+then $\Aut_\F(S)=\Inn(S)$, and $\Aut_S(R)$ is self-normalizing in $\Aut_\F(R)$ for every normal subgroup $R$ of $S$.
+Further lemmas based on these facts exclude $95\,810$ groups: every remaining group with $\Aut(S)$ a $3$-group except
+$657$ descendants of $\sg(3^6,453)$, in which one configuration is not covered.  So $15\,695$ groups are left:
+$1\,318$, $11\,293$ and $3\,084$ for $k=469$, $453$ and $440$.  AutPGrp \cite{autpgrp} confirms the values of
+$|\Aut(S)|_{3'}$ from the orbit computation.
+
+\textit{Parts~2, 6, 7 and~8.}  Here a test on $U$ shows for most groups that $Z$ is normal in every saturated fusion
+system on $S$.  It takes the candidates $E_0$ for essential subgroups from Gautam's theorem
+\cite[Theorem~3.6]{Gautam}, for a series of normal subgroups of $S$ through $[S,S]\cap Z$.  Each candidate must fail a
+necessary condition for being essential, such as $|E_0:\Phi(E_0)|\ge|N_S(E_0):E_0|^2$ \cite[Proposition~4.8]{PS}, or
+have a certificate that $\Aut_\F(E)$ normalizes $Z$ for every fully normalized essential subgroup $E$ which is
+$\F$-conjugate to $E_0$.  Examples of certificates are: $Z$ is characteristic in $E_0$; or $E_0$ has a series as in
+Lemma~\ref{l:zmover}(b).  Others use Henke's theorem, McLaughlin's theorem \cite{McLaughlin1967} and $|\Aut(S)|$.  If
+all candidates are dealt with, $Z$ is normal in $\F$, by a descending induction on the order of the subgroups with
+the Alperin--Goldschmidt theorem.  For instance, the test leaves $777$ of the $328\,132\,998$ descendants of
+$\sg(3^7,9131)$, the parent with the most descendants.
+
+\textit{Positive controls.}  Two groups in part~8 are known to support saturated fusion systems with $O_3(\F)=1$ and
+$O^3(\F)=\F$, and for both $S/Z\cong\sg(3^7,9107)$ (for the second, this was found by comparing invariants with the
+$25$ parents of part~8 and by an isomorphism test).  The first is $S_1=(C_3\wr C_3)^2\times C_3$, a Sylow
+$3$-subgroup of $\Alt(21)$.  Stage~2, applied to $S_1$ directly, finds $72$ such systems.  With $W=C_3\wr C_3$, so that
+$S_1\cong W\times(W\times C_3)$, $54$ of them are products $\F_1\times\F_2$ of systems on $W$ and on $W\times C_3$
+with $O_3(\F_i)=1$ and $O^3(\F_i)=\F_i$, and $12$ are diagonal systems $(\F_1\times\F_2)_\triangle$
+(Section~\ref{s:constructions}); they are realizable if and only if their constituents are
+(Proposition~\ref{p:products}).  The other six are the fusion systems of $\Alt(21)$ (which is also that of
+$\Alt(22)$), $\Sym(21)$ (also that of $\Alt(23)$ and $\Sym(23)$), $\PSU_8(2)$, $\PSU_8(2).2$ (with a field
+automorphism), $\mathrm{P}\Omega^-_{14}(2)$ and $\PSp_{14}(2)$.  The second is the Sylow $3$-subgroup $S_2$ of
+$G=(L\times L)\langle\sigma,t\rangle$, where $L=\PSU_3(8)$, $\varphi$ and $t$ are as in Section~\ref{3^9.r3c4}, and
+$\sigma=(\varphi,\varphi^{-1})$; here $G/(L\times L)\cong\Sym(3)$, and $Z(S_2)=Z$ has order $9$.  The fusion system of
+$G$ on $S_2$ has $O_3(\F)=1$, $O^3(\F)=\F$, $|\Out_\F(S_2)|=8$, and three $\F$-classes of essential subgroups $E$ of
+order $3^7$, each of two $S_2$-classes, with $\Out_\F(E)\cong2\times\SL_2(3)$.
+
+Stage~2 finds $13$ saturated fusion systems $\F$ on $S_2$ with $O_3(\F)=1$ and $O^3(\F)=\F$, and five of them are
+realizable.  Let $\psi_i$ be the field automorphism of order~$2$ of the $i$-th factor of $L\times L$, so that
+$D=\langle\psi_1,\psi_2,t\rangle\cong D_8$ and $\Out(L\times L)=O\rtimes D$, with $O\cong 3^4$ generated by the
+diagonal and field automorphisms of order~$3$ of the two factors.  Four of the systems are those of the groups
+$(L\times L)\langle\sigma\rangle K$ with $K=\langle t\rangle$ (so the group is $G$), $\langle t,\psi_1\psi_2\rangle\cong
+C_2\times C_2$, $\langle\psi_1t\rangle\cong C_4$ and $D$.  Up to conjugacy, these are the groups $H$ with $L\times L\le
+H\le\Aut(L\times L)$, a Sylow $3$-subgroup isomorphic to $S_2$ and $O^3(H)=H$.  The fifth is the fusion system of
+$(M\times M)\langle\sigma',t\rangle$, where $M={}^3\mathrm D_4(2)$, $\sigma'=(\tau,\tau^{-1})$, and $\tau$ is a field
+automorphism of order~$3$ of $M$ (computed: explicit isomorphisms with the systems found by Stage~2).  The other eight
+are exotic.  In all $13$ systems, the subgroup $Q=Y_1\times Y_2$ of order $3^8$ is strongly closed, where $Y_1$ and
+$Y_2$ are normal in $S_2$ and isomorphic to $\sg(3^4,9)$.  If $\F=\F_{S_2}(H)$, then $N_\F(Y_1)/Y_1$ is the fusion
+system of $N_H(Y_1)/Y_1$, so $\mathcal E=O^3(N_\F(Y_1)/Y_1)$ is realizable.  Its Sylow subgroup $T$ is isomorphic to
+$\sg(3^4,9)$, and $O_3(\mathcal E)=1$ and $O^3(\mathcal E)=\mathcal E$, so $\mathcal E$ is $\mathcal Y_1$,
+$\mathcal Y_4$ or $\mathcal Y_5$ in the notation of Section~\ref{3^8.528387}.  These have three $T$-classes of
+essential subgroups.  For the eight systems, $\mathcal E$ has only one or two (computed: the essential subgroups of
+$\mathcal E$ are found from lower and upper bounds for their automizers, which agree).
+
+The test on $U$ must keep $S_1$ and $S_2$, and exactly one of the groups left for $\sg(3^7,9107)$ must be isomorphic
+to each.  The test, and a reference implementation which works in the group, keep $S_1$.  Exactly one of the
+$2\,067$ groups left for this parent is isomorphic to $S_1$, and it is given the $72$ systems above.  One of them is
+isomorphic to $S_2$, and no other, and Stage~2 must find the fusion system of $G$ on it:
+it finds the $13$ systems above, and $\F_{S_2}(G)$ is one of them.  For
+the $Z$-mover arguments and for the test on $U$ with $|Z|=3$ we know no positive control.  Instead, we ran Stage~1a
+and the tests before Stage~1b on samples of the excluded groups, and they rejected every group: $13$ groups excluded
+through $R$, $72$ and $60$ excluded by the two further arguments, and $1\,539$ excluded by the conditions for
+$k\ne425$.  For random $U$, the test on $U$ was compared with a reference implementation on $S$, and never
+contradicted it.
+
+\textit{Results.}  Parts~1, 3, 4 and~5 are finished, and none of their groups supports a saturated fusion system
+$\F$ with $O_3(\F)=1$ and $O^3(\F)=\F$.  In part~1, $77\,245$ groups survive Stage~1a, $90$ survive Stage~1b, and
+Stage~2 finds no system on them; in part~3 none survives Stage~1a.  In part~4, $27\,190$ of the $258\,920$ groups
+survive Stage~1a and $2\,914$ survive Stage~1b.  In part~5, all $1\,318$ groups left from $\sg(3^6,469)$ survive
+Stage~1a and $270$ survive Stage~1b; of the $11\,293$ left from $\sg(3^6,453)$, $7\,670$ survive Stage~1a and $513$
+survive Stage~1b; of the $3\,084$ left from $\sg(3^6,440)$, $493$ survive Stage~1a and none survives Stage~1b.
+Stage~2 finds no system on the survivors of Stage~1b in parts~4 and~5.  The other computations finished later.
+\begin{itemize}
+\item Parts~6 and~8, with the $3\,780$ groups of r3c3 left by the same tests on $U$ from the $359\,848$ descendants of
+the parents of order $3^7$ in that family (finished on 26 December 2026): $36\,128$ of the $135\,455$ groups survive Stage~1a and $15\,464$ survive Stage~1b; Stage~2 finds $\red{238}$ systems, all on the $\red{32}$ groups
+$S_1,\dots,S_{\red{32}}$ (below).
+\item Parts~2 and~7 (finished on 25 December 2026): $6\,403$ of the $25\,486$ groups survive Stage~1a and $388$
+survive Stage~1b; Stage~2 finds $136$ systems, all on two groups: $78$ on $S_{33}$ and $58$ on $S_{34}$ (below).
+\end{itemize}
+\textit{Groups with systems.}  Besides $S_1$ and $S_2$, the computation has found $\red{32}$ groups
+which support saturated fusion systems $\F$ with $O_3(\F)=1$ and $O^3(\F)=\F$.  Four of them, $S_3$, $S_{28}$, $S_{29}$ and $S_{30}$, are left for the
+parent $\sg(3^7,9109)$ of part~8, with three, four, three and one such systems.  Twenty-one, $S_4,\dots,S_{24}$, are left for the
+parent $\sg(3^7,6576)$ of part~6; six of them have two systems and fifteen have one, $27$ in all.  Two more,
+$S_{25}$ and $S_{26}$, are left for $\sg(3^7,9107)$, the parent of $S_1$ and $S_2$, and have four systems each
+(Proposition~\ref{p:3^9S25}).  The groups $S_{27}$, $S_{31}$ and $S_{32}$, also left for $\sg(3^7,9107)$, are direct
+products: $S_{27}=C_3\times(C_3\wr C_3)\times\sg(3^4,8)$ and $S_{32}=C_3\times(C_3\wr C_3)\times\sg(3^4,9)$ are the
+direct products of the group $C$ of Section~\ref{3^8.528387} with the groups $X$ and $Y$ there, and
+$S_{31}=3^{1+2}_+\times\sg(3^6,149)$.  Their $22$, $10$ and $75$ systems are the products and diagonal systems of
+Section~\ref{3^9.products}: the $22$ on $S_{27}$ are exotic, the $10$ on $S_{31}$ are realizable, and $21$ of the $75$
+on $S_{32}$ are realizable.  For each of these
+groups a second run of Stage~2, with another random seed, gives the same systems.  The group
+$S_{33}=3^{1+2}_+\times\sg(3^6,321)$, a Sylow $3$-subgroup of $\PSL_3(3)\times\PSU_4(3)$, is left for the parent
+$\sg(3^8,1379028)$ of part~7.  Its $78$ systems are the products and diagonal systems of
+Section~\ref{3^9.products}, and all of them are realizable; a second run of Stage~2 with another random seed gives the same $78$ systems up to isomorphism.  The group
+$S_{34}=3^{1+2}_+\times\sg(3^6,307)$, a Sylow $3$-subgroup of $\PSL_3(3)\times\PSL_4(3)$, is also left for
+$\sg(3^8,1379028)$.  Its $58$ systems are the $40$ products and $18$ diagonal systems of Section~\ref{3^9.products},
+and all of them are realizable; a second run of Stage~2 with another random seed gives the same $58$ systems up to isomorphism.  The groups $S_3,\dots,S_{24}$ and $S_{28}$, $S_{29}$, $S_{30}$ are
+directly indecomposable, of class~$3$ and exponent~$9$, with $|Z(S_i)|=9$, $d(S_i)=5$ for $i=3$ and $i\ge28$, and $d(S_i)=4$ for $4\le i\le24$.  Each
+of their $38$ systems has one $\F$-class of essential subgroups, represented by $E\cong3^5$ with $|N_{S_i}(E)|=3^7$, and
+$O^{3'}(\Aut_\F(E))\cong\SL_2(9)$ acts on $E$ as the natural module plus a trivial module.  In the three systems on
+$S_3$ the group $\Out_\F(S_3)$ is $C_8\times C_4$, $C_8\rtimes C_4$ and $C_8\rtimes\Quat(8)$; for $4\le i\le24$ it is cyclic of
+order~$8$, or semidihedral of order~$16$ for the second system on a group with two.  On $S_{28}$ it is $\mathrm{SD}_{16}$,
+$C_2\times\mathrm{SD}_{16}$, $C_8\times C_4$ and $(C_2\times\mathrm{SD}_{16})\rtimes C_2$, on $S_{29}$ it is $\mathrm{SD}_{16}$ (twice) and
+$C_2\times\mathrm{SD}_{16}$, and on $S_{30}$ it is $C_8\rtimes C_4$.
+
+\begin{Lem}\label{l:simple39}
+Let $L$ be a finite simple group with $|L|_3=3^9$ whose Sylow $3$-subgroups $T$ are non-abelian.  Then $T$ is
+directly decomposable, or $|Z(T)|\in\{3,27\}$, or $T$ has exponent~$81$.
+\end{Lem}
+
+\begin{proof}
+We have $\nu_3(n!)=9$ exactly for $21\le n\le23$, and then $T\cong(C_3\wr C_3)^2\times C_3$.  The sporadic groups with
+$|L|_3=3^9$ are $\Co_1$ and $\mathrm{Fi}_{22}$; a Sylow $3$-subgroup of $\mathrm{Fi}_{22}$ is one of $\Omega_7(3)$ and
+one of $\Co_1$ is one of $\PSp_6(3)$, and $|Z(T)|=3$ for both.  If $L$ is of Lie type in characteristic~$3$ over the
+field of $3^a$ elements, then $|L|_3=3^{aN}$, where $N$ is the number of positive roots, or $|L|_3=3^{3a}$ for
+$L={}^2G_2(3^a)$.  This gives $\PSL_2(3^9)$, with abelian Sylow $3$-subgroups, $\PSL_3(27)$, $\PSU_3(27)$ and
+${}^2G_2(27)$, with $|Z(T)|=27$, and $\PSp_6(3)$ and $\Omega_7(3)$, with $|Z(T)|=3$.  Let $L$ be of Lie type in
+characteristic prime to~$3$, over the field of $q$ elements.  If $L$ is classical, its Sylow $3$-subgroups of
+order~$3^9$ are isomorphic to $(C_3\wr C_3)^2\times C_3$ or to $(C_9\wr C_3)\times C_9$ \cite{Weir1955}.  Among the
+exceptional groups, the order formulas give $|L|_3=3^9$ only for $E_6(q)$ with $\nu_3(q-1)=1$, ${}^2E_6(q)$ with
+$\nu_3(q+1)=1$, $G_2(q)$ with $\nu_3(q^2-1)=4$ and ${}^2F_4(q)$ with $\nu_3(q+1)=4$.  In the first two cases $T$ is
+isomorphic to a Sylow $3$-subgroup of ${}^2E_6(2)$ \cite{BMO2012}, and so to one of $\mathrm{Fi}_{22}$, a subgroup of
+${}^2E_6(2)$ of index prime to~$3$; in the last two, $T$ contains $C_{81}\times C_{81}$.
+\end{proof}
+
+\begin{Prop}\label{p:3^9S3}
+Every saturated fusion system $\F$ with $O_3(\F)=1$ and $O^3(\F)=\F$ on one of $S_3,\dots,S_{24}$, $S_{28}$, $S_{29}$,
+$S_{30}$ is exotic.
+\end{Prop}
+
+\begin{proof}
+Let $\F$ be such a system on $S=S_i$, with essential subgroup $E$, and let $X=\sg(3^6,469)$, a Sylow $3$-subgroup of
+$\PSL_3(9)$ and of $\PSU_3(9)$.  By computation, $N_S(E)\cong C_3\times X$ is strongly closed in $\F$, and it is the
+only proper non-trivial strongly closed subgroup of $\F$ for $4\le i\le24$; for $i=3$ and $i\ge28$ there are two more, a subgroup $T_1$
+of order $3^8$, directly indecomposable and of class~$3$, and a subgroup $T_3\cong X$.  Suppose that $\F=\F_S(G)$ with
+$O_{3'}(G)=1$, and let $E(G)=L_1\times\dots\times L_k$ as in Lemma~\ref{l:exoticbasic}.  Then $S\cap E(G)$ is $S$ or one
+of these subgroups, $S\cap E(G)=\prod_j(S\cap L_j)$, and $S/(S\cap E(G))$ embeds in $\Out(E(G))$.
+
+If $S\cap E(G)=S$, then $k=1$ as $S$ is indecomposable, and $L_1$ has a Sylow $3$-subgroup isomorphic to $S$, which is
+impossible by Lemma~\ref{l:simple39}: $S$ is indecomposable, $|Z(S)|=9$, and $S$ has exponent~$9$.  If $S\cap
+E(G)=T_1$, then $k=1$, and $L_1\cong\PSp_4(9)$ by Proposition~\ref{p:simple}; as $\Out(\PSp_4(9))$ is a $2$-group,
+$S\le L_1$, a contradiction.  If $S\cap E(G)=T_3$, then $k=1$, and $L_1$ has a non-abelian Sylow $3$-subgroup of
+order~$3^6$ and exponent~$3$, so that $L_1\cong\PSL_3(9)$ or $\PSU_3(9)$ (Section~\ref{s:3^8}); but $|S:T_3|=27$, and
+$\Out(L_1)$ is a $2$-group.
+
+Let $S\cap E(G)=N_S(E)\cong C_3\times X$.  No simple group $L$ with $|L|_3=3^7$ has a non-abelian Sylow $3$-subgroup of
+exponent~$3$: these groups are $\Suz$, $\Co_3$, $\Ly$, $\PSL_2(3^7)$ and groups of Lie type in characteristic prime
+to~$3$, and the Sylow $3$-subgroups of the first three and of the last ones contain elements of order~$9$.  So $k=2$, and
+by the Krull--Schmidt theorem we may take $|L_1|_3=3$ and $S\cap L_2\cong X$, so that $L_2\cong\PSL_3(9)$ or
+$\PSU_3(9)$.  Then $L_1\not\cong L_2$, so $S$ normalizes $L_1$ and $L_2$, and $S/N_S(E)$, of order~$9$, embeds in
+$\Out(L_1)\times\Out(L_2)$.  But $\Out(L_2)$ is a $2$-group, and $3\nmid|\Out(L_1)|$: a field automorphism of order~$3$
+of a group of Lie type in characteristic prime to $3$ over the field of $r^3$ elements forces $|L_1|_3\ge9$, as
+$\nu_3(r^6-1)\ge2$, and $\Out(L_1)$ is a $2$-group if $L_1$ is alternating or sporadic.  This contradiction shows
+that $\F$ is exotic.
+\end{proof}
+
+The groups $S_{25}$ and $S_{26}$, left for $\sg(3^7,9107)$, the parent of $S_1$ and $S_2$, each support four
+saturated fusion systems $\F$ with $O_3(\F)=1$ and $O^3(\F)=\F$; again a second run of Stage~2 gives the same
+systems.  Like $S_2$, they are directly indecomposable, of class~$3$ and exponent~$9$, with $|Z(S_i)|=9$,
+$d(S_i)=5$, $S_i'$ elementary abelian of order~$3^4$ and no abelian maximal subgroup; the $3$-rank is $6$ for
+$S_{25}$ and $5$ for $S_{26}$.  Where $S_2$ has normal subgroups $Y_1$, $Y_2$ isomorphic to $\sg(3^4,9)$ with
+$Y_1\cap Y_2=1$, $S_{25}$ has two such normal subgroups $W_1$, $W_2$ isomorphic to $\sg(3^4,7)\cong C_3\wr C_3$, and
+$S_{26}$ two isomorphic to $\sg(3^4,8)$.  Neither group is a Sylow $3$-subgroup of an extension of $\PSU_3(8)\times\PSU_3(8)$, as it has no normal
+subgroup isomorphic to $\sg(3^4,9)$.  The four systems on each group have $|\Out_\F(S_i)|=8$, $16$, $16$ and~$32$,
+and one $\F$-class of essential subgroups $E$, of order~$3^7$, consisting of two $S_i$-classes, with
+$\Out_\F(E)\cong C_2\times\SL_2(3)$, $C_2\times\GL_2(3)$, $C_2\times\GL_2(3)$ and $C_2\times C_2\times\GL_2(3)$.
+
+\begin{Prop}\label{p:3^9S25}
+Every saturated fusion system $\F$ with $O_3(\F)=1$ and $O^3(\F)=\F$ on $S_{25}$ or $S_{26}$ is exotic.
+\end{Prop}
+
+\begin{proof}
+Let $S=S_{25}$ or $S_{26}$, and let $W=W_1$.  As $W$ is normal in $S$, the normalizer $N_\F(W)$ is saturated; let
+$\mathcal N=N_\F(W)/W$ and $\mathcal E=O^3(\mathcal N)$, a saturated fusion system on $T=\mathrm{hyp}(\mathcal N)$.  If
+$\F=\F_S(H)$ for a finite group $H$, then $\mathcal N$ is the fusion system of $N_H(W)/W$, and $\mathcal E$ is the
+fusion system of $O^3(N_H(W)/W)$, so that $\mathcal E$ is realizable and $O^3(\mathcal E)=\mathcal E$.  By
+computation, $T\cong W$, and among the subgroups $P$ of $T$ the group $\Aut_{\mathcal N}(P)$ is $3$-closed except
+for one $T$-class of subgroups $V\cong C_3\times C_3$, for which $C_T(V)=V$, $|N_T(V)|=27$ and
+$\Aut_{\mathcal N}(V)=O^3(\Aut_{\mathcal N}(V))\Aut_T(V)$ is isomorphic to $\SL_2(3)$ or $\GL_2(3)$.  As
+$O^3(\Aut_{\mathcal N}(P))\Aut_T(P)\le\Aut_{\mathcal E}(P)\le\Aut_{\mathcal N}(P)$ for all $P\le T$, we have
+$\Aut_{\mathcal E}(V)=\Aut_{\mathcal N}(V)$, and every subgroup $P$ of $T$ for which $\Aut_{\mathcal E}(P)$ is not
+$3$-closed is $T$-conjugate to $V$.  In particular every $\mathcal E$-conjugate $V'$ of $V$ is $T$-conjugate to $V$,
+so that $C_T(V')=V'$; thus $V$ is $\mathcal E$-centric and, as $O_3(\Aut_{\mathcal E}(V))=1$, $\mathcal E$-radical,
+and the $\mathcal E$-essential subgroups are $T$-conjugates of $V$.  Now $O_3(\mathcal E)\le V$ is normalized by
+$\Aut_{\mathcal E}(V)\ge\SL_2(3)$, which acts irreducibly on $V$, and $V$ is not normal in $T$; so
+$O_3(\mathcal E)=1$.  Hence $\mathcal E$ is one of the systems $\mathcal W_j$ or
+$\mathcal X_j$ of Section~\ref{3^8.528387}.  If $S=S_{26}$, then $T\cong\sg(3^4,8)$, and $\mathcal X_1$ and $\mathcal
+X_2$ are exotic.  If $S=S_{25}$, then $T\cong C_3\wr C_3$, and $\mathcal W_1$, $\mathcal W_3$, $\mathcal W_4$ and
+$\mathcal W_5$, the fusion systems of $\Alt(9)$, $\PSp_4(3)$, $\PSp_4(3).2$ and $\Sym(9)$, have an essential subgroup
+of order~$27$; so $\mathcal E$ is $\mathcal W_2$ or $\mathcal W_6$, which are exotic.  This contradiction shows that
+$\F$ is exotic.  (The computation also gives $\mathcal E$ directly: with $\Aut_{\mathcal E}(T)=\Aut_{\mathcal N}(T)$
+the generated fusion system is not saturated, as $|\Aut_{\mathcal N}(T)|_3=81>|\Inn(T)|$, so
+$\Aut_{\mathcal E}(T)=O^3(\Aut_{\mathcal N}(T))\Aut_T(T)$, and $\mathcal E$ is $\mathcal W_2$ or $\mathcal W_6$ for
+$S_{25}$ and $\mathcal X_1$ or $\mathcal X_2$ for $S_{26}$, according as $\Aut_{\mathcal N}(V)$ is $\SL_2(3)$ or
+$\GL_2(3)$, for both choices $W=W_1$ and $W=W_2$.)
+\end{proof}
