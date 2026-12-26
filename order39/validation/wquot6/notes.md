@@ -106,3 +106,23 @@ Splits started at 01:26 UTC (interleaved lists):
 * p9.131057 (34 Borel subgroups; setup about 34 min, 2.5 GB): A's whole run stops after E 17; parts a1 = 18, 21, ..., 33
   and a2 = 19, 22, ..., 34 at helper A, a3 = 20, 23, 26, 29, 32 at helper C.
 The checkpoints are joined with `merge_ckpt.py` and the result comes from a final run (`final.sh`).
+
+### Helper B's tests of 26 December 2026 (reported at 02:07 UTC)
+
+* t6e (the whole run of p9.131054) was run in order39 of a worktree at c4831468:
+  `gap -q -b -o 3500m` with `validation/borel_split/run_part.g`, `validation/borel_split/p9_131054/e7hook.g` and
+  `scripts/small_complements.g`, then `FS39_WQ6_CHECK := 0;`, wquot6.g (8aacfafc208340b5, the copy in
+  validation/q425_trivial_borel/) and `FS39_PartRun( "p9", 131054, <code>, [ 1 .. 1816 ], "t6e", <dir> )`.
+  It was continued at 00:05:13 with -o 6g and stopped at that limit in Borel 1816.  run_part.g, e7hook.g and
+  small_complements.g were the same as at 0ee47558.
+  * The final run here (`final_x.sh`, 02:04:50) reads run_part.g, e7hook.g, small_complements.g, wquot6.g (with
+    FS39_WQ6_CHECK at its default 0) and final.g, in that order.
+* The 14 groups with systems of the regression set, with FS39_WQ4_CHECK, FS39_WQ5_CHECK and FS39_WQ6_CHECK =
+  10^9 (ended 02:05:50).  All 14 give the recorded number of systems and the same descriptions: r4c5.23620 (10),
+  r4c5.23622 (10), r4c5.23640 (12), p9.118625 (10), r4c4.6981759 (15), r4c5.23618 (34), known.1 (3), r3c5.61011
+  (3), r4c4.6984357 (52), r4c4.6980491 (45), p9.118929 (75), known.2 (6), r3c5.39817 (6), r3c5.115488 (4).
+  * Every check passed.  wquot4.g: 1054 checked.  wquot5.g: 550 calls, all checked, no fallback, none not
+    conjugate.  wquot6.g: 234 calls, all checked, no fallback, 202 skipped, 32 kept; 956 core tests (722 checked,
+    0 failures).
+* B's direct comparison of wquot5.g and wquot6.g results (test_wq6m.g) was at the 7th of 20 groups at 02:07 UTC,
+  all equal so far.

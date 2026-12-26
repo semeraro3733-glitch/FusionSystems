@@ -455,3 +455,61 @@ These groups are Stage 1a survivors of units of this session, not of helper unit
   `wq6_hold/c_ckpt_42162_1to90.txt`; Borel subgroups 1-90, 0 systems).  Joined with the parts y1-y6:
   `validation/borel_split/p9_42162/joined.txt` (149 of 149 blocks, 0 systems, `294aa3cfd4ad66cd`); final run here
   from 01:10:32 UTC.
+
+### 26 December, 01:15-01:45 UTC: splits of p9.128146 and p9.131057; setups of p9.131077 and p9.131079
+
+* Helper B (01:12): p9.128146 (whole run since 23:53:53, setup 133394 ms, 67 Borel subgroups): B 1-19 all 0 systems
+  (Borel 8 took 1087 s, 15 took 791 s); Borel 20 (|Out_F(S)| = 4, 2 B-classes [ 6561, 2187 ]) since 00:45:04.
+* Helper A (01:15, 01:34): p9.131057 (whole run since 23:55:53; setup 2038141 ms, of which FS39_FlagClosures
+  1342895 ms; H 34 151384; VmHWM 2438640 kB): B 1-10 all 0 systems (Borel 8 took 1663184 ms, Borel 9 1925097 ms).
+  Parts a1 and a2 started at 01:28:52 and 01:28:57 UTC (`launch_part.sh` checked by A, a95dffce906c8ed1); the main
+  run stops right after E 17.
+* Helper A (01:34): **p9.131077**: setup 4209330 ms (FS39_FlagClosures 3585991 ms: 3 closures of Out(P)/O_3 of orders
+  [ 3, 24, 120 ], 2 closures of Out(P)); 16 Borel subgroups, H 16 29118; B 1-8 all 0 systems; Borel 9 since 01:22:21.
+* Helper C (01:41): **p9.131079** restarted at 00:34:23 (small_complements.g and wquot6.g, from its 8 E lines): setup
+  3300675 ms (FS39_FlagClosures 2986825 ms); "16 Borel subgroups, 8 of them in the checkpoint" (H 16 29118); Borel 9
+  since 01:29:24.  C's timing of the slow step: in FS_DedupConjugates, 47 RepresentativeAction calls (the 48 lifts of
+  one closure, all conjugate) under C_Out(P)(t), a permutation group on 58320 points, at 3.5-345 s each (mean 60 s).
+  small_complements.g does not change this.
+* Neither p9.131077 nor p9.131079 is split: a part would repeat the setup of 55-70 minutes.
+
+### 26 December, 01:45-02:05 UTC: t6e received; final run of p9.131054; split of p9.131055
+
+* Helper B (01:46): **t6e** (the whole run of p9.131054 with wquot6.g) ended at its -o 6g limit in the last Borel
+  subgroup (1816, |Out_F(S)| = 512).  VmHWM was 6246656 kB; the memory grew from 2.8 GB after the setup over the
+  Borel loop.
+  * Checkpoint: 54884 bytes, sha256-16 `b810b4a59813d121`, in `wq6_hold/b_t6e_ckpt_131054.txt`.  H 1816 642961271,
+    1815 blocks (1-1815), 0 systems, none incomplete.
+  * `merge_ckpt.py` (t6e first, then the old parts e1, e5, e6, e2, e7, e4, e3; key files of e1, e5, e6) gives 1815 of
+    1816, missing 1816.  The 202 blocks of the old parts are all in t6e with the same result.  The joined file
+    `validation/wquot6/p9_131054/joined.txt` is identical to t6e.
+  * The final run (`final_x.sh`, MEM 7g, EXTRA e7hook.g, small_complements.g and wquot6.g) started here at 02:04:50.
+* Helper A (01:51): the whole run of p9.131057 stopped right after E 17 at 01:44:20 (a poller stopped the process
+  and checked the file).  Checkpoint 400 bytes, sha256-16 `40f4f4487bfd3491`, `wq6_hold/a_ckpt_131057_main1to17.txt`
+  (H 34 151384, E 1-17, all 0 systems).  New lines: Borel 11 took 127 s, 15 took 135 s and 16 took 556 s; the others
+  under 1 s.  p9.131077: B 9 (1518 s), B 10 and B 11 (under 1 s); Borel 12 since 01:47:50.
+* Helper C (01:43, 01:50): C's container restarted at about 01:41 and C read the messages of 00:10-01:26 only then.
+  * p9.131079 started again at 01:43:07 from its 8 E lines; its setup runs until about 02:38.
+  * Parts k1 and k2 of p9.128146 started at 01:46:47 and 01:46:49, both with "#PART H 67 609069".  Part a3 of
+    p9.131057 started at 01:46:51.
+* Helper B (01:56): B's whole run of p9.128146 had passed E 20 before the plan of 01:26.
+  * At 01:43:39 it had E 1-53, all 0 systems (Borel 20 took 2257 s, Borel 23 912 s), and Borel 54 was running.
+  * So k1, k2 and k4 repeat Borel subgroups 21-53, which gives a cross-check.  B started only the new Borel
+    subgroups of k3, as k3b = 55, 59, 63, 67 (01:54:30).  B's whole run stops after E 54.
+  * Borel subgroups 55-67 are covered by k1 (57, 61, 65), k2 (58, 62, 66), k3b and k4 (56, 60, 64).
+* p9.131055 (helper B; 118 Borel subgroups, setup 688312 ms, VmHWM 1096148 kB, H 118 2026498): B 1-46 all 0
+  systems (Borel subgroups 23 and 25 took 1518 s and 1487 s); Borel 47 since 01:36:08.  Split at 02:05:
+  * B's whole run does 47-59 and stops after E 59.
+  * Parts: m1 = 60, 63, ..., 117 (helper A), m2 = 61, 64, ..., 118 (helper B), m3 = 62, 65, ..., 116 (here, after
+    k4).
+* 02:00-02:11 UTC:
+  * Helper B's whole run of p9.128146 stopped as planned right after E 54 (TERM at 01:58:40; Borel 54 took 897 s).
+    Checkpoint 1331 bytes, sha256-16 `d2c793db0f353c9b`, `wq6_hold/b_ckpt_128146_main1to54.txt` (H 67 609069,
+    E 1-54, 0 systems, none incomplete).  Its 7 blocks shared with part k4 here (24, 28, ..., 48) agree.
+  * Part k4 here then spent 16 minutes in Borel 52, which B had done in 21 s.  The times of a Borel subgroup vary a
+    lot between runs (Borel 24: 20 s at B, 1160 s in k4).  So k4 was stopped at 02:11:17 and part k4b
+    (56, 60, 64) started here at 02:11:03.
+  * Part m3 of p9.131055 now starts here when the seed-2 run of p3.20218 ends.
+  * Helper A: parts a1 and a2 of p9.131057 have "#PART H 34 151384" (setups 2065 s and 2069 s, VmHWM 2.35 GB).
+    Their key files are identical (5ee8a3a6c71bb45c).  Part m1 of p9.131055 started at A at 02:06:14.
+  * Helper B: part m2 of p9.131055 started at 02:06:13.  B's whole run of p9.131055 stops after E 59.

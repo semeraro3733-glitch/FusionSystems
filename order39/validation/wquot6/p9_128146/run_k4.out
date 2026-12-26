@@ -101,3 +101,16 @@
 01:29:26 #PART H 67 609069: 67 Borel subgroups; this part has 11 of them (0 already in its checkpoint)
 01:29:38 # hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 19, 6, 729 ], [ 2187, "not maxenough" ] ], |[S, K]| = 2187; H of order 19683 of 19683 (10370 ms)
 01:29:38 #I  Borel with |Out_F(S)| = 4: 2 B-classes of proto-essential subgroups of orders [ 6561, 2187 ]
+01:53:28 # hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 19, 5, 6561 ], [ 2187, "not maxenough" ] ], |[S, K]| = 2187; H of order 6561 of 19683 (164 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+01:53:29 # hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 19, 4, 729 ], [ 2187, "not maxenough" ] ], |[S, K]| = 6561; H of order 19683 of 19683 (165 ms)
+01:53:29 #I  Borel with |Out_F(S)| = 4: 2 B-classes of proto-essential subgroups of orders [ 6561, 2187 ]
+01:53:37 # hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 19, 4, 729 ], [ 2187, "not maxenough" ] ], |[S, K]| = 729; H of order 19683 of 19683 (167 ms)
+01:53:37 #I  Borel with |Out_F(S)| = 4: 2 B-classes of proto-essential subgroups of orders [ 6561, 2187 ]
+01:53:42 # hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 19, 4, 729 ], [ 2187, "not maxenough" ] ], |[S, K]| = 2187; H of order 19683 of 19683 (172 ms)
+01:53:42 #I  Borel with |Out_F(S)| = 4: 2 B-classes of proto-essential subgroups of orders [ 6561, 2187 ]
+01:54:09 # hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 19, 6, 729 ], [ 2187, "not maxenough" ] ], |[S, K]| = 81; H of order 6561 of 19683 (175 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+01:54:10 # hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 19, 4, 729 ], [ 2187, "not maxenough" ] ], |[S, K]| = 6561; H of order 19683 of 19683 (162 ms)
+01:54:10 #I  Borel with |Out_F(S)| = 4: 2 B-classes of proto-essential subgroups of orders [ 6561, 2187 ]
+01:54:15 # hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 19, 9, 6561 ], [ 2187, "not maxenough" ] ], |[S, K]| = 2187; H of order 19683 of 19683 (728 ms)
+01:54:15 #I  Borel with |Out_F(S)| = 8: 2 B-classes of proto-essential subgroups of orders [ 6561, 2187 ]
+02:11:17 launch_part.sh: GAP ended
