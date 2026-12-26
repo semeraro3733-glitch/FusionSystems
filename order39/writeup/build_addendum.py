@@ -119,7 +119,7 @@ anchor = '\\subsection*{Acknowledgement}'
 s = replace_once(s, anchor, p['computation'] + '\n\n' + anchor, 'computation paragraph')
 
 # The section on the groups of order 3^9, before the one on 5^7.
-src39 = open(os.path.join(ADD, 'order39.tex')).read()
+src39 = open(os.path.join(HERE, 'order39_source.tex')).read()   # see build_working.py
 i = src39.index('\\begin{table}[H]', src39.index('\\section{Groups of order $3^9$}'))
 j = src39.index('\\end{table}', i) + len('\\end{table}')
 scope_table = src39[i:j]
@@ -164,6 +164,13 @@ s = replace_once(s, anchor, '\n\n'.join(section) + '\n\n' + anchor, 'section s:3
 # page (13 December 2026: "Overfull \\vbox (183pt too high)", rows 7-13 of that table cut off).  The pending floats
 # are output before Section s:7^6 instead.
 s = replace_once(s, '\n\\section{Groups of order $7^6$}', '\n\\clearpage\n\\section{Groups of order $7^6$}', 'clearpage before s:7^6')
+
+# The final version treats the groups of order 3^9 completely, so the title names them (26 December 2026).
+if FINAL:
+    s = replace_once(s, '\\title[Saturated fusion systems on groups of order $3^8$, $5^7$ and $7^6$]{Saturated fusion systems on '
+                        'groups of order $3^8$, $5^7$ and $7^6$:',
+                     '\\title[Saturated fusion systems on groups of order $3^8$, $3^9$, $5^7$ and $7^6$]{Saturated fusion '
+                     'systems on groups of order $3^8$, $3^9$, $5^7$ and $7^6$:', 'title')
 
 open(OUT, 'w').write(s)
 bib = read('addendum_v2_base.bib').rstrip('\n') + '\n\n' + nocomments(read('bib39_draft.bib'))
