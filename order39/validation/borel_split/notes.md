@@ -578,6 +578,13 @@ bytes; the same at helpers A, B and C).
   also have 0 systems; merged into the complete checkpoint they change nothing (all 18 Borel subgroups with the same
   result).  54 of the 78 Borel subgroups (16-31, 36-40, 46-78) have now been computed at least twice, by different
   parts, with the same result (t3 had 36-40 at 05:39 UTC); part t3 still runs on 41-45 as a further cross-check.
+* Part t3 here (Borel subgroups 36-45) ended at 05:58:02 UTC: "#PART p9.131056 part t3: 0 systems in its Borel
+  subgroups, incomplete false, 7302284 ms"; #WQ6: 4354 calls, 829 listed, 979 kept, 3525 skipped, step 1 not usable in
+  14 of 14 (checkpoint `b7f77326b950d87f`, keys `cc241260f1e7c6b0` as in the other parts).  merge_ckpt.py of
+  joined.txt with this checkpoint gives a file identical to joined.txt, every one of the ten Borel subgroups "with the
+  same result".  So 59 of the 78 Borel subgroups (16-31 and 36-78) have been computed at least twice, by different
+  parts, with the same result; 1-15 and 32-35 once (1-15 in the whole run here, 32 and 33 in helper B's parts n2
+  and n3, 34 and 35 in helper C's parts n4 and n5).
 * The final run re-creates logs/stage2_p9.131056.log, so the per-Borel lines of the whole run are not in it; their times
   are in the B lines of `whole_ckpt_1to31.txt`.
 
