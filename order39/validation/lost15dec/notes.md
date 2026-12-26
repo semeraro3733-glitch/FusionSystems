@@ -67,9 +67,9 @@ From then on two families run at once, both with nice 19 and oom_score_adj 1000:
 01:11:34 UTC) and, after q453, q425 (a shell loop that waits for the q453 runner to end).  The two runners write
 different output files, so they do not interfere.
 
-## p9 in two shares (26 December 2026, 02:28 UTC)
+## p9 in two shares (26 December 2026, 02:26 UTC)
 
-At 02:27 UTC the p9 runner here had 969 of the 4017 p9 lines.  Its shell was stopped; the GAP process of its last
+At 02:26 UTC the p9 runner here had 969 of the 4017 p9 lines.  Its shell was stopped; the GAP process of its last
 chunk was left to finish.  The 3048 indices then left (in the order of `data/stage1b/p9_lost15dec.txt`) were split:
 * the first 1000 (`p9_list_here.txt`) run here with `run_redo1b_list.sh` (same code as `run_redo1b.sh`, for an
   explicit list of indices; nice 19, oom_score_adj 1000), output `p9_stage1b_redo.txt` as before;
