@@ -597,3 +597,11 @@ These groups are Stage 1a survivors of units of this session, not of helper unit
   (60, 64) started 60 at 02:55:51, earlier than k4b.
 * 03:31 and 03:33 UTC: **p9.131057 and p9.131055 have 0 systems** (final runs here, from the joined checkpoints;
   `validation/borel_split/notes.md`, section of 03:37 UTC).
+* 03:35-03:40 UTC:
+  * Part k4b of p9.128146 here ended at 03:35:08: 56, 60 (795813 ms), 64 (8476 ms), all 0 systems.  It ran at full
+    speed after the two final runs ended.  A's k4c (60, 64) is no longer needed, and A stops it.
+    * p9.128146 then has 61 of 67 in checkpoints here: B's 1-54, k3b and k4b.
+    * k1b (57, 61, 65) and k2b (58, 62, 66) at A have done 57, 61, 58 and 62, and are in 65 and 66.
+  * The Stage 1b redo of q453 finished here (03:26:29), and so did the p9 share here (03:38:24, 1969 lines).
+  * Two more parts of p9.131056 here, on the free cores, from 03:40: t1 = 61, 63, ..., 77 and t2 = 62, 64, ..., 78.
+    They are the last Borel subgroups of the helpers' parts n1-n5, so the end of the Borel list is computed twice.
