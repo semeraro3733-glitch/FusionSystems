@@ -491,3 +491,24 @@ validation/q425_trivial_borel/wquot6.g"`, so the read order is run_part.g, small
   * Result `p9.131055;0;13917270;` (`b897a58ea971a1e5`); the log ends with "# 0 fusion systems (13917270 ms); systems
     rejected only by the complete saturation test in this run: 0" and DONE.
   * The checkpoint in logs/ is the joined file, unchanged (`a06c48b274b5283d`).
+
+## p9.128146: final run, 0 systems (26 December 2026, 03:56 UTC)
+
+The final run used `final_x.sh` with `EXTRA="scripts/small_complements.g validation/q425_trivial_borel/wquot6.g"`, MEM 3g,
+from 03:52:09 to 03:54:31 UTC (code 103953559280657325663364120740112129).
+
+* Joined checkpoint `validation/wquot6/p9_128146/joined.txt` (`ff6572b6a781f94b`, 67 blocks, 1706 bytes).  It joins ten
+  checkpoints with header H 67 609069, all Borel subgroups 0 systems:
+  * helper B's whole run, 1-54 (`b_ckpt_128146_main1to54.txt`, d2c793db0f353c9b);
+  * the parts k3b (B: 55, 59, 63, 67), k4b (here: 56, 60, 64), k1b (A: 57, 61, 65), k2b (A: 58, 62, 66), k4c (A: 60, 64)
+    and k3c (C: 63, stopped in Borel 67);
+  * the earlier parts k1, k2 (C: 21; 22, 26, 30) and k4 (here: 24, 28, ..., 48).
+* The helpers' parts were sent as gzip/base64 and checked against their sha256-16 (files in `data/helpers/wq6_hold/`).
+  The key files of the parts are all 4c80ed4c85a12800; merge_ckpt.py found the same 67 keys in both key files given.
+* 14 Borel subgroups are in two checkpoints; each pair has the same result.
+* The log has "# 67 Borel subgroups, 67 of them in the checkpoint (setup 137802 ms)".
+* Result `p9.128146;0;22209165;` (`6b5b5ede8792ce3a`).  The log (`cd79e53347d9bb3b`) ends with "# 0 fusion systems
+  (22209165 ms); systems rejected only by the complete saturation test in this run: 0" and DONE.
+* The checkpoint in logs/ is the joined file, unchanged.
+
+With this, p9.131056 is the last open p9 group.

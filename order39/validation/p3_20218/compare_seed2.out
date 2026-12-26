@@ -1,0 +1,138 @@
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+ripts/reduce.g:224
+    if IsBound( FS38_NO_A6_EXTRA ) and FS38_NO_A6_EXTRA = true then return; fi\
+;
+                                       ^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+ripts/layer_closures.g:100
+    if IsBound( FS39_LAYER_FLAGLIFT ) and FS39_LAYER_FLAGLIFT = true and IsBou\
+nd( FS39_FlagLift ) then
+                                          ^^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
+ripts/layer_closures.g:101
+        cls := FS39_FlagLift( Mbar, R, nat, Kbars, tb );
+               ^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/scripts/r3a_rule.g:86
+        r := FS39_CheapPlain( S );
+             ^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/scripts/tables27.g:172
+    if ( not IsBound( FS39_USE_TRANSV32S ) or FS39_USE_TRANSV32S ) and FS39_Tr\
+ansvection32SectionExcluded( S, P ) then return []; fi;
+                                              ^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/order39/scripts/tables27.g:175
+    if ( not IsBound( FS39_USE_QUADC9 ) or FS39_USE_QUADC9 ) and FS39_Quadrati\
+cC9Excluded( S, P ) then return []; fi;
+                                           ^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:126
+        if not IsBound( FS39_ProtoRecords ) or not IsList( FS39_ProtoRecords )\
+ then FS39_ProtoRecords := []; fi;
+                                                           ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:126
+        if not IsBound( FS39_ProtoRecords ) or not IsList( FS39_ProtoRecords )\
+ then FS39_ProtoRecords := []; fi;
+                                                                              \
+      ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:127
+        Add( FS39_ProtoRecords, r );
+             ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:345
+    FS39_PECRecord := []; FS39_ProtoRecord := fail; FS39_ProtoRecords := [];
+                                                    ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:361
+               and ForAny( FS39_PECRecord, x -> x.incomplete ) and IsList( FS3\
+9_ProtoRecords ) then
+                                                                           ^^^\
+^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:362
+                pr := First( Reversed( FS39_ProtoRecords ), r -> Length( r.aut\
+reps ) = Length( FS39_PECRecord ) and
+                                       ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:397
+            FS39_PECRecord := []; FS39_ProtoRecord := fail; FS39_ProtoRecords \
+:= [];
+                                                            ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:480
+    if IsBound( FS39_ProtoRecords ) and IsList( FS39_ProtoRecords ) then
+                                                ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
+/gap/pkg/FusionSystems/../../../order39/scripts/stage2.g:481
+        FS39_ProtoRecord := First( Reversed( FS39_ProtoRecords ), r -> Length(\
+ r.autreps ) = Length( pec ) and
+                                             ^^^^^^^^^^^^^^^^^
+#C code of p3.20218 from data/stage1a/p3/u2111_codes.txt; the code in the seed-2 file is the same: true
+#C seed 1 (data/systems/p3.20218.g): 58 systems; seed 2: 58 systems
+#C the full descriptions agree as multisets: false
+#C the keys (names of Out_F(S) and Out_F(E) left out) agree as multisets: true
+#C 34 keys; 12 of them with descriptions that differ between the runs
+#C key 9: seed-1 systems [ 58 ], seed-2 systems [ 58 ]
+#C   seed 1 #58: |Out_F(S)| = 256 (C2 x QD16 x D8); essentials: 3^8 (|Z|=27, cl 3, exp 9) [4 S-class(es), N:E=3, Out_F(E) = C2 x D8 x GL(2,3) of order 768]; 3^8 (|Z|=27, cl 2, exp 3) [2 S-class(es), N:E=3, Out_F(E) = C2 x QD16 x GL(2,3) of order 1536]; 3^8 (|Z|=9, cl 2, exp 3) [1 S-class(es), N:E=3, Out_F(E) = order 12288 of order 12288]
+#C   seed 2 #58: |Out_F(S)| = 256 (C2 x QD16 x D8); essentials: 3^8 (|Z|=27, cl 3, exp 9) [4 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) x D8 of order 768]; 3^8 (|Z|=27, cl 2, exp 3) [2 S-class(es), N:E=3, Out_F(E) = C2 x QD16 x GL(2,3) of order 1536]; 3^8 (|Z|=9, cl 2, exp 3) [1 S-class(es), N:E=3, Out_F(E) = order 12288 of order 12288]
+#C   isomorphism matrix (rows seed 1, columns seed 2): [ [ true ] ] (9868 ms so far)
+#C   bijection: [ [ 58, 58 ] ]
+#C key 10: seed-1 systems [ 56 ], seed-2 systems [ 56 ]
+#C   seed 1 #56: |Out_F(S)| = 256 (C2 x QD16 x D8); essentials: 3^8 (|Z|=27, cl 3, exp 9) [4 S-class(es), N:E=3, Out_F(E) = C2 x D8 x GL(2,3) of order 768]; 3^8 (|Z|=27, cl 2, exp 3) [2 S-class(es), N:E=3, Out_F(E) = C2 x QD16 x GL(2,3) of order 1536]; 3^8 (|Z|=9, cl 2, exp 3) [1 S-class(es), N:E=3, Out_F(E) = order 3072 of order 3072]
+#C   seed 2 #56: |Out_F(S)| = 256 (C2 x QD16 x D8); essentials: 3^8 (|Z|=27, cl 3, exp 9) [4 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) x D8 of order 768]; 3^8 (|Z|=27, cl 2, exp 3) [2 S-class(es), N:E=3, Out_F(E) = C2 x QD16 x GL(2,3) of order 1536]; 3^8 (|Z|=9, cl 2, exp 3) [1 S-class(es), N:E=3, Out_F(E) = order 3072 of order 3072]
+#C   isomorphism matrix (rows seed 1, columns seed 2): [ [ true ] ] (11898 ms so far)
+#C   bijection: [ [ 56, 56 ] ]
+#C key 11: seed-1 systems [ 57 ], seed-2 systems [ 57 ]
+#C   seed 1 #57: |Out_F(S)| = 256 (C2 x QD16 x D8); essentials: 3^8 (|Z|=27, cl 3, exp 9) [4 S-class(es), N:E=3, Out_F(E) = C2 x D8 x GL(2,3) of order 768]; 3^8 (|Z|=27, cl 2, exp 3) [2 S-class(es), N:E=3, Out_F(E) = C2 x QD16 x GL(2,3) of order 1536]; 3^8 (|Z|=9, cl 2, exp 3) [1 S-class(es), N:E=3, Out_F(E) = order 7680 of order 7680]
+#C   seed 2 #57: |Out_F(S)| = 256 (C2 x QD16 x D8); essentials: 3^8 (|Z|=27, cl 3, exp 9) [4 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) x D8 of order 768]; 3^8 (|Z|=27, cl 2, exp 3) [2 S-class(es), N:E=3, Out_F(E) = C2 x QD16 x GL(2,3) of order 1536]; 3^8 (|Z|=9, cl 2, exp 3) [1 S-class(es), N:E=3, Out_F(E) = order 7680 of order 7680]
+#C   isomorphism matrix (rows seed 1, columns seed 2): [ [ true ] ] (13918 ms so far)
+#C   bijection: [ [ 57, 57 ] ]
+#C key 16: seed-1 systems [ 32 ], seed-2 systems [ 32 ]
+#C   seed 1 #32: |Out_F(S)| = 64 (C2 x C2 x C2 x D8); essentials: 3^8 (|Z|=27, cl 3, exp 9) [1 S-class(es), N:E=3, Out_F(E) = C2 x D8 x GL(2,3) of order 768]; 3^8 (|Z|=27, cl 3, exp 9) [1 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) x D8 of order 768]; 3^8 (|Z|=27, cl 2, exp 3) [2 S-class(es), N:E=3, Out_F(E) = C2 x C2 x C2 x GL(2,3) of order 384]; 3^8 (|Z|=9, cl 2, exp 3) [1 S-class(es), N:E=3, Out_F(E) = C2 x C2 x (SL(2,5) : (C2 x C2)) of order 1920]
+#C   seed 2 #32: |Out_F(S)| = 64 (C2 x C2 x C2 x D8); essentials: 3^8 (|Z|=27, cl 3, exp 9) [1 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) x D8 of order 768]; 3^8 (|Z|=27, cl 3, exp 9) [1 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) x D8 of order 768]; 3^8 (|Z|=27, cl 2, exp 3) [2 S-class(es), N:E=3, Out_F(E) = C2 x C2 x C2 x GL(2,3) of order 384]; 3^8 (|Z|=9, cl 2, exp 3) [1 S-class(es), N:E=3, Out_F(E) = C2 x C2 x (SL(2,5) : (C2 x C2)) of order 1920]
+#C   isomorphism matrix (rows seed 1, columns seed 2): [ [ true ] ] (16405 ms so far)
+#C   bijection: [ [ 32, 32 ] ]
+#C key 17: seed-1 systems [ 33 ], seed-2 systems [ 33 ]
+#C   seed 1 #33: |Out_F(S)| = 64 (C2 x C2 x C2 x D8); essentials: 3^8 (|Z|=27, cl 3, exp 9) [1 S-class(es), N:E=3, Out_F(E) = C2 x D8 x GL(2,3) of order 768]; 3^8 (|Z|=27, cl 3, exp 9) [1 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) x D8 of order 768]; 3^8 (|Z|=27, cl 2, exp 3) [2 S-class(es), N:E=3, Out_F(E) = C2 x C2 x C2 x GL(2,3) of order 384]; 3^8 (|Z|=9, cl 2, exp 3) [1 S-class(es), N:E=3, Out_F(E) = order 3072 of order 3072]
+#C   seed 2 #33: |Out_F(S)| = 64 (C2 x C2 x C2 x D8); essentials: 3^8 (|Z|=27, cl 3, exp 9) [1 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) x D8 of order 768]; 3^8 (|Z|=27, cl 3, exp 9) [1 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) x D8 of order 768]; 3^8 (|Z|=27, cl 2, exp 3) [2 S-class(es), N:E=3, Out_F(E) = C2 x C2 x C2 x GL(2,3) of order 384]; 3^8 (|Z|=9, cl 2, exp 3) [1 S-class(es), N:E=3, Out_F(E) = order 3072 of order 3072]
+#C   isomorphism matrix (rows seed 1, columns seed 2): [ [ true ] ] (18028 ms so far)
+#C   bijection: [ [ 33, 33 ] ]
+#C key 18: seed-1 systems [ 31 ], seed-2 systems [ 31 ]
+#C   seed 1 #31: |Out_F(S)| = 64 (C2 x C2 x C2 x D8); essentials: 3^8 (|Z|=27, cl 3, exp 9) [1 S-class(es), N:E=3, Out_F(E) = C2 x D8 x GL(2,3) of order 768]; 3^8 (|Z|=27, cl 3, exp 9) [1 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) x D8 of order 768]; 3^8 (|Z|=27, cl 2, exp 3) [2 S-class(es), N:E=3, Out_F(E) = C2 x C2 x C2 x GL(2,3) of order 384]; 3^8 (|Z|=9, cl 2, exp 3) [1 S-class(es), N:E=3, Out_F(E) = C2 x C2 x ((C2 x GL(2,3)) : C2) of order 768]
+#C   seed 2 #31: |Out_F(S)| = 64 (C2 x C2 x C2 x D8); essentials: 3^8 (|Z|=27, cl 3, exp 9) [1 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) x D8 of order 768]; 3^8 (|Z|=27, cl 3, exp 9) [1 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) x D8 of order 768]; 3^8 (|Z|=27, cl 2, exp 3) [2 S-class(es), N:E=3, Out_F(E) = C2 x C2 x C2 x GL(2,3) of order 384]; 3^8 (|Z|=9, cl 2, exp 3) [1 S-class(es), N:E=3, Out_F(E) = C2 x C2 x ((C2 x GL(2,3)) : C2) of order 768]
+#C   isomorphism matrix (rows seed 1, columns seed 2): [ [ true ] ] (19480 ms so far)
+#C   bijection: [ [ 31, 31 ] ]
+#C key 26: seed-1 systems [ 46 ], seed-2 systems [ 46 ]
+#C   seed 1 #46: |Out_F(S)| = 128 (C2 x D8 x D8); essentials: 3^8 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x D8 x GL(2,3) of order 768]; 3^8 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x D8 x GL(2,3) of order 768]; 3^8 (|Z|=27, cl 2, exp 3) [2 S-class(es), N:E=3, Out_F(E) = C2 x D8 x GL(2,3) of order 768]; 3^8 (|Z|=9, cl 2, exp 3) [1 S-class(es), N:E=3, Out_F(E) = ((C2 x GL(2,3)) : C2) x D8 of order 1536]
+#C   seed 2 #46: |Out_F(S)| = 128 (C2 x D8 x D8); essentials: 3^8 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) x D8 of order 768]; 3^8 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) x D8 of order 768]; 3^8 (|Z|=27, cl 2, exp 3) [2 S-class(es), N:E=3, Out_F(E) = C2 x D8 x GL(2,3) of order 768]; 3^8 (|Z|=9, cl 2, exp 3) [1 S-class(es), N:E=3, Out_F(E) = ((C2 x GL(2,3)) : C2) x D8 of order 1536]
+#C   isomorphism matrix (rows seed 1, columns seed 2): [ [ true ] ] (22523 ms so far)
+#C   bijection: [ [ 46, 46 ] ]
+#C key 27: seed-1 systems [ 47 ], seed-2 systems [ 47 ]
+#C   seed 1 #47: |Out_F(S)| = 128 (C2 x D8 x D8); essentials: 3^8 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x D8 x GL(2,3) of order 768]; 3^8 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x D8 x GL(2,3) of order 768]; 3^8 (|Z|=27, cl 2, exp 3) [2 S-class(es), N:E=3, Out_F(E) = C2 x D8 x GL(2,3) of order 768]; 3^8 (|Z|=9, cl 2, exp 3) [1 S-class(es), N:E=3, Out_F(E) = order 3840 of order 3840]
+#C   seed 2 #47: |Out_F(S)| = 128 (C2 x D8 x D8); essentials: 3^8 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) x D8 of order 768]; 3^8 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) x D8 of order 768]; 3^8 (|Z|=27, cl 2, exp 3) [2 S-class(es), N:E=3, Out_F(E) = C2 x D8 x GL(2,3) of order 768]; 3^8 (|Z|=9, cl 2, exp 3) [1 S-class(es), N:E=3, Out_F(E) = order 3840 of order 3840]
+#C   isomorphism matrix (rows seed 1, columns seed 2): [ [ true ] ] (24679 ms so far)
+#C   bijection: [ [ 47, 47 ] ]
+#C key 28: seed-1 systems [ 48 ], seed-2 systems [ 48 ]
+#C   seed 1 #48: |Out_F(S)| = 128 (C2 x D8 x D8); essentials: 3^8 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x D8 x GL(2,3) of order 768]; 3^8 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x D8 x GL(2,3) of order 768]; 3^8 (|Z|=27, cl 2, exp 3) [2 S-class(es), N:E=3, Out_F(E) = C2 x D8 x GL(2,3) of order 768]; 3^8 (|Z|=9, cl 2, exp 3) [1 S-class(es), N:E=3, Out_F(E) = order 6144 of order 6144]
+#C   seed 2 #48: |Out_F(S)| = 128 (C2 x D8 x D8); essentials: 3^8 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) x D8 of order 768]; 3^8 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) x D8 of order 768]; 3^8 (|Z|=27, cl 2, exp 3) [2 S-class(es), N:E=3, Out_F(E) = C2 x D8 x GL(2,3) of order 768]; 3^8 (|Z|=9, cl 2, exp 3) [1 S-class(es), N:E=3, Out_F(E) = order 6144 of order 6144]
+#C   isomorphism matrix (rows seed 1, columns seed 2): [ [ true ] ] (26888 ms so far)
+#C   bijection: [ [ 48, 48 ] ]
+#C key 29: seed-1 systems [ 49 ], seed-2 systems [ 49 ]
+#C   seed 1 #49: |Out_F(S)| = 128 (C2 x D8 x D8); essentials: 3^8 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x D8 x GL(2,3) of order 768]; 3^8 (|Z|=27, cl 2, exp 3) [2 S-class(es), N:E=3, Out_F(E) = C2 x D8 x GL(2,3) of order 768]; 3^8 (|Z|=9, cl 2, exp 3) [1 S-class(es), N:E=3, Out_F(E) = ((C2 x GL(2,3)) : C2) x D8 of order 1536]
+#C   seed 2 #49: |Out_F(S)| = 128 (C2 x D8 x D8); essentials: 3^8 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) x D8 of order 768]; 3^8 (|Z|=27, cl 2, exp 3) [2 S-class(es), N:E=3, Out_F(E) = C2 x D8 x GL(2,3) of order 768]; 3^8 (|Z|=9, cl 2, exp 3) [1 S-class(es), N:E=3, Out_F(E) = ((C2 x GL(2,3)) : C2) x D8 of order 1536]
+#C   isomorphism matrix (rows seed 1, columns seed 2): [ [ true ] ] (28247 ms so far)
+#C   bijection: [ [ 49, 49 ] ]
+#C key 30: seed-1 systems [ 50 ], seed-2 systems [ 50 ]
+#C   seed 1 #50: |Out_F(S)| = 128 (C2 x D8 x D8); essentials: 3^8 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x D8 x GL(2,3) of order 768]; 3^8 (|Z|=27, cl 2, exp 3) [2 S-class(es), N:E=3, Out_F(E) = C2 x D8 x GL(2,3) of order 768]; 3^8 (|Z|=9, cl 2, exp 3) [1 S-class(es), N:E=3, Out_F(E) = order 3840 of order 3840]
+#C   seed 2 #50: |Out_F(S)| = 128 (C2 x D8 x D8); essentials: 3^8 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) x D8 of order 768]; 3^8 (|Z|=27, cl 2, exp 3) [2 S-class(es), N:E=3, Out_F(E) = C2 x D8 x GL(2,3) of order 768]; 3^8 (|Z|=9, cl 2, exp 3) [1 S-class(es), N:E=3, Out_F(E) = order 3840 of order 3840]
+#C   isomorphism matrix (rows seed 1, columns seed 2): [ [ true ] ] (29726 ms so far)
+#C   bijection: [ [ 50, 50 ] ]
+#C key 31: seed-1 systems [ 51 ], seed-2 systems [ 51 ]
+#C   seed 1 #51: |Out_F(S)| = 128 (C2 x D8 x D8); essentials: 3^8 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x D8 x GL(2,3) of order 768]; 3^8 (|Z|=27, cl 2, exp 3) [2 S-class(es), N:E=3, Out_F(E) = C2 x D8 x GL(2,3) of order 768]; 3^8 (|Z|=9, cl 2, exp 3) [1 S-class(es), N:E=3, Out_F(E) = order 6144 of order 6144]
+#C   seed 2 #51: |Out_F(S)| = 128 (C2 x D8 x D8); essentials: 3^8 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) x D8 of order 768]; 3^8 (|Z|=27, cl 2, exp 3) [2 S-class(es), N:E=3, Out_F(E) = C2 x D8 x GL(2,3) of order 768]; 3^8 (|Z|=9, cl 2, exp 3) [1 S-class(es), N:E=3, Out_F(E) = order 6144 of order 6144]
+#C   isomorphism matrix (rows seed 1, columns seed 2): [ [ true ] ] (31264 ms so far)
+#C   bijection: [ [ 51, 51 ] ]
+#C RESULT: 58 and 58 systems; keys agree: true; every key with differing descriptions has a bijection by isomorphism: true (12 keys, 12 isomorphism tests, 31264 ms)

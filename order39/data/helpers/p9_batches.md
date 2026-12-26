@@ -605,3 +605,14 @@ These groups are Stage 1a survivors of units of this session, not of helper unit
   * The Stage 1b redo of q453 finished here (03:26:29), and so did the p9 share here (03:38:24, 1969 lines).
   * Two more parts of p9.131056 here, on the free cores, from 03:40: t1 = 61, 63, ..., 77 and t2 = 62, 64, ..., 78.
     They are the last Borel subgroups of the helpers' parts n1-n5, so the end of the Borel list is computed twice.
+* 03:44-03:56 UTC: **p9.128146 has 0 systems.**
+  * A's parts ended: k1b at 03:13:29 (57, 61, 65; `a_ckpt_128146_k1b.txt`, ebc17cdc4a18337b), k4c at 03:17:19 (60, 64;
+    5aac11b53193b04d) and k2b at 03:43:58 (58, 62, 66; de58bced2f732f34).  C's stopped k3c gave 63
+    (a78d2ef29957fd43).  All 0 systems; all key files 4c80ed4c85a12800.
+  * Joined: 67 of 67, `validation/wquot6/p9_128146/joined.txt`, ff6572b6a781f94b.  Final run here 03:52:09-03:54:31:
+    "# 67 Borel subgroups, 67 of them in the checkpoint", result `p9.128146;0;22209165;` (6b5b5ede8792ce3a).
+  * p9.131056 is the last open p9 group.  More parts for it: t3 = 36, ..., 45 here (from 03:55:49), and A is asked
+    for m1 = 46, 49, ..., 58, 71, 74, 77; m2 = 47, 50, ..., 59, 72, 75, 78; m3 = 48, 51, ..., 60, 73, 76.  The whole
+    run here has E 1-18 (Borel 11: 1540192 ms, Borel 17: 135756 ms); Borel 19 since about 03:31.
+  * Stage 1b redo: B's q425 share b finished (1300 lines, all rejects, 869945efaa444e2a,
+    `validation/lost15dec/q425_stage1b_redo_b.txt`).  C's p9 share c had 1358 of 2048 lines at 03:31 (all rejects).
