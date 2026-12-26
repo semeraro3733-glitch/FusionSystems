@@ -40,6 +40,18 @@ every step-2 list compared with wquot5.g's (119 of 119); 63 forced comparisons, 
 3 systems with the recorded descriptions.  diag2 ended at 05:08 with the same single difference.  Still running:
 test_wq6s.g on r4c4.6984357, p9.118929 and r4c4.6980491 (three processes).
 
+Update (05:47 UTC, 26 Dec): helper B's test_wq6s.g (the diff against test_wq6m.g is
+`validation/wquot6/test_wq6s_a.diff`, 7172 bytes, `a8e8ec20970c1621`, reviewed here: an Error only if the lengths
+differ or a candidate of one list equals none of the other, both ways; differences of the order alone are counted).
+r4c4.6980491 (done 05:24): 404 comparisons (37 own, 367 forced; 107 with candidates, 201 candidates), all equal as
+sets and none even in another order; wquot6.g step 1 in 441 calls (usable in all), 6214 candidates tested, 3693
+skipped; step 2: 2521 candidates, 301 with subgroups, 2220 skipped; 45 systems with the recorded descriptions.
+p9.118929 (done 05:25): no comparison at all (every call takes the maxenough closure path, as in p9.118625 and
+p9.118932); 75 systems with the recorded descriptions.  r4c4.6984357: 6 of 67 Borel subgroups done in 39 min without
+an Error; the forced wquot5.g calls are slow in this group (up to about 11 min per Borel subgroup against under a
+second in a plain run), so B restarts it as 4 parts (run_part.g, Borel subgroups by residue mod 4), merged at the end
+with merge_ckpt.py --keys.  The acceptance waits for these parts.
+
 Earlier status (23:50 UTC, 25 Dec): accepted for the open p9 groups (reviewed here; all checks below agree).  Helper B's
 comparison runs on groups with recorded systems (test_wq6m.g and 14 further groups) continue; a difference there
 would withdraw the acceptance and the results computed with wquot6.g would be recomputed.
