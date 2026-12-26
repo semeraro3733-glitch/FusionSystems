@@ -56,7 +56,12 @@ B stopped the single run at 05:49 after 9 of the 67 Borel subgroups (no Error) a
 z0 with 16; EXTRA = B's wq6s_wrapper.g, 4583 bytes, `7f4139d77dd79c62`, which holds T6_Compare and T6_Function of
 test_wq6s.g and prints the counters after each part; outputs to validation/wquot6/r4c4_6984357/).  B's checksums of
 wquot.g to wquot6.g, run_part.g, scripts/stage2_wq.g, small_complements.g and launch_part.sh agree with the files here.
-The wrapper is to be reviewed here.
+The wrapper (stored as `validation/wquot6/wq6s_wrapper.g`) was reviewed here at 05:54 UTC: launch_part.sh reads
+run_part.g (with stage2_wq.g and wquot5.g), small_complements.g, wquot6.g and then the wrapper, before the -c line
+calls FS39_PartRun, so the wrapper's FS_BorelCompatibleCandidates (the run's result from wquot6.g, plus the two
+comparisons of test_wq6s.g) and its FS39_PartRun (the original, then the counters) are the ones used.  All four parts
+read it and passed the setup with the header H 67 609069; their key files are identical (68 lines,
+`b19dc4cb90097f9c`).
 
 Earlier status (23:50 UTC, 25 Dec): accepted for the open p9 groups (reviewed here; all checks below agree).  Helper B's
 comparison runs on groups with recorded systems (test_wq6m.g and 14 further groups) continue; a difference there
