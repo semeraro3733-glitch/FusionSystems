@@ -103,3 +103,23 @@
 02:15:06 #I  Borel with |Out_F(S)| = 8: 2 B-classes of proto-essential subgroups of orders [ 6561, 2187 ]
 03:14:19 # hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 19, 6, 729 ], [ 2187, "not maxenough" ] ], |[S, K]| = 6561; H of order 19683 of 19683 (496 ms)
 03:14:19 #I  Borel with |Out_F(S)| = 8: 2 B-classes of proto-essential subgroups of orders [ 6561, 2187 ]
+03:35:00 # hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 19, 6, 729 ], [ 2187, "not maxenough" ] ], |[S, K]| = 2187; H of order 19683 of 19683 (455 ms)
+03:35:00 #I  Borel with |Out_F(S)| = 8: 2 B-classes of proto-essential subgroups of orders [ 6561, 2187 ]
+03:35:08 #PART p9.128146 part k4b: 0 systems in its Borel subgroups, incomplete false, 3401662 ms (this run 3401663 ms)
+03:35:08 #S p9.128146: |Z(S)| = 27, exponent 9, class 3, rank 5, S/S' [ 3, 3, 3, 3, 3 ]
+03:35:08 #PART DONE
+03:35:08 #WQ6 rec(
+03:35:08 calls := 0,
+03:35:08 checked := 0,
+03:35:08 core := 0,
+03:35:08 corechecked := 0,
+03:35:08 corefail := 0,
+03:35:08 coreskipped := 0,
+03:35:08 coretests := 0,
+03:35:08 fallback := 0,
+03:35:08 kept := 0,
+03:35:08 listed := 0,
+03:35:08 ms := 0,
+03:35:08 orbits := 0,
+03:35:08 skipped := 0 )
+03:35:08 launch_part.sh: GAP ended

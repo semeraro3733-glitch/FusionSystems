@@ -91,3 +91,9 @@
 02:53:56 #I  outdata_smaller.g: Out(P) through a representation of degree 3240 instead of 6552 (|Out(P)| = 23803114844160)
 02:55:22 #I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(4,3) (layer_matrix.g, without Out(P)/O_3)
 02:56:32 #I  small_complements.g: 1 classes of complements of C (order 81) in N (order 9720) through 720 of the 77760 points (388 ms)
+03:31:26 #I  FS39_FlagClosures: |Out(P)| = 23803114844160, |O_3| = 43046721, layers of dimensions [ 2, 4 ], |Out(P)/O_3| = 552960: 3 closures of Out(P)/O_3 of orders [ 3, 24, 120 ], 2 closures of Out(P) (1354504 ms)
+03:31:26 #I  proto-essential of order 6561: 2 classes of automizer candidates (1941343 ms)
+03:31:49 #I  proto-essential of order 729: 311 classes of automizer candidates (1956733 ms)
+03:31:49 #I  proto-essential of order 729: 0 classes of automizer candidates (1956827 ms)
+03:31:51 #I  34 Borel subgroups, |Out_F(S)| in [ 1, 2, 2, 2, 2, 2, 4, 4, 4, 4, 4, 4, 4, 4, 4, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 16, 16, 16, 16, 16, 16, 16, 32 ] (1958195 ms)
+03:31:51 final.sh: GAP ended; result log: p9.131057;0;8782800;

@@ -470,3 +470,24 @@ systems.  The checkpoint in `logs/` is the joined file (same sha256-16).
   * the checkpoint in logs/ has all 1816 blocks (sha256-16 ba37545d3c20551a).
 * t6e had stopped at its -o 6g limit in Borel 1816.  Here the process reached 6.72 GB at the start of that Borel
   (02:33 UTC) and stayed under the 7g limit.
+
+## p9.131057 and p9.131055: final runs, 0 systems (26 December 2026, 03:37 UTC)
+
+Both final runs were started with `final_x.sh` and `EXTRA="scripts/small_complements.g
+validation/q425_trivial_borel/wquot6.g"`, so the read order is run_part.g, small_complements.g, wquot6.g, final.g.
+
+* p9.131057 (code 80544408544612410420082877733768987133087488, MEM 4g, 02:40:25-03:31:51 UTC):
+  * Joined checkpoint `validation/wquot6/p9_131057/joined.txt` (`39733469a4826970`): helper A's run (1-17) and the
+    parts a1, a2 (A) and a3 (C), 34 of 34 Borel subgroups, all 0 systems.  The part key files are all 5ee8a3a6c71bb45c.
+  * The log has "# 34 Borel subgroups, 34 of them in the checkpoint (setup 1964565 ms)".
+  * Result `p9.131057;0;8782800;` (`7bbe5ee1f7a4131a`); the log ends with "# 0 fusion systems (8782800 ms); systems
+    rejected only by the complete saturation test in this run: 0" and DONE.
+  * The checkpoint in logs/ is the joined file, unchanged (`39733469a4826970`).
+* p9.131055 (code 3069202852670459064760930876675723888384, MEM 3g, 03:16:19-03:33:04 UTC):
+  * Joined checkpoint `validation/wquot6/p9_131055/joined.txt` (`a06c48b274b5283d`): helper B's whole run (1-59), the
+    parts m1, m3a (A), m2 (B) and m3b (C), 118 of 118 Borel subgroups, all 0 systems; merge_ckpt.py checked the
+    helpers' key file (`keys_helpers.txt`, 3178fec3c409091e).
+  * The log has "# 118 Borel subgroups, 118 of them in the checkpoint (setup 636684 ms)".
+  * Result `p9.131055;0;13917270;` (`b897a58ea971a1e5`); the log ends with "# 0 fusion systems (13917270 ms); systems
+    rejected only by the complete saturation test in this run: 0" and DONE.
+  * The checkpoint in logs/ is the joined file, unchanged (`a06c48b274b5283d`).
