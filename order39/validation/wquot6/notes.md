@@ -10,6 +10,17 @@ runs here the steps were not used at all (all counters 0: p9.133155, 133156, 133
 133316, 133366 and parts k4b, t1 of p9.128146), so those results are the ones wquot5.g gives; the steps were used in
 B's whole runs of p9.131054, p9.131075, p9.131080 and in helper A's p9.131077 (step 2), among others.
 
+Update (04:57 UTC, 26 Dec): helper B's rerun of r3c5.61011 with details (diag61011.g) shows that the difference is
+one of order only.  It is in Borel subgroup 15 of 16, in mode (b): the class of order 6561 (5 candidate classes) with
+maxenough forced to false, while the call of the run had maxenough = true (there wquot6.g and wquot5.g run the same
+code).  Both functions return the same three subgroups of order 104976 (equal as subgroups), the wquot5.g list being
+the wquot6.g list rotated by one.  In that forced call step 1 skipped 1 class and step 2 skipped 2 classes and kept one
+subgroup sw in the last; the three candidates are the conjugates of A^w under N_W(Aut_B(P)), and a different
+conjugating element w (new group objects in each call, random methods) changes only their order.  test_wq6m.g
+(973a4da08ce0364c, checked here) compares the lists position by position, so it stopped.  Still to come from B: diag2
+(repeated calls, conjugating elements, each class alone), a run with FS39_WQ6_CHECK = 10^9, and the comparison of the
+last 7 groups with an order-insensitive test.
+
 Earlier status (23:50 UTC, 25 Dec): accepted for the open p9 groups (reviewed here; all checks below agree).  Helper B's
 comparison runs on groups with recorded systems (test_wq6m.g and 14 further groups) continue; a difference there
 would withdraw the acceptance and the results computed with wquot6.g would be recomputed.
