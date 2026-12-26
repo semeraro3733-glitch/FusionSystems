@@ -112,3 +112,20 @@ Each share has exactly one line for each index of its list.  Joined and sorted b
 lines, sha256-16 5baef6e97d045e75, for exactly the 2599 groups inferred as rejected (1143 by e34.g, 1456 by
 pattern32.g, 0 otherwise).  The lines were copied to `data/stage1b/q425.txt` (5baef6e97d045e75).  The output of
 `scripts/progress.py` is the same before and after the copy.
+
+## p9 finished (26 December 2026, 04:54 UTC)
+
+* Share here (`p9_list_here.txt` and the 969 lines before the split): 1969 lines, all reject, in
+  `p9_stage1b_redo.txt` before the join.
+* Share c (helper C, `p9_list_c.txt`, 2048 indices, `run_redo1b_list.sh` with MEM 2g, CHUNK 40, in a worktree at
+  71a9d701): 02:29:27-04:49:35 UTC, 2048 lines, all reject; `p9_stage1b_redo_c.txt`, 675746 bytes, sha256-16
+  e91dec2be59b51cd (sent as xz/base64 in four parts, checked here).  Its indices are exactly those of its list.
+
+The two shares have no index in common.  Joined and sorted by index: `p9_stage1b_redo.txt`, 4017 lines, sha256-16
+30a290fd025a1fc6, for exactly the 4017 groups inferred as rejected (2337 by e34.g, 1378 by pattern32.g, 302 by
+FS_CharacteristicSubgroupTest).  The lines were added to `data/stage1b/p9.txt`, which had the 538 lines of the p9h
+groups computed after the stop (no index in common); it now has 4555 lines (sha256-16 4d44010741df5944).  The 433
+groups inferred as survivors have no Stage 1b line; their Stage 2 results are in `logs/`.  The output of
+`scripts/progress.py` is the same before and after.
+
+So all the reject lines lost in the stop are computed again, for all seven families, and every one is a reject again.
