@@ -90,7 +90,7 @@ git add -u order39
 if git diff --cached --quiet; then echo "nothing to commit"; else
   git commit -q -m "$MSG
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01N9s5qv14VYYxxEfano5Ev5"
 fi
 # keep the branch mergeable on GitHub: the default branch (which receives the pull requests of
@@ -107,7 +107,7 @@ if git merge-base --is-ancestor HEAD FETCH_HEAD; then
 elif ! git merge-base --is-ancestor FETCH_HEAD HEAD; then
   MSG2="Merge the default branch $DEF into $BR (keeps the branch mergeable)
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01N9s5qv14VYYxxEfano5Ev5"
   if git merge -q --no-ff -m "$MSG2" FETCH_HEAD; then
     echo "merged the default branch into $BR"
@@ -155,7 +155,7 @@ https://claude.ai/code/session_01N9s5qv14VYYxxEfano5Ev5"
     if [ -n "$num" ]; then
       CMSG="$MSG
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01N9s5qv14VYYxxEfano5Ev5"
       merged=0
       for i in 1 2 3 4 5 6; do

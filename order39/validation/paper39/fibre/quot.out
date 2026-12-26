@@ -1,0 +1,8 @@
+Error, Variable: 'E' is read only
+Stack trace:
+*[1] Subgroup( G, g{[ 3, 4, 5, 8, 9 ]} )
+   @ quot.g:4
+<function "unknown">( <arguments> )
+ called from read-eval loop at quot.g:6
+type 'quit;' to quit to outer loop
+[1m[34m[0m[31m

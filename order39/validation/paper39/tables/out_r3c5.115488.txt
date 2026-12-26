@@ -1,0 +1,15 @@
+# r3c5.115488: 4 systems rebuilt, 54334 ms
+# Aut(S) acts on 2 S-classes as a group of order 1 with orbits of lengths [ 1, 1 ]
+# system 1: orbit 1, new classes 2
+# system 2: orbit 1, new classes 0
+# system 3: orbit 1, new classes 0
+# system 4: orbit 1, new classes 0
+COLUMN P1: order 3^8, |N_S(P):P| = 3, ab [ 9, 9, 9, 9 ], Aut(S)-orbit no. 1 of length 1, number of S-conjugates 1, |P meet S'| = 81, |P meet Phi(S)| = 729, |Phi(P)| = 81; generators (exponents) [ [ 0, 1, 0, 0, 0, 0, 0, 0, 0 ], [ 0, 0, 1, 0, 0, 0, 0, 0, 0 ], [ 0, 0, 0, 1, 0, 0, 0, 0, 0 ], [ 0, 0, 0, 0, 0, 0, 1, 0, 0 ] ]
+   contains conjugates of: [  ]
+COLUMN P2: order 3^6, |N_S(P):P| = 3, 729#421, Aut(S)-orbit no. 2 of length 1, number of S-conjugates 9, |P meet S'| = 9, |P meet Phi(S)| = 81, |Phi(P)| = 9; generators (exponents) [ [ 1, 0, 0, 0, 0, 0, 0, 0, 0 ], [ 0, 0, 1, 0, 0, 0, 0, 0, 0 ], [ 0, 0, 0, 0, 0, 0, 0, 1, 0 ], [ 0, 0, 0, 0, 0, 1, 1, 0, 0 ] ]
+   contains conjugates of: [  ]
+ROW 1 | (((C2 x C2 x C2) : (C2 x C2)) : C3) : C2 (192) | GL(2,3) (48) | C2 x C2 (4)
+ROW 2 | S5 (120) | C2 x SL(2,3) (48) | C2 x C2 (4)
+ROW 3 | C2 x S5 (240) | C2 x GL(2,3) (96) | C2 x C2 x C2 (8)
+ROW 4 | ((((C2 x C2 x C2 x C2) : C2) : C2) : C3) : C2 (384) | C2 x GL(2,3) (96) | C2 x C2 x C2 (8)
+# done 54361 ms

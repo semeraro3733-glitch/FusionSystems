@@ -1,0 +1,6 @@
+p9, r4c3 parents: 155 units, 136 parents
+  Stage 1a: 105154 groups, units {'file': 23, 'helper': 132}, units without result [], groups without result 0, survive 32494
+  Stage 1b: 32494 of 32494 survivors have a result ({'line': 3236, 'helper': 29161, 'inferred': 97}), missing 0 []; survive 13970
+  Stage 2: 13970 of 13970 have a result ({'S': 13674, 'log': 296}), missing 0 [], INCOMPLETE {}; systems 27 on 21 groups
+r4c3 groups with fusion systems: 27 systems on 21 groups [('p9', 86064), ('p9', 86070), ('p9', 86074), ('p9', 86076), ('p9', 86078), ('p9', 86079), ('p9', 86235), ('p9', 86247), ('p9', 86250), ('p9', 86252), ('p9', 86254), ('p9', 86256), ('p9', 86257), ('p9', 86258), ('p9', 86259), ('p9', 86644), ('p9', 86654), ('p9', 86657), ('p9', 86658), ('p9', 86660), ('p9', 86661)]
+c3gen: 281 r4c3 parents of order 3^7, groups with COUNT OK 68652567 problems []

@@ -1,0 +1,4 @@
+Syntax warning: Unbound global variable in sub.g:21
+        Print( "#SDP ", j[1], " T = 81#", j[4], " characteristic ", IsCharacteristicSubgroup( H, T ), " orders ", List( l, Size ), " isomorphic to S (gT=hT, gT=hT^-1): ", List( l, U -> IsIsomorphicPGroup( S, Image( IsomorphismPcGroup( U ) ) ) ), "\n" );
+                                                                                                                                                                                                             ^
+#H S_25 243#56 class 3 d 3 maximal subgroups [ 7, 7, 7, 7, 7, 7, 7, 7, 7, 12, 12, 13, 13 ] |Z| 3 exponent 9

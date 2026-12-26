@@ -1,0 +1,16 @@
+Syntax warning: Unbound global variable in that.g:6
+    s := First( AsList( T ), g -> not g in A and Order( g ) = 3 );
+                                           ^
+Syntax warning: Unbound global variable in that.g:7
+    s1 := First( AsList( A ), g -> not g in lcs[2] );
+                                            ^^^
+Syntax warning: Unbound global variable in that.g:13
+    Print( "#F 81#", i, " A ", AbelianInvariants( A ), " f of order ", Order( f ), " inner ", f in inn, " That = ", IdGroup( H ), "; on A: a -> a^4 ", ForAll( AsList( A ), a -> Image( f, a ) = a^4 ), "\n" );
+                                                                                                                                                                                        ^
+#F 81#7 A [ 3, 3, 3 ] f of order 3 inner false That = [ 243, 56 ]; on A: a -> a^4 false
+#F 81#8 A [ 3, 9 ] f of order 3 inner false That = [ 243, 57 ]; on A: a -> a^4 true
+#F 81#9 A [ 3, 9 ] f of order 3 inner false That = [ 243, 58 ]; on A: a -> a^4 false
+#EXT 81#7 is a maximal subgroup of 243# [ 51, 55, 56, 60 ]
+#EXT 81#8 is a maximal subgroup of 243# [ 52, 55, 57, 60 ]
+#EXT 81#9 is a maximal subgroup of 243# [ 25, 26, 28, 30, 53, 55, 58, 60 ]
+#DONE

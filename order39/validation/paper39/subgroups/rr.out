@@ -1,0 +1,11 @@
+orders [ 19683, 6561, 6561, 6561, 2187, 2187 ] d(S) = 3
+N_S(R1) = N_S(R2): false; order 6561; equal to a Q_i: [ [ false, false ], [ false, false ], [ false, false ] ]
+M_i = R_i Phi(S): truetrue
+R_i meet Q_j orders: [ [ 729, 729, 729 ], [ 729, 729, 729 ] ]
+Q1 meet Q2 meet Q3 = Phi(S): true
+contain Q_i meet Q_j Phi: [ [ true, false, false ], [ true, false, false ] ]
+maximal subgroups: 13, types |Z|,|D|,|Phi|,d,exp: [ [ fail, 3, 243, 3, 9 ], [ 3, 3, 243, 3, 9 ], [ fail, 3, 243, 3, 9 ], [ 4, 3, 243, 3, 9 ], [ 2, 3, 27, 5, 9 ], [ fail, 3, 243, 3, 9 ], [ fail, 3, 243, 3, 9 ], [ fail, 3, 243, 3, 9 ], [ fail, 3, 243, 3, 9 ], [ 1, 27, 243, 3, 9 ], [ fail, 3, 243, 3, 9 ], [ 5, 3, 243, 3, 9 ], [ fail, 3, 243, 3, 9 ] ]
+index 3 in M: 13, with the invariants of R1: [ [ 3, true, false, [ 81, 15 ], [ 9, 2 ], 2187, 1296 ] ]
+index 3 in M: 13, with the invariants of R1: [ [ 3, false, true, [ 81, 15 ], [ 9, 2 ], 2187, 1296 ] ]
+R: Z [ 9, 2 ] R/Z [ 243, 37 ] R' [ 81, 15 ] ZR/R'..: [ 2187, 81, 9, 1 ] upper [ 2187, 81, 9, 1 ] elements of order 9: 1296
+R: Z [ 9, 2 ] R/Z [ 243, 37 ] R' [ 81, 15 ] ZR/R'..: [ 2187, 81, 9, 1 ] upper [ 2187, 81, 9, 1 ] elements of order 9: 1296

@@ -1,0 +1,19 @@
+# r3c5.61011: 3 systems rebuilt, 5301 ms
+# Aut(S) acts on 5 S-classes as a group of order 2 with orbits of lengths [ 1, 1, 1, 2 ]
+# system 2: orbit 1, new classes 5
+# system 1: orbit 1, new classes 0
+# system 3: orbit 1, new classes 0
+COLUMN P1: order 3^8, |N_S(P):P| = 3, order 6561 d 3 cl 4 exp 9 |Z| 3 |P'| 243 |Phi| 243, Aut(S)-orbit no. 1 of length 1, number of S-conjugates 1, |P meet S'| = 729, |P meet Phi(S)| = 729, |Phi(P)| = 243; generators (exponents) [ [ 1, 0, 0, 0, 0, 0, 0, 0, 0 ], [ 0, 0, 1, 0, 0, 0, 0, 0, 0 ], [ 0, 0, 0, 1, 0, 0, 0, 0, 0 ] ]
+   contains conjugates of: [  ]
+COLUMN P2: order 3^8, |N_S(P):P| = 3, order 6561 d 5 cl 3 exp 9 |Z| 3 |P'| 27 |Phi| 27, Aut(S)-orbit no. 2 of length 1, number of S-conjugates 1, |P meet S'| = 729, |P meet Phi(S)| = 729, |Phi(P)| = 27; generators (exponents) [ [ 0, 1, 0, 0, 0, 0, 0, 0, 0 ], [ 0, 0, 1, 0, 0, 0, 0, 0, 0 ], [ 0, 0, 0, 1, 0, 0, 0, 0, 0 ], [ 0, 0, 0, 0, 1, 0, 0, 0, 0 ], [ 0, 0, 0, 0, 0, 1, 0, 0, 0 ] ]
+   contains conjugates of: [  ]
+COLUMN P3: order 3^8, |N_S(P):P| = 3, order 6561 d 3 cl 3 exp 9 |Z| 27 |P'| 243 |Phi| 243, Aut(S)-orbit no. 3 of length 1, number of S-conjugates 1, |P meet S'| = 729, |P meet Phi(S)| = 729, |Phi(P)| = 243; generators (exponents) [ [ 0, 0, 0, 0, 1, 0, 0, 0, 0 ], [ 1, 0, 1, 0, 0, 0, 0, 0, 0 ], [ 0, 1, 1, 0, 0, 0, 0, 0, 0 ] ]
+   contains conjugates of: [  ]
+COLUMN P4: order 3^7, |N_S(P):P| = 3, order 2187 d 3 cl 3 exp 9 |Z| 9 |P'| 81 |Phi| 81, Aut(S)-orbit no. 4 of length 2, number of S-conjugates 3, |P meet S'| = 243, |P meet Phi(S)| = 243, |Phi(P)| = 81; generators (exponents) [ [ 0, 0, 0, 0, 0, 0, 1, 0, 0 ], [ 1, 0, 0, 0, 2, 0, 0, 0, 0 ], [ 0, 1, 1, 0, 2, 0, 0, 0, 0 ] ]
+   contains conjugates of: [  ]
+COLUMN P5: order 3^7, |N_S(P):P| = 3, order 2187 d 3 cl 3 exp 9 |Z| 9 |P'| 81 |Phi| 81, Aut(S)-orbit no. 4 of length 2, number of S-conjugates 3, |P meet S'| = 243, |P meet Phi(S)| = 243, |Phi(P)| = 81; generators (exponents) [ [ 0, 0, 0, 0, 0, 0, 1, 0, 0 ], [ 0, 2, 2, 0, 1, 0, 0, 0, 1 ], [ 1, 0, 2, 0, 2, 0, 0, 1, 1 ] ]
+   contains conjugates of: [  ]
+ROW 1 | C2 x SL(2,3) (48) | GL(2,3) (48) | GL(2,3) (48) | - | - | C2 x C2 (4)
+ROW 2 | C2 x GL(2,3) (96) | C2 x GL(2,3) (96) | C2 x GL(2,3) (96) | C2 x SL(2,3) (48) | P4~P5 | C2 x C2 x C2 (8)
+ROW 3 | C2 x GL(2,3) (96) | C2 x GL(2,3) (96) | C2 x GL(2,3) (96) | - | - | C2 x C2 x C2 (8)
+# done 5318 ms

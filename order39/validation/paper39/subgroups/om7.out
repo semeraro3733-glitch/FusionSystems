@@ -1,0 +1,12 @@
+orders [ 6561, 6561, 6561, 6561, 6561 ] d(S) = 3 Q cap R cap A_i = Phi(S): [ true, true, true ]
+types of the 13 maximal subgroups: pos,|Z|,|D|,d,class,#elements of order 9: [ [ fail, 3, 243, 3, 5, 4860 ], [ 1, 3, 81, 4, 3, 2916 ], [ fail, 3, 243, 3, 5, 4860 ], [ fail, 3, 243, 3, 5, 4860 ], [ 2, 9, 81, 4, 3, 3888 ], [ 3, 3, 243, 3, 4, 3888 ], [ fail, 3, 243, 3, 5, 4860 ], [ fail, 3, 243, 3, 5, 5346 ], [ 4, 3, 243, 3, 4, 3888 ], [ fail, 3, 243, 3, 5, 4860 ], [ fail, 3, 243, 3, 5, 5346 ], [ 5, 3, 243, 3, 4, 3888 ], [ fail, 3, 243, 3, 5, 4860 ] ]
+|Z_2(S)| = 9; R = C_S(Z_2(S)): true
+normal subgroups of order 3^8: 13
+normal subgroups of order 3^7: 13
+  extraspecial: [ [ 3 ] ]
+normal subgroups of order 3^6: 13
+normal special subgroups of order 3^6 with |Phi| = 27: 3
+C_S(Z(U_i)/Z(S)) are the A_i: [ 1, 2, 3 ]
+elementary abelian normal of order 3^6: 0
+normal elementary abelian of order 3^5: 1; W0*these = Q: [ true ]
+W0 <= Q: true; C_S(l5) = l5: [ true ]

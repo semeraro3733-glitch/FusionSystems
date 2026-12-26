@@ -1,0 +1,27 @@
+q425:
+  Stage 1a: 333157 groups, units {'helper': 94, 'file': 18}, units without result [], groups without result 0, survive 27190
+  Stage 1b: 27190 of 27190 survivors have a result ({'line': 2599, 'helper': 22934, 'inferred': 1657}), missing 0 []; survive 2914
+  Stage 2: 2914 of 2914 have a result ({'S': 1073, 'log': 1841}), missing 0 [], INCOMPLETE {}; systems 0 on 0 groups
+q469:
+  Stage 1a: 1318 groups, units {'file': 3}, units without result [], groups without result 0, survive 1318
+  Stage 1b: 1318 of 1318 survivors have a result ({'line': 1048, 'inferred': 270}), missing 0 []; survive 270
+  Stage 2: 270 of 270 have a result ({'log': 270}), missing 0 [], INCOMPLETE {}; systems 0 on 0 groups
+q453:
+  Stage 1a: 11293 groups, units {'file': 23}, units without result [], groups without result 0, survive 7670
+  Stage 1b: 7670 of 7670 survivors have a result ({'helper': 4096, 'line': 3229, 'inferred': 345}), missing 0 []; survive 513
+  Stage 2: 513 of 513 have a result ({'log': 345, 'S': 168}), missing 0 [], INCOMPLETE {}; systems 0 on 0 groups
+q440:
+  Stage 1a: 3084 groups, units {'file': 7}, units without result [], groups without result 0, survive 493
+  Stage 1b: 493 of 493 survivors have a result ({'line': 493}), missing 0 []; survive 0
+  Stage 2: 0 of 0 have a result ({}), missing 0 [], INCOMPLETE {}; systems 0 on 0 groups
+p9, r4c3 parents: 155 units, 136 parents
+  Stage 1a: 105154 groups, units {'file': 23, 'helper': 132}, units without result [], groups without result 0, survive 32494
+  Stage 1b: 32494 of 32494 survivors have a result ({'line': 3236, 'helper': 29161, 'inferred': 97}), missing 0 []; survive 13970
+  Stage 2: 13970 of 13970 have a result ({'S': 13674, 'log': 296}), missing 0 [], INCOMPLETE {}; systems 27 on 21 groups
+p3, r4c3 parents: 373 units, 373 parents, 1881 groups
+  Stage 1a: 1881 groups, units {'file': 372, 'helper': 1}, units without result [], groups without result 0, survive 321
+  Stage 1b: 321 of 321 survivors have a result ({'line': 315, 'helper': 6}), missing 0 []; survive 0
+  Stage 2: 0 of 0 have a result ({}), missing 0 [], INCOMPLETE {}; systems 0 on 0 groups
+r4c3 groups with fusion systems: 27 systems on 21 groups [('p9', 86064), ('p9', 86070), ('p9', 86074), ('p9', 86076), ('p9', 86078), ('p9', 86079), ('p9', 86235), ('p9', 86247), ('p9', 86250), ('p9', 86252), ('p9', 86254), ('p9', 86256), ('p9', 86257), ('p9', 86258), ('p9', 86259), ('p9', 86644), ('p9', 86654), ('p9', 86657), ('p9', 86658), ('p9', 86660), ('p9', 86661)]
+p3 manifest vs residual files of the r4c3 parents: differences [] | manifest parents outside list []
+c3gen: 281 r4c3 parents of order 3^7, groups with COUNT OK 68652567 problems []
