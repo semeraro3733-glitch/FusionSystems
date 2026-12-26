@@ -75,3 +75,15 @@ chunk was left to finish.  The 3048 indices then left (in the order of `data/sta
   explicit list of indices; nice 19, oom_score_adj 1000), output `p9_stage1b_redo.txt` as before;
 * the other 2048 (`p9_list_c.txt`, sha256-16 01fdd0692062309a, indices 6833 to 127983) run at helper C with the same
   script, in its own output file.  Its lines are added to `p9_stage1b_redo.txt` when both shares are done.
+
+## q425 at helpers B and C (26 December 2026, 02:40 UTC)
+
+The chain that would have started q425 here after q453 was stopped at 02:40 UTC (q453 then had 2680 of its 3229
+lines).  The 2599 q425 reject indices (in the order of `data/stage1b/q425_lost15dec.txt`) are split between helpers B
+and C, which each have a free core; both run `run_redo1b_list.sh` with their own output file:
+* `q425_list_b.txt`: the first 1300 (301265 to 312860), sha256-16 662e6de99743f21e;
+* `q425_list_c.txt`: the other 1299 (312861 to 323375), sha256-16 ed89b2c88a859782.
+Their outputs are joined here into `q425_stage1b_redo.txt`.
+
+The sha256-16 of `run_redo1b_list.sh` given to helper C at 02:29 UTC (e98cd518acfcca1e) was that of a draft.  The
+committed file, with the time in its first comment line corrected, is 7db04f558951dab8, and C runs that file.

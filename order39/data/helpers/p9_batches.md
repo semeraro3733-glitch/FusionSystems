@@ -537,3 +537,20 @@ These groups are Stage 1a survivors of units of this session, not of helper unit
     113 (helper C).  The chain that would have started m3 here after the seed-2 run was stopped.
 * 02:37 UTC: **p9.131054 has 0 systems** (final run here from helper B's t6e and the old parts;
   validation/borel_split/notes.md).
+* 02:20-02:40 UTC:
+  * Part a1 of p9.131057 (A) done at 02:20:09: 18, 21, 24, 27, 30, 33, all 0 systems.  Checkpoint 166 bytes,
+    `f2eec981644642e0`, in `wq6_hold/a_ckpt_131057_a1.txt`.
+  * Part a3 of p9.131057 (C) done at 02:26:16: 20, 23, 26, 29, 32, all 0 systems.  Setup 1870848 ms.  Checkpoint
+    148 bytes, `ac05cf32c837433e`, in `wq6_hold/c_ckpt_131057_a3.txt`.  Key file 5ee8a3a6c71bb45c.
+  * p9.131057 joined (A's 1-17, a1, a2, a3): 34 of 34, 0 systems, `validation/wquot6/p9_131057/joined.txt`
+    (`39733469a4826970`).  Its final run (`final_x.sh`, MEM 4g, small_complements.g and wquot6.g) started here at
+    02:40:25.
+  * Helper C stopped k1 and k2 of p9.128146 at 02:22:52.
+    * k1: `wq6_hold/c_ckpt_128146_k1.txt`, `ae8223cc2cf4cd42`, B 21.
+    * k2: `c_ckpt_128146_k2.txt`, `360f18bcbea1010a`, B 22, 26 and 30.
+    * Both all 0 systems; their key file is 4c80ed4c85a12800, as for k4 here.
+    * At A, k1b and k2b have "#PART H 67 609069" (02:25:40 and 02:25:30).
+  * Helper B's whole run of p9.131055 stopped right after E 59 (TERM at 02:33:38).
+    * Checkpoint 1398 bytes, `dce4ba41aead37fa`, in `wq6_hold/b_ckpt_131055_main1to59.txt`: E 1-59, 0 systems.
+    * Borel 55 took 1493 s.
+    * Parts m3a (A, 02:36:35) and m3b (C, 02:34:35) have "#PART H 118 2026498".
