@@ -88,3 +88,10 @@
 02:04:55 #FINAL p9.131054 51980740647770179884340358332023552
 02:05:16 #I  3 Aut(S)-classes and 5 S-classes of proto-essential subgroups (7401 ms)
 02:05:16 #I  3 Aut(S)-classes of proto-essential subgroups of orders [ 6561, 2187, 729 ] (8568 ms)
+02:19:38 #I  outdata_smaller.g: Out(P) through a representation of degree 3240 instead of 6552 (|Out(P)| = 23803114844160)
+02:21:05 #I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(4,3) (layer_matrix.g, without Out(P)/O_3)
+02:22:10 #I  small_complements.g: 1 classes of complements of C (order 81) in N (order 9720) through 720 of the 77760 points (852 ms)
+02:22:12 #I  FS39_FlagClosures: |Out(P)| = 23803114844160, |O_3| = 43046721, layers of dimensions [ 2, 4 ], |Out(P)/O_3| = 552960: 3 closures of Out(P)/O_3 of orders [ 3, 24, 120 ], 3 closures of Out(P) (44669 ms)
+02:22:13 #I  proto-essential of order 6561: 3 classes of automizer candidates (696958 ms)
+02:23:14 #I  E = 3^7 normal with Aut_S(E) = 3^2, ranks <= 3, dim C_E(T) = 4, |Aut(S)|_3' a power of 2: 467 automizer candidates through the invariant lines in C_E(T) and M11 x Q (e7gen.g, 21140 ms)
+02:24:22 #I  proto-essential of order 2187: 467 classes of automizer candidates (774625 ms)
