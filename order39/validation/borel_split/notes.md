@@ -512,3 +512,27 @@ from 03:52:09 to 03:54:31 UTC (code 103953559280657325663364120740112129).
 * The checkpoint in logs/ is the joined file, unchanged.
 
 With this, p9.131056 is the last open p9 group.
+
+## p9.131056: final run started early (26 December 2026, 05:09 UTC)
+
+Code 3068994950833956577073022335860921075456, header H 78 860394, part key files cc241260f1e7c6b0 (79 lines, 2377
+bytes; the same at helpers A, B and C).
+
+* The whole run here (`run_whole.sh`, from 00:48 UTC, MEM 4g) had Borel subgroups 1-31 in its checkpoint, all 0 systems,
+  when it was stopped at 05:09:39 (PID checked).  Its checkpoint is kept as
+  `validation/wquot6/p9_131056/whole_ckpt_1to31.txt` (`6a8cbadd6aaf3a20`); its #WQ6 counters were not printed.
+* Helper B's parts n2 (17, 22, ..., 77) and n3 (18, 23, ..., 78) ended at 05:04:12 and 05:07:04, 13 Borel subgroups each,
+  0 systems (`data/helpers/wq6_hold/b_ckpt_131056_partn2.txt`, `61ba47d09640b4c2`; `..._partn3.txt`, `96253de7089b4cc3`;
+  #WQ6: n2 calls 7460, listed 938, kept 1360, skipped 6522, step 1 not usable in 24 of 24; n3 calls 7762, listed 819,
+  kept 1107, skipped 6943, step 1 not usable in 25 of 25).
+* First joined checkpoint `validation/wquot6/p9_131056/joined.txt` (`d1698b719a98102a`, 51 of 78 blocks, 0 systems):
+  the whole run and n2, n3; the 6 Borel subgroups in two of them have the same result.  Missing: 34-36, 39-41, 44-46,
+  49-51, 54-56, 59-61, 64-66, 69-71, 74-76, all in helper A's part n1 (16, 21, ..., 76) and helper C's parts n4
+  (19, 24, ..., 74) and n5 (20, 25, ..., 75).
+* `final_x.sh` (EXTRA small_complements.g and wquot6.g, MEM 4g) started at 05:09:50 from this file.  The run reads
+  its checkpoint only after the setup (scripts/stage2.g, line 416; about 90 min here), so the checkpoint in logs/ is
+  replaced by the complete joined file (n1, n4, n5 added, with merge_ckpt.py --keys) as soon as it exists, before the
+  setup ends.  The log line "# 78 Borel subgroups, m of them in the checkpoint" shows how many were used; Borel
+  subgroups not in the file at that time are computed by the final run itself.
+* The parts t1, t2, t3 here and m1-m3 at helper A run on as insurance.
+
