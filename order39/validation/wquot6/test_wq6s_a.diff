@@ -1,0 +1,74 @@
+--- test_wq6m.g	2026-12-25 22:55:47.165927360 +0000
++++ test_wq6s_a.g	2026-12-26 05:00:26.350410693 +0000
+@@ -1,4 +1,6 @@
+-# test_wq6m.g (helper B, 25 December 2026): direct comparison of the functions of wquot5.g and wquot6.g on groups with
++# test_wq6s_a.g (helper B, 26 December 2026, 05:00 UTC): test_wq6m.g with an order-insensitive comparison (an Error only if
++# the lengths differ or a candidate of one list equals none of the other; differences of the order alone are counted, #O)
++# from test_wq6m.g (helper B, 25 December 2026): direct comparison of the functions of wquot5.g and wquot6.g on groups with
+ # recorded systems. FS_BorelCompatibleCandidates is replaced by a function that returns the result of wquot6.g's function
+ # and, for every call with a plain list of at most T6_MAXC candidates, compares the complete results of both functions
+ # (a) for the arguments of the call, if maxenough = false; (b) for the same class with maxenough := false (the mode that
+@@ -13,14 +15,16 @@
+ Read( "/tmp/claude-0/s/489159596238/scratchpad/slow/patch/wquot6.g" );
+ if not IsBound( T6_MAXC ) then T6_MAXC := 100; fi;
+ T6_IN := false;
+-T6 := rec( calls := 0, own := 0, ownnonempty := 0, forced := 0, nonempty := 0, cands := 0, big := 0, msold := 0, msnew := 0 );
++T6 := rec( calls := 0, own := 0, ownnonempty := 0, forced := 0, nonempty := 0, cands := 0, big := 0, msold := 0, msnew := 0, orderonly := 0 );
+ T6_Compare := function( args )
+     local t, a, b;
+     t := Runtime(); a := CallFuncList( FS39_WQ6_BorelCompatibleCandidates, args ); T6.msnew := T6.msnew + Runtime() - t;
+     t := Runtime(); b := CallFuncList( FS39_WQ5_BorelCompatibleCandidates, args ); T6.msold := T6.msold + Runtime() - t;
+-    if Length( a ) <> Length( b ) or ForAny( [ 1 .. Length( a ) ], i -> a[i] <> b[i] ) then
+-        Error( "test_wq6m.g: the results of wquot5.g and wquot6.g differ" );
++    # test_wq6s.g: the same candidates, in any order; a difference of the order alone is counted
++    if Length( a ) <> Length( b ) or ForAny( a, x -> not ForAny( b, y -> y = x ) ) or ForAny( b, x -> not ForAny( a, y -> y = x ) ) then
++        Error( "test_wq6s.g: the results of wquot5.g and wquot6.g differ as sets" );
+     fi;
++    if ForAny( [ 1 .. Length( a ) ], i -> a[i] <> b[i] ) then T6.orderonly := T6.orderonly + 1; fi;
+     return Length( a );
+ end;
+ T6_Function := function( arg )
+@@ -47,38 +51,18 @@
+ MakeReadWriteGlobal( "FS_BorelCompatibleCandidates" );
+ FS_BorelCompatibleCandidates := T6_Function;
+ MakeReadOnlyGlobal( "FS_BorelCompatibleCandidates" );
+-CODES := [ [ "r2c8.3", 59495143631109732420191909427774566669542327833709658968065867646 ],
+-           [ "p9.86644", 453686015299114477544340014728458390284517183417193976704680596782746915715840 ],
+-           [ "p9.86660", 878729132038869802882240153381379881045894328438228520106195300460151256264348687809286 ],
+-           [ "p9.89817", 7802426674112859066156343481581682579584707974531840 ],
+-           [ "r3c4.124374", 26786984046675549817127557133730070943631723090530747057866296000047078268601253657 ],
+-           [ "r3c4.116444", 26786983954486368319606936568217225296624744899284110052760252910017800918311780121 ],
+-           [ "known.3", 1981659270494882747045198593995360383660639263744 ],
+-           [ "r4c5.23638", 118993309928180482235313307562496738361194636074345094070221040466 ],
+-           [ "r4c5.23620", 6045486456788514310610563967027134808731250740018592102902610 ],
+-           [ "r4c5.23622", 6045486456788514310610563967027134808731250740036184288947026 ],
+-           [ "r4c5.23640", 118993309928180482235313307562496738361194636074345111662407084882 ],
+-           [ "p9.118625", 51975462881868402174190279190520576 ],
+-           [ "p9.118932", 103953562634430567056415357686907649 ],
+-           [ "r4c4.6981759", 307236173374053286183455568607467609080712945651454982934 ],
+-           [ "r4c5.23618", 6045486456788514310610563967027134808731250740000999916858194 ],
+-           [ "known.1", 2680320250790666611749545326315553452331464556900593115186794432941718258713497374948116304601379584 ],
+-           [ "r3c5.61011", 1340262257028439286334012431227328878290202278332515363402403222492706405566232866809584316210640642 ],
+-           [ "r4c4.6984357", 307236173374053286183455568607467609081751746645191703318 ],
+-           [ "r4c4.6980491", 15609214722047111018821092750468303057778435004971794 ],
+-           [ "p9.118929", 51980743867406129000657924529980161 ],
+-           [ "known.2", 51098906441460295411706854096431038764516419077724344360162587498691660137907094807343183707593618063917003509510 ],
+-           [ "r3c5.39817", 1170923915758537894759335648479410202059849192015256542663491663591168 ],
+-           [ "r3c5.115488", 7802030390538360564214224574622300538858835198113103 ] ];
++CODES := [ [ "r4c4.6984357", 307236173374053286183455568607467609081751746645191703318 ],
++           [ "r4c4.6980491", 15609214722047111018821092750468303057778435004971794 ] ];
+ for c in CODES do
+     S := PcGroupCode( c[2], 3^9 );
+     FS39_SEED := 1;
+     s6 := ShallowCopy( FS39_WQ6_STATS ); sm := ShallowCopy( T6 );
+     t := Runtime();
+-    res := FS39_Stage2( S, c[1], Concatenation( "/tmp/claude-0/s/489159596238/scratchpad/slow/wq6m/stage2_", c[1], ".log" ),
+-                        Concatenation( "/tmp/claude-0/s/489159596238/scratchpad/slow/wq6m/stage2_", c[1], "_ckpt.txt" ) );
++    res := FS39_Stage2( S, c[1], Concatenation( "/tmp/claude-0/s/489159596238/scratchpad/slow/wq6s_a/stage2_", c[1], ".log" ),
++                        Concatenation( "/tmp/claude-0/s/489159596238/scratchpad/slow/wq6s_a/stage2_", c[1], "_ckpt.txt" ) );
+     Print( "#P ", c[1], ": ", Length( res.descriptions ), " systems, incomplete ", res.incomplete, ", ", Runtime() - t, " ms\n" );
+     Print( "#M ", c[1], ": ", T6.calls - sm.calls, " calls with a list, ", T6.big - sm.big, " of them above T6_MAXC; own calls with maxenough = false compared ", T6.own - sm.own, " (", T6.ownnonempty - sm.ownnonempty, " with candidates); calls with maxenough := false compared ", T6.forced - sm.forced, ", with candidates ", T6.nonempty - sm.nonempty, " (", T6.cands - sm.cands, " candidates), all equal; ms wquot5.g ", T6.msold - sm.msold, ", wquot6.g ", T6.msnew - sm.msnew, "\n" );
++    Print( "#O ", c[1], ": ", T6.own - sm.own + T6.forced - sm.forced, " comparisons (own ", T6.own - sm.own, ", forced ", T6.forced - sm.forced, "), all equal as sets, ", T6.orderonly - sm.orderonly, " of them only in another order\n" );
+     Print( "#W6 ", c[1], ": step 1: ", FS39_WQ6_STATS.core - s6.core, " calls (not usable in ", FS39_WQ6_STATS.corefail - s6.corefail, "), candidates tested ", FS39_WQ6_STATS.coretests - s6.coretests, ", skipped ", FS39_WQ6_STATS.coreskipped - s6.coreskipped, "; step 2: candidates ", FS39_WQ6_STATS.calls - s6.calls, ", with subgroups ", FS39_WQ6_STATS.listed - s6.listed, " (", FS39_WQ6_STATS.kept - s6.kept, " subgroups), skipped ", FS39_WQ6_STATS.skipped - s6.skipped, ", fallback ", FS39_WQ6_STATS.fallback - s6.fallback, "\n" );
+     l := Chomp( StringFile( FS39_Path( Concatenation( "logs/stage2_", c[1], "_result.log" ) ) ) );
+     pos := Positions( l, ';' );
