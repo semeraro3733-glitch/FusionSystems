@@ -50,6 +50,16 @@ pattern32.g, 0 otherwise); in `data/stage1b/q440.txt` (sha256-16 b6271c5ca5ea1ee
 session restarted at about 15:31 UTC; run_all.sh was started again at 15:32 UTC (with nice 19 and oom_score_adj
 1000 set by hand on its processes) and resumed q440 at line 469.  q469 from 15:33:19 UTC.
 
+## q469 and q9302 (25 December 2026, 15:33-20:18 UTC; checked 26 December, 01:34 UTC)
+
+* **q469** finished at 19:03:31 UTC: 1048 lines, all reject, for exactly the 1048 groups inferred as rejected.  All
+  1048 are rejected by R6 ([S, O^3(Aut(S))] and the proto-essential subgroups do not generate S).
+* **q9302** finished at 20:18:31 UTC: 790 lines, all reject, for exactly the 790 groups inferred as rejected.  571 are
+  rejected by e34.g, 207 by pattern32.g and 12 by FS_CharacteristicSubgroupTest.
+* The lines were copied to `data/stage1b/q469.txt` (sha256-16 0d693e4bb5069222) and `data/stage1b/q9302.txt`
+  (3caec41843bfe333) on 26 December at 01:34 UTC.  The output of `scripts/progress.py` is the same before and after
+  the copy, apart from its time line.
+
 ## Two runners at once (26 December 2026, 01:11 UTC)
 
 `run_all.sh` was stopped at 01:11 UTC during q453 (1698 of its 3229 lines done; the q453 runner itself continues).
