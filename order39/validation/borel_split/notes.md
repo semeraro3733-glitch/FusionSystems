@@ -555,6 +555,12 @@ bytes; the same at helpers A, B and C).
   parts have the same result in both.  Put in place of the final run's checkpoint at 05:29 UTC (no line "... in the
   checkpoint" in the log yet).  Missing: 35, 40, 45, 50, 55, 60, 75 (helper C's part n5; 40 and 45 also in t3, 75 in t1,
   50, 55, 60 and 75 in helper A's parts m1-m3).
+* Helper A's part m2 (47, 50, 53, 56, 59, 72, 75, 78) ended at 05:29:20, 0 systems
+  (`data/helpers/wq6_hold/a_ckpt_131056_partm2.txt`, `a79ecc151e3347bf`; #WQ6 calls 3720, listed 420, kept 642, skipped
+  3300, step 1 not usable in 12 of 12).  Fifth joined checkpoint (`b922a2c967670547`, 73 of 78 blocks, 0 systems; m2
+  adds 50 and 75, its other six Borel subgroups have the same result as before), put in place of the final run's
+  checkpoint at 05:31 UTC (no line "... in the checkpoint" in the log yet).  Missing: 35, 40, 45, 55, 60 (all in helper
+  C's part n5; 40 and 45 also in t3, 55 in helper A's part m1, 60 in m3).
 * The final run re-creates logs/stage2_p9.131056.log, so the per-Borel lines of the whole run are not in it; their times
   are in the B lines of `whole_ckpt_1to31.txt`.
 
