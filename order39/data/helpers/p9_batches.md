@@ -535,3 +535,5 @@ These groups are Stage 1a survivors of units of this session, not of helper unit
     is asked to stop them.  The missing 57, 61, 65 and 58, 62, 66 run at helper A as k1b and k2b.
   * Part m3 of p9.131055 is split in two: m3a = 62, 68, ..., 116 (helper A, when a1 ends) and m3b = 65, 71, ...,
     113 (helper C).  The chain that would have started m3 here after the seed-2 run was stopped.
+* 02:37 UTC: **p9.131054 has 0 systems** (final run here from helper B's t6e and the old parts;
+  validation/borel_split/notes.md).

@@ -454,3 +454,19 @@ sha256-16 `294aa3cfd4ad66cd`.  `final.sh p9 42162 ... p9_42162/joined.txt 294aa3
 01:10:32 to 01:20:54 UTC.  The log line is "# 149 Borel subgroups, 149 of them in the checkpoint (setup 516463 ms)", so
 no Borel subgroup was computed again.  Result: `p9.42162;0;148415535;` (sha256-16 `72ee3b478ff1277c`), complete, 0
 systems.  The checkpoint in `logs/` is the joined file (same sha256-16).
+
+## p9.131054: final run, 0 systems (26 December 2026, 02:37 UTC)
+
+* Joined checkpoint (`validation/wquot6/p9_131054/joined.txt`, sha256-16 b810b4a59813d121): helper B's whole run t6e
+  with wquot6.g (1815 of the 1816 Borel subgroups; `data/helpers/wq6_hold/b_t6e_ckpt_131054.txt`) and the old parts
+  e1-e7 (202 blocks, all also in t6e with the same result).  merge_ckpt.py checked the key files of e1, e5 and e6.
+* Final run here (`final_x.sh`, -o 7g; read in the order run_part.g, e7hook.g, small_complements.g, wquot6.g,
+  final.g, as in t6e), 02:04:50-02:34:08 UTC:
+  * the log has "# 1816 Borel subgroups, 1815 of them in the checkpoint (setup 817895 ms)";
+  * Borel 1816 (|Out_F(S)| = 512, 4 B-classes of proto-essential subgroups of orders 6561, 2187, 729, 729):
+    "a subgroup of order 9 is normal in every system with these candidates: Borel skipped", 0 systems (340134 ms);
+  * result `p9.131054;0;11544463;` (sha256-16 77bc575342a0b6a0); the log ends with "# 0 fusion systems
+    (11544463 ms); systems rejected only by the complete saturation test in this run: 0" and DONE;
+  * the checkpoint in logs/ has all 1816 blocks (sha256-16 ba37545d3c20551a).
+* t6e had stopped at its -o 6g limit in Borel 1816.  Here the process reached 6.72 GB at the start of that Borel
+  (02:33 UTC) and stayed under the 7g limit.
