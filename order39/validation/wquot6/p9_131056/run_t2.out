@@ -116,3 +116,21 @@
 05:31:08 #I  Borel with |Out_F(S)| = 16: 3 B-classes of proto-essential subgroups of orders [ 6561, 729, 729 ]
 05:33:12 # hypbound2.g, Borel subgroup with |Out_F(S)| = 32: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 32, 2, 2, 6561 ], [ 729, "not maxenough" ], [ 729, "not maxenough" ], [ 729, "not maxenough" ] ], |[S, K]| = 19683; H of order 19683 of 19683 (2030 ms)
 05:33:12 #I  Borel with |Out_F(S)| = 32: 3 B-classes of proto-essential subgroups of orders [ 6561, 729, 729 ]
+05:35:44 #PART p9.131056 part t2: 0 systems in its Borel subgroups, incomplete false, 6463798 ms (this run 6463799 ms)
+05:35:44 #S p9.131056: |Z(S)| = 27, exponent 9, class 3, rank 5, S/S' [ 3, 3, 3, 3, 3 ]
+05:35:44 #PART DONE
+05:35:44 #WQ6 rec(
+05:35:44 calls := 5581,
+05:35:44 checked := 0,
+05:35:44 core := 18,
+05:35:44 corechecked := 0,
+05:35:44 corefail := 18,
+05:35:44 coreskipped := 0,
+05:35:44 coretests := 0,
+05:35:44 fallback := 0,
+05:35:44 kept := 548,
+05:35:44 listed := 334,
+05:35:44 ms := 833358,
+05:35:44 orbits := 15,
+05:35:44 skipped := 5247 )
+05:35:44 launch_part.sh: GAP ended
