@@ -1,6 +1,18 @@
-# `validation/q425_trivial_borel/wquot6.g` (helper B, 25 December 2026): under validation
+# `validation/q425_trivial_borel/wquot6.g` (helper B, 25 December 2026): accepted
 
-**Status (04:49 UTC, 26 Dec): acceptance suspended.**  Helper B's test_wq6m.g stopped at 04:44 UTC with "the results
+**Status (06:50 UTC, 26 Dec): accepted again.**  The difference which suspended the acceptance at 04:49 is one of
+order only: the order of the candidates changes between two calls of wquot5.g itself (updates of 04:57 and 05:01
+below).  With the order-insensitive test (test_wq6s.g, and wq6s_wrapper.g for the parts), which also compares every
+call with maxenough forced to false, wquot5.g and wquot6.g returned the same candidates as sets in every call:
+r3c5.61011 (63 comparisons; with FS39_WQ6_CHECK = 10^9 also 98 of 98 step-1 skips and 119 of 119 step-2 lists
+checked against wquot5.g), r4c4.6980491 (404) and r4c4.6984357 (300, in 4 parts); p9.118929 has no call to compare;
+r3c5.115488, r3c5.39817, known.2 and the first 16 groups of test_wq6m.g agreed even position by position.  The runs
+found the recorded systems (3, 45, 52, 75, 4, 6, 6), and for r4c4.6984357 the stored systems are the same: the same
+Aut_F(S) generators and essential subgroups, and the same subgroups Aut_F(E), whose generators differ in 67 of 196
+cases (update of 06:50).  So the results computed with wquot6.g stand, among them helper B's whole runs of p9.131054,
+p9.131075 and p9.131080, helper A's p9.131077 and the parts of p9.131056.
+
+Earlier status (04:49 UTC, 26 Dec): acceptance suspended.  Helper B's test_wq6m.g stopped at 04:44 UTC with "the results
 of wquot5.g and wquot6.g differ" in r3c5.61011, the 17th of its 23 groups (groups 1-16 equal; Borel subgroups 1-14 of
 the 16 of r3c5.61011 done).  The message does not say whether the difference is in a call of the run itself or in the
 same class with maxenough forced to false, nor whether only the representatives differ.  In B's 14-group test with
@@ -93,6 +105,16 @@ candidates in r3c5.61011); it does not touch the comparison of wquot5.g and wquo
 sets in all 300 calls.  B checks in GAP whether each of the 67 pairs generates the same subgroup of Aut(E) (and if
 not, matches the systems by IsomorphismFusionSystems as in validation/p3_20218/compare_seed2.g); the acceptance waits
 for this check.
+
+Update (06:50 UTC, 26 Dec): helper B's GAP check of the 67 pairs (`validation/wquot6/cmp_auts2_6984357.g`, 5479 bytes,
+`e3cb3a6e7c1bd3fd`, reviewed here; S from the code of r4c4.6984357, the same as in data/stage1a/r4c4/u2329_codes.txt;
+the D: records rebuilt as FS39_SystemFromData does, with checked homomorphisms, each tested to be bijective; equal
+subgroups = equal orders and every generator of one in the other): all 67 pairs generate the same subgroup of Aut(E),
+none differs, none fails to be a list of automorphisms; the Aut_F(S) generators and the generators of the essential
+subgroups agree in all 52 systems.  Borel 52: 24 pairs (12 with |E| = 729, |Aut_F(E)| = 2592; 12 with |E| = 2187,
+|Aut_F(E)| = 11664); Borel 57: 3 pairs (|E| = 729, 2592); Borel 67: 40 pairs (16 with |E| = 729, 5184; 16 with |E| =
+2187, 23328; 8 with |E| = 2187, 46656).  So the four parts give exactly the stored systems; only the generators chosen
+for some Aut_F(E) differ.  The acceptance is restored (status at the top).
 
 Earlier status (23:50 UTC, 25 Dec): accepted for the open p9 groups (reviewed here; all checks below agree).  Helper B's
 comparison runs on groups with recorded systems (test_wq6m.g and 14 further groups) continue; a difference there
