@@ -616,3 +616,19 @@ These groups are Stage 1a survivors of units of this session, not of helper unit
     run here has E 1-18 (Borel 11: 1540192 ms, Borel 17: 135756 ms); Borel 19 since about 03:31.
   * Stage 1b redo: B's q425 share b finished (1300 lines, all rejects, 869945efaa444e2a,
     `validation/lost15dec/q425_stage1b_redo_b.txt`).  C's p9 share c had 1358 of 2048 lines at 03:31 (all rejects).
+
+### 26 December, 06:38 UTC: p9.131056 has 0 systems; no p9 group is left open
+
+* **p9.131056: 0 systems, complete.**  The final run here (final_x.sh, PID 23674, from 05:09:50) ended its setup at
+  06:38:01 and read the joined checkpoint (`validation/wquot6/p9_131056/joined.txt` = `logs/stage2_p9.131056_ckpt.txt`,
+  78 blocks, `5ae91f5aaee407d6`): "# 78 Borel subgroups, 78 of them in the checkpoint (setup 5273585 ms)", "# 0 fusion
+  systems (17580597 ms); systems rejected only by the complete saturation test in this run: 0".
+  * Result line `p9.131056;0;17580597;` (`logs/stage2_p9.131056_result.log`, `71d7302a0912e9fc`); log
+    `7582584c1391edaf`; output `validation/wquot6/p9_131056/run_final.out` (`363909c17d8443e2`).
+  * The 78 Borel subgroups came from the whole run here (1-31), helper A's parts n1, m1-m3, helper B's n2, n3, helper
+    C's n4, n5 and the parts t1-t3 here; 59 of them (16-31, 36-78) were computed at least twice with the same result
+    (`validation/borel_split/notes.md`).
+  * The parts used wquot6.g; its acceptance (suspended from 04:49 to the end of helper B's order-insensitive test)
+    is recorded in `validation/wquot6/notes.md`.
+* With this, every p9 group (the residual of the r5c3 parents of order 3^7 through c3gen) has a complete Stage 2
+  result.
