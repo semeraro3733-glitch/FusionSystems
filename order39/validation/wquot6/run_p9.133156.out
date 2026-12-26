@@ -88,3 +88,34 @@
 00:45:57 #FINAL p9.133156 1188991524590622414893591473818215805886074988289
 00:46:30 #I  3 Aut(S)-classes and 5 S-classes of proto-essential subgroups (6906 ms)
 00:46:30 #I  3 Aut(S)-classes of proto-essential subgroups of orders [ 6561, 729, 729 ] (7855 ms)
+00:56:00 #I  outdata_smaller.g: Out(P) through a representation of degree 3240 instead of 6552 (|Out(P)| = 23803114844160)
+00:56:09 #I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(4,3) (layer_matrix.g, without Out(P)/O_3)
+00:56:35 #I  small_complements.g: 1 classes of complements of C (order 81) in N (order 9720) through 3321 of the 13122 points (3642 ms)
+00:56:36 #I  FS39_FlagClosures: |Out(P)| = 23803114844160, |O_3| = 43046721, layers of dimensions [ 2, 4 ], |Out(P)/O_3| = 552960: 3 closures of Out(P)/O_3 of orders [ 3, 24, 120 ], 1 closures of Out(P) (13059 ms)
+00:56:36 #I  proto-essential of order 6561: 1 classes of automizer candidates (341645 ms)
+00:57:13 #I  proto-essential of order 729: 311 classes of automizer candidates (360062 ms)
+00:57:13 #I  proto-essential of order 729: 0 classes of automizer candidates (360138 ms)
+00:57:15 #I  5 Borel subgroups, |Out_F(S)| in [ 1, 2, 2, 2, 4 ] (361544 ms)
+01:03:16 # hypbound2.g, Borel subgroup with |Out_F(S)| = 1: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 1, 1, 1, 1 ], [ 729, "not maxenough" ], [ 729, "not maxenough" ], [ 729, "not maxenough" ] ], |[S, K]| = 1; H of order 6561 of 19683 (266454 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+01:03:16 # hypbound2.g, Borel subgroup with |Out_F(S)| = 2: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 2, 1, 1, 1 ], [ 729, "not maxenough" ], [ 729, "not maxenough" ], [ 729, "not maxenough" ] ], |[S, K]| = 6561; H of order 19683 of 19683 (6 ms)
+01:03:16 #I  Borel with |Out_F(S)| = 2: 3 B-classes of proto-essential subgroups of orders [ 6561, 729, 729 ]
+01:09:11 # hypbound2.g, Borel subgroup with |Out_F(S)| = 2: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 2, 1, 1, 1 ], [ 729, "not maxenough" ], [ 729, "not maxenough" ], [ 729, "not maxenough" ] ], |[S, K]| = 2187; H of order 19683 of 19683 (19 ms)
+01:09:11 #I  Borel with |Out_F(S)| = 2: 3 B-classes of proto-essential subgroups of orders [ 6561, 729, 729 ]
+01:09:11 # hypbound2.g, Borel subgroup with |Out_F(S)| = 2: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 2, 1, 1, 1 ], [ 729, "not maxenough" ], [ 729, "not maxenough" ], [ 729, "not maxenough" ] ], |[S, K]| = 3; H of order 6561 of 19683 (6 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+01:09:11 # hypbound2.g, Borel subgroup with |Out_F(S)| = 4: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 4, 1, 1, 1 ], [ 729, "not maxenough" ], [ 729, "not maxenough" ], [ 729, "not maxenough" ] ], |[S, K]| = 6561; H of order 19683 of 19683 (13 ms)
+01:09:11 #I  Borel with |Out_F(S)| = 4: 3 B-classes of proto-essential subgroups of orders [ 6561, 729, 729 ]
+01:09:12 #WQ6 rec(
+01:09:12 calls := 0,
+01:09:12 checked := 0,
+01:09:12 core := 0,
+01:09:12 corechecked := 0,
+01:09:12 corefail := 0,
+01:09:12 coreskipped := 0,
+01:09:12 coretests := 0,
+01:09:12 fallback := 0,
+01:09:12 kept := 0,
+01:09:12 listed := 0,
+01:09:12 ms := 0,
+01:09:12 orbits := 0,
+01:09:12 skipped := 0 )
+01:09:12 run_whole.sh: GAP ended; result log: p9.133156;0;918040;

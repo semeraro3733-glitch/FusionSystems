@@ -428,3 +428,30 @@ These groups are Stage 1a survivors of units of this session, not of helper unit
     validation/wquot6).
   * e1's and e6's cores run p9.133155 and p9.133292 with validation/wquot6/run_whole.sh.
   * The chain that would have started part v1 of p9.131075 after u1 was stopped at 23:48.
+
+### 26 December, 00:00-01:15 UTC: 13 more groups with 0 systems; the old parts are stopped
+
+* Results (all complete, 0 systems):
+  * Here, with `validation/wquot6/run_whole.sh` (`wquot6.g` and `small_complements.g`): p9.133155, p9.133292,
+    p9.133293, p9.133312, p9.133314, p9.133316, p9.133366, p9.133291 and p9.133156.  Final runs here (joined
+    checkpoints, `final_x.sh`): p9.131075 (746 of 746 in the checkpoint) and p9.131080 (238 of 238).
+  * Helper C: **p9.131078** (`p9.131078;0;12237168;`, `b547206e4c0d5d54`; old runner; checkpoint 1650 bytes,
+    `bdf44307f7199a70`, `p9h_hold/c_ckpt_131078_0014.txt`) and **p9.132899** (`p9.132899;0;656657;`,
+    `3169f18786d7228b`; checkpoint `wq6_hold/c_ckpt_132899.txt`, `be7fde4a51df2fd3`).  Ingested from
+    `p9h_hold/c_results_0014.txt` and `p9h_hold/c_results_0036.txt`.
+* Groups run twice because messages crossed: p9.133291 (A and here), p9.133156, p9.133312 and p9.133316 (C and
+  here).  In each pair the two checkpoints have the same H, B and E lines apart from the times
+  (`wq6_hold/a_ckpt_133291.txt` `c766d21098385bf0`, `c_ckpt_133156.txt` `ecc1fb27a63d0749`, `c_ckpt_133312.txt`
+  `08f0f8efbf58fe09`, `c_ckpt_133316.txt` `4985a79a340d14d6`); the result logs are those of the runs here.
+* p9.131055: helper B's run (from 00:30:52 UTC) gives the result; the run started here at 01:03:19 was stopped in its
+  setup at 01:08:53 (no checkpoint).
+* Old parts, all stopped right after an E line, all blocks 0 systems (`wq6_hold/`):
+  * p9.131054: e2 (A, `a_ckpt_131054_e2.txt`, 40 blocks, `e536bf733456a010`), e3 (B, `b_ckpt_131054_e3.txt`, 36
+    blocks, `fd11e3585009e870`), e4 (C, `c_ckpt_131054_e4.txt`, 27 blocks, `516b88a51250f476`), e7 (A,
+    `a_ckpt_131054_e7.txt`, 16 blocks, `0de87fd0587d41a9`); e1, e5 and e6 here.
+  * p9.131080: u2 (A, `a_ckpt_131080_u2.txt`, 40 blocks, `057fceabe7cc8c07`) and u3 (A, `a_ckpt_131080_u3.txt`, 41
+    blocks, `98d31769c659b07b`); A checked all 81 B lines against B's whole run t6u: equal.
+* p9.42162: helper C's normal run stopped after E 90 (checkpoint 2296 bytes, `398d5e36df831fde`,
+  `wq6_hold/c_ckpt_42162_1to90.txt`; Borel subgroups 1-90, 0 systems).  Joined with the parts y1-y6:
+  `validation/borel_split/p9_42162/joined.txt` (149 of 149 blocks, 0 systems, `294aa3cfd4ad66cd`); final run here
+  from 01:10:32 UTC.

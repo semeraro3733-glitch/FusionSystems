@@ -444,3 +444,13 @@ of y6 at 21:16:48 UTC, by `chain_after.sh`, with launch_ec.sh.
   21:23:48 UTC in C's tree (7e37f81b plus the two files of c4831468); setup done at 21:37:49 UTC (830763 ms):
   "(11 already in its checkpoint)", 3/467/311, key file `6582fb2445ce64df` (byte-identical to the first run's),
   VmHWM 2076780 kB (before 5474956 kB).
+
+## p9.42162: final run, 0 systems (26 December 2026, 01:20 UTC)
+
+Helper C's normal run stopped after E 90 (Borel subgroups 1-90, 0 systems; checkpoint 2296 bytes, sha256-16
+`398d5e36df831fde`, `data/helpers/wq6_hold/c_ckpt_42162_1to90.txt`, header "H 149 3409703").  `merge_ckpt.py` joined it
+with the parts y1-y6 (key files of y1 and y6 equal, 149 keys) into `p9_42162/joined.txt`: 149 of 149 blocks, 0 systems,
+sha256-16 `294aa3cfd4ad66cd`.  `final.sh p9 42162 ... p9_42162/joined.txt 294aa3cfd4ad66cd` (MEM 3g) ran from
+01:10:32 to 01:20:54 UTC.  The log line is "# 149 Borel subgroups, 149 of them in the checkpoint (setup 516463 ms)", so
+no Borel subgroup was computed again.  Result: `p9.42162;0;148415535;` (sha256-16 `72ee3b478ff1277c`), complete, 0
+systems.  The checkpoint in `logs/` is the joined file (same sha256-16).

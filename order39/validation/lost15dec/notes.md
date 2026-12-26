@@ -49,3 +49,10 @@ Finished at 15:33:19 UTC: 493 lines, all reject, for exactly the 493 groups infe
 pattern32.g, 0 otherwise); in `data/stage1b/q440.txt` (sha256-16 b6271c5ca5ea1ee1).  The container of this
 session restarted at about 15:31 UTC; run_all.sh was started again at 15:32 UTC (with nice 19 and oom_score_adj
 1000 set by hand on its processes) and resumed q440 at line 469.  q469 from 15:33:19 UTC.
+
+## Two runners at once (26 December 2026, 01:11 UTC)
+
+`run_all.sh` was stopped at 01:11 UTC during q453 (1698 of its 3229 lines done; the q453 runner itself continues).
+From then on two families run at once, both with nice 19 and oom_score_adj 1000: p9 (`run_redo1b.sh p9`, from
+01:11:34 UTC) and, after q453, q425 (a shell loop that waits for the q453 runner to end).  The two runners write
+different output files, so they do not interfere.
