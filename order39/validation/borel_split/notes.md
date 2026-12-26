@@ -568,6 +568,16 @@ bytes; the same at helpers A, B and C).
   (`1da4f63408357438`, 75 of 78 blocks, 0 systems; m1 and m3 add 55 and 60, their other 13 Borel subgroups have the same
   result as before), put in place of the final run's checkpoint at 05:35 UTC (no line "... in the checkpoint" in the
   log yet).  Missing: 35, 40, 45 (helper C's part n5, which has 35 already; 40 and 45 also in t3).
+* Helper C's part n5 (20, 25, ..., 75) ended at 05:37:46, 12 Borel subgroups, 0 systems
+  (`data/helpers/wq6_hold/c_ckpt_131056_partn5.txt`, `f4640dd22e1c10f7`; #WQ6 calls 6839, listed 1310, kept 1694,
+  skipped 5529, step 1 not usable in 22 of 22).  Seventh and complete joined checkpoint `joined.txt`
+  (`5ae91f5aaee407d6`, 78 of 78 blocks, 0 systems, none incomplete; n5 adds 35, 40 and 45, its other nine Borel
+  subgroups have the same result as before), put in place of the final run's checkpoint at 05:39 UTC (no line "... in
+  the checkpoint" in the log yet).  The local parts t1 (61, 63, ..., 77; ended 05:35:50; #WQ6 calls 5278, listed 344,
+  kept 536, skipped 4934) and t2 (62, ..., 78; ended 05:35:44; #WQ6 calls 5581, listed 334, kept 548, skipped 5247)
+  also have 0 systems; merged into the complete checkpoint they change nothing (all 18 Borel subgroups with the same
+  result).  54 of the 78 Borel subgroups (16-31, 36-40, 46-78) have now been computed at least twice, by different
+  parts, with the same result (t3 had 36-40 at 05:39 UTC); part t3 still runs on 41-45 as a further cross-check.
 * The final run re-creates logs/stage2_p9.131056.log, so the per-Borel lines of the whole run are not in it; their times
   are in the B lines of `whole_ckpt_1to31.txt`.
 
