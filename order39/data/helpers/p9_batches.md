@@ -595,3 +595,5 @@ These groups are Stage 1a survivors of units of this session, not of helper unit
     ends first).
 * Part k4b here (56, 60, 64): 56 done (0 systems).  Its GAP process runs at nice 19 from 03:16, because A's k4c
   (60, 64) started 60 at 02:55:51, earlier than k4b.
+* 03:31 and 03:33 UTC: **p9.131057 and p9.131055 have 0 systems** (final runs here, from the joined checkpoints;
+  `validation/borel_split/notes.md`, section of 03:37 UTC).
