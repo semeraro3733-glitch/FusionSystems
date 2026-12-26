@@ -82,6 +82,18 @@ at B); its 52 F: lines are the descriptions of logs/stage2_r4c4.6984357_result.l
 order, and the distribution is that of the plain run's checkpoint logs/stage2_r4c4.6984357_ckpt.txt
 (`a586dfb335773314`).
 
+Update (06:44 UTC, 26 Dec): merge_ckpt.py of the plain run's checkpoint (`a586dfb335773314`) with B's union does not
+pass: 64 of the 67 Borel subgroups agree, and the three with systems (52, 57, 67) differ.  B's comparison of the two
+files: the B lines agree except for the times; the F: lines (the descriptions) are identical and in the same order;
+the D: lines have the same Aut_F(S) generators, the same essential subgroups with the same generators, and the same
+number and shape of generators of every Aut_F(E), but the generator matrices of Aut_F(E) differ for 67 of the 196
+essential subgroups (24 of 87 in Borel 52, 3 of 7 in Borel 57, 40 of 102 in Borel 67), and no list is a reordering of
+the other.  This is what generators chosen by random methods in another process history give (as the order of the
+candidates in r3c5.61011); it does not touch the comparison of wquot5.g and wquot6.g, whose candidate lists agreed as
+sets in all 300 calls.  B checks in GAP whether each of the 67 pairs generates the same subgroup of Aut(E) (and if
+not, matches the systems by IsomorphismFusionSystems as in validation/p3_20218/compare_seed2.g); the acceptance waits
+for this check.
+
 Earlier status (23:50 UTC, 25 Dec): accepted for the open p9 groups (reviewed here; all checks below agree).  Helper B's
 comparison runs on groups with recorded systems (test_wq6m.g and 14 further groups) continue; a difference there
 would withdraw the acceptance and the results computed with wquot6.g would be recomputed.
