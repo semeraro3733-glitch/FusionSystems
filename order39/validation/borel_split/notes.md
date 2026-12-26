@@ -535,4 +535,14 @@ bytes; the same at helpers A, B and C).
   setup ends.  The log line "# 78 Borel subgroups, m of them in the checkpoint" shows how many were used; Borel
   subgroups not in the file at that time are computed by the final run itself.
 * The parts t1, t2, t3 here and m1-m3 at helper A run on as insurance.
+* Helper A's part n1 (16, 21, ..., 76) ended at 05:12:31, 13 Borel subgroups, 0 systems
+  (`data/helpers/wq6_hold/a_ckpt_131056_partn1.txt`, `77811c454221477f`; #WQ6 calls 5906, listed 817, kept 1075, skipped
+  5089, step 1 not usable in 19 of 19).  Its key file is `data/helpers/wq6_hold/keys_131056.txt` (`cc241260f1e7c6b0`).
+  Second joined checkpoint (merge_ckpt.py --keys, all blocks with the keys of the key file): `joined.txt`
+  (`3337b111e203e879`, 60 of 78 blocks, 0 systems; the first one is kept as `joined.txt.bak.20261226T051417Z`).  It was
+  put in place of logs/stage2_p9.131056_ckpt.txt at 05:14 UTC (copy and os.replace; the log of the final run had no line
+  "... in the checkpoint" yet).  Missing: 34-35, 39-40, 44-45, 49-50, 54-55, 59-60, 64-65, 69-70, 74-75 (helper C's
+  n4 and n5; at 05:12 n4 had 19-44 and n5 20-35 done, all 0 systems).
+* The final run re-creates logs/stage2_p9.131056.log, so the per-Borel lines of the whole run are not in it; their times
+  are in the B lines of `whole_ckpt_1to31.txt`.
 

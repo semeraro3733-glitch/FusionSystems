@@ -92,3 +92,5 @@
 03:45:45 #I  outdata_smaller.g: Out(P) through a representation of degree 3240 instead of 6552 (|Out(P)| = 23803114844160)
 03:46:14 #I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(4,3) (layer_matrix.g, without Out(P)/O_3)
 03:46:42 #I  small_complements.g: 1 classes of complements of C (order 81) in N (order 9720) through 780 of the 58320 points (594 ms)
+05:15:39 #I  FS39_FlagClosures: |Out(P)| = 23803114844160, |O_3| = 43046721, layers of dimensions [ 2, 4 ], |Out(P)/O_3| = 552960: 3 closures of Out(P)/O_3 of orders [ 3, 24, 120 ], 2 closures of Out(P) (5090171 ms)
+05:15:39 #I  proto-essential of order 6561: 2 classes of automizer candidates (5419886 ms)
