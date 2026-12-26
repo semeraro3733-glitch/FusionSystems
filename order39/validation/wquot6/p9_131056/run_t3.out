@@ -98,3 +98,6 @@
 05:26:31 #I  proto-essential of order 729: 0 classes of automizer candidates (5409529 ms)
 05:26:32 #I  78 Borel subgroups, |Out_F(S)| in [ 1, 2, 2, 2, 2, 2, 2, 2, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 32 ] (5411000 ms)
 05:26:32 #PART H 78 860394: 78 Borel subgroups; this part has 10 of them (0 already in its checkpoint)
+05:26:52 # hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 6561 ], [ 729, "not maxenough" ], [ 729, "not maxenough" ], [ 729, "not maxenough" ] ], |[S, K]| = 6561; H of order 6561 of 19683 (19485 ms): hyp(F) <= H < S, so O^3(F) < F for every saturated F here; Borel subgroup skipped
+05:26:52 # hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 2, 2, 6561 ], [ 729, "not maxenough" ], [ 729, "not maxenough" ], [ 729, "not maxenough" ] ], |[S, K]| = 19683; H of order 19683 of 19683 (160 ms)
+05:26:52 #I  Borel with |Out_F(S)| = 8: 3 B-classes of proto-essential subgroups of orders [ 6561, 729, 729 ]
