@@ -89,3 +89,6 @@
 03:40:18 #PART p9.131056 part t1: Borel subgroups [ 61, 63, 65, 67, 69, 71, 73, 75, 77 ]
 03:40:30 #I  3 Aut(S)-classes and 5 S-classes of proto-essential subgroups (5282 ms)
 03:40:30 #I  3 Aut(S)-classes of proto-essential subgroups of orders [ 6561, 729, 729 ] (6048 ms)
+03:45:43 #I  outdata_smaller.g: Out(P) through a representation of degree 3240 instead of 6552 (|Out(P)| = 23803114844160)
+03:46:12 #I  FS38_LayerClosures: the layer action is not the full product GL(2,3) x GL(4,3) (layer_matrix.g, without Out(P)/O_3)
+03:46:40 #I  small_complements.g: 1 classes of complements of C (order 81) in N (order 9720) through 780 of the 58320 points (623 ms)

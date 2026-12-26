@@ -100,6 +100,18 @@ oom_score_adj 1000, beside three runs of p9 groups (`validation/wquot6/run_whole
 (`rerun_seed2.g`; output appended to `rerun_seed2.out`).  In the seed-1 run the remaining 159 Borel subgroups
 (|Out_F(S)| = 64, 128, 256) took about 3.5 hours.
 
+**Seed 2 agrees with seed 1** (26 December 2026, 03:51 UTC).
+* The run resumed at 00:29:59 UTC from 1241 Borel subgroups and ended at about 03:43 UTC with DONE.
+* Its log (`stage2_20218_seed2.log`) has "# 1400 Borel subgroups, 1241 of them in the checkpoint" and "# 58 fusion
+  systems (13387887 ms); systems rejected only by the complete saturation test in this run: 0".
+* The systems are in `systems_20218_seed2.g` (578353 bytes, sha256-16 91b01801fcae70d7).
+* `compare_seed2.g` compared them with the stored systems of seed 1 (`data/systems/p3.20218.g`), run here from 03:49:49
+  UTC (output `compare_seed2.out`, sha256-16 02a9a89b8037a983).  Its result line:
+  "#C RESULT: 58 and 58 systems; keys agree: true; every key with differing descriptions has a bijection by
+  isomorphism: true (12 keys, 12 isomorphism tests, 31264 ms)".
+* The descriptions differ only in the names that StructureDescription gives to the groups, for example
+  "C2 x D8 x GL(2,3)" and "C2 x GL(2,3) x D8" for the same Out_F(E).
+
 ## Files
 
 - `explore.g`, `explore.out`: the group, its direct factors.
@@ -110,3 +122,5 @@ oom_score_adj 1000, beside three runs of p9 groups (`validation/wquot6/run_whole
 - `ident_20218.g`, `ident_20218.out`: identification of the stored systems as products and diagonal systems (copy of
   `../p3_20223/ident_20223.g` for this group); run on 25 December (section "Identification").
 - `rerun_seed2.g`, `rerun_seed2.out`: Stage 2 with the random seed 2 (from 25 December, 08:03 UTC).
+- `stage2_20218_seed2.log`, `stage2_20218_seed2_ckpt.txt`, `systems_20218_seed2.g`: its log, checkpoint and systems.
+- `compare_seed2.g`, `compare_seed2.out`: the comparison of the two runs (26 December, 03:49 UTC; result above).
