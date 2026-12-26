@@ -99,3 +99,16 @@ reasons:
 
 The lines were copied to `data/stage1b/q453.txt` (sha256-16 7a61d77fca533a66).  The output of `scripts/progress.py` is
 the same before and after the copy.
+
+## q425 finished (26 December 2026, 04:02 UTC)
+
+The two shares of q425 ran at the helpers with `run_redo1b_list.sh` (MEM 2g, CHUNK 40), each in a worktree at ed643472:
+* share b (helper B, `q425_list_b.txt`, 1300 indices): 02:43:04-03:46:59 UTC, 1300 lines, all reject;
+  `q425_stage1b_redo_b.txt`, 429102 bytes, sha256-16 869945efaa444e2a (sent as gzip/base64, checked here);
+* share c (helper C, `q425_list_c.txt`, 1299 indices): 02:43:01-03:55:57 UTC, 1299 lines, all reject;
+  `q425_stage1b_redo_c.txt`, 462652 bytes, sha256-16 6ed1ccc24d2c1638 (sent as xz/base64 in two parts, checked here).
+
+Each share has exactly one line for each index of its list.  Joined and sorted by index: `q425_stage1b_redo.txt`, 2599
+lines, sha256-16 5baef6e97d045e75, for exactly the 2599 groups inferred as rejected (1143 by e34.g, 1456 by
+pattern32.g, 0 otherwise).  The lines were copied to `data/stage1b/q425.txt` (5baef6e97d045e75).  The output of
+`scripts/progress.py` is the same before and after the copy.
