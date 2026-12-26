@@ -82,6 +82,9 @@ git add order39/README.md order39/RESULTS.md order39/HELPERS.md order39/logs/sna
 git add order38/scripts 2>/dev/null
 for f in order38/data/gl56_a6_extra.g order38/data/stage2_a6_*.txt; do [ -f "$f" ] && git add -f "$f"; done
 [ -d order38/logs/stage2a6 ] && git add -f order38/logs/stage2a6
+# the addendum (order38/addendum_v2): changes of its tracked files, e.g. the long draft order39.tex and, at the end,
+# the 3^9 amendment of addendum_v2.tex (26 December 2026)
+git add -u order38/addendum_v2
 # changes and deletions of tracked files (e.g. results moved to logs/superseded/ for a rerun)
 git add -u order39
 if git diff --cached --quiet; then echo "nothing to commit"; else
