@@ -278,3 +278,10 @@
 23:27:39 #I  Borel with |Out_F(S)| = 8: 5 B-classes of proto-essential subgroups of orders [ 6561, 2187, 729, 729, 729 ]
 23:27:41 # hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 3, 2, 6561 ], [ 2187, "not closures" ], [ 729, "not maxenough" ], [ 729, "not maxenough" ], [ 729, "not maxenough" ] ], |[S, K]| = 19683; H of order 19683 of 19683 (446 ms)
 23:27:41 #I  Borel with |Out_F(S)| = 8: 4 B-classes of proto-essential subgroups of orders [ 6561, 2187, 729, 729 ]
+23:59:56 # hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 3, 1, 1 ], [ 2187, "not closures" ], [ 729, "not maxenough" ], [ 729, "not maxenough" ], [ 729, "not maxenough" ] ], |[S, K]| = 2187; H of order 19683 of 19683 (308 ms)
+23:59:56 #I  Borel with |Out_F(S)| = 8: 4 B-classes of proto-essential subgroups of orders [ 6561, 2187, 729, 729 ]
+23:59:57 # hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 3, 1, 1 ], [ 2187, "not closures" ], [ 729, "not maxenough" ], [ 729, "not maxenough" ], [ 729, "not maxenough" ] ], |[S, K]| = 2187; H of order 19683 of 19683 (234 ms)
+23:59:57 #I  Borel with |Out_F(S)| = 8: 4 B-classes of proto-essential subgroups of orders [ 6561, 2187, 729, 729 ]
+23:59:57 # hypbound2.g, Borel subgroup with |Out_F(S)| = 8: S-classes [|P|, |Aut_B(P):T|, closures, closures used, |U(P)|] [ [ 6561, 8, 3, 2, 6561 ], [ 2187, "not closures" ], [ 729, "not maxenough" ], [ 729, "not maxenough" ], [ 729, "not maxenough" ] ], |[S, K]| = 19683; H of order 19683 of 19683 (242 ms)
+23:59:57 #I  Borel with |Out_F(S)| = 8: 5 B-classes of proto-essential subgroups of orders [ 6561, 2187, 729, 729, 729 ]
+23:59:58 launch_ec.sh e1: GAP ended
