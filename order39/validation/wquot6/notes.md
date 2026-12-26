@@ -63,6 +63,25 @@ comparisons of test_wq6s.g) and its FS39_PartRun (the original, then the counter
 read it and passed the setup with the header H 67 609069; their key files are identical (68 lines,
 `b19dc4cb90097f9c`).
 
+Update (06:37 UTC, 26 Dec): the 4 parts of r4c4.6984357 (helper B) ended without an Error (GAP ended at 06:07:22
+for z2, 06:20:46 z0, 06:22:18 z1, 06:34:06 z3; "#PART ... incomplete false" in each):
+
+| part | Borel subgroups | systems | comparisons (all forced) | with candidates | candidates | only in another order | ms wquot5.g | ms wquot6.g | step 1: tested / skipped | step 2: candidates / with subgroups / skipped |
+|---|---|---|---|---|---|---|---|---|---|---|
+| z0 | 16 | 21 | 74 | 13 | 17 | 0 | 1596658 | 21803 | 1073 / 620 | 453 / 36 / 417 |
+| z1 | 17 | 3 | 74 | 14 | 19 | 0 | 1813442 | 27295 | 1090 / 626 | 464 / 52 / 412 |
+| z2 | 17 | 0 | 77 | 22 | 28 | 0 | 927450 | 23293 | 1117 / 630 | 487 / 45 / 442 |
+| z3 | 17 | 28 | 75 | 20 | 26 | 0 | 2308457 | 32176 | 1076 / 624 | 452 / 58 / 394 |
+| total | 67 | 52 | 300 | 69 | 90 | 0 | 6646007 | 104567 | 4356 / 2500 | 1856 / 191 / 1665 |
+
+No call above T6_MAXC; step 1 usable in every call, fallback 0.  As in r4c4.6980491, no call of the run itself has
+maxenough = false, so all comparisons are the forced ones.  merge_ckpt.py (with the four key files, identical, 67
+keys) joins the four checkpoints (header H 67 609069; 16, 17, 17, 17 blocks) to 67 of 67 Borel subgroups with 52
+systems, in Borel subgroups 52 (21), 57 (3) and 67 (28), none incomplete (union 375438 bytes, `df16324d8b7acae6`,
+at B); its 52 F: lines are the descriptions of logs/stage2_r4c4.6984357_result.log (`8c13d762787c0b6c`) in the same
+order, and the distribution is that of the plain run's checkpoint logs/stage2_r4c4.6984357_ckpt.txt
+(`a586dfb335773314`).
+
 Earlier status (23:50 UTC, 25 Dec): accepted for the open p9 groups (reviewed here; all checks below agree).  Helper B's
 comparison runs on groups with recorded systems (test_wq6m.g and 14 further groups) continue; a difference there
 would withdraw the acceptance and the results computed with wquot6.g would be recomputed.

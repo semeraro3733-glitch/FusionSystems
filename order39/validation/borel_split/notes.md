@@ -585,6 +585,10 @@ bytes; the same at helpers A, B and C).
   same result".  So 59 of the 78 Borel subgroups (16-31 and 36-78) have been computed at least twice, by different
   parts, with the same result; 1-15 and 32-35 once (1-15 in the whole run here, 32 and 33 in helper B's parts n2
   and n3, 34 and 35 in helper C's parts n4 and n5).
+* **Final run (06:38 UTC): p9.131056 has 0 systems.**  It ended its setup at 06:38:01 (5273585 ms) and read the
+  joined checkpoint: "# 78 Borel subgroups, 78 of them in the checkpoint", "# 0 fusion systems (17580597 ms)", result
+  line `p9.131056;0;17580597;` (`logs/stage2_p9.131056_result.log`, `71d7302a0912e9fc`; log `7582584c1391edaf`;
+  checkpoint unchanged, `5ae91f5aaee407d6`; output `validation/wquot6/p9_131056/run_final.out`, `363909c17d8443e2`).
 * The final run re-creates logs/stage2_p9.131056.log, so the per-Borel lines of the whole run are not in it; their times
   are in the B lines of `whole_ckpt_1to31.txt`.
 
