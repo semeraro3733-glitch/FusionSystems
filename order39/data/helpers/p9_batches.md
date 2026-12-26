@@ -554,3 +554,14 @@ These groups are Stage 1a survivors of units of this session, not of helper unit
     * Checkpoint 1398 bytes, `dce4ba41aead37fa`, in `wq6_hold/b_ckpt_131055_main1to59.txt`: E 1-59, 0 systems.
     * Borel 55 took 1493 s.
     * Parts m3a (A, 02:36:35) and m3b (C, 02:34:35) have "#PART H 118 2026498".
+* 02:45-02:53 UTC:
+  * Part m1 of p9.131055 (A) done at 02:45:25: 20 Borel subgroups (60, 63, ..., 117), all 0 systems.  Checkpoint
+    577 bytes, `c524370a372ca76f`, `wq6_hold/a_ckpt_131055_m1.txt`.  Key file 3178fec3c409091e.
+  * Part m3b of p9.131055 (C) done at 02:47:35: 65, 71, ..., 113, all 0 systems.  Checkpoint 270 bytes,
+    `eb2edf061eba5c6a`, `wq6_hold/c_ckpt_131055_m3b.txt`.
+  * p9.131055 then has 88 of 118 (B's 1-59, m1, m3b); m2 (B) and m3a (A) run.
+  * p9.131079 (C) finished its setup again at 02:38:44 (3300956 ms, as before the restart); 8 of its 16 Borel
+    subgroups are in the checkpoint.
+  * Helper B's q425 share started at 02:43:04, helper C's at 02:43:01.
+  * p9.128146: k4b here has been in Borel 56 since 02:14:52, and k3b at B in Borel 59 (Borel 55 took 2229 s).  So
+    the later Borel subgroups of both run once more on the free cores: k4c = 60, 64 (A) and k3c = 63, 67 (C).
