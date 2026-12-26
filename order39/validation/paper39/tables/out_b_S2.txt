@@ -1,0 +1,45 @@
+# p9.119983: 13 systems rebuilt, 36125 ms
+# Aut(S) acts on 12 S-classes as a group of order 72 with orbits of lengths [ 6, 6 ]
+# system 1: orbit 36, new classes 6
+# system 4: orbit 9, new classes 0
+# system 7: orbit 9, new classes 0
+# system 10: orbit 9, new classes 2
+# system 11: orbit 9, new classes 0
+# system 2: orbit 36, new classes 0
+# system 6: orbit 9, new classes 0
+# system 9: orbit 9, new classes 0
+# system 13: orbit 9, new classes 0
+# system 3: orbit 9, new classes 0
+# system 5: orbit 9, new classes 0
+# system 8: orbit 9, new classes 0
+# system 12: orbit 9, new classes 0
+COLUMN P1: order 3^8, |N_S(P):P| = 3, order 6561 d 5 cl 3 exp 9 |Z| 9 |P'| 27 |Phi| 27, Aut(S)-orbit no. 2 of length 6, number of S-conjugates 1, |P meet S'| = 81, |P meet Phi(S)| = 81, |Phi(P)| = 27; generators (exponents) [ [ 0, 0, 1, 0, 0, 0, 0, 0, 0 ], [ 0, 0, 0, 0, 1, 0, 0, 0, 0 ], [ 0, 0, 0, 0, 0, 1, 0, 0, 0 ], [ 1, 0, 0, 1, 0, 0, 0, 0, 0 ], [ 0, 1, 0, 2, 0, 0, 0, 0, 0 ] ]
+   contains conjugates of: [ "P4" ]
+COLUMN P2: order 3^8, |N_S(P):P| = 3, order 6561 d 5 cl 3 exp 9 |Z| 9 |P'| 27 |Phi| 27, Aut(S)-orbit no. 2 of length 6, number of S-conjugates 1, |P meet S'| = 81, |P meet Phi(S)| = 81, |Phi(P)| = 27; generators (exponents) [ [ 0, 1, 0, 0, 0, 0, 0, 0, 0 ], [ 0, 0, 1, 0, 0, 0, 0, 0, 0 ], [ 0, 0, 0, 1, 0, 0, 0, 0, 0 ], [ 0, 0, 0, 0, 1, 0, 0, 0, 0 ], [ 0, 0, 0, 0, 0, 0, 1, 0, 0 ] ]
+   contains conjugates of: [ "P3" ]
+COLUMN P3: order 3^7, |N_S(P):P| = 3, order 2187 d 5 cl 3 exp 9 |Z| 27 |P'| 9 |Phi| 9, Aut(S)-orbit no. 1 of length 6, number of S-conjugates 3, |P meet S'| = 27, |P meet Phi(S)| = 27, |Phi(P)| = 9; generators (exponents) [ [ 0, 1, 0, 0, 0, 0, 0, 0, 0 ], [ 0, 0, 1, 0, 0, 0, 0, 0, 0 ], [ 0, 0, 0, 1, 0, 0, 0, 0, 0 ], [ 0, 0, 0, 0, 1, 0, 0, 0, 0 ], [ 0, 0, 0, 0, 0, 0, 0, 1, 0 ] ]
+   contains conjugates of: [  ]
+COLUMN P4: order 3^7, |N_S(P):P| = 3, order 2187 d 5 cl 3 exp 9 |Z| 27 |P'| 9 |Phi| 9, Aut(S)-orbit no. 1 of length 6, number of S-conjugates 3, |P meet S'| = 27, |P meet Phi(S)| = 27, |Phi(P)| = 9; generators (exponents) [ [ 0, 0, 0, 0, 0, 0, 0, 0, 1 ], [ 1, 0, 0, 1, 0, 0, 0, 0, 0 ], [ 0, 2, 0, 1, 0, 0, 0, 0, 0 ], [ 0, 0, 1, 0, 0, 0, 2, 0, 0 ], [ 0, 0, 0, 0, 2, 1, 2, 0, 0 ] ]
+   contains conjugates of: [  ]
+COLUMN P5: order 3^7, |N_S(P):P| = 3, order 2187 d 5 cl 3 exp 9 |Z| 27 |P'| 9 |Phi| 9, Aut(S)-orbit no. 1 of length 6, number of S-conjugates 3, |P meet S'| = 27, |P meet Phi(S)| = 27, |Phi(P)| = 9; generators (exponents) [ [ 0, 1, 0, 0, 0, 0, 0, 0, 0 ], [ 0, 0, 0, 1, 0, 0, 0, 0, 0 ], [ 0, 0, 0, 0, 0, 0, 0, 1, 0 ], [ 1, 0, 1, 0, 0, 0, 0, 0, 0 ], [ 0, 0, 0, 0, 1, 0, 1, 0, 0 ] ]
+   contains conjugates of: [  ]
+COLUMN P6: order 3^7, |N_S(P):P| = 3, order 2187 d 5 cl 3 exp 9 |Z| 27 |P'| 9 |Phi| 9, Aut(S)-orbit no. 1 of length 6, number of S-conjugates 3, |P meet S'| = 27, |P meet Phi(S)| = 27, |Phi(P)| = 9; generators (exponents) [ [ 0, 0, 0, 0, 0, 0, 0, 0, 1 ], [ 1, 0, 0, 1, 0, 0, 0, 0, 0 ], [ 0, 0, 1, 0, 0, 0, 2, 0, 0 ], [ 0, 2, 0, 0, 0, 1, 0, 2, 0 ], [ 0, 0, 0, 0, 2, 0, 2, 0, 2 ] ]
+   contains conjugates of: [  ]
+COLUMN P7: order 3^7, |N_S(P):P| = 3, order 2187 d 5 cl 3 exp 9 |Z| 27 |P'| 9 |Phi| 9, Aut(S)-orbit no. 1 of length 6, number of S-conjugates 3, |P meet S'| = 27, |P meet Phi(S)| = 27, |Phi(P)| = 9; generators (exponents) [ [ 0, 1, 0, 0, 0, 0, 0, 0, 0 ], [ 0, 0, 0, 1, 0, 0, 0, 0, 0 ], [ 0, 0, 0, 0, 0, 0, 0, 1, 0 ], [ 1, 0, 2, 0, 0, 0, 0, 0, 0 ], [ 0, 0, 0, 0, 1, 0, 2, 0, 0 ] ]
+   contains conjugates of: [  ]
+COLUMN P8: order 3^7, |N_S(P):P| = 3, order 2187 d 5 cl 3 exp 9 |Z| 27 |P'| 9 |Phi| 9, Aut(S)-orbit no. 1 of length 6, number of S-conjugates 3, |P meet S'| = 27, |P meet Phi(S)| = 27, |Phi(P)| = 9; generators (exponents) [ [ 0, 0, 0, 0, 0, 0, 0, 0, 1 ], [ 1, 0, 0, 1, 0, 0, 0, 0, 0 ], [ 0, 0, 1, 0, 0, 0, 2, 0, 0 ], [ 0, 1, 0, 1, 0, 1, 0, 2, 1 ], [ 0, 0, 0, 0, 2, 2, 2, 0, 1 ] ]
+   contains conjugates of: [  ]
+ROW 1 | - | - | C2 x SL(2,3) (48) | P3~P4 | C2 x SL(2,3) (48) | P5~P6 | C2 x SL(2,3) (48) | P7~P8 | D8 (8)
+ROW 2 | - | - | - | - | C2 x SL(2,3) (48) | P5~P6 | C2 x SL(2,3) (48) | P7~P8 | D8 (8)
+ROW 3 | - | - | - | - | C2 x SL(2,3) (48) | P5~P6 | - | - | D8 (8)
+ROW 4 | - | - | C2 x GL(2,3) (96) | P3~P4 | C2 x SL(2,3) (48) | P5~P6 | P5~P7 | P5~P8 | C2 x D8 (16)
+ROW 5 | - | - | - | - | C2 x GL(2,3) (96) | P5~P6 | - | - | C2 x D8 (16)
+ROW 6 | - | - | - | - | C2 x SL(2,3) (48) | P5~P6 | P5~P7 | P5~P8 | C2 x D8 (16)
+ROW 7 | - | - | C2 x GL(2,3) (96) | P3~P4 | C2 x SL(2,3) (48) | P5~P6 | P5~P7 | P5~P8 | (C4 x C2) : C2 (16)
+ROW 8 | - | - | - | - | C2 x GL(2,3) (96) | P5~P6 | - | - | (C4 x C2) : C2 (16)
+ROW 9 | - | - | - | - | C2 x SL(2,3) (48) | P5~P6 | P5~P7 | P5~P8 | (C4 x C2) : C2 (16)
+ROW 10 | C2 x C2 x GL(2,3) (192) | P1~P2 | - | - | C2 x C2 x SL(2,3) (96) | P5~P6 | P5~P7 | P5~P8 | (C2 x C2 x C2 x C2) : C2 (32)
+ROW 11 | - | - | C2 x C2 x GL(2,3) (192) | P3~P4 | C2 x C2 x SL(2,3) (96) | P5~P6 | P5~P7 | P5~P8 | (C2 x C2 x C2 x C2) : C2 (32)
+ROW 12 | - | - | - | - | C2 x C2 x GL(2,3) (192) | P5~P6 | - | - | (C2 x C2 x C2 x C2) : C2 (32)
+ROW 13 | - | - | - | - | C2 x C2 x SL(2,3) (96) | P5~P6 | P5~P7 | P5~P8 | (C2 x C2 x C2 x C2) : C2 (32)
+# done 36239 ms

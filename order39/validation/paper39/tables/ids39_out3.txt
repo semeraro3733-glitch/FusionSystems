@@ -1,0 +1,73 @@
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/scripts/reduce.g:224
+    if IsBound( FS38_NO_A6_EXTRA ) and FS38_NO_A6_EXTRA = true then return; fi;
+                                       ^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/scripts/layer_closures.g:100
+    if IsBound( FS39_LAYER_FLAGLIFT ) and FS39_LAYER_FLAGLIFT = true and IsBound( FS39_FlagLift ) then
+                                          ^^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/scripts/layer_closures.g:101
+        cls := FS39_FlagLift( Mbar, R, nat, Kbars, tb );
+               ^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/scripts/r3a_rule.g:86
+        r := FS39_CheapPlain( S );
+             ^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/scripts/tables27.g:172
+    if ( not IsBound( FS39_USE_TRANSV32S ) or FS39_USE_TRANSV32S ) and FS39_Transvection32SectionExcluded( S, P ) then return []; fi;
+                                              ^^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/scripts/tables27.g:175
+    if ( not IsBound( FS39_USE_QUADC9 ) or FS39_USE_QUADC9 ) and FS39_QuadraticC9Excluded( S, P ) then return []; fi;
+                                           ^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/scripts/stage2.g:126
+        if not IsBound( FS39_ProtoRecords ) or not IsList( FS39_ProtoRecords ) then FS39_ProtoRecords := []; fi;
+                                                           ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/scripts/stage2.g:126
+        if not IsBound( FS39_ProtoRecords ) or not IsList( FS39_ProtoRecords ) then FS39_ProtoRecords := []; fi;
+                                                                                    ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/scripts/stage2.g:127
+        Add( FS39_ProtoRecords, r );
+             ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/scripts/stage2.g:345
+    FS39_PECRecord := []; FS39_ProtoRecord := fail; FS39_ProtoRecords := [];
+                                                    ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/scripts/stage2.g:361
+               and ForAny( FS39_PECRecord, x -> x.incomplete ) and IsList( FS39_ProtoRecords ) then
+                                                                           ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/scripts/stage2.g:362
+                pr := First( Reversed( FS39_ProtoRecords ), r -> Length( r.autreps ) = Length( FS39_PECRecord ) and
+                                       ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/scripts/stage2.g:397
+            FS39_PECRecord := []; FS39_ProtoRecord := fail; FS39_ProtoRecords := [];
+                                                            ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/scripts/stage2.g:480
+    if IsBound( FS39_ProtoRecords ) and IsList( FS39_ProtoRecords ) then
+                                                ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/scripts/stage2.g:481
+        FS39_ProtoRecord := First( Reversed( FS39_ProtoRecords ), r -> Length( r.autreps ) = Length( pec ) and
+                                             ^^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in <scratch>/ids39/ids39.g:14
+        cnt := Collected( List( ns, p -> [ SortedList( List( p, idg ) ), idg( S / p[1] ), idg( S / p[2] ) ] ) );
+                                                                              ^
+Syntax warning: Unbound global variable in <scratch>/ids39/ids39.g:14
+        cnt := Collected( List( ns, p -> [ SortedList( List( p, idg ) ), idg( S / p[1] ), idg( S / p[2] ) ] ) );
+                                                                                               ^
+#ID r3c5.39817 system 1 Out_F(S) 4#2 | E |6561| Out 48#48 | E |6561| Out 48#29 | E |6561| Out 48#29 | E |6561| Out 48#29 | E |6561| Out 48#29
+#ID r3c5.39817 system 2 Out_F(S) 4#2 | E |6561| Out 48#48 | E |6561| Out 48#29 | E |6561| Out 48#29 | E |6561| Out 48#29
+#ID r3c5.39817 system 3 Out_F(S) 4#2 | E |6561| Out 48#48 | E |6561| Out 48#29 | E |6561| Out 48#29
+#ID r3c5.39817 system 4 Out_F(S) 8#5 | E |6561| Out 96#226 | E |6561| Out 96#189 | E |6561| Out 96#189 | E |6561| Out 48#29
+#ID r3c5.39817 system 5 Out_F(S) 8#5 | E |6561| Out 96#226 | E |6561| Out 96#189 | E |6561| Out 96#189
+#ID r3c5.39817 system 6 Out_F(S) 8#5 | E |6561| Out 96#226 | E |6561| Out 96#189 | E |6561| Out 48#29
+#ID r3c5.61011 system 1 Out_F(S) 4#2 | E |6561| Out 48#32 | E |6561| Out 48#29 | E |6561| Out 48#29
+#ID r3c5.61011 system 2 Out_F(S) 8#5 | E |6561| Out 96#189 | E |6561| Out 96#189 | E |6561| Out 96#189 | E |2187| Out 48#32
+#ID r3c5.61011 system 3 Out_F(S) 8#5 | E |6561| Out 96#189 | E |6561| Out 96#189 | E |6561| Out 96#189
+#ID r3c5.115488 system 1 Out_F(S) 4#2 | E |6561| Out 192#1493 | E |729| Out 48#29
+#ID r3c5.115488 system 2 Out_F(S) 4#2 | E |6561| Out 120#34 | E |729| Out 48#32
+#ID r3c5.115488 system 3 Out_F(S) 8#5 | E |6561| Out 240#189 | E |729| Out 96#189
+#ID r3c5.115488 system 4 Out_F(S) 8#5 | E |6561| Out 384#5602 | E |729| Out 96#189
+#ID p9.89817 system 1 Out_F(S) 32#3 | E |243| Out order 2880
+#ID p9.89817 system 2 Out_F(S) 32#13 | E |243| Out order 2880
+#ID p9.89817 system 3 Out_F(S) 64#179 | E |243| Out order 5760
+#ID p9.86078 system 1 Out_F(S) 8#1 | E |243| Out 720#409
+#ID p9.86078 system 2 Out_F(S) 16#8 | E |243| Out 1440#4591
+#ID p9.86235 system 1 Out_F(S) 8#1 | E |243| Out 720#409
+#ID p9.86661 system 1 Out_F(S) 8#1 | E |243| Out 720#409
+#ID p9.86661 system 2 Out_F(S) 16#8 | E |243| Out 1440#4591
+#DONE

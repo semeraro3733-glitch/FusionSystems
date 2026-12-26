@@ -1,0 +1,19 @@
+Syntax warning: Unbound global variable in params.g:45
+    for d in FS39_SYSTEMS do
+             ^^^^^^^^^^^^
+Syntax warning: Unbound global variable in params.g:104
+    Print( "#PAR ", nm, " ", label, " a ", LogF( best.a ), " b ", LogF( best.b ), " c ", LogF( best.c ), " class ", ClassOf( best.a, best.b, best.c ), " isomorphism ", ok, " systems ", Length( FS39_SYSTEMS ), "\n" );
+                                                                                                                                                                                                 ^^^^^^^^^^^^
+#FIT S_6 signs of q [ [ 1, 1, -1 ] ] sign of H [ 1 ] other relations true x commute true x additive mod D true
+#PAR S_6 p9.86078 a w0 b w0 c 0 class (w0,w0,0) isomorphism true systems 2
+#FIT S_10 signs of q [ [ 1, 1, -1 ] ] sign of H [ 1 ] other relations true x commute true x additive mod D true
+#PAR S_10 p9.86070 a w4 b w0 c w3 class (w0,w0,w1) isomorphism true systems 1
+#FIT S_14 signs of q [ [ 1, 1, -1 ] ] sign of H [ 1 ] other relations true x commute true x additive mod D true
+#PAR S_14 p9.86247 a w3 b w0 c w7 class (w1,w0,w5) isomorphism true systems 1
+#FIT S_18 signs of q [ [ 1, 1, -1 ] ] sign of H [ 1 ] other relations true x commute true x additive mod D true
+#PAR S_18 p9.86256 a w5 b w0 c w6 class (w1,w0,w6) isomorphism true systems 1
+#FIT S_22 signs of q [ [ 1, 1, -1 ] ] sign of H [ 1 ] other relations true x commute true x additive mod D true
+#PAR S_22 p9.86654 a w6 b w0 c w2 class (w2,w0,w2) isomorphism true systems 1
+#FIT S_29 signs of q [ [ 1, -1, -1 ], [ 1, -1, 1 ], [ 1, 1, -1 ], [ 1, 1, 1 ] ] sign of H [ 1, -1 ] other relations true x commute true x additive mod D true
+#PAR S_29 p9.90082 a w6 b 0 c w4 class (w0,0,w2) isomorphism true systems 3
+#DONE

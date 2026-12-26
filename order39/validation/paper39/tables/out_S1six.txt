@@ -1,0 +1,33 @@
+# system 54: a stored subgroup is not essential
+# system 56: a stored subgroup is not essential
+# system 57: a stored subgroup is not essential
+# system 58: a stored subgroup is not essential
+# system 71: a stored subgroup is not essential
+# system 72: a stored subgroup is not essential
+# known.4: 6 systems rebuilt, 195994 ms
+# Aut(S) acts on 6 S-classes as a group of order 2 with orbits of lengths [ 2, 2, 2 ]
+# system 54: orbit 1, new classes 4
+# system 56: orbit 1, new classes 2
+# system 57: orbit 1, new classes 0
+# system 58: orbit 1, new classes 0
+# system 71: orbit 1, new classes 0
+# system 72: orbit 1, new classes 0
+COLUMN P1: order 3^8, |N_S(P):P| = 3, order 6561 d 6 cl 3 exp 9 |Z| 243 |P'| 9 |Phi| 9, Aut(S)-orbit no. 1 of length 2, number of S-conjugates 1, |P meet S'| = 81, |P meet Phi(S)| = 81, |Phi(P)| = 9; generators (exponents) [ [ 1, 0, 0, 0, 0, 0, 0, 0, 0 ], [ 0, 0, 1, 0, 0, 0, 0, 0, 0 ], [ 0, 0, 0, 1, 0, 0, 0, 0, 0 ], [ 0, 0, 0, 0, 1, 0, 0, 0, 0 ], [ 0, 0, 0, 0, 0, 1, 0, 0, 0 ], [ 0, 0, 0, 0, 0, 0, 0, 0, 1 ] ]
+   contains conjugates of: [  ]
+COLUMN P2: order 3^8, |N_S(P):P| = 3, order 6561 d 6 cl 3 exp 9 |Z| 243 |P'| 9 |Phi| 9, Aut(S)-orbit no. 1 of length 2, number of S-conjugates 1, |P meet S'| = 81, |P meet Phi(S)| = 81, |Phi(P)| = 9; generators (exponents) [ [ 1, 0, 0, 0, 0, 0, 0, 0, 0 ], [ 0, 0, 0, 0, 1, 0, 0, 0, 0 ], [ 0, 0, 0, 0, 0, 0, 1, 0, 0 ], [ 0, 0, 0, 0, 0, 0, 0, 1, 0 ], [ 0, 0, 0, 0, 0, 0, 0, 0, 1 ], [ 0, 2, 0, 0, 0, 0, 0, 0, 0 ] ]
+   contains conjugates of: [  ]
+COLUMN P3: order 3^8, |N_S(P):P| = 3, order 6561 d 5 cl 3 exp 9 |Z| 27 |P'| 27 |Phi| 27, Aut(S)-orbit no. 2 of length 2, number of S-conjugates 1, |P meet S'| = 81, |P meet Phi(S)| = 81, |Phi(P)| = 27; generators (exponents) [ [ 1, 0, 0, 0, 0, 0, 0, 0, 0 ], [ 0, 1, 0, 0, 0, 0, 0, 0, 0 ], [ 0, 0, 0, 0, 0, 1, 0, 0, 0 ], [ 0, 0, 0, 0, 0, 0, 0, 0, 1 ], [ 0, 0, 0, 1, 2, 0, 0, 0, 0 ] ]
+   contains conjugates of: [ "P5" ]
+COLUMN P4: order 3^8, |N_S(P):P| = 3, order 6561 d 5 cl 3 exp 9 |Z| 27 |P'| 27 |Phi| 27, Aut(S)-orbit no. 2 of length 2, number of S-conjugates 1, |P meet S'| = 81, |P meet Phi(S)| = 81, |Phi(P)| = 27; generators (exponents) [ [ 1, 0, 0, 0, 0, 0, 0, 0, 0 ], [ 0, 0, 0, 0, 1, 0, 0, 0, 0 ], [ 0, 2, 0, 0, 0, 0, 0, 0, 0 ], [ 0, 0, 0, 0, 0, 2, 0, 0, 0 ], [ 0, 0, 0, 0, 0, 0, 0, 2, 1 ] ]
+   contains conjugates of: [ "P6" ]
+COLUMN P5: order 3^7, |N_S(P):P| = 3, order 2187 d 5 cl 3 exp 9 |Z| 81 |P'| 9 |Phi| 9, Aut(S)-orbit no. 3 of length 2, number of S-conjugates 3, |P meet S'| = 27, |P meet Phi(S)| = 27, |Phi(P)| = 9; generators (exponents) [ [ 1, 0, 0, 0, 0, 0, 0, 0, 0 ], [ 0, 1, 0, 0, 0, 0, 0, 0, 0 ], [ 0, 0, 0, 0, 0, 1, 0, 0, 0 ], [ 0, 0, 0, 0, 0, 0, 0, 0, 1 ], [ 0, 0, 1, 1, 1, 0, 0, 0, 0 ] ]
+   contains conjugates of: [  ]
+COLUMN P6: order 3^7, |N_S(P):P| = 3, order 2187 d 5 cl 3 exp 9 |Z| 81 |P'| 9 |Phi| 9, Aut(S)-orbit no. 3 of length 2, number of S-conjugates 3, |P meet S'| = 27, |P meet Phi(S)| = 27, |Phi(P)| = 9; generators (exponents) [ [ 1, 0, 0, 0, 0, 0, 0, 0, 0 ], [ 0, 2, 0, 0, 0, 0, 0, 0, 0 ], [ 0, 0, 0, 0, 2, 0, 0, 0, 0 ], [ 0, 0, 0, 0, 0, 2, 0, 0, 0 ], [ 0, 0, 0, 0, 0, 0, 1, 1, 1 ] ]
+   contains conjugates of: [  ]
+ROW 54 | C2 x S5 (240) | P1~P2 | C2 x C2 x SL(2,3) (96) | P3~P4 | - | - | C2 x D8 (16)
+ROW 56 | C2 x (((((C2 x C2 x C2) : (C2 x C2)) : C3) : C2) : C2) (768) | P1~P2 | - | - | C2 x C2 x GL(2,3) (192) | P5~P6 | (C2 x C2 x C2 x C2) : C2 (32)
+ROW 57 | C2 x (((((C2 x C2 x C2) : (C2 x C2)) : C3) : C2) : C2) (768) | P1~P2 | C2 x C2 x GL(2,3) (192) | P3~P4 | - | - | (C2 x C2 x C2 x C2) : C2 (32)
+ROW 58 | C2 x C2 x S5 (480) | P1~P2 | C2 x C2 x GL(2,3) (192) | P3~P4 | - | - | C2 x C2 x D8 (32)
+ROW 71 | C2 x C2 x (((((C2 x C2 x C2 x C2) : C2) : C2) : C3) : C2) (1536) | P1~P2 | C2 x C2 x C2 x GL(2,3) (384) | P3~P4 | - | - | C2 x ((C2 x C2 x C2 x C2) : C2) (64)
+ROW 72 | C2 x C2 x (((((C2 x C2 x C2 x C2) : C2) : C2) : C3) : C2) (1536) | P1~P2 | - | - | C2 x C2 x C2 x GL(2,3) (384) | P5~P6 | C2 x ((C2 x C2 x C2 x C2) : C2) (64)
+# done 196029 ms

@@ -1,0 +1,11 @@
+# p9.90082: 3 systems rebuilt, 2947 ms
+# Aut(S) acts on 1 S-classes as a group of order 1 with orbits of lengths [ 1 ]
+# system 1: orbit 1, new classes 1
+# system 2: orbit 1, new classes 0
+# system 3: orbit 1, new classes 0
+COLUMN P1: order 3^5, |N_S(P):P| = 9, ab [ 3, 3, 3, 3, 3 ], Aut(S)-orbit no. 1 of length 1, number of S-conjugates 9, |P meet S'| = 9, |P meet Phi(S)| = 9, |Phi(P)| = 1; generators (exponents) [ [ 0, 0, 0, 0, 0, 0, 0, 1, 0 ], [ 0, 0, 0, 0, 0, 0, 0, 0, 1 ], [ 0, 1, 1, 2, 0, 0, 0, 0, 0 ], [ 0, 0, 0, 0, 1, 1, 2, 0, 0 ], [ 1, 0, 1, 1, 0, 2, 2, 0, 0 ] ]
+   contains conjugates of: [  ]
+ROW 1 | SL(2,9) : C2 (1440) | QD16 (16)
+ROW 2 | SL(2,9) : C2 (1440) | QD16 (16)
+ROW 3 | order 2880 (2880) | C2 x QD16 (32)
+# done 2953 ms

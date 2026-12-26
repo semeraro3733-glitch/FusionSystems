@@ -1,0 +1,63 @@
+Syntax warning: Unbound global variable in <scratch>/fam3/theta.g:10
+    U := Filtered( F9l, y -> not IsZero( y ) );
+                   ^^^
+Syntax warning: Unbound global variable in <scratch>/fam3/theta.g:17
+    perm := t -> PermList( Concatenation( List( F9l, s -> Position( F9l, t[1] * s^t[4] ) ), List( F9l, s -> 9 + Position( F9l, t[2] * s^t[4] ) ), List( [ 1, -1 ], k -> 18 + Position( [ 1, -1 ], k * t[3] ) ) ) );
+                                                ^^^
+Syntax warning: Unbound global variable in <scratch>/fam3/theta.g:17
+    perm := t -> PermList( Concatenation( List( F9l, s -> Position( F9l, t[1] * s^t[4] ) ), List( F9l, s -> 9 + Position( F9l, t[2] * s^t[4] ) ), List( [ 1, -1 ], k -> 18 + Position( [ 1, -1 ], k * t[3] ) ) ) );
+                                                                    ^^^
+Syntax warning: Unbound global variable in <scratch>/fam3/theta.g:17
+    perm := t -> PermList( Concatenation( List( F9l, s -> Position( F9l, t[1] * s^t[4] ) ), List( F9l, s -> 9 + Position( F9l, t[2] * s^t[4] ) ), List( [ 1, -1 ], k -> 18 + Position( [ 1, -1 ], k * t[3] ) ) ) );
+                                                                                                  ^^^
+Syntax warning: Unbound global variable in <scratch>/fam3/theta.g:17
+    perm := t -> PermList( Concatenation( List( F9l, s -> Position( F9l, t[1] * s^t[4] ) ), List( F9l, s -> 9 + Position( F9l, t[2] * s^t[4] ) ), List( [ 1, -1 ], k -> 18 + Position( [ 1, -1 ], k * t[3] ) ) ) );
+                                                                                                                          ^^^
+Syntax warning: Unbound global variable in sys25.g:47
+    for d in FS39_SYSTEMS do
+             ^^^^^^^^^^^^
+Syntax warning: Unbound global variable in sys25.g:106
+    Print( "#PAR ", nm, " ", label, " a ", LogF( best.a ), " b ", LogF( best.b ), " c ", LogF( best.c ), " class ", ClassOf( best.a, best.b, best.c ), " isomorphism ", ok, " systems ", Length( FS39_SYSTEMS ), "\n" );
+                                                                                                                                                                                                 ^^^^^^^^^^^^
+Syntax warning: Unbound global variable in sys25.g:107
+    Theta( nm, G, hom, best, S, FS39_SYSTEMS );
+                                ^^^^^^^^^^^^
+#FIT S_3 signs of q [ [ 1, -1, -1 ], [ 1, -1, 1 ], [ 1, 1, -1 ], [ 1, 1, 1 ] ] sign of H [ 1, -1 ] other relations true x commute true x additive mod D true
+#PAR S_3 p9.89817 a w3 b 0 c 0 class (w1,0,0) isomorphism true systems 3
+#G S_3 |Gamma| 64 (group: true, distinct true), all automorphisms: true
+#T S_3 |Theta/Lambda| 4 kappa = -1 occurs: true Theta [ 32, 3 ] isomorphic to stored system(s) [ 1 ]
+#T S_3 |Theta/Lambda| 4 kappa = -1 occurs: true Theta [ 32, 13 ] isomorphic to stored system(s) [ 2 ]
+#T S_3 |Theta/Lambda| 8 kappa = -1 occurs: true Theta [ 64, 179 ] isomorphic to stored system(s) [ 3 ]
+#R S_3 (a,b,c) = (w3,0,0) number of Theta 3 number of stored systems 3 bijection true
+#FIT S_7 signs of q [ [ 1, 1, -1 ] ] sign of H [ 1 ] other relations true x commute true x additive mod D true
+#PAR S_7 p9.86644 a w2 b w0 c w4 class (w2,w0,w4) isomorphism true systems 2
+#G S_7 |Gamma| 16 (group: true, distinct true), all automorphisms: true
+#T S_7 |Theta/Lambda| 1 kappa = -1 occurs: false Theta [ 8, 1 ] isomorphic to stored system(s) [ 1 ]
+#T S_7 |Theta/Lambda| 2 kappa = -1 occurs: true Theta [ 16, 8 ] isomorphic to stored system(s) [ 2 ]
+#R S_7 (a,b,c) = (w2,w0,w4) number of Theta 2 number of stored systems 2 bijection true
+#FIT S_11 signs of q [ [ 1, 1, -1 ] ] sign of H [ 1 ] other relations true x commute true x additive mod D true
+#PAR S_11 p9.86076 a w0 b w0 c w5 class (w0,w0,w5) isomorphism true systems 1
+#G S_11 |Gamma| 8 (group: true, distinct true), all automorphisms: true
+#T S_11 |Theta/Lambda| 1 kappa = -1 occurs: false Theta [ 8, 1 ] isomorphic to stored system(s) [ 1 ]
+#R S_11 (a,b,c) = (w0,w0,w5) number of Theta 1 number of stored systems 1 bijection true
+#FIT S_15 signs of q [ [ 1, 1, -1 ] ] sign of H [ 1 ] other relations true x commute true x additive mod D true
+#PAR S_15 p9.86250 a w7 b w0 c w6 class (w1,w0,w2) isomorphism true systems 1
+#G S_15 |Gamma| 8 (group: true, distinct true), all automorphisms: true
+#T S_15 |Theta/Lambda| 1 kappa = -1 occurs: false Theta [ 8, 1 ] isomorphic to stored system(s) [ 1 ]
+#R S_15 (a,b,c) = (w7,w0,w6) number of Theta 1 number of stored systems 1 bijection true
+#FIT S_19 signs of q [ [ 1, 1, -1 ] ] sign of H [ 1 ] other relations true x commute true x additive mod D true
+#PAR S_19 p9.86257 a w1 b w0 c w3 class (w1,w0,w3) isomorphism true systems 1
+#G S_19 |Gamma| 8 (group: true, distinct true), all automorphisms: true
+#T S_19 |Theta/Lambda| 1 kappa = -1 occurs: false Theta [ 8, 1 ] isomorphic to stored system(s) [ 1 ]
+#R S_19 (a,b,c) = (w1,w0,w3) number of Theta 1 number of stored systems 1 bijection true
+#FIT S_23 signs of q [ [ 1, 1, -1 ] ] sign of H [ 1 ] other relations true x commute true x additive mod D true
+#PAR S_23 p9.86657 a w6 b w0 c w7 class (w2,w0,w5) isomorphism true systems 1
+#G S_23 |Gamma| 8 (group: true, distinct true), all automorphisms: true
+#T S_23 |Theta/Lambda| 1 kappa = -1 occurs: false Theta [ 8, 1 ] isomorphic to stored system(s) [ 1 ]
+#R S_23 (a,b,c) = (w6,w0,w7) number of Theta 1 number of stored systems 1 bijection true
+#FIT S_30 signs of q [ [ 1, -1, -1 ], [ 1, -1, 1 ], [ 1, 1, -1 ], [ 1, 1, 1 ] ] sign of H [ 1, -1 ] other relations true x commute true x additive mod D true
+#PAR S_30 p9.90184 a w3 b 0 c w1 class (w1,0,w3) isomorphism true systems 1
+#G S_30 |Gamma| 32 (group: true, distinct true), all automorphisms: true
+#T S_30 |Theta/Lambda| 4 kappa = -1 occurs: true Theta [ 32, 13 ] isomorphic to stored system(s) [ 1 ]
+#R S_30 (a,b,c) = (w3,0,w1) number of Theta 1 number of stored systems 1 bijection true
+#DONE

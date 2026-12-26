@@ -1,0 +1,39 @@
+NAME 2^2 | 4#2
+NAME 2^3 | 8#5
+NAME 8 | 8#1
+NAME \Dih(8) | 8#3
+NAME 2\times\Dih(8) | 16#11
+NAME 2^2\times\Dih(8) | 32#46
+NAME 2^2\wr 2 | 32#27
+NAME 2\times(2^2\wr 2) | 64#202
+NAME 4\times 8 | 32#3
+NAME \GL_2(3) | 48#29
+NAME \SL_2(3) | 24#3
+NAME 2\times\GL_2(3) | 96#189
+NAME 2^2\times\GL_2(3) | 192#1475
+NAME 2^3\times\GL_2(3) | 384#20055
+NAME 2\times\SL_2(3) | 48#32
+NAME 2^2\times\SL_2(3) | 96#198
+NAME 2\times\Sym(4) | 48#48
+NAME 2^2\times\Sym(4) | 96#226
+NAME \Sym(5) | 120#34
+NAME 2\times\Sym(5) | 240#189
+NAME 2\wr\Sym(4) | 384#5602
+NAME 2^3{:}\Sym(4) | 192#1493
+NAME 2^2{:}4 | 16#3
+NAME 8{:}4 | 32#13
+NAME 4{:}\SDih(16) | 64#173
+NAME 8{:}\mathrm Q_8 | 64#179
+SL29 \SL_2(9) | order 720 | N(T)/T 8#1
+SL29 \SL_2(9).\langle\varphi\rangle | order 1440 | N(T)/T 16#8
+SL29 \SL_2(9).\langle\delta^4\rangle | order 1440 | N(T)/T 16#5
+SL29 \SL_2(9).\langle\delta^4,\varphi\rangle | order 2880 | N(T)/T 32#40
+SL29 \SL_2(9).\langle\delta^2\rangle | order 2880 | N(T)/T 32#3
+SL29 \SL_2(9).\langle\delta\varphi\rangle | order 2880 | N(T)/T 32#13
+SL29 \SL_2(9).\langle\delta^2,\varphi\rangle | order 5760 | N(T)/T 64#173
+SL29 \SL_2(9).\langle\delta^2,\delta\varphi\rangle | order 5760 | N(T)/T 64#179
+SL29 \GL_2(9) | order 5760 | N(T)/T 64#2
+SL29 \Gamma\mathrm L_2(9) | order 11520 | N(T)/T 128#437
+NAME \SDih(16) | 16#8
+NAME 2\times\SDih(16) | 32#40
+NAME 26\times 26 | 676#16

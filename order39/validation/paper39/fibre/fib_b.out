@@ -1,0 +1,47 @@
+Syntax warning: Unbound global variable in fib_b.g:9
+    prs := Filtered( Combinations( [ 1 .. Length( ns ) ], 2 ), c -> Size( Intersection( ns[c[1]], ns[c[2]] ) ) = 1 and IdGroup( ns[c[1]] )[2] = j[4] and IdGroup( ns[c[2]] )[2] = j[4] );
+                                                                                        ^^
+Syntax warning: Unbound global variable in fib_b.g:9
+    prs := Filtered( Combinations( [ 1 .. Length( ns ) ], 2 ), c -> Size( Intersection( ns[c[1]], ns[c[2]] ) ) = 1 and IdGroup( ns[c[1]] )[2] = j[4] and IdGroup( ns[c[2]] )[2] = j[4] );
+                                                                                                  ^^
+Syntax warning: Unbound global variable in fib_b.g:9
+    prs := Filtered( Combinations( [ 1 .. Length( ns ) ], 2 ), c -> Size( Intersection( ns[c[1]], ns[c[2]] ) ) = 1 and IdGroup( ns[c[1]] )[2] = j[4] and IdGroup( ns[c[2]] )[2] = j[4] );
+                                                                                                                                ^^
+Syntax warning: Unbound global variable in fib_b.g:9
+    prs := Filtered( Combinations( [ 1 .. Length( ns ) ], 2 ), c -> Size( Intersection( ns[c[1]], ns[c[2]] ) ) = 1 and IdGroup( ns[c[1]] )[2] = j[4] and IdGroup( ns[c[2]] )[2] = j[4] );
+                                                                                                                                                                  ^^
+Syntax warning: Unbound global variable in fib_b.g:31
+        x := First( GeneratorsOfGroup( S ), g -> not g in Q );
+                                                          ^
+Syntax warning: Unbound global variable in fib_b.g:33
+        e := First( [ 1, -1 ], e -> Image( phi, Image( p1, x ) ) * Image( p2, x )^-e in K2 );
+                                           ^^^
+Syntax warning: Unbound global variable in fib_b.g:33
+        e := First( [ 1, -1 ], e -> Image( phi, Image( p1, x ) ) * Image( p2, x )^-e in K2 );
+                                                       ^^
+Syntax warning: Unbound global variable in fib_b.g:33
+        e := First( [ 1, -1 ], e -> Image( phi, Image( p1, x ) ) * Image( p2, x )^-e in K2 );
+                                                           ^
+Syntax warning: Unbound global variable in fib_b.g:33
+        e := First( [ 1, -1 ], e -> Image( phi, Image( p1, x ) ) * Image( p2, x )^-e in K2 );
+                                                                          ^^
+Syntax warning: Unbound global variable in fib_b.g:33
+        e := First( [ 1, -1 ], e -> Image( phi, Image( p1, x ) ) * Image( p2, x )^-e in K2 );
+                                                                              ^
+Syntax warning: Unbound global variable in fib_b.g:33
+        e := First( [ 1, -1 ], e -> Image( phi, Image( p1, x ) ) * Image( p2, x )^-e in K2 );
+                                                                                        ^^
+Syntax warning: Unbound global variable in fib_b.g:37
+        inv := ForAny( GeneratorsOfGroup( st ), a -> Image( a, y ) * y in K2 );
+                                                               ^
+Syntax warning: Unbound global variable in fib_b.g:37
+        inv := ForAny( GeneratorsOfGroup( st ), a -> Image( a, y ) * y in K2 );
+                                                                     ^
+Syntax warning: Unbound global variable in fib_b.g:37
+        inv := ForAny( GeneratorsOfGroup( st ), a -> Image( a, y ) * y in K2 );
+                                                                          ^^
+#F r3c4.116444 normal subgroups of order 81: 13, pairs 9
+#F r3c4.116444 [ e, some automorphism of That inverts That/T, That = 243#, T = 81#, T char ]: [ [ [ -1, true, 26, 9, false ], 5 ], [ [ 1, true, 26, 9, false ], 4 ] ]
+#F r3c4.124374 normal subgroups of order 81: 13, pairs 9
+#F r3c4.124374 [ e, some automorphism of That inverts That/T, That = 243#, T = 81#, T char ]: [ [ [ -1, false, 30, 9, true ], 9 ] ]
+#DONE

@@ -1,0 +1,1046 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Saturated fusion systems on groups of order 3^9
+%% A second addendum to "Algorithms for fusion systems with applications to
+%% p-groups of small order".
+%%
+%% This file is self-contained: all tables and the bibliography are inline.
+%% The layout is that of the addendum for the orders 3^8, 5^7 and 7^6
+%% (order38/addendum_v3/addendum_v3.tex): same preamble, macros, conventions,
+%% citation keys and labels of the form 3^9.n.  Passages which repeat that
+%% paper are marked with a comment "as in addendum_v3", so that the two files
+%% can easily be merged.
+%%
+%% Conventions for editing
+%%   \blue{\textbf{...}}        optional text: approve (remove the wrapper),
+%%                              rewrite or delete;
+%%   blue bullets [Your words]  places kept for the authors' own words,
+%%                              with a hint of what might go there;
+%%   [Query: ...], [check]      points on which clarification is needed
+%%                              (search for "Query" and "check");
+%%   % ---- Table: ...          every table starts with such a comment line
+%%                              (see also the note on tables in the preamble).
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[12pt]{amsart}
+\usepackage{amsmath,amsfonts,amsthm,amssymb,amscd, verbatim, graphicx,textcomp, hyperref}
+\usepackage[margin=2cm]{geometry}
+\usepackage{afterpage}
+\usepackage{latexsym}
+\usepackage{mathtools}
+\usepackage{float}
+\usepackage{color}
+\newcommand{\red}[1]{{\leavevmode\color{red}#1}}
+\newcommand{\blue}[1]{{\leavevmode\color{blue}#1}}
+%%%%
+%%%% Theorem type environments, numbered section.number
+%%%%
+\newtheorem{Thm}{Theorem}[section]
+\newtheorem{Cor}[Thm]{Corollary}
+\newtheorem{Conj}{Conjecture}
+\newtheorem{Prop}[Thm]{Proposition}
+\newtheorem{Lem}[Thm]{Lemma}
+\newtheorem*{thma}{Main Result}
+
+\theoremstyle{definition}
+\newtheorem{Def}[Thm]{Definition}
+\newtheorem{Rem}[Thm]{Remark}
+
+\numberwithin{equation}{section}
+
+%%%% Macros (as in the original paper)
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Sol}{\operatorname{Sol}}
+\newcommand{\McL}{\operatorname{McL}}
+\newcommand{\Syl}{\operatorname{Syl}}
+\newcommand{\Out}{\operatorname{Out}}
+\newcommand{\Dih}{\operatorname{Dih}}
+\newcommand{\SDih}{\operatorname{SDih}}
+\newcommand{\Inn}{\operatorname{Inn}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\HN}{\operatorname{HN}}
+\newcommand{\PSU}{\operatorname{PSU}}
+\newcommand{\Gee}{\operatorname{G}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Th}{\operatorname{Th}}
+\newcommand{\PSp}{\operatorname{PSp}}
+\newcommand{\Co}{\operatorname{Co}}
+\renewcommand{\epsilon}{\varepsilon}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\geq}{\geqslant}
+\newcommand{\sg}{\operatorname{SmallGroup}}
+\newcommand{\sgb}{\operatorname{\mathbf {SmallGroup}}}
+% heading of the subsection on SmallGroup(#1^#2,#3)
+\newcommand{\sgsec}[3]{\texorpdfstring{$\sgb(#1^#2,#3)$}{SmallGroup(#1\textasciicircum #2,#3)}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\E}{\mathcal{E}}
+\newcommand{\FDRV}{\F_{\mathrm{DRV}}}
+
+% Tables. There are two ways in which a table is placed:
+%   \placetable{...}      the table stands at this place in the text; if there is no room
+%                         for it on the page, a new page is started first;
+%   \afterpage{<table>}   a long table, printed at the top of the next page.
+% In this way the tables are always numbered in the order in which they are printed.
+\makeatletter
+\newsavebox{\PT@box}
+\newcount\PT@count
+\long\def\placetable#1{%
+  \par\penalty\z@\vskip\z@skip\penalty\z@   % the page builder now knows the page so far,
+                                          % with the depth of its last line
+  \begingroup
+    \PT@count\c@table\let\label\@gobble    % a trial run, to measure the table
+    \setbox\PT@box\vbox{#1}%
+    \global\c@table\PT@count
+    \dimen@\ht\PT@box\advance\dimen@\dp\PT@box\advance\dimen@-\intextsep
+    \dimen@ii\pagegoal\advance\dimen@ii-\pagetotal\advance\dimen@ii\pageshrink
+    \ifdim\pagetotal>\z@\ifdim\dimen@>\dimen@ii\aftergroup\PT@newpage\fi\fi
+  \endgroup
+  #1}
+\def\PT@newpage{\vfil\break}
+\makeatother
+
+% The caption of a table stands above it, with a little space between them. (In amsart the
+% layout of a caption depends on the kind of float, which is not known for a table with
+% the option H; so we say here that all captions are captions of tables.)
+\makeatletter
+\let\PS@makecaption\@makecaption
+\long\def\@makecaption#1#2{\@tempcnta=64 \PS@makecaption{#1}{#2}}
+\makeatother
+\setlength{\belowcaptionskip}{4pt}
+
+\sloppy
+% pages are not stretched to full height when a table moves to the next page
+\raggedbottom
+
+\begin{document}
+\title[Saturated fusion systems on groups of order $3^9$]{Saturated fusion systems on groups of order $3^9$: a second addendum to ``Algorithms for fusion systems with applications to $p$-groups of small order''}
+
+\author{Chris Parker}
+\address{
+School of Mathematics\\
+University of Birmingham\\
+Edgbaston\\
+Birmingham B15 2TT\\ United Kingdom
+} \email{c.w.parker@bham.ac.uk}
+
+\author{Jason Semeraro}
+\address{Department of Mathematical Sciences, Loughborough University, Loughborough LE11 3TU, United Kingdom}
+
+\begin{abstract}
+We determine all saturated fusion systems $\F$ with $O_3(\F)=1$ and $O^3(\F)=\F$ on the $5\,937\,876\,645$ groups of order $3^9$, and decide which of them are exotic. There are $734$ such fusion systems, on $52$ of the groups, and $322$ of them are exotic. Among the $52$ groups is a family of $25$ groups on which every such fusion system has a single class of essential subgroups and is exotic. This continues the lists of \emph{Algorithms for fusion systems with applications to $p$-groups of small order} and of its addendum for the groups of order $3^8$, $5^7$ and $7^6$.
+\end{abstract}
+
+\subjclass[2020]{20D20, 20D05}
+
+\maketitle
+
+\section{Introduction}
+
+Let $p$ be a prime. In \cite{PS21} we described algorithms which, for a given $p$-group $S$, determine all saturated fusion systems $\F$ on $S$ with $O_p(\F)=1$ and $O^p(\F)=\F$, and we listed these fusion systems for the groups of order $p^n$ with $(p,n)\in\{(3,4),\allowbreak(3,5),\allowbreak(3,6),\allowbreak(3,7),\allowbreak(5,4),\allowbreak(5,5),\allowbreak(5,6),\allowbreak(7,4),\allowbreak(7,5)\}$. The orders $3^8$, $5^7$ and $7^6$ were added to this list in \cite{PS26a}. Here we treat the groups of order $3^9$, of which there are $5\,937\,876\,645$ \cite{Bur23}.
+
+\begin{thma} All saturated fusion systems $\F$ with $O_3(\F)=1$ and $O^3(\F)=\F$ on $3$-groups of order $3^9$ are determined and listed in Section~\ref{s:3^9}.
+\end{thma}
+
+For each of these fusion systems we also decide whether it is realized by a finite group or exotic. The results are summarised in Theorem~\ref{Thmp^9} below.
+
+\begin{itemize}
+\item[\blue{$\bullet$}] \blue{\textbf{[Your words: why the groups of order $3^9$, and what made it possible to treat almost six billion groups: Burrell's library \cite{Bur22}, Gautam's theorem on candidates for essential subgroups, and the reductions of Section~\ref{s:computation}, which leave fewer than $22$ million groups for the computer.]}}
+\end{itemize}
+
+% The next paragraph and the list are as in addendum_v3.
+We use the terminology and notation of \cite{PS21} without further comment. As in \cite[Section 5]{PS21}, a $p$-group $S$ has \textit{type} $G$ if $S$ is isomorphic to a Sylow $p$-subgroup of $G$, and the table headings below provide the following information about $S$:
+
+\begin{itemize}
+\item \textit{group $\#$}: the identification number of $S$ in the library GRPS39 of the groups of order $3^9$ \cite{Bur22}, and $-$ if the library does not contain $S$ (see below);
+\item \textit{sec. rank}: the sectional rank of $S$;
+\item \textit{ab. ind. $p$}: whether or not $S$ has an abelian maximal subgroup;
+\item \textit{$\#$ s.f.s}: the number of saturated fusion systems on $S$ with $O_3(\F)=1$ and $\F=O^3(\F)$;
+\item \textit{$\#$ exotic}: the number of these which are exotic;
+\item \textit{reference}: subsection containing precise information about these fusion systems;
+\item \textit{type}: the type of $S$, or its name as a Blackburn group (Section~\ref{s:notation}) or as in Section~\ref{s:3^9};
+\item \textit{citation(s)}: article(s) in which saturated fusion systems on this group have been previously considered.
+\end{itemize}
+
+\begin{Thm}\label{Thmp^9} Suppose that $\F$ is a saturated fusion system on a $3$-group of order $3^9$ with $O_3(\F)=1$ and $\F= O^3(\F)$. Then $\F$ is isomorphic to one of the $734$ saturated fusion systems listed in the following table. Of these, $412$ are fusion systems of finite groups and $322$ are exotic.
+
+% ---- Table: the groups of order 3^9 (Theorem 1.1)
+% In the two rows for the groups S(a,1,c), m x k stands for m groups with k fusion systems each.
+\begin{table}[H]
+\fontsize{9}{11}\selectfont
+\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+group \# & sec. rank & ab. ind. $p$ & \# s.f.s & \# exotic & reference & type  & citation(s) \\ \hline
+$17595$ & $2$ & yes & $7$ & $5$ & \ref{3^9.17595} & $\PGL_3^\pm(q)$, $\nu_3(q\mp 1)=4$ & \cite{DRV07}, \cite{Oli14} \\
+$89091561$ & $4$ & no & $3$ & $0$ & \ref{3^9.89091561} & $\PSL_3(19)^2.3$ & $-$ \\
+$89099491$ & $4$ & no & $1$ & $0$ & \ref{3^9.89099491} & $\PSU_3(8)^2.3$ & $-$ \\
+$91796221$ & $6$ & no & $6$ & $0$ & \ref{3^9.91796221} & $\Omega_7(3)$ & \cite{Gau26a} \\
+$91817415$ & $6$ & no & $3$ & $0$ & \ref{3^9.91817415} & $\PSp_6(3)$, $\Co_1$ & \cite{vB25} \\
+$91871892$ & $4$ & yes & $4$ & $0$ & \ref{3^9.91871892} & $\PSL_5(19)$, $(9\wr 3)\times 9$ & \cite{Oli14}, \cite{COS17} \\
+$347923739$ & $5$ & no & $45$ & $35$ & \ref{3^9.347923739} & $\PSp_4(3)\times\PGL_3(19)$ & $-$ \\
+$347925007$ & $4$ & no & $15$ & $15$ & \ref{3^9.347925007} & $B(3,4;0,0,2,0)\times\PGL_3(19)$ & $-$ \\
+$347927605$ & $4$ & no & $52$ & $45$ & \ref{3^9.347927605} & $\PSL_3(19)\times\PGL_3(19)$ & $-$ \\
+$355816130$ & $4$ & no & $34$ & $20$ & \ref{3^9.355816130} & $\PSL_3(3)\times\PSL_3(109)$ & $-$ \\
+$355816132$ & $4$ & no & $10$ & $10$ & \ref{3^9.355816132} & $\PSL_3(3)\times B(3,6;0,0,1,0)$ & $-$ \\
+$355816134$ & $4$ & no & $10$ & $10$ & \ref{3^9.355816132} & $\PSL_3(3)\times B(3,6;0,0,2,0)$ & $-$ \\
+$355816150$ & $4$ & no & $4$ & $4$ & \ref{3^9.355816132} & $\PSL_3(3)\times B(3,6;0,1,0,0)$ & $-$ \\
+$355816152$ & $4$ & no & $12$ & $12$ & \ref{3^9.355816132} & $\PSL_3(3)\times B(3,6;0,1,1,0)$ & $-$ \\
+$4033258097$ & $6$ & no & $10$ & $0$ & \ref{3^9.4033258097} & $\PSL_3(3)\times\Gee_2(3)$ & $-$ \\
+$4034084638$ & $7$ & no & $72$ & $36$ & \ref{3^9.4034084638} & $\Alt(21)$, $(3\wr 3)^2\times 3$ & $-$ \\
+$4034084640$ & $6$ & no & $22$ & $22$ & \ref{3^9.4034084640} & $\Alt(12)\times B(3,4;0,0,2,0)$ & $-$ \\
+$4034084642$ & $6$ & no & $75$ & $54$ & \ref{3^9.4034084642} & $\Alt(12)\times\PSL_3(19)$ & $-$ \\
+$4034177366$ & $6$ & no & $4$ & $4$ & \ref{3^9.4034177366} & $\hat W\times_{C_3}\hat W$ & $-$ \\
+$4034177467$ & $5$ & no & $4$ & $4$ & \ref{3^9.4034177366} & $\hat X\times_{C_3}\hat X$ & $-$ \\
+$4034177555$ & $5$ & no & $13$ & $8$ & \ref{3^9.4034177555} & $\PSU_3(8)^2.3$ & $-$ \\
+$4035406692$ & $6$ & no & $4$ & $4$ & \ref{3^9.Sabc} & $S(1,0,0)$ & $-$ \\
+$4035406793$ & $5$ & no & $3$ & $3$ & \ref{3^9.Sabc} & $S(1,0,\omega^2)$ & $-$ \\
+$4035413992$ & $6$ & no & $3$ & $3$ & \ref{3^9.Sabc} & $S(\omega,0,0)$ & $-$ \\
+$4035414046$ & $5$ & no & $1$ & $1$ & \ref{3^9.Sabc} & $S(\omega,0,\omega^3)$ & $-$ \\
+$4716031896$ & $6$ & no & $58$ & $0$ & \ref{3^9.4716031896} & $\PSL_3(3)\times\PSL_4(3)$ & $-$ \\
+$4716032182$ & $6$ & no & $78$ & $0$ & \ref{3^9.4716032182} & $\PSL_3(3)\times\PSU_4(3)$ & $-$ \\
+$5937814051$ & $7$ & no & $20$ & $0$ & \ref{3^9.5937814051} & $\PSL_3(3)\times\Alt(15)$ & $-$ \\
+$-$ & $5$ & no & $6\times 2$ & $6\times 2$ & \ref{3^9.Sabc} & $S(a,1,c)$, $a\in\{1,\omega^2\}$, $c\in\mathbb F_3$ & $-$ \\
+$-$ & $5$ & no & $15\times 1$ & $15\times 1$ & \ref{3^9.Sabc} & $S(a,1,c)$, the other $15$ groups & $-$ \\
+$-$ & $6$ & no & $2$ & $0$ & \ref{3^9.UT27} & $\PSL_3(27)$ & \cite{Cle07}\blue{, \cite{vB24a}, \cite{vB24b}} \\
+$-$ & $6$ & no & $32$ & $0$ & \ref{3^9.UT3UT9} & $\PSL_3(3)\times\PSL_3(9)$ & \blue{\cite{vB24b}} \\
+$-$ & $6$ & no & $100$ & $0$ & \ref{3^9.UT3UT3UT3} & $\PSL_3(3)^3$ & \blue{\cite{vB24b}} \\
+\hline
+\end{tabular}
+\end{table}
+\end{Thm}
+
+\blue{\textbf{[Query: the citations in blue are suggestions, to be confirmed: \cite{vB24a} for the group of Lie type of rank $2$, and \cite{vB24b} for the three groups of class $2$, as in \cite{PS26a}.]}}
+
+The groups of order $3^9$ are not in the library of small groups of GAP. The library GRPS39 numbers them, first by the number of generators, then by the length of the lower exponent-$3$ central series, and then by the parent in the $p$-group generation algorithm \cite{OBr90}. For some parents it does not contain the descendants, but only their number. The groups without a number in the table are of this kind: the $21$ groups $S(a,1,c)$ are among the $12\,715\,279$ immediate descendants of $\sg(3^7,6576)$, for which the numbers from $304813802$ to $317529080$ are reserved, and the last three groups are among the $1\,220\,110\,640$ immediate descendants of the elementary abelian group of order $3^6$, with the numbers from $4717651102$ to $5937761741$.
+
+The computations were carried out in GAP \cite{GAP}, with the packages AutPGrp \cite{EO} and ANUPQ \cite{ANUPQ}, and follow the strategy of \cite[Section 4]{PS21}. As in \cite{PS26a}, the candidates for essential subgroups are taken from a theorem of Gautam \cite[Theorem 3.6]{Gau26}, so that the subgroup lattice of $S$ is never computed. The groups are far too many to be treated one by one. We show by theoretical arguments, and by tests which are applied before a group is constructed, that all but about $21.9$ million of them support no saturated fusion system $\F$ with $O_3(\F)=1$. The others were treated individually. This is outlined in Section~\ref{s:computation}. The programs, the logs of the computations and the fusion systems themselves are freely available at \cite{PS26}, together with the proofs which are omitted here. \blue{\textbf{The computations took several months of CPU time, on up to sixteen cores in November and December 2026.}}
+
+Twenty-two of the $52$ groups are of the kinds that are familiar from the lists of \cite{PS21} and \cite{PS26a}: a group of maximal class, direct products of two non-abelian groups, and Sylow $3$-subgroups of simple groups. The other thirty are of two kinds. Five of them are fibre products $\hat T\times_{C_3}\hat T$ of a group $\hat T$ of order $3^5$ with itself (Section~\ref{s:fibre}). Three of these five are Sylow $3$-subgroups of groups of shape $(L\times L).3$, where $L$ is $\PSL_3(19)$ or $\PSU_3(8)$. Of the $25$ fusion systems on the five groups nine are realizable, eight of them by extensions of such groups $L\times L$ and one by an extension of ${}^3\mathrm D_4(2)\times{}^3\mathrm D_4(2)$.
+
+The other $25$ groups form a family, which deserves special mention. For $a\in\mathbb F_9^\times$ and $b,c\in\mathbb F_9$ we define in Section~\ref{3^9.Sabc} a group $S=S(a,b,c)$ of order $3^9$ with an elementary abelian subgroup $E$ of order $3^5$ such that $N_S(E)$ is the direct product of a group of order $3$ and a group of type $\PSL_3(9)$. In each of the $38$ fusion systems on the $25$ groups, the essential subgroups are the $S$-conjugates of $E$, and $O^{3'}(\Aut_\F(E))\cong\SL_2(9)$ acts on $E$ as on the direct sum of a natural module of order $3^4$ and a trivial module of order $3$. All $38$ are exotic (Proposition~\ref{p:Sabc}). The four groups with $b=0$ have a subgroup of index $3$ which is one of the three groups of order $3^8$ in \cite{TP26}, and their fusion systems are extensions, in a sense explained in Section~\ref{3^9.Sabc}, of the simple exotic fusion systems constructed there. For the $21$ groups with $b\ne 0$ we do not know such a connection.
+
+\blue{\textbf{[Query: (1) Is this family, or a part of it, known? (2) The definition makes sense over larger fields of characteristic $3$. Do the groups then again support exotic fusion systems, and is there an analogue for $p>3$? We have not tried this. (3) The authors of \cite{TP26}, whose manuscript carries no author line; see also the queries in \cite{PS26a}.]}}
+
+\begin{itemize}
+\item[\blue{$\bullet$}] \blue{\textbf{[Your words: the relation of these examples to \cite{TP26} and to the project on $q$-pearls \cite{vBG}.]}}
+\end{itemize}
+
+\blue{\textbf{Only three of the $52$ groups have nilpotency class $2$, namely Sylow $3$-subgroups of $\PSL_3(27)$, $\PSL_3(3)\times\PSL_3(9)$ and $\PSL_3(3)^3$, and every fusion system on them is realizable; compare \cite{vB24b}. On $33$ of the $52$ groups all the fusion systems are exotic. On the Sylow $3$-subgroups of simple groups which are directly indecomposable nothing new occurs: on the groups of type $\Omega_7(3)$, $\PSp_6(3)$ and $\PSL_3(27)$ every fusion system is that of an almost simple group, and the fusion systems on the group of maximal class are those of \cite{DRV07}.}}
+
+\begin{itemize}
+\item[\blue{$\bullet$}] \blue{\textbf{[Your words: further observations or conjectures suggested by the list, in the spirit of \cite[Section 6]{PS21}; the growth of the number of exotic fusion systems with the order: $204$ for $3^8$ and $322$ for $3^9$.]}}
+\end{itemize}
+
+\subsection*{Acknowledgements}
+\begin{itemize}
+\item[\blue{$\bullet$}] \blue{\textbf{[Your words: thanks, funding, computing resources.]}}
+\end{itemize}
+
+\subsection*{AI declaration}
+\begin{itemize}
+\item[\blue{$\bullet$}] \blue{\textbf{[Your words. For the record: the programs of \cite{PS26} used here, the computations, the reductions of Section~\ref{s:computation}, the arguments for realizability and a first draft of this text were produced with Claude (Anthropic), under the direction of the authors. Compare the declaration in \cite{PS26a}.]}}
+\end{itemize}
+
+\section{Notation, direct products, fibre products and realizability}\label{s:prelim}
+
+\subsection{Notation}\label{s:notation}
+% as in addendum_v3
+We use the notation of \cite[Appendix A]{PS21}. In particular, for $r\ge 4$ and $\alpha,\beta,\gamma,\delta\in\{0,1,2\}$, $B(3,r;\alpha,\beta,\gamma,\delta)=\langle s,s_1,\dots,s_{r-1}\rangle$ is the Blackburn group of order $3^r$ and maximal class of \cite[Section A.1]{PS21}, and for $i\in\{0,1,2\}$ we set
+$$V_i:=\langle s s_1^i,s_{r-1} \rangle \mbox{ and } E_i:=\langle s s_1^i,s_{r-2},s_{r-1} \rangle.$$
+We indicate that $X$ and $Y$ are $\F$-conjugate by $X\sim_\F Y$. For a power $q$ of $3$ we write $\mathrm{UT}_3(q)$ for the group of upper unitriangular $3\times 3$ matrices over $\mathbb F_q$, which is of type $\PSL_3(q)$; so $\mathrm{UT}_3(3)=3^{1+2}_+$.
+
+In the first column of every table is a number $j$ which allows us to specify a fusion system $\F(3^9,i,j)$ on the group with the number $i$ in GRPS39. The further columns give the groups $\Out_\F(P)$ for representatives $P$ of the $S$-conjugacy classes of subgroups which are essential in some fusion system of the table, with $-$ if $P$ is not essential in $\F$, and the group $\Out_\F(S)$. The last column gives finite groups realizing $\F$, and $-$ if $\F$ is exotic. The fusion systems on the direct products of two non-abelian groups which are built from fusion systems on the factors are not listed in tables: as in \cite[A.5.9, A.5.12, A.6.4--A.6.6]{PS21}, they are described by their constituents (Section~\ref{s:constructions}). As in \cite{PS21}, $\FDRV(3^n,i)$ is the exotic fusion system called $\F(3^n,i)$ in \cite[Theorem 5.10]{DRV07}.
+
+The groups in the tables are described as in \cite[Section A.1]{PS21}, following \cite{CCN+85}. Thus $r^n$ is the direct product of $n$ cyclic groups of order $r$, with $n$ suppressed if the group is cyclic, $A{:}B$ is a split extension, $A^{\;.}B$ a non-split one and $A.B$ an extension of undetermined type, and $\Dih(n)$, $\SDih(n)$ and $\mathrm Q_n$ are the dihedral, semidihedral and quaternion groups of order $n$. In particular $2^2{:}4$ is $\texttt{SmallGroup($16,3$)}$ and $2^2\wr 2$ is $\texttt{SmallGroup($32,27$)}$.
+
+\subsection{Direct products}\label{s:constructions}
+% as in addendum_v3, without the fusion systems of wreath type (3^9 is not a square) and with k = 2
+Let $S=S_1\times S_2$, and let $\F_i$ be a saturated fusion system on $S_i$ for $i=1,2$. For $P\le S_1$ and $Q\le S_2$ we write $P^{(1)}=P\times S_2$ and $Q^{(2)}=S_1\times Q$. Besides the product $\F_1\times\F_2$ \cite[Section I.6]{AKO11}, the following fusion systems on $S$ occur.
+
+Suppose that $\F_i'$ is a normal subsystem of $\F_i$ on $S_i$ of index $2$, for $i=1,2$. The \textit{diagonal} fusion system $(\F_1\times\F_2)_\triangle$ is generated by $\F_1'\times\F_2'$ and the pairs $(\alpha_1,\alpha_2)\in\Aut_{\F_1}(S_1)\times\Aut_{\F_2}(S_2)$ such that $\alpha_1\in\Aut_{\F_1'}(S_1)$ if and only if $\alpha_2\in\Aut_{\F_2'}(S_2)$. It has index $2$ in $\F_1\times\F_2$. If $\F_i$ has more than one subsystem of index $2$, it depends on the choice of $\F_i'$, and we say that it is formed with the pairs $\F_1'<\F_1$ and $\F_2'<\F_2$. (If $S_1\cong S_2$ there are further constructions, see \cite[Section 2.2]{PS26a}; they are not needed here, as $|S|$ is not a square.)
+
+We call $\F_1$ and $\F_2$ the \textit{constituents} of $\F_1\times\F_2$ and of $(\F_1\times\F_2)_\triangle$. The essential subgroups of these fusion systems are the subgroups $E^{(i)}$ with $E$ essential in $\F_i$. In $\F=\F_1\times\F_2$ we have $\Out_\F(E^{(1)})=\Out_{\F_1}(E)\times\Out_{\F_2}(S_2)$ and $\Out_\F(S)=\Out_{\F_1}(S_1)\times\Out_{\F_2}(S_2)$, and in $(\F_1\times\F_2)_\triangle$ the corresponding groups are the subgroups of index $2$ of the pairs whose images in the quotients of order $2$ coincide.
+
+Seventeen of the groups of Theorem~\ref{Thmp^9} are direct products $S_1\times S_2$ of two non-abelian groups. For these our computations show that, with the exception of six fusion systems on a Sylow $3$-subgroup of $\Alt(21)$ (Section~\ref{3^9.4034084638}), the saturated fusion systems $\F$ on $S$ with $O_3(\F)=1$ and $O^3(\F)=\F$ are exactly the fusion systems built in these two ways from saturated fusion systems $\F_i$ on $S_i$ with $O_3(\F_i)=1$ and $O^3(\F_i)=\F_i$, and that different constructions give non-isomorphic fusion systems. (For $(3^{1+2}_+)^3$, which is a direct product in several ways, see Section~\ref{3^9.UT3UT3UT3}.) As in \cite{PS21} and \cite{PS26a} we therefore do not list the fusion systems on these groups individually: we name the fusion systems on the factors and the pairs $\F_i'<\F_i$, and count the fusion systems of each kind.
+
+\begin{Prop}\label{p:products}
+Let $\F$ be $\F_1\times\F_2$ or $(\F_1\times\F_2)_\triangle$ on $S=S_1\times S_2$, as above.
+\begin{enumerate}
+\item If $\F$ is realizable, then $\F_1$ and $\F_2$ are realizable.
+\item Suppose that $\F_i=\F_{S_i}(G_i)$ for finite groups $G_1$ and $G_2$ and, if $\F=(\F_1\times\F_2)_\triangle$, that $\F_i'=\F_{S_i}(G_i')$ for a normal subgroup $G_i'$ of index $2$ of $G_i$. Then $\F$ is realized by $G_1\times G_2$, respectively by the subgroup $\{(g_1,g_2)\in G_1\times G_2: g_1\in G_1'\Leftrightarrow g_2\in G_2'\}$.
+\end{enumerate}
+\end{Prop}
+
+\begin{proof}
+% (1) as in addendum_v3
+(1) Suppose that $\F=\F_S(G)$. As $S_1$ is normal in $S$, we have $N_\F(S_1)=\F_S(N_G(S_1))$ and $N_\F(S_1)/S_1=\F_{S/S_1}(N_G(S_1)/S_1)$, as in \cite[Section A.1]{PS21}. A morphism of $\F$ which extends to a morphism normalizing $S_1$ is the restriction of a morphism $\alpha\times\beta$ of $\F_1\times\F_2$ with $\alpha\in\Aut_{\F_1}(S_1)$. Every morphism $\beta$ of $\F_2$ occurs in this way, since $\F_2$ is generated by $\F_2'$ and $\Aut_{\F_2}(S_2)$, and $\Aut_\F(S)$ projects onto $\Aut_{\F_2}(S_2)$. So $N_\F(S_1)/S_1\cong\F_2$ is realizable, and similarly $\F_1$.
+
+(2) This is clear for $\F_1\times\F_2$. For $\F=(\F_1\times\F_2)_\triangle$ let $H$ be the given subgroup of $G_1\times G_2$. It contains $N=G_1'\times G_2'$ as a normal subgroup of index $2$, and $S\le N$. As $\Aut_{\F_i'}(S_i)$ has index $2$ in $\Aut_{\F_i}(S_i)$, an element of $N_{G_i}(S_i)$ lies in $G_i'$ if and only if it induces an element of $\Aut_{\F_i'}(S_i)$ on $S_i$. Hence $\Aut_H(S)=\Aut_\F(S)$. By the Frattini argument $H=NN_H(S)$, so that $\F_S(H)$ is generated by $\F_S(N)=\F_1'\times\F_2'$ and $\Aut_H(S)$. So $\F_S(H)=\F$.
+\end{proof}
+
+In all the cases below, whenever $\F_i'$ and $\F_i$ are both realizable they are realized by a group $G_i$ and a normal subgroup $G_i'$ of index $2$ of it. So a fusion system built from the factors is realizable if and only if its constituents are.
+
+\subsection{Fibre products}\label{s:fibre}
+Five of the groups of Theorem~\ref{Thmp^9} are built as follows from two copies of a smaller group. Let $\hat T$ be a $3$-group with a normal subgroup $T$ of index $3$. We write
+$$\hat T\times_{C_3}\hat T=\{(g,h)\in\hat T\times\hat T: gh\in T\}.$$
+As $\hat T/T$ is abelian, this is a subgroup $S$ of $\hat T\times\hat T$; it is the fibre product of the natural map $\hat T\to\hat T/T\cong C_3$ and the same map followed by inversion. The subgroups $T_1=T\times 1$ and $T_2=1\times T$ are normal in $S$, with $S/T_1\cong S/T_2\cong\hat T$ and $|S:T_1T_2|=3$, and $(g,h)\mapsto(h,g)$ is an automorphism of $S$ which interchanges them. If $L$ is a finite simple group with Sylow $3$-subgroup $T$, and $\sigma_0\in\Aut(L)$ has order $3$ modulo $\Inn(L)$ and is such that $\hat T$ is a Sylow $3$-subgroup of $L\langle\sigma_0\rangle\le\Aut(L)$, then $S$ is a Sylow $3$-subgroup of $(L\times L)\langle(\sigma_0,\sigma_0^{-1})\rangle$.
+
+In the five groups, $T$ is one of the groups $W=\sg(3^4,7)$, $X=\sg(3^4,8)$ and $Y=\sg(3^4,9)$ of maximal class, and $\hat T$ is one of five groups of order $3^5$. In each case the subgroups of $\hat T$ which are isomorphic to $T$ are conjugate in $\Aut(\hat T)$, so that $S$ is determined by $\hat T$ and the isomorphism type of $T$. For $P\le T$ put $\hat P=PC_{\hat T}(P)$ and
+$$P^{(1)}=\{(g,h)\in S: g\in\hat P\},\qquad P^{(2)}=\{(g,h)\in S: h\in\hat P\},$$
+so that $|P^{(1)}|=|P^{(2)}|=|\hat P||T|$. In all the fusion systems on the five groups the essential subgroups are of the form $P^{(1)}$ and $P^{(2)}$, up to $S$-conjugacy, where $P$ is an essential subgroup of one of the fusion systems on $T$ in \cite[A.3.1--A.3.3]{PS21}.
+
+Let $\F$ be a saturated fusion system on $S=\hat T\times_{C_3}\hat T$. As $T_1$ is normal in $S$, $N_\F(T_1)$ is a saturated fusion system on $S$, and $N_\F(T_1)/T_1$ is one on $S/T_1\cong\hat T$. We call $\mathcal K=O^3(N_\F(T_1)/T_1)$ the \textit{constituent} of $\F$. In all our cases it is a fusion system on $T_1T_2/T_1\cong T$, with $O_3(\mathcal K)=1$ and $O^3(\mathcal K)=\mathcal K$, and $T_2$ gives an isomorphic fusion system.
+
+\begin{Lem}\label{l:fibre}
+If $\F$ is realizable, then its constituent $\mathcal K$ is realizable.
+\end{Lem}
+
+\begin{proof}
+Suppose that $\F=\F_S(G)$. As in the proof of Proposition~\ref{p:products}, $N_\F(T_1)/T_1$ is the fusion system of $H=N_G(T_1)/T_1$ on its Sylow $3$-subgroup $R=S/T_1$. For every finite group $H$ with a Sylow $3$-subgroup $R$, $R\cap O^3(H)$ is the hyperfocal subgroup of $\F_R(H)$ and $O^3(\F_R(H))=\F_{R\cap O^3(H)}(O^3(H))$ \cite[Section I.7]{AKO11}. So $\mathcal K$ is realized by $O^3(H)$.
+\end{proof}
+
+\subsection{Realizability}\label{s:realizability}
+% as in addendum_v3
+The following standard lemma is our main tool for showing that the remaining fusion systems are exotic.
+
+\begin{Lem}\label{l:exoticbasic}
+Let $G$ be a finite group with $S\in\Syl_p(G)$ such that $\F=\F_S(G)$ satisfies $O_p(\F)=1$ and $O^p(\F)=\F$. Then $\F_S(G/O_{p'}(G))\cong\F$, and if $O_{p'}(G)=1$, then $F^*(G)=E(G)=L_1\times\dots\times L_k$ is a product of non-abelian simple groups of order divisible by $p$; for every normal subgroup $N$ of $G$ the subgroup $S\cap N$ is strongly closed in $\F$; $S\cap E(G)=\prod_i(S\cap L_i)$ with $S\cap L_i\in\Syl_p(L_i)$; and $S\le O^p(G)$. In particular, if $1$ and $S$ are the only strongly closed subgroups of $\F$ and $S$ is directly indecomposable, then $E(G)$ is simple and contains $S$, and $G$ is almost simple.
+\end{Lem}
+
+\begin{proof}
+This is standard: $S\le O^p(G)$ as $S\cap O^p(G)$ is the hyperfocal subgroup of $\F$, and if $1$ and $S$ are the only strongly closed subgroups, then $S\cap E(G)=S$, and $G$ is transitive on the components, so that $S$ is a direct product of $k$ isomorphic groups and $k=1$.
+\end{proof}
+
+\section{\texorpdfstring{Groups of order $3^9$}{Groups of order 3\textasciicircum 9}}\label{s:3^9}
+
+We give detailed descriptions of the fusion systems of Theorem~\ref{Thmp^9}. The $52$ groups are
+\begin{itemize}
+\item one group of maximal class, with $7$ fusion systems, $5$ of them exotic;
+\item seventeen direct products of two non-abelian groups, with $649$ fusion systems, $263$ of them exotic;
+\item Sylow $3$-subgroups of $\Omega_7(3)$, $\PSp_6(3)$, $\PSL_5(19)$ and $\PSL_3(27)$, with $15$ fusion systems, all realizable;
+\item the five fibre products of Section~\ref{s:fibre}, with $25$ fusion systems, $16$ of them exotic;
+\item the $25$ groups $S(a,b,c)$ of Section~\ref{3^9.Sabc}, with $38$ fusion systems, all exotic.
+\end{itemize}
+
+\begin{itemize}
+\item[\blue{$\bullet$}] \blue{\textbf{[Your words: what stands out among the groups of order $3^9$.]}}
+\end{itemize}
+
+Table~\ref{t:groups39} gives some invariants of these groups. Here the \textit{parent} of $S$ is the quotient of $S$ by the last non-trivial term of its lower exponent-$3$ central series, and $3^n\#i$ stands for $\sg(3^n,i)$. The column \textit{file} is for readers who want to use the fusion systems stored in \cite{PS26}: it gives the name of the file with the fusion systems on $S$ in the directory \texttt{order39/data/systems}.
+
+% ---- Table: invariants of the groups of order 3^9 which support fusion systems
+\afterpage{%
+\begin{table}[H]
+\caption{The groups of Theorem~\ref{Thmp^9}}
+\label{t:groups39}
+\fontsize{9}{11}\selectfont
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+group \# & parent & $|Z(S)|$ & $3$-rank & class & exponent & file \\ \hline
+$17595$ & $3^8\#2221$ & $3$ & $2$ & $8$ & $81$ & \texttt{r2c8.3} \\
+$89091561$ & $3^7\#1286$ & $9$ & $4$ & $4$ & $9$ & \texttt{r3c4.116444} \\
+$89099491$ & $3^7\#1286$ & $9$ & $4$ & $4$ & $9$ & \texttt{r3c4.124374} \\
+$91796221$ & $3^8\#225997$ & $3$ & $5$ & $5$ & $9$ & \texttt{r3c5.39817} \\
+$91817415$ & $3^8\#236111$ & $3$ & $6$ & $5$ & $9$ & \texttt{r3c5.61011} \\
+$91871892$ & $3^8\#255991$ & $81$ & $4$ & $5$ & $27$ & \texttt{r3c5.115488} \\
+$347923739$ & $3^8\#528391$ & $9$ & $5$ & $4$ & $9$ & \texttt{r4c4.6980491} \\
+$347925007$ & $3^8\#528438$ & $9$ & $4$ & $4$ & $9$ & \texttt{r4c4.6981759} \\
+$347927605$ & $3^8\#528472$ & $9$ & $4$ & $4$ & $9$ & \texttt{r4c4.6984357} \\
+$355816130$ & $3^8\#798624$ & $9$ & $4$ & $5$ & $27$ & \texttt{r4c5.23618} \\
+$355816132$ & $3^8\#798624$ & $9$ & $4$ & $5$ & $27$ & \texttt{r4c5.23620} \\
+$355816134$ & $3^8\#798624$ & $9$ & $4$ & $5$ & $27$ & \texttt{r4c5.23622} \\
+$355816150$ & $3^8\#798624$ & $9$ & $4$ & $5$ & $27$ & \texttt{r4c5.23638} \\
+$355816152$ & $3^8\#798624$ & $9$ & $4$ & $5$ & $27$ & \texttt{r4c5.23640} \\
+$4033258097$ & $3^7\#9107$ & $27$ & $6$ & $3$ & $9$ & \texttt{p9.118625} \\
+$4034084638$ & $3^7\#9107$ & $27$ & $7$ & $3$ & $9$ & \texttt{known.4} \\
+$4034084640$ & $3^7\#9107$ & $27$ & $6$ & $3$ & $9$ & \texttt{p9.118932} \\
+$4034084642$ & $3^7\#9107$ & $27$ & $6$ & $3$ & $9$ & \texttt{p9.118929} \\
+$4034177366$ & $3^7\#9107$ & $9$ & $6$ & $3$ & $9$ & \texttt{p9.119950} \\
+$4034177467$ & $3^7\#9107$ & $9$ & $5$ & $3$ & $9$ & \texttt{p9.119975} \\
+$4034177555$ & $3^7\#9107$ & $9$ & $5$ & $3$ & $9$ & \texttt{p9.119983} \\
+$4035406692$ & $3^7\#9109$ & $9$ & $6$ & $3$ & $9$ & \texttt{p9.89816} \\
+$4035406793$ & $3^7\#9109$ & $9$ & $5$ & $3$ & $9$ & \texttt{p9.90082} \\
+$4035413992$ & $3^7\#9109$ & $9$ & $6$ & $3$ & $9$ & \texttt{p9.89817} \\
+$4035414046$ & $3^7\#9109$ & $9$ & $5$ & $3$ & $9$ & \texttt{p9.90184} \\
+$4716031896$ & $3^8\#1379028$ & $9$ & $6$ & $3$ & $9$ & \texttt{p3.20218} \\
+$4716032182$ & $3^8\#1379028$ & $9$ & $6$ & $3$ & $9$ & \texttt{p3.20223} \\
+$5937814051$ & $3^8\#1395495$ & $81$ & $7$ & $3$ & $9$ & \texttt{r6c3.52310} \\
+$S(a,1,c)$, $21$ groups & $3^7\#6576$ & $9$ & $5$ & $3$ & $9$ & see Table~\ref{t:Sabcnames} \\
+$\mathrm{UT}_3(27)$ & $3^6\#504$ & $27$ & $6$ & $2$ & $3$ & \texttt{known.3} \\
+$3^{1+2}_+\times\mathrm{UT}_3(9)$ & $3^6\#504$ & $27$ & $6$ & $2$ & $3$ & \texttt{known.5} \\
+$(3^{1+2}_+)^3$ & $3^6\#504$ & $27$ & $6$ & $2$ & $3$ & \texttt{known.6} \\ \hline
+\end{tabular}
+\end{table}
+}
+
+We begin with the simple groups whose Sylow $3$-subgroups have order $3^9$. This is used to show that fusion systems are exotic.
+
+\begin{Prop}\label{p:simple39}
+Let $L$ be a finite simple group with a non-abelian Sylow $3$-subgroup $S$ of order $3^9$. Then one of the following holds:
+\begin{enumerate}
+\item $S$ is isomorphic to a Sylow $3$-subgroup of $\Alt(21)$, that is $S\cong(3\wr 3)^2\times 3$, and $L$ is one of $\Alt(21)$, $\Alt(22)$, $\Alt(23)$, $\PSL_8^\epsilon(q)$ with $3\,\|\,q-\epsilon$, $\PSL_{14}^\epsilon(q)$, $\PSL_{15}^\epsilon(q)$ with $3\,\|\,q+\epsilon$, $\PSp_{14}(q)$, $\Omega_{15}(q)$, $\mathrm{P}\Omega_{16}^-(q)$ with $3\,\|\,q^2-1$, or $\mathrm{P}\Omega_{14}^{\epsilon}(q)$ with $3\,\|\,q-\epsilon$;
+\item $S\cong (9\wr 3)\times 9$, and $L$ is one of $\PSL_5^\epsilon(q)$ with $3^2\,\|\,q-\epsilon$, $\PSL_8^\epsilon(q)$, $\PSL_9^\epsilon(q)$ with $3^2\,\|\,q+\epsilon$, $\PSp_8(q)$, $\Omega_9(q)$, $\mathrm{P}\Omega_8^+(q)$ with $3^2\,\|\,q^2-1$, or $\mathrm{P}\Omega_{10}^{\epsilon}(q)$ with $3^2\,\|\,q+\epsilon$;
+\item $S\cong B(3,9;0,0,0,0)$, and $L$ is $\Gee_2(q)$ with $3^4\,\|\,q^2-1$ or ${}^2\mathrm F_4(q)$ with $3^4\,\|\,q+1$;
+\item $S$ is isomorphic to a Sylow $3$-subgroup of $\Omega_7(3)$, and $L$ is $\Omega_7(3)$, $\mathrm{Fi}_{22}$ or $\mathrm E_6^\epsilon(q)$ with $3\,\|\,q-\epsilon$;
+\item $S$ is isomorphic to a Sylow $3$-subgroup of $\PSp_6(3)$, and $L$ is $\PSp_6(3)$ or $\Co_1$;
+\item $L$ is $\PSL_3(27)$, $\PSU_3(27)$ or ${}^2\Gee_2(27)$, and $|Z(S)|=27$.
+\end{enumerate}
+Here $\PSL^+_n=\PSL_n$, $\PSL^-_n=\PSU_n$, $\mathrm E_6^+=\mathrm E_6$ and $\mathrm E_6^-={}^2\mathrm E_6$.
+\end{Prop}
+
+\begin{proof}
+We have $\nu_3(n!)=9$ exactly for $n\in\{21,22,23\}$, and the sporadic simple groups with $|L|_3=3^9$ are $\mathrm{Fi}_{22}$ and $\Co_1$. For a group of Lie type in characteristic $3$ we have $|L|_3=q^N$ with $q=3^a$ and $N$ the number of positive roots, or $|L|_3=q^3$ for ${}^2\Gee_2(q)$. This gives $\PSL_2(3^9)$, with abelian Sylow $3$-subgroups, the groups of (6), $\Omega_7(3)$ and $\PSp_6(3)$.
+
+In characteristic prime to $3$ let $3^e\,\|\,q^2-1$, and choose $\eta\in\{1,-1\}$ with $q\equiv\eta$ modulo $3$. For a classical group $L$ which is not $\PSL_k^\eta(q)$ with $3\mid k$, a Sylow $3$-subgroup of $L$ is isomorphic to one of $C_{3^e}\wr\Sym(m)$ \cite{Wei55}, of order $3^{me+\nu_3(m!)}$, where $m=k-1$ for $\PSL_k^\eta(q)$, $m=\lfloor k/2\rfloor$ for $\PSL_k^{-\eta}(q)$, $m$ is the Lie rank for $\PSp_{2m}(q)$ and $\Omega_{2m+1}(q)$, and for $\mathrm P\Omega_{2k}^\pm(q)$ it is $k$ or $k-1$, according as the sign is $\eta^k$ or not. It is abelian for $m\le 2$, and for $m\ge 3$ the order is $3^9$ exactly for $(m,e)\in\{(7,1),(4,2)\}$. These are the groups of (1) and (2). For $\PSL_k^\eta(q)$ with $3\mid k$ the exponent of $3$ in the order is $2e$ if $k=3$, $5e+1$ if $k=6$, and greater than $9$ if $k\ge 9$; so it is never $9$. For the exceptional groups it is $2e+1$ for $\Gee_2(q)$ and ${}^2\mathrm F_4(q)$, $2e+2$ for ${}^3\mathrm D_4(q)$, $4e+2$ for $\mathrm F_4(q)$ and $\mathrm E_6^{-\eta}(q)$, $6e+3$ for $\mathrm E_6^\eta(q)$, $7e+4$ for $\mathrm E_7(q)$ and $8e+5$ for $\mathrm E_8(q)$. So we get the groups of (3), with $e=4$, and $\mathrm E_6^\eta(q)$ with $e=1$.
+
+It remains to identify $S$ in (3)--(5). The Sylow $3$-subgroups of $\SL_3^\eta(q)$ and of $\PGL_3^\eta(q)$ are both isomorphic to $\mathbb Z_3[\zeta]/(3^e)\rtimes C_3$, where $\zeta$ is a primitive third root of unity and $C_3$ acts by multiplication by $\zeta$, that is to $B(3,2e+1;0,0,0,0)$. The group $\Gee_2(q)$ contains $\SL_3^\eta(q)$, and ${}^2\mathrm F_4(q)$ contains $\mathrm{SU}_3(q)$ \cite{Mal91}, with index prime to $3$. By \cite{BMO12} the $3$-fusion systems of the groups $\mathrm E_6^\eta(q)$ with $e=1$ are all isomorphic to that of ${}^2\mathrm E_6(2)$, and $\Omega_7(3)<\mathrm{Fi}_{22}<{}^2\mathrm E_6(2)$ \cite{CCN+85}. Finally, $\PSp_6(3)$ and $\Co_1$ have isomorphic Sylow $3$-subgroups \cite{vB25}, see also Section~\ref{3^9.91817415}. The groups of (6) have $|Z(S)|=q=27$.
+\end{proof}
+
+We also need some information on smaller simple groups.
+
+\begin{Lem}\label{l:simplesmall}
+Let $L$ be a finite simple group with a Sylow $3$-subgroup $T$.
+\begin{enumerate}
+\item If $T$ is non-abelian of order $3^6$ and exponent $3$, then $L$ is $\PSL_3(9)$ or $\PSU_3(9)$.
+\item If $T$ is non-abelian of order $3^7$, then $T$ contains elements of order $9$.
+\item If $T$ is non-abelian of order $3^8$ and of exponent at most $9$, then $T\cong(3\wr 3)^2$ or $L\cong\PSp_4(9)$.
+\item If $|T|=3$, then $|\Out(L)|$ is not divisible by $3$.
+\end{enumerate}
+\end{Lem}
+
+\begin{proof}
+We argue as in the proof of Proposition~\ref{p:simple39}, with the same notation. Note that $3\wr 3$ contains elements of order $9$.
+
+(1) The groups with $|L|_3=3^6$ and non-abelian Sylow $3$-subgroups are: $\Alt(n)$ with $15\le n\le 17$; $\McL$, $\Co_2$ and $\HN$; $\PSL_3(9)$, $\PSU_3(9)$, $\PSL_4(3)$, $\PSU_4(3)$ and $\Gee_2(3)$; and, in characteristic prime to $3$, the classical groups with $(m,e)=(5,1)$, $\PSL_3^\eta(q)$ with $e=3$, $\PSL_6^\eta(q)$ with $e=1$, ${}^3\mathrm D_4(q)$ with $e=2$, and $\mathrm F_4(q)$ and $\mathrm E_6^{-\eta}(q)$ with $e=1$. All of them except $\PSL_3(9)$ and $\PSU_3(9)$ have elements of order $9$: this is clear for the alternating groups, see \cite{CCN+85} for the sporadic groups, $\PSL_4(3)$, $\PSU_4(3)$ and $\Gee_2(3)$, and in characteristic prime to $3$ either $e\ge 2$ and $L$ has a torus with elements of order $27$, or $e=1$ and $T$ contains a subgroup isomorphic to $3\wr 3$. For the last claim note that $\PSL_6^\eta(q)$ contains $\SL_5^\eta(q)$, and that $\mathrm F_4(q)$ and $\mathrm E_6^{-\eta}(q)$ contain $\mathrm{Spin}_9(q)$; the Sylow $3$-subgroups of $\SL_5^\eta(q)$ and $\mathrm{Spin}_9(q)$ are isomorphic to $(3\wr 3)\times 3$ for $e=1$.
+
+(2) The groups with $|L|_3=3^7$ and non-abelian Sylow $3$-subgroups are $\mathrm{Suz}$, $\Co_3$ and $\mathrm{Ly}$, the classical groups with $(m,e)=(3,2)$, and $\Gee_2(q)$ and ${}^2\mathrm F_4(q)$ with $e=3$. The sporadic groups have elements of order $9$ \cite{CCN+85}, and the others have a torus with elements of order $9$.
+
+(3) This is part of \cite[Proposition 3.1]{PS26a}. % Proposition p:simple of addendum_v3
+Note that $B(3,8;0,0,0,0)$ has exponent $81$.
+
+(4) Here $L$ is $\mathrm J_1$, $\PSL_2(q)$ with $3\,\|\,q^2-1$, or $\PSL_3^{-\eta}(q)$ with $3\,\|\,q^2-1$. The groups of Lie type have no diagonal automorphisms of order $3$, and if they had a field automorphism of order $3$, then $q=r^3$ and $q^2-1=(r^2)^3-1$ would be divisible by $9$.
+\end{proof}
+
+The factors of the seventeen direct products are $3^{1+2}_+$, of type $\PSL_3(3)$, and groups of order $3^4$, $3^5$ and $3^6$ whose fusion systems are described in \cite{PS21}. The factors of order at most $3^5$ are those of \cite{PS26a}: besides $3^{1+2}_+$ they are $W=\sg(3^4,7)\cong 3\wr 3$, of type $\PSp_4(3)$, $X=\sg(3^4,8)=B(3,4;0,0,2,0)$ and $Y=\sg(3^4,9)=B(3,4;0,0,0,0)$, of type $\PSL_3(19)$ \cite[A.3.1, A.3.2, A.3.3]{PS21}; $B=\sg(3^5,26)=B(3,5;0,0,0,0)$, of type $\PGL_3(19)$ \cite[A.4.1]{PS21}; and $C=\sg(3^5,51)\cong (3\wr 3)\times 3$, of type $\Alt(12)$ \cite[A.4.2]{PS21}. We write $\mathcal E_1$, $\mathcal E_2$, $\mathcal E_3$, $\mathcal E_4$ for the fusion systems $\F$ on $3^{1+2}_+$ with $O_3(\F)=1$ \cite{RV04}, and
+$$\mathcal W_j=\F(3^4,7,j),\quad \mathcal X_j=\F(3^4,8,j),\quad \mathcal Y_j=\F(3^4,9,j),\quad \mathcal B_j=\F(3^5,26,j),\quad \mathcal C_j=\F(3^5,51,j)$$
+for the fusion systems of \cite[Tables 1, 2, 3, 6 and 7]{PS21}. Table~\ref{t:factors39a} gives a group realizing each of them, as in \cite{RV04,PS21}, and $-$ for the exotic ones.
+
+The pairs $\F'<\F$ of index $2$ which are used in the constructions of Section~\ref{s:constructions} are
+$$\mathcal E_1<\mathcal E_3,\ \mathcal E_2<\mathcal E_4;\quad \mathcal W_3<\mathcal W_4,\ \mathcal W_1<\mathcal W_5,\ \mathcal W_2<\mathcal W_6;\quad \mathcal X_1<\mathcal X_2;\quad \mathcal Y_1<\mathcal Y_5,\ \mathcal Y_2<\mathcal Y_6,\ \mathcal Y_3<\mathcal Y_7;$$
+$$\F_B(\PGL_3(19))<\mathcal B_7;\quad \mathcal C_1<\mathcal C_6,\ \mathcal C_2<\mathcal C_7,\ \mathcal C_5<\mathcal C_8,\ \mathcal C_4<\mathcal C_9,$$
+where $\F_B(\PGL_3(19))$ is not among the $\mathcal B_j$, as $O^3(\F_B(\PGL_3(19)))\ne\F_B(\PGL_3(19))$.
+
+% ---- Table: the fusion systems on the factors of order at most 3^5 (as in addendum_v3, label t:factors38 there)
+\placetable{%
+\begin{table}[H]
+\caption{Groups realizing the fusion systems on the factors of order at most $3^5$, with $-$ for the exotic ones}
+\label{t:factors39a}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+$j$ & $\mathcal E_j$ & $\mathcal W_j$ & $\mathcal X_j$ & $\mathcal Y_j$ & $\mathcal B_j$ & $\mathcal C_j$ \\ \hline
+$1$ & $\PSL_3(3)$ & $\Alt(9)$ & $-$ & $\PSU_3(8)$ & ${}^2\mathrm F_4(8)$ & $\Omega_8^+(2)$ \\
+$2$ & ${}^2\mathrm F_4(2)'$ & $-$ & $-$ & $-$ & $-$ & $\PSU_5(2)$ \\
+$3$ & $\PSL_3(3).2$ & $\PSp_4(3)$ & & $-$ & $-$ & $-$ \\
+$4$ & ${}^2\mathrm F_4(2)$ & $\PSp_4(3).2$ & & ${}^3\mathrm D_4(2)$ & $-$ & $-$ \\
+$5$ & & $\Sym(9)$ & & $\PSU_3(8).2$ & $-$ & $\Alt(12)$ \\
+$6$ & & $-$ & & $-$ & $-$ & $\mathrm O_8^+(2)$ \\
+$7$ & & & & $-$ & $\PGL_3(19).2$ & $\PSU_5(2).2$ \\
+$8$ & & & & & & $\Sym(12)$ \\
+$9$ & & & & & & $-$ \\ \hline
+\end{tabular}
+\end{table}
+}
+
+The factors of order $3^6$ occur together with $3^{1+2}_+$. They are the groups $\sg(3^6,i)$ with $i\in\{95,97,98,99,100,149,307,321,453,469,479\}$ of \cite[A.5.1--A.5.11]{PS21}. For $i\in\{97,98,99,100\}$ there are $2$, $2$, $1$ and $3$ fusion systems, all exotic. The group with $i=453$ is $3^{1+2}_+\times 3^{1+2}_+$, see Section~\ref{3^9.UT3UT3UT3}, and the group with $i=469$ is $\mathrm{UT}_3(9)$, with the fusion systems of the five groups between $\PSL_3(9)$ and $\Aut(\PSL_3(9))=\PSL_3(9).2^2$. Table~\ref{t:factors39b} gives groups realizing the fusion systems on the others, as in \cite[A.5.1, A.5.6, A.5.7, A.5.8 and A.5.11]{PS21}; in the last three columns they are Sylow $3$-subgroups of $\PSL_4(3)$, $\PSU_4(3)$ and $\Alt(15)$.
+
+The pairs of index $2$, given by the numbers $j$, are
+\begin{itemize}
+\item $1<5$, $2<6$, $3<7$ for $i=95$; $1<2$ for $i=97$, for $i=98$ and for $i=149$; none for $i=99$ and $i=100$;
+\item $1<2$, $1<5$, $1<7$, $2<10$, $5<10$, $7<10$, $4<9$, $6<8$ for $i=307$, and in addition the fusion system of $\Omega_8^+(2){:}3$, which is not in the list as it has a normal subsystem of index $3$, in the fusion system with $j=3$;
+\item $1<2$, $1<4$, $1<5$, $2<8$, $4<8$, $4<10$, $5<10$, $4<11$, $8<13$, $10<13$, $11<13$, $3<7$, $6<9$ for $i=321$;
+\item the six pairs given by the subgroups of $2^2$ for $i=469$; $1<4$, $2<3$ for $i=479$.
+\end{itemize}
+In each of these pairs, for the factors of any order, both fusion systems are exotic, or both are realizable, by a group and a normal subgroup of index $2$. By Proposition~\ref{p:products}, a fusion system on one of the seventeen direct products which is built from the factors is therefore realizable if and only if its constituents are.
+
+% ---- Table: the fusion systems on the factors of order 3^6
+\placetable{%
+\begin{table}[H]
+\caption{Groups realizing the fusion systems $\F(3^6,i,j)$, with $-$ for the exotic ones}
+\label{t:factors39b}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+$j$ & $i=95$ & $i=149$ & $i=307$ & $i=321$ & $i=479$ \\ \hline
+$1$ & $\PSL_3(109)$ & $\Gee_2(3)$ & $\PSL_4(3)$ & $\PSU_4(3)$ & $\Alt(15)$ \\
+$2$ & $-$ & $\Gee_2(3).2$ & $\PSL_4(3).2$ & $\PSU_4(3).2$ & $\Omega_{10}^-(2)$ \\
+$3$ & $-$ & & $\Omega_8^+(2){:}\Sym(3)$ & $\PSU_6(2)$ & $\Omega_{10}^-(2).2$ \\
+$4$ & ${}^3\mathrm D_4(8)$ & & $\mathrm F_4(2)$ & $\PSU_4(3).2$ & $\Sym(15)$ \\
+$5$ & $\PSL_3(109).2$ & & $\PSL_4(3).2$ & $\PSU_4(3).2$ & \\
+$6$ & $-$ & & $\HN$ & $\McL$ & \\
+$7$ & $-$ & & $\PSL_4(3).2$ & $\PSU_6(2).2$ & \\
+$8$ & & & $\Aut(\HN)$ & $\PSU_4(3).2^2$ & \\
+$9$ & & & $\Aut(\mathrm F_4(2))$ & $\McL.2$ & \\
+$10$ & & & $\PSL_4(3).2^2$ & $\PSU_4(3).2^2$ & \\
+$11$ & & & & $\PSU_4(3).4$ & \\
+$12$ & & & & $\Co_2$ & \\
+$13$ & & & & $\PSU_4(3).\Dih(8)$ & \\ \hline
+\end{tabular}
+\end{table}
+}
+
+\subsection{\sgsec{3}{9}{17595}}\label{3^9.17595} This is the group $B(3,9;0,0,0,0)$ of maximal class, a Sylow $3$-subgroup of $\PGL_3(163)$. It has an abelian subgroup $A\cong 81\times 81$ of index $3$, and its fusion systems were determined in \cite[Theorem 5.10]{DRV07}, see also \cite{PS19}. They are given in Table~\ref{17595.t}, whose last column refers to \cite[Table 6]{DRV07}. As for $\sg(3^5,26)$ and $\sg(3^7,386)$ \cite[A.4.1, A.6.2]{PS21}, the fusion system with $j=4$ is exotic and so incorrectly labelled in \cite[Table 6]{DRV07}.
+
+% ---- Table: SmallGroup(3^9,17595)
+\placetable{%
+\begin{table}[H]
+\caption{Saturated fusion systems on the group $\sg(3^9,17595)$}
+\label{17595.t}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+$\F$ & $\Out_\F(A)$ & $\Out_\F(V_0)$ & $\Out_\F(E_0)$ & $\Out_\F(E_1)$ & $\Out_\F(E_2)$ & $\Out_\F(S)$ & Example(s) \\ \hline
+$1$ & $\GL_2(3)$ & $-$ & $\GL_2(3)$ & $\SL_2(3)$ & $E_1\sim_\F E_2$ & $2^2$ & ${}^2\mathrm F_4(2^{27})$ \\
+$2$ & $\GL_2(3)$ & $\GL_2(3)$ & $-$ & $\SL_2(3)$ & $E_1\sim_\F E_2$ & $2^2$ & $\FDRV(3^9,4)$ \\
+$3$ & $\GL_2(3)$ & $-$ & $\GL_2(3)$ & $-$ & $-$ & $2^2$ & $\FDRV(3^9,2)$ \\
+$4$ & $-$ & $\GL_2(3)$ & $-$ & $\SL_2(3)$ & $E_1\sim_\F E_2$ & $2^2$ & $-$ \\
+$5$ & $\GL_2(3)$ & $-$ & $-$ & $\SL_2(3)$ & $E_1\sim_\F E_2$ & $2^2$ & $\FDRV(3^9,1)$ \\
+$6$ & $\GL_2(3)$ & $\GL_2(3)$ & $-$ & $-$ & $-$ & $2^2$ & $\FDRV(3^9,3)$ \\
+$7$ & $-$ & $\GL_2(3)$ & $-$ & $-$ & $-$ & $2^2$ & $\PGL_3(163).2$ \\ \hline
+\end{tabular}
+\end{table}
+}
+
+\noindent The fusion systems with $2\le j\le 6$ are exotic by \cite[Theorem 5.10]{DRV07}. This also follows from Proposition~\ref{p:simple39}. In these cases $1$ and $S$ are the only strongly closed subgroups, so if $\F=\F_S(G)$ with $O_{3'}(G)=1$, then $G$ is almost simple and $S$ is contained in the simple group $L=E(G)$ by Lemma~\ref{l:exoticbasic}, and $L$ is $\Gee_2(q)$ or ${}^2\mathrm F_4(q)$. Suppose that $L=\Gee_2(q)$. Then $C_L(Z(S))\cong\SL_3^\epsilon(q)$ with $3^4\,\|\,q-\epsilon$ contains $S$, and on the $7$-dimensional Weyl module of $L$ the generators of $Z(S)$ have the eigenvalue $1$ with multiplicity $1$ and all other elements of order $3$ of $S$ have it with multiplicity $3$. So $Z(S)$ is strongly closed in $\F$, a contradiction. Suppose that $L={}^2\mathrm F_4(q)$. Then $|\Out(L)|$ is odd, and as $\Out_\F(S)$ is a $2$-group with $|\Out_{\F_S(L)}(S)|=4=|\Out_\F(S)|$, we have $\F=\F_S(L)$, which is the fusion system with $j=1$.
+
+\subsection{\sgsec{3}{9}{89091561}}\label{3^9.89091561} This group is the fibre product $B\times_{C_3}B$ of Section~\ref{s:fibre}, with $\hat T=B=\sg(3^5,26)$ and $T=Y$. The subgroups $V_0$, $V_1$ and $V_2$ of $Y$ are conjugate in $B$. We put $V=V_0$; then $V^{(1)}\cong V^{(2)}\cong 3^2\times Y$. The fusion systems are given in Table~\ref{89091561.t}. In its last column $L=\PSL_3(19)$, $d$ is a diagonal automorphism of $L$ of order $3$, $g$ is a graph automorphism which inverts $d$, $\sigma=(d,d^{-1})$, and $t$ interchanges the two factors of $L\times L$.
+
+% ---- Table: SmallGroup(3^9,89091561)
+\placetable{%
+\begin{table}[H]
+\caption{Saturated fusion systems on the group $\sg(3^9,89091561)$}
+\label{89091561.t}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+$\F$ & $\Out_\F(V^{(1)})$ & $\Out_\F(V^{(2)})$ & $\Out_\F(S)$ & Example(s) \\ \hline
+$1$ & $2\times\SL_2(3)$ & $V^{(1)}\sim_\F V^{(2)}$ & $\Dih(8)$ & $(L\times L)\langle\sigma,t\rangle$ \\
+$2$ & $2\times\GL_2(3)$ & $2\times\GL_2(3)$ & $2^3$ & $(L\times L)\langle\sigma,(g,g)\rangle$ \\
+$3$ & $2\times\GL_2(3)$ & $V^{(1)}\sim_\F V^{(2)}$ & $2\times\Dih(8)$ & $(L\times L)\langle\sigma,(g,g),t\rangle$ \\ \hline
+\end{tabular}
+\end{table}
+}
+
+\subsection{\sgsec{3}{9}{89099491}}\label{3^9.89099491} Here $S=\hat T\times_{C_3}\hat T$, where $\hat T=\sg(3^5,30)$ and $T=Y$. Again $V_0$, $V_1$ and $V_2$ are conjugate in $\hat T$, and $V^{(1)}\cong V^{(2)}\cong 3^2\times Y$ for $V=V_0$. There is a unique fusion system $\F=\F(3^9,89099491,1)$ on $S$. It has
+$$\Out_\F(V^{(1)})\cong 2\times\SL_2(3),\quad V^{(1)}\sim_\F V^{(2)},\quad \Out_\F(S)\cong\Dih(8).$$
+It is realized by $(L\times L)\langle\sigma,t\rangle$, where $L=\PSU_3(8)$, $t$ interchanges the two factors, $\sigma=(\varphi d,(\varphi d)^{-1})$, and $\varphi$ and $d$ are a field automorphism and a diagonal automorphism of $L$ of order $3$. The same holds with $L=\PSL_3(64)$. Note that $\Out(\PSU_3(8))\cong 3\times\Sym(3)$, with the image of $\varphi$ in the centre, so that, in contrast to the last section, no automorphism of $L$ inverts $\varphi d$ modulo $\Inn(L)$.
+
+\subsection{\sgsec{3}{9}{91796221}}\label{3^9.91796221} This group is a Sylow $3$-subgroup $S$ of $\Omega_7(3)$, and also of $\mathrm{Fi}_{22}$ and ${}^2\mathrm E_6(2)$. As in \cite{Gau26a}, let $J$ be the unique elementary abelian normal subgroup of $S$ of order $3^5$, let $M$ be the unique extraspecial normal subgroup of $S$ of order $3^7$, and put $Q=MJ$ and $R=C_S(Z_2(S))$. These are characteristic subgroups of index $3$. Furthermore $S$ has exactly three special normal subgroups $N_1$, $N_2$, $N_3$ of order $3^6$ with $|Z(N_i)|=27$, and we put $A_i=C_S(Z(N_i)/Z(S))$. The subgroups $A_1$, $A_2$ and $A_3$ have index $3$ in $S$ as well, and $\Aut(S)$ permutes them transitively. For a suitable numbering, $Q$, $R$ and $A_1$ are the unipotent radicals of the minimal parabolic subgroups of $\Omega_7(3)$ which contain $S$. The fusion systems on $S$ were determined in \cite[Theorem 1.1]{Gau26a}. Our computations agree with this theorem; the result is given in Table~\ref{91796221.t}.
+
+% ---- Table: SmallGroup(3^9,91796221)
+\placetable{%
+\begin{table}[H]
+\caption{Saturated fusion systems on the group $\sg(3^9,91796221)$}
+\label{91796221.t}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+$\F$ & $\Out_\F(Q)$ & $\Out_\F(R)$ & $\Out_\F(A_1)$ & $\Out_\F(A_2)$ & $\Out_\F(A_3)$ & $\Out_\F(S)$ & Example(s) \\ \hline
+$1$ & $2\times\Sym(4)$ & $\GL_2(3)$ & $\GL_2(3)$ & $\GL_2(3)$ & $\GL_2(3)$ & $2^2$ & ${}^2\mathrm E_6(2)$ \\
+$2$ & $2\times\Sym(4)$ & $\GL_2(3)$ & $\GL_2(3)$ & $\GL_2(3)$ & $-$ & $2^2$ & $\mathrm{Fi}_{22}$ \\
+$3$ & $2\times\Sym(4)$ & $\GL_2(3)$ & $\GL_2(3)$ & $-$ & $-$ & $2^2$ & $\Omega_7(3)$ \\
+$4$ & $2^2\times\Sym(4)$ & $2\times\GL_2(3)$ & $2\times\GL_2(3)$ & $\GL_2(3)$ & $A_2\sim_\F A_3$ & $2^3$ & ${}^2\mathrm E_6(2).2$ \\
+$5$ & $2^2\times\Sym(4)$ & $2\times\GL_2(3)$ & $2\times\GL_2(3)$ & $-$ & $-$ & $2^3$ & $\Omega_7(3).2$ \\
+$6$ & $2^2\times\Sym(4)$ & $2\times\GL_2(3)$ & $-$ & $\GL_2(3)$ & $A_2\sim_\F A_3$ & $2^3$ & $\mathrm{Fi}_{22}.2$ \\ \hline
+\end{tabular}
+\end{table}
+}
+
+\subsection{\sgsec{3}{9}{91817415}}\label{3^9.91817415} This group is a Sylow $3$-subgroup $S$ of $\PSp_6(3)$, and also of $\Co_1$. Let $U_1<U_2<U_3$ be the flag of totally isotropic subspaces of the natural module for $\Sp_6(3)$ which is stabilized by $S$, with $\dim U_i=i$, and let $Q_i$ be the unipotent radical of the stabilizer in $\PSp_6(3)$ of the $U_j$ with $j\ne i$. Then $Q_1$, $Q_2$ and $Q_3$ are the unipotent radicals of the minimal parabolic subgroups which contain $S$, and they have index $3$ in $S$. Of the four maximal subgroups of $S$ which contain $Q_1\cap Q_2$, let $M_1$ and $M_2$ be the ones different from $Q_1$ and $Q_2$. Up to $S$-conjugacy, $M_i$ has exactly one maximal subgroup $R_i$ with $|Z(R_i)|=9$. We have $|R_i|=3^7$ and $N_S(R_i)=M_i$, and $R_1$ and $R_2$ are interchanged by an automorphism of $S$. The fusion systems on $S$ are given in Table~\ref{91817415.t}, in agreement with \cite{vB25}.
+
+% ---- Table: SmallGroup(3^9,91817415)
+\placetable{%
+\begin{table}[H]
+\caption{Saturated fusion systems on the group $\sg(3^9,91817415)$}
+\label{91817415.t}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+$\F$ & $\Out_\F(Q_1)$ & $\Out_\F(Q_2)$ & $\Out_\F(Q_3)$ & $\Out_\F(R_1)$ & $\Out_\F(R_2)$ & $\Out_\F(S)$ & Example(s) \\ \hline
+$1$ & $\GL_2(3)$ & $\GL_2(3)$ & $2\times\SL_2(3)$ & $-$ & $-$ & $2^2$ & $\PSp_6(3)$ \\
+$2$ & $2\times\GL_2(3)$ & $2\times\GL_2(3)$ & $2\times\GL_2(3)$ & $2\times\SL_2(3)$ & $R_1\sim_\F R_2$ & $2^3$ & $\Co_1$ \\
+$3$ & $2\times\GL_2(3)$ & $2\times\GL_2(3)$ & $2\times\GL_2(3)$ & $-$ & $-$ & $2^3$ & $\PSp_6(3).2$ \\ \hline
+\end{tabular}
+\end{table}
+}
+
+\subsection{\sgsec{3}{9}{91871892}}\label{3^9.91871892} This group is $(9\wr 3)\times 9$, a Sylow $3$-subgroup of $\PSL_5(19)$. It has an abelian subgroup $A\cong 9^4$ of index $3$. Let $x$ be an element of order $3$ of $S\setminus A$, and put $E_0=\langle x\rangle Z_2(S)$. Then $E_0\cong 9\times (9\circ 3^{1+2}_+)$, and up to $S$-conjugacy $E_0$ does not depend on the choice of $x$. The fusion systems are given in Table~\ref{91871892.t}, in agreement with \cite{Oli14} and \cite{COS17}. In them, $\Aut_\F(A)$ is the Weyl group of type $\mathrm D_4$, the Weyl group of type $\mathrm A_4$, its direct product with $\{\pm 1\}$, and the Weyl group of type $\mathrm C_4$, respectively.
+
+% ---- Table: SmallGroup(3^9,91871892)
+\placetable{%
+\begin{table}[H]
+\caption{Saturated fusion systems on the group $\sg(3^9,91871892)$}
+\label{91871892.t}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+$\F$ & $\Out_\F(A)$ & $\Out_\F(E_0)$ & $\Out_\F(S)$ & Example(s) \\ \hline
+$1$ & $2^3{:}\Sym(4)$ & $\GL_2(3)$ & $2^2$ & $\Omega_8^+(8)$ \\
+$2$ & $\Sym(5)$ & $2\times\SL_2(3)$ & $2^2$ & $\PSU_5(8)$ \\
+$3$ & $2\times\Sym(5)$ & $2\times\GL_2(3)$ & $2^3$ & $\PSU_5(8).2$ \\
+$4$ & $2\wr\Sym(4)$ & $2\times\GL_2(3)$ & $2^3$ & $\PSp_8(8)$ \\ \hline
+\end{tabular}
+\end{table}
+}
+
+\subsection{\sgsec{3}{9}{347923739}}\label{3^9.347923739} This group is $W\times B$, of type $\PSp_4(3)\times\PGL_3(19)$. There are $42$ products $\mathcal W_a\times\mathcal B_b$ and $3$ diagonal fusion systems $(\mathcal W_a\times\mathcal B_7)_\triangle$ with $a\in\{4,5,6\}$. The $10$ of them with $a\in\{1,3,4,5\}$ and $b\in\{1,7\}$ are realizable.
+
+\subsection{\sgsec{3}{9}{347925007}}\label{3^9.347925007} This group is $X\times B$. There are $14$ products $\mathcal X_a\times\mathcal B_b$ and the diagonal fusion system $(\mathcal X_2\times\mathcal B_7)_\triangle$. All $15$ are exotic.
+
+\subsection{\sgsec{3}{9}{347927605}}\label{3^9.347927605} This group is $Y\times B$, of type $\PSL_3(19)\times\PGL_3(19)$. There are $49$ products $\mathcal Y_a\times\mathcal B_b$ and $3$ diagonal fusion systems $(\mathcal Y_a\times\mathcal B_7)_\triangle$ with $a\in\{5,6,7\}$. The $7$ of them with $a\in\{1,4,5\}$ and $b\in\{1,7\}$ are realizable.
+
+\subsection{\sgsec{3}{9}{355816130}}\label{3^9.355816130} This group is $3^{1+2}_+\times\sg(3^6,95)$, of type $\PSL_3(3)\times\PSL_3(109)$. There are $28$ products $\mathcal E_a\times\F(3^6,95,b)$ and $6$ diagonal fusion systems $(\mathcal E_a\times\F(3^6,95,b))_\triangle$ with $a\in\{3,4\}$ and $b\in\{5,6,7\}$. The $14$ of them with $b\in\{1,4,5\}$ are realizable.
+
+\subsection{\texorpdfstring{$\sgb(3^9,i)$ for $i\in\{355816132,\,355816134,\,355816150,\,355816152\}$}{SmallGroup(3\textasciicircum 9,i), i = 355816132, 355816134, 355816150, 355816152}}\label{3^9.355816132} These groups are $3^{1+2}_+\times\sg(3^6,i')$ with $i'=97$, $98$, $99$ and $100$, respectively. For $i'=97$ and for $i'=98$ there are $8$ products $\mathcal E_a\times\F(3^6,i',b)$ and the two diagonal fusion systems $(\mathcal E_a\times\F(3^6,i',2))_\triangle$ with $a\in\{3,4\}$. For $i'=99$ there are the $4$ products $\mathcal E_a\times\F(3^6,99,1)$, and for $i'=100$ the $12$ products $\mathcal E_a\times\F(3^6,100,b)$. All $36$ fusion systems on the four groups are exotic.
+
+\subsection{\sgsec{3}{9}{4033258097}}\label{3^9.4033258097} This group is $3^{1+2}_+\times\sg(3^6,149)$, of type $\PSL_3(3)\times\Gee_2(3)$. There are $8$ products $\mathcal E_a\times\F(3^6,149,b)$ and the two diagonal fusion systems $(\mathcal E_a\times\F(3^6,149,2))_\triangle$ with $a\in\{3,4\}$. All $10$ are realizable.
+
+\subsection{\sgsec{3}{9}{4034084638}}\label{3^9.4034084638} This group is $C\times W\cong 3\times W\times W$, a Sylow $3$-subgroup of $\Alt(21)$ and of $\Alt(12)\times\PSp_4(3)$. There are $54$ products $\mathcal C_a\times\mathcal W_b$ and $12$ diagonal fusion systems $(\mathcal C_a\times\mathcal W_b)_\triangle$ with $a\in\{6,7,8,9\}$ and $b\in\{4,5,6\}$. The $30$ of them with $a\in\{1,2,5,6,7,8\}$ and $b\in\{1,3,4,5\}$ are realizable.
+
+There are six further fusion systems on $S$, which are not built from fusion systems on $C$ and $W$. They are given in Table~\ref{4034084638.t}, where $S=3\times W\times W$, $P^{(1)}=3\times P\times W$ and $P^{(2)}=3\times W\times P$ for $P\le W$, $A$, $V_0$ and $E_0$ are the subgroups of $W$ of \cite[A.3.1]{PS21}, and $T=A^{(1)}\cap A^{(2)}\cong 3^7$. In each of them, $P^{(1)}$ and $P^{(2)}$ are $\F$-conjugate for every $P\in\{A,V_0,E_0\}$ for which they are essential. The subgroup $T$ is not essential, but its automizer helps to recognize the fusion systems. In the column $\Out_\F(T)$, the group $2\wr\Sym(7)$ acts on $T$ by signed permutation matrices, $2^6{:}\Sym(7)$ is its subgroup of matrices with product of signs $1$, which is the Weyl group of type $\mathrm D_7$, and $(2\wr\Sym(7))\cap\SL_7(3)$ is isomorphic, but not conjugate in $\GL_7(3)$, to this group. All six are realizable, so that $36$ of the $72$ fusion systems on $S$ are.
+
+\blue{\textbf{The fusion systems of $\Alt(21)$ and $\Sym(21)$ continue those of $\Alt(18)$ and $\Sym(18)$ on $\sg(3^8,528387)$, compare \cite[Example 6.1]{PS21} and \cite{PS26a}.}}
+
+% ---- Table: SmallGroup(3^9,4034084638), the six fusion systems which are not built from the factors
+\placetable{%
+\begin{table}[H]
+\caption{Saturated fusion systems on $3\times W\times W$ which are not built from the factors}
+\label{4034084638.t}
+\fontsize{8.5}{10}\selectfont
+\renewcommand{\arraystretch}{1.5}\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+$\F$ & $\Out_\F(A^{(1)})$ & $\Out_\F(V_0^{(1)})$ & $\Out_\F(E_0^{(1)})$ & $\Out_\F(T)$ & $\Out_\F(S)$ & Example(s) \\ \hline
+$1$ & $2\times\Sym(5)$ & $-$ & $2^2\times\SL_2(3)$ & $\Sym(8)$ & $2\times\Dih(8)$ & $\PSU_8(2)$ \\
+$2$ & $2\times(2\wr\Sym(4))$ & $2^2\times\GL_2(3)$ & $-$ & $(2\wr\Sym(7))\cap\SL_7(3)$ & $2^2\wr 2$ & $\Alt(21)$, $\Alt(22)$ \\
+$3$ & $2\times(2\wr\Sym(4))$ & $-$ & $2^2\times\GL_2(3)$ & $2^6{:}\Sym(7)$ & $2^2\wr 2$ & $\mathrm P\Omega_{14}^-(2)$ \\
+$4$ & $2^2\times\Sym(5)$ & $-$ & $2^2\times\GL_2(3)$ & $2\times\Sym(8)$ & $2^2\times\Dih(8)$ & $\PSU_8(2).2$ \\
+$5$ & $2^2\times(2\wr\Sym(4))$ & $-$ & $2^3\times\GL_2(3)$ & $2\wr\Sym(7)$ & $2\times(2^2\wr 2)$ & $\PSp_{14}(2)$ \\
+$6$ & $2^2\times(2\wr\Sym(4))$ & $2^3\times\GL_2(3)$ & $-$ & $2\wr\Sym(7)$ & $2\times(2^2\wr 2)$ & $\Sym(21)$, $\Sym(22)$, $\Alt(23)$, $\Sym(23)$ \\ \hline
+\end{tabular}
+\end{table}
+}
+
+\subsection{\sgsec{3}{9}{4034084640}}\label{3^9.4034084640} This group is $C\times X$, of type $\Alt(12)\times B(3,4;0,0,2,0)$. There are $18$ products $\mathcal C_a\times\mathcal X_b$ and $4$ diagonal fusion systems $(\mathcal C_a\times\mathcal X_2)_\triangle$ with $a\in\{6,7,8,9\}$. All $22$ are exotic.
+
+\subsection{\sgsec{3}{9}{4034084642}}\label{3^9.4034084642} This group is $C\times Y$, of type $\Alt(12)\times\PSL_3(19)$. There are $63$ products $\mathcal C_a\times\mathcal Y_b$ and $12$ diagonal fusion systems $(\mathcal C_a\times\mathcal Y_b)_\triangle$ with $a\in\{6,7,8,9\}$ and $b\in\{5,6,7\}$. The $21$ of them with $a\in\{1,2,5,6,7,8\}$ and $b\in\{1,4,5\}$ are realizable.
+
+\subsection{\texorpdfstring{$\sgb(3^9,i)$ for $i\in\{4034177366,\,4034177467\}$}{SmallGroup(3\textasciicircum 9,i), i = 4034177366, 4034177467}}\label{3^9.4034177366} Let $\hat W=\sg(3^5,56)$ and $\hat X=\sg(3^5,57)$. These are split extensions of $W$ and of $X$ by a group of order $3$ generated by an automorphism which fixes $s$ and maps $s_1$ to $s_1s_3$, and which is not inner. For $i=4034177366$ the group is $\hat W\times_{C_3}\hat W$, with $T=W$, and for $i=4034177467$ it is $\hat X\times_{C_3}\hat X$, with $T=X$ (Section~\ref{s:fibre}). In all fusion systems on these groups the essential subgroups are the $S$-conjugates of $V_0^{(1)}$ and $V_0^{(2)}$, which have order $3^7$ and are $\F$-conjugate. The fusion systems are given in Table~\ref{4034177366.t}. The constituents are exotic, and so all eight fusion systems are exotic by Lemma~\ref{l:fibre}.
+
+% ---- Table: SmallGroup(3^9,4034177366) and SmallGroup(3^9,4034177467)
+\placetable{%
+\begin{table}[H]
+\caption{Saturated fusion systems on the groups $\sg(3^9,4034177366)$ and $\sg(3^9,4034177467)$}
+\label{4034177366.t}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+ & \multicolumn{2}{c|}{constituent $\mathcal K$} & & & \\
+$\F$ & $i=4034177366$ & $i=4034177467$ & $\Out_\F(V_0^{(1)})$ & $\Out_\F(S)$ & Example(s) \\ \hline
+$1$ & $\mathcal W_2$ & $\mathcal X_1$ & $2\times\SL_2(3)$ & $\Dih(8)$ & $-$ \\
+$2$ & $\mathcal W_6$ & $\mathcal X_2$ & $2\times\GL_2(3)$ & $2\times\Dih(8)$ & $-$ \\
+$3$ & $\mathcal W_6$ & $\mathcal X_2$ & $2\times\GL_2(3)$ & $2^2{:}4$ & $-$ \\
+$4$ & $\mathcal W_6$ & $\mathcal X_2$ & $2^2\times\GL_2(3)$ & $2^2\wr 2$ & $-$ \\ \hline
+\end{tabular}
+\end{table}
+}
+
+\subsection{\sgsec{3}{9}{4034177555}}\label{3^9.4034177555} This group is $\hat Y\times_{C_3}\hat Y$ with $\hat Y=\sg(3^5,58)$ and $T=Y$. Again $\hat Y$ is the split extension of $Y$ by a group of order $3$ generated by an automorphism which fixes $s$ and maps $s_1$ to $s_1s_3$. The fusion systems are given in Table~\ref{4034177555.t}. If $P^{(1)}$ is essential in $\F$ for some $P\in\{E_0,V_0,V_1,V_2\}$, then it is $\F$-conjugate to $P^{(2)}$; we have $|E_0^{(1)}|=3^8$ and $|V_i^{(1)}|=3^7$. In the last column $L=\PSU_3(8)$ and $M={}^3\mathrm D_4(2)$, $t$ interchanges the two factors of $L\times L$ or $M\times M$, $\varphi$ and $\tau$ are field automorphisms of order $3$ of $L$ and $M$, $\sigma=(\varphi,\varphi^{-1})$ and $\sigma'=(\tau,\tau^{-1})$, and $\psi_1=(\psi,1)$ and $\psi_2=(1,\psi)$ for a field automorphism $\psi$ of order $2$ of $L$. So the five realizable fusion systems are those whose constituent is $\mathcal Y_1$, $\mathcal Y_4$ or $\mathcal Y_5$. The constituents $\mathcal Y_2$, $\mathcal Y_3$, $\mathcal Y_6$ and $\mathcal Y_7$ of the others are exotic, and so these are exotic by Lemma~\ref{l:fibre}.
+
+% ---- Table: SmallGroup(3^9,4034177555)
+\placetable{%
+\begin{table}[H]
+\caption{Saturated fusion systems on the group $\sg(3^9,4034177555)$}
+\label{4034177555.t}
+\footnotesize
+\renewcommand{\arraystretch}{1.4}\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+$\F$ & $\mathcal K$ & $\Out_\F(E_0^{(1)})$ & $\Out_\F(V_0^{(1)})$ & $\Out_\F(V_1^{(1)})$ & $\Out_\F(V_2^{(1)})$ & $\Out_\F(S)$ & Example(s) \\ \hline
+$1$ & $\mathcal Y_1$ & $-$ & $2\times\SL_2(3)$ & $2\times\SL_2(3)$ & $2\times\SL_2(3)$ & $\Dih(8)$ & $(L\times L)\langle\sigma,t\rangle$ \\
+$2$ & $\mathcal Y_2$ & $-$ & $-$ & $2\times\SL_2(3)$ & $2\times\SL_2(3)$ & $\Dih(8)$ & $-$ \\
+$3$ & $\mathcal Y_3$ & $-$ & $2\times\SL_2(3)$ & $-$ & $-$ & $\Dih(8)$ & $-$ \\
+$4$ & $\mathcal Y_5$ & $-$ & $2\times\GL_2(3)$ & $2\times\SL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $2\times\Dih(8)$ & $(L\times L)\langle\sigma,t,\psi_1\psi_2\rangle$ \\
+$5$ & $\mathcal Y_7$ & $-$ & $2\times\GL_2(3)$ & $-$ & $-$ & $2\times\Dih(8)$ & $-$ \\
+$6$ & $\mathcal Y_6$ & $-$ & $-$ & $2\times\SL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $2\times\Dih(8)$ & $-$ \\
+$7$ & $\mathcal Y_5$ & $-$ & $2\times\GL_2(3)$ & $2\times\SL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $2^2{:}4$ & $(L\times L)\langle\sigma,\psi_1t\rangle$ \\
+$8$ & $\mathcal Y_7$ & $-$ & $2\times\GL_2(3)$ & $-$ & $-$ & $2^2{:}4$ & $-$ \\
+$9$ & $\mathcal Y_6$ & $-$ & $-$ & $2\times\SL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $2^2{:}4$ & $-$ \\
+$10$ & $\mathcal Y_4$ & $2^2\times\GL_2(3)$ & $-$ & $2^2\times\SL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $2^2\wr 2$ & $(M\times M)\langle\sigma',t\rangle$ \\
+$11$ & $\mathcal Y_5$ & $-$ & $2^2\times\GL_2(3)$ & $2^2\times\SL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $2^2\wr 2$ & $(L\times L)\langle\sigma,t,\psi_1,\psi_2\rangle$ \\
+$12$ & $\mathcal Y_7$ & $-$ & $2^2\times\GL_2(3)$ & $-$ & $-$ & $2^2\wr 2$ & $-$ \\
+$13$ & $\mathcal Y_6$ & $-$ & $-$ & $2^2\times\SL_2(3)$ & $V_1^{(1)}\sim_\F V_2^{(1)}$ & $2^2\wr 2$ & $-$ \\ \hline
+\end{tabular}
+\end{table}
+}
+
+\subsection{\texorpdfstring{The groups $S(a,b,c)$}{The groups S(a,b,c)}}\label{3^9.Sabc} Let $\omega$ be a generator of $\mathbb F_9^\times$ with $\omega^2=\omega+1$, let $\operatorname{Tr}(r)=r+r^3$ be the trace of $r\in\mathbb F_9$ over $\mathbb F_3$, and write $[g,h]=g^{-1}h^{-1}gh$. For $a\in\mathbb F_9^\times$ and $b,c\in\mathbb F_9$ let $S(a,b,c)$ be the group generated by elements $v(s)$, $u(t)$, $d(r)$ with $s,t,r\in\mathbb F_9$ and $x(1)$, $x(\omega)$, $z$, with the following relations. The maps $v$, $u$ and $d$ are homomorphisms from the additive group of $\mathbb F_9$, the elements $d(r)$ are central, $z^3=1$,
+$$[x(1),x(\omega)]=[z,v(s)]=[z,u(t)]=1,\qquad [v(s),u(t)]=d(st),$$
+and, for $w\in\{1,\omega\}$,
+$$x(w)^3=d(cw^3),\qquad [z,x(w)]=d(aw^3),\qquad [u(t),x(w)]=d(ab\,t^3w),$$
+$$[v(s),x(w)]=u(sw)\,z^{\operatorname{Tr}(bs^3w)}\,d(s^2w+ab\,s^3w^4-ab^3sw^6).$$
+A computer calculation shows that for each of the $648$ choices of $a$, $b$ and $c$ this is a group of order $3^9$, and that the last four relations hold for all $w\in\mathbb F_9$ if we put $x(i+j\omega)=x(1)^ix(\omega)^j$ for $i,j\in\{0,1,2\}$. In $S=S(a,b,c)$ we consider the subgroups
+$$D=\{d(r)\},\qquad V=\{v(s)d(r)\},\qquad X=\langle v(s),u(t): s,t\in\mathbb F_9\rangle,\qquad E=V\times\langle z\rangle .$$
+Then $D=Z(S)\cong 3^2$, $V\cong 3^4$, $X\cong\mathrm{UT}_3(9)$, $E\cong 3^5$ and $N_S(E)=X\times\langle z\rangle$. The group $S$ has class $3$ and exponent $9$, and $S/D$ is isomorphic to $\sg(3^7,9109)=3\times\mathrm{UT}_3(9)$ if $b=0$ and to $\sg(3^7,6576)$ if $b\ne 0$. If $b=0$, then $T_1=\langle X,x(1),x(\omega)\rangle$ is a normal subgroup of index $3$ and $S=T_1\langle z\rangle$, where $z$ centralizes $X$.
+
+Let $\alpha,\gamma\in\mathbb F_9^\times$, $\kappa\in\{1,-1\}$ and $f\in\{1,3\}$, and put $\theta=\gamma/\alpha$. If
+\begin{equation}\label{e:Sabciso}
+a'^{\,f}=\kappa\theta^2a,\qquad b'^{\,f}=\kappa\alpha^3\gamma\, b,\qquad c'^{\,f}=\theta^2c,
+\end{equation}
+then $S(a,b,c)\cong S(a',b',c')$. So if $b\ne 0$, then $S(a,b,c)$ is isomorphic to one of the $21$ groups $S(a,1,c)$ of Table~\ref{t:Sabcnames}. If $b=0$ we only consider the case that $c=0$ or $c^2=-a^2$, for reasons which are explained below. Then $S(a,b,c)$ is isomorphic to $S(1,0,0)$, $S(\omega,0,0)$, $S(1,0,\omega^2)$ or $S(\omega,0,\omega^3)$, and $T_1$ is one of the three groups of order $3^8$ in \cite{TP26}, namely $\sg(3^8,704128)$, of type $\PSp_4(9)$, for the first two groups, $\sg(3^8,704148)$ for the third and $\sg(3^8,704154)$ for the last. By computation, these $25$ groups are pairwise non-isomorphic. They are the groups $S(a,b,c)$ of Theorem~\ref{Thmp^9}.
+
+% ---- Table: the 21 groups S(a,1,c) and the files with their fusion systems
+\placetable{%
+\begin{table}[H]
+\caption{The groups $S(a,1,c)$ and the names of the files in \cite{PS26} with their fusion systems}
+\label{t:Sabcnames}
+\fontsize{9}{11}\selectfont
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|c|c|c|}
+\hline
+$c$ & $a=1$ & $a=\omega^2$ & $a=\omega$ \\ \hline
+$0$ & \texttt{p9.86078} & \texttt{p9.86661} & \texttt{p9.86259} \\
+$1$ & \texttt{p9.86074} & \texttt{p9.86658} & \texttt{p9.86254} \\
+$-1$ & \texttt{p9.86064} & \texttt{p9.86644} & \texttt{p9.86235} \\
+$\omega$ & \texttt{p9.86070} & \texttt{p9.86660} & \texttt{p9.86252} \\
+$\omega^2$ & \texttt{p9.86079} & \texttt{p9.86654} & \texttt{p9.86250} \\
+$\omega^3$ & as $\omega$ & as $\omega$ & \texttt{p9.86257} \\
+$\omega^5$ & \texttt{p9.86076} & \texttt{p9.86657} & \texttt{p9.86247} \\
+$\omega^6$ & as $\omega^2$ & as $\omega^2$ & \texttt{p9.86256} \\
+$\omega^7$ & as $\omega^5$ & as $\omega^5$ & \texttt{p9.86258} \\ \hline
+\end{tabular}
+\end{table}
+}
+
+Now let $\Gamma$ be the set of the quadruples $(\alpha,\gamma,\kappa,f)$ for which (\ref{e:Sabciso}) holds with $(a',b',c')=(a,b,c)$. For every such quadruple there is an automorphism of $S$ with
+$$v(s)\mapsto v(\alpha s^f),\quad u(t)\mapsto u(\alpha\gamma t^f),\quad d(r)\mapsto d(\alpha^2\gamma r^f),\quad z\mapsto z^\kappa,\quad x(w)\mapsto x(\gamma w^f)\ \mbox{ modulo } D,$$
+which is unique up to the automorphisms which centralize $N_S(E)$ and $S/D$. The latter form an elementary abelian group of order $3^4$, and the group of all automorphisms of the above form is the semidirect product of this group with a $2$-group, whose elements correspond to the elements of $\Gamma$. We identify $\Gamma$ with this $2$-group; so $\Gamma$ is a subgroup of $\Aut(S)$, which is determined up to conjugacy. For $\lambda\in\mathbb F_9^\times$ the quadruple $(\lambda^{-1},\lambda^3,1,1)$ belongs to $\Gamma$. These elements form a cyclic normal subgroup $\Lambda$ of order $8$, which acts on $V\cong\mathbb F_9^2$ as the diagonal matrices in $\SL_2(9)$ and centralizes $z$. As $\Aut_S(E)$ acts on $V$ as a Sylow $3$-subgroup of $\SL_2(9)$ and centralizes $z$ as well, we can define, for every subgroup $\Theta$ of $\Gamma$ containing $\Lambda$, a fusion system $\F_\Theta$ on $S$: it is generated by $\Inn(S)\Theta$ and the group $\SL_2(9)$ of automorphisms of $E=V\times\langle z\rangle$ which acts on $V$ as on its natural module and centralizes $z$. Its hyperfocal subgroup contains $V$ and $[S,\Theta]$. If $b\ne 0$, it is therefore equal to $S$. If $b=0$, it contains $T_1$, and it is equal to $S$ if and only if $\Theta$ contains an element with $\kappa=-1$. Such an element exists in $\Gamma$ if and only if $c=0$ or $c^2=-a^2$, which explains the restriction above.
+
+By our computations, the saturated fusion systems $\F$ on the $25$ groups with $O_3(\F)=1$ and $O^3(\F)=\F$ are, up to isomorphism, exactly the fusion systems $\F_\Theta$, where $\Theta$ runs over the conjugacy classes of subgroups of $\Gamma$ containing $\Lambda$ and, if $b=0$, an element with $\kappa=-1$. The essential subgroups of $\F_\Theta$ are the $S$-conjugates of $E$, and $\Out_\F(S)\cong\Theta$. The group $\Gamma/\Lambda$ is $\Dih(8)$ for $S(1,0,0)$, $\mathrm Q_8$ for $S(\omega,0,0)$, $2^2$ for $S(1,0,\omega^2)$, cyclic of order $4$ for $S(\omega,0,\omega^3)$, of order $2$ for the six groups $S(a,1,c)$ with $a\in\{1,\omega^2\}$ and $c\in\mathbb F_3$, and trivial for the other $15$ groups.
+
+The fusion systems are given in Table~\ref{Sabc.t}. The group $\Aut_\F(E)$ acts faithfully on $V$ and normalizes $\SL_2(9)$. As in \cite{PS26a} we let $\delta=\mathrm{diag}(\omega,1)$ and let $\varphi$ be the Frobenius automorphism, so that $\Gamma\mathrm L_2(9)=N_{\GL_4(3)}(\SL_2(9))$ is generated by $\SL_2(9)$ and $\langle\delta,\varphi\rangle\cong\SDih(16)$, and we write $\SL_2(9).\langle\mathcal Z\rangle$ for the subgroup generated by $\SL_2(9)$ and the set $\mathcal Z$. The ten conjugacy classes of subgroups of $\SDih(16)$ give ten pairwise non-isomorphic groups. Furthermore $8{:}4$, $4{:}\SDih(16)$ and $8{:}\mathrm Q_8$ are $\texttt{SmallGroup($32,13$)}$, $\texttt{SmallGroup($64,173$)}$ and $\texttt{SmallGroup($64,179$)}$. The first two fusion systems on $S(1,0,\omega^2)$ have the same entries, but their groups $\Aut_\F(S)$ are not conjugate in $\Aut(S)$.
+
+% ---- Table: the fusion systems on the groups S(a,b,c)
+\placetable{%
+\begin{table}[H]
+\caption{Saturated fusion systems on the groups $S(a,b,c)$}
+\label{Sabc.t}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+$S$ & group \# & $\F$ & $\Out_\F(E)$ & $\Out_\F(S)$ & Example(s) \\ \hline
+$S(1,0,0)$ & $4035406692$ & $1$ & $\SL_2(9).\langle\varphi\rangle$ & $\SDih(16)$ & $-$ \\
+ & & $2$ & $\SL_2(9).\langle\delta^4,\varphi\rangle$ & $2\times\SDih(16)$ & $-$ \\
+ & & $3$ & $\SL_2(9).\langle\delta^2\rangle$ & $4\times 8$ & $-$ \\
+ & & $4$ & $\SL_2(9).\langle\delta^2,\varphi\rangle$ & $4{:}\SDih(16)$ & $-$ \\ \hline
+$S(1,0,\omega^2)$ & $4035406793$ & $1$ & $\SL_2(9).\langle\varphi\rangle$ & $\SDih(16)$ & $-$ \\
+ & & $2$ & $\SL_2(9).\langle\varphi\rangle$ & $\SDih(16)$ & $-$ \\
+ & & $3$ & $\SL_2(9).\langle\delta^4,\varphi\rangle$ & $2\times\SDih(16)$ & $-$ \\ \hline
+$S(\omega,0,0)$ & $4035413992$ & $1$ & $\SL_2(9).\langle\delta^2\rangle$ & $4\times 8$ & $-$ \\
+ & & $2$ & $\SL_2(9).\langle\delta\varphi\rangle$ & $8{:}4$ & $-$ \\
+ & & $3$ & $\SL_2(9).\langle\delta^2,\delta\varphi\rangle$ & $8{:}\mathrm Q_8$ & $-$ \\ \hline
+$S(\omega,0,\omega^3)$ & $4035414046$ & $1$ & $\SL_2(9).\langle\delta\varphi\rangle$ & $8{:}4$ & $-$ \\ \hline
+$S(a,1,c)$, $a\in\{1,\omega^2\}$, $c\in\mathbb F_3$ & $-$ & $1$ & $\SL_2(9)$ & $8$ & $-$ \\
+ & & $2$ & $\SL_2(9).\langle\varphi\rangle$ & $\SDih(16)$ & $-$ \\ \hline
+the other $S(a,1,c)$ & $-$ & $1$ & $\SL_2(9)$ & $8$ & $-$ \\ \hline
+\end{tabular}
+\end{table}
+}
+
+If $b=0$, then $T_1$ is strongly closed in $\F=\F_\Theta$, and $E\cap T_1=V$. The fusion system on $T_1$ which is generated by $\Inn(T_1)$, the restrictions of the elements of $\Lambda$ and the group $\SL_2(9)$ of automorphisms of $V$ is the simple exotic fusion system on $T_1$ of \cite{TP26}. In this sense $\F$ is an extension of a fusion system of \cite{TP26}. If $b\ne 0$, then $N_S(E)$ is the only proper non-trivial strongly closed subgroup, as the next proof shows.
+
+\begin{Prop}\label{p:Sabc}
+Let $\F$ be a saturated fusion system on one of the $25$ groups $S(a,b,c)$ of Theorem~\ref{Thmp^9} with $O_3(\F)=1$ and $O^3(\F)=\F$. Then $\F$ is exotic.
+\end{Prop}
+
+\begin{proof}
+We have $\F=\F_\Theta$ as above. Note that $D=Z(S)=Z(X)\le X'$ and, if $b=0$, also $D=Z(T_1)$.
+
+We first determine the strongly closed subgroups $P\ne 1$ of $\F$. As $P$ is normal in $S$, we have $P\cap D\ne 1$, and as $\SL_2(9)$ is transitive on $V\setminus\{1\}$, it follows that $V\le P$. So $[v(s),x(w)]\in P$ for all $s,w\in\mathbb F_9$. For $s\ne 0$ and $w=t/s$ we obtain $u(t)z^{\operatorname{Tr}(bts^2)}\in P$, as $D\le P$. If $b=0$, this shows that $X\le P$. If $b\ne 0$, choose $t\ne 0$. The squares $s^2$ with $s\ne 0$ are $\pm 1$ and $\pm\omega^2$ and generate $\mathbb F_9$ as an additive group, so $\operatorname{Tr}(bts^2)$ takes two opposite non-zero values. Hence $z\in P$ and $N_S(E)=X\langle z\rangle\le P$. Now $\Lambda$ acts on $S/N_S(E)\cong\mathbb F_9$ faithfully and irreducibly, as $x(w)$ is mapped to $x(\lambda^3w)$ modulo $D$, and if $b=0$, then $S/X\cong 3^3$ is the direct sum of $T_1/X$, on which $\Lambda$ acts in the same way, and the trivial module $N_S(E)/X$. So $P\in\{X,N_S(E),T_1,S\}$ if $b=0$, and $P\in\{N_S(E),S\}$ if $b\ne 0$.
+
+Next we show that $S$, $X$ and, if $b=0$, $T_1$ are directly indecomposable. Let $R$ be one of these groups and suppose that $R=A_1\times A_2$ with $A_1,A_2\ne 1$. As $Z(R)=D\cong 3^2$ is contained in $R'$, we have $|Z(A_i)|=3$ and $Z(A_i)\le A_i'$, and $A_1$ and $A_2$ are indecomposable. By the Krull--Remak--Schmidt theorem, and since central automorphisms of $R$ centralize $R'$, $\Aut(R)$ permutes $\{A_1',A_2'\}$ and hence $\{Z(A_1),Z(A_2)\}$. But $\Lambda$ acts on $R$, and a generator of $\Lambda$ acts on $D\cong\mathbb F_9$ as multiplication by a generator of $\mathbb F_9^\times$, so that it permutes the four subgroups of order $3$ of $D$ transitively. This is a contradiction.
+
+Suppose now that $\F=\F_S(G)$ with $O_{3'}(G)=1$. By Lemma~\ref{l:exoticbasic}, $E(G)=F^*(G)=L_1\times\dots\times L_k$ with simple groups $L_i$, the subgroup $R=S\cap E(G)=\prod_i(S\cap L_i)$ is strongly closed and non-trivial, and $S\le O^3(G)$. Note that $G$ embeds into $\Aut(E(G))$.
+
+Suppose first that $R\ne N_S(E)$. Then $R$ is directly indecomposable, so that $L=E(G)$ is simple with Sylow $3$-subgroup $R$. If $R=S$, then we have a contradiction to Proposition~\ref{p:simple39}, as $|Z(S)|=9$, whereas the groups in the six cases have a centre of order $27$, $81$, $3$, $3$, $3$ and $27$. If $R=T_1$, then $L\cong\PSp_4(9)$ by Lemma~\ref{l:simplesmall}(3), as $T_1$ has exponent $9$ and is directly indecomposable. If $R=X\cong\mathrm{UT}_3(9)$, then $L$ is $\PSL_3(9)$ or $\PSU_3(9)$ by Lemma~\ref{l:simplesmall}(1). In the last two cases $|\Out(L)|=4$, so $G/L$ is a $2$-group, and $S\le L$, a contradiction.
+
+So $R=N_S(E)\cong 3\times\mathrm{UT}_3(9)$, a group of order $3^7$ and exponent $3$. By Lemma~\ref{l:simplesmall}(2) $E(G)$ is not simple, and as $X$ is directly indecomposable, $E(G)=L_1\times L_2$ with $|L_1|_3=3$, and $L_2$ has a Sylow $3$-subgroup isomorphic to $\mathrm{UT}_3(9)$. So $L_2$ is $\PSL_3(9)$ or $\PSU_3(9)$, and $L_1$ and $L_2$ are normal in $G$. By Lemma~\ref{l:simplesmall}(4), and as $|\Out(L_2)|=4$, the order of $G/E(G)$ is not divisible by $3$. This contradicts $|S:R|=9$.
+\end{proof}
+
+\subsection{\sgsec{3}{9}{4716031896}}\label{3^9.4716031896} This group is $3^{1+2}_+\times\sg(3^6,307)$, of type $\PSL_3(3)\times\PSL_4(3)$. There are $40$ products $\mathcal E_a\times\F(3^6,307,b)$ and $18$ diagonal fusion systems, formed with $\mathcal E_1<\mathcal E_3$ or $\mathcal E_2<\mathcal E_4$ and one of the nine pairs for $\sg(3^6,307)$. All $58$ are realizable.
+
+\subsection{\sgsec{3}{9}{4716032182}}\label{3^9.4716032182} This group is $3^{1+2}_+\times\sg(3^6,321)$, of type $\PSL_3(3)\times\PSU_4(3)$. There are $52$ products $\mathcal E_a\times\F(3^6,321,b)$ and $26$ diagonal fusion systems, formed with $\mathcal E_1<\mathcal E_3$ or $\mathcal E_2<\mathcal E_4$ and one of the thirteen pairs for $\sg(3^6,321)$. All $78$ are realizable.
+
+\subsection{\sgsec{3}{9}{5937814051}}\label{3^9.5937814051} This group is $3^{1+2}_+\times\sg(3^6,479)$, of type $\PSL_3(3)\times\Alt(15)$. There are $16$ products $\mathcal E_a\times\F(3^6,479,b)$ and $4$ diagonal fusion systems $(\mathcal E_a\times\F(3^6,479,b))_\triangle$ with $a,b\in\{3,4\}$. All $20$ are realizable.
+
+\subsection{\texorpdfstring{A Sylow $3$-subgroup of $\PSL_3(27)$}{A Sylow 3-subgroup of PSL3(27)}}\label{3^9.UT27} This group is $\mathrm{UT}_3(27)$. It has exactly two subgroups $E_1$ and $E_2$ isomorphic to $3^6$, the unipotent radicals of the stabilizers of a point and of a line. The two fusion systems on it are given in Table~\ref{UT27.t}, see \cite{Cle07}.
+
+% ---- Table: UT_3(27)
+\placetable{%
+\begin{table}[H]
+\caption{Saturated fusion systems on a Sylow $3$-subgroup of $\PSL_3(27)$}
+\label{UT27.t}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+$\F$ & $\Out_\F(E_1)$ & $\Out_\F(E_2)$ & $\Out_\F(S)$ & Example(s) \\ \hline
+$1$ & $\GL_2(27)$ & $\GL_2(27)$ & $26\times 26$ & $\PSL_3(27)$ \\
+$2$ & $\GL_2(27)$ & $E_1\sim_\F E_2$ & $(26\times 26){:}2$ & $\PSL_3(27).2$ \\ \hline
+\end{tabular}
+\end{table}
+}
+
+\subsection{\texorpdfstring{A Sylow $3$-subgroup of $\PSL_3(3)\times\PSL_3(9)$}{A Sylow 3-subgroup of PSL3(3) x PSL3(9)}}\label{3^9.UT3UT9} This group is $3^{1+2}_+\times\mathrm{UT}_3(9)$. There are $20$ products $\mathcal E_a\times\F'$, where $\F'$ is one of the five fusion systems on $\mathrm{UT}_3(9)=\sg(3^6,469)$, those of the groups between $\PSL_3(9)$ and $\Aut(\PSL_3(9))$ \cite[A.5.10]{PS21}, and $12$ diagonal fusion systems, formed with $\mathcal E_1<\mathcal E_3$ or $\mathcal E_2<\mathcal E_4$ and one of the six pairs for $\mathrm{UT}_3(9)$. All $32$ are realizable.
+
+\subsection{\texorpdfstring{A Sylow $3$-subgroup of $\PSL_3(3)^3$}{A Sylow 3-subgroup of PSL3(3)\textasciicircum 3}}\label{3^9.UT3UT3UT3} This group is $3^{1+2}_+\times 3^{1+2}_+\times 3^{1+2}_+$. As for the group $3^{1+2}_+\times 3^{1+2}_+=\sg(3^6,453)$ \cite[A.5.9]{PS21}, its fusion systems are described by groups. Set $G=\PSL_3(3)$ and $H={}^2\mathrm F_4(2)'$. The fusion systems on $S$ are those of the groups $K$ with $K_0\le K\le\Aut(K_0)$, where $K_0$ is one of $G^3$, $G^2\times H$, $G\times H^2$ and $H^3$ and $K/K_0$ is a $2$-group, and they are in one-to-one correspondence with the conjugacy classes of $2$-subgroups of the four groups $\Out(K_0)$. Since
+$$\Out(G^3)\cong\Out(H^3)\cong 2\wr\Sym(3)\cong 2\times\Sym(4),\qquad \Out(G^2\times H)\cong\Out(G\times H^2)\cong 2\times\Dih(8),$$
+there are $23+23+27+27=100$ of them, and all of them are realizable. In terms of Section~\ref{s:constructions}, with $S_1=3^{1+2}_+$ and $S_2=\sg(3^6,453)$, which supports $21$ fusion systems, there are $60$ products and $44$ diagonal fusion systems, up to isomorphism, and four fusion systems are of both kinds.
+
+\section{The computation}\label{s:computation}
+
+We describe how the groups of order $3^9$ were treated. The proofs which are omitted here, the programs, and logs of all computations are in \cite{PS26}.
+
+\begin{itemize}
+\item[\blue{$\bullet$}] \blue{\textbf{[Query: should the longer proofs, of Theorem~\ref{t:pc2}, of the reductions for the descendants of $\sg(3^6,122)$ and of those with $Z$-movers, become an appendix of this paper, or is the reference to \cite{PS26} enough?]}}
+\end{itemize}
+
+\subsection{The method}\label{s:method}
+For a group $S$ of order $3^9$ let $d(S)$ be the minimal number of generators of $S$. The \textit{lower exponent-$3$ central series} of $S$ is defined by $P_0(S)=S$ and $P_{i+1}(S)=[P_i(S),S]P_i(S)^3$, so that $P_1(S)=\Phi(S)$, and the \textit{$3$-class} of $S$ is the smallest $c$ with $P_c(S)=1$. If $c\ge 2$, then $S$ is an \textit{immediate descendant} of its parent $S/P_{c-1}(S)$. The $p$-group generation algorithm \cite{OBr90} computes the immediate descendants of a group $Q$ up to isomorphism: they are the quotients $Q^*/U$ of the $3$-covering group $Q^*$ of $Q$ by certain subgroups $U$ of its $3$-multiplicator $M$, and two of them are isomorphic if and only if the subgroups $U$ are conjugate under the group of automorphisms of $M$ which is induced by $\Aut(Q)$. We generated the groups with the implementation in ANUPQ \cite{ANUPQ}, and in the largest cases with our own programs. For every parent whose descendants were computed, their number agrees with the one given in GRPS39 \cite{Bur22}. A group which is treated individually passes through three stages.
+
+\textit{Stage 1a.} By \cite[Theorem 3.6]{Gau26} we obtain a list of subgroups of $S$ which contains, up to $S$-conjugacy, all subgroups which are essential in some saturated fusion system on $S$. The computation of the subgroup lattice of $S$ is not needed for this. We remove $E$ from the list if an elementary argument shows that $\Out_S(E)$ is not a Sylow $3$-subgroup of a subgroup of $\Out(E)$ with a strongly $3$-embedded subgroup. The arguments use the action of $N_S(E)$ on $E/\Phi(E)$ and on characteristic sections of $E$, the inequality $|E/\Phi(E)|\ge |N_S(E)/E|^2$ of \cite[Proposition 4.8]{PS21}, the order of $\Aut(E)$, and lists of the subgroups of $\GL_n(3)$, $n\le 6$, with a strongly $3$-embedded subgroup. If no subgroup is left, or if there is a non-trivial characteristic subgroup of $S$ which is contained in every remaining $E$ and characteristic in it, then $O_3(\F)\ne 1$ for every saturated fusion system $\F$ on $S$, and $S$ is discarded.
+
+\textit{Stage 1b.} Now $\Aut(S)$ is computed with AutPGrp \cite{EO}, and the last test is repeated with all characteristic subgroups of $S$. If $S$ is not generated by $[S,O^3(\Aut(S))]$ and the remaining subgroups $E$, then the hyperfocal subgroup of every saturated fusion system $\F$ on $S$ is a proper subgroup of $S$, so that $O^3(\F)\ne\F$, and $S$ is discarded as well.
+
+\textit{Stage 2.} For the remaining groups all saturated fusion systems $\F$ with $O_3(\F)=1$ and $O^3(\F)=\F$ are enumerated as in \cite[Section 4]{PS21}: for every possible group $\Out_\F(S)$ we determine the possible automizers of the candidates for essential subgroups, generate the corresponding fusion systems, test them for saturation, and sort them up to isomorphism.
+
+Table~\ref{t:stages} shows the numbers of groups for each pair $(d(S),c)$. The column \textit{treated} contains the number of groups to which Stage 1a was applied individually. For most pairs these are all the groups. The exceptions are the groups of $3$-class $2$ with $4\le d(S)\le 7$ (Section~\ref{s:pc2}) and the groups of $3$-class $3$ with $d(S)=3$ (Section~\ref{s:122}) and with $d(S)\in\{4,5\}$ (Section~\ref{s:zmovers}), in which the number of groups had to be reduced before. In the reduced families some groups are counted more than once.
+
+% ---- Table: the numbers of groups in the stages of the computation
+\afterpage{%
+\begin{table}[H]
+\caption{The groups of order $3^9$ in the computation}
+\label{t:stages}
+\fontsize{9}{11}\selectfont
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|c|c|r|r|r|r|c|c|}
+\hline
+$d(S)$ & $3$-class & groups & treated & left by 1a & left by 1b & with s.f.s. & \# s.f.s \\ \hline
+$1$ & $9$ & $1$ & $1$ & $0$ & $0$ & $-$ & $-$ \\
+$2$ & $3$ & $11$ & $11$ & $0$ & $0$ & $-$ & $-$ \\
+$2$ & $4$ & $1\,419$ & $1\,419$ & $0$ & $0$ & $-$ & $-$ \\
+$2$ & $5$ & $11\,051$ & $11\,051$ & $48$ & $17$ & $-$ & $-$ \\
+$2$ & $6$ & $4\,126$ & $4\,126$ & $74$ & $25$ & $-$ & $-$ \\
+$2$ & $7$ & $984$ & $984$ & $26$ & $21$ & $-$ & $-$ \\
+$2$ & $8$ & $8$ & $8$ & $4$ & $3$ & $1$ & $7$ \\ \hline
+$3$ & $2$ & $1$ & $1$ & $0$ & $0$ & $-$ & $-$ \\
+$3$ & $3$ & $88\,957\,516$ & $1\,334\,291$ & $13\,638$ & $3\,228$ & $-$ & $-$ \\
+$3$ & $4$ & $2\,781\,287$ & $2\,781\,287$ & $12\,989$ & $2\,463$ & $2$ & $4$ \\
+$3$ & $5$ & $126\,766$ & $126\,766$ & $2\,041$ & $614$ & $3$ & $13$ \\
+$3$ & $6$ & $3\,990$ & $3\,990$ & $300$ & $132$ & $-$ & $-$ \\
+$3$ & $7$ & $25$ & $25$ & $12$ & $12$ & $-$ & $-$ \\ \hline
+$4$ & $3$ & $248\,989\,396$ & $2\,010\,441$ & $146\,731$ & $17\,757$ & $21$ & $27$ \\
+$4$ & $4$ & $14\,849\,264$ & $14\,849\,264$ & $65\,211$ & $10\,946$ & $3$ & $112$ \\
+$4$ & $5$ & $27\,607$ & $27\,607$ & $1\,191$ & $338$ & $5$ & $70$ \\
+$4$ & $6$ & $50$ & $50$ & $14$ & $12$ & $-$ & $-$ \\ \hline
+$5$ & $3$ & $684\,890\,930$ & $50\,126$ & $9\,429$ & $1\,882$ & $13$ & $347$ \\
+$5$ & $4$ & $518\,018$ & $518\,018$ & $2\,960$ & $707$ & $-$ & $-$ \\
+$5$ & $5$ & $79$ & $79$ & $13$ & $13$ & $-$ & $-$ \\ \hline
+$6$ & $3$ & $113\,021$ & $113\,021$ & $3\,385$ & $1\,704$ & $1$ & $20$ \\
+$6$ & $4$ & $110$ & $110$ & $14$ & $12$ & $-$ & $-$ \\
+$7$ & $3$ & $47$ & $47$ & $9$ & $9$ & $-$ & $-$ \\ \hline
+$4$--$7$ & $2$ & $4\,896\,600\,925$ & $52\,950$ & $2\,247$ & $784$ & $3$ & $134$ \\
+$8$ & $2$ & $12$ & $12$ & $0$ & $0$ & $-$ & $-$ \\
+$9$ & $1$ & $1$ & $1$ & $0$ & $0$ & $-$ & $-$ \\ \hline
+\multicolumn{2}{|c|}{all} & $5\,937\,876\,645$ & $21\,885\,686$ & $260\,336$ & $40\,679$ & $52$ & $734$ \\ \hline
+\end{tabular}
+\end{table}
+}
+
+For seven groups which survive Stage 1b the enumeration of Stage 2 was not feasible, as $\Aut(S)$ is too large. They are $\mathrm{UT}_3(9)\times 3^3$, the groups $3^5\times P$ with $P\in\{W,X,Y\}$ and the groups $3^4\times\hat P$ with $\hat P\in\{\hat W,\hat X,\hat Y\}$ (Sections~\ref{3^9.4034177366} and~\ref{3^9.4034177555}). Separate arguments show that they do not support a saturated fusion system $\F$ with $O_3(\F)=1$ and $O^3(\F)=\F$.
+
+\subsection{\texorpdfstring{Groups of $3$-class $2$}{Groups of 3-class 2}}\label{s:pc2}
+There are $4\,896\,600\,938$ groups of $3$-class $2$, more than four fifths of all groups of order $3^9$. In such a group $\Phi(S)$ is contained in $Z(S)$, and hence in every essential subgroup $E$. So $E$ is normal in $S$, $S/E$ is elementary abelian, and it acts quadratically on $E/\Phi(E)$. Using this, one can prove the following theorem.
+
+\begin{Thm}\label{t:pc2}
+Let $S$ be a group of order $3^9$ and $3$-class $2$, and let $\F$ be a saturated fusion system on $S$ with $O_3(\F)=1$. Then $S\cong\mathrm{UT}_3(27)$, or $\F$ has an essential subgroup $E$ such that $S$ is isomorphic to a fibre product $P\times_{S/E}R$ of one of the following kinds:
+\begin{enumerate}
+\item $|S/E|=3$; $P$ is a group of order $3^{n+1}$ with $2\le n\le 8$, and the kernel of $P\to S/E$ is elementary abelian and $P$ acts on it quadratically and non-trivially; $R$ has order $3^{9-n}$ and $3$-class at most $2$;
+\item $|S/E|=9$; $P\cong\mathrm{UT}_3(9)$, and the kernel of $P\to S/E$ is elementary abelian of order $3^4$; $R$ has order $3^5$.
+\end{enumerate}
+\end{Thm}
+
+The fibre products were listed with the help of the library of small groups. There are $47\,360$, $3\,480$, $780$, $192$, $96$ and $47$ of them for $n=2$, $3$, $4$, $5$, $6$ and $n\in\{7,8\}$, and $995$ for $|S/E|=9$. After Stage 1a, in which we now use that $\Phi(S)\le E$ and $|S/E|\le 9$, there are $2\,247$ groups left, and $784$ of them survive Stage 1b. The three groups $\mathrm{UT}_3(27)$, $3^{1+2}_+\times\mathrm{UT}_3(9)$ and $(3^{1+2}_+)^3$ of Theorem~\ref{Thmp^9} are the only groups of $3$-class $2$ which support a saturated fusion system $\F$ with $O_3(\F)=1$ and $O^3(\F)=\F$.
+
+\subsection{\texorpdfstring{The descendants of $\sg(3^6,122)$}{The descendants of SmallGroup(3\textasciicircum 6,122)}}\label{s:122}
+Of the $88\,957\,516$ groups with $d(S)=3$ and $3$-class $3$, $87\,994\,384$ are immediate descendants of the group $\sg(3^6,122)$, the free group of exponent $3$ and class $2$ on three generators. In such a group $\Phi(S)$ is elementary abelian of order $3^6$. We call an element $x\in S\setminus\Phi(S)$ \textit{good} if $x^3=1$ and $|[\Phi(S),x]|\le 3$. One shows that $S$ has a good element whenever $S$ supports a saturated fusion system $\F$ with $O_3(\F)=1$. The groups with a good element can be listed directly: there are $724\,379$ of them, where groups with several good elements may be counted more than once. Of these $144$ survive Stage 1a, and none of them supports a saturated fusion system $\F$ with $O_3(\F)=1$.
+
+Of the other groups with $d(S)=3$ and $3$-class $3$, $359\,848$ are descendants of eleven groups of order $3^7$. For these the tests described at the end of the next section leave $3\,780$ groups. All others were treated individually, and so were $2\,848$ of the $359\,848$ groups.
+
+\subsection{\texorpdfstring{Groups of $3$-class $3$ with $d(S)\in\{4,5\}$}{Groups of 3-class 3 with d(S) = 4 or 5}}\label{s:zmovers}
+There are $933\,880\,326$ groups $S$ of $3$-class $3$ with $d(S)\in\{4,5\}$. For these, $Z=P_2(S)$ is a non-trivial subgroup of $Z(S)$, and $Q=S/Z$ is the parent of $S$. We look for conditions which ensure that $Z$ is normal in every saturated fusion system on $S$, or at least that every such fusion system has a non-trivial normal subgroup. Let $\F$ be a saturated fusion system on $S$. We say that a fully normalized essential subgroup $E$ of $\F$ is a \textit{$Z$-mover} if $O^{3'}(\Aut_\F(E))$ does not normalize $Z$.
+
+\begin{Lem}\label{l:zmover}
+Let $\F$ be a saturated fusion system on $S$.
+\begin{enumerate}
+\item If $O_3(\F)=1$, then $\F$ has a $Z$-mover.
+\item Let $E$ be fully normalized and essential, and let $1=X_0\le X_1\le\dots\le X_k$ be characteristic subgroups of $E$ with $Z\le X_k$ and $[X_i,N_S(E)]\le X_{i-1}$ for $1\le i\le k$. Then $O^{3'}(\Aut_\F(E))$ centralizes $Z$, so that $E$ is not a $Z$-mover.
+\end{enumerate}
+\end{Lem}
+
+\begin{proof}
+(1) $\F$ is generated by $\Aut_\F(S)$ and the groups $O^{3'}(\Aut_\F(E))$ with $E$ fully normalized and essential \cite[Theorem I.3.5]{AKO11}. These subgroups $E$ contain $Z$, and $\Aut_\F(S)$ normalizes $Z$. So if there is no $Z$-mover, then $Z$ is normal in $\F$.
+
+(2) The elements of the image of $\Aut_\F(E)$ in $\Aut(X_k)$ which act trivially on every factor $X_i/X_{i-1}$ form a normal $3$-subgroup. It contains the image of the Sylow $3$-subgroup $\Aut_S(E)$. So it is equal to this image, and contains the image of $O^{3'}(\Aut_\F(E))$. As $\Aut_S(E)$ centralizes $Z\le Z(S)$, so does $O^{3'}(\Aut_\F(E))$.
+\end{proof}
+
+The groups were divided into the eight parts of Table~\ref{t:parts}; the descendants of one parent of order $3^8$ are divided between the parts 1 and 2. In parts 1 and 3 all groups were treated individually. In the other parts the reductions are as follows.
+
+% ---- Table: the groups of 3-class 3 with d(S) = 4 or 5
+\placetable{%
+\begin{table}[H]
+\caption{The groups of $3$-class $3$ with $d(S)\in\{4,5\}$; a parent $3^n\#i$ is $\sg(3^n,i)$}
+\label{t:parts}
+\fontsize{8.5}{10}\selectfont
+\renewcommand{\arraystretch}{1.3}\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|c|c|l|c|r|r|r|r|c|c|}
+\hline
+part & $d(S)$ & parents & $|Z|$ & groups & treated & left by 1a & left by 1b & with s.f.s. & \# s.f.s \\ \hline
+$1$ & $4$ & $9\,973$ of order $3^8$ & $3$ & $1\,341\,000$ & $1\,341\,000$ & $77\,245$ & $90$ & $-$ & $-$ \\
+$2$ & $4$ & $7\,220$ of order $3^8$ & $3$ & $666\,055$ & $1\,881$ & $321$ & $0$ & $-$ & $-$ \\
+$3$ & $4$ & $3^6\#416$, $3^6\#419$ & $27$ & $287\,791$ & $287\,791$ & $0$ & $0$ & $-$ & $-$ \\
+$4$ & $4$ & $3^6\#425$ & $27$ & $117\,484\,863$ & $258\,920$ & $27\,190$ & $2\,914$ & $-$ & $-$ \\
+$5$ & $4$ & $3^6\#440$, $3^6\#453$, $3^6\#469$ & $27$ & $60\,557\,120$ & $15\,695$ & $9\,481$ & $783$ & $-$ & $-$ \\
+$6$ & $4$ & $281$ of order $3^7$ & $9$ & $68\,652\,567$ & $105\,154$ & $32\,494$ & $13\,970$ & $21$ & $27$ \\
+$7$ & $5$ & $4\,255$ of order $3^8$ & $3$ & $100\,451\,014$ & $23\,605$ & $6\,082$ & $388$ & $2$ & $136$ \\
+$8$ & $5$ & $25$ of order $3^7$ & $9$ & $584\,439\,916$ & $26\,521$ & $3\,347$ & $1\,494$ & $11$ & $211$ \\ \hline
+\multicolumn{2}{|c|}{all} & & & $933\,880\,326$ & $2\,060\,567$ & $156\,160$ & $19\,639$ & $34$ & $374$ \\ \hline
+\end{tabular}
+\end{table}
+}
+
+\textit{Parts 4 and 5.} For each of the four groups $Q=\sg(3^6,k)$ with $k\in\{425,440,453,469\}$ we listed the possible $Z$-movers in terms of the parameters of $S$ and derived necessary conditions for them, using Lemma~\ref{l:zmover}(2), Henke's theorem \cite[Theorem 5.6]{Hen10} in the form of \cite[Lemma 2.41]{vB22}, and the list of groups with a strongly $3$-embedded subgroup. By Lemma~\ref{l:zmover}(1), a group in which no possible $Z$-mover satisfies these conditions does not support a saturated fusion system $\F$ with $O_3(\F)=1$. The representatives $U$ of the orbits of $\Aut(Q)$ were computed together with their stabilizers, and the conditions were tested on $U$. For $k=425$ they leave $425\,047$ groups. In $91\,890$ of these the only possible $Z$-mover is the preimage $R$ of $Z(Q)$, a self-centralizing abelian normal subgroup with $S/R$ elementary abelian of order $27$. If $R$ were essential, then $O^{3'}(\Aut_\F(R))\cong\SL_2(27)$ would act on $R$ as on its natural module, and its central involution would force $S$ to split over $R$, so that $S\cong\mathrm{UT}_3(27)$, which has $3$-class $2$. Two further arguments of this kind exclude $74\,237$ groups, and $258\,920$ are left. For $k\in\{440,453,469\}$ the conditions leave $134\,209$ groups. Of these $22\,704$ are excluded by an argument about elementary abelian normal subgroups $E$ of order $3^6$ with $S/E\cong 3^{1+2}_+$, and $95\,810$ by arguments which apply when $\Aut(S)$ is a $3$-group, so that $\Aut_\F(S)=\Inn(S)$. This leaves $3\,084$, $11\,293$ and $1\,318$ groups for $k=440$, $453$ and $469$.
+
+\textit{Parts 2, 6, 7 and 8.} Here a test on $U$ shows for most groups that $Z$ is normal in every saturated fusion system $\F$ on $S$. The candidates for essential subgroups are again obtained from \cite[Theorem 3.6]{Gau26}, this time for a series of normal subgroups of $S$ through $S'\cap Z$. For each candidate the program looks for a proof that it is not essential, or for a proof that $\Aut_\F(E)$ normalizes $Z$ for every fully normalized essential subgroup $E$ which is $\F$-conjugate to it. This is the case, for instance, if $Z$ is characteristic in the candidate, or if there is a series as in Lemma~\ref{l:zmover}(2). Other such proofs use Henke's theorem, McLaughlin's theorem on groups generated by transvections \cite{McL67} and the order of $\Aut(S)$. If all candidates can be dealt with, then $Z$ is normal in $\F$ by the Alperin--Goldschmidt theorem. For example, this test leaves only $777$ of the $328\,132\,998$ immediate descendants of $\sg(3^7,9131)$, the group of order $3^7$ in parts 6 and 8 with the most descendants.
+
+\subsection{Checks}\label{s:checks}
+The following observations support the correctness of the computations.
+\begin{itemize}
+\item On the groups for which the fusion systems were known, our list agrees with the literature. These are $\mathrm{UT}_3(27)$ \cite{Cle07} and the groups with the numbers $17595$ \cite{DRV07}, $91796221$ \cite{Gau26a}, $91817415$ \cite{vB25} and $91871892$ \cite{Oli14,COS17}.
+\item On the direct products, the list consists of the fusion systems which can be built from the factors by Section~\ref{s:constructions}, and the six fusion systems of Table~\ref{4034084638.t}. The enumeration in Stage 2 does not use that the group is a direct product.
+\item Two of the groups of part 8, $\sg(3^9,4034084638)$ and $\sg(3^9,4034177555)$, were known to us in advance, as Sylow $3$-subgroups of $\Alt(21)$ and $\PSU_3(8)^2.3$. The reductions leave $26\,521$ of the $584\,439\,916$ groups of this part, and each of the two groups occurs exactly once among them.
+\item The formulas of Section~\ref{3^9.Sabc}, which were found afterwards, predict $21$ groups $S(a,1,c)$ and two fusion systems on six of them and one on each of the others. This is what the computation has found in part 6, by going through $68\,652\,567$ groups.
+\item For $40$ of the $52$ groups Stage 2 was repeated with a different choice of random elements, with the same result. For seven of the groups with a number in GRPS39 it was also repeated with the presentation given there.
+\item The $28$ numbers of groups in GRPS39 were confirmed by isomorphism tests.
+\end{itemize}
+
+\makeatletter\ifx\AP@\relax\else\clearpage\fi\makeatother
+
+\begin{thebibliography}{CCN{$^+$}85}
+
+\bibitem[AKO11]{AKO11}
+Michael Aschbacher, Radha Kessar, and Bob Oliver, \emph{Fusion systems in algebra and topology}, London Mathematical Society Lecture Note Series, vol. 391, Cambridge University Press, Cambridge, 2011.
+
+\bibitem[ANUPQ]{ANUPQ}
+Greg Gamble, Werner Nickel, E.~A. O'Brien, and Max Horn, \emph{ANUPQ, ANU $p$-quotient}, GAP package, version 3.3.3. \blue{\textbf{[check]}}
+
+\bibitem[BM{\O}12]{BMO12}
+Carles Broto, Jesper~M. M{\o}ller, and Bob Oliver, \emph{Equivalences between fusion systems of finite groups of {L}ie type}, J. Amer. Math. Soc. \textbf{25} (2012), no.~1, 1--20.
+
+\bibitem[Bur22]{Bur22}
+David Burrell, \emph{GRPS39, library of the groups of order $19683$}, GAP package, version 0.0.1, \url{https://github.com/davidburrell/GRPS39}; data: \emph{Descendants library for the groups of order 19683 (GRPS39)}, Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.21731387}. \blue{\textbf{[check: version and year]}}
+
+\bibitem[Bur23]{Bur23}
+\bysame, \emph{The number of $p$-groups of order $19{,}683$ and new lists of $p$-groups}, Comm. Algebra \textbf{51} (2023), no.~6, 2673--2679. \blue{\textbf{[check]}}
+
+\bibitem[CCN{$^+$}85]{CCN+85}
+J.~H. Conway, R.~T. Curtis, S.~P. Norton, R.~A. Parker, and R.~A. Wilson, \emph{Atlas of finite groups}, Oxford University Press, Eynsham, 1985, Maximal subgroups and ordinary characters for simple groups, With computational assistance from J. G. Thackray.
+
+\bibitem[Cle07]{Cle07}
+Murray~Robinson Clelland, \emph{Saturated fusion systems and finite groups}, Ph.D. thesis, University of Birmingham, 2007.
+
+\bibitem[COS17]{COS17}
+David~A. Craven, Bob Oliver, and Jason Semeraro, \emph{Reduced fusion systems over $p$-groups with abelian subgroup of index $p$: {II}}, Adv. Math. \textbf{322} (2017), 201--268.
+
+\bibitem[DRV07]{DRV07}
+Antonio D\'{\i}az, Albert Ruiz, and Antonio Viruel, \emph{All $p$-local finite groups of rank two for odd prime $p$}, Trans. Amer. Math. Soc. \textbf{359} (2007), no.~4, 1725--1764.
+
+\bibitem[EO]{EO}
+Bettina Eick and E.~A. O'Brien, \emph{AutPGrp, computing the automorphism group of a $p$-group}, GAP package, version 1.12.0. \blue{\textbf{[check]}}
+
+\bibitem[GAP]{GAP}
+The GAP~Group, \emph{GAP -- Groups, Algorithms, and Programming}, \url{https://www.gap-system.org}. Version 4.16.1 was used here. \blue{\textbf{[check]}}
+
+\bibitem[Gau26a]{Gau26a}
+Pete Gautam, \emph{Fusion systems on Sylow $3$-subgroups of Fischer and Monster sporadic groups -- {I}}, arXiv:2604.24676, 2026.
+
+\bibitem[Gau26b]{Gau26}
+\bysame, \emph{Fusion systems on Sylow $3$-subgroups of Fischer and Monster sporadic groups -- {II}}, arXiv:2607.24674, 2026.
+
+\bibitem[Hen10]{Hen10}
+Ellen Henke, \emph{Recognizing $\SL_2(q)$ in fusion systems}, J. Group Theory \textbf{13} (2010), no.~5, 679--702.
+
+\bibitem[Mal91]{Mal91}
+Gunter Malle, \emph{The maximal subgroups of ${}^2\mathrm F_4(q^2)$}, J. Algebra \textbf{139} (1991), no.~1, 52--69.
+
+\bibitem[McL67]{McL67}
+Jack McLaughlin, \emph{Some groups generated by transvections}, Arch. Math. (Basel) \textbf{18} (1967), 364--368.
+
+\bibitem[O'Br90]{OBr90}
+E.~A. O'Brien, \emph{The $p$-group generation algorithm}, J. Symbolic Comput. \textbf{9} (1990), no.~5-6, 677--698.
+
+\bibitem[Oli14]{Oli14}
+Bob Oliver, \emph{Simple fusion systems over $p$-groups with abelian subgroup of index $p$: {I}}, J. Algebra \textbf{398} (2014), 527--541.
+
+\bibitem[PS19]{PS19}
+Chris Parker and Jason Semeraro, \emph{Fusion systems on maximal class $3$-groups of rank two revisited}, Proc. Amer. Math. Soc. \textbf{147} (2019), no.~9, 3773--3786.
+
+\bibitem[PS21]{PS21}
+\bysame, \emph{Algorithms for fusion systems with applications to $p$-groups of small order}, Math. Comp. \textbf{90} (2021), no.~331, 2415--2461.
+
+\bibitem[PS26a]{PS26a}
+\bysame, \emph{Saturated fusion systems on groups of order $3^8$, $5^7$ and $7^6$: an addendum to ``Algorithms for fusion systems with applications to $p$-groups of small order''}, preprint, 2026.
+
+\bibitem[PS26b]{PS26}
+\bysame, \emph{FusionSystems}, \url{https://github.com/semeraro3733-glitch/FusionSystems}, 2026.
+
+\bibitem[RV04]{RV04}
+Albert Ruiz and Antonio Viruel, \emph{The classification of $p$-local finite groups over the extraspecial group of order $p^3$ and exponent $p$}, Math. Z. \textbf{248} (2004), no.~1, 45--65.
+
+\bibitem[TP26]{TP26}
+\blue{\textbf{[authors?]}}, \emph{Twisted polynomial $p$-groups and a family of simple exotic fusion systems}, preprint, 2026.
+
+\bibitem[vB22]{vB22}
+Martin van Beek, \emph{Rank $2$ amalgams and fusion systems}, arXiv:2210.01013, 2022.
+
+\bibitem[vB24a]{vB24a}
+\bysame, \emph{Fusion systems and rank $2$ simple groups of Lie type}, Forum Math. Sigma \textbf{12} (2024), e102.
+
+\bibitem[vB24b]{vB24b}
+\bysame, \emph{Fusion systems and simple groups with class two Sylow $p$-subgroups}, arXiv:2409.18870, 2024.
+
+\bibitem[vB25]{vB25}
+\bysame, \emph{Exotic fusion systems related to sporadic simple groups}, Math. Proc. Cambridge Philos. Soc. \textbf{178} (2025), 331--384. \blue{\textbf{[check: pages]}}
+
+\bibitem[vBG]{vBG}
+Martin van Beek and Pete Gautam, \emph{Fusion systems with $q$-pearls}, in preparation. \blue{\textbf{[check: title and authors]}}
+
+\bibitem[Wei55]{Wei55}
+A.~J. Weir, \emph{Sylow $p$-subgroups of the classical groups over finite fields with characteristic prime to $p$}, Proc. Amer. Math. Soc. \textbf{6} (1955), 529--533.
+
+\end{thebibliography}
+
+\end{document}

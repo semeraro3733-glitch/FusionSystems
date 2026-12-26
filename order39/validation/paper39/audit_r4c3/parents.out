@@ -1,0 +1,7 @@
+r4c3 parents Counter({6561: 17192, 2187: 281, 729: 6}) groups {729: 178329774, 2187: 68652567, 6561: 2007055}
+r4c3 parents by the parts in which their descendants are: {(6561, ('other',)): 9972, (6561, ('448-670', 'other')): 1, (6561, ('448-670',)): 7219, (729, ('other',)): 2}
+   divided parent [6561, 274983, 1512] {'other': 643, '448-670': 869}
+r4c3 groups in units 2294846
+r3c3 parents Counter({729: 29, 2187: 17, 6561: 4, 243: 1}) groups {729: 88225237, 243: 350652, 2187: 380022, 6561: 1605}
+r3c3 parents by the parts in which their descendants are: {(243, ('units',)): 1, (729, ('units',)): 28, (2187, ('units',)): 17, (6561, ('units',)): 4}
+r3c3 groups in units 963132

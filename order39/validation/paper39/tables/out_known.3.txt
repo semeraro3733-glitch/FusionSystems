@@ -1,0 +1,11 @@
+# known.3: 2 systems rebuilt, 19286 ms
+# Aut(S) acts on 28 S-classes as a group of order 58968 with orbits of lengths [ 28 ]
+# system 1: orbit 756, new classes 2
+# system 2: orbit 378, new classes 0
+COLUMN P1: order 3^6, |N_S(P):P| = 27, ab [ 3, 3, 3, 3, 3, 3 ], Aut(S)-orbit no. 1 of length 28, number of S-conjugates 1, |P meet S'| = 27, |P meet Phi(S)| = 27, |Phi(P)| = 1; generators (exponents) [ [ 0, 0, 0, 0, 0, 0, 1, 0, 0 ], [ 0, 0, 0, 0, 0, 0, 0, 1, 0 ], [ 0, 0, 0, 0, 0, 0, 0, 0, 1 ], [ 0, 1, 0, 1, 0, 0, 0, 0, 0 ], [ 0, 0, 1, 0, 0, 1, 0, 0, 0 ], [ 1, 0, 0, 0, 2, 2, 0, 0, 0 ] ]
+   contains conjugates of: [  ]
+COLUMN P2: order 3^6, |N_S(P):P| = 27, ab [ 3, 3, 3, 3, 3, 3 ], Aut(S)-orbit no. 1 of length 28, number of S-conjugates 1, |P meet S'| = 27, |P meet Phi(S)| = 27, |Phi(P)| = 1; generators (exponents) [ [ 0, 0, 0, 0, 0, 0, 1, 0, 0 ], [ 0, 0, 0, 0, 0, 0, 0, 1, 0 ], [ 0, 0, 0, 0, 0, 0, 0, 0, 1 ], [ 0, 0, 1, 0, 1, 1, 0, 0, 0 ], [ 0, 1, 0, 1, 1, 2, 0, 0, 0 ], [ 1, 0, 0, 2, 1, 2, 0, 0, 0 ] ]
+   contains conjugates of: [  ]
+ROW 1 | order 511056 (511056) | order 511056 (511056) | C26 x C26 (676)
+ROW 2 | order 511056 (511056) | P1~P2 | C13 x (C13 : D8) (1352)
+# done 19726 ms

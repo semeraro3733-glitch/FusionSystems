@@ -299,6 +299,11 @@ def main():
             lf = os.path.join(d, 'scripts', 'late_parents.txt')
             if os.path.exists(lf):
                 late = [l.split()[1] for l in open(lf) if l.startswith(fam + ' ')]
+            # (26 December 2026) the fusion systems of this family are all on groups of the family p9 (descendants of 2187#6576)
+            f6 = glob.glob(os.path.join(d, 'data', 'systems', 'p9.86*.g'))
+            n6 = sum(open(x).read().count('desc :=') for x in f6)
+            state += ('; the numbers in this row count only the groups treated in units, which have no systems; the family has '
+                      '%d systems on %d groups, all descendants of 2187#6576, see the family `p9` below' % (n6, len(f6)))
             state += '; in units: the parents of order 3^8 (|P_2(S)| = 3)'
             if late:
                 state += ' and %s (units 671-767)' % ', '.join(late)
@@ -314,8 +319,8 @@ def main():
                       'to the family `p9` below' % (n7, p7))
             if totC3:
                 state += ('; the units 448-670 (%d groups, the descendants of %d parents of order 3^8) go through the U-level '
-                          'filter of `validation/c3p3` instead of Stage 1a: %d of 223 units done, %d groups left over so far, in '
-                          'the family `p3` below' % (totC3, npC3, uC3, rC3))
+                          'filter of `validation/c3p3` instead of Stage 1a: %d of 223 units done, %d groups left over%s, in '
+                          'the family `p3` below' % (totC3, npC3, uC3, rC3, '' if uC3 == 223 else ' so far'))
         elif nex: state += '; %d groups (descendants of %s) cannot be generated' % (nex, ', '.join('%d#%d' % x for x in sorted(excluded[fam])))
         if e1: state += ', %d errors' % e1
         if inc: state += ', %d incomplete' % inc

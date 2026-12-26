@@ -1,0 +1,130 @@
+Syntax warning: Unbound global variable in isopar_3.g:11
+    xl := List( F, w -> g[1]^co( w )[1] * g[2]^co( w )[2] ); vl := List( F, w -> g[3]^co( w )[1] * g[4]^co( w )[2] );
+                        ^
+Syntax warning: Unbound global variable in isopar_3.g:11
+    xl := List( F, w -> g[1]^co( w )[1] * g[2]^co( w )[2] ); vl := List( F, w -> g[3]^co( w )[1] * g[4]^co( w )[2] );
+                                          ^
+Syntax warning: Unbound global variable in isopar_3.g:11
+    xl := List( F, w -> g[1]^co( w )[1] * g[2]^co( w )[2] ); vl := List( F, w -> g[3]^co( w )[1] * g[4]^co( w )[2] );
+                                                                                 ^
+Syntax warning: Unbound global variable in isopar_3.g:11
+    xl := List( F, w -> g[1]^co( w )[1] * g[2]^co( w )[2] ); vl := List( F, w -> g[3]^co( w )[1] * g[4]^co( w )[2] );
+                                                                                                   ^
+Syntax warning: Unbound global variable in isopar_3.g:12
+    ul := List( F, w -> g[6]^co( w )[1] * g[7]^co( w )[2] ); dl := List( F, w -> g[8]^co( w )[1] * g[9]^co( w )[2] );
+                        ^
+Syntax warning: Unbound global variable in isopar_3.g:12
+    ul := List( F, w -> g[6]^co( w )[1] * g[7]^co( w )[2] ); dl := List( F, w -> g[8]^co( w )[1] * g[9]^co( w )[2] );
+                                          ^
+Syntax warning: Unbound global variable in isopar_3.g:12
+    ul := List( F, w -> g[6]^co( w )[1] * g[7]^co( w )[2] ); dl := List( F, w -> g[8]^co( w )[1] * g[9]^co( w )[2] );
+                                                                                 ^
+Syntax warning: Unbound global variable in isopar_3.g:12
+    ul := List( F, w -> g[6]^co( w )[1] * g[7]^co( w )[2] ); dl := List( F, w -> g[8]^co( w )[1] * g[9]^co( w )[2] );
+                                                                                                   ^
+Syntax warning: Unbound global variable in isopar_3.g:15
+        x := w -> xl[ pos( ga * w^f ) ]; v := s -> vl[ pos( al * s^f ) ]; u := t -> ul[ pos( al * ga * t^f ) ]; d := r -> dl[ pos( al^2 * ga * r^f ) ]; z1 := z^ka;
+                  ^^
+Syntax warning: Unbound global variable in isopar_3.g:15
+        x := w -> xl[ pos( ga * w^f ) ]; v := s -> vl[ pos( al * s^f ) ]; u := t -> ul[ pos( al * ga * t^f ) ]; d := r -> dl[ pos( al^2 * ga * r^f ) ]; z1 := z^ka;
+                                                   ^^
+Syntax warning: Unbound global variable in isopar_3.g:15
+        x := w -> xl[ pos( ga * w^f ) ]; v := s -> vl[ pos( al * s^f ) ]; u := t -> ul[ pos( al * ga * t^f ) ]; d := r -> dl[ pos( al^2 * ga * r^f ) ]; z1 := z^ka;
+                                                                                    ^^
+Syntax warning: Unbound global variable in isopar_3.g:15
+        x := w -> xl[ pos( ga * w^f ) ]; v := s -> vl[ pos( al * s^f ) ]; u := t -> ul[ pos( al * ga * t^f ) ]; d := r -> dl[ pos( al^2 * ga * r^f ) ]; z1 := z^ka;
+                                                                                                                          ^^
+Syntax warning: Unbound global variable in isopar_3.g:16
+        ok := x( B[1] ) * x( B[2] ) = x( B[2] ) * x( B[1] ) and ForAll( B, w -> x( w )^3 = d( c1 * w^3 ) and Comm( z1, x( w ) ) = d( a1 * w^3 )
+                                                                                ^
+Syntax warning: Unbound global variable in isopar_3.g:16
+        ok := x( B[1] ) * x( B[2] ) = x( B[2] ) * x( B[1] ) and ForAll( B, w -> x( w )^3 = d( c1 * w^3 ) and Comm( z1, x( w ) ) = d( a1 * w^3 )
+                                                                                           ^
+Syntax warning: Unbound global variable in isopar_3.g:16
+        ok := x( B[1] ) * x( B[2] ) = x( B[2] ) * x( B[1] ) and ForAll( B, w -> x( w )^3 = d( c1 * w^3 ) and Comm( z1, x( w ) ) = d( a1 * w^3 )
+                                                                                              ^^
+Syntax warning: Unbound global variable in isopar_3.g:16
+        ok := x( B[1] ) * x( B[2] ) = x( B[2] ) * x( B[1] ) and ForAll( B, w -> x( w )^3 = d( c1 * w^3 ) and Comm( z1, x( w ) ) = d( a1 * w^3 )
+                                                                                                                   ^^
+Syntax warning: Unbound global variable in isopar_3.g:16
+        ok := x( B[1] ) * x( B[2] ) = x( B[2] ) * x( B[1] ) and ForAll( B, w -> x( w )^3 = d( c1 * w^3 ) and Comm( z1, x( w ) ) = d( a1 * w^3 )
+                                                                                                                       ^
+Syntax warning: Unbound global variable in isopar_3.g:16
+        ok := x( B[1] ) * x( B[2] ) = x( B[2] ) * x( B[1] ) and ForAll( B, w -> x( w )^3 = d( c1 * w^3 ) and Comm( z1, x( w ) ) = d( a1 * w^3 )
+                                                                                                                                  ^
+Syntax warning: Unbound global variable in isopar_3.g:16
+        ok := x( B[1] ) * x( B[2] ) = x( B[2] ) * x( B[1] ) and ForAll( B, w -> x( w )^3 = d( c1 * w^3 ) and Comm( z1, x( w ) ) = d( a1 * w^3 )
+                                                                                                                                     ^^
+Syntax warning: Unbound global variable in isopar_3.g:17
+              and Comm( z1, v( w ) ) = one and Comm( z1, u( w ) ) = one
+                        ^^
+Syntax warning: Unbound global variable in isopar_3.g:17
+              and Comm( z1, v( w ) ) = one and Comm( z1, u( w ) ) = one
+                            ^
+Syntax warning: Unbound global variable in isopar_3.g:17
+              and Comm( z1, v( w ) ) = one and Comm( z1, u( w ) ) = one
+                                       ^^^
+Syntax warning: Unbound global variable in isopar_3.g:17
+              and Comm( z1, v( w ) ) = one and Comm( z1, u( w ) ) = one
+                                                     ^^
+Syntax warning: Unbound global variable in isopar_3.g:17
+              and Comm( z1, v( w ) ) = one and Comm( z1, u( w ) ) = one
+                                                         ^
+Syntax warning: Unbound global variable in isopar_3.g:18
+              and ForAll( B, s -> Comm( v( s ), u( w ) ) = d( s * w ) and Comm( u( s ), x( w ) ) = d( a1 * b1 * s^3 * w )
+ ^^^^^^^^^^^^^^^^
+Syntax warning: Unbound global variable in isopar_3.g:18
+              and ForAll( B, s -> Comm( v( s ), u( w ) ) = d( s * w ) and Comm( u( s ), x( w ) ) = d( a1 * b1 * s^3 * w )
+                                        ^
+Syntax warning: Unbound global variable in isopar_3.g:18
+              and ForAll( B, s -> Comm( v( s ), u( w ) ) = d( s * w ) and Comm( u( s ), x( w ) ) = d( a1 * b1 * s^3 * w )
+                                                ^
+Syntax warning: Unbound global variable in isopar_3.g:18
+              and ForAll( B, s -> Comm( v( s ), u( w ) ) = d( s * w ) and Comm( u( s ), x( w ) ) = d( a1 * b1 * s^3 * w )
+                                                           ^
+Syntax warning: Unbound global variable in isopar_3.g:18
+              and ForAll( B, s -> Comm( v( s ), u( w ) ) = d( s * w ) and Comm( u( s ), x( w ) ) = d( a1 * b1 * s^3 * w )
+                                                                                ^
+Syntax warning: Unbound global variable in isopar_3.g:18
+              and ForAll( B, s -> Comm( v( s ), u( w ) ) = d( s * w ) and Comm( u( s ), x( w ) ) = d( a1 * b1 * s^3 * w )
+                                                                                        ^
+Syntax warning: Unbound global variable in isopar_3.g:18
+              and ForAll( B, s -> Comm( v( s ), u( w ) ) = d( s * w ) and Comm( u( s ), x( w ) ) = d( a1 * b1 * s^3 * w )
+                                                                                                   ^
+Syntax warning: Unbound global variable in isopar_3.g:18
+              and ForAll( B, s -> Comm( v( s ), u( w ) ) = d( s * w ) and Comm( u( s ), x( w ) ) = d( a1 * b1 * s^3 * w )
+                                                                                                      ^^
+Syntax warning: Unbound global variable in isopar_3.g:18
+              and ForAll( B, s -> Comm( v( s ), u( w ) ) = d( s * w ) and Comm( u( s ), x( w ) ) = d( a1 * b1 * s^3 * w )
+                                                                                                           ^^
+Syntax warning: Unbound global variable in isopar_3.g:19
+                  and Comm( v( s ), x( w ) ) = u( s * w ) * z1^IntFFE( Tr3( b1 * s^3 * w ) ) * d( s^2 * w + a1 * b1 * s^3 * w^4 - a1 * b1^3 * s * w^6 ) ) );
+                            ^
+Syntax warning: Unbound global variable in isopar_3.g:19
+                  and Comm( v( s ), x( w ) ) = u( s * w ) * z1^IntFFE( Tr3( b1 * s^3 * w ) ) * d( s^2 * w + a1 * b1 * s^3 * w^4 - a1 * b1^3 * s * w^6 ) ) );
+                                    ^
+Syntax warning: Unbound global variable in isopar_3.g:19
+                  and Comm( v( s ), x( w ) ) = u( s * w ) * z1^IntFFE( Tr3( b1 * s^3 * w ) ) * d( s^2 * w + a1 * b1 * s^3 * w^4 - a1 * b1^3 * s * w^6 ) ) );
+                                               ^
+Syntax warning: Unbound global variable in isopar_3.g:19
+                  and Comm( v( s ), x( w ) ) = u( s * w ) * z1^IntFFE( Tr3( b1 * s^3 * w ) ) * d( s^2 * w + a1 * b1 * s^3 * w^4 - a1 * b1^3 * s * w^6 ) ) );
+                                                            ^^
+Syntax warning: Unbound global variable in isopar_3.g:19
+                  and Comm( v( s ), x( w ) ) = u( s * w ) * z1^IntFFE( Tr3( b1 * s^3 * w ) ) * d( s^2 * w + a1 * b1 * s^3 * w^4 - a1 * b1^3 * s * w^6 ) ) );
+                                                                            ^^
+Syntax warning: Unbound global variable in isopar_3.g:19
+                  and Comm( v( s ), x( w ) ) = u( s * w ) * z1^IntFFE( Tr3( b1 * s^3 * w ) ) * d( s^2 * w + a1 * b1 * s^3 * w^4 - a1 * b1^3 * s * w^6 ) ) );
+                                                                                               ^
+Syntax warning: Unbound global variable in isopar_3.g:19
+                  and Comm( v( s ), x( w ) ) = u( s * w ) * z1^IntFFE( Tr3( b1 * s^3 * w ) ) * d( s^2 * w + a1 * b1 * s^3 * w^4 - a1 * b1^3 * s * w^6 ) ) );
+                                                                                                            ^^
+Syntax warning: Unbound global variable in isopar_3.g:19
+                  and Comm( v( s ), x( w ) ) = u( s * w ) * z1^IntFFE( Tr3( b1 * s^3 * w ) ) * d( s^2 * w + a1 * b1 * s^3 * w^4 - a1 * b1^3 * s * w^6 ) ) );
+                                                                                                                 ^^
+Syntax warning: Unbound global variable in isopar_3.g:19
+                  and Comm( v( s ), x( w ) ) = u( s * w ) * z1^IntFFE( Tr3( b1 * s^3 * w ) ) * d( s^2 * w + a1 * b1 * s^3 * w^4 - a1 * b1^3 * s * w^6 ) ) );
+                                                                                                                                  ^^
+Syntax warning: Unbound global variable in isopar_3.g:19
+                  and Comm( v( s ), x( w ) ) = u( s * w ) * z1^IntFFE( Tr3( b1 * s^3 * w ) ) * d( s^2 * w + a1 * b1 * s^3 * w^4 - a1 * b1^3 * s * w^6 ) ) );
+                                                                                                                                       ^^
+#I exponent of a = 3 mod 4: 41472 cases, relations fail in 0

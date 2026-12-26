@@ -1,0 +1,15 @@
+# p9.119975: 4 systems rebuilt, 4100 ms
+# Aut(S) acts on 2 S-classes as a group of order 2 with orbits of lengths [ 2 ]
+# system 1: orbit 1, new classes 2
+# system 2: orbit 1, new classes 0
+# system 3: orbit 1, new classes 0
+# system 4: orbit 1, new classes 0
+COLUMN P1: order 3^7, |N_S(P):P| = 3, order 2187 d 5 cl 3 exp 9 |Z| 27 |P'| 9 |Phi| 9, Aut(S)-orbit no. 1 of length 2, number of S-conjugates 3, |P meet S'| = 27, |P meet Phi(S)| = 27, |Phi(P)| = 9; generators (exponents) [ [ 0, 1, 0, 0, 0, 0, 0, 0, 0 ], [ 0, 0, 1, 0, 0, 0, 0, 0, 0 ], [ 0, 0, 0, 1, 0, 0, 0, 0, 0 ], [ 0, 0, 0, 0, 1, 0, 0, 0, 0 ], [ 0, 0, 0, 0, 0, 0, 0, 1, 0 ] ]
+   contains conjugates of: [  ]
+COLUMN P2: order 3^7, |N_S(P):P| = 3, order 2187 d 5 cl 3 exp 9 |Z| 27 |P'| 9 |Phi| 9, Aut(S)-orbit no. 1 of length 2, number of S-conjugates 3, |P meet S'| = 27, |P meet Phi(S)| = 27, |Phi(P)| = 9; generators (exponents) [ [ 0, 1, 0, 0, 0, 0, 0, 0, 0 ], [ 0, 0, 1, 0, 0, 0, 0, 0, 0 ], [ 0, 0, 0, 0, 0, 0, 0, 0, 1 ], [ 0, 0, 0, 0, 2, 0, 0, 0, 0 ], [ 2, 0, 0, 2, 0, 0, 0, 2, 2 ] ]
+   contains conjugates of: [  ]
+ROW 1 | C2 x SL(2,3) (48) | P1~P2 | D8 (8)
+ROW 2 | C2 x GL(2,3) (96) | P1~P2 | C2 x D8 (16)
+ROW 3 | C2 x GL(2,3) (96) | P1~P2 | (C4 x C2) : C2 (16)
+ROW 4 | C2 x C2 x GL(2,3) (192) | P1~P2 | (C2 x C2 x C2 x C2) : C2 (32)
+# done 4116 ms

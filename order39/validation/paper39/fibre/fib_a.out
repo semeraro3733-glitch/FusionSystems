@@ -1,0 +1,49 @@
+Syntax warning: Unbound global variable in fib_a.g:9
+    prs := Filtered( Combinations( [ 1 .. Length( ns ) ], 2 ), c -> Size( Intersection( ns[c[1]], ns[c[2]] ) ) = 1 and IdGroup( ns[c[1]] )[2] = j[4] and IdGroup( ns[c[2]] )[2] = j[4] );
+                                                                                        ^^
+Syntax warning: Unbound global variable in fib_a.g:9
+    prs := Filtered( Combinations( [ 1 .. Length( ns ) ], 2 ), c -> Size( Intersection( ns[c[1]], ns[c[2]] ) ) = 1 and IdGroup( ns[c[1]] )[2] = j[4] and IdGroup( ns[c[2]] )[2] = j[4] );
+                                                                                                  ^^
+Syntax warning: Unbound global variable in fib_a.g:9
+    prs := Filtered( Combinations( [ 1 .. Length( ns ) ], 2 ), c -> Size( Intersection( ns[c[1]], ns[c[2]] ) ) = 1 and IdGroup( ns[c[1]] )[2] = j[4] and IdGroup( ns[c[2]] )[2] = j[4] );
+                                                                                                                                ^^
+Syntax warning: Unbound global variable in fib_a.g:9
+    prs := Filtered( Combinations( [ 1 .. Length( ns ) ], 2 ), c -> Size( Intersection( ns[c[1]], ns[c[2]] ) ) = 1 and IdGroup( ns[c[1]] )[2] = j[4] and IdGroup( ns[c[2]] )[2] = j[4] );
+                                                                                                                                                                  ^^
+Syntax warning: Unbound global variable in fib_a.g:31
+        x := First( GeneratorsOfGroup( S ), g -> not g in Q );
+                                                          ^
+Syntax warning: Unbound global variable in fib_a.g:33
+        e := First( [ 1, -1 ], e -> Image( phi, Image( p1, x ) ) * Image( p2, x )^-e in K2 );
+                                           ^^^
+Syntax warning: Unbound global variable in fib_a.g:33
+        e := First( [ 1, -1 ], e -> Image( phi, Image( p1, x ) ) * Image( p2, x )^-e in K2 );
+                                                       ^^
+Syntax warning: Unbound global variable in fib_a.g:33
+        e := First( [ 1, -1 ], e -> Image( phi, Image( p1, x ) ) * Image( p2, x )^-e in K2 );
+                                                           ^
+Syntax warning: Unbound global variable in fib_a.g:33
+        e := First( [ 1, -1 ], e -> Image( phi, Image( p1, x ) ) * Image( p2, x )^-e in K2 );
+                                                                          ^^
+Syntax warning: Unbound global variable in fib_a.g:33
+        e := First( [ 1, -1 ], e -> Image( phi, Image( p1, x ) ) * Image( p2, x )^-e in K2 );
+                                                                              ^
+Syntax warning: Unbound global variable in fib_a.g:33
+        e := First( [ 1, -1 ], e -> Image( phi, Image( p1, x ) ) * Image( p2, x )^-e in K2 );
+                                                                                        ^^
+Syntax warning: Unbound global variable in fib_a.g:37
+        inv := ForAny( GeneratorsOfGroup( st ), a -> Image( a, y ) * y in K2 );
+                                                               ^
+Syntax warning: Unbound global variable in fib_a.g:37
+        inv := ForAny( GeneratorsOfGroup( st ), a -> Image( a, y ) * y in K2 );
+                                                                     ^
+Syntax warning: Unbound global variable in fib_a.g:37
+        inv := ForAny( GeneratorsOfGroup( st ), a -> Image( a, y ) * y in K2 );
+                                                                          ^^
+#F S_25 normal subgroups of order 81: 103, pairs 81
+#F S_25 [ e, some automorphism of That inverts That/T, That = 243#, T = 81#, T char ]: [ [ [ -1, false, 56, 7, false ], 81 ] ]
+#F S_26 normal subgroups of order 81: 103, pairs 81
+#F S_26 [ e, some automorphism of That inverts That/T, That = 243#, T = 81#, T char ]: [ [ [ -1, false, 57, 8, false ], 81 ] ]
+#F S_2 normal subgroups of order 81: 103, pairs 81
+#F S_2 [ e, some automorphism of That inverts That/T, That = 243#, T = 81#, T char ]: [ [ [ -1, false, 58, 9, false ], 81 ] ]
+#DONE

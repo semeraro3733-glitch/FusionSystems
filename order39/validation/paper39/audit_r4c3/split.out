@@ -1,0 +1,21 @@
+p9: parents of order 3^7 in r3c3: 11 units, 11 parents, 3780 groups
+  Stage 1a: 3780 groups, units {'file': 11}, units without result [], groups without result 0, survive 287
+  Stage 1b: 287 of 287 survivors have a result ({'line': 287}), missing 0 []; survive 0
+  Stage 2: 0 of 0 have a result ({}), missing 0 [], INCOMPLETE {}; systems 0 on 0 groups
+p9: parents of order 3^7 in r4c3: 155 units, 136 parents, 105154 groups
+  Stage 1a: 105154 groups, units {'file': 23, 'helper': 132}, units without result [], groups without result 0, survive 32494
+  Stage 1b: 32494 of 32494 survivors have a result ({'line': 3236, 'helper': 29161, 'inferred': 97}), missing 0 []; survive 13970
+  Stage 2: 13970 of 13970 have a result ({'S': 13674, 'log': 296}), missing 0 [], INCOMPLETE {}; systems 27 on 21 groups
+p3: parents of order 3^8 in r4c3: 373 units, 373 parents, 1881 groups
+  Stage 1a: 1881 groups, units {'file': 372, 'helper': 1}, units without result [], groups without result 0, survive 321
+  Stage 1b: 321 of 321 survivors have a result ({'line': 315, 'helper': 6}), missing 0 []; survive 0
+  Stage 2: 0 of 0 have a result ({}), missing 0 [], INCOMPLETE {}; systems 0 on 0 groups
+p9: parents of order 3^7 in r5c3: 24 units, 21 parents, 26521 groups
+  Stage 1a: 26521 groups, units {'helper': 18, 'file': 6}, units without result [], groups without result 0, survive 3347
+  Stage 1b: 3347 of 3347 survivors have a result ({'helper': 1979, 'inferred': 336, 'line': 1032}), missing 0 []; survive 1494
+  Stage 2: 1494 of 1494 have a result ({'S': 951, 'log': 543}), missing 0 [], INCOMPLETE {}; systems 211 on 11 groups
+p3: parents of order 3^8 in r5c3: 2023 units, 2023 parents, 23605 groups
+  Stage 1a: 23605 groups, units {'file': 1196, 'helper': 827}, units without result [], groups without result 0, survive 6082
+  Stage 1b: 6082 of 6082 survivors have a result ({'line': 3121, 'inferred': 259, 'helper': 2702}), missing 0 []; survive 388
+  Stage 2: 388 of 388 have a result ({'log': 259, 'S': 129}), missing 0 [], INCOMPLETE {}; systems 136 on 2 groups
+p9 units of parents not in the matrix: 0
