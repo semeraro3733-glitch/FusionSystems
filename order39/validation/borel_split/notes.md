@@ -549,6 +549,12 @@ bytes; the same at helpers A, B and C).
   0 systems; merge_ckpt.py with the helpers' key file and the key file of part t1 here, the same 78 keys), put in place
   of the final run's checkpoint at 05:21 UTC (no line "... in the checkpoint" in the log yet).  Missing: 35, 40, 45, 50,
   55, 60, 65, 70, 75 (helper C's part n5).
+* Fourth joined checkpoint (`957c2e8a0ababb94`, 71 of 78 blocks, 0 systems): the checkpoints of the local parts
+  t1 (61, 63, ..., 73), t2 (62, ..., 70) and t3 (36-39), copied at 05:29 UTC, merged with the key files of the helpers
+  and of t1 and t2 (all the same 78 keys); they add 65 and 70, and the 14 Borel subgroups they share with the helper
+  parts have the same result in both.  Put in place of the final run's checkpoint at 05:29 UTC (no line "... in the
+  checkpoint" in the log yet).  Missing: 35, 40, 45, 50, 55, 60, 75 (helper C's part n5; 40 and 45 also in t3, 75 in t1,
+  50, 55, 60 and 75 in helper A's parts m1-m3).
 * The final run re-creates logs/stage2_p9.131056.log, so the per-Borel lines of the whole run are not in it; their times
   are in the B lines of `whole_ckpt_1to31.txt`.
 
