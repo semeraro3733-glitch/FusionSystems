@@ -34,6 +34,12 @@ difference at all; 4, 6, 6 systems with the recorded descriptions.  Left: r4c4.6
 p9.118929 with the order-insensitive test (test_wq6s.g, from 05:00), and r3c5.61011 with FS39_WQ6_CHECK = 10^9.
 The acceptance is restored when they agree.
 
+Update (05:12 UTC, 26 Dec): helper B's check run of r3c5.61011 (diag61011.g with FS39_WQ6_CHECK = 10^9 and the
+forced comparisons) ended at 05:10 without an Error: every step-1 skip was checked against wquot5.g (98 of 98) and
+every step-2 list compared with wquot5.g's (119 of 119); 63 forced comparisons, 1 difference of order, 0 as sets;
+3 systems with the recorded descriptions.  diag2 ended at 05:08 with the same single difference.  Still running:
+test_wq6s.g on r4c4.6984357, p9.118929 and r4c4.6980491 (three processes).
+
 Earlier status (23:50 UTC, 25 Dec): accepted for the open p9 groups (reviewed here; all checks below agree).  Helper B's
 comparison runs on groups with recorded systems (test_wq6m.g and 14 further groups) continue; a difference there
 would withdraw the acceptance and the results computed with wquot6.g would be recomputed.
