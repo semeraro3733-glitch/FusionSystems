@@ -4,10 +4,10 @@
 ##  usage (in this directory):   gap -q -b -o 3g -l ";../../gap" -c 'WHAT := "5";' check_known58.g < /dev/null 2> ../validation/al_5.log
 ##  WHAT = "3", "4", "5", "6": the systems on the groups of order 5^3, .., 5^6 (../../order57/validation);  "7:<id>": the systems on SmallGroup( 5^7, id ) (../../order57/data/systems);
 ##         "b1", "bw": the systems on S_1 and S_w (../../families/order5_8);  "35", "44": products of two systems on groups of orders 5^3, 5^5 or 5^4, 5^4 (variable NUM: how many, chosen at random).
-##  With WHICH58 := "1a" the general tests of Stage 1a are checked instead (check_1a58.g).
+##  With WHICH58 := "1a" the general tests of Stage 1a are checked instead (check_1a58.g), with WHICH58 := "1b" Stage 1b with the rules of natural.g (check_1b58.g); with FAST58 := false without the faster functions of fast58.g.
 ##  Every line (WHICH58 not set): the group, |Out_F(S)|, for every class of essential subgroups of maximal order [ log|E|, |N_S(E):E|, rank E, rk(t-1), rk(t-1)^2, [ found with an involution, found with an element of order 4 ] ]
 ##
-Read( "stage1a58.g" ); Read( "tests58.g" ); Read( "altest58.g" ); Read( "check_al58.g" ); if IsBound( WHICH58 ) and WHICH58 = "1a" then Read( "check_1a58.g" ); fi;
+Read( "stage1a58.g" ); Read( "tests58.g" ); if not IsBound( FAST58 ) or FAST58 then Read( "fast58.g" ); fi; Read( "altest58.g" ); Read( "check_al58.g" ); if IsBound( WHICH58 ) and WHICH58 = "1a" then Read( "check_1a58.g" ); elif IsBound( WHICH58 ) and WHICH58 = "1b" then Read( "stage1b58.g" ); Read( "check_1b58.g" ); fi;
 if not IsBound( NUM ) then NUM := 20; fi; NF58 := [ 0, 0 ]; NS58 := 0;
 FS58_Systems := function( file, id ) Read( file ); return ValueGlobal( Concatenation( "FS76_SYSTEMS_", String( id ) ) ); end;
 FS58_CheckFile := function( n, file, id ) local T, S, j, c; T := FS58_Systems( file, id ); S := SmallGroup( 5^n, id ); c := NilpotencyClassOfGroup( S );

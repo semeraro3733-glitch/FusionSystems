@@ -11,7 +11,7 @@ FS77_Run1n := function() local ids, done, l, w, put, i, S, t, r, c, s;
   for l in SplitString( StringFile( FI ), "\n" ) do w := SplitString( l, ";" ); if Length( w ) > 0 and Int( w[1] ) <> fail and ( Length( w ) = 1 or w[2] = "survive" ) then Add( ids, Int( w[1] ) ); fi; od;
   if IsExistingFile( OUTFI ) then for l in SplitString( StringFile( OUTFI ), "\n" ) do w := SplitString( l, ";" ); if Length( w ) > 1 then Add( done, Int( w[1] ) ); fi; od; fi;
   for i in [ 1 .. Length( ids ) ] do if i mod NWORKERS <> WORKER or ids[i] in done then continue; fi; t := Runtime(); S := SmallGroup( FS76_ORDER, ids[i] ); c := FS58_Cheap( S );
-    if c.status <> "survive" then put( Concatenation( String( ids[i] ), ";reject;Stage 1a: ", c.reason, ";", String( Runtime()-t ) ) ); continue; fi; r := FSN_Reduce( S, List( c.cands, x -> x.E ) );
+    if c.status <> "survive" then put( Concatenation( String( ids[i] ), ";reject;Stage 1a: ", c.reason, ";", String( Runtime()-t ) ) ); continue; fi; r := FSN_Reduce( S, FSN_Cands( c.cands ) );
     if r.reason <> fail then put( Concatenation( String( ids[i] ), ";reject;", r.reason, ";", String( Runtime()-t ) ) );
     else s := String( List( r.left, j -> [ Size( r.info[j].E ), r.info[j].idx, r.info[j].VT, r.info[j].natural ] ) ); put( Concatenation( String( ids[i] ), ";survive;", s, ";", String( Runtime()-t ) ) ); fi; od; end;;
 FS77_Run1n(); QUIT;

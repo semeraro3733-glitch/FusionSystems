@@ -20,7 +20,7 @@ with O_7(F) = 1 and O^7(F) = F on the 113147 groups of order 7^7 = 823543, by th
 | `scripts/tests77.g` | the tests of Stage 1a, with the theory |
 | `scripts/h77.g`, `logs/h77.out` | the cohomology groups used in the lemma: H^1(L_2(49), O) = 0 and Ext^1 between the simple modules of SL_2(7) |
 | `scripts/stage1a.g`, `scripts/run_stage1a.py` | Stage 1a for a range of groups, on several cores |
-| `scripts/stage1n.g` | the rules (N1)-(N4) of `../order58/scripts/natural.g` for the survivors of Stage 1a (theory: Section 9 of `../order58/THEORY.md`) |
+| `scripts/stage1n.g` | the rules (N1)-(N5) of `../order58/scripts/natural.g` for the survivors of Stage 1a (theory: Section 9 of `../order58/THEORY.md`) |
 | `scripts/stage1b.g` | Stage 1b: the tests with Aut(S) |
 | `data/stage1a/<first>_<last>.txt` | one line per group: number; status; pass; reason, or invariants and candidates; time in ms |
 | `HELPERS.md` | instructions for the helper sessions |
@@ -42,5 +42,7 @@ On the numbers 4001-4060 of order 7^7 the versions with and without (R8) leave t
   55001-60000: none survives, and three groups (56194, 57419, 59820) are open, because the computation of their automorphism groups needs too much memory.
 * 27 December 2026, 15:45 UTC: rule (R8) added.  Numbers 60001-65000: 4 survive (64622-64625), 65001-70000: 3 survive (69833, 69838, 69867).  With (R8) applied to the
   old lists, 104 of the 761 survivors among the numbers 1-5000 are left, and no group is open any more.
-* 27 December 2026, 17:05 UTC: Stage 1a is finished for the numbers 1-80000: 449 groups survive (104 of 1-5000, 63 of 5001-25000, 14 of 25001-40000, one of 40001-55000, 7 of 55001-70000
+* 27 December 2026, 17:02 UTC: Stage 1a is finished for the numbers 1-80000: 449 groups survive (104 of 1-5000, 63 of 5001-25000, 14 of 25001-40000, one of 40001-55000, 7 of 55001-70000
   and 260 of 70001-80000), and four are open (44516, 44546, 44755, 44956: memory).  New rules (N1)-(N4) for these survivors: `scripts/stage1n.g`.
+* 27 December 2026, 17:29 UTC: Stage 1a: 80001-100000: all groups are rejected (class at most 2); 100001-105000: 18 survive.  With the rules (N1)-(N4) about 25 of the first 350 survivors are left; the rules (N2b) and (N5)
+  are new and will reduce this number.
