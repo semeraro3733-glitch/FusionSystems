@@ -1,0 +1,55 @@
+# T(b1,b2,c); number of saturated fusion systems F with O_3(F) = 1 and O^3(F) = F; time (ms); description of every system
+T_0_0_0;5;55674;|Out_F(S)| = 32 (C8 x C4); essentials: 3^6 [1 S-class(es), N:E=9, Out_F(E) = order 2880 of order 2880] | |Out_F(S)| = 64 (C8 x C8); essentials: 3^6 [1 S-class(es), N:E=9, Out_F(E) = order 5760 of order 5760] | |Out_F(S)| = 64 ((C4 : Q8) : C2); essentials: 3^6 [1 S-class(es), N:E=9, Out_F(E) = order 5760 of order 5760] | |Out_F(S)| = 64 (C8 : Q8); essentials: 3^6 [1 S-class(es), N:E=9, Out_F(E) = order 5760 of order 5760] | |Out_F(S)| = 128 ((C8 : Q8) : C2); essentials: 3^6 [1 S-class(es), N:E=9, Out_F(E) = order 11520 of order 11520]
+T_0_0_w0;0;35433;
+T_0_0_w1;0;37353;
+T_0_w0_0;2;57485;|Out_F(S)| = 8 (C8); essentials: 3^6 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) of order 720] | |Out_F(S)| = 16 (QD16); essentials: 3^6 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) : C2 of order 1440]
+T_0_w0_w0;2;40811;|Out_F(S)| = 8 (C8); essentials: 3^6 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) of order 720] | |Out_F(S)| = 16 (QD16); essentials: 3^6 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) : C2 of order 1440]
+T_0_w0_w1;1;41313;|Out_F(S)| = 8 (C8); essentials: 3^6 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) of order 720]
+T_0_w0_w2;1;42189;|Out_F(S)| = 8 (C8); essentials: 3^6 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) of order 720]
+T_0_w0_w4;2;36984;|Out_F(S)| = 8 (C8); essentials: 3^6 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) of order 720] | |Out_F(S)| = 16 (QD16); essentials: 3^6 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) : C2 of order 1440]
+T_0_w0_w5;1;35397;|Out_F(S)| = 8 (C8); essentials: 3^6 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) of order 720]
+T_w0_0_0;2;41189;|Out_F(S)| = 8 (C8); essentials: 3^6 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) of order 720] | |Out_F(S)| = 16 (QD16); essentials: 3^6 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) : C2 of order 1440]
+T_w0_0_w0;2;41664;|Out_F(S)| = 8 (C8); essentials: 3^6 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) of order 720] | |Out_F(S)| = 16 (QD16); essentials: 3^6 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) : C2 of order 1440]
+T_w0_0_w1;1;38335;|Out_F(S)| = 8 (C8); essentials: 3^6 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) of order 720]
+T_w0_0_w2;1;45123;|Out_F(S)| = 8 (C8); essentials: 3^6 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) of order 720]
+T_w0_0_w4;2;45716;|Out_F(S)| = 8 (C8); essentials: 3^6 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) of order 720] | |Out_F(S)| = 16 (QD16); essentials: 3^6 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) : C2 of order 1440]
+T_w0_0_w5;1;38166;|Out_F(S)| = 8 (C8); essentials: 3^6 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) of order 720]
+T_w0_w0_0;1;59886;|Out_F(S)| = 16 (QD16); essentials: 3^6 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) : C2 of order 1440]
+T_w0_w0_w0;1;54958;|Out_F(S)| = 16 (QD16); essentials: 3^6 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) : C2 of order 1440]
+T_w0_w0_w1;0;41756;
+T_w0_w0_w2;0;36510;
+T_w0_w0_w4;1;47818;|Out_F(S)| = 16 (QD16); essentials: 3^6 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) : C2 of order 1440]
+T_w0_w0_w5;0;35762;
+T_w0_w1_0;1;38559;|Out_F(S)| = 8 (C8); essentials: 3^6 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) of order 720]
+T_w0_w1_w0;1;43298;|Out_F(S)| = 8 (C8); essentials: 3^6 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) of order 720]
+T_w0_w1_w1;1;42857;|Out_F(S)| = 8 (C8); essentials: 3^6 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) of order 720]
+T_w0_w1_w2;1;40767;|Out_F(S)| = 8 (C8); essentials: 3^6 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) of order 720]
+T_w0_w1_w3;1;42775;|Out_F(S)| = 8 (C8); essentials: 3^6 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) of order 720]
+T_w0_w1_w4;1;40439;|Out_F(S)| = 8 (C8); essentials: 3^6 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) of order 720]
+T_w0_w1_w5;1;36715;|Out_F(S)| = 8 (C8); essentials: 3^6 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) of order 720]
+T_w0_w1_w6;1;38549;|Out_F(S)| = 8 (C8); essentials: 3^6 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) of order 720]
+T_w0_w1_w7;1;37935;|Out_F(S)| = 8 (C8); essentials: 3^6 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) of order 720]
+T_w0_w2_0;0;33633;
+T_w0_w2_w0;0;32832;
+T_w0_w2_w1;0;38152;
+T_w0_w2_w2;0;31677;
+T_w0_w2_w3;0;33116;
+T_w0_w2_w4;0;40428;
+T_w0_w2_w5;0;37581;
+T_w0_w2_w6;0;34172;
+T_w0_w2_w7;0;31206;
+T_w0_w4_0;0;40939;
+T_w0_w4_w0;0;51153;
+T_w0_w4_w1;0;47258;
+T_w0_w4_w2;0;46781;
+T_w0_w4_w4;0;47802;
+T_w0_w4_w5;0;44774;
+T_w0_w5_0;1;39272;|Out_F(S)| = 8 (C8); essentials: 3^6 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) of order 720]
+T_w0_w5_w0;1;43646;|Out_F(S)| = 8 (C8); essentials: 3^6 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) of order 720]
+T_w0_w5_w1;1;39507;|Out_F(S)| = 8 (C8); essentials: 3^6 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) of order 720]
+T_w0_w5_w2;1;39095;|Out_F(S)| = 8 (C8); essentials: 3^6 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) of order 720]
+T_w0_w5_w3;1;41790;|Out_F(S)| = 8 (C8); essentials: 3^6 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) of order 720]
+T_w0_w5_w4;1;37836;|Out_F(S)| = 8 (C8); essentials: 3^6 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) of order 720]
+T_w0_w5_w5;1;57538;|Out_F(S)| = 8 (C8); essentials: 3^6 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) of order 720]
+T_w0_w5_w6;1;53242;|Out_F(S)| = 8 (C8); essentials: 3^6 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) of order 720]
+T_w0_w5_w7;1;56137;|Out_F(S)| = 8 (C8); essentials: 3^6 [1 S-class(es), N:E=9, Out_F(E) = SL(2,9) of order 720]

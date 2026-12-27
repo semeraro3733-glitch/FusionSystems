@@ -1,0 +1,116 @@
+  sub := Filtered( Concatenation( List( ConjugacyClassesSubgroups( G ), cl -> \
+AsList( cl ) ) ), H -> IsSubset( H, Lam ) );
+                                                                              \
+  for H in sub do if not ForAny( cls, K -> IsConjugate( G, K, H ) ) then Add( \
+cls, H ); fi; od;
+    gens := ShallowCopy( im );
+(0,0,0) |im beta| = 1, |Gamma| = 128, classes of Theta: 10, with foc = S: 
+5 of orders [ 32, 64, 64, 64, 128 ]
+(0,0,w0) |im beta| = 1, |Gamma| = 32, classes of Theta: 5, with foc = S: 
+0 of orders [  ]
+(0,0,w1) |im beta| = 1, |Gamma| = 32, classes of Theta: 3, with foc = S: 
+0 of orders [  ]
+(0,w0,0) |im beta| = 9, |Gamma| = 16, classes of Theta: 2, with foc = S: 
+2 of orders [ 8, 16 ]
+(0,w0,w0) |im beta| = 9, |Gamma| = 16, classes of Theta: 2, with foc = S: 
+2 of orders [ 8, 16 ]
+(0,w0,w4) |im beta| = 9, |Gamma| = 16, classes of Theta: 2, with foc = S: 
+2 of orders [ 8, 16 ]
+(0,w0,w1) |im beta| = 9, |Gamma| = 8, classes of Theta: 1, with foc = S: 
+1 of orders [ 8 ]
+(0,w0,w2) |im beta| = 9, |Gamma| = 8, classes of Theta: 1, with foc = S: 
+1 of orders [ 8 ]
+(0,w0,w5) |im beta| = 9, |Gamma| = 8, classes of Theta: 1, with foc = S: 
+1 of orders [ 8 ]
+(w0,0,0) |im beta| = 9, |Gamma| = 16, classes of Theta: 2, with foc = S: 
+2 of orders [ 8, 16 ]
+(w0,0,w0) |im beta| = 9, |Gamma| = 16, classes of Theta: 2, with foc = S: 
+2 of orders [ 8, 16 ]
+(w0,0,w4) |im beta| = 9, |Gamma| = 16, classes of Theta: 2, with foc = S: 
+2 of orders [ 8, 16 ]
+(w0,0,w1) |im beta| = 9, |Gamma| = 8, classes of Theta: 1, with foc = S: 
+1 of orders [ 8 ]
+(w0,0,w2) |im beta| = 9, |Gamma| = 8, classes of Theta: 1, with foc = S: 
+1 of orders [ 8 ]
+(w0,0,w5) |im beta| = 9, |Gamma| = 8, classes of Theta: 1, with foc = S: 
+1 of orders [ 8 ]
+(w0,w0,0) |im beta| = 3, |Gamma| = 16, classes of Theta: 2, with foc = S: 
+1 of orders [ 16 ]
+(w0,w0,w0) |im beta| = 3, |Gamma| = 16, classes of Theta: 2, with foc = S: 
+1 of orders [ 16 ]
+(w0,w0,w4) |im beta| = 3, |Gamma| = 16, classes of Theta: 2, with foc = S: 
+1 of orders [ 16 ]
+(w0,w0,w1) |im beta| = 3, |Gamma| = 8, classes of Theta: 1, with foc = S: 
+0 of orders [  ]
+(w0,w0,w2) |im beta| = 3, |Gamma| = 8, classes of Theta: 1, with foc = S: 
+0 of orders [  ]
+(w0,w0,w5) |im beta| = 3, |Gamma| = 8, classes of Theta: 1, with foc = S: 
+0 of orders [  ]
+(w0,w4,0) |im beta| = 3, |Gamma| = 16, classes of Theta: 2, with foc = S: 
+0 of orders [  ]
+(w0,w4,w0) |im beta| = 3, |Gamma| = 16, classes of Theta: 2, with foc = S: 
+0 of orders [  ]
+(w0,w4,w4) |im beta| = 3, |Gamma| = 16, classes of Theta: 2, with foc = S: 
+0 of orders [  ]
+(w0,w4,w1) |im beta| = 3, |Gamma| = 8, classes of Theta: 1, with foc = S: 
+0 of orders [  ]
+(w0,w4,w2) |im beta| = 3, |Gamma| = 8, classes of Theta: 1, with foc = S: 
+0 of orders [  ]
+(w0,w4,w5) |im beta| = 3, |Gamma| = 8, classes of Theta: 1, with foc = S: 
+0 of orders [  ]
+(w0,w1,0) |im beta| = 9, |Gamma| = 8, classes of Theta: 1, with foc = S: 
+1 of orders [ 8 ]
+(w0,w1,w0) |im beta| = 9, |Gamma| = 8, classes of Theta: 1, with foc = S: 
+1 of orders [ 8 ]
+(w0,w1,w4) |im beta| = 9, |Gamma| = 8, classes of Theta: 1, with foc = S: 
+1 of orders [ 8 ]
+(w0,w1,w1) |im beta| = 9, |Gamma| = 8, classes of Theta: 1, with foc = S: 
+1 of orders [ 8 ]
+(w0,w1,w2) |im beta| = 9, |Gamma| = 8, classes of Theta: 1, with foc = S: 
+1 of orders [ 8 ]
+(w0,w1,w3) |im beta| = 9, |Gamma| = 8, classes of Theta: 1, with foc = S: 
+1 of orders [ 8 ]
+(w0,w1,w5) |im beta| = 9, |Gamma| = 8, classes of Theta: 1, with foc = S: 
+1 of orders [ 8 ]
+(w0,w1,w6) |im beta| = 9, |Gamma| = 8, classes of Theta: 1, with foc = S: 
+1 of orders [ 8 ]
+(w0,w1,w7) |im beta| = 9, |Gamma| = 8, classes of Theta: 1, with foc = S: 
+1 of orders [ 8 ]
+(w0,w2,0) |im beta| = 3, |Gamma| = 8, classes of Theta: 1, with foc = S: 
+0 of orders [  ]
+(w0,w2,w0) |im beta| = 3, |Gamma| = 8, classes of Theta: 1, with foc = S: 
+0 of orders [  ]
+(w0,w2,w4) |im beta| = 3, |Gamma| = 8, classes of Theta: 1, with foc = S: 
+0 of orders [  ]
+(w0,w2,w1) |im beta| = 3, |Gamma| = 8, classes of Theta: 1, with foc = S: 
+0 of orders [  ]
+(w0,w2,w2) |im beta| = 3, |Gamma| = 8, classes of Theta: 1, with foc = S: 
+0 of orders [  ]
+(w0,w2,w3) |im beta| = 3, |Gamma| = 8, classes of Theta: 1, with foc = S: 
+0 of orders [  ]
+(w0,w2,w5) |im beta| = 3, |Gamma| = 8, classes of Theta: 1, with foc = S: 
+0 of orders [  ]
+(w0,w2,w6) |im beta| = 3, |Gamma| = 8, classes of Theta: 1, with foc = S: 
+0 of orders [  ]
+(w0,w2,w7) |im beta| = 3, |Gamma| = 8, classes of Theta: 1, with foc = S: 
+0 of orders [  ]
+(w0,w5,0) |im beta| = 9, |Gamma| = 8, classes of Theta: 1, with foc = S: 
+1 of orders [ 8 ]
+(w0,w5,w0) |im beta| = 9, |Gamma| = 8, classes of Theta: 1, with foc = S: 
+1 of orders [ 8 ]
+(w0,w5,w4) |im beta| = 9, |Gamma| = 8, classes of Theta: 1, with foc = S: 
+1 of orders [ 8 ]
+(w0,w5,w1) |im beta| = 9, |Gamma| = 8, classes of Theta: 1, with foc = S: 
+1 of orders [ 8 ]
+(w0,w5,w2) |im beta| = 9, |Gamma| = 8, classes of Theta: 1, with foc = S: 
+1 of orders [ 8 ]
+(w0,w5,w3) |im beta| = 9, |Gamma| = 8, classes of Theta: 1, with foc = S: 
+1 of orders [ 8 ]
+(w0,w5,w5) |im beta| = 9, |Gamma| = 8, classes of Theta: 1, with foc = S: 
+1 of orders [ 8 ]
+(w0,w5,w6) |im beta| = 9, |Gamma| = 8, classes of Theta: 1, with foc = S: 
+1 of orders [ 8 ]
+(w0,w5,w7) |im beta| = 9, |Gamma| = 8, classes of Theta: 1, with foc = S: 
+1 of orders [ 8 ]
+classes of triples 54; systems F_Theta with foc = S: 
+44, of these on groups with beta bijective 36

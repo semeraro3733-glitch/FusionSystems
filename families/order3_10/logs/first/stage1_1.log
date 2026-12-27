@@ -1,0 +1,8 @@
+T1 = T(0,w0,0), order 3^10
+Stage 1a survive (4922 ms)
+1;survive;[ 9, 3, 4, 9, 729, 729 ];[6561,9,3^2,false,false,6,1928052302376960][6561,9,3^2,false,false,6,1928052302376960][729,9,3^2,true,true,6,84129611558952960][729,9,3^2,true,true,6,84129611558952960]
+  |E| = 3^8, |N_S(E):E| = 9 3^2, el.ab. false, rank 6, |Z(E)| = 81, normal true
+  |E| = 3^8, |N_S(E):E| = 9 3^2, el.ab. false, rank 6, |Z(E)| = 81, normal true
+  |E| = 3^6, |N_S(E):E| = 9 3^2, el.ab. true, rank 6, |Z(E)| = 729, normal false
+  |E| = 3^6, |N_S(E):E| = 9 3^2, el.ab. true, rank 6, |Z(E)| = 729, normal false
+FIN
