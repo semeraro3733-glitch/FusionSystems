@@ -7,9 +7,9 @@ REPO := Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../..
 FS76_DIR := Concatenation( REPO, "families/order5_8" );
 FS76_OutFSDivisor := 1; FS76_UseBorelFilter := true; FS76_LazyBorels := true; FS76_PersistBorels := true;
 FS76_Part := [ 0, 1 ]; if not IsBound( FS57_Seed ) then FS57_Seed := 1; fi;
+Read( Concatenation( REPO, "order58/scripts/stage2_58.g" ) );     # with the look-up table for GL_6(5) and T = 5^2
 Read( "lib.g" );
-Read( Concatenation( REPO, "order57/scripts/stage2.g" ) );
-FS_Options.borelMethod := "auto"; SetInfoLevel( InfoFusionSystems, 2 );
+SetInfoLevel( InfoFusionSystems, 2 );
 FS76_BorelListFile := Concatenation( "logs/stage2_b", BB, "_borels.g" );
 b := rec( 0 := Zero( F25 ), 1 := One( F25 ), w := w0 ).( BB );
 S := mk( b );

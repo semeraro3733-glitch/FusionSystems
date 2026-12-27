@@ -7,7 +7,7 @@ Below, "system" always means: saturated fusion system F on S with O_p(F) = 1 and
 
 | directory | groups | order | E | systems |
 |---|---|---|---|---|
-| `order5_8` | S_b, b in GF(25): three groups S_0, S_1, S_w | 5^8 | V = 5^4 | S_1: exactly 9; S_w: exactly 4; S_0: running |
+| `order5_8` | S_b, b in GF(25): three groups S_0, S_1, S_w | 5^8 | V = 5^4 | S_1: exactly 9; S_w: exactly 4; S_0: covered by a published theorem (see below), check running |
 | `order3_10` | T(b1,b2,c), b1, b2, c in GF(9): 54 classes of parameters | 3^10 | V x Z = 3^4 x 3^2 | 44 in total, complete for all 54 groups |
 
 "Exactly" means that the complete search (`stage2.g` in each directory: all candidate essential subgroups, all candidate
@@ -21,7 +21,8 @@ Baker-Campbell-Hausdorff formula, class 3 < 5) of the Lie algebra over GF(5) wit
 
     [v(s),x(w)] = u(sw),   [v(s),u(t)] = d(st),   [u(t),x(w)] = d(b (tw)^5).
 
-* **S_0** is of type PSp_4(25).
+* **S_0** is of type PSp_4(25).  Its systems are known: Grazian, Parker, Semeraro and van Beek (arXiv:2502.20873, Theorem 1.1) determine all
+  saturated systems with O_p(F) = 1 on the groups S_n(q), and S_0 = S_2(25).  The groups S_1 and S_w are not covered there.
 * **S_1** (b a non-zero cube) is isomorphic to C_P(Z_2(P)), P a Sylow 5-subgroup of the Monster (`order5_8/monster.g`: P is
   built as 5^{1+6}:T with T a Sylow 5-subgroup of 2.J_2 < Sp_6(5)).  So the nine systems found are the nine systems of
   Theorem E in M. van Beek, *Exotic fusion systems related to sporadic simple groups* (arXiv:2201.01790), all exotic.  This
@@ -84,10 +85,13 @@ of 3'-automorphisms of S containing the torus Lambda = C8, such that im(beta) + 
 
 ## Not done yet
 
-* the complete search on S_0;
+* the complete search on S_0 (only a check, 560 of 642 Borel subgroups done);
 * whether the 54 groups of order 3^10 are pairwise non-isomorphic;
 * the written proofs that the systems are exotic (this has been worked out by hand only in outline);
-* the generalization: both constructions seem to work for every q = p^a with a >= 2 (S_b for p >= 5: order q^(p-1); T for odd p:
-  order q^(p+1)|Z| with |Z| dividing q).  So far this is a calculation by hand, checked by computer only for q = 25 and q = 9;
+* the generalization to q = p^a (`general/`): S_b exists for every p >= 5, with order q^(p-1) and class p-2, and T for every odd p, with order
+  q^(p+1)|Z| and class p, where Z has at most q elements.  Checked by computer: the presentations, the orders, the exponents, C_S(E) = E, N_S(E), and
+  the torus of order q-1, for S_b with q = 7, 25, 49, 121, 125, 343 (`family2.out`) and for T with q = 3, 5, 7, 9, 25, 27, 49 (`family1.out`).  The
+  written proof is in preparation;
 * comparison with the literature: Grazian, Parker, Semeraro, van Beek, *Fusion systems related to polynomial representations
-  of SL_2(q)* (arXiv:2502.20873), and work in preparation by van Beek and Gautam on q-pearls.
+  of SL_2(q)* (arXiv:2502.20873), Parker, Stroth, *A family of fusion systems related to the groups Sp_4(p^a) and G_2(p^a)* (arXiv:1409.5102: the
+  case q = p of S_b), and work in preparation by van Beek and Gautam on q-pearls.

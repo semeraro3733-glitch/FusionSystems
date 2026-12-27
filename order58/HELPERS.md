@@ -1,0 +1,25 @@
+# Order 5^8: what the helper sessions run
+
+The rules are those of the campaign for 3^9 (`../order39/HELPERS.md`): a helper pushes nothing and opens no pull request; it sends its
+results to the main session by message.  All scripts use only relative paths; GAP 4.16.1 with the wrapper `/usr/local/bin/gap`.
+
+The groups of order 5^8 which have to be tested (class at least 3, with an automorphism of the kind described in `THEORY.md`) are listed in
+`data/lists/`: `k5`, `k6`, `k7a`, `k7b` (parents of order 5^5, 5^6, and the two halves of the parents of order 5^7).  The modes A and C are
+explained in `THEORY.md`, Section 6.  Unpack a list and take one mode like this (in the directory `order58/scripts`, `W` a working directory):
+
+    xz -dc ../data/lists/k7b.txt.xz | grep ';C;' > $W/k7b_c.txt;  xz -dc ../data/lists/k7b.al.xz > $W/k7b_c.txt.al
+
+Three stages, all started with `run_list58.py` (see its header; every command can be started again after an interruption):
+
+| stage | command | input |
+|---|---|---|
+| al: test with the automorphism | `python3 run_list58.py al $W/k7b_c.txt $W/k7b_c.sv 4 900 BFIRST BLAST` | a list; blocks of 50 entries |
+| 1a: general tests | `python3 run_list58.py 1a $W/k7b_c.sv $W/k7b_c.1a 4` | the survivors of the stage al |
+| 1b: tests with Aut(S) | `python3 run_list58.py 1b $W/k7b_c.1a $W/k7b_c.1b 4 3600` | the survivors of the stage 1a |
+
+At the end of a stage one report line is printed.  Send this line, and the file with the results (xz and base64, with the first 16 hex digits
+of its SHA-256) if the main session asks for it.
+
+Test (about 20 seconds on a free machine): blocks 20 to 25 of k7b, mode C, must give
+
+    ORDER58 al k7b_c.txt blocks 20..25 entries=300 survive=34 missing_blocks=[] hash=ac3b4203a632d293
