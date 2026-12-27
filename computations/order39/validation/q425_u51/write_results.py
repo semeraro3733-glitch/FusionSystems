@@ -3,7 +3,9 @@
 # is [ true, ... ] (rejected), and every non-normal abelian candidate of order 3^6 must have been dropped by the lemma
 # ("-> true"); otherwise nothing is written.  Existing result logs are left alone (reported).
 import re, sys, os
-D = '/home/user/fusionsystems/order39'
+import os
+REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../.."))  # the top directory of the repository
+D = os.path.join(REPO, 'computations/order39')
 log = open(D + '/validation/q425_u51/u51.log').read().replace('\\\n', '')
 want = list(range(152362, 152488))
 summ = {}

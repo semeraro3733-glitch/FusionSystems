@@ -2,8 +2,9 @@
 # the essential subgroup E = 3^5, Aut_F(E) on E (composition factors, O^{3'}, fixed points), Out_F(S), and the
 # hyperfocal and focal subgroups.
 #   run: gap -q -b -o 4g -c 'ID9 := 86064;' validation/p9_6576_sys/ident.g
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
 SetPrintFormattingStatus( "*stdout*", false );
-Read( Concatenation( "/home/user/fusionsystems/order39/validation/p9_6576_sys/systems_", String( ID9 ), "_seed1.g" ) );
+Read( Concatenation( FS_Repo( "order39/validation/p9_6576_sys/systems_" ), String( ID9 ), "_seed1.g" ) );
 S := PcGroupCode( P9_CODE, 3^9 );
 pcgs := Pcgs( S );
 el := v -> PcElementByExponents( pcgs, List( v, x -> x mod 3 ) );

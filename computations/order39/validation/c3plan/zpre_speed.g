@@ -6,7 +6,7 @@
 #   MODE "pre":  FS39_ZMoverPre, then FS38_Cheap only if the pre-test keeps the group, with the times
 #   MODE "known": the pre-test on r6c3.52310 (20 systems; it must be kept) and the Stage 1b survivors of r6c3
 #                with |P_2(S)| = 3
-# run as: gap -q -b -o 3g -l ";/home/user/fusionsystems/gap" scripts/unit1a.g -c 'MODE := "gen"; R := 5; ...' \
+# run as: gap -q -b -o 3g -l ";<repository>/gap" scripts/unit1a.g -c 'MODE := "gen"; R := 5; ...' \
 #           validation/c3plan/zpre_speed.g < /dev/null
 SetPrintFormattingStatus( "*stdout*", false );
 Read( FS39_Path( "validation/c3plan/zpre.g" ) );

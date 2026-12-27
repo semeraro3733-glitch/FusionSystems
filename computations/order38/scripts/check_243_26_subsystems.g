@@ -12,7 +12,8 @@
 ##  3-subgroup would give a saturated system containing copies of both.)
 ##  Output: logs/check_243_26_subsystems.log
 ##
-Read( "/home/user/FusionSystems/order38/scripts/reference_factors.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order38/scripts/reference_factors.g" ) );
 
 # the system F transported along the isomorphism phi: S0 -> F!.S
 FS38_TransportFS := function( F, S0, phi )
@@ -62,7 +63,7 @@ end;
 
 FS38_Check243_26 := function()
     local out, Say, S0, M, AutS0, SU38, U, v, H1, GU38, H2, Fs, names, j, F, phi, Fp, i, B, AB, T, alpha, hits, both, h1, h2;
-    out := OutputTextFile( "/home/user/FusionSystems/order38/logs/check_243_26_subsystems.log", false ); SetPrintFormattingStatus( out, false );
+    out := OutputTextFile( FS_Repo( "order38/logs/check_243_26_subsystems.log" ), false ); SetPrintFormattingStatus( out, false );
     Say := function( arg ) CallFuncList( AppendTo, Concatenation( [ out ], arg ) ); end;
     S0 := SmallGroup( 243, 26 );
     M := AllFusionSystems( S0 );

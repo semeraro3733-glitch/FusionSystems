@@ -10,7 +10,7 @@
 ##    L x M for L, M with Sylow 7-subgroup 7^{1+2}_+.
 ##
 LoadPackage( "FusionSystems", false );
-if not IsBound( FS76_ORDER ) then Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order76/scripts/common.g" ) ); fi;
+if not IsBound( FS76_ORDER ) then Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order76/scripts/common.g" ) ); fi;
 
 # invariants of a group of order p^n: [ |Z|, class, rank, exponent, |S'|,
 # |Phi| ] (level 1), the central series and the numbers of conjugacy classes

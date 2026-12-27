@@ -68,7 +68,7 @@
 ##                             cands := [ rec( size, index, NHT, irreducible, absirreducible, gens ) ] ) ]
 ##  (pairs: representatives of the orbits of N(T) on the generating pairs of T)
 ##
-if not IsBound( FS76_ORDER ) then Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order57/scripts/common.g" ) ); fi;
+if not IsBound( FS76_ORDER ) then Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order57/scripts/common.g" ) ); fi;
 Read( Concatenation( FS76_REPO, "/order38/scripts/cyclic_closures.g" ) );
 CC.p := FS76_P;
 

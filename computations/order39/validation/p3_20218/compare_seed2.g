@@ -9,7 +9,7 @@
 #   run (in order39):
 #   gap -q -b -o 6g validation/p3_20218/compare_seed2.g -c 'FS39_CompareSeed2( "validation/p3_20218/systems_20218_seed2.g" ); QUIT;' < /dev/null > OUT
 SetPrintFormattingStatus( "*stdout*", false );
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage2.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage2.g" ) );
 SetInfoLevel( InfoFusionSystems, 0 );
 
 # the description without the names of the groups: "|Out_F(S)| = n (NAME)" becomes "|Out_F(S)| = n", every

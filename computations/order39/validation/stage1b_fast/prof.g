@@ -1,5 +1,5 @@
 # where Stage 1b spends its time on r4c3 survivors (7 December 2026); environment of the batch runner
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage1b.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage1b.g" ) );
 Read( FS39_Path( "scripts/stage2_batch.g" ) );
 FS39_Prof1b := function( infile, labels )
     local lines, l, w, S, S2, t, t1, t2, t3, t4, c, h, proto, r;

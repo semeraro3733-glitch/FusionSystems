@@ -6,11 +6,12 @@
 # ../known_realize/realize.g (GroupSystemComplete is copied from there), and compared with AllFusionSystems( X ) by
 # isomorphism of fusion systems.
 #   run from order39/: gap -q -b -o 3g validation/p9_118625_sys/realize_g23.g > validation/p9_118625_sys/realize_g23.out
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
 SizeScreen( [ 4096, 24 ] );
 LoadPackage( "atlasrep" );
 SetUserPreference( "AtlasRep", "AtlasRepAccessRemoteFiles", true );
-FS39_DIR := "/home/user/fusionsystems/order39";
-Read( "/home/user/fusionsystems/order39/scripts/stage2.g" );
+FS39_DIR := FS_Repo( "order39" );
+Read( FS_Repo( "order39/scripts/stage2.g" ) );
 
 GroupSystemComplete := function( G )
     local p, S, iso, Spc, pe, ess, auts, U, U0, N, K, pcU, gens, NS, pcS, autS, F, t;

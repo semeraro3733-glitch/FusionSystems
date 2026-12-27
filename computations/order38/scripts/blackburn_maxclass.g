@@ -11,7 +11,8 @@
 ##  notation of that paper).
 ##  Output: ../data/blackburn_maxclass.txt
 ##
-Read( "/home/user/FusionSystems/order38/scripts/reference_products.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order38/scripts/reference_products.g" ) );
 
 FS38_Blackburn := function( r, a, b, c, d )
     local F, s, x, rels, i, G, hom, P, sw;
@@ -37,7 +38,7 @@ end;
 
 FS38_RunBlackburn := function()
     local out, Say, B, t, id, S, matches, k, iso, b, V, E, Vn, En, subs, names, r, j, F, ess, row, P, e, i, l;
-    out := OutputTextFile( "/home/user/FusionSystems/order38/data/blackburn_maxclass.txt", false );
+    out := OutputTextFile( FS_Repo( "order38/data/blackburn_maxclass.txt" ), false );
     SetPrintFormattingStatus( out, false );
     Say := function( arg ) CallFuncList( AppendTo, Concatenation( [ out ], arg ) ); end;
     B := [];
@@ -61,7 +62,7 @@ FS38_RunBlackburn := function()
         Say( "   using ", b.params, "; |V_i| = ", List( V, Size ), ", E_i: ", List( E, x -> IdGroup( x ) ),
              ", V_i S-conjugate: ", List( Combinations( [ 1 .. 3 ], 2 ), c -> IsConjugate( S, V[c[1]], V[c[2]] ) ),
              ", E_i S-conjugate: ", List( Combinations( [ 1 .. 3 ], 2 ), c -> IsConjugate( S, E[c[1]], E[c[2]] ) ), "\n" );
-        r := FS38_Stage2( S, String( id ), Concatenation( "/home/user/FusionSystems/order38/logs/stage2_", String( id ), "_bb.log" ), rec() );
+        r := FS38_Stage2( S, String( id ), Concatenation( FS_Repo( "order38/logs/stage2_" ), String( id ), "_bb.log" ), rec() );
         for j in [ 1 .. Length( r.systems ) ] do
             F := r.systems[j];
             row := [];

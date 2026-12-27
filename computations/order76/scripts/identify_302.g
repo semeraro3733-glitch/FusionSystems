@@ -42,7 +42,7 @@
 ##  groups); there the invariants of the abstract groups N_G(S)/S suffice.
 ##
 LoadPackage( "FusionSystems", false );
-if not IsBound( FS76_ORDER ) then Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order76/scripts/common.g" ) ); fi;
+if not IsBound( FS76_ORDER ) then Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order76/scripts/common.g" ) ); fi;
 
 # invariants of a soluble group G (computed in a pc group) with a
 # homomorphism act from G to GL(Z(S)) = GL_2(7): see above

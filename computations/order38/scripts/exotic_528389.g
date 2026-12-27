@@ -11,8 +11,9 @@
 ##  scripts/reference_528389.g).  Also: the direct factors of the Sylow
 ##  3-subgroup of PSp4(9).  Output: logs/exotic_528389.log
 ##
-Read( "/home/user/FusionSystems/order38/scripts/stage2.g" );
-Read( "/home/user/FusionSystems/order38/scripts/known_groups.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order38/scripts/stage2.g" ) );
+Read( FS_Repo( "order38/scripts/known_groups.g" ) );
 if not IsBound( FS38_StronglyClosedSubgroups ) then
 FS38_StronglyClosedSubgroups := function( F )
     local S, res, N, ok, a, i, E, M;
@@ -37,7 +38,7 @@ fi;
 FS38_Exotic528389 := function()
     local out, Say, X, W, MX, MW, j, k, sc, S, S1, S2, alpha, beta, trans, F1, F2, prod, systems, hS, Inn, A, ess, auts, E, hE, AE, O3,
           H, gensH, Fsub, sys, F, desc, N, idX, idW, k0, ps, D;
-    out := OutputTextFile( "/home/user/FusionSystems/order38/logs/exotic_528389.log", false ); SetPrintFormattingStatus( out, false );
+    out := OutputTextFile( FS_Repo( "order38/logs/exotic_528389.log" ), false ); SetPrintFormattingStatus( out, false );
     Say := function( arg ) CallFuncList( AppendTo, Concatenation( [ out ], arg ) ); end;
     X := SmallGroup( 81, 8 ); W := SmallGroup( 81, 7 );
     MX := AllFusionSystems( X ); MW := AllFusionSystems( W );

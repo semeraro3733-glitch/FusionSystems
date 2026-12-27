@@ -5,7 +5,7 @@
 # directory (a resumed run continues from the checkpoint).
 #   run: gap -q -b -o 5g validation/p9_30641/run_dbg.g > validation/p9_30641/run_dbg.out (InfoFusionSystems 3, 14 Dec 11:23 UTC: which closure fills the memory)
 SetPrintFormattingStatus( "*stdout*", false );
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage2.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage2.g" ) );
 SetInfoLevel( InfoFusionSystems, 3 );
 # diagnostics: FS_MaxenoughClosureCandidates with |W : N_W(K)| and the resident memory per closure K
 FS39_DbgRSS := function()

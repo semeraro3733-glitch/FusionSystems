@@ -20,6 +20,7 @@
 ##  order 1536 with the description recorded by Stage 2.
 ##  Output: ../data/automisers/identify_automisers_diag.txt
 ##
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
 LoadPackage( "FusionSystems", false );
 
 FS38_Fibre := function( A, A0, B, B0 )
@@ -37,7 +38,7 @@ end;
 
 FS38_RunDiag := function()
     local out, Say, F, perms, sign, Mon, WD, T, D8, K, SD, D8in, P, names, i, j, recorded;
-    out := OutputTextFile( "/home/user/FusionSystems/order38/data/automisers/identify_automisers_diag.txt", false );
+    out := OutputTextFile( FS_Repo( "order38/data/automisers/identify_automisers_diag.txt" ), false );
     SetPrintFormattingStatus( out, false );
     Say := function( arg ) CallFuncList( AppendTo, Concatenation( [ out ], arg ) ); end;
     F := GF(3);

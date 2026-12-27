@@ -12,7 +12,7 @@ LoadPackage( "FusionSystems", false );
 if not IsBound( FS39_REPO ) then
     FS39_REPO := Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "" );
     while FS39_REPO[ Length( FS39_REPO ) ] = '/' do FS39_REPO := FS39_REPO{[ 1 .. Length( FS39_REPO ) - 1 ]}; od;
-    FS39_REPO := FS39_REPO{[ 1 .. Length( FS39_REPO ) - Length( "/gap/pkg/FusionSystems" ) ]};
+    FS39_REPO := Concatenation( FS39_REPO{[ 1 .. Length( FS39_REPO ) - Length( "/gap/pkg/FusionSystems" ) ]}, "/computations" );
 fi;
 if not IsBound( FS39_DIR ) then FS39_DIR := Concatenation( FS39_REPO, "/order39" ); fi;
 FS39_ORDER := 3^9;

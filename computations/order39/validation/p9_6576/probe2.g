@@ -1,8 +1,9 @@
 # Probe 2 of p9 parent 2187#6576 (13 December 2026): for the lines LNS of res9x_2187_6576.txt, the candidates of
 # order 3^7 left after Stage 1a and the prefilters: invariants of E, T = N_S(E)/E, and the Jordan types
 # (ranks of (t-1)^k, k = 1..3) of the elements of T on V = E/Z(E), on Z(E)/E' and on E' (class 2 groups).
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
 PORD := 2187; PID := 6576;
-Read( "/home/user/fusionsystems/order39/scripts/stage2.g" );
+Read( FS_Repo( "order39/scripts/stage2.g" ) );
 Read( FS39_Path( "validation/c3gen/setup9.g" ) );
 if not IsBound( LNS ) then LNS := [ 1 ]; fi;
 PB_lines := SplitString( StringFile( FS39_Path( "validation/c3gen/res9x_2187_6576.txt" ) ), "\n" );

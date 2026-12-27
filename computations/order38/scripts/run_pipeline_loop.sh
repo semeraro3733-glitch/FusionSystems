@@ -7,7 +7,7 @@
 # (run a single copy: two copies share the data files and the logs)
 INTERVAL=${1:-7200}
 DIR=$(cd "$(dirname "$0")/.." && pwd)
-GAP="gap -q -b -l ;$DIR/../gap"
+GAP="gap -q -b -l ;$DIR/../../gap"
 # the live data files are untracked; data/snapshot/ holds the copies committed
 # by this loop (after a loss of the container they are restored from there)
 mkdir -p "$DIR/data/snapshot"

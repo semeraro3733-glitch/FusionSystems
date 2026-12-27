@@ -12,7 +12,7 @@
 ##
 ##  usage: gap -q -b -l ";<repo>/gap" pclass2/small_orders.g -c 'PC2_Run( 6, "out.txt" ); QUIT;'
 ##
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage1a.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage1a.g" ) );
 
 PC2_Run := function( n, file )
     local i, S, r, res, F, E, k, line, t, nb;

@@ -11,7 +11,7 @@ def fn(w): return f'{base}_{w}.txt'
 def lines(f): return [l.rstrip('\n') for l in open(f) if l.count(';') >= 3 and l.endswith('\n')] if os.path.exists(f) else []
 def todo(w): d = {int(l.split(';')[0]) for l in lines(fn(w))}; return [i for i in range(first, last+1) if i % nproc == w and i not in d]
 def start(w):
-    return subprocess.Popen(['gap', '-q', '-b', '-o', '3g', '-l', ';../../gap', '-c', f'FIRST := {first}; LAST := {last}; W := {w}; NW := {nproc}; OUTFI := "{fn(w)}";', 'stage1a.g'],
+    return subprocess.Popen(['gap', '-q', '-b', '-o', '3g', '-l', ';../../../gap', '-c', f'FIRST := {first}; LAST := {last}; W := {w}; NW := {nproc}; OUTFI := "{fn(w)}";', 'stage1a.g'],
         cwd=here, stdin=subprocess.DEVNULL, stdout=open(f'{base}_{w}.run', 'a'), stderr=subprocess.STDOUT, start_new_session=True)
 def size(w): return os.path.getsize(fn(w)) if os.path.exists(fn(w)) else 0
 procs = {w: start(w) for w in range(nproc) if todo(w)}; seen = {w: (size(w), time.time()) for w in procs}; fails = {}

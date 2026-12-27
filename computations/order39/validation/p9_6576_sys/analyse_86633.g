@@ -4,7 +4,7 @@
 # Jordan types of T#, dim C_E(T), dim C_E(N_S(E)), log_3 |Z(S)|, the other Stage 1a classes).
 #   run: gap -q -b -o 4g validation/p9_6576_sys/analyse_86633.g
 SetPrintFormattingStatus( "*stdout*", false );
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage2.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage2.g" ) );
 S := PcGroupCode( 351516655542247195672774854476554484362712458643437084499756110033108829932308316175110, 3^9 );
 Print( "#S |Z(S)| = ", Size( Centre( S ) ), ", exponent ", Exponent( S ), ", class ", NilpotencyClassOfGroup( S ),
        ", rank ", RankPGroup( S ), ", S/S' ", AbelianInvariants( S ), ", |S'| = ", Size( DerivedSubgroup( S ) ),

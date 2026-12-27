@@ -25,7 +25,8 @@
 ##  6-dimensional modules found by IrreducibleModules (the perfect groups
 ##  library is used for the covers).
 ##
-Read( "/home/user/FusionSystems/order38/scripts/gltables.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order38/scripts/gltables.g" ) );
 
 FS38_GL6Residua := function( iso )
     local F3, blockdiag, Ys, addY, A6, pm, subs, one, aug, N5, Q5, H4, sl, sym2, sym2mats, nat, M11, L, cf, W, M5s, i, act12, pm12, s12,

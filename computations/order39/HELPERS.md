@@ -76,6 +76,8 @@ records must agree with these files.
 
 ## A pitfall: absolute paths in the Stage 2 scripts
 
+(Solved: since the reorganisation of the repository on 27 December 2026 the programs contain no absolute paths.)
+
 (29 November 2026, found by helper A.)  `order38/scripts/stage2.g` reads `reduce.g`, `known_groups.g` and
 `layer_closures.g` through the absolute path `/home/user/FusionSystems/order38/...`, and
 `order39/scripts/stage2_ckpt.g` reads `stage2.g` the same way.  In the main session's container that path is a

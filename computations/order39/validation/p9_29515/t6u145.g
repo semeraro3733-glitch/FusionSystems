@@ -5,7 +5,7 @@
 # from the residual lines (as validation/c3gen/stage9.g does) and compared with p9.29515 by FS39_C9E5ConjugateT.
 #   run: gap -q -b validation/p9_29515/t6u145.g
 SetPrintFormattingStatus( "*stdout*", false );
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage2.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage2.g" ) );
 FS39_USE_C9E5 := true;
 GRPS := [ [ "p9.29515", 2377963077522874334691445475461536319768586224392 ] ];
 PORD := 2187; PID := 9109;

@@ -3,10 +3,11 @@
 # subgroups as candidates (as in ../known_realize/realize_co1.g, with smaller faithful representations of the
 # normalizers) and matched with the seven stored systems (data/systems/r2c8.3.g).  Also F_S(PGL_3(q)) itself, for
 # comparison (it has O^3(F) of index 3, so it is not among the seven).
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
 SizeScreen( [ 4096, 24 ] );
-FS39_DIR := "/home/user/fusionsystems/order39";
-Read( "/home/user/fusionsystems/order39/scripts/stage2.g" );
-OUT := "/home/user/fusionsystems/order39/validation/r2c8_3/realize_f7.out";
+FS39_DIR := FS_Repo( "order39" );
+Read( FS_Repo( "order39/scripts/stage2.g" ) );
+OUT := FS_Repo( "order39/validation/r2c8_3/realize_f7.out" );
 Out := function( arg ) CallFuncList( AppendTo, Concatenation( [ OUT ], arg ) ); end;
 PrintTo( OUT, "" );
 GroupSystemComplete := function( G )

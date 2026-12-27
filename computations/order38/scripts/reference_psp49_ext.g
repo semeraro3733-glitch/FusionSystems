@@ -12,11 +12,12 @@
 ##  Also records the inclusions between the proto-essential subgroups
 ##  (N_S(E3) = E1).
 ##
-Read( "/home/user/FusionSystems/order38/scripts/stage2.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order38/scripts/stage2.g" ) );
 
 FS38_PSp49Ext := function()
     local out, Say, K, S, r, L, i, t, G, J, pts, act, PG, frob, D, lambda, sim, A, groups, R, F, hit, names, prot, E1, E3, N;
-    out := OutputTextFile( "/home/user/FusionSystems/order38/logs/reference_psp49_ext.log", false ); SetPrintFormattingStatus( out, false );
+    out := OutputTextFile( FS_Repo( "order38/logs/reference_psp49_ext.log" ), false ); SetPrintFormattingStatus( out, false );
     Say := function( arg ) CallFuncList( AppendTo, Concatenation( [ out ], arg ) ); end;
     K := FS_KnownGroups38();
     S := K[2].group;
@@ -33,7 +34,7 @@ FS38_PSp49Ext := function()
     od;
     # the systems on S
     t := Runtime();
-    r := FS38_Stage2( S, K[2].name, "/home/user/FusionSystems/order38/logs/stage2_psp49_ext.log", rec() );
+    r := FS38_Stage2( S, K[2].name, FS_Repo( "order38/logs/stage2_psp49_ext.log" ), rec() );
     L := r.systems;
     Say( Length( L ), " fusion systems on S (", Runtime() - t, " ms), incomplete = ", r.incomplete, "\n" );
     for i in [ 1 .. Length( L ) ] do Say( "  F", i, ": ", FS38_DescLine( r.descriptions[i] ), "\n" ); od;

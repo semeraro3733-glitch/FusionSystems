@@ -4,7 +4,7 @@
 # The candidates in G6 of scripts/c9e5.g depend only on this class (the cache of c9e5.g, 14 December 2026).
 #   run: gap -q -b validation/p9_29515/t6classes.g  (optional C9E5FILE: the c9e5.g to read after stage2.g)
 SetPrintFormattingStatus( "*stdout*", false );
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage2.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage2.g" ) );
 if IsBound( C9E5FILE ) then Read( C9E5FILE ); fi;
 FS39_USE_C9E5 := true;
 GRPS := [ [ "p9.29515", 2377963077522874334691445475461536319768586224392 ],

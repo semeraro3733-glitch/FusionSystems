@@ -25,7 +25,7 @@ while :; do
     L="pc2fibre.$i"
     # (a run interrupted earlier continues from its checkpoint)
     [ -f "logs/stage2_${L}.run" ] && cp "logs/stage2_${L}.run" "logs/stage2_${L}_default.run"
-    timeout "$TLIMIT" gap -q -b -o "$MEM" -l ";$DIR/../gap" scripts/stage2.g \
+    timeout "$TLIMIT" gap -q -b -o "$MEM" -l ";$DIR/../../gap" scripts/stage2.g \
         -c 'FS39_DEFERRED := true; SetInfoLevel( InfoFusionSystems, 1 ); FS39_RunStage2( "pc2fibre", 0, '"$i"' ); QUIT;' > "logs/stage2_${L}.run" 2>&1 < /dev/null
     rc=$?
     if [ ! -s "logs/stage2_${L}_result.log" ]; then

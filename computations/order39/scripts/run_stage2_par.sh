@@ -24,7 +24,7 @@ worker() {
   awk -v k="$k" -v w="$W" '(NR % w) + 1 == k' "$TASKS" | while read R C i; do
     case "$R" in *[!0-9]*) L="$R.$i"; RG="\"$R\"" ;; *) L="r${R}c${C}.$i"; RG="$R" ;; esac
     [ -s "$DIR/logs/stage2_${L}_result.log" ] && continue
-    timeout "$TLIMIT" gap -q -b -o $MEM -l ";$DIR/../gap" "$DIR/scripts/stage2.g" \
+    timeout "$TLIMIT" gap -q -b -o $MEM -l ";$DIR/../../gap" "$DIR/scripts/stage2.g" \
         -c 'SetInfoLevel( InfoFusionSystems, 1 ); FS39_RunStage2( '"$RG"', '"$C"', '"$i"' ); QUIT;' > "$DIR/logs/stage2_${L}.run" 2>&1 < /dev/null
     rc=$?
     if [ ! -s "$DIR/logs/stage2_${L}_result.log" ]; then

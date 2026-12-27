@@ -8,10 +8,11 @@
 ##  systems which share their essential subgroups with F_S(Alt(12)) and
 ##  F_S(Sym(12)).  Output: logs/oprime_automisers_243_51.log
 ##
-Read( "/home/user/FusionSystems/order38/scripts/stage2.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order38/scripts/stage2.g" ) );
 FS38_OPrimeAutomisers := function()
     local out, M, j, F, E, A, Inn, O, Ob, desc;
-    out := OutputTextFile( "/home/user/FusionSystems/order38/logs/oprime_automisers_243_51.log", false ); SetPrintFormattingStatus( out, false );
+    out := OutputTextFile( FS_Repo( "order38/logs/oprime_automisers_243_51.log" ), false ); SetPrintFormattingStatus( out, false );
     M := AllFusionSystems( SmallGroup( 243, 51 ) );
     for j in [ 1 .. Length( M ) ] do
         F := M[j];

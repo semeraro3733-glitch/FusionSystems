@@ -9,11 +9,12 @@
 #      "diagonal" subgroup {(x, y) : det(x on E1) = det(y on V)} of index 2 in Aut_{G1}(S1) x Aut_{G2}(S2)
 #      (E1, V the essential subgroups of order 9 of G1 and G2), generated with O^{3'} of the automizers of the
 #      essential subgroups; tested for isomorphism with the stored system and for containment in G1 x G2.
-Read( "/home/user/fusionsystems/order39/scripts/stage2.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order39/scripts/stage2.g" ) );
 SetPrintFormattingStatus( "*stdout*", false );
 code := 307236173374053286183455568607467609080712945651454982934;
 S := PcGroupCode( code, 3^9 );
-Read( "/home/user/fusionsystems/order39/data/systems/r4c4.6981759.g" );
+Read( FS_Repo( "order39/data/systems/r4c4.6981759.g" ) );
 stored := List( FS39_SYSTEMS, r -> FS39_SystemFromData( S, r.data ) );
 Print( "stored systems: ", Length( stored ), "\n" );
 

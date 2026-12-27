@@ -2,9 +2,10 @@
 # FS39_FlagClosures: each is a t-closure (t in K = <t^K>, |K|_3 = 3), and no two are conjugate under C_GL(d,3)(t),
 # the assumption of FS39_FLAG_DEDUP_ORIGIN for the table route (30 November 2026).
 #   gap -q -b -o 6g order39/validation/flag_closures/product_fix/tables_distinct.g 2>&1 | grep "^OUT "
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
 SizeScreen( [ 4096, 24 ] );
-FS39_DIR := "/home/user/fusionsystems/order39";
-Read( "/home/user/fusionsystems/order39/scripts/stage2.g" );
+FS39_DIR := FS_Repo( "order39" );
+Read( FS_Repo( "order39/scripts/stage2.g" ) );
 F := GF( 3 );
 jordan := function( parts )
     local d, m, s, p, i;

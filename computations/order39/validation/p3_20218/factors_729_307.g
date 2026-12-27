@@ -4,7 +4,8 @@
 # (FSP_FactorData); some invariants of SmallGroup(729,307).  The four systems on 3^{1+2}_+ (Ruiz-Viruel) are in
 # validation/p3_20223/factors_729_321.out.
 #   run (in order39): gap -q -b -o 3g validation/p3_20218/factors_729_307.g > validation/p3_20218/factors_729_307.out
-Read( "/home/user/fusionsystems/order39/validation/r4c4_products/ident_products.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order39/validation/r4c4_products/ident_products.g" ) );
 Q := SmallGroup( 729, 307 );
 Print( "#I 729#307: |Z| = ", Size( Centre( Q ) ), ", class ", NilpotencyClassOfGroup( Q ), ", exponent ", Exponent( Q ),
        ", d = ", Length( MinimalGeneratingSet( Q ) ), ", |Q'| = ", Size( DerivedSubgroup( Q ) ), ", abelian invariants ",

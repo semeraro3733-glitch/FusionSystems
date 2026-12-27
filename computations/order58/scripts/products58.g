@@ -10,7 +10,7 @@
 ##  The systems F on S with O^{p'}(F) = F_1^0 x F_2^0 correspond to the conjugacy classes of p'-subgroups Delta of Lambda_1 x Lambda_2 (F_1^0, F_2^0 not isomorphic),
 ##  respectively of Lambda_1 wr C_2 (F_1^0 and F_2^0 isomorphic), and O^p(F) = F if and only if Delta has no fixed points <> 1 on A_1 x A_2.
 ##
-##  usage (in this directory):  gap -q -b -o 3g -l ";../../gap" -c 'PR_JOB := "5:3x3";' products58.g < /dev/null
+##  usage (in this directory):  gap -q -b -o 3g -l ";../../../gap" -c 'PR_JOB := "5:3x3";' products58.g < /dev/null
 ##     PR_JOB = "5:3x3", "5:3x4", "5:3x5", "5:4x4", "7:3x3", "7:3x4", "7:3x5", "7:4x4", ..: the prime and the exponents of the orders of the factors
 ##
 if not IsBound( FS76_P ) then if IsBound( PR_JOB ) then FS76_P := Int( PR_JOB{[ 1 ]} ); else FS76_P := 5; fi; FS76_N := 8; fi;
@@ -103,6 +103,7 @@ end;
 # is U conjugate in G to one of the groups in the list l ? (the position, or fail)
 PR_Pos := function( G, l, U ) return PositionProperty( l, W -> Size( W ) = Size( U ) and RepresentativeAction( G, W, U ) <> fail ); end;
 
+PR_LABELS := rec();;      # the labels [ number of F^0, |Gamma| ] of the systems on the factors
 PR_Load := function( p, n )
     local dir, f, id, T, X, prX, inn, AX, L, F, r, cls, sat, i, j, k, all, al, cl, D;
     if p = 5 then dir := Concatenation( FS76_REPO, "/order57/validation/5_", String( n ), "/data/systems" );
@@ -146,6 +147,7 @@ PR_Load := function( p, n )
             if fail in k or Set( k ) <> [ 1 .. Length( cl ) ] or Length( k ) <> Length( cl ) then Print( "ERROR: the classes ", Length( cl ), " and the systems ", k, " do not correspond\n" ); fi;
         od;
         Print( "#   systems -> [ number of F^0, |Gamma| ]: ", L, "\n" );
+        PR_LABELS.( Concatenation( String( p^n ), "_", String( id ) ) ) := L;
         Append( all, cls );
     od;
     return all;
@@ -195,28 +197,5 @@ PR_Run := function( job )
 end;
 if IsBound( PR_JOB ) then PR_ALL := PR_Run( PR_JOB ); fi;
 
-#############################################################################
-##
-##  PR_Cands( q1, i1, q2, i2 )   the assumptions of Theorem 17 of THEORY.md for S = SmallGroup( q1, i1 ) x SmallGroup( q2, i2 ):  for the candidates for essential subgroups of S which are left by the tests
-##                               (Stage 1a and the rules (N1)-(N5)) it prints the factor E_i, and whether  (1) the candidate contains S_1 or S_2;  (2) |N_S(P)/P| = p, and P has natural type or E_i is elementary
-##                               abelian with exactly one non-trivial Jordan block, of size < p;  (3) (ext): no other candidate contains an image of N_S(P) under Aut(S).
-##                               Also Z(S_i) <= S_i' is tested.   usage:   gap -q -b -o 3g -l ";../../gap" -c 'PR_CANDS := [ 125, 3, 3125, 30 ];' products58.g < /dev/null
-##
-PR_Cands := function( q1, i1, q2, i2 )
-    local S1, S2, D, S, iso, F1, F2, c, r, ok, all, i, x, f, E, info, b, type;
-    Read( "stage1b58.g" ); S1 := SmallGroup( q1, i1 ); S2 := SmallGroup( q2, i2 ); D := DirectProduct( S1, S2 );
-    S := PcGroupWithPcgs( PcgsByPcSequenceNC( FamilyObj( One( D ) ), Concatenation( List( Pcgs( S1 ), g -> Image( Embedding( D, 1 ), g ) ), List( Pcgs( S2 ), g -> Image( Embedding( D, 2 ), g ) ) ) ) );
-    F1 := Subgroup( S, Pcgs( S ){[ 1 .. Length( Pcgs( S1 ) ) ]} ); F2 := Subgroup( S, Pcgs( S ){[ Length( Pcgs( S1 ) )+1 .. Length( Pcgs( S ) ) ]} );
-    if not ( IsSubset( DerivedSubgroup( F1 ), Center( F1 ) ) and IsSubset( DerivedSubgroup( F2 ), Center( F2 ) ) ) then Print( "Z(S_i) is not contained in S_i'\n" ); fi;
-    c := ValueGlobal( "FS58_Cheap" )( S ); Print( "# S = ", [ q1, i1 ], " x ", [ q2, i2 ], ": Stage 1a ", c.status, "\n" ); if c.status <> "survive" then return; fi;
-    r := ValueGlobal( "FSN_Reduce" )( S, ValueGlobal( "FSN_Cands" )( c.cands ) ); if r.reason <> fail then Print( "# rejected: ", r.reason, "\n" ); return; fi; all := true;
-    for i in r.left do x := c.cands[i]; E := x.E; info := ValueGlobal( "FSN_Info" )( S, E ); f := fail;
-        if IsSubset( E, F2 ) then f := Intersection( E, F1 ); elif IsSubset( E, F1 ) then f := Intersection( E, F2 ); fi;
-        type := "none"; if f <> fail and info.idx = FS76_P then b := ValueGlobal( "FSN_Jordan" )( E, FrattiniSubgroup( E ), info.t );
-            if info.natural then type := "natural"; elif IsElementaryAbelian( f ) and Number( b, y -> y > 1 ) = 1 and b[1] < FS76_P then type := "one block"; fi; fi;
-        ok := f <> fail and type <> "none" and ForAll( r.info[i].into, l -> not l in r.left or l = r.conf[i] ); all := all and ok;
-        Print( "#   |P| = ", Size( E ) ); if f <> fail then Print( ", P = E_i x S_j with E_i <= S_", First( [ 1, 2 ], j -> IsSubset( [ F1, F2 ][j], f ) ), ", |E_i| = ", Size( f ), ", exponent ", Exponent( f ), ", abelian: ", IsAbelian( f ) ); fi;
-        Print( ", |N_S(P)/P| = ", info.idx, ", blocks on P/Phi(P) ", info.VT, ", type: ", type, ", assumptions ", ok, "\n" ); od;
-    Print( "RESULT candidates of ", [ q1, i1 ], " x ", [ q2, i2 ], ": ", Length( r.left ), "; the assumptions of Theorem 17 hold for all: ", all, " (", Runtime(), " ms)\n" );
-end;
-if IsBound( PR_CANDS ) then CallFuncList( PR_Cands, PR_CANDS ); fi;
+# the assumptions of Theorem 17 for the candidates on SmallGroup( q1, i1 ) x SmallGroup( q2, i2 ), see cands_products.g:   gap -q -b -o 3g -l ";../../../gap" -c 'PR_CANDS := [ 125, 3, 3125, 30 ];' products58.g < /dev/null
+if IsBound( PR_CANDS ) then Read( "stage1b58.g" ); Read( "cands_products.g" ); CallFuncList( ValueGlobal( "PR_Cands" ), PR_CANDS ); fi;

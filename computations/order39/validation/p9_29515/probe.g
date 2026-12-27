@@ -1,6 +1,6 @@
 # Structure of the candidates of order 3^7 of p9.29515 / p9.29516 (INCOMPLETE Stage 2, |G| = 2|GL_5(3)|), 13 Dec 2026.
 SetPrintFormattingStatus( "*stdout*", false );
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage2.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage2.g" ) );
 SecMats := function( N, A, B )
     # matrices of the conjugation action of generators of N on the elementary abelian section A/B
     local hom, Q, pc, mats;

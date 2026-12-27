@@ -15,7 +15,7 @@ NODES=$C3/nodes3${TAG}_${PORD}_$PID.txt; DAT=$C3/cand3${TAG}_${PORD}_$PID.dat
 LADLOG=$C3/lad3${TAG}_${PORD}_$PID.log; ELOG=$C3/enum3${TAG}_${PORD}_$PID.log; RES=$C3/res3${TAG}_${PORD}_$PID.txt
 if ! grep -q "mass check ok" "$C3/cand3${TAG}_${PORD}_$PID.out" 2>/dev/null || [ ! -s "$NODES" ]; then
     rm -f "$NODES"
-    timeout 14400 nice -n 10 gap -q -b -o "$MEM" -l ";$DIR/../gap" scripts/unit1a.g \
+    timeout 14400 nice -n 10 gap -q -b -o "$MEM" -l ";$DIR/../../gap" scripts/unit1a.g \
         -c "PORD := $PORD; PID := $PID; NSAMPLE := 0; NOQUIT := true; TAG := \"$TAG\"; $GAPX" \
         "$C3/cand3.g" "$C3/ladder3.g" < /dev/null > "$LADLOG" 2>&1
     grep -q "mass check ok" "$C3/cand3${TAG}_${PORD}_$PID.out" 2>/dev/null && [ -s "$NODES" ] || { echo "run3 $PID: ladder failed (see $LADLOG)"; exit 1; }

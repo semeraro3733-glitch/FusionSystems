@@ -40,7 +40,7 @@
 ##  them are conjugate under N(T) iff they are conjugate under N(Y)); every such H has a strongly 5-embedded subgroup (Y has one, and T is
 ##  a Sylow 5-subgroup of H: the subgroup N_H(T) controls it, as T is a TI subgroup of Y normal in H).
 ##
-##  usage: gap -q -b -o 4g -l ";../../gap" -c 'ROWS := [ "c", "b" ]; OUTT := "../data/gl6_5x5_table.g";' gl6_5x5.g < /dev/null
+##  usage: gap -q -b -o 4g -l ";../../../gap" -c 'ROWS := [ "c", "b" ]; OUTT := "../data/gl6_5x5_table.g";' gl6_5x5.g < /dev/null
 ##
 LoadPackage( "FusionSystems", false );; F5 := GF( 5 );; F25 := GF( 25 );; o5 := One( F5 );; bas := Basis( F25, [ One( F25 ), Z( 25 ) ] );;
 # n x n matrix over GF(25) (acting on row vectors) as 2n x 2n matrix over GF(5); the semilinear map with matrix m and the Frobenius map

@@ -15,19 +15,20 @@
 ##  (logs/reference_a18_all.log).  Systems with identical descriptions
 ##  cannot be matched across runs by their index, hence this single run.
 ##
-Read( "/home/user/FusionSystems/order38/scripts/reference_a18_classical.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order38/scripts/reference_a18_classical.g" ) );
 
 FS38_A18All := function()
     local out, Say, P, iso, S, P1, P2, S1, S2, t, r, L, names, i, j, k, F, M, W, alpha, beta, trans, F1, F2, prod, name, hit,
           decomp, swap, prodtype, A9, S9, alt18, sym18, Wr, e1, e2, sw, a, b, A9A9, refs, R, PG, G, d;
-    out := OutputTextFile( "/home/user/FusionSystems/order38/logs/reference_a18_all.log", false ); SetPrintFormattingStatus( out, false );
+    out := OutputTextFile( FS_Repo( "order38/logs/reference_a18_all.log" ), false ); SetPrintFormattingStatus( out, false );
     Say := function( arg ) CallFuncList( AppendTo, Concatenation( [ out ], arg ) ); end;
     sym18 := SymmetricGroup( 18 ); alt18 := AlternatingGroup( 18 );
     P := SylowSubgroup( sym18, 3 ); iso := IsomorphismPcGroup( P ); S := Image( iso );
     P1 := Intersection( P, SymmetricGroup( [ 1 .. 9 ] ) ); P2 := Intersection( P, SymmetricGroup( [ 10 .. 18 ] ) );
     S1 := Image( iso, P1 ); S2 := Image( iso, P2 );
     t := Runtime();
-    r := FS38_Stage2( S, "Syl_3(A18) = S1 x S2", "/home/user/FusionSystems/order38/logs/stage2_a18_all.log", rec() );
+    r := FS38_Stage2( S, "Syl_3(A18) = S1 x S2", FS_Repo( "order38/logs/stage2_a18_all.log" ), rec() );
     L := r.systems;
     Say( "Syl_3(A18): ", Length( L ), " fusion systems (", Runtime() - t, " ms), incomplete = ", r.incomplete, "\n" );
     names := List( L, F -> [] );

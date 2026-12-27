@@ -39,7 +39,7 @@ while :; do
     done
     if [ "$nt" -gt 0 ]; then
         GL=$(echo $todo | tr ' ' ',')
-        timeout $((nt * 3600)) nice -n 10 gap -q -b -o "$MEM" -l ";$DIR/../gap" scripts/unit1a.g \
+        timeout $((nt * 3600)) nice -n 10 gap -q -b -o "$MEM" -l ";$DIR/../../gap" scripts/unit1a.g \
             -c "PORD := $PORD; NSAMPLE := 0; NOQUIT := true; NOQUIT2 := true; TAG := \"$TAG\"; $GAPX for PID in [ $GL ] do Unbind( NODEFILE ); Read( \"$C3/cand3.g\" ); Read( \"$C3/ladder3.g\" ); od; QuitGap();" \
             < /dev/null > "$C3/lad3${TAG}_${PORD}_lane$$.log" 2>&1
     fi

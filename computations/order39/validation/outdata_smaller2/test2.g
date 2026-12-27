@@ -24,7 +24,7 @@ if T2_ON then
     FS39_OUTDATA_SMALLER2 := true;
     FS39_OUTDATA_DEGREE2 := 1;
 fi;
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage2.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage2.g" ) );
 Read( FS39_Path( "scripts/stage2_wq.g" ) );
 SetInfoLevel( InfoFusionSystems, 1 );
 Print( "#S T2_ON = ", T2_ON, ", FS39_OUTDATA_SMALLER2 = ", FS39_OUTDATA_SMALLER2, ", FS39_OUTDATA_DEGREE = ", FS39_OUTDATA_DEGREE,

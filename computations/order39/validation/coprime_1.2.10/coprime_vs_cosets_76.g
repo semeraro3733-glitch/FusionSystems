@@ -8,6 +8,7 @@
 # The candidate lists are compared as sets of subgroups.  The test list is returned (the reference one
 # if the test gives fail), so the systems found come from the coprime method; they must be those of
 # order76/logs/stage2_<id>.log.
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
 FS39C := rec( calls := 0, compared := 0, same := 0, different := 0, reffail := 0, testfail := 0,
               coprimeCalls := 0, coprimeFail := 0, coprimeCands := 0, cands := 0 );
 FS39C_OrigMCC := FS_MaxenoughClosureCandidates;
@@ -45,7 +46,7 @@ BindGlobal( "FS_MaxenoughClosureCandidates", function( F0, P, closures )
     if a <> fail then return a; fi;
     return b;
 end );
-D := "/home/user/fusionsystems/order39/validation/coprime_1.2.10";
+D := FS_Repo( "order39/validation/coprime_1.2.10" );
 FS39C_Run76 := function( id )
     local S, r;
     S := SmallGroup( 7^6, id );

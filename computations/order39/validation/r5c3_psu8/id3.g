@@ -2,8 +2,9 @@
 # IsIsomorphicPGroup.  Here finer invariants of Q = S/P_2(S) and of the 25 parents of r5c3 with |P_2(S)| = 9
 # (2187#9093, #9131 and validation/c3gen/alt21/ids.txt); a unique match among the 25 identifies the parent, since Q is
 # a parent of order 3^7 of an immediate descendant S of order 3^9, rank 5 and 3-class 3 with |P_2(S)| = 9.
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
 SetPrintFormattingStatus( "*stdout*", false );
-Read( "/home/user/fusionsystems/order39/validation/r5c3_psu8/psu8_S.g" );
+Read( FS_Repo( "order39/validation/r5c3_psu8/psu8_S.g" ) );
 S := PcGroupCode( PSU8_CODE, 3^9 );
 P2 := PCentralSeries( S, 3 );
 Q := Image( NaturalHomomorphismByNormalSubgroup( S, P2[3] ) );

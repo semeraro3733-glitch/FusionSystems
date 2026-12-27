@@ -5,9 +5,10 @@
 #      simple groups L with |L|_3 = 3^9 (|Z(S)|, class, exponent);
 #  (C) the same invariants for every strongly closed subgroup found in (A).
 #   run: gap -q -b -o 4g validation/p9_89817/exotic.g
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
 SetPrintFormattingStatus( "*stdout*", false );
 LoadPackage( "sglppow", false );
-Read( "/home/user/fusionsystems/order39/validation/p9_89817/systems_seed1.g" );
+Read( FS_Repo( "order39/validation/p9_89817/systems_seed1.g" ) );
 S := PcGroupCode( P9_89817_CODE, 3^9 );
 pcgs := Pcgs( S );
 el := v -> PcElementByExponents( pcgs, List( v, x -> x mod 3 ) );

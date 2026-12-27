@@ -20,7 +20,7 @@ while True:
     d = done(); todo = [i for i in ids if i not in d and tries.get(i, 0) < 5]
     if not todo: break
     size0 = os.path.getsize(log) if os.path.exists(log) else 0; last = time.time()
-    p = subprocess.Popen(["gap", "-q", "-b", "-o", "3g", "-l", ";../../gap", "-c",
+    p = subprocess.Popen(["gap", "-q", "-b", "-o", "3g", "-l", ";../../../gap", "-c",
         f'KK := {K}; IDS := {todo[:200]}; MODES := [ {MODES} ]; OUTFI := "{out}"; LOGFI := "{log}"; G58_ORB := "{orb}"; TL := 10^9; SEED := {seed};', "enum58.g"],
         cwd=here, stdin=subprocess.DEVNULL, stdout=open(f"{pre}_{w}.run", "a"), stderr=subprocess.STDOUT, start_new_session=True)
     while p.poll() is None:

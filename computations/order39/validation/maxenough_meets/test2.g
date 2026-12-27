@@ -5,7 +5,7 @@
 # Codes: data/groups/r2c8.txt, known.txt, r4c5.txt and the headers of data/systems/r3c4.*.g.
 #   run: gap -q -b -o 3g validation/maxenough_meets/test2.g > validation/maxenough_meets/test2.out
 SetPrintFormattingStatus( "*stdout*", false );
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage2.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage2.g" ) );
 Read( FS39_Path( "scripts/maxenough_meets.g" ) );
 FS39_ME_DBG := true;
 CODES := [ [ "r2c8.3", 59495143631109732420191909427774566669542327833709658968065867646 ],

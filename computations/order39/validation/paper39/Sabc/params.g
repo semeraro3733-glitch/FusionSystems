@@ -1,5 +1,6 @@
 # Parameters (a,b,c) over GF(9) of the 25 groups of order 3^9 with an essential subgroup 3^5 and SL_2(9).
 # tau: an automorphism of order 8 in Aut_F(S) which acts on D, V/D, U, Z_0, S/N with eigenvalues om, om^-1, om^2, 1, om^3 (and their cubes).
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
 SizeScreen( [ 4096, 24 ] ); SetPrintFormattingStatus( "*stdout*", false );
 Read( "<scratch>/fam/grps25.g" );
 Read( "<scratch>/fam/model.g" ); LoadPackage( "polycyclic", false );
@@ -41,7 +42,7 @@ end;
 Params := function( nm, label, code )
     local S, d, pc, auts, tau, w, E0, i, k, g, N, C, D, Z0, VC, V1, UC, U1, H1, H2, B, z, v1, x1, tv, tu, td, c1, u1, d1, a, b, c, h, xw, al, s, t, e, res, best, y, q, qs, forms, cnt, G, hom, imgs, xx2, ok, zz, bb, hs, chk;
     S := PcGroupCode( code, 3^9 ); pc := Pcgs( S );
-    Read( Concatenation( "/home/user/fusionsystems/order39/data/systems/", label, ".g" ) );
+    Read( Concatenation( FS_Repo( "order39/data/systems/" ), label, ".g" ) );
     for d in FS39_SYSTEMS do
         E0 := Subgroup( S, List( d.data.ess[1].gens, v -> PcElementByExponents( pc, v ) ) );
         auts := List( d.data.autS, m -> GroupHomomorphismByImagesNC( S, S, AsList( pc ), List( m, v -> PcElementByExponents( pc, v ) ) ) );

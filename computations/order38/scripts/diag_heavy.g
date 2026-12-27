@@ -1,10 +1,11 @@
 # Diagnostic for the Stage 1b survivors whose Stage 2 exhausted the memory
 # limit (SmallGroup(6561, 23218) etc.): the automorphism groups of the
 # proto-essential candidates.
-Read( "/home/user/FusionSystems/order38/scripts/stage2.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order38/scripts/stage2.g" ) );
 FS38_DiagHeavy := function( id )
     local S, cheap, c, E, t, A, h, out;
-    out := OutputTextFile( Concatenation( "/home/user/FusionSystems/order38/logs/diag_", String( id ), ".log" ), false ); SetPrintFormattingStatus( out, false );
+    out := OutputTextFile( Concatenation( FS_Repo( "order38/logs/diag_" ), String( id ), ".log" ), false ); SetPrintFormattingStatus( out, false );
     S := SmallGroup( 6561, id );
     AppendTo( out, "SmallGroup(6561,", id, "): ", StructureDescription( S ), ", |Aut(S)| = ", Size( AutomorphismGroup( S ) ), "\n" );
     cheap := FS38_Cheap( S );

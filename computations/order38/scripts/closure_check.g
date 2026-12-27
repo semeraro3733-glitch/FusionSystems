@@ -36,7 +36,8 @@
 ##  Usage:  Read( "closure_check.g" );  FS38_RunClosure( ids, outfile );
 ##  Output per group:  id;|C|;|P pipeline|;|C*|;extra;containments;details;ms
 ##
-Read( "/home/user/FusionSystems/order38/scripts/reduce.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order38/scripts/reduce.g" ) );
 
 # the tests of ProtoEssentialSubgroups for one subgroup U of S
 FS38_PackageTests := function( S, U )

@@ -18,8 +18,9 @@
 #    list behind SimpleGroupsIterator and the orders of the L2(q)), and the
 #    3-modular degrees of Sz(8).
 #   usage: gap -q -b -l ";<repo>/gap" scripts/obstruction_1396034.g
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
 LoadPackage( "sglppow" );
-Read( "/home/user/FusionSystems/order38/scripts/stage2.g" );
+Read( FS_Repo( "order38/scripts/stage2.g" ) );
 for k in [ 34, 35, 36 ] do
     S := SmallGroup( 6561, 1396000 + k );
     ZS := Centre( S );

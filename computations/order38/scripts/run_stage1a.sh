@@ -31,7 +31,7 @@ while [ $r -lt $NPROC ]; do
   if [ -s "$pidfile" ] && kill -0 "$(cat "$pidfile")" 2>/dev/null && grep -aq "FS38_Run" "/proc/$(cat "$pidfile")/cmdline" 2>/dev/null; then
     echo "process $PREFIX$r: still running (pid $(cat "$pidfile"))"
   elif [ $start -le $LAST ]; then
-    nohup nice -n ${NICE:-10} gap -q -b -o ${MEM:-2g} -l ";$DIR/../gap" -c "Read(\"$DIR/scripts/reduce.g\"); FS38_Run($start, $NPROC, $LAST, \"$out\", \"$prog\"); QUIT;" \
+    nohup nice -n ${NICE:-10} gap -q -b -o ${MEM:-2g} -l ";$DIR/../../gap" -c "Read(\"$DIR/scripts/reduce.g\"); FS38_Run($start, $NPROC, $LAST, \"$out\", \"$prog\"); QUIT;" \
       > "$DIR/logs/stage1a_$PREFIX$r.log" 2>&1 < /dev/null &
     echo $! > "$pidfile"
     echo "process $PREFIX$r: ids $start, $((start+NPROC)), ... <= $LAST (pid $!)"

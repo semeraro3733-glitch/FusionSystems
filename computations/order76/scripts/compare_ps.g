@@ -11,7 +11,7 @@
 ##             compare_ps.g -c 'FS76_ComparePS( "<file>.g", "<NAME>", [ ids of all groups with systems ] ); QUIT;'
 ##
 LoadPackage( "FusionSystems", false );
-if not IsBound( FS76_ORDER ) then Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order76/scripts/common.g" ) ); fi;
+if not IsBound( FS76_ORDER ) then Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order76/scripts/common.g" ) ); fi;
 Read( Concatenation( FS76_REPO, "/order76/scripts/ps_reference.g" ) );
 Read( Concatenation( FS76_REPO, "/order76/scripts/reference_systems.g" ) );
 

@@ -3,9 +3,10 @@
 # A2 g A1 and A1 g A2 of FS39_FlagProductClosures coincide, as Q1 = K1/N1 is isomorphic to Q2 = K2/N2 by an isomorphism
 # mapping t1 N1 to t2 N2, and one of the two blocks has dimension at most 3 since d1 + d2 <= 7.)  30 November 2026.
 #   gap -q -b -o 6g order39/validation/flag_closures/product_fix/stab_check.g 2>&1 | grep "^OUT "
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
 SizeScreen( [ 4096, 24 ] );
-FS39_DIR := "/home/user/fusionsystems/order39";
-Read( "/home/user/fusionsystems/order39/scripts/stage2.g" );
+FS39_DIR := FS_Repo( "order39" );
+Read( FS_Repo( "order39/scripts/stage2.g" ) );
 F := GF( 3 );
 jordan := function( parts )
     local d, m, s, p, i;

@@ -6,11 +6,12 @@
 ##  action is faithful for PSU6(4) = PGU6(4), as gcd(6, 4+1) = 1), compared
 ##  with the systems W1, ..., W6 on C3 wr C3.  Output: logs/reference_psu64b.log
 ##
-Read( "/home/user/FusionSystems/order38/scripts/stage2.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order38/scripts/stage2.g" ) );
 
 FS38_PSU64b := function()
     local out, Say, W, M, j, t, Gm, J, F16, frob, n, v, i, pt, lines, G, F, hit, P, V;
-    out := OutputTextFile( "/home/user/FusionSystems/order38/logs/reference_psu64b.log", false ); SetPrintFormattingStatus( out, false );
+    out := OutputTextFile( FS_Repo( "order38/logs/reference_psu64b.log" ), false ); SetPrintFormattingStatus( out, false );
     Say := function( arg ) CallFuncList( AppendTo, Concatenation( [ out ], arg ) ); end;
     W := SmallGroup( 81, 7 );
     M := AllFusionSystems( W );

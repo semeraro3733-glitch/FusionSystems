@@ -23,7 +23,8 @@
 ##  and "E <i>"; an unterminated block (a run killed while writing) is
 ##  ignored.
 ##
-Read( "/home/user/FusionSystems/order38/scripts/stage2.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order38/scripts/stage2.g" ) );
 
 FS38_BorelKey := function( b )
     local ai;

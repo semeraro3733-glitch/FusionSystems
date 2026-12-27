@@ -1,7 +1,8 @@
-Read( "/home/user/FusionSystems/order38/scripts/stage2.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order38/scripts/stage2.g" ) );
 SetInfoLevel( InfoFusionSystems, 0 );
 # log: logs/reference_a18_sp49.log
-LOGF := "/home/user/FusionSystems/order38/logs/reference_a18_sp49.log";;
+LOGF := FS_Repo( "order38/logs/reference_a18_sp49.log" );;
 out := OutputTextFile( LOGF, false );; SetPrintFormattingStatus( out, false );;
 Say := function( arg ) CallFuncList( AppendTo, Concatenation( [ out ], arg ) ); end;;
 refs := [ [ "Alt(18)", AlternatingGroup( 18 ) ], [ "Sym(18)", SymmetricGroup( 18 ) ], [ "Alt(19)", AlternatingGroup( 19 ) ],

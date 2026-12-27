@@ -25,7 +25,7 @@
 ##
 if not IsBound( FS57C_N ) then FS57C_N := 6; fi;
 FS76_P := 5; FS76_N := FS57C_N;
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order57/scripts/common.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order57/scripts/common.g" ) );
 FS76_DIR := Concatenation( FS76_REPO, "/order57/validation/5_", String( FS57C_N ) );
 Read( Concatenation( FS76_REPO, "/order57/scripts/compare_ps.g" ) );
 if FS57C_N = 6 then

@@ -4,9 +4,10 @@
 #     of the outer classes of G.2 are not divisible by |G|_3.  If t in G.2 - G centralized S, then F_S(G.2) = F_S(G);
 #     conversely F_S(G.2) = F_S(G) gives such an element (t g^-1 for t in N_{G.2}(S) - G and g in N_G(S) inducing the
 #     same automorphism of S).  So F_S(G.2) is not F_S(G).
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
 SizeScreen( [ 4096, 24 ] );
 LoadPackage( "ctbllib" );
-OUT := "/home/user/fusionsystems/order39/validation/known_realize/classes2.out";
+OUT := FS_Repo( "order39/validation/known_realize/classes2.out" );
 Out := function( arg ) CallFuncList( AppendTo, Concatenation( [ OUT ], arg ) ); end;
 PrintTo( OUT, "" );
 t := CharacterTable( "2E6(2)" );

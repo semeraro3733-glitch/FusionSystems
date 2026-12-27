@@ -11,7 +11,8 @@
 ##  their orders and their position relative to S1, S2, Z(S1), Z(S2).
 ##  Output: logs/exotic_a18.log
 ##
-Read( "/home/user/FusionSystems/order38/scripts/stage2.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order38/scripts/stage2.g" ) );
 # FS38_StronglyClosedSubgroups as in exotic_psp49.g (that file is not read
 # here, as reading stage2.g twice is not possible)
 if not IsBound( FS38_StronglyClosedSubgroups ) then
@@ -37,7 +38,7 @@ fi;
 
 FS38_ExoticA18 := function()
     local out, Say, W, M, j, sc, K, S, S1, S2, Z1, Z2, t, r, L, i, F, descr, stab, pos, N;
-    out := OutputTextFile( "/home/user/FusionSystems/order38/logs/exotic_a18.log", false ); SetPrintFormattingStatus( out, false );
+    out := OutputTextFile( FS_Repo( "order38/logs/exotic_a18.log" ), false ); SetPrintFormattingStatus( out, false );
     Say := function( arg ) CallFuncList( AppendTo, Concatenation( [ out ], arg ) ); end;
     # (1) the six systems on C3 wr C3
     W := SmallGroup( 81, 7 );
@@ -73,7 +74,7 @@ FS38_ExoticA18 := function()
         return s;
     end;
     t := Runtime();
-    r := FS38_Stage2( S, K[1].name, "/home/user/FusionSystems/order38/logs/stage2_a18_exotic.log", rec() );
+    r := FS38_Stage2( S, K[1].name, FS_Repo( "order38/logs/stage2_a18_exotic.log" ), rec() );
     L := r.systems;
     Say( Length( L ), " fusion systems on S (", Runtime() - t, " ms), incomplete = ", r.incomplete, "\n" );
     for i in [ 1 .. Length( L ) ] do

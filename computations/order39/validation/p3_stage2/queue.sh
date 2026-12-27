@@ -21,7 +21,7 @@ while read -r i; do
   n0=$(grep -c "^E " "logs/stage2_${L}_ckpt.txt" 2> /dev/null); n0=${n0:-0}
   grep -q "^$L;" logs/stage2_unfinished.txt || echo "$L;rc=124;Stage 2 not ended inside a Stage 1b+2 batch of the local p3 loop (3600 s), $n0 Borel subgroups in the checkpoint; continued by validation/p3_stage2/queue.sh (scripts/stage2_wq.g, -o $MEM)" >> logs/stage2_unfinished.txt
   echo "# $L start $(date -u +%T) worker $W, $n0 Borel subgroups in the checkpoint, TL $TL"
-  timeout "$TL" gap -q -b -o "$MEM" -l ";$DIR/../gap" validation/p3_stage2/run_wq.g \
+  timeout "$TL" gap -q -b -o "$MEM" -l ";$DIR/../../gap" validation/p3_stage2/run_wq.g \
       -c "FS39_P3Resume( $i, $code ); QUIT;" < /dev/null >> "validation/p3_stage2/run_$i.out" 2>&1
   rc=$?
   n1=$(grep -c "^E " "logs/stage2_${L}_ckpt.txt" 2> /dev/null)

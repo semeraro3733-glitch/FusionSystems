@@ -31,7 +31,7 @@
 ##  (FS_AutHandle) in S.
 ##
 LoadPackage( "FusionSystems", false );
-if not IsBound( FS76_ORDER ) then Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order76/scripts/common.g" ) ); fi;
+if not IsBound( FS76_ORDER ) then Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order76/scripts/common.g" ) ); fi;
 
 FS76_SetAutHandleHeisenberg := function( S )
     local p, F, Z, vs, zs, n, Om, i, j, k, e, J, mp, c, C, g, M1, M2, gl, lift, auts, cen, A, nice, P, h, flat, sol, m, imgs, hmat, expected,

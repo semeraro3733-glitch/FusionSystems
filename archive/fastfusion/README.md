@@ -11,8 +11,8 @@ as an improvement on the subgroup-lattice-based approach of
 > C. Parker, J. Semeraro, *Algorithms for fusion systems with applications
 > to p-groups of small order*, [arXiv:2003.01600](https://arxiv.org/abs/2003.01600)
 
-(the MAGMA port of which, with the same fast method added, is the rest of
-this repository). See [`paper/main.tex`](../paper/main.tex) (or
+(the MAGMA port of which, with the same fast method added, is in
+[`../../magma`](../../magma)). See [`paper/main.tex`](paper/main.tex) (or
 `main.pdf`) for the full writeup: the algorithm, the engine design, a
 proof that extraspecial $p$-groups of rank $\geq 2$ have no
 proto-essential subgroups at all, and the showcase results up to order
@@ -36,7 +36,7 @@ No external computer-algebra dependency is used anywhere in this package
 ## Running it
 
 ```bash
-cd fastfusion
+cd archive/fastfusion
 python3 tests/test_pcgroup.py          # engine correctness (+ GAP cross-check if gap is on PATH)
 python3 tests/test_constructions.py
 python3 tests/test_autgroup.py

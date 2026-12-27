@@ -9,7 +9,7 @@
 ##  usage: gap -l ";<repo>/gap" -c 'FS76_P := 5; FS76_N := 5; FS76_DIR := "<repo>/order57/validation/5_5";' \
 ##             compare_ps.g -c 'FS76_ComparePSSignatures( "<repo>/order76/validation/ps/All5to5.g", "PS_5to5" ); QUIT;'
 ##
-if not IsBound( FS76_ORDER ) then Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order57/scripts/common.g" ) ); fi;
+if not IsBound( FS76_ORDER ) then Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order57/scripts/common.g" ) ); fi;
 Read( Concatenation( FS76_REPO, "/order76/scripts/compare_ps.g" ) );
 
 FS76_SignatureOfLine := function( line )

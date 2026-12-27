@@ -9,7 +9,7 @@
 # Resumed from a copy of stage2_hb4_ckpt.txt (Borels 1-8 done): log and checkpoint stage2_hb5.log, stage2_hb5_ckpt.txt.
 #   run: gap -q -b -o 6g validation/p9_30641/run_hb5.g > validation/p9_30641/run_hb5.out
 SetPrintFormattingStatus( "*stdout*", false );
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage2.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage2.g" ) );
 SetInfoLevel( InfoFusionSystems, 2 );
 FS39_ME_DBG := true;
 Read( FS39_Path( "scripts/stage2_wq.g" ) );

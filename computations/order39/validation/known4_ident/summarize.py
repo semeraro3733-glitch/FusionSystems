@@ -10,7 +10,9 @@
 #   usage: python3 -I validation/known4_ident/summarize.py
 import re, sys
 
-D = '/home/user/fusionsystems/order39/validation/known4_ident/'
+import os
+REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../.."))  # the top directory of the repository
+D = os.path.join(REPO, 'computations/order39/validation/known4_ident/')
 W = {1: ('W_1', 'Alt(9)'), 2: ('W_2', None), 3: ('W_3', 'PSL_4(4)'), 4: ('W_4', 'PSL_4(4).2'), 5: ('W_5', 'Sym(9)'),
      6: ('W_6', None)}
 C = {1: ('C_1', 'POmega_8^+(2)'), 2: ('C_2', None), 3: ('C_3', None), 4: ('C_4', 'Alt(12)'), 5: ('C_5', 'PSU_5(2)'),

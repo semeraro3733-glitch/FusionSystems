@@ -4,8 +4,9 @@
 ##                O^3(F) = F on one group of order 3^8, with a description of
 ##                each system and a comparison with reference systems.
 ##
-Read( "/home/user/FusionSystems/order38/scripts/reduce.g" );
-Read( "/home/user/FusionSystems/order38/scripts/known_groups.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order38/scripts/reduce.g" ) );
+Read( FS_Repo( "order38/scripts/known_groups.g" ) );
 
 # a readable description of a subgroup E and of a fusion system F
 FS38_SubgroupDesc := function( E )
@@ -79,7 +80,7 @@ end;
 # abelian P, the layer-action closures for non-abelian P with |Out_S(P)| = 3
 # and Out(P) beyond the lattice bound (layer_closures.g), the package
 # methods otherwise
-Read( "/home/user/FusionSystems/order38/scripts/layer_closures.g" );
+Read( FS_Repo( "order38/scripts/layer_closures.g" ) );
 FS38_Stage2Candidates := function( S, P )
     local N, outd, r;
     if IsElementaryAbelian( P ) then return FS38_TableCandidates( S, P ); fi;

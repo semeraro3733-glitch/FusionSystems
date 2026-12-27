@@ -6,7 +6,7 @@
 # subgroups of index 3, C_i = <C_(i-1), x_i>, found in a pc image of R and checked by its orders in the permutation group.
 #   run (in order39): gap -q -b -o 1800m -l ";<gap root>" validation/flag_closures/classroute_cosets.g -c 'QUIT;'
 SetPrintFormattingStatus( "*stdout*", false );
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage2.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage2.g" ) );
 SetInfoLevel( InfoFusionSystems, 1 );
 if not IsBound( FS39CR_FILE ) then FS39CR_FILE := FS39_Path( "scripts/flaglift_class.g" ); fi;
 Read( FS39CR_FILE ); FS39_FLAG_DEBUG := true;

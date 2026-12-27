@@ -16,7 +16,7 @@ if not IsBound( FS76_N ) then FS76_N := 7; fi;
 if not IsBound( FS76_REPO ) then
     FS76_REPO := Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "" );
     while FS76_REPO[ Length( FS76_REPO ) ] = '/' do FS76_REPO := FS76_REPO{[ 1 .. Length( FS76_REPO ) - 1 ]}; od;
-    FS76_REPO := FS76_REPO{[ 1 .. Length( FS76_REPO ) - Length( "/gap/pkg/FusionSystems" ) ]};
+    FS76_REPO := Concatenation( FS76_REPO{[ 1 .. Length( FS76_REPO ) - Length( "/gap/pkg/FusionSystems" ) ]}, "/computations" );
 fi;
 if not IsBound( FS76_DIR ) then FS76_DIR := Concatenation( FS76_REPO, "/order57" ); fi;
 Read( Concatenation( FS76_REPO, "/order76/scripts/common.g" ) );

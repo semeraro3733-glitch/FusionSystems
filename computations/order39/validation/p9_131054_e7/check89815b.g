@@ -1,9 +1,9 @@
 # Supplement to check89815.g: the 32 candidates of the label lift of p9.89815 that are not equal to a candidate of
 # e7r4.g must be conjugate to one under C_GL(V)(T) (the two methods choose different conjugating elements in U; two
 # choices differ by an element of C_U(TK), which moves the lift by an element of C(T); notes.md).
-#   run from order39: gap -q -b -o 4g -l ";$PWD/../gap" validation/p9_131054_e7/check89815b.g
+#   run from order39: gap -q -b -o 4g -l ";$PWD/../../gap" validation/p9_131054_e7/check89815b.g
 SetPrintFormattingStatus( "*stdout*", false );
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage2.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage2.g" ) );
 Read( FS39_Path( "scripts/e7gen.g" ) );
 S := PcGroupCode( 161085750692920207159391182270607384053940992, 3^9 );
 cheap := FS38_Cheap( S );

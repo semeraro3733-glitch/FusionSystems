@@ -3,8 +3,9 @@
 # (beta of order 9; a diagonal automorphism of order 3 modulo PSU_3(8)), t the interchange of the two factors.
 # G acts on two copies of the 513 isotropic points.  Fusion system computed with all proto-essential subgroups as
 # candidates (as in order39/validation/r3c4_systems/realize.g) and compared with the stored system.
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
 SizeScreen( [ 4096, 24 ] );
-Read( "/home/user/FusionSystems/order39/scripts/stage2.g" );
+Read( FS_Repo( "order39/scripts/stage2.g" ) );
 LoadPackage( "anupq", false );
 OUT := "realize_field_only_psu8.out"; PrintTo( OUT, "" );
 Out := function( arg ) CallFuncList( AppendTo, Concatenation( [ OUT ], arg ) ); end;
@@ -36,7 +37,7 @@ GroupSystemComplete := function( G, S )
 end;
 code124374 := 26786984046675549817127557133730070943631723090530747057866296000047078268601253657;
 S0 := PcGroupCode( code124374, 3^9 );
-Read( "/home/user/FusionSystems/order39/data/systems/r3c4.124374.g" );
+Read( FS_Repo( "order39/data/systems/r3c4.124374.g" ) );
 stored := List( FS39_SYSTEMS, r -> FS39_SystemFromData( S0, r.data ) );
 Out( "stored systems on r3c4.124374: ", Length( stored ), "; saturated: ", List( stored, IsSaturated ), "\n" );
 U := GU( 3, 8 ); form := InvariantSesquilinearForm( U ).matrix; F2 := GF( 64 );

@@ -57,7 +57,7 @@
 ##  is not applied if a Sylow 2-subgroup of Aut(S) has more than 1024
 ##  elements.
 ##
-if not IsBound( FS76_ORDER ) then Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order57/scripts/common.g" ) ); fi;
+if not IsBound( FS76_ORDER ) then Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order57/scripts/common.g" ) ); fi;
 Read( Concatenation( FS76_REPO, "/order76/scripts/stage1b.g" ) );
 Read( Concatenation( FS76_REPO, "/order57/scripts/tests5.g" ) );
 

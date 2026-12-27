@@ -2,14 +2,15 @@
 # validation/r2c8_3/strongly_closed.g: N normal in S, Aut_F(S)-invariant, a(N cap E) <= N for the stored generators a of
 # the automizers of the essential subgroups E), the structure of the essential subgroups, and the F-classes of
 # elements (1 December 2026).
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
 SizeScreen( [ 4096, 24 ] );
-FS39_DIR := "/home/user/fusionsystems/order39";
-Read( "/home/user/fusionsystems/order39/scripts/stage2.g" );
-OUT := "/home/user/fusionsystems/order39/validation/r3c4_systems/strongly_closed.out";
+FS39_DIR := FS_Repo( "order39" );
+Read( FS_Repo( "order39/scripts/stage2.g" ) );
+OUT := FS_Repo( "order39/validation/r3c4_systems/strongly_closed.out" );
 Out := function( arg ) CallFuncList( AppendTo, Concatenation( [ OUT ], arg ) ); end;
 PrintTo( OUT, "" );
 code := function( label )
-    return Int( SplitString( SplitString( StringFile( Concatenation( "/home/user/fusionsystems/order39/work/recompute/", label, "_codes.txt" ) ), "\n" )[1], ";" )[5] );
+    return Int( SplitString( SplitString( StringFile( Concatenation( FS_Repo( "order39/work/recompute/" ), label, "_codes.txt" ) ), "\n" )[1], ";" )[5] );
 end;
 E0 := SmallGroup( 729, 481 );
 Out( "SmallGroup(729,481): Z ", AbelianInvariants( Centre( E0 ) ), ", E/E' ", AbelianInvariants( E0 ), ", |E'| = ", Size( DerivedSubgroup( E0 ) ),

@@ -2,7 +2,8 @@
 # FS39_Stage2Candidates (scripts/pclass2_a2.g, from 18 November 2026, before every pc2fibre result), and only falls back to
 # the package (and possibly FS_RadicalCandidates) if that returns fail.  So for each non-elementary-abelian candidate class
 # of index >= 9: is FS39_Stage2Candidates( S, P ) <> fail?  If so, the radical path was not taken.
-Read( "/home/user/fusionsystems/order39/validation/radical_lift/old_vs_fixed.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order39/validation/radical_lift/old_vs_fixed.g" ) );
 BreakOnError := false;
 FS39LightAudit := function( label, S )
     local cheap, c, u;
@@ -21,7 +22,7 @@ FS39LightAudit := function( label, S )
         fi;
     od;
 end;
-FS39AuditList := List( Filtered( SplitString( StringFile( "/home/user/fusionsystems/order39/validation/radical_lift/groups_pc2fibre.txt" ), "\n" ), x -> x <> "" ), x -> SplitString( x, ";" ) );
+FS39AuditList := List( Filtered( SplitString( StringFile( FS_Repo( "order39/validation/radical_lift/groups_pc2fibre.txt" ) ), "\n" ), x -> x <> "" ), x -> SplitString( x, ";" ) );
 for x in FS39AuditList do
     r := CALL_WITH_CATCH( FS39LightAudit, [ x[1], PcGroupCode( Int( x[2] ), 3^9 ) ] );
     if not r[1] then Print( "#L ", x[1], ": ERROR\n" ); fi;

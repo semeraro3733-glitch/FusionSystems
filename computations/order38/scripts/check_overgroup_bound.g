@@ -16,7 +16,8 @@
 ##  FS38_CheckOvergroups( S ) returns a list of records
 ##  rec( borel, P, N, Pprime, contains ) (orders, and whether P' contains P).
 ##
-Read( "/home/user/FusionSystems/order38/scripts/reduce.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order38/scripts/reduce.g" ) );
 
 FS38_CheckOvergroups := function( S )
     local cheap, proto, borels, b, F0, cplElts, Pess, Pinv, i, P, j, k, N, res;

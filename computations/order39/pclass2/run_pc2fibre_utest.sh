@@ -23,7 +23,7 @@ for i in "$@"; do
   mkdir "$LK" 2>/dev/null || continue
   echo $$ > "$LK/pid"
   t0=$(date +%s)
-  timeout 3600 gap -q -b -o "$MEM" -l ";$DIR/../gap" scripts/stage2.g pclass2/utest_only.g \
+  timeout 3600 gap -q -b -o "$MEM" -l ";$DIR/../../gap" scripts/stage2.g pclass2/utest_only.g \
       -c 'SetInfoLevel( InfoFusionSystems, 1 ); FS39_RunStage2( "pc2fibre", 0, '"$i"' ); QUIT;' > "logs/stage2_${L}_utest.run" 2>&1 < /dev/null
   rc=$?
   if [ -s "logs/stage2_${L}_result.log" ]; then

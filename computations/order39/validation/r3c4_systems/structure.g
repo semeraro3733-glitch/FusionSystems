@@ -1,12 +1,13 @@
 # Structure of r3c4.116444 and r3c4.124374 (descendants 10 and 7940 of SmallGroup(2187,1286)), the first groups of
 # r3c4 with systems (helper A, report 22; recomputed here 1 December 2026), and of their essential subgroups.
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
 SizeScreen( [ 4096, 24 ] );
 LoadPackage( "anupq", false );
-OUT := "/home/user/fusionsystems/order39/validation/r3c4_systems/structure.out";
+OUT := FS_Repo( "order39/validation/r3c4_systems/structure.out" );
 Out := function( arg ) CallFuncList( AppendTo, Concatenation( [ OUT ], arg ) ); end;
 PrintTo( OUT, "" );
 code := function( label )
-    return Int( SplitString( SplitString( StringFile( Concatenation( "/home/user/fusionsystems/order39/work/recompute/", label, "_codes.txt" ) ), "\n" )[1], ";" )[5] );
+    return Int( SplitString( SplitString( StringFile( Concatenation( FS_Repo( "order39/work/recompute/" ), label, "_codes.txt" ) ), "\n" )[1], ";" )[5] );
 end;
 Ss := [];
 for label in [ "r3c4.116444", "r3c4.124374" ] do

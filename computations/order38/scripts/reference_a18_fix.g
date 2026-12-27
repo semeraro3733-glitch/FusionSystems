@@ -12,7 +12,8 @@
 ##  hyperplanes of the projective space (10922 points), the graph
 ##  automorphism swapping the two sets.
 ##
-Read( "/home/user/FusionSystems/order38/scripts/reference_a18_classical.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order38/scripts/reference_a18_classical.g" ) );
 
 FS38_PGammaL7_4 := function()
     local G, pts, n, act1, act2, gensP, g, perm, frob, graph, PG, i, v;
@@ -41,11 +42,11 @@ end;
 
 FS38_A18Fix := function()
     local out, Say, K, S0, r, L, t, names, i, refs, R, F, hit, PG, d, G, pts, act, fr, sim;
-    out := OutputTextFile( "/home/user/FusionSystems/order38/logs/reference_a18_fix.log", false ); SetPrintFormattingStatus( out, false );
+    out := OutputTextFile( FS_Repo( "order38/logs/reference_a18_fix.log" ), false ); SetPrintFormattingStatus( out, false );
     Say := function( arg ) CallFuncList( AppendTo, Concatenation( [ out ], arg ) ); end;
     K := FS_KnownGroups38(); S0 := K[1].group;
     t := Runtime();
-    r := FS38_Stage2( S0, K[1].name, "/home/user/FusionSystems/order38/logs/stage2_a18_fix.log", rec() );
+    r := FS38_Stage2( S0, K[1].name, FS_Repo( "order38/logs/stage2_a18_fix.log" ), rec() );
     L := r.systems;
     Say( "Syl_3(A18): ", Length( L ), " fusion systems (", Runtime() - t, " ms), incomplete = ", r.incomplete, "\n" );
     for i in [ 1 .. Length( L ) ] do Say( "  F", i, ": ", FS38_DescLine( r.descriptions[i] ), "\n" ); od;

@@ -1,13 +1,14 @@
 # Which extension (Y x Y).3 is r3c4.124374?  (1 December 2026)  Sylow 3-subgroups of
 #   (a) <PSL_3(19)^2, (d,d)>,   (b) <PSL_3(19)^2, (d,d^-1)>,   (c) <PSL_3(19) x PSU_3(17), (d,d')>
 # (d, d' diagonal automorphisms of order 3 modulo inner ones), compared with r3c4.116444 and r3c4.124374.
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
 SizeScreen( [ 4096, 24 ] );
 LoadPackage( "anupq", false );
-OUT := "/home/user/fusionsystems/order39/validation/r3c4_systems/sylow_variants.out";
+OUT := FS_Repo( "order39/validation/r3c4_systems/sylow_variants.out" );
 Out := function( arg ) CallFuncList( AppendTo, Concatenation( [ OUT ], arg ) ); end;
 PrintTo( OUT, "" );
 code := function( label )
-    return Int( SplitString( SplitString( StringFile( Concatenation( "/home/user/fusionsystems/order39/work/recompute/", label, "_codes.txt" ) ), "\n" )[1], ";" )[5] );
+    return Int( SplitString( SplitString( StringFile( Concatenation( FS_Repo( "order39/work/recompute/" ), label, "_codes.txt" ) ), "\n" )[1], ";" )[5] );
 end;
 targets := List( [ "r3c4.116444", "r3c4.124374" ], l -> [ l, PcGroupCode( code( l ), 3^9 ) ] );
 # PGL_3(19) on the points of PG(2,19)

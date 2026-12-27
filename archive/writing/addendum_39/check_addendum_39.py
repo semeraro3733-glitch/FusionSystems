@@ -35,7 +35,7 @@ import subprocess
 import sys
 
 here = os.path.dirname(os.path.abspath(__file__))
-o39 = os.path.join(here, "..")
+o39 = os.path.join(here, "..", "..", "..", "computations", "order39")
 val = os.path.join(o39, "validation", "paper39")
 s = open(os.path.join(here, "addendum_39.tex")).read()
 ok = True
@@ -329,7 +329,7 @@ report(v == [88957516, 87994384, 724379, 359848, 3780, 2848, 359848] and v[2] + 
 fam_ = {(plain(r[0]), plain(r[1])): [num(r[k]) for k in range(2, 8)] for r in rs}
 report(all(fam_[(d, "3")] == [sum(num(r[k]) for r in rp if plain(r[1]) == d) for k in range(4, 10)] for d in "45"), "the two tables agree for d(S) = 4, 5 and 3-class 3")
 prog = {}
-for l in open(os.path.join(o39, "README.md")):
+for l in open(os.path.join(o39, "PROGRESS_LOG.md")):
     m = re.match(r"\| r(\d)c(\d) \(rank \d, p-class \d\) \| (\d+) \|(.*)$", l)
     if m and "finished" in l:
         c = [x.strip() for x in m.group(4).split("|")]
@@ -368,7 +368,7 @@ un = [x for x in labels if x not in refs and not x.startswith("s:")]
 print("      labels which are not used: " + (", ".join(un) or "none"))
 
 # ---------------------------------------------------------------- 8. the passages which repeat addendum_v3
-f3 = os.path.join(o39, "..", "order38", "addendum_v3", "addendum_v3.tex")
+f3 = os.path.join(here, "..", "addendum_v3", "addendum_v3.tex")
 if os.path.exists(f3):
     v3 = open(f3).read()
 

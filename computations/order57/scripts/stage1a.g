@@ -10,7 +10,7 @@
 ##  FS57_RunList( idfile, k, m, file ): the same for the numbers listed in
 ##  idfile (one per line), those at the positions congruent to k modulo m.
 ##
-if not IsBound( FS76_ORDER ) then Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order57/scripts/common.g" ) ); fi;
+if not IsBound( FS76_ORDER ) then Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order57/scripts/common.g" ) ); fi;
 Read( Concatenation( FS76_REPO, "/order76/scripts/reduce.g" ) );
 if IsExistingFile( Concatenation( FS76_REPO, "/order57/scripts/tests5.g" ) ) then
     Read( Concatenation( FS76_REPO, "/order57/scripts/tests5.g" ) );

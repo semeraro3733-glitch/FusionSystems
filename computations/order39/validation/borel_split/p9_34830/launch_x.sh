@@ -25,7 +25,7 @@ x6) L="6, 12, 18, 24, 30, 36, 42, 48, 54, 60, 66, 72, 78, 84, 90, 96, 102, 108, 
 esac
 D=validation/borel_split/p9_34830
 echo "$(date -u +%T) launch_x.sh $1: start, Borel subgroups [ $L ]" >> $D/run_$1.out
-timeout 172800 gap -q -b -o 8g -l ";$PWD/../gap" validation/borel_split/run_part.g \
+timeout 172800 gap -q -b -o 8g -l ";$PWD/../../gap" validation/borel_split/run_part.g \
     -c "FS39_PartRun( \"p9\", 34830, 1023136918170060573362489605573080515329, [ $L ], \"$1\", \"$D\" ); QUIT;" \
     < /dev/null 2>&1 | python3 -I -u validation/borel_split/stamp.py $D/run_$1.out
 echo "$(date -u +%T) launch_x.sh $1: GAP ended" >> $D/run_$1.out

@@ -7,8 +7,9 @@
 ##  of SmallGroup(6561,704128) with Syl_3(PSp4(9)).
 ##  Output: logs/inspect_band704.log
 ##
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
 LoadPackage( "sglppow" );
-out := OutputTextFile( "/home/user/FusionSystems/order38/logs/inspect_band704.log", false );;
+out := OutputTextFile( FS_Repo( "order38/logs/inspect_band704.log" ), false );;
 SetPrintFormattingStatus( out, false );;
 Say := function( arg ) CallFuncList( AppendTo, Concatenation( [ out ], arg ) ); end;;
 P := Image( IsomorphismPcGroup( SylowSubgroup( PSp( 4, 9 ), 3 ) ) );;

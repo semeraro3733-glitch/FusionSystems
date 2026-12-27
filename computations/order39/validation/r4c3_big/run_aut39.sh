@@ -13,7 +13,7 @@ worker() {
     if [ -f "$OUT" ] && [ "$(wc -l < "$OUT")" -ge "$n" ]; then continue; fi
     mkdir "aut/locks/${P}_u$i" 2>/dev/null || continue
     IN="aut/in/${P}_u$i.txt"; zcat "units$P/u$i.txt.gz" > "$IN"
-    gap -q -b -o 2g -l ";$V/../../../gap" par39.g aut39.g \
+    gap -q -b -o 2g -l ";$V/../../../../gap" par39.g aut39.g \
         -c 'FS39_AutUnit( '"$P"', "'"$IN"'", "aut/nodeorders'"$P"'.txt", "'"$OUT"'" ); QUIT;' > "aut/${P}_u$i.run" 2>&1 < /dev/null
     m=$(wc -l < "$OUT")
     echo "$P u$i: $m of $n lines $(date -u)" >> aut/log.txt

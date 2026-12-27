@@ -14,7 +14,7 @@ worker() {
     [ -f "$OUTD/u$i.txt.gz" ] && continue
     mkdir "$WORK/locks/u$i" 2>/dev/null || continue
     cd "$DIR"
-    gap -q -b -o 3g -l ";$DIR/../gap" "$DIR/scripts/unit1a.g" "$DIR/r3c3_122/unit122.g" \
+    gap -q -b -o 3g -l ";$DIR/../../gap" "$DIR/scripts/unit1a.g" "$DIR/r3c3_122/unit122.g" \
         -c 'FS39_USE_RADICAL_CHAINS := false; FS39_Run122Unit( '"$i"', "'"$WORK/u$i.txt"'", "'"$WORK/u${i}_codes.txt"'" ); QUIT;' \
         >> "$WORK/u$i.run" 2>&1 < /dev/null
     n=$(cut -d';' -f2 "$WORK/u$i.txt" 2>/dev/null | sort -u | wc -l)
@@ -27,7 +27,7 @@ worker() {
     # Stage 2 of the survivors (r3c3_122/stage2_122.g), one GAP process per unit, at most 6 hours
     if [ -s "$OUTD/u${i}_codes.txt" ]; then
       mkdir -p "$DIR/data/stage2/q122"
-      timeout 21600 gap -q -b -o 6g -l ";$DIR/../gap" "$DIR/scripts/stage2.g" "$DIR/r3c3_122/stage2_122.g" \
+      timeout 21600 gap -q -b -o 6g -l ";$DIR/../../gap" "$DIR/scripts/stage2.g" "$DIR/r3c3_122/stage2_122.g" \
           -c 'FS39_Run122Stage2( '"$i"', "'"$OUTD/u${i}_codes.txt"'", "'"$DIR/data/stage2/q122/u$i.txt"'" ); QUIT;' \
           > "$WORK/u${i}_s2.run" 2>&1 < /dev/null
       rc=$?

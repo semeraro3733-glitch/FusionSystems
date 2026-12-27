@@ -6,11 +6,12 @@
 ##  permutation group on its 279825 isotropic points, compared with the
 ##  systems W1, ..., W6 of reference_c3wrc3.g.  Output: logs/reference_psu64.log
 ##
-Read( "/home/user/FusionSystems/order38/scripts/stage2.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order38/scripts/stage2.g" ) );
 
 FS38_PSU64 := function()
     local out, Say, W, M, j, t, G, F, hit, P;
-    out := OutputTextFile( "/home/user/FusionSystems/order38/logs/reference_psu64.log", false ); SetPrintFormattingStatus( out, false );
+    out := OutputTextFile( FS_Repo( "order38/logs/reference_psu64.log" ), false ); SetPrintFormattingStatus( out, false );
     Say := function( arg ) CallFuncList( AppendTo, Concatenation( [ out ], arg ) ); end;
     W := SmallGroup( 81, 7 );
     M := AllFusionSystems( W );

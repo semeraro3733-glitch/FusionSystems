@@ -21,7 +21,7 @@ esac
 M=${MEM:-2500m}
 D=validation/borel_split/p9_42162
 echo "$(date -u +%T) launch_y.sh $1: start, Borel subgroups [ $L ], -o $M" >> $D/run_$1.out
-timeout 172800 gap -q -b -o $M -l ";$PWD/../gap" validation/borel_split/run_part.g \
+timeout 172800 gap -q -b -o $M -l ";$PWD/../../gap" validation/borel_split/run_part.g \
     -c "FS39_PartRun( \"p9\", 42162, 15602871588182389300874855746558787532626252812005121, [ $L ], \"$1\", \"$D\" ); QUIT;" \
     < /dev/null 2>&1 | python3 -I -u validation/borel_split/stamp.py $D/run_$1.out
 echo "$(date -u +%T) launch_y.sh $1: GAP ended" >> $D/run_$1.out

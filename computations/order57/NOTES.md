@@ -80,7 +80,7 @@ wrapper /usr/local/bin/gap).
   is no longer needed: `scripts/check_r0.g` (FS57_UseR0 := false) repeats
   Stage 1b for the 252 groups it rejected; all are rejected by (R6) (185)
   or (R7) (67) (`data/stage1b/r0check.txt`).
-* Identification (addendum_v2, order38/addendum_v2/order57.tex):
+* Identification (addendum_v2, now archive/writing/addendum_v2/order57.tex):
   `scripts/maxclass.g` (Blackburn-type presentations of the maximal class
   groups: 1287 = B(5,7;0,0,0,0), 1297 = M', 1321/1360/1363/1374/1384 = M_f,
   f = 0..4), `scripts/identify_23224.g` (`logs/identify_23224.txt`: Q, E,

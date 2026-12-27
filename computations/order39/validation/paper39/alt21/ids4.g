@@ -1,7 +1,8 @@
 # For each stored system on the groups JOBS := [ [ name, label, code ], ... ]: IdGroup of Out_F(S) and of Out_F(E), and for the
 # groups with two normal subgroups T_1, T_2 of order 81 with T_1 meet T_2 = 1: the types of T_i, S/T_i and of P meet T_i.
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
 SizeScreen( [ 4096, 24 ] ); SetPrintFormattingStatus( "*stdout*", false );
-Read( "/home/user/fusionsystems/order39/scripts/stage2.g" );
+Read( FS_Repo( "order39/scripts/stage2.g" ) );
 idg := function( G ) if Size( G ) = 1 then return "1"; elif Size( G ) <= 767 and Size( G ) <> 512 then return Concatenation( String( Size( G ) ), "#", String( IdGroup( G )[2] ) ); else return Concatenation( "order ", String( Size( G ) ), " ", "(big)" ); fi; end;
 OutGrp := function( P, A ) return Image( FS_OutData( P ).q, A ); end;
 CMP := function( q )      # which subgroups of index <= 2 of (2 wr S4) x 2^2 are isomorphic to q?
@@ -20,7 +21,7 @@ end;
 FINGER := function( G ) return [ Size( Centre( G ) ), Size( DerivedSubgroup( G ) ), Collected( List( ConjugacyClasses( G ), c -> [ Order( Representative( c ) ), Size( c ) ] ) ), AbelianInvariants( G ) ]; end;
 for j in JOBS do
     S := PcGroupCode( j[3], 3^9 );
-    Read( Concatenation( "/home/user/fusionsystems/order39/data/systems/", j[2], ".g" ) );
+    Read( Concatenation( FS_Repo( "order39/data/systems/" ), j[2], ".g" ) );
     ns := fail;
     if TT then
         NN := Filtered( NormalSubgroups( S ), N -> Size( N ) = 81 );

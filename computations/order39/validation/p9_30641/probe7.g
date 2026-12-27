@@ -6,7 +6,7 @@
 # RepresentativeAction( W, N_K(T), Z )) and stops after the bound of the first Borel subgroup it meets (Borel 7).
 #   run (in order39): gap -q -b -o 4g validation/p9_30641/probe7.g > validation/p9_30641/probe7.out
 SetPrintFormattingStatus( "*stdout*", false );
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage2.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage2.g" ) );
 Read( FS39_Path( "validation/q425_trivial_borel/hypbound.g" ) );
 Read( FS39_Path( "validation/q425_trivial_borel/hypbound2.g" ) );
 SetInfoLevel( InfoFusionSystems, 2 );

@@ -29,6 +29,7 @@
 ##   (R3) no nontrivial subgroup W of S which is "visibly characteristic" in S
 ##        and in every candidate E (so W is normal in F, W <= O_3(F)).
 ##
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
 LoadPackage( "FusionSystems", false );
 LoadPackage( "sglppow", false );
 
@@ -222,7 +223,7 @@ FS38_A6ExtraRows := [];
 FS38_AddA6Extra := function( n )
     local f, rows, r, row, F;
     if IsBound( FS38_NO_A6_EXTRA ) and FS38_NO_A6_EXTRA = true then return; fi;
-    f := "/home/user/FusionSystems/order38/data/gl56_a6_extra.g";
+    f := FS_Repo( "order38/data/gl56_a6_extra.g" );
     if not IsExistingFile( f ) then Error( "FS38_AddA6Extra: ", f, " is missing" ); fi;
     if not IsBound( GLA6_EXTRA ) then Read( f ); fi;
     F := GF( 3 );
@@ -240,10 +241,10 @@ end;
 
 for n in [ 2 .. 6 ] do
     if n <= 4 then
-        f := Concatenation( "/home/user/FusionSystems/order38/data/gl", String( n ), "_table.g" );
+        f := Concatenation( FS_Repo( "order38/data/gl" ), String( n ), "_table.g" );
     else
         # for n = 5, 6 only the type T = 3^2 is tabulated (gl5direct.g, gl6direct.g)
-        f := Concatenation( "/home/user/FusionSystems/order38/data/gl", String( n ), "_3x3_table.g" );
+        f := Concatenation( FS_Repo( "order38/data/gl" ), String( n ), "_3x3_table.g" );
     fi;
     if IsExistingFile( f ) then
         Read( f );
@@ -263,7 +264,7 @@ for n in [ 2 .. 6 ] do
         fi;
     fi;
     # the t-closure tables for cyclic T of order 3 (gl_c3_tables.g), n >= 5
-    f := Concatenation( "/home/user/FusionSystems/order38/data/gl", String( n ), "_c3_table.g" );
+    f := Concatenation( FS_Repo( "order38/data/gl" ), String( n ), "_c3_table.g" );
     if n >= 5 and IsExistingFile( f ) then
         Read( f );
         if not IsBound( FS38_GLTables[n] ) then
@@ -382,8 +383,8 @@ end;
 # the fingerprints of the groups of order 3^3..3^7 whose automorphism group
 # is not a 3-group (fingerprints.g); a candidate of such an order which is
 # not elementary abelian must have one of these fingerprints
-if IsExistingFile( "/home/user/FusionSystems/order38/data/fingerprints.g" ) then
-    Read( "/home/user/FusionSystems/order38/data/fingerprints.g" );
+if IsExistingFile( FS_Repo( "order38/data/fingerprints.g" ) ) then
+    Read( FS_Repo( "order38/data/fingerprints.g" ) );
     FS38_FingerprintSets := List( [ 1 .. 7 ], k -> fail );
     FS38_FingerprintSets1 := List( [ 1 .. 7 ], k -> fail );
     FS38_FingerprintSets2 := List( [ 1 .. 7 ], k -> fail );

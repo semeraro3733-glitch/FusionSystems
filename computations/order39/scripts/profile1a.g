@@ -8,7 +8,7 @@
 ##         (family rank 3, p-class 4; parents number 1 and 500 of the GRPS39
 ##          list; at most 40 descendants of each)
 ##
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage1a.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage1a.g" ) );
 LoadPackage( "anupq", false );
 Read( FS39_Path( "data/grps39_class_matrix.g" ) );
 

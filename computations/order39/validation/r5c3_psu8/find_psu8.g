@@ -3,7 +3,7 @@
 # over by tier 1, one per isomorphism class) are read one by one; for each group T with the invariants of S an
 # isomorphism test (ANUPQ IsIsomorphicPGroup) decides.  The p9 index of line i is i plus the offset of the unit in
 # units9s_manifest.txt.
-#   run: gap -q -b -o 3g -l ";$(pwd)/../gap" scripts/stage1a.g -c 'PORD := 2187; PID := <parent>;' \
+#   run: gap -q -b -o 3g -l ";$(pwd)/../../gap" scripts/stage1a.g -c 'PORD := 2187; PID := <parent>;' \
 #            validation/c3gen/stage9.g validation/r5c3_psu8/find_psu8.g
 if not IsBound( INFILE ) then INFILE := FS39_Path( Concatenation( "validation/c3gen/res9x_2187_", String( PID ), ".txt" ) ); fi;
 LoadPackage( "anupq", false );

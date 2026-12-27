@@ -28,7 +28,7 @@
 ##  (pairs: representatives of the orbits of N(T) on the generating pairs of T)
 ##
 LoadPackage( "FusionSystems", false );
-if not IsBound( FS76_ORDER ) then Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order76/scripts/common.g" ) ); fi;
+if not IsBound( FS76_ORDER ) then Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order76/scripts/common.g" ) ); fi;
 Read( Concatenation( FS76_REPO, "/order38/scripts/cyclic_closures.g" ) );
 CC.p := FS76_P;
 

@@ -14,7 +14,8 @@
 ##  closures of Out(P) are their complements over R (FS_LiftClosures).
 ##  Returns fail when these conditions do not hold.
 ##
-Read( "/home/user/FusionSystems/order38/scripts/cyclic_closures.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order38/scripts/cyclic_closures.g" ) );
 
 FS38_LayerClosures := function( S, P )
     local h, outd, Mbar, T, Tbar, tb, R, nat, Gbar, xb, Phi, nphi, V, pcgsV, n, W, Wbasis, k, comp, B, Binv,

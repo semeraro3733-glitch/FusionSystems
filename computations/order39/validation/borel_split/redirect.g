@@ -1,3 +1,4 @@
+# (Not needed any more: since the reorganisation of the repository in December 2026 the programs contain no absolute paths.  Kept as a record.)
 # redirect.g (15 December 2026, 00:20 UTC).  Read FIRST, before validation/borel_split/run_part.g (or
 # scripts/stage2.g), when the path /home/user/FusionSystems/ does not lead to the checkout GAP runs in (for example
 # a git worktree on a helper machine, where that path is another clone at another commit).

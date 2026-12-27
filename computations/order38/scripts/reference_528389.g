@@ -13,19 +13,20 @@
 ##  subgroup contains X or W, Aut_F(S) normalises X and W).
 ##  Output: logs/reference_528389.log
 ##
-Read( "/home/user/FusionSystems/order38/scripts/stage2.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order38/scripts/stage2.g" ) );
 
 FS38_Ref528389 := function()
     local out, Say, S, D, S1, S2, X, W, r, L, names, i, j, k, F, MX, MW, alpha, beta, trans, F1, F2, prod, hit, name, t,
           prods, A, H, sub, cand, Hs, hS, Inn, gensH, ess, auts, E, hE, AE, O3, a, Fsub, nonprod, outsize;
-    out := OutputTextFile( "/home/user/FusionSystems/order38/logs/reference_528389.log", false ); SetPrintFormattingStatus( out, false );
+    out := OutputTextFile( FS_Repo( "order38/logs/reference_528389.log" ), false ); SetPrintFormattingStatus( out, false );
     Say := function( arg ) CallFuncList( AppendTo, Concatenation( [ out ], arg ) ); end;
     S := SmallGroup( 6561, 528389 );
     D := DirectFactorsOfGroup( S );
     S1 := First( D, U -> IdGroup( U ) = [ 81, 8 ] ); S2 := First( D, U -> IdGroup( U ) = [ 81, 7 ] );
     Say( "S = S1 x S2, S1 = SmallGroup", IdGroup( S1 ), ", S2 = SmallGroup", IdGroup( S2 ), "\n" );
     t := Runtime();
-    r := FS38_Stage2( S, "SmallGroup(6561,528389)", "/home/user/FusionSystems/order38/logs/stage2_528389_ref.log", rec() );
+    r := FS38_Stage2( S, "SmallGroup(6561,528389)", FS_Repo( "order38/logs/stage2_528389_ref.log" ), rec() );
     L := r.systems;
     Say( Length( L ), " fusion systems on S (", Runtime() - t, " ms), incomplete = ", r.incomplete, "\n" );
     names := List( L, F -> [] );

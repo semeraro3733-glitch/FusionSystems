@@ -3,4 +3,4 @@
 # scripts/outdata_smaller.g; checks in validation/outdata_smaller2/).
 #   run (in order39): RUNG=validation/p3_stage2/run_class_s2.g MEM=10g TL=86400 sh validation/p3_stage2/queue2.sh LIST W
 FS39_OUTDATA_SMALLER2 := true;
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/validation/p3_stage2/run_class.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/validation/p3_stage2/run_class.g" ) );

@@ -14,7 +14,7 @@
 ##  usage (from order39): gap -q -b -o 6g -l ";<repo>/gap" scripts/e34_product_table.g > validation/e34/product_table.log
 ##  output: data/e34_gl2xgl4_table.g
 ##
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/common.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/common.g" ) );
 SizeScreen( [ 4096, 100 ] );
 F3 := GF( 3 );
 G1 := GL( 2, F3 ); G2 := GL( 4, F3 );

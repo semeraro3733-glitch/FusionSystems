@@ -9,7 +9,8 @@
 ##    FS38_StronglyClosedProducts( id[, first] )  ->  logs/strongly_closed_<id>.log
 ##  first: as the option of FS38_ProductAnalysis (factors forming A).
 ##
-Read( "/home/user/FusionSystems/order38/scripts/reference_products.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order38/scripts/reference_products.g" ) );
 FS38_StronglyClosedProducts := function( arg )
     local id, S, D, out, Say, r, i, sc, first;
     id := arg[1];
@@ -20,12 +21,12 @@ FS38_StronglyClosedProducts := function( arg )
         D := [ Filtered( D, x -> IdGroup( x ) in first ), Filtered( D, x -> not IdGroup( x ) in first ) ];
         D := List( D, l -> Subgroup( S, Concatenation( List( l, GeneratorsOfGroup ) ) ) );
     fi;
-    out := OutputTextFile( Concatenation( "/home/user/FusionSystems/order38/logs/strongly_closed_", String( id ), ".log" ), false );
+    out := OutputTextFile( Concatenation( FS_Repo( "order38/logs/strongly_closed_" ), String( id ), ".log" ), false );
     SetPrintFormattingStatus( out, false );
     Say := function( arg ) CallFuncList( AppendTo, Concatenation( [ out ], arg ) ); end;
     Say( "S = SmallGroup(6561,", id, ") = SmallGroup", IdGroup( D[1] ), " x SmallGroup", IdGroup( D[2] ), "\n" );
     r := FS38_Stage2( S, Concatenation( "SmallGroup(6561,", String( id ), ")" ),
-             Concatenation( "/home/user/FusionSystems/order38/logs/stage2_", String( id ), "_sc.log" ), rec() );
+             Concatenation( FS_Repo( "order38/logs/stage2_" ), String( id ), "_sc.log" ), rec() );
     Say( Length( r.systems ), " systems, incomplete = ", r.incomplete, "\n" );
     for i in [ 1 .. Length( r.systems ) ] do
         sc := FS38_StronglyClosedSubgroups( r.systems[i] );

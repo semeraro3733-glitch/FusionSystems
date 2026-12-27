@@ -17,6 +17,6 @@ if [ "$(sha256sum "$J" | cut -c1-16)" != "$SHA" ]; then echo "$(date -u +%T) fin
 if [ -e ${L}_ckpt.txt ] && ! cmp -s "$J" ${L}_ckpt.txt; then cp ${L}_ckpt.txt ${L}_ckpt.txt.bak.$(date -u +%Y%m%dT%H%M%S); fi
 cp "$J" ${L}_ckpt.txt
 echo "$(date -u +%T) final.sh: start $FAM.$ID from $J (MEM ${MEM:-8g}, EXTRA $EXTRA)" >> "$OUT"
-timeout ${TLIMIT:-172800} gap -q -b -o ${MEM:-8g} -l ";$PWD/../gap" validation/borel_split/run_part.g $EXTRA validation/borel_split/final.g \
+timeout ${TLIMIT:-172800} gap -q -b -o ${MEM:-8g} -l ";$PWD/../../gap" validation/borel_split/run_part.g $EXTRA validation/borel_split/final.g \
     -c "FS39_FinalRun( \"$FAM\", $ID, $CODE ); QUIT;" < /dev/null 2>&1 | python3 -I -u validation/borel_split/stamp.py "$OUT"
 echo "$(date -u +%T) final.sh: GAP ended; result log: $(cut -c1-200 ${L}_result.log 2>/dev/null)" >> "$OUT"

@@ -16,7 +16,7 @@
 ##
 ##  usage (from order39/): sh validation/lost15dec/run_redo1b.sh <fam>
 ##
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage1b2_batch.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage1b2_batch.g" ) );
 
 FS39_LostCodes := function( fam )
     local res, files, f, line, w, i;

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The tables of the groups of order 7^6 in addendum_v2 (the addendum to
 Parker--Semeraro, "Algorithms for fusion systems with applications to
-p-groups of small order"): order38/addendum_v2/tables76/*.tex, typeset as the
+p-groups of small order"): tables/*.tex, typeset as the
 tables of the groups of order 3^8 there (order38/scripts/addendum_v2_tables.py):
 
     \\begin{table}[H]
@@ -59,7 +59,7 @@ import ast, collections, os, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)                                   # order76
-OUT = os.path.join(os.path.dirname(ROOT), "order38", "addendum_v2", "tables76")
+OUT = os.path.join(ROOT, "tables")
 F7 = "\\fontsize{7}{8.5}\\selectfont"
 F68 = "\\fontsize{6.8}{8.1}\\selectfont"
 

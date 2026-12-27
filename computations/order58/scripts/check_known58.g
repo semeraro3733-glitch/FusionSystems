@@ -1,7 +1,7 @@
 #############################################################################
 ##
 ##  check_known58.g   The check of altest58.g (check_al58.g) on groups with known fusion systems.
-##  usage (in this directory):   gap -q -b -o 3g -l ";../../gap" -c 'WHAT := "5";' check_known58.g < /dev/null 2> ../validation/al_5.log
+##  usage (in this directory):   gap -q -b -o 3g -l ";../../../gap" -c 'WHAT := "5";' check_known58.g < /dev/null 2> ../validation/al_5.log
 ##  WHAT = "3", "4", "5", "6": the systems on the groups of order 5^3, .., 5^6 (../../order57/validation);  "7:<id>": the systems on SmallGroup( 5^7, id ) (../../order57/data/systems);
 ##         "b1", "bw": the systems on S_1 and S_w (../../families/order5_8);  "35", "44": products of two systems on groups of orders 5^3, 5^5 or 5^4, 5^4 (variable NUM: how many, chosen at random).
 ##  With WHICH58 := "1a" the general tests of Stage 1a are checked instead (check_1a58.g), with WHICH58 := "1b" Stage 1b with the rules of natural.g (check_1b58.g); with FAST58 := false without the faster functions of fast58.g.

@@ -15,7 +15,7 @@
 #   run (in order39; P2 = the path of the seed-2 systems file, systems_20223_seed2.g):
 #   gap -q -b -o 6g validation/p3_20223/compare_seed2.g -c 'FS39_CompareSeed2( "P2" ); QUIT;' < /dev/null > OUT
 SetPrintFormattingStatus( "*stdout*", false );
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage2.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage2.g" ) );
 SetInfoLevel( InfoFusionSystems, 0 );
 
 # the description without the names of the groups: "|Out_F(S)| = n (NAME)" becomes "|Out_F(S)| = n", every

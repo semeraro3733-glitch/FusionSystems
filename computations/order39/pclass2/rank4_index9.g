@@ -13,7 +13,7 @@
 ##
 ##  usage: gap -q -b -l ";<repo>/gap" pclass2/rank4_index9.g > pclass2/rank4_index9.txt
 ##
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage1a.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage1a.g" ) );
 SizeScreen( [ 4096, 100 ] );
 
 R9_Group := function()

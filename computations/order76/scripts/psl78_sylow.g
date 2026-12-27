@@ -11,6 +11,7 @@
 ##  of PSL_7(8); the number of S-classes of these subgroups V.
 ##  Output: ../data/psl78_sylow.txt
 ##
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
 F := GF(8); z := Z(8);
 n := 7;
 diag := function( l ) return DiagonalMat( l ); end;
@@ -23,7 +24,7 @@ Print( "|H| = 7^", Log( Size( H ), 7 ), "\n" );
 Zs := Group( z * IdentityMat( 7, F ) );
 hom := NaturalHomomorphismByNormalSubgroup( H, Zs );
 S := Image( hom );
-out := OutputTextFile( "/home/user/FusionSystems/order76/data/psl78_sylow.txt", false );
+out := OutputTextFile( FS_Repo( "order76/data/psl78_sylow.txt" ), false );
 SetPrintFormattingStatus( out, false );
 P := Image( IsomorphismPcGroup( S ) );
 AppendTo( out, "|S| = 7^", Log( Size( S ), 7 ), ", isomorphic to SmallGroup(7^6,794): ", IsomorphismGroups( P, SmallGroup( 7^6, 794 ) ) <> fail, "\n" );

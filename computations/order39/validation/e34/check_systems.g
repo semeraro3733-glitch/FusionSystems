@@ -13,7 +13,7 @@
 ##
 ##  usage (from order39): gap -q -b -o 4g -l ";<repo>/gap" validation/e34/check_systems.g > validation/e34/check_systems.txt
 ##
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage2.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage2.g" ) );
 SizeScreen( [ 4096, 100 ] );
 FS39_E34Detail := function( S, E )
     local N, ZE, D, gE, gN, triv, pcM, mats, T2, rows;

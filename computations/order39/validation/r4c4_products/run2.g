@@ -1,5 +1,6 @@
 # the five r4c5 groups with systems, UT_3(3) x M with M = SmallGroup(729, 95, 97, 98, 99, 100) (29 November 2026)
-Read( "/home/user/fusionsystems/order39/validation/r4c4_products/ident_products.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order39/validation/r4c4_products/ident_products.g" ) );
 FSP_Identify( "r4c5.23618", 6045486456788514310610563967027134808731250740000999916858194 );
 FSP_Identify( "r4c5.23620", 6045486456788514310610563967027134808731250740018592102902610 );
 FSP_Identify( "r4c5.23622", 6045486456788514310610563967027134808731250740036184288947026 );

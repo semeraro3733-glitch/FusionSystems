@@ -1,5 +1,5 @@
 # check of the formulas (1), (2), (3) of isotest.py in all 54 groups T(b1,b2,c), for all pairs of elements of a basis (bilinear maps) and for all 81 elements of W (cubes), and that
-# R has exponent 3 and [R,S] <= gamma_3(S);  usage: gap -q -b -o 3g -l ";../../gap" isotest_check.g < /dev/null > isotest_check.out
+# R has exponent 3 and [R,S] <= gamma_3(S);  usage: gap -q -b -o 3g -l ";../../../gap" isotest_check.g < /dev/null > isotest_check.out
 Read( "model.g" );
 par := function( n ) if n = "0" then return 0*om; fi; return om^Int( n{[ 2 .. Length( n ) ]} ); end;
 L := Filtered( List( SplitString( StringFile( "triples54.txt" ), "\n" ), l -> SplitString( l, " " ) ), l -> Length( l ) = 3 );

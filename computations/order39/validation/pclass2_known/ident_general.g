@@ -12,7 +12,8 @@
 ##  FSP_IdentifySplit.  The stored systems of S are matched against the products F1 x F2 and these diagonals.
 ##  Used for the groups of 3-class 2 with systems (known.5 = 3^{1+2}_+ x UT_3(9), known.6 = (3^{1+2}_+)^3).
 ##
-Read( "/home/user/fusionsystems/order39/validation/r4c4_products/ident_products.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order39/validation/r4c4_products/ident_products.g" ) );
 
 # a key from a description line that keeps only numbers: |Out_F(S)| and, for every class of essential subgroups, its
 # type (the text before "["), the number of S-classes, N:E and the order of Out_F(E).  The structure names in the lines
@@ -86,7 +87,7 @@ FSP_IdentifyGeneral := function( label, code, id1 )
           P, ks, d1, d2, x0, y0, autS, ess, auts, e, D, matched, built, ndiag, nprod, perm1, perm2, Gam2, Ms, mi, M,
           passes, pass, tc, rr;
     S := PcGroupCode( code, 3^9 );
-    Read( Concatenation( "/home/user/fusionsystems/order39/data/systems/", label, ".g" ) );
+    Read( Concatenation( FS_Repo( "order39/data/systems/" ), label, ".g" ) );
     stored := List( FS39_SYSTEMS, r -> FS39_SystemFromData( S, r.data ) );
     Print( label, ": ", Length( stored ), " stored systems\n" );
     # the keys of the stored systems from their stored descriptions (FS38_DescLine( FS38_Describe( F ) ) of Stage 2)

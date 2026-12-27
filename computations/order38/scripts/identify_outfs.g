@@ -13,7 +13,8 @@
 ##      G = Alt(18) and G = (Sym(9) wr C_2) meet Alt(18).
 ##  Output: ../data/automisers/identify_outfs.txt
 ##
-Read( "/home/user/FusionSystems/order38/scripts/stage2.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order38/scripts/stage2.g" ) );
 
 FS38_DescCache := rec();
 FS38_SameDescription := function( G )
@@ -36,7 +37,7 @@ end;
 
 FS38_RunOutFS := function()
     local out, Say, id, S, r, F, k, M, sd, G, O;
-    out := OutputTextFile( "/home/user/FusionSystems/order38/data/automisers/identify_outfs.txt", false );
+    out := OutputTextFile( FS_Repo( "order38/data/automisers/identify_outfs.txt" ), false );
     SetPrintFormattingStatus( out, false );
     Say := function( arg ) CallFuncList( AppendTo, Concatenation( [ out ], arg ) ); end;
     # (2) first (quick)
@@ -51,7 +52,7 @@ FS38_RunOutFS := function()
     # (1)
     for id in [ 704128, 704148, 704154 ] do
         S := SmallGroup( 6561, id );
-        r := FS38_Stage2( S, String( id ), Concatenation( "/home/user/FusionSystems/order38/logs/identify_outfs_", String( id ), "_stage2.log" ), rec() );
+        r := FS38_Stage2( S, String( id ), Concatenation( FS_Repo( "order38/logs/identify_outfs_" ), String( id ), "_stage2.log" ), rec() );
         k := 0;
         for F in r.systems do
             k := k + 1;

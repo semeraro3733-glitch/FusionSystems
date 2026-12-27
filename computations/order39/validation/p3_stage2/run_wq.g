@@ -8,7 +8,7 @@
 # a working file of the loop which holds only the groups of its current step).  validation/p3_stage2/queue.sh runs it.
 #   run (in order39): gap -q -b -o 6g -l ";<gap root>" validation/p3_stage2/run_wq.g -c 'FS39_P3Resume( ID, CODE ); QUIT;'
 SetPrintFormattingStatus( "*stdout*", false );
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage2.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage2.g" ) );
 Read( FS39_Path( "scripts/stage2_wq.g" ) );
 SetInfoLevel( InfoFusionSystems, 1 );
 

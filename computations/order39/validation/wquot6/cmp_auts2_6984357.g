@@ -29,7 +29,7 @@ end;
 CMP_Run := function( )
     local A, B, T, U, b, da, db, s, e, ea, eb, gens, E, ha, hb, Ga, Gb, same;
     A := CMP_Read( "/home/user/fsw6b/order39/logs/stage2_r4c4.6984357_ckpt.txt" );
-    B := CMP_Read( "/tmp/claude-0/s/489159596238/scratchpad/derived/r4c4.6984357_union_ckpt.txt" );
+    B := CMP_Read( "/tmp/scratch/derived/r4c4.6984357_union_ckpt.txt" );
     T := rec( systems := 0, autSdiffer := 0, essentials := 0, gensdiffer := 0, identical := 0, pairs := 0,
               notauts := 0, samegroup := 0, othergroup := 0 );
     for b in [ "52", "57", "67" ] do

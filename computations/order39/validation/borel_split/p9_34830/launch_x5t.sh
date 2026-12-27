@@ -16,7 +16,7 @@ x5t2) L="131, 145" ;;
 esac
 D=validation/borel_split/p9_34830
 echo "$(date -u +%T) launch_x5t.sh $1: start, Borel subgroups [ $L ]" >> $D/run_$1.out
-timeout 172800 gap -q -b -o 8g -l ";$PWD/../gap" validation/borel_split/run_part.g \
+timeout 172800 gap -q -b -o 8g -l ";$PWD/../../gap" validation/borel_split/run_part.g \
     -c "FS39_PartRun( \"p9\", 34830, 1023136918170060573362489605573080515329, [ $L ], \"$1\", \"$D\" ); QUIT;" \
     < /dev/null 2>&1 | python3 -I -u validation/borel_split/stamp.py $D/run_$1.out
 echo "$(date -u +%T) launch_x5t.sh $1: GAP ended" >> $D/run_$1.out

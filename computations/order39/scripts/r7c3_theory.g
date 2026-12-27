@@ -26,7 +26,7 @@
 ##  case where A is essential (r7c3.7).
 ##
 ##  usage (in order39/):
-##    gap -q -b -o 3g -l ";../gap" scripts/stage2.g scripts/r7c3_theory.g \
+##    gap -q -b -o 3g -l ";../../gap" scripts/stage2.g scripts/r7c3_theory.g \
 ##        -c 'FS39_R7C3Theory( "logs/r7c3_theory.txt" ); QUIT;'
 ##
 ##  (From 19 November 2026.)

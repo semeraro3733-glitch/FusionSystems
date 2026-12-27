@@ -25,18 +25,18 @@ fails if the matching is not perfect.
     python3 -I scripts/paper_tables.py
 writes paper/tables/summary.tex and paper/tables/sys_*.tex;
     python3 -I scripts/paper_tables.py --addendum
-writes the tables of the addendum (addendum/tables).
+writes the tables of the first version of the addendum (tables/addendum).
 """
 import os, re, sys, collections, itertools
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-# --addendum: the tables of the addendum to [PS] (addendum/tables): the same
+# --addendum: the tables of the addendum to [PS] (tables/addendum): the same
 # tables of systems, a summary table without the columns on the computation,
 # and the systems on 704148, 704154 named after Gautam
 ADDENDUM = "--addendum" in sys.argv
-OUT = os.path.join(ROOT, "addendum" if ADDENDUM else "paper", "tables")
+OUT = os.path.join(ROOT, "tables", "addendum" if ADDENDUM else "paper")
 # the tables of record (a18_systems.tex, psp49_systems.tex)
-RECORD = os.path.join(ROOT, "paper", "tables")
+RECORD = os.path.join(ROOT, "tables", "paper")
 
 # ---------------------------------------------------------------- group names
 # canonical factor names used in multisets; printed in Atlas style (n for C_n)

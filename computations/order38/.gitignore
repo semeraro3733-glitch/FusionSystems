@@ -1,1 +1,13 @@
-data/stage1a_run2_gl5bug/
+/data/stage1a/part_*.txt
+/data/stage1a/progress_*.txt
+/logs/*.log
+/logs/*.out
+/data/stage1a/pid_*.txt
+/data/invalid_run1/
+/logs/invalid_run1/
+/data/stage1a_run2_gl5bug/
+/logs/*.run
+/data/stage2_fix_*.txt
+/logs/stage2fix/
+/data/stage2_skip.txt
+/logs/*_ckpt.txt

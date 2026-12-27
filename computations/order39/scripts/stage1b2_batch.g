@@ -40,7 +40,7 @@
 ##  usage: gap -q -b -o 4g -l ";<repo>/gap" scripts/stage1b2_batch.g \
 ##             -c 'SetInfoLevel( InfoFusionSystems, 1 ); FS39_RunStage1b2Batch( 3, 3, [ 5236, 5237 ], "<part file>" ); QUIT;'
 ##
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage1b.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage1b.g" ) );
 Read( FS39_Path( "scripts/stage2_batch.g" ) );
 # the three shortcuts of Stage 1a with the same outcome (as in scripts/stage1a.g) for the candidates of
 # Stage 1a computed here: the radical test by chains, the centralizer test only for elementary abelian

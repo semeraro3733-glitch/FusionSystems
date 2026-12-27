@@ -11,7 +11,7 @@ L=logs/stage2_$FAM.$ID
 OUT=validation/wquot6/run_$FAM.$ID.out
 if [ -s ${L}_result.log ]; then echo "$(date -u +%T) run_whole.sh: ${L}_result.log exists, nothing done" >> "$OUT"; exit 1; fi
 echo "$(date -u +%T) run_whole.sh: start $FAM.$ID (MEM ${MEM:-4g}, EXTRA $EXTRA)" >> "$OUT"
-timeout ${TLIMIT:-172800} gap -q -b -o ${MEM:-4g} -l ";$PWD/../gap" validation/borel_split/run_part.g scripts/small_complements.g \
+timeout ${TLIMIT:-172800} gap -q -b -o ${MEM:-4g} -l ";$PWD/../../gap" validation/borel_split/run_part.g scripts/small_complements.g \
     validation/q425_trivial_borel/wquot6.g $EXTRA validation/borel_split/final.g \
     -c "FS39_FinalRun( \"$FAM\", $ID, $CODE ); Print( \"#WQ6 \", FS39_WQ6_STATS, \"\\n\" ); QUIT;" \
     < /dev/null 2>&1 | python3 -I -u validation/borel_split/stamp.py "$OUT"

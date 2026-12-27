@@ -14,7 +14,7 @@
 # Run from order39/:  gap -q -b -o 5g validation/p9_29515/dual3.g > validation/p9_29515/dual3.out
 SetPrintFormattingStatus( "*stdout*", false );
 FS39_C9E5CacheDir := fail;
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage2.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage2.g" ) );
 FS39_USE_C9E5 := true;
 FS39_C9E5CacheDir := fail;
 SetInfoLevel( InfoFusionSystems, 2 );

@@ -2,7 +2,7 @@
 ##
 ##  run_stage2_58.g   Stage 2 (enumeration of all saturated systems F with O_5(F) = 1 and O^5(F) = F, method of Parker and Semeraro) for the survivors of Stage 1b.
 ##  usage (in this directory):
-##    gap -q -b -o 4g -l ";../../gap" -c 'ID := "7.664.10100"; DIR := "../data/stage2";' run_stage2_58.g < /dev/null
+##    gap -q -b -o 4g -l ";../../../gap" -c 'ID := "7.664.10100"; DIR := "../data/stage2";' run_stage2_58.g < /dev/null
 ##  ID: an id for S58_GroupOfId (stage1a58.g).  DIR: the directory for the results (DIR/logs and DIR/data/systems must exist); see FS58_RunStage2 in stage2_58.g.
 ##  A run that was interrupted continues from its checkpoint.
 ##

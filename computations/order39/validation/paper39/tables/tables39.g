@@ -6,8 +6,9 @@
 # with the most S-classes first). A column of the table is then an S-class of subgroups of S.
 #
 # T39_Run( label, code, which, out ): which = the numbers of the systems, or fail for all.
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
 SizeScreen( [ 4096, 24 ] );
-Read( "/home/user/fusionsystems/order39/scripts/stage2.g" );
+Read( FS_Repo( "order39/scripts/stage2.g" ) );
 
 T39_Type := function( P )
     if IsAbelian( P ) then return Concatenation( "ab ", String( AbelianInvariants( P ) ) ); fi;
@@ -24,7 +25,7 @@ T39_Run := function( label, code, which, out )
     Out := function( arg ) CallFuncList( AppendTo, Concatenation( [ out ], arg ) ); end;
     PrintTo( out, "" );
     S := PcGroupCode( code, 3^9 );
-    Read( Concatenation( "/home/user/fusionsystems/order39/data/systems/", label, ".g" ) );
+    Read( Concatenation( FS_Repo( "order39/data/systems/" ), label, ".g" ) );
     if which = fail then which := [ 1 .. Length( FS39_SYSTEMS ) ]; fi;
     reg := FS_ClassRegistry( S );
     systems := [];

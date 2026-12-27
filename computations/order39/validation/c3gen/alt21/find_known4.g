@@ -4,7 +4,7 @@
 # as one of its groups.  Its fusion systems were computed on their own (`known.4`: validation/known4_a6 for the
 # automizers of the elementary abelian subgroup of order 3^7, validation/known4_rev for Stage 2 with two workers:
 # 72 systems), so that p9 index gets the Stage 2 result of known.4 instead of a second run of about 11 hours.
-#   run: gap -q -b -o 3g -l ";$(pwd)/../gap" scripts/stage1a.g -c 'PORD := 2187; PID := 9107;' \
+#   run: gap -q -b -o 3g -l ";$(pwd)/../../gap" scripts/stage1a.g -c 'PORD := 2187; PID := 9107;' \
 #            validation/c3gen/stage9.g validation/c3gen/alt21/find_known4.g
 # (stage9.g reads setup9.g: Qs, m, one, MakeS9, built as for the units.)  INFILE (default the residual of 2187#9107)
 # is read line by line.  For each group T whose invariants are those of known.4, the direct factors decide: if

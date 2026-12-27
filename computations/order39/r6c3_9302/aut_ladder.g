@@ -36,8 +36,9 @@
 ##
 ##  usage: gap -q -b -o 4g -l ";<repo>/gap" r6c3_9302/aut_ladder.g -c 'QL_Run( [ 142, 145 ], "out.txt" ); QUIT;'
 ##
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
 LoadPackage( "anupq" ); LoadPackage( "autpgrp" ); LoadPackage( "FusionSystems" );
-QL_DIR := "/home/user/fusionsystems/order39/r6c3_9302/";
+QL_DIR := FS_Repo( "order39/r6c3_9302/" );
 QL_F := GF( 3 );
 Read( Concatenation( QL_DIR, "q9302_basis.g" ) );
 QL_Q := SmallGroup( 2187, 9302 );

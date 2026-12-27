@@ -2,9 +2,9 @@
 # family name for FS39_Group), the elementary abelian Stage 1a candidates E of rank 5 or 6 with N_S(E)/E = 3^2
 # and the row of the GL_n(3) table of their T = Aut_S(E).  Rows that grew by the A6 correction (14 Dec 2026):
 # GL_5: 3, 4; GL_6: 5, 7, 8, 9, 10.  Prints "#R family index [ n, row, affected ] ..." per group.
-#   run: gap -q -b -o 4g -l ";/home/user/fusionsystems/order39/../gap" -c 'JOBS := [...];' validation/gl_a6/probe.g
+#   run: gap -q -b -o 4g -l ";<repository>/gap" -c 'JOBS := [...];' validation/gl_a6/probe.g
 SetPrintFormattingStatus( "*stdout*", false );
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage2.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage2.g" ) );
 AFF := [ , , , , [ 3, 4 ], [ 5, 7, 8, 9, 10 ] ];
 ProbeRow := function( S, E )
     local n, N, Tmat, k, r;

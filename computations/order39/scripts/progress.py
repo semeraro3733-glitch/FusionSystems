@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The progress table of the second campaign (README.md, between <!-- progress:begin --> and
+"""The progress table of the second campaign (PROGRESS_LOG.md, between <!-- progress:begin --> and
 <!-- progress:end -->), from the logs and data files.
 
 For each family of scripts/campaign3_queue.txt: the number of groups (GRPS39 metadata), the number
@@ -549,7 +549,7 @@ def main():
                       ngr, nex, niso, ns1b, d2, ('systems on ' + ', '.join(withsys)) if sy else 'no systems'))
     text = '\n'.join(out)
     if '--update-readme' in sys.argv:
-        p = os.path.join(d, 'README.md')
+        p = os.path.join(d, 'PROGRESS_LOG.md')
         s = open(p).read()
         a = '<!-- progress:begin -->'; b = '<!-- progress:end -->'
         i = s.index(a) + len(a); j = s.index(b)

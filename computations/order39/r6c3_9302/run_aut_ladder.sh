@@ -23,7 +23,7 @@ k=1
 for start in $(seq 1 "$PER" "$N"); do
   IDS=$(echo "$TODO" | sed -n "${start},$((start + PER - 1))p" | paste -sd, -)
   PART="$DIR/data/aut/q9302_part$k.txt"
-  ( cd "$DIR" && gap -q -b -o $MEM -l ";$DIR/../gap" r6c3_9302/aut_ladder.g \
+  ( cd "$DIR" && gap -q -b -o $MEM -l ";$DIR/../../gap" r6c3_9302/aut_ladder.g \
       -c 'QL_Run( [ '"$IDS"' ], "'"$PART"'" ); QUIT;' > "$DIR/logs/aut_ladder_q9302_part$k.run" 2>&1 < /dev/null ) &
   k=$((k + 1))
 done

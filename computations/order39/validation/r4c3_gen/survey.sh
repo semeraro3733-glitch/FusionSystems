@@ -7,7 +7,7 @@
 ATT=$1; LISTF=$2; OUTF=$3; TO=$4; U1A=$5; CURF="$OUTF.cur"
 DIR=$(cd "$(dirname "$0")/../.." && pwd); cd "$DIR"
 while ! grep -q '^END' "$OUTF" 2>/dev/null; do
-  nice -n 5 gap -q -b -o 3g -l ";$DIR/../gap" scripts/unit1a.g -c "ATT := $ATT; LISTF := \"$LISTF\"; OUTF := \"$OUTF\"; CURF := \"$CURF\"; UNIT1A := \"$U1A\";" "$DIR/validation/r4c3_gen/survey.g" < /dev/null > "$OUTF.log" 2>&1 &
+  nice -n 5 gap -q -b -o 3g -l ";$DIR/../../gap" scripts/unit1a.g -c "ATT := $ATT; LISTF := \"$LISTF\"; OUTF := \"$OUTF\"; CURF := \"$CURF\"; UNIT1A := \"$U1A\";" "$DIR/validation/r4c3_gen/survey.g" < /dev/null > "$OUTF.log" 2>&1 &
   pid=$!
   last=$(wc -l < "$OUTF" 2>/dev/null || echo 0); idle=0
   while kill -0 $pid 2>/dev/null; do

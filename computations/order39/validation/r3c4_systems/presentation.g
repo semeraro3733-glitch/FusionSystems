@@ -2,9 +2,10 @@
 # (descendant 10) for comparison (1 December 2026).  The group is PcGroupCode( code, 3^9 ) with the code of
 # work/recompute/r3c4.124374_codes.txt; it is checked again against a fresh generation of the descendants of
 # SmallGroup(2187,1286) with anupq.  Output: presentation.out (GAP and Magma syntax).
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
 SetPrintFormattingStatus( "*stdout*", false );
 LoadPackage( "anupq", false );
-OUT := "/home/user/fusionsystems/order39/validation/r3c4_systems/presentation.out";
+OUT := FS_Repo( "order39/validation/r3c4_systems/presentation.out" );
 STREAM := OutputTextFile( OUT, false );
 SetPrintFormattingStatus( STREAM, false );
 Out := function( arg ) CallFuncList( AppendTo, Concatenation( [ STREAM ], arg ) ); end;

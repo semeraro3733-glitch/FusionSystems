@@ -28,7 +28,7 @@
 ##        and in every candidate E (so W is normal in F, W <= O_p(F)).
 ##
 LoadPackage( "FusionSystems", false );
-if not IsBound( FS76_ORDER ) then Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order76/scripts/common.g" ) ); fi;
+if not IsBound( FS76_ORDER ) then Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order76/scripts/common.g" ) ); fi;
 
 # characteristic subgroups of a p-group X built from standard ones, closed
 # once under intersections and products

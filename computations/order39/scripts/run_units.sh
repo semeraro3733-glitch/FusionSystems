@@ -46,7 +46,7 @@ run_unit() {
     # would make the first poll below see an old generation and stop the new process: removed first (the
     # GAP process writes it again; 7 December 2026, observed by helper A)
     rm -f "$CUR"
-    gap -q -b -o "$MEM" -l ";$DIR/../gap" "$DIR/scripts/unit1a.g" \
+    gap -q -b -o "$MEM" -l ";$DIR/../../gap" "$DIR/scripts/unit1a.g" \
         -c 'FS39_UnitCurFile := "'"$CUR"'"; FS39_GenAttempt := '"$gtries"'; FS39_RunUnit( '"$R"', '"$C"', '"$gsegs"', "'"$TMP"'", "'"$CODES"'" ); QUIT;' \
         >> "$WORK/u$j.run" 2>&1 < /dev/null &
     pid=$!

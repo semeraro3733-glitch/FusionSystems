@@ -25,7 +25,7 @@ worker() {
     h=$(sha256sum < "$IN" | cut -c1-64); want=$(awk -F';' -v i="$i" '$1 == i { print $5 }' "$UD/manifest.txt")
     if [ "$h" != "$want" ]; then echo "u$i: input does not match units$PID/manifest.txt $(date -u)" >> "$LOG"; continue; fi
     cd "$DIR"
-    gap -q -b -o 3g -l ";$DIR/../gap" "$DIR/scripts/stage1a.g" "$V/unit39.g" \
+    gap -q -b -o 3g -l ";$DIR/../../gap" "$DIR/scripts/stage1a.g" "$V/unit39.g" \
         -c 'FS39_Run39Unit( '"$PID"', "'"$IN"'", "'"$WORK/u$i.txt"'", "'"$WORK/u${i}_codes.txt"'" ); QUIT;' \
         >> "$WORK/u$i.run" 2>&1 < /dev/null
     if grep -q "^Error" "$WORK/u$i.run"; then echo "u$i: GAP error, see $WORK/u$i.run $(date -u)" >> "$LOG"; continue; fi

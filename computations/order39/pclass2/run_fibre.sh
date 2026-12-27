@@ -28,7 +28,7 @@ worker() {
       if [ -f "$L/pid" ] && ! kill -0 "$(cat "$L/pid")" 2>/dev/null; then rm -rf "$L"; fi
       if mkdir "$L" 2>/dev/null; then
         out="$DIR/pclass2/fibre/n2_$a.txt"; grp="$DIR/pclass2/fibre/n2_${a}_groups.txt"
-        gap -q -b -o 3g -l ";$DIR/../gap" "$DIR/pclass2/fibre.g" \
+        gap -q -b -o 3g -l ";$DIR/../../gap" "$DIR/pclass2/fibre.g" \
             -c 'FB_Run( 2, "'"$out"'", "'"$grp"'", [ '"$a"', '"$b"' ] ); QUIT;' > "$DIR/pclass2/fibre/n2_$a.run" 2>&1 < /dev/null &
         echo $! > "$L/pid"
         wait $!

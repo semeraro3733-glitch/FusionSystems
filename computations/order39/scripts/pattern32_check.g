@@ -11,7 +11,7 @@
 ##
 ##  usage: gap -q -b -l ";<repo>/gap" scripts/pattern32_check.g > validation/pattern32_check.txt
 ##
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/common.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/common.g" ) );
 Read( FS39_Path( "scripts/pattern32.g" ) );
 SizeScreen( [ 4096, 100 ] );
 

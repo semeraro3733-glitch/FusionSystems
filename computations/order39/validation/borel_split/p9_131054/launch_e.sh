@@ -21,7 +21,7 @@ if [ "$(sha256sum < $C | cut -c1-64)" != "$(cut -c1-64 validation/p9_131054_e7/c
     echo "$(date -u +%T) launch_e.sh $1: the cache $C does not match cands_cache.sha" >> $D/run_$1.out; exit 1
 fi
 echo "$(date -u +%T) launch_e.sh $1: start, Borel subgroups $L, -o $M, cache sha256 $(cut -c1-16 validation/p9_131054_e7/cands_cache.sha)" >> $D/run_$1.out
-timeout 604800 gap -q -b -o $M -l ";$PWD/../gap" validation/borel_split/run_part.g $D/e7hook.g \
+timeout 604800 gap -q -b -o $M -l ";$PWD/../../gap" validation/borel_split/run_part.g $D/e7hook.g \
     -c "FS39_PartRun( \"p9\", 131054, 51980740647770179884340358332023552, $L, \"$1\", \"$D\" ); QUIT;" \
     < /dev/null 2>&1 | python3 -I -u validation/borel_split/stamp.py $D/run_$1.out
 echo "$(date -u +%T) launch_e.sh $1: GAP ended" >> $D/run_$1.out

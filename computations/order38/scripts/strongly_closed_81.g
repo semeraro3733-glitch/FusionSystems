@@ -8,15 +8,16 @@
 ##  for each system the list of [ |N|, N abelian, IdGroup(N) ].
 ##  Output: ../data/strongly_closed_81.txt
 ##
-Read( "/home/user/FusionSystems/order38/scripts/reference_products.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order38/scripts/reference_products.g" ) );
 FS38_StronglyClosed81 := function()
     local out, Say, id, S, r, i, sc;
-    out := OutputTextFile( "/home/user/FusionSystems/order38/data/strongly_closed_81.txt", false );
+    out := OutputTextFile( FS_Repo( "order38/data/strongly_closed_81.txt" ), false );
     SetPrintFormattingStatus( out, false );
     Say := function( arg ) CallFuncList( AppendTo, Concatenation( [ out ], arg ) ); end;
     for id in [ 8, 9 ] do
         S := SmallGroup( 81, id );
-        r := FS38_Stage2( S, Concatenation( "81_", String( id ) ), Concatenation( "/home/user/FusionSystems/order38/logs/stage2_81_", String( id ), "_sc.log" ), rec() );
+        r := FS38_Stage2( S, Concatenation( "81_", String( id ) ), Concatenation( FS_Repo( "order38/logs/stage2_81_" ), String( id ), "_sc.log" ), rec() );
         Say( "81,", id, ": ", Length( r.systems ), " systems, incomplete = ", r.incomplete, ", |Z(S)| = ", Size( Center( S ) ), ", rank ", Maximum( List( Filtered( List( ConjugacyClassesSubgroups( S ), Representative ), IsElementaryAbelian ), H -> Length( Factors( Size( H ) ) ) ) ), "\n" );
         for i in [ 1 .. Length( r.systems ) ] do
             sc := FS38_StronglyClosedSubgroups( r.systems[i] );

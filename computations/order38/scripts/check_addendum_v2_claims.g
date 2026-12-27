@@ -12,11 +12,12 @@
 ##  (3) 1396034, 1396035, 1396036 are 3^4 x SmallGroup(81,7), (81,8), (81,9).
 ##  Output: ../data/check_addendum_v2_claims.txt
 ##
-Read( "/home/user/FusionSystems/order38/scripts/stage2.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order38/scripts/stage2.g" ) );
 
 FS38_CheckClaims := function()
     local out, Say, id, S, Ns, T, splits, ea6, r, F, E, N, D, ids, M;
-    out := OutputTextFile( "/home/user/FusionSystems/order38/data/check_addendum_v2_claims.txt", false );
+    out := OutputTextFile( FS_Repo( "order38/data/check_addendum_v2_claims.txt" ), false );
     SetPrintFormattingStatus( out, false );
     Say := function( arg ) CallFuncList( AppendTo, Concatenation( [ out ], arg ) ); end;
     for id in [ 704128, 704148, 704154 ] do
@@ -31,7 +32,7 @@ FS38_CheckClaims := function()
                        H -> Size( H ) = 729 and IsElementaryAbelian( H ) );
         Say( id, ": elementary abelian subgroup of order 3^6: ", ea6, "\n" );
         if id <> 704128 then
-            r := FS38_Stage2( S, String( id ), Concatenation( "/home/user/FusionSystems/order38/logs/stage2_", String( id ), "_claims.log" ), rec() );
+            r := FS38_Stage2( S, String( id ), Concatenation( FS_Repo( "order38/logs/stage2_" ), String( id ), "_claims.log" ), rec() );
             for F in r.systems do
                 E := F!.ess[1];
                 N := Normalizer( S, E );

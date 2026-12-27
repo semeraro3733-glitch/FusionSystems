@@ -353,7 +353,7 @@ Total: 136 systems on 6 groups.
 
 From the Stage 2 logs (`logs/stage2_<label>_result.log`).  The label p9.<i> or p3.<i> is the index of the group
 among those left by the reductions of these families; `data/groups/r4c3r5c3_S.txt` gives the names S_i of
-Section 3^9.r4c3r5c3 of the addendum.
+archive/writing/addendum_v2/order39.tex (the 25 groups S_3, ..., S_24, S_28, S_29 and S_30 are now called S(a,b,c)).
 
 ### S_1 = p9.118925: 72 systems
 

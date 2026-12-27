@@ -9,7 +9,9 @@ def desc(o, i):
     l = [int(x) for x in m.group(1).split(",")]
     assert l[0] == len(l) - 1, (o, i, l[0], len(l))
     return l[1:]
-G = "/home/user/fusionsystems/order39/data/groups"
+import os
+REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../../.."))  # the top directory of the repository
+G = os.path.join(REPO, "computations/order39/data/groups")
 codes = json.load(open(SP + "/tab39/codes.json"))["codes"]
 fam = { "r2c8": 17593, "r3c4": 88975118, "r3c5": 91756405, "r4c4": 340943249, "r4c5": 355792513, "r6c3": 5937761742 }
 want = { "r2c8": [3], "r3c5": [39817, 61011, 115488], "r3c4": [116444, 124374], "r4c4": [6980491, 6981759, 6984357],

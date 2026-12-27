@@ -3,8 +3,9 @@
 # A candidate essential subgroup E of order <= 3^7 which is not elementary
 # abelian must be isomorphic to one of them, so a candidate whose
 # fingerprint does not occur in the table is discarded.
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
 LoadPackage( "FusionSystems", false );
-Read( "/home/user/FusionSystems/order38/data/aut3table.g" );
+Read( FS_Repo( "order38/data/aut3table.g" ) );
 
 # For a group E of class 2 with |E/Z(E)| <= 3^4: the distribution of the
 # sizes of the conjugacy classes, |x^E| = |[x,E]| with [x,E] spanned by the

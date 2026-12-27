@@ -296,7 +296,7 @@ There are four such groups S with an automorphism of order 2; in all of them A =
 
 * 7.1287.10021: all elements of S \ A have order 25.  So there is no such system.
 * 7.1287.10000 and 7.1287.10010: the elements of order 5 in S \ A lie in one maximal subgroup.  So the trace N(a) = a a^x ... a^(x^4) is not trivial on A.  It is trivial on [A,S], has values in Z(S), and does not change if x is replaced by x^r; so al acts on Z(S) as b.  Then s = b and r^2 = 1, a contradiction.  So there is no such system.
-* 7.1287.10020: S is the Sylow 5-subgroup of PSL_5(q) with v_5(q-1) = 2, that is, S = A<x> with A = { v in Z^5 : sum of the coordinates divisible by 5 } / (25 Z^5 + Z(1,1,1,1,1)) and x the cyclic shift.  All elements of S \ A have order 5.  **There are 30 systems.**
+* 7.1287.10020: S is the group B(5,8;0,0,0,0) in the notation of Blackburn and of [GP], and the Sylow 5-subgroup of PSL_5(q) with v_5(q-1) = 2, that is, S = A<x> with A = { v in Z^5 : sum of the coordinates divisible by 5 } / (25 Z^5 + Z(1,1,1,1,1)) and x the cyclic shift.  All elements of S \ A have order 5.  **There are 30 systems.**
 
 *Proof for 7.1287.10020.*  A complement D of the Sylow 5-subgroup of Out(S) has order 16; it consists of the automorphisms (r,l), r, l in GF(5)*, which map x to x^r, permute the coordinates by i -> r i, and multiply A by the root of unity of order dividing 4 in Z/25 that is congruent to l.  Let H_i = <x w_1^i, Z(S)> and
 B_i = <x w_1^i, Z_2(S)> for i in GF(5); these are representatives of the S-classes.  (r,l) maps the class i to the class l i, and has s = l/r on Z(S), b = r l.  The automorphisms of S that centralize A and S/A permute the classes i as the translations.  Up to conjugation Out_F(S) = D_S <= D.
@@ -317,7 +317,7 @@ and of its extensions by field and graph automorphisms of order prime to 5.
 
 *The other 27 systems are exotic.*  Let F be the fusion system of a group G with O_{5'}(G) = 1.  As O_5(F) = 1 and Z(S) has order 5, F^*(G) = N is the only minimal normal subgroup of G, and S permutes its simple factors transitively.  Their number is a power of 5, and it is 1 because every subgroup of S has rank at most 4.
 T = S n N is strongly closed and not contained in A, because F has essential subgroups H_i or B_0 whose elements outside A are conjugate to elements of A.  So T = S, or T is a maximal subgroup of S of maximal class.  Simple groups with a non-abelian Sylow 5-subgroup of order 5^7 have the Sylow subgroup (C_5 wr C_5) x C_5
-(`../order38/addendum_v2`, Section on the order 5^7), so T = S.  By [OR, Table 4.2] N = PSL_5(q) or PSU_5(q), and A and all H_i are essential in F.
+(the addendum, `../../writing/addendum`, section on the order 5^7), so T = S.  By [OR, Table 4.2] N = PSL_5(q) or PSU_5(q), and A and all H_i are essential in F.
 
 **gamma_1(S) not abelian.**  Let O_5(F) = 1 and O^5(F) = F.  Then F is not N_F(gamma_1(S)), and by [GP, Theorem C] all essential subgroups are abelian pearls, F is simple and exotic, and Out_F(S) is cyclic of order 4 and a Hall 5'-subgroup of
 Out(S) (in case (ii) of the theorem O_5(F) = Z(S), and in case (iii) O^5(F) < F).
@@ -331,7 +331,7 @@ gamma_i(S)/gamma_{i+1}(S) as a^{i-1} b, and gamma_7(S) = Z(S).  So a^6 b = a^-1 
 So the groups to be considered are those with such an automorphism and with an element of order 5 outside gamma_1(S).  Conversely, every such group has systems with one class of pearls ([GP], remark before Corollary 1.3), and Stage 2 determines all of them.
 
 *Result.*  The lists of Section 6 contain 57 groups of maximal class (all groups of maximal class of order 5^8 with an automorphism of order 2), and all of them are left by the first test.  gamma_1(S) is abelian for four of them.  Among the other 53 groups only
-7.1287.10120 satisfies the criterion (`scripts/check_maxclass58.g`), and Stage 2 finds systems for this group only.  Here all five maximal subgroups other than gamma_1(S) contain a class of pearls, and every non-empty set of classes occurs: 7 systems up to
+7.1287.10120 satisfies the criterion (`scripts/check_maxclass58.g`), and Stage 2 finds systems for this group only.  It is the group B(5,8;0,1,0,0) in the notation of [GP] (`scripts/present_maxclass58.g`).  Here all five maximal subgroups other than gamma_1(S) contain a class of pearls, and every non-empty set of classes occurs: 7 systems up to
 isomorphism, one, two, two, one and one with 1, 2, 3, 4 and 5 classes.
 
 ## 9. The centre of S, and candidates of natural type
@@ -446,12 +446,160 @@ So if E is F-essential, R need not be considered in (ext) for E, and at most one
 one of them have the same size.  So W = Y + Z_0 where T has one block of size n on Y, and T, hence X, acts trivially on Z_0.  C_W(T) = <y> + Z_0.  The Tate cohomology group H^0(X,Y) = C_Y(X)/Tr_X(Y) is isomorphic to H^0(N,Y), because different conjugates of T intersect trivially.  The traces Tr_X and Tr_N on Y are 0, because they factor through the trace of T,
 which is (t-1)^{p-1} = 0 on Y.  So C_Y(X) = C_Y(N), and C_W(X) = C_W(N).  If N centralizes y, X centralizes y and C_W(T).  Otherwise C_Y(X) = 1, C_W(X) = Z_0, and an element of N of order prime to p that does not centralize y acts on C_W(T) as required.  N_A(Aut_S(E)) maps onto N by the Frattini argument.  []
 
-If e(E) = 0 or the assumptions of Lemma 16 and (ext) hold for all essential subgroups E, then the p'-group induced by Aut_F(S) on Omega_1(Z(S)) contains the automorphisms al of Lemma 16 for all E with D_E < Omega_1(Z(S)).  By Proposition 10 they have no common fixed points.  So Omega_1(Z(S)) is generated by the images of the groups <y> under Aut_F(S), and
-no proper Aut(S)-invariant subgroup of Omega_1(Z(S)) contains all these groups.  For example, y is in S', so there is no such system on a direct product with an abelian factor different from 1 (take X = Omega_1(Z(S)) n Phi(S)); the group (C_5 wr C_5) x C_5^2 of Section 11 shows that the condition n < p is necessary.  This contains Proposition p:abfactor of
-`../order38/addendum_v2/order57.tex`.
+**The rules (N3'), (N6) and (N7).**  (N3') contains (N3) and (N5) and is sharper; (N6) is the dual statement for S/Phi(S) in place of Omega_1(Z(S)).  They also cover the case |T| = p^2.  Let L(E) = O^{p'}(Out_F(E)).  An essential subgroup E is called *good* if T is a TI subgroup of L(E) (that is, T n T^g = 1 for all g in L(E) that do not
+normalize T), W = Omega_1(Z(E)) has no free direct summand as a module for T, and (ext) holds for E.  If |T| = p, T is always a TI subgroup, and the condition on W says that T has no Jordan block of size p.  If |T| = p^2, T is a TI subgroup in the cases that we need: L(E) is SL_2(p^2) or PSL_2(p^2) for the groups of order 5^8
+(Lemma 2 and Lemma 4) and of order 7^7 (see the remark below), and W has no free summand if its rank is less than p^2.  Put Y(E) = C_{[W,T]}(T), and let e(E) be the rank of Y(E).  If |T| = p, this is the number of the blocks of T of size at least 2 on W.  This also defines e(E) for those E for which only (ext) fails; e(E) = k in all other cases.
+
+**Lemma 16A.** Let L be a finite group with a Sylow p-subgroup T that is a TI subgroup, let N = N_L(T) = TH with a p'-group H, and let W be an elementary abelian p-group on which L acts such that W has no free direct summand as a T-module.  Then
+
+(a) C_W(N) = C_W(L);  (b) if L is generated by the conjugates of T, then [C_W(T),H] <= C_{[W,T]}(T).
+
+*Proof.* (a) Let w be in C_W(N).  The sum of the images gw over the cosets gN of N in L is in C_W(L).  If an element t <> 1 of T fixes gN, then t lies in the conjugate of N under g, whose only Sylow p-subgroup is the conjugate of T; so g is in N, because T is a TI subgroup.  Hence T has regular orbits on the cosets different from N.  The sum over such an orbit is
+Tr(gw), where Tr is the sum of all elements of T in the group ring.  If Tr(u) <> 0 for some u in W, then u generates a free submodule, because Tr generates the socle of the group ring, and this submodule is a direct summand, because the group ring is self-injective.  So Tr(gw) = 0, and the sum over all cosets is w.
+
+(b) W is a direct sum of indecomposable L-modules U, and none of them is projective, because a projective module is free for T.  As T is a TI subgroup, the restriction of U to N is indecomposable up to projective summands by the Green correspondence, and there are none of these.  C_U(T) is the socle and [U,T] is the radical of the N-module U, because N/T is a p'-group.
+If the socle is not contained in the radical, a simple submodule is a direct summand, so U is simple for N, T acts trivially on U, and so does L.  Otherwise C_U(T) <= [U,T].  So H acts trivially on C_W(T)/C_{[W,T]}(T) in both cases.  []
+
+*Remark (p = 7, |S| = 7^7, |T| = 49).*  Here |E| <= 7^5.  T acts faithfully on V, which has rank at most 5, so T has exponent 7 and is elementary abelian.  Let R = O_{7'}(Out_F(E)).  If an element of order 7 of T did not centralize R, it would have a Jordan block of size 7 on V, by Theorem B of Hall and Higman (the theorem allows smaller blocks
+only if 7-1 is a power of a prime).  So T centralizes R, and so does L(E).  By [AKO, Proposition A.7] O^{7'}(Out_F(E)/R) is a simple group, and with |T| = 49 it is PSL_2(49) or Alt(14).  The degree of a faithful GF(7)-representation of a central extension of Alt(14) is at least 12.  So L(E) is a perfect central extension of PSL_2(49), that is SL_2(49) or
+PSL_2(49), and T is a TI subgroup.
+
+**Theorem 16B (N3').** Let X <= Omega_1(Z(S)) be invariant under Aut_F(S), for example X = Omega_1(Z(S)) or a subgroup that is invariant under Aut(S).  Let a be the rank of the product of the groups X n Y(E), where E runs through representatives of the S-classes of good F-essential subgroups, and let b be the sum of the numbers min(rank X, e(E)) over the other S-classes of F-essential subgroups.
+Then rank X <= a+b.  The subgroups E for which L(E) centralizes X can be left out in a and b.
+
+*Proof.* If T is a TI subgroup and W has no free summand, then Lemma 16A and coprime action give C_W(T) = C_W(L(E)) x [C_W(T),H] with [C_W(T),H] <= Y(E).  So for X <= C_W(T) the rank of X/C_X(L(E)) is at most min(rank X, e(E)).
+
+Let E be good.  By (ext) every element of N_{L(E)}(T) comes from an element of Aut_F(S) (Lemma 9).  Inn(S) centralizes X, so Aut_F(S) induces a p'-group on X.  Let H(E) be the group of automorphisms of X induced by the extensions of the elements of N_{L(E)}(T); T acts trivially on X.  By Lemma 16A, C_X(H(E)) = C_X(L(E)) and [X,H(E)] <= X n Y(E).
+
+Let K be the group generated by the groups H(E) for the good E.  [X,K] is the product of the groups [X,H(E)], so its rank is at most a.  By coprime action X = C_X(K) x [X,K], and C_X(K) is the intersection of the groups C_X(L(E)), E good.  So the intersection D of all groups C_X(L(E)), E essential, has at least the rank (rank X)-a-b.  Aut_F(S) permutes the groups L(E),
+and S acts trivially on X; so D is invariant under Aut_F(S), and it is centralized by all O^{p'}(Aut_F(E)).  As in the proof of Proposition 10, D is normal in F.  So D = 1.  []
+
+X = Omega_1(Z(S)) gives (N3) with the rank of the product of the groups Y(E) n Z(S) in place of the sum of the numbers e(E), and the other X give (N5).
+
+**Theorem 16C (N6).** Suppose that F = O^p(F), and let c be the number of trivial composition factors of Aut(S) on A = S/Phi(S).  For an F-essential subgroup E let m(E) be the rank of E Phi(S)/Phi(S); if T is a TI subgroup of L(E) and V = E/Phi(E) has no free summand as a T-module, let m(E) be the minimum of this rank and of
+dim V/[V,T] - dim C_V(T) + dim C_{[V,T]}(T) (for |T| = p this is the number of the blocks of T of size at least 2 on V).  Then c is at most the sum of the numbers m(E) over those S-classes of F-essential subgroups E that do *not* satisfy the condition
+
+(*)  T is a TI subgroup of L(E), V has no free summand as a T-module, and (ext) holds.
+
+In particular, if (*) holds for all F-essential subgroups, then Aut(S) has no trivial composition factor on S/Phi(S).
+
+*Proof.* Let Theta be a complement of Inn(S) in Aut_F(S), a p'-group.  Then A = C_A(Theta) x [A,Theta], and C_A(Theta) has rank at least c.  F is generated by Aut_F(S) and the groups O^{p'}(Aut_F(E)), E essential: by the Frattini argument Aut_F(E) = O^{p'}(Aut_F(E)) N_{Aut_F(E)}(Aut_S(E)), the elements of the second factor extend to N_S(E), and by induction on |S:E|
+such an extension is a composition of restrictions of elements of Aut_F(S) and of the groups O^{p'}(Aut_F(E_1)) for larger essential subgroups E_1.  So S = foc(F) is generated by [S,Aut_F(S)] and the groups [E,O^{p'}(Aut_F(E))].  S-conjugate subgroups E give the same image in A.  Hence A/[A,Theta], which is isomorphic to C_A(Theta), is generated by the images of
+the groups [E,O^{p'}(Aut_F(E))], one for each S-class.  In every case the rank of this image is at most the rank of E Phi(S)/Phi(S).
+
+Let T be a TI subgroup of L = L(E), let V have no free T-summand, and N = N_L(T) = TH.  As in the proof of Lemma 16A, V is the direct sum of a trivial L-module V_0 and of an L-module V_1 with C_{V_1}(T) <= [V_1,T].  So [V,L] <= V_1, dim V_0 = dim C_V(T) - dim C_{[V,T]}(T), and the rank of V_1/[V_1,T] is
+dim V/[V,T] - dim V_0.  [V,T] has a trivial image in A, because [E,N_S(E)] <= S'.  So the image of [V,L] has at most
+the rank m(E).  If (ext) holds, too, Lemma 16A(a) for the dual module V^* gives C_{V^*}(N) = C_{V^*}(L), so [V,L] = [V,N] = [V,T][V,H].  The elements of H come from elements of Aut_F(S) (Lemma 9), so the image of [V,H] is contained in [A,Theta], and the image of [E,O^{p'}(Aut_F(E))] in A/[A,Theta] is trivial.  []
+
+**(N7).** Let X <= Omega_1(Z(S)) be invariant under Aut(S), and let c be the number of trivial composition factors of Aut(S) on X.  Then c is at most the number b of Theorem 16B for X, that is, the sum of min(rank X, e(E)) over the S-classes of the F-essential subgroups E that are not good; the E for which L(E) centralizes X can be left out.
+
+*Proof.* C_X(Theta) = C_X(Aut_F(S)) has rank at least c.  If E is good, N_{L(E)}(T) centralizes C_X(Theta), because its elements come from elements of Aut_F(S); so L(E) centralizes C_X(Theta) by Lemma 16A(a).  For the other E the centralizer of L(E) in C_X(Theta) has index at most p^min(rank X, e(E)), as in the proof of Theorem 16B.  The intersection of all
+these centralizers is centralized by Aut_F(S) and by all O^{p'}(Aut_F(E)), so it is normal in F, and it is trivial.  []
+
+*Example.*  If all essential subgroups are good, then a = rank X for X = Omega_1(Z(S)), so Omega_1(Z(S)) is the product of the groups Y(E) n Z(S), which lie in S'.  So there is no such system on a direct product with an abelian factor different from 1; the group (C_5 wr C_5) x C_5^2 of Section 11 shows that the condition on the blocks of size p is necessary.
+This contains Proposition p:abfactor of `../../archive/writing/addendum_v2/order57.tex`.
+
+**Proposition 16D (four groups with the parent 6.92).** Let S have order 5^8 and a centre of order 5^3, and suppose that every F-essential subgroup is either a normal subgroup M of index 5 in S or an S-conjugate of one of some elementary abelian subgroups E_i of order 5^5 with N_S(E_i) = M and |E_i n S'| = 5^2.  Then O_5(F) <> 1.
+
+*Proof.* If no E_i is essential, M is the only essential subgroup and F = N_F(M).  Suppose that some E_i are essential.  M is invariant under Aut_F(S), because M = N_S(E) for all essential subgroups E <> M.  Let E = E_i be essential, so |T| = 25, and L = L(E) is as in 3 or 4 of Lemma 2 or Lemma 4: E = N + C_E(L), where N has dimension 4 and C_E(L) has order 5.
+Z(S) <= C_E(T) has rank 3, so N is the natural module of L = SL_2(25), C_E(T) = Z(M) = Z(S), and [E,T] = C_N(T) has order 25.  M/E is abelian, so [E,T] <= M' <= E n S', and M' = [E,T] = C_N(T).
+
+Let K = Aut_F(M).  M is fully normalized, so Aut_S(M) is a Sylow 5-subgroup of K; it acts trivially on Z(M) = Z(S).  So K induces a 5'-group on Z(M), and there is a K-invariant complement C of M' in Z(M), of order 5.  It is centralized by O^{5'}(K).  Let H be a complement of T in N_L(T), a cyclic group of order 24.  The elements of H extend to N_S(E) = M, so to
+elements of K, and they normalize C.  H acts trivially on Z(M)/M', which is isomorphic to C_E(L), so on C, and it acts without fixed points on M'.  So C = C_{Z(M)}(H) = C_E(L).
+
+So C is centralized by L(E_i) for all essential E_i.  Aut_F(E_i) is generated by O^{5'}(Aut_F(E_i)) and the normalizer of Aut_S(E_i), whose elements extend to elements of K; so Aut_F(E_i) normalizes C.  So do Aut_F(M) and Aut_F(S), whose elements restrict to elements of K.  As C lies in the centre of S and in all essential subgroups, C is normal in F.  []
+
+The four groups are 6.92.1001000000000,X with X = 0102000000000, 0102100000000, 0112200000000, and 6.92.3310100000000,0101200000000.  Each of them is a direct product of C_5 and a group of order 5^7.  The rules leave six candidates, M and five subgroups E_i; the assumptions were checked by computer.
+
+**Proposition 16E (descendants of UT_3(25)).** Let S have order 5^8, class 3 and exponent 5, with |S : S'| = 5^4 and |Z(S)| = 5^2 = |gamma_3(S)|.  Suppose that every candidate for an essential subgroup has index 25 in its normalizer and is either elementary abelian of order 5^4, with a normalizer of order 5^6, or normal in S of order 5^6, rank 4 and class 2.
+If there is a saturated system F on S with O_5(F) = 1, then S is isomorphic to one of the groups S_b(25) of `../families`, that is, to S_0, S_1 or S_w.
+
+*Proof.* Let K = GF(25).  S is the group of a Lie algebra over GF(5) of dimension 8 (Lazard; the class is less than 5).  If al is an automorphism of S of order 24, the Lie algebra is the direct sum of irreducible <al>-modules, and we call a summand of dimension 2 that is isomorphic to K, where al acts as the multiplication by z^k (z a generator of K^*), a
+component of weight k.  The Lie bracket is a sum of equivariant GF(5)-bilinear maps of the components, and every GF(5)-bilinear map K x K -> K is a sum of maps c x^{5^i} y^{5^j}, i, j in {0,1}.
+
+*(1) A normal subgroup P of order 5^6 is essential.*  T = S/P has order 25, and V = P/Phi(P) has rank 4, so by Lemma 2 L = L(P) is SL_2(25) and V is the natural module, or L = PSL_2(25) and V is the orthogonal module O.  P is not abelian, so there is an alternating L-invariant map of V onto a module of dimension 1 or 2, which is trivial for L.  There is no such map for O, because
+the exterior square of O is the sum of two irreducible modules of dimension 3 over GF(25).  So V is the natural module, and P' = Phi(P) = Z(P) = gamma_3(S), and N_L(T) = T<k> with k of order 24, which extends to S by Lemma 1.  Its weights are 1 and -1 on V (components X and Z, where Z lies in S'), 0 on W = gamma_3(S), and -2 on S/P (component Y).  A comparison of the weights gives
+[X,X] = [Y,Y] = [Z,Z] = [Z,Y] = 1, [x,y] = c xy in Z and [x,z] = f(xz) in W with a linear map f of K onto W.  So S is S_0.
+
+*(2) No normal subgroup of order 5^6 is essential.*  Then some E of order 5^4 is essential, and all essential subgroups have this order.  As |C_E(T)| >= |Z(S)| = 25, E is the natural module of L(E) = SL_2(25) (for the orthogonal module |C_O(T)| = 5).  Let h be an element of order 24 of N_L(T).  By Lemma 1 it extends to S.  E contains W = Z(S), and [E,S'] <= W;
+so S' normalizes E.  E n S' is h-invariant, and E is not normal in S, so E n S' = W and N_S(E) = E S'.  The weights are 1 on E/W (component X), -1 on W and -2 on S'/W, which is isomorphic to N_S(E)/E (component Z).  Let Y be a complement of ES' in S that is invariant under h, |Y| = 25.  A comparison of the weights gives [X,X] = [Z,Z] = 1.
+[X,Y] is not contained in W, because the image of [Y,Y] in S'/W has order at most 5.  So Y has the weight -3 and [x,y] = c xy modulo W, or Y has the weight -7 and [x,y] = c x^5 y modulo W, with c <> 0 (if Y were the sum of two modules of dimension 1, the product of X with them would have weights 1+6m, which is different from -2 and -10).
+[z,x] = d zx with d <> 0, because N_S(E) acts on E as T.  In the second case the Jacobi identity for x, x', y, with [x,x'] = 1, gives cd(x^5 x' - x'^5 x)y = 0, a contradiction.  So Y has the weight -3, and a comparison of the weights gives [Y,Y] = 1, [x,y] = c xy, without a component in W, and [z,y] = b (zy)^5.  This is the group S_b' for some b'.  []
+
+There are five groups with the parent 6.276 = UT_3(25) on the lists that survive the rules (N1)-(N7), and all of them satisfy the assumptions.  A complete search for isomorphisms (`scripts/ident_sb58.g`) shows that 6.276.323241020000,202040110000 and 6.276.341000000000,230104200000 are isomorphic to S_0, 6.276.341000000000,130100300000 is isomorphic to S_1,
+6.276.341000000000,320100000000 is isomorphic to S_w, and 6.276.303031000000,242410100000 is not isomorphic to any of the three.  So there is no system on the last group.  The systems on S_0, S_1 and S_w are in `../families/order5_8`.
+
+**The rules (N8), (N9) and (N10).**
+
+**(N8).** Let E be an F-essential subgroup of natural type, and suppose (ext).  Then Aut_F(S) contains an element al of order p-1 that normalizes E and acts on V/C_V(T), [V,T], C_V(T)/[V,T], Phi(E) and T as a, a^-1, 1, 1 and a^-2, where a is a generator of the multiplicative group of GF(p).
+
+*Proof.* This is the element al defined before Theorem 13.  []
+
+**(N8').** Let E be F-essential with |T| = p^2 and L(E) = SL_2(p^2) or PSL_2(p^2), and suppose (ext).  Then Aut_F(S) contains an element al that normalizes E, has the order p^2-1 or (p^2-1)/2, respectively, and acts on T as an element of order (p^2-1)/2.  If [V,T,T] = 1, then L(E) = SL_2(p^2).
+
+*Proof.* N_{L(E)}(T)/T is cyclic, and a generator acts on T, which is isomorphic to the additive group of GF(p^2), as the multiplication by the square of a generator of the multiplicative group.  It is induced by an element of Aut_F(S) of the same order (Lemma 9).  Over an algebraic closure the irreducible modules of L(E) are the products L(i) x L(j)^(p), 0 <= i, j <= p-1, with
+i+j even for PSL_2(p^2), and an element of T has on such a product a Jordan block of size at least 3 if i+j >= 2.  So if [V,T,T] = 1, only L(0), L(1) and L(1)^(p) occur, and L(0) alone is not possible, because O_p(L(E)) = 1.  []
+
+*The test* (`scripts/torus.g`).  Aut(S) acts on S/Phi(S) with a p-group as kernel, so the conjugacy classes of elements of order n prime to p of Aut(S) correspond to those of its image in GL(S/Phi(S)).  For a representative al of each class of the elements of the right order the program looks at all members E' of the class of E under Aut(S) with E'^al = E'
+and compares the action of al on the sections of E' and N_S(E') with (N8) or (N8').  If there is no such pair, E is not F-essential, provided that (ext) holds.
+
+**(N9).** Let E be F-essential, of natural type or as in (N8'), and let Q be a characteristic subgroup of S with N_S(E) <= Q.  Suppose that Q is the only possible F-essential subgroup of order at least |N_S(E)|.  Then Aut_F(Q) contains an element al as in (N8) or (N8').
+
+*Proof.* Let h be the element of N_{Aut_F(E)}(Aut_S(E)) that induces the torus.  It extends to an element of Aut_F(N_S(E)), which is by Alperin's theorem a composition of restrictions of elements of Aut_F(S) and Aut_F(Q).  All of them normalize Q, so the extension is the restriction of an element of Aut_F(Q).  The order can be chosen as in the proof of Lemma 9, because C_Q(E) <= E.  []
+
+In (N9) the group R = N_S(E) itself need not be considered if R and E are not both essential by (N2) or (N2b).
+
+**(N10).** Let E be F-essential with |T| = p, let all composition factors of Aut(E) on V have dimension 1 or 2, and let m be the number of those of dimension 2.  Then L(E) = SL_2(p), all Jordan blocks of T on V have size 1, 2 or, only for p = 5, size 4, and for the number n_i of the blocks of size i we have n_2+2n_4 <= m.
+
+*Proof.* L = L(E) acts faithfully on the sum of the composition factors, because O_p(L) = 1.  It is generated by elements of order p, so it acts trivially on the factors of dimension 1, and as a group of order 1 or p or as SL_2(p) on the others.  T is not normal in L, so the image is SL_2(p) at least once.  The kernel of this action has order prime to p, because |T| = p, so its images in the other
+groups SL_2(p) are contained in the centres, and it is a central 2-subgroup of L.  So L is a perfect central extension of SL_2(p), and L = SL_2(p).  Let z be the involution of L.  V is the sum of C_V(z), on which L acts trivially, because all composition factors are trivial, and of [V,z], which has only natural composition factors, at most m.  Ext^1(L(1),L(1)) = 0 for p >= 7.  For p = 5 the projective cover
+of L(1) has the heart L(1)+L(3), so the only indecomposable modules with these factors are L(1) and the uniserial module L(1)/L(1).  The latter is not projective, so by the Green correspondence T has one block of size 4 on it.  []
+
+**Lemma 16G.** Let p be odd.  Let E be elementary abelian, F-essential and of natural type, and suppose that N_S(E) is contained in a subgroup Q of S such that the element h of N_{Aut_F(E)}(Aut_S(E)) with the weights 1, -1, 0, ..., 0 on E is the restriction of an element of Aut_F(Q).  Then the following is not possible: |E:Z(Q)| = p, Q/Z(Q) is not abelian of order p^3,
+and |[Z_2(Q),Q]| = p^2.
+
+*Proof.* Suppose that this holds, and let al in Aut_F(Q) extend h.  Z_2(Q)/Z(Q) has order p.  E is not Z_2(Q), because N_Q(E)/E has order p; so N_Q(E) = E Z_2(Q), T is generated by the image of an element w of Z_2(Q), and C_E(T) = Z(Q).  Let e be an element of E outside of Z(Q).  al has the weight 1 on e and -2 on w (modulo Z(Q)).  The commutator map of Q/Z_2(Q) with values in Z_2(Q)/Z(Q) is alternating
+and not trivial, so the weights on Q/Z_2(Q) are 1 and -3.  The map g -> [g,w] is an isomorphism of Q/Z_2(Q) onto [Z_2(Q),Q], which lies in Z(Q), so al has the weights -1 and -5 there.  But on Z(Q) = C_E(T) it has the weight -1 once and 0 otherwise.  So p-1 divides 5, a contradiction.  []
+
+**Lemma 16I.** Let p >= 5, let K and K* be subgroups of a finite group X, both isomorphic to SL_2(p), with K R = K* R for R = O_p(X), and let B = N_K(T) be contained in K*, where T is a Sylow p-subgroup of K.  If no composition factor of K on R has dimension p, then K = K*.
+
+*Proof.* Let R = R_0 > R_1 > ... > R_n = 1 be a series of normal subgroups of K R whose factors are irreducible K-modules, and suppose that K R_i = K* R_i.  Let M = R_i/R_{i+1}.  Modulo R_{i+1} both K and K* are complements of M, so K* belongs to a derivation d from K to M, and d is 0 on B.  The restriction from H^1(K,M) to H^1(B,M) is injective, because B contains a Sylow p-subgroup of K.  So
+d(k) = m-km for an element m of C_M(B).  M is one of the modules L(i), 0 <= i <= p-1, of dimension i+1; C_M(T) has order p, and a generator of B/T acts on it as a^i.  So m = 0, or i = 0 and d = 0, because K is perfect, or i = p-1, which is excluded.  Hence K R_{i+1} = K* R_{i+1}.  []
+
+**The last groups of order 5^8.**  The rules reject all but 12 of the groups without a known system, apart from those that are treated by Propositions 16D and 16E and in Sections 10 and 11.  For one of them, 7.115.1144041, Stage 2 finds no system, and it is also rejected by (N9).  The following propositions treat the others.  `scripts/check_open58.g` checks the properties of the groups that are used in the proofs; F is a saturated fusion system on S.
+
+**Proposition 16F.** Let S be one of the groups 7.22389.0100100000, 7.22389.0100100100, 7.22389.0100100200, 7.22389.0100100300 and 7.22389.0100100400.  Then O_5(F) <> 1.
+
+*Proof.* The candidates are E_1 of order 5^7, E_2 of order 5^5 and E_3 of order 5^4.  E_3 has natural type, and N_S(E_3) is conjugate to E_2 and not contained in a conjugate of E_1.  Z(S) has order 5, and Z(S) = Z(E_i) n Phi(E_i) for i = 1, 2.  If E_3 is not essential, Z(S) is invariant under Aut_F(S) and under the automizers of all essential subgroups, so it is normal in F.  If E_3 is essential, E_2 is not essential by
+(N2), and (ext) holds for E_3.  But Aut(S) does not contain an element al as in (N8).  []
+
+**Proposition 16G.** Let S be one of the groups 7.22389.1000000000, 7.22394.100000000 and 7.22423.1000000000.  Then O_5(F) <> 1.
+
+*Proof.* There are candidates Q of order 5^7, characteristic in S, and E of order 5^5, which is elementary abelian and of natural type, with N_S(E) <= Q.  For the first group there is a third candidate P: the composition factors of Aut(P) on P/Phi(P) have dimensions 1, 1, 1, 2, and P has index 5 in its normalizer, with Jordan blocks of sizes 4 and 1; so P is not essential by (N10).  Q satisfies the
+conditions of Lemma 16G.  If E is essential, the element h extends to an element of Aut_F(Q), as in the proof of (N9), in contradiction to Lemma 16G.  So only Q can be essential, and Q is normal in F.  []
+
+**Proposition 16H.** Let S be 7.13414.010020000 or 7.13414.200010000.  Then O_5(F) <> 1.
+
+*Proof.* The candidates are three subgroups E_1, E_2, E_3 of order 5^7 and five extraspecial subgroups of order 5^5 with |T| = 25.  Let P be one of the latter.  All elements t <> 1 of T have two blocks of size 2 on P/Phi(P), with the same fixed vectors, and no candidate contains a conjugate of N_S(P).  Suppose that P is essential.  L = L(P) acts faithfully on P/Phi(P),
+so it is a subgroup of Sp_4(5) with Sylow 5-subgroups of order 25 and O_5(L) = 1.  The maximal subgroups of PSp_4(5) of order divisible by 25 are 5^{1+2}:4A_5, 5^3:(2 x A_5).2, 2.(A_5 x A_5).2 and L_2(25):2.  In the first two O_5(L) = 1 is only possible for |T| <= 5, and in the third T contains elements with one block of size 2.  So L = SL_2(25), and by (N8')
+Aut_F(S) contains an element of order 24.  But Aut(S) induces a group of order 96 on S/Phi(S), whose elements have orders 1, 2, 3, 4, 6 and 12.  So P is not essential.
+
+N = E_1 n E_2 n E_3 is elementary abelian of order 5^6, characteristic in S, and C_S(N) = N.  S/Phi(S) and V_i = E_i/Phi(E_i) have rank 3, the composition factors of Aut(E_i) on V_i have dimensions 1 and 2, and T has the blocks 2 and 1.  Let E = E_i be essential.  By (N10) L = L(E) is SL_2(5), and V = [V,L] + C_V(L) with dimensions 2 and 1.  Let z be the involution of L.  It normalizes T and centralizes it, and E is normal in S; so z is induced by an
+involution of Aut_F(S), which we also call z, that normalizes E and centralizes S/E, with [E,z]Phi(E) of index 5 in E and containing [E,S]Phi(E).  For all involutions z of Aut(S) with these properties [E,z]Phi(E) = N.  So N/Phi(E) = [V,L] is invariant under Out_F(E) (which normalizes L).  Hence N is contained in all essential subgroups and invariant under their automizers and under Aut_F(S), so N is normal in F.  []
+
+**Proposition 16I.** Let S be 7.4145.031200000.  Then O_5(F) <> 1.
+
+*Proof.* S is isomorphic to a Sylow 5-subgroup of the group G = V:CSp_4(5), where V is the natural module of order 5^4.  We identify S with VU, U a Sylow 5-subgroup of Sp_4(5).  Let P_1 and P_2 be the stabilizers in CSp_4(5) of an isotropic plane and of a point that contain U.  Suppose that O_5(F) = 1.  The rules leave only one possible set of essential subgroups, {E_1, E_2} with E_i = V O_5(P_i) of order 5^7.  The Hall 5'-subgroups of Aut(S) are
+isomorphic to C_4^3, so they are induced by the torus of G; let B_0 be one of them.  Aut_F(S) = Inn(S)B with a 5'-group B, and after conjugation with an automorphism of S we have B <= B_0.
+
+Let X_i = Out(E_i) and R_i = O_5(X_i).  The subgroup of X_i/R_i that is generated by the elements of order 5 is SL_2(5).  So L_i = O^{5'}(Out_F(E_i)) and L_i* = O^{5'}(Out_G(E_i)) are both isomorphic to SL_2(5), with L_i R_i = L_i* R_i.  T = S/E_i is a Sylow subgroup of both.  A complement of T in N_{L_i}(T) is cyclic of order 4 and comes from a subgroup of B <= B_0, because E_i is normal in S; the
+same holds for L_i*.  B_0 acts faithfully on X_i/R_i, where its intersection with SL_2(5) normalizes the image of T and is cyclic of order 4.  So both complements come from the same subgroup of B_0, and N_{L_i}(T) = N_{L_i*}(T).  The composition factors of L_i* on E_1 are L(1), L(1) (on V) and L(2) (on O_5(P_1)), those on E_2 are L(0), L(1), L(0) (on V) and L(1), L(0) (on O_5(P_2)).
+Every composition factor on R_i is a composition factor of Hom(X,Y) for two different terms X, Y of this list, so its dimension is at most 4.  By Lemma 16I L_i = L_i*.
+
+By the Frattini argument Out_F(E_i) = L_i N(T), where N(T) comes from Inn(S)B <= Aut_G(S).  So Aut_F(E_i) <= Aut_G(E_i) for i = 1, 2, and V is invariant under Aut_F(S), Aut_F(E_1) and Aut_F(E_2).  So V is normal in F.  []
 
 **The program** (`FSN_Reduce` in `scripts/natural.g`) gets representatives of all S-classes of candidates.  It removes candidates with (N1) until nothing changes, using (N2) and (N2b) in the condition (ext).  Then it considers all sets of the remaining S-classes (if there are at most 12) as the possible set of all F-essential subgroups, and
-removes the sets that contradict one of the rules (N1)-(N5) or consist of one normal subgroup of S.  S is rejected if no set is left; otherwise the union of the sets is the new list of candidates.  `scripts/check_natural.g` applies the program to the essential subgroups of known fusion systems: the set of all of them must be left.
+removes the sets that contradict one of the rules (N3)-(N9) or consist of one normal subgroup of S; candidates that contradict (N10) are left out from the beginning.  (N3) and (N5) are used in the form (N3').  S is rejected if no set is left; otherwise the union of the sets is the new list of candidates.  `scripts/check_natural.g` applies the program to the essential subgroups of known fusion systems: the set of all of them must be left.
 
 ## 10. Direct products
 
@@ -494,7 +642,10 @@ above for the dual module of M it commutes with X.  So E_1 is X-invariant.  As P
 these elements, for all P, is the direct product of its images in Aut(S_1) and Aut(S_2), and the same holds for all groups O^{p'}(Aut_F(P)).  O^{p'}(F) is generated by the groups O^{p'}(Aut_F(P)), P essential, and Aut^0_F(S) [BCGLO2, Theorem 5.4; Ol, Lemma 1.4].  So O^{p'}(F) = F_1 x F_2, and F_1 and F_2 are saturated because the product is.  []
 
 **The two products of order 5^8.**  Let O_5(F) = 1 and O^5(F) = F.  If S = S_1 x S_2 has order 5^8, with S_1 and S_2 not abelian and directly indecomposable, and F has product type, then O_5(F_i) = 1.  By the classifications of the orders 5^3, 5^4 and 5^5 the group S is 5^{1+2}_+ x 5^5#30 or 5^4#7 x 5^4#7.  For these two groups `scripts/products58.g` (function PR_Cands,
-`validation/products_cands.out`) shows that every candidate for an essential subgroup contains S_1 or S_2 and that the assumptions of Theorem 17 hold.  So all systems on them are of product type, and they are counted as follows.  All other products are treated by Stage 1a and Stage 1b like the groups that are not products.
+`validation/products_cands.out`) shows that every candidate for an essential subgroup contains S_1 or S_2 and that the assumptions of Theorem 17 hold.  So all systems on them are of product type, and they are counted as follows.
+
+**Products without systems.**  The function PR_Cands shows in the same way (`validation/products_cands.out`) that the assumptions of Theorem 17 hold for the products 5^4#7 x 5^4#i (i = 8, 9, 10), 5^4#8 x 5^4#i (i = 9, 10) and 5^{1+2}_+ x 5^5#i (i = 3, 31, 33), where 5^5#3 is the free group with two generators of class 3 and
+exponent 5, and 5^5#31, 5^5#33 have maximal class.  A system F on one of these groups would have product type, with O_5(F_i) = 1, but there are no systems with this property on the groups 5^4#8, 5^4#9, 5^4#10, 5^5#3, 5^5#31 and 5^5#33.  So there is none on these products.  All other products are treated by Stage 1a and Stage 1b like the groups that are not products.
 
 **The count.**  F is determined by O^{p'}(F) = F_1 x F_2 =: F^0 and Aut_F(S), because Aut_F(P) = O^{p'}(Aut_F(P)) N_{Aut_F(P)}(Aut_S(P)) and the second factor consists of restrictions (Lemma 9).  Conversely every p'-subgroup of Aut(S,F^0)/Aut_{F^0}(S) gives a saturated system on S that contains F^0 with index prime to p [BCGLO2, Section 5; Oliver].  The decomposition is unique for given
 F^0, as Z(F_i) = 1.  So Aut(S,F^0) is Aut(S_1,F_1) x Aut(S_2,F_2), or the wreath product with C_2 if F_1 = F_2.  O_p(F) = 1 always holds, and O^p(F) = F if and only if the p'-group has no fixed points on S/foc(F^0).  `scripts/products58.g` runs through all pairs (F_1,F_2) of systems with O^{p'}(F_i) = F_i on S_1 and S_2, and counts the classes of p'-subgroups
@@ -545,7 +696,7 @@ where N_{GL_7(5)}(L) is C_4 wr S_7, 2^6:S_7 x C_4, S_8 x C_4 and Sp_6(2) x C_4. 
 
 | L | groups G/L with P = B_0 | groups G/L with P = H_0 | groups with these systems |
 |---|---|---|---|
-| 4^6:A_7 | order 2; C_2 x C_2; the whole group | cyclic of order 4; the whole group | H_0: A_35 and S_35; B_0, order 4 and 8: for example POmega_28(q), PSL_28(q) with q of order 4 modulo 5 |
+| 4^6:A_7 | order 2; C_2 x C_2; the whole group | cyclic of order 4; the whole group | H_0: A_35 and S_35; B_0, order 4 and 8: for example POmega^-_28(q), PSL_28(q) with q of order 4 modulo 5 |
 | 2^6:A_7 | order 2; C_2 x C_2; the whole group | none | POmega^+_14(q) and extensions |
 | A_8 | order 2; C_2 x C_2; the whole group | none | PSL_8(q) and extensions |
 | Sp_6(2) | order 2; the whole group | none | E_7(q) and an extension |
@@ -553,3 +704,49 @@ where N_{GL_7(5)}(L) is C_4 wr S_7, 2^6:S_7 x C_4, S_8 x C_4 and Sp_6(2) x C_4. 
 []
 
 The system with L = 4^6:A_7, |G/L| = 2 and P = B_0 has G = 4^6:S_7 = G(4,4,7), the group of the monomial matrices with entries of order dividing 4 whose product is 1.  It is simple and exotic, because it is not in the list of the realizable systems in [COS, Theorem 2.8 and Table 2.2].  It belongs to the 5-compact group X(4,4,7) with the Weyl group G(4,4,7), see [OR, Table 5.1] and C. Broto and J. Moeller, *Chevalley p-local finite groups*.  `scripts/b4.g` also constructs the 13 systems and confirms that they are saturated with O_5(F) = 1 and O^5(F) = F.
+
+## 12. The last groups of order 7^7
+
+Here p = 7, S has order 7^7, and F is a saturated fusion system on S.  Stage 1a leaves 554 groups (four of them, 44516, 44546, 44755 and 44956, only with a special program for the automorphism group of UT_3(49)).  Twelve of them have maximal class; they are treated in Section 2 of the note `../../writing/in_progress/order_7_7.pdf`, and one of them,
+the number 2393, has 89 systems.  Four groups are products and are treated by Theorem 17 (see below).  Of the others only the following five groups are not rejected by the rules (N1)-(N10) or by the enumeration.  `../order77/scripts/check_open77.g` checks all properties of the groups that are used here.
+
+**Lemma 19.** Let s be an element of GL_2(49) with the eigenvalues l and l^-2, where l has order 48, and let X be a subgroup of GammaL_2(49) that contains s and a transvection.  Then 49 divides |X|.
+
+*Proof.* Suppose that a transvection x generates a Sylow 7-subgroup of X, and let Y be the intersection of X and SL_2(49), which contains all elements of order 7 of X.  By Dickson's list of the subgroups of SL_2(49) either <x> is normal in Y, or O^{7'}(Y) is conjugate to SL_2(7) in GL_2(49).  In the first case s normalizes <x>, so the quotient of its eigenvalues,
+l^3 or l^-3, is in GF(7).  In the second case s is in the normalizer of a conjugate of SL_2(7), that is, up to conjugation, in GF(49)^* GL_2(7).  The quotient of the eigenvalues of an element of this group is in GF(7), or it is u^7/u for an element u of GF(49).  So in both cases its order divides 6 or 8.  But l^3 has order 16.  []
+
+**Proposition 20.** Let S be one of the groups 44516, 44546, 44755 and 44956.  Then O_7(F) <> 1.
+
+*Proof.* S has a characteristic subgroup Q of index 7 that is isomorphic to UT_3(49), a Sylow 7-subgroup of SL_3(49), and the elements of S \ Q act on Q/Z(Q) with two Jordan blocks of size 2.  The other candidates E are elementary abelian of order 7^4, with Z(Q) < E and N_S(E) = Q, and all non-trivial elements of T = Q/E have two blocks of size 2 on E.
+
+Suppose that such a group E is essential.  L = O^{7'}(Aut_F(E)) is a subgroup of GL_4(7) with a strongly 7-embedded subgroup, and T is a Sylow 7-subgroup, elementary abelian of order 49, whose elements t satisfy (t-1)^2 = 0.  So L = SL_2(49), and E is the natural module (compare (N8')).  Let h be the element diag(l, l^-1) of L, where l has order 48 and T consists of the
+unitriangular matrices.  It acts on E/Z(Q) as l, on Z(Q) = [E,T] as l^-1, and on T as l^-2.  It extends to an element s of Aut_F(N_S(E)) = Aut_F(Q) of order prime to 7, and s acts on Q/E as l^-2.  Aut(Q) induces GammaL_2(49) on Q/Z(Q), where the structure of Q/Z(Q) as a vector space over GF(49) is determined by the commutator map.  On E/Z(Q) it is the same
+as the structure that comes from L, up to a field automorphism, because T is the group of all homomorphisms of E/Z(Q) into Z(Q) that are linear over GF(49), for both structures.  So s acts on Q/Z(Q) as an element of GL_2(49) with the eigenvalues l and l^-2 (or l^7 and l^-14).  Let X be the image of Aut_F(Q) in GammaL_2(49).  As Q is normal in S, Aut_S(Q) is a Sylow
+7-subgroup of Aut_F(Q), and its image, a Sylow 7-subgroup of X, has order 7 and is generated by a transvection.  This contradicts Lemma 19.
+
+So Q is the only possible essential subgroup, and Q is normal in F, because it is characteristic in S.  []
+
+**Proposition 21.** Let S be the group 78084.  Then O_7(F) <> 1.
+
+*Proof.* S is the direct product of a group S_0 of maximal class of order 7^6 and a group of order 7.  Let Q = C_S(Z_2(S)), R = C_S(S'/gamma_4(S)) and Z_1, the intersection of Z(S) and S'.  Q and R are different characteristic subgroups of index 7, |Z(S)| = 49 and |Z_1| = 7.  The candidates are, up to conjugacy:
+
+1. R, with Z(R) = Z(S) and Phi(R) = Z_1;
+2. Q; here V = Q/Phi(Q) and Z(Q) have order 7^3, S/Q acts on both as a transvection, [Z(Q),S] = Z_1, and Z(Q)Phi(Q) has index 49 in Q and is contained in R;
+3. an elementary abelian group E_0 of order 7^4 with Z(Q) < E_0 < Q, whose normalizer has order 7^5, is contained in Q and not in R, acts on E_0 as a transvection, and satisfies [E_0,N_S(E_0)] n Z(S) = 1;
+4. six groups P of order 7^4 that are not abelian, with Z(P) = Z(S) and |N_S(P):P| = 7, whose normalizer acts on P/Phi(P) as a transvection, and which are not contained in Q or R;
+5. six elementary abelian groups E of order 7^3 that contain Z(S), with [E,N_S(E)] = Z_1; their normalizers are not abelian, of order 7^4, and not contained in Q or R.
+
+For an essential subgroup U let L(U) = O^{7'}(Aut_F(U)).  Z(S) is contained in Z(U), and L(U) is generated by the conjugates of Aut_S(U).
+
+*(1) L(U) centralizes Z(S) if U is conjugate to R, to a group P or to E_0.*  For R and P this holds because Aut_S(U) centralizes Z(U) = Z(S).  Let U = E_0.  Then Q is not essential: otherwise L(Q) induces SL_2(7) on V (Lemma 11), it acts trivially on the image of Z(Q) in V, which has order 7, and so it permutes the eight subgroups of index 7 in Q that contain Z(Q)Phi(Q)
+transitively.  One of them contains E_0, and another one is the intersection of Q and R.  So E_0 is conjugate in F to a subgroup of R that contains Z(Q), hence also Phi(R).  Such a subgroup is normal in R, but |N_S(E_0)| = 7^5, so E_0 is not fully normalized, a contradiction.  So (ext) holds for E_0.  By Lemma 11 L(E_0) = SL_2(7), and E_0 is the direct product of the natural module
+[E_0,L(E_0)] and of C(L(E_0)).  By Lemma 9 there is an element al of Aut_F(S) that normalizes E_0 and acts as 1 on C(L(E_0)) and as an element of order 6 on Y = [E_0,N_S(E_0)].  The centralizer of N_S(E_0) in E_0 is Y x C(L(E_0)), it contains Z(S), and al leaves Z(S) invariant.  As Y n Z(S) = 1, Z(S) is contained in C(L(E_0)).
+
+*(2) Let U be Q or conjugate to one of the groups E.*  Then L(U) acts on Z(U) as SL_2(7), Z(U) is the direct product of the natural module and of C(L(U)), of order 7, and C(L(U)) and Z_1 are different subgroups of Z(S).  This follows from Lemma 11; for U = Q we apply it to V and see that L(Q)/Inn(Q) is SL_2(7), which has no quotient of order 7, and then to Z(Q).  (ext) holds: this is clear for Q.
+For E only groups conjugate to P = N_S(E) contain a conjugate of N_S(E), and P and E are not both essential by (N2).  So by Lemma 9 there is an element al_U of Aut_F(S) that acts on Z_1 as an element of order 6 and on C(L(U)) as 1.
+
+Aut_F(S) acts on Z(S) as a 7'-group that leaves Z_1 invariant, so as a group of diagonal matrices, up to conjugation.  If there is an essential subgroup U as in (2), then Z_1 and C(L(U)) are the eigenspaces of al_U, so C(L(U)) is invariant under Aut_F(S); and for every other such group U' the group C(L(U')), which is also invariant and not Z_1, is equal to C(L(U)).  So by (1) and (2) there is a
+subgroup of order 7 of Z(S) that is centralized by L(U) for all essential subgroups U.  If there is no U as in (2), all groups L(U) centralize Z(S).  This contradicts Proposition 10 if O_7(F) = 1.  []
+
+**The products.**  SmallGroup(7^7,i) is 7^{1+2}_+ x SmallGroup(7^4,j) for (i,j) = (111015,7), (111016,8), (111017,10) and (111018,9).  The assumptions of Theorem 17 hold for all of them (`../order77/validation/products_cands.out`).  On SmallGroup(7^4,j), j = 8, 9, 10, only the elementary abelian subgroup of index 7 is a candidate; it is normal in every system.  So there are no systems with
+O_7(F) = 1 on the last three groups.  The 130 systems on the first one are counted by `scripts/products58.g` (`PR_JOB := "7:3x4"`).

@@ -1,8 +1,9 @@
 # Probe of the family p9, parent 2187#6576 (helper A's units 138-142, 13 December 2026): Stage 2 of these groups
 # spends most of its time on Out(P) of a candidate of order 3^7 that ends with no automizer candidate.  For the
 # lines LNS of res9x_2187_6576.txt: the Stage 1a candidates, then the Stage 2 setup as in FS39_Stage2 with info level 2.
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
 PORD := 2187; PID := 6576;
-Read( "/home/user/fusionsystems/order39/scripts/stage2.g" );
+Read( FS_Repo( "order39/scripts/stage2.g" ) );
 Read( FS39_Path( "validation/c3gen/setup9.g" ) );
 if not IsBound( LNS ) then LNS := [ 1 ]; fi;
 PB_lines := SplitString( StringFile( FS39_Path( "validation/c3gen/res9x_2187_6576.txt" ) ), "\n" );

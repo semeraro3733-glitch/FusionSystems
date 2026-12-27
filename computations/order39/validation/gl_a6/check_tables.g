@@ -1,9 +1,9 @@
 # Check the corrected GL_5(3)/GL_6(3) tables (../order38/scripts/reduce.g with data/gl56_a6_extra.g): every candidate
 # of the grown rows has T = <row.Tmats> as Sylow 3-subgroup and a strongly 3-embedded subgroup, and no two
 # candidates of a row are conjugate under N_{GL_n(3)}(T) (equivalently: GL_n(3)-conjugate, by Sylow's theorem).
-#   run: gap -q -b -o 6g -l ";/home/user/fusionsystems/order39/../gap" validation/gl_a6/check_tables.g [REDUCE=path]
+#   run: gap -q -b -o 6g -l ";<repository>/gap" validation/gl_a6/check_tables.g [REDUCE=path]
 SetPrintFormattingStatus( "*stdout*", false );
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage2.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage2.g" ) );
 if IsBound( REDUCE ) then Read( REDUCE ); fi;
 for n in [ 5, 6 ] do
     Print( "#T GL_", n, "(3): rows with A6 extras ", FS38_A6ExtraRows[n], "; candidates per row ",

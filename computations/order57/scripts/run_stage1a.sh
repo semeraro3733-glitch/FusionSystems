@@ -16,7 +16,7 @@ one() {
   else CALL='FS57_Run( '"$k"', '"$NPROC"', "'"$OUT"'/part_'"$k"'.txt" );'; fi
   try=0
   while [ $try -lt $RETRY ]; do
-    gap -q -b -o $MEM -l ";$DIR/../gap" -c 'FS76_P := '"$P"'; FS76_N := '"$N"'; FS76_DIR := "'"$FSDIR"'";' "$DIR/scripts/stage1a.g" \
+    gap -q -b -o $MEM -l ";$DIR/../../gap" -c 'FS76_P := '"$P"'; FS76_N := '"$N"'; FS76_DIR := "'"$FSDIR"'";' "$DIR/scripts/stage1a.g" \
         -c "$CALL"' Print( "FINISHED\n" ); QUIT;' >> "$FSDIR/logs/${TAG}_$k.log" 2>&1 < /dev/null
     if tail -n 3 "$FSDIR/logs/${TAG}_$k.log" | grep -q FINISHED; then break; fi
     try=$((try + 1)); echo "# restart $try $(date -u +%FT%TZ)" >> "$FSDIR/logs/${TAG}_$k.log"

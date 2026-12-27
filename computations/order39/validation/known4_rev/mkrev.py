@@ -1,5 +1,7 @@
 import sys, re
-src = open('/home/user/fusionsystems/order39/scripts/stage2.g').read()
+import os
+REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../.."))  # the top directory of the repository
+src = open(os.path.join(REPO, 'computations/order39/scripts/stage2.g')).read()
 start = src.index('FS39_Stage2 := function( S, name, logfile, ckfile )\n')
 end = src.index('\nend;\n', start) + len('\nend;\n')
 f = src[start:end]
@@ -49,5 +51,5 @@ hdr = '''#######################################################################
 ##
 #############################################################################
 '''
-open('/home/user/fusionsystems/order39/validation/known4_rev/rev.g', 'w').write(hdr + '\n' + f)
+open(os.path.join(REPO, 'computations/order39/validation/known4_rev/rev.g'), 'w').write(hdr + '\n' + f)
 print(len(f.splitlines()), 'lines')

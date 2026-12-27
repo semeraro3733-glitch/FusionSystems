@@ -1,6 +1,6 @@
 # A presentation of r3c4.124374 sent in Magma syntax on 1 December 2026, translated to GAP: it defines a group of order
 # 3^9 isomorphic to r3c4.124374 (and not to r3c4.116444).  Run in this directory:
-#   gap -q -b -l ";/home/user/FusionSystems/gap" user_presentation.g -c 'QUIT;' < /dev/null > user_presentation.out
+#   gap -q -b -l ";<repository>/gap" user_presentation.g -c 'QUIT;' < /dev/null > user_presentation.out
 SizeScreen([200,24]);
 LoadPackage("anupq", false); LoadPackage("autpgrp", false);
 F := FreeGroup("a","b","c","d","e","f","g","h","i");

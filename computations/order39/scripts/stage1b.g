@@ -9,7 +9,7 @@
 ##
 ##  usage: gap -q -b -l ";<repo>/gap" scripts/stage1b.g -c 'FS39_RunStage1b( 2, 7, [ 3, 5 ], "data/stage1b/r2c7.txt" ); QUIT;'
 ##
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/common.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/common.g" ) );
 Read( Concatenation( FS39_REPO, "/order38/scripts/stage1b.g" ) );
 Read( FS39_Path( "scripts/pattern32.g" ) );
 Read( FS39_Path( "scripts/pclass2_filter.g" ) );

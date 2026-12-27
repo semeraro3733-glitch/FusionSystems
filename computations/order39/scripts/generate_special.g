@@ -14,7 +14,7 @@
 ##
 ##  usage: gap -q -b -l ";<repo>/gap" scripts/generate_special.g -c 'FS39_GenerateSpecial(); QUIT;'
 ##
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/common.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/common.g" ) );
 
 FS39_WriteFamilyFile := function( r, c, groups, parent )
     local file, out, k, G;

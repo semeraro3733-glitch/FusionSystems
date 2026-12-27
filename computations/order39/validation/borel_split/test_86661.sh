@@ -9,7 +9,7 @@
 #  5. a part run on a part checkpoint of another Borel list must stop without writing (#PART ERROR)
 cd "$(dirname "$0")/../.." || exit 1
 G=/opt/gapenv/lib/python3.11/site-packages/gap/gap
-L="/opt/gapenv/lib/python3.11/site-packages/gap;$PWD/../gap"
+L="/opt/gapenv/lib/python3.11/site-packages/gap;$PWD/../../gap"
 T=validation/borel_split/test_86661
 C=351516655542247194502088886043056756637829609941056763058965510744699936822982789184262
 rm -rf $T; mkdir -p $T/ref $T/full $T/mixed $T/bad

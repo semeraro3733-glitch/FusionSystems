@@ -8,7 +8,7 @@
 ##      id;error;0;message;ms
 ##  Groups which have a line in OUTFI are skipped.  The file OUTFI.cur contains the number of the group which is treated at the moment (used by run_stage1a.py).
 ##
-Read( "common.g" ); Read( Concatenation( FS76_REPO, "/order76/scripts/reduce.g" ) ); Read( "tests77.g" );
+Read( "common.g" ); Read( Concatenation( FS76_REPO, "/order76/scripts/reduce.g" ) ); Read( "tests77.g" ); Read( "ut349.g" );
 FS77_Line := function( id, r, ms ) local s; s := Concatenation( String( id ), ";", r.status, ";", String( r.pass ), ";" );
   if r.status = "survive" then Append( s, String( r.inv ) ); Append( s, ";" ); Append( s, String( List( r.cands, c -> [ LogInt( c.order, FS76_P ), c.index, c.elab, c.rank ] ) ) ); else Append( s, r.reason ); fi;
   s := Filtered( s, c -> c <> '\n' ); return Concatenation( s, ";", String( ms ) ); end;;

@@ -14,7 +14,7 @@
 ##  usage (from order39): gap -q -b -o 2g -l ";<repo>/gap" validation/e34/check_conj.g > validation/e34/check_conj.txt
 ##  (CC_E34 := "<file>" before it reads another copy of scripts/e34.g)
 ##
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/common.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/common.g" ) );
 if not IsBound( CC_E34 ) then CC_E34 := FS39_Path( "scripts/e34.g" ); fi;
 Read( CC_E34 );
 SizeScreen( [ 4096, 100 ] );

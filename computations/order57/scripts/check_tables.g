@@ -15,7 +15,7 @@
 ##
 ##  usage: gap -l ";<repo>/gap" check_tables.g -c 'FS57_CheckTables(); QUIT;'
 ##
-if not IsBound( FS76_ORDER ) then Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order57/scripts/common.g" ) ); fi;
+if not IsBound( FS76_ORDER ) then Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order57/scripts/common.g" ) ); fi;
 
 FS57_PermRep := function( mats, F )
     local n, seeds, orb, gens;

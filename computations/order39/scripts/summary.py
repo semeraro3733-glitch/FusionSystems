@@ -113,7 +113,7 @@ def main():
         print('(r3c4, r4c4, r5c4, r6c3, q9302, the groups of 3-class 2 and others) were not assembled into `data/stage2.txt`.\n')
         total, groups = section(lambda label: True, running)
         print('Total: %d systems on %d groups.\n' % (total, groups))
-    # the groups S_1, ..., S_34 of the families r4c3 and r5c3 (Section 3^9.r4c3r5c3 of the addendum), from their
+    # the groups S_1, ..., S_34 of the families r4c3 and r5c3 (archive/writing/addendum_v2/order39.tex (the 25 groups S_3, ..., S_24, S_28, S_29 and S_30 are now called S(a,b,c))), from their
     # Stage 2 logs; data/groups/r4c3r5c3_S.txt gives their names and labels (26 December 2026)
     fs = os.path.join(d, 'data', 'groups', 'r4c3r5c3_S.txt')
     if os.path.exists(fs):
@@ -127,7 +127,7 @@ def main():
         print('## The families r4c3 and r5c3: the groups S_1, ..., S_%d\n' % len(slines))
         print('From the Stage 2 logs (`logs/stage2_<label>_result.log`).  The label p9.<i> or p3.<i> is the index of the group')
         print('among those left by the reductions of these families; `data/groups/r4c3r5c3_S.txt` gives the names S_i of')
-        print('Section 3^9.r4c3r5c3 of the addendum.\n')
+        print('archive/writing/addendum_v2/order39.tex (the 25 groups S_3, ..., S_24, S_28, S_29 and S_30 are now called S(a,b,c)).\n')
         total, groups = section(lambda label: True, slines, names)
         print('Total: %d systems on %d groups.\n' % (total, groups))
     print('## Sylow 3-subgroups of known groups (outside these families)\n')

@@ -2,12 +2,13 @@
 # the descent: pairwise C_Gm(x)-conjugacy, the match with the descent closures, the structure of the image.
 #   gap -q -b -o 4g order39/validation/flag_closures/product_fix/compare.g 2>&1 | grep "^OUT " (the warnings of the
 #   scripts read first are left out)
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
 SizeScreen( [ 4096, 24 ] );
-FS39_DIR := "/home/user/fusionsystems/order39";
-Read( "/home/user/fusionsystems/order39/scripts/stage2.g" );
-Read( "/home/user/fusionsystems/order39/validation/flag_closures/product_fix/product_old.g" );
+FS39_DIR := FS_Repo( "order39" );
+Read( FS_Repo( "order39/scripts/stage2.g" ) );
+Read( FS_Repo( "order39/validation/flag_closures/product_fix/product_old.g" ) );
 FS39_DBGS := [];
-Read( "/home/user/fusionsystems/order39/validation/flag_closures/product_fix/case_1611815.g" );
+Read( FS_Repo( "order39/validation/flag_closures/product_fix/case_1611815.g" ) );
 F := GF( 3 );
 toM := l -> ImmutableMatrix( F, List( l, r -> List( r, i -> i * One( F ) ) ) );
 classes := function( C, L, M )

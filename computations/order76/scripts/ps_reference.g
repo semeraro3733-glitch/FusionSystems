@@ -21,7 +21,7 @@
 ##  are automorphisms, which is checked below.)
 ##
 LoadPackage( "FusionSystems", false );
-if not IsBound( FS76_ORDER ) then Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order76/scripts/common.g" ) ); fi;
+if not IsBound( FS76_ORDER ) then Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order76/scripts/common.g" ) ); fi;
 
 FS76_PcGroupFromMagmaCompact := function( Q )
     local n, primes, F, gens, coll, c, j, y, i, w, k, e, rhs, p, G;

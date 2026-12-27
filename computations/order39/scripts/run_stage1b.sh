@@ -13,7 +13,7 @@ while :; do
   IDS=$(awk -F';' 'FILENAME==ARGV[1] { done[$1]=1; next } $2=="survive" && !($1 in done) { print $1 }' "$OUT" "$IN" | head -n "$CHUNK" | paste -sd, -)
   [ -z "$IDS" ] && break
   before=$(wc -l < "$OUT")
-  gap -q -b -o $MEM -l ";$DIR/../gap" "$DIR/scripts/stage1b.g" \
+  gap -q -b -o $MEM -l ";$DIR/../../gap" "$DIR/scripts/stage1b.g" \
       -c 'FS39_RunStage1b( '"$R"', '"$C"', [ '"$IDS"' ], "'"$OUT"'" ); QUIT;' >> "$DIR/logs/stage1b_${FAM}.run" 2>&1 < /dev/null
   after=$(wc -l < "$OUT")
   if [ "$after" -le "$before" ]; then

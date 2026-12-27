@@ -4,10 +4,11 @@
 # assumed dim Ext^1_{A6}(1, 4) = 1; in fact H^1(A6, 4) has dimension 2).  For each class not among the old residua:
 # the candidates H between Y and N_{GL_n(3)}(Y) with |H|_3 = 9 and a strongly 3-embedded subgroup (one per N(Y)-class),
 # and the row of the old table whose T they belong to (or a new T-class).  14 December 2026.
-#   run: gap -q -b -o 6g -l ";/home/user/fusionsystems/order39/../gap" validation/gl_a6/gla6.g
+#   run: gap -q -b -o 6g -l ";<repository>/gap" validation/gl_a6/gla6.g
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
 SetPrintFormattingStatus( "*stdout*", false );
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage2.g" ) );
-if not IsBound( FS38_OpPrime ) then Read( "/home/user/fusionsystems/order38/scripts/gltables.g" ); fi;
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage2.g" ) );
+if not IsBound( FS38_OpPrime ) then Read( FS_Repo( "order38/scripts/gltables.g" ) ); fi;
 F3 := GF( 3 ); one := One( F3 );
 A6 := AlternatingGroup( 6 );
 pm := PermutationGModule( A6, F3 );
@@ -142,7 +143,7 @@ Extra := function( n, cls )
 end;
 extra5 := Extra( 5, cls5 );
 extra6 := Extra( 6, cls6 );
-PrintTo( "/home/user/fusionsystems/order39/validation/gl_a6/gla6_extra.g",
+PrintTo( FS_Repo( "order39/validation/gl_a6/gla6_extra.g" ),
          "# the extra A6 candidates of the GL_5(3) and GL_6(3) tables (validation/gl_a6/gla6.g); Tmats as integer matrices\n",
          "GLA6_EXTRA := rec( n5 := ", List( extra5, r -> rec( oldrow := r.oldrow, Tmats := List( r.Tmats, x -> List( x, v -> List( v, IntFFE ) ) ), cands := r.cands, info := r.info ) ),
          ", n6 := ", List( extra6, r -> rec( oldrow := r.oldrow, Tmats := List( r.Tmats, x -> List( x, v -> List( v, IntFFE ) ) ), cands := r.cands, info := r.info ) ), " );\n" );

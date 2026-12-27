@@ -2,9 +2,9 @@
 # type J3 + J2 + 2 J1, dim C_E(T) = 4, |Aut(S)|_3' = 2^9) by scripts/e7gen.g (notes.md), with diagnostics.  The
 # candidates are written to the cache cands_cache.g (FS39_E7GEN_CACHE), which the Stage 2 parts read.  E is the
 # subgroup of the Stage 1a candidates (FS38_Cheap) that the setup of Stage 2 receives; Aut(S) from data/aut/p9.txt.
-#   run from order39: gap -q -b -o 6g -l ";$PWD/../gap" validation/p9_131054_e7/cands.g
+#   run from order39: gap -q -b -o 6g -l ";$PWD/../../gap" validation/p9_131054_e7/cands.g
 SetPrintFormattingStatus( "*stdout*", false );
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage2.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage2.g" ) );
 Read( FS39_Path( "scripts/e7gen.g" ) );
 if not IsBound( FS38_A6ExtraRows ) or not IsBound( FS38_A6ExtraRows[6] ) then Error( "the GL_6(3) table without the A6 correction" ); fi;
 FS39_E7GEN_VERBOSE := true;

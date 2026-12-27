@@ -5,9 +5,15 @@ abelian subgroup E = V x Z such that O^{p'}(Aut_F(E)) = SL_2(q) acts on V as on 
 
 Below, "system" always means: saturated fusion system F on S with O_p(F) = 1 and O^p(F) = F, up to isomorphism.
 
-## The note `paper/two_families.tex`
+| you are looking for | where it is |
+|---|---|
+| definitions, theorems and proofs for all q | the section on the two families in `../../writing/addendum` (before 27 December 2026 a separate note, `../../archive/writing/two_families`) |
+| the fusion systems on the 34 groups of order 3^10 as GAP objects | `../../results/3_10` |
+| the fusion systems on S_0, S_1, S_w (order 5^8) | `../../results/5_8` |
 
-`paper/two_families.pdf` (18 pages, draft for the authors to edit) has the definitions and proofs for all q = p^a > p, p odd:
+## The theorems
+
+For all q = p^a > p, p odd:
 
 * **Family I**, for every odd p: groups T(Y;b,e,c) of order q^(p+1)|Y| and class p, with b, e, c in GF(q) and an additive subgroup Y of GF(q)
   which contains the image of beta(r) = b r^(1/p^2) - e r^(1/p).  Here E = q^2 x Y.
@@ -17,7 +23,7 @@ Below, "system" always means: saturated fusion system F on S with O_p(F) = 1 and
   O^{p'}(F_Theta) = F_Lambda, and F_Theta is simple if and only if Theta = Lambda and Y is the image of beta.
 * **Theorem B.** All of these systems are exotic.  There are two proofs: a short one with van Beek's criterion (which uses a theorem of Flores and Foote),
   and one with the classification of finite simple groups that also covers the systems with two classes of essential subgroups for q = 25.
-* **Theorem 2.7.** The isomorphism problem for the groups.  For fixed q there are more than (p-2)/(p-1) * q^2/a pairwise non-isomorphic groups of order
+* **Isomorphism theorem.** The isomorphism problem for the groups.  For fixed q there are more than (p-2)/(p-1) * q^2/a pairwise non-isomorphic groups of order
   q^(p+2) with a simple exotic system F_Lambda.
 * **Theorem C.** The complete lists for q = 9 (order 3^10) and q = 25 (order 5^8), by computer; see below.
 
@@ -26,7 +32,7 @@ Semeraro, van Beek, arXiv:2502.20873); the case q = p of S_b (Parker and Stroth,
 of order 5^8 (van Beek, arXiv:2201.01790, Theorems D and E: subgroups of the Sylow subgroups of the Thompson group and of the Monster).  The other systems
 are new as far as we know.  Open: whether there is an overlap with work in preparation by van Beek and Gautam on q-pearls (Y = 0 is the case of a q-pearl).
 
-`python3 -I paper/check_two_families.py` checks the formulas and numbers of the note (about 30 seconds, no other program is needed).
+`python3 -I general/check_two_families.py` checks the formulas and numbers of that section (about 30 seconds, no other program is needed).
 
 ## The computations
 
@@ -74,9 +80,9 @@ beta(r) = b1 r + b2 r^3,
     [v(s),u(t)] = d(st),   [z(y),x(w)] = d(y w^3),   [u(t),x(w)] = d(b1 t^3 w),   x(w)^3 = d(c w^3),
     [v(s),x(w)] = u(sw) z(beta(s^3 w)) d(s^2 w + b1 s^3 w^4 - b2 s w^6).
 
-In the note this is T(GF(9);b,e,c) with b = b1 and e = -b2.  These groups continue the family S(a,b,c) of order 3^9 (`../order39/addendum_39`,
-Section 3.18).  The substitutions of the model (`order3_10/classes.g`) leave 54 classes of parameters; w is a generator of GF(9)^*.
-The 54 groups are pairwise non-isomorphic (Theorem 2.7 of the note; independently by computer, `order3_10/isotest.py`).
+In the addendum this is T(GF(9);b,e,c) with b = b1 and e = -b2.  These groups continue the family S(a,b,c) of order 3^9 (see the section on the
+order 3^9 there).  The substitutions of the model (`order3_10/classes.g`) leave 54 classes of parameters; w is a generator of GF(9)^*.
+The 54 groups are pairwise non-isomorphic (the isomorphism theorem of the addendum; independently by computer, `order3_10/isotest.py`).
 
 | parameters | image of beta | groups | systems on each | Out_F(S) of order |
 |---|---|---|---|---|
@@ -98,9 +104,9 @@ None of the 54 groups is the group S_Lambda(9) of arXiv:2502.20873, which has or
 
 ## Files
 
-* `paper/two_families.tex`, `.pdf`, `check_two_families.py`: the note and the check of its formulas and numbers;
 * `general/`: Lie rings and presentations of the groups for general q, with checks of the orders, the exponents, C_S(E) = E, N_S(E) and the torus of order q-1
   for S_b with q = 7, 25, 49, 121, 125, 343 (`family2.out`) and for T with q = 3, 5, 7, 9, 25, 27, 49 (`family1.out`);
+  `check_two_families.py`: the check of the formulas and numbers of the section in the addendum;
 * `wtest.g`: a test which excludes candidates E for which a characteristic subgroup of N_S(E) prevents SL_2(q); the lemma and
   its proof are in the file.  Used in `order3_10/stage2.g`;
 * `order5_8/iso_types.g`, `.out`: order, class and |Aut(S_b)| for five values of b;

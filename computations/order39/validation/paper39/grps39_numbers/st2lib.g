@@ -1,6 +1,7 @@
 # Stage 2 on library groups: JOBS := [ [ name, code ], ... ]; prints the number of systems and the descriptions
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
 SizeScreen( [ 4096, 24 ] ); SetPrintFormattingStatus( "*stdout*", false );
-Read( "/home/user/fusionsystems/order39/scripts/stage2.g" );
+Read( FS_Repo( "order39/scripts/stage2.g" ) );
 for j in JOBS do
     S := PcGroupCode( j[2], 3^9 );
     FS39_SEED := 1; t := Runtime();

@@ -10,7 +10,7 @@ not be enumerated (Aut(S) contains GL_4(3) or GL_5(3)).  This note proves:
 
 So their Stage 2 result (0 systems with O_3(F) = 1 and O^3(F) = F) is complete, and r7c3 is
 finished with 0 systems.  The argument extends the one of the addendum for the three groups
-3^4 x W, 3^4 x X and 3^4 x Y of order 3^8 (`order38/addendum_v2`, Proposition 3.6, "Three
+3^4 x W, 3^4 x X and 3^4 x Y of order 3^8 (`../../archive/writing/addendum_v2`, Proposition 3.6, "Three
 groups").  The facts about the groups used below are checked by `scripts/r7c3_theory.g`
 (output: `logs/r7c3_theory.txt`).
 

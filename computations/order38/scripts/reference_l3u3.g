@@ -24,7 +24,8 @@
 ##  The candidates for essential subgroups are the ones of Gautam's Theorem
 ##  3.6 (CentralSeriesCentralizers), as in GroupFusionSystem of the package.
 ##
-Read( "/home/user/FusionSystems/order38/scripts/stage2.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order38/scripts/stage2.g" ) );
 
 #############################################################################
 ##

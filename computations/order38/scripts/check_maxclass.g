@@ -2,7 +2,8 @@
 # maximal class of order 3^n, n = 5, 6, 7, 8, via the Stage 2 machinery, for
 # the comparison with Diaz-Ruiz-Viruel and Parker-Semeraro (report, Section
 # on the maximal class groups).  Output: logs/maxclass_3n.log
-Read( "/home/user/FusionSystems/order38/scripts/stage2.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order38/scripts/stage2.g" ) );
 FS38_MaxClassIds := function( n, range )
     local res, i, G;
     res := [];
@@ -14,7 +15,7 @@ FS38_MaxClassIds := function( n, range )
 end;
 FS38_MaxClassSystems := function( )
     local out, n, ids, i, S, r, t, F, sh, g1, L, phi, Q, outs;
-    out := OutputTextFile( "/home/user/FusionSystems/order38/logs/maxclass_3n.log", false );
+    out := OutputTextFile( FS_Repo( "order38/logs/maxclass_3n.log" ), false );
     SetPrintFormattingStatus( out, false );
     for n in [ 5 .. 8 ] do
         if n = 8 then ids := FS38_MaxClassIds( n, [ 2200 .. 2240 ] );
@@ -27,7 +28,7 @@ FS38_MaxClassSystems := function( )
             outs := Collected( List( Filtered( Elements( S ), x -> not x in g1 ), Order ) );
             t := Runtime();
             r := CALL_WITH_CATCH( FS38_Stage2, [ S, Concatenation( "SmallGroup(", String( 3^n ), ",", String( i ), ")" ),
-                     Concatenation( "/home/user/FusionSystems/order38/logs/maxclass_s2_", String( 3^n ), "_", String( i ), ".log" ), rec() ] );
+                     Concatenation( FS_Repo( "order38/logs/maxclass_s2_" ), String( 3^n ), "_", String( i ), ".log" ), rec() ] );
             if not r[1] then AppendTo( out, "SmallGroup(", 3^n, ",", i, "): ERROR ", r[2], "\n" ); continue; fi;
             r := r[2];
             AppendTo( out, "SmallGroup(", 3^n, ",", i, "): |Aut(S)| = ", Collected( Factors( Size( AutomorphismGroup( S ) ) ) ),

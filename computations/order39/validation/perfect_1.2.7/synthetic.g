@@ -1,4 +1,5 @@
-Read( "/home/user/fusionsystems/order39/validation/perfect_1.2.7/compare_perfect.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order39/validation/perfect_1.2.7/compare_perfect.g" ) );
 perm := G -> Image( IsomorphismPermGroup( G ) );
 tests := [];
 # direct products of a soluble group and an almost simple group with Sylow 3^2 (A6, S6, M10, PGL(2,9), PGammaL(2,9), M11, L3(4))

@@ -14,7 +14,7 @@
 ##
 ##  usage: gap -q -b -l ";<repo>/gap" pclass2/iso_known.g -c 'FB_IsoKnown( [ 1, 2 ], "pclass2/fibre/pc2fibre_isomorphic.txt" ); QUIT;'
 ##
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/common.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/common.g" ) );
 
 FB_KnownP2 := [ [ "known.5", 979, [ [ 27, 3 ], [ 729, 469 ] ], "UT_3(9) x UT_3(3)" ],
                 [ "known.6", 1331, [ [ 27, 3 ], [ 27, 3 ], [ 27, 3 ] ], "UT_3(3)^3" ] ];

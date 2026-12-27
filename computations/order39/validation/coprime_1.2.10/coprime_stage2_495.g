@@ -1,6 +1,7 @@
 # The maxenough closure candidates A = K^w AutB (AutB <= N_W(K^w), N_K(T)^w <= AutB) by coprime action
 # (Glauberman's lemma), against the coset action of FS_MaxenoughClosureCandidates, for the closures of the
 # 3-closure class of pc2fibre.495 with |W : N_W(K)| = 26244 and many AutB = T Q0 (Q0 a 2-subgroup of W).
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
 FS_MaxenoughCoprime := function( K, R, NKT, T, AutB, W, p )
     local U, primes, Q0, UQ0, CU, RU, tr, w, Y, C, g, v0, Stab, c, v, res, A;
     U := PCore( W, p );
@@ -94,7 +95,7 @@ BindGlobal( "FS_MaxenoughClosureCandidates", function( F0, P, closures )
     return res;
 end );
 S := PcGroupCode( 15843359495416011575864695202561, 3^9 );
-D := "/home/user/fusionsystems/order39/validation/coprime_1.2.10";
+D := FS_Repo( "order39/validation/coprime_1.2.10" );
 SetInfoLevel( InfoFusionSystems, 1 );
 res := FS39_Stage2( S, "pc2fibre.495 (coprime check)", Concatenation( D, "/stage2_495_check.log" ), Concatenation( D, "/stage2_495_check_ckpt.txt" ) );
 Print( "#S final ", FS39CP, "\n" );

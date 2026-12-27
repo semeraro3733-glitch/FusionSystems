@@ -5,7 +5,7 @@
 # (descriptions and data) go to validation/p9_9107_sys/systems_<index>_seed<s>.g.
 # As validation/p9_6576_sys/rerun5.g (13:37 UTC).  run: gap -q -b -o 4g validation/p9_9107_sys/rerun.g
 SetPrintFormattingStatus( "*stdout*", false );
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage2.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage2.g" ) );
 PORD := 2187; PID := 9107;
 Read( FS39_Path( "validation/c3gen/setup9.g" ) );
 Check9B( FS39_Path( "validation/c3gen/nodes9x_2187_9107.txt" ) );

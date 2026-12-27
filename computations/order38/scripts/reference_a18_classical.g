@@ -11,7 +11,8 @@
 ##  by its description), and then the 47 systems are re-enumerated on the
 ##  reference group and compared by IsIsomorphicFusionSystems.
 ##
-Read( "/home/user/FusionSystems/order38/scripts/stage2.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order38/scripts/stage2.g" ) );
 
 FS38_PermOnLines := function( G, v )
     local pts;
@@ -42,7 +43,7 @@ FS38_A18Classical := function( arg )
     local out, Say, K, S0, groups, R, G, PG, F, t, Fs, i, r, L, hit, names, d, which;
     which := fail;
     if Length( arg ) > 0 then which := arg[1]; fi;
-    out := OutputTextFile( "/home/user/FusionSystems/order38/logs/reference_a18_classical.log", false ); SetPrintFormattingStatus( out, false );
+    out := OutputTextFile( FS_Repo( "order38/logs/reference_a18_classical.log" ), false ); SetPrintFormattingStatus( out, false );
     Say := function( arg ) CallFuncList( AppendTo, Concatenation( [ out ], arg ) ); end;
     K := FS_KnownGroups38();
     S0 := K[1].group;
@@ -72,7 +73,7 @@ FS38_A18Classical := function( arg )
     od;
     # the 47 systems and the identification
     t := Runtime();
-    r := FS38_Stage2( S0, K[1].name, "/home/user/FusionSystems/order38/logs/stage2_a18_classical.log", rec() );
+    r := FS38_Stage2( S0, K[1].name, FS_Repo( "order38/logs/stage2_a18_classical.log" ), rec() );
     L := r.systems;
     Say( Length( L ), " fusion systems on Syl_3(A18) (", Runtime() - t, " ms), incomplete = ", r.incomplete, "\n" );
     names := List( L, F -> [] );

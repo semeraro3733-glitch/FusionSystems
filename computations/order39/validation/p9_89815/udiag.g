@@ -5,7 +5,7 @@
 # show the c of the other classes.  The result of this run is not used as a Stage 2 result.
 #   run: gap -q -b -o 6g validation/p9_89815/udiag.g
 SetPrintFormattingStatus( "*stdout*", false );
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage2.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage2.g" ) );
 FS39_UBoundIncompleteSaved := FS39_UBoundIncomplete;
 FS39_UBoundIncomplete := function( S, P )
     local r;

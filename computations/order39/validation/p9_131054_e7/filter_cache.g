@@ -6,9 +6,9 @@
 #       or 5).
 # The candidates failing (a), (b) or (c) cannot be Aut_F(E), so they are dropped; the others are written to
 # cands_cache_f.g in the format of the cache of scripts/e7gen.g.
-#   run from order39: gap -q -b -o 4g -l ";$PWD/../gap" validation/p9_131054_e7/filter_cache.g
+#   run from order39: gap -q -b -o 4g -l ";$PWD/../../gap" validation/p9_131054_e7/filter_cache.g
 SetPrintFormattingStatus( "*stdout*", false );
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage2.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage2.g" ) );
 Read( FS39_Path( "scripts/e7gen.g" ) );
 F3 := GF( 3 );
 Read( FS39_Path( "validation/p9_131054_e7/cands_cache.g" ) );

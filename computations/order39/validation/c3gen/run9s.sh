@@ -43,11 +43,11 @@ worker() {
     if [ "$h" != "$sha" ]; then echo "u$i: res9x_2187_$pid.txt changed since the manifest $(date -u)" >> "$LOG"; continue; fi
     cd "$DIR"
     if [ "$PRE1B" = 1 ]; then
-      nice -n 10 gap -q -b -o 3g -l ";$DIR/../gap" "$DIR/scripts/stage1b2_batch.g" -c "PORD := 2187; PID := $pid;" "$C3/stage9.g" \
+      nice -n 10 gap -q -b -o 3g -l ";$DIR/../../gap" "$DIR/scripts/stage1b2_batch.g" -c "PORD := 2187; PID := $pid;" "$C3/stage9.g" \
           "$C3/stage9b.g" -c "FS39_Run9UnitB( \"$R\", $first, $last, \"$WORK/u$i.txt\", \"$WORK/u${i}_codes.txt\", \"$WORK/u${i}_pre1b.txt\", $off ); QUIT;" \
           >> "$WORK/u$i.run" 2>&1 < /dev/null
     else
-      nice -n 10 gap -q -b -o 2g -l ";$DIR/../gap" "$DIR/scripts/stage1a.g" -c "PORD := 2187; PID := $pid;" "$C3/stage9.g" \
+      nice -n 10 gap -q -b -o 2g -l ";$DIR/../../gap" "$DIR/scripts/stage1a.g" -c "PORD := 2187; PID := $pid;" "$C3/stage9.g" \
           -c "FS39_Run9Unit( \"$R\", $first, $last, \"$WORK/u$i.txt\", \"$WORK/u${i}_codes.txt\", $off ); QUIT;" \
           >> "$WORK/u$i.run" 2>&1 < /dev/null
     fi

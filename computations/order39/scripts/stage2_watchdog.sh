@@ -58,13 +58,13 @@ while :; do
       # its checkpoint, without a time limit, in the background
       if grep -q "^B " "logs/stage2_${L}_ckpt.txt" 2>/dev/null; then
         echo "$L: seed 2 skipped (stopped in its Borel loop, $(grep -c '^B ' "logs/stage2_${L}_ckpt.txt") Borel subgroups done; resumed with the seed 1 from its checkpoint, without a time limit) $(date -u)" >> logs/stage2_reseed.txt
-        nohup gap -q -b -o 4g -l ";$DIR/../gap" "$DIR/scripts/stage2.g" \
+        nohup gap -q -b -o 4g -l ";$DIR/../../gap" "$DIR/scripts/stage2.g" \
           -c 'SetInfoLevel( InfoFusionSystems, 1 ); FS39_RunStage2( '"$RG"', '"$idx"' ); QUIT;' > "logs/stage2_${L}.run" 2>&1 < /dev/null &
         continue
       fi
       [ -f "logs/stage2_${L}_ckpt.txt" ] && mv "logs/stage2_${L}_ckpt.txt" "logs/superseded/stage2_${L}_ckpt_seed1.txt"
       echo "$L: seed 2 started $(date -u)" >> logs/stage2_reseed.txt
-      timeout 7200 gap -q -b -o 4g -l ";$DIR/../gap" "$DIR/scripts/stage2.g" \
+      timeout 7200 gap -q -b -o 4g -l ";$DIR/../../gap" "$DIR/scripts/stage2.g" \
         -c 'SetInfoLevel( InfoFusionSystems, 1 ); FS39_SEED := 2; FS39_RunStage2( '"$RG"', '"$idx"' ); QUIT;' > "logs/stage2_${L}.run" 2>&1 < /dev/null
       rc=$?
       if [ -s "logs/stage2_${L}_result.log" ]; then

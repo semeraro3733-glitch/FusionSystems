@@ -1,7 +1,8 @@
 # Why is F_S(POmega12+(2)) missing from the 47 systems found on Syl_3(Alt(18))?
 # Reproduce the enumeration (as in FS38_Stage2 / AllFusionSystems) on the
 # group's own Sylow subgroup for the Borel subgroup Aut_F(S) only.
-Read( "/home/user/FusionSystems/order38/scripts/reference_a18_classical.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order38/scripts/reference_a18_classical.g" ) );
 FS38_DebugOmega12 := function()
     local G, PG, F, S, cheap, opts, proto, classcands, i, h, A, borels, b, hits, L, M, d, copts, w, j;
     G := Omega( 1, 12, 2 ); PG := FS38_PermOnLines( G, FS38_IsotropicVector( G, 12, 2, false ) );

@@ -34,7 +34,7 @@ worker() {
     # time limit, is started again at once: it continues from its checkpoint; 19 November 2026)
     while :; do
       before=$(grep -c '^E ' "logs/stage2_${L}_ckpt.txt" 2>/dev/null); before=${before:-0}
-      timeout "$TLIMIT" gap -q -b -o "$MEM" -l ";$DIR/../gap" scripts/stage2.g \
+      timeout "$TLIMIT" gap -q -b -o "$MEM" -l ";$DIR/../../gap" scripts/stage2.g \
           -c 'SetInfoLevel( InfoFusionSystems, 1 ); FS39_RunStage2( "pc2fibre", 0, '"$i"' ); QUIT;' > "logs/stage2_${L}.run" 2>&1 < /dev/null
       rc=$?
       [ -s "logs/stage2_${L}_result.log" ] && break

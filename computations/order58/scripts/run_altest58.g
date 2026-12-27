@@ -2,7 +2,7 @@
 ##
 ##  run_altest58.g   The test altest58.g for all entries of a file made by enum58.g (modes A and C).
 ##  usage (in this directory):
-##    gap -q -b -o 3g -l ";../../gap" -c 'FI := "a7_0.txt"; OUTFI := "a7_0.sv0"; WORKER := 0; NWORKERS := 2;' run_altest58.g < /dev/null
+##    gap -q -b -o 3g -l ";../../../gap" -c 'FI := "a7_0.txt"; OUTFI := "a7_0.sv0"; WORKER := 0; NWORKERS := 2;' run_altest58.g < /dev/null
 ##  Blocks of 50 consecutive lines are distributed to the workers.  Output: for every surviving entry a line "S;<line of FI>;<candidates>", where a candidate is
 ##  "log|E| |T| weight-of-al-on-T rank-of-E log|A_i|"; after every block a line "P;<block number>;<number of entries treated>;<number of survivors>".  A restart continues
 ##  after the last such line.  With the variables BFIRST and BLAST only the blocks BFIRST .. BLAST are treated (counted from 0).

@@ -8,7 +8,7 @@
 #   failure as q425.201465/201784 there: three proto-essential classes of orders 6561, 6561, 2187 in the trivial Borel
 #   subgroup), and the #DBG lines of run_dbg.g for FS_MaxenoughClosureCandidates.
 SetPrintFormattingStatus( "*stdout*", false );
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage2.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage2.g" ) );
 Read( FS39_Path( "validation/q425_trivial_borel/hypbound.g" ) );
 Read( FS39_Path( "validation/q425_trivial_borel/hypbound2.g" ) );
 SetInfoLevel( InfoFusionSystems, 2 );

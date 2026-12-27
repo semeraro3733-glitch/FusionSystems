@@ -1,7 +1,8 @@
 # p9.89817: is C_E(O^{3'}(Aut_F(E))) (order 3) normal in S and Aut_F(S)-invariant, i.e. Z(F) = O_3(F) <> 1?
 #   run: gap -q -b -o 4g validation/p9_89817/centre.g
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
 SetPrintFormattingStatus( "*stdout*", false );
-Read( "/home/user/fusionsystems/order39/validation/p9_89817/systems_seed1.g" );
+Read( FS_Repo( "order39/validation/p9_89817/systems_seed1.g" ) );
 S := PcGroupCode( P9_89817_CODE, 3^9 );
 pcgs := Pcgs( S );
 el := v -> PcElementByExponents( pcgs, List( v, x -> x mod 3 ) );

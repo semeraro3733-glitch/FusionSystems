@@ -37,7 +37,7 @@
 ##  output: logs/abelian_factor.txt
 ##
 if not IsBound( FS76_ORDER ) then
-    Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order57/scripts/stage2.g" ) );
+    Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order57/scripts/stage2.g" ) );
 fi;
 
 FS57AF_OUT := Concatenation( FS76_DIR, "/logs/abelian_factor.txt" );

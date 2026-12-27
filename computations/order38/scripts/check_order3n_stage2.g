@@ -2,10 +2,11 @@
 # order 3^n via the Stage 2 machinery (Stage 1a candidate tests, GL_n(3)
 # tables, frame method), for comparison with Parker's data.
 # Output: logs/order3n_stage2_<n>.log
-Read( "/home/user/FusionSystems/order38/scripts/stage2.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order38/scripts/stage2.g" ) );
 FS38_Order3nStage2 := function( n )
     local out, i, S, r, t, F, sh, total, shapes, inc;
-    out := OutputTextFile( Concatenation( "/home/user/FusionSystems/order38/logs/order3n_stage2_", String( n ), ".log" ), false );
+    out := OutputTextFile( Concatenation( FS_Repo( "order38/logs/order3n_stage2_" ), String( n ), ".log" ), false );
     SetPrintFormattingStatus( out, false );
     total := 0; shapes := []; inc := [];
     for i in [ 1 .. NumberSmallGroups( 3^n ) ] do
@@ -13,7 +14,7 @@ FS38_Order3nStage2 := function( n )
         if IsAbelian( S ) then continue; fi;
         t := Runtime();
         r := CALL_WITH_CATCH( FS38_Stage2, [ S, Concatenation( "SmallGroup(", String( 3^n ), ",", String( i ), ")" ),
-                 Concatenation( "/home/user/FusionSystems/order38/logs/order3n_s2_", String( 3^n ), "_", String( i ), ".log" ), rec() ] );
+                 Concatenation( FS_Repo( "order38/logs/order3n_s2_" ), String( 3^n ), "_", String( i ), ".log" ), rec() ] );
         if not r[1] then AppendTo( out, "SmallGroup(", 3^n, ",", i, "): ERROR ", r[2], "\n" ); continue; fi;
         r := r[2];
         if r.incomplete then Add( inc, i ); fi;

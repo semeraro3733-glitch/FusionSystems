@@ -21,13 +21,14 @@
 ##  They act on the points (isotropic or singular points for the forms) of their natural modules; PSL_n(q) acts on
 ##  points and hyperplanes when its graph automorphism is wanted.
 ##
-##  usage:  gap -q -b -o 6g -l "<gap root>;/home/user/fusionsystems/gap" [-c 'REF4 := [ "Alt(21)", ... ];'] ref4.g
+##  usage:  gap -q -b -o 6g -l "<gap root>;<repository>/gap" [-c 'REF4 := [ "Alt(21)", ... ];'] ref4.g
 ##
-Read( "/home/user/fusionsystems/order39/validation/r4c4_products/ident_products.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order39/validation/r4c4_products/ident_products.g" ) );
 SetPrintFormattingStatus( "*stdout*", false );
 
 R4_S := PcGroupCode( 259903703777976785330044350025367552, 3^9 );
-Read( "/home/user/fusionsystems/order39/data/systems/known.4.g" );
+Read( FS_Repo( "order39/data/systems/known.4.g" ) );
 R4_stored := List( FS39_SYSTEMS, r -> FS39_SystemFromData( R4_S, r.data ) );
 R4_keys := List( FS39_SYSTEMS, r -> FSP_LineKey( r.desc ) );
 R4_dfS := ShallowCopy( DirectFactorsOfGroup( R4_S ) );

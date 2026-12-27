@@ -6,7 +6,7 @@
 # all these 16 groups Out_F(E) are isomorphic to one of them (the first of seed 2).
 #   run (in order39): gap -q -b -o 4g validation/p9_118929_sys/desc_iso.g > validation/p9_118929_sys/desc_iso.out
 SetPrintFormattingStatus( "*stdout*", false );
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage2.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage2.g" ) );
 d1 := "C2 x C2 x (((((C2 x C2 x C2 x C2) : C2) : C2) : C3) : C2)";
 d2 := "C2 x C2 x (((((C2 x C2 x C2) : (C2 x C2)) : C3) : C2) : C2)";
 Read( FS39_Path( "data/systems/p9.118929.g" ) );

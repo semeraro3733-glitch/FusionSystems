@@ -1,4 +1,7 @@
-# FusionSystems.m with the fast proto-essential search
+# MAGMA: FusionSystems.m with the fast proto-essential search
+
+> **This version of the MAGMA code has not been run**, because it was written without access to MAGMA; see "Tests" below.  All results
+> in this repository were computed with the GAP package in [`../gap`](../gap), not with this file.  Reports from MAGMA users are welcome.
 
 This is the Parker–Semeraro MAGMA package `FusionSystems.m`
 (from [chris1961parker/Fusion-Systems](https://github.com/chris1961parker/Fusion-Systems),
@@ -14,16 +17,8 @@ The author's GAP implementation is in
 
 Load the package as before with `Attach("FusionSystems.m");`.
 
-**There is also a standalone, pure-Python implementation of the same fast
-method**, built from scratch (no computer-algebra dependency, only
-`numpy`), in [`fastfusion/`](fastfusion/README.md). It includes a compiled
-power-commutator group engine, verified automorphism generators for
-extraspecial $p$-groups via Winter's theorem, and showcase computations up
-to order $5^7$ and $2^{10}$ -- including a proof that extraspecial
-$p$-groups of rank $\geq 2$ have no proto-essential subgroups at all. See
-[`fastfusion/README.md`](fastfusion/README.md) to run it and
-[`paper/main.tex`](paper/main.tex) (or `paper/main.pdf`) for the full
-writeup.
+Related programs in this repository: the GAP package [`../gap/pkg/FusionSystems`](../gap/pkg/FusionSystems), which was used for all
+classifications, and an independent implementation of the search in Python, [`../archive/fastfusion`](../archive/fastfusion).
 
 ## The method
 
@@ -83,7 +78,7 @@ proto-essential stage (`ProtoEssentialSubgroups`) is expected to be practical.
 
 ## Tests
 
-Run from the directory containing `FusionSystems.m`:
+Run from this directory:
 
     magma tests/TestC3wrC3wrC3.m      # the fast search on C3 wr C3 wr C3 (order 3^13)
     magma tests/TestFastVsOriginal.m  # fast = original on C3 wr C3 and all groups of order 3^4, 3^5, 5^4
@@ -92,7 +87,7 @@ For groups of order `2^6` or `3^6`, `Fast:=true` can return fewer proto-essentia
 `Fast:=false`. The extra subgroups pass the original tests but cannot be essential (see
 `validation/README.md`), so the saturated fusion systems found are the same.
 
-**The MAGMA code has not been run.** It was written in an environment without MAGMA. The
+**The MAGMA code has not been run.** It was written without access to MAGMA. The
 expected values in `tests/TestC3wrC3wrC3.m` come from a line-by-line GAP port of
 `ProtoEssentialSubgroups` (`validation/fast_protoessentials.g`); see
 [`validation/README.md`](validation/README.md).

@@ -23,7 +23,7 @@ touch "$OUT"
 for idx in $(for f in data/stage1a/$FAM/u*.txt.gz; do zcat "$f" | awk -F';' '$2 == "error" { print $1 }'; done | sort -n); do
   grep -q "^$idx;" "$OUT" && continue
   L="$FAM.$idx"
-  nice -n 10 timeout 21600 gap -q -b -o "$MEM" -l ";$DIR/../gap" scripts/stage2.g scripts/unit1a.g scripts/recompute_group.g $EXTRA \
+  nice -n 10 timeout 21600 gap -q -b -o "$MEM" -l ";$DIR/../../gap" scripts/stage2.g scripts/unit1a.g scripts/recompute_group.g $EXTRA \
       -c 'SetInfoLevel( InfoFusionSystems, 1 ); '"$(echo "$CALL" | sed "s/IDX/$idx/")"'; QUIT;' > "work/recompute/$L.run" 2>&1 < /dev/null &
   pid=$!
   sleep 2; for p in $(pgrep -P $pid) $pid; do echo 1000 > /proc/$p/oom_score_adj 2>/dev/null; done

@@ -10,7 +10,8 @@
 ##  built as permutation groups on their singular points.
 ##  Output: logs/reference_c3wrc3_more.log
 ##
-Read( "/home/user/FusionSystems/order38/scripts/stage2.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order38/scripts/stage2.g" ) );
 
 FS38_SingularPointAction := function( G )
     local Q, F, n, v, i, lines, pt, V;
@@ -32,7 +33,7 @@ end;
 
 FS38_C3wrC3More := function()
     local out, Say, W, M, j, refs, R, F, hit, t, G, names, Gm;
-    out := OutputTextFile( "/home/user/FusionSystems/order38/logs/reference_c3wrc3_more.log", false ); SetPrintFormattingStatus( out, false );
+    out := OutputTextFile( FS_Repo( "order38/logs/reference_c3wrc3_more.log" ), false ); SetPrintFormattingStatus( out, false );
     Say := function( arg ) CallFuncList( AppendTo, Concatenation( [ out ], arg ) ); end;
     W := SmallGroup( 81, 7 );
     t := Runtime();

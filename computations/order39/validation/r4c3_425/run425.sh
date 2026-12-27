@@ -34,11 +34,11 @@ worker() {
     if [ "$h" != "$want" ]; then echo "u$i: input does not match units/manifest.txt $(date -u)" >> "$LOG"; continue; fi
     cd "$DIR"
     if [ "$PRE1B" = 1 ]; then
-      gap -q -b -o 3g -l ";$DIR/../gap" "$DIR/scripts/stage1b2_batch.g" "$V/unit425b.g" \
+      gap -q -b -o 3g -l ";$DIR/../../gap" "$DIR/scripts/stage1b2_batch.g" "$V/unit425b.g" \
           -c 'FS39_Run425UnitB( "'"$IN"'", "'"$WORK/u$i.txt"'", "'"$WORK/u${i}_codes.txt"'", "'"$WORK/u${i}_pre1b.txt"'" ); QUIT;' \
           >> "$WORK/u$i.run" 2>&1 < /dev/null
     else
-      gap -q -b -o 3g -l ";$DIR/../gap" "$DIR/scripts/stage1a.g" "$V/unit425.g" \
+      gap -q -b -o 3g -l ";$DIR/../../gap" "$DIR/scripts/stage1a.g" "$V/unit425.g" \
           -c 'FS39_Run425Unit( "'"$IN"'", "'"$WORK/u$i.txt"'", "'"$WORK/u${i}_codes.txt"'" ); QUIT;' \
           >> "$WORK/u$i.run" 2>&1 < /dev/null
     fi

@@ -170,6 +170,6 @@ if th <> fail then
     F1 := FS_TransportFusionSystem( FD, th );
     Out( "  F_S(G) is isomorphic to the stored system(s) ", Filtered( candD, k -> FS_IsomorphismFusionSystemsSameS( F1, stored[k] ) <> fail ), "\n" );
 fi;
-Exec( "rm -f /tmp/claude-0/-home-user-fusionsystems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/heavy.hold" );
+Exec( "rm -f /tmp/scratch/heavy.hold" );
 Out( "DONE\n" );
 QUIT;

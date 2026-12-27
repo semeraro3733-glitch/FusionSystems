@@ -10,7 +10,7 @@
 ##  Conditions:  H_i needs (r,1) in D_S for all r;  B_0 needs (r,r) in D_S for all r;  B_i, i <> 0, is not possible;  H_0 and B_0 are not both essential;  at least one H_i is essential, or A and B_0.
 ##
 ##  P5_List()   the 30 cases;   P5_System( k, c )   the fusion system in the package;   usage (in this directory):
-##     gap -q -b -o 6g -l ";../../gap" -c 'P5_K := 2;' psl5.g < /dev/null      (P5_K := 1: also the comparison with the 30 systems of ../../order57/validation/5_4)
+##     gap -q -b -o 6g -l ";../../../gap" -c 'P5_K := 2;' psl5.g < /dev/null      (P5_K := 1: also the comparison with the 30 systems of ../../order57/validation/5_4)
 ##
 if not IsBound( FS76_P ) then FS76_P := 5; FS76_N := 8; fi;
 Read( "stage2_58.g" ); SetPrintFormattingStatus( "*stdout*", false );

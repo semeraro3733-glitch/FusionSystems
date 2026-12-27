@@ -1,4 +1,4 @@
-Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
+Syntax warning: Unbound global variable in /tmp/scratch/-home-user-fusionsyst\
 ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/acbatch/order39/scripts/r3\
 a_rule.g:86
         r := FS39_CheapPlain( S );
@@ -22,13 +22,13 @@ Syntax warning: Unbound global variable in /home/user/FusionSystems/order38/sc\
 ripts/layer_closures.g:101
         cls := FS39_FlagLift( Mbar, R, nat, Kbars, tb );
                ^^^^^^^^^^^^^
-Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
+Syntax warning: Unbound global variable in /tmp/scratch/-home-user-fusionsyst\
 ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/acbatch/order39/scripts/ta\
 bles27.g:171
     if ( not IsBound( FS39_USE_TRANSV32S ) or FS39_USE_TRANSV32S ) and FS39_Tr\
 ansvection32SectionExcluded( S, P ) then return []; fi;
                                               ^^^^^^^^^^^^^^^^^^
-Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
+Syntax warning: Unbound global variable in /tmp/scratch/-home-user-fusionsyst\
 ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/acbatch/order39/scripts/ta\
 bles27.g:174
     if ( not IsBound( FS39_USE_QUADC9 ) or FS39_USE_QUADC9 ) and FS39_Quadrati\
@@ -78,17 +78,17 @@ Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
         FS39_ProtoRecord := First( Reversed( FS39_ProtoRecords ), r -> Length(\
  r.autreps ) = Length( pec ) and
                                              ^^^^^^^^^^^^^^^^^
-Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
+Syntax warning: Unbound global variable in /tmp/scratch/-home-user-fusionsyst\
 ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/acbatch/order39/scripts/ra\
 dical_chains.g:86
             if IsBound( FS39_KERNEL_CM ) and FS39_KERNEL_CM = true then
                                              ^^^^^^^^^^^^^^
-Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
+Syntax warning: Unbound global variable in /tmp/scratch/-home-user-fusionsyst\
 ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/acbatch/order39/scripts/ra\
 dical_chains.g:87
                 C2 := FS39_CentralizingPart( N, C, L[i], L[j] );
                       ^^^^^^^^^^^^^^^^^^^^^
-# FS39_DIR /tmp/claude-0/-home-user-fusionsystems/cda788a2-df33-54cd-8757-e168\
+# FS39_DIR /tmp/scratch/-home-user-fusionsystems/cda788a2-df33-54cd-8757-e168\
 0b93e5e1/scratchpad/acbatch/order39 AUTCACHE true CHECK_ONCE true PEC_EARLY tr\
 ue
 #I  candidate of order 2187 with Out_S(P) = 3^2: the Jordan types [ [ 1, 1, 1 ], [ 1, 1, 1 ], [ 2, 2, 0 ], [ 1, 1, 1 ] ] on P/Phi(P) of the subgroups of order 3 of Out_S(P) admit no group with a strongly 3-embedded subgroup (pattern32.g): no automizer candidate

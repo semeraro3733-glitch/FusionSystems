@@ -1,3 +1,4 @@
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
 LoadPackage( "FusionSystems" );;
 # model of a Sylow 3-subgroup of 3D4(q), 3^a || q+1: inside C_{3^(a+1)} wr C3
 D4Model := function( a )
@@ -26,5 +27,5 @@ P := Image( IsomorphismPcGroup( S3m ) );;
 Print( "model a=3: order ", Size( P ), ", |Z| = ", Size( Centre( P ) ), ", exponent ", Exponent( P ), ", class ", NilpotencyClassOfGroup( P ), ", rank ", RankPGroup( P ), ", |S'| = ", Size( DerivedSubgroup( P ) ), ", |Phi| = ", Size( FrattiniSubgroup( P ) ), ", classes ", Length( ConjugacyClasses( P ) ), "\n" );
 Print( "  abelian maximal subgroups: ", List( Filtered( MaximalSubgroups( P ), IsAbelian ), AbelianInvariants ), "\n" );
 # save the pc presentation
-PrintTo( "/home/user/FusionSystems/order38/data/d4_sylow_model.g", "# model of Syl_3(3D4(q)), 3^3 || q+1, as a pc group (see scripts/known_groups.g)\nFS38_D4Model := ", CodePcGroup( P ), ";\n" );
+PrintTo( FS_Repo( "order38/data/d4_sylow_model.g" ), "# model of Syl_3(3D4(q)), 3^3 || q+1, as a pc group (see scripts/known_groups.g)\nFS38_D4Model := ", CodePcGroup( P ), ";\n" );
 QUIT;

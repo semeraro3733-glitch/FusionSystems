@@ -11,8 +11,9 @@
 ##  with three generators) had been corrected; Syl_3(PSp4(9)) is the case
 ##  that fault missed (its elementary abelian 3^6).
 ##
-Read( "/home/user/FusionSystems/order38/scripts/reduce.g" );
-Read( "/home/user/FusionSystems/order38/scripts/known_groups.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order38/scripts/reduce.g" ) );
+Read( FS_Repo( "order38/scripts/known_groups.g" ) );
 
 FS38_KnownCandidatesExpected := rec(
     ( "Syl_3(A18)" ) := [ [ 729, 3, "C3", false, 4 ], [ 729, 3, "C3", false, 4 ], [ 729, 9, "3^2", true, 6 ], [ 2187, 3, "C3", false, 4 ], [ 2187, 3, "C3", false, 4 ], [ 2187, 3, "C3", false, 5 ], [ 2187, 3, "C3", false, 5 ] ],

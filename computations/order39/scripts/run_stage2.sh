@@ -13,7 +13,7 @@ if [ $# -gt 0 ]; then IDS="$*"; else IDS=$(awk -F';' '$2=="survive" { print $1 }
 for i in $IDS; do
   L="$FAM.$i"
   [ -s "$DIR/logs/stage2_${L}_result.log" ] && continue
-  timeout "$TLIMIT" gap -q -b -o $MEM -l ";$DIR/../gap" "$DIR/scripts/stage2.g" \
+  timeout "$TLIMIT" gap -q -b -o $MEM -l ";$DIR/../../gap" "$DIR/scripts/stage2.g" \
       -c 'SetInfoLevel( InfoFusionSystems, 1 ); FS39_RunStage2( '"$R"', '"$C"', '"$i"' ); QUIT;' > "$DIR/logs/stage2_${L}.run" 2>&1 < /dev/null
   rc=$?
   if [ ! -s "$DIR/logs/stage2_${L}_result.log" ]; then

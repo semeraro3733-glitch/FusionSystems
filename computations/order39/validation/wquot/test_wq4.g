@@ -8,7 +8,7 @@
 # validation/wquot/wq4/).
 #   run (in order39): gap -q -b -o 4g validation/wquot/test_wq4.g > validation/wquot/test_wq4.out
 SetPrintFormattingStatus( "*stdout*", false );
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage2.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage2.g" ) );
 Read( FS39_Path( "validation/q425_trivial_borel/wquot.g" ) );
 Read( FS39_Path( "validation/q425_trivial_borel/wquot2.g" ) );
 Read( FS39_Path( "validation/q425_trivial_borel/wquot3.g" ) );

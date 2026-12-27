@@ -8,6 +8,7 @@
 #   fallback: FS_BorelCompatibleCandidates( F0, P, FS_CandidatesFromClosures( F0, P, closures, true ), true )
 #             (what FS_BorelCompatibleCandidates did up to 1.2.9 when the function returned fail).
 # They are compared as sets of subgroups.  The coprime result is returned, so the run goes on as with 1.2.10.
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
 FS39V := rec( calls := 0, failed129 := 0, compared := 0, same := 0, different := 0, notappl := 0,
               nonempty := 0, ncand := 0, tcop := 0, tfb := 0 );
 FS39V_Orig := FS_MaxenoughClosureCandidates;
@@ -45,7 +46,7 @@ BindGlobal( "FS_MaxenoughClosureCandidates", function( F0, P, closures )
     return a;
 end );
 FS_Options.coprimeFixedCosets := true;
-D := "/home/user/fusionsystems/order39/validation/coprime_1.2.10";
+D := FS_Repo( "order39/validation/coprime_1.2.10" );
 S := FS39_Group( "pc2fibre", 0, 497 );
 if IsExistingFile( FS39_Path( "data/borels/", "pc2fibre.497", ".g" ) ) then
     FS_Options.borelListFile := FS39_Path( "data/borels/", "pc2fibre.497", ".g" );

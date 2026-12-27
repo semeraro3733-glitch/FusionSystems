@@ -1,7 +1,7 @@
 #############################################################################
 ##
 ##  check_maxclass58.g   Groups of maximal class of order 5^8 with gamma_1(S) not abelian: a direct check of Section 8 of ../THEORY.md, independent of Stage 1 and Stage 2.
-##  usage (in this directory):   gap -q -b -o 1g -l ";../../gap" -c 'FI := "list";' check_maxclass58.g < /dev/null        (FI: one id per line, see S58_GroupOfId in stage1a58.g)
+##  usage (in this directory):   gap -q -b -o 1g -l ";../../../gap" -c 'FI := "list";' check_maxclass58.g < /dev/null        (FI: one id per line, see S58_GroupOfId in stage1a58.g)
 ##  For every group: the eigenvalues ( a, b ) of the generators of Aut(S) on S/gamma_1(S) and on gamma_1(S)/gamma_2(S), and the orders of the elements of S outside gamma_1(S)
 ##  (one order for every maximal subgroup M <> gamma_1(S), because e gamma_2(S) is one S-class).  By the theory S has systems with O_5(F) = 1, O^5(F) = F iff the pairs ( a, b ) generate
 ##  the group of the scalars of order 4 and some of these orders is 5.

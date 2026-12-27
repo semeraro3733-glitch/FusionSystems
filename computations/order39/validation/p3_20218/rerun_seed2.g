@@ -6,7 +6,7 @@
 # those of data/systems/p3.20218.g (seed 1).  As validation/p3_20223/rerun_seed2.g.
 #   run (in order39): gap -q -b -o 6g validation/p3_20218/rerun_seed2.g
 SetPrintFormattingStatus( "*stdout*", false );
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage2.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage2.g" ) );
 SetInfoLevel( InfoFusionSystems, 1 );
 ID := 20218; LABEL := "p3.20218";
 CODE := fail;

@@ -8,7 +8,7 @@
 # a working file of the loop which holds only the groups of its current step).
 #   run (in order39): sh validation/p3_20223/resume.sh  (after the batch has ended)
 SetPrintFormattingStatus( "*stdout*", false );
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage2.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage2.g" ) );
 SetInfoLevel( InfoFusionSystems, 1 );
 ID := 20223; LABEL := "p3.20223";
 CODE := fail;

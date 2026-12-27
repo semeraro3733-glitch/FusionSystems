@@ -1,4 +1,4 @@
-out := "/tmp/claude-0/-home-user-fusionsystems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/prof/r4c4_sample.txt";
+out := "/tmp/scratch/prof/r4c4_sample.txt";
 PrintTo( out, "" );
 for p in FS39_SamplePicks do
     x := GRPS39_CLASS_MATRIX[4][4][ p[2] ];

@@ -31,7 +31,8 @@
 ##
 ##  usage: FSP_Identify( label, code );   (after Read of this file)
 ##
-Read( "/home/user/fusionsystems/order39/scripts/stage2.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order39/scripts/stage2.g" ) );
 SetPrintFormattingStatus( "*stdout*", false );
 
 # permutation representation of automorphisms of a small group Y on its elements
@@ -103,7 +104,7 @@ FSP_Identify := function( label, code )
     local S, stored, keys, df, S1, S2, g1, g2, iso1, iso2, Q1, Q2, sys1, sys2, Lift1, Lift2, Prod, Match, res, i, j,
           P, ks, d1, d2, x0, y0, autS, ess, auts, e, D, matched, built, ndiag, nprod, perm1, perm2, IndexTwo, L1, L2, a, b, K1, K2, bydiag, k;
     S := PcGroupCode( code, 3^9 );
-    Read( Concatenation( "/home/user/fusionsystems/order39/data/systems/", label, ".g" ) );
+    Read( Concatenation( FS_Repo( "order39/data/systems/" ), label, ".g" ) );
     stored := List( FS39_SYSTEMS, r -> FS39_SystemFromData( S, r.data ) );
     Print( label, ": ", Length( stored ), " stored systems\n" );
     # the keys of the stored systems from their stored descriptions (FS38_DescLine( FS38_Describe( F ) ) of Stage 2)

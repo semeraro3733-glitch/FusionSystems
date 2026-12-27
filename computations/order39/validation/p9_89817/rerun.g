@@ -5,7 +5,7 @@
 # code helper A sent.
 #   run: gap -q -b -o 4g validation/p9_89817/rerun.g
 SetPrintFormattingStatus( "*stdout*", false );
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage2.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage2.g" ) );
 PORD := 2187; PID := 9109;
 Read( FS39_Path( "validation/c3gen/setup9.g" ) );
 Check9B( FS39_Path( "validation/c3gen/nodes9x_2187_9109.txt" ) );

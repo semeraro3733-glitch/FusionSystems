@@ -4,7 +4,7 @@
 #     [ 1 v c ]
 #     [ 0 A * ]      (A in T, v in GF(5)^6, c in GF(5); * is determined by v and A)
 #     [ 0 0 1 ]
-# usage: gap -q -b -o 2g -l ";../../gap" monster.g < /dev/null
+# usage: gap -q -b -o 2g -l ";../../../gap" monster.g < /dev/null
 LoadPackage( "anupq", false );; LoadPackage( "autpgrp", false );;
 Read( "lib.g" );
 f := GF( 5 );; on := One( f );;

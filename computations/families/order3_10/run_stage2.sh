@@ -6,6 +6,6 @@ while read -r a b c; do
   L="T_${a}_${b}_${c}"
   [ -s "logs/stage2_${L}_result.log" ] && continue
   mkdir "logs/lock_$L" 2>/dev/null || continue
-  timeout 7000 gap -q -b -o 4g -l ";../../gap" -c "TR := [\"$a\",\"$b\",\"$c\"];" stage2.g < /dev/null > "logs/stage2_$L.run" 2>&1
+  timeout 7000 gap -q -b -o 4g -l ";../../../gap" -c "TR := [\"$a\",\"$b\",\"$c\"];" stage2.g < /dev/null > "logs/stage2_$L.run" 2>&1
   rmdir "logs/lock_$L"
 done < "$1"

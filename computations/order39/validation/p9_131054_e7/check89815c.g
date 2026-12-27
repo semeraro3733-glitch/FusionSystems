@@ -1,9 +1,9 @@
 # check89815c.g (25 December 2026, 17:22 UTC): check89815b.g again after the change of scripts/e7gen.g of 17:22 UTC
 # (U Abar from its generators with its known order instead of ClosureGroup): the label lift of p9.89815 with the
 # changed code against e7r4.g, equal groups or conjugate under C_GL(V)(T), one to one.
-#   run from order39: gap -q -b -o 4g -l ";$PWD/../gap" validation/p9_131054_e7/check89815c.g
+#   run from order39: gap -q -b -o 4g -l ";$PWD/../../gap" validation/p9_131054_e7/check89815c.g
 SetPrintFormattingStatus( "*stdout*", false );
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage2.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage2.g" ) );
 Read( FS39_Path( "scripts/e7gen.g" ) );
 S := PcGroupCode( 161085750692920207159391182270607384053940992, 3^9 );
 cheap := FS38_Cheap( S );

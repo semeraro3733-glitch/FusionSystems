@@ -9,10 +9,11 @@
 ##  sample confirms; a block lying strictly between two sample points and
 ##  re-entered later would be missed, but the result is monotone).  Output: logs/library_layout.log
 ##
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
 LoadPackage( "sglppow", false );
 FS38_LibraryLayout := function()
     local out, inv, N, sample, n, blocks, i, lo, hi, mid, a;
-    out := OutputTextFile( "/home/user/FusionSystems/order38/logs/library_layout.log", false ); SetPrintFormattingStatus( out, false );
+    out := OutputTextFile( FS_Repo( "order38/logs/library_layout.log" ), false ); SetPrintFormattingStatus( out, false );
     inv := function( n ) local G; G := SmallGroup( 6561, n ); return [ RankPGroup( G ), PClassPGroup( G ) ]; end;
     N := NrSmallGroups( 6561 );
     sample := Concatenation( [ 1 ], [ 500, 1000 .. 1396000 ], [ N ] );

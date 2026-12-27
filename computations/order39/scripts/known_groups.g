@@ -14,7 +14,7 @@
 ##
 ##  usage: gap -q -b -l ";<repo>/gap" scripts/known_groups.g -c 'FS39_WriteKnownGroups(); QUIT;'
 ##
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/common.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/common.g" ) );
 
 FS39_KnownList := function()
     local L, G, S, W;

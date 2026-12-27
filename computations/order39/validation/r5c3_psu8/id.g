@@ -3,9 +3,10 @@
 # Computes the lower exponent-3 central series of S, the parent Q = S/P_2(S) and its id: IdGroup for order 3^7, and
 # for order 3^8 invariants and IsIsomorphicPGroup against the r5c3 parents of validation/c3p3/parents3_all.txt.
 # Writes the pc code of S to psu8_S.g.
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
 SetPrintFormattingStatus( "*stdout*", false );
 LoadPackage( "anupq", false );
-DIR := "/home/user/fusionsystems/order39/validation/r5c3_psu8/";
+DIR := FS_Repo( "order39/validation/r5c3_psu8/" );
 U := GU( 3, 8 ); form := InvariantSesquilinearForm( U ).matrix; F2 := GF( 64 );
 iso := Filtered( NormedRowVectors( F2^3 ), v -> IsZero( v * form * List( v, x -> x^8 ) ) );
 iso := Set( List( iso, Immutable ) ); n := Length( iso );
@@ -39,7 +40,7 @@ if Size( Q ) = 3^7 then
 elif Size( Q ) = 3^8 then
     iq := inv( Q );
     Print( "invariants of Q: ", iq, "\n" );
-    pids := List( Filtered( SplitString( StringFile( "/home/user/fusionsystems/order39/validation/c3p3/parents3_all.txt" ), "\n" ), x -> x <> "" ), Int );
+    pids := List( Filtered( SplitString( StringFile( FS_Repo( "order39/validation/c3p3/parents3_all.txt" ) ), "\n" ), x -> x <> "" ), Int );
     Print( Length( pids ), " r5c3 parents of order 3^8\n" );
     cand := Filtered( pids, k -> inv( SmallGroup( 6561, k ) ) = iq );
     Print( "same invariants: ", cand, "\n" );

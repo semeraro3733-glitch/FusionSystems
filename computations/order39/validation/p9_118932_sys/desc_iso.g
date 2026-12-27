@@ -3,7 +3,7 @@
 # Out_F(E) (order 1536) for the essential subgroup of order 3^8 with |Z(E)| = 243 in one system with |Out_F(S)| = 32.
 # StructureDescription is not an isomorphism invariant string; this checks that the two groups Out_F(E) are isomorphic.
 SetPrintFormattingStatus( "*stdout*", false );
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage2.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage2.g" ) );
 d1 := "C2 x C2 x (((((C2 x C2 x C2 x C2) : C2) : C2) : C3) : C2)";
 d2 := "C2 x C2 x (((((C2 x C2 x C2) : (C2 x C2)) : C3) : C2) : C2)";
 Read( FS39_Path( "data/systems/p9.118932.g" ) );

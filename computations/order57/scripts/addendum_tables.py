@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tables of the addendum (order38/addendum_v2/tables57/) for the direct
+"""Tables of the addendum (tables/) for the direct
 products of order 5^7, from logs/projections_<id>.log (scripts/projections57.g),
 logs/stage2_<id>.log and data/ps_numbers_5to4.txt.
 
@@ -7,7 +7,7 @@ usage: python3 -I scripts/addendum_tables.py
 """
 import os, re
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-OUT = os.path.join(D, '..', 'order38', 'addendum_v2', 'tables57')
+OUT = os.path.join(D, 'tables')
 
 # the systems on 5^{1+2}_+ (A_i) and on SmallGroup(625,7) (B_k -> F(5^4,7,j))
 L_NAMES = {1: r'\mathcal L_1', 2: r'\mathcal L_2', 3: r'\mathcal L_3'}

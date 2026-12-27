@@ -30,7 +30,7 @@ worker() {
     h=$(sha256sum < "$R" | cut -c1-64)
     if [ "$h" != "$sha" ]; then echo "u$i: res3x_6561_$pid.txt changed since the manifest $(date -u)" >> "$LOG"; continue; fi
     cd "$DIR"
-    nice -n 10 gap -q -b -o 2g -l ";$DIR/../gap" "$DIR/scripts/stage1a.g" -c "PORD := 6561; PID := $pid;" "$C3/stage3.g" \
+    nice -n 10 gap -q -b -o 2g -l ";$DIR/../../gap" "$DIR/scripts/stage1a.g" -c "PORD := 6561; PID := $pid;" "$C3/stage3.g" \
         -c "FS39_Run3Unit( \"$R\", $first, $last, \"$WORK/u$i.txt\", \"$WORK/u${i}_codes.txt\", $off ); QUIT;" \
         >> "$WORK/u$i.run" 2>&1 < /dev/null
     if grep -q "^Error" "$WORK/u$i.run"; then echo "u$i: GAP error, see $WORK/u$i.run $(date -u)" >> "$LOG"; continue; fi

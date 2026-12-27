@@ -1,7 +1,8 @@
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
 SetPrintFormattingStatus( "*stdout*", false );
-Read( "/home/user/fusionsystems/order39/validation/r4c3_425/inv425.g" );
-Read( "/home/user/fusionsystems/order39/validation/r4c3_425/sample_codes_1.g" );
-OUT := "/home/user/fusionsystems/order39/validation/r4c3_425/inv_sample_1.txt";
+Read( FS_Repo( "order39/validation/r4c3_425/inv425.g" ) );
+Read( FS_Repo( "order39/validation/r4c3_425/sample_codes_1.g" ) );
+OUT := FS_Repo( "order39/validation/r4c3_425/inv_sample_1.txt" );
 PrintTo( OUT, "" );
 for e in CODES425 do
     S := PcGroupCode( e[2], 3^9 );

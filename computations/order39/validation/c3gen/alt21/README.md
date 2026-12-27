@@ -21,7 +21,7 @@ r5c3 parents of `parents9_r5c3.txt`.  So S is one of the descendants S = Qs/U of
   (`cand9alt21_2187_9107.dat`, 50.9 MB, md5 b6dba89286b37f2937e87a6c81b00199) is not kept; it is the same
   computation as `cand9.g` on 2187#9107 and can be rerun:
 
-      gap -q -b -o 3g -l ";$(pwd)/../gap" scripts/unit1a.g \
+      gap -q -b -o 3g -l ";$(pwd)/../../gap" scripts/unit1a.g \
           -c 'PORD := 2187; PID := 9107; TAG := "alt21"; OUTDIR := "validation/c3gen/alt21";' \
           validation/c3gen/alt21/alt21_cand9.g
 

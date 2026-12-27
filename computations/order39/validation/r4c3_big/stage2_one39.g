@@ -1,6 +1,6 @@
 # Stage 2 (FS39_Stage2) on one parametrised descendant of 729#PID (par39.g; P as 36 digits in PDIGITS); log to LOGFILE.
 SetPrintFormattingStatus( "*stdout*", false );
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage2.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage2.g" ) );
 Read( FS39_Path( "validation/r4c3_big/par39.g" ) );
 d := List( PDIGITS, c -> IntChar( c ) - 48 );
 P := List( [ 0 .. 11 ], i -> d{[ 3 * i + 1 .. 3 * i + 3 ]} );

@@ -1,6 +1,7 @@
 # Why does AllFusionSystems( SmallGroup(729,479) ) = C3^2 x (C3 wr C3) = Syl_3(Alt(15))
 # not find the fusion systems of Alt(15), Sym(15) (shape 3^5, 3^4 in Parker's data)?
-Read( "/home/user/FusionSystems/order38/scripts/stage2.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order38/scripts/stage2.g" ) );
 FS38_DebugA15 := function()
     local G, F, S, proto, M, i, r, d, cheap, L, hit, E;
     for G in [ AlternatingGroup( 15 ), SymmetricGroup( 15 ), AlternatingGroup( 16 ), AlternatingGroup( 17 ) ] do
@@ -17,7 +18,7 @@ FS38_DebugA15 := function()
     Print( "  exhaustive: orders ", List( proto.autreps, Size ), "\n" );
     cheap := FS38_Cheap( S );
     Print( "FS38_Cheap: ", cheap.status, "; candidates ", List( cheap.cands, c -> [ c.order, c.index ] ), "\n" );
-    r := FS38_Stage2( S, "SmallGroup(729,479)", "/home/user/FusionSystems/order38/logs/debug_a15_stage2.log", rec() );
+    r := FS38_Stage2( S, "SmallGroup(729,479)", FS_Repo( "order38/logs/debug_a15_stage2.log" ), rec() );
     Print( "FS38_Stage2: ", Length( r.systems ), " systems\n" );
     for d in r.descriptions do Print( "   ", FS38_DescLine( d ), "\n" ); od;
     SetInfoLevel( InfoFusionSystems, 2 );

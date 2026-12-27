@@ -4,11 +4,12 @@
 # O^3(G) = G.  The Sylow 3-subgroup is (Y x Y).3, Y = SmallGroup(81,9) = Syl_3(PSL_3(19)).  PGL_3(19):<g> acts on the 381
 # points and 381 lines of PG(2,19); G on two copies (1524 points).  The fusion systems are computed with all
 # proto-essential subgroups as candidates (as in ../known_realize/realize.g) and matched with the stored systems.
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
 SizeScreen( [ 4096, 24 ] );
-FS39_DIR := "/home/user/fusionsystems/order39";
-Read( "/home/user/fusionsystems/order39/scripts/stage2.g" );
+FS39_DIR := FS_Repo( "order39" );
+Read( FS_Repo( "order39/scripts/stage2.g" ) );
 LoadPackage( "anupq", false );
-OUT := "/home/user/fusionsystems/order39/validation/r3c4_systems/realize.out";
+OUT := FS_Repo( "order39/validation/r3c4_systems/realize.out" );
 Out := function( arg ) CallFuncList( AppendTo, Concatenation( [ OUT ], arg ) ); end;
 PrintTo( OUT, "" );
 GroupSystemComplete := function( G )

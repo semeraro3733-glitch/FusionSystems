@@ -2,8 +2,9 @@
 # Aut_F(S) = Inn(S), run that Borel subgroup with pPerfect := false (all saturated F with O_3(F) = 1, p-perfect
 # or not) and check foc(F) <= H [S, S] for every system F found (hyp(F) <= H by the lemma, and
 # foc(F) = hyp(F) [S, S]); a p-perfect F there would need H = S.
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
 LoadPackage( "FusionSystems" );
-Read( "/home/user/fusionsystems/order39/validation/q425_trivial_borel/hypbound.g" );
+Read( FS_Repo( "order39/validation/q425_trivial_borel/hypbound.g" ) );
 SetInfoLevel( InfoFusionSystems, 0 );
 if not IsBound( NS ) then NS := [ 4, 5 ]; fi;
 if not IsBound( OPTS ) then OPTS := rec( pPerfect := false ); fi;

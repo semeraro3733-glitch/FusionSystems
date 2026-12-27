@@ -1,4 +1,4 @@
-# usage: gap -q -b -o 2g -l ";../../gap" -c 'KK := 6; IDS := [ 220, 244 ]; ALL := false; OUTFI := "x.txt"; TL := 50000;' census58.g < /dev/null
+# usage: gap -q -b -o 2g -l ";../../../gap" -c 'KK := 6; IDS := [ 220, 244 ]; ALL := false; OUTFI := "x.txt"; TL := 50000;' census58.g < /dev/null
 # for every parent: the classes of elements al (order 4 if P has class 2 and ALL = false, otherwise prime order), the number of al-invariant Y
 # and the order of the image of N(<al>) in GL(M)
 LoadPackage( "FusionSystems", false );; LoadPackage( "anupq", false );; LoadPackage( "autpgrp", false );; Read( "gen58.g" );

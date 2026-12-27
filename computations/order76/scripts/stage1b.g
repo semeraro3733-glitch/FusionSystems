@@ -13,7 +13,7 @@
 ##  [S, O^p(Aut(S))].
 ##
 LoadPackage( "FusionSystems", false );
-if not IsBound( FS76_ORDER ) then Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order76/scripts/common.g" ) ); fi;
+if not IsBound( FS76_ORDER ) then Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order76/scripts/common.g" ) ); fi;
 Read( Concatenation( FS76_REPO, "/order76/scripts/reduce.g" ) );
 Read( Concatenation( FS76_REPO, "/order76/scripts/aut_heisenberg.g" ) );
 

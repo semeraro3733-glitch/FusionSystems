@@ -3,10 +3,11 @@
 # ut39_realize.g), with all proto-essential subgroups as candidates (as in ../known_realize/realize.g), and matched with
 # the stored systems (data/systems/known.3.g).  gcd(3, 27 - 1) = 1, so PSL_3(27) = PGL_3(27); the field automorphism has
 # order 3 and is not used (it would enlarge the Sylow subgroup).
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
 SizeScreen( [ 4096, 24 ] );
-FS39_DIR := "/home/user/fusionsystems/order39";
-Read( "/home/user/fusionsystems/order39/scripts/stage2.g" );
-OUT := "/home/user/fusionsystems/order39/validation/pclass2_known/ut327_realize.out";
+FS39_DIR := FS_Repo( "order39" );
+Read( FS_Repo( "order39/scripts/stage2.g" ) );
+OUT := FS_Repo( "order39/validation/pclass2_known/ut327_realize.out" );
 Out := function( arg ) CallFuncList( AppendTo, Concatenation( [ OUT ], arg ) ); end;
 PrintTo( OUT, "" );
 GroupSystemComplete := function( G )

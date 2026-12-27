@@ -1,9 +1,9 @@
 # The 14 heavy p9h groups (parent 2187#9106): which have an elementary abelian Stage 1a class of order 3^7 with
 # |N_S(P) : P| = 9 (automizer group GL_7(3), too large for the package's enumeration), and its data: Jordan
 # signatures of T#, dim C_P(T), dim [P, T], the e7r4 kind (scripts/e7r4.g), FS39_UBoundIncomplete.
-#   run from order39: gap -q -b -o 3g -l ";$PWD/../gap" validation/borel_split/e7scan.g
+#   run from order39: gap -q -b -o 3g -l ";$PWD/../../gap" validation/borel_split/e7scan.g
 SetPrintFormattingStatus( "*stdout*", false );
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage2.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage2.g" ) );
 codes := [ [ 128146, 103953559280657325663364120740112129 ], [ 131054, 51980740647770179884340358332023552 ],
   [ 131055, 3069202852670459064760930876675723888384 ], [ 131056, 3068994950833956577073022335860921075456 ],
   [ 131057, 80544408544612410420082877733768987133087488 ], [ 131075, 3069202852670459119291749784494286570241 ],

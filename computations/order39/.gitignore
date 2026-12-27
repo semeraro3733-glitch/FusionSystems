@@ -1,0 +1,114 @@
+/**/*.run
+/work/
+/logs/*.out
+# live outputs of the running campaign in order39 (they change all the time); finished results
+# and snapshots of the logs are committed by order39/scripts/publish.sh at the periodic checks
+/data/stage1a/*_part*of*.txt
+/data/stage1b/*_part*of*.txt
+/data/stage1a/*/u*
+# descendant codes while they are written (scripts/gen_descendants_stream.g); the finished ones are kept as .txt.gz
+/data/descendants/*.txt
+/data/descendants/*.tmp
+/logs/stage2_*.log
+/logs/stage2_*_ckpt.txt
+/logs/stage2_*_ckpt_*.txt
+/logs/campaign3.log
+/logs/campaign3_done.txt
+/logs/family_runs.txt
+/logs/units_*.log
+/logs/stage1a_done.txt
+/logs/stage1b_done.txt
+/logs/stage2_done.txt
+/logs/stage2_unfinished.txt
+/logs/follow_done.txt
+/pclass2/*.txt
+/data/stage1b/*.txt
+/pclass2/fibre/
+/logs/locks/
+# live outputs of the running audits (the final versions are committed as *_final.txt)
+/validation/radical_lift/audit38_out.txt
+/validation/radical_lift/audit39_out.txt
+/validation/radical_lift/reruns.txt
+/validation/radical_lift/rerun_38_*.log
+/validation/radical_lift/audit_pc2fibre_out.txt
+/validation/radical_lift/audit_pc2fibre_light_out.txt
+/validation/closures32/compare_known5_out.txt
+/validation/closures32/known5_closures32.run
+/validation/closures32/known5_closures32.log
+/validation/closures32/known5_closures32_ckpt.txt
+/validation/coprime_1.2.10/stage2_174_coprime.run
+/validation/flag_closures/flag_check_run1.out
+/validation/flag_closures/flag_check_run2.out
+/logs/stage2_resumed.txt
+/logs/stage2_pc2fibre_killed.txt
+/logs/stage2_utest_only.txt
+/validation/pclass2_a1_norbits/compare_run1.out
+/validation/pclass2_a1_norbits/compare_run2.out
+# working files of the main session's part of r4c4 (scripts/helper_follow.sh r4c4, from 24 November
+# 2026): the family file and the Stage 1a lines of the survivors of the units done so far; the real
+# ones are written by scripts/finish_units.sh at the end of the family (then added with git add -f)
+/data/groups/r4c4.txt
+/data/stage1a/r4c4.txt
+# the same for the main session's part of r3c3 (scripts/helper_follow.sh r3c3, from 2 December 2026)
+/data/groups/r3c3.txt
+/data/stage1a/r3c3.txt
+# the running log of the main session's r4c4 follow loop (scripts/helper_follow.sh r4c4)
+/logs/helper_follow_r4c4.log
+/logs/helper_follow_r3c3.log
+/logs/helper_follow_q425.log
+# the follow loops of q469/q453/q440 (validation/r4c3_big/chain39.sh, from 8 December 2026)
+/logs/helper_follow_q4*.log
+# the follow loop of family p9 (scripts/helper_follow.sh p9, from 8 December 2026)
+/logs/helper_follow_p9.log
+# the follow loop of family p3 (scripts/helper_follow.sh p3, from 8 December 2026)
+/logs/helper_follow_p3.log
+# the |Aut(S)| check of validation/r4c3_big/run_aut39.sh while it runs (the finished files are added with git add -f)
+/validation/r4c3_big/aut/[0-9]*_u*.txt
+# live logs of the Stage 2 watchdog and of the automatic restarts (a copy of stage2_reseed.txt is kept in logs/snapshot/)
+/logs/stage2_reseed.txt
+/logs/restart_auto.log
+/logs/a0probe_*.log
+/validation/c3gen/a0probe_*.out
+/validation/c3gen/zmprobe_*.out
+/validation/c3gen/r3zprobe_*.out
+/validation/c3gen/killprobe_*.out
+/validation/c3gen/zwhy_*.out
+# the runs of the |P_2(S)| = 9 tier-1 filter work (cand9*.g, cand9diag*.g, r3zfilt.g, gm39.g, p2probe.g, zwhy.g:
+# outputs, data files for filt9, sample files; filt9 is built from filt9.c), from 8 December 2026
+/validation/c3gen/*.out
+/validation/c3gen/*.dat
+/validation/c3gen/*.smp
+/validation/c3gen/filt9
+# the orbit ladder of the |P_2(S)| = 9 filter (ladder9.g, lev0.c, enum9.c; run9.sh): the node files, the ladder logs
+# and the binaries are rebuilt by run9.sh; the residual lists res9*_2187_*.txt and the enum9 logs (orbit counts against
+# GRPS39) are kept (from 8 December 2026)
+/validation/c3gen/nodes9*_2187_*.txt
+/validation/c3gen/lad9*_2187_*.log
+/validation/c3gen/lev0in*_2187_*.txt
+/validation/c3gen/lev0out*_2187_*.txt
+/validation/c3gen/res9*_2187_*.txt.tmp
+/validation/c3gen/enum9
+/validation/c3gen/lev0
+/validation/c3gen/res9xq_2187_*.txt
+/validation/c3gen/enum9xq_2187_*.log
+# scripts not yet installed (written as .new copies while running processes read the old ones)
+/scripts/*.new
+/validation/c3gen/*.new
+# stop files of the c3gen loops (run9s.sh, rerun9*.sh)
+/validation/c3gen/*.stop
+# the U-level filter in codimension 1 (validation/c3p3, |P_2(S)| = 3, from 9 December 2026): the data files, sample
+# files, candidate summaries (cand3*.out; the random-U checks are added with -f), node files, ladder logs and the binary
+# enum3 are rebuilt by run3.sh; the residual lists res3*_6561_*.txt, the enum3 logs (orbit counts against GRPS39) and
+# the lane log run3all*.log are kept
+/validation/c3p3/*.dat
+/validation/c3p3/*.smp
+/validation/c3p3/*.out
+/validation/c3p3/nodes3*_6561_*.txt
+/validation/c3p3/lad3*_6561_*.log
+/validation/c3p3/res3*_6561_*.txt.tmp
+/validation/c3p3/enum3
+/validation/c3p3/*.new
+/validation/c3p3/*.stop
+/data/stage1a/*.tmp
+/data/stage1b/*.tmp
+/logs/side1b2_*.log

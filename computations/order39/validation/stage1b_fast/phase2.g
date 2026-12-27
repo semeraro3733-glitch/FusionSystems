@@ -1,7 +1,7 @@
 # r4c3 cost estimate, phase 2 (7 December 2026): Stage 1b and Stage 2 on the Stage 1a survivors of phase 1, as in
 # scripts/stage1b2_batch.g (the candidates of Stage 1a computed once with the reference FS38_Cheap of stage1b.g, the
 # random sources reset as in a fresh process), with the logs of Stage 2 in a scratch directory.
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage1b.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage1b.g" ) );
 Read( FS39_Path( "scripts/stage2_batch.g" ) );
 FS39_S2Phase2 := function( infile, out, logdir )
     local st1, st2, inner, memo, lines, l, w, label, S, tc, ch, after1, after2, t, pre, res, line, t2, res2, old, s;

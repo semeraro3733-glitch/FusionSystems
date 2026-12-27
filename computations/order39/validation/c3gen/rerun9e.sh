@@ -7,7 +7,7 @@
 # A file rerun9e.stop in this directory stops the loop before the next parent.
 LIST=$1; MEM=${2:-3g}
 C3=$(cd "$(dirname "$0")" && pwd)
-OLD=/tmp/claude-0/-home-user-fusionsystems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/old9x
+OLD=/tmp/scratch/old9x
 mkdir -p "$OLD"
 LOG=$C3/rerun9e.log
 while read -r PID; do

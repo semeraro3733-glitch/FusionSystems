@@ -4,9 +4,9 @@
 # FS39_E7GenHypMatrices are compared with those of FS39_E7R4CandidateMatrices: the number of lifts per hyperplane and
 # the multiset of [ order, StructureDescription ] (the groups can differ by conjugation under C(T), from the choice of
 # the conjugating element in U).
-#   run from order39: gap -q -b -o 4g -l ";$PWD/../gap" validation/p9_131054_e7/check89815.g
+#   run from order39: gap -q -b -o 4g -l ";$PWD/../../gap" validation/p9_131054_e7/check89815.g
 SetPrintFormattingStatus( "*stdout*", false );
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage2.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage2.g" ) );
 Read( FS39_Path( "scripts/e7gen.g" ) );
 if not IsBound( FS38_A6ExtraRows ) or not IsBound( FS38_A6ExtraRows[6] ) then Error( "the GL_6(3) table without the A6 correction" ); fi;
 FS39_E7GEN_VERBOSE := true;

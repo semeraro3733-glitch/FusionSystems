@@ -2,7 +2,7 @@
 #   k;number;rank d;5-class c;nilpotency class;rank m of the 5-multiplicator;rank n of the nucleus
 # P has immediate descendants of order 5^8 iff n >= 8-k; these are the quotients of the 5-covering group P^* by the subspaces U of the
 # multiplicator M with codimension 8-k and U + N = M.
-# usage: gap -q -b -o 2g -l ";../../gap" -c 'KK := 7; LO := 1; HI := 34297; OUTFI := "../data/parents_7.txt";' parents.g < /dev/null
+# usage: gap -q -b -o 2g -l ";../../../gap" -c 'KK := 7; LO := 1; HI := 34297; OUTFI := "../data/parents_7.txt";' parents.g < /dev/null
 LoadPackage( "anupq", false );; LoadPackage( "autpgrp", false );;
 out := OutputTextFile( OUTFI, false );; SetPrintFormattingStatus( out, false );;
 for i in [ LO .. HI ] do

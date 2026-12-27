@@ -31,7 +31,7 @@
 ##
 ##  usage: gap -q -b -l ";<repo>/gap" scripts/generate_r7c3.g -c 'FS39_GenerateR7C3(); QUIT;'
 ##
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/generate_special.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/generate_special.g" ) );
 LoadPackage( "sglppow", false );
 
 # P_2(S) (lower exponent-3 central series) of a 3-group S

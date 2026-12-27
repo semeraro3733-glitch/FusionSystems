@@ -14,7 +14,8 @@
 ##
 ##  usage (from order39): gap -q -b -o 2g validation/e34/check_c9.g > validation/e34/check_c9.txt
 ##
-Read( "/home/user/fusionsystems/order38/data/gl4_table.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order38/data/gl4_table.g" ) );
 SizeScreen( [ 4096, 100 ] );
 G := GL( 4, 3 ); F3 := GF( 3 );
 iso := IsomorphismPermGroup( G ); Gp := Image( iso );

@@ -2,9 +2,9 @@
 # for the package's enumeration, so the setup drops the class and the result would be INCOMPLETE) by scripts/e7r4.g,
 # if the class is of the e7r4 kind (T = Aut_S(P) = 3^2, every element of T# of Jordan type J3 + J3 + J1,
 # dim C_P(T) = 3); as validation/p9_89815/e7cands.g.
-#   run from order39: gap -q -b -o 4g -l ";$PWD/../gap" validation/borel_split/p9_131054/e7cands.g
+#   run from order39: gap -q -b -o 4g -l ";$PWD/../../gap" validation/borel_split/p9_131054/e7cands.g
 SetPrintFormattingStatus( "*stdout*", false );
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage2.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage2.g" ) );
 Read( FS39_Path( "scripts/e7r4.g" ) );
 FS39_USE_E7R4 := true; FS39_E7R4_VERBOSE := true;
 S := PcGroupCode( 51980740647770179884340358332023552, 3^9 );

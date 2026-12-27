@@ -1,8 +1,8 @@
 #!/bin/sh
 # Helper for a large family: wait up to LIMIT seconds (default 6900) and end early, with one line
 # saying why, when something needs attention: no Stage 1a GAP process for 10 minutes (runner dead,
-# or all units down to the floor done), the follow or publish loop gone, the link
-# /home/user/FusionSystems gone, or a new timeout/failure line in the helper log.  Meant to run as
+# or all units down to the floor done), the follow or publish loop gone,
+# or a new timeout/failure line in the helper log.  Meant to run as
 # a tracked background task of the helper session, which is woken when it ends (and which stays
 # active while it runs); otherwise it prints a heartbeat at the end.
 #   usage: sh scripts/helper_watch.sh [family]        (default r3c4)
@@ -18,7 +18,6 @@ while [ "$t" -lt "$LIMIT" ]; do
   [ "$idle" -ge 600 ] && { echo "no Stage 1a GAP process for 10 minutes ($(ls "$DIR/data/stage1a/$FAM"/u*.txt.gz 2>/dev/null | wc -l) units done, floor $(cat "$DIR/work/$FAM/floor" 2>/dev/null || echo 1)) $(date -u)"; exit 0; }
   pgrep -f 'sh scripts/helper_loop.sh' > /dev/null || { echo "publish loop not running $(date -u)"; exit 0; }
   pgrep -f 'sh scripts/helper_follow.sh' > /dev/null || { echo "follow loop not running $(date -u)"; exit 0; }
-  [ -e /home/user/FusionSystems ] || { echo "/home/user/FusionSystems is gone $(date -u)"; exit 0; }
   if [ "$(count)" -gt "$base" ]; then echo "new problem lines in $(basename "$LOG"):"; grep "$PAT" "$LOG" | tail -3; exit 0; fi
 done
 echo "heartbeat after $LIMIT s: runner, follow and publish loops running; $(ls "$DIR/data/stage1a/$FAM"/u*.txt.gz 2>/dev/null | wc -l) units done $(date -u)"

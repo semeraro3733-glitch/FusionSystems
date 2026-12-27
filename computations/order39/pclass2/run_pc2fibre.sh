@@ -39,14 +39,14 @@ todo=$(awk -F';' 'FILENAME == ARGV[1] || FILENAME == ARGV[2] || FILENAME == ARGV
 if [ -n "$todo" ]; then
   # (written to a part file, appended to the output when the process ends; see above for an
   # interrupted run)
-  gap -q -b -o "$MEM" -l ";$DIR/../gap" scripts/stage1b.g -c 'FS39_RunStage1b( "pc2fibre", 0, [ '"$todo"' ], "'"$OUT.part"'" ); QUIT;' > pclass2/fibre/pc2fibre_stage1b.run 2>&1 < /dev/null
+  gap -q -b -o "$MEM" -l ";$DIR/../../gap" scripts/stage1b.g -c 'FS39_RunStage1b( "pc2fibre", 0, [ '"$todo"' ], "'"$OUT.part"'" ); QUIT;' > pclass2/fibre/pc2fibre_stage1b.run 2>&1 < /dev/null
   [ -f "$OUT.part" ] && cat "$OUT.part" >> "$OUT" && rm -f "$OUT.part"
 fi
 # the survivors isomorphic to known.5 or known.6, whose Stage 2 takes hours and is done once for
 # the known group, are recorded in $ISO first (pclass2/iso_known.g)
 new=$(awk -F';' 'FILENAME == ARGV[1] || FILENAME == ARGV[2] || FILENAME == ARGV[3] { ex[$1] = 1; next } $2 == "survive" && !($1 in ex) { print $1 }' "$EXCL" "$ISO" "$DEF" "$OUT" | while read i; do [ -s "logs/stage2_pc2fibre.${i}_result.log" ] || echo "$i"; done | tr '\n' ',' | sed 's/,$//')
 if [ -n "$new" ]; then
-  gap -q -b -o "$MEM" -l ";$DIR/../gap" pclass2/iso_known.g -c 'FB_IsoKnown( [ '"$new"' ], "'"$ISO"'" ); QUIT;' > pclass2/fibre/iso_known.run 2>&1 < /dev/null
+  gap -q -b -o "$MEM" -l ";$DIR/../../gap" pclass2/iso_known.g -c 'FB_IsoKnown( [ '"$new"' ], "'"$ISO"'" ); QUIT;' > pclass2/fibre/iso_known.run 2>&1 < /dev/null
 fi
 # Stage 2 in W2 parallel workers (default 2): each takes the next group without a result whose
 # lock directory logs/locks/stage2_pc2fibre.<index> it can create (a lock whose worker no longer
@@ -76,7 +76,7 @@ worker() {
     # time limit, is started again at once: it continues from its checkpoint; 19 November 2026)
     while :; do
       before=$(grep -c '^E ' "logs/stage2_${L}_ckpt.txt" 2>/dev/null); before=${before:-0}
-      timeout "$TLIMIT" gap -q -b -o "$MEM" -l ";$DIR/../gap" scripts/stage2.g \
+      timeout "$TLIMIT" gap -q -b -o "$MEM" -l ";$DIR/../../gap" scripts/stage2.g \
           -c 'SetInfoLevel( InfoFusionSystems, 1 ); FS39_RunStage2( "pc2fibre", 0, '"$i"' ); QUIT;' > "logs/stage2_${L}.run" 2>&1 < /dev/null
       rc=$?
       [ -s "logs/stage2_${L}_result.log" ] && break

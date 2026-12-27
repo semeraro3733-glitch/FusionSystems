@@ -1,6 +1,6 @@
 # The candidates of scripts/c9e5.g for the abelian candidates P = C9 x 3^5 of one group (CODE, NAME), 13 Dec 2026.
 SetPrintFormattingStatus( "*stdout*", false );
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage2.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage2.g" ) );
 if not IsBound( FS39_C9E5Candidates ) then Read( FS39_Path( "scripts/c9e5.g" ) ); fi;
 FS39_USE_C9E5 := true;
 SetInfoLevel( InfoFusionSystems, 2 );

@@ -58,14 +58,14 @@ run_1b2() {
                 $2=="survive" { n++; if ((n % w) + 1 == k && !($1 in done)) print $1 }' "$S1B" "$PART" "$S1A" | head -n "$CHUNK" | paste -sd, -)
         [ -z "$IDS" ] && break
         before=$(wc -l < "$PART")
-        timeout "$TB" gap -q -b -o "$MEM1B2" -l ";$DIR/../gap" "$DIR/scripts/stage1b2_batch.g" \
+        timeout "$TB" gap -q -b -o "$MEM1B2" -l ";$DIR/../../gap" "$DIR/scripts/stage1b2_batch.g" \
             -c 'SetInfoLevel( InfoFusionSystems, 1 ); FS39_RunStage1b2Batch( '"$R"', '"$C"', [ '"$IDS"' ], "'"$PART"'" ); QUIT;' \
             > "$DIR/work/$FAM/stage1b2_part$k.run" 2>&1 < /dev/null
         after=$(wc -l < "$PART")
         if [ "$after" -le "$before" ]; then
           # no line: the first group in Stage 1b alone (scripts/stage1b.g, no time limit), as in run_stage1b_par.sh
           first=${IDS%%,*}
-          gap -q -b -o "$MEM1B2" -l ";$DIR/../gap" "$DIR/scripts/stage1b.g" \
+          gap -q -b -o "$MEM1B2" -l ";$DIR/../../gap" "$DIR/scripts/stage1b.g" \
               -c 'FS39_RunStage1b( '"$R"', '"$C"', [ '"$first"' ], "'"$PART"'" ); QUIT;' >> "$DIR/logs/stage1b_${FAM}_part$k.run" 2>&1 < /dev/null
           grep -q "^$first;" "$PART" || echo "$first;error;the GAP process ended without a result (memory limit $MEM1B2?)" >> "$PART"
         fi
@@ -115,7 +115,7 @@ while :; do
         awk -v k="$k" -v w="$W2" '(NR % w) + 1 == k' "$DIR/work/$FAM/stage2_todo.txt" | paste -d, $(yes - | head -n "$B2") | while read -r ids; do
           ids=$(echo "$ids" | sed 's/,*$//')
           [ -z "$ids" ] && continue
-          timeout "$TB" gap -q -b -o "$MEM2" -l ";$DIR/../gap" "$DIR/scripts/stage2_batch.g" \
+          timeout "$TB" gap -q -b -o "$MEM2" -l ";$DIR/../../gap" "$DIR/scripts/stage2_batch.g" \
               -c 'SetInfoLevel( InfoFusionSystems, 1 ); FS39_RunStage2Batch( '"$R"', '"$C"', [ '"$ids"' ] ); QUIT;' \
               > "$DIR/work/$FAM/stage2_batch_$k.run" 2>&1 < /dev/null
         done &
@@ -129,7 +129,7 @@ while :; do
       awk -v k="$k" -v w="$W2" '(NR % w) + 1 == k' "$DIR/work/$FAM/stage2_todo.txt" | while read -r i; do
         L="$FAM.$i"
         [ -s "logs/stage2_${L}_result.log" ] && continue
-        timeout "$TLIMIT" gap -q -b -o "$MEM2" -l ";$DIR/../gap" "$DIR/scripts/stage2.g" \
+        timeout "$TLIMIT" gap -q -b -o "$MEM2" -l ";$DIR/../../gap" "$DIR/scripts/stage2.g" \
             -c 'SetInfoLevel( InfoFusionSystems, 1 ); FS39_RunStage2( '"$R"', '"$C"', '"$i"' ); QUIT;' > "$DIR/logs/stage2_${L}.run" 2>&1 < /dev/null
         rc=$?
         if [ -s "logs/stage2_${L}_result.log" ]; then

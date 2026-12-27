@@ -13,7 +13,7 @@
 ##  a result (the process was killed three times while treating it) is not tried
 ##  again and gets the line "id;error;gave up".
 ##
-if not IsBound( FS76_ORDER ) then Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order57/scripts/common.g" ) ); fi;
+if not IsBound( FS76_ORDER ) then Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order57/scripts/common.g" ) ); fi;
 Read( Concatenation( FS76_REPO, "/order57/scripts/stage1b.g" ) );
 
 FS57_Pass1Survivors := function()

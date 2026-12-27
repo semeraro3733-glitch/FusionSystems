@@ -9,4 +9,4 @@ ORD=$1; K=${2:-0}; M=${3:-1}; MEM=${MEM:-1500m}
 mkdir -p "$DIR/logs/regress"
 OUT="$DIR/logs/regress/small_${ORD}_${K}_${M}.txt"
 rm -f "$OUT"
-gap -q -b -o $MEM -l ";$DIR/../gap" -c "ORDER := $ORD; K := $K; M := $M; OUT := \"$OUT\"; MODE := \"complete\";" "$DIR/scripts/small_orders.g" > "$DIR/logs/regress/small_${ORD}_${K}_${M}.run" 2>&1 < /dev/null
+gap -q -b -o $MEM -l ";$DIR/../../gap" -c "ORDER := $ORD; K := $K; M := $M; OUT := \"$OUT\"; MODE := \"complete\";" "$DIR/scripts/small_orders.g" > "$DIR/logs/regress/small_${ORD}_${K}_${M}.run" 2>&1 < /dev/null

@@ -4,7 +4,7 @@
 # alpha of T, an isomorphism V -> V^alpha of T-modules (MTX), when there is one.
 #   run: gap -q -b -o 4g -l ";<repo>/gap" validation/p9_89815/horbits.g
 SetPrintFormattingStatus( "*stdout*", false );
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage2.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage2.g" ) );
 S := PcGroupCode( 161085750692920207159391182270607384053940992, 3^9 );
 cheap := FS38_Cheap( S );
 Pc := First( List( cheap.cands, c -> SubgroupNC( S, GeneratorsOfGroup( c.E ) ) ), x -> IsElementaryAbelian( x ) and Size( x ) = 3^7 );

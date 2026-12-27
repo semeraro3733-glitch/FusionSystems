@@ -2,12 +2,13 @@
 # (13 December 2026).  Setup as in FS39_Stage2, then for each Aut(S)-class of proto-essential subgroups:
 # T = Aut_S(P), W = N_Aut(P)(T), the closures K (candidates for O^{3'}(Aut_F(P))), N_K(T), |W : N_W(K)|,
 # O^3(K) and [P, O^3(K)], and the smallest W-invariant subgroup U(P) containing [P, O^3(K)] for all K.
-Read( "/home/user/fusionsystems/order39/scripts/stage2.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order39/scripts/stage2.g" ) );
 SetInfoLevel( InfoFusionSystems, 1 );
 if not IsBound( IDX ) then IDX := 201465; fi;
 # the group from its parameter line in work/q425/all.txt (the Stage 1a codes of u68 are on helper C's machine)
-Read( "/home/user/fusionsystems/order39/validation/r4c3_425/param425.g" );
-w := First( SplitString( StringFile( "/home/user/fusionsystems/order39/work/q425/all.txt" ), "\n" ), l -> Int( SplitString( l, " " )[1] ) = IDX );
+Read( FS_Repo( "order39/validation/r4c3_425/param425.g" ) );
+w := First( SplitString( StringFile( FS_Repo( "order39/work/q425/all.txt" ) ), "\n" ), l -> Int( SplitString( l, " " )[1] ) = IDX );
 w := SplitString( w, " " );
 dd := List( w[2], c -> IntChar( c ) - 48 );
 S := PcGroupCode( CodePcGroup( MakeS425( List( [ 0 .. 12 ], i -> dd{[ 3 * i + 1 .. 3 * i + 3 ]} ) ) ), 3^9 );

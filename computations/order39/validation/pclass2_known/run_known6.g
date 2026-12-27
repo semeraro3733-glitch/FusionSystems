@@ -9,12 +9,13 @@
 # automorphism of S permuting the factors, every system on S is a product or a diagonal system with S1 the factor of
 # the odd type, or the factor fixed by the transposition (if any) of Out_F(S); so the first pass should match every
 # stored system, and the second (S2 of type {1,2}) gives only duplicates.
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
 SizeScreen( [ 4096, 24 ] );
-Read( "/home/user/fusionsystems/order39/validation/pclass2_known/ident_general.g" );
+Read( FS_Repo( "order39/validation/pclass2_known/ident_general.g" ) );
 FSP_STAGE2_FOR_S2 := true;
 # the finer matching keys (module of Out_F(S) on S/Phi(S), F-class sizes of elements), from 1 December 2026, 05:35 UTC
 FSP_FINE_KEYS := true;
-FSP_STAGE2_LOG := "/home/user/fusionsystems/order39/validation/pclass2_known/run_known6_stage2_S2.log";
+FSP_STAGE2_LOG := FS_Repo( "order39/validation/pclass2_known/run_known6_stage2_S2.log" );
 # the total number of S-classes of essential subgroups in a description line (the numbers before " S-class(es)")
 FSP_SClassTotal := function( line )
     local n, pos, k, j;
@@ -36,8 +37,8 @@ FSP_SYS2_PASSES := function( sys2 )
     return [ Filtered( [ 1 .. Length( sys2 ) ], j -> tot[j] <> 6 ), Filtered( [ 1 .. Length( sys2 ) ], j -> tot[j] = 6 ) ];
 end;
 # resume after the container restart of 1 December 2026, 02:17 UTC (31 products of the first run, run_known6_try1.out)
-if IsExistingFile( "/home/user/fusionsystems/order39/validation/pclass2_known/resume_known6.g" ) then
-    Read( "/home/user/fusionsystems/order39/validation/pclass2_known/resume_known6.g" );
+if IsExistingFile( FS_Repo( "order39/validation/pclass2_known/resume_known6.g" ) ) then
+    Read( FS_Repo( "order39/validation/pclass2_known/resume_known6.g" ) );
 fi;
 t0 := Runtime();
 res := FSP_IdentifyGeneral( "known.6", 13649870709307318731008, [ 27, 3 ] );

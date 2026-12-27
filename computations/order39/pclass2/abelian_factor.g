@@ -14,7 +14,7 @@
 ##
 ##  usage: gap -q -b -l ";<repo>/gap" pclass2/abelian_factor.g -c 'AF_Run( "pclass2/abelian_factor.txt" ); QUIT;'
 ##
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage1a.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage1a.g" ) );
 
 AF_Run := function( file )
     local k, n, i, S0, S, r, res, nb, ns, t;

@@ -8,7 +8,7 @@
 ##  usage: gap -q -o 3g scripts/check_r0.g
 ##
 FS57_UseR0 := false;
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order57/scripts/stage1b_batch.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order57/scripts/stage1b_batch.g" ) );
 FS57_R0Ids := function()
     local ids, j, f, line, w;
     ids := [];

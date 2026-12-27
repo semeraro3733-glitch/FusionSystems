@@ -19,7 +19,7 @@
 ##
 ##  usage: gap -q -b -l ";<repo>/gap" pclass2/fibre.g -c 'FB_Run( 2, "pclass2/fibre_n2.txt", "pclass2/fibre_n2_groups.txt", [ 1, 9310 ] ); QUIT;'
 ##
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage1a.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage1a.g" ) );
 # the fusion-pattern test of Stage 2 (../scripts/pattern32.g), and the candidates which cannot be
 # essential on a group of p-class 2 (Lemmas 1, 4, 9 of notes.md, ../scripts/pclass2_filter.g)
 Read( FS39_Path( "scripts/pattern32.g" ) );

@@ -25,7 +25,7 @@
 ##         (or FS76_ReferenceCheck( [ "PSU4(7)", "G2(7)" ] ) for some of the groups)
 ##
 LoadPackage( "FusionSystems", false );
-if not IsBound( FS76_ORDER ) then Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order76/scripts/common.g" ) ); fi;
+if not IsBound( FS76_ORDER ) then Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order76/scripts/common.g" ) ); fi;
 Read( Concatenation( FS76_REPO, "/order76/scripts/compare_ps.g" ) );
 
 # the fusion system of the permutation group G from its Borel subgroup B and

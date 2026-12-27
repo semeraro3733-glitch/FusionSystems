@@ -1,4 +1,4 @@
-# usage: gap -q -b -o 2g -l ";../../gap" -c 'KK := 6; IDS := [ 220, 244 ]; OUTFI := "x.txt"; TL := 50000;' census58w.g < /dev/null
+# usage: gap -q -b -o 2g -l ";../../../gap" -c 'KK := 6; IDS := [ 220, 244 ]; OUTFI := "x.txt"; TL := 50000;' census58w.g < /dev/null
 # parents P of nilpotency class 2: classes of elements of order 4 in Aut(P), and for every type the eigenvalues on S and the number of invariant Y
 LoadPackage( "FusionSystems", false );; LoadPackage( "anupq", false );; LoadPackage( "autpgrp", false );; Read( "gen58.g" ); Read( "weights58.g" ); R := fail;; cl := fail;; tot := 0;; nY := 0;; nc := 0;; big := 0;; c := 0;; A := 0;; b := 0;; comps := [];; wP := [];; ty := [];; ok := [];; t0 := 0;; dual := fail;;
 out := OutputTextFile( OUTFI, true );; SetPrintFormattingStatus( out, false );; t00 := Runtime();;

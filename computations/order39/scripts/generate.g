@@ -29,7 +29,7 @@
 LoadPackage( "anupq", false );
 LoadPackage( "sglppow", false );
 if not IsBound( FS39_DIR ) then
-    FS39_DIR := Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39" );
+    FS39_DIR := Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39" );
 fi;
 Read( Concatenation( FS39_DIR, "/data/grps39_class_matrix.g" ) );
 

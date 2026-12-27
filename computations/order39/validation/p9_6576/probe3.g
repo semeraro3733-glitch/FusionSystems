@@ -3,8 +3,9 @@
 # the conditions of the lemma (E' <= Z(E), |E'| = 9 elementary abelian, |E:Z(E)| = 3^4, |Z(E):E'| = 3), the
 # anisotropy of the commutator pencil on V = E/Z(E), whether N_S(E)/Z(E) splits over E/Z(E), and (if PKG) the
 # number of automizer candidates of the package for this class (as in Stage 2).
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
 PORD := 2187; PID := 6576;
-Read( "/home/user/fusionsystems/order39/scripts/stage2.g" );
+Read( FS_Repo( "order39/scripts/stage2.g" ) );
 Read( FS39_Path( "validation/c3gen/setup9.g" ) );
 if not IsBound( LNS ) then LNS := [ 1 ]; fi;
 if not IsBound( PKG ) then PKG := true; fi;

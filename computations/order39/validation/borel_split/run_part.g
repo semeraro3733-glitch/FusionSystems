@@ -27,7 +27,7 @@
 #       -c 'FS39_PartRun( "p9", 34830, CODE, [ 120 .. 149 ], "x1" ); QUIT;' < /dev/null > PART.out
 #   (an optional sixth argument names the directory of the part log, checkpoint and key file, default "logs")
 SetPrintFormattingStatus( "*stdout*", false );
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage2.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage2.g" ) );
 Read( FS39_Path( "scripts/stage2_wq.g" ) );
 SetInfoLevel( InfoFusionSystems, 1 );
 

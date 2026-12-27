@@ -11,6 +11,7 @@
 ##  notation of that paper).
 ##  Output: ../data/blackburn_maxclass.txt
 ##
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
 LoadPackage( "autpgrp" );
 
 FS38_Blackburn := function( r, a, b, c, d )
@@ -38,7 +39,7 @@ end;
 
 FS38_VPerm := function()
     local t, b, P, V, A, gens, perm, a, imgs, out;
-    out := OutputTextFile( "/home/user/FusionSystems/order38/data/blackburn_vperm.txt", false );
+    out := OutputTextFile( FS_Repo( "order38/data/blackburn_vperm.txt" ), false );
     SetPrintFormattingStatus( out, false );
     for t in [ [ 0, 0, 0, 0 ], [ 0, 1, 0, 0 ], [ 0, 1, 1, 0 ] ] do
         b := FS38_Blackburn( 8, t[1], t[2], t[3], t[4] );

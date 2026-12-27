@@ -2,9 +2,9 @@
 # J3 + J2 + 2 J1) for a complete list of its automizer candidates: dimensions, the M11 rows of the GL_5(3) table whose
 # T matches a T-invariant decomposition E = V0 + M' with T trivial on V0 (dim 2), and the candidates with an invariant
 # hyperplane (scripts/e7r4.g applied to T) or an invariant line (the same applied to the contragredient T*).
-#   run from order39: gap -q -b -o 4g -l ";$PWD/../gap" validation/borel_split/p9_131054/e7probe.g
+#   run from order39: gap -q -b -o 4g -l ";$PWD/../../gap" validation/borel_split/p9_131054/e7probe.g
 SetPrintFormattingStatus( "*stdout*", false );
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage2.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage2.g" ) );
 Read( FS39_Path( "scripts/e7r4.g" ) );
 FS39_USE_E7R4 := true; FS39_E7R4_VERBOSE := true;
 F3 := GF( 3 );

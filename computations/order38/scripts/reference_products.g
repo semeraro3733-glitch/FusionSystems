@@ -21,7 +21,8 @@
 ##  constructed systems (for the exoticity arguments), as orders of N, of
 ##  N meet A, N meet B and whether N = (N meet A)(N meet B).
 ##
-Read( "/home/user/FusionSystems/order38/scripts/stage2.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order38/scripts/stage2.g" ) );
 
 FS38_SystemSignature := function( F )
     local S, out, ess;
@@ -59,7 +60,7 @@ FS38_ProductAnalysis := function( arg )
     id := arg[1];
     opts := rec( stage2 := true, strongly := false );
     if Length( arg ) > 1 then for N in RecNames( arg[2] ) do opts.( N ) := arg[2].( N ); od; fi;
-    out := OutputTextFile( Concatenation( "/home/user/FusionSystems/order38/logs/products_", String( id ),
+    out := OutputTextFile( Concatenation( FS_Repo( "order38/logs/products_" ), String( id ),
                function() if opts.stage2 then return ""; else return "_sc"; fi; end(), ".log" ), false );
     SetPrintFormattingStatus( out, false );
     Say := function( arg ) CallFuncList( AppendTo, Concatenation( [ out ], arg ) ); end;
@@ -168,7 +169,7 @@ FS38_ProductAnalysis := function( arg )
     if not opts.stage2 then Say( "DONE\n" ); CloseStream( out ); return rec( coll := coll ); fi;
     t := Runtime();
     r := FS38_Stage2( S, Concatenation( "SmallGroup(6561,", String( id ), ")" ),
-                      Concatenation( "/home/user/FusionSystems/order38/logs/stage2_", String( id ), "_ref.log" ), rec() );
+                      Concatenation( FS_Repo( "order38/logs/stage2_" ), String( id ), "_ref.log" ), rec() );
     L := r.systems;
     Say( Length( L ), " systems by Stage 2 (", Runtime() - t, " ms), incomplete = ", r.incomplete, "\n" );
     known := List( L, x -> [] );

@@ -1,7 +1,8 @@
 # Control of scripts/sl29.g (13 December 2026): on every group of order 3^9 with stored systems (data/systems),
 # (a) the Stage 1a candidates which satisfy the hypotheses of the SL_2(9) centre lemma and those it excludes,
 # (b) the essential subgroups of the stored systems which satisfy the hypotheses; none of them may be excluded.
-Read( "/home/user/fusionsystems/order39/scripts/stage2.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order39/scripts/stage2.g" ) );
 Read( FS39_Path( "scripts/sl29.g" ) );
 SetPrintFormattingStatus( "*stdout*", false );
 L := [

@@ -12,7 +12,7 @@ one() {
   f="$OUT/part_$k.txt"; att="$OUT/attempts_$k.txt"; log="$DIR/logs/stage1b_batch_$k.log"
   try=0
   while [ $try -lt 6 ]; do
-    gap -q -b -o $MEM -l ";$DIR/../gap" "$DIR/scripts/stage1b_batch.g" \
+    gap -q -b -o $MEM -l ";$DIR/../../gap" "$DIR/scripts/stage1b_batch.g" \
         -c 'FS57_Stage1bBatch( '"$k"', '"$NPROC"', "'"$f"'", "'"$att"'" ); Print( "FINISHED\n" ); QUIT;' >> "$log" 2>&1 < /dev/null &
     pid=$!
     # watchdog

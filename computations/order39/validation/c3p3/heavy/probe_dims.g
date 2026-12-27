@@ -1,9 +1,10 @@
 # (14 December 2026) the four c3p3 parents that fail at 3g in cand3.g (Size( GM ), line 83) or in the ladder:
 # d, m = rank of the p-multiplicator M, n = dim (N0 cap M), |Aut(Q)| and the order and composition factors of its
 # image in GL(d,3), without forming G_M.  Output: probe_dims.out.
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
 SetPrintFormattingStatus( "*stdout*", false );
 LoadPackage( "sglppow", false ); LoadPackage( "anupq", false ); LoadPackage( "autpgrp", false );
-OUT := "/home/user/fusionsystems/order39/validation/c3p3/heavy/probe_dims.out";
+OUT := FS_Repo( "order39/validation/c3p3/heavy/probe_dims.out" );
 PrintTo( OUT, "" );
 for PID in [ 281158, 804320, 803490, 804447 ] do
     t0 := Runtime();

@@ -1,5 +1,5 @@
-# Stage 1a (tests58.g) for the 41 groups of extra58.g; usage: gap -q -b -o 4g -l ";../../gap" -c 'OUTFI := "extra.1a"; WORKER := 0; NWORKERS := 1;' run_extra58.g < /dev/null
-# Stage 1b (stage1b58.g, with the rules (N1)-(N5) of natural.g) for the groups with the names in the list EXTRA:  -c 'STAGE := "1b"; EXTRA := [ "A1.3", "A1.7" ]; OUTFI := "extra.1b"; WORKER := 0; NWORKERS := 1;'
+# Stage 1a (tests58.g) for the 41 groups of extra58.g; usage: gap -q -b -o 4g -l ";../../../gap" -c 'OUTFI := "extra.1a"; WORKER := 0; NWORKERS := 1;' run_extra58.g < /dev/null
+# Stage 1b (stage1b58.g, with the rules (N1)-(N10) of natural.g) for the groups with the names in the list EXTRA:  -c 'STAGE := "1b"; EXTRA := [ "A1.3", "A1.7" ]; OUTFI := "extra.1b"; WORKER := 0; NWORKERS := 1;'
 if not IsBound( STAGE ) then STAGE := "1a"; fi; if STAGE = "1b" then Read( "stage1b58.g" ); else Read( "stage1a58.g" ); Read( "tests58.g" ); fi; Read( "extra58.g" );
 FS58_RunExtra := function() local L, x, r, t, s, put, done, i;
   put := function( s ) local o; o := OutputTextFile( OUTFI, true ); SetPrintFormattingStatus( o, false ); AppendTo( o, s, "\n" ); CloseStream( o ); end; done := [];

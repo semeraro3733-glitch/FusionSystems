@@ -4,7 +4,7 @@
 #   run (in order39): gap -q -b -o 700m -l ";<gap root>" validation/flag_closures/classroute_check.g -c 'QUIT;'
 # FS39CR_FILE: the file with the new FS39_FlagLift.
 SetPrintFormattingStatus( "*stdout*", false );
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage2.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage2.g" ) );
 SetInfoLevel( InfoFusionSystems, 0 );
 if not IsBound( FS39CR_FILE ) then FS39CR_FILE := FS39_Path( "scripts/flaglift_class.g" ); fi;
 FS39CR := rec( old := FS39_FlagLift, mincosets := FS39_FLAG_CONJ_MINCOSETS, maxc := FS39_FLAG_CONJ_MAXC, used := 0,

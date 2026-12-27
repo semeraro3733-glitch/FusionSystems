@@ -28,7 +28,7 @@ worker() {
             $2=="survive" { n++; if ((n % w) + 1 == k && !($1 in done)) print $1 }' "$OUT" "$PART" "$IN" | head -n "$CHUNK" | paste -sd, -)
     [ -z "$IDS" ] && break
     before=$(wc -l < "$PART")
-    gap -q -b -o $MEM -l ";$DIR/../gap" "$DIR/scripts/stage1b.g" \
+    gap -q -b -o $MEM -l ";$DIR/../../gap" "$DIR/scripts/stage1b.g" \
         -c 'FS39_RunStage1b( '"$RG"', '"$C"', [ '"$IDS"' ], "'"$PART"'" ); QUIT;' >> "$DIR/logs/stage1b_${FAM}_part${k}.run" 2>&1 < /dev/null
     after=$(wc -l < "$PART")
     if [ "$after" -le "$before" ]; then

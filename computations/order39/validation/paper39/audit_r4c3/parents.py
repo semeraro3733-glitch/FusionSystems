@@ -1,7 +1,9 @@
 # how the parents of the family r4c3 (and r3c3) are divided between the parts of Table 16; how often groups are counted twice
 import re, os
 from collections import defaultdict, Counter
-os.chdir('/home/user/fusionsystems/order39')
+import os
+REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../../.."))  # the top directory of the repository
+os.chdir(os.path.join(REPO, 'computations/order39'))
 text = re.sub(r'#.*', '', open('data/grps39_class_matrix.g').read())
 cm = eval(re.search(r'GRPS39_CLASS_MATRIX\s*:=\s*(\[.*?\]);', text, re.S).group(1).replace('\n', ' '))
 for fam, d in (('r4c3', 4), ('r3c3', 3)):

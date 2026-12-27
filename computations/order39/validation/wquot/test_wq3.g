@@ -5,7 +5,7 @@
 # third group, in a permutation representation (as the subgroups of the model of Out(P) in Stage 2).
 #   run (in order39): gap -q -b -o 3g validation/wquot/test_wq3.g > validation/wquot/test_wq3.out
 SetPrintFormattingStatus( "*stdout*", false );
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage2.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage2.g" ) );
 FS39_WQ3_CHECK := 10^9;
 Read( FS39_Path( "validation/q425_trivial_borel/wquot3.g" ) );
 Reset( GlobalMersenneTwister, 1 ); Reset( GlobalRandomSource, 1 );

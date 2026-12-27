@@ -3,7 +3,7 @@
 # replaced by its quotient by O_3(Out(P)), a group of smaller order that is given the order of Out(P); the check must say false.
 SetPrintFormattingStatus( "*stdout*", false );
 FS39_USE_UTEST := false; FS39_OUTDATA_SMALLER2 := true;
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage2.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage2.g" ) );
 Read( FS39_Path( "scripts/stage2_wq.g" ) );
 SetInfoLevel( InfoFusionSystems, 1 );
 Read( FS39ODC_FILE ); Read( FS39ODC_FILE );

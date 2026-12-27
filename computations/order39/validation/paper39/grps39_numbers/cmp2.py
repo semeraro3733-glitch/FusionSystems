@@ -1,7 +1,9 @@
 import sys, re
 sys.path.insert(0, "<scratch>/libcmp")
 from number import desc, number
-G = "/home/user/fusionsystems/order39/data"
+import os
+REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../../.."))  # the top directory of the repository
+G = os.path.join(REPO, "computations/order39/data")
 def line(f, n):
     for l in open(f):
         if re.match(r"%d[;:, ]" % n, l): return l.strip()

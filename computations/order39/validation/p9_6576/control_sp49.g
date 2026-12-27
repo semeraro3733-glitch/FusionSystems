@@ -3,7 +3,8 @@
 # radical of the point stabilizer N_G(Z(P)) = 9^{1+2}:(GL_1(9) x SL_2(9)), is F_S(G)-essential (Out_G(E) contains
 # SL_2(9)) and satisfies the hypotheses of the SL_2(9) centre lemma; so FS39_SL29Test( S, Ec ) must return
 # hyp = true and excluded = false.  (The subgroup is called Ec: E is a read-only global of GAP.)
-Read( "/home/user/fusionsystems/order39/scripts/stage2.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order39/scripts/stage2.g" ) );
 Read( FS39_Path( "scripts/sl29.g" ) );
 SetPrintFormattingStatus( "*stdout*", false );
 t0 := Runtime();

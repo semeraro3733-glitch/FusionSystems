@@ -15,7 +15,8 @@
 ##      3-subgroups of the other simple groups of 3-order 3^8.
 ##  Output: logs/exotic_psp49.log
 ##
-Read( "/home/user/FusionSystems/order38/scripts/stage2.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order38/scripts/stage2.g" ) );
 
 FS38_StronglyClosedSubgroups := function( F )
     local S, res, N, ok, a, i, E, M;
@@ -38,7 +39,7 @@ end;
 
 FS38_ExoticPSp49 := function()
     local out, Say, K, S, t, r, L, i, F, sc, P, D, abel, ns, inv, invS, Dr, Z, C, q, Q, K2, isot, maxiso, E1;
-    out := OutputTextFile( "/home/user/FusionSystems/order38/logs/exotic_psp49.log", false ); SetPrintFormattingStatus( out, false );
+    out := OutputTextFile( FS_Repo( "order38/logs/exotic_psp49.log" ), false ); SetPrintFormattingStatus( out, false );
     Say := function( arg ) CallFuncList( AppendTo, Concatenation( [ out ], arg ) ); end;
     K := FS_KnownGroups38();
     S := K[2].group;
@@ -94,7 +95,7 @@ FS38_ExoticPSp49 := function()
          "; E1 isomorphic to 3^{1+2}_+ x 3^{1+2}_+: ", List( E1, E -> IsomorphismGroups( DirectProduct( ExtraspecialGroup( 27, 3 ), ExtraspecialGroup( 27, 3 ) ), E ) <> fail ), "\n" );
     # (A) the systems and their strongly closed subgroups
     t := Runtime();
-    r := FS38_Stage2( S, K[2].name, "/home/user/FusionSystems/order38/logs/stage2_psp49_exotic.log", rec() );
+    r := FS38_Stage2( S, K[2].name, FS_Repo( "order38/logs/stage2_psp49_exotic.log" ), rec() );
     L := r.systems;
     Say( Length( L ), " fusion systems on S (", Runtime() - t, " ms), incomplete = ", r.incomplete, "\n" );
     for i in [ 1 .. Length( L ) ] do

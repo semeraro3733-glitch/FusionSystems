@@ -11,10 +11,11 @@
 ##  data/stage2.txt is left alone until the comparison is done.
 ##    FS38_RerunStage2Fix( ids, k )
 ##
-Read( "/home/user/FusionSystems/order38/scripts/stage2.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order38/scripts/stage2.g" ) );
 FS38_RerunStage2Fix := function( ids, k )
     local outfile, done, f, line, id, S, t, r, newline;
-    outfile := Concatenation( "/home/user/FusionSystems/order38/data/stage2_fix_", String( k ), ".txt" );
+    outfile := Concatenation( FS_Repo( "order38/data/stage2_fix_" ), String( k ), ".txt" );
     # resumable: skip the ids already in the output file
     done := [];
     if IsExistingFile( outfile ) then
@@ -31,7 +32,7 @@ FS38_RerunStage2Fix := function( ids, k )
         S := SmallGroup( 6561, id );
         t := Runtime();
         r := CALL_WITH_CATCH( FS38_Stage2, [ S, Concatenation( "SmallGroup(6561,", String( id ), ")" ),
-                  Concatenation( "/home/user/FusionSystems/order38/logs/stage2fix/", String( id ), ".log" ), rec() ] );
+                  Concatenation( FS_Repo( "order38/logs/stage2fix/" ), String( id ), ".log" ), rec() ] );
         if r[1] then
             newline := Concatenation( String( id ), ";", String( Length( r[2].systems ) ), ";", String( Runtime() - t ), ";",
                       JoinStringsWithSeparator( List( r[2].descriptions, FS38_DescLine ), " | " ) );

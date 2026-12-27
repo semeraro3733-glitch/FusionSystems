@@ -44,7 +44,7 @@
 ##  which is faithful or has a central kernel of order prime to p
 ##  (FS57_SmallAction).
 ##
-if not IsBound( FS76_ORDER ) then Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order57/scripts/common.g" ) ); fi;
+if not IsBound( FS76_ORDER ) then Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order57/scripts/common.g" ) ); fi;
 Read( Concatenation( FS76_REPO, "/order76/scripts/closure_tables_matrix.g" ) );
 CC.latticeBound := 300000;
 

@@ -14,7 +14,7 @@
 #   Borel 2 spent more than 45 minutes building the coset actions (up to 177147 cosets) of 11 such closures.
 #   The result is the same; log and checkpoint stage2_hb3.log, stage2_hb3_ckpt.txt.
 SetPrintFormattingStatus( "*stdout*", false );
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage2.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage2.g" ) );
 Read( FS39_Path( "validation/q425_trivial_borel/hypbound.g" ) );
 Read( FS39_Path( "validation/q425_trivial_borel/hypbound2.g" ) );
 SetInfoLevel( InfoFusionSystems, 2 );

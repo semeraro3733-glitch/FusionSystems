@@ -28,7 +28,7 @@
 ##  usage: gap -q -b -o 3g -l ";<repo>/gap" scripts/stage2_batch.g \
 ##             -c 'SetInfoLevel( InfoFusionSystems, 1 ); FS39_RunStage2Batch( 3, 3, [ 5236, 5237 ] ); QUIT;'
 ##
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage2.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage2.g" ) );
 
 FS39_RunStage2Batch := function( r, c, idxs )
     local st1, st2, hadbl, bl, i, f;

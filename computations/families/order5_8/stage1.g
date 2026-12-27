@@ -1,12 +1,12 @@
 # Stages 1a and 1b of the pipeline ../../order57 on the groups S_b of order 5^8.
-# usage: gap -q -b -o 3g -l ";../../gap" -c 'BB := "w";' stage1.g < /dev/null     (BB = "0", "1" or "w")
+# usage: gap -q -b -o 3g -l ";../../../gap" -c 'BB := "w";' stage1.g < /dev/null     (BB = "0", "1" or "w")
 FS76_P := 5; FS76_N := 8;
 if not IsBound( BB ) then BB := "w"; fi;
 LOGF := Concatenation( "logs/stage1_b", BB, ".log" ); PrintTo( LOGF, "" );
 PLog := function( arg ) CallFuncList( AppendTo, Concatenation( [ LOGF ], arg ) ); end;
 LoadPackage( "FusionSystems", false );
 Read( "lib.g" );
-REPO := Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../" );
+REPO := Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/" );
 FS76_DIR := Concatenation( REPO, "families/order5_8" );
 Read( Concatenation( REPO, "order57/scripts/common.g" ) );
 Read( Concatenation( REPO, "order57/scripts/stage1a.g" ) );

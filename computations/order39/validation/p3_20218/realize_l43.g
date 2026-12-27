@@ -8,9 +8,10 @@
 # CTblLib.  The fusion systems are computed as in ../p9_118625_sys/realize_g23.g (GroupSystemComplete, copied) and
 # compared with AllFusionSystems( SmallGroup(729,307) ) by isomorphism of fusion systems.
 #   run from order39/: gap -q -b -o 4g validation/p3_20218/realize_l43.g > validation/p3_20218/realize_l43.out
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
 SizeScreen( [ 4096, 24 ] );
-FS39_DIR := "/home/user/fusionsystems/order39";
-Read( "/home/user/fusionsystems/order39/scripts/stage2.g" );
+FS39_DIR := FS_Repo( "order39" );
+Read( FS_Repo( "order39/scripts/stage2.g" ) );
 
 GroupSystemComplete := function( G )
     local p, S, iso, Spc, pe, ess, auts, U, U0, N, K, pcU, gens, NS, pcS, autS, F, t;

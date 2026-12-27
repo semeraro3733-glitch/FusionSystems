@@ -4,13 +4,14 @@
 # machinery of order38 (FS38_Stage2) on SmallGroup(729,469).  PSL_3(9) = SL_3(9) acts on the 91 points and 91 lines of
 # PG(2,9); phi acts on coordinates, gamma interchanges each point with the line of the same coordinate vector (so it
 # induces g -> g^(-T)).
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
 SizeScreen( [ 4096, 24 ] );
-FS39_DIR := "/home/user/fusionsystems/order39";
-Read( "/home/user/fusionsystems/order39/scripts/stage2.g" );
-out := "/home/user/fusionsystems/order39/validation/pclass2_known/ut39_realize.out";
+FS39_DIR := FS_Repo( "order39" );
+Read( FS_Repo( "order39/scripts/stage2.g" ) );
+out := FS_Repo( "order39/validation/pclass2_known/ut39_realize.out" );
 PrintTo( out, "" );
 Q := SmallGroup( 729, 469 );
-r := FS38_Stage2( Q, "SmallGroup(729,469)", "/home/user/fusionsystems/order39/validation/pclass2_known/ut39_stage2.log", rec() );
+r := FS38_Stage2( Q, "SmallGroup(729,469)", FS_Repo( "order39/validation/pclass2_known/ut39_stage2.log" ), rec() );
 L := r.systems;
 AppendTo( out, "SmallGroup(729,469): ", Length( L ), " systems (incomplete: ", r.incomplete, ")\n" );
 for i in [ 1 .. Length( L ) ] do AppendTo( out, "  #", i, ": ", FS38_DescLine( FS38_Describe( L[i] ) ), "\n" ); od;

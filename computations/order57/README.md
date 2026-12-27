@@ -1,8 +1,8 @@
-# Saturated fusion systems on groups of order 5^7
+# Order 5^7: the computation
 
 The saturated fusion systems F with O_5(F) = 1 and O^5(F) = F on the 34 297
 groups of order 5^7 = 78125 (SmallGroups library), computed with the GAP
-package FusionSystems (`../gap/pkg/FusionSystems`, version 1.2.1) and the
+package FusionSystems (`../../gap/pkg/FusionSystems`, version 1.2.1) and the
 pipeline of the classification for the order 7^6 (`../order76`, whose
 scripts do not depend on the prime): a cheap reduction over all groups
 (Stage 1a), tests with the automorphism groups (Stage 1b) and the
@@ -16,9 +16,16 @@ the seven groups of maximal class 1287 (5 systems), 1297, 1321, 1360,
 32953 = 5^{1+2}_+ x SmallGroup(5^4,7) (107).  Of the 193 survivors of
 Stage 1b, 181 were treated by Stage 2; the other twelve, direct products
 with an elementary abelian factor, are decided by Proposition p:abfactor of
-the addendum (`../order38/addendum_v2/order57.tex`), whose computational
-facts are checked by `scripts/abelian_factor.g`.  The write-up is in the
-addendum; the working notes are in `NOTES.md`.
+`../../archive/writing/addendum_v2/order57.tex`, whose computational
+facts are checked by `scripts/abelian_factor.g`.  The computation is
+complete (November 2026).
+
+| you are looking for | where it is |
+|---|---|
+| the theorem, the tables of the fusion systems, the exoticity proofs | `../../writing/addendum` |
+| the fusion systems as GAP objects | `../../results/5_7` |
+| one line per fusion system | `RESULTS.md` |
+| working notes | `NOTES.md` |
 
 ## State
 
@@ -233,12 +240,12 @@ n <= 5).
   The two methods for the closures agree for n <= 4 (see above).
 
 * **The rule "Aut(S) is a 5-group"** ((R0) in `scripts/stage1b.g`, (R5) in
-  the addendum) is not needed for the result: `scripts/check_r0.g` repeats
+  the older versions of the addendum) is not needed for the result: `scripts/check_r0.g` repeats
   Stage 1b without it for the 252 groups it rejects, and all of them are
   rejected by the other rules (`data/stage1b/r0check.txt`).
 * **Identification of the systems**: `scripts/maxclass.g` (presentations of
   the groups of maximal class) and `scripts/identify_23224.g`
-  (`logs/identify_23224.txt`), used in `../order38/addendum_v2/order57.tex`.
+  (`logs/identify_23224.txt`), used in the addendum.
 * **The twelve direct products with an elementary abelian factor** (33964,
   33970, 33971, 34047, 34049, 34057, 34263, 34265, 34266, 34268, 34270,
   34271), for which Stage 2 did not finish (the enumeration of the Borel
@@ -289,8 +296,8 @@ ClassicalMaximals (see "Setting up a fresh container" in
 `../order38/README.md`).  In this directory:
 
     sh scripts/run_closure_tables.sh 2; sh scripts/run_closure_tables.sh 3; sh scripts/run_closure_tables.sh 4
-    gap -q -b -l ";../gap" scripts/closures5.g -c 'FS76_MakeClosureRows( 5 ); QUIT;'
-    gap -q -b -l ";../gap" scripts/common.g scripts/noncyclic_tables.g -c 'FS57_CheckNoncyclicProof(); FS57_MakeNoncyclicTable( 4 ); FS57_MakeNoncyclicTable( 5 ); QUIT;'
-    gap -q -b -l ";../gap" scripts/check_tables.g -c 'FS57_CheckTables(); QUIT;'
+    gap -q -b -l ";../../gap" scripts/closures5.g -c 'FS76_MakeClosureRows( 5 ); QUIT;'
+    gap -q -b -l ";../../gap" scripts/common.g scripts/noncyclic_tables.g -c 'FS57_CheckNoncyclicProof(); FS57_MakeNoncyclicTable( 4 ); FS57_MakeNoncyclicTable( 5 ); QUIT;'
+    gap -q -b -l ";../../gap" scripts/check_tables.g -c 'FS57_CheckTables(); QUIT;'
     sh scripts/campaign.sh            # Stage 1a, Stage 1b, Stage 2; resumable
     python3 -I scripts/progress.py -v

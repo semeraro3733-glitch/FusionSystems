@@ -10,7 +10,8 @@
 ##    H wr C2  (h in H \ L).
 ##  Same enumeration as reference_a18_all.g (same numbering).
 ##
-Read( "/home/user/FusionSystems/order38/scripts/reference_a18_classical.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order38/scripts/reference_a18_classical.g" ) );
 
 FS38_PSL44Ext := function()
     # PSL4(4) on points and hyperplanes (170 points) with the graph automorphism
@@ -28,11 +29,11 @@ end;
 
 FS38_A18Wreath2 := function()
     local out, Say, K, S0, r, L, t, names, i, d, Lg, H, h, Wr, e1, e2, sw, a, b, LL, A9, S9, D, f1, f2, refs, R, F, hit, PG;
-    out := OutputTextFile( "/home/user/FusionSystems/order38/logs/reference_a18_wreath2.log", false ); SetPrintFormattingStatus( out, false );
+    out := OutputTextFile( FS_Repo( "order38/logs/reference_a18_wreath2.log" ), false ); SetPrintFormattingStatus( out, false );
     Say := function( arg ) CallFuncList( AppendTo, Concatenation( [ out ], arg ) ); end;
     K := FS_KnownGroups38(); S0 := K[1].group;
     t := Runtime();
-    r := FS38_Stage2( S0, K[1].name, "/home/user/FusionSystems/order38/logs/stage2_a18_wreath2.log", rec() );
+    r := FS38_Stage2( S0, K[1].name, FS_Repo( "order38/logs/stage2_a18_wreath2.log" ), rec() );
     L := r.systems;
     Say( "Syl_3(A18): ", Length( L ), " fusion systems (", Runtime() - t, " ms), incomplete = ", r.incomplete, "\n" );
     for i in [ 1 .. Length( L ) ] do Say( "  F", i, ": ", FS38_DescLine( r.descriptions[i] ), "\n" ); od;

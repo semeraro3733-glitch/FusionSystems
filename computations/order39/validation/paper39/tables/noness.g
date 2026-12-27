@@ -1,8 +1,9 @@
 # which stored subgroup of the six further systems on known.4 is not essential, and why
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
 SizeScreen( [ 4096, 24 ] );
-Read( "/home/user/fusionsystems/order39/scripts/stage2.g" );
+Read( FS_Repo( "order39/scripts/stage2.g" ) );
 S := PcGroupCode( 259903703777976785330044350025367552, 3^9 );
-Read( "/home/user/fusionsystems/order39/data/systems/known.4.g" );
+Read( FS_Repo( "order39/data/systems/known.4.g" ) );
 for i in [ 54, 56 ] do
     F := FS39_SystemFromData( S, FS39_SYSTEMS[i].data );
     Print( "SYSTEM ", i, ": ", FS39_SYSTEMS[i].desc, "\n" );

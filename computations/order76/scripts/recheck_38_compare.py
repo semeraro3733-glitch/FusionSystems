@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Compare the re-run of Stage 2 for the order 3^8 with the complete
 saturation test (validation/3_8_recheck or the directory OUT38 of the environment, scripts/recheck_38.sh) with the
-published results ../order38/data/snapshot/stage2.txt: the number of systems
+published results ../order38/data/stage2.txt: the number of systems
 and the multiset of their descriptions for every group with systems (the
 direct factors in the structure descriptions of GAP are sorted: their order
 depends on the generators).
@@ -43,7 +43,7 @@ def orders_only(line):
 def main():
     d = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
     old = {}
-    for line in open(os.path.join(d, '..', 'order38', 'data', 'snapshot', 'stage2.txt')):
+    for line in open(os.path.join(d, '..', 'order38', 'data', 'stage2.txt')):
         w = line.rstrip('\n').split(';', 3)
         if len(w) > 3 and int(w[1]) > 0:
             old[int(w[0])] = sorted(norm(x) for x in w[3].split(' | '))

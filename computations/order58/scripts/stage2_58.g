@@ -14,7 +14,7 @@ if not IsBound( FS76_P ) then FS76_P := 5; FS76_N := 8; fi;
 if not IsBound( FS76_OutFSDivisor ) then FS76_OutFSDivisor := 1; FS76_UseBorelFilter := true; FS76_LazyBorels := true; FS76_PersistBorels := true; FS76_Part := [ 0, 1 ]; fi;
 if not IsBound( FS57_Seed ) then FS57_Seed := 1; fi;
 LoadPackage( "FusionSystems", false );
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order58/scripts/common.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order58/scripts/common.g" ) );
 Read( Concatenation( FS76_REPO, "/order57/scripts/stage2.g" ) );
 if IsBound( FS58_UseTests ) and FS58_UseTests = true then Read( Concatenation( FS76_REPO, "/order58/scripts/tests58.g" ) ); FS76_Cheap := FS58_Cheap; fi;
 FS_Options.borelMethod := "auto";

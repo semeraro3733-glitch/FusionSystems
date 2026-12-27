@@ -1,6 +1,6 @@
 # Stage 2 of the pipeline ../../order39 on the groups T(b1,b2,c) of order 3^10: all saturated fusion systems F with
 # O_3(F) = 1 and O^3(F) = F.
-# usage: gap -q -b -o 4g -l ";../../gap" -c 'TR := ["w0","w1","0"];' stage2.g < /dev/null
+# usage: gap -q -b -o 4g -l ";../../../gap" -c 'TR := ["w0","w1","0"];' stage2.g < /dev/null
 Read( "../../order39/scripts/stage2.g" );
 Read( "model.g" );
 Read( "../wtest.g" );

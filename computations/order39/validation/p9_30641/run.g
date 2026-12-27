@@ -5,7 +5,7 @@
 # directory (a resumed run continues from the checkpoint).
 #   run: gap -q -b -o 7g validation/p9_30641/run.g > validation/p9_30641/run.out
 SetPrintFormattingStatus( "*stdout*", false );
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage2.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage2.g" ) );
 SetInfoLevel( InfoFusionSystems, 2 );
 S := PcGroupCode( 155921098001364143174559841566861057, 3^9 );
 Print( "#S |Z(S)| = ", Size( Centre( S ) ), ", exponent ", Exponent( S ), ", class ", NilpotencyClassOfGroup( S ),

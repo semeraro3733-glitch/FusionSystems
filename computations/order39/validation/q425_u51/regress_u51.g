@@ -2,7 +2,8 @@
 # (data/systems), the essential subgroups of the stored systems which are abelian of order 3^6 and not normal in S are
 # run through U51_Check (the hypotheses of the lemma and the condition on X and P).  None of them may be excluded
 # (ok = true); the Stage 1a candidates of the same kind are counted too.
-Read( "/home/user/fusionsystems/order39/validation/q425_u51/u51.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order39/validation/q425_u51/u51.g" ) );
 SetPrintFormattingStatus( "*stdout*", false );
 L := [
 [ "r2c8.3", 59495143631109732420191909427774566669542327833709658968065867646 ],

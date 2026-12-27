@@ -6,11 +6,12 @@
 #     Aut_F(S) and of Aut_F(E), E essential: by Alperin's theorem these give the F-classes of elements);
 # (c) the numbers of conjugacy classes of elements of orders 3 and 9 of O7(3), Fi22, 2E6(2) and their extensions by 2,
 #     from the character table library (for F = F_S(G) the F-classes of elements of S are the G-classes of 3-elements).
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
 SizeScreen( [ 4096, 24 ] );
 LoadPackage( "ctbllib" );
-FS39_DIR := "/home/user/fusionsystems/order39";
-Read( "/home/user/fusionsystems/order39/scripts/stage2.g" );
-OUT := "/home/user/fusionsystems/order39/validation/known_realize/classes61011.out";
+FS39_DIR := FS_Repo( "order39" );
+Read( FS_Repo( "order39/scripts/stage2.g" ) );
+OUT := FS_Repo( "order39/validation/known_realize/classes61011.out" );
 Out := function( arg ) CallFuncList( AppendTo, Concatenation( [ OUT ], arg ) ); end;
 PrintTo( OUT, "" );
 fam := FS39_ReadFamily( "r3c5", 0 );

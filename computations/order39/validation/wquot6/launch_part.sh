@@ -10,7 +10,7 @@ D=validation/wquot6/${FAM}_$ID
 mkdir -p "$D" || exit 1
 OUT=$D/run_$TAG.out
 echo "$(date -u +%T) launch_part.sh: start $FAM.$ID part $TAG, Borel subgroups [ $LIST ], -o ${MEM:-3g}, EXTRA $EXTRA" >> "$OUT"
-timeout ${TLIMIT:-172800} gap -q -b -o ${MEM:-3g} -l ";$PWD/../gap" validation/borel_split/run_part.g scripts/small_complements.g \
+timeout ${TLIMIT:-172800} gap -q -b -o ${MEM:-3g} -l ";$PWD/../../gap" validation/borel_split/run_part.g scripts/small_complements.g \
     validation/q425_trivial_borel/wquot6.g $EXTRA \
     -c "FS39_PartRun( \"$FAM\", $ID, $CODE, [ $LIST ], \"$TAG\", \"$D\" ); Print( \"#WQ6 \", FS39_WQ6_STATS, \"\\n\" ); QUIT;" \
     < /dev/null 2>&1 | python3 -I -u validation/borel_split/stamp.py "$OUT"

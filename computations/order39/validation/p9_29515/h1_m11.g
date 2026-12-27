@@ -4,8 +4,9 @@
 # P/W by U = W/L (U a submodule), not split since every t in T has Jordan type [3, 3] on P/L and [3, 2] on U, so it
 # needs Ext^1(k, U) = H^1(M11, U) <> 0; W is an extension of U by the trivial module L, classified by
 # Ext^1(U, k) = H^1(M11, U^*).
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
 SetPrintFormattingStatus( "*stdout*", false );
-FS39_Path := function( f ) return Concatenation( "/home/user/fusionsystems/order39/", f ); end;
+FS39_Path := function( f ) return Concatenation( FS_Repo( "order39/" ), f ); end;
 Read( FS39_Path( "scripts/c9e5.g" ) );
 F3 := GF( 3 );
 aff := function( mats )

@@ -8,5 +8,5 @@
 #   run (in order39): RUNG=validation/p3_stage2/run_wq_nou_maxc.g MEM=10g TL=21600 sh validation/p3_stage2/queue2.sh LIST W
 FS39_FLAG_CONJ_MAXC := 50000;
 FS39_FLAG_DEBUG := true;
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/validation/p3_stage2/run_wq_nou.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/validation/p3_stage2/run_wq_nou.g" ) );
 Print( "#MAXC FS39_FLAG_CONJ_MAXC = ", FS39_FLAG_CONJ_MAXC, ", FS39_FLAG_DEBUG = ", FS39_FLAG_DEBUG, "\n" );

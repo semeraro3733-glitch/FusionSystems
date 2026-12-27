@@ -10,15 +10,16 @@
 ##  F(G1) x F(G2) covers A9 x A9, A9 x S9, S9 x S9).  Each result is logged
 ##  as soon as it is obtained.
 ##
-Read( "/home/user/FusionSystems/order38/scripts/stage2.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order38/scripts/stage2.g" ) );
 
 FS38_A18Wreath := function()
     local out, Say, K, S0, r, L, t, sym18, alt18, A9, S9, W, e1, e2, sw, a, b, A9A9, refs, R, F, hit, i, names;
-    out := OutputTextFile( "/home/user/FusionSystems/order38/logs/reference_a18_wreath.log", false ); SetPrintFormattingStatus( out, false );
+    out := OutputTextFile( FS_Repo( "order38/logs/reference_a18_wreath.log" ), false ); SetPrintFormattingStatus( out, false );
     Say := function( arg ) CallFuncList( AppendTo, Concatenation( [ out ], arg ) ); end;
     K := FS_KnownGroups38(); S0 := K[1].group;
     t := Runtime();
-    r := FS38_Stage2( S0, K[1].name, "/home/user/FusionSystems/order38/logs/stage2_a18_wreath.log", rec() );
+    r := FS38_Stage2( S0, K[1].name, FS_Repo( "order38/logs/stage2_a18_wreath.log" ), rec() );
     L := r.systems;
     Say( Length( L ), " fusion systems on Syl_3(A18) (", Runtime() - t, " ms), incomplete = ", r.incomplete, "\n" );
     for i in [ 1 .. Length( L ) ] do Say( "  F", i, ": ", FS38_DescLine( r.descriptions[i] ), "\n" ); od;

@@ -9,7 +9,8 @@
 ##  Z(S), S/Phi(S), S/N_S(E) and N_S(E)/E.
 ##  Output: ../data/automisers/inspect_704148_pair.txt
 ##
-Read( "/home/user/FusionSystems/order38/scripts/stage2.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order38/scripts/stage2.g" ) );
 
 # the permutation image of a list of automorphisms of S on the cosets of the
 # normal subgroup Y inside the characteristic subgroup X
@@ -23,11 +24,11 @@ end;
 
 FS38_RunPair := function()
     local out, Say, S, r, hS, A, k, F, E, N, Z, Fr, data, i, j, G, AE;
-    out := OutputTextFile( "/home/user/FusionSystems/order38/data/automisers/inspect_704148_pair.txt", false );
+    out := OutputTextFile( FS_Repo( "order38/data/automisers/inspect_704148_pair.txt" ), false );
     SetPrintFormattingStatus( out, false );
     Say := function( arg ) CallFuncList( AppendTo, Concatenation( [ out ], arg ) ); end;
     S := SmallGroup( 6561, 704148 );
-    r := FS38_Stage2( S, "704148", "/home/user/FusionSystems/order38/logs/inspect_704148_pair_stage2.log", rec() );
+    r := FS38_Stage2( S, "704148", FS_Repo( "order38/logs/inspect_704148_pair_stage2.log" ), rec() );
     hS := FS_AutHandle( S );
     Z := Center( S ); Fr := FrattiniSubgroup( S );
     A := [];

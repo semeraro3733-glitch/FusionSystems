@@ -2,14 +2,15 @@
 #   gap -c 'Read("run_stage1b.g"); FS38_RunStage1bAll();'
 # Reads data/stage1a_survivors.txt (written by analyze.py), skips the ids
 # already in data/stage1b.txt, appends one line per group to data/stage1b.txt.
-Read( "/home/user/FusionSystems/order38/scripts/stage1b.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order38/scripts/stage1b.g" ) );
 FS38_RunStage1bAll := function( arg )
     local base, done, f, line, ids, id, S, r, parts, out, k, m;
     # optional argument [ k, m ]: only the ids congruent to k modulo m are
     # processed (several processes can share the pending list)
     k := 0; m := 1;
     if Length( arg ) > 0 and IsList( arg[1] ) and Length( arg[1] ) = 2 then k := arg[1][1]; m := arg[1][2]; fi;
-    base := "/home/user/FusionSystems/order38/data/";
+    base := FS_Repo( "order38/data/" );
     done := [];
     if IsExistingFile( Concatenation( base, "stage1b.txt" ) ) then
         f := InputTextFile( Concatenation( base, "stage1b.txt" ) );

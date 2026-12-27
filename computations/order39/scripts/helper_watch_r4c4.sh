@@ -8,7 +8,7 @@
 #     takes a new unit (the end of the helper's part, or a wrong floor);
 #   * fewer Stage 1a GAP processes than min(active workers in work/<family>/workers, units without
 #     a result here) for 10 minutes (a worker stopped, or the runner died);
-#   * the follow or publish loop gone, the link /home/user/FusionSystems gone, or a new
+#   * the follow or publish loop gone, or a new
 #     timeout/failure line in the helper log.
 # Meant to run as a tracked background task of the helper session, which is woken when it ends
 # (and which stays active while it runs); otherwise it prints a heartbeat at the end.
@@ -37,7 +37,6 @@ while [ "$t" -lt "$LIMIT" ]; do
   [ "$short" -ge 600 ] && { echo "only $n Stage 1a GAP processes for 10 minutes, expected $w; $(ndone) units done, floor $(floor) $(date -u)"; exit 0; }
   pgrep -f 'sh scripts/helper_loop_r4c4.sh' > /dev/null || { echo "publish loop not running $(date -u)"; exit 0; }
   pgrep -f 'sh scripts/helper_follow.sh' > /dev/null || { echo "follow loop not running $(date -u)"; exit 0; }
-  [ -e /home/user/FusionSystems ] || { echo "/home/user/FusionSystems is gone $(date -u)"; exit 0; }
   if [ "$(count)" -gt "$base" ]; then echo "new problem lines in $(basename "$LOG"):"; grep "$PAT" "$LOG" | tail -3; exit 0; fi
 done
 echo "heartbeat after $LIMIT s: $(pgrep -f 'FS39_RunUnit' | wc -l) Stage 1a GAP processes, follow and publish loops running; $(ndone) units done, floor $(floor) $(date -u)"

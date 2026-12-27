@@ -7,7 +7,7 @@
 # must agree with those of run_hb3.out; Borels 7-16 are computed with the new test only.
 #   run (in order39): gap -q -b -o 4g validation/p9_30641/hb3_check.g > validation/p9_30641/hb3_check.out
 SetPrintFormattingStatus( "*stdout*", false );
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage2.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage2.g" ) );
 Read( FS39_Path( "validation/q425_trivial_borel/hypbound.g" ) );
 Read( FS39_Path( "validation/q425_trivial_borel/hypbound2.g" ) );
 FS39_HB3_CHECK := 6;

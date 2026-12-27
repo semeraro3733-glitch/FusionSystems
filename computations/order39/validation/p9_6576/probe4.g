@@ -3,8 +3,9 @@
 # Z(E) = 3^3 (SL_2(9) has no non-trivial action on GF(3)^3), and Out_S(E) lies in it, so [Z(E), N_S(E)] = 1.  For
 # the lines LNS: Stage 1a, the prefilters, then for each candidate of order 3^7 the lemma data and whether
 # N_S(E) centralizes Z(E).  The package outcome for the same lines is in probe3_*.out.
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
 PORD := 2187; PID := 6576;
-Read( "/home/user/fusionsystems/order39/scripts/stage2.g" );
+Read( FS_Repo( "order39/scripts/stage2.g" ) );
 Read( FS39_Path( "validation/c3gen/setup9.g" ) );
 if not IsBound( LNS ) then LNS := [ 1 ]; fi;
 PB_lines := SplitString( StringFile( FS39_Path( "validation/c3gen/res9x_2187_6576.txt" ) ), "\n" );

@@ -5,7 +5,7 @@
 # (../gl_a6/README.md).
 #   run: gap -q -b -o 6g -l ";<repo>/gap" -c 'SEED := 1; LOGFILE := "<abs path>";' validation/p9_89799/stage2_e7r4.g
 SetPrintFormattingStatus( "*stdout*", false );
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage2.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage2.g" ) );
 Read( FS39_Path( "scripts/e7r4.g" ) );
 FS39_USE_E7R4 := true;
 if IsBound( SEED ) then FS39_SEED := SEED; fi;

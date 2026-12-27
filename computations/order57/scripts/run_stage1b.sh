@@ -12,7 +12,7 @@ if [ $# -gt 0 ]; then ids="$*"; else ids=$(awk -F';' '$2=="survive"{print $1}' "
 echo $ids | tr ' ' '\n' | xargs -P "$NPROC" -I{} sh -c '
   id={}
   [ -s "$FSDIR/data/stage1b/$id.txt" ] && exit 0
-  gap -q -b -o $MEM -l ";$DIR/../gap" -c "FS76_P := $P; FS76_N := $N; FS76_DIR := \"$FSDIR\";" "$DIR/scripts/stage1b.g" \
+  gap -q -b -o $MEM -l ";$DIR/../../gap" -c "FS76_P := $P; FS76_N := $N; FS76_DIR := \"$FSDIR\";" "$DIR/scripts/stage1b.g" \
       -c "FS76_Stage1bOne( $id, FS76_Path( \"data/stage1b/$id.txt\" ) ); QUIT;" > "$FSDIR/logs/stage1b_$id.log" 2>&1 < /dev/null
   [ -s "$FSDIR/data/stage1b/$id.txt" ] || echo "$id;error;see logs/stage1b_$id.log" > "$FSDIR/data/stage1b/$id.err"
 '

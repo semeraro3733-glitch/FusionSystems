@@ -1,7 +1,8 @@
 # Index-2 extensions of groups with Sylow 3-subgroup C3 wr C3 whose fusion
 # system is W3: do they realise W4?  (Needed for the diagonal and wreath-type
 # systems on Syl_3(Alt(18)) over the pair W3 < W4.)  Also PGL4(7), PGU4(5).
-Read( "/home/user/FusionSystems/order38/scripts/stage2.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order38/scripts/stage2.g" ) );
 FS38_C3wrC3Ext := function()
     local W, M, refs, R, G, F, hit, t, pts, act, PG, frob, graph, n, perm, gens, P, PGL44;
     W := SmallGroup( 81, 7 ); M := AllFusionSystems( W );

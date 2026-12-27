@@ -98,6 +98,6 @@ if th <> fail then
     m := Filtered( [ 1 .. Length( stored ) ], k -> storedDesc[k] = d and FS_IsomorphismFusionSystemsSameS( F1, stored[k] ) <> fail );
     Out( "F_S(G) transported to p9.119983 is isomorphic to the stored system(s) ", m, "\n" );
 fi;
-Exec( "rm -f /tmp/claude-0/-home-user-fusionsystems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/heavy.hold" );
+Exec( "rm -f /tmp/scratch/heavy.hold" );
 Out( "DONE\n" );
 QUIT;

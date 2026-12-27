@@ -9,6 +9,7 @@
 ##  there is no abelian maximal subgroup when both factors are non-abelian.)
 ##  Output: ../data/summary_invariants.txt
 ##
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
 LoadPackage( "sglppow" );
 FS38_SecRank := function( S )
     local best, visit;
@@ -29,7 +30,7 @@ FS38_SecRank := function( S )
 end;
 FS38_Run := function()
     local out, id, S;
-    out := OutputTextFile( "/home/user/FusionSystems/order38/data/summary_invariants.txt", false );
+    out := OutputTextFile( FS_Repo( "order38/data/summary_invariants.txt" ), false );
     SetPrintFormattingStatus( out, false );
     for id in FS38_IDS do
         S := SmallGroup( 6561, id );

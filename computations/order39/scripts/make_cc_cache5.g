@@ -13,7 +13,8 @@
 ##
 ##  usage (in order39): gap -q -b -o 4g -l ";<repo>/gap" scripts/make_cc_cache.g -c 'QUIT;'
 ##
-Read( "/home/user/FusionSystems/order38/scripts/cyclic_closures.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order38/scripts/cyclic_closures.g" ) );
 FS39_MakeCCCache := function( file )
     local out, n, type, t, t0, L, key, e, ints;
     ints := m -> List( m, r -> List( r, IntFFE ) );

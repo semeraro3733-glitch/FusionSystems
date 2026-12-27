@@ -22,7 +22,8 @@
 ##       essential.
 ##  Output: ../data/automisers/identify_automisers_a18.txt
 ##
-Read( "/home/user/FusionSystems/order38/scripts/stage2.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order38/scripts/stage2.g" ) );
 
 FS38_A18Models := function()
     local F, perms, sign, Mon, WD, T;
@@ -46,7 +47,7 @@ end;
 
 FS38_RunA18 := function()
     local out, Say, models, N, NA, OS, OA, B, x, cmp, S, cheap, L, F, nsys, comps, ness, found, i, c, auts, M, hE, A, O, EE;
-    out := OutputTextFile( "/home/user/FusionSystems/order38/data/automisers/identify_automisers_a18.txt", false );
+    out := OutputTextFile( FS_Repo( "order38/data/automisers/identify_automisers_a18.txt" ), false );
     SetPrintFormattingStatus( out, false );
     Say := function( arg ) CallFuncList( AppendTo, Concatenation( [ out ], arg ) ); end;
     models := FS38_A18Models();

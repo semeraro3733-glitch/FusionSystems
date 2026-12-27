@@ -1,9 +1,9 @@
 # Stage 2 of the pipeline ../../order57 on the groups S_b of order 5^8: all saturated fusion systems F with
 # O_5(F) = 1 and O^5(F) = F.
-# usage: gap -q -b -o 4g -l ";../../gap" -c 'BB := "w";' stage2.g < /dev/null     (BB = "0", "1" or "w")
+# usage: gap -q -b -o 4g -l ";../../../gap" -c 'BB := "w";' stage2.g < /dev/null     (BB = "0", "1" or "w")
 FS76_P := 5; FS76_N := 8;
 LoadPackage( "FusionSystems", false );
-REPO := Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../" );
+REPO := Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/" );
 FS76_DIR := Concatenation( REPO, "families/order5_8" );
 FS76_OutFSDivisor := 1; FS76_UseBorelFilter := true; FS76_LazyBorels := true; FS76_PersistBorels := true;
 FS76_Part := [ 0, 1 ]; if not IsBound( FS57_Seed ) then FS57_Seed := 1; fi;

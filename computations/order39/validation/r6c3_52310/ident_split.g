@@ -7,12 +7,13 @@
 ##  The stored systems of S are matched against the products F1 x F2 of the systems on S1 and S2 (AllFusionSystems, with
 ##  O_3 = 1 and O^3 = F) and the diagonal systems (F1 x F2)_diag for |Gamma_3'(F_i)| = 2.
 ##
-Read( "/home/user/fusionsystems/order39/validation/r4c4_products/ident_products.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order39/validation/r4c4_products/ident_products.g" ) );
 FSP_IdentifySplit := function( label, code, id1 )
     local r2, S, stored, keys, df, S1, S2, g1, g2, iso1, iso2, Q1, Q2, sys1, sys2, Lift1, Lift2, Prod, Match, res, i, j,
           P, ks, d1, d2, x0, y0, autS, ess, auts, e, D, matched, built, ndiag, nprod, perm1, perm2;
     S := PcGroupCode( code, 3^9 );
-    Read( Concatenation( "/home/user/fusionsystems/order39/data/systems/", label, ".g" ) );
+    Read( Concatenation( FS_Repo( "order39/data/systems/" ), label, ".g" ) );
     stored := List( FS39_SYSTEMS, r -> FS39_SystemFromData( S, r.data ) );
     Print( label, ": ", Length( stored ), " stored systems\n" );
     # the keys of the stored systems from their stored descriptions (FS38_DescLine( FS38_Describe( F ) ) of Stage 2)

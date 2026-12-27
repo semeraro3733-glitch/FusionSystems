@@ -10,4 +10,4 @@
 DIR=$(cd "$(dirname "$0")/.." && pwd)
 n=${1:-4}; ORDER=${2:-[]}; MEM=${MEM:-3g}; LATBOUND=${LATBOUND:-300000}
 mkdir -p "$DIR/logs" "$DIR/data"
-gap -q -b -o $MEM -l ";$DIR/../gap" "$DIR/scripts/common.g" "$DIR/../order76/scripts/closure_tables.g" -c 'CC.latticeBound := '"$LATBOUND"'; FS76_MakeClosureTable( '"$n"', '"$ORDER"' ); QUIT;' > "$DIR/logs/gl${n}_c5_closures.run" 2>&1 < /dev/null
+gap -q -b -o $MEM -l ";$DIR/../../gap" "$DIR/scripts/common.g" "$DIR/../order76/scripts/closure_tables.g" -c 'CC.latticeBound := '"$LATBOUND"'; FS76_MakeClosureTable( '"$n"', '"$ORDER"' ); QUIT;' > "$DIR/logs/gl${n}_c5_closures.run" 2>&1 < /dev/null

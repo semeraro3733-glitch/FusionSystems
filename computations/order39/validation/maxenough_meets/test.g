@@ -4,7 +4,7 @@
 # Codes: rerun5.g of validation/p9_6576_sys (86644, 86660, equal to helper B's) and data/systems/p9.89817.g.
 #   run: gap -q -b -o 3g validation/maxenough_meets/test.g > validation/maxenough_meets/test.out
 SetPrintFormattingStatus( "*stdout*", false );
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage2.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage2.g" ) );
 Read( FS39_Path( "scripts/maxenough_meets.g" ) );
 FS39_ME_DBG := true;
 CODES := [ [ "p9.86644", 453686015299114477544340014728458390284517183417193976704680596782746915715840 ],

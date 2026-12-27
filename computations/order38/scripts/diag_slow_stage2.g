@@ -5,11 +5,12 @@
 # (FS38_DiagFull: also the whole of Stage 2, the Info lines with CPU times)
 # (the command line must not contain the separate runs' spelling of
 # SmallGroup, see scripts/slow_stage2_scheduler.py)
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
 LoadPackage( "sglppow" );
-Read( "/home/user/FusionSystems/order38/scripts/stage2.g" );
+Read( FS_Repo( "order38/scripts/stage2.g" ) );
 FS38_DiagSlow := function( id )
     local out, S, t, h, cheap, c, E, proto, i, cc, say;
-    out := OutputTextFile( Concatenation( "/home/user/FusionSystems/order38/logs/diag_slow_", String( id ), ".log" ), false );
+    out := OutputTextFile( Concatenation( FS_Repo( "order38/logs/diag_slow_" ), String( id ), ".log" ), false );
     SetPrintFormattingStatus( out, false );
     say := function( arg ) CallFuncList( AppendTo, Concatenation( [ out ], arg, [ "\n" ] ) ); end;
     S := SmallGroup( 6561, id );
@@ -50,7 +51,7 @@ FS38_DiagSlow := function( id )
             CallFuncList( say, Concatenation( [ "[", Int( ( Runtime() - t ) / 1000 ), " s] " ], list ) );
         end );
         cc := FS38_Stage2( S, Concatenation( "SmallGroup(6561,", String( id ), ")" ),
-                  Concatenation( "/home/user/FusionSystems/order38/logs/diag_slow_", String( id ), "_stage2.log" ), rec() );
+                  Concatenation( FS_Repo( "order38/logs/diag_slow_" ), String( id ), "_stage2.log" ), rec() );
         say( Length( cc.systems ), " systems (", Runtime() - t, " ms)" );
     fi;
     say( "DONE" );

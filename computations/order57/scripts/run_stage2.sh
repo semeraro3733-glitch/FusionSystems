@@ -41,6 +41,6 @@ for id in "$@"; do
   fi
   # keep the log of the previous attempt
   [ -s "$RUN" ] && mv -f "$RUN" "$RUN.prev"
-  gap -q -b -o $MEM -l ";$DIR/../gap" -c 'FS76_P := '"$P"'; FS76_N := '"$N"'; FS76_DIR := "'"$FSDIR"'"; FS76_OutFSDivisor := '"$DIV"'; FS76_UseBorelFilter := '"$FILTER"'; FS76_LazyBorels := '"$LAZY"'; FS76_PersistBorels := '"$PERSIST"'; FS76_Part := [ '"$PR"', '"$PM"' ]; FS57_Seed := '"${SEED:-1}"';' "$DIR/scripts/stage2.g" \
+  gap -q -b -o $MEM -l ";$DIR/../../gap" -c 'FS76_P := '"$P"'; FS76_N := '"$N"'; FS76_DIR := "'"$FSDIR"'"; FS76_OutFSDivisor := '"$DIV"'; FS76_UseBorelFilter := '"$FILTER"'; FS76_LazyBorels := '"$LAZY"'; FS76_PersistBorels := '"$PERSIST"'; FS76_Part := [ '"$PR"', '"$PM"' ]; FS57_Seed := '"${SEED:-1}"';' "$DIR/scripts/stage2.g" \
       -c 'FS_Options.borelMethod := "'"$BOREL"'"; SetInfoLevel( InfoFusionSystems, 2 ); FS76_RunStage2( '"$id"' ); QUIT;' > "$RUN" 2>&1 < /dev/null
 done

@@ -1,9 +1,10 @@
 # The strongly closed subgroup T of order 3^8 (index 3) of the systems on r3c4.116444 and r3c4.124374: its SmallGroups
 # number, direct factors, and whether it is Y x Y (Y = SmallGroup(81,9) = Syl_3(PSL_3(19))) (1 December 2026).
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
 SizeScreen( [ 4096, 24 ] );
-FS39_DIR := "/home/user/fusionsystems/order39";
-Read( "/home/user/fusionsystems/order39/scripts/stage2.g" );
-OUT := "/home/user/fusionsystems/order39/validation/r3c4_systems/closed_T.out";
+FS39_DIR := FS_Repo( "order39" );
+Read( FS_Repo( "order39/scripts/stage2.g" ) );
+OUT := FS_Repo( "order39/validation/r3c4_systems/closed_T.out" );
 Out := function( arg ) CallFuncList( AppendTo, Concatenation( [ OUT ], arg ) ); end;
 PrintTo( OUT, "" );
 code := function( label )

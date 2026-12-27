@@ -32,7 +32,7 @@ while :; do
         | head -n "$CHUNK" | paste -sd, -)
   [ -z "$IDS" ] && { echo "side worker $K of $N: nothing left $(date -u)" >> "$LOG"; break; }
   before=$(wc -l < "$PART")
-  timeout "$TB" gap -q -b -o "$MEM" -l ";$DIR/../gap" "$DIR/scripts/stage1b2_batch.g" \
+  timeout "$TB" gap -q -b -o "$MEM" -l ";$DIR/../../gap" "$DIR/scripts/stage1b2_batch.g" \
       -c 'SetInfoLevel( InfoFusionSystems, 1 ); FS39_RunStage1b2Batch( '"$R"', '"$C"', [ '"$IDS"' ], "'"$PART"'" ); QUIT;' \
       > "$DIR/work/$FAM/side1b2_part$K.run" 2>&1 < /dev/null
   after=$(wc -l < "$PART")
@@ -40,7 +40,7 @@ while :; do
   if [ "$after" -le "$before" ]; then
     # no line: the first group in Stage 1b alone (no time limit), as in scripts/helper_follow.sh
     first=${IDS%%,*}
-    gap -q -b -o "$MEM" -l ";$DIR/../gap" "$DIR/scripts/stage1b.g" \
+    gap -q -b -o "$MEM" -l ";$DIR/../../gap" "$DIR/scripts/stage1b.g" \
         -c 'FS39_RunStage1b( '"$R"', '"$C"', [ '"$first"' ], "'"$PART"'" ); QUIT;' >> "$DIR/logs/stage1b_${FAM}_side$K.run" 2>&1 < /dev/null
     grep -q "^$first;" "$PART" || echo "$first;error;the GAP process ended without a result (memory limit $MEM?)" >> "$PART"
   fi

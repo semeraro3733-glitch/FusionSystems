@@ -10,7 +10,8 @@
 ##  M/Z(D) with the ATLAS character tables of PSL_3(4).2_1, .2_2, .2_3 and
 ##  .2^2 (CTblLib).  Output: ../data/automisers/identify_automisers_hs.txt
 ##
-Read( "/home/user/FusionSystems/order38/scripts/stage2.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order38/scripts/stage2.g" ) );
 
 FS38_ClassData := function( G )
     return Collected( List( ConjugacyClasses( G ), c -> [ Order( Representative( c ) ), Size( c ) ] ) );
@@ -24,13 +25,13 @@ end;
 
 FS38_RunHS := function()
     local out, Say, S, r, F, nsys, comps, i, E, c, auts, mats, M, D, Z, Q, hom, names, n, data;
-    out := OutputTextFile( "/home/user/FusionSystems/order38/data/automisers/identify_automisers_hs.txt", false );
+    out := OutputTextFile( FS_Repo( "order38/data/automisers/identify_automisers_hs.txt" ), false );
     SetPrintFormattingStatus( out, false );
     Say := function( arg ) CallFuncList( AppendTo, Concatenation( [ out ], arg ) ); end;
     names := [ "L3(4).2_1", "L3(4).2_2", "L3(4).2_3", "L3(4).2^2" ];
     data := List( names, FS38_TableData );
     S := SmallGroup( 6561, 704128 );
-    r := FS38_Stage2( S, "704128", "/home/user/FusionSystems/order38/logs/identify_automisers_hs_stage2.log", rec() );
+    r := FS38_Stage2( S, "704128", FS_Repo( "order38/logs/identify_automisers_hs_stage2.log" ), rec() );
     nsys := 0;
     for F in r.systems do
         nsys := nsys + 1;

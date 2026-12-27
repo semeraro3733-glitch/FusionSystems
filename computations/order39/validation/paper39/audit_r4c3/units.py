@@ -1,6 +1,8 @@
 import re, os, glob
 from collections import defaultdict, Counter
-D = '/home/user/fusionsystems/order39'
+import os
+REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../../.."))  # the top directory of the repository
+D = os.path.join(REPO, 'computations/order39')
 os.chdir(D)
 text = re.sub(r'#.*', '', open('data/grps39_class_matrix.g').read())
 cm = eval(re.search(r'GRPS39_CLASS_MATRIX\s*:=\s*(\[.*?\]);', text, re.S).group(1).replace('\n', ' '))

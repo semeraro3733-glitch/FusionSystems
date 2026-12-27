@@ -3,7 +3,7 @@
 # units9s_manifest.txt: parent 2187#6478, 553 groups, offset 30309, so line = index - 30309; units9s_manifest.txt: "The index of a group in the family is offset + its line number").
 #   run (in order39): gap -q -b validation/p9_30807/check_code.g
 SetPrintFormattingStatus( "*stdout*", false );
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage2.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage2.g" ) );
 PORD := 2187; PID := 6478;
 Read( FS39_Path( "validation/c3gen/setup9.g" ) );
 Check9B( FS39_Path( "validation/c3gen/nodes9x_2187_6478.txt" ) );

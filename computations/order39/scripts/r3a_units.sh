@@ -13,7 +13,7 @@
 cd "$(dirname "$0")/.." || exit 1
 r=$1; c=$2; MEM=${3:-4g}
 fam="r${r}c${c}"
-LIB=";$(pwd)/../gap"
+LIB=";$(pwd)/../../gap"
 mkdir -p validation/r3a_char work/r3a
 J1=work/r3a/${fam}_job1a.g; J2=work/r3a/${fam}_job2.g
 python3 -I scripts/r3a_scan.py "$fam" "$r" "$c" "$J1" "$J2" || exit 1

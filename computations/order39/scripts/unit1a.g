@@ -15,7 +15,7 @@
 ##  the family (the parents in the order of GRPS39, the descendants of a
 ##  parent in the order of PqDescendants), as in the family files.
 ##
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage1a.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage1a.g" ) );
 LoadPackage( "anupq", false );
 Read( FS39_Path( "data/grps39_class_matrix.g" ) );
 

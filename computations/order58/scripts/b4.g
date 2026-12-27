@@ -10,7 +10,7 @@
 ##
 ##  B4_List()        the groups G with the admissible types of P
 ##  B4_System( G, type )   the fusion system in the package;   B4_Check() tests all of them: saturated, O_5(F) = 1, O^5(F) = F
-##  usage (in this directory):  gap -q -b -o 6g -l ";../../gap" -c 'B4_RUN := true;' b4.g < /dev/null
+##  usage (in this directory):  gap -q -b -o 6g -l ";../../../gap" -c 'B4_RUN := true;' b4.g < /dev/null
 ##
 if not IsBound( FS76_P ) then FS76_P := 5; FS76_N := 8; fi;
 Read( "stage2_58.g" ); SetPrintFormattingStatus( "*stdout*", false );

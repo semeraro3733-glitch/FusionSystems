@@ -22,7 +22,7 @@ done
 grep -E '^(312101|312102|312179|312180|312233|312234);' "$R/data/stage1a/q425/u105_codes.txt" > "$W/order39/data/groups/q425.txt"
 echo "FS39_DIR := \"$W/order39\";" > "$W/setdir.g"
 cd "$R" || exit 1
-gap -q -b -o 4g -l ";$R/../gap" "$W/setdir.g" scripts/stage1b2_batch.g \
+gap -q -b -o 4g -l ";$R/../../gap" "$W/setdir.g" scripts/stage1b2_batch.g \
   -c 'SetInfoLevel( InfoFusionSystems, 1 ); FS39_RunStage1b2Batch( "q425", 0, [ 312101, 312179, 312180, 312233, 312234, 312102 ], "'"$W"'/part.txt" ); Print( "# done; autcache hits ", FS39_AutCacheHits, "\n" ); QUIT;' \
   > "$W/run.out" 2>&1 < /dev/null
 grep "^# done" "$W/run.out"

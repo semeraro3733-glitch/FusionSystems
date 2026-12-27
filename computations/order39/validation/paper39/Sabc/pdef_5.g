@@ -1,10 +1,11 @@
 # The essential subgroups of the systems on the five subdirect products: P^(1) = { (g,h) in S : g in P C_That(P) } ?
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
 SizeScreen( [ 4096, 24 ] ); SetPrintFormattingStatus( "*stdout*", false );
 Read( "<scratch>/fam2/codes5.g" );
 LAB := [ "p9.119950", "p9.119975", "p9.119983", "r3c4.116444", "r3c4.124374" ];
 for q in [ 5 ] do
     j := JOBS[q]; S := PcGroupCode( j[2], 3^9 ); pc := Pcgs( S );
-    Read( Concatenation( "/home/user/fusionsystems/order39/data/systems/", LAB[q], ".g" ) );
+    Read( Concatenation( FS_Repo( "order39/data/systems/" ), LAB[q], ".g" ) );
     ns := Filtered( NormalSubgroups( S ), N -> Size( N ) = 81 );
     prs := Filtered( Combinations( [ 1 .. Length( ns ) ], 2 ), c -> Size( Intersection( ns[c[1]], ns[c[2]] ) ) = 1 and IdGroup( ns[c[1]] )[2] = j[4] and IdGroup( ns[c[2]] )[2] = j[4] );
     for i in [ 1 .. Length( FS39_SYSTEMS ) ] do

@@ -5,12 +5,13 @@
 # A1 x A2 (the quotient is 2^2, 5 subgroups): 21 groups G with G/O^{3'}... = a 2-group and Sylow 3-subgroup
 # (3^{1+2}_+)^2.  Their fusion systems (all proto-essential subgroups as candidates, as in ../known_realize/realize.g)
 # are matched with the 21 systems of FS38_Stage2 on SmallGroup(729,453).
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
 SizeScreen( [ 4096, 24 ] );
 LoadPackage( "atlasrep" );
 SetUserPreference( "AtlasRep", "AtlasRepAccessRemoteFiles", true );
-FS39_DIR := "/home/user/fusionsystems/order39";
-Read( "/home/user/fusionsystems/order39/scripts/stage2.g" );
-OUT := "/home/user/fusionsystems/order39/validation/pclass2_known/s2_realize.out";
+FS39_DIR := FS_Repo( "order39" );
+Read( FS_Repo( "order39/scripts/stage2.g" ) );
+OUT := FS_Repo( "order39/validation/pclass2_known/s2_realize.out" );
 Out := function( arg ) CallFuncList( AppendTo, Concatenation( [ OUT ], arg ) ); end;
 PrintTo( OUT, "" );
 GroupSystemComplete := function( G )
@@ -41,7 +42,7 @@ GroupSystemComplete := function( G )
     return rec( F := F, nprot := Length( pe.sreps ), ness := Length( ess ), time := Runtime() - t );
 end;
 Q2 := SmallGroup( 729, 453 );
-r2 := FS38_Stage2( Q2, "SmallGroup(729,453)", "/home/user/fusionsystems/order39/validation/pclass2_known/s2_realize_stage2.log", rec() );
+r2 := FS38_Stage2( Q2, "SmallGroup(729,453)", FS_Repo( "order39/validation/pclass2_known/s2_realize_stage2.log" ), rec() );
 sys2 := r2.systems;
 Out( "SmallGroup(729,453): ", Length( sys2 ), " systems (incomplete: ", r2.incomplete, ")\n" );
 for j in [ 1 .. Length( sys2 ) ] do Out( "  #", j, ": ", FS38_DescLine( FS38_Describe( sys2[j] ) ), "\n" ); od;

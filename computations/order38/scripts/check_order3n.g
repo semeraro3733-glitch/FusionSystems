@@ -1,10 +1,11 @@
 # All saturated fusion systems with O_3(F) = 1 = O^3(F) on the groups of
 # order 3^n (n = 5, 6), with the shapes (orders of the essential subgroups),
 # for comparison with Parker's data files.  Output: logs/order3n_<n>.log
-Read( "/home/user/FusionSystems/order38/scripts/stage2.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order38/scripts/stage2.g" ) );
 FS38_Order3n := function( n )
     local out, i, S, M, j, t, F, sh, total, shapes;
-    out := OutputTextFile( Concatenation( "/home/user/FusionSystems/order38/logs/order3n_", String( n ), ".log" ), false );
+    out := OutputTextFile( Concatenation( FS_Repo( "order38/logs/order3n_" ), String( n ), ".log" ), false );
     SetPrintFormattingStatus( out, false );
     total := 0; shapes := [];
     for i in [ 1 .. NumberSmallGroups( 3^n ) ] do

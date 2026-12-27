@@ -18,7 +18,7 @@ def done(i): return os.path.exists(res(i)) and open(res(i)).read().endswith('\n'
 queue = [i for i in ids if not done(i)]; run = {}; opened = []
 def start(i):
     v = f'ID := "{i}"; DIR := "{d}";'
-    return subprocess.Popen(['gap', '-q', '-b', '-o', MEM, '-l', ';../../gap', '-c', v, 'run_stage2_58.g'], cwd=here, stdin=subprocess.DEVNULL, stdout=open(f'{d}/logs/stage2_{i}.run', 'w'), stderr=subprocess.STDOUT, start_new_session=True)
+    return subprocess.Popen(['gap', '-q', '-b', '-o', MEM, '-l', ';../../../gap', '-c', v, 'run_stage2_58.g'], cwd=here, stdin=subprocess.DEVNULL, stdout=open(f'{d}/logs/stage2_{i}.run', 'w'), stderr=subprocess.STDOUT, start_new_session=True)
 while queue or run:
     while queue and len(run) < nproc: i = queue.pop(0); run[i] = (start(i), time.time())
     time.sleep(0.5)

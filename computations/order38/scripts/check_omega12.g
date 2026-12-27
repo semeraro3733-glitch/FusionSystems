@@ -1,6 +1,7 @@
 # Is the fusion system of POmega12+(2) (not among the 47 systems found on
 # Syl_3(Alt(18)) by its description) accepted by the saturation criterion?
-Read( "/home/user/FusionSystems/order38/scripts/reference_a18_classical.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order38/scripts/reference_a18_classical.g" ) );
 FS38_CheckOmega12 := function()
     local G, PG, F, r, d, t;
     for G in [ [ "POmega12+(2)", function() local G; G := Omega( 1, 12, 2 ); return FS38_PermOnLines( G, FS38_IsotropicVector( G, 12, 2, false ) ); end ],

@@ -9,8 +9,6 @@ cd "$DIR"
 # 9 December 2026: 6% per production process, 66% per side job).  The weight of this session is raised; side
 # jobs should be started with "echo 5 > /proc/self/autogroup" in their own session.
 echo -5 > /proc/self/autogroup 2>/dev/null || true
-# order38/scripts/reduce.g and stage2_ckpt.g read from the absolute path /home/user/FusionSystems
-[ -e /home/user/FusionSystems ] || { ln -s "$(cd "$DIR/.." && pwd)" /home/user/FusionSystems; echo "created the link /home/user/FusionSystems"; }
 if ! pgrep -f 'sh scripts/campaign3.sh' > /dev/null; then
   if ! grep -q "queue finished" logs/campaign3.log 2>/dev/null; then
     nohup sh scripts/campaign3.sh >> logs/campaign3.out 2>&1 &

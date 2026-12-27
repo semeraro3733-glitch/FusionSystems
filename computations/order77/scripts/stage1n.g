@@ -1,11 +1,11 @@
 #############################################################################
 ##
-##  stage1n.g    The rules (N1)-(N5) of ../../order58/scripts/natural.g for the survivors of Stage 1a, order 7^7.
+##  stage1n.g    The rules (N1)-(N10) of ../../order58/scripts/natural.g for the survivors of Stage 1a, order 7^7.
 ##  usage (in this directory):
-##    gap -q -b -o 3g -l ";../../gap" -c 'FI := "list.1a"; OUTFI := "list.1n"; WORKER := 0; NWORKERS := 1;' stage1n.g < /dev/null
+##    gap -q -b -o 3g -l ";../../../gap" -c 'FI := "list.1a"; OUTFI := "list.1n"; WORKER := 0; NWORKERS := 1;' stage1n.g < /dev/null
 ##  FI: lines "<number>;survive;..".  Output: "<number>;reject;<reason>;<ms>" or "<number>;survive;<remaining candidates [ order, |N_S(E)/E|, blocks on E/Phi(E), natural ]>;<ms>".
 ##
-Read( "common.g" ); Read( Concatenation( FS76_REPO, "/order76/scripts/reduce.g" ) ); Read( "tests77.g" ); Read( "../../order58/scripts/natural.g" ); LoadPackage( "autpgrp", false );;
+Read( "common.g" ); Read( Concatenation( FS76_REPO, "/order76/scripts/reduce.g" ) ); Read( "tests77.g" ); Read( "../../order58/scripts/natural.g" ); LoadPackage( "autpgrp", false );; Read( "ut349.g" );
 FS77_Run1n := function() local ids, done, l, w, put, i, S, t, r, c, s;
   put := function( s ) local o; o := OutputTextFile( OUTFI, true ); SetPrintFormattingStatus( o, false ); AppendTo( o, s, "\n" ); CloseStream( o ); end; ids := []; done := [];
   for l in SplitString( StringFile( FI ), "\n" ) do w := SplitString( l, ";" ); if Length( w ) > 0 and Int( w[1] ) <> fail and ( Length( w ) = 1 or w[2] = "survive" ) then Add( ids, Int( w[1] ) ); fi; od;

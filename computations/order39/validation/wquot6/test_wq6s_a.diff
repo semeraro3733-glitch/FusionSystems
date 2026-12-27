@@ -9,7 +9,7 @@
  # and, for every call with a plain list of at most T6_MAXC candidates, compares the complete results of both functions
  # (a) for the arguments of the call, if maxenough = false; (b) for the same class with maxenough := false (the mode that
 @@ -13,14 +15,16 @@
- Read( "/tmp/claude-0/s/489159596238/scratchpad/slow/patch/wquot6.g" );
+ Read( "/tmp/scratch/slow/patch/wquot6.g" );
  if not IsBound( T6_MAXC ) then T6_MAXC := 100; fi;
  T6_IN := false;
 -T6 := rec( calls := 0, own := 0, ownnonempty := 0, forced := 0, nonempty := 0, cands := 0, big := 0, msold := 0, msnew := 0 );
@@ -62,10 +62,10 @@
      FS39_SEED := 1;
      s6 := ShallowCopy( FS39_WQ6_STATS ); sm := ShallowCopy( T6 );
      t := Runtime();
--    res := FS39_Stage2( S, c[1], Concatenation( "/tmp/claude-0/s/489159596238/scratchpad/slow/wq6m/stage2_", c[1], ".log" ),
--                        Concatenation( "/tmp/claude-0/s/489159596238/scratchpad/slow/wq6m/stage2_", c[1], "_ckpt.txt" ) );
-+    res := FS39_Stage2( S, c[1], Concatenation( "/tmp/claude-0/s/489159596238/scratchpad/slow/wq6s_a/stage2_", c[1], ".log" ),
-+                        Concatenation( "/tmp/claude-0/s/489159596238/scratchpad/slow/wq6s_a/stage2_", c[1], "_ckpt.txt" ) );
+-    res := FS39_Stage2( S, c[1], Concatenation( "/tmp/scratch/slow/wq6m/stage2_", c[1], ".log" ),
+-                        Concatenation( "/tmp/scratch/slow/wq6m/stage2_", c[1], "_ckpt.txt" ) );
++    res := FS39_Stage2( S, c[1], Concatenation( "/tmp/scratch/slow/wq6s_a/stage2_", c[1], ".log" ),
++                        Concatenation( "/tmp/scratch/slow/wq6s_a/stage2_", c[1], "_ckpt.txt" ) );
      Print( "#P ", c[1], ": ", Length( res.descriptions ), " systems, incomplete ", res.incomplete, ", ", Runtime() - t, " ms\n" );
      Print( "#M ", c[1], ": ", T6.calls - sm.calls, " calls with a list, ", T6.big - sm.big, " of them above T6_MAXC; own calls with maxenough = false compared ", T6.own - sm.own, " (", T6.ownnonempty - sm.ownnonempty, " with candidates); calls with maxenough := false compared ", T6.forced - sm.forced, ", with candidates ", T6.nonempty - sm.nonempty, " (", T6.cands - sm.cands, " candidates), all equal; ms wquot5.g ", T6.msold - sm.msold, ", wquot6.g ", T6.msnew - sm.msnew, "\n" );
 +    Print( "#O ", c[1], ": ", T6.own - sm.own + T6.forced - sm.forced, " comparisons (own ", T6.own - sm.own, ", forced ", T6.forced - sm.forced, "), all equal as sets, ", T6.orderonly - sm.orderonly, " of them only in another order\n" );

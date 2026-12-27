@@ -9,12 +9,13 @@
 ##  and T cap E is invariant under Aut_F(E) for every essential E
 ##  (Alperin--Goldschmidt).  Output: ../data/strongly_closed_794.txt
 ##
-Read( "/home/user/FusionSystems/order76/data/systems/794.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order76/data/systems/794.g" ) );
 SC794 := function()
     local S, pcgs, el, out, Say, N, A, i, d, ok, T, a, imgs, e, gens, E, TE, x, res, desc;
     S := SmallGroup( 7^6, 794 ); pcgs := Pcgs( S );
     el := v -> PcElementByExponentsNC( pcgs, v );
-    out := OutputTextFile( "/home/user/FusionSystems/order76/data/strongly_closed_794.txt", false );
+    out := OutputTextFile( FS_Repo( "order76/data/strongly_closed_794.txt" ), false );
     SetPrintFormattingStatus( out, false );
     Say := function( arg ) CallFuncList( AppendTo, Concatenation( [ out ], arg ) ); end;
     N := Filtered( NormalSubgroups( S ), T -> Size( T ) > 1 and Size( T ) < Size( S ) );

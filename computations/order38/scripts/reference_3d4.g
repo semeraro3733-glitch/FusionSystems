@@ -1,9 +1,10 @@
-Read( "/home/user/FusionSystems/order38/scripts/stage2.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order38/scripts/stage2.g" ) );
 SetInfoLevel( InfoFusionSystems, 0 );
-LOGF := "/home/user/FusionSystems/order38/logs/reference_3d4.log";;
+LOGF := FS_Repo( "order38/logs/reference_3d4.log" );;
 out := OutputTextFile( LOGF, false );; SetPrintFormattingStatus( out, false );;
 Say := function( arg ) CallFuncList( AppendTo, Concatenation( [ out ], arg ) ); end;;
-Read( "/home/user/FusionSystems/order38/data/d4_sylow_model.g" );
+Read( FS_Repo( "order38/data/d4_sylow_model.g" ) );
 P := PcGroupCode( FS38_D4Model, 6561 );;
 t := Runtime();;
 iso := IsomorphismGroups( P, SmallGroup( 6561, 2221 ) );;

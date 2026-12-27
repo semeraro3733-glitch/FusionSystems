@@ -1,8 +1,8 @@
-# Saturated fusion systems on groups of order 7^6
+# Order 7^6: the computation
 
 The classification of the saturated fusion systems F with O_7(F) = 1 and
 O^7(F) = F on the 860 groups of order 7^6, computed with the GAP package
-FusionSystems (`../gap/pkg/FusionSystems`, version 1.2.0) in the same way as
+FusionSystems (`../../gap/pkg/FusionSystems`, version 1.2.0) in the same way as
 the classification for the order 3^8 (`../order38`): a cheap reduction over
 all groups (Stage 1a), tests with the automorphism groups (Stage 1b) and the
 enumeration of Parker and Semeraro (Stage 2), with look-up tables for the
@@ -25,6 +25,14 @@ isomorphism.**
 | 780 | a Sylow 7-subgroup of PSU_4(7) | 8 | 72, 144 (3), 288 (3), 576 |
 | 794 | 7^5 : 7 of maximal class, a Sylow 7-subgroup of PSL_7(q), 7 \|\| q - 1 | 79 | 6 (27), 12 (21), 18 (17), 36 (14) |
 | 807 | a Sylow 7-subgroup of G_2(7) | 29 | 6 (13), 12 (6), 18 (2), 36 (8) |
+
+124 of the 273 systems are realizable and 149 are exotic.  The computation is complete (November 2026).
+
+| you are looking for | where it is |
+|---|---|
+| the theorem, the tables of the fusion systems, the exoticity proofs | `../../writing/addendum` |
+| the fusion systems as GAP objects | `../../results/7_6` |
+| one line per fusion system | `RESULTS.md` |
 
 All systems are listed in `RESULTS.md` (Out_F(S) and, for each F-class of
 essential subgroups E, its type, the number of S-classes and Out_F(E)); the
@@ -59,7 +67,7 @@ computation):
   subgroups are A (in 54 of the 79 systems; O^{7'}(Aut_F(A)) is A_7 on its
   5-dimensional module in 27 of them and L_2(7) on the 5-dimensional
   module L(4) in the other 27) and subgroups of order 7^2 or 7^{1+2}_+ not
-  contained in A, with O^{7'}(Out_F(E)) = SL_2(7).  Realizability (settled for the addendum, Proposition 5.1 there): the
+  contained in A, with O^{7'}(Out_F(E)) = SL_2(7).  Realizability (settled for the addendum, `../../writing/addendum`): the
   Sylow 7-subgroup of PSL_7(8) is this group, and for every u in S \ A the
   preimage of <u, Z(S)> in SL_7(8) is extraspecial (`scripts/psl78_sylow.g`,
   `data/psl78_sylow.txt`), so all seven S-classes of subgroups V = <u>Z(S)
@@ -281,7 +289,7 @@ three lists is realised by exactly one of them
 `scripts/recheck_38.sh` runs Stage 2 of `../order38` (its scripts, tables and
 Stage 1 data, unchanged) with the package version 1.2.0 on the 16 groups of
 order 3^8 which carry fusion systems, and `scripts/recheck_38_compare.py`
-compares the result with `../order38/data/snapshot/stage2.txt`: 305 of 305 systems,
+compares the result with `../order38/data/stage2.txt`: 305 of 305 systems,
 with the same descriptions (up to the names GAP gives to two of the groups
 Out_F(E), which depend on the generators), and no candidate system which
 passes the first stage of the saturation test and fails the complete test
@@ -319,7 +327,7 @@ in 61 minutes (`validation/3_8_recheck_final/comparison.txt`).
 
 **Other checks.**
 
-* The package test suite (`../gap/pkg/FusionSystems/tst`, 0 failures), and
+* The package test suite (`../../gap/pkg/FusionSystems/tst`, 0 failures), and
   `AllFusionSystems` without tables and without Stage 1 on all groups of
   order 3^4 (15 systems), 3^5 (16), 7^3 (13) and 7^4 (8)
   (`scripts/small_orders.g`, `logs/regress/`), the numbers of [PS].
@@ -333,7 +341,7 @@ in 61 minutes (`validation/3_8_recheck_final/comparison.txt`).
 
 ## Changes to the package (version 1.2.0) and to the pipeline
 
-The details are in `../gap/pkg/FusionSystems/CHANGES.md`.
+The details are in `../../gap/pkg/FusionSystems/CHANGES.md`.
 
 **Corrections.**
 
@@ -483,7 +491,7 @@ of Aut(S) has degree 117 600.
   them as fusion systems of the package).
 * `data/gl*_table.g`  the look-up tables.
 * `data/addendum_data.txt`  the data for the tables of the groups of order 7^6
-  in `../order38/addendum_v2` (`scripts/addendum_data.g`): the S-classes of the
+  in the addendum (`tables/`; `scripts/addendum_data.g`): the S-classes of the
   essential subgroups with respect to fixed names, the constructions of the
   systems on SmallGroup(7^6,262) from the systems on the factors, and the
   groups realizing the systems on 773 and 780.
@@ -508,8 +516,7 @@ of Aut(S) has degree 117 600.
 | `ps_to_gap.py`, `ps_reference.g`, `compare_ps.g`, `parse_ps_data.py` | comparison with the data of Parker and Semeraro |
 | `run_pipeline.sh`, `small_orders.g`, `run_regression.sh`, `compare_stage2_runs.py` | validation runs on other orders, comparison of two runs |
 | `recheck_38.sh`, `recheck_38_compare.py` | Stage 2 of `../order38` with the present package |
-| `make_dist.sh` | the patch of the package and an archive of this directory |
-| `addendum_data.g`, `addendum_tables.py` | the tables of the addendum (`../order38/addendum_v2/order76.tex`, `tables76/`): `gap -q -b -o 1g scripts/addendum_data.g -c 'FS76_AddendumData(); QUIT;'`, then `python3 -I scripts/addendum_tables.py` |
+| `addendum_data.g`, `addendum_tables.py` | the tables of the addendum (`tables/`): `gap -q -b -o 1g scripts/addendum_data.g -c 'FS76_AddendumData(); QUIT;'`, then `python3 -I scripts/addendum_tables.py` |
 
 ## Reproducing the computation
 
@@ -518,9 +525,9 @@ ClassicalMaximals; the package FusionSystems is loaded from the repository
 (`gap -l ";<repository>/gap"`).  In this directory:
 
     sh scripts/run_closure_tables.sh 7 2; sh scripts/run_closure_tables.sh 7 3; sh scripts/run_closure_tables.sh 7 4
-    gap -q -b -l ";../gap" scripts/noncyclic_tables.g -c 'FS76_MakeNoncyclicTable(); QUIT;'
-    gap -q -b -l ";../gap" scripts/closure_tables_matrix.g -c 'FS76_MakeClosureRows( 5 ); QUIT;'
-    gap -q -b -l ";../gap" scripts/check_tables.g -c 'FS76_CheckClosureTables(); QUIT;'
+    gap -q -b -l ";../../gap" scripts/noncyclic_tables.g -c 'FS76_MakeNoncyclicTable(); QUIT;'
+    gap -q -b -l ";../../gap" scripts/closure_tables_matrix.g -c 'FS76_MakeClosureRows( 5 ); QUIT;'
+    gap -q -b -l ";../../gap" scripts/check_tables.g -c 'FS76_CheckClosureTables(); QUIT;'
     sh scripts/run_stage1a.sh 4          # 4 processes
     sh scripts/run_stage1b.sh 4
     MEM=3g sh scripts/run_stage2_all.sh 3
@@ -544,7 +551,7 @@ follows (the last two in three processes each, about 1.5 hours):
 
 The checks: `P=7 N=5 sh scripts/run_pipeline.sh 1` (and N=3, 4) and the
 calls in the header of `scripts/compare_ps.g`;
-`gap -q -b -o 5g -l ";../gap" scripts/reference_check.g -c 'FS76_ReferenceCheck(); QUIT;'`;
+`gap -q -b -o 5g -l ";../../gap" scripts/reference_check.g -c 'FS76_ReferenceCheck(); QUIT;'`;
 `scripts/identify_302.g` (`FS76_Identify302()`, `FS76_Identify773_780()`);
 `scripts/product_check.g` (`FS76_ProductSignatures()`,
 `FS76_ProductCheckByFormula()`); `sh scripts/recheck_38.sh <ids>` and

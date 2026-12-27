@@ -8,12 +8,13 @@
 # proto-essential overgroups), not from the shorter default candidate list of GroupFusionSystem: a candidate is kept if it
 # is fully normalized in G, 3-centric in G, and N_G(U)/U C_G(U) has a strongly 3-embedded subgroup.  Every F-class of
 # essential subgroups contains a fully normalized member, which is S-conjugate to one of the representatives.
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
 SizeScreen( [ 4096, 24 ] );
 LoadPackage( "atlasrep" );
 SetUserPreference( "AtlasRep", "AtlasRepAccessRemoteFiles", true );
-FS39_DIR := "/home/user/fusionsystems/order39";
-Read( "/home/user/fusionsystems/order39/scripts/stage2.g" );
-OUT := "/home/user/fusionsystems/order39/validation/known_realize/realize_co1.out";
+FS39_DIR := FS_Repo( "order39" );
+Read( FS_Repo( "order39/scripts/stage2.g" ) );
+OUT := FS_Repo( "order39/validation/known_realize/realize_co1.out" );
 Out := function( arg ) CallFuncList( AppendTo, Concatenation( [ OUT ], arg ) ); end;
 PrintTo( OUT, "" );
 

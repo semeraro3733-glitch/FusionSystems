@@ -14,4 +14,4 @@ DIR=$(cd "$(dirname "$0")/.." && pwd)
 id=$1
 [ -s "$DIR/logs/stage2_${id}_result.log" ] && exit 0
 [ -s "$DIR/logs/stage2_${id}_ckpt.txt" ] || { [ -s "$DIR/data/snapshot/ckpt/stage2_${id}_ckpt.txt" ] && cp "$DIR/data/snapshot/ckpt/stage2_${id}_ckpt.txt" "$DIR/logs/"; }
-FS38_DEFERRED_ID=$id gap -q -b -o 10g -l ";$DIR/../gap" "$DIR/scripts/stage2_deferred_run.g" > "$DIR/logs/stage2_${id}_separate.run" 2>&1 < /dev/null
+FS38_DEFERRED_ID=$id gap -q -b -o 10g -l ";$DIR/../../gap" "$DIR/scripts/stage2_deferred_run.g" > "$DIR/logs/stage2_${id}_separate.run" 2>&1 < /dev/null

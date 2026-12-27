@@ -10,7 +10,7 @@
 # Input: U51_LINES (list of "idx digits ..." lines); output lines "#U51 ..." on stdout.
 SetPrintFormattingStatus( "*stdout*", false );
 # the context of the units of q425 (unit425b.g): Stage 1a (FS38_Cheap) and the prefilter of Stage 1b
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage1b2_batch.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage1b2_batch.g" ) );
 Read( FS39_Path( "validation/r4c3_425/param425.g" ) );
 
 U51_Build := function( digits )

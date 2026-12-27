@@ -3,9 +3,10 @@
 # by the package function itself, and foc(F) <= H [S, S] is checked for every system F found (hyp(F) <= H by the
 # lemma, foc(F) = hyp(F) [S, S]); a p-perfect F needs H = S.  For the Borel subgroups with Aut_F(S) = Inn(S)
 # the bound is compared with that of hypbound.g (FS39_TrivialBorelBound).
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
 LoadPackage( "FusionSystems" );
-Read( "/home/user/fusionsystems/order39/validation/q425_trivial_borel/hypbound.g" );
-Read( "/home/user/fusionsystems/order39/validation/q425_trivial_borel/hypbound2.g" );
+Read( FS_Repo( "order39/validation/q425_trivial_borel/hypbound.g" ) );
+Read( FS_Repo( "order39/validation/q425_trivial_borel/hypbound2.g" ) );
 SetInfoLevel( InfoFusionSystems, 0 );
 if not IsBound( NS ) then NS := [ 4, 5 ]; fi;
 if not IsBound( OPTS ) then OPTS := rec( pPerfect := false, OpTriv := false ); fi;

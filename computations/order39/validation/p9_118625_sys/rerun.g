@@ -11,7 +11,7 @@
 #      its descriptions are compared, as multisets, with those of seed 1.
 # run (in order39): gap -q -b -o 6g validation/p9_118625_sys/rerun.g
 SetPrintFormattingStatus( "*stdout*", false );
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage2.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage2.g" ) );
 ID9 := 118625;
 LABEL := Concatenation( "p9.", String( ID9 ) );
 S := FS39_Group( "p9", 0, ID9 );

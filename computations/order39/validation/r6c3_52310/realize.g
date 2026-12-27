@@ -2,13 +2,14 @@
 # their fusion systems of Alt(15), Sym(15), Sp(10,2) and Omega^-(10,2) (whose Sylow 3-subgroups are 3^5 : C3 = C3^2 x
 # (C3 wr C3), with the Weyl groups 2^5:S5 resp. 2^4:S5 on the torus 3^5), each compared with the four systems found by the
 # Stage 2 machinery of order38 (FS38_Stage2) on SmallGroup(729,479).
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
 SizeScreen( [ 4096, 24 ] );
-FS39_DIR := "/home/user/fusionsystems/order39";
-Read( "/home/user/fusionsystems/order39/scripts/stage2.g" );
-out := "/home/user/fusionsystems/order39/validation/r6c3_52310/realize.out";
+FS39_DIR := FS_Repo( "order39" );
+Read( FS_Repo( "order39/scripts/stage2.g" ) );
+out := FS_Repo( "order39/validation/r6c3_52310/realize.out" );
 PrintTo( out, "" );
 Q := SmallGroup( 729, 479 );
-r := FS38_Stage2( Q, "SmallGroup(729,479)", "/home/user/fusionsystems/order39/validation/r6c3_52310/realize_stage2.log", rec() );
+r := FS38_Stage2( Q, "SmallGroup(729,479)", FS_Repo( "order39/validation/r6c3_52310/realize_stage2.log" ), rec() );
 L := r.systems;
 AppendTo( out, "SmallGroup(729,479): ", Length( L ), " systems (incomplete: ", r.incomplete, ")\n" );
 for i in [ 1 .. Length( L ) ] do AppendTo( out, "  #", i, ": ", FS38_DescLine( FS38_Describe( L[i] ) ), "\n" ); od;

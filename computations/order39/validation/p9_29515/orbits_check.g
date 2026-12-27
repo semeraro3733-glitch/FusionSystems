@@ -7,7 +7,7 @@
 #  (C) the candidates of (A) and (B) must correspond one to one under W6-conjugacy.
 # Run from order39/:  gap -q -b -o 5g -c 'CODE := <#CODE p9.29515 of t6u142.out>;' validation/p9_29515/orbits_check.g
 SetPrintFormattingStatus( "*stdout*", false );
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage2.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage2.g" ) );
 Read( FS39_Path( "scripts/c9e5_orbits.g" ) );
 FS39_USE_C9E5 := true;
 SetInfoLevel( InfoFusionSystems, 2 );

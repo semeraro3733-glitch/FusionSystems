@@ -5,7 +5,8 @@
 # all realizable: U_4(3), U_4(3).2_1, .2_2, .2_3, .2^2_122, .2^2_133, .4, Aut(U_4(3)), McL, Aut(McL), Co_2,
 # L_6(q) and L_6(q)<phi> with q = 4, 7 mod 9).  And the four systems on 3^{1+2}_+ (Ruiz-Viruel).
 #   run (in order39): gap -q -b -o 3g validation/p3_20223/factors_729_321.g > validation/p3_20223/factors_729_321.out
-Read( "/home/user/fusionsystems/order39/validation/r4c4_products/ident_products.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order39/validation/r4c4_products/ident_products.g" ) );
 for id in [ [ 729, 321 ], [ 27, 3 ] ] do
     Q := SmallGroup( id );
     t := Runtime();

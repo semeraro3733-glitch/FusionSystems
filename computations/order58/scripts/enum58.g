@@ -7,7 +7,7 @@
 ##  In the modes A and C the automorphism is also written: the file OUTFI.al has one line for every class which occurs in OUTFI:
 ##     k;number of P;r;index of the class;images of the generators 1..d of P^* (digits with respect to the pcgs of P^*)
 ##
-##  usage: gap -q -b -o 3g -l ";../../gap" -c 'KK := 6; IDS := [ 30, 34 ]; OUTFI := "x.txt"; LOGFI := "x.log"; G58_ORB := "..."; TL := 50000;' enum58.g < /dev/null
+##  usage: gap -q -b -o 3g -l ";../../../gap" -c 'KK := 6; IDS := [ 30, 34 ]; OUTFI := "x.txt"; LOGFI := "x.log"; G58_ORB := "..."; TL := 50000;' enum58.g < /dev/null
 ##
 ##  Every line of OUTFI is one orbit, i.e. one isomorphism class of pairs (S, class of <al> in Aut(P)):
 ##     k;number of P;mode;r;index of the class;eigenvalue multiplicities on S (order 4 only);size of the orbit;rows of Y (digits, basis of M^*)

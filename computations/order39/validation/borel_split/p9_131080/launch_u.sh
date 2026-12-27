@@ -22,7 +22,7 @@ L="[ $a, $((a + 4)) .. $b ]"
 M=${MEM:-3500m}
 D=validation/borel_split/p9_131080
 echo "$(date -u +%T) launch_u.sh $1: start, Borel subgroups $L, -o $M" >> $D/run_$1.out
-timeout 259200 gap -q -b -o $M -l ";$PWD/../gap" validation/borel_split/run_part.g \
+timeout 259200 gap -q -b -o $M -l ";$PWD/../../gap" validation/borel_split/run_part.g \
     -c "FS39_PartRun( \"p9\", 131080, 3068994950833956631603841243679483757313, $L, \"$1\", \"$D\" ); QUIT;" \
     < /dev/null 2>&1 | python3 -I -u validation/borel_split/stamp.py $D/run_$1.out
 echo "$(date -u +%T) launch_u.sh $1: GAP ended" >> $D/run_$1.out

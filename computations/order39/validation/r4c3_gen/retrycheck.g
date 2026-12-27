@@ -1,5 +1,5 @@
 # run from order39 as:
-#   gap -q -b -o 3g -l ";/home/user/fusionsystems/gap" scripts/unit1a.g -c 'LISTF := "validation/r4c3_gen/list_tail60.txt"; OUTF := "validation/r4c3_gen/retrycheck.out"; UNIT1A := "scripts/unit1a.g";' validation/r4c3_gen/retrycheck.g < /dev/null
+#   gap -q -b -o 3g -l ";<repository>/gap" scripts/unit1a.g -c 'LISTF := "validation/r4c3_gen/list_tail60.txt"; OUTF := "validation/r4c3_gen/retrycheck.out"; UNIT1A := "scripts/unit1a.g";' validation/r4c3_gen/retrycheck.g < /dev/null
 # For each parent of LISTF (lines k;order;id;nd): the descendants by FS39_PqDescendantsSeeded (UNIT1A) with
 # FS39_GenAttempt = 0 and = 1 (other seeds and first initialisation, so other retry histories); compares the counts
 # with the metadata and the two lists of codes.

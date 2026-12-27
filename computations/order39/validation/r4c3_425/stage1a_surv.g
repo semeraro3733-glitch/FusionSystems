@@ -1,7 +1,7 @@
 # Stage 1a (FS38_Cheap) on filter survivors of the 729#425 ladder: INFILE has lines "<39 digits of P> <mask> ...";
 # writes "<line>;<status>;<reason>;<number of candidates>;<candidate orders>;<ms>" to OUTFILE.
 SetPrintFormattingStatus( "*stdout*", false );
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage1a.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage1a.g" ) );
 Read( FS39_Path( "validation/r4c3_425/param425.g" ) );
 OUT := OutputTextFile( OUTFILE, false ); SetPrintFormattingStatus( OUT, false );
 for l in SplitString( StringFile( INFILE ), "\n" ) do

@@ -6,5 +6,5 @@
 # of the local p3 loop).  validation/p3_stage2/queue2.sh runs it with RUNG=validation/p3_stage2/run_wq_nou.g.
 #   run (in order39): gap -q -b -o 6g -l ";<gap root>" validation/p3_stage2/run_wq_nou.g -c 'FS39_P3Resume( ID, CODE ); QUIT;'
 FS39_USE_UTEST := false;
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/validation/p3_stage2/run_wq.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/validation/p3_stage2/run_wq.g" ) );
 Print( "#NOU FS39_USE_UTEST = ", FS39_USE_UTEST, "\n" );

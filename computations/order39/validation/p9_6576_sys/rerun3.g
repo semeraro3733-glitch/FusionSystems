@@ -5,7 +5,7 @@
 # As rerun.g (86064, 86076, 86257) and rerun2.g (the ten others).  run: gap -q -b -o 4g validation/p9_6576_sys/rerun3.g
 
 SetPrintFormattingStatus( "*stdout*", false );
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage2.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage2.g" ) );
 PORD := 2187; PID := 6576;
 Read( FS39_Path( "validation/c3gen/setup9.g" ) );
 Check9B( FS39_Path( "validation/c3gen/nodes9x_2187_6576.txt" ) );

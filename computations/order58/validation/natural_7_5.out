@@ -1,8 +1,4 @@
-# 7^5 #32: 10 systems, 3 classes of essential subgroups 
-[ [ 2, 1, [ 2 ], [ 2 ], true ], [ 4, 1, [ 4 ], [ 4 ], false ], 
-  [ 3, 1, [ 2 ], [ 1 ], true ] ], 10 systems test (N1)
-# 7^5 #37: 1 systems, 1 classes of essential subgroups 
-[ [ 2, 1, [ 2 ], [ 2 ], true ] ], 1 systems test (N1)
-TOTAL 7_5: groups 21, systems 11, failures 
-0; essential classes which test (N1): 11, pairs excluded by (N2): 
-0, systems with equality in (N3): 9, systems which test (N4): 5; time 3128
+# 7^5 #32: 10 systems, 3 classes of essential subgroups [ [ 2, 1, [ 2 ], [ 2 ], true ], [ 4, 1, [ 4 ], [ 4 ], false ], [ 3, 1, [ 2 ], [ 1 ], true ] ], 10 systems test (N1)
+# 7^5 #37: 1 systems, 1 classes of essential subgroups [ [ 2, 1, [ 2 ], [ 2 ], true ] ], 1 systems test (N1)
+TORUS 7_5: classes with (N8) 3, with |T| = p^2 0, failures 0
+TOTAL 7_5: groups 21, systems 11, failures 0; essential classes which test (N1): 11, pairs excluded by (N2): 0, systems with equality in (N3): 9, systems which test (N4): 5; time 8819

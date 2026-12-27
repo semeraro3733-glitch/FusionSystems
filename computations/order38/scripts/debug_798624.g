@@ -13,12 +13,13 @@
 ##  subgroup Aut_P(S) among the Borel subgroups.
 ##  Output: logs/debug_798624.log
 ##
-Read( "/home/user/FusionSystems/order38/scripts/reference_products.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order38/scripts/reference_products.g" ) );
 
 FS38_DebugProduct := function( a, b )
     local out, Say, S, D, A, B, MA, MB, isoA, isoB, trans, F1, F2, P, ess, cheap, cands, proto, E, j, g, i, R, alpha, s, phi,
           AE, AR, h, cl, imgs, H, found, borels, autSP, k, x, okc, Pc, inv;
-    out := OutputTextFile( Concatenation( "/home/user/FusionSystems/order38/logs/debug_798624_", String( a ), "_", String( b ), ".log" ), false );
+    out := OutputTextFile( Concatenation( FS_Repo( "order38/logs/debug_798624_" ), String( a ), "_", String( b ), ".log" ), false );
     SetPrintFormattingStatus( out, false );
     Say := function( arg ) CallFuncList( AppendTo, Concatenation( [ out ], arg ) ); end;
     S := SmallGroup( 6561, 798624 );
@@ -96,11 +97,11 @@ end;
 # of the Borel subgroups, run the candidate stage of FS_FusionSystemsForBorel
 # (debug_candidate_stage.g) and test, for each B-class Pess[j], whether the
 # automizer Aut_P(Pess[j]) is among the Borel compatible candidates cand[j]
-Read( "/home/user/FusionSystems/order38/scripts/debug_candidate_stage.g" );
+Read( FS_Repo( "order38/scripts/debug_candidate_stage.g" ) );
 FS38_TraceProduct := function( a, b )
     local out, Say, S, D, A, B, MA, MB, isoA, isoB, trans, F1, F2, P, cheap, cands, proto, classcands, i, keep, borels, hS, Pm, bo, Bm, x,
           alpha, conj, ess, auts, k, E, E1, Pp, st, j, Q, AQ, hQ, Am, isess, inl;
-    out := OutputTextFile( Concatenation( "/home/user/FusionSystems/order38/logs/trace_798624_", String( a ), "_", String( b ), ".log" ), false );
+    out := OutputTextFile( Concatenation( FS_Repo( "order38/logs/trace_798624_" ), String( a ), "_", String( b ), ".log" ), false );
     SetPrintFormattingStatus( out, false );
     Say := function( arg ) CallFuncList( AppendTo, Concatenation( [ out ], arg ) ); end;
     S := SmallGroup( 6561, 798624 );

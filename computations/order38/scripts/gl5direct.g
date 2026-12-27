@@ -13,11 +13,12 @@
 ##                permutation module on 6 points and its dual), M11
 ##                irreducibly (two dual classes).
 ##
-Read( "/home/user/FusionSystems/order38/scripts/gltables.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order38/scripts/gltables.g" ) );
 
 FS38_GL5Direct3x3 := function()
     local G, iso, Gp, Ys, tab, Y, N, T, ints, H, cands, r, mats, module, M11, pm, cf, rep, m, embed, d, gens, NT, res, T0, found, Tp, L, W;
-    Read( "/home/user/FusionSystems/order38/data/gl4_table.g" );
+    Read( FS_Repo( "order38/data/gl4_table.g" ) );
     G := GL( 5, 3 );
     iso := IsomorphismPermGroup( G );
     Gp := Image( iso );

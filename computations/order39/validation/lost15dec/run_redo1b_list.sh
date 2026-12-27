@@ -15,7 +15,7 @@ while [ ! -e "$V/STOP" ]; do
   IDS=$(awk -F';' 'FILENAME==ARGV[1] { done[$1]=1; next } !($1 in done) { print $1 }' "$OUT" "$LIST" | head -n "$CHUNK" | paste -sd, -)
   if [ -z "$IDS" ]; then echo "$(date -u +%T) run_redo1b_list.sh $FAM: all done ($(wc -l < "$OUT") lines)" >> "$LOG"; break; fi
   before=$(wc -l < "$OUT")
-  gap -q -b -o "$MEM" -l ";$DIR/../gap" "$V/redo1b.g" \
+  gap -q -b -o "$MEM" -l ";$DIR/../../gap" "$V/redo1b.g" \
       -c "FS39_RedoLost1b( \"$FAM\", [ $IDS ], \"$DIR/$OUT\" ); QUIT;" < /dev/null > "$LAST" 2>&1
   after=$(wc -l < "$OUT")
   if [ "$after" -le "$before" ]; then

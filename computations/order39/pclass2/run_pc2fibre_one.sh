@@ -17,7 +17,7 @@ if [ -d "$LK" ]; then
 fi
 mkdir -p logs/locks; mkdir "$LK" || exit 1
 echo $$ > "$LK/pid"
-timeout "$TLIMIT" gap -q -b -o "$MEM" -l ";$DIR/../gap" scripts/stage2.g "$@" \
+timeout "$TLIMIT" gap -q -b -o "$MEM" -l ";$DIR/../../gap" scripts/stage2.g "$@" \
     -c 'SetInfoLevel( InfoFusionSystems, 1 ); FS39_RunStage2( "pc2fibre", 0, '"$i"' ); QUIT;' > "logs/stage2_${L}_one.run" 2>&1 < /dev/null
 rc=$?
 rm -rf "$LK"

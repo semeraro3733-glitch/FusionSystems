@@ -1,7 +1,8 @@
 # The unique system on the user's group, transported from the stored system on r3c4.124374, described in the
 # user's generators a,...,i.
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
 SizeScreen( [ 4096, 24 ] );
-Read( "/home/user/FusionSystems/order39/scripts/stage2.g" );
+Read( FS_Repo( "order39/scripts/stage2.g" ) );
 LoadPackage( "anupq", false );
 OUT := "user_presentation_describe.out"; PrintTo( OUT, "" );
 Out := function( arg ) CallFuncList( AppendTo, Concatenation( [ OUT ], arg ) ); end;
@@ -16,7 +17,7 @@ word := function( x ) local ex, k, s;
 gensWords := U -> List( MinimalGeneratingSet( U ), word );
 code124374 := 26786984046675549817127557133730070943631723090530747057866296000047078268601253657;
 S0 := PcGroupCode( code124374, 3^9 );
-Read( "/home/user/FusionSystems/order39/data/systems/r3c4.124374.g" );
+Read( FS_Repo( "order39/data/systems/r3c4.124374.g" ) );
 F0 := FS39_SystemFromData( S0, FS39_SYSTEMS[1].data );
 isoS := IsomorphismGroups( S0, S );
 F := FS_TransportFusionSystem( F0, isoS );

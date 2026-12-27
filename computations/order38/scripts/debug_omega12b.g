@@ -2,7 +2,8 @@
 # group's system, and what is their full Aut_F(E3)?  Compares the closure
 # (FS_AutFGenerators), a brute-force lower bound (restrictions of
 # Aut_F(E2) to E3 = base group) and the containment tests.
-Read( "/home/user/FusionSystems/order38/scripts/reference_a18_classical.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order38/scripts/reference_a18_classical.g" ) );
 FS38_DebugOmega12b := function()
     local G, PG, F, S, cheap, opts, proto, classcands, i, h, A, borels, hits, L, M, E3, hE, full, lower, gens, E, a, j, alpha, d, F0;
     G := Omega( 1, 12, 2 ); PG := FS38_PermOnLines( G, FS38_IsotropicVector( G, 12, 2, false ) );

@@ -5,7 +5,7 @@
 # descriptions are printed as "#P" lines, to be compared, as multisets, with those of data/systems/p3.20223.g (seed 1).
 # As validation/p9_118932_sys/rerun.g.  run (in order39): gap -q -b -o 6g validation/p3_20223/rerun_seed2.g
 SetPrintFormattingStatus( "*stdout*", false );
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage2.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage2.g" ) );
 SetInfoLevel( InfoFusionSystems, 1 );
 ID := 20223; LABEL := "p3.20223";
 CODE := fail;

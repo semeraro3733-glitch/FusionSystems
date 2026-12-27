@@ -16,7 +16,7 @@
 ##
 ##  usage (from order39): gap -q -b -o 4g -l ";<repo>/gap" validation/e34/check_eab.g > validation/e34/check_eab.txt
 ##
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage2.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage2.g" ) );
 SizeScreen( [ 4096, 100 ] );
 F3 := GF( 3 );
 C := CyclicGroup( IsPcGroup, 9 ); V := ElementaryAbelianGroup( IsPcGroup, 81 );

@@ -3,7 +3,7 @@
 # (order38/scripts/gl5direct.g, gl6direct.g) assume: H^1(A6, 4) = 1 (wrong: it is 2, see README.md),
 # H^1(SL(2,9), 4) = 0, H^1(M11, 5) = 1 and H^1(M11, 5*) = 0 (or the other way round), and that the covers of
 # L3(4) have no faithful module of dimension 4 or 5 over GF(3).
-#   run: gap -q -b -o 2g -l ";/home/user/fusionsystems/order39/../gap" validation/gl_a6/h1_others.g
+#   run: gap -q -b -o 2g -l ";<repository>/gap" validation/gl_a6/h1_others.g
 SetPrintFormattingStatus( "*stdout*", false );
 H1Dim := function( mats )
     local F, n, aff, gens, tr, i, v, G, iso, oc;

@@ -19,7 +19,7 @@ worker() {
     a=$((k + W * done_lines))
     [ "$a" -gt "$N" ] && break
     b=$((a + W * (CHUNK - 1)))
-    gap -q -b -o $MEM -l ";$DIR/../gap" "$DIR/scripts/stage1a.g" \
+    gap -q -b -o $MEM -l ";$DIR/../../gap" "$DIR/scripts/stage1a.g" \
         -c 'FS39_RunStage1a( '"$R"', '"$C"', '"$a"', '"$W"', '"$b"', "'"$OUT"'" ); QUIT;' >> "$DIR/logs/stage1a_${FAM}_part${k}of${W}.run" 2>&1 < /dev/null
     new_lines=0; [ -f "$OUT" ] && new_lines=$(wc -l < "$OUT")
     # no progress (an error at the start of a chunk): stop instead of looping

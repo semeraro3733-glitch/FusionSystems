@@ -23,7 +23,7 @@
 ##
 ##  usage: gap -q -b -l ";<repo>/gap" scripts/stage2.g -c 'FS39_RunStage2( 2, 8, 3 ); QUIT;'
 ##
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/common.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/common.g" ) );
 Read( Concatenation( FS39_REPO, "/order38/scripts/stage2_ckpt.g" ) );
 # (the candidates for elementary abelian subgroups of order 3^6 with |Out_S| = 27)
 Read( FS39_Path( "scripts/tables27.g" ) );

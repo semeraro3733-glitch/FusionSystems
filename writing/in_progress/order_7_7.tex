@@ -1,0 +1,314 @@
+%% Working note on the groups of order 7^7 (results in progress).
+%% The preamble is the one of ../addendum/addendum.tex, so that the sections can be moved to the paper.
+%% Compile with pdflatex, three times.
+%%
+%% Conventions for editing (as in the paper)
+%%   \blue{\textbf{...}}            optional text or a question to the authors;
+%%   [Your words], [Query], [check]   places where an author should look.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[12pt]{amsart}
+\usepackage{amsmath,amsfonts,amsthm,amssymb,amscd, verbatim, graphicx,textcomp, hyperref}
+\usepackage[margin=2cm]{geometry}
+\usepackage{afterpage}
+\usepackage{latexsym}
+\usepackage{mathtools}
+\usepackage{float}
+\usepackage{color}
+\newcommand{\red}[1]{{\leavevmode\color{red}#1}}
+\newcommand{\blue}[1]{{\leavevmode\color{blue}#1}}
+%%%%
+%%%% Theorem type environments, numbered section.number
+%%%%
+\newtheorem{Thm}{Theorem}[section]
+\newtheorem{Cor}[Thm]{Corollary}
+\newtheorem{Conj}{Conjecture}
+\newtheorem{Prop}[Thm]{Proposition}
+\newtheorem{Lem}[Thm]{Lemma}
+\newtheorem*{thma}{Main Result}
+% Theorems A, B and C of the section on the two families
+\newtheorem{thmf}{Theorem}
+\renewcommand{\thethmf}{\Alph{thmf}}
+
+\theoremstyle{definition}
+\newtheorem{Def}[Thm]{Definition}
+\newtheorem{Rem}[Thm]{Remark}
+
+\numberwithin{equation}{section}
+
+%%%% Macros (as in the original paper)
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Sol}{\operatorname{Sol}}
+\newcommand{\McL}{\operatorname{McL}}
+\newcommand{\Syl}{\operatorname{Syl}}
+\newcommand{\Out}{\operatorname{Out}}
+\newcommand{\Dih}{\operatorname{Dih}}
+\newcommand{\SDih}{\operatorname{SDih}}
+\newcommand{\Inn}{\operatorname{Inn}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\foc}{\mathfrak{foc}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\HN}{\operatorname{HN}}
+\newcommand{\PSU}{\operatorname{PSU}}
+\newcommand{\Gee}{\operatorname{G}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Th}{\operatorname{Th}}
+\newcommand{\PSp}{\operatorname{PSp}}
+\newcommand{\Co}{\operatorname{Co}}
+\renewcommand{\epsilon}{\varepsilon}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\le}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\newcommand{\sg}{\operatorname{SmallGroup}}
+\newcommand{\sgb}{\operatorname{\mathbf {SmallGroup}}}
+% heading of the subsection on SmallGroup(#1^#2,#3)
+\newcommand{\sgsec}[3]{\texorpdfstring{$\sgb(#1^#2,#3)$}{SmallGroup(#1\textasciicircum #2,#3)}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\E}{\mathcal{E}}
+\newcommand{\FDRV}{\F_{\mathrm{DRV}}}
+\newcommand{\N}{\mathcal{N}}
+\newcommand{\T}{\mathcal{T}}
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\FF}{\mathbb{F}}
+
+% Tables. There are two ways in which a table is placed:
+%   \placetable{...}      the table stands at this place in the text; if there is no room
+%                         for it on the page, a new page is started first;
+%   \afterpage{<table>}   a long table, printed at the top of the next page.
+% In this way the tables are always numbered in the order in which they are printed.
+\makeatletter
+\newsavebox{\PT@box}
+\newcount\PT@count
+\long\def\placetable#1{%
+  \par\penalty\z@\vskip\z@skip\penalty\z@   % the page builder now knows the page so far,
+                                          % with the depth of its last line
+  \begingroup
+    \PT@count\c@table\let\label\@gobble    % a trial run, to measure the table
+    \setbox\PT@box\vbox{#1}%
+    \global\c@table\PT@count
+    \dimen@\ht\PT@box\advance\dimen@\dp\PT@box\advance\dimen@-\intextsep
+    \dimen@ii\pagegoal\advance\dimen@ii-\pagetotal\advance\dimen@ii\pageshrink
+    \ifdim\pagetotal>\z@\ifdim\dimen@>\dimen@ii\aftergroup\PT@newpage\fi\fi
+  \endgroup
+  #1}
+\def\PT@newpage{\vfil\break}
+\makeatother
+
+% The caption of a table stands above it, with a little space between them. (In amsart the
+% layout of a caption depends on the kind of float, which is not known for a table with
+% the option H; so we say here that all captions are captions of tables.)
+\makeatletter
+\let\PS@makecaption\@makecaption
+\long\def\@makecaption#1#2{\@tempcnta=64 \PS@makecaption{#1}{#2}}
+\makeatother
+\setlength{\belowcaptionskip}{4pt}
+
+\sloppy
+% pages are not stretched to full height when a table moves to the next page
+\raggedbottom
+
+\begin{document}
+
+% References to the paper [Add] (the labels in ../addendum/addendum.tex, in case the numbers change):
+%   Proposition 2.1 = p:products, Lemma 2.3 = l:exoticbasic, Section 5.4 = 5^7.32953, Section 6.1 = 7^6.262, Section 6.5 = 7^6.794,
+%   Section 8 = s:computation, Table 27 = 7^6.262t0.
+
+\title[Groups of order $7^7$ (results in progress)]{Saturated fusion systems on groups of order $7^7$\\ (results in progress)}
+
+\author{Chris Parker}
+\address{
+School of Mathematics\\
+University of Birmingham\\
+Edgbaston\\
+Birmingham B15 2TT\\ United Kingdom
+} \email{c.w.parker@bham.ac.uk}
+
+\author{Jason Semeraro}
+\address{Department of Mathematical Sciences, Loughborough University, Loughborough LE11 3TU, United Kingdom}
+
+\begin{abstract}
+This is a working note, written in the form of a section of the paper \cite{Add}. We determine all saturated fusion systems $\F$ with $O_7(\F)=1$ and $O^7(\F)=\F$ on the $113\,147$ groups of order $7^7$. There are $219$ of them, on two groups, and $191$ of them are exotic.
+\end{abstract}
+
+\maketitle
+
+\section{State of the work}\label{s:state}
+
+\noindent\textbf{State of 27 December 2026.}
+
+\begin{itemize}
+\item \textit{Finished.} All groups of order $7^7$ have been treated, by theory or by computer. The two groups with fusion systems are described in Section~\ref{s:7^7}.
+\item \textit{Still to be done.} The last part of the computation was carried out while the criteria were being developed. It is repeated with the final version of the programs for all groups that are left by the first tests. The count of the fusion systems on the group $\sg(7^7,2393)$ is checked by a second, independent count. Then the fusion systems will be added to the directory \nolinkurl{results}, with generators, as for the other orders.
+\end{itemize}
+
+We use the notation of \cite{PS21} and \cite{Add}. When this note is moved to the paper, the theorem goes to the introduction, Section~\ref{s:7^7} becomes the section on the groups of order $7^7$, and Section~\ref{s:comp77} becomes a part of the section on the computation.
+
+\section{\texorpdfstring{Groups of order $7^7$}{Groups of order 7\textasciicircum 7}}\label{s:7^7}
+
+\begin{Thm}\label{Thmp^7for7} Suppose that $\F$ is a saturated fusion system on a $7$-group $S$ of order $7^7$ with $O_7(\F)=1$ and $\F= O^7(\F)$. Then $\F$ is one of the $219$ fusion systems in the following table. Of these, $28$ are fusion systems of finite groups and $191$ are exotic.
+
+% ---- Table: the groups of order 7^7
+\begin{table}[H]
+\fontsize{9}{11}\selectfont
+\renewcommand{\arraystretch}{1.3}\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+group & sec. rank & ab. ind. $p$ & \# s.f.s & \# exotic & reference & type  & citation(s) \\ \hline
+$\sg(7^7,2393)$ & $6$ & yes & $89$ & $86$ & \ref{7^7.2393} & $\PGL_7(8)$, $B(7,7;0,0,0,0)$ & \cite{COS17}, \cite{GP25} \\
+$\sg(7^7,111015)$ & $5$ & no & $130$ & $105$ & \ref{7^7.3x4} & $\PSL_3(7)\times\PSp_4(7)$ & $-$ \\
+\hline
+\end{tabular}
+\end{table}
+\end{Thm}
+
+\blue{\textbf{[Your words: what stands out among the groups of order $7^7$. The only group with a fusion system which is not a product is the Sylow $7$-subgroup of $\PGL_7(q)$, $7\,\|\,q-1$; its fusion systems follow from \cite{COS17}, but we have not found them listed.]}}
+
+\subsection{Groups of maximal class}\label{7^7.2393}
+Let $S$ be a group of maximal class of order $7^7$, $S=\langle s,s_1,\dots,s_6\rangle$ with $s_1\in\gamma_1(S)\setminus\gamma_2(S)$, $s\in S\setminus\gamma_1(S)$ and $s_i=[s_{i-1},s]$ for $i\ge2$. For $i\in\{0,\dots,6\}$ we put
+$$V_i=\langle ss_1^i,s_6\rangle\quad\mbox{ and }\quad E_i=\langle ss_1^i,s_5,s_6\rangle.$$
+
+\begin{Prop}\label{p:max77}
+Let $\F$ be a saturated fusion system with $O_7(\F)=1$ and $O^7(\F)=\F$ on a group $S$ of maximal class of order $7^7$. Then $S\cong\sg(7^7,2393)$. This is the group $B(7,7;0,0,0,0)$, the split extension of an elementary abelian group $A\cong 7^6$ by an element of order $7$ which acts on $A$ with a single Jordan block, and it is isomorphic to a Sylow $7$-subgroup of $\PGL_7(q)$ for $7\,\|\,q-1$.
+\end{Prop}
+
+\begin{proof}
+As $|S|$ is an odd power of $7$, $S$ is not exceptional \cite{Bla58}. If $P$ is an essential subgroup of the form $\langle x,Z(S)\rangle\cong7^2$ or $\langle x,Z_2(S)\rangle\cong 7^{1+2}_+$ with $x\in S\setminus\gamma_1(S)$, then there is an element $\alpha\in\Aut_\F(S)$ of order $6$ which leaves $P$ invariant and induces an element of $\SL_2(7)$ on $P/\Phi(P)$. Let $r$, $t$ and $z$ be the eigenvalues of $\alpha$ on $S/\gamma_1(S)$, $\gamma_1(S)/\gamma_2(S)$ and $Z(S)$. Then $r$ has order $6$ and $z=r^5t=r^{-1}t$. In the first case $z=r^{-1}$, so $t=1$, and in the second case $z=1$, so $t=r$.
+
+Suppose that $\gamma_1(S)$ is not abelian. By \cite[Theorem C]{GP25} all essential subgroups are of the form $\langle x,Z(S)\rangle\cong 7^2$, and $\Out_\F(S)$ is cyclic of order $6$. (In case (iii) of this theorem $|S|=7^{6j+1}$ with $j\ge2$, and in case (ii) $O_7(\F)=Z(S)$.) So $\Out_\F(S)$ is generated by the image of an element $\alpha$ as above, with $t=1\ne r$, and $\gamma_1(S)$ and one other maximal subgroup $M$ are the only maximal subgroups of $S$ which are invariant under $\Aut_\F(S)$. Hence $M$ contains all essential subgroups and $[S,\Aut_\F(S)]$, and the focal subgroup of $\F$ is contained in $M$, against $O^7(\F)=\F$.
+
+Suppose that $A=\gamma_1(S)$ is abelian. If $A$ were the only essential subgroup, it would be normal in $\F$, and by \cite{COS17} and \cite{OR20} all other essential subgroups are conjugate to subgroups $P$ as above. In particular there is an element $x$ of order $7$ in $S\setminus A$. The trace map $a\mapsto a\,a^x\cdots a^{x^6}$ of $A$ is trivial on $[A,S]$, has values in $Z(S)$ and does not change if $x$ is replaced by a power of $x$. If it is not trivial, then $z=t$, against $z=r^{-1}t$. So it is trivial. With $u=x-1$ in the endomorphism ring of $A$ this means that
+$$0=1+x+\dots+x^6=7+21u+35u^2+35u^3+21u^4+7u^5+u^6,$$
+and $u^6=0$ on $A$ because $S$ has class $6$. As $1+3u+5u^2+5u^3+3u^4+u^5$ is invertible, $A$ has exponent $7$, and $S$ is the split extension of $A\cong7^6$ by $\langle x\rangle$, where $x$ acts with one Jordan block. The group $(\FF_7)^7/\langle(1,\dots,1)\rangle$, the $7$-part of a maximal torus of $\PGL_7(q)$, with the action of a $7$-cycle, is of this form.
+\end{proof}
+
+From now on let $S=\sg(7^7,2393)$ and $A=\gamma_1(S)\cong7^6$. All elements of $S\setminus A$ have order $7$, and every essential subgroup of a saturated fusion system $\F$ with $O_7(\F)=1$ is $A$ or conjugate to some $V_i\cong 7^2$ or $E_i\cong7^{1+2}_+$. The fusion systems can be read off from \cite{COS17}; see also \cite[Appendix A]{GP25}. A complement to $O_7(\Out(S))$ in $\Out(S)$ is the group $\Delta$ of the pairs $(r,t)$ with $r,t\in\FF_7^\times$, where $(r,t)$ acts on $S/A$ as $r$ and on $A/[A,S]$ as $t$. It fixes the classes of $V_0$ and $E_0$, and it maps the class of $V_i$ to the class of $V_{it/r}$ and the class of $E_i$ to the class of $E_{it/r}$. We may assume that $\Out_\F(S)\le\Delta$. By the proof of Proposition~\ref{p:max77}, $V_i$ can only be essential if the stabilizer of $i$ in $\Out_\F(S)$ contains $(r,1)$ for all $r$, so $i=0$, and $E_i$ can only be essential if $\Out_\F(S)$ contains $(r,r)$ for all $r$. The groups $V_0$ and $E_0$ are not both essential.
+
+\begin{Prop}\label{p:2393}
+Up to isomorphism there are $89$ saturated fusion systems $\F$ on $S=\sg(7^7,2393)$ with $O_7(\F)=1$ and $O^7(\F)=\F$. For four of them $A$ is not essential. Otherwise $\F$ is determined by the group $L=O^{7'}(\Aut_\F(A))$ with its module $A$, by the group $\Out_\F(S)\le\Delta$, and by the set of the classes $V_0$ and $E_i$ which are essential, up to multiplication of the indices with elements of $\FF_7^\times$. The numbers of fusion systems are given in Table~\ref{t:2393}. Exactly three of the $89$ fusion systems are realizable, those of $\PGL_7(8).2$, $\PGL_7(8).3$ and $\PGL_7(8).6$, extensions by a graph automorphism, by a field automorphism of order $3$, and by both.
+\end{Prop}
+
+In the table $W_k$ is the simple module of dimension $k$ for $\SL_2(7)$, and $W_k/W_l$ is the indecomposable module with a submodule $W_l$ and the quotient $W_k$. The groups $\Out_\F(S)$ which occur are
+$$\Delta_1=\{(r,\pm1)\},\quad \Delta_2=\{(r,\pm r)\},\quad \Delta_3=\{(r,t): t^3=1\},\quad \Delta_4=\{(r,t):t^3=r^3\}$$
+and $\Delta$, of orders $12$, $12$, $18$, $18$ and $36$. The sets of essential classes, apart from $A$, are
+\begin{itemize}
+\item for $\Delta_1$ and $\Delta_3$: $\{V_0\}$;
+\item for $\Delta_2$: the seven non-empty unions of $\{E_0\}$, $\{E_1,E_6\}$, $\{E_2,E_5\}$ and $\{E_3,E_4\}$, up to a cyclic permutation of the last three;
+\item for $\Delta_4$: the five non-empty unions of $\{E_0\}$, $\{E_1,E_2,E_4\}$ and $\{E_3,E_5,E_6\}$, up to an interchange of the last two;
+\item for $\Delta$: $\{V_0\}$, $\{V_0,E_1,\dots,E_6\}$, $\{E_0\}$, $\{E_1,\dots,E_6\}$ and $\{E_0,\dots,E_6\}$.
+\end{itemize}
+If $A$ is not essential, or if $Z(S)$ is invariant under $\Aut_\F(A)$, then $V_0$ has to be essential, as otherwise $Z(S)$ would be normal in $\F$.
+
+% ---- Table: SmallGroup(7^7,2393)
+\placetable{%
+\begin{table}[H]
+\caption{The numbers of saturated fusion systems on the group $\sg(7^7,2393)$}
+\label{t:2393}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+\hline
+$L$ & $A$ & $\Delta_1$ & $\Delta_2$ & $\Delta_3$ & $\Delta_4$ & $\Delta$ & \# s.f.s & realizable \\ \hline
+$A$ not essential & & $1$ & $-$ & $1$ & $-$ & $2$ & $4$ & $-$ \\
+$\SL_2(7)$ & $W_6$ & $-$ & $-$ & $-$ & $-$ & $5$ & $5$ & $-$ \\
+$\PSL_2(7)$ & $W_1/W_5$ & $1$ & $-$ & $1$ & $5$ & $5$ & $12$ & $-$ \\
+$\SL_2(7)$ & $W_2/W_4$ & $-$ & $7$ & $-$ & $-$ & $5$ & $12$ & $-$ \\
+$\PSL_2(7)$ & $W_3/W_3$ & $-$ & $-$ & $1$ & $5$ & $5$ & $11$ & $-$ \\
+$\SL_2(7)$ & $W_4/W_2$ & $1$ & $-$ & $-$ & $-$ & $5$ & $6$ & $-$ \\
+$\PSL_2(7)$ & $W_5/W_1$ & $-$ & $-$ & $1$ & $-$ & $2$ & $3$ & $-$ \\
+$\Alt(7)$ & $W_1/W_5$ & $1$ & $-$ & $1$ & $5$ & $5$ & $12$ & $3$ \\
+$\Alt(7)$ & $W_5/W_1$ & $-$ & $-$ & $1$ & $-$ & $2$ & $3$ & $-$ \\
+$\PSU_3(3)$ & simple & $-$ & $-$ & $1$ & $5$ & $5$ & $11$ & $-$ \\
+$6^{\;.}\PSL_3(4)$ & simple & $-$ & $-$ & $-$ & $-$ & $5$ & $5$ & $-$ \\
+$6_1^{\;.}\PSU_4(3)$ & simple & $-$ & $-$ & $-$ & $-$ & $5$ & $5$ & $-$ \\ \hline
+together & & $4$ & $7$ & $7$ & $20$ & $51$ & $89$ & $3$ \\ \hline
+\end{tabular}
+\end{table}
+}
+
+\begin{proof}
+Suppose that $A$ is essential, and let $G=\Aut_\F(A)\le\GL_6(7)$. Then $U=\Aut_S(A)$ is a Sylow $7$-subgroup of $G$ of order $7$ which is not normal in $G$, and it acts on $A$ with one Jordan block. The possible groups $L=O^{7'}(G)$, with their modules $A$, are given in \cite[Table 4.1]{COS17}. The groups $3^{\;.}\Alt(7)$ and $6^{\;.}\Alt(7)$ also have such modules of dimension $6$, but there $N_G(U)$ induces on $U$ only automorphisms of order dividing $3$, so no $V_i$ and no $E_i$ can be essential. In all the other cases the normalizer of $L$ in $\GL_6(7)$ induces the whole group $\Delta$ on $S$. We have $G=LN_G(U)$, and $\Out_\F(S)\cong N_G(U)/U$, so $G$ is determined by $L$ and $\Out_\F(S)$, which can be any subgroup of $\Delta$ that contains $\Delta_L=N_L(U)/U$. For $\SL_2(7)$ and $\PSL_2(7)$ with the quotient $W_k$ of $A$, $\Delta_L$ consists of the pairs $(c^2,c^{1-k})$ with $c\in\FF_7^\times$. The restriction of $A$ to $\PSL_2(7)$ is $W_1/W_5$ or $W_5/W_1$ if $L=\Alt(7)$, and $W_3/W_3$ if $L=\PSU_3(3)$, since this module is self-dual, and $N_L(U)\cong7{:}3$ is contained in $\PSL_2(7)$ in these cases. For the last two groups $\Delta_L=\{(r,t): r^3=1\}$. This gives the possible groups $\Out_\F(S)$ for every $L$, and with the conditions above the sets of essential classes. By \cite[Theorem 2.8]{COS17} and \cite[Proposition 5.1]{BLO06} all these fusion systems are saturated.
+
+We have $O_7(\F)=1$ if $V_0$ is essential, or if some $E_i$ is essential and $Z(S)$ is not invariant under $G$. We have $O^7(\F)=\F$ except if $\Out_\F(S)=\{(r,1)\}$, where $V_0$ is the only essential subgroup outside $A$, and $G$ acts trivially on $A/[A,S]$ or $A$ is not essential. (If $\Out_\F(S)$ is this group and $A$ is essential, then $L$ is $\PSL_2(7)$ or $\Alt(7)$ with the module $W_1/W_5$.) Finally the scalars in $\GL_6(7)$ normalize $G$ and give the multiplications of the indices. The numbers were computed with the program \nolinkurl{computations/order77/scripts/count_index_p.g} in \cite{PS26}. For the groups $\sg(5^4,7)$, $\sg(7^4,7)$, $\sg(5^5,30)$ and $\sg(7^6,794)$ of the same kind it gives the numbers $30$, $8$, $58$ and $79$ of \cite{PS21} and \cite[Section 6]{Add}.
+
+Let $G$ be a finite group with $\F=\F_S(G)$ and $O_{7'}(G)=1$, and let $T=S\cap E(G)$. By \cite[Lemma 2.3]{Add} $T\ne1$ is strongly closed in $\F$, so $Z(S)\le T$. We claim that $T$ is not contained in $A$. If $V_0$ is essential, then $V_0\le T$. Otherwise some $E_i$ and $A$ are essential. If $T\le A$, then $T\cap E_i$ is a subgroup of $Z_2(S)$ which is invariant under $\Aut_\F(E_i)$, so it is $Z(S)$, and then $T=Z(S)$ is invariant under $\Aut_\F(A)$, a contradiction. This shows the claim. So $[A,S]\le T$, and $T$ is $S$ or a maximal subgroup of $S$ of maximal class. As $|Z(T)|=7$, $L=E(G)$ is simple, and $G\le\Aut(L)$. No simple group has a non-abelian Sylow $7$-subgroup of order $7^7$: in characteristic $7$ this order occurs only for $\PSL_2(7^7)$, and otherwise the order formulas show that a non-abelian Sylow $7$-subgroup of a simple group has order at most $7^6$ or at least $7^8$. So $|T|=7^6$, and $T$ has an abelian subgroup of index $7$. By \cite[Section 6.5]{Add} $L=\PSL_7^\epsilon(q)$ with $7\,\|\,q-\epsilon$. Then $q$ is not a seventh power, so the diagonal automorphisms are the only outer automorphisms of $L$ of order $7$, and $LS=\PGL_7^\epsilon(q)$. The group $G/LS$ is a $7'$-group which is induced by field and graph automorphisms, and $\Out_G(A)=\Sym(7)\times C$, where $C$ is a group of scalars. All seven classes of subgroups $\langle x,Z(S)\rangle\cong7^2$ with $x\in T\setminus A$ are essential in $\F_T(L)$ \cite[Section 6.5]{Add}, and they are fused in $S$. So $V_0$ is essential in $\F$, and no $E_i$ is, because the elements of $S\setminus(A\cup T)$ are not conjugate to elements of $T$. If $C=1$, then $O^7(\F)\ne\F$. For $|C|\in\{2,3,6\}$ we get one fusion system each, and they are realized by the extensions of $\PGL_7(8)$ in the proposition.
+\end{proof}
+
+\blue{\textbf{[check: the count of $89$ is being repeated independently with the tables of \cite{COS17} and \cite{GP25}.]}}
+
+\subsection{\texorpdfstring{$\sg(7^7,111015)$}{SmallGroup(7\textasciicircum 7,111015)}}\label{7^7.3x4} This group is $S=S_1\times S_2$ with $S_1\cong7^{1+2}_+$ and $S_2\cong\sg(7^4,7)$, a Sylow $7$-subgroup of $\PSp_4(7)$. We write $\mathcal E_1,\dots,\mathcal E_{13}$ for the saturated fusion systems on $S_1$ as in \cite[Section 6.1]{Add}, and $\F_j=\F(7^4,7,j)$, $1\le j\le8$, for the fusion systems on $S_2$ of \cite[Table 5]{PS21}. Of the latter, $\F_3$ and $\F_6$ are realized by $\PSp_4(7)$ and $\PSp_4(7).2$, and the others are exotic. The normal subsystems of index $k>1$ prime to $7$ which we need are $\F_1<\F_2$, $\F_3<\F_6$, $\F_4<\F_7$ and $\F_5<\F_8$ of index $2$, and $\F_1<\F_5$ and $\F_2<\F_8$ of index $3$.
+
+The $130$ fusion systems on $S$ are the $104$ products $\mathcal E_a\times\F_b$, the $24$ diagonal fusion systems $(\mathcal E_a\times\F_b)_\triangle$ with $a\in\{4,6,9,11,12,13\}$ and $b\in\{2,6,7,8\}$, and the two diagonal fusion systems $(\mathcal E_7\times\F_b)_{\triangle3}$ with $b\in\{5,8\}$. By \cite[Proposition 2.1]{Add} the realizable ones are the $20$ products with $a\notin\{8,10,13\}$ and $b\in\{3,6\}$ and the five diagonal fusion systems with $a\in\{4,6,9,11,12\}$ and $b=6$. The other $105$ are exotic.
+
+\section{The computation}\label{s:comp77}
+
+Let $\F$ be a saturated fusion system with $O_7(\F)=1$ and $O^7(\F)=\F$ on a group $S$ of order $7^7$. By the theorem of van Beek \cite{vB24b} $S$ has nilpotency class at least $3$. We used the presentations of the groups in \cite{OV05,GAP}.
+
+\begin{itemize}
+\item \textit{Stage 1a} is as in \cite[Section 8]{Add}, with one more test at the beginning: $S$ has an automorphism of order $3$. (The proof is in the file \nolinkurl{computations/order77/scripts/tests77.g}. That $\Aut(S)$ is not a $7$-group follows from \cite[Corollary 6.2]{DGMP}.) After this stage $554$ groups are left.
+\item \textit{The criteria} (N1)--(N10) which were developed for the order $5^8$ hold for all primes $p\ge5$. With them, and with the tests of Stage 1b which use $\Aut(S)$, only a few of these groups are left.
+\item \textit{Stage 2.} For the remaining groups the fusion systems were enumerated as in \cite[Section 4]{PS21}, or the group was excluded by a separate argument. The twelve groups of maximal class are treated in Proposition~\ref{p:max77}, and the four direct products $7^{1+2}_+\times\sg(7^4,i)$, $7\le i\le10$, by a theorem which describes the fusion systems on direct products by fusion systems on the factors. The last five groups are the subject of the next two propositions.
+\end{itemize}
+
+\begin{Prop}\label{p:ut349}
+Let $S$ be one of the groups $\sg(7^7,i)$ with $i\in\{44516,44546,44755,44956\}$, and let $\F$ be a saturated fusion system on $S$. Then $O_7(\F)\ne1$.
+\end{Prop}
+
+\begin{proof}
+The group $S$ has a characteristic subgroup $Q$ of index $7$ which is isomorphic to a Sylow $7$-subgroup of $\SL_3(49)$, and the elements of $S\setminus Q$ act on $Q/Z(Q)$ with two Jordan blocks of size $2$. The first tests show that every other essential subgroup $E$ is elementary abelian of order $7^4$ with $Z(Q)<E$ and $N_S(E)=Q$, and that all non-trivial elements of $\Aut_S(E)$ have two Jordan blocks of size $2$ on $E$. Suppose that there is such an essential subgroup $E$. Then $O^{7'}(\Aut_\F(E))=\SL_2(49)$, and $E$ is the natural module. Let $\lambda\in\FF_{49}^\times$ be of order $48$. The element $\mathrm{diag}(\lambda,\lambda^{-1})$ normalizes $\Aut_S(E)$ and so it extends to an element $\beta\in\Aut_\F(Q)$ of order prime to $7$, which acts as $\lambda$ on $E/Z(Q)$ and as $\lambda^{-2}$ on $Q/E\cong\Aut_S(E)$. The group $\Aut(Q)$ induces $\Gamma\mathrm L_2(49)$ on $Q/Z(Q)$. Let $X$ be the image of $\Aut_\F(Q)$. As $Q$ is normal in $S$, a Sylow $7$-subgroup of $X$ has order $7$, and it is generated by a transvection $x$. By Dickson's list of the subgroups of $\SL_2(49)$, either $\langle x\rangle$ is normal in $X\cap\SL_2(49)$, or $O^{7'}(X)$ is conjugate to $\SL_2(7)$. In the first case the quotient of the two eigenvalues of $\beta$ on $Q/Z(Q)$ is in $\FF_7$, and in the second case it is in $\FF_7$ or of the form $\mu^6$ with $\mu\in\FF_{49}^\times$. So its order divides $6$ or $8$. But the quotient is $\lambda^{\pm3}$, of order $16$. This contradiction shows that $Q$ is the only possible essential subgroup, and $Q$ is normal in $\F$.
+\end{proof}
+
+\begin{Prop}\label{p:78084}
+Let $S=\sg(7^7,78084)$, and let $\F$ be a saturated fusion system on $S$. Then $O_7(\F)\ne1$.
+\end{Prop}
+
+\begin{proof}
+The group $S$ is the direct product of a group of maximal class and order $7^6$ with a group of order $7$. Let $Z_1=Z(S)\cap S'$, of order $7$. The candidates for essential subgroups $U$ are of two kinds. For some of them $O^{7'}(\Aut_\F(U))$ centralizes $Z(S)$. For the others $O^{7'}(\Aut_\F(U))$ centralizes exactly one subgroup $Z_U\ne Z_1$ of order $7$ of $Z(S)$, and there is an element $\alpha_U\in\Aut_\F(S)$ which acts on $Z_1$ as an element of order $6$ and trivially on $Z_U$. The group $\Aut_\F(S)$ acts on $Z(S)$ as an abelian group of order prime to $7$, so all the groups $Z_U$ are equal, and this subgroup, or $Z(S)$ if all $U$ are of the first kind, is normal in $\F$. The details are in \nolinkurl{computations/order58/THEORY.md}, Proposition 21, in \cite{PS26}.
+\end{proof}
+
+The proofs of the criteria are in \nolinkurl{computations/order58/THEORY.md} in \cite{PS26}, and the state of the computation is in \nolinkurl{computations/order77/README.md}. The programs were tested with the groups of order $7^6$ in \cite[Section 6]{Add}.
+
+\begin{thebibliography}{GPSvB}
+
+\bibitem[Add]{Add}
+Chris Parker and Jason Semeraro, \emph{Saturated fusion systems on groups of order $3^8$, $3^9$, $5^7$ and $7^6$: an addendum to ``Algorithms for fusion systems with applications to $p$-groups of small order''}, in the directory \nolinkurl{writing/addendum} of \cite{PS26}.
+
+\bibitem[Bla58]{Bla58}
+Norman Blackburn, \emph{On a special class of $p$-groups}, Acta Math. \textbf{100} (1958), no.~1-2, 45--92.
+
+\bibitem[BLO06]{BLO06}
+Carles Broto, Ran Levi, and Bob Oliver, \emph{A geometric construction of saturated fusion systems}, An alpine anthology of homotopy theory, Contemp. Math., vol. 399, Amer. Math. Soc., Providence, RI, 2006, pp.~11--40.
+
+\bibitem[COS17]{COS17}
+David~A. Craven, Bob Oliver, and Jason Semeraro, \emph{Reduced fusion systems over $p$-groups with abelian subgroup of index $p$: {II}}, Adv. Math. \textbf{322} (2017), 201--268.
+
+\bibitem[DGMP]{DGMP}
+Antonio D\'{\i}az, Adam Glesser, Nadia Mazza, and Sejong Park, \emph{Control of transfer and weak closure in fusion systems}, J. Algebra \textbf{323} (2010), no.~2, 382--392.
+
+\bibitem[GAP]{GAP}
+The GAP~Group, \emph{GAP -- Groups, Algorithms, and Programming}, \url{https://www.gap-system.org}. Version 4.16.1 was used here. \blue{\textbf{[check]}}
+
+\bibitem[GP25]{GP25}
+Valentina Grazian and Chris Parker, \emph{Saturated fusion systems on $p$-groups of maximal class}, Mem. Amer. Math. Soc. \textbf{307} (2025), no.~1549.
+
+\bibitem[OR20]{OR20}
+Bob Oliver and Albert Ruiz, \emph{Reduced fusion systems over $p$-groups with abelian subgroup of index $p$: {III}}, Proc. Roy. Soc. Edinburgh Sect. A \textbf{150} (2020), no.~3, 1187--1239.
+
+\bibitem[OV05]{OV05}
+E.~A. O'Brien and M.~R. Vaughan-Lee, \emph{The groups with order $p^7$ for odd prime $p$}, J. Algebra \textbf{292} (2005), no.~1, 243--258.
+
+\bibitem[PS21]{PS21}
+Chris Parker and Jason Semeraro, \emph{Algorithms for fusion systems with applications to $p$-groups of small order}, Math. Comp. \textbf{90} (2021), no.~331, 2415--2461.
+
+\bibitem[PS26]{PS26}
+\bysame, \emph{FusionSystems}, \url{https://github.com/semeraro3733-glitch/FusionSystems}, 2026.
+
+\bibitem[vB24b]{vB24b}
+Martin van Beek, \emph{Fusion systems and simple groups with class two Sylow $p$-subgroups}, arXiv:2409.18870, 2024.
+
+\end{thebibliography}
+
+\end{document}

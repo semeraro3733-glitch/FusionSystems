@@ -2,7 +2,7 @@
 # hyperplanes containing [E1, T] and the GL_6(3) table), with diagnostics per hyperplane.
 #   run: gap -q -b -o 4g validation/p9_89799/e7cands.g
 SetPrintFormattingStatus( "*stdout*", false );
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage2.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage2.g" ) );
 Read( FS39_Path( "scripts/e7r4.g" ) );
 FS39_USE_E7R4 := true; FS39_E7R4_VERBOSE := true;
 S := PcGroupCode( 120813034956100554855666976419731283499418368, 3^9 );

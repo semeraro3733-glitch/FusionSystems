@@ -3,7 +3,8 @@
 # a fully automized and receptive member ([BCGLO, Theorem 2.2]), and in addition every
 # fully normalized member must be fully automized and receptive.  Negative
 # controls: W1 without Aut_F(S), and W2's automizers with W6's Aut_F(S).
-Read( "/home/user/FusionSystems/order38/scripts/stage2.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order38/scripts/stage2.g" ) );
 FS38_RSCheck := function( F )
     local S, cls, P, orb, good, allgood, Q, n;
     S := F!.S; good := true; allgood := true; n := 0;

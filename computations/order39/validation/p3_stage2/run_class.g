@@ -9,7 +9,7 @@
 # FS_OutData (order of Out(P) from the permutations, Inn(P) mapped to 1); it restores the random sources.
 #   run (in order39): RUNG=validation/p3_stage2/run_class.g MEM=10g TL=86400 sh validation/p3_stage2/queue2.sh LIST W
 if not IsBound( FS39_FLAG_CLASS_MAXBYTES ) then FS39_FLAG_CLASS_MAXBYTES := 300000000; fi;
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/validation/p3_stage2/run_wq_nou_maxc.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/validation/p3_stage2/run_wq_nou_maxc.g" ) );
 Read( FS39_Path( "scripts/flaglift_class.g" ) );
 Read( FS39_Path( "validation/outdata_smaller2/od_check.g" ) );
 Print( "#CLASS FS39_FLAG_CLASSROUTE = ", FS39_FLAG_CLASSROUTE, ", FS39_FLAG_CLASS_MAXBYTES = ", FS39_FLAG_CLASS_MAXBYTES,

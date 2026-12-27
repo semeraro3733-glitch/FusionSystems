@@ -32,7 +32,7 @@
 ##
 ##  usage: gap -q -b -l ";<repo>/gap" scripts/gl6_27_tables.g -c 'FS39_MakeTable27(); QUIT;'
 ##
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/common.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/common.g" ) );
 
 # the matrix over GF(3) of a k x k matrix over GF(3^f) acting on GF(3^f)^k
 # (row vectors) with respect to the basis e_i b_j, b the canonical basis

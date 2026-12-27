@@ -70,23 +70,23 @@ Syntax warning: Unbound global variable in /home/user/fusionsystems/order39/..\
 #class [ 1 ]: indecomposable summands [ 4, 1 ], Jordan signatures of T# [ [ [ 2, 1, 0 ], 8 ] ]
 #class [ 2, 3, 5, 9 ]: indecomposable summands [ 5 ], Jordan signatures of T# [ [ [ 3, 1, 0 ], 8 ] ]
 #class [ 4, 6, 7, 8 ]: indecomposable summands [ 5 ], Jordan signatures of T# [ [ [ 2, 1, 0 ], 4 ], [ [ 3, 1, 0 ], 4 ] ]
-Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
+Syntax warning: Unbound global variable in /tmp/scratch/-home-user-fusionsyst\
 ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/h1/a6ext.g:48
         cands := List( r.cands, H -> Group( List( H, m -> gm^-1 * m * gm ) ) )\
 ;
                                                           ^^
-Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
+Syntax warning: Unbound global variable in /tmp/scratch/-home-user-fusionsyst\
 ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/h1/a6ext.g:48
         cands := List( r.cands, H -> Group( List( H, m -> gm^-1 * m * gm ) ) )\
 ;
                                                                       ^^
-Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
+Syntax warning: Unbound global variable in /tmp/scratch/-home-user-fusionsyst\
 ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/h1/a6ext.g:49
         hits := Filtered( [ 1 .. Length( cands ) ], k -> Size( cands[k] ) = 36\
 0 and RepresentativeAction( P5, Image( iso, cands[k] ), Image( iso, C ) ) <> f\
 ail );
                                                                ^^^^^
-Syntax warning: Unbound global variable in /tmp/claude-0/-home-user-fusionsyst\
+Syntax warning: Unbound global variable in /tmp/scratch/-home-user-fusionsyst\
 ems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/h1/a6ext.g:49
         hits := Filtered( [ 1 .. Length( cands ) ], k -> Size( cands[k] ) = 36\
 0 and RepresentativeAction( P5, Image( iso, cands[k] ), Image( iso, C ) ) <> f\

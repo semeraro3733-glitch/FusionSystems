@@ -2,7 +2,7 @@
 ##
 ##  run_stage1a58.g   The general tests of Stage 1a (tests58.g) for a list of entries "k;i;mode;..;..;..;..;rows" (survivors of altest58.g, one line per group).
 ##  usage (in this directory):
-##    gap -q -b -o 3g -l ";../../gap" -c 'FI := "list.txt"; OUTFI := "list.1a"; WORKER := 0; NWORKERS := 1;' run_stage1a58.g < /dev/null
+##    gap -q -b -o 3g -l ";../../../gap" -c 'FI := "list.txt"; OUTFI := "list.1a"; WORKER := 0; NWORKERS := 1;' run_stage1a58.g < /dev/null
 ##  Output: one line per entry, "<id>;<status>;<pass>;<ms>;<reason or invariants and candidates>".  Entries which have a line in OUTFI are skipped.  OUTFI.cur contains the entry which is treated at the moment.
 ##
 Read( "stage1a58.g" ); Read( "tests58.g" ); if not IsBound( FAST58 ) or FAST58 then Read( "fast58.g" ); fi;

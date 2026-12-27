@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Statistics of the computation for the paper (order38/paper/paper.tex).
+"""Statistics of the computation for the paper (archive/writing/paper_3_8/paper.tex).
 
 Reads the Stage 1a part files, data/stage1b.txt, data/stage1b_survivors.txt
 and data/stage2.txt and writes to paper/tables/:
@@ -17,7 +17,7 @@ import collections, glob, os, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-OUT = os.path.join(ROOT, "paper", "tables")
+OUT = os.path.join(ROOT, "tables", "paper")
 os.makedirs(OUT, exist_ok=True)
 
 # blocks of the library (scripts/library_layout.g, report Section 3.2)

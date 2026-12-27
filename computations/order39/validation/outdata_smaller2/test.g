@@ -26,7 +26,7 @@ FS39_OUTDATA_DEGREE2 := 1;
 FS39_FLAG_CONJ_MAXC := 0;
 FS39_FLAG_CONJ_MINCOSETS := 0;
 FS39_FLAG_DEBUG := true;
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage2.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage2.g" ) );
 Read( FS39_Path( "validation/q425_trivial_borel/wquot.g" ) );
 Read( FS39_Path( "validation/q425_trivial_borel/wquot2.g" ) );
 Read( FS39_Path( "validation/q425_trivial_borel/wquot3.g" ) );

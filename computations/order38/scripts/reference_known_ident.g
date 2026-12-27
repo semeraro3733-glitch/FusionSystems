@@ -2,15 +2,16 @@
 # identification of the systems found with the fusion systems of the
 # alternating/symmetric groups of degree 18, 19, 20 and of PSp4(9), PGSp4(9).
 #   gap -c 'Read("reference_known_ident.g"); FS38_KnownIdent();'
-Read( "/home/user/FusionSystems/order38/scripts/stage2.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order38/scripts/stage2.g" ) );
 FS38_KnownIdent := function()
     local K, i, r, name, logf, out, Say, refs, R, L, j, F, t, d, hit;
     K := FS_KnownGroups38();
-    out := OutputTextFile( "/home/user/FusionSystems/order38/logs/reference_known_ident.log", false ); SetPrintFormattingStatus( out, false );
+    out := OutputTextFile( FS_Repo( "order38/logs/reference_known_ident.log" ), false ); SetPrintFormattingStatus( out, false );
     Say := function( arg ) CallFuncList( AppendTo, Concatenation( [ out ], arg ) ); end;
     for i in [ 1, 2 ] do
         name := K[i].name;
-        logf := Concatenation( "/home/user/FusionSystems/order38/logs/stage2_known_", String( i ), ".log" );
+        logf := Concatenation( FS_Repo( "order38/logs/stage2_known_" ), String( i ), ".log" );
         t := Runtime();
         r := FS38_Stage2( K[i].group, name, logf, rec() );
         L := r.systems;

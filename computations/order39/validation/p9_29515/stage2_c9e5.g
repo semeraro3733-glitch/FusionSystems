@@ -5,7 +5,7 @@
 # validation/p9_29515/c9e5_cache); InfoFusionSystems at level 2 shows the steps of FS_RadicalCandidates; the
 # diagnostics FS39_C9E5Diag are printed at the end (#D lines).
 SetPrintFormattingStatus( "*stdout*", false );
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/stage2.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/stage2.g" ) );
 if IsBound( C9E5FILE ) then Read( C9E5FILE ); fi;     # a newer scripts/c9e5.g (C9E5FILE set on the command line)
 FS39_USE_C9E5 := true;
 FS39_C9E5Name := NAME;

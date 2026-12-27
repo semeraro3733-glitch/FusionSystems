@@ -27,7 +27,7 @@ M=${MEM:-6g}
 P=""; [ "${UTEST:-1}" = 0 ] && P="FS39_USE_UTEST := false; "
 D=validation/borel_split/p9_131054
 echo "$(date -u +%T) launch_w.sh $1: start, Borel subgroups $L, -o $M${P:+, $P}" >> $D/run_$1.out
-timeout 259200 gap -q -b -o $M -l ";$PWD/../gap" validation/borel_split/run_part.g \
+timeout 259200 gap -q -b -o $M -l ";$PWD/../../gap" validation/borel_split/run_part.g \
     -c "${P}FS39_PartRun( \"p9\", 131054, 51980740647770179884340358332023552, $L, \"$1\", \"$D\" ); QUIT;" \
     < /dev/null 2>&1 | python3 -I -u validation/borel_split/stamp.py $D/run_$1.out
 echo "$(date -u +%T) launch_w.sh $1: GAP ended" >> $D/run_$1.out

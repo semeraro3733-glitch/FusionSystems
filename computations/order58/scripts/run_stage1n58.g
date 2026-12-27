@@ -1,8 +1,8 @@
 #############################################################################
 ##
-##  run_stage1n58.g   Stage 1a (tests58.g) followed by the rules (N1)-(N5) of natural.g.
+##  run_stage1n58.g   Stage 1a (tests58.g) followed by the rules (N1)-(N10) of natural.g.
 ##  usage (in this directory):
-##    gap -q -b -o 3g -l ";../../gap" -c 'FI := "list.txt"; OUTFI := "list.1n"; WORKER := 0; NWORKERS := 1;' run_stage1n58.g < /dev/null
+##    gap -q -b -o 3g -l ";../../../gap" -c 'FI := "list.txt"; OUTFI := "list.1n"; WORKER := 0; NWORKERS := 1;' run_stage1n58.g < /dev/null
 ##  FI: entries as for run_stage1a58.g, or the output of Stage 1a (lines "<id>;survive;..", the other lines of this output are ignored).
 ##  Output: one line per group, "<id>;<status>;<pass>;<ms>;<reason, or invariants and remaining candidates [ log|E|, |N_S(E)/E|, elementary abelian, rank, blocks on E/Phi(E), natural type ]>".
 ##  Groups which have a line in OUTFI are skipped.  OUTFI.cur contains the group which is treated at the moment.

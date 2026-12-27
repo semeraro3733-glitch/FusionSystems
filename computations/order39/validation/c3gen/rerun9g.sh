@@ -14,7 +14,7 @@
 LIST=$1; MEM=${2:-3g}
 C3=$(cd "$(dirname "$0")" && pwd)
 DIR=$(cd "$C3/../.." && pwd)
-OLD=/tmp/claude-0/-home-user-fusionsystems/cda788a2-df33-54cd-8757-e1680b93e5e1/scratchpad/old9g
+OLD=/tmp/scratch/old9g
 mkdir -p "$OLD"
 LOG=$C3/rerun9g.log
 cd "$DIR" || exit 1
@@ -31,7 +31,7 @@ while read -r PID rest; do
     if grep -q "^N .* a[0-9]*r[0-9]*$" "$N" 2>/dev/null; then
         DQ=$C3/cand9xq_2187_$PID.dat; OQ=$C3/cand9xq_2187_$PID.out; EQ=$C3/enum9xq_2187_$PID.log; RQ=$C3/res9xq_2187_$PID.txt
         rm -f "$DQ" "$OQ" "$EQ" "$RQ"
-        timeout 14400 nice -n 10 gap -q -b -o "$MEM" -l ";$DIR/../gap" scripts/unit1a.g \
+        timeout 14400 nice -n 10 gap -q -b -o "$MEM" -l ";$DIR/../../gap" scripts/unit1a.g \
             -c "PORD := 2187; PID := $PID; NSAMPLE := 0; TAG := \"xq\";" "$C3/cand9.g" < /dev/null > "$C3/lad9xq_2187_$PID.log" 2>&1
         [ -s "$DQ" ] && nice -n 10 "$C3/enum9" "$DQ" "$N" > "$RQ" 2> "$EQ"
         t1=$(date +%s)

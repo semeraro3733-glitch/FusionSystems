@@ -25,7 +25,7 @@
 ##  usage: gap -l ";<repo>/gap" check_tables.g
 ##
 LoadPackage( "FusionSystems", false );
-if not IsBound( FS76_ORDER ) then Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order76/scripts/common.g" ) ); fi;
+if not IsBound( FS76_ORDER ) then Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order76/scripts/common.g" ) ); fi;
 
 # the matrices of the generators of SL(2,p) on the symmetric power Sym^k of
 # the natural module (dimension k+1, basis x^(k-i) y^i, i = 0..k): the row

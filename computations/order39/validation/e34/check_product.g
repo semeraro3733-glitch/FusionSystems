@@ -35,7 +35,7 @@
 ##
 ##  usage (from order39): gap -q -b -o 4g -l ";<repo>/gap" validation/e34/check_product.g > validation/e34/check_product.txt
 ##
-Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../order39/scripts/common.g" ) );
+Read( Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], "../../../computations/order39/scripts/common.g" ) );
 Read( FS39_Path( "scripts/e34.g" ) );
 Read( FS39_Path( "data/e34_gl2xgl4_table.g" ) );
 SizeScreen( [ 4096, 100 ] );

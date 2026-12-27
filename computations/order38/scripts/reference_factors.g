@@ -19,7 +19,8 @@
 ##        of the extraspecial subgroups are essential in F_S(2F4(8)).
 ##  Output: logs/reference_factors.log
 ##
-Read( "/home/user/FusionSystems/order38/scripts/stage2.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order38/scripts/stage2.g" ) );
 
 FS38_PermOnLines := function( G, v )
     local pts;
@@ -90,7 +91,7 @@ FS38_ReferenceFactors := function( arg )
     parts := [ 1, 2, 3 ]; from2 := 1;
     if Length( arg ) > 0 then parts := arg[1]; fi;
     if Length( arg ) > 1 then from2 := arg[2]; fi;
-    out := OutputTextFile( "/home/user/FusionSystems/order38/logs/reference_factors.log", Length( arg ) > 0 ); SetPrintFormattingStatus( out, false );
+    out := OutputTextFile( FS_Repo( "order38/logs/reference_factors.log" ), Length( arg ) > 0 ); SetPrintFormattingStatus( out, false );
     Say := function( arg ) CallFuncList( AppendTo, Concatenation( [ out ], arg ) ); end;
     Match := function( id, M, refs )
         local names, R, G, F, hit, t, j;

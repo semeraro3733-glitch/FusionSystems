@@ -1,14 +1,15 @@
 #!/bin/sh
+REPO=$(cd "$(dirname "$0")/../../../.." && pwd)   # the top directory of the repository
 # validation/known4_ident/run_ref4.sh  (13 December 2026)
 # Runs ref4.g for the reference groups one at a time (one GAP process per group, so that the memory of a large
 # permutation group is released before the next one).  The full output of each run goes to
 # validation/known4_ident/logs/<n>.log; the part from the line "known.4: ..." on is appended to
 # validation/known4_ident/ref4.out.  Groups already matched in ref4.out are skipped.
 # usage: sh validation/known4_ident/run_ref4.sh [MEM]   (MEM: GAP -o limit, default 5g)
-cd /home/user/fusionsystems/order39 || exit 1
+cd $REPO/computations/order39 || exit 1
 MEM=${1:-5g}
 GAP=/opt/gapenv/lib/python3.11/site-packages/gap/gap
-ROOT='/opt/gapenv/lib/python3.11/site-packages/gap;/home/user/fusionsystems/gap'
+ROOT="/opt/gapenv/lib/python3.11/site-packages/gap;$REPO/gap"
 OUT=validation/known4_ident/ref4.out
 mkdir -p validation/known4_ident/logs
 n=0

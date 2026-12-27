@@ -27,7 +27,8 @@
 ##
 ##  Usage: gap -q -b -o 6g identify_automisers.g   (writes ../data/automisers/identify_automisers.txt)
 ##
-Read( "/home/user/FusionSystems/order38/scripts/stage2.g" );
+if not IsBound( FS_Repo ) then FS_Repo := f -> Filename( DirectoriesPackageLibrary( "FusionSystems", "" )[1], Concatenation( "../../../computations/", f ) ); fi;  # a file of the repository
+Read( FS_Repo( "order38/scripts/stage2.g" ) );
 
 FS38_F3 := GF(3);
 FS38_F9 := GF(9);
@@ -235,7 +236,7 @@ FS38_IdentifyGroup := function( id, out )
     local S, r, F, comps, i, E, c, auts, mats, M, info, Say, d, hE, A, O, nsys;
     Say := function( arg ) CallFuncList( AppendTo, Concatenation( [ out ], arg ) ); end;
     S := SmallGroup( 6561, id );
-    r := FS38_Stage2( S, String( id ), Concatenation( "/home/user/FusionSystems/order38/logs/identify_automisers_", String( id ), "_stage2.log" ), rec() );
+    r := FS38_Stage2( S, String( id ), Concatenation( FS_Repo( "order38/logs/identify_automisers_" ), String( id ), "_stage2.log" ), rec() );
     Say( "# ", id, ": ", Length( r.systems ), " systems\n" );
     nsys := 0;
     for F in r.systems do
@@ -265,7 +266,7 @@ end;
 
 FS38_RunIdentify := function( ids )
     local out, id;
-    out := OutputTextFile( "/home/user/FusionSystems/order38/data/automisers/identify_automisers.txt", false );
+    out := OutputTextFile( FS_Repo( "order38/data/automisers/identify_automisers.txt" ), false );
     SetPrintFormattingStatus( out, false );
     AppendTo( out, "# the class of Q4 = GammaL_2(9)/SL_2(9): ", StructureDescription( FS38_Q4 ), ", of Q6 = N_6/Alt(6): ",
               StructureDescription( FS38_Q6 ), ", |N_6| = ", Size( FS38_N6 ), "\n" );

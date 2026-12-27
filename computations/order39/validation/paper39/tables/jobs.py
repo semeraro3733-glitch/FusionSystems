@@ -1,5 +1,7 @@
 import re,os,glob
-os.chdir("/home/user/fusionsystems/order39")
+import os
+REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../../.."))  # the top directory of the repository
+os.chdir(os.path.join(REPO, "computations/order39"))
 SP="<scratch>/tab39/"
 codes={}
 def fam(path,name,idx):
