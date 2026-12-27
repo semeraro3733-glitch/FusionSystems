@@ -1,0 +1,23 @@
+# Stage 2 for S_w of order 5^8
+# 46 candidate essential subgroups from Stage 1a, orders [ 15625, 15625, 15625, 15625, 15625, 15625, 15625, 15625, 15625, 15625, 15625, 15625, 15625, 15625, 15625, 15625, 15625, 15625, 15625, 15625, 15625, 15625, 15625, 15625, 15625, 15625, 625, 625, 625, 625, 625, 625, 625, 625, 625, 625, 625, 625, 625, 625, 625, 625, 625, 625, 625, 625 ]
+# the Borel subgroups are filtered (FS76_BorelFilterTwoEssentials)
+# the list of the Borel subgroups is kept in logs/stage2_bw_borels.g
+# 1 Aut(S)-classes (20 S-classes) of proto-essential subgroups of orders [ 625 ] with [ 20 ] candidates/closures
+# 11 Borel subgroups, 0 of them in the checkpoint (setup 1142154 ms)
+# Borel 1/11 (|Out_F(S)| = 1): 0 systems (0 ms)
+# Borel 2/11 (|Out_F(S)| = 24): 1 systems (12795 ms)
+# Borel 3/11 (|Out_F(S)| = 24): 0 systems (5998 ms)
+# Borel 4/11 (|Out_F(S)| = 24): 0 systems (229 ms)
+# Borel 5/11 (|Out_F(S)| = 48): 0 systems (1131 ms)
+# Borel 6/11 (|Out_F(S)| = 48): 0 systems (136 ms)
+# Borel 7/11 (|Out_F(S)| = 72): 0 systems (1538 ms)
+# Borel 8/11 (|Out_F(S)| = 72): 2 systems (79695 ms)
+# Borel 9/11 (|Out_F(S)| = 96): 0 systems (242 ms)
+# Borel 10/11 (|Out_F(S)| = 144): 1 systems (8509 ms)
+# Borel 11/11 (|Out_F(S)| = 288): 0 systems (189 ms)
+# 4 fusion systems (1252616 ms); systems rejected only by the complete saturation test in this run: 0
+F: |Out_F(S)| = 24 (C24); essentials: 5^4 [1 S-class(es), N:E=25, Out_F(E) = SL(2,25) of order 15600]
+F: |Out_F(S)| = 72 (C24 x C3); essentials: 5^4 [1 S-class(es), N:E=25, Out_F(E) = C3 x SL(2,25) of order 46800]; 5^4 [1 S-class(es), N:E=25, Out_F(E) = C3 x SL(2,25) of order 46800]
+F: |Out_F(S)| = 72 (C24 x C3); essentials: 5^4 [1 S-class(es), N:E=25, Out_F(E) = C3 x SL(2,25) of order 46800]
+F: |Out_F(S)| = 144 (C3 x (C24 : C2)); essentials: 5^4 [2 S-class(es), N:E=25, Out_F(E) = C3 x SL(2,25) of order 46800]
+DONE

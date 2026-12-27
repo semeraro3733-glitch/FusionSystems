@@ -1,0 +1,32 @@
+b = 1: 2880 semilinear maps, 1440 of them linear
+  group of order 2880, perfect residuum SL(2,5)
+  orbits on the 26 points: [ 20, 6 ]
+  good points (t -> B(s,w;t) injective): 20, union of orbits of length [ 20 ]
+  Lambda_v normal in the stabilizer of v: true, |Stab(v)| = 144
+  K of order 24 [ 24, 2 ]: points with Lambda_p <= K: 1; sets D up to N(K): 
+[ 1 ]
+  K of order 48 [ 48, 5 ]: points with Lambda_p <= K: 1; sets D up to N(K): 
+[ 1 ]
+  K of order 72 [ 72, 14 ]: points with Lambda_p <= K: 2; sets D up to N(K): 
+[ 1, 2 ]
+  K of order 144 [ 144, 70 ]: points with Lambda_p <= K: 
+2; sets D up to N(K): [ 2 ]
+  K of order 144 [ 144, 86 ]: points with Lambda_p <= K: 
+2; sets D up to N(K): [ 1, 2 ]
+  K of order 144 [ 144, 69 ]: points with Lambda_p <= K: 
+2; sets D up to N(K): [ 2 ]
+  K of order 288 [ 288, 438 ]: points with Lambda_p <= K: 
+2; sets D up to N(K): [ 2 ]
+  number of pairs (K,D) up to conjugacy: 9
+b = w: 1440 semilinear maps, 1440 of them linear
+  group of order 1440, perfect residuum SL(2,5)
+  orbits on the 26 points: [ 20, 6 ]
+  good points (t -> B(s,w;t) injective): 20, union of orbits of length [ 20 ]
+  Lambda_v normal in the stabilizer of v: true, |Stab(v)| = 72
+  K of order 24 [ 24, 2 ]: points with Lambda_p <= K: 1; sets D up to N(K): 
+[ 1 ]
+  K of order 72 [ 72, 14 ]: points with Lambda_p <= K: 2; sets D up to N(K): 
+[ 1, 2 ]
+  K of order 144 [ 144, 70 ]: points with Lambda_p <= K: 
+2; sets D up to N(K): [ 2 ]
+  number of pairs (K,D) up to conjugacy: 4
