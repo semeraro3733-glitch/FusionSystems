@@ -18,15 +18,30 @@ The theory is written up in `THEORY.md` (draft).  The groups that have to be tes
 automorphism (`scripts/altest58.g`), the general tests (`scripts/tests58.g`), the tests with Aut(S), and then the enumeration of Parker and Semeraro.
 `HELPERS.md` has the commands.
 
-## State on 27 December, 15:45 UTC
+## State on 27 December, 16:20 UTC
 
 | stage | class at least 4 | class 3 | the 41 further groups |
 |---|---|---|---|
 | lists | 109 805, complete | 105 577 + parent 34289 | 41 |
-| test with the automorphism | finished: 7 041 left | 74 903 done: 270 left; the others are running | not used |
-| general tests | running: 163 of the first 1 463 and 143 of the first 879 survive | not started | finished: 14 left |
-| tests with Aut(S) | 14 groups as a test: 7 survive | | running: the first 11 survive |
-| enumeration of the systems | | | |
+| test with the automorphism | finished: 7 041 left | 99 253 done: 300 left; the others are running | not used |
+| general tests | running: 163 of the first 1 463 and 164 of the first 1 020 survive | running: 4 of the first 56 survive | finished: 14 left |
+| tests with Aut(S) | 14 groups as a test: 7 survive | | the 12 survivors that are not covered by known results all survive; they are treated as products |
+| enumeration of the systems | finished for 55 groups | | |
+
+(The numbers in the row "test with the automorphism" are pairs; a group can occur in several of them.)
+
+## Results so far
+
+* **Groups of maximal class** (`THEORY.md`, Section 8).  57 groups of maximal class of order 5^8 have an automorphism of order 2.  In four of them gamma_1(S) is abelian; their systems are known.
+  Of the other 53 groups exactly one has systems F with O_5(F) = 1 and O^5(F) = F: the group 7.1287.10120, with **7 systems** (`data/systems/7.1287.10120.g`).  All essential subgroups are pearls 5^2 with
+  automizer SL_2(5), at most one S-class in each of the five maximal subgroups other than gamma_1(S), and Out_F(S) is cyclic of order 4.  The seven systems correspond to the seven orbits of a dihedral group of order 10 on the
+  non-empty subsets of these five subgroups.  By Theorem C of Grazian and Parker (arXiv:2011.05011) all seven are simple and exotic.  The result was checked with an independent criterion
+  (`scripts/check_maxclass58.g`, `validation/maxclass.out`).
+* 7.664.10100 and 7.897.1010 (class 6, 5^3 as smallest candidate) survive all tests but have no such system.
+
+`data/stage2/results.txt` has one line for every group that has been finished: the group, the number of systems, and the reason if the enumeration was not needed.
+The id of a group, for example 7.1287.10120, consists of the exponent of the order of the parent P = S/K (K the last term of the lower exponent-5 central series), its number in the SmallGroups library, and the digits of the
+subspace that defines S; the function `S58_GroupOfId` in `scripts/stage1a58.g` constructs the group.
 
 ## Validation
 
@@ -58,3 +73,4 @@ The two exceptions are systems on C_5 wr C_5, for which the theory (Proposition 
   109 805 pairs are left); all checks on known systems are finished without a failure.
 * 27 December 2026, 15:45 UTC: `THEORY.md` read again line by line against the programs: no gap; the exceptional groups of Section 7, the numbers of pairs
   and the choice of the eigenvectors are described more precisely.  The tests with Aut(S) work with the runner `scripts/run_list58.py`.
+* 27 December 2026, 16:20 UTC: Stage 2 works (`scripts/run_stage2_58.g`, `scripts/run_stage2_list58.py`).  The groups of maximal class are finished: one group with seven systems, all exotic.

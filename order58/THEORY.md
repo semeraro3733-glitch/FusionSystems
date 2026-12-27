@@ -281,3 +281,25 @@ follows.  []
 If no y passes, the pair (S, <al>) is discarded.  A group S has to be considered further if one of its pairs is left.
 
 **The general tests** (`scripts/tests58.g`) work with all candidates C_S(yA/A) of [Gautam, arXiv:2604.24676, Theorem 3.6].  Pass 1 uses only the action of N_S(E)/E on sections of E (Lemma 4, Lemma 8); pass 2 is the test of `../order57/scripts/tests5.g` with Aut(E).
+
+## 8. Groups of maximal class
+
+Let S have maximal class.  As |S| = 5^8 > 5^(p+1), S is not exceptional, so gamma_1(S) = C_S(gamma_2(S)/gamma_4(S)) = C_S(Z_2(S)).  We use V. Grazian and C. Parker, *Saturated fusion systems on p-groups of maximal class*,
+arXiv:2011.05011, cited as [GP].  An abelian *pearl* is an essential subgroup E = 5^2 with O^{5'}(Aut_F(E)) = SL_2(5).
+
+**gamma_1(S) abelian.**  All systems are known; [GP, Theorem A.1] collects the results of Oliver, of Craven, Oliver and Semeraro, and of Oliver and Ruiz.
+
+**gamma_1(S) not abelian.**  Let O_5(F) = 1 and O^5(F) = F.  Then F is not N_F(gamma_1(S)), and by [GP, Theorem C] all essential subgroups are abelian pearls, F is simple and exotic, and Out_F(S) is cyclic of order 4 and a Hall 5'-subgroup of
+Out(S) (in case (ii) of the theorem O_5(F) = Z(S), and in case (iii) O^5(F) < F).
+
+Let E be a pearl.  Then E = <e, z> with <z> = Z(S) and e outside gamma_1(S) (as gamma_1(S) centralizes Z_2(S)), and |C_S(e)| = 25, so the S-class of e is the coset e gamma_2(S).  Hence every maximal subgroup M of S other than gamma_1(S) contains at
+most one S-class of pearls, and there are at most five classes in all.
+
+An element of order 4 in N_{Aut_F(E)}(Aut_S(E)) extends to an automorphism al of S of order 4 (Lemma 1; all essential subgroups have the same order).  We may assume that al acts on e as the scalar a and on z as a^-1.  If b is the eigenvalue of al on gamma_1(S)/gamma_2(S), then al acts on
+gamma_i(S)/gamma_{i+1}(S) as a^{i-1} b, and gamma_7(S) = Z(S).  So a^6 b = a^-1 and b = a.  Therefore **al acts on S/Phi(S) as a scalar of order 4**, and it normalizes all maximal subgroups of S.
+
+So the groups to be considered are those with such an automorphism and with an element of order 5 outside gamma_1(S).  Conversely, every such group has systems with one class of pearls ([GP], remark before Corollary 1.3), and Stage 2 determines all of them.
+
+*Result.*  The lists of Section 6 contain 57 groups of maximal class (all groups of maximal class of order 5^8 with an automorphism of order 2), and all of them are left by the first test.  gamma_1(S) is abelian for four of them.  Among the other 53 groups only
+7.1287.10120 satisfies the criterion (`scripts/check_maxclass58.g`), and Stage 2 finds systems for this group only.  Here all five maximal subgroups other than gamma_1(S) contain a class of pearls, and every non-empty set of classes occurs: 7 systems up to
+isomorphism, one, two, two, one and one with 1, 2, 3, 4 and 5 classes.
