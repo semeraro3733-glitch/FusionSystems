@@ -1,0 +1,211 @@
+5^6 #240 cl 2 sys 1 |Out_F(S)|=256 [ [ 5, 5, 4, 1, 0, [ true, true ] ], 
+  [ 5, 5, 4, 1, 0, [ true, true ] ], [ 5, 5, 4, 1, 0, [ true, true ] ], 
+  [ 5, 5, 4, 1, 0, [ true, true ] ] ] exceptions 0 failures 0
+5^6 #240 cl 2 sys 2 |Out_F(S)|=512 [ [ 5, 5, 4, 1, 0, [ true, true ] ], 
+  [ 5, 5, 4, 1, 0, [ true, true ] ] ] exceptions 0 failures 0
+5^6 #240 cl 2 sys 3 |Out_F(S)|=512 [ [ 5, 5, 4, 1, 0, [ true, true ] ], 
+  [ 5, 5, 4, 1, 0, [ true, true ] ], [ 5, 5, 4, 1, 0, [ true, true ] ] 
+ ] exceptions 0 failures 0
+5^6 #240 cl 2 sys 4 |Out_F(S)|=512 [ [ 5, 5, 4, 1, 0, [ true, true ] ], 
+  [ 5, 5, 4, 1, 0, [ true, true ] ] ] exceptions 0 failures 0
+5^6 #240 cl 2 sys 5 |Out_F(S)|=1024 [ [ 5, 5, 4, 1, 0, [ true, true ] ] 
+ ] exceptions 0 failures 0
+5^6 #240 cl 2 sys 6 |Out_F(S)|=1024 [ [ 5, 5, 4, 1, 0, [ true, true ] ] 
+ ] exceptions 0 failures 0
+5^6 #240 cl 2 sys 7 |Out_F(S)|=1024 [ [ 5, 5, 4, 1, 0, [ true, true ] ], 
+  [ 5, 5, 4, 1, 0, [ true, true ] ] ] exceptions 0 failures 0
+5^6 #240 cl 2 sys 8 |Out_F(S)|=1536 [ [ 5, 5, 4, 1, 0, [ true, true ] ], 
+  [ 5, 5, 4, 1, 0, [ true, true ] ], [ 5, 5, 4, 1, 0, [ true, true ] ] 
+ ] exceptions 0 failures 0
+5^6 #240 cl 2 sys 9 |Out_F(S)|=2048 [ [ 5, 5, 4, 1, 0, [ true, true ] ] 
+ ] exceptions 0 failures 0
+5^6 #240 cl 2 sys 10 |Out_F(S)|=3072 [ [ 5, 5, 4, 1, 0, [ true, true ] ], 
+  [ 5, 5, 4, 1, 0, [ true, true ] ] ] exceptions 0 failures 0
+5^6 #240 cl 2 sys 11 |Out_F(S)|=9216 [ [ 5, 5, 4, 1, 0, [ true, true ] ], 
+  [ 5, 5, 4, 1, 0, [ true, true ] ] ] exceptions 0 failures 0
+5^6 #240 cl 2 sys 12 |Out_F(S)|=18432 [ [ 5, 5, 4, 1, 0, [ true, true ] ] 
+ ] exceptions 0 failures 0
+5^6 #276 cl 2 sys 1 |Out_F(S)|=192 [ [ 4, 25, 4, 2, 0, [ true, true ] ], 
+  [ 4, 25, 4, 2, 0, [ true, true ] ] ] exceptions 0 failures 0
+5^6 #276 cl 2 sys 2 |Out_F(S)|=384 [ [ 4, 25, 4, 2, 0, [ true, true ] ], 
+  [ 4, 25, 4, 2, 0, [ true, true ] ] ] exceptions 0 failures 0
+5^6 #276 cl 2 sys 3 |Out_F(S)|=384 [ [ 4, 25, 4, 2, 0, [ true, true ] ] 
+ ] exceptions 0 failures 0
+5^6 #276 cl 2 sys 4 |Out_F(S)|=384 [ [ 4, 25, 4, 2, 0, [ true, true ] ] 
+ ] exceptions 0 failures 0
+5^6 #276 cl 2 sys 5 |Out_F(S)|=576 [ [ 4, 25, 4, 2, 0, [ true, true ] ], 
+  [ 4, 25, 4, 2, 0, [ true, true ] ] ] exceptions 0 failures 0
+5^6 #276 cl 2 sys 6 |Out_F(S)|=768 [ [ 4, 25, 4, 2, 0, [ true, true ] ] 
+ ] exceptions 0 failures 0
+5^6 #276 cl 2 sys 7 |Out_F(S)|=1152 [ [ 4, 25, 4, 2, 0, [ true, true ] ] 
+ ] exceptions 0 failures 0
+5^6 #276 cl 2 sys 8 |Out_F(S)|=1152 [ [ 4, 25, 4, 2, 0, [ true, true ] ] 
+ ] exceptions 0 failures 0
+5^6 #276 cl 2 sys 9 |Out_F(S)|=1152 [ [ 4, 25, 4, 2, 0, [ true, true ] ], 
+  [ 4, 25, 4, 2, 0, [ true, true ] ] ] exceptions 0 failures 0
+5^6 #276 cl 2 sys 10 |Out_F(S)|=2304 [ [ 4, 25, 4, 2, 0, [ true, true ] ] 
+ ] exceptions 0 failures 0
+5^6 #609 cl 3 sys 1 |Out_F(S)|=16 [ [ 5, 5, 4, 2, 0, [ true, true ] ], 
+  [ 5, 5, 3, 1, 0, [ true, true ] ], [ 5, 5, 3, 1, 0, [ true, true ] ] 
+ ] exceptions 0 failures 0
+5^6 #609 cl 3 sys 2 |Out_F(S)|=32 [ [ 5, 5, 4, 2, 0, [ true, true ] ], 
+  [ 5, 5, 3, 1, 0, [ true, true ] ], [ 5, 5, 3, 1, 0, [ true, true ] ] 
+ ] exceptions 0 failures 0
+5^6 #609 cl 3 sys 3 |Out_F(S)|=32 [ [ 5, 5, 4, 2, 0, [ true, true ] ], 
+  [ 5, 5, 3, 1, 0, [ true, true ] ] ] exceptions 0 failures 0
+5^6 #609 cl 3 sys 4 |Out_F(S)|=32 [ [ 5, 5, 4, 2, 0, [ true, true ] ], 
+  [ 5, 5, 3, 1, 0, [ true, true ] ] ] exceptions 0 failures 0
+5^6 #609 cl 3 sys 5 |Out_F(S)|=64 [ [ 5, 5, 4, 2, 0, [ true, true ] ], 
+  [ 5, 5, 3, 1, 0, [ true, true ] ], [ 5, 5, 3, 1, 0, [ true, true ] ] 
+ ] exceptions 0 failures 0
+5^6 #609 cl 3 sys 6 |Out_F(S)|=64 [ [ 5, 5, 4, 2, 0, [ true, true ] ], 
+  [ 5, 5, 3, 1, 0, [ true, true ] ] ] exceptions 0 failures 0
+5^6 #609 cl 3 sys 7 |Out_F(S)|=64 [ [ 5, 5, 4, 2, 0, [ true, true ] ], 
+  [ 5, 5, 3, 1, 0, [ true, true ] ] ] exceptions 0 failures 0
+5^6 #609 cl 3 sys 8 |Out_F(S)|=128 [ [ 5, 5, 4, 2, 0, [ true, true ] ], 
+  [ 5, 5, 3, 1, 0, [ true, true ] ] ] exceptions 0 failures 0
+5^6 #616 cl 3 sys 1 |Out_F(S)|=48 [ [ 5, 5, 4, 2, 0, [ true, true ] ] 
+ ] exceptions 0 failures 0
+5^6 #616 cl 3 sys 2 |Out_F(S)|=96 [ [ 5, 5, 4, 2, 0, [ true, true ] ] 
+ ] exceptions 0 failures 0
+5^6 #616 cl 3 sys 3 |Out_F(S)|=96 [ [ 5, 5, 4, 2, 0, [ true, true ] ] 
+ ] exceptions 0 failures 0
+5^6 #616 cl 3 sys 4 |Out_F(S)|=96 [ [ 5, 5, 4, 2, 0, [ true, true ] ] 
+ ] exceptions 0 failures 0
+5^6 #616 cl 3 sys 5 |Out_F(S)|=192 [ [ 5, 5, 4, 2, 0, [ true, true ] ] 
+ ] exceptions 0 failures 0
+5^6 #630 cl 5 sys 1 |Out_F(S)|=4 [ [ 2, 5, 2, 1, 0, [ true, true ] ] 
+ ] exceptions 0 failures 0
+5^6 #630 cl 5 sys 2 |Out_F(S)|=8 [ [ 5, 5, 4, 3, 2, [ true, false ] ] 
+ ] exceptions 0 failures 0
+5^6 #630 cl 5 sys 3 |Out_F(S)|=8 [ [ 2, 5, 2, 1, 0, [ true, true ] ] 
+ ] exceptions 0 failures 0
+5^6 #630 cl 5 sys 4 |Out_F(S)|=16 [ [ 5, 5, 4, 3, 2, [ true, false ] ] 
+ ] exceptions 0 failures 0
+5^6 #630 cl 5 sys 5 |Out_F(S)|=16 [ [ 2, 5, 2, 1, 0, [ true, true ] ] 
+ ] exceptions 0 failures 0
+5^6 #631 cl 5 sys 1 |Out_F(S)|=4 [ [ 5, 5, 5, 4, 3, [ true, false ] ] 
+ ] exceptions 0 failures 0
+5^6 #631 cl 5 sys 2 |Out_F(S)|=4 [ [ 5, 5, 5, 4, 3, [ true, false ] ] 
+ ] exceptions 0 failures 0
+5^6 #631 cl 5 sys 3 |Out_F(S)|=4 [ [ 5, 5, 5, 4, 3, [ true, false ] ] 
+ ] exceptions 0 failures 0
+5^6 #631 cl 5 sys 4 |Out_F(S)|=4 [ [ 5, 5, 5, 4, 3, [ true, false ] ] 
+ ] exceptions 0 failures 0
+5^6 #631 cl 5 sys 5 |Out_F(S)|=4 [ [ 5, 5, 5, 4, 3, [ true, false ] ] 
+ ] exceptions 0 failures 0
+5^6 #631 cl 5 sys 6 |Out_F(S)|=4 [ [ 5, 5, 5, 4, 3, [ true, false ] ] 
+ ] exceptions 0 failures 0
+5^6 #631 cl 5 sys 7 |Out_F(S)|=4 [ [ 5, 5, 5, 4, 3, [ false, false ] ] 
+ ] exceptions 1 failures 0
+5^6 #631 cl 5 sys 8 |Out_F(S)|=4 [ [ 5, 5, 5, 4, 3, [ false, false ] ] 
+ ] exceptions 1 failures 0
+5^6 #631 cl 5 sys 9 |Out_F(S)|=4 [ [ 2, 5, 2, 1, 0, [ true, true ] ] 
+ ] exceptions 0 failures 0
+5^6 #631 cl 5 sys 10 |Out_F(S)|=8 [ [ 5, 5, 5, 4, 3, [ true, false ] ] 
+ ] exceptions 0 failures 0
+5^6 #631 cl 5 sys 11 |Out_F(S)|=8 [ [ 5, 5, 5, 4, 3, [ true, false ] ] 
+ ] exceptions 0 failures 0
+5^6 #631 cl 5 sys 12 |Out_F(S)|=8 [ [ 5, 5, 5, 4, 3, [ true, false ] ] 
+ ] exceptions 0 failures 0
+5^6 #631 cl 5 sys 13 |Out_F(S)|=8 [ [ 5, 5, 5, 4, 3, [ true, false ] ] 
+ ] exceptions 0 failures 0
+5^6 #631 cl 5 sys 14 |Out_F(S)|=8 [ [ 5, 5, 5, 4, 3, [ true, false ] ] 
+ ] exceptions 0 failures 0
+5^6 #631 cl 5 sys 15 |Out_F(S)|=8 [ [ 5, 5, 5, 4, 3, [ true, false ] ] 
+ ] exceptions 0 failures 0
+5^6 #631 cl 5 sys 16 |Out_F(S)|=8 [ [ 5, 5, 5, 4, 3, [ true, false ] ] 
+ ] exceptions 0 failures 0
+5^6 #631 cl 5 sys 17 |Out_F(S)|=8 [ [ 5, 5, 5, 4, 3, [ true, false ] ] 
+ ] exceptions 0 failures 0
+5^6 #631 cl 5 sys 18 |Out_F(S)|=8 [ [ 5, 5, 5, 4, 3, [ true, false ] ] 
+ ] exceptions 0 failures 0
+5^6 #631 cl 5 sys 19 |Out_F(S)|=8 [ [ 5, 5, 5, 4, 3, [ true, false ] ] 
+ ] exceptions 0 failures 0
+5^6 #631 cl 5 sys 20 |Out_F(S)|=8 [ [ 5, 5, 5, 4, 3, [ true, false ] ] 
+ ] exceptions 0 failures 0
+5^6 #631 cl 5 sys 21 |Out_F(S)|=8 [ [ 5, 5, 5, 4, 3, [ true, false ] ] 
+ ] exceptions 0 failures 0
+5^6 #631 cl 5 sys 22 |Out_F(S)|=8 [ [ 5, 5, 5, 4, 3, [ true, false ] ] 
+ ] exceptions 0 failures 0
+5^6 #631 cl 5 sys 23 |Out_F(S)|=8 [ [ 2, 5, 2, 1, 0, [ true, true ] ] 
+ ] exceptions 0 failures 0
+5^6 #631 cl 5 sys 24 |Out_F(S)|=16 [ [ 5, 5, 5, 4, 3, [ true, false ] ] 
+ ] exceptions 0 failures 0
+5^6 #631 cl 5 sys 25 |Out_F(S)|=16 [ [ 5, 5, 5, 4, 3, [ true, false ] ] 
+ ] exceptions 0 failures 0
+5^6 #631 cl 5 sys 26 |Out_F(S)|=16 [ [ 5, 5, 5, 4, 3, [ true, false ] ] 
+ ] exceptions 0 failures 0
+5^6 #631 cl 5 sys 27 |Out_F(S)|=16 [ [ 5, 5, 5, 4, 3, [ true, false ] ] 
+ ] exceptions 0 failures 0
+5^6 #631 cl 5 sys 28 |Out_F(S)|=16 [ [ 5, 5, 5, 4, 3, [ true, false ] ] 
+ ] exceptions 0 failures 0
+5^6 #631 cl 5 sys 29 |Out_F(S)|=16 [ [ 5, 5, 5, 4, 3, [ true, false ] ] 
+ ] exceptions 0 failures 0
+5^6 #631 cl 5 sys 30 |Out_F(S)|=16 [ [ 5, 5, 5, 4, 3, [ true, false ] ] 
+ ] exceptions 0 failures 0
+5^6 #631 cl 5 sys 31 |Out_F(S)|=16 [ [ 5, 5, 5, 4, 3, [ true, false ] ] 
+ ] exceptions 0 failures 0
+5^6 #631 cl 5 sys 32 |Out_F(S)|=16 [ [ 5, 5, 5, 4, 3, [ true, false ] ] 
+ ] exceptions 0 failures 0
+5^6 #631 cl 5 sys 33 |Out_F(S)|=16 [ [ 5, 5, 5, 4, 3, [ true, false ] ] 
+ ] exceptions 0 failures 0
+5^6 #631 cl 5 sys 34 |Out_F(S)|=16 [ [ 5, 5, 5, 4, 3, [ true, false ] ] 
+ ] exceptions 0 failures 0
+5^6 #631 cl 5 sys 35 |Out_F(S)|=16 [ [ 5, 5, 5, 4, 3, [ true, false ] ] 
+ ] exceptions 0 failures 0
+5^6 #631 cl 5 sys 36 |Out_F(S)|=16 [ [ 5, 5, 5, 4, 3, [ true, false ] ] 
+ ] exceptions 0 failures 0
+5^6 #631 cl 5 sys 37 |Out_F(S)|=16 [ [ 2, 5, 2, 1, 0, [ true, true ] ] 
+ ] exceptions 0 failures 0
+5^6 #632 cl 5 sys 1 |Out_F(S)|=4 [ [ 2, 5, 2, 1, 0, [ true, true ] ] 
+ ] exceptions 0 failures 0
+5^6 #632 cl 5 sys 2 |Out_F(S)|=8 [ [ 5, 5, 4, 3, 2, [ true, false ] ] 
+ ] exceptions 0 failures 0
+5^6 #632 cl 5 sys 3 |Out_F(S)|=8 [ [ 2, 5, 2, 1, 0, [ true, true ] ] 
+ ] exceptions 0 failures 0
+5^6 #632 cl 5 sys 4 |Out_F(S)|=16 [ [ 5, 5, 4, 3, 2, [ true, false ] ] 
+ ] exceptions 0 failures 0
+5^6 #632 cl 5 sys 5 |Out_F(S)|=16 [ [ 2, 5, 2, 1, 0, [ true, true ] ] 
+ ] exceptions 0 failures 0
+5^6 #633 cl 5 sys 1 |Out_F(S)|=4 [ [ 2, 5, 2, 1, 0, [ true, true ] ] 
+ ] exceptions 0 failures 0
+5^6 #633 cl 5 sys 2 |Out_F(S)|=8 [ [ 5, 5, 4, 3, 2, [ true, false ] ] 
+ ] exceptions 0 failures 0
+5^6 #633 cl 5 sys 3 |Out_F(S)|=8 [ [ 2, 5, 2, 1, 0, [ true, true ] ] 
+ ] exceptions 0 failures 0
+5^6 #633 cl 5 sys 4 |Out_F(S)|=16 [ [ 5, 5, 4, 3, 2, [ true, false ] ] 
+ ] exceptions 0 failures 0
+5^6 #633 cl 5 sys 5 |Out_F(S)|=16 [ [ 2, 5, 2, 1, 0, [ true, true ] ] 
+ ] exceptions 0 failures 0
+5^6 #634 cl 5 sys 1 |Out_F(S)|=4 [ [ 2, 5, 2, 1, 0, [ true, true ] ] 
+ ] exceptions 0 failures 0
+5^6 #634 cl 5 sys 2 |Out_F(S)|=8 [ [ 5, 5, 4, 3, 2, [ true, false ] ] 
+ ] exceptions 0 failures 0
+5^6 #634 cl 5 sys 3 |Out_F(S)|=8 [ [ 2, 5, 2, 1, 0, [ true, true ] ] 
+ ] exceptions 0 failures 0
+5^6 #634 cl 5 sys 4 |Out_F(S)|=16 [ [ 5, 5, 4, 3, 2, [ true, false ] ] 
+ ] exceptions 0 failures 0
+5^6 #634 cl 5 sys 5 |Out_F(S)|=16 [ [ 2, 5, 2, 1, 0, [ true, true ] ] 
+ ] exceptions 0 failures 0
+5^6 #636 cl 5 sys 1 |Out_F(S)|=4 [ [ 2, 5, 2, 1, 0, [ true, true ] ] 
+ ] exceptions 0 failures 0
+5^6 #639 cl 5 sys 1 |Out_F(S)|=4 [ [ 2, 5, 2, 1, 0, [ true, true ] ] 
+ ] exceptions 0 failures 0
+5^6 #640 cl 5 sys 1 |Out_F(S)|=4 [ [ 2, 5, 2, 1, 0, [ true, true ] ] 
+ ] exceptions 0 failures 0
+5^6 #641 cl 5 sys 1 |Out_F(S)|=4 [ [ 2, 5, 2, 1, 0, [ true, true ] ] 
+ ] exceptions 0 failures 0
+5^6 #642 cl 5 sys 1 |Out_F(S)|=4 [ [ 2, 5, 2, 1, 0, [ true, true ] ] 
+ ] exceptions 0 failures 0
+5^6 #643 cl 5 sys 1 |Out_F(S)|=8 [ [ 5, 5, 4, 3, 2, [ true, false ] ], 
+  [ 5, 5, 2, 1, 0, [ true, true ] ] ] exceptions 0 failures 0
+5^6 #643 cl 5 sys 2 |Out_F(S)|=16 [ [ 5, 5, 4, 3, 2, [ true, false ] ], 
+  [ 5, 5, 2, 1, 0, [ true, true ] ] ] exceptions 0 failures 0
+5^6 #643 cl 5 sys 3 |Out_F(S)|=16 [ [ 5, 5, 4, 3, 2, [ true, false ] ], 
+  [ 5, 5, 2, 1, 0, [ true, true ] ] ] exceptions 0 failures 0
+5^6 #643 cl 5 sys 4 |Out_F(S)|=16 [ [ 5, 5, 4, 3, 2, [ true, false ] ], 
+  [ 5, 5, 2, 1, 0, [ true, true ] ] ] exceptions 0 failures 0
+5^6 #643 cl 5 sys 5 |Out_F(S)|=16 [ [ 5, 5, 4, 3, 2, [ true, false ] ], 
+  [ 5, 5, 2, 1, 0, [ true, true ] ] ] exceptions 0 failures 0
+TOTAL 6: 102 systems, failures 0, exceptions (B') 2, time 151739

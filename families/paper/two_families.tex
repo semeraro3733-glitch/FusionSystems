@@ -1,0 +1,622 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Two families of exotic fusion systems with essential automizers SL_2(q)
+%%
+%% Self-contained: the bibliography is inline.  Compile with pdflatex (three times).
+%% Conventions for editing, as in order39/addendum_39/addendum_39.tex:
+%%   \blue{\textbf{...}}      optional text: approve (remove the wrapper), rewrite or delete;
+%%   [Query: ...], [check]    points on which clarification is needed.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[12pt]{amsart}
+\usepackage{amsmath,amsfonts,amsthm,amssymb,hyperref}
+\usepackage[margin=2cm]{geometry}
+\usepackage{mathtools}
+\usepackage{float}
+\usepackage{color}
+\definecolor{BLUE}{rgb}{0,0,1} % amsart writes the authors in capital letters
+\newcommand{\blue}[1]{{\leavevmode\color{blue}#1}}
+\newtheorem{Thm}{Theorem}[section]
+\newtheorem{Cor}[Thm]{Corollary}
+\newtheorem{Prop}[Thm]{Proposition}
+\newtheorem{Lem}[Thm]{Lemma}
+\newtheorem{thma}{Theorem}
+\renewcommand{\thethma}{\Alph{thma}}
+\theoremstyle{definition}
+\newtheorem{Def}[Thm]{Definition}
+\newtheorem{Rem}[Thm]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Syl}{\operatorname{Syl}}
+\newcommand{\Out}{\operatorname{Out}}
+\newcommand{\Inn}{\operatorname{Inn}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\SDih}{\operatorname{SDih}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\PSp}{\operatorname{PSp}}
+\newcommand{\Th}{\operatorname{Th}}
+\newcommand{\foc}{\mathfrak{foc}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\N}{\mathcal{N}}
+\newcommand{\T}{\mathcal{T}}
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\sg}{\operatorname{SmallGroup}}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\le}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\sloppy
+\raggedbottom
+
+\begin{document}
+\title[Two families of exotic fusion systems]{Two families of exotic fusion systems with essential automizers $\SL_2(q)$}
+\author{\blue{\textbf{[Authors]}}}
+
+\begin{abstract}
+For every odd prime $p$ and every power $q=p^a>p$ we construct finite $p$-groups $S$ and saturated fusion systems $\F$ on $S$ with a single class of essential subgroups $E$, such that $O^{p'}(\Aut_\F(E))\cong\SL_2(q)$ acts on $E$ as on the direct sum of a natural module and a trivial module. There are two families of groups, one of them for $p\ge 5$ only. We prove that all these fusion systems are exotic, determine which of them are simple, and determine when two of the groups are isomorphic. For fixed $q$ the first family gives simple exotic fusion systems on more than $\frac{p-2}{p-1}\cdot\frac{q^2}{a}$ pairwise non-isomorphic groups of order $q^{p+2}$. The two families contain the exotic fusion systems found by van Beek on a subgroup of order $3^9$ of the Thompson group and on a subgroup of order $5^8$ of the Monster. For $q=9$ and $q=25$ we list all saturated fusion systems $\F$ with $O_p(\F)=1$ and $O^p(\F)=\F$ on the groups of order $3^{10}$ and $5^8$ in the two families.
+\end{abstract}
+
+\subjclass[2020]{20D20, 20D05}
+\maketitle
+
+\section{Introduction}
+
+Let $p$ be an odd prime, let $q=p^a$ with $a\ge 2$, and let $\K=\FF_q$. In \cite{vB25} van Beek found two exotic fusion systems on a subgroup of order $3^9$ of a Sylow $3$-subgroup of the Thompson group $\Th$, and nine on a subgroup of order $5^8$ of a Sylow $5$-subgroup of the Monster. Their essential subgroups are of the form $E=V\times Z$, where $O^{p'}(\Aut_\F(E))\cong\SL_2(p^2)$ acts on $V$ as on a natural module and centralizes $Z$; here $|Z|=3$ for $p=3$ and $Z=1$ for $p=5$. Van Beek speculates that they are part of a much larger class of exotic fusion systems. We show that they are members of two infinite families.
+
+For $t\in\K$ let $\rho(t)$ be the element of $\K$ with $\rho(t)^p=t$. For $b,e\in\K$ let $\beta=\beta_{b,e}:\K\to\K$ be the additive map
+\begin{equation}\label{e:beta}
+\beta(r)=b\,\rho^2(r)-e\,\rho(r).
+\end{equation}
+For $b,e,c\in\K$ and an additive subgroup $Y$ of $\K$ which contains $\beta(\K)$ we define in Section~\ref{s:groups} a group $T(Y;b,e,c)$ of order $q^{p+1}|Y|$. For $p\ge 5$ and $b\in\K$ we also define a group $S_b(q)$ of order $q^{p-1}$. Let $S$ be one of these groups, and put $Y=0$ and $\beta=0$ in the second case. Then $S$ has an elementary abelian subgroup $E=V\times Z_Y$ with $|V|=q^2$ and $Z_Y\cong Y$, and there is a cyclic subgroup $\Lambda$ of $\Aut(S)$ of order $q-1$ which acts on $V\cong\K^2$ as the group of diagonal matrices in $\SL_2(q)$ and centralizes $Z_Y$. We denote by $\T(S)$ the set of all $p'$-subgroups $\Theta$ of $\Aut(S)$ which contain $\Lambda$ and normalize $\Lambda$ and $E$. For $\Theta\in\T(S)$ let $\F_\Theta$ be the fusion system on $S$ which is generated by $\Inn(S)\Theta$ and the group $\SL_2(q)$ of automorphisms of $E$ which acts on $V$ as on its natural module and centralizes $Z_Y$.
+
+\begin{thma}\label{t:A}
+Let $p$ be an odd prime and $q>p$ a power of $p$. Let $S$ be one of the groups $T(Y;b,e,c)$ or, if $p\ge5$, one of the groups $S_b(q)$. Let $\Theta\in\T(S)$ and $\F=\F_\Theta$.
+\begin{enumerate}
+\item $\F$ is saturated. Its essential subgroups are the $S$-conjugates of $E$, and $\Out_\F(S)\cong\Theta$.
+\item $O_p(\F)=1$ and $O^{p'}(\F)=\F_\Lambda$. Moreover $O^p(\F)=\F$ if and only if $Y=\beta(\K)+[Y,\Theta]$; so this holds always if $S=S_b(q)$.
+\item $\F$ is simple if and only if $\Theta=\Lambda$ and $Y=\beta(\K)$; so $\F_\Lambda$ is always simple if $S=S_b(q)$.
+\end{enumerate}
+\end{thma}
+
+\begin{thma}\label{t:B}
+All fusion systems $\F_\Theta$ of Theorem~\ref{t:A} are exotic.
+\end{thma}
+
+If $(b,e)\ne(0,0)$, then $|\beta(\K)|$ is $q$ or $q/p$, and it is $q/p$ if and only if $b$ and $e$ are non-zero and $b/e$ is a $(p-1)$-th power in $\K$ (Lemma~\ref{l:beta}). So the first family contributes simple exotic fusion systems on groups of order $q^{p+2}$, $q^{p+2}/p$ and, if $b=e=0$ and $Y=0$, of order $q^{p+1}$, and the second family contributes such fusion systems on groups of order $q^{p-1}$. We also determine when two of the groups are isomorphic (Theorem~\ref{t:iso}). It follows that for fixed $q=p^a$ there are more than $\frac{p-2}{p-1}\cdot\frac{q^2}{a}$ pairwise non-isomorphic groups $T(\K;b,e,c)$ of order $q^{p+2}$ with $\beta(\K)=\K$ (Corollary~\ref{c:number}), and on each of them there is the simple exotic fusion system $\F_\Lambda$.
+
+For the proof of Theorem~\ref{t:B} we show that $\F_\Theta$ has a unique minimal non-trivial strongly closed subgroup, and that there is no normal subsystem on this group. By a theorem of van Beek \cite[Theorem 3.12]{vB25}, which is based on results of Flores and Foote \cite{FF09}, this implies that $\F_\Theta$ is exotic. In Section~\ref{s:second} we give a second proof, which also applies to some related fusion systems for $q=25$.
+
+The following parts of the two families are known.
+\begin{itemize}
+\item The groups $T(0;0,0,c)$ and the simple fusion systems $\F_\Lambda$ on them are those of \cite{TP26}. The group $T(0;0,0,0)$ is the group $S_{p-1}(q)$ of \cite{CP10,GPSvB}, and it is of type $\PSp_4(q)$ if $p=3$.
+\item $S_0(q)$ is the group $S_{p-3}(q)$ of \cite{CP10,GPSvB}; all saturated fusion systems $\F$ with $O_p(\F)=1$ on it are determined in \cite[Theorem 1.1]{GPSvB}. It is of type $\PSp_4(q)$ if $p=5$.
+\item The construction of $S_b(q)$ also makes sense for $q=p$. For $b\ne0$ these are the groups of Parker and Stroth \cite{PSt15}.
+\item For $q=9$ and $|Y|=3$ all saturated fusion systems $\F$ with $O_3(\F)=1$ and $O^3(\F)=\F$ on the groups $T(Y;b,e,c)$ are determined in \cite{PS39}, as a part of the classification for the groups of order $3^9$. One of the groups is the group of \cite[Theorem~D]{vB25}, see Section~\ref{s:small}.
+\item $S_1(25)$ is the group of \cite[Theorem~E]{vB25}.
+\end{itemize}
+As far as we know, the other fusion systems $\F_\Theta$ are new. A comparison with the families which are listed in \cite[Remark 3.10]{GPSvB} is given in Remark~\ref{r:known}. \blue{\textbf{[Query: is there an overlap with van Beek and Gautam, \emph{Fusion systems with $q$-pearls}, in preparation? If a $q$-pearl is an essential subgroup of order $q^2$ on which $\SL_2(q)$ acts naturally, then $E$ is a $q$-pearl if and only if $Y=0$.]}}
+
+In Section~\ref{s:small} we describe the results of our computer calculations for $q=9$ and $q=25$. They were done independently of the proofs of Theorems~\ref{t:A} and~\ref{t:B}.
+
+\begin{thma}\label{t:C}
+Let $\F$ be a saturated fusion system on $S$ with $O_p(\F)=1$ and $O^p(\F)=\F$.
+\begin{enumerate}
+\item If $S$ is one of the groups $T(\FF_9;b,e,c)$, which have order $3^{10}$, then $\F$ is isomorphic to one of the fusion systems $\F_\Theta$. There are $54$ isomorphism classes of groups $T(\FF_9;b,e,c)$, and altogether $44$ isomorphism classes of fusion systems $\F$ on them, on $34$ of the groups.
+\item If $S=S_b(25)$ with $b\ne0$, of order $5^8$, then $S$ is isomorphic to $S_1(25)$ or $S_\omega(25)$, where $\omega$ is a generator of $\FF_{25}^\times$. There are nine isomorphism classes of fusion systems $\F$ on the first group, and four on the second.
+\end{enumerate}
+In all cases $\F$ is exotic.
+\end{thma}
+
+We use the following notation. Commutators and conjugates are $[g,h]=g^{-1}h^{-1}gh$ and $x^g=g^{-1}xg$, and automorphisms are written on the left. If $s\in S$, then $c_s$ is the automorphism $x\mapsto x^s$. For fusion systems we follow \cite{AKO11}. If $m$ is a positive integer, then $m_p$ is the largest power of $p$ which divides $m$.
+
+\section{The groups}\label{s:groups}
+
+\subsection{Lie rings}
+Let $L$ be a finite Lie ring whose additive group is a $p$-group and which is nilpotent of class less than $p$. The Baker--Campbell--Hausdorff formula defines a multiplication on the set $L$, for which it is a $p$-group of the same nilpotency class. By the Lazard correspondence (see \cite[Chapter~10]{Khu98}), the group and the Lie ring have the same automorphisms, the subrings and the ideals of $L$ are subgroups and normal subgroups, two elements commute in the group if and only if their Lie bracket is zero, the terms of the lower central series are the same, and the power $x^n$ in the group is $nx$. In particular, the group has exponent $p$ if $pL=0$. For $x,g\in L$ we have
+\begin{equation}\label{e:conj}
+x^g=x+[x,g]+\tfrac12[[x,g],g]+\cdots
+\end{equation}
+with the brackets of the Lie ring on the right hand side.
+
+\subsection{\texorpdfstring{The groups $S_b(q)$}{The groups S\_b(q)}}
+Let $p\ge5$ and $b\in\K$. Let $L_b$ be the direct sum of $p-1$ copies $V_0,X_1,\dots,X_{p-2}$ of the additive group of $\K$, whose elements we write as $v(s)$ and $x_i(t)$ with $s,t\in\K$. We define a biadditive alternating bracket on $L_b$ by
+\begin{equation}\label{e:II}
+[v(s),x_{i+1}(t)]=x_i(st)\quad(1\le i\le p-3),\qquad [x_i(t),x_{p-i}(w)]=x_1\big((-1)^i\,b\,\rho(tw)\big)\quad(2\le i\le p-2),
+\end{equation}
+and all other brackets between the $p-1$ summands are zero. This is well defined, as $(-1)^{p-i}=-(-1)^i$.
+
+\begin{Lem}\label{l:II}
+$L_b$ is a nilpotent Lie ring of class $p-2$. Let $S=S_b(q)$ be the corresponding group and $V=V_0X_1$. Then $S$ has order $q^{p-1}$ and exponent $p$, and
+\begin{enumerate}
+\item $V$ is elementary abelian, $C_S(V_0)=V$, $N_S(V)=VX_2$ and $Z(S)=X_1$;
+\item the terms of the lower central series are $\gamma_j(S)=X_1\cdots X_{p-1-j}$ for $2\le j\le p-2$.
+\end{enumerate}
+\end{Lem}
+
+\begin{proof}
+We check the Jacobi identity for elements of the summands. It is clear for three elements of $X_1+\dots+X_{p-2}$, as their brackets are in $X_1$, which commutes with all $X_i$. For $v(s),v(s'),x_i(t)$ it holds as $[v(s),[v(s'),x_i(t)]]$ is symmetric in $s$ and $s'$. For $v(s),x_i(t),x_j(w)$ it says that
+$$[[v(s),x_i(t)],x_j(w)]+[x_i(t),[v(s),x_j(w)]]=0,$$
+as $[X_i,X_j]\le X_1$ commutes with $V_0$. The left hand side is zero unless $i+j=p+1$ and $3\le i\le p-2$, and then it is $x_1(((-1)^{i-1}+(-1)^i)\,b\,\rho(stw))=0$.
+
+The formulas (\ref{e:II}) give (2) for the Lie ring, hence for the group. In particular the class is $p-2<p$, and we can use the Lazard correspondence. Let $g=v(s')+\sum_ix_i(t_i)$. Then $[v(s),g]=\sum_{i\ge2}x_{i-1}(st_i)$, which is zero for all $s$ if and only if $g\in V$. This gives $C_S(V_0)=V$, so $Z(S)\le V$, and as $[v(s),x_2(t)]=x_1(st)$, we obtain $Z(S)=X_1$. By (\ref{e:conj}), $v(s)^g\equiv v(s)+x_{m-1}(st_m)$ modulo $X_1+\dots+X_{m-2}$, if $m\ge2$ is maximal with $t_m\ne0$. So $g$ can normalize $V$ only if $m\le2$. As $[V,X_2]\le V$, this shows that $N_S(V)=VX_2$.
+\end{proof}
+
+\subsection{\texorpdfstring{The groups $T(Y;b,e,c)$}{The groups T(Y;b,e,c)}}
+Now $p$ is any odd prime. Let $b,e,c\in\K$, let $\beta$ be as in (\ref{e:beta}), and let $Y$ be an additive subgroup of $\K$ with $\beta(\K)\le Y$. Let $A$ be the Lie ring which is the direct sum of copies $V_0,X_1,\dots,X_{p-1}$ of $\K$ and a copy $Z_Y=\{z(y):y\in Y\}$ of $Y$, with
+$$[v(s),x_{i+1}(t)]=x_i(st)\qquad(1\le i\le p-2),$$
+and all other brackets zero. This is a Lie ring of class $p-1$; the Jacobi identity is checked as before. For $w\in\K$ let $\delta_w:A\to A$ be the additive map with
+\begin{align*}
+\delta_w(v(s))&=x_{p-1}(sw)+z(\beta(s^pw)),&\delta_w(x_{p-1}(t))&=x_1(b\,\rho(t)\rho^2(w)),\\
+\delta_w(z(y))&=x_1(y\,\rho(w)),&\delta_w(x_i(t))&=0\qquad(1\le i\le p-2).
+\end{align*}
+
+\begin{Lem}\label{l:delta}
+Let $w,w'\in\K$.
+\begin{enumerate}
+\item $\delta_w$ is a derivation of $A$, and $\delta_w+\delta_{w'}=\delta_{w+w'}$.
+\item $\delta_w\delta_{w'}=\delta_{w'}\delta_w$, this map has its image in $X_1$, and every product of three of these derivations is zero.
+\item $\varphi_w=1+\delta_w+\frac12\delta_w^2$ is an automorphism of $A$, and $\varphi_w\varphi_{w'}=\varphi_{w+w'}$.
+\end{enumerate}
+\end{Lem}
+
+\begin{proof}
+(1) The maps $\beta$, $\rho$ and $\rho^2$ are additive, so $\delta_w$ is additive in $w$. We have to check $\delta_w([f,g])=[\delta_w(f),g]+[f,\delta_w(g)]$ for $f,g$ in the summands. For $f=v(s)$, $g=x_{i+1}(t)$ with $1\le i\le p-2$, both sides are zero, as $i\le p-2$, as $x_{p-1}(sw)+z(\beta(s^pw))$ commutes with $g$, and as $V_0$ commutes with $X_1$. For $f=v(s)$, $g=v(s')$ the right hand side is $-x_{p-2}(s'sw)+x_{p-2}(ss'w)=0$. In all other cases every term is zero, as $\delta_w$ maps $X_1+\dots+X_{p-1}+Z_Y$ into $X_1\le Z(A)$.
+
+(2) The map $\delta_{w'}\delta_w$ is zero on all summands except $V_0$, and
+\begin{align*}
+\delta_{w'}\delta_w(v(s))&=x_1\big(b\,\rho(sw)\rho^2(w')+\beta(s^pw)\rho(w')\big)\\
+&=x_1\big(b\,\rho(s)(\rho(w)\rho^2(w')+\rho^2(w)\rho(w'))-e\,s\,\rho(w)\rho(w')\big),
+\end{align*}
+since $\beta(s^pw)=b\rho(s)\rho^2(w)-es\rho(w)$. This is symmetric in $w$ and $w'$. As $\delta_w(X_1)=0$, products of three derivations are zero.
+
+(3) For a derivation $\delta$ with $\delta^3=0$ and $f,g\in A$, the Leibniz rule shows that $\varphi([f,g])-[\varphi(f),\varphi(g)]$, with $\varphi=1+\delta+\frac12\delta^2$, is a combination of $[\delta(f),\delta^2(g)]$, $[\delta^2(f),\delta(g)]$ and $[\delta^2(f),\delta^2(g)]$. Here these are zero, as $\delta_w^2(A)\le X_1\le Z(A)$. The last formula follows from (1) and (2).
+\end{proof}
+
+As $A$ has class $p-1<p$, we can regard $A$ as a group, and then the $\varphi_w$ are automorphisms of this group. Let $M$ be an abelian group with a subgroup $M_1=\{m_1(t):t\in\K\}\cong\K$ and elements $m(w)$ for $w\in\K$, such that $w\mapsto m(w)M_1$ is an isomorphism from $\K$ to $M/M_1$ and $m(w)^p=m_1(c\,\rho(w))$ for all $w$. Such a group exists and is unique up to an isomorphism which respects $m_1$ and the cosets $m(w)M_1$: it is elementary abelian if $c=0$, and it is homocyclic of exponent $p^2$ with $M^p=M_1$ if $c\ne0$. We let $M$ act on $A$ by $a^{m}=\varphi_w(a)$ for $m\in m(w)M_1$. As $\varphi_w$ is the identity on $X_1$, the elements $x_1(t)m_1(t)^{-1}$ form a central subgroup of $A\rtimes M$, and we define
+$$T(Y;b,e,c)=(A\rtimes M)/\langle x_1(t)m_1(t)^{-1}:t\in\K\rangle .$$
+We regard $A$ as a subgroup of $S=T(Y;b,e,c)$ and denote the image of $m(w)$ by $x_p(w)$. So $S$ is the union of the cosets $Ax_p(w)$ for $w\in\K$, it has order $q^{p+1}|Y|$, and
+$$a^{x_p(w)}=\varphi_w(a),\qquad [x_p(w),x_p(w')]=1,\qquad x_p(w)^p=x_1(c\,\rho(w)).$$
+Note that $x_p(w)$ is only determined modulo $X_1$ by our description, if $c\ne 0$; but $X_1$ is central in $S$. We write $X_p$ for the subgroup $\langle x_p(w):w\in\K\rangle X_1$. Let $V=V_0X_1$ and $E=V\times Z_Y$. For a subgroup $Y_1$ of $Y$ let $Z_{Y_1}=\{z(y):y\in Y_1\}$.
+
+\begin{Lem}\label{l:I}
+Let $S=T(Y;b,e,c)$.
+\begin{enumerate}
+\item $E$ is elementary abelian, $C_S(V_0)=E$, $N_S(E)=EX_2$ and $Z(S)=X_1$.
+\item Let $q>p$. Then $S'=X_1\cdots X_{p-1}Z_{\beta(\K)}$ and $\gamma_j(S)=X_1\cdots X_{p+1-j}$ for $3\le j\le p$. So $S$ has class $p$, and $S/S'$ is elementary abelian of order $q^2|Y/\beta(\K)|$.
+\end{enumerate}
+\end{Lem}
+
+\begin{proof}
+(1) Let $g=hx_p(w)$ with $h\in A$. By (\ref{e:conj}), $v(s)^h\in v(s)+X_1+\dots+X_{p-2}$, so $v(s)^g=\varphi_w(v(s)^h)$ has the component $x_{p-1}(sw)$ in $X_{p-1}$. If $g$ centralizes $V_0$ or normalizes $E$, then it follows that $w=0$; this is also true for $p=3$, as then $X_{p-1}=X_2$ is not contained in $E$. The rest is the same as in the proof of Lemma~\ref{l:II}: for $h=v(s')+\sum x_i(t_i)+z(y)$ we have $[v(s),h]=\sum_{i\ge2}x_{i-1}(st_i)$, which gives $C_S(V_0)=E$ and $N_S(E)=EX_2$. So $Z(S)\le E$. As $[v(s),x_2(t)]=x_1(st)$ and $z(y)^{x_p(w)}=z(y)x_1(y\rho(w))$, we obtain $Z(S)=X_1$.
+
+(2) Let $R=X_1\cdots X_{p-1}Z_{\beta(\K)}$. Then $S/R$ is abelian, so that $S'\le R$. From $[V_0,X_{i+1}]=X_i$ for $1\le i\le p-2$ we obtain $X_1\cdots X_{p-2}\le S'$. Modulo this subgroup, $[v(s),x_p(w)]\equiv x_{p-1}(sw)z(\beta(s^pw))$. So for $r\in\K$ and $s\in\K^\times$, $S'$ contains $x_{p-1}(r)z(\beta(s^{p-1}r))$, and hence also $z(\beta((s^{p-1}-1)r))$. As $q>p$, there is an $s$ with $s^{p-1}\ne1$. So $Z_{\beta(\K)}\le S'$ and $S'=R$. The commutators of $Z_Y$ and $X_{p-1}$ with $X_p$ are in $X_1$, and $Z_Y$ commutes with $A$. So $\gamma_3(S)=X_1\cdots X_{p-2}$, and the other terms are obtained in the same way. Finally, $x_p(w)^p\in X_1\le S'$.
+\end{proof}
+
+\begin{Lem}\label{l:beta}
+Let $(b,e)\ne(0,0)$. Then $|\beta(\K)|=q/p$ if $b,e\ne0$ and $b/e$ is a $(p-1)$-th power in $\K$, and $\beta(\K)=\K$ otherwise.
+\end{Lem}
+
+\begin{proof}
+Let $r\ne0$. We have $\beta(r)=0$ if and only if $b\,\rho^2(r)=e\,\rho(r)$, and this means that $b,e\ne0$ and $\rho^2(r)^{p-1}=b/e$. The number of solutions $r\in\K^\times$ is $0$ or $p-1$.
+\end{proof}
+
+\subsection{The torus}\label{s:torus}
+From now on let $q>p$. In the rest of the paper, $S$ is one of the groups $T(Y;b,e,c)$ or, if $p\ge5$, one of the groups $S_b(q)$. If $S=S_b(q)$, we put $Y=0$, $\beta=0$, $Z_Y=1$ and $E=V$. We will write \emph{family (I)} for the groups $T(Y;b,e,c)$ and \emph{family (II)} for the groups $S_b(q)$. Let $m=p$ for family (I) and $m=p-2$ for family (II). So $S$ is generated by $V_0$, $X_1,\dots,X_m$ and $Z_Y$.
+
+\begin{Lem}\label{l:torus}
+There is a cyclic subgroup $\Lambda=\{\lambda_\kappa:\kappa\in\K^\times\}$ of $\Aut(S)$ of order $q-1$ with
+$$\lambda_\kappa(v(s))=v(\kappa^{-1}s),\qquad \lambda_\kappa(x_i(t))=x_i(\kappa^it),\qquad \lambda_\kappa(z(y))=z(y)$$
+for all $s,t\in\K$, $y\in Y$ and $1\le i\le m$, where in family (I) the second equation holds only modulo $X_1$ if $i=p$.
+\end{Lem}
+
+\begin{proof}
+For $S_b(q)$ these formulas define automorphisms of the Lie ring $L_b$, as $\rho(\kappa^pr)=\kappa\rho(r)$ for $r\in\K$. Let $S=T(Y;b,e,c)$. The formulas define automorphisms $\lambda_\kappa$ of the Lie ring $A$. We have
+\begin{equation}\label{e:lambdadelta}
+\lambda_\kappa\delta_w\lambda_\kappa^{-1}=\delta_{\kappa^pw}.
+\end{equation}
+Indeed, the left hand side maps $v(s)$ to $\lambda_\kappa(x_{p-1}(\kappa sw)+z(\beta(\kappa^ps^pw)))=x_{p-1}(\kappa^psw)+z(\beta(s^p\kappa^pw))$; it maps $x_{p-1}(t)$ to $x_1(\kappa b\,\rho(\kappa^{1-p}t)\rho^2(w))=x_1(b\,\rho(t)\,\rho(\kappa)\rho^2(w))$, and $\rho(\kappa)\rho^2(w)=\rho^2(\kappa^pw)$; and it maps $z(y)$ to $x_1(\kappa y\rho(w))=x_1(y\rho(\kappa^pw))$. So $\lambda_\kappa\varphi_w\lambda_\kappa^{-1}=\varphi_{\kappa^pw}$. It remains to find a cyclic group $\{\mu_\kappa:\kappa\in\K^\times\}$ of automorphisms of $M$ with $\mu_\kappa(m_1(t))=m_1(\kappa t)$ and $\mu_\kappa(m(w))\in m(\kappa^pw)M_1$, for then $am\mapsto\lambda_\kappa(a)\mu_\kappa(m)$ defines automorphisms of $A\rtimes M$ and of $S$. This is clear if $c=0$. If $c\ne0$, then $M$ is homocyclic of exponent $p^2$, and $\Aut(M)\to\Aut(M/M^p)$ is surjective and its kernel is a $p$-group. So the group of all maps $w\mapsto\kappa^pw$ on $\K\cong M/M_1$ lifts to a cyclic group $\{\mu_\kappa\}$ of order $q-1$. As $\mu_\kappa(m_1(c\rho(w)))=\mu_\kappa(m(w))^p=m(\kappa^pw)^p=m_1(\kappa c\rho(w))$, it has the required properties.
+\end{proof}
+
+\subsection{Isomorphisms}
+The following proposition is proved by the same calculation as Lemma~\ref{l:torus}, which is the case $(\alpha,\gamma,\phi)=(\kappa^{-1},\kappa^m,1)$.
+
+\begin{Prop}\label{p:iso}
+Let $\alpha,\gamma\in\K^\times$ and $\phi\in\Aut(\K)$.
+\begin{enumerate}
+\item $S_b(q)\cong S_{b'}(q)$ for $b'=\phi(b)\,\alpha^{p-3}\rho(\alpha)^{4-p}\,\gamma\,\rho(\gamma)^{-2}$. If $b\ne0$, then the elements $b'$ obtained in this way are those of the cosets $\phi(b)(\K^\times)^{p-2}$ with $\phi\in\Aut(\K)$.
+\item Let $\mu=\alpha^{p-1}\gamma\rho(\gamma)^{-1}$. Then $T(Y;b,e,c)\cong T(Y';b',e',c')$ for
+$$Y'=\mu\,\phi(Y),\quad b'=\mu\,\phi(b)\,\rho(\alpha)^{-1}\rho^2(\gamma)^{-1},\quad e'=\mu\,\phi(e)\,\alpha^{-1}\rho(\gamma)^{-1},\quad c'=\mu\,\phi(c).$$
+\end{enumerate}
+There are isomorphisms which map $v(s)$ to $v(\alpha\phi(s))$, $x_i(t)$ to $x_i(\alpha^{m-i}\gamma\,\phi(t))$ for $1\le i\le m$, where in \textup{(2)} the image of $x_p(w)$ is only given modulo $X_1$, and $z(y)$ to $z(\mu\,\phi(y))$.
+\end{Prop}
+
+\begin{proof}
+Let $\psi$ be the additive map $L_b\to L_{b'}$ or $A\to A'$ defined by these formulas, where $A'$ belongs to the parameters $Y',b',e',c'$. It respects the brackets $[v(s),x_{i+1}(t)]=x_i(st)$. In (1), $[x_i(t),x_{p-i}(w)]=x_1((-1)^ib\,\rho(tw))$ is mapped to $x_1((-1)^i\alpha^{p-3}\gamma\,\phi(b)\phi(\rho(tw)))$, whereas the bracket of the images is $x_1((-1)^ib'\rho(\alpha^{p-4}\gamma^2)\phi(\rho(tw)))$, as $(p-2-i)+(p-2-(p-i))=p-4$. So $\psi$ is an isomorphism for the given $b'$. Writing $\alpha=\alpha_1^p$ and $\gamma=\gamma_1^p$, we have $b'=\phi(b)(\alpha_1^{p-2}\gamma_1)^{p-2}$.
+
+In (2) we have to show that $\psi\delta_w\psi^{-1}=\delta'_{\gamma\phi(w)}$, where $\delta'$ belongs to $A'$. For $z(y)$, $\psi\delta_w(z(y))=x_1(\alpha^{p-1}\gamma\,\phi(y\rho(w)))$ and $\delta'_{\gamma\phi(w)}(z(\mu\phi(y)))=x_1(\mu\,\rho(\gamma)\,\phi(y\rho(w)))$, and these are equal. For $x_{p-1}(t)$, we compare $x_1(\alpha^{p-1}\gamma\,\phi(b)\phi(\rho(t)\rho^2(w)))$ with $x_1(b'\rho(\alpha\gamma)\rho^2(\gamma)\phi(\rho(t)\rho^2(w)))$. For $v(s)$, the components in $X_{p-1}$ are both $x_{p-1}(\alpha\gamma\phi(sw))$, and the components in $Z_{Y'}$ agree if $\mu\,\phi(\beta_{b,e}(r))=\beta_{b',e'}(\alpha^p\gamma\phi(r))$ for all $r\in\K$, that is, if $\mu\phi(b)=b'\rho(\alpha)\rho^2(\gamma)$ and $\mu\phi(e)=e'\alpha\rho(\gamma)$. All this holds for the given values. In the same way $x_p(\gamma\phi(w))^p=x_1(c'\rho(\gamma)\phi(\rho(w)))$ is the image $x_1(\alpha^{p-1}\gamma\,\phi(c\rho(w)))$ of $x_p(w)^p$. So $\psi$ and an isomorphism $M\to M'$ with $m(w)\mapsto m'(\gamma\phi(w))$ modulo $M_1'$ and $m_1(t)\mapsto m_1'(\alpha^{p-1}\gamma\phi(t))$ define an isomorphism of the groups.
+\end{proof}
+
+\begin{Thm}\label{t:iso}
+Let $q>p$.
+\begin{enumerate}
+\item If $p\ge5$, then $S_b(q)\cong S_{b'}(q)$ if and only if $b=b'=0$, or $b,b'\ne 0$ and $b'\in\phi(b)(\K^\times)^{p-2}$ for some $\phi\in\Aut(\K)$.
+\item $T(Y;b,e,c)\cong T(Y';b',e',c')$ if and only if $(Y',b',e',c')$ is obtained from $(Y,b,e,c)$ as in Proposition~\textup{\ref{p:iso}(2)}, for some $\alpha$, $\gamma$ and $\phi$.
+\end{enumerate}
+\end{Thm}
+
+\begin{proof}
+The sufficiency is Proposition~\ref{p:iso}. Let $\psi:S\to\bar S$ be an isomorphism between two of these groups. We write $b',\dots$ for the parameters of $\bar S$, and $\bar Q,\bar\gamma_j,\dots$ for the subgroups of $\bar S$ which correspond to subgroups $Q,\gamma_j,\dots$ of $S$. There are three cases.
+
+\smallskip\noindent\emph{The groups $T(Y;b,e,c)$ for $p\ge5$ and the groups $S_b(q)$ for $p\ge7$.} Put $\gamma_j=\gamma_j(S)$ and $Q=C_S(\gamma_2/\gamma_4)$. Then
+\begin{equation}\label{e:Q}
+Q=X_1\cdots X_mZ_Y .
+\end{equation}
+Indeed, for family (I) we have $\gamma_4=X_1\cdots X_{p-3}$ by Lemma~\ref{l:I}, as $p\ge5$. The group $X_1\cdots X_pZ_Y$ centralizes $\gamma_2/\gamma_4$, since its commutator subgroup is contained in $X_1\le\gamma_4$. On the other hand $[v(s),x_{p-1}(t)]\equiv x_{p-2}(st)\not\equiv1$ modulo $\gamma_4$ for $s,t\ne0$, and $\gamma_2$ contains elements of all cosets $x_{p-1}(t)X_1\cdots X_{p-2}Z_Y$. For family (II) we have $\gamma_2=X_1\cdots X_{p-3}$ and $\gamma_4=X_1\cdots X_{p-5}$, and the same argument applies with $x_{p-3}(t)$, as $p\ge7$.
+
+The group $Q$ has class at most $2$, as $Q'\le X_1$. For family (I) let
+$$Q_0=\{g\in Q:[g,S]\le\gamma_3\}=X_1\cdots X_{p-1}Z_Y,\qquad Q_1=\{g\in Q_0:[g,S]\le\gamma_4\}=X_1\cdots X_{p-2}Z_Y,$$
+where the equations follow from $[v(s),x_p(w)]\equiv x_{p-1}(sw)z(\beta(s^pw))$ modulo $\gamma_3$ and $[v(s),x_{p-1}(t)]\equiv x_{p-2}(st)$ modulo $\gamma_4$. Then $\gamma_2\cap Q_1=\gamma_3Z_{\beta(\K)}$. So we have characteristic sections $S/Q$, $Q/Q_0$, $\gamma_2/(\gamma_2\cap Q_1)$ and $\gamma_j/\gamma_{j+1}$ with $3\le j\le p$, which we identify with $\K$ by means of $V_0$, $X_p$, $X_{p-1}$ and $X_{p+1-j}$. For family (II) we use the sections $S/Q$, $Q/\gamma_2$ and $\gamma_j/\gamma_{j+1}$ with $2\le j\le p-2$, which are identified with $\K$ by means of $V_0$, $X_{p-2}$ and $X_{p-1-j}$. In both cases let $f_0,f_m,f_{m-1},\dots,f_1$ be the additive bijections of $\K$ which $\psi$ induces on the sections belonging to $V_0,X_m,X_{m-1},\dots,X_1$. The commutator maps $V_0\times X_{i+1}\to X_i$ are well defined on these sections and equal to the multiplication of $\K$. So $f_i(st)=f_0(s)f_{i+1}(t)$ for $1\le i\le m-1$. Let $\alpha=f_0(1)$ and $\gamma=f_m(1)$. The case $i=m-1$ shows that $h=(\alpha\gamma)^{-1}f_{m-1}$ satisfies $f_0=\alpha h$, $f_m=\gamma h$ and $h(st)=h(s)h(t)$. So $h=\phi$ is an automorphism of $\K$, and by induction $f_i(t)=\alpha^{m-i}\gamma\phi(t)$ for $1\le i\le m$. If we replace $S$ by the group which is obtained from it by Proposition~\ref{p:iso} with $(\alpha,\gamma,\phi)$, then we may assume that all the maps $f_i$ are the identity. We have to show that then $S$ and $\bar S$ have the same parameters.
+
+For family (II), we have $\psi(x_{p-2}(w))\in x_{p-2}(w)\bar\gamma_2$ and $\psi(x_2(t))\in x_2(t)X_1$, as $x_2(t)\in\gamma_{p-3}$. Since $X_2$ commutes with $\bar\gamma_2=X_1\cdots X_{p-3}$, the image of $[x_2(t),x_{p-2}(w)]=x_1(b\rho(tw))$ is $x_1(b'\rho(tw))$, so that $b'=b$.
+
+For family (I), the $p$-th power map of $\bar Q$ is a homomorphism, as $\bar Q$ has class at most $2$ and $p$ is odd, and it is trivial on $\bar Q_0$. As $\psi(x_p(w))\in x_p(w)\bar Q_0$, we have $x_1(c\rho(w))=\psi(x_p(w)^p)=x_p(w)^p=x_1(c'\rho(w))$ and so $c'=c$. Next, $\psi$ induces isomorphisms $Q_1/\gamma_3\to\bar Q_1/\bar\gamma_3$ and $Q_0/\gamma_3\to\bar Q_0/\bar\gamma_3$, and it induces the identity on $Q_0/Q_1$, identified with $\K$ by means of $X_{p-1}$. So there are additive maps $\eta:Y\to Y'$ and $\nu:\K\to Y'$, the first of them bijective, with
+$$\psi(z(y))\equiv z(\eta(y)),\qquad \psi(x_{p-1}(t))\equiv x_{p-1}(t)z(\nu(t))\qquad\text{modulo }\bar\gamma_3 .$$
+The groups $\bar\gamma_3=X_1\cdots X_{p-2}$ and $\bar Q$ commute, and $\bar Q_0$ is abelian. So if we apply $\psi$ to $[z(y),x_p(w)]=x_1(y\rho(w))$ and to $[x_{p-1}(t),x_p(w)]=x_1(b\rho(t)\rho^2(w))$, then we obtain $y\rho(w)=\eta(y)\rho(w)$ and
+$$b\,\rho(t)\rho^2(w)=b'\rho(t)\rho^2(w)+\nu(t)\rho(w)$$
+for all $y\in Y$ and $t,w\in\K$. Hence $\eta(y)=y$ and $Y'=Y$. If $b'\ne b$, then for a fixed $t\ne0$ the quotient $\rho^2(w)/\rho(w)$ does not depend on $w\in\K^\times$; so $\rho$ is the identity, in contradiction to $q>p$. Hence $b'=b$ and $\nu=0$. Finally we apply $\psi$ to $[v(s),x_p(w)]\equiv x_{p-1}(sw)z(\beta(s^pw))$ modulo $\gamma_3$. As $\psi(v(s))\in v(s)\bar Q$ and $\psi(x_p(w))\in x_p(w)\bar Q_0$ and $[\bar S,\bar Q_0]\le\bar\gamma_3$, $\bar Q'\le\bar\gamma_3$, the image of the left hand side is $x_{p-1}(sw)z(\beta_{b',e'}(s^pw))$ modulo $\bar\gamma_3$. So $\beta_{b',e'}=\beta_{b,e}$, and $e'=e$.
+
+\smallskip\noindent\emph{The groups $S_b(q)$ for $p=5$.} Now $S'=X_1X_2$ and $\gamma_3=X_1$. We identify $S/S'$ with $\K^2$, such that $v(s)x_3(w)$ corresponds to $(s,w)$, and $S'/\gamma_3$ and $\gamma_3$ with $\K$. The commutator maps of these sections are
+$$\big((s,w),(s',w')\big)\mapsto sw'-s'w=\det\big((s,w),(s',w')\big)\qquad\text{and}\qquad\big((s,w),t\big)\mapsto st-b\,\rho(tw).$$
+So $\psi$ induces additive bijections $f:\K^2\to\K^2$ and $g,h:\K\to\K$ such that $g(\det(x,y))=\det(f(x),f(y))$ for $x,y\in\K^2$. For $x\ne0$ we have $\det(x,y)=0$ if and only if $y\in\K x$. So $f$ maps the one-dimensional subspaces of $\K^2$ to one-dimensional subspaces, and it is a collineation of the affine plane $\K^2$ which fixes $0$. Hence $f$ is semilinear, and if we replace $b$ by $\phi(b)$ for some $\phi\in\Aut(\K)$, then we may assume that it is linear. Let $f(s,w)=(k_1s+k_2w,k_3s+k_4w)$ and $D=k_1k_4-k_2k_3$. Then $g(t)=Dt$, and the second commutator map gives
+\begin{equation}\label{e:p5}
+h\big(st-b\,\rho(tw)\big)=(k_1s+k_2w)Dt-b'\rho\big(Dt(k_3s+k_4w)\big)\qquad\text{for all }s,w,t\in\K.
+\end{equation}
+For $(s,w)=(1,0)$ this is $h(r)=k_1Dr-b'\rho(k_3D)\rho(r)$. We insert $r=-b\rho(t)$ and compare with (\ref{e:p5}) for $(s,w)=(0,1)$:
+$$k_2D\,t+\big(k_1Db-b'\rho(k_4D)\big)\rho(t)-b'\rho(k_3D)\rho(b)\,\rho^2(t)=0\qquad\text{for all }t\in\K.$$
+As $q>p$, $\rho$ is different from $1$ and $\rho^2$. Distinct automorphisms of $\K$ are linearly independent over $\K$; so $k_1Db=b'\rho(k_4D)$. If $b'=0$, then also $k_2D=0$, so that $k_1\ne0$ and $b=0$. By symmetry, $b=0$ if and only if $b'=0$. So let $b,b'\ne0$. For $x,y\in\K^\times$ we write $x\sim y$ if $x/y$ is a cube in $\K^\times$. As $x=\rho(x)^5$, we have $\rho(x)^{-1}\sim x$. If $\rho^2\ne1$, then $k_2=k_3=0$, $D=k_1k_4$ and $b'=k_1Db\,\rho(k_4D)^{-1}\sim k_1k_4D^2b\sim b$. Let $\rho^2=1$, that is $q=25$. Then $k_2D=b'\rho(b)\rho(k_3)\rho(D)$. The elements of $\FF_5^\times$ are cubes in $\K^\times$, and $x\rho(x)\in\FF_5$ for $x\in\K$. If $k_1\ne0$, then $k_4\ne0$ and $b'\sim k_1k_4D^2b$ as before. Moreover $k_2=k_1b\rho(b)\rho(k_3)\rho(k_4)^{-1}$ and
+$$D=k_1k_4-k_2k_3=k_1\rho(k_4)^{-1}\big(k_4\rho(k_4)-b\rho(b)k_3\rho(k_3)\big)\sim k_1k_4,$$
+so that $b'\sim b$. If $k_1=0$, then $k_4=0$, $D=-k_2k_3$ and $b'=k_2D\rho(bk_3D)^{-1}\sim bk_2k_3D^2\sim b$.
+
+\smallskip\noindent\emph{The groups $T(Y;b,e,c)$ for $p=3$.} Now $\gamma_3=X_1=Z(S)$, and $R=\{g\in S:[g,S]\le\gamma_3\}$ is the elementary abelian group $X_1X_2Z_Y$. We identify $S/R$ with $\K^2$, such that $v(s)x_3(w)$ corresponds to $(s,w)$, and $R/\gamma_3$ with $\K\times Y$ and $\gamma_3$ with $\K$. The commutator maps from $S/R\times S/R$ to $\gamma_2/\gamma_3\le R/\gamma_3$ and from $R/\gamma_3\times S/R$ to $\gamma_3$ are
+\begin{align}
+\big((s,w),(s',w')\big)&\mapsto\big(sw'-s'w,\ \beta(s^3w'-s'^3w)\big),\label{e:p3a}\\
+\big((t,y),(s,w)\big)&\mapsto-st+b\,\rho(t)\rho^2(w)+y\,\rho(w).\label{e:p3b}
+\end{align}
+In a group of class $3$ in which $\gamma_2$ has exponent $3$ we have $(gh)^3=g^3h^3[h,g,g][h,g,h]^2$. So the cube of an element of $S$ depends only on its coset modulo $R$, and it is given by the map
+\begin{equation}\label{e:p3c}
+(s,w)\mapsto c\,\rho(w)+s^2w-b\,\rho(s)\rho(w)\rho^2(w)-e\,s\,\rho(w)^2
+\end{equation}
+from $S/R$ to $\gamma_3$. Let $f:\K^2\to\K^2$, $g:\K\times Y\to\K\times Y'$ and $h:\K\to\K$ be the additive bijections which are induced by $\psi$. As $|\gamma_2|=q^2|\beta(\K)|$, we have $(b,e)=(0,0)$ if and only if $(b',e')=(0,0)$.
+
+Suppose first that $b=e=0$. Then the first component of (\ref{e:p3a}) is the determinant and the second one is zero, so $g(\K\times0)=\K\times0$, and as for $p=5$ we see that $f$ is semilinear and that we may assume that it is linear. The annihilator of $\K\times0$ in $S/R$ with respect to (\ref{e:p3b}) is $0\times\K$. So $f(s,w)=(k_1s,k_3s+k_4w)$ with $k_1,k_4\in\K^\times$ and $k_3\in\K$. We compare the cubes of the elements belonging to $(s,w)$ and to $(s,0)$, and obtain
+$$c'\rho(k_4)\rho(w)+k_1^2k_4\,s^2w=h\big(c\,\rho(w)+s^2w\big)\qquad\text{for all }s,w\in\K.$$
+For $s=0$ this is $h(c\rho(w))=c'\rho(k_4)\rho(w)$. So $h$ is the multiplication by $k_1^2k_4$, and $c'=\mu c$ with $\mu=k_1^2k_4\rho(k_4)^{-1}$. There is a bijection $\eta:Y\to Y'$ such that $g(0,y)$ has the second component $\eta(y)$. So (\ref{e:p3b}) for $(0,y)$ and $(0,w)$ gives $\eta(y)\rho(k_4w)=k_1^2k_4\,y\,\rho(w)$. Hence $\eta(y)=\mu y$ and $Y'=\mu Y$, and the parameters of $\bar S$ are those of Proposition~\ref{p:iso}(2) with $(\alpha,\gamma)=(k_1,k_4)$.
+
+Now let $(b,e)\ne(0,0)$. We claim that $f(\K\times0)=\K\times0$. For $0\ne u\in R/\gamma_3$ let $W_u\le S/R$ be the annihilator of $u$ with respect to (\ref{e:p3b}). If $u=(0,y)$, then $W_u=\K\times0$. If $u=(t,y)$ with $t\ne0$, then $W_u$ is the set of all $(s,w)$ with $s=b\,\rho(t)t^{-1}\rho^2(w)+y\,t^{-1}\rho(w)$. As $\rho^2\ne\rho$, this group determines $b\rho(t)t^{-1}$ and $yt^{-1}$. If $b\ne0$, then it determines $t$ up to a factor in $\FF_3^\times$, and so $W_u=W_{u'}$ only for $u'=\pm u$. If $b=0$, then $Y=\K$ by Lemma~\ref{l:beta}, and $W_{ku}=W_u$ for all $k\in\K^\times$. So $b=0$ if and only if $b'=0$. If $b\ne0$ and $|Y|>3$, then $\K\times0$ is the only group which is equal to $W_u$ for more than two elements $u$, and the claim follows. If $b\ne0$ and $|Y|=3$, then $q=9$. In this case there are $21$ classes of parameters with respect to Proposition~\ref{p:iso}(2), and by the computer calculations of \cite[Section~3.18]{PS39} the corresponding groups are pairwise non-isomorphic. So let $b=b'=0$ and $e,e'\ne0$. Then $\beta$ is injective. For $0\ne x\in S/R$ we consider the group of all $x'\in S/R$ whose bracket (\ref{e:p3a}) with $x$ is zero. If $x\in\K\times0$ or $x\in0\times\K$, then its order is $q$, and otherwise it is $\FF_3x$. So $f$ permutes the groups $\K\times0$ and $0\times\K$. Suppose that it interchanges them. By Proposition~\ref{p:iso} we may assume that $f(s,w)=(f_1(w),f_2(s))$ with $f_1(1)=f_2(1)=1$. Then (\ref{e:p3c}) gives
+$$c'\rho(f_2(s))+f_1(w)^2f_2(s)-e'f_1(w)\rho(f_2(s))^2=h\big(c\,\rho(w)+s^2w-e\,s\,\rho(w)^2\big).$$
+For $w=0$ we get $c'=0$, and then for $s=0$ we get $c=0$. If we replace $s$ by $-s$, then we see that
+$$f_1(w)^2f_2(s)=h\big({-e}\,s\,\rho(w)^2\big)\qquad\text{and}\qquad{-e'}f_1(w)\rho(f_2(s))^2=h(s^2w).$$
+By the first equation, $f_2(s)=h(-es)$ and $f_2(s\rho(w)^2)=f_2(s)f_1(w)^2$, and for $s=1$ this is $f_2(\rho(w)^2)=f_1(w)^2$. So $f_2(sr)=f_2(s)f_2(r)$ for all squares $r$, and then for all $r\in\K$, as every element of $\K$ is a sum of squares. Hence $f_2$ is an automorphism of $\K$, and $f_1(w)=\pm f_2(\rho(w))$ for all $w$. As $f_1$ and $f_2\rho$ are additive and agree for $w=1$, they are equal. Now the second equation for $s=1$ says that $e'f_2(\rho(w))=f_2(e^{-1}w)$ for all $w$. So $\rho(w)w^{-1}$ does not depend on $w\in\K^\times$ and $\rho=1$, a contradiction. This proves the claim.
+
+The annihilator of $\K\times0$ in $R/\gamma_3$ with respect to (\ref{e:p3b}) is $0\times Y$. So $g(0\times Y)=0\times Y'$, and
+$$f(s,w)=(f_0(s)+f_2(w),\,f_3(w)),\qquad g(t,y)=(g_0(t),\,\nu(t)+\eta(y))$$
+with additive maps, where $f_0$, $f_3$, $g_0$ and $\eta:Y\to Y'$ are bijective. By (\ref{e:p3a}) and (\ref{e:p3b}) we have $g_0(sw)=f_0(s)f_3(w)$ and $h(st)=f_0(s)g_0(t)$. As in the first case we see that $f_0=\alpha\phi$, $f_3=\gamma\phi$, $g_0=\alpha\gamma\phi$ and $h=\alpha^2\gamma\phi$ for some $\alpha,\gamma\in\K^\times$ and $\phi\in\Aut(\K)$, and that we may assume that these four maps are the identity. Then (\ref{e:p3b}) gives
+$$b\,\rho(t)\rho^2(w)+y\,\rho(w)=-f_2(w)\,t+b'\rho(t)\rho^2(w)+(\nu(t)+\eta(y))\,\rho(w)$$
+for all $t,w\in\K$ and $y\in Y$. So $\eta(y)=y$ and $Y'=Y$, and
+$$\nu(t)=(b-b')\,\rho^2(w)\rho(w)^{-1}\,\rho(t)+f_2(w)\rho(w)^{-1}\,t\qquad\text{for all }t\in\K,\ w\in\K^\times.$$
+As $\rho\ne1$, the coefficients of $\rho(t)$ and of $t$ do not depend on $w$. So $b'=b$, and $f_2=k\rho$ and $\nu(t)=kt$ for some $k\in\K$. Now the first component of (\ref{e:p3a}) shows that $k\,\rho(w)w'=k\,\rho(w')w$ for all $w,w'\in\K$. So $k=0$, and $f$, $g$ and $h$ are the identity. By (\ref{e:p3a}) and (\ref{e:p3c}), $\beta_{b',e'}=\beta_{b,e}$ and $c'=c$, and so $e'=e$.
+\end{proof}
+
+\begin{Cor}\label{c:number}
+Let $q=p^a>p$. The number of isomorphism classes of groups $T(\K;b,e,c)$ with $\beta(\K)=\K$ is greater than $\frac{p-2}{p-1}\cdot\frac{q^2}a$.
+\end{Cor}
+
+\begin{proof}
+By Lemma~\ref{l:beta} the number of pairs $(b,e)$ with $\beta(\K)=\K$ is $(q^2-1)-\frac{(q-1)^2}{p-1}=\frac{(q-1)((p-2)q+p)}{p-1}$. So there are more than $\frac{p-2}{p-1}(q-1)q^2$ triples $(b,e,c)$. By Theorem~\ref{t:iso} the isomorphism classes of the groups are the orbits of a group of order $(q-1)^2a$ on these triples. The $q-1$ elements which correspond to $\Lambda$ act trivially, so every orbit has at most $(q-1)a$ elements.
+\end{proof}
+
+\begin{Rem}\label{r:iso}
+(1) The number of isomorphism classes of groups $S_b(q)$ with $b\ne0$ is the number of orbits of $\Aut(\K)$ on $\K^\times/(\K^\times)^{p-2}$, a cyclic group of order $\gcd(p-2,q-1)$. (2) The groups in family (I) have class $p$ and the groups in family (II) have class $p-2$, and the centre of all these groups has order $q$. So groups in different families or for different $q$ are not isomorphic.
+\end{Rem}
+
+\section{The fusion systems}\label{s:systems}
+
+Let $S$, $E$, $Y$, $m$ and $\Lambda$ be as in Section~\ref{s:torus}, with $q>p$. We identify $V$ with $\K^2$, such that $v(s)x_1(t)$ corresponds to $(s,t)$, and define $A_0$ as the group of all automorphisms of $E=V\times Z_Y$ which act on $V=\K^2$ as an element of $\SL_2(q)$ and centralize $Z_Y$. Let $U=\Aut_S(E)$. By Lemma~\ref{l:II} and Lemma~\ref{l:I}, $N_S(E)=EX_2$, and $x_2(u)$ maps $(s,t)$ to $(s,t+su)$ and centralizes $Z_Y$. So $U$ is a Sylow $p$-subgroup of $A_0$. If $\Theta$ is a subgroup of $\Aut(S)$ which normalizes $E$, then let $\Theta_E\le\Aut(E)$ be the group of the restrictions of its elements to $E$. By Lemma~\ref{l:torus}, $\Lambda_E$ is the group of the maps $(s,t)\mapsto(\kappa^{-1}s,\kappa t)$, and
+\begin{equation}\label{e:borel}
+N_{A_0}(U)=U\Lambda_E .
+\end{equation}
+Recall that $\T(S)$ is the set of all $p'$-subgroups $\Theta$ of $\Aut(S)$ with $\Lambda\le\Theta$ which normalize $\Lambda$ and $E$. For $\Theta\in\T(S)$ let $\F_\Theta=\langle\F_S(S\rtimes\Theta),A_0\rangle$ be the smallest fusion system on $S$ which contains $\F_S(S\rtimes\Theta)$ and in which the elements of $A_0$ are morphisms.
+
+\begin{Lem}\label{l:theta}
+Let $\Theta\in\T(S)$. Then $\Theta$ normalizes $Z_Y=C_E(\Lambda)$, $V=[E,\Lambda]$, $X_1$ and $V_0$, and $\Theta_E$ normalizes $U$ and $A_0$. The group $N_{A_0\Theta_E}(U)=U\Theta_E$ is strongly $p$-embedded in $A_0\Theta_E$.
+\end{Lem}
+
+\begin{proof}
+The first two groups are $\Theta$-invariant as $\Theta$ normalizes $\Lambda$ and $E$, and $X_1=Z(S)$. Let $\kappa$ be a generator of $\K^\times$. As $\K=\FF_p[\kappa]$, the $\FF_p\Lambda$-modules $V_0$ and $X_1$ are irreducible. If they were isomorphic, then $\kappa$ and $\kappa^{-1}$ would have the same minimal polynomial over $\FF_p$, so that $\kappa^{-1}=\kappa^{p^j}$ for some $j$ with $0\le j<a$, and $q-1$ would divide $p^j+1$. This is impossible, as $p^{a-1}+1<p^a-1$ for $a\ge2$. So $V_0$ and $X_1$ are the only irreducible $\Lambda$-submodules of $V$, and as $\Theta$ normalizes $X_1$, it also normalizes $V_0$. Let $\theta\in\Theta$. For $\kappa\in\K^\times$ we have $\theta\lambda_\kappa\theta^{-1}=\lambda_{\kappa'}$ with some $\kappa'$. As $\lambda_\kappa$ acts on $X_1$ as the multiplication by $\kappa$ and these multiplications generate the field $\K$, there is $\phi\in\Aut(\K)$ with $\kappa'=\phi(\kappa)$ for all $\kappa$. So $\theta(x_1(\kappa t))=\phi(\kappa)\theta(x_1(t))$ and $\theta(v(\kappa^{-1}s))=\phi(\kappa)^{-1}\theta(v(s))$, if we regard $X_1$ and $V_0$ as vector spaces over $\K$. Hence $\theta$ acts on $V=\K^2$ as a semilinear map, and it normalizes $\SL_2(q)$. This shows that $\Theta_E$ normalizes $A_0$. It normalizes $U$, as $\Theta$ normalizes $N_S(E)$. The formula for $N_{A_0\Theta_E}(U)$ follows from (\ref{e:borel}) and $\Lambda_E\le\Theta_E$. As $A_0\Theta_E/A_0$ is a $p'$-group and two different Sylow $p$-subgroups of $\SL_2(q)$ intersect trivially, this group is strongly $p$-embedded.
+\end{proof}
+
+\begin{Prop}[Broto, Levi and Oliver; {\cite[Proposition 5.1]{BLO06}, see also \cite[Theorem C]{Sem14}}]\label{p:BLO}
+Let $\F_0$ be a saturated fusion system on a finite $p$-group $S$. Let $E\le S$ be fully $\F_0$-normalized, and let $\Delta\le\Aut(E)$ contain $\Aut_{\F_0}(E)$ and $\Inn(E)$, such that $\Aut_{\F_0}(E)/\Inn(E)$ is strongly $p$-embedded in $\Delta/\Inn(E)$. Put $\F=\langle\F_0,\Delta\rangle$. Suppose that $E$ is $\F_0$-centric and minimal under inclusion among all $\F$-centric subgroups, and that no proper subgroup of $E$ is $\F_0$-essential. Then $\F$ is saturated.
+\end{Prop}
+
+\begin{Lem}\label{l:hom}
+Let $\Theta\in\T(S)$ and $\F=\F_\Theta$.
+\begin{enumerate}
+\item Let $Y_1$ be a subgroup of $Y$ such that $E_1=V\times Z_{Y_1}$ is $\Theta$-invariant. Then $C_S(E_1)=E$ and $N_S(E_1)=N_S(E)=EX_2$. The elements of $\Hom_\F(E_1,S)$ are the maps $x\mapsto\psi(x)^s$ with $\psi\in A_0\Theta_E$ and $s\in S$. So the $\F$-conjugates of $E_1$ are its $S$-conjugates, and $\Aut_\F(E_1)$ is the group of the restrictions of the elements of $A_0\Theta_E$ to $E_1$.
+\item Let $P$ be a subgroup of $S$ which is not contained in an $S$-conjugate of $E$. Then every element of $\Hom_\F(P,S)$ is the restriction of an element of $\Inn(S)\Theta$, and $\Aut_S(P)$ is a normal Sylow $p$-subgroup of $\Aut_\F(P)$. In particular $\Aut_\F(S)=\Inn(S)\Theta$.
+\end{enumerate}
+\end{Lem}
+
+\begin{proof}
+(1) As $V_0\le E_1\le E$, we have $C_S(E_1)=E$. So $N_S(E_1)$ normalizes $E$, and $N_S(E)=EX_2$ normalizes $E_1$, as $[E,X_2]=X_1\le E_1$. Let $H$ be the set of the maps $x\mapsto\psi(x)^s$ on $E_1$ as in the statement. They are elements of $\Hom_\F(E_1,S)$, as $A_0$ and $\Theta_E$ normalize $E_1$. We have to show that $H$ is closed under the composition with elements of $\Inn(S)$, of $\Theta$, and of $A_0$, the latter if the image of the map is contained in $E$. This is clear for $\Inn(S)$, and for $\theta\in\Theta$ we have $\theta(\psi(x)^s)=(\theta|_E\psi)(x)^{\theta(s)}$. If $E_1^s\le E$, then $E\le C_S(E_1^s)=E^s$ and $s\in N_S(E)$. So the conjugation by $s$ induces an element of $U\le A_0$ on $E$, and for $\psi'\in A_0$ the map $x\mapsto\psi'(\psi(x)^s)$ is the restriction of an element of $A_0\Theta_E$. In the same way, the elements of $H$ with image $E_1$ are restrictions of elements of $A_0\Theta_E$, as $N_S(E_1)=N_S(E)$.
+
+(2) Every isomorphism $P\to P'$ in $\F$ is a product of isomorphisms $P=P_0\to P_1\to\dots\to P_n=P'$, each of which is a restriction of an element of $\Inn(S)\Theta$ or of $A_0$, and in the second case $P_{i-1}$ and $P_i$ are contained in $E$. As $\Inn(S)\Theta$ permutes the $S$-conjugates of $E$, none of the $P_i$ is contained in an $S$-conjugate of $E$. So all the factors are restrictions of elements of $\Inn(S)\Theta$. In particular $\Aut_\F(P)\cong N_{S\rtimes\Theta}(P)/C_{S\rtimes\Theta}(P)$. As $S$ is the normal Sylow $p$-subgroup of $S\rtimes\Theta$, the second statement follows.
+\end{proof}
+
+\begin{Thm}\label{t:systems}
+Let $\Theta\in\T(S)$ and $\F=\F_\Theta$.
+\begin{enumerate}
+\item $\F$ is saturated, the $\F$-essential subgroups are the $S$-conjugates of $E$, and $\Out_\F(S)\cong\Theta$.
+\item $O_p(\F)=1$.
+\item $O^{p'}(\F)=\F_\Lambda$.
+\item $O^p(\F)=\F$ if and only if $Y=\beta(\K)+[Y,\Theta]$, where $z([Y,\Theta])=[Z_Y,\Theta]$.
+\end{enumerate}
+\end{Thm}
+
+\begin{proof}
+(1) We apply Proposition~\ref{p:BLO} to $\F_0=\F_S(S\rtimes\Theta)$ and $\Delta=A_0\Theta_E$. The system $\F_0$ is saturated. As $\Theta$ normalizes $E$, all $\F_0$-conjugates of $E$ are $S$-conjugates; so $E$ is fully $\F_0$-normalized. It is $\F_0$-centric, as $C_S(E)=E$. As $E$ is abelian, a proper subgroup $P$ of $E$ does not contain $C_S(P)\ge E$. So $E$ is minimal among the $\F$-centric subgroups. As $S$ is normal in $\F_0$, there are no $\F_0$-essential subgroups. Finally $\Aut_{\F_0}(E)=U\Theta_E$ is strongly $p$-embedded in $\Delta$ by Lemma~\ref{l:theta}, and $\Inn(E)=1$. So $\F=\langle\F_0,\Delta\rangle$ is saturated. By Lemma~\ref{l:hom}(1) and Lemma~\ref{l:theta}, $\Aut_\F(E)=A_0\Theta_E$ and $E$ is $\F$-essential. Let $P$ be an $\F$-essential subgroup. Then $P$ is $\F$-centric. If $P$ is contained in an $S$-conjugate of $E$, it is equal to it, by the minimality of $E$. Otherwise $\Out_S(P)$ is a normal Sylow $p$-subgroup of $\Out_\F(P)$ by Lemma~\ref{l:hom}(2), and it is not trivial, as $P\ne S$. So $\Out_\F(P)$ has no strongly $p$-embedded subgroup, a contradiction. The group $\Out_\F(S)=\Inn(S)\Theta/\Inn(S)$ is isomorphic to $\Theta$.
+
+(2) Suppose that $R=O_p(\F)\ne1$. Then $R$ is a normal subgroup of $S$ which is contained in $E$ and invariant under $A_0$. We have $R\cap Z(S)\ne1$ and $Z(S)=X_1\le V$. As $\SL_2(q)$ is transitive on the non-trivial elements of $V$, it follows that $V\le R\le E$. But $E$ does not contain $[V_0,S]$, as $N_S(E)\neq S$, and as $[Z_Y,S]\le X_1$ and $[X_1,S]=1$. This is a contradiction.
+
+(3) By \cite[Theorem I.7.7]{AKO11}, $\F$ has a unique minimal saturated subsystem $O^{p'}(\F)$ of index prime to $p$. It is a fusion system on $S$, $\Aut_{O^{p'}(\F)}(S)$ is the subgroup $\Aut_\F^0(S)$ generated by all $\psi\in\Aut_\F(S)$ whose restriction to some $\F$-centric subgroup $P$ belongs to the category $\F^*$ generated by the groups $O^{p'}(\Aut_\F(R))$ for $R\le S$, and $O^{p'}(\Aut_\F(R))\le\Aut_{O^{p'}(\F)}(R)$ for all $R\le S$. We show that $\Aut^0_\F(S)=\Inn(S)\Lambda$. As $\Lambda_E\le A_0=O^{p'}(\Aut_\F(E))$, we have $\Lambda\le\Aut_\F^0(S)$. Conversely, let $\psi\in\Aut_\F(S)=\Inn(S)\Theta$ and let $P$ be $\F$-centric with $\psi|_P\in\F^*$. If $P$ is not contained in an $S$-conjugate of $E$, then we see as in Lemma~\ref{l:hom}(2) that $\psi|_P$ is a product of restrictions of elements of $O^{p'}(\Aut_\F(R))$ with subgroups $R$ which are not contained in an $S$-conjugate of $E$, and by the lemma $O^{p'}(\Aut_\F(R))=\Aut_S(R)$ for them. So we may assume that $\psi|_P=1$. If $P$ is contained in an $S$-conjugate of $E$, then it is equal to it, and we may assume that $P=E$ and, after composing $\psi$ with an inner automorphism, that $\psi(E)=E$. Then $\psi|_E\in A_0$, as $O^{p'}(\Aut_\F(E))=A_0$ and by the argument of Lemma~\ref{l:hom}(1). As $\psi$ normalizes $N_S(E)$, $\psi|_E\in N_{A_0}(U)=U\Lambda_E$, and after composing $\psi$ with an element of $\Inn(S)\Lambda$ we may assume again that $\psi|_P=1$. In both cases $\psi$ is a $p$-element, since an automorphism of $S$ of order prime to $p$ which centralizes a subgroup $P$ with $C_S(P)\le P$ is trivial. So $\psi\in O_p(\Inn(S)\Theta)=\Inn(S)$.
+
+Now let $\mathcal D=O^{p'}(\F)$. Then $A_0\le\Aut_{\mathcal D}(E)$. As $E$ is fully normalized in $\mathcal D$, every element of $N_{\Aut_{\mathcal D}(E)}(U)$ extends to an element of $\Hom_{\mathcal D}(N_S(E),S)$, which is a restriction of an element of $\Inn(S)\Theta$ by Lemma~\ref{l:hom}(2). Continuing like this with $N_S(N_S(E))$ and so on, we see that it extends to an element of $\Aut_{\mathcal D}(S)=\Inn(S)\Lambda$. So $N_{\Aut_{\mathcal D}(E)}(U)=U\Lambda_E$, and $\Aut_{\mathcal D}(E)=A_0N_{\Aut_{\mathcal D}(E)}(U)=A_0$ by the Frattini argument. The $\mathcal D$-essential subgroups are among the $S$-conjugates of $E$, by the same argument as in (1), since a $\mathcal D$-centric subgroup $P$ satisfies $C_S(P)\le P$ and $\Out_{\mathcal D}(P)\le\Out_\F(P)$. By Alperin's theorem, $\mathcal D=\langle\Inn(S)\Lambda,A_0\rangle=\F_\Lambda$.
+
+(4) By \cite[Corollary I.7.5]{AKO11}, $O^p(\F)=\F$ if and only if the focal subgroup $\foc(\F)$ is equal to $S$. By (1) and Alperin's theorem, $\foc(\F)=S'[S,\Theta][E,A_0\Theta_E]=S'V[S,\Theta]$. The group $S/S'$ is elementary abelian by Lemma~\ref{l:II} and Lemma~\ref{l:I}, and it is the direct product of the images of $V_0$, $X_m$ and $Z_Y$, on which $\Lambda$ acts with weights $-1$, $m$ and $0$. As $\kappa^m\neq1$ for a generator $\kappa$ of $\K^\times$, $[S/S',\Lambda]$ is the product of the images of $V_0$ and $X_m$, and the image of $Z_Y$, which is isomorphic to $Y/\beta(\K)$, is $C_{S/S'}(\Lambda)$. Both are $\Theta$-invariant. So $S/\foc(\F)\cong Y/(\beta(\K)+[Y,\Theta])$.
+\end{proof}
+
+\begin{Rem}\label{r:converse}
+Let $\F$ be a saturated fusion system on $S$ such that the $\F$-essential subgroups are the $S$-conjugates of $E$ and $O^{p'}(\Aut_\F(E))=A_0$. Then $\F$ is isomorphic to $\F_\Theta$ for some $\Theta\in\T(S)$. Indeed, $\Inn(S)$ is a normal Sylow $p$-subgroup of $\Aut_\F(S)$, and $\Aut_\F(S)$ permutes the $S$-conjugates of $E$. So by the Frattini argument and the theorem of Schur and Zassenhaus, $\Aut_\F(S)=\Inn(S)\Theta$ with a $p'$-group $\Theta$ which normalizes $E$. As in the proof of Theorem~\ref{t:systems}(3), the elements of $\Lambda_E\le N_{A_0}(U)$ extend to elements of $\Aut_\F(S)$. An automorphism of $S$ of order prime to $p$ which centralizes $E$ is trivial, as $C_S(E)=E$. So by the theorem of Schur and Zassenhaus we may replace $\F$ by its image under an automorphism of $S$ which centralizes $E$, and $\Theta$ by a conjugate, such that $\Lambda\le\Theta$. If the restriction of $\theta\in\Theta$ to $E$ is contained in $U\Lambda_E$, then there is a $\lambda\in\Lambda$ such that $\theta\lambda^{-1}$ and the conjugation by an element of $S$ agree on $E$, and it follows that $\theta\lambda^{-1}\in\Theta\cap\Inn(S)=1$. So $\Lambda$ is the preimage in $\Theta$ of $U\Lambda_E=N_{A_0}(U)$, which is a normal subgroup of $N_{\Aut_\F(E)}(U)$. Hence $\Lambda$ is normal in $\Theta$ and $\Theta\in\T(S)$. Finally, $\Aut_\F(E)=A_0N_{\Aut_\F(E)}(U)=A_0\Theta_E$, and $\F=\F_\Theta$ by Alperin's theorem.
+\end{Rem}
+
+\section{Normal subsystems, simplicity and exoticity}\label{s:normal}
+
+For an additive group $Y_1$ with $\beta(\K)\le Y_1\le Y$ let $B_{Y_1}=VS'Z_{Y_1}$. By Lemma~\ref{l:II} and Lemma~\ref{l:I}, $B_{Y_1}=V_0X_1\cdots X_{m-1}Z_{Y_1}$ and $E\cap B_{Y_1}=E\cap B_{Y_1}X_m=V\times Z_{Y_1}$. In particular $B_{\beta(\K)}=VS'$. For family (II) this is the only one of these groups.
+
+\begin{Prop}\label{p:closed}
+Let $\Theta\in\T(S)$. Every strongly closed subgroup $P\ne1$ of $\F_\Theta$ is one of the groups $B_{Y_1}$ and $B_{Y_1}X_m$ with $\beta(\K)\le Y_1\le Y$. The group $VS'$ is strongly closed. So it is the smallest non-trivial strongly closed subgroup of $\F_\Theta$, and it is a proper subgroup of $S$.
+\end{Prop}
+
+\begin{proof}
+As $P$ is normal in $S$, it contains a non-trivial element of $Z(S)=X_1\le V$, and as $\SL_2(q)$ is transitive on the non-trivial elements of $V$, we have $V\le P$. So $[V_0,S]\le P$. As $[V_0,X_{i+1}]=X_i$ modulo $X_1\cdots X_{i-1}$, this shows that $X_1\cdots X_{m-2}\le P$, and for family (II) also $X_{m-1}\le P$. For family (I) we see as in the proof of Lemma~\ref{l:I} that $X_{p-1}Z_{\beta(\K)}\le P$. So $VS'\le P$. The group $S/VS'$ is the direct product of the images of $X_m$ and $Z_Y$, the first of which is isomorphic to $\K$ and the second to $Y/\beta(\K)$. The group $\Lambda$ centralizes the second factor and acts on the first one by $\lambda_\kappa(x_m(t))=x_m(\kappa^mt)$ modulo $VS'$. This action is irreducible and not trivial. This is clear for $m=p$. For $m=p-2$ let $p^d$ be the order of the subfield of $\K$ which is generated by all $\kappa^{p-2}$. Then $(q-1)/\gcd(p-2,q-1)$ divides $p^d-1$. If $d<a$, then $d\le a/2$ and $p^{a/2}+1\le\gcd(p-2,q-1)\le p-2$, a contradiction. So $P/VS'$, which is $\Lambda$-invariant, is the direct product of its intersections with the two factors, and the first of these is trivial or the whole factor. This proves the first statement.
+
+The group $VS'$ is normal in $S$, it is $\Theta$-invariant by Lemma~\ref{l:theta}, and $E\cap VS'=V\times Z_{\beta(\K)}$ is $A_0$-invariant. As $\F_\Theta$ is generated by $\Inn(S)$, $\Theta$ and $A_0$, it follows that $VS'$ is strongly closed.
+\end{proof}
+
+\begin{Prop}\label{p:normal}
+Let $\Theta\in\T(S)$, and let $\N$ be a normal subsystem of $\F=\F_\Theta$ on a subgroup $T\ne1$ of $S$. Then $T=B_{Y_1}X_m$ for some $Y_1$ with $\beta(\K)\le Y_1\le Y$, the group $\Aut_\N(E\cap T)$ contains the restrictions of the elements of $A_0$, and $\Aut_\N(T)$ contains the restrictions of the elements of $\Lambda$.
+\end{Prop}
+
+\begin{proof}
+As $T$ is strongly closed in $\F$, it is $\Theta$-invariant, and $T=B_{Y_1}$ or $T=B_{Y_1}X_m$ for some $Y_1$ by Proposition~\ref{p:closed}. Let $E_1=E\cap T=V\times Z_{Y_1}$. This group is $\Theta$-invariant as well, so that we can use Lemma~\ref{l:hom}(1). For all $P\le T$ the group $\Aut_\N(P)$ is normal in $\Aut_\F(P)$ \cite[Proposition I.6.4]{AKO11}. We have $X_2\le S'\le T$. So $\Aut_\N(E_1)$ contains $\Aut_{X_2}(E_1)$, which is a Sylow $p$-subgroup of the group $A_1\cong\SL_2(q)$ of the restrictions of the elements of $A_0$ to $E_1$. As $A_1\le\Aut_\F(E_1)$ is generated by the conjugates of $\Aut_{X_2}(E_1)$, we have $A_1\le\Aut_\N(E_1)$.
+
+Let $P_0=E_1$ and $P_{i+1}=N_T(P_i)$ for $i\ge0$. These groups are $\Theta$-invariant, and $P_n=T$ for some $n$. For $i\ge1$ we have $V_0X_2\le P_i$, so that $P_i$ is not abelian and not contained in an $S$-conjugate of $E$. So all $\F$-conjugates of $P_i$ are $S$-conjugates by Lemma~\ref{l:hom}, for all $i\ge0$, and as $T$ is normal in $S$, $P_i$ is fully normalized in $\N$. We claim that $\lambda|_{P_i}\in\Aut_\N(P_i)$ for all $\lambda\in\Lambda$ and all $i$. This is true for $i=0$, as $\Lambda_E\le A_0$. Suppose that it is true for some $i<n$. As $\lambda$ normalizes $N_T(P_i)=P_{i+1}$ and $\N$ is saturated, $\lambda|_{P_i}$ extends to an element $\psi\in\Hom_\N(P_{i+1},T)$. Then $\psi(P_{i+1})\le N_T(P_i)$, and so $\psi\in\Aut_\N(P_{i+1})$. The automorphism $\chi=(\lambda|_{P_{i+1}})^{-1}\psi\in\Aut_\F(P_{i+1})$ centralizes $P_i$. As $C_{P_{i+1}}(P_i)\le C_T(E_1)=E\cap T\le P_i$, the group of all automorphisms of $P_{i+1}$ which centralize $P_i$ is a $p$-group. So by Lemma~\ref{l:hom}(2), $\chi$ is the conjugation by an element $s\in S$. This element centralizes $E_1$, so that $s\in E$ and $s=vz$ with $v\in V$ and $z\in Z_Y$. As $v\in P_{i+1}$, the group $\Aut_\N(P_{i+1})$ contains the composition $\psi_1$ of $\lambda|_{P_{i+1}}$ and the conjugation by $z$. As $\lambda(z)=z$, these two maps commute. Since the first one has order prime to $p$ and the order of the second one is a power of $p$, $\lambda|_{P_{i+1}}$ is a power of $\psi_1$. This proves the claim. For $i=n$ we obtain the statement about $\Aut_\N(T)$.
+
+As $\Aut_\N(T)$ is normal in $\Aut_\F(T)$, it contains the conjugations by the elements $s^{-1}\lambda(s)$ with $s\in S$ and $\lambda\in\Lambda$. These elements and $S'$ generate a group which contains $X_m$, by the proof of Proposition~\ref{p:closed}. As $S'\le T$, we obtain $\Aut_{X_m}(T)\le\Aut_\N(T)$. But $\Inn(T)$ is a normal Sylow $p$-subgroup of $\Aut_\N(T)$. So $\Aut_{X_m}(T)\le\Inn(T)$ and $X_m\le TC_S(T)\le TE=TZ_Y$, as $C_S(T)\le C_S(E_1)=E$. If $T=B_{Y_1}$, then $TZ_Y=B_Y$, a contradiction. So $T=B_{Y_1}X_m$.
+\end{proof}
+
+\begin{Thm}\label{t:simple}
+Let $\Theta\in\T(S)$. The fusion system $\F_\Theta$ is simple if and only if $\Theta=\Lambda$ and $Y=\beta(\K)$.
+\end{Thm}
+
+\begin{proof}
+If $\Theta\ne\Lambda$, then $O^{p'}(\F_\Theta)=\F_\Lambda$ is a proper normal subsystem. If $\Theta=\Lambda$ and $\beta(\K)<Y$, then $O^p(\F_\Lambda)\ne\F_\Lambda$ by Theorem~\ref{t:systems}(4), as $\Lambda$ centralizes $Z_Y$. So let $\Theta=\Lambda$ and $Y=\beta(\K)$, and let $\N$ be a normal subsystem of $\F_\Lambda$ on $T\ne1$. By Proposition~\ref{p:normal}, $T=B_YX_m=S$, $A_0\le\Aut_\N(E)$ and $\Inn(S)\Lambda\le\Aut_\N(S)$. So $\N=\F_\Lambda$.
+\end{proof}
+
+This completes the proof of Theorem~\ref{t:A}. For the proof of Theorem~\ref{t:B} we use the following criterion, which is based on the determination of the strongly closed subgroups of finite groups by Flores and Foote.
+
+\begin{Thm}[van Beek; {\cite[Theorem 3.12]{vB25}}, see also {\cite[Theorem 1.3]{FF09}}]\label{t:FF}
+Let $\F$ be a saturated fusion system on a finite $p$-group $S$. Let $B$ be a strongly closed subgroup of $\F$ with $1\ne B\ne S$ which is minimal with these properties. If there is no normal subsystem of $\F$ on $B$, then $\F$ is exotic.
+\end{Thm}
+
+\begin{proof}[Proof of Theorem~\ref{t:B}]
+By Proposition~\ref{p:closed} we can take $B=VS'$, and by Proposition~\ref{p:normal} there is no normal subsystem of $\F_\Theta$ on $B$.
+\end{proof}
+
+\begin{Rem}\label{r:known}
+We compare our fusion systems with the families of exotic fusion systems for odd $p$ which are listed in \cite[Remark 3.10]{GPSvB}. Let $\F=\F_\Theta$ be as in Theorem~\ref{t:B}.
+\begin{enumerate}
+\item $S$ is not of maximal class, as $|S:S'|\ge q^2$. So $\F$ does not occur in \cite{GP25}.
+\item $S$ has no abelian subgroup of index $p$, since otherwise $|S|=p\,|S'|\,|Z(S)|=pq|S'|$. So $\F$ does not occur in \cite{Oli14,COS17,OR20}.
+\item The group $S_n(q)$ of \cite{CP10,GPSvB} with $1\le n\le p-1$ has order $q^{n+2}$ and class $n+1$. So $S\cong S_n(q)$ only if $n=p-1$, $S=T(0;0,0,c)$ and $c=0$, or if $n=p-3$ and $S=S_0(q)$. The group $S_\Lambda(q)$ of \cite{GPSvB} has a centre of order $q^2$. So $S$ is not isomorphic to $S_\Lambda(q)$.
+\item The fusion systems of van Beek on the subgroups of $\Th$ and of the Monster belong to our families, as explained in the introduction.
+\item $\F$ is not a subsystem of index prime to $p$ of the fusion system $\mathcal G$ of a finite simple group of Lie type in a characteristic different from $p$, as in \cite{OR21}. For then $O^{p'}(\mathcal G)=O^{p'}(\F)=\F_\Lambda$, so that $O^{p'}(\Aut_{\mathcal G}(P))=O^{p'}(\Aut_{\F_\Lambda}(P))$ for all $P\le S$. It follows that $\mathcal G$ satisfies the assumptions of Remark~\ref{r:converse}, and $\mathcal G\cong\F_{\Theta'}$ for some $\Theta'\in\T(S)$. But $\F_{\Theta'}$ is exotic.
+\end{enumerate}
+The fusion systems of Parker and Stroth \cite{PSt15} are on groups of order $p^{p-1}$, and those of \cite{TP26} are the systems $\F_\Lambda$ on the groups $T(0;0,0,c)$.
+\end{Rem}
+
+\section{A second proof of the exoticity}\label{s:second}
+
+In this section we prove Theorem~\ref{t:B} again, without the results of \cite{FF09}, but with more information on the finite simple groups. The proof also applies to fusion systems with two $S$-classes of essential subgroups, which exist on the groups $S_b(25)$ with $b\ne0$. They have no proper non-trivial strongly closed subgroups, so that Theorem~\ref{t:FF} does not apply to them.
+
+\begin{Thm}\label{t:second}
+Let $\F$ be one of the following fusion systems.
+\begin{enumerate}
+\item[(a)] $\F=\F_\Theta$ with $\Theta\in\T(S)$, for one of the groups $S$ of Section~\ref{s:torus}.
+\item[(b)] $\F$ is a saturated fusion system on $S=S_b(25)$ with $b\ne0$, and the $\F$-essential subgroups are the $S$-conjugates of $V$ and of $V^*=X_3X_1$, with $O^{5'}(\Aut_\F(V))\cong O^{5'}(\Aut_\F(V^*))\cong\SL_2(25)$.
+\end{enumerate}
+Then $\F$ is exotic.
+\end{Thm}
+
+The rest of this section is the proof of the theorem. We need some properties of the groups in (b). By (\ref{e:II}), $V^*$ is elementary abelian of order $5^4$, $C_S(V^*)=V^*$ and $N_S(V^*)=V^*X_2\ne S$. The group $\SL_2(25)$ has, up to isomorphism, only one faithful irreducible module of order at most $5^4$, the natural module. So $O^{5'}(\Aut_\F(V))$ and $O^{5'}(\Aut_\F(V^*))$ are transitive on the non-trivial elements of $V$ and $V^*$, respectively. As $\Aut_\F(S)$ permutes the $\F$-essential subgroups, all $\F$-conjugates of $V$ are $S$-conjugates of $V$ or $V^*$. Moreover $S$ is the only strongly closed subgroup $P\ne1$: as $P$ is normal in $S$, it contains a non-trivial element of $Z(S)=X_1=V\cap V^*$; so $V$ and $V^*$ are contained in $P$, and so are $[V_0,X_3]$ and $S=\langle V,V^*,X_2\rangle$. In particular $O_5(\F)=1$, as $O_5(\F)$ is strongly closed and contained in $V$.
+
+Suppose that $\F=\F_S(G)$ for a finite group $G$ with $S\in\Syl_p(G)$. We may assume that $O_{p'}(G)=1$. As $O_p(G)\le O_p(\F)=1$, the generalized Fitting subgroup $F^*(G)=L_1\times\dots\times L_\ell$ is a direct product of non-abelian simple groups, and their orders are divisible by $p$. Let $R=S\cap F^*(G)\ne1$. This is the direct product of the Sylow $p$-subgroups $S\cap L_i\ne1$ of $L_i$. In case (a) let $E_1=E\cap R$, and in case (b) let $E_1=V$.
+
+\begin{Lem}\label{l:R}
+\begin{enumerate}
+\item In case \textup{(a)} we have $R=B_{Y_1}X_m$ for some $Y_1$ with $\beta(\K)\le Y_1\le Y$. In case \textup{(b)} we have $R=S$.
+\item $Z(R)=X_1\le R'$, and $R$ is directly indecomposable. So $\ell=1$, and $L=F^*(G)$ is simple with $R\in\Syl_p(L)$.
+\item $C_R(P)=P$ for every $\F$-conjugate $P$ of $E_1$ which is contained in $R$, and no such $P$ is normal in $R$.
+\item $E_1=V\times Z_{Y_1}$ \textup(with $Z_{Y_1}=1$ in case \textup{(b))}, $\Aut_L(E_1)$ contains a group $A_1$ which acts on $V$ as $\SL_2(q)$ on its natural module and centralizes $Z_{Y_1}$, and $O_p(\Aut_L(E_1))=1$.
+\end{enumerate}
+\end{Lem}
+
+\begin{proof}
+(1) The fusion system $\F_R(F^*(G))$ is normal in $\F$ by \cite[Proposition I.6.2]{AKO11}. So in case (a) the statement follows from Proposition~\ref{p:normal}, and in case (b) from the fact that $R$ is strongly closed.
+
+(2) Let $g\in Z(R)$. As $V_0X_2\le R$, we have $g\in C_S(V_0)=E$ and $[g,X_2]=1$, so that $g\in X_1Z_Y$. In family (I) we also have $[g,X_p]=1$, and as $z(y)^{x_p(w)}=z(y)x_1(y\rho(w))$, this shows that $g\in X_1$. So $Z(R)=X_1=[V_0,X_2]\le R'$. Suppose that $R=D_1\times\dots\times D_n$ with $n\ge2$ and directly indecomposable groups $D_i\ne1$. Then $Z(D_i)=Z(R)\cap D_i\le D_i'$, as $Z(R)\le R'=D_1'\times\dots\times D_n'$. The central automorphisms of $R$ centralize $R'$. So by the Krull--Remak--Schmidt theorem $\Aut(R)$ permutes the groups $D_i'$, and hence also the groups $Z(D_i)=Z(R)\cap D_i'$. As $\Lambda$ acts on $R$, and it is transitive on the non-trivial elements of $X_1=Z(R)$, every element of $Z(R)=Z(D_1)\times\dots\times Z(D_n)$ is contained in one of the factors. This is not true for $n\ge2$.
+
+(3) In case (a), $E_1=V\times Z_{Y_1}$ is $\Theta$-invariant, as $R$ is strongly closed. By Lemma~\ref{l:hom}(1), $C_R(E_1)=E\cap R=E_1$, and $P$ is an $S$-conjugate of $E_1$. As $R$ is normal in $S$, it is sufficient to consider $P=E_1$, and $R$ is not contained in $N_S(E_1)=EX_2$, as $X_m\le R$ and $m\ge3$. In case (b) the statement holds for $V$ by Lemma~\ref{l:II} and for $V^*$ by the remarks above.
+
+(4) As $L$ is normal in $G$, the group $\Aut_L(E_1)$ is normal in $\Aut_G(E_1)=\Aut_\F(E_1)$. In case (a) let $A_1$ be the group of the restrictions of the elements of $A_0$ to $E_1$, and in case (b) let $A_1=O^{5'}(\Aut_\F(V))$. By Lemma~\ref{l:hom}(1), $A_1$ is a normal subgroup of $\Aut_\F(E_1)$ of index prime to $p$, and it is generated by the conjugates of its Sylow $p$-subgroup $\Aut_{X_2}(E_1)$. As $X_2\le R\le L$, we have $A_1\le\Aut_L(E_1)$. Moreover $O_p(\Aut_L(E_1))\le O_p(\Aut_\F(E_1))\le O_p(A_1)=1$.
+\end{proof}
+
+We use the classification of the finite simple groups. In the following four steps we show that $L$ does not exist.
+
+\medskip\noindent
+\emph{Step 1. $L$ is not an alternating group.} The Sylow $p$-subgroups of $\Alt(n)$ are direct products of iterated wreath products $C_p\wr\dots\wr C_p$. As $R$ is directly indecomposable, it is one of these wreath products, and $|Z(R)|=p$, in contradiction to $|Z(R)|=q$.
+
+\medskip\noindent
+\emph{Step 2. $L$ is not a sporadic group and not the Tits group.} We have $|R|=q^{p-1}$ in family (II) and $|R|\ge q^{p+1}$ in family (I). So $|R|\ge p^{2(p-1)}$ if $p\ge5$. The orders of the sporadic groups \cite{CCN+85} show that then $p=5$ and $L$ is the Monster, with $|R|=5^9$. But for $p=5$ either $|R|=q^4$ or $|R|\ge q^6\ge5^{12}$. So $p=3$ and $|R|\ge3^8$, and $L$ is one of $\mathrm{Fi}_{22}$, $\mathrm{Co}_1$, $\Th$, $\mathrm{Fi}_{23}$, $\mathrm B$, $\mathrm{Fi}_{24}'$ and $\mathrm M$. In all these groups the centre of a Sylow $3$-subgroup has order $3$, a contradiction. For $\Th$ see \cite[Section 5]{vB25}. The other groups have maximal subgroups of the shapes $3^{1+6}_+{:}2^{3+4}{:}3^2{:}2$, $3^{1+4}_+{.}2\mathrm U_4(2){.}2$, $3^{1+8}_+{.}2^{1+6}_-{.}3^{1+2}_+{.}2\mathrm S_4$, $3^{1+8}_+{.}2^{1+6}_-{.}\mathrm U_4(2){.}2$, $3^{1+10}_+{:}\mathrm U_5(2){:}2$ and $3^{1+12}_+{.}2\mathrm{Suz}{:}2$, respectively, which contain a Sylow $3$-subgroup and in which the normal extraspecial subgroup contains its centralizer \cite{CCN+85,GLS98}.
+
+\medskip\noindent
+\emph{Step 3. $L$ is not a group of Lie type in characteristic $p$.} By Lemma~\ref{l:R}(3), $E_1$ is fully centralized in $\F_R(L)$ and $C_R(E_1)=E_1$. So $E_1$ is a Sylow $p$-subgroup of $C_L(E_1)$, and $C_L(E_1)=E_1\times O_{p'}(C_L(E_1))$. Let $H=N_L(E_1)$. As $O_p(\Aut_L(E_1))=1$, we have $O_p(H)\le C_L(E_1)$ and $O_p(H)=E_1$. By the theorem of Borel and Tits \cite[Theorem 3.1.3]{GLS98}, there is a parabolic subgroup $P$ of $L$ with $H\le P$ and $E_1\le O_p(P)$. Then $N_{O_p(P)}(E_1)=O_p(P)\cap H$ is a normal $p$-subgroup of $H$. So $N_{O_p(P)}(E_1)=E_1$ and $O_p(P)=E_1$. As $P$ contains a Sylow $p$-subgroup of $L$, a conjugate of $E_1$ in $L$ is a normal subgroup of $R$, in contradiction to Lemma~\ref{l:R}(3).
+
+\medskip\noindent
+\emph{Step 4. $L$ is not a group of Lie type in characteristic $r_1\ne p$.} Let $k$ be an algebraically closed field of characteristic $r_1$. The group $A_1$ normalizes $V=[E_1,A_1]$, and it is transitive on the $q^2-1$ non-trivial homomorphisms $V\to k^\times$. So if $W$ is a $kL$-module on which $L$ acts non-trivially, then all these homomorphisms occur as weights of $V$ on $W$, and $\dim W\ge q^2-1$.
+
+Suppose first that $L$ is an exceptional group (including the types ${}^2\mathrm B_2$, ${}^2\mathrm G_2$, ${}^2\mathrm F_4$, ${}^3\mathrm D_4$ and ${}^2\mathrm E_6$). Then $L$ acts non-trivially on the Lie algebra of the corresponding simple algebraic group, of dimension at most $248$. So $q^2\le249$ and $q=9$. For the types other than $\mathrm E_7$ and $\mathrm E_8$ the dimension is at most $78<q^2-1=80$. Let $L$ be $\mathrm E_7(r)$ or $\mathrm E_8(r)$. As $3$ does not divide $r$, $r^d-1$ is divisible by $3\cdot(d/2)_3$ for all even $d$. The orders of the groups contain the factors $r^d-1$ with $d=2,6,8,10,12,14,18$ and $d=2,8,12,14,18,20,24,30$, respectively. So $|R|=|L|_3$ is at least $3^{11}$ and $3^{13}$, respectively. But $|R|\le9^5=3^{10}$.
+
+So $L$ is a classical group, $L=\hat L/Z(\hat L)$ with $\hat L=\SL^\epsilon_n(r)$, $\mathrm{Sp}_n(r)$ or $\Omega_n^\epsilon(r)$. Here $\epsilon=\pm1$, and $\SL_n^{-1}(r)$ and $\GL_n^{-1}(r)$ are the unitary groups. Suppose first that $p$ does not divide $|Z(\hat L)|$. Then $R$ is isomorphic to a Sylow $p$-subgroup of $\hat L$. The Sylow $p$-subgroups of $\GL_n^\epsilon(r)$, $\mathrm{Sp}_n(r)$ and of the orthogonal groups are direct products of cyclic groups and iterated wreath products $C_{p^l}\wr C_p\wr\dots\wr C_p$ by \cite{Wei55}. If $\hat L=\SL_n^\epsilon(r)$ and $p$ divides $r-\epsilon$, then $p$ does not divide $n$; so the direct product of $R$ and a cyclic group is isomorphic to a Sylow $p$-subgroup of $\GL_n^\epsilon(r)$. In all other cases $R$ is isomorphic to a Sylow $p$-subgroup of one of these groups. As $R$ is directly indecomposable and not abelian, it is an iterated wreath product, by the Krull--Remak--Schmidt theorem, and its centre is cyclic. This is a contradiction.
+
+So $L=\PSL_n^\epsilon(r)$ and $p$ divides $\gcd(n,r-\epsilon)$. We claim that $n\ge q$. Let $\hat Z$ be the Sylow $p$-subgroup of $Z(\hat L)$, let $\hat V$ be the Sylow $p$-subgroup of the preimage of $V$ in $\hat L$, and let $W=k^n$ be the natural module. The commutator map of $\hat V$ defines an alternating biadditive map $V\times V\to\hat Z$. It is invariant under $A_1$, as $\hat Z$ is central in $\hat L$. So its radical is $V$ or $1$. If it is $1$, then $Z(\hat V)=\hat Z$ is cyclic and $\hat V$ has class $2$. The group $\hat Z$ acts faithfully on every irreducible submodule of $W$, as it consists of scalars. So $\hat V$ acts faithfully on it, and its dimension is $|\hat V:Z(\hat V)|^{1/2}=q$. If the radical is $V$, then $\hat V$ is abelian. Let $\Xi$ be the set of its weights on $W$. They agree on $\hat Z$, and $|\Xi|\ge2$, as $\hat V$ does not consist of scalars. The set of all quotients $\chi/\chi'$ with $\chi,\chi'\in\Xi$, $\chi\ne\chi'$, is a non-empty set of non-trivial homomorphisms $V\to k^\times$ which is invariant under $A_1$. So it contains all of them, $|\Xi|(|\Xi|-1)\ge q^2-1$, and $n\ge|\Xi|>q$. This proves the claim. As $p$ divides $r-\epsilon$, we have $(r^i-\epsilon^i)_p=(r-\epsilon)_p\,i_p$ for all $i\ge1$. So
+$$|L|_p=\frac{(r-\epsilon)_p^{\,n-1}\,(n!)_p}{\gcd(n,r-\epsilon)_p}\ \ge\ (r-\epsilon)_p^{\,n-2}\,(n!)_p\ \ge\ p^{\,q-2}(q!)_p=p^{\,q-2+(q-1)/(p-1)} .$$
+On the other hand $|L|_p=|R|\le q^{p+2}=p^{a(p+2)}$. But $q-2+\frac{q-1}{p-1}>a(p+2)$ for all $a\ge2$: for $a=2$ the difference is $p^2-p-5>0$, and if we replace $a$ by $a+1$, then the left hand side grows by $p^{a+1}\geq p^3$ and the right hand side only by $p+2$. This contradiction completes the proof of Theorem~\ref{t:second}.\qed
+
+\section{\texorpdfstring{The groups for $q=9$ and $q=25$}{The groups for q=9 and q=25}}\label{s:small}
+
+The results of this section were obtained by computer calculations in GAP \cite{GAP}, with the programs of \cite{PS26}, which follow the strategy of \cite[Section 4]{PS21}. For a given group $S$ they determine, up to isomorphism, all saturated fusion systems $\F$ on $S$ with $O_p(\F)=1$ and $O^p(\F)=\F$. In this section, \emph{fusion system} means a saturated fusion system with these two properties. All fusion systems with one $S$-class of essential subgroups which we find are of the form $\F_\Theta$, and their number agrees with the number of classes of groups $\Theta$ which satisfy the condition of Theorem~\ref{t:systems}(4).
+
+\subsection{\texorpdfstring{Order $3^9$}{Order 3\textasciicircum 9}} Let $q=9$, and let $\omega$ be a generator of $\FF_9^\times$ with $\omega^2=\omega+1$. Then $\rho(t)=t^3$ and $\rho^2(t)=t$. The groups $S(a,b,c)$ of \cite[Section 3.18]{PS39} with $a\ne0$ are the groups $T(\FF_3a;ab,-ab^3,c)$. If $b\ne0$, then $|\beta(\K)|=3$ and $\beta(\K)=\FF_3a$. Up to isomorphism there are $21$ such groups; on each of them there is the simple fusion system $\F_\Lambda$, and on six of them there is a second one. By \cite{PS39} there are no other fusion systems on the groups $T(Y;b,e,c)$ with $|Y|=3$ and $\beta\ne0$. The group $S(\omega^2,1,-1)$ is isomorphic to the group $C_P(Z_2(P))$, where $P$ is a Sylow $3$-subgroup of $\Th$. This was checked by computer. So its two fusion systems are those of \cite[Theorem~D]{vB25}. If $b=0$, then $\beta=0$. In this case there are fusion systems only on four groups $S(a,0,c)$, and for each of them $O^3(O^{3'}(\F))$ is the fusion system of \cite{TP26} on the subgroup $T(0;0,0,c)$ of index $3$.
+
+\subsection{\texorpdfstring{Order $3^{10}$}{Order 3\textasciicircum 10}} Let $q=9$ and $Y=\K$. Then $\beta(r)=br-er^3$. By Theorem~\ref{t:iso} there are $54$ isomorphism classes of groups $T(\K;b,e,c)$. (We have also checked by computer that the $54$ groups are pairwise non-isomorphic.) The fusion systems are given in Table~\ref{t:310}. All of them are of the form $\F_\Theta$. As $|\Aut(\K)|=2$, the group $\Theta$ is a $2$-group.
+
+\begin{table}[H]
+\caption{The fusion systems on the groups $T(\FF_9;b,e,c)$ of order $3^{10}$}\label{t:310}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|l|c|c|c|l|}
+\hline
+$(b,e,c)$ & $|\beta(\K)|$ & groups & fusion systems on each & $|\Out_\F(S)|$ \\ \hline
+$(0,0,0)$ & $1$ & $1$ & $5$ & $32,64,64,64,128$ \\
+$(0,0,1)$, $(0,0,\omega)$ & $1$ & $2$ & $0$ & \\
+$(0,-1,c)$, $(1,0,c)$ with $c\in\{0,1,-1\}$ & $9$ & $6$ & $2$ & $8,16$ \\
+$(0,-1,c)$, $(1,0,c)$ with $c\in\{\omega,\omega^2,\omega^5\}$ & $9$ & $6$ & $1$ & $8$ \\
+the other triples with $|\beta(\K)|=9$ & $9$ & $18$ & $1$ & $8$ \\
+$(1,-1,c)$ with $c\in\{0,1,-1\}$ & $3$ & $3$ & $1$ & $16$ \\
+the other triples with $|\beta(\K)|=3$ & $3$ & $18$ & $0$ & \\ \hline
+total & & $54$ & $44$ in all & \\ \hline
+\end{tabular}
+\end{table}
+
+So there are $30$ groups with $\beta(\K)=\K$, and on each of them there is the simple fusion system $\F_\Lambda$, for which $\Out_{\F_\Lambda}(S)$ is cyclic of order $8$ and $\Out_{\F_\Lambda}(E)\cong\SL_2(9)$. On the other four groups with fusion systems, the condition of Theorem~\ref{t:systems}(4) is not satisfied for $\Theta=\Lambda$. There $\F_\Lambda=O^{3'}(\F)$ is a proper normal subsystem of every fusion system $\F$, and $O^3(\F_\Lambda)$ is a fusion system on a subgroup of index $|\K/\beta(\K)|\in\{3,9\}$ in $S$.
+
+\subsection{\texorpdfstring{Order $5^8$}{Order 5\textasciicircum 8}} Let $q=25$, and let $\omega$ be a generator of $\FF_{25}^\times$. By Theorem~\ref{t:iso}, the groups $S_0(25)$, $S_1(25)$ and $S_\omega(25)$ represent the isomorphism classes of the groups $S_b(25)$: here $p-2=3$, and the Frobenius automorphism interchanges the two non-trivial classes of $\FF_{25}^\times$ modulo cubes. If $b\ne0$, then $S_b(25)$ has a second class of elementary abelian subgroups which behaves like the class of $V$: if we interchange the roles of $V_0$ and $X_3$, then $S_b(25)$ becomes $S_{b'}(25)$ with $b'=b^{-5}$, and $b'\in b\,(\FF_{25}^\times)^3$. For this reason there are also fusion systems with two $S$-classes of essential subgroups, the classes of $V$ and of $V^*=X_3X_1$.
+
+The group $S_1(25)$ is isomorphic to $C_P(Z_2(P))$, where $P$ is a Sylow $5$-subgroup of the Monster (checked by computer), and we find the nine fusion systems of \cite[Theorem~E]{vB25}. Four of them have one $S$-class of essential subgroups, with $|\Out_\F(S)|\in\{24,48,72,144\}$. On $S_\omega(25)$ there are the four fusion systems of Table~\ref{t:58}. Those with one $S$-class are $\F_\Lambda$ and $\F_\Theta$ with $\Theta\cong3\times24$.
+
+\begin{table}[H]
+\caption{The fusion systems on $S_\omega(25)$ of order $5^8$}\label{t:58}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|c|c|c|c|}
+\hline
+$\Out_\F(S)$ & order & $S$-classes of essential subgroups & $\Out_\F(E)$ for essential $E$ \\ \hline
+$24$ & $24$ & one & $\SL_2(25)$ \\
+$3\times24$ & $72$ & one & $3\times\SL_2(25)$ \\
+$3\times24$ & $72$ & two & $3\times\SL_2(25)$ \\
+$3\times(24{:}2)$ & $144$ & two, which are conjugate in $\F$ & $3\times\SL_2(25)$ \\ \hline
+\end{tabular}
+\end{table}
+
+The group $S_0(25)$ is a Sylow $5$-subgroup of $\PSp_4(25)$ and the group $S_2(25)$ of \cite{GPSvB}. We find $33$ fusion systems on it, in agreement with \cite[Theorem 1.1]{GPSvB}: $20$ fusion systems $\F_\Theta$, eight with essential subgroups of orders $5^6$ and $5^4$, and the five realizable ones, with two classes of essential subgroups of order $5^6$, which belong to the groups between $\PSp_4(25)$ and $\Aut(\PSp_4(25))$.
+
+\begin{proof}[Proof of Theorem~\ref{t:C}]
+The isomorphism classes of the groups are given by Theorem~\ref{t:iso}, and the fusion systems were found by our calculations. The fusion systems with one $S$-class of essential subgroups are of the form $\F_\Theta$ and exotic by Theorem~\ref{t:B}. The other ones are fusion systems on $S_1(25)$ and $S_\omega(25)$ with the essential subgroups $V$ and $V^*$, up to $S$-conjugacy, and they are exotic by Theorem~\ref{t:second}(b). For $S_1(25)$ this is also proved in \cite{vB25}.
+\end{proof}
+
+\begin{thebibliography}{CCN{$^+$}85}
+
+\bibitem[AKO11]{AKO11}
+Michael Aschbacher, Radha Kessar, and Bob Oliver, \emph{Fusion systems in algebra and topology}, London Mathematical Society Lecture Note Series, vol. 391, Cambridge University Press, Cambridge, 2011.
+
+\bibitem[BLO06]{BLO06}
+Carles Broto, Ran Levi, and Bob Oliver, \emph{A geometric construction of saturated fusion systems}, An alpine anthology of homotopy theory, Contemp. Math., vol. 399, Amer. Math. Soc., Providence, RI, 2006, pp.~11--40.
+
+\bibitem[CCN{$^+$}85]{CCN+85}
+J.~H. Conway, R.~T. Curtis, S.~P. Norton, R.~A. Parker, and R.~A. Wilson, \emph{Atlas of finite groups}, Oxford University Press, Eynsham, 1985, Maximal subgroups and ordinary characters for simple groups, With computational assistance from J. G. Thackray.
+
+\bibitem[COS17]{COS17}
+David~A. Craven, Bob Oliver, and Jason Semeraro, \emph{Reduced fusion systems over $p$-groups with abelian subgroup of index $p$: {II}}, Adv. Math. \textbf{322} (2017), 201--268.
+
+\bibitem[CP10]{CP10}
+Murray Clelland and Christopher Parker, \emph{Two families of exotic fusion systems}, J. Algebra \textbf{323} (2010), no.~2, 287--304.
+
+\bibitem[FF09]{FF09}
+Ram\'on~J. Flores and Richard~M. Foote, \emph{Strongly closed subgroups of finite groups}, Adv. Math. \textbf{222} (2009), no.~2, 453--484.
+
+\bibitem[GAP]{GAP}
+The GAP~Group, \emph{GAP -- Groups, Algorithms, and Programming}, \url{https://www.gap-system.org}. Version 4.16.1 was used here. \blue{\textbf{[check]}}
+
+\bibitem[GLS98]{GLS98}
+Daniel Gorenstein, Richard Lyons, and Ronald Solomon, \emph{The classification of the finite simple groups. {N}umber 3. {P}art {I}. {C}hapter {A}. Almost simple $K$-groups}, Mathematical Surveys and Monographs, vol.~40, American Mathematical Society, Providence, RI, 1998.
+
+\bibitem[GP25]{GP25}
+Valentina Grazian and Chris Parker, \emph{Saturated fusion systems on $p$-groups of maximal class}, Mem. Amer. Math. Soc. \textbf{307} (2025), no.~1549.
+
+\bibitem[GPSvB]{GPSvB}
+Valentina Grazian, Chris Parker, Jason Semeraro, and Martin van Beek, \emph{Fusion systems related to polynomial representations of $\SL_2(q)$}, arXiv:2502.20873, 2025. \blue{\textbf{[check: title and publication data]}}
+
+\bibitem[Khu98]{Khu98}
+E.~I. Khukhro, \emph{$p$-automorphisms of finite $p$-groups}, London Mathematical Society Lecture Note Series, vol. 246, Cambridge University Press, Cambridge, 1998.
+
+\bibitem[Oli14]{Oli14}
+Bob Oliver, \emph{Simple fusion systems over $p$-groups with abelian subgroup of index $p$: {I}}, J. Algebra \textbf{398} (2014), 527--541.
+
+\bibitem[OR20]{OR20}
+Bob Oliver and Albert Ruiz, \emph{Reduced fusion systems over $p$-groups with abelian subgroup of index $p$: {III}}, Proc. Roy. Soc. Edinburgh Sect. A \textbf{150} (2020), no.~3, 1187--1239.
+
+\bibitem[OR21]{OR21}
+\bysame, \emph{Simplicity of fusion systems of finite simple groups}, Trans. Amer. Math. Soc. \textbf{374} (2021), no.~11, 7743--7777.
+
+\bibitem[PS21]{PS21}
+Chris Parker and Jason Semeraro, \emph{Algorithms for fusion systems with applications to $p$-groups of small order}, Math. Comp. \textbf{90} (2021), no.~331, 2415--2461.
+
+\bibitem[PS26a]{PS39}
+\bysame, \emph{Saturated fusion systems on groups of order $3^9$: a second addendum to ``Algorithms for fusion systems with applications to $p$-groups of small order''}, preprint, 2026.
+
+\bibitem[PS26b]{PS26}
+\bysame, \emph{FusionSystems}, \url{https://github.com/semeraro3733-glitch/FusionSystems}, 2026.
+
+\bibitem[PSt15]{PSt15}
+Chris Parker and Gernot Stroth, \emph{A family of fusion systems related to the groups $\mathrm{Sp}_4(p^a)$ and $\mathrm G_2(p^a)$}, Arch. Math. (Basel) \textbf{104} (2015), no.~4, 311--323. \blue{\textbf{[check]}}
+
+\bibitem[Sem14]{Sem14}
+Jason Semeraro, \emph{Trees of fusion systems}, J. Algebra \textbf{399} (2014), 1051--1072.
+
+\bibitem[TP26]{TP26}
+\blue{\textbf{[authors?]}}, \emph{Twisted polynomial $p$-groups and a family of simple exotic fusion systems}, preprint, 2026.
+
+\bibitem[vB25]{vB25}
+Martin van Beek, \emph{Exotic fusion systems related to sporadic simple groups}, Math. Proc. Cambridge Philos. Soc. \textbf{178} (2025), no.~3, 331--384. \blue{\textbf{[check: the numbers of the theorems and sections are those of arXiv:2201.01790]}}
+
+\bibitem[vBG]{vBG}
+Martin van Beek and Pete Gautam, \emph{Fusion systems with $q$-pearls}, in preparation. \blue{\textbf{[check: title and authors]}}
+
+\bibitem[Wei55]{Wei55}
+A.~J. Weir, \emph{Sylow $p$-subgroups of the classical groups over finite fields with characteristic prime to $p$}, Proc. Amer. Math. Soc. \textbf{6} (1955), 529--533.
+
+\end{thebibliography}
+
+\end{document}

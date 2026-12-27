@@ -1,0 +1,11 @@
+5^7 #1287 cl 6 sys 1 |Out_F(S)|=4 [ [ 2, 5, 2, 1, 0, [ true, true ] ] 
+ ] exceptions 0 failures 0
+5^7 #1287 cl 6 sys 2 |Out_F(S)|=8 [ [ 2, 5, 2, 1, 0, [ true, true ] ] 
+ ] exceptions 0 failures 0
+5^7 #1287 cl 6 sys 3 |Out_F(S)|=16 [ [ 6, 5, 4, 3, 2, [ true, false ] ] 
+ ] exceptions 0 failures 0
+5^7 #1287 cl 6 sys 4 |Out_F(S)|=16 [ [ 6, 5, 4, 3, 2, [ true, false ] ] 
+ ] exceptions 0 failures 0
+5^7 #1287 cl 6 sys 5 |Out_F(S)|=16 [ [ 2, 5, 2, 1, 0, [ true, true ] ] 
+ ] exceptions 0 failures 0
+TOTAL 7:1287: 5 systems, failures 0, exceptions (B') 0, time 19907

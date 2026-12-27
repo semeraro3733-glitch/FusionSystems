@@ -83,6 +83,11 @@ p-class 2 (`pclass2/notes.md`, fibre products of Lemma 8): |N~| = 9: 1566 of 156
 
 Log (most recent first):
 
+* 27 December.  **Correction: one of the 25 groups S(a,b,c) is known.**  S(w^2,1,-1) = p9.86644 is isomorphic to C_T(Z_2(T)),
+  T a Sylow 3-subgroup of the Thompson group; its two systems are those of M. van Beek, Exotic fusion systems related to
+  sporadic simple groups, Theorem D (arXiv:2201.01790).  The classification found the group without this knowledge, and the
+  paper of 26 December did not mention it; it does now.  The numbers of groups and systems do not change.  Computation:
+  `validation/paper39/thompson`.  All 25 groups are members of a family for every q = p^a > p, p odd: see `../families`.
 * 26 December, 19:45 UTC.  **A self-contained paper on the groups of order 3^9** is in `addendum_39/`
   (`addendum_39.tex` and .pdf, 23 pages, in the format of `../order38/addendum_v3`): tables of the fusion systems on
   the groups which are not direct products, the fusion systems on the direct products described by their constituents,

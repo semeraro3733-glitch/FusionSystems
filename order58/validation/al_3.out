@@ -1,0 +1,7 @@
+5^3 #3 cl 2 sys 1 |Out_F(S)|=16 [ [ 2, 5, 2, 1, 0, [ true, true ] ], 
+  [ 2, 5, 2, 1, 0, [ true, true ] ] ] exceptions 0 failures 0
+5^3 #3 cl 2 sys 2 |Out_F(S)|=32 [ [ 2, 5, 2, 1, 0, [ true, true ] ] 
+ ] exceptions 0 failures 0
+5^3 #3 cl 2 sys 3 |Out_F(S)|=96 [ [ 2, 5, 2, 1, 0, [ true, true ] ] 
+ ] exceptions 0 failures 0
+TOTAL 3: 3 systems, failures 0, exceptions (B') 0, time 2123

@@ -493,7 +493,7 @@ parent SmallGroup(2187,6576)
 
 ### S_7 = p9.86644: 2 systems
 
-parent SmallGroup(2187,6576)
+parent SmallGroup(2187,6576); isomorphic to C_T(Z_2(T)), T a Sylow 3-subgroup of the Thompson group: the systems of M. van Beek, arXiv:2201.01790, Theorem D (see `validation/paper39/thompson`)
 
 | no. | Out_F(S) | essential subgroups E (number of S-classes): Out_F(E) [order] |
 |-----|----------|------------------|

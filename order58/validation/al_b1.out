@@ -1,0 +1,19 @@
+S_1 sys 1 |Out_F(S)|=24 [ [ 4, 25, 4, 2, 0, [ true, true ] ] ] exceptions 
+0 failures 0
+S_1 sys 2 |Out_F(S)|=48 [ [ 4, 25, 4, 2, 0, [ true, true ] ] ] exceptions 
+0 failures 0
+S_1 sys 3 |Out_F(S)|=72 [ [ 4, 25, 4, 2, 0, [ true, true ] ], 
+  [ 4, 25, 4, 2, 0, [ true, true ] ] ] exceptions 0 failures 0
+S_1 sys 4 |Out_F(S)|=72 [ [ 4, 25, 4, 2, 0, [ true, true ] ] ] exceptions 
+0 failures 0
+S_1 sys 5 |Out_F(S)|=144 [ [ 4, 25, 4, 2, 0, [ true, true ] ] ] exceptions 
+0 failures 0
+S_1 sys 6 |Out_F(S)|=144 [ [ 4, 25, 4, 2, 0, [ true, true ] ] ] exceptions 
+0 failures 0
+S_1 sys 7 |Out_F(S)|=144 [ [ 4, 25, 4, 2, 0, [ true, true ] ], 
+  [ 4, 25, 4, 2, 0, [ true, true ] ] ] exceptions 0 failures 0
+S_1 sys 8 |Out_F(S)|=144 [ [ 4, 25, 4, 2, 0, [ true, true ] ] ] exceptions 
+0 failures 0
+S_1 sys 9 |Out_F(S)|=288 [ [ 4, 25, 4, 2, 0, [ true, true ] ] ] exceptions 
+0 failures 0
+TOTAL b1: 9 systems, failures 0, exceptions (B') 0, time 63724

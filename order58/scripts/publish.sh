@@ -7,7 +7,7 @@
 cd "$(dirname "$0")/../.." || exit 1
 MSG=${1:-"order58: progress"}
 BR=${FS58_BRANCH:-claude/order58}; DEF=claude/magma-fusion-systems-fast-5tza3s
-PATHS="families order58 order77 README.md .gitignore"
+PATHS="families order58 order77 README.md .gitignore ${FS58_PATHS:-}"      # FS58_PATHS="more paths": for corrections elsewhere
 TRAILER="Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01N9s5qv14VYYxxEfano5Ev5"
 [ "$(git branch --show-current)" = "$BR" ] || { echo "not on the branch $BR: nothing done"; exit 1; }

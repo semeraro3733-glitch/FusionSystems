@@ -12,6 +12,7 @@ session; the scripts read the stored fusion systems in `order39/data/systems`.
 | `simple_groups` | the orders of the simple groups in Proposition 3.1 and Lemma 3.2 |
 | `subgroups` | the subgroups of the Sylow 3-subgroups of Omega_7(3) and PSp_6(3) named in Sections 3.4 and 3.5 |
 | `grps39_numbers` | the numbers of the groups in the library GRPS39 (28 of the 52 groups), with isomorphism tests |
+| `thompson` | the centralizer of Z_2(T) in a Sylow 3-subgroup T of the Thompson group (from the generators of Th in the ATLAS of Group Representations) is isomorphic to S(w^2,1,-1), and not to S(1,1,0) |
 | `audit_r4c3` | an audit of the family of rank 4 and 3-class 3: every one of its 248 989 396 groups is covered exactly once, no result is missing or incomplete |
 
 `python3 -I order39/addendum_39/check_addendum_39.py` reads the outputs in `tables`, `alt21` and `Sabc`.
