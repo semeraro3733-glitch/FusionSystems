@@ -1,0 +1,39 @@
+# p = 5, |A| = 5^3
+# A not essential: 14 systems; [ |Out_F(S)|, number ]: [ [ 4, 5 ], [ 8, 5 ], [ 16, 4 ] ]
+# L = SL_2 on V_2, |D_L| = 2: 16 systems; [ |Out_F(S)|, number ]: [ [ 4, 5 ], [ 8, 6 ], [ 16, 5 ] ]
+RESULT p = 5, |S| = 5^4: 30 systems, by |Out_F(S)| [ [ 4, 10 ], [ 8, 11 ], [ 16, 9 ] ]; known number 30: true
+# p = 7, |A| = 7^3
+# A not essential: 4 systems; [ |Out_F(S)|, number ]: [ [ 6, 1 ], [ 12, 1 ], [ 18, 1 ], [ 36, 1 ] ]
+# L = SL_2 on V_2, |D_L| = 3: 4 systems; [ |Out_F(S)|, number ]: [ [ 18, 2 ], [ 36, 2 ] ]
+RESULT p = 7, |S| = 7^4: 8 systems, by |Out_F(S)| [ [ 6, 1 ], [ 12, 1 ], [ 18, 3 ], [ 36, 3 ] ]; known number 8: true
+# p = 5, |A| = 5^4
+# A not essential: 3 systems; [ |Out_F(S)|, number ]: [ [ 8, 1 ], [ 16, 2 ] ]
+# L = SL_2 on V_3, |D_L| = 4: 5 systems; [ |Out_F(S)|, number ]: [ [ 16, 5 ] ]
+# L = SL_2 on V_0/V_2, |D_L| = 2: 11 systems; [ |Out_F(S)|, number ]: [ [ 8, 6 ], [ 16, 5 ] ]
+# L = SL_2 on V_1/V_1, |D_L| = 4: 5 systems; [ |Out_F(S)|, number ]: [ [ 16, 5 ] ]
+# L = SL_2 on V_2/V_0, |D_L| = 2: 3 systems; [ |Out_F(S)|, number ]: [ [ 8, 1 ], [ 16, 2 ] ]
+# L = 2.A_6, |D_L| = 4: 5 systems; [ |Out_F(S)|, number ]: [ [ 16, 5 ] ]
+# L = 2^{1+4}:5, |D_L| = 2: 11 systems; [ |Out_F(S)|, number ]: [ [ 8, 6 ], [ 16, 5 ] ]
+# L = 2^{1+4}.A_5, |D_L| = 4: 5 systems; [ |Out_F(S)|, number ]: [ [ 16, 5 ] ]
+# L = (4o2^{1+4}).A_5, |D_L| = 8: 5 systems; [ |Out_F(S)|, number ]: [ [ 16, 5 ] ]
+# L = (4o2^{1+4}).A_6, |D_L| = 8: 5 systems; [ |Out_F(S)|, number ]: [ [ 16, 5 ] ]
+RESULT p = 5, |S| = 5^5: 58 systems, by |Out_F(S)| [ [ 8, 14 ], [ 16, 44 ] ]; known number 58: true
+# p = 7, |A| = 7^5
+# A not essential: 25 systems; [ |Out_F(S)|, number ]: [ [ 6, 9 ], [ 12, 7 ], [ 18, 5 ], [ 36, 4 ] ]
+# L = SL_2 on V_4, |D_L| = 3: 27 systems; [ |Out_F(S)|, number ]: [ [ 6, 9 ], [ 12, 7 ], [ 18, 6 ], [ 36, 5 ] ]
+# L = A_7, |D_L| = 3: 27 systems; [ |Out_F(S)|, number ]: [ [ 6, 9 ], [ 12, 7 ], [ 18, 6 ], [ 36, 5 ] ]
+RESULT p = 7, |S| = 7^6: 79 systems, by |Out_F(S)| [ [ 6, 27 ], [ 12, 21 ], [ 18, 17 ], [ 36, 14 ] ]; known number 79: true
+# p = 7, |A| = 7^6
+# A not essential: 4 systems; [ |Out_F(S)|, number ]: [ [ 12, 1 ], [ 18, 1 ], [ 36, 2 ] ]
+# L = SL_2 on V_5, |D_L| = 6: 5 systems; [ |Out_F(S)|, number ]: [ [ 36, 5 ] ]
+# L = SL_2 on V_0/V_4, |D_L| = 3: 12 systems; [ |Out_F(S)|, number ]: [ [ 12, 1 ], [ 18, 6 ], [ 36, 5 ] ]
+# L = SL_2 on V_1/V_3, |D_L| = 6: 12 systems; [ |Out_F(S)|, number ]: [ [ 12, 7 ], [ 36, 5 ] ]
+# L = SL_2 on V_2/V_2, |D_L| = 3: 11 systems; [ |Out_F(S)|, number ]: [ [ 18, 6 ], [ 36, 5 ] ]
+# L = SL_2 on V_3/V_1, |D_L| = 6: 6 systems; [ |Out_F(S)|, number ]: [ [ 12, 1 ], [ 36, 5 ] ]
+# L = SL_2 on V_4/V_0, |D_L| = 3: 3 systems; [ |Out_F(S)|, number ]: [ [ 18, 1 ], [ 36, 2 ] ]
+# L = A_7 on V_0/V_4, |D_L| = 3: 12 systems; [ |Out_F(S)|, number ]: [ [ 12, 1 ], [ 18, 6 ], [ 36, 5 ] ]
+# L = A_7 on V_4/V_0, |D_L| = 3: 3 systems; [ |Out_F(S)|, number ]: [ [ 18, 1 ], [ 36, 2 ] ]
+# L = PSU_3(3), |D_L| = 3: 11 systems; [ |Out_F(S)|, number ]: [ [ 18, 6 ], [ 36, 5 ] ]
+# L = 6.PSL_3(4), |D_L| = 18: 5 systems; [ |Out_F(S)|, number ]: [ [ 36, 5 ] ]
+# L = 6_1.PSU_4(3), |D_L| = 18: 5 systems; [ |Out_F(S)|, number ]: [ [ 36, 5 ] ]
+RESULT p = 7, |S| = 7^7: 89 systems, by |Out_F(S)| [ [ 12, 11 ], [ 18, 27 ], [ 36, 51 ] ]

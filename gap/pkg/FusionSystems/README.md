@@ -99,12 +99,13 @@ O^p(F) = F) and the fusion system of the starting group is recovered with
 | 5^{1+2}_+ | | 3 | 10 s | Ruiz–Viruel: PSL(3,5), PSL(3,5).2, Th |
 | 7^{1+2}_+ | | 13 | 28 s | Ruiz–Viruel: 10 realised by L3(7), He, Fi24', O'N and extensions, 3 exotic |
 | Sylow 3 of PSU(4,3), order 3^6 | `GroupFusionSystem( PSU(4,3), 3 )` | 13 | 126 s | the U4(3).X family (X ≤ D8), McL, McL.2, U6(2), ... |
-| all 1 396 077 groups of order 3^8 | `order38/` in the repository | 305 on 16 groups | about 700 CPU hours | with the reduction and look-up tables of `order38/scripts`; see `order38/paper/paper.pdf` |
-| all 860 groups of order 7^6 | `order76/` in the repository | 273 on 6 groups | about 10 CPU hours | version 1.2.0; with the reduction and look-up tables of `order76/scripts`; see `order76/README.md` and `order76/RESULTS.md` |
-| 21 867 groups of order 3^9 (all of rank 2, all of p-class at least 6, some small families) | `order39/` in the repository | 7 on 1 group | about 12 CPU hours | version 1.2.1; see `order39/README.md` |
-| Sylow 3 of PSp(6,3), of Omega(7,3) and of PSL(3,27), order 3^9 | `order39/` in the repository (`data/groups/known.txt`) | 3, 6, 2 | 7, 30, 2 min | PSp(6,3), PSp(6,3).2 and one more; Omega(7,3), Fi22, 2E6(2) and extensions by 2; PSL(3,27), PSL(3,27).2 (identified by structure only) |
-| Sylow 3 of PSp(4,9), order 3^8 | `SmallGroup( 6561, 704128 )` with the GL_6(3) tables of `order38/data` (option `candidates`, `order38/scripts/stage2.g`) | 25 | 4 min | 5 realised by PSp(4,9) and its extensions, 20 exotic (two Henke–Shpectorov) |
-| Sylow 5 of Alt(30), order 5^7 | `GroupFusionSystem( AlternatingGroup(30), 5 )` | 23 | 56 min (+ 13 s for the isomorphism test) | |Out_F(S)| = 8, 16, 32, 64; essentials 5^6 with 5^4 or 5^3; the automizer candidates of the abelian 5^6 come from the frame method; see `examples/logs/Alt30_p5.log` |
+| all 1 396 077 groups of order 3^8 | `computations/order38/` in the repository | 305 on 16 groups | about 700 CPU hours | with the reduction and look-up tables of `computations/order38/scripts`; see `writing/addendum/addendum.pdf` |
+| all 5 937 876 645 groups of order 3^9 | `computations/order39/` in the repository | 734 on 52 groups | | see `writing/addendum/addendum.pdf` |
+| all 34 297 groups of order 5^7 | `computations/order57/` in the repository | 147 on 9 groups | | see `writing/addendum/addendum.pdf` |
+| all 860 groups of order 7^6 | `computations/order76/` in the repository | 273 on 6 groups | about 10 CPU hours | version 1.2.0; with the reduction and look-up tables of `computations/order76/scripts`; see `computations/order76/README.md` and `RESULTS.md` there |
+| Sylow 3 of PSp(6,3), of Omega(7,3) and of PSL(3,27), order 3^9 | `computations/order39/` in the repository (`data/groups/known.txt`) | 3, 6, 2 | 7, 30, 2 min | PSp(6,3), PSp(6,3).2 and one more; Omega(7,3), Fi22, 2E6(2) and extensions by 2; PSL(3,27), PSL(3,27).2 (identified by structure only) |
+| Sylow 3 of PSp(4,9), order 3^8 | `SmallGroup( 6561, 704128 )` with the GL_6(3) tables of `computations/order38/data` (option `candidates`, `computations/order38/scripts/stage2.g`) | 25 | 4 min | 5 realised by PSp(4,9) and its extensions, 20 exotic (two Henke–Shpectorov) |
+| Sylow 5 of Alt(30), order 5^7 | `GroupFusionSystem( AlternatingGroup(30), 5 )` | 23 | 56 min (+ 13 s for the isomorphism test) | |Out_F(S)| = 8, 16, 32, 64; essentials 5^6 with 5^4 or 5^3; the automizer candidates of the abelian 5^6 come from the frame method, which finds only monomial groups; with the tables of `computations/order57` there are 29 systems, six more with automizers of type PSp(4,3) and Alt(7); see `examples/logs/Alt30_p5.log` |
 
 Checks of the engine against finite groups: for the fusion systems of
 S4, PSL(3,3), A6, PSL(3,4), PSp(4,3), A9, PSL(3,5), M12, S9 (and PSL(3,7),
@@ -194,7 +195,7 @@ function `opts.candidates(S, P)` can supply candidates from precomputed
 tables, either as lists of automorphisms or as a record
 `rec( kind := "closures", closures := [...] )` of t-closures; the
 order 3^8 project ships such tables for elementary abelian P of rank ≤ 6
-(`order38/data/gl*_table.g`, computed by a recursive Aschbacher analysis
+(`computations/order38/data/gl*_table.g`, computed by a recursive Aschbacher analysis
 with the package ClassicalMaximals).  Every enumeration that is not
 complete is recorded in `FS_Diagnostics`.
 

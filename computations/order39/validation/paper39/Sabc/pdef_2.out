@@ -1,0 +1,32 @@
+Syntax warning: Unbound global variable in pdef_2.g:9
+    prs := Filtered( Combinations( [ 1 .. Length( ns ) ], 2 ), c -> Size( Intersection( ns[c[1]], ns[c[2]] ) ) = 1 and IdGroup( ns[c[1]] )[2] = j[4] and IdGroup( ns[c[2]] )[2] = j[4] );
+                                                                                        ^^
+Syntax warning: Unbound global variable in pdef_2.g:9
+    prs := Filtered( Combinations( [ 1 .. Length( ns ) ], 2 ), c -> Size( Intersection( ns[c[1]], ns[c[2]] ) ) = 1 and IdGroup( ns[c[1]] )[2] = j[4] and IdGroup( ns[c[2]] )[2] = j[4] );
+                                                                                                  ^^
+Syntax warning: Unbound global variable in pdef_2.g:9
+    prs := Filtered( Combinations( [ 1 .. Length( ns ) ], 2 ), c -> Size( Intersection( ns[c[1]], ns[c[2]] ) ) = 1 and IdGroup( ns[c[1]] )[2] = j[4] and IdGroup( ns[c[2]] )[2] = j[4] );
+                                                                                                                                ^^
+Syntax warning: Unbound global variable in pdef_2.g:9
+    prs := Filtered( Combinations( [ 1 .. Length( ns ) ], 2 ), c -> Size( Intersection( ns[c[1]], ns[c[2]] ) ) = 1 and IdGroup( ns[c[1]] )[2] = j[4] and IdGroup( ns[c[2]] )[2] = j[4] );
+                                                                                                                                                ^
+Syntax warning: Unbound global variable in pdef_2.g:9
+    prs := Filtered( Combinations( [ 1 .. Length( ns ) ], 2 ), c -> Size( Intersection( ns[c[1]], ns[c[2]] ) ) = 1 and IdGroup( ns[c[1]] )[2] = j[4] and IdGroup( ns[c[2]] )[2] = j[4] );
+                                                                                                                                                                  ^^
+Syntax warning: Unbound global variable in pdef_2.g:9
+    prs := Filtered( Combinations( [ 1 .. Length( ns ) ], 2 ), c -> Size( Intersection( ns[c[1]], ns[c[2]] ) ) = 1 and IdGroup( ns[c[1]] )[2] = j[4] and IdGroup( ns[c[2]] )[2] = j[4] );
+                                                                                                                                                                                  ^
+Syntax warning: Unbound global variable in pdef_2.g:11
+        ess := List( FS39_SYSTEMS[i].data.ess, e -> Subgroup( S, List( e.gens, v -> PcElementByExponents( pc, v ) ) ) );
+                                                              ^
+Syntax warning: Unbound global variable in pdef_2.g:11
+        ess := List( FS39_SYSTEMS[i].data.ess, e -> Subgroup( S, List( e.gens, v -> PcElementByExponents( pc, v ) ) ) );
+                                                                                                          ^^
+Syntax warning: Unbound global variable in pdef_2.g:16
+                w := Filtered( [ 1, 2 ], k -> IsSubset( e5, ns[c[k]] ) );
+                                                            ^^
+#P S_26 system 1 pairs 81 : [ [ [ [ [ 2187, [ 9, 2 ], "Phat = P C(P)", true, "C_T(P) = Z(P)", true, "Phat", [ 27, 5 ], "|C_H(P)|", 27 ], 1 ] ], 81 ] ]
+#P S_26 system 2 pairs 81 : [ [ [ [ [ 2187, [ 9, 2 ], "Phat = P C(P)", true, "C_T(P) = Z(P)", true, "Phat", [ 27, 5 ], "|C_H(P)|", 27 ], 1 ] ], 81 ] ]
+#P S_26 system 3 pairs 81 : [ [ [ [ [ 2187, [ 9, 2 ], "Phat = P C(P)", true, "C_T(P) = Z(P)", true, "Phat", [ 27, 5 ], "|C_H(P)|", 27 ], 1 ] ], 81 ] ]
+#P S_26 system 4 pairs 81 : [ [ [ [ [ 2187, [ 9, 2 ], "Phat = P C(P)", true, "C_T(P) = Z(P)", true, "Phat", [ 27, 5 ], "|C_H(P)|", 27 ], 1 ] ], 81 ] ]
+#DONE

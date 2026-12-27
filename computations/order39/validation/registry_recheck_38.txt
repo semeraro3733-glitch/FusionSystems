@@ -1,0 +1,10 @@
+Stage 2 for seven groups of order 3^8 with the package version 1.2.1 (registry of S-classes by canonical keys),
+compared with the result lines of ../order76/validation/3_8_recheck_final (version 1.2.0):
+SmallGroup(3^8,2221): 7 systems in 3830 ms (1.2.0: 7 systems in 4982 ms); descriptions equal: yes
+SmallGroup(3^8,2225): 1 systems in 1171 ms (1.2.0: 1 systems in 1283 ms); descriptions equal: yes
+SmallGroup(3^8,2226): 3 systems in 1872 ms (1.2.0: 3 systems in 2640 ms); descriptions equal: yes
+SmallGroup(3^8,704154): 3 systems in 10342 ms (1.2.0: 3 systems in 12155 ms); descriptions equal: yes
+SmallGroup(3^8,704128): 25 systems in 53603 ms (1.2.0: 25 systems in 63521 ms); descriptions equal: yes
+SmallGroup(3^8,528472): 47 systems in 167117 ms (1.2.0: 47 systems in 211937 ms); descriptions equal: yes
+SmallGroup(3^8,528438): 17 systems in 137336 ms (1.2.0: 17 systems in 155616 ms); descriptions equal: yes
+package tests (tst/testall.g): 0 failures in 3 files

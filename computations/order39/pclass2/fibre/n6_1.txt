@@ -1,0 +1,98 @@
+# n = 6: 8 pairs (P, N): [ 5878, 6477, 6478, 9094, 9106, 9112, 9302, 9303 ]; R of order 3^3, numbers [ 1, 5 ]; 0 groups R finished before
+6;5878;2;1;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);2455
+6;5878;2;1;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);2142
+6;6477;2;1;1;reject;characteristic subgroup of order 3 in all candidates;3280
+6;6477;2;1;2;reject;characteristic subgroup of order 3 in all candidates;2770
+6;6478;2;1;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);2616
+6;6478;2;1;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);3144
+6;9094;2;1;1;reject;|S:Z(S)| <= 9;1
+6;9094;2;1;2;reject;|S:Z(S)| <= 9;1
+6;9106;2;1;1;reject;characteristic subgroup of order 3 in all candidates;9154
+6;9106;2;1;2;reject;characteristic subgroup of order 3 in all candidates;8370
+6;9112;2;1;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);2817
+6;9112;2;1;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);3394
+6;9302;2;1;1;reject;|S:Z(S)| <= 9;1
+6;9302;2;1;2;reject;|S:Z(S)| <= 9;0
+6;9303;2;1;1;reject;|S:Z(S)| <= 9;0
+6;9303;2;1;2;reject;|S:Z(S)| <= 9;1
+6;5878;2;2;1;reject;characteristic subgroup of order 6561 in all candidates (automorphisms);463
+6;5878;2;2;2;reject;characteristic subgroup of order 6561 in all candidates (automorphisms);594
+6;6477;2;2;1;reject;characteristic subgroup of order 6561 in all candidates (automorphisms);404
+6;6477;2;2;2;reject;characteristic subgroup of order 6561 in all candidates (automorphisms);322
+6;6478;2;2;1;reject;characteristic subgroup of order 6561 in all candidates (automorphisms);303
+6;6478;2;2;2;reject;characteristic subgroup of order 6561 in all candidates (automorphisms);403
+6;9094;2;2;1;reject;|S:Z(S)| <= 9;1
+6;9094;2;2;2;reject;|S:Z(S)| <= 9;1
+6;9106;2;2;1;reject;characteristic subgroup of order 6561 in all candidates (automorphisms);572
+6;9106;2;2;2;reject;characteristic subgroup of order 6561 in all candidates (automorphisms);561
+6;9112;2;2;1;reject;characteristic subgroup of order 6561 in all candidates (automorphisms);631
+6;9112;2;2;2;reject;characteristic subgroup of order 6561 in all candidates (automorphisms);647
+6;9302;2;2;1;reject;|S:Z(S)| <= 9;1
+6;9302;2;2;2;reject;|S:Z(S)| <= 9;0
+6;9303;2;2;1;reject;|S:Z(S)| <= 9;1
+6;9303;2;2;2;reject;|S:Z(S)| <= 9;1
+6;5878;3;1;1;reject;characteristic subgroup of order 6561 in all candidates (automorphisms);320
+6;5878;3;1;2;reject;characteristic subgroup of order 6561 in all candidates (automorphisms);407
+6;6477;3;1;1;reject;a single candidate essential subgroup, normal in S;707
+6;6477;3;1;2;reject;a single candidate essential subgroup, normal in S;898
+6;6478;3;1;1;reject;characteristic subgroup of order 6561 in all candidates (automorphisms);352
+6;6478;3;1;2;reject;characteristic subgroup of order 6561 in all candidates (automorphisms);315
+6;9094;3;1;1;reject;characteristic subgroup of order 6561 in all candidates (automorphisms);611
+6;9094;3;1;2;reject;characteristic subgroup of order 6561 in all candidates (automorphisms);638
+6;9106;3;1;1;reject;a single candidate essential subgroup, normal in S;795
+6;9106;3;1;2;reject;a single candidate essential subgroup, normal in S;1052
+6;9112;3;1;1;reject;characteristic subgroup of order 6561 in all candidates (automorphisms);601
+6;9112;3;1;2;reject;characteristic subgroup of order 6561 in all candidates (automorphisms);482
+6;9302;3;1;1;survive;[[6561,3,true,true,8],[2187,9,true,true,7],[2187,9,true,true,7],[2187,9,true,true,7],[2187,9,true,true,7],[2187,9,true,true,7],[2187,9,true,true,7],[2187,9,true,true,7],[2187,9,true,true,7],[2187,9,true,true,7]];1629
+6;9302;3;1;2;survive;[[6561,3,true,true,8],[2187,9,true,true,7],[2187,9,true,true,7],[2187,9,true,true,7],[2187,9,true,true,7],[2187,9,true,true,7],[2187,9,true,true,7],[2187,9,true,true,7],[2187,9,true,true,7],[2187,9,true,true,7]];1439
+6;9303;3;1;1;reject;characteristic subgroup of order 6561 in all candidates (automorphisms);982
+6;9303;3;1;2;reject;characteristic subgroup of order 6561 in all candidates (automorphisms);982
+6;5878;4;1;1;reject;characteristic subgroup of order 3 in all candidates;3063
+6;5878;4;1;2;reject;characteristic subgroup of order 3 in all candidates;3129
+6;6477;4;1;1;reject;characteristic subgroup of order 3 in all candidates;2879
+6;6477;4;1;2;reject;characteristic subgroup of order 3 in all candidates;3577
+6;6478;4;1;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);3435
+6;6478;4;1;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);2506
+6;9094;4;1;1;reject;characteristic subgroup of order 3 in all candidates;3460
+6;9094;4;1;2;reject;characteristic subgroup of order 3 in all candidates;2396
+6;9106;4;1;1;reject;characteristic subgroup of order 3 in all candidates;3947
+6;9106;4;1;2;reject;characteristic subgroup of order 3 in all candidates;2730
+6;9112;4;1;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);2615
+6;9112;4;1;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);2432
+6;9302;4;1;1;survive;[[6561,3,false,true,7],[2187,9,true,true,7],[2187,9,true,true,7],[2187,9,true,true,7]];3353
+6;9302;4;1;2;survive;[[6561,3,false,true,7],[2187,9,true,true,7],[2187,9,true,true,7],[2187,9,true,true,7]];3614
+6;9303;4;1;1;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);3277
+6;9303;4;1;2;reject;characteristic subgroup of order 2187 in all candidates (automorphisms);3574
+6;5878;4;2;1;reject;characteristic subgroup of order 6561 in all candidates (automorphisms);349
+6;5878;4;2;2;reject;characteristic subgroup of order 6561 in all candidates (automorphisms);524
+6;6477;4;2;1;reject;characteristic subgroup of order 6561 in all candidates (automorphisms);859
+6;6477;4;2;2;reject;characteristic subgroup of order 6561 in all candidates (automorphisms);868
+6;6478;4;2;1;reject;characteristic subgroup of order 6561 in all candidates (automorphisms);317
+6;6478;4;2;2;reject;characteristic subgroup of order 6561 in all candidates (automorphisms);416
+6;9094;4;2;1;reject;characteristic subgroup of order 6561 in all candidates (automorphisms);545
+6;9094;4;2;2;reject;characteristic subgroup of order 6561 in all candidates (automorphisms);635
+6;9106;4;2;1;reject;characteristic subgroup of order 6561 in all candidates (automorphisms);988
+6;9106;4;2;2;reject;characteristic subgroup of order 6561 in all candidates (automorphisms);1012
+6;9112;4;2;1;reject;characteristic subgroup of order 6561 in all candidates (automorphisms);652
+6;9112;4;2;2;reject;characteristic subgroup of order 6561 in all candidates (automorphisms);567
+6;9302;4;2;1;reject;characteristic subgroup of order 6561 in all candidates (automorphisms);1127
+6;9302;4;2;2;reject;characteristic subgroup of order 6561 in all candidates (automorphisms);964
+6;9303;4;2;1;reject;characteristic subgroup of order 6561 in all candidates (automorphisms);915
+6;9303;4;2;2;reject;characteristic subgroup of order 6561 in all candidates (automorphisms);831
+6;5878;5;1;1;reject;characteristic subgroup of order 6561 in all candidates (automorphisms);606
+6;5878;5;1;2;reject;characteristic subgroup of order 6561 in all candidates (automorphisms);619
+6;6477;5;1;1;reject;a single candidate essential subgroup, normal in S;1045
+6;6477;5;1;2;reject;a single candidate essential subgroup, normal in S;738
+6;6478;5;1;1;reject;characteristic subgroup of order 6561 in all candidates (automorphisms);568
+6;6478;5;1;2;reject;characteristic subgroup of order 6561 in all candidates (automorphisms);513
+6;9094;5;1;1;reject;|S:Z(S)| <= 9;1
+6;9094;5;1;2;reject;|S:Z(S)| <= 9;1
+6;9106;5;1;1;survive;[[6561,3,true,true,8],[2187,9,true,true,7],[2187,9,true,true,7],[2187,9,true,true,7],[2187,9,true,true,7],[2187,9,true,true,7],[2187,9,true,true,7],[2187,9,true,true,7],[2187,9,true,true,7],[2187,9,true,true,7]];1534
+6;9106;5;1;2;survive;[[6561,3,true,true,8],[2187,9,true,true,7],[2187,9,true,true,7],[2187,9,true,true,7],[2187,9,true,true,7],[2187,9,true,true,7],[2187,9,true,true,7],[2187,9,true,true,7],[2187,9,true,true,7],[2187,9,true,true,7]];1467
+6;9112;5;1;1;reject;characteristic subgroup of order 6561 in all candidates (automorphisms);964
+6;9112;5;1;2;reject;characteristic subgroup of order 6561 in all candidates (automorphisms);851
+6;9302;5;1;1;reject;|S:Z(S)| <= 9;2
+6;9302;5;1;2;reject;|S:Z(S)| <= 9;1
+6;9303;5;1;1;reject;|S:Z(S)| <= 9;1
+6;9303;5;1;2;reject;|S:Z(S)| <= 9;1
+# done: 96 fibre products, 6 survive Stage 1a

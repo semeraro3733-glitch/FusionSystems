@@ -1,0 +1,91 @@
+The facts used in Propositions 16F to 16I of THEORY.md, for the last 11 indecomposable groups of order 5^8.
+Commands (in ../scripts):  gap -q -b -o 3g -l ";../../../gap" -c 'PARTS := [ "F" ];' check_open58.g < /dev/null    and in the same way "G", "H", "I"; the four outputs follow one another.
+
+# 7.22389.0100100000: sets of classes left by (N1)-(N7): [ [ 1, 3 ], [ 3 ] ]; all rules: Aut(S) does not contain the torus of a candidate (N8)
+#   ok: the sets are {3} and {1,3}
+#   ok: E_3 has natural type, order 5^4, N_S(E_3) lies in E_2 only, and E_2 is excluded by (N2)
+#   ok: there is no torus for E_3 in Aut(S)
+#   ok: Z(S) has order 5 and is the intersection of Z(E) and Phi(E) for E = E_1, E_2
+# 7.22389.0100100100: sets of classes left by (N1)-(N7): [ [ 1, 3 ], [ 3 ] ]; all rules: Aut(S) does not contain the torus of a candidate (N8)
+#   ok: the sets are {3} and {1,3}
+#   ok: E_3 has natural type, order 5^4, N_S(E_3) lies in E_2 only, and E_2 is excluded by (N2)
+#   ok: there is no torus for E_3 in Aut(S)
+#   ok: Z(S) has order 5 and is the intersection of Z(E) and Phi(E) for E = E_1, E_2
+# 7.22389.0100100200: sets of classes left by (N1)-(N7): [ [ 1, 3 ], [ 3 ] ]; all rules: Aut(S) does not contain the torus of a candidate (N8)
+#   ok: the sets are {3} and {1,3}
+#   ok: E_3 has natural type, order 5^4, N_S(E_3) lies in E_2 only, and E_2 is excluded by (N2)
+#   ok: there is no torus for E_3 in Aut(S)
+#   ok: Z(S) has order 5 and is the intersection of Z(E) and Phi(E) for E = E_1, E_2
+# 7.22389.0100100300: sets of classes left by (N1)-(N7): [ [ 1, 3 ], [ 3 ] ]; all rules: Aut(S) does not contain the torus of a candidate (N8)
+#   ok: the sets are {3} and {1,3}
+#   ok: E_3 has natural type, order 5^4, N_S(E_3) lies in E_2 only, and E_2 is excluded by (N2)
+#   ok: there is no torus for E_3 in Aut(S)
+#   ok: Z(S) has order 5 and is the intersection of Z(E) and Phi(E) for E = E_1, E_2
+# 7.22389.0100100400: sets of classes left by (N1)-(N7): [ [ 1, 3 ], [ 3 ] ]; all rules: Aut(S) does not contain the torus of a candidate (N8)
+#   ok: the sets are {3} and {1,3}
+#   ok: E_3 has natural type, order 5^4, N_S(E_3) lies in E_2 only, and E_2 is excluded by (N2)
+#   ok: there is no torus for E_3 in Aut(S)
+#   ok: Z(S) has order 5 and is the intersection of Z(E) and Phi(E) for E = E_1, E_2
+RESULT parts [ "F" ]: checks 20, failures 0; time 39353 ms
+
+# 7.22389.1000000000: sets of classes left by (N1)-(N7): [ [ 1, 3 ] ]; all rules: Aut(Q) does not contain the torus of a candidate (N9)
+#   ok: Q = E_1 has order 5^7 and is characteristic in S
+#   ok: E is elementary abelian of order 5^5 and natural type, N_S(E) has order 5^6 and lies in Q
+#   ok: |Z(Q)| = 5^4, Z(Q) <= E, Q/Z(Q) is not abelian of order 5^3, |[Z_2(Q),Q]| = 5^2
+#   ok: the other candidates of order at least 5^6 (class 2 of the first group)
+#   ok: class 2: Aut(E) has composition factors of dimension 1, 1, 1, 2 on E/Phi(E), and T has the blocks 4 and 1
+# 7.22394.100000000: sets of classes left by (N1)-(N7): [ [ 1, 2 ] ]; all rules: Aut(Q) does not contain the torus of a candidate (N9)
+#   ok: Q = E_1 has order 5^7 and is characteristic in S
+#   ok: E is elementary abelian of order 5^5 and natural type, N_S(E) has order 5^6 and lies in Q
+#   ok: |Z(Q)| = 5^4, Z(Q) <= E, Q/Z(Q) is not abelian of order 5^3, |[Z_2(Q),Q]| = 5^2
+#   ok: the other candidates of order at least 5^6 (class 2 of the first group)
+# 7.22423.1000000000: sets of classes left by (N1)-(N7): [ [ 1, 2 ] ]; all rules: Aut(Q) does not contain the torus of a candidate (N9)
+#   ok: Q = E_1 has order 5^7 and is characteristic in S
+#   ok: E is elementary abelian of order 5^5 and natural type, N_S(E) has order 5^6 and lies in Q
+#   ok: |Z(Q)| = 5^4, Z(Q) <= E, Q/Z(Q) is not abelian of order 5^3, |[Z_2(Q),Q]| = 5^2
+#   ok: the other candidates of order at least 5^6 (class 2 of the first group)
+RESULT parts [ "G" ]: checks 13, failures 0; time 65992 ms
+
+# 7.13414.010020000: sets of classes left by (N1)-(N7): [ [ 1, 2 ], [ 1, 2, 3 ], [ 1, 2, 3, 4 ], [ 1, 2, 3, 4, 5 ], [ 1, 2, 3, 4, 5, 6 ], [ 1, 2, 3, 4, 5, 6, 7 ], [ 1, 2, 3, 4, 5, 6, 7, 8 ], [ 1, 2, 3, 4, 5, 6, 8 ], [ 1, 2, 3, 4, 5, 7 ], [ 1, 2, 3, 4, 5, 7, 8 ], [ 1, 2, 3, 4, 5, 8 ], [ 1, 2, 3, 4, 6 ], [ 1, 2, 3, 4, 6, 7 ], [ 1, 2, 3, 4, 6, 7, 8 ], [ 1, 2, 3, 4, 6, 8 ], [ 1, 2, 3, 4, 7 ], [ 1, 2, 3, 4, 7, 8 ], [ 1, 2, 3, 4, 8 ], [ 1, 2, 3, 5 ], [ 1, 2, 3, 5, 6 ], [ 1, 2, 3, 5, 6, 7 ], [ 1, 2, 3, 5, 6, 7, 8 ], [ 1, 2, 3, 5, 6, 8 ], [ 1, 2, 3, 5, 7 ], [ 1, 2, 3, 5, 7, 8 ], [ 1, 2, 3, 5, 8 ], [ 1, 2, 3, 6 ], [ 1, 2, 3, 6, 7 ], [ 1, 2, 3, 6, 7, 8 ], [ 1, 2, 3, 6, 8 ], [ 1, 2, 3, 7 ], [ 1, 2, 3, 7, 8 ], [ 1, 2, 3, 8 ], [ 1, 2, 4 ], [ 1, 2, 4, 5 ], [ 1, 2, 4, 5, 6 ], [ 1, 2, 4, 5, 6, 7 ], [ 1, 2, 4, 5, 6, 7, 8 ], [ 1, 2, 4, 5, 6, 8 ], [ 1, 2, 4, 5, 7 ], [ 1, 2, 4, 5, 7, 8 ], [ 1, 2, 4, 5, 8 ], [ 1, 2, 4, 6 ], [ 1, 2, 4, 6, 7 ], [ 1, 2, 4, 6, 7, 8 ], [ 1, 2, 4, 6, 8 ], [ 1, 2, 4, 7 ], [ 1, 2, 4, 7, 8 ], [ 1, 2, 4, 8 ], [ 1, 2, 5 ], [ 1, 2, 5, 6 ], [ 1, 2, 5, 6, 7 ], [ 1, 2, 5, 6, 7, 8 ], [ 1, 2, 5, 6, 8 ], [ 1, 2, 5, 7 ], [ 1, 2, 5, 7, 8 ], [ 1, 2, 5, 8 ], [ 1, 2, 6 ], [ 1, 2, 6, 7 ], [ 1, 2, 6, 7, 8 ], [ 1, 2, 6, 8 ], [ 1, 2, 7 ], [ 1, 2, 7, 8 ], [ 1, 2, 8 ], [ 1, 3 ], [ 1, 3, 4 ], [ 1, 3, 4, 5 ], [ 1, 3, 4, 5, 6 ], [ 1, 3, 4, 5, 6, 7 ], [ 1, 3, 4, 5, 6, 7, 8 ], [ 1, 3, 4, 5, 6, 8 ], [ 1, 3, 4, 5, 7 ], [ 1, 3, 4, 5, 7, 8 ], [ 1, 3, 4, 5, 8 ], [ 1, 3, 4, 6 ], [ 1, 3, 4, 6, 7 ], [ 1, 3, 4, 6, 7, 8 ], [ 1, 3, 4, 6, 8 ], [ 1, 3, 4, 7 ], [ 1, 3, 4, 7, 8 ], [ 1, 3, 4, 8 ], [ 1, 3, 5 ], [ 1, 3, 5, 6 ], [ 1, 3, 5, 6, 7 ], [ 1, 3, 5, 6, 7, 8 ], [ 1, 3, 5, 6, 8 ], [ 1, 3, 5, 7 ], [ 1, 3, 5, 7, 8 ], [ 1, 3, 5, 8 ], [ 1, 3, 6 ], [ 1, 3, 6, 7 ], [ 1, 3, 6, 7, 8 ], [ 1, 3, 6, 8 ], [ 1, 3, 7 ], [ 1, 3, 7, 8 ], [ 1, 3, 8 ], [ 1, 4 ], [ 1, 4, 5 ], [ 1, 4, 5, 6 ], [ 1, 4, 5, 6, 7 ], [ 1, 4, 5, 6, 7, 8 ], [ 1, 4, 5, 6, 8 ], [ 1, 4, 5, 7 ], [ 1, 4, 5, 7, 8 ], [ 1, 4, 5, 8 ], [ 1, 4, 6 ], [ 1, 4, 6, 7 ], [ 1, 4, 6, 7, 8 ], [ 1, 4, 6, 8 ], [ 1, 4, 7 ], [ 1, 4, 7, 8 ], [ 1, 4, 8 ], [ 1, 5 ], [ 1, 5, 6 ], [ 1, 5, 6, 7 ], [ 1, 5, 6, 7, 8 ], [ 1, 5, 6, 8 ], [ 1, 5, 7 ], [ 1, 5, 7, 8 ], [ 1, 5, 8 ], [ 1, 6 ], [ 1, 6, 7 ], [ 1, 6, 7, 8 ], [ 1, 6, 8 ], [ 1, 7 ], [ 1, 7, 8 ], [ 1, 8 ], [ 2, 3 ], [ 2, 3, 4 ], [ 2, 3, 4, 5 ], [ 2, 3, 4, 5, 6 ], [ 2, 3, 4, 5, 6, 7 ], [ 2, 3, 4, 5, 6, 7, 8 ], [ 2, 3, 4, 5, 6, 8 ], [ 2, 3, 4, 5, 7 ], [ 2, 3, 4, 5, 7, 8 ], [ 2, 3, 4, 5, 8 ], [ 2, 3, 4, 6 ], [ 2, 3, 4, 6, 7 ], [ 2, 3, 4, 6, 7, 8 ], [ 2, 3, 4, 6, 8 ], [ 2, 3, 4, 7 ], [ 2, 3, 4, 7, 8 ], [ 2, 3, 4, 8 ], [ 2, 3, 5 ], [ 2, 3, 5, 6 ], [ 2, 3, 5, 6, 7 ], [ 2, 3, 5, 6, 7, 8 ], [ 2, 3, 5, 6, 8 ], [ 2, 3, 5, 7 ], [ 2, 3, 5, 7, 8 ], [ 2, 3, 5, 8 ], [ 2, 3, 6 ], [ 2, 3, 6, 7 ], [ 2, 3, 6, 7, 8 ], [ 2, 3, 6, 8 ], [ 2, 3, 7 ], [ 2, 3, 7, 8 ], [ 2, 3, 8 ], [ 2, 4 ], [ 2, 4, 5 ], [ 2, 4, 5, 6 ], [ 2, 4, 5, 6, 7 ], [ 2, 4, 5, 6, 7, 8 ], [ 2, 4, 5, 6, 8 ], [ 2, 4, 5, 7 ], [ 2, 4, 5, 7, 8 ], [ 2, 4, 5, 8 ], [ 2, 4, 6 ], [ 2, 4, 6, 7 ], [ 2, 4, 6, 7, 8 ], [ 2, 4, 6, 8 ], [ 2, 4, 7 ], [ 2, 4, 7, 8 ], [ 2, 4, 8 ], [ 2, 5 ], [ 2, 5, 6 ], [ 2, 5, 6, 7 ], [ 2, 5, 6, 7, 8 ], [ 2, 5, 6, 8 ], [ 2, 5, 7 ], [ 2, 5, 7, 8 ], [ 2, 5, 8 ], [ 2, 6 ], [ 2, 6, 7 ], [ 2, 6, 7, 8 ], [ 2, 6, 8 ], [ 2, 7 ], [ 2, 7, 8 ], [ 2, 8 ], [ 3, 4 ], [ 3, 4, 5 ], [ 3, 4, 5, 6 ], [ 3, 4, 5, 6, 7 ], [ 3, 4, 5, 6, 7, 8 ], [ 3, 4, 5, 6, 8 ], [ 3, 4, 5, 7 ], [ 3, 4, 5, 7, 8 ], [ 3, 4, 5, 8 ], [ 3, 4, 6 ], [ 3, 4, 6, 7 ], [ 3, 4, 6, 7, 8 ], [ 3, 4, 6, 8 ], [ 3, 4, 7 ], [ 3, 4, 7, 8 ], [ 3, 4, 8 ], [ 3, 5 ], [ 3, 5, 6 ], [ 3, 5, 6, 7 ], [ 3, 5, 6, 7, 8 ], [ 3, 5, 6, 8 ], [ 3, 5, 7 ], [ 3, 5, 7, 8 ], [ 3, 5, 8 ], [ 3, 6 ], [ 3, 6, 7 ], [ 3, 6, 7, 8 ], [ 3, 6, 8 ], [ 3, 7 ], [ 3, 7, 8 ], [ 3, 8 ] ]; all rules: fail
+#   ok: classes 1-3: order 5^7; classes 4-8: extraspecial of order 5^5 with |T| = 25
+#   ok: classes 4-8: no candidate contains a conjugate of N_S(E)
+#   ok: class 4: all elements of T have two blocks of size 2 with the same fixed vectors, and there is no torus in Aut(S)
+#   ok: class 5: all elements of T have two blocks of size 2 with the same fixed vectors, and there is no torus in Aut(S)
+#   ok: class 6: all elements of T have two blocks of size 2 with the same fixed vectors, and there is no torus in Aut(S)
+#   ok: class 7: all elements of T have two blocks of size 2 with the same fixed vectors, and there is no torus in Aut(S)
+#   ok: class 8: all elements of T have two blocks of size 2 with the same fixed vectors, and there is no torus in Aut(S)
+#   ok: N is elementary abelian of order 5^6, C_S(N) = N, N is characteristic in S
+#   ok: S has rank 3, E_i/Phi(E_i) has rank 3, Aut(E_i) has composition factors of dimension 1 and 2 on it, T has the blocks 2 and 1
+#   ok: for the 3 pairs of an involution z (up to conjugacy) and a group E_i as in the proof: [E_i,z]Phi(E_i) = N
+# 7.13414.200010000: sets of classes left by (N1)-(N7): [ [ 1, 2 ], [ 1, 2, 3 ], [ 1, 2, 3, 4 ], [ 1, 2, 3, 4, 5 ], [ 1, 2, 3, 4, 5, 6 ], [ 1, 2, 3, 4, 5, 6, 7 ], [ 1, 2, 3, 4, 5, 6, 7, 8 ], [ 1, 2, 3, 4, 5, 6, 8 ], [ 1, 2, 3, 4, 5, 7 ], [ 1, 2, 3, 4, 5, 7, 8 ], [ 1, 2, 3, 4, 5, 8 ], [ 1, 2, 3, 4, 6 ], [ 1, 2, 3, 4, 6, 7 ], [ 1, 2, 3, 4, 6, 7, 8 ], [ 1, 2, 3, 4, 6, 8 ], [ 1, 2, 3, 4, 7 ], [ 1, 2, 3, 4, 7, 8 ], [ 1, 2, 3, 4, 8 ], [ 1, 2, 3, 5 ], [ 1, 2, 3, 5, 6 ], [ 1, 2, 3, 5, 6, 7 ], [ 1, 2, 3, 5, 6, 7, 8 ], [ 1, 2, 3, 5, 6, 8 ], [ 1, 2, 3, 5, 7 ], [ 1, 2, 3, 5, 7, 8 ], [ 1, 2, 3, 5, 8 ], [ 1, 2, 3, 6 ], [ 1, 2, 3, 6, 7 ], [ 1, 2, 3, 6, 7, 8 ], [ 1, 2, 3, 6, 8 ], [ 1, 2, 3, 7 ], [ 1, 2, 3, 7, 8 ], [ 1, 2, 3, 8 ], [ 1, 2, 4 ], [ 1, 2, 4, 5 ], [ 1, 2, 4, 5, 6 ], [ 1, 2, 4, 5, 6, 7 ], [ 1, 2, 4, 5, 6, 7, 8 ], [ 1, 2, 4, 5, 6, 8 ], [ 1, 2, 4, 5, 7 ], [ 1, 2, 4, 5, 7, 8 ], [ 1, 2, 4, 5, 8 ], [ 1, 2, 4, 6 ], [ 1, 2, 4, 6, 7 ], [ 1, 2, 4, 6, 7, 8 ], [ 1, 2, 4, 6, 8 ], [ 1, 2, 4, 7 ], [ 1, 2, 4, 7, 8 ], [ 1, 2, 4, 8 ], [ 1, 2, 5 ], [ 1, 2, 5, 6 ], [ 1, 2, 5, 6, 7 ], [ 1, 2, 5, 6, 7, 8 ], [ 1, 2, 5, 6, 8 ], [ 1, 2, 5, 7 ], [ 1, 2, 5, 7, 8 ], [ 1, 2, 5, 8 ], [ 1, 2, 6 ], [ 1, 2, 6, 7 ], [ 1, 2, 6, 7, 8 ], [ 1, 2, 6, 8 ], [ 1, 2, 7 ], [ 1, 2, 7, 8 ], [ 1, 2, 8 ], [ 1, 3 ], [ 1, 3, 4 ], [ 1, 3, 4, 5 ], [ 1, 3, 4, 5, 6 ], [ 1, 3, 4, 5, 6, 7 ], [ 1, 3, 4, 5, 6, 7, 8 ], [ 1, 3, 4, 5, 6, 8 ], [ 1, 3, 4, 5, 7 ], [ 1, 3, 4, 5, 7, 8 ], [ 1, 3, 4, 5, 8 ], [ 1, 3, 4, 6 ], [ 1, 3, 4, 6, 7 ], [ 1, 3, 4, 6, 7, 8 ], [ 1, 3, 4, 6, 8 ], [ 1, 3, 4, 7 ], [ 1, 3, 4, 7, 8 ], [ 1, 3, 4, 8 ], [ 1, 3, 5 ], [ 1, 3, 5, 6 ], [ 1, 3, 5, 6, 7 ], [ 1, 3, 5, 6, 7, 8 ], [ 1, 3, 5, 6, 8 ], [ 1, 3, 5, 7 ], [ 1, 3, 5, 7, 8 ], [ 1, 3, 5, 8 ], [ 1, 3, 6 ], [ 1, 3, 6, 7 ], [ 1, 3, 6, 7, 8 ], [ 1, 3, 6, 8 ], [ 1, 3, 7 ], [ 1, 3, 7, 8 ], [ 1, 3, 8 ], [ 1, 4 ], [ 1, 4, 5 ], [ 1, 4, 5, 6 ], [ 1, 4, 5, 6, 7 ], [ 1, 4, 5, 6, 7, 8 ], [ 1, 4, 5, 6, 8 ], [ 1, 4, 5, 7 ], [ 1, 4, 5, 7, 8 ], [ 1, 4, 5, 8 ], [ 1, 4, 6 ], [ 1, 4, 6, 7 ], [ 1, 4, 6, 7, 8 ], [ 1, 4, 6, 8 ], [ 1, 4, 7 ], [ 1, 4, 7, 8 ], [ 1, 4, 8 ], [ 1, 5 ], [ 1, 5, 6 ], [ 1, 5, 6, 7 ], [ 1, 5, 6, 7, 8 ], [ 1, 5, 6, 8 ], [ 1, 5, 7 ], [ 1, 5, 7, 8 ], [ 1, 5, 8 ], [ 1, 6 ], [ 1, 6, 7 ], [ 1, 6, 7, 8 ], [ 1, 6, 8 ], [ 1, 7 ], [ 1, 7, 8 ], [ 1, 8 ], [ 2, 3 ], [ 2, 3, 4 ], [ 2, 3, 4, 5 ], [ 2, 3, 4, 5, 6 ], [ 2, 3, 4, 5, 6, 7 ], [ 2, 3, 4, 5, 6, 7, 8 ], [ 2, 3, 4, 5, 6, 8 ], [ 2, 3, 4, 5, 7 ], [ 2, 3, 4, 5, 7, 8 ], [ 2, 3, 4, 5, 8 ], [ 2, 3, 4, 6 ], [ 2, 3, 4, 6, 7 ], [ 2, 3, 4, 6, 7, 8 ], [ 2, 3, 4, 6, 8 ], [ 2, 3, 4, 7 ], [ 2, 3, 4, 7, 8 ], [ 2, 3, 4, 8 ], [ 2, 3, 5 ], [ 2, 3, 5, 6 ], [ 2, 3, 5, 6, 7 ], [ 2, 3, 5, 6, 7, 8 ], [ 2, 3, 5, 6, 8 ], [ 2, 3, 5, 7 ], [ 2, 3, 5, 7, 8 ], [ 2, 3, 5, 8 ], [ 2, 3, 6 ], [ 2, 3, 6, 7 ], [ 2, 3, 6, 7, 8 ], [ 2, 3, 6, 8 ], [ 2, 3, 7 ], [ 2, 3, 7, 8 ], [ 2, 3, 8 ], [ 2, 4 ], [ 2, 4, 5 ], [ 2, 4, 5, 6 ], [ 2, 4, 5, 6, 7 ], [ 2, 4, 5, 6, 7, 8 ], [ 2, 4, 5, 6, 8 ], [ 2, 4, 5, 7 ], [ 2, 4, 5, 7, 8 ], [ 2, 4, 5, 8 ], [ 2, 4, 6 ], [ 2, 4, 6, 7 ], [ 2, 4, 6, 7, 8 ], [ 2, 4, 6, 8 ], [ 2, 4, 7 ], [ 2, 4, 7, 8 ], [ 2, 4, 8 ], [ 2, 5 ], [ 2, 5, 6 ], [ 2, 5, 6, 7 ], [ 2, 5, 6, 7, 8 ], [ 2, 5, 6, 8 ], [ 2, 5, 7 ], [ 2, 5, 7, 8 ], [ 2, 5, 8 ], [ 2, 6 ], [ 2, 6, 7 ], [ 2, 6, 7, 8 ], [ 2, 6, 8 ], [ 2, 7 ], [ 2, 7, 8 ], [ 2, 8 ], [ 3, 4 ], [ 3, 4, 5 ], [ 3, 4, 5, 6 ], [ 3, 4, 5, 6, 7 ], [ 3, 4, 5, 6, 7, 8 ], [ 3, 4, 5, 6, 8 ], [ 3, 4, 5, 7 ], [ 3, 4, 5, 7, 8 ], [ 3, 4, 5, 8 ], [ 3, 4, 6 ], [ 3, 4, 6, 7 ], [ 3, 4, 6, 7, 8 ], [ 3, 4, 6, 8 ], [ 3, 4, 7 ], [ 3, 4, 7, 8 ], [ 3, 4, 8 ], [ 3, 5 ], [ 3, 5, 6 ], [ 3, 5, 6, 7 ], [ 3, 5, 6, 7, 8 ], [ 3, 5, 6, 8 ], [ 3, 5, 7 ], [ 3, 5, 7, 8 ], [ 3, 5, 8 ], [ 3, 6 ], [ 3, 6, 7 ], [ 3, 6, 7, 8 ], [ 3, 6, 8 ], [ 3, 7 ], [ 3, 7, 8 ], [ 3, 8 ] ]; all rules: fail
+#   ok: classes 1-3: order 5^7; classes 4-8: extraspecial of order 5^5 with |T| = 25
+#   ok: classes 4-8: no candidate contains a conjugate of N_S(E)
+#   ok: class 4: all elements of T have two blocks of size 2 with the same fixed vectors, and there is no torus in Aut(S)
+#   ok: class 5: all elements of T have two blocks of size 2 with the same fixed vectors, and there is no torus in Aut(S)
+#   ok: class 6: all elements of T have two blocks of size 2 with the same fixed vectors, and there is no torus in Aut(S)
+#   ok: class 7: all elements of T have two blocks of size 2 with the same fixed vectors, and there is no torus in Aut(S)
+#   ok: class 8: all elements of T have two blocks of size 2 with the same fixed vectors, and there is no torus in Aut(S)
+#   ok: N is elementary abelian of order 5^6, C_S(N) = N, N is characteristic in S
+#   ok: S has rank 3, E_i/Phi(E_i) has rank 3, Aut(E_i) has composition factors of dimension 1 and 2 on it, T has the blocks 2 and 1
+#   ok: for the 3 pairs of an involution z (up to conjugacy) and a group E_i as in the proof: [E_i,z]Phi(E_i) = N
+RESULT parts [ "H" ]: checks 20, failures 0; time 22596 ms
+
+# 7.4145.031200000: sets of classes left by (N1)-(N7): [ [ 1, 2 ] ]; all rules: fail
+#   ok: the only set is {1,2}, and E_1, E_2 have order 5^7
+#   ok: the generators of U are in Sp_4(5)
+#   ok: |V.U| = 5^8
+#   ok: both groups V O_5(P_i) have order 5^7 and are normal
+#   ok: Aut(S) has the order 2^6 5^11, and its Hall 5'-subgroups are isomorphic to C_4^3
+#   ok: H has three eigenvectors on S/Phi(S), with different weights
+#   ok: the three eigenelements generate S
+#   ok: the three eigenelements of the torus generate V.U
+#   maps of the generators that extend to homomorphisms: 64
+#   ok: S is isomorphic to V.U
+#   ok: E_1 = V O_5(P_1) for the stabilizer P_1 of an isotropic plane, E_2 = V O_5(P_2) for the stabilizer P_2 of a point Syntax warning: Unbound global variable in check_open58.g:69 M := GModuleByMats( ms, F ); cs := MTX.CompositionFactors( M ); M := Group( List( [ 1 .. Length( ms ) ], j -> DirectProductOfMatrices( List( cs, c -> c.generators[j] ) ) ) ); D := DerivedSubgroup( M ); D := DerivedSubgroup( D ); ^^
+#   E_1: |Aut(E)| = [ [ 2, 7 ], [ 3, 1 ], [ 5, 15 ] ], composition factors of E/Phi(E) [ 3, 2 ], |Aut(E)/O_5(Aut(E))| = 1920
+#   ok: O^{5'}( Aut(E_1)/O_5(Aut(E_1)) ) is SL_2(5)
+#   E_2: |Aut(E)| = [ [ 2, 7 ], [ 3, 1 ], [ 5, 13 ] ], composition factors of E/Phi(E) [ 1, 2 ], |Aut(E)/O_5(Aut(E))| = 1920
+#   ok: O^{5'}( Aut(E_2)/O_5(Aut(E_2)) ) is SL_2(5)
+RESULT parts [ "I" ]: checks 12, failures 0; time 15501 ms
+
+In all: 65 checks, 0 failures.

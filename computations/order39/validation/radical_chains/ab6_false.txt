@@ -1,0 +1,61 @@
+q9302.1;1;reject;characteristic subgroup of order 9 in all candidates;4914
+q9302.2;2;reject;no candidate essential subgroup;6123
+q9302.3;3;reject;no candidate essential subgroup;6563
+q9302.4;4;reject;no candidate essential subgroup;6277
+q9302.5;5;reject;characteristic subgroup of order 9 in all candidates;5897
+q9302.6;6;reject;no candidate essential subgroup;5535
+q9302.7;7;reject;characteristic subgroup of order 9 in all candidates;4709
+q9302.8;8;reject;no candidate essential subgroup;6185
+q9302.9;9;reject;no candidate essential subgroup;5874
+q9302.10;10;reject;no candidate essential subgroup;4923
+q9302.11;11;reject;no candidate essential subgroup;4945
+q9302.12;12;reject;no candidate essential subgroup;5824
+q9302.13;13;reject;characteristic subgroup of order 9 in all candidates;4602
+q9302.14;14;reject;no candidate essential subgroup;5867
+q9302.15;15;reject;no candidate essential subgroup;6124
+q9302.16;16;reject;no candidate essential subgroup;5032
+q9302.17;17;reject;characteristic subgroup of order 9 in all candidates;5933
+q9302.18;18;reject;no candidate essential subgroup;5809
+q9302.19;19;reject;characteristic subgroup of order 9 in all candidates;4915
+q9302.20;20;reject;no candidate essential subgroup;6650
+r6c3.p36.1;1;reject;characteristic subgroup of order 6561 in all candidates (automorphisms);5834
+r6c3.p36.2;2;reject;characteristic subgroup of order 3 in all candidates (automorphisms);8095
+r6c3.p36.3;3;reject;characteristic subgroup of order 9 in all candidates;4282
+r6c3.p36.4;4;reject;characteristic subgroup of order 9 in all candidates;4312
+r6c3.p36.5;5;reject;no candidate essential subgroup;3056
+r6c3.p36.6;6;reject;no candidate essential subgroup;2776
+r6c3.p36.7;7;reject;no candidate essential subgroup;4846
+r6c3.p36.8;8;reject;no candidate essential subgroup;4127
+r6c3.p36.9;9;reject;no candidate essential subgroup;2504
+r6c3.p36.10;10;reject;no candidate essential subgroup;3025
+r6c3.p36.11;11;reject;characteristic subgroup of order 9 in all candidates;4923
+r6c3.p36.12;12;reject;characteristic subgroup of order 3 in all candidates (automorphisms);5912
+r6c3.p36.13;13;reject;no candidate essential subgroup;3261
+r6c3.p36.14;14;reject;no candidate essential subgroup;3038
+r6c3.p36.15;15;reject;no candidate essential subgroup;2951
+r6c3.p36.16;16;reject;no candidate essential subgroup;3279
+r6c3.p36.17;17;survive;[ 9, 3, 6, 9, 27, 27 ];[2187,9,3^2,false,false,6,5569928873533440][729,27,3^3,true,true,6,84129611558952960][729,27,3^3,true,true,6,84129611558952960][729,27,3^3,true,true,6,84129611558952960][729,27,3^3,true,true,6,84129611558952960];4534
+r6c3.p36.18;18;survive;[ 9, 3, 6, 9, 27, 27 ];[2187,9,3^2,false,false,6,5569928873533440][729,27,3^3,true,true,6,84129611558952960][729,27,3^3,true,true,6,84129611558952960][729,27,3^3,true,true,6,84129611558952960][729,27,3^3,true,true,6,84129611558952960];4735
+r6c3.p36.19;19;reject;no candidate essential subgroup;2956
+r6c3.p36.20;20;reject;no candidate essential subgroup;3487
+r6c3.p46.1;1;reject;characteristic subgroup of order 6561 in all candidates (automorphisms);5874
+r6c3.p46.2;2;reject;characteristic subgroup of order 9 in all candidates;5034
+r6c3.p46.3;3;reject;characteristic subgroup of order 9 in all candidates;4912
+r6c3.p46.4;4;reject;no candidate essential subgroup;5196
+r6c3.p46.5;5;reject;no candidate essential subgroup;2593
+r6c3.p46.6;6;reject;no candidate essential subgroup;3180
+r6c3.p46.7;7;reject;no candidate essential subgroup;3073
+r6c3.p46.8;8;reject;no candidate essential subgroup;3641
+r6c3.p46.9;9;reject;no candidate essential subgroup;3661
+r6c3.p46.10;10;reject;no candidate essential subgroup;2680
+r6c3.p46.11;11;reject;no candidate essential subgroup;4583
+r6c3.p46.12;12;reject;no candidate essential subgroup;2809
+r6c3.p46.13;13;reject;no candidate essential subgroup;3733
+r6c3.p46.14;14;reject;characteristic subgroup of order 9 in all candidates;4984
+r6c3.p46.15;15;reject;no candidate essential subgroup;3129
+r6c3.p46.16;16;reject;no candidate essential subgroup;3342
+r6c3.p46.17;17;reject;no candidate essential subgroup;3932
+r6c3.p46.18;18;survive;[ 9, 3, 6, 9, 27, 27 ];[6561,3,C3,false,false,6,162679413013056][729,27,3^3,true,true,6,84129611558952960][729,27,3^3,true,true,6,84129611558952960][729,27,3^3,true,true,6,84129611558952960];5237
+r6c3.p46.19;19;survive;[ 9, 3, 6, 9, 27, 27 ];[6561,3,C3,false,false,6,54226471004352][729,27,3^3,true,true,6,84129611558952960][729,27,3^3,true,true,6,84129611558952960][729,27,3^3,true,true,6,84129611558952960];5610
+r6c3.p46.20;20;reject;characteristic subgroup of order 9 in all candidates;5347
+# FS39_RC_Counts rec( budget := 0, calls := 0, rejected1 := 0, rejected2 := 0 )

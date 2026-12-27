@@ -1,0 +1,125 @@
+# X = [ 125, 3 ]: 3 systems, |Out(X)| = 480
+#   F^0_1: |Out| = 16, essentials [ 25, 25 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 2 C2
+#   F^0_2: |Out| = 96, essentials [ 25 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 1 1
+#   systems -> [ number of F^0, |Gamma| ]: [ [ 1, 1 ], [ 1, 2 ], [ 2, 1 ] ]
+RESULT 5:3x3 S = 125#3 x 125#3: 12 systems; by [ index in F_1 x F_2, order of the group induced on {S_1,S_2} ]: [ [ [ 1, 1 ], 6 ], [ [ 1, 2 ], 3 ], [ [ 2, 1 ], 1 ], [ [ 2, 2 ], 2 ] ] (2818 ms)
+RESULT realizable constituents: 12 of 12; by [ index, interchanged ] [ [ [ 1, 1 ], 6 ], [ [ 1, 2 ], 3 ], [ [ 2, 1 ], 1 ], [ [ 2, 2 ], 2 ] ]
+# X = [ 125, 3 ]: 3 systems, |Out(X)| = 480
+#   F^0_1: |Out| = 16, essentials [ 25, 25 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 2 C2
+#   F^0_2: |Out| = 96, essentials [ 25 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 1 1
+#   systems -> [ number of F^0, |Gamma| ]: [ [ 1, 1 ], [ 1, 2 ], [ 2, 1 ] ]
+# X = [ 625, 7 ]: 30 systems, |Out(X)| = 400
+#   F^0_1: |Out| = 4, essentials [ 125, 25, 25, 25, 25, 25 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 20 C5 : C4
+#   F^0_2: |Out| = 4, essentials [ 125, 25, 25, 25, 25 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 4 C4
+#   F^0_3: |Out| = 4, essentials [ 25, 25, 25, 25, 25 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 20 C5 : C4
+#   F^0_4: |Out| = 4, essentials [ 125, 25, 25, 25 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 2 C2
+#   F^0_5: |Out| = 4, essentials [ 25, 25, 25, 25 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 4 C4
+#   F^0_6: |Out| = 4, essentials [ 125, 25, 25 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 2 C2
+#   F^0_7: |Out| = 4, essentials [ 25, 25, 25 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 2 C2
+#   F^0_8: |Out| = 4, essentials [ 125, 25 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 4 C4
+#   F^0_9: |Out| = 4, essentials [ 25, 25 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 2 C2
+#   F^0_10: |Out| = 4, essentials [ 25 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 4 C4
+#   F^0_11: |Out| = 8, essentials [ 125, 125 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 2 C2
+#   F^0_12: |Out| = 16, essentials [ 125, 125, 25 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 1 1
+#   F^0_13: |Out| = 16, essentials [ 125, 25 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 1 1
+#   systems -> [ number of F^0, |Gamma| ]: [ [ 1, 1 ], [ 2, 1 ], [ 3, 1 ], [ 4, 1 ], [ 5, 1 ], [ 6, 1 ], [ 7, 1 ], [ 8, 1 ], [ 9, 1 ], [ 10, 1 ], [ 1, 2 ], [ 4, 2 ], [ 2, 2 ], [ 3, 2 ], [ 8, 2 ], [ 6, 2 ], [ 7, 2 ], [ 5, 2 ], [ 10, 2 ], [ 9, 2 ], [ 11, 1 ], [ 12, 1 ], [ 1, 4 ], [ 11, 2 ], [ 13, 1 ], [ 8, 4 ], [ 2, 4 ], [ 3, 4 ], [ 10, 4 ], [ 5, 4 ] ]
+RESULT 5:3x4 S = 125#3 x 625#7: 107 systems; by [ index in F_1 x F_2, order of the group induced on {S_1,S_2} ]: [ [ [ 1, 1 ], 90 ], [ [ 2, 1 ], 17 ] ] (14266 ms)
+RESULT realizable constituents: 21 of 107; by [ index, interchanged ] [ [ [ 1, 1 ], 18 ], [ [ 2, 1 ], 3 ] ]
+# X = [ 625, 7 ]: 30 systems, |Out(X)| = 400
+#   F^0_1: |Out| = 4, essentials [ 125, 25, 25, 25, 25, 25 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 20 C5 : C4
+#   F^0_2: |Out| = 4, essentials [ 125, 25, 25, 25, 25 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 4 C4
+#   F^0_3: |Out| = 4, essentials [ 25, 25, 25, 25, 25 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 20 C5 : C4
+#   F^0_4: |Out| = 4, essentials [ 125, 25, 25, 25 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 2 C2
+#   F^0_5: |Out| = 4, essentials [ 25, 25, 25, 25 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 4 C4
+#   F^0_6: |Out| = 4, essentials [ 125, 25, 25 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 2 C2
+#   F^0_7: |Out| = 4, essentials [ 25, 25, 25 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 2 C2
+#   F^0_8: |Out| = 4, essentials [ 125, 25 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 4 C4
+#   F^0_9: |Out| = 4, essentials [ 25, 25 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 2 C2
+#   F^0_10: |Out| = 4, essentials [ 25 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 4 C4
+#   F^0_11: |Out| = 8, essentials [ 125, 125 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 2 C2
+#   F^0_12: |Out| = 16, essentials [ 125, 125, 25 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 1 1
+#   F^0_13: |Out| = 16, essentials [ 125, 25 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 1 1
+#   systems -> [ number of F^0, |Gamma| ]: [ [ 1, 1 ], [ 2, 1 ], [ 3, 1 ], [ 4, 1 ], [ 5, 1 ], [ 6, 1 ], [ 7, 1 ], [ 8, 1 ], [ 9, 1 ], [ 10, 1 ], [ 1, 2 ], [ 4, 2 ], [ 2, 2 ], [ 3, 2 ], [ 8, 2 ], [ 6, 2 ], [ 7, 2 ], [ 5, 2 ], [ 10, 2 ], [ 9, 2 ], [ 11, 1 ], [ 12, 1 ], [ 1, 4 ], [ 11, 2 ], [ 13, 1 ], [ 8, 4 ], [ 2, 4 ], [ 3, 4 ], [ 10, 4 ], [ 5, 4 ] ]
+RESULT 5:4x4 S = 625#7 x 625#7: 748 systems; by [ index in F_1 x F_2, order of the group induced on {S_1,S_2} ]: [ [ [ 1, 1 ], 465 ], [ [ 1, 2 ], 30 ], [ [ 2, 1 ], 153 ], [ [ 2, 2 ], 34 ], [ [ 4, 1 ], 42 ], [ [ 4, 2 ], 24 ] ] (15824 ms)
+RESULT realizable constituents: 45 of 748; by [ index, interchanged ] [ [ [ 1, 1 ], 21 ], [ [ 1, 2 ], 6 ], [ [ 2, 1 ], 6 ], [ [ 2, 2 ], 6 ], [ [ 4, 1 ], 2 ], [ [ 4, 2 ], 4 ] ]
+# X = [ 125, 3 ]: 3 systems, |Out(X)| = 480
+#   F^0_1: |Out| = 16, essentials [ 25, 25 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 2 C2
+#   F^0_2: |Out| = 96, essentials [ 25 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 1 1
+#   systems -> [ number of F^0, |Gamma| ]: [ [ 1, 1 ], [ 1, 2 ], [ 2, 1 ] ]
+# X = [ 3125, 30 ]: 58 systems, |Out(X)| = 2000
+#   F^0_1: |Out| = 8, essentials [ 625, 125, 125, 125 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 2 C2
+#   F^0_2: |Out| = 8, essentials [ 625, 125, 125, 125 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 2 C2
+#   F^0_3: |Out| = 8, essentials [ 625, 125, 125 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 1 1
+#   F^0_4: |Out| = 8, essentials [ 625, 125, 125 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 1 1
+#   F^0_5: |Out| = 8, essentials [ 625, 125, 125 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 2 C2
+#   F^0_6: |Out| = 8, essentials [ 625, 125, 125 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 2 C2
+#   F^0_7: |Out| = 8, essentials [ 625, 125 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 2 C2
+#   F^0_8: |Out| = 8, essentials [ 625, 125 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 2 C2
+#   F^0_9: |Out| = 8, essentials [ 625, 125 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 1 1
+#   F^0_10: |Out| = 8, essentials [ 625, 125 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 1 1
+#   F^0_11: |Out| = 8, essentials [ 625, 25 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 2 C2
+#   F^0_12: |Out| = 4, essentials [ 625, 25 ], saturated true, O_p = 1: true, |X:foc| = 5, Lambda: 4 C4
+#   F^0_13: |Out| = 8, essentials [ 625, 25 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 2 C2
+#   F^0_14: |Out| = 4, essentials [ 25 ], saturated true, O_p = 1: true, |X:foc| = 5, Lambda: 4 C4
+#   F^0_15: |Out| = 16, essentials [ 625, 125, 125 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 1 1
+#   F^0_16: |Out| = 16, essentials [ 625, 125, 125 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 1 1
+#   F^0_17: |Out| = 16, essentials [ 625, 125, 125 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 1 1
+#   F^0_18: |Out| = 16, essentials [ 625, 125, 125 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 1 1
+#   F^0_19: |Out| = 16, essentials [ 625, 125, 125 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 1 1
+#   F^0_20: |Out| = 16, essentials [ 625, 125, 125 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 1 1
+#   F^0_21: |Out| = 16, essentials [ 625, 125, 25 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 1 1
+#   F^0_22: |Out| = 16, essentials [ 625, 125, 25 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 1 1
+#   F^0_23: |Out| = 16, essentials [ 625, 125, 25 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 1 1
+#   F^0_24: |Out| = 16, essentials [ 625, 125, 25 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 1 1
+#   F^0_25: |Out| = 16, essentials [ 625, 125, 25 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 1 1
+#   F^0_26: |Out| = 16, essentials [ 625, 125, 25 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 1 1
+#   F^0_27: |Out| = 16, essentials [ 625, 125, 25 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 1 1
+#   F^0_28: |Out| = 16, essentials [ 625, 125, 25 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 1 1
+#   F^0_29: |Out| = 16, essentials [ 625, 125, 25 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 1 1
+#   F^0_30: |Out| = 16, essentials [ 625, 125 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 1 1
+#   F^0_31: |Out| = 16, essentials [ 625, 125 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 1 1
+#   F^0_32: |Out| = 16, essentials [ 625, 125 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 1 1
+#   F^0_33: |Out| = 16, essentials [ 625, 125 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 1 1
+#   F^0_34: |Out| = 16, essentials [ 625, 125 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 1 1
+#   F^0_35: |Out| = 16, essentials [ 625, 125 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 1 1
+#   F^0_36: |Out| = 16, essentials [ 625, 125 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 1 1
+#   F^0_37: |Out| = 16, essentials [ 625, 125 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 1 1
+#   F^0_38: |Out| = 16, essentials [ 625, 125 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 1 1
+#   F^0_39: |Out| = 16, essentials [ 625, 125 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 1 1
+#   F^0_40: |Out| = 16, essentials [ 625, 125 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 1 1
+#   F^0_41: |Out| = 16, essentials [ 625, 125 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 1 1
+#   F^0_42: |Out| = 16, essentials [ 625, 25 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 1 1
+#   F^0_43: |Out| = 16, essentials [ 625, 25 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 1 1
+#   F^0_44: |Out| = 16, essentials [ 625, 25 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 1 1
+#   F^0_45: |Out| = 16, essentials [ 625, 25 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 1 1
+#   F^0_46: |Out| = 16, essentials [ 625, 25 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 1 1
+#   F^0_47: |Out| = 16, essentials [ 625, 25 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 1 1
+#   F^0_48: |Out| = 16, essentials [ 125, 25 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 1 1
+#   systems -> [ number of F^0, |Gamma| ]: [ [ 1, 1 ], [ 2, 1 ], [ 3, 1 ], [ 4, 1 ], [ 5, 1 ], [ 6, 1 ], [ 7, 1 ], [ 8, 1 ], [ 9, 1 ], [ 10, 1 ], [ 11, 1 ], [ 12, 2 ], [ 13, 1 ], [ 14, 2 ], [ 1, 2 ], [ 15, 1 ], [ 16, 1 ], [ 2, 2 ], [ 17, 1 ], [ 18, 1 ], [ 19, 1 ], [ 20, 1 ], [ 21, 1 ], [ 22, 1 ], [ 23, 1 ], [ 24, 1 ], [ 25, 1 ], [ 26, 1 ], [ 27, 1 ], [ 28, 1 ], [ 29, 1 ], [ 7, 2 ], [ 30, 1 ], [ 31, 1 ], [ 8, 2 ], [ 32, 1 ], [ 33, 1 ], [ 34, 1 ], [ 35, 1 ], [ 5, 2 ], [ 36, 1 ], [ 37, 1 ], [ 6, 2 ], [ 38, 1 ], [ 39, 1 ], [ 40, 1 ], [ 41, 1 ], [ 11, 2 ], [ 12, 4 ], [ 42, 1 ], [ 43, 1 ], [ 13, 2 ], [ 44, 1 ], [ 45, 1 ], [ 46, 1 ], [ 47, 1 ], [ 48, 1 ], [ 14, 4 ] ]
+RESULT 5:3x5 S = 125#3 x 3125#30: 186 systems; by [ index in F_1 x F_2, order of the group induced on {S_1,S_2} ]: [ [ [ 1, 1 ], 174 ], [ [ 2, 1 ], 12 ] ] (42397 ms)
+RESULT realizable constituents: 11 of 186; by [ index, interchanged ] [ [ [ 1, 1 ], 9 ], [ [ 2, 1 ], 2 ] ]
+# X = [ 343, 3 ]: 13 systems, |Out(X)| = 2016
+#   F^0_1: |Out| = 12, essentials [ 49, 49 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 6 S3
+#   F^0_2: |Out| = 18, essentials [ 49 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 2 C2
+#   F^0_3: |Out| = 24, essentials [ 49, 49 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 2 C2
+#   F^0_4: |Out| = 36, essentials [ 49, 49 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 2 C2
+#   F^0_5: |Out| = 48, essentials [ 49, 49 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 2 C2
+#   F^0_6: |Out| = 72, essentials [ 49, 49 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 1 1
+#   systems -> [ number of F^0, |Gamma| ]: [ [ 1, 1 ], [ 2, 1 ], [ 3, 1 ], [ 1, 2 ], [ 4, 1 ], [ 2, 2 ], [ 1, 3 ], [ 5, 1 ], [ 3, 2 ], [ 6, 1 ], [ 1, 6 ], [ 4, 2 ], [ 5, 2 ] ]
+RESULT 7:3x3 S = 343#3 x 343#3: 142 systems; by [ index in F_1 x F_2, order of the group induced on {S_1,S_2} ]: [ [ [ 1, 1 ], 91 ], [ [ 1, 2 ], 13 ], [ [ 2, 1 ], 21 ], [ [ 2, 2 ], 12 ], [ [ 3, 1 ], 1 ], [ [ 3, 2 ], 2 ], [ [ 6, 1 ], 1 ], [ [ 6, 2 ], 1 ] ] (7851 ms)
+RESULT realizable constituents: 95 of 142; by [ index, interchanged ] [ [ [ 1, 1 ], 55 ], [ [ 1, 2 ], 10 ], [ [ 2, 1 ], 15 ], [ [ 2, 2 ], 10 ], [ [ 3, 1 ], 1 ], [ [ 3, 2 ], 2 ], [ [ 6, 1 ], 1 ], [ [ 6, 2 ], 1 ] ]
+# X = [ 343, 3 ]: 13 systems, |Out(X)| = 2016
+#   F^0_1: |Out| = 12, essentials [ 49, 49 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 6 S3
+#   F^0_2: |Out| = 18, essentials [ 49 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 2 C2
+#   F^0_3: |Out| = 24, essentials [ 49, 49 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 2 C2
+#   F^0_4: |Out| = 36, essentials [ 49, 49 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 2 C2
+#   F^0_5: |Out| = 48, essentials [ 49, 49 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 2 C2
+#   F^0_6: |Out| = 72, essentials [ 49, 49 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 1 1
+#   systems -> [ number of F^0, |Gamma| ]: [ [ 1, 1 ], [ 2, 1 ], [ 3, 1 ], [ 1, 2 ], [ 4, 1 ], [ 2, 2 ], [ 1, 3 ], [ 5, 1 ], [ 3, 2 ], [ 6, 1 ], [ 1, 6 ], [ 4, 2 ], [ 5, 2 ] ]
+# X = [ 2401, 7 ]: 8 systems, |Out(X)| = 1764
+#   F^0_1: |Out| = 6, essentials [ 49 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 6 C6
+#   F^0_2: |Out| = 18, essentials [ 343, 49 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 2 C2
+#   F^0_3: |Out| = 18, essentials [ 343, 343 ], saturated true, O_p = 1: true, |X:foc| = 1, Lambda: 2 C2
+#   systems -> [ number of F^0, |Gamma| ]: [ [ 1, 1 ], [ 1, 2 ], [ 2, 1 ], [ 1, 3 ], [ 3, 1 ], [ 3, 2 ], [ 2, 2 ], [ 1, 6 ] ]
+RESULT 7:3x4 S = 343#3 x 2401#7: 130 systems; by [ index in F_1 x F_2, order of the group induced on {S_1,S_2} ]: [ [ [ 1, 1 ], 104 ], [ [ 2, 1 ], 24 ], [ [ 3, 1 ], 2 ] ] (9326 ms)
+RESULT realizable constituents: 25 of 130; by [ index, interchanged ] [ [ [ 1, 1 ], 20 ], [ [ 2, 1 ], 5 ] ]

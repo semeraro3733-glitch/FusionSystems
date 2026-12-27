@@ -1,0 +1,19 @@
+r2c8.3: order 3^9, d(S) = 2, sectional rank 2 (17716 ms)
+r3c5.39817: order 3^9, d(S) = 3, sectional rank 6 (15076 ms)
+r3c5.61011: order 3^9, d(S) = 3, sectional rank 6 (12732 ms)
+Error, reached the pre-set memory limit
+(change it with the -o command line option)
+Stack trace:
+*[1] isgroup := IS_IMPLIED_BY( IsGroup, filt );
+   @ /opt/gapenv/lib/python3.11/site-packages/gap/lib/grp.gi:4819
+ [2] MakeGroupyObj( family, IsMagmaWithInverses, gens, fail )
+   @ /opt/gapenv/lib/python3.11/site-packages/gap/lib/magma.gi:713
+ [3] MakeMagmaWithInversesByFiniteGenerators( FamilyObj( gens ), gens )
+   @ /opt/gapenv/lib/python3.11/site-packages/gap/lib/magma.gi:724
+ [4] MagmaWithInversesByGenerators( gens )
+   @ /opt/gapenv/lib/python3.11/site-packages/gap/lib/magma.gi:621
+ [5] SubgroupNC( G, L )
+   @ /opt/gapenv/lib/python3.11/site-packages/gap/lib/maxsub.gi:250
+...  at validation/systems_invariants/sectional39.g:53
+you can 'return;'
+[1m[34m[0m[31m

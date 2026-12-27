@@ -1,0 +1,17 @@
+# 5^6 #240: 12 systems, 12 classes of essential subgroups [ [ 5, 1, [ 2, 1, 1 ], [ 2, 1 ], true ], [ 5, 1, [ 2, 1, 1 ], [ 2, 1 ], true ] , [ 5, 1, [ 2, 1, 1 ], [ 2, 1 ], true ], [ 5, 1, [ 2, 1, 1 ], [ 2, 1 ], true ], [ 5, 1, [ 2, 1, 1 ], [ 2, 1 ], true ] , [ 5, 1, [ 2, 1, 1 ], [ 2, 1 ], true ], [ 5, 1, [ 2, 1, 1 ], [ 2, 1 ], true ], [ 5, 1, [ 2, 1, 1 ], [ 2, 1 ], true ] , [ 5, 1, [ 2, 1, 1 ], [ 2, 1 ], true ], [ 5, 1, [ 2, 1, 1 ], [ 2, 1 ], true ], [ 5, 1, [ 2, 1, 1 ], [ 2, 1 ], true ] , [ 5, 1, [ 2, 1, 1 ], [ 2, 1 ], true ] ], 12 systems test (N1)
+# 5^6 #276: 10 systems, 2 classes of essential subgroups [ [ 4, 2, [ ], [ ], false ], [ 4, 2, [ ], [ ], false ] ], 0 systems test (N1)
+# 5^6 #609: 8 systems, 3 classes of essential subgroups [ [ 5, 1, [ 2, 2 ], [ 1 ], false ], [ 5, 1, [ 2, 1 ], [ 2 ], false ], [ 5, 1, [ 2, 1 ], [ 2 ], false ] ], 0 systems test (N1)
+# 5^6 #616: 5 systems, 2 classes of essential subgroups [ [ 5, 1, [ 2, 2 ], [ 1 ], false ], [ 4, 2, [ ], [ ], false ] ], 0 systems test (N1)
+# 5^6 #630: 5 systems, 2 classes of essential subgroups [ [ 2, 1, [ 2 ], [ 2 ], true ], [ 5, 1, [ 4 ], [ 4 ], false ] ], 0 systems test (N1)
+# 5^6 #631: 37 systems, 3 classes of essential subgroups [ [ 5, 1, [ 5 ], [ 5 ], false ], [ 3, 1, [ 2 ], [ 1 ], true ], [ 2, 1, [ 2 ], [ 2 ], true ] ], 18 systems test (N1)
+# 5^6 #632: 5 systems, 2 classes of essential subgroups [ [ 2, 1, [ 2 ], [ 2 ], true ], [ 5, 1, [ 4 ], [ 4 ], false ] ], 0 systems test (N1)
+# 5^6 #633: 5 systems, 2 classes of essential subgroups [ [ 2, 1, [ 2 ], [ 2 ], true ], [ 5, 1, [ 4 ], [ 4 ], false ] ], 0 systems test (N1)
+# 5^6 #634: 5 systems, 2 classes of essential subgroups [ [ 2, 1, [ 2 ], [ 2 ], true ], [ 5, 1, [ 4 ], [ 4 ], false ] ], 0 systems test (N1)
+# 5^6 #636: 1 systems, 1 classes of essential subgroups [ [ 2, 1, [ 2 ], [ 2 ], true ] ], 0 systems test (N1)
+# 5^6 #639: 1 systems, 1 classes of essential subgroups [ [ 2, 1, [ 2 ], [ 2 ], true ] ], 0 systems test (N1)
+# 5^6 #640: 1 systems, 1 classes of essential subgroups [ [ 2, 1, [ 2 ], [ 2 ], true ] ], 0 systems test (N1)
+# 5^6 #641: 1 systems, 1 classes of essential subgroups [ [ 2, 1, [ 2 ], [ 2 ], true ] ], 0 systems test (N1)
+# 5^6 #642: 1 systems, 1 classes of essential subgroups [ [ 2, 1, [ 2 ], [ 2 ], true ] ], 0 systems test (N1)
+# 5^6 #643: 5 systems, 2 classes of essential subgroups [ [ 5, 1, [ 4 ], [ 1 ], false ], [ 5, 1, [ 2 ], [ 2 ], false ] ], 0 systems test (N1)
+TORUS 5_6: classes with (N8) 23, with |T| = p^2 1, failures 0
+TOTAL 5_6: groups 94, systems 102, failures 0; essential classes which test (N1): 90, pairs excluded by (N2): 0, systems with equality in (N3): 48, systems which test (N4): 45; time 573321

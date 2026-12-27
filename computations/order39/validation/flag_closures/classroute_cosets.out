@@ -1,0 +1,27 @@
+#CLASSROUTE flaglift_class.g read: FS39_FLAG_CLASSROUTE = true
+#I  outdata_smaller.g: Out(P) through a representation of degree 2187 instead of 5094 (|Out(P)| = 469962748704384)
+#FLAG PCore, 42 generators (29411 ms, [ "VmRSS:\t 1018152 kB" ])
+#FLAG matrices of R (35652 ms, [ "VmRSS:\t 1018428 kB" ])
+#FLAG flag of dimensions [ 3, 1, 1, 1 ] (35654 ms, [ "VmRSS:\t 1018428 kB" ])
+#FLAG image of order 44928 (35663 ms, [ "VmRSS:\t 1018428 kB" ])
+#FLAG psi (35663 ms, [ "VmRSS:\t 1018428 kB" ])
+#FLAG ImageElm( psi, t ) (35743 ms, [ "VmRSS:\t 1018428 kB" ])
+#FLAG table closures: true (35747 ms, [ "VmRSS:\t 1018428 kB" ])
+#I  FS39_FlagClosures: table closures checked against the descent: the same 2 closures of orders [ 3, 24 ]
+#FLAG closures of the image of orders [ 3, 24 ] (36963 ms, [ "VmRSS:\t 1018436 kB" ])
+#FLAG lift: |A| = 4518872583696, |C_A(t)| = 3099363912, 2 conjugates t_j, |R| = 10460353203
+#FLAG lift: Kbar of order 24, |D| = 8, |R : C_R(Dt)| = 59049, bound 100000000
+#FLAG lift by the class: |C| = 177147, class of t under R: 729 elements, 3 of the class of t_1 in N, 1 C-classes
+#FLAG lift by the class: |C| = 177147, class of t under R: 729 elements, 3 of the class of t_2 in N, 1 C-classes
+#FLAG lift: 2 complements by the coset method, 0 closures passed to FS_LiftClosures
+#R |Kbar| = 24, |R| = 10460353203, |C| = 177147, |R:C| = 59049, chain of length 10
+#R t_1: 59049 cosets tested, 243 pass; class of 729 elements, 3 in N, found [ 81, 81, 81 ] times, expected 81 each: true
+#R t_2: 59049 cosets tested, 243 pass; class of 729 elements, 3 in N, found [ 81, 81, 81 ] times, expected 81 each: true
+#R |Kbar| = 24: the class route agrees with all cosets: true
+#FLAG lifted: 2 (119094 ms, [ "VmRSS:\t 1018696 kB" ])
+#FLAG centralizer of t in Out(P) (120043 ms, [ "VmRSS:\t 1018696 kB" ])
+#FLAG conjugates removed (125680 ms, [ "VmRSS:\t 1018696 kB" ])
+#I  FS39_FlagClosures: |Out(P)| = 469962748704384, |O_3| = 10460353203, layers of dimensions [ 3, 1, 1, 1 ], |Out(P)/O_3| = 44928: 2 closures of Out(P)/O_3 of orders [ 3, 24 ], 2 closures of Out(P) (125680 ms)
+#R p3.21840, |P| = 6561: closures of Out(P) of orders [ 3, 24 ]
+#I  outdata_smaller.g: Out(P) through a representation of degree 2916 instead of 6558 (|Out(P)| = 327545237337007472640)
+#R DONE

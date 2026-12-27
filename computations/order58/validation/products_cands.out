@@ -1,0 +1,136 @@
+# S = [ 125, 3 ] x [ 3125, 30 ]: Stage 1a survive
+#   |P| = 78125, P = E_i x S_j with E_i <= S_1, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 78125, P = E_i x S_j with E_i <= S_1, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 78125, P = E_i x S_j with E_i <= S_1, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 78125, P = E_i x S_j with E_i <= S_1, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 78125, P = E_i x S_j with E_i <= S_1, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 78125, P = E_i x S_j with E_i <= S_1, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 78125, P = E_i x S_j with E_i <= S_2, |E_i| = 625, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 4, 1, 1 ], type: one block, assumptions true
+#   |P| = 15625, P = E_i x S_j with E_i <= S_2, |E_i| = 125, exponent 5, abelian: false, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 15625, P = E_i x S_j with E_i <= S_2, |E_i| = 125, exponent 5, abelian: false, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 15625, P = E_i x S_j with E_i <= S_2, |E_i| = 125, exponent 5, abelian: false, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 15625, P = E_i x S_j with E_i <= S_2, |E_i| = 125, exponent 5, abelian: false, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 15625, P = E_i x S_j with E_i <= S_2, |E_i| = 125, exponent 5, abelian: false, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 3125, P = E_i x S_j with E_i <= S_2, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 3125, P = E_i x S_j with E_i <= S_2, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 3125, P = E_i x S_j with E_i <= S_2, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 3125, P = E_i x S_j with E_i <= S_2, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 3125, P = E_i x S_j with E_i <= S_2, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+RESULT candidates of [ 125, 3 ] x [ 3125, 30 ]: 17; the assumptions of Theorem 17 hold for all: true (35752 ms)
+# S = [ 625, 7 ] x [ 625, 7 ]: Stage 1a survive
+#   |P| = 78125, P = E_i x S_j with E_i <= S_1, |E_i| = 125, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 3, 1, 1 ], type: one block, assumptions true
+#   |P| = 78125, P = E_i x S_j with E_i <= S_1, |E_i| = 125, exponent 5, abelian: false, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 78125, P = E_i x S_j with E_i <= S_1, |E_i| = 125, exponent 5, abelian: false, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 78125, P = E_i x S_j with E_i <= S_1, |E_i| = 125, exponent 5, abelian: false, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 78125, P = E_i x S_j with E_i <= S_1, |E_i| = 125, exponent 5, abelian: false, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 78125, P = E_i x S_j with E_i <= S_1, |E_i| = 125, exponent 5, abelian: false, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 78125, P = E_i x S_j with E_i <= S_2, |E_i| = 125, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 3, 1, 1 ], type: one block, assumptions true
+#   |P| = 78125, P = E_i x S_j with E_i <= S_2, |E_i| = 125, exponent 5, abelian: false, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 78125, P = E_i x S_j with E_i <= S_2, |E_i| = 125, exponent 5, abelian: false, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 78125, P = E_i x S_j with E_i <= S_2, |E_i| = 125, exponent 5, abelian: false, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 78125, P = E_i x S_j with E_i <= S_2, |E_i| = 125, exponent 5, abelian: false, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 78125, P = E_i x S_j with E_i <= S_2, |E_i| = 125, exponent 5, abelian: false, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 15625, P = E_i x S_j with E_i <= S_1, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 15625, P = E_i x S_j with E_i <= S_1, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 15625, P = E_i x S_j with E_i <= S_1, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 15625, P = E_i x S_j with E_i <= S_1, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 15625, P = E_i x S_j with E_i <= S_1, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 15625, P = E_i x S_j with E_i <= S_2, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 15625, P = E_i x S_j with E_i <= S_2, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 15625, P = E_i x S_j with E_i <= S_2, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 15625, P = E_i x S_j with E_i <= S_2, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 15625, P = E_i x S_j with E_i <= S_2, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+RESULT candidates of [ 625, 7 ] x [ 625, 7 ]: 22; the assumptions of Theorem 17 hold for all: true (55686 ms)
+# S = [ 625, 7 ] x [ 625, 8 ]: Stage 1a survive
+#   |P| = 78125, P = E_i x S_j with E_i <= S_1, |E_i| = 125, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 3, 1, 1 ], type: one block, assumptions true
+#   |P| = 78125, P = E_i x S_j with E_i <= S_1, |E_i| = 125, exponent 5, abelian: false, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 78125, P = E_i x S_j with E_i <= S_1, |E_i| = 125, exponent 5, abelian: false, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 78125, P = E_i x S_j with E_i <= S_1, |E_i| = 125, exponent 5, abelian: false, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 78125, P = E_i x S_j with E_i <= S_1, |E_i| = 125, exponent 5, abelian: false, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 78125, P = E_i x S_j with E_i <= S_1, |E_i| = 125, exponent 5, abelian: false, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 78125, P = E_i x S_j with E_i <= S_2, |E_i| = 125, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 3, 1, 1 ], type: one block, assumptions true
+#   |P| = 15625, P = E_i x S_j with E_i <= S_1, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 15625, P = E_i x S_j with E_i <= S_1, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 15625, P = E_i x S_j with E_i <= S_1, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 15625, P = E_i x S_j with E_i <= S_1, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 15625, P = E_i x S_j with E_i <= S_1, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+RESULT candidates of [ 625, 7 ] x [ 625, 8 ]: 12; the assumptions of Theorem 17 hold for all: true (36613 ms)
+# S = [ 625, 7 ] x [ 625, 9 ]: Stage 1a survive
+#   |P| = 78125, P = E_i x S_j with E_i <= S_1, |E_i| = 125, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 3, 1, 1 ], type: one block, assumptions true
+#   |P| = 78125, P = E_i x S_j with E_i <= S_1, |E_i| = 125, exponent 5, abelian: false, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 78125, P = E_i x S_j with E_i <= S_1, |E_i| = 125, exponent 5, abelian: false, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 78125, P = E_i x S_j with E_i <= S_1, |E_i| = 125, exponent 5, abelian: false, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 78125, P = E_i x S_j with E_i <= S_1, |E_i| = 125, exponent 5, abelian: false, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 78125, P = E_i x S_j with E_i <= S_1, |E_i| = 125, exponent 5, abelian: false, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 78125, P = E_i x S_j with E_i <= S_2, |E_i| = 125, exponent 5, abelian: false, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 15625, P = E_i x S_j with E_i <= S_1, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 15625, P = E_i x S_j with E_i <= S_1, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 15625, P = E_i x S_j with E_i <= S_1, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 15625, P = E_i x S_j with E_i <= S_1, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 15625, P = E_i x S_j with E_i <= S_1, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 15625, P = E_i x S_j with E_i <= S_2, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+RESULT candidates of [ 625, 7 ] x [ 625, 9 ]: 13; the assumptions of Theorem 17 hold for all: true (35393 ms)
+# S = [ 625, 7 ] x [ 625, 10 ]: Stage 1a survive
+#   |P| = 78125, P = E_i x S_j with E_i <= S_1, |E_i| = 125, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 3, 1, 1 ], type: one block, assumptions true
+#   |P| = 78125, P = E_i x S_j with E_i <= S_1, |E_i| = 125, exponent 5, abelian: false, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 78125, P = E_i x S_j with E_i <= S_1, |E_i| = 125, exponent 5, abelian: false, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 78125, P = E_i x S_j with E_i <= S_1, |E_i| = 125, exponent 5, abelian: false, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 78125, P = E_i x S_j with E_i <= S_1, |E_i| = 125, exponent 5, abelian: false, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 78125, P = E_i x S_j with E_i <= S_1, |E_i| = 125, exponent 5, abelian: false, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 78125, P = E_i x S_j with E_i <= S_2, |E_i| = 125, exponent 5, abelian: false, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 15625, P = E_i x S_j with E_i <= S_1, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 15625, P = E_i x S_j with E_i <= S_1, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 15625, P = E_i x S_j with E_i <= S_1, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 15625, P = E_i x S_j with E_i <= S_1, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 15625, P = E_i x S_j with E_i <= S_1, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 15625, P = E_i x S_j with E_i <= S_2, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+RESULT candidates of [ 625, 7 ] x [ 625, 10 ]: 13; the assumptions of Theorem 17 hold for all: true (35969 ms)
+# S = [ 625, 8 ] x [ 625, 9 ]: Stage 1a survive
+#   |P| = 78125, P = E_i x S_j with E_i <= S_1, |E_i| = 125, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 3, 1, 1 ], type: one block, assumptions true
+#   |P| = 15625, P = E_i x S_j with E_i <= S_2, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+RESULT candidates of [ 625, 8 ] x [ 625, 9 ]: 2; the assumptions of Theorem 17 hold for all: true (14908 ms)
+# S = [ 625, 8 ] x [ 625, 10 ]: Stage 1a survive
+#   |P| = 78125, P = E_i x S_j with E_i <= S_1, |E_i| = 125, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 3, 1, 1 ], type: one block, assumptions true
+#   |P| = 15625, P = E_i x S_j with E_i <= S_2, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+RESULT candidates of [ 625, 8 ] x [ 625, 10 ]: 2; the assumptions of Theorem 17 hold for all: true (16517 ms)
+# S = [ 125, 3 ] x [ 3125, 3 ]: Stage 1a survive
+#   |P| = 78125, P = E_i x S_j with E_i <= S_1, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 78125, P = E_i x S_j with E_i <= S_1, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 78125, P = E_i x S_j with E_i <= S_1, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 78125, P = E_i x S_j with E_i <= S_1, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 78125, P = E_i x S_j with E_i <= S_1, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 78125, P = E_i x S_j with E_i <= S_1, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+#   |P| = 15625, P = E_i x S_j with E_i <= S_2, |E_i| = 125, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1, 1 ], type: natural, assumptions true
+#   |P| = 15625, P = E_i x S_j with E_i <= S_2, |E_i| = 125, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1, 1 ], type: natural, assumptions true
+#   |P| = 15625, P = E_i x S_j with E_i <= S_2, |E_i| = 125, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1, 1 ], type: natural, assumptions true
+#   |P| = 15625, P = E_i x S_j with E_i <= S_2, |E_i| = 125, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1, 1 ], type: natural, assumptions true
+#   |P| = 15625, P = E_i x S_j with E_i <= S_2, |E_i| = 125, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1, 1 ], type: natural, assumptions true
+#   |P| = 15625, P = E_i x S_j with E_i <= S_2, |E_i| = 125, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1, 1 ], type: natural, assumptions true
+RESULT candidates of [ 125, 3 ] x [ 3125, 3 ]: 12; the assumptions of Theorem 17 hold for all: true (23783 ms)
+# S = [ 125, 3 ] x [ 3125, 31 ]: Stage 1a survive
+# |P| = 78125, P = E_i x S_j with E_i <= S_1, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+# |P| = 78125, P = E_i x S_j with E_i <= S_1, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+# |P| = 78125, P = E_i x S_j with E_i <= S_1, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+# |P| = 78125, P = E_i x S_j with E_i <= S_1, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+# |P| = 78125, P = E_i x S_j with E_i <= S_1, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+# |P| = 78125, P = E_i x S_j with E_i <= S_1, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+# |P| = 78125, P = E_i x S_j with E_i <= S_2, |E_i| = 625, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 4, 1, 1 ], type: one block, assumptions true
+RESULT candidates of [ 125, 3 ] x [ 3125, 31 ]: 7; the assumptions of Theorem 17 hold for all: true (18939 ms)
+# S = [ 125, 3 ] x [ 3125, 33 ]: Stage 1a survive
+# |P| = 78125, P = E_i x S_j with E_i <= S_1, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+# |P| = 78125, P = E_i x S_j with E_i <= S_1, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+# |P| = 78125, P = E_i x S_j with E_i <= S_1, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+# |P| = 78125, P = E_i x S_j with E_i <= S_1, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+# |P| = 78125, P = E_i x S_j with E_i <= S_1, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+# |P| = 78125, P = E_i x S_j with E_i <= S_1, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+# |P| = 15625, P = E_i x S_j with E_i <= S_2, |E_i| = 125, exponent 5, abelian: false, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+# |P| = 15625, P = E_i x S_j with E_i <= S_2, |E_i| = 125, exponent 5, abelian: false, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+# |P| = 15625, P = E_i x S_j with E_i <= S_2, |E_i| = 125, exponent 5, abelian: false, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+# |P| = 15625, P = E_i x S_j with E_i <= S_2, |E_i| = 125, exponent 5, abelian: false, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+# |P| = 15625, P = E_i x S_j with E_i <= S_2, |E_i| = 125, exponent 5, abelian: false, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+# |P| = 3125, P = E_i x S_j with E_i <= S_2, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+# |P| = 3125, P = E_i x S_j with E_i <= S_2, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+# |P| = 3125, P = E_i x S_j with E_i <= S_2, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+# |P| = 3125, P = E_i x S_j with E_i <= S_2, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+# |P| = 3125, P = E_i x S_j with E_i <= S_2, |E_i| = 25, exponent 5, abelian: true, |N_S(P)/P| = 5, blocks on P/Phi(P) [ 2, 1, 1 ], type: natural, assumptions true
+RESULT candidates of [ 125, 3 ] x [ 3125, 33 ]: 16; the assumptions of Theorem 17 hold for all: true (29581 ms)

@@ -1,0 +1,10 @@
+# Audit of the FS_RadicalCandidates lifting bug by helper B (r5c4), finished 20 November 2026, 05:37 UTC
+# (audit_input.py and audit_helper.g with FusionSystems 1.2.9 from the default branch).  143 of the 144 input groups
+# (the r5c4 Stage 1b survivors there with a non-elementary-abelian candidate of index >= 9); r5c4.374659 was left out,
+# as it is recomputed by the main session with 1.2.9.
+#   49 groups: 74 #A records, each "not the radical path" or "radical path" with abars = old = new = 0
+#   94 groups: no #A record.  Their index-9 entry exists only in the Stage 1b line (e.g. r5c4.516365: Stage 1b
+#              [729,9,false,false,5,4], Stage 1a only [2187,3,C3] and [729,3,C3]).  Stage 2 uses the Stage 1a
+#              candidates (log of r5c4.516365: "2 candidate essential subgroups from Stage 1a"), so these classes
+#              never reach the automizer step.  The main session's audit has the same 24 groups r5c4.516365 ff.
+#    0 DIFFERENT, 0 ERROR.  The helper's Stage 2 results stand.  Its Stage 1b/2 loop runs on 1.2.9 since 03:52 UTC.
