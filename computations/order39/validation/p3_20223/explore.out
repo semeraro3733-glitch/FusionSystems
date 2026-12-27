@@ -1,0 +1,5 @@
+#D p3.20223: |S| = 19683, |Z(S)| = 9, class 3, exponent 9, d(S) = 5, |S'| = 81, |Phi(S)| = 81
+#D abelian invariants [ 3, 3, 3, 3, 3 ], Z(S) invariants [ 3, 3 ]
+#D direct factors: [ [ 729, 321 ], [ 27, 3 ] ]
+#D lower central series sizes [ 19683, 81, 3, 1 ], upper [ 19683, 729, 9, 1 ]
+#D parent check: IdGroup(S/P_2(S)) via size 6561

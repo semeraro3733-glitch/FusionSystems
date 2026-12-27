@@ -1,0 +1,30 @@
+# Checks of FusionSystems 1.2.4 (FS_ComplementsThroughPPrimeCore in FS_LiftClosures), 19 November 2026
+# lift_new.g: the new FS_LiftClosures (test version, identical to the package code) and a wrapper computing old and new on every call, comparing the closures up to C_G(t)-conjugacy.
+## lift_validate.g on the 20 groups of lift_test_groups.txt (Stage 2 uses the layer closures):
+#V r3c6.1135: 0 systems (stored 0), incomplete false
+#V r3c6.1159: 0 systems (stored 0), incomplete false
+#V r3c6.1125: 0 systems (stored 0), incomplete false
+#V r3c6.1146: 0 systems (stored 0), incomplete false
+#V r3c6.1102: 0 systems (stored 0), incomplete false
+#V r3c6.1091: 0 systems (stored 0), incomplete false
+#V r3c6.2956: 0 systems (stored 0), incomplete false
+#V r3c6.795: 0 systems (stored 0), incomplete false
+#V r3c6.1130: 0 systems (stored 0), incomplete false
+#V r3c6.2973: 0 systems (stored 0), incomplete false
+#V r3c6.1097: 0 systems (stored 0), incomplete false
+#V r3c6.808: 0 systems (stored 0), incomplete false
+#V r3c6.803: 0 systems (stored 0), incomplete false
+#V r3c6.781: 0 systems (stored 0), incomplete false
+#V r2c6.2534: 0 systems (stored 0), incomplete false
+#V r3c6.2940: 0 systems (stored 0), incomplete false
+#V r3c6.774: 0 systems (stored 0), incomplete false
+#V r3c6.3646: 0 systems (stored 0), incomplete false
+#V r3c6.1153: 0 systems (stored 0), incomplete false
+#V r3c6.788: 0 systems (stored 0), incomplete false
+#V done rec(
+#V done rec( calls := 20, mismatches := 0, newms := 963, oldms := 395 )
+## the same for r4c5.23620 (10 systems stored; descriptions identical up to the names of the automizers):
+#V r4c5.23620: 10 systems (stored 10), incomplete false
+#V done rec( calls := 2, mismatches := 0, newms := 96, oldms := 78 )
+## cc340077_new.g (the closures of the subgroup of order 3^8 of r5c4.340077, old and new compared):
+#C 224009 ms, live 506504 kB: FS_CyclicClosures: 2 closures, orders [ 3, 24 ]; rec( calls := 1, mismatches := 0,

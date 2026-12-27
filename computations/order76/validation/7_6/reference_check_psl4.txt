@@ -1,0 +1,38 @@
+PSL4(7): library number 
+[ 773 ], saturated true, O_7(F) = 1: true, O^7(F) = F: true
+   |Out_F(S)| = 108 (C6 x C6 x C3); essentials: 7^5 (|Z|=49, cl 2, exp 7, rank\
+ 3, |E'|=49, |Phi|=49) [1 S-class(es), N:E=7, Out_F(E) = C3 x C3 x (SL(2,7) : \
+C2) of order 6048]; 7^{1+4}_+ (extraspecial, |E'|=7, |Phi|=7) [1 S-class(es), \
+N:E=7, Out_F(E) = C3 x C3 x (SL(2,7) : C2) of order 6048]; 7^5 (|Z|=49, cl 2, \
+exp 7, rank 3, |E'|=49, |Phi|=49) [1 S-class(es), N:E=7, Out_F(E) = C3 x C3 x \
+(SL(2,7) : C2) of order 6048]
+   systems of the pipeline on SmallGroup(7^6,773) with this signature: 1 of 5
+PGL4(7): library number 
+[ 773 ], saturated true, O_7(F) = 1: true, O^7(F) = F: true
+   |Out_F(S)| = 216 (C6 x C6 x C6); essentials: 7^5 (|Z|=49, cl 2, exp 7, rank\
+ 3, |E'|=49, |Phi|=49) [1 S-class(es), N:E=7, Out_F(E) = C3 x C6 x (SL(2,7) : \
+C2) of order 12096]; 7^{1+4}_+ (extraspecial, |E'|=7, |Phi|=7) [1 S-class(es),\
+ N:E=7, Out_F(E) = C3 x C6 x (SL(2,7) : C2) of order 12096]; 7^5 (|Z|=49, cl 2\
+, exp 7, rank 3, |E'|=49, |Phi|=49) [1 S-class(es), N:E=7, Out_F(E) = C3 x C6 \
+x (SL(2,7) : C2) of order 12096]
+   systems of the pipeline on SmallGroup(7^6,773) with this signature: 1 of 5
+Error, reached the pre-set memory limit
+(change it with the -o command line option)
+Stack trace:
+*[1] hash!.ValueArray := [  ];
+   @ /opt/gapenv/lib/python3.11/site-packages/gap/lib/dict.gi:843
+ [2] DoubleHashDictSize( hash );
+   @ /opt/gapenv/lib/python3.11/site-packages/gap/lib/dict.gi:780
+ [3] AddDictionary( dict, new[s], [ Length( orbit ) + 1, s ] );
+   @ /opt/gapenv/lib/python3.11/site-packages/gap/pkg/autpgrp/gap/hybrstab.gi:\
+267
+ [4] BlockOrbitStabilizer( A, glMats, os, oper, info )
+   @ /opt/gapenv/lib/python3.11/site-packages/gap/pkg/autpgrp/gap/hybrstab.gi:\
+330
+ [5] PGHybridOrbitStabilizer( A, glMats, agMats, pt, OnBasis, rec(
+     ) );
+   @ /opt/gapenv/lib/python3.11/site-packages/gap/pkg/autpgrp/gap/matrstab.gi:\
+156
+...  at stream:1
+you can 'return;'
+[1m[34m[0m[31m

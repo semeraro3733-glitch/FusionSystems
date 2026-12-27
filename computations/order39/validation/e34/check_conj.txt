@@ -1,0 +1,9 @@
+# Output of validation/e34/check_conj.g (9 December 2026, started 12:42 UTC, finished 13:37 UTC; one core of the
+# loaded machine).  CC_E34 was the copy of scripts/e34.g before installation (scratchpad e34.g.new), which is identical
+# to the installed scripts/e34.g of 13:06 UTC.  'old' is FS39_E34ConjugateOld (the test for all 48 ordered bases), 'new'
+# the installed FS39_E34Conjugate (Jordan types first); each comparison is one subgroup against the basis of one row.
+(a) rows: 100 comparisons, 10 conjugate, 0 different; time old 15565 ms, new 856 ms
+(a)-(b) random conjugates: 1100 comparisons, 110 conjugate, 0 different; time old 206644 ms, new 10523 ms
+(a)-(c) random subgroups 3^2: 2100 comparisons, 210 conjugate, 0 different; time old 433590 ms, new 20953 ms
+(d) subgroups of order 27: 20 (61 tries)
+(a)-(d) all: 2500 comparisons, 263 conjugate, 0 different; time old 802177 ms, new 62170 ms

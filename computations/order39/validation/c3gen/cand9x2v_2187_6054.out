@@ -1,0 +1,136 @@
+# parent 2187#6054: d = 4, m = 10, n = 3, |G_M| = 236196, |Aut(Q)| = 
+172186884, kernel of Aut(Q) -> G_M a 3-group: true (4388 ms)
+# 9 upper candidates: [ [ "V", 3 ], [ "dep", 6 ] ] (5489 ms)
+# 74 classes of x of order 3 (k distribution [ [ 1, 14 ], [ 2, 6 ], [ 3, 54 ] 
+ ], big 0), 156 distinct lower candidates: 
+[ [ "V", 9 ], [ "dep", 144 ], [ "type", 3 ] ] (17794 ms)
+# dep upper: [ [ [ 243, 9, true, "3^2" ], 4 ], [ [ 729, 3, true, "C3" ], 2 ] ]
+# dep lower: [ [ [ 81, 9, false, "3^2" ], 54 ], 
+  [ [ 81, 27, true, "3^3" ], 4 ], [ [ 81, 27, true, "3^{1+2}_+" ], 9 ], 
+  [ [ 243, 3, false, "C3" ], 54 ], [ [ 243, 9, true, "3^2" ], 19 ], 
+  [ [ 729, 3, true, "C3" ], 4 ] ]
+1;ord3p=1;detok=true;T1=true;R3Z=true; (22388 ms)
+2;ord3p=1;detok=true;T1=true;R3Z=true; (27865 ms)
+3;ord3p=1;detok=true;T1=true;R3Z=true; (32652 ms)
+4;ord3p=1;detok=true;T1=true;R3Z=true; (37764 ms)
+5;ord3p=1;detok=true;T1=true;R3Z=true; (42906 ms)
+6;ord3p=1;detok=true;T1=true;R3Z=true; (48883 ms)
+7;ord3p=1;detok=true;T1=true;R3Z=true; (54604 ms)
+8;ord3p=1;detok=true;T1=true;R3Z=true; (60378 ms)
+9;ord3p=1;detok=true;T1=true;R3Z=true; (65696 ms)
+10;ord3p=1;detok=true;T1=true;R3Z=true; (70652 ms)
+11;ord3p=1;detok=true;T1=true;R3Z=true; (76487 ms)
+12;ord3p=1;detok=true;T1=true;R3Z=true; (81858 ms)
+13;ord3p=1;detok=true;T1=true;R3Z=true; (87188 ms)
+14;ord3p=1;detok=true;T1=true;R3Z=true; (92524 ms)
+15;ord3p=1;detok=true;T1=true;R3Z=true; (97378 ms)
+16;ord3p=1;detok=true;T1=true;R3Z=true; (101732 ms)
+17;ord3p=1;detok=true;T1=true;R3Z=true; (105721 ms)
+18;ord3p=2;detok=true;T1=true;R3Z=true; (111731 ms)
+19;ord3p=2;detok=true;T1=true;R3Z=true; (117327 ms)
+20;ord3p=
+4
+ ;detok=true;T1=false;R3Z=false;uo7i9ntrue:res/fail-w7c7,lo7i9ntrue:res/fail-w7\
+c7,lo7i9ntrue:res/fail-w7c7,lo7i9ntrue:res/fail-w7c7,lo7i9ntrue:res/fail-w7c7,\
+lo7i9ntrue:res/fail-w7c7,lo7i9ntrue:res/fail-w7c7,lo7i9ntrue:res/fail-w7c7,lo7\
+i9ntrue:res/fail-w7c7,lo7i9ntrue:res/fail-w7c7,lo7i9ntrue:res/fail-w7c7,lo7i9n\
+true:res/fail-w7c7,lo7i9ntrue:res/fail-w7c7,lo7i9ntrue:res/fail-w7c7,lo7i9ntru\
+e:res/fail-w7c7,lo7i9ntrue:res/fail-w7c7,lo7i9ntrue:res/fail-w7c7,lo7i9ntrue:r\
+es/fail-w7c7,lo7i9ntrue:res/fail-w7c7,lo7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/\
+fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,lo7i9ntrue:res/fai\
+l-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w\
+7c7,lo7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7\
+,ao7i9ntrue:res/fail-w7c7,lo7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao\
+7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,lo7i9ntrue:res/fail-w7c7,ao7i9\
+ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,lo7i9ntr\
+ue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:\
+res/fail-w7c7,lo7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res\
+/fail-w7c7,ao7i9ntrue:res/fail-w7c7,lo7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fa\
+il-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,lo7i9ntrue:res/fail-\
+w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c\
+7,lo7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,a\
+o7i9ntrue:res/fail-w7c7,lo7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i\
+9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,lo7i9ntrue:res/fail-w7c7,ao7i9nt\
+rue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,lo7i9ntrue\
+:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:re\
+s/fail-w7c7,lo7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/f\
+ail-w7c7,ao7i9ntrue:res/fail-w7c7,lo7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail\
+-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,lo7i9ntrue:res/fail-w7\
+c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,\
+lo7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7\
+i9ntrue:res/fail-w7c7,lo7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9n\
+true:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,lo7i9ntrue:res/fail-w7c7,ao7i9ntru\
+e:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,lo7i9ntrue:r\
+es/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/\
+fail-w7c7,lo7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fai\
+l-w7c7,ao7i9ntrue:res/fail-w7c7,lo7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w\
+7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,lo7i9ntrue:res/fail-w7c7\
+,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,lo\
+7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9\
+ntrue:res/fail-w7c7,lo7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntr\
+ue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,lo7i9ntrue:res/fail-w7c7,ao7i9ntrue:\
+res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,lo7i9ntrue:res\
+/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fa\
+il-w7c7,lo7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-\
+w7c7,ao7i9ntrue:res/fail-w7c7,lo7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c\
+7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,lo7i9ntrue:res/fail-w7c7,a\
+o7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,lo7i\
+9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9nt\
+rue:res/fail-w7c7,lo7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue\
+:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,lo7i9ntrue:res/fail-w7c7,ao7i9ntrue:re\
+s/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,lo7i9ntrue:res/f\
+ail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail\
+-w7c7,lo7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7\
+c7,ao7i9ntrue:res/fail-w7c7,lo7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7,\
+ao7i9ntrue:res/fail-w7c7,ao7i9ntrue:res/fail-w7c7 (680704 ms)
+21;ord3p=
+2
+ ;detok=false;T1=false;R3Z=true;lo7i3nfalse:res/dropkst,ao7i3nfalse:res/dropkst\
+,ao7i3nfalse:res/dropkst,ao7i3nfalse:res/dropkst,lo7i3nfalse:res/dropkst,ao7i3\
+nfalse:res/dropkst,ao7i3nfalse:res/dropkst,ao7i3nfalse:res/dropkst,lo7i3nfalse\
+:res/dropkst,ao7i3nfalse:res/dropkst,ao7i3nfalse:res/dropkst,ao7i3nfalse:res/d\
+ropkst,lo7i3nfalse:res/dropkst,ao7i3nfalse:res/dropkst,ao7i3nfalse:res/dropkst\
+,ao7i3nfalse:res/dropkst,lo7i3nfalse:res/dropkst,ao7i3nfalse:res/dropkst,ao7i3\
+nfalse:res/dropkst,ao7i3nfalse:res/dropkst,lo7i3nfalse:res/dropkst,ao7i3nfalse\
+:res/dropkst,ao7i3nfalse:res/dropkst,ao7i3nfalse:res/dropkst (689027 ms)
+22;ord3p=2;detok=false;T1=true;R3Z=true; (694223 ms)
+23;ord3p=1;detok=true;T1=true;R3Z=true; (713860 ms)
+24;ord3p=2;detok=false;T1=true;R3Z=true; (718352 ms)
+25;ord3p=
+2
+ ;detok=false;T1=false;R3Z=true;lo7i3nfalse:res/dropkst,ao7i3nfalse:res/dropkst\
+,ao7i3nfalse:res/dropkst,ao7i3nfalse:res/dropkst,lo7i3nfalse:res/dropkst,ao7i3\
+nfalse:res/dropkst,ao7i3nfalse:res/dropkst,ao7i3nfalse:res/dropkst,lo7i3nfalse\
+:res/dropkst,ao7i3nfalse:res/dropkst,ao7i3nfalse:res/dropkst,ao7i3nfalse:res/d\
+ropkst,lo7i3nfalse:res/dropkst,ao7i3nfalse:res/dropkst,ao7i3nfalse:res/dropkst\
+,ao7i3nfalse:res/dropkst,lo7i3nfalse:res/dropkst,ao7i3nfalse:res/dropkst,ao7i3\
+nfalse:res/dropkst,ao7i3nfalse:res/dropkst,lo7i3nfalse:res/dropkst,ao7i3nfalse\
+:res/dropkst,ao7i3nfalse:res/dropkst,ao7i3nfalse:res/dropkst (726663 ms)
+MISMATCH [ 26, " refl ", 13, " but enum9 ", 14 ]
+26;ord3p=2;detok=false;T1=true;R3Z=true; (730568 ms)
+27;ord3p=2;detok=false;T1=true;R3Z=true; (734762 ms)
+28;ord3p=2;detok=false;T1=true;R3Z=true; (740388 ms)
+MISMATCH [ 29, " refl ", 13, " but enum9 ", 14 ]
+29;ord3p=2;detok=false;T1=true;R3Z=true; (744716 ms)
+30;ord3p=2;detok=false;T1=true;R3Z=true; (749151 ms)
+31;ord3p=2;detok=false;T1=true;R3Z=true; (753643 ms)
+MISMATCH [ 32, " refl ", 13, " but enum9 ", 14 ]
+32;ord3p=2;detok=false;T1=true;R3Z=true; (758176 ms)
+33;ord3p=2;detok=false;T1=true;R3Z=true; (761796 ms)
+34;ord3p=2;detok=false;T1=true;R3Z=true; (766011 ms)
+MISMATCH [ 35, " refl ", 13, " but enum9 ", 14 ]
+35;ord3p=2;detok=false;T1=true;R3Z=true; (770503 ms)
+MISMATCH [ 36, " refl ", 13, " but enum9 ", 14 ]
+36;ord3p=2;detok=false;T1=true;R3Z=true; (775945 ms)
+37;ord3p=2;detok=false;T1=true;R3Z=true; (780124 ms)
+MISMATCH [ 38, " refl ", 13, " but enum9 ", 14 ]
+38;ord3p=2;detok=false;T1=true;R3Z=true; (784095 ms)
+MISMATCH [ 39, " refl ", 13, " but enum9 ", 14 ]
+39;ord3p=2;detok=false;T1=true;R3Z=true; (788372 ms)
+# samples 39: tier 1 complete 36, R3Z 38, mismatches 
+7, |Aut(S)| checks of ord3p and detok 39, X2 rank checks 
+608, Aut(S) checks of the reflection lines 39
+# reasons: [ [ "", 211 ], [ "D^O1Z", 432 ], [ "GC3", 34 ], [ "GCo", 2680 ], 
+  [ "Mov1", 1442 ], [ "VD2", 117 ], [ "X2c", 38 ], [ "X2e", 522 ], 
+  [ "iiiF", 12 ], [ "kO1", 3 ], [ "kPhi", 672 ], [ "type", 2 ] ]
+# done (788373 ms)

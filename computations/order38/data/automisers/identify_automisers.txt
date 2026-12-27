@@ -1,0 +1,121 @@
+# the class of Q4 = GammaL_2(9)/SL_2(9): QD16, of Q6 = N_6/Alt(6): C2 x QD16, |N_6| = 11520
+# subgroup classes of Q6 with names:
+#   Alt(6).<1>: order 1 1
+#   Alt(6).<w^4>: order 2 C2
+#   Alt(6).<delta>: order 2 C2
+#   Alt(6).<w^4 delta>: order 2 C2
+#   Alt(6).<phi>: order 2 C2
+#   Alt(6).<delta phi>: order 2 C2
+#   Alt(6).<phi, w^4 delta>: order 4 C2 x C2
+#   Alt(6).<w^2>: order 4 C4
+#   Alt(6).<delta phi, w^4>: order 4 C2 x C2
+#   Alt(6).<delta, w^4>: order 4 C2 x C2
+#   Alt(6).<w^2 delta>: order 4 C4
+#   Alt(6).<w delta phi>: order 4 C4
+#   Alt(6).<phi, w^4>: order 4 C2 x C2
+#   Alt(6).<phi, delta>: order 4 C2 x C2
+#   Alt(6).<w phi>: order 4 C4
+#   Alt(6).<delta, w phi>: order 8 C4 x C2
+#   Alt(6).<phi, w^2>: order 8 D8
+#   Alt(6).<w phi, w^2 delta>: order 8 Q8
+#   Alt(6).<w delta>: order 8 C8
+#   Alt(6).<w delta phi, w^2>: order 8 Q8
+#   Alt(6).<phi, delta, w^4>: order 8 C2 x C2 x C2
+#   Alt(6).<w>: order 8 C8
+#   Alt(6).<w phi, w^2>: order 8 Q8
+#   Alt(6).<delta phi, w^2>: order 8 D8
+#   Alt(6).<delta, w^2>: order 8 C4 x C2
+#   Alt(6).<phi, w^2 delta>: order 8 D8
+#   Alt(6).<delta, w phi, w^2>: order 16 C2 x Q8
+#   Alt(6).<phi, w>: order 16 QD16
+#   Alt(6).<delta phi, w>: order 16 QD16
+#   Alt(6).<phi, delta, w^2>: order 16 C2 x D8
+#   Alt(6).<delta phi, w phi>: order 16 QD16
+#   Alt(6).<phi, w delta>: order 16 QD16
+#   Alt(6).<delta, w>: order 16 C8 x C2
+#   Alt(6).<phi, delta, w>: order 32 C2 x QD16
+# 704128: 25 systems
+704128 F1: Out_F(S) = C8 (order 8)
+   E = 3^4 [1 S-class(es), N:E = 9]: |Out_F(E)| = 720, SL_2(9) (quotient 1)
+704128 F2: Out_F(S) = QD16 (order 16)
+   E = 3^4 [1 S-class(es), N:E = 9]: |Out_F(E)| = 1440, SL_2(9).<phi> (quotient C2)
+704128 F3: Out_F(S) = C8 x C2 (order 16)
+   E = 3^6 [1 S-class(es), N:E = 9]: |Out_F(E)| = 1440, Alt(6).<w^2 delta> (quotient C4)
+   E = 3^4 [1 S-class(es), N:E = 9]: |Out_F(E)| = 1440, SL_2(9).<delta^4> (quotient C2)
+704128 F4: Out_F(S) = C8 x C2 (order 16)
+   E = 3^4 [1 S-class(es), N:E = 9]: |Out_F(E)| = 1440, SL_2(9).<delta^4> (quotient C2)
+704128 F5: Out_F(S) = C8 x C4 (order 32)
+   E = 3^6 [1 S-class(es), N:E = 9]: |Out_F(E)| = 2880, Alt(6).<delta, w^2> (quotient C4 x C2)
+   E = 3^4 [1 S-class(es), N:E = 9]: |Out_F(E)| = 2880, SL_2(9).<delta^2> (quotient C4)
+704128 F6: Out_F(S) = C8 x C4 (order 32)
+   E = 3^4 [1 S-class(es), N:E = 9]: |Out_F(E)| = 2880, SL_2(9).<delta^2> (quotient C4)
+704128 F7: Out_F(S) = C8 : C4 (order 32)
+   E = 3^6 [1 S-class(es), N:E = 9]: |Out_F(E)| = 2880, Alt(6).<w phi, w^2 delta> (quotient Q8)
+   E = 3^4 [1 S-class(es), N:E = 9]: |Out_F(E)| = 2880, SL_2(9).<delta phi> (quotient C4)
+704128 F8: Out_F(S) = C8 : C4 (order 32)
+   E = 3^6 [1 S-class(es), N:E = 9]: |Out_F(E)| = 80640, D = C2 . PSL(3,4), |N(D)| = 161280, N(D)/D = C2 x C2, M/D = C2, C_M(D) of order 2, |N(D)/D C_N(D)| = 4, |M/D C_M(D)| = 2 (quotient C2)
+   E = 3^4 [1 S-class(es), N:E = 9]: |Out_F(E)| = 2880, SL_2(9).<delta phi> (quotient C4)
+704128 F9: Out_F(S) = C8 : C4 (order 32)
+   E = 3^4 [1 S-class(es), N:E = 9]: |Out_F(E)| = 2880, SL_2(9).<delta phi> (quotient C4)
+704128 F10: Out_F(S) = C8 x C4 (order 32)
+   E = 3^6 [1 S-class(es), N:E = 9]: |Out_F(E)| = 2880, Alt(6).<w delta> (quotient C8)
+   E = 3^6 (|Z|=9, cl 2, exp 3) #469 [1 S-class(es), N:E = 9]: |Out_F(E)| = 2880, SL_2(9).<delta^2> (quotient C4)
+704128 F11: Out_F(S) = C2 x QD16 (order 32)
+   E = 3^6 [1 S-class(es), N:E = 9]: |Out_F(E)| = 2880, Alt(6).<phi, w^2 delta> (quotient D8)
+   E = 3^4 [1 S-class(es), N:E = 9]: |Out_F(E)| = 2880, SL_2(9).<delta^4, phi> (quotient C2 x C2)
+704128 F12: Out_F(S) = C2 x QD16 (order 32)
+   E = 3^4 [1 S-class(es), N:E = 9]: |Out_F(E)| = 2880, SL_2(9).<delta^4, phi> (quotient C2 x C2)
+704128 F13: Out_F(S) = C8 : Q8 (order 64)
+   E = 3^6 [1 S-class(es), N:E = 9]: |Out_F(E)| = 5760, Alt(6).<delta, w phi, w^2> (quotient C2 x Q8)
+   E = 3^4 [1 S-class(es), N:E = 9]: |Out_F(E)| = 5760, SL_2(9).<delta^2, delta phi> (quotient Q8)
+704128 F14: Out_F(S) = C8 : Q8 (order 64)
+   E = 3^6 [1 S-class(es), N:E = 9]: |Out_F(E)| = 161280, D = C2 . PSL(3,4), |N(D)| = 161280, N(D)/D = C2 x C2, M/D = C2 x C2, C_M(D) of order 2, |N(D)/D C_N(D)| = 4, |M/D C_M(D)| = 4 (quotient C2 x C2)
+   E = 3^4 [1 S-class(es), N:E = 9]: |Out_F(E)| = 5760, SL_2(9).<delta^2, delta phi> (quotient Q8)
+704128 F15: Out_F(S) = C8 : Q8 (order 64)
+   E = 3^4 [1 S-class(es), N:E = 9]: |Out_F(E)| = 5760, SL_2(9).<delta^2, delta phi> (quotient Q8)
+704128 F16: Out_F(S) = (C2 x QD16) : C2 (order 64)
+   E = 3^6 [1 S-class(es), N:E = 9]: |Out_F(E)| = 5760, Alt(6).<phi, w delta> (quotient QD16)
+   E = 3^6 (|Z|=9, cl 2, exp 3) #469 [1 S-class(es), N:E = 9]: |Out_F(E)| = 5760, SL_2(9).<delta^2, phi> (quotient D8)
+704128 F17: Out_F(S) = C8 x C8 (order 64)
+   E = 3^6 [1 S-class(es), N:E = 9]: |Out_F(E)| = 5760, Alt(6).<delta, w> (quotient C8 x C2)
+   E = 3^6 (|Z|=9, cl 2, exp 3) #469 [1 S-class(es), N:E = 9]: |Out_F(E)| = 5760, SL_2(9).<delta> = GL_2(9) (quotient C8)
+704128 F18: Out_F(S) = C8 x C8 (order 64)
+   E = 3^6 [1 S-class(es), N:E = 9]: |Out_F(E)| = 5760, Alt(6).<delta, w> (quotient C8 x C2)
+   E = 3^4 [1 S-class(es), N:E = 9]: |Out_F(E)| = 5760, SL_2(9).<delta> = GL_2(9) (quotient C8)
+704128 F19: Out_F(S) = C8 x C8 (order 64)
+   E = 3^4 [1 S-class(es), N:E = 9]: |Out_F(E)| = 5760, SL_2(9).<delta> = GL_2(9) (quotient C8)
+704128 F20: Out_F(S) = C8 : Q8 (order 64)
+   E = 3^6 [1 S-class(es), N:E = 9]: |Out_F(E)| = 5760, Alt(6).<delta phi, w phi> (quotient QD16)
+   E = 3^6 (|Z|=9, cl 2, exp 3) #469 [1 S-class(es), N:E = 9]: |Out_F(E)| = 5760, SL_2(9).<delta^2, delta phi> (quotient Q8)
+704128 F21: Out_F(S) = (C2 x QD16) : C2 (order 64)
+   E = 3^6 [1 S-class(es), N:E = 9]: |Out_F(E)| = 5760, Alt(6).<phi, delta, w^2> (quotient C2 x D8)
+   E = 3^4 [1 S-class(es), N:E = 9]: |Out_F(E)| = 5760, SL_2(9).<delta^2, phi> (quotient D8)
+704128 F22: Out_F(S) = (C2 x QD16) : C2 (order 64)
+   E = 3^4 [1 S-class(es), N:E = 9]: |Out_F(E)| = 5760, SL_2(9).<delta^2, phi> (quotient D8)
+704128 F23: Out_F(S) = (C8 : Q8) : C2 (order 128)
+   E = 3^6 [1 S-class(es), N:E = 9]: |Out_F(E)| = 11520, Alt(6).<phi, delta, w> (quotient C2 x QD16)
+   E = 3^6 (|Z|=9, cl 2, exp 3) #469 [1 S-class(es), N:E = 9]: |Out_F(E)| = 11520, SL_2(9).<delta, phi> = GammaL_2(9) (quotient QD16)
+704128 F24: Out_F(S) = (C8 : Q8) : C2 (order 128)
+   E = 3^6 [1 S-class(es), N:E = 9]: |Out_F(E)| = 11520, Alt(6).<phi, delta, w> (quotient C2 x QD16)
+   E = 3^4 [1 S-class(es), N:E = 9]: |Out_F(E)| = 11520, SL_2(9).<delta, phi> = GammaL_2(9) (quotient QD16)
+704128 F25: Out_F(S) = (C8 : Q8) : C2 (order 128)
+   E = 3^4 [1 S-class(es), N:E = 9]: |Out_F(E)| = 11520, SL_2(9).<delta, phi> = GammaL_2(9) (quotient QD16)
+# 704148: 5 systems
+704148 F1: Out_F(S) = C8 (order 8)
+   E = 3^4 [1 S-class(es), N:E = 9]: |Out_F(E)| = 720, SL_2(9) (quotient 1)
+704148 F2: Out_F(S) = C8 x C2 (order 16)
+   E = 3^4 [1 S-class(es), N:E = 9]: |Out_F(E)| = 1440, SL_2(9).<delta^4> (quotient C2)
+704148 F3: Out_F(S) = QD16 (order 16)
+   E = 3^4 [1 S-class(es), N:E = 9]: |Out_F(E)| = 1440, SL_2(9).<phi> (quotient C2)
+704148 F4: Out_F(S) = QD16 (order 16)
+   E = 3^4 [1 S-class(es), N:E = 9]: |Out_F(E)| = 1440, SL_2(9).<phi> (quotient C2)
+704148 F5: Out_F(S) = C2 x QD16 (order 32)
+   E = 3^4 [1 S-class(es), N:E = 9]: |Out_F(E)| = 2880, SL_2(9).<delta^4, phi> (quotient C2 x C2)
+# 704154: 3 systems
+704154 F1: Out_F(S) = C8 (order 8)
+   E = 3^4 [1 S-class(es), N:E = 9]: |Out_F(E)| = 720, SL_2(9) (quotient 1)
+704154 F2: Out_F(S) = C8 x C2 (order 16)
+   E = 3^4 [1 S-class(es), N:E = 9]: |Out_F(E)| = 1440, SL_2(9).<delta^4> (quotient C2)
+704154 F3: Out_F(S) = C8 : C4 (order 32)
+   E = 3^4 [1 S-class(es), N:E = 9]: |Out_F(E)| = 2880, SL_2(9).<delta phi> (quotient C4)
+DONE

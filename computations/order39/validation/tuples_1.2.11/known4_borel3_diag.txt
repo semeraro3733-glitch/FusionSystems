@@ -1,0 +1,30 @@
+# diagnostic: known.4 Borel 3, 25 tuples per subset
+BOREL 3 nout 2 orders [ 6561, 6561, 6561, 6561, 2187, 2187, 2187 ] ncand 
+[ 729, 729, 1, 0, 0, 0, 0 ]
+  SUBSET 3 D [ 1, 2, 3 ] orders [ 6561, 6561, 6561 ] prod 531441 reduced 
+10 stab 21 |Pi| 1 ms 226147
+    TUPLE 3 [ 1, 1, 1 ] build 7 pperf 3 false optriv 0 fail sat 0 -
+    TUPLE 3 [ 1, 2, 1 ] build 6 pperf 3 false optriv 0 fail sat 0 -
+    TUPLE 3 [ 1, 3, 1 ] build 7 pperf 3 false optriv 0 fail sat 0 -
+    TUPLE 3 [ 1, 10, 1 ] build 6 pperf 3 false optriv 0 fail sat 0 -
+    TUPLE 3 [ 1, 11, 1 ] build 6 pperf 2 false optriv 0 fail sat 0 -
+    TUPLE 3 [ 1, 244, 1 ] build 6 pperf 2 false optriv 0 fail sat 0 -
+    TUPLE 3 [ 1, 245, 1 ] build 6 pperf 2 false optriv 0 fail sat 0 -
+    TUPLE 3 [ 1, 246, 1 ] build 6 pperf 3 false optriv 0 fail sat 0 -
+    TUPLE 3 [ 1, 253, 1 ] build 6 pperf 2 false optriv 0 fail sat 0 -
+    TUPLE 3 [ 1, 254, 1 ] build 7 pperf 2 false optriv 0 fail sat 0 -
+  SUBSET 3 D [ 1, 2 ] orders [ 6561, 6561 ] prod 531441 reduced 10 stab 
+21 |Pi| 1 ms 221832
+    TUPLE 3 [ 1, 1 ] build 5 pperf 2 false optriv 0 fail sat 0 -
+    TUPLE 3 [ 1, 2 ] build 5 pperf 2 false optriv 0 fail sat 0 -
+    TUPLE 3 [ 1, 3 ] build 4 pperf 3 false optriv 0 fail sat 0 -
+    TUPLE 3 [ 1, 10 ] build 5 pperf 2 false optriv 0 fail sat 0 -
+    TUPLE 3 [ 1, 11 ] build 4 pperf 2 false optriv 0 fail sat 0 -
+    TUPLE 3 [ 1, 244 ] build 4 pperf 2 false optriv 0 fail sat 0 -
+    TUPLE 3 [ 1, 245 ] build 5 pperf 1 false optriv 0 fail sat 0 -
+    TUPLE 3 [ 1, 246 ] build 5 pperf 1 false optriv 0 fail sat 0 -
+    TUPLE 3 [ 1, 253 ] build 5 pperf 1 false optriv 0 fail sat 0 -
+    TUPLE 3 [ 1, 254 ] build 5 pperf 1 false optriv 0 fail sat 0 -
+  SUBSET 3 D [ 1, 3 ] orders [ 6561, 6561 ] prod 729 reduced 1 stab 21 |Pi| 
+1 ms 107725
+    TUPLE 3 [ 1, 1 ] build 4 pperf 2 false optriv 0 fail sat 0 -

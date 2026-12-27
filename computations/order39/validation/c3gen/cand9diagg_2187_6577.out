@@ -1,0 +1,43 @@
+# parent 2187#6577: d = 4, m = 11, n = 4, |G_M| = 972 (189 ms)
+# 22 upper candidates: [ [ "dep", 22 ] ] (1215 ms)
+# 80 classes of x of order 3 (k distribution 
+[ [ 0, 2 ], [ 2, 24 ], [ 3, 36 ], [ 4, 18 ] ], big 0), 
+418 distinct lower candidates: [ [ "V", 36 ], [ "dep", 235 ], [ "kst0", 60 ], 
+  [ "rank", 84 ], [ "type", 3 ] ] (16031 ms)
+# dep upper: [ [ [ 81, 27, true, "3^3" ], 6 ], 
+  [ [ 243, 9, true, "3^2" ], 12 ], [ [ 729, 3, true, "C3" ], 4 ] ]
+# dep lower: [ [ [ 27, 9, false, "3^2" ], 70 ], 
+  [ [ 81, 9, false, "3^2" ], 24 ], [ [ 81, 27, true, "3^3" ], 7 ], 
+  [ [ 243, 9, true, "3^2" ], 130 ], [ [ 729, 3, true, "C3" ], 4 ] ]
+# done (16032 ms)
+S1 cand 195 a |E|=3^6 idx 9 |S:NE| 3 t1  r3 [ "ok", "X1/nb0", "3^2" 
+ ] chain D0<F1+<O1Z5-<Z6+ kst  inv Z6 F1 O1Z5 ab true exp 9
+S2 cand 314 l |E|=3^6 idx 9 |S:NE| 3 t1  r3 [ "ok", "X1/nb0", "3^2" 
+ ] chain D0<F1+<O1Z5-<Z6+ kst  inv Z6 F1 O1Z5 ab true exp 9
+S2 cand 419 l |E|=3^6 idx 9 |S:NE| 3 t1  r3 [ "ok", "X1/nb0", "3^2" 
+ ] chain D0<F1+<O1Z5-<Z6+ kst  inv Z6 F1 O1Z5 ab true exp 9
+S3 cand 197 a |E|=3^6 idx 9 |S:NE| 3 t1  r3 [ "drop", "kst" 
+ ] chain D0<F1+<O1Z5+<Z6+ kst full,t1i,t1ip inv Z6 F1 O1Z5 ab true exp 9
+S3 cand 198 a |E|=3^6 idx 9 |S:NE| 3 t1  r3 [ "drop", "kst" 
+ ] chain D0<F1+<O1Z5+<Z6+ kst full,t1i,t1ip inv Z6 F1 O1Z5 ab true exp 9
+S3 cand 199 a |E|=3^6 idx 9 |S:NE| 3 t1  r3 [ "drop", "kst" 
+ ] chain D0<F1+<O1Z5+<Z6+ kst full,t1i,t1ip inv Z6 F1 O1Z5 ab true exp 9
+S4 cand 201 l |E|=3^6 idx 9 |S:NE| 3 t1  r3 [ "ok", "X1/nb1", "3^2" 
+ ] chain F0<Z6- kst  inv Z6 F0 O1Z6 ab true exp 3
+S4 cand 202 l |E|=3^6 idx 9 |S:NE| 3 t1  r3 [ "ok", "X1/nb1", "3^2" 
+ ] chain F0<Z6- kst  inv Z6 F0 O1Z6 ab true exp 3
+S4 cand 203 l |E|=3^6 idx 9 |S:NE| 3 t1  r3 [ "ok", "X1/nb1", "3^2" 
+ ] chain F0<Z6- kst  inv Z6 F0 O1Z6 ab true exp 3
+S5 cand 226 l |E|=3^5 idx 9 |S:NE| 9 t1  r3 [ "fail", "X1/nb-w5c5", "3^2" 
+ ] chain F0<Z5- kst  inv Z5 F0 O1Z5 ab true exp 3
+S5 cand 246 l |E|=3^5 idx 9 |S:NE| 9 t1  r3 [ "fail", "X1/nb-w5c5", "3^2" 
+ ] chain F0<Z5- kst  inv Z5 F0 O1Z5 ab true exp 3
+S5 cand 265 l |E|=3^5 idx 9 |S:NE| 9 t1  r3 [ "fail", "X1/nb-w5c5", "3^2" 
+ ] chain F0<Z5- kst  inv Z5 F0 O1Z5 ab true exp 3
+S6 cand 197 a |E|=3^6 idx 9 |S:NE| 3 t1  r3 [ "drop", "kst" 
+ ] chain D0<F1+<O1Z5+<Z6+ kst full,t1i,t1ip inv Z6 F1 O1Z5 ab true exp 9
+S6 cand 198 a |E|=3^6 idx 9 |S:NE| 3 t1  r3 [ "drop", "kst" 
+ ] chain D0<F1+<O1Z5+<Z6+ kst full,t1i,t1ip inv Z6 F1 O1Z5 ab true exp 9
+S6 cand 199 a |E|=3^6 idx 9 |S:NE| 3 t1  r3 [ "drop", "kst" 
+ ] chain D0<F1+<O1Z5+<Z6+ kst full,t1i,t1ip inv Z6 F1 O1Z5 ab true exp 9
+# done

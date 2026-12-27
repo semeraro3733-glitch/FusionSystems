@@ -1,0 +1,106 @@
+Syntax warning: Unbound global variable in <scratch>/fam3/cons.g:10
+    x := function( w ) local e; e := co( w ); return g[1]^e[1] * g[2]^e[2]; end; v := function( w ) local e; e := co( w ); return g[3]^e[1] * g[4]^e[2]; end;
+                                                     ^
+Syntax warning: Unbound global variable in <scratch>/fam3/cons.g:10
+    x := function( w ) local e; e := co( w ); return g[1]^e[1] * g[2]^e[2]; end; v := function( w ) local e; e := co( w ); return g[3]^e[1] * g[4]^e[2]; end;
+                                                                 ^
+Syntax warning: Unbound global variable in <scratch>/fam3/cons.g:10
+    x := function( w ) local e; e := co( w ); return g[1]^e[1] * g[2]^e[2]; end; v := function( w ) local e; e := co( w ); return g[3]^e[1] * g[4]^e[2]; end;
+                                                                                                                                  ^
+Syntax warning: Unbound global variable in <scratch>/fam3/cons.g:10
+    x := function( w ) local e; e := co( w ); return g[1]^e[1] * g[2]^e[2]; end; v := function( w ) local e; e := co( w ); return g[3]^e[1] * g[4]^e[2]; end;
+                                                                                                                                              ^
+Syntax warning: Unbound global variable in <scratch>/fam3/cons.g:11
+    u := function( w ) local e; e := co( w ); return g[6]^e[1] * g[7]^e[2]; end; d := function( w ) local e; e := co( w ); return g[8]^e[1] * g[9]^e[2]; end; z := g[5];
+                                                     ^
+Syntax warning: Unbound global variable in <scratch>/fam3/cons.g:11
+    u := function( w ) local e; e := co( w ); return g[6]^e[1] * g[7]^e[2]; end; d := function( w ) local e; e := co( w ); return g[8]^e[1] * g[9]^e[2]; end; z := g[5];
+                                                                 ^
+Syntax warning: Unbound global variable in <scratch>/fam3/cons.g:11
+    u := function( w ) local e; e := co( w ); return g[6]^e[1] * g[7]^e[2]; end; d := function( w ) local e; e := co( w ); return g[8]^e[1] * g[9]^e[2]; end; z := g[5];
+                                                                                                                                  ^
+Syntax warning: Unbound global variable in <scratch>/fam3/cons.g:11
+    u := function( w ) local e; e := co( w ); return g[6]^e[1] * g[7]^e[2]; end; d := function( w ) local e; e := co( w ); return g[8]^e[1] * g[9]^e[2]; end; z := g[5];
+                                                                                                                                              ^
+Syntax warning: Unbound global variable in <scratch>/fam3/cons.g:12
+    ok := Comm( g[1], g[2] ) = One( G ) and ForAll( [ 1 .. 7 ], i -> Comm( g[i], g[8] ) = One( G ) and Comm( g[i], g[9] ) = One( G ) ) and ForAll( [ 3, 4, 6, 7 ], i -> Comm( g[i], z ) = One( G ) and g[i]^3 = One( G ) ) and z^3 = One( G )
+                                                                           ^
+Syntax warning: Unbound global variable in <scratch>/fam3/cons.g:12
+    ok := Comm( g[1], g[2] ) = One( G ) and ForAll( [ 1 .. 7 ], i -> Comm( g[i], g[8] ) = One( G ) and Comm( g[i], g[9] ) = One( G ) ) and ForAll( [ 3, 4, 6, 7 ], i -> Comm( g[i], z ) = One( G ) and g[i]^3 = One( G ) ) and z^3 = One( G )
+                                                                                 ^
+Syntax warning: Unbound global variable in <scratch>/fam3/cons.g:12
+    ok := Comm( g[1], g[2] ) = One( G ) and ForAll( [ 1 .. 7 ], i -> Comm( g[i], g[8] ) = One( G ) and Comm( g[i], g[9] ) = One( G ) ) and ForAll( [ 3, 4, 6, 7 ], i -> Comm( g[i], z ) = One( G ) and g[i]^3 = One( G ) ) and z^3 = One( G )
+                                                                                               ^
+Syntax warning: Unbound global variable in <scratch>/fam3/cons.g:12
+    ok := Comm( g[1], g[2] ) = One( G ) and ForAll( [ 1 .. 7 ], i -> Comm( g[i], g[8] ) = One( G ) and Comm( g[i], g[9] ) = One( G ) ) and ForAll( [ 3, 4, 6, 7 ], i -> Comm( g[i], z ) = One( G ) and g[i]^3 = One( G ) ) and z^3 = One( G )
+                                                                                                             ^
+Syntax warning: Unbound global variable in <scratch>/fam3/cons.g:12
+    ok := Comm( g[1], g[2] ) = One( G ) and ForAll( [ 1 .. 7 ], i -> Comm( g[i], g[8] ) = One( G ) and Comm( g[i], g[9] ) = One( G ) ) and ForAll( [ 3, 4, 6, 7 ], i -> Comm( g[i], z ) = One( G ) and g[i]^3 = One( G ) ) and z^3 = One( G )
+                                                                                                                   ^
+Syntax warning: Unbound global variable in <scratch>/fam3/cons.g:12
+    ok := Comm( g[1], g[2] ) = One( G ) and ForAll( [ 1 .. 7 ], i -> Comm( g[i], g[8] ) = One( G ) and Comm( g[i], g[9] ) = One( G ) ) and ForAll( [ 3, 4, 6, 7 ], i -> Comm( g[i], z ) = One( G ) and g[i]^3 = One( G ) ) and z^3 = One( G )
+                                                                                                                                 ^
+Syntax warning: Unbound global variable in <scratch>/fam3/cons.g:12
+    ok := Comm( g[1], g[2] ) = One( G ) and ForAll( [ 1 .. 7 ], i -> Comm( g[i], g[8] ) = One( G ) and Comm( g[i], g[9] ) = One( G ) ) and ForAll( [ 3, 4, 6, 7 ], i -> Comm( g[i], z ) = One( G ) and g[i]^3 = One( G ) ) and z^3 = One( G )
+                                                                                                                                                                              ^
+Syntax warning: Unbound global variable in <scratch>/fam3/cons.g:12
+    ok := Comm( g[1], g[2] ) = One( G ) and ForAll( [ 1 .. 7 ], i -> Comm( g[i], g[8] ) = One( G ) and Comm( g[i], g[9] ) = One( G ) ) and ForAll( [ 3, 4, 6, 7 ], i -> Comm( g[i], z ) = One( G ) and g[i]^3 = One( G ) ) and z^3 = One( G )
+                                                                                                                                                                                    ^
+Syntax warning: Unbound global variable in <scratch>/fam3/cons.g:12
+    ok := Comm( g[1], g[2] ) = One( G ) and ForAll( [ 1 .. 7 ], i -> Comm( g[i], g[8] ) = One( G ) and Comm( g[i], g[9] ) = One( G ) ) and ForAll( [ 3, 4, 6, 7 ], i -> Comm( g[i], z ) = One( G ) and g[i]^3 = One( G ) ) and z^3 = One( G )
+                                                                                                                                                                                               ^
+Syntax warning: Unbound global variable in <scratch>/fam3/cons.g:12
+    ok := Comm( g[1], g[2] ) = One( G ) and ForAll( [ 1 .. 7 ], i -> Comm( g[i], g[8] ) = One( G ) and Comm( g[i], g[9] ) = One( G ) ) and ForAll( [ 3, 4, 6, 7 ], i -> Comm( g[i], z ) = One( G ) and g[i]^3 = One( G ) ) and z^3 = One( G )
+                                                                                                                                                                                                       ^
+Syntax warning: Unbound global variable in <scratch>/fam3/cons.g:12
+    ok := Comm( g[1], g[2] ) = One( G ) and ForAll( [ 1 .. 7 ], i -> Comm( g[i], g[8] ) = One( G ) and Comm( g[i], g[9] ) = One( G ) ) and ForAll( [ 3, 4, 6, 7 ], i -> Comm( g[i], z ) = One( G ) and g[i]^3 = One( G ) ) and z^3 = One( G )
+                                                                                                                                                                                                                     ^
+Syntax warning: Unbound global variable in <scratch>/fam3/cons.g:14
+      and ForAll( F, w -> x( w )^3 = d( c * w^3 ) and Comm( z, x( w ) ) = d( a * w^3 ) )
+                          ^
+Syntax warning: Unbound global variable in <scratch>/fam3/cons.g:14
+      and ForAll( F, w -> x( w )^3 = d( c * w^3 ) and Comm( z, x( w ) ) = d( a * w^3 ) )
+                                     ^
+Syntax warning: Unbound global variable in <scratch>/fam3/cons.g:14
+      and ForAll( F, w -> x( w )^3 = d( c * w^3 ) and Comm( z, x( w ) ) = d( a * w^3 ) )
+                                                            ^
+Syntax warning: Unbound global variable in <scratch>/fam3/cons.g:14
+      and ForAll( F, w -> x( w )^3 = d( c * w^3 ) and Comm( z, x( w ) ) = d( a * w^3 ) )
+                                                               ^
+Syntax warning: Unbound global variable in <scratch>/fam3/cons.g:14
+      and ForAll( F, w -> x( w )^3 = d( c * w^3 ) and Comm( z, x( w ) ) = d( a * w^3 ) )
+                                                                          ^
+Syntax warning: Unbound global variable in <scratch>/fam3/cons.g:15
+      and ForAll( F, s -> ForAll( F, w -> Comm( v( s ), u( w ) ) = d( s * w ) and Comm( u( s ), x( w ) ) = d( a * b * s^3 * w )
+                                                ^
+Syntax warning: Unbound global variable in <scratch>/fam3/cons.g:15
+      and ForAll( F, s -> ForAll( F, w -> Comm( v( s ), u( w ) ) = d( s * w ) and Comm( u( s ), x( w ) ) = d( a * b * s^3 * w )
+                                                        ^
+Syntax warning: Unbound global variable in <scratch>/fam3/cons.g:15
+      and ForAll( F, s -> ForAll( F, w -> Comm( v( s ), u( w ) ) = d( s * w ) and Comm( u( s ), x( w ) ) = d( a * b * s^3 * w )
+                                                                   ^
+Syntax warning: Unbound global variable in <scratch>/fam3/cons.g:15
+      and ForAll( F, s -> ForAll( F, w -> Comm( v( s ), u( w ) ) = d( s * w ) and Comm( u( s ), x( w ) ) = d( a * b * s^3 * w )
+                                                                                        ^
+Syntax warning: Unbound global variable in <scratch>/fam3/cons.g:15
+      and ForAll( F, s -> ForAll( F, w -> Comm( v( s ), u( w ) ) = d( s * w ) and Comm( u( s ), x( w ) ) = d( a * b * s^3 * w )
+                                                                                                ^
+Syntax warning: Unbound global variable in <scratch>/fam3/cons.g:15
+      and ForAll( F, s -> ForAll( F, w -> Comm( v( s ), u( w ) ) = d( s * w ) and Comm( u( s ), x( w ) ) = d( a * b * s^3 * w )
+                                                                                                           ^
+Syntax warning: Unbound global variable in <scratch>/fam3/cons.g:16
+             and Comm( v( s ), x( w ) ) = u( s * w ) * z^IntFFE( Tr3( b * s^3 * w ) ) * d( s^2 * w + a * b * s^3 * w^4 - a * b^3 * s * w^6 ) ) );
+                       ^
+Syntax warning: Unbound global variable in <scratch>/fam3/cons.g:16
+             and Comm( v( s ), x( w ) ) = u( s * w ) * z^IntFFE( Tr3( b * s^3 * w ) ) * d( s^2 * w + a * b * s^3 * w^4 - a * b^3 * s * w^6 ) ) );
+                               ^
+Syntax warning: Unbound global variable in <scratch>/fam3/cons.g:16
+             and Comm( v( s ), x( w ) ) = u( s * w ) * z^IntFFE( Tr3( b * s^3 * w ) ) * d( s^2 * w + a * b * s^3 * w^4 - a * b^3 * s * w^6 ) ) );
+                                          ^
+Syntax warning: Unbound global variable in <scratch>/fam3/cons.g:16
+             and Comm( v( s ), x( w ) ) = u( s * w ) * z^IntFFE( Tr3( b * s^3 * w ) ) * d( s^2 * w + a * b * s^3 * w^4 - a * b^3 * s * w^6 ) ) );
+                                                       ^
+Syntax warning: Unbound global variable in <scratch>/fam3/cons.g:16
+             and Comm( v( s ), x( w ) ) = u( s * w ) * z^IntFFE( Tr3( b * s^3 * w ) ) * d( s^2 * w + a * b * s^3 * w^4 - a * b^3 * s * w^6 ) ) );
+                                                                                        ^
+#C exponent of a = 0 mod 4: 162 parameter triples, presentation not consistent for 0, some relation fails for 0

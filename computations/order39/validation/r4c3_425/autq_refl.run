@@ -1,0 +1,8 @@
+Ahat/Phi = SemiEchelonBasis( VectorSpace( GF(3), 
+[ [ 0*Z(3), Z(3)^0, 0*Z(3), 0*Z(3) ], [ 0*Z(3), 0*Z(3), Z(3)^0, 0*Z(3) ], 
+  [ 0*Z(3), 0*Z(3), 0*Z(3), Z(3)^0 ], [ 0*Z(3), 0*Z(3), 0*Z(3), 0*Z(3) ], 
+  [ 0*Z(3), 0*Z(3), 0*Z(3), 0*Z(3) ] ] ), ... )
+reflections 162; with fixed hyperplane Ahat/Phi: 27
+fixed hyperplanes containing e1: 45; (-1)-vectors in Ahat/Phi: 135
+distinct fixed hyperplanes: 40
+elements trivial on Ahat/Phi: 54 orders [ [ 1, 1 ], [ 2, 27 ], [ 3, 26 ] ]
