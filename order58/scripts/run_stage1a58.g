@@ -5,7 +5,7 @@
 ##    gap -q -b -o 3g -l ";../../gap" -c 'FI := "list.txt"; OUTFI := "list.1a"; WORKER := 0; NWORKERS := 1;' run_stage1a58.g < /dev/null
 ##  Output: one line per entry, "<id>;<status>;<pass>;<ms>;<reason or invariants and candidates>".  Entries which have a line in OUTFI are skipped.  OUTFI.cur contains the entry which is treated at the moment.
 ##
-Read( "stage1a58.g" ); Read( "tests58.g" );
+Read( "stage1a58.g" ); Read( "tests58.g" ); if not IsBound( FAST58 ) or FAST58 then Read( "fast58.g" ); fi;
 FS58_Run1a := function() local L, done, put, x, S, r, t, i, s;
   L := Filtered( SplitString( StringFile( FI ), "\n" ), l -> l <> "" ); done := [];
   if IsExistingFile( OUTFI ) then done := Set( List( Filtered( SplitString( StringFile( OUTFI ), "\n" ), l -> l <> "" ), l -> SplitString( l, ";" )[1] ) ); fi;

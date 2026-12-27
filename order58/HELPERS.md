@@ -9,14 +9,14 @@ explained in `THEORY.md`, Section 6.  Unpack a list and take one mode like this 
 
     xz -dc ../data/lists/k7b.txt.xz | grep ';C;' > $W/k7b_c.txt;  xz -dc ../data/lists/k7b.al.xz > $W/k7b_c.txt.al
 
-Five stages, all but the last started with `run_list58.py` (see its header; every command can be started again after an interruption):
+Four stages (1n is optional), all but the last started with `run_list58.py` (see its header; every command can be started again after an interruption):
 
 | stage | command | input |
 |---|---|---|
 | al: test with the automorphism | `python3 run_list58.py al $W/k7b_c.txt $W/k7b_c.sv 4 900 BFIRST BLAST` | a list; blocks of 50 entries |
 | 1a: general tests | `python3 run_list58.py 1a $W/k7b_c.sv $W/k7b_c.1a 4` | the survivors of the stage al |
-| 1n: general tests, then the rules (N1)-(N4) | `python3 run_list58.py 1n $W/k7b_c.sv $W/k7b_c.1n 4` | the survivors of the stage al (then the stage 1a is not needed), or the output of the stage 1a |
-| 1b: tests with Aut(S) | `python3 run_list58.py 1b $W/k7b_c.1n $W/k7b_c.1b 4 3600` | the survivors of the stage 1n |
+| 1n: general tests, then the rules (N1)-(N5) | `python3 run_list58.py 1n $W/k7b_c.sv $W/k7b_c.1n 4` | the survivors of the stage al (then the stage 1a is not needed), or the output of the stage 1a |
+| 1b: general tests, rules (N1)-(N5), tests with Aut(S) | `python3 run_list58.py 1b $W/k7b_c.1a $W/k7b_c.1b 4 3600` | the survivors of the stage 1a or 1n |
 | 2: enumeration of the systems | `python3 run_stage2_list58.py $W/k7b_c.1b $W/s2 4 1800` | the survivors of the stage 1b, or a file with one id per line |
 
 At the end of a stage one report line is printed.  Send this line, and the file with the results (xz and base64, with the first 16 hex digits
@@ -28,8 +28,9 @@ or from that of a later stage:
     awk -F';' '!s[$2"."$3"."$9]++' $W/k7b_c.sv > $W/k7b_c.uniq
     awk -F';' '$2=="survive" && !s[$1]++' $W/k7b_c.1a > $W/k7b_c.s1a
 
-The stage 1n is new since 27 December 2026, 17:00 UTC (`scripts/natural.g`, theory in Section 9 of `THEORY.md`); it removes most of the groups that survive the stage 1a.
-The check of its rules on known systems is `scripts/check_natural.g` (one run for every value of WHAT; at the end a line `TOTAL ... failures 0 ...`).
+The rules (N1)-(N5) (`scripts/natural.g`, theory in Section 9 of `THEORY.md`) remove most of the groups that survive the stage 1a.  Since 27 December 2026, 17:29 UTC, the stage 1b applies them, too, and all stages use
+the faster functions of `scripts/fast58.g`; so the survivors of the stage 1a can go directly to the stage 1b (about 5 to 60 seconds for a group).
+Checks on known systems: `scripts/check_natural.g` (one run for every value of WHAT) and `scripts/check_known58.g` with `WHICH58 := "1a"` or `"1b"`; at the end there is a line `TOTAL ... failures 0 ...`.
 
 Stage 2 writes one file `logs/stage2_<id>_result.log` for every group, the systems to `data/systems/<id>.g`, and at the end `report.txt` and `open.txt` (groups stopped
 after the time limit).  Started again with a larger limit it continues the open groups.  Send `report.txt`, `open.txt` and the files in `data/systems`.

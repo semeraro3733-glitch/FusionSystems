@@ -6,8 +6,8 @@
 ##  FI: lines "<id>;survive;..." or lines with a number only.  Output: the lines of FS76_Stage1bLine.  Entries which have a line in OUTFI are skipped.
 ##
 Read( "common.g" ); Read( Concatenation( FS76_REPO, "/order76/scripts/stage1b.g" ) ); Read( "tests77.g" ); Read( "../../order58/scripts/natural.g" ); LoadPackage( "autpgrp", false );;
-# Stage 1a, then the rules (N1)-(N4) of natural.g; only the candidates which are left are used below
-FS76_Cheap := function( S ) local c, r; c := FS58_Cheap( S ); if c.status <> "survive" then return c; fi; r := FSN_Reduce( S, List( c.cands, x -> x.E ) );
+# Stage 1a, then the rules (N1)-(N5) of natural.g; only the candidates which are left are used below
+FS76_Cheap := function( S ) local c, r; c := FS58_Cheap( S ); if c.status <> "survive" then return c; fi; r := FSN_Reduce( S, FSN_Cands( c.cands ) );
   if r.reason <> fail then return rec( status := "reject", pass := 3, reason := r.reason ); fi; c.cands := c.cands{ r.left }; return c; end;;
 FS77_Run1b := function() local ids, l, w, done, i, r, put;
   ids := []; done := []; put := function( s ) local o; o := OutputTextFile( OUTFI, true ); SetPrintFormattingStatus( o, false ); AppendTo( o, s, "\n" ); CloseStream( o ); end;

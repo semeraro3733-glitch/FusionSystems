@@ -4,7 +4,7 @@ usage (in the directory order58/scripts):   python3 run_list58.py STAGE LIST OUT
   STAGE = al   LIST = entries of enum58.g (the file LIST.al is needed); OUT = the surviving entries, "S;<entry>;<candidates>".  Only the blocks BFIRST .. BLAST of 50 lines
                (counted from 0) are treated if these numbers are given;
   STAGE = 1a   LIST = the output of the stage al (or entries); OUT = one line per group, "<id>;<status>;<pass>;<ms>;<reason, or invariants and candidates>";
-  STAGE = 1n   the stage 1a followed by the rules (N1)-(N4) of natural.g; LIST as for 1a, or the output of the stage 1a (its survivors are treated); OUT as for 1a;
+  STAGE = 1n   the stage 1a followed by the rules (N1)-(N5) of natural.g; LIST as for 1a, or the output of the stage 1a (its survivors are treated); OUT as for 1a;
   STAGE = 1b   LIST = the output of the stage 1a or 1n; OUT = one line per survivor, "<id>;<status>;...;<ms>".
 Worker w writes OUT.w; a worker that writes nothing for WAIT seconds (default 900) is stopped and started again, and the group gets a line "<id>;timeout;.." (1a, 1n: at once,
 1b: after three attempts).  At the end the parts are joined to OUT in the order of LIST, and OUT.report is written and printed (counts, and a hash of the lines without times)."""
