@@ -243,8 +243,10 @@ FS76_Stage1b := function( S )
                 r.status := "survive";
             fi;
             if r.status = "reject" then r.time := Runtime() - t; return r; fi;
+            r.sreps := sreps;   # representatives of the S-classes that are left
         fi;
     fi;
+    if not IsBound( r.sreps ) then r.sreps := proto.sreps; fi;
     r.status := "survive";
     r.time := Runtime() - t;
     return r;

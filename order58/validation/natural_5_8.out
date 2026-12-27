@@ -1,0 +1,18 @@
+# S_0: 33 systems, 3 classes of essential subgroups 
+[ [ 4, 2, [  ], [  ], false ], [ 6, 2, [  ], [  ], false ], 
+  [ 6, 2, [  ], [  ], false ] ], 0 systems test (N1)
+# S_1: 9 systems, 4 classes of essential subgroups 
+[ [ 4, 2, [  ], [  ], false ], [ 4, 2, [  ], [  ], false ], 
+  [ 4, 2, [  ], [  ], false ], [ 4, 2, [  ], [  ], false ] ], 
+0 systems test (N1)
+# S_w: 4 systems, 4 classes of essential subgroups 
+[ [ 4, 2, [  ], [  ], false ], [ 4, 2, [  ], [  ], false ], 
+  [ 4, 2, [  ], [  ], false ], [ 4, 2, [  ], [  ], false ] ], 
+0 systems test (N1)
+# 7.1287.10120: 7 systems, 5 classes of essential subgroups 
+[ [ 2, 1, [ 2 ], [ 2 ], true ], [ 2, 1, [ 2 ], [ 2 ], true ], 
+  [ 2, 1, [ 2 ], [ 2 ], true ], [ 2, 1, [ 2 ], [ 2 ], true ], 
+  [ 2, 1, [ 2 ], [ 2 ], true ] ], 0 systems test (N1)
+TOTAL 5_8: groups 4, systems 53, failures 
+0; essential classes which test (N1): 0, pairs excluded by (N2): 
+0, systems with equality in (N3): 27, systems which test (N4): 7; time 20164

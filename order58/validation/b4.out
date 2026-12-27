@@ -1,0 +1,58 @@
+Syntax warning: Unbound global variable in b4.g:49
+    if T.L[1] <> B4_x then m := B4_Conj( T.L[1], B4_x ); T.L := List( T.L, g -\
+> g^m ); T.N := List( T.N, a -> [ a[1], a[2]^m ] ); fi;
+                                ^^^^^^^
+Syntax warning: Unbound global variable in b4.g:78
+    B4_S := PcGroupFpGroup( f/e );
+    ^^^^
+Syntax warning: Unbound global variable in b4.g:80
+  S := B4_S; IsPGroup( S ); pc := AsList( Pcgs( S ) ); if Length( pc ) <> 8 th\
+en Error( "pcgs" ); fi; x := S.1; A := SubgroupNC( S, List( [ 2 .. 8 ], i -> S\
+.(i) ) );
+       ^^^^
+# L = 4^6:A7: |L| = 10321920, N/L = [ 2, 4 ] of order 8
+#   |G/L| = 1 [  ], |G| = 10321920, mu( G^v ) = [ [ 1, 1 ], [ 4, 1 ] ]: [  ]
+#   |G/L| = 2 [ 2 ], |G| = 20643840, mu( G^v ) = [ [ 1, 1 ], [ 1, 4 ], [ 4, 1 ], [ 4, 4 ] ]: [  ]
+#   |G/L| = 2 [ 2 ], |G| = 20643840, mu( G^v ) = [ [ 1, 1 ], [ 2, 1 ], [ 3, 1 ], [ 4, 1 ] ]: [ "B" ]
+#   |G/L| = 2 [ 2 ], |G| = 20643840, mu( G^v ) = [ [ 1, 1 ], [ 2, 4 ], [ 3, 4 ], [ 4, 1 ] ]: [  ]
+#   |G/L| = 4 [ 2, 2 ], |G| = 41287680, mu( G^v ) = [ [ 1, 1 ], [ 1, 4 ], [ 2, 1 ], [ 2, 4 ], [ 3, 1 ], [ 3, 4 ], [ 4, 1 ], [ 4, 4 ] ]: [ "B" ]
+#   |G/L| = 4 [ 4 ], |G| = 41287680, mu( G^v ) = [ [ 1, 1 ], [ 1, 2 ], [ 1, 3 ], [ 1, 4 ], [ 4, 1 ], [ 4, 2 ], [ 4, 3 ], [ 4, 4 ] ]: [  ]
+#   |G/L| = 4 [ 4 ], |G| = 41287680, mu( G^v ) = [ [ 1, 1 ], [ 1, 4 ], [ 2, 2 ], [ 2, 3 ], [ 3, 2 ], [ 3, 3 ], [ 4, 1 ], [ 4, 4 ] ]: [ "H" ]
+#   |G/L| = 8 [ 2, 4 ], |G| = 82575360, mu( G^v ) = [ [ 1, 1 ], [ 1, 2 ], [ 1, 3 ], [ 1, 4 ], [ 2, 1 ], [ 2, 2 ], [ 2, 3 ], [ 2, 4 ], [ 3, 1 ], [ 3, 2 ], [ 3, 3 ], [ 3, 4 ], [ 4, 1 ], [ 4, 2 ], [ 4, 3 ], [ 4, 4 ] ]: [ "H", "B" ]
+# L = 2^6:A7: |L| = 161280, N/L = [ 2, 4 ] of order 8
+#   |G/L| = 1 [  ], |G| = 161280, mu( G^v ) = [ [ 1, 1 ], [ 4, 1 ] ]: [  ]
+#   |G/L| = 2 [ 2 ], |G| = 322560, mu( G^v ) = [ [ 1, 1 ], [ 1, 4 ], [ 4, 1 ], [ 4, 4 ] ]: [  ]
+#   |G/L| = 2 [ 2 ], |G| = 322560, mu( G^v ) = [ [ 1, 1 ], [ 2, 1 ], [ 3, 1 ], [ 4, 1 ] ]: [ "B" ]
+#   |G/L| = 2 [ 2 ], |G| = 322560, mu( G^v ) = [ [ 1, 1 ], [ 2, 4 ], [ 3, 4 ], [ 4, 1 ] ]: [  ]
+#   |G/L| = 4 [ 2, 2 ], |G| = 645120, mu( G^v ) = [ [ 1, 1 ], [ 1, 4 ], [ 2, 1 ], [ 2, 4 ], [ 3, 1 ], [ 3, 4 ], [ 4, 1 ], [ 4, 4 ] ]: [ "B" ]
+#   |G/L| = 4 [ 4 ], |G| = 645120, mu( G^v ) = [ [ 1, 1 ], [ 1, 4 ], [ 4, 1 ], [ 4, 4 ] ]: [  ]
+#   |G/L| = 4 [ 4 ], |G| = 645120, mu( G^v ) = [ [ 1, 1 ], [ 1, 4 ], [ 4, 1 ], [ 4, 4 ] ]: [  ]
+#   |G/L| = 8 [ 2, 4 ], |G| = 1290240, mu( G^v ) = [ [ 1, 1 ], [ 1, 4 ], [ 2, 1 ], [ 2, 4 ], [ 3, 1 ], [ 3, 4 ], [ 4, 1 ], [ 4, 4 ] ]: [ "B" ]
+# L = A8: |L| = 20160, N/L = [ 2, 4 ] of order 8
+#   |G/L| = 1 [  ], |G| = 20160, mu( G^v ) = [ [ 1, 1 ], [ 4, 1 ] ]: [  ]
+#   |G/L| = 2 [ 2 ], |G| = 40320, mu( G^v ) = [ [ 1, 1 ], [ 4, 1 ] ]: [  ]
+#   |G/L| = 2 [ 2 ], |G| = 40320, mu( G^v ) = [ [ 1, 1 ], [ 2, 1 ], [ 3, 1 ], [ 4, 1 ] ]: [ "B" ]
+#   |G/L| = 2 [ 2 ], |G| = 40320, mu( G^v ) = [ [ 1, 1 ], [ 4, 1 ] ]: [  ]
+#   |G/L| = 4 [ 2, 2 ], |G| = 80640, mu( G^v ) = [ [ 1, 1 ], [ 2, 1 ], [ 3, 1 ], [ 4, 1 ] ]: [ "B" ]
+#   |G/L| = 4 [ 4 ], |G| = 80640, mu( G^v ) = [ [ 1, 1 ], [ 4, 1 ] ]: [  ]
+#   |G/L| = 4 [ 4 ], |G| = 80640, mu( G^v ) = [ [ 1, 1 ], [ 4, 1 ] ]: [  ]
+#   |G/L| = 8 [ 2, 4 ], |G| = 161280, mu( G^v ) = [ [ 1, 1 ], [ 2, 1 ], [ 3, 1 ], [ 4, 1 ] ]: [ "B" ]
+# L = Sp6(2): |L| = 1451520, N/L = [ 4 ] of order 4
+#   |G/L| = 1 [  ], |G| = 1451520, mu( G^v ) = [ [ 1, 1 ], [ 4, 1 ] ]: [  ]
+#   |G/L| = 2 [ 2 ], |G| = 2903040, mu( G^v ) = [ [ 1, 1 ], [ 2, 1 ], [ 3, 1 ], [ 4, 1 ] ]: [ "B" ]
+#   |G/L| = 4 [ 4 ], |G| = 5806080, mu( G^v ) = [ [ 1, 1 ], [ 2, 1 ], [ 3, 1 ], [ 4, 1 ] ]: [ "B" ]
+# 13 pairs (G, type)
+SYSTEM L = 4^6:A7, |G/L| = 2, |G| = 20643840, second class B_0: saturated, O_5 = 1, O^5(F) = F: [ true, true, true ], |Out_F(S)| = 128 (124532 ms)
+SYSTEM L = 4^6:A7, |G/L| = 4, |G| = 41287680, second class B_0: saturated, O_5 = 1, O^5(F) = F: [ true, true, true ], |Out_F(S)| = 256 (9748 ms)
+SYSTEM L = 4^6:A7, |G/L| = 4, |G| = 41287680, second class H_0: saturated, O_5 = 1, O^5(F) = F: [ true, true, true ], |Out_F(S)| = 256 (10961 ms)
+SYSTEM L = 4^6:A7, |G/L| = 8, |G| = 82575360, second class H_0: saturated, O_5 = 1, O^5(F) = F: [ true, true, true ], |Out_F(S)| = 512 (12965 ms)
+SYSTEM L = 4^6:A7, |G/L| = 8, |G| = 82575360, second class B_0: saturated, O_5 = 1, O^5(F) = F: [ true, true, true ], |Out_F(S)| = 512 (15339 ms)
+SYSTEM L = 2^6:A7, |G/L| = 2, |G| = 322560, second class B_0: saturated, O_5 = 1, O^5(F) = F: [ true, true, true ], |Out_F(S)| = 32 (15058 ms)
+SYSTEM L = 2^6:A7, |G/L| = 4, |G| = 645120, second class B_0: saturated, O_5 = 1, O^5(F) = F: [ true, true, true ], |Out_F(S)| = 64 (16946 ms)
+SYSTEM L = 2^6:A7, |G/L| = 8, |G| = 1290240, second class B_0: saturated, O_5 = 1, O^5(F) = F: [ true, true, true ], |Out_F(S)| = 128 (17268 ms)
+SYSTEM L = A8, |G/L| = 2, |G| = 40320, second class B_0: saturated, O_5 = 1, O^5(F) = F: [ true, true, true ], |Out_F(S)| = 24 (15212 ms)
+SYSTEM L = A8, |G/L| = 4, |G| = 80640, second class B_0: saturated, O_5 = 1, O^5(F) = F: [ true, true, true ], |Out_F(S)| = 48 (16251 ms)
+SYSTEM L = A8, |G/L| = 8, |G| = 161280, second class B_0: saturated, O_5 = 1, O^5(F) = F: [ true, true, true ], |Out_F(S)| = 96 (18331 ms)
+SYSTEM L = Sp6(2), |G/L| = 2, |G| = 2903040, second class B_0: saturated, O_5 = 1, O^5(F) = F: [ true, true, true ], |Out_F(S)| = 48 (17702 ms)
+SYSTEM L = Sp6(2), |G/L| = 4, |G| = 5806080, second class B_0: saturated, O_5 = 1, O^5(F) = F: [ true, true, true ], |Out_F(S)| = 96 (19449 ms)
+TOTAL: 13 systems on (5 wr 5) x 5^2

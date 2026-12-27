@@ -235,7 +235,8 @@ Numbers of pairs (S, <al>):
 |---|---|---|
 | 5^5 | 6 165 | 21 |
 | 5^6 | 52 774 | 7 516 |
-| 5^7 | 46 638, and those of the parent number 34289 (still running) | 102 268 |
+| 5^7 | 47 930 | 102 268 |
+| together | 106 869 | 109 805 |
 
 ## 7. The first test
 
@@ -287,7 +288,36 @@ If no y passes, the pair (S, <al>) is discarded.  A group S has to be considered
 Let S have maximal class.  As |S| = 5^8 > 5^(p+1), S is not exceptional, so gamma_1(S) = C_S(gamma_2(S)/gamma_4(S)) = C_S(Z_2(S)).  We use V. Grazian and C. Parker, *Saturated fusion systems on p-groups of maximal class*,
 arXiv:2011.05011, cited as [GP].  An abelian *pearl* is an essential subgroup E = 5^2 with O^{5'}(Aut_F(E)) = SL_2(5).
 
-**gamma_1(S) abelian.**  All systems are known; [GP, Theorem A.1] collects the results of Oliver, of Craven, Oliver and Semeraro, and of Oliver and Ruiz.
+**gamma_1(S) abelian.**  The simple systems are known; [GP, Theorem A.1] collects the results of Oliver, of Craven, Oliver and Semeraro, and of Oliver and Ruiz.  Here is the count of all systems F with O_5(F) = 1 and O^5(F) = F.  Let A = gamma_1(S), x in S \ A, and let w_1 be a generator of A modulo
+[A,S].  The essential subgroups are A or of the form H = <x', Z(S)> or B = <x', Z_2(S)> with x' in S \ A (B. Oliver and A. Ruiz, *Reduced fusion systems over p-groups with abelian subgroup of index p: III*, arXiv:1708.08710, Section 4, cited as [OR]).  If A is the only essential subgroup, it is normal in F.  So some H or B is
+essential, with O^{5'}(Aut_F) = SL_2(5); so x' can be chosen of order 5, and an automorphism al in Aut_F(S) acts on S/A as an element r of order 4 of GF(5)*, and on Z(S) as s = 1/r (for H) or s = 1 (for B).  Let b be the eigenvalue of al on A/[A,S].  Then s = r^6 b = r^2 b, so b = r or b = r^2.
+
+There are four such groups S with an automorphism of order 2; in all of them A = C_25^3 x C_5 (`scripts/psl5.g`).
+
+* 7.1287.10021: all elements of S \ A have order 25.  So there is no such system.
+* 7.1287.10000 and 7.1287.10010: the elements of order 5 in S \ A lie in one maximal subgroup.  So the trace N(a) = a a^x ... a^(x^4) is not trivial on A.  It is trivial on [A,S], has values in Z(S), and does not change if x is replaced by x^r; so al acts on Z(S) as b.  Then s = b and r^2 = 1, a contradiction.  So there is no such system.
+* 7.1287.10020: S is the Sylow 5-subgroup of PSL_5(q) with v_5(q-1) = 2, that is, S = A<x> with A = { v in Z^5 : sum of the coordinates divisible by 5 } / (25 Z^5 + Z(1,1,1,1,1)) and x the cyclic shift.  All elements of S \ A have order 5.  **There are 30 systems.**
+
+*Proof for 7.1287.10020.*  A complement D of the Sylow 5-subgroup of Out(S) has order 16; it consists of the automorphisms (r,l), r, l in GF(5)*, which map x to x^r, permute the coordinates by i -> r i, and multiply A by the root of unity of order dividing 4 in Z/25 that is congruent to l.  Let H_i = <x w_1^i, Z(S)> and
+B_i = <x w_1^i, Z_2(S)> for i in GF(5); these are representatives of the S-classes.  (r,l) maps the class i to the class l i, and has s = l/r on Z(S), b = r l.  The automorphisms of S that centralize A and S/A permute the classes i as the translations.  Up to conjugation Out_F(S) = D_S <= D.
+
+H_i is essential only if the stabilizer of i in D_S contains the elements with s = 1/r, that is, (r,1) for all r.  B_i is essential only if the stabilizer contains (r,r) for all r; so i = 0.  H_0 and B_0 are not both essential: if B_0 is essential, H_0 is F-conjugate to Z_2(S), which is normal in S, so H_0 is not fully normalized.
+
+Suppose that A is not essential.  If only B_0 is essential, then Z(S) is normal in F.  So some H_i is essential, and D_S contains the group D_1 of order 4 of the elements (r,1).  If D_S = D_1, the set of the essential classes H_i can be every non-empty subset of GF(5), up to the affine group AGL_1(5): 5 systems.  If |D_S| = 8, D_S acts on the
+classes as {1,-1}, and the set is a non-empty invariant subset up to multiplication with 2: 5 systems.  If D_S = D, the set is {0}, {1,2,3,4} or GF(5), and for {1,2,3,4} also B_0 can be essential: 4 systems.
+
+Suppose that A is essential, V = Omega_1(A), G = Aut_F(A), L = O^{5'}(G).  V has dimension 4, x has one Jordan block, and the subgroup V_0 = { a^5 : a in A } of dimension 3 is invariant.  L is faithful on V_0, and by the list of the subgroups of SL_3(5) L = A_5 and V_0 is irreducible.  V is the non-split extension of V_0 by the trivial module, that is, the permutation
+module of A_5 modulo its fixed points.  So the normalizer of L in Aut(A) is S_5 x C_4 up to a 5-group, G = L D_S, and D_S contains the elements (1,1), (-1,1).  Z(S) is not invariant under L, so O_5(F) = 1 if at least one H_i or B_0 is essential, and O^5(F) = F because G has no trivial quotient on A.  The three groups D_S of order 4 or more that
+contain all (r,1) give 5, 5 and 3 + 2 systems as before (for D_S = D, B_0 can be essential alone or together with H_1, ..., H_4), and D_S = {(r,l) : l = 1, -1 if and only if r = 1, -1} gives one system, with B_0: 16 systems.
+
+By [OR, Theorem 4.5] and [BLO06, Proposition 5.1] all these cases give saturated systems, and the data determine F up to isomorphism.  []
+
+`scripts/psl5.g` constructs the systems and checks them.  The same construction with 5 instead of 25 gives the Sylow 5-subgroup 5^4#7 of PSL_5(q), v_5(q-1) = 1, for which the same count holds; there the 30 systems are the 30 systems found by the enumeration for order 5^4, each once.  The three systems with A and all H_i essential are the systems of PSL_5(q)
+and of its extensions by field and graph automorphisms of order prime to 5.
+
+*The other 27 systems are exotic.*  Let F be the fusion system of a group G with O_{5'}(G) = 1.  As O_5(F) = 1 and Z(S) has order 5, F^*(G) = N is the only minimal normal subgroup of G, and S permutes its simple factors transitively.  Their number is a power of 5, and it is 1 because every subgroup of S has rank at most 4.
+T = S n N is strongly closed and not contained in A, because F has essential subgroups H_i or B_0 whose elements outside A are conjugate to elements of A.  So T = S, or T is a maximal subgroup of S of maximal class.  Simple groups with a non-abelian Sylow 5-subgroup of order 5^7 have the Sylow subgroup (C_5 wr C_5) x C_5
+(`../order38/addendum_v2`, Section on the order 5^7), so T = S.  By [OR, Table 4.2] N = PSL_5(q) or PSU_5(q), and A and all H_i are essential in F.
 
 **gamma_1(S) not abelian.**  Let O_5(F) = 1 and O^5(F) = F.  Then F is not N_F(gamma_1(S)), and by [GP, Theorem C] all essential subgroups are abelian pearls, F is simple and exotic, and Out_F(S) is cyclic of order 4 and a Hall 5'-subgroup of
 Out(S) (in case (ii) of the theorem O_5(F) = Z(S), and in case (iii) O^5(F) < F).
@@ -371,7 +401,15 @@ For l = i-1 we obtain that G_{i-1} normalizes M^i = E.  But N_S(E) <= M, a contr
 
 By Proposition 12 E <= C C_S(C).  The normal closure of E/C in S/C has index at most p.  If S is not C C_S(C), then al has the weight -(j+1) on S/CC_S(C).  But al centralizes C, so c^(s^al) = (c^s)^al = c^s for c in C and s in S, and al acts trivially on S/C_S(C).  So j+1 is divisible by p-1, and j = p-2.  []
 
-(N1)  is the test whether E has a subgroup C as in Theorem 13.  If there is none, E is not F-essential, provided that (ext) holds.  Then E is removed from the list of the candidates, and (ext) is tested again for the others.
+**Theorem 13P.** Let E have natural type, suppose (ext), let M = N_S(C) and |M:E| = p^i.  Then M/C has maximal class, |M : C C_M(C)| <= p, and M = C C_M(C) if i+1 is not divisible by p-1.  If M is not S, then i >= p-2.
+
+*Proof.* al normalizes C and M, and N_S(E) <= M by Proposition 12.  The first paragraph of the last proof holds for all i: M/C has maximal class, and al has the weights 1, -(i+1), ..., -1 on it.  If M < S and i <= p-3, the steps 1 and 2 give a contradiction; the condition j <= p-2 was used only to get i <= p-3.  The last paragraph of the proof, with M
+in place of S, gives the statements on C C_M(C).  []
+
+(N1)  is the test whether E has a subgroup C as in Theorem 13, or, if |S:E| > p^{p-2}, as in Theorem 13P, with N_S(E)/C not abelian and N_S(E) = C C_{N_S(E)}(C) (Proposition 12).  If there is none, E is not F-essential, provided that (ext) holds.  Then E is removed from the list of the candidates, and (ext) is tested again for the others.
+
+*The list of the candidates.*  (ext) and the rules (N3)-(N5) use that the list of the candidates contains a member of every S-class of F-essential subgroups (the condition "E is fully normalized" is not needed for this).  An F-essential subgroup E is a centralizer C_S(yA/A) for a suitable member of every chief series by Lemma 7(b), which does
+not use that E is fully normalized, if |T| = 5 or 25; so all S-classes occur.
 
 **Proposition 14 (N2).** Let E have natural type and R = N_S(E).  Suppose that |N_S(R)/R| = p and that the elements of N_S(R) \ R have exactly one non-trivial Jordan block on R/Phi(R), of size 2 or 3.  Then E and R are not both F-essential.
 
@@ -399,10 +437,119 @@ So if E is F-essential, R need not be considered in (ext) for E, and at most one
 **(N5).** Let X be a non-trivial subgroup of Omega_1(Z(S)) that is invariant under Aut(S).  By Proposition 10 there is an F-essential subgroup E such that O^{p'}(Aut_F(E)) does not centralize X (otherwise X <= D).  The group O^{p'}(Aut_F(E)) centralizes X in the following cases:
 
 * X is contained in a characteristic subgroup Y of E with Y <= Z(E) and [Y,N_S(E)] = 1: then T acts trivially on Y, and L is generated by the conjugates of T;
-* T acts as a transvection on W = Omega_1(Z(E)), (ext) holds, and X n [W,T] = 1: if L acts on W as T does, L centralizes Omega_1(Z(S)); otherwise the automorphism al of the proof of (N4) acts on Omega_1(Z(S)) with [Omega_1(Z(S)),al] = [W,T] = <y> and centralizes D_E.  X is invariant under al, and it is the product of its
-  intersections with <y> and D_E.
+* |T| = p, T acts on W = Omega_1(Z(E)) with exactly one non-trivial Jordan block, of size n < p, (ext) holds, and X n <y> = 1 for the image <y> of (t-1)^{n-1} on W: by Lemma 16 L centralizes Omega_1(Z(S)), or there is an element h that extends to an automorphism al of S (Lemma 9) with [Omega_1(Z(S)),al] <= <y>,
+  which centralizes D_E = C_{Omega_1(Z(S))}(L), but no other element of Omega_1(Z(S)).  X is invariant under al, so X = C_X(al)[X,al], and [X,al] <= X n <y> = 1.
 
-In the situation of (N4) the p'-group generated by the pseudo-reflections has no fixed points on Omega_1(Z(S)).  So Omega_1(Z(S)) is generated by the images of the groups [W,T] under Aut_F(S), and no proper Aut(S)-invariant subgroup of Omega_1(Z(S)) contains all these groups.
+**Lemma 16.** Let T have order p and act on W with exactly one non-trivial Jordan block, of size n < p.  Let <y> be the image of (t-1)^{n-1} on W.  Then L centralizes C_W(T), or there is an element h in N_A(Aut_S(E)) of order prime to p with [C_W(T),h] = <y> and C_{C_W(T)}(h) = C_W(L).
+
+*Proof.* Let X be the image of L in GL(W).  If the image of T is normal in X, then X is this image, and L centralizes C_W(T).  Otherwise let N = N_X(T), and write W as the sum of indecomposable X-modules.  None of them is projective, because T has no block of size p.  By the Green correspondence their restrictions to N are indecomposable, so all blocks of T on
+one of them have the same size.  So W = Y + Z_0 where T has one block of size n on Y, and T, hence X, acts trivially on Z_0.  C_W(T) = <y> + Z_0.  The Tate cohomology group H^0(X,Y) = C_Y(X)/Tr_X(Y) is isomorphic to H^0(N,Y), because different conjugates of T intersect trivially.  The traces Tr_X and Tr_N on Y are 0, because they factor through the trace of T,
+which is (t-1)^{p-1} = 0 on Y.  So C_Y(X) = C_Y(N), and C_W(X) = C_W(N).  If N centralizes y, X centralizes y and C_W(T).  Otherwise C_Y(X) = 1, C_W(X) = Z_0, and an element of N of order prime to p that does not centralize y acts on C_W(T) as required.  N_A(Aut_S(E)) maps onto N by the Frattini argument.  []
+
+If e(E) = 0 or the assumptions of Lemma 16 and (ext) hold for all essential subgroups E, then the p'-group induced by Aut_F(S) on Omega_1(Z(S)) contains the automorphisms al of Lemma 16 for all E with D_E < Omega_1(Z(S)).  By Proposition 10 they have no common fixed points.  So Omega_1(Z(S)) is generated by the images of the groups <y> under Aut_F(S), and
+no proper Aut(S)-invariant subgroup of Omega_1(Z(S)) contains all these groups.  For example, y is in S', so there is no such system on a direct product with an abelian factor different from 1 (take X = Omega_1(Z(S)) n Phi(S)); the group (C_5 wr C_5) x C_5^2 of Section 11 shows that the condition n < p is necessary.  This contains Proposition p:abfactor of
+`../order38/addendum_v2/order57.tex`.
 
 **The program** (`FSN_Reduce` in `scripts/natural.g`) gets representatives of all S-classes of candidates.  It removes candidates with (N1) until nothing changes, using (N2) and (N2b) in the condition (ext).  Then it considers all sets of the remaining S-classes (if there are at most 12) as the possible set of all F-essential subgroups, and
 removes the sets that contradict one of the rules (N1)-(N5) or consist of one normal subgroup of S.  S is rejected if no set is left; otherwise the union of the sets is the new list of candidates.  `scripts/check_natural.g` applies the program to the essential subgroups of known fusion systems: the set of all of them must be left.
+
+## 10. Direct products
+
+Let S = S_1 x S_2, where S_1 and S_2 are not abelian and not direct products, and Z(S_i) <= S_i' for i = 1, 2.  A saturated fusion system F on S with O_p(F) = 1 and O^p(F) = F has *product type* if there is a decomposition S = S_1 x S_2 of this kind with O^{p'}(F) = F_1 x F_2, F_i a saturated system on S_i.
+
+**Theorem 17.** Let p >= 5 and let F be a saturated system on S.  Suppose that every F-essential subgroup contains S_1 or S_2, that (ext) holds for all of them, and that for P = E_1 x S_2 (and in the same way for S_1 x E_2) T = N_S(P)/P has order p and one of the following holds:
+
+(a) P has natural type;
+
+(b) E_1 is elementary abelian, and T acts on E_1 with exactly one non-trivial Jordan block, of size less than p.
+
+Then O^{p'}(F) = F_1 x F_2 for a decomposition S = S_1 x S_2, where F_i is a saturated system on S_i whose essential subgroups are the groups E_i.
+
+*Proof.* If a subgroup P < S contains S_2, then P = E_1 x S_2 with E_1 = P n S_1.  A central automorphism of S (one that acts trivially on S/Z(S)) maps P to itself if P is centric, because then Z(S) <= P.  Hence the assumptions do not depend on the decomposition.
+
+By the theorem of Krull, Remak and Schmidt Aut_F(S) permutes the pairs {S_1 Z(S), S_2 Z(S)}.  The decompositions that belong to one pair are permuted transitively by the group generated by the automorphisms s_1 s_2 -> s_1 b(s_1) s_2 and s_1 s_2 -> s_1 s_2 c(s_2) with b in Hom(S_1,Z(S_2)), c in Hom(S_2,Z(S_1)).  These homomorphisms are trivial on S_i' >= Z(S_i),
+so they generate an abelian p-group, which is normalized by Aut_F(S).  Let H be a complement of Inn(S) in Aut_F(S).  As |H| is prime to p, H normalizes one of the decompositions (Glauberman's lemma).  We take this decomposition S = S_1 x S_2.
+
+Let P = E_1 x S_2 be essential, A = Aut_F(P), L = O^{p'}(Out_F(P)), and let T_0 be the group of automorphisms of P induced by N_{S_1}(E_1).  T_0 acts trivially on S_2 and on P/E_1, and Aut_S(P) = T_0 Inn(P).
+
+*(1)  Every p'-element d of A that normalizes Aut_S(P) normalizes E_1, S_2 and T_0.*  By Lemma 9 d is the restriction of a p'-element of Aut_F(S).  This lies in a conjugate of H under Inn(S), so it permutes S_1 and S_2.  It normalizes P, and P contains S_2 but not S_1; so it normalizes S_1 and S_2.
+
+*Case (a).*  Let K, C and N be as in Proposition 12, for P.  The central involution of L = SL_2(p) has a preimage d of order 2 in K that normalizes Aut_S(P); it centralizes C and inverts N/N', so [P,d] = N and C_P(d) = C.  On V = P/Phi(P) it has the eigenvalue -1 with multiplicity 2, on [V,L].  By (1) V is the direct sum of the d-invariant images V_1 of E_1 and V_2 of S_2.
+T acts trivially on V_2, and [V,T] <= V_1.  As d commutes with the action of T on V, it acts on V/C_V(T) = V_1/C_{V_1}(T) as on [V,T] <= C_{V_1}(T), that is, as -1.  So [V,L] <= V_1, d centralizes V_2, and hence S_2.  So S_2 <= C_P(d) = C and N = [P,d] = [E_1,d] <= E_1.  Let X = K T_0.  It centralizes S_2 and normalizes E_1, and O^{p'}(A) = X Inn(P).
+
+*Case (b).*  Let K_0 be the normal closure of T_0 in A.  It acts trivially on P/Z(P) and on P' = S_2' (because T_0 does), and it maps onto L.  I = K_0 n Inn(P) consists of inner automorphisms induced by elements of Z_2(P), and is centralized by K_0.  Let X be the normal closure of T_0 in K_0.  It maps onto L, so K_0 = X I, and X is generated by the conjugates of T_0 in X.
+*T_0 is a Sylow p-subgroup of X:*  let R be a Sylow p-subgroup of X that contains T_0, so R = T_0 x (X n I) and N_X(R) = R Q with a p'-group Q.  Q normalizes Aut_S(P) = R Inn(P), so it normalizes T_0 by (1), and it centralizes X n I.  By the focal subgroup theorem R n X' = [R,Q] <= T_0.  If [R,Q] = T_0, then X = X' and R = T_0.  Otherwise Q centralizes R, X = O_{p'}(X)R by
+Burnside's theorem, X/O_{p'}(X) is abelian, and X = O_{p'}(X)T_0.
+
+Let N_X(T_0) = T_0 Q with a p'-group Q.  By (1) Q normalizes E_1 and S_2, and it acts trivially on S_2/S_2', a quotient of P/Z(P) as Z(S_2) <= S_2'.  So Q centralizes S_2, and N_X(T_0) centralizes S_2.  We use the following part of the proof of Lemma 16: *if T_0 acts on an X-module M of characteristic p with exactly one non-trivial block, of size less than p, then
+C_M(N_X(T_0)) = C_M(X).*
+
+*X centralizes S_2:*  X centralizes Z(S_2) <= P'.  Let s be in S_2.  The map g -> s^{-1}s^g is a cocycle of X with values in Z(P) = E_1 x Z(S_2) that is trivial on N_X(T_0).  As the restriction H^1(X,Z(P)) -> H^1(T_0,Z(P)) is injective, there is m in Z(P) with s^{-1}s^g = m^{-1}m^g for all g in X, and m is fixed by N_X(T_0).  We may assume that m is in E_1.  The image of m in
+Z(P)/Z(S_2), which is isomorphic to E_1 as a module for T_0, is fixed by N_X(T_0), so by X.  So g -> m^{-1}m^g is a homomorphism of X into Z(S_2) that is trivial on T_0, and so it is trivial on X.  Hence s^g = s.
+
+*X normalizes E_1:*  the sequence 1 -> Z(S_2) -> Z(P) -> Z(P)/Z(S_2) -> 1 of X-modules splits over T_0, so it splits over X.  Let E be an X-invariant complement of Z(S_2) in Z(P).  E_1 is a complement that is invariant under N_X(T_0).  So E and E_1 differ by a homomorphism of M = Z(P)/Z(S_2) into Z(S_2) that commutes with N_X(T_0).  X acts trivially on Z(S_2), so by the statement
+above for the dual module of M it commutes with X.  So E_1 is X-invariant.  As P = E_1 x S_2, we have [P,X] <= E_1.  Again O^{p'}(A) = X Inn(P).
+
+*End of the proof.*  Let P be as before, and let al in Aut_F(S) be a p'-element that restricts to an element d of O^{p'}(A) = X Inn(P).  After a change by an inner automorphism of S al normalizes S_1 and S_2, and d acts on S_2 as an inner automorphism; its order is prime to p modulo Inn(S_2), so al acts on S_2 as an inner automorphism.  So the group Aut^0_F(S) that is generated by Inn(S) and
+these elements, for all P, is the direct product of its images in Aut(S_1) and Aut(S_2), and the same holds for all groups O^{p'}(Aut_F(P)).  O^{p'}(F) is generated by the groups O^{p'}(Aut_F(P)), P essential, and Aut^0_F(S) [BCGLO2, Theorem 5.4; Ol, Lemma 1.4].  So O^{p'}(F) = F_1 x F_2, and F_1 and F_2 are saturated because the product is.  []
+
+**The two products of order 5^8.**  Let O_5(F) = 1 and O^5(F) = F.  If S = S_1 x S_2 has order 5^8, with S_1 and S_2 not abelian and directly indecomposable, and F has product type, then O_5(F_i) = 1.  By the classifications of the orders 5^3, 5^4 and 5^5 the group S is 5^{1+2}_+ x 5^5#30 or 5^4#7 x 5^4#7.  For these two groups `scripts/products58.g` (function PR_Cands,
+`validation/products_cands.out`) shows that every candidate for an essential subgroup contains S_1 or S_2 and that the assumptions of Theorem 17 hold.  So all systems on them are of product type, and they are counted as follows.  All other products are treated by Stage 1a and Stage 1b like the groups that are not products.
+
+**The count.**  F is determined by O^{p'}(F) = F_1 x F_2 =: F^0 and Aut_F(S), because Aut_F(P) = O^{p'}(Aut_F(P)) N_{Aut_F(P)}(Aut_S(P)) and the second factor consists of restrictions (Lemma 9).  Conversely every p'-subgroup of Aut(S,F^0)/Aut_{F^0}(S) gives a saturated system on S that contains F^0 with index prime to p [BCGLO2, Section 5; Oliver].  The decomposition is unique for given
+F^0, as Z(F_i) = 1.  So Aut(S,F^0) is Aut(S_1,F_1) x Aut(S_2,F_2), or the wreath product with C_2 if F_1 = F_2.  O_p(F) = 1 always holds, and O^p(F) = F if and only if the p'-group has no fixed points on S/foc(F^0).  `scripts/products58.g` runs through all pairs (F_1,F_2) of systems with O^{p'}(F_i) = F_i on S_1 and S_2, and counts the classes of p'-subgroups
+without fixed points.  Results:
+
+| S | order | systems | check |
+|---|---|---|---|
+| 5^{1+2}_+ x 5^{1+2}_+ = 5^6#240 | 5^6 | 12 | 12 systems by the enumeration |
+| 5^{1+2}_+ x 5^4#7 = 5^7#32953 | 5^7 | 107 | 107 systems by the enumeration |
+| 7^{1+2}_+ x 7^{1+2}_+ = 7^6#262 | 7^6 | 142 | 142 systems by the enumeration |
+| 5^{1+2}_+ x 5^5#30 | 5^8 | **186** | |
+| 5^4#7 x 5^4#7 | 5^8 | **748** | |
+
+None of these systems is simple.  They are fusion systems of groups if and only if F_1 and F_2 are.
+
+## 11. The group (C_5 wr C_5) x C_5^2
+
+S = A<x> with A = GF(5)^7 and x of order 5 with the Jordan blocks 5, 1, 1 on A.  This is the Sylow 5-subgroup of the alternating group A_35, of PSL_8(q), POmega^+_14(q) and E_7(q) if 5 divides q-1 exactly once, and of others.  We use D. Craven, B. Oliver and J. Semeraro, *Reduced fusion systems over p-groups with abelian subgroup of index p: II*,
+arXiv:1606.05133, cited as [COS].
+
+**Theorem 18.** There are exactly 13 saturated fusion systems F on S with O_5(F) = 1 and O^5(F) = F.
+
+*Proof.* Let Z = Z(S), of order 5^3, and Z_0 = Z n S', of order 5.  The essential subgroups are A, or of the form Z<x'> or Z_2(S)<x'> with x' in S \ A.  O^{5'}(Aut_F(P)) centralizes Z for P = Z_2(S)<x'>, and [Z,O^{5'}(Aut_F(P)) n N(Aut_S(P))] <= Z_0 for P = Z<x'>.  If A were not essential, all pseudo-reflections of Lemma 16 on Z would have the
+centre Z_0 and generate a 5'-group on Z, so they would have a common hyperplane of fixed points, against Proposition 10.  So A is essential, and A is not the only essential subgroup.  By [COS, Lemma 2.6] P splits over P n A if P is essential.  The elements xa of order 5 are those with a in [A,x]Z.  So P is conjugate to H_0 = Z<x> or to B_0 = Z_2(S)<x>, and by
+[COS, Lemma 2.2(b)] exactly one of these two is essential.
+
+Let G = Aut_F(A), U = <x> = Aut_S(A), L = O^{5'}(G), and let k be an algebraic closure of GF(5).  By [COS, Lemma 2.7] the conditions O_5(F) = 1 and O^5(F) = F mean that [A,G] = A and that Z contains no G-invariant subgroup except 1, and Z_0 if P = H_0.
+
+*(1) A is an absolutely simple module for L.*  Let V be A with the scalars extended to k, and N = N_L(U).  U is not normal in L.  V restricted to U is the sum of a free module of rank one and two trivial modules.  If V had a direct summand on which U acts trivially, L would act trivially on it, and C_A(L) would be a non-trivial G-invariant subgroup of Z;
+so C_A(L) = Z_0 = A(x-1)^4, which is contained in the other summand, a contradiction.  So V is indecomposable, and its Green correspondent f(V) is a simple module of N/U of dimension 2: V restricted to N is f(V) + P with P projective of dimension 5.  Let W be a composition factor of V, W <> V.
+
+Suppose that U has a block of size 5 on a composition factor W.  Then all other factors are trivial for L.  If W is projective, it is a direct summand, a contradiction.  So W has dimension 6, and V has a trivial submodule or a trivial factor module with quotient or kernel W.  In both cases the sequence splits over N, because it splits after the summand P, on which it
+is trivial, is removed (U acts trivially on the rest, and N/U is a 5'-group).  So it splits over L, a contradiction.
+
+So U has no block of size 5 on the composition factors.  As x-1 has rank 1 on (V(x-1)+M)/(V(x-1)^2+M) for every submodule M, U has at most one non-trivial block on every section of V.  On a composition factor that is not trivial for L all blocks have the same size (it is not projective), so there is exactly one block.  Let Q = O_{5'}(C_L(U)), so C_L(U) = U x Q.
+Q acts on every composition factor W as scalars, because it commutes with x.  So V restricted to Q is a sum of characters that are invariant under N.  f(V) is simple of dimension 2, and N/(U x Q) is cyclic; so by Clifford theory f(V) restricted to Q is the sum of two different characters that are conjugate under N, a contradiction.  So V is simple.
+
+*(2) L is one of four groups.*  L is a subgroup of SL_7(5) that is generated by elements of order 5 and is irreducible, and 25 does not divide |L|.  By the tables of maximal subgroups (J. Bray, D. Holt and C. Roney-Dougal, *The maximal subgroups of the low-dimensional finite classical groups*, for SL_7(5) and Omega_7(5); the ATLAS for G_2(5) and Sp_6(2)) L is contained in the monomial
+group 4^6:S_7 or in Omega_7(5), and in the second case in 2^6:A_7, Sp_6(2) or G_2(5); the maximal subgroups of G_2(5) of order divisible by 5 are reducible or have no elements of order 5.  In Sp_6(2) the irreducible subgroups of order divisible by 5 are Sp_6(2), S_8 and A_8.  In the monomial case L permutes the seven subspaces as a transitive group of degree 7 that
+contains an element of order 5, so as A_7.  L n 4^6 is an A_7-invariant subgroup of the sum-zero part of (Z/4)^7, so it is 1, 2^6 or 4^6; it is not 1 because the permutation module is not simple; and H^1(A_7, (Z/4)^7/(L n 4^6)) = 0.  So up to conjugation
+
+    L = 4^6:A_7,  2^6:A_7,  A_8  or  Sp_6(2),   with  N_{GL_7(5)}(L)/L = C_2 x C_4, C_2 x C_4, C_2 x C_4, C_4,
+
+where N_{GL_7(5)}(L) is C_4 wr S_7, 2^6:S_7 x C_4, S_8 x C_4 and Sp_6(2) x C_4.  As the quotients are abelian, different groups G between L and N(L) are not conjugate.
+
+*(3) The conditions for P.*  For g in N_G(U) let x^g = x^r and let s be the eigenvalue of g on Z_0.  By [COS, Lemma 2.6] P = B_0 can be essential if and only if the elements g with [Z,g] <= Z_0 have all pairs (r,1), and P = H_0 if and only if they have all pairs (r,1/r); and F is then determined by G and P.  Z contains no non-trivial L-invariant subgroup by (1).
+`scripts/b4.g` runs through all groups G (8 + 8 + 8 + 3 groups) and finds 13 pairs (G,P):
+
+| L | groups G/L with P = B_0 | groups G/L with P = H_0 | groups with these systems |
+|---|---|---|---|
+| 4^6:A_7 | order 2; C_2 x C_2; the whole group | cyclic of order 4; the whole group | H_0: A_35 and S_35; B_0, order 4 and 8: for example POmega_28(q), PSL_28(q) with q of order 4 modulo 5 |
+| 2^6:A_7 | order 2; C_2 x C_2; the whole group | none | POmega^+_14(q) and extensions |
+| A_8 | order 2; C_2 x C_2; the whole group | none | PSL_8(q) and extensions |
+| Sp_6(2) | order 2; the whole group | none | E_7(q) and an extension |
+
+[]
+
+The system with L = 4^6:A_7, |G/L| = 2 and P = B_0 has G = 4^6:S_7 = G(4,4,7), the group of the monomial matrices with entries of order dividing 4 whose product is 1.  It is simple and exotic, because it is not in the list of the realizable systems in [COS, Theorem 2.8 and Table 2.2].  It belongs to the 5-compact group X(4,4,7) with the Weyl group G(4,4,7), see [OR, Table 5.1] and C. Broto and J. Moeller, *Chevalley p-local finite groups*.  `scripts/b4.g` also constructs the 13 systems and confirms that they are saturated with O_5(F) = 1 and O^5(F) = F.

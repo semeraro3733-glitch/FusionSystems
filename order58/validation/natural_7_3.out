@@ -1,0 +1,9 @@
+# 7^3 #3: 13 systems, 8 classes of essential subgroups 
+[ [ 2, 1, [ 2 ], [ 2 ], true ], [ 2, 1, [ 2 ], [ 2 ], true ], 
+  [ 2, 1, [ 2 ], [ 2 ], true ], [ 2, 1, [ 2 ], [ 2 ], true ], 
+  [ 2, 1, [ 2 ], [ 2 ], true ], [ 2, 1, [ 2 ], [ 2 ], true ], 
+  [ 2, 1, [ 2 ], [ 2 ], true ], [ 2, 1, [ 2 ], [ 2 ], true ] ], 
+13 systems test (N1)
+TOTAL 7_3: groups 1, systems 13, failures 
+0; essential classes which test (N1): 58, pairs excluded by (N2): 
+0, systems with equality in (N3): 0, systems which test (N4): 13; time 2483
