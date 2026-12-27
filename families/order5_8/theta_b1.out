@@ -1,0 +1,11 @@
+b = 1: |Gamma| 144 closed: true all automorphisms: true
+b = 1: |Lambda| 24 Gamma/Lambda 
+[ 6, 1 ], classes of subgroups Theta >= Lambda: 4
+b = 1: |Theta/Lambda| 1 Theta [ 24, 2 ] |Aut_F(E)| 15600 saturated: [ true ] (
+46059 ms)
+b = 1: |Theta/Lambda| 2 Theta [ 48, 5 ] |Aut_F(E)| 31200 saturated: [ true ] (
+7803 ms)
+b = 1: |Theta/Lambda| 3 Theta [ 72, 14 ] |Aut_F(E)| 46800 saturated: 
+[ true ] (8693 ms)
+b = 1: |Theta/Lambda| 6 Theta [ 144, 86 ] |Aut_F(E)| 93600 saturated: 
+[ true ] (13600 ms)
