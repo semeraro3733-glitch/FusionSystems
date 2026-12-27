@@ -74,3 +74,6 @@ The two exceptions are systems on C_5 wr C_5, for which the theory (Proposition 
 * 27 December 2026, 15:45 UTC: `THEORY.md` read again line by line against the programs: no gap; the exceptional groups of Section 7, the numbers of pairs
   and the choice of the eigenvectors are described more precisely.  The tests with Aut(S) work with the runner `scripts/run_list58.py`.
 * 27 December 2026, 16:20 UTC: Stage 2 works (`scripts/run_stage2_58.g`, `scripts/run_stage2_list58.py`).  The groups of maximal class are finished: one group with seven systems, all exotic.
+* 27 December 2026, 17:05 UTC: new rules (N1)-(N4) for the survivors of the general tests, with proofs in Section 9 of `THEORY.md` (`scripts/natural.g`, stage `1n`).  They
+  concern the centre of S and candidates E = N x C or N o C with a natural SL_2(5)-module N, which is the shape of most of the survivors.  The check on known systems is running
+  (`scripts/check_natural.g`).  Stage 2 is finished for 40 more groups whose candidates have order at most 5^5: no systems.
