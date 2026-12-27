@@ -9,17 +9,25 @@ explained in `THEORY.md`, Section 6.  Unpack a list and take one mode like this 
 
     xz -dc ../data/lists/k7b.txt.xz | grep ';C;' > $W/k7b_c.txt;  xz -dc ../data/lists/k7b.al.xz > $W/k7b_c.txt.al
 
-Three stages, all started with `run_list58.py` (see its header; every command can be started again after an interruption):
+Four stages, the first three started with `run_list58.py` (see its header; every command can be started again after an interruption):
 
 | stage | command | input |
 |---|---|---|
 | al: test with the automorphism | `python3 run_list58.py al $W/k7b_c.txt $W/k7b_c.sv 4 900 BFIRST BLAST` | a list; blocks of 50 entries |
 | 1a: general tests | `python3 run_list58.py 1a $W/k7b_c.sv $W/k7b_c.1a 4` | the survivors of the stage al |
 | 1b: tests with Aut(S) | `python3 run_list58.py 1b $W/k7b_c.1a $W/k7b_c.1b 4 3600` | the survivors of the stage 1a |
+| 2: enumeration of the systems | `python3 run_stage2_list58.py $W/k7b_c.1b $W/s2 4 1800` | the survivors of the stage 1b, or a file with one id per line |
 
 At the end of a stage one report line is printed.  Send this line, and the file with the results (xz and base64, with the first 16 hex digits
 of its SHA-256) if the main session asks for it.
 
-Test (about 20 seconds on a free machine): blocks 20 to 25 of k7b, mode C, must give
+A group can occur several times in a list (once for every class of the automorphism).  Before the stages 1b and 2 remove the repetitions:
+
+    awk -F';' '$2=="survive" && !s[$1]++' $W/k7b_c.1a > $W/k7b_c.s1a
+
+Stage 2 writes one file `logs/stage2_<id>_result.log` for every group, the systems to `data/systems/<id>.g`, and at the end `report.txt` and `open.txt` (groups stopped
+after the time limit).  Started again with a larger limit it continues the open groups.  Send `report.txt`, `open.txt` and the files in `data/systems`.
+
+Test of the first stage (about 20 seconds on a free machine): blocks 20 to 25 of k7b, mode C, must give
 
     ORDER58 al k7b_c.txt blocks 20..25 entries=300 survive=34 missing_blocks=[] hash=ac3b4203a632d293
