@@ -18,14 +18,14 @@ The theory is written up in `THEORY.md` (draft).  The groups that have to be tes
 automorphism (`scripts/altest58.g`), the general tests (`scripts/tests58.g`), the tests with Aut(S), and then the enumeration of Parker and Semeraro.
 `HELPERS.md` has the commands.
 
-## State on 27 December, 15:20 UTC
+## State on 27 December, 15:45 UTC
 
 | stage | class at least 4 | class 3 | the 41 further groups |
 |---|---|---|---|
 | lists | 109 805, complete | 105 577 + parent 34289 | 41 |
-| test with the automorphism | finished: 7 041 left | 32 307 done: 49 left; the others are running | not used |
-| general tests | running: 163 of the first 1 463 and 48 of the first 567 survive | running | finished: 14 left |
-| tests with Aut(S) | | | running: the first 11 survive |
+| test with the automorphism | finished: 7 041 left | 74 903 done: 270 left; the others are running | not used |
+| general tests | running: 163 of the first 1 463 and 143 of the first 879 survive | not started | finished: 14 left |
+| tests with Aut(S) | 14 groups as a test: 7 survive | | running: the first 11 survive |
 | enumeration of the systems | | | |
 
 ## Validation
@@ -56,3 +56,5 @@ The two exceptions are systems on C_5 wr C_5, for which the theory (Proposition 
   the parents of order 5^7.
 * 27 December 2026, 15:20 UTC: the lists are complete except for one parent; the test with the automorphism is finished for class at least 4 (7 041 of
   109 805 pairs are left); all checks on known systems are finished without a failure.
+* 27 December 2026, 15:45 UTC: `THEORY.md` read again line by line against the programs: no gap; the exceptional groups of Section 7, the numbers of pairs
+  and the choice of the eigenvectors are described more precisely.  The tests with Aut(S) work with the runner `scripts/run_list58.py`.
