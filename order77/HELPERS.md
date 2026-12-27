@@ -7,13 +7,14 @@ results to the main session by message.
    `/usr/local/bin/gap` as in the earlier campaigns; if it is missing, `../order39/scripts/helper_restart.sh` shows how it is installed.
    The scripts use only relative paths.
 
-2. Test (about one minute; expected output: the report below, with the same hash):
+2. Test (about one minute; expected output: the report below, with the same hash; version of 27 December 2026, 15:45 UTC, with the rule (R8)):
 
-       cd order77/scripts && python3 run_stage1a.py 1716 1723 4
+       cd order77/scripts && python3 run_stage1a.py 4001 4060 4
 
-       ORDER77 1a 1716 1723 n=8 rejected=0+0+0 survive=8 problems=0 hash=1d45bd9dd4033919
-       S 1716-1723
+       ORDER77 1a 4001 4060 n=60 rejected=36+20+0 survive=4 problems=0 hash=44069f6ebf71b82a
+       S 4011,4031,4040,4060
        E -
+       END sha=ec23a38530f227b0
 
 3. For every range FIRST LAST named by the main session, one after the other:
 

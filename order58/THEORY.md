@@ -189,7 +189,8 @@ as in 2 of Lemma 5 and that C = C_{Q_1}(T) has odd order.
 
 There are a prime r and a T-invariant r-subgroup R_1 of Q_1 with [R_1,T] <> 1 (a Sylow r-subgroup for a suitable r).  We take R_1 minimal.  Then R_1 = [R_1,T], T acts irreducibly on R_1/Phi(R_1) and trivially on Phi(R_1), and R_1 is elementary abelian or special [Gorenstein, Finite Groups, Theorem 5.3.7].
 Suppose that R_1 is not abelian.  Then r is odd, since Phi(R_1) <= C.  Put |R_1/Phi(R_1)| = r^m.  R_1 has an irreducible representation of degree at most dim V <= 7 with a non-abelian image; its kernel meets Phi(R_1) = Z(R_1) in a T-invariant subgroup, and as T is irreducible on R_1/Phi(R_1), R_1 modulo this
-intersection is extraspecial.  So the degree is r^{m/2} and 5 divides |Sp_m(r)|, that is r^m = 3^4, or r^{m/2} >= 9 anyway; a contradiction.  So R_1 is elementary abelian.
+intersection is extraspecial.  So the degree is r^{m/2}, and m is even.  As T has order 5 and acts faithfully and irreducibly on R_1/Phi(R_1), m is the order of r modulo 5.  If m = 2, then r = -1 mod 5, so r >= 19 and the degree is at least 19; if m = 4, then r >= 3 and the
+degree is at least 9.  This contradicts dim V <= 7.  So R_1 is elementary abelian.
 
 Let k be the algebraic closure of GF(5).  Since R_1 = [R_1,T], the trivial character is the only T-invariant linear character of R_1.  So the non-trivial characters of R_1 in [V,R_1] (over k) form regular orbits under T, and [V,R_1] is a free GF(5)T-module.  As dim V <= 7, [V,R_1] has dimension 5, t acts on it as J_5, and dim C_V(R_1) <= 2.  So |Phi(E)| <= 25, and
 Lemma 5 shows that K_0 centralizes Phi(E).  Let R' be a 5'-subgroup of K_0 that maps isomorphically onto R_1, X = [E,R'] and D = C_E(R').  Then E = XD and X = [X,R'].  By the three subgroup lemma X centralizes Phi(E).
@@ -216,17 +217,30 @@ The kernel of Aut(S) -> Aut(P) is a 5-group.  So S has an automorphism of order 
 therefore runs through the conjugacy classes of cyclic subgroups <al> of Aut(P) of the given order, and for each class through the orbits of N_{Aut(P)}(<al>) on the al-invariant subspaces Y (`c/orb58.c`).  Every orbit gives one group S; a group S
 occurs once for every class of subgroups <al> with the required property which it admits.  If S has class at least 3, then P has class at least 2.
 
+As UN = M, s is at most the nuclear rank dim N of P.  The nuclear ranks of the groups of class at least 2 are at most 2 for the order 5^3 and at most 3 for the order 5^4 (computed), and s would be 5 and 4.  So P has order 5^5, 5^6 or 5^7.
+
 * mode A: P has class 2 or 3, al has order 4, the exponents 1, 2 and 3 occur on S, and S has class exactly 3 (that is, gamma_{c+1}(P*) <= U for P of class c = 3, and gamma_3(P*) is not contained in U for c = 2);
 * mode C: P has class at least 3, al has order 2, and S has class at least 4.  (If S has class at least 4, then P has class at least 3.)
 
 (Mode B of the program is mode C for all primes r, r not 5.  It was used in a first version of the lists.)
 
+If P has class 3, then S has class 3 if and only if gamma_4(P*) <= U, that is, Y <= gamma_4(P*)^0.  As gamma_4(P*) <= N and Y meets N^0 trivially, this requires s <= dim N - dim gamma_4(P*).  The program uses this to skip parents: in mode A if s is larger, and in mode C if
+gamma_4(P*) = 1.
+
 Checks in the program: the number of admissible subspaces found is compared with the exact formula (Gaussian binomial coefficients) for every type.
+
+Numbers of pairs (S, <al>):
+
+| order of P | mode A (class 3) | mode C (class at least 4) |
+|---|---|---|
+| 5^5 | 6 165 | 21 |
+| 5^6 | 52 774 | 7 516 |
+| 5^7 | 46 638, and those of the parent number 34289 (still running) | 102 268 |
 
 ## 7. The first test
 
 Let S be as in (A) or (B), E a fully normalized F-essential subgroup of maximal order, and al the automorphism of S found in the proof of Proposition 3 or in Proposition 6: al has order 4 in case (A) and order 2 in case (B), al(E) = E, and the restriction of al to E lies in K_0.  In case (A) L is SL_2(5), SL_2(25) or L_2(25) with
-V = O + C_V(L).
+V = O + C_V(L).  (The proof of Proposition 3 also gives (A) for L = 3.A_6 or 3.A_7, but there al does not come from K_0.  In this case S = (V_1:T) x C_5 is the group number 3 in (A'), which is treated by the general tests.)
 
 **Lemma 7.** Let 1 = B_0 < B_1 < ... < B_8 = S be a chief series of S.
 
@@ -240,7 +254,9 @@ so B_{i+1} normalizes E and acts trivially on E/B_i.  Hence B_{i+1} induces inne
 [W,T] + C_W(L) if M = O, has the property.  These are proper al-invariant subspaces, and al acts diagonalizably on W.  []
 
 As al centralizes B_i, all eigenvalues of al on B_i are 1.  So we can choose an al-invariant chief series that leaves the eigenvalue 1 as early as possible: if Omega_1(Z(S/B_j)) contains an eigenvector for an eigenvalue different from 1, then i <= j.  By a fixed point argument every eigenvector in S/B_i is the image of an element y of S with y^al = y^J, where J is the element of the ring of
-integers modulo exp(S) with J^4 = 1 that lifts the eigenvalue.
+integers modulo exp(S) with J^4 = 1 that lifts the eigenvalue: al centralizes B_i, so the map z -> (z^al)^{1/J} permutes the coset yB_i, its fourth power is the identity, and the number of elements of yB_i is odd; if J^2 = 1 or J = 1, the same holds with 2 or 1 in place of 4.
+
+*Which y have to be considered.*  The group E is the preimage of C_{S/B_i}(yB_i), so it depends only on yZ(S).  The program computes one exact eigenvector y of al for every coset of Z(S) in S that contains an exact eigenvector, up to powers and conjugation in C_S(al).  As yB_i must have order 5 for some choice of y in its coset modulo Z(S), only those y are used with y^5 in B_i Mho(Z(S)), Mho(Z(S)) the group of fifth powers.
 
 **Lemma 8.** (a) al has determinant 1 on every A_0-invariant elementary abelian section of E.
 (b) Let |T| = 5 and suppose that L is as in 1 of Lemma 2.  Let M be an A_0-invariant elementary abelian section of E which is centralized by E and on which (t-1)^3 = 0.  Then M is a direct sum of simple modules for L.  If a and b are the numbers of blocks of size 2 and 3 of t on M, then M has a summands of dimension 2 and b of dimension 3.  So for a chain of A_0-invariant subgroups the
@@ -250,7 +266,7 @@ ranks of t-1 and of (t-1)^2 are the sums of the ranks on the factors.
 *Proof.* (a) L = O^{5'}(L) has no non-trivial homomorphism to the group of order 4, and Inn(E) has determinant 1.  (b) This was shown in the proof of Lemma 2 (all indecomposable modules on which t has only blocks of size at most 3 are simple).  (c) L is generated by the conjugates of T, so it centralizes the factors, and K_0, which is generated by 5'-elements, centralizes W.  As A_0 = K_0 Inn(E), the claim
 follows.  []
 
-**The test with al** (`scripts/altest58.g`).  For i = 0, ..., j and for all eigenvectors y of al in S (eigenvalues different from 1 in case (A); for case (B) all y with y^al = y or y^al = y^-1), up to powers and conjugation in C_S(al), the program computes E with E/B_i = C_{S/B_i}(yB_i) and checks:
+**The test with al** (`scripts/altest58.g`).  For i = 0, ..., j and for all these eigenvectors y (eigenvalues different from 1 in case (A); for case (B) all y with y^al = y or y^al = y^-1) the program computes E with E/B_i = C_{S/B_i}(yB_i) and checks:
 
 * |N_S(E)/E| is 5, or 25 with an elementary abelian quotient T; T acts faithfully on V; for |T| = 25 the Jordan types on V fit N, O or Ad (Lemma 4);
 * the eigenvalues of al on T: for al of order 4 the exponent 2 if |T| = 5, and (2,2), (1,1) or (3,3) if |T| = 25; for al of order 2 al is 1 or -1 on T;

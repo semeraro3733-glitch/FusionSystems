@@ -8,7 +8,9 @@ with O_7(F) = 1 and O^7(F) = F on the 113147 groups of order 7^7 = 823543, by th
   arXiv:2409.18870, Main Theorem).  These groups are rejected at once.
 * Class at least 3: the usual three stages.  Stage 1a is new here (`scripts/tests77.g`): most groups are rejected by the action of
   T = N_S(E)/E on characteristic sections of the candidates E, before any automorphism group is computed.  The lemma behind it, with
-  its proof, is in the header of the file.
+  its proof, is in the header of the file.  Since 27 December 2026, 15:45 UTC, a first test comes before everything else: 3 must divide
+  |Aut(S)| (rule (R8), with its proof in the same header).  It takes less than 0.2 seconds and rejects most groups of the numbers
+  1-80000, among them the four groups whose computation had failed for lack of memory (56194, 57419, 59820, 62221).
 
 ## Files
 
@@ -28,8 +30,13 @@ the old test rejected survives the new test, and the new test rejects six groups
 which has no system.  122 groups survive both tests.  The groups with systems are 262 and 302, of class 2, and 773, 780, 794 and 807.  These four survive, and
 all 361 essential subgroups of their 121 systems are among the candidates.
 
+Rule (R8) was added after this comparison.  It keeps these four groups; of the 666 groups of order 7^6 of class at least 3 and rank at most 3 it keeps 324.
+On the numbers 4001-4060 of order 7^7 the versions with and without (R8) leave the same four groups.
+
 ## Log
 
 * 27 December 2026: scripts written; validation on the groups of order 7^6 started.
 * 27 December 2026, 15:20 UTC: validation finished.  Two helper sessions compute Stage 1a in ranges of 5000 groups: numbers 1-5000: 761 survive;
   55001-60000: none survives, and three groups (56194, 57419, 59820) are open, because the computation of their automorphism groups needs too much memory.
+* 27 December 2026, 15:45 UTC: rule (R8) added.  Numbers 60001-65000: 4 survive (64622-64625), 65001-70000: 3 survive (69833, 69838, 69867).  With (R8) applied to the
+  old lists, 104 of the 761 survivors among the numbers 1-5000 are left, and no group is open any more.
