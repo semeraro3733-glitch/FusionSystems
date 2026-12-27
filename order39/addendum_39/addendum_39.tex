@@ -202,7 +202,7 @@ $4035414046$ & $5$ & no & $1$ & $1$ & \ref{3^9.Sabc} & $S(\omega,0,\omega^3)$ & 
 $4716031896$ & $6$ & no & $58$ & $0$ & \ref{3^9.4716031896} & $\PSL_3(3)\times\PSL_4(3)$ & $-$ \\
 $4716032182$ & $6$ & no & $78$ & $0$ & \ref{3^9.4716032182} & $\PSL_3(3)\times\PSU_4(3)$ & $-$ \\
 $5937814051$ & $7$ & no & $20$ & $0$ & \ref{3^9.5937814051} & $\PSL_3(3)\times\Alt(15)$ & $-$ \\
-$-$ & $5$ & no & $6\times 2$ & $6\times 2$ & \ref{3^9.Sabc} & $S(a,1,c)$, $a\in\{1,\omega^2\}$, $c\in\mathbb F_3$ & $-$ \\
+$-$ & $5$ & no & $6\times 2$ & $6\times 2$ & \ref{3^9.Sabc} & $S(a,1,c)$, $a\in\{1,\omega^2\}$, $c\in\mathbb F_3$ & one group: \cite{vB25} \\
 $-$ & $5$ & no & $15\times 1$ & $15\times 1$ & \ref{3^9.Sabc} & $S(a,1,c)$, the other $15$ groups & $-$ \\
 $-$ & $6$ & no & $2$ & $0$ & \ref{3^9.UT27} & $\PSL_3(27)$ & \cite{Cle07}\blue{, \cite{vB24a}, \cite{vB24b}} \\
 $-$ & $6$ & no & $32$ & $0$ & \ref{3^9.UT3UT9} & $\PSL_3(3)\times\PSL_3(9)$ & \blue{\cite{vB24b}} \\
@@ -220,9 +220,9 @@ The computations were carried out in GAP \cite{GAP}, with the packages AutPGrp \
 
 Twenty-two of the $52$ groups are of the kinds that are familiar from the lists of \cite{PS21} and \cite{PS26a}: a group of maximal class, direct products of two non-abelian groups, and Sylow $3$-subgroups of simple groups. The other thirty are of two kinds. Five of them are fibre products $\hat T\times_{C_3}\hat T$ of a group $\hat T$ of order $3^5$ with itself (Section~\ref{s:fibre}). Three of these five are Sylow $3$-subgroups of groups of shape $(L\times L).3$, where $L$ is $\PSL_3(19)$ or $\PSU_3(8)$. Of the $25$ fusion systems on the five groups nine are realizable, eight of them by extensions of such groups $L\times L$ and one by an extension of ${}^3\mathrm D_4(2)\times{}^3\mathrm D_4(2)$.
 
-The other $25$ groups form a family, which deserves special mention. For $a\in\mathbb F_9^\times$ and $b,c\in\mathbb F_9$ we define in Section~\ref{3^9.Sabc} a group $S=S(a,b,c)$ of order $3^9$ with an elementary abelian subgroup $E$ of order $3^5$ such that $N_S(E)$ is the direct product of a group of order $3$ and a group of type $\PSL_3(9)$. In each of the $38$ fusion systems on the $25$ groups, the essential subgroups are the $S$-conjugates of $E$, and $O^{3'}(\Aut_\F(E))\cong\SL_2(9)$ acts on $E$ as on the direct sum of a natural module of order $3^4$ and a trivial module of order $3$. All $38$ are exotic (Proposition~\ref{p:Sabc}). The four groups with $b=0$ have a subgroup of index $3$ which is one of the three groups of order $3^8$ in \cite{TP26}, and their fusion systems are extensions, in a sense explained in Section~\ref{3^9.Sabc}, of the simple exotic fusion systems constructed there. For the $21$ groups with $b\ne 0$ we do not know such a connection.
+The other $25$ groups form a family, which deserves special mention. For $a\in\mathbb F_9^\times$ and $b,c\in\mathbb F_9$ we define in Section~\ref{3^9.Sabc} a group $S=S(a,b,c)$ of order $3^9$ with an elementary abelian subgroup $E$ of order $3^5$ such that $N_S(E)$ is the direct product of a group of order $3$ and a group of type $\PSL_3(9)$. In each of the $38$ fusion systems on the $25$ groups, the essential subgroups are the $S$-conjugates of $E$, and $O^{3'}(\Aut_\F(E))\cong\SL_2(9)$ acts on $E$ as on the direct sum of a natural module of order $3^4$ and a trivial module of order $3$. All $38$ are exotic (Proposition~\ref{p:Sabc}). The four groups with $b=0$ have a subgroup of index $3$ which is one of the three groups of order $3^8$ in \cite{TP26}, and their fusion systems are extensions, in a sense explained in Section~\ref{3^9.Sabc}, of the simple exotic fusion systems constructed there. One of the $21$ groups with $b\ne 0$ is known: $S(\omega^2,1,-1)$ is isomorphic to $C_T(Z_2(T))$, where $T$ is a Sylow $3$-subgroup of the sporadic simple group $\Th$, and its two fusion systems were found by van Beek \cite[Theorem~D]{vB25}. For the other $20$ groups we do not know such a connection.
 
-\blue{\textbf{[Query: (1) Is this family, or a part of it, known? (2) The definition makes sense over larger fields of characteristic $3$. Do the groups then again support exotic fusion systems, and is there an analogue for $p>3$? We have not tried this. (3) The authors of \cite{TP26}, whose manuscript carries no author line; see also the queries in \cite{PS26a}.]}}
+\blue{\textbf{[Query: (1) Is a further part of this family known? (2) The construction works for all fields of order $q=p^a>p$ with $p$ odd, and also with a trivial module of order $q$ in place of $3$: this is proved in the draft note \texttt{families/paper/two\_families.tex} in the repository \cite{PS26}, together with the exoticity. Should this be mentioned here? (3) The authors of \cite{TP26}, whose manuscript carries no author line; see also the queries in \cite{PS26a}.]}}
 
 \begin{itemize}
 \item[\blue{$\bullet$}] \blue{\textbf{[Your words: the relation of these examples to \cite{TP26} and to the project on $q$-pearls \cite{vBG}.]}}
@@ -701,7 +701,7 @@ Let $\alpha,\gamma\in\mathbb F_9^\times$, $\kappa\in\{1,-1\}$ and $f\in\{1,3\}$,
 \begin{equation}\label{e:Sabciso}
 a'^{\,f}=\kappa\theta^2a,\qquad b'^{\,f}=\kappa\alpha^3\gamma\, b,\qquad c'^{\,f}=\theta^2c,
 \end{equation}
-then $S(a,b,c)\cong S(a',b',c')$. So if $b\ne 0$, then $S(a,b,c)$ is isomorphic to one of the $21$ groups $S(a,1,c)$ of Table~\ref{t:Sabcnames}. If $b=0$ we only consider the case that $c=0$ or $c^2=-a^2$, for reasons which are explained below. Then $S(a,b,c)$ is isomorphic to $S(1,0,0)$, $S(\omega,0,0)$, $S(1,0,\omega^2)$ or $S(\omega,0,\omega^3)$, and $T_1$ is one of the three groups of order $3^8$ in \cite{TP26}, namely $\sg(3^8,704128)$, of type $\PSp_4(9)$, for the first two groups, $\sg(3^8,704148)$ for the third and $\sg(3^8,704154)$ for the last. By computation, these $25$ groups are pairwise non-isomorphic. They are the groups $S(a,b,c)$ of Theorem~\ref{Thmp^9}.
+then $S(a,b,c)\cong S(a',b',c')$. So if $b\ne 0$, then $S(a,b,c)$ is isomorphic to one of the $21$ groups $S(a,1,c)$ of Table~\ref{t:Sabcnames}. If $b=0$ we only consider the case that $c=0$ or $c^2=-a^2$, for reasons which are explained below. Then $S(a,b,c)$ is isomorphic to $S(1,0,0)$, $S(\omega,0,0)$, $S(1,0,\omega^2)$ or $S(\omega,0,\omega^3)$, and $T_1$ is one of the three groups of order $3^8$ in \cite{TP26}, namely $\sg(3^8,704128)$, of type $\PSp_4(9)$, for the first two groups, $\sg(3^8,704148)$ for the third and $\sg(3^8,704154)$ for the last. By computation, these $25$ groups are pairwise non-isomorphic. They are the groups $S(a,b,c)$ of Theorem~\ref{Thmp^9}. We have also checked by computation that $S(\omega^2,1,-1)$ is isomorphic to $C_T(Z_2(T))$ for a Sylow $3$-subgroup $T$ of $\Th$, which has order $3^{10}$; here $C_T(Z_2(T))=O_3(M)$ for a maximal subgroup $M\ge T$ of $\Th$ of shape $[3^9].\GL_2(3)$. The two fusion systems which we find on this group are those of \cite[Theorem~D]{vB25}.
 
 % ---- Table: the 21 groups S(a,1,c) and the files with their fusion systems
 \placetable{%
@@ -939,7 +939,7 @@ $8$ & $5$ & $25$ of order $3^7$ & $9$ & $584\,439\,916$ & $26\,521$ & $3\,347$ &
 \subsection{Checks}\label{s:checks}
 The following observations support the correctness of the computations.
 \begin{itemize}
-\item On the groups for which the fusion systems were known, our list agrees with the literature. These are $\mathrm{UT}_3(27)$ \cite{Cle07} and the groups with the numbers $17595$ \cite{DRV07}, $91796221$ \cite{Gau26a}, $91817415$ \cite{vB25} and $91871892$ \cite{Oli14,COS17}.
+\item On the groups for which the fusion systems were known, our list agrees with the literature. These are $\mathrm{UT}_3(27)$ \cite{Cle07} and the groups with the numbers $17595$ \cite{DRV07}, $91796221$ \cite{Gau26a}, $91817415$ \cite{vB25} and $91871892$ \cite{Oli14,COS17}, and the group $S(\omega^2,1,-1)$ \cite[Theorem~D]{vB25}.
 \item On the direct products, the list consists of the fusion systems which can be built from the factors by Section~\ref{s:constructions}, and the six fusion systems of Table~\ref{4034084638.t}. The enumeration in Stage 2 does not use that the group is a direct product.
 \item Two of the groups of part 8, $\sg(3^9,4034084638)$ and $\sg(3^9,4034177555)$, were known to us in advance, as Sylow $3$-subgroups of $\Alt(21)$ and $\PSU_3(8)^2.3$. The reductions leave $26\,521$ of the $584\,439\,916$ groups of this part, and each of the two groups occurs exactly once among them.
 \item The formulas of Section~\ref{3^9.Sabc}, which were found afterwards, predict $21$ groups $S(a,1,c)$ and two fusion systems on six of them and one on each of the others. This is what the computation has found in part 6, by going through $68\,652\,567$ groups.
@@ -1033,7 +1033,7 @@ Martin van Beek, \emph{Rank $2$ amalgams and fusion systems}, arXiv:2210.01013, 
 \bysame, \emph{Fusion systems and simple groups with class two Sylow $p$-subgroups}, arXiv:2409.18870, 2024.
 
 \bibitem[vB25]{vB25}
-\bysame, \emph{Exotic fusion systems related to sporadic simple groups}, Math. Proc. Cambridge Philos. Soc. \textbf{178} (2025), 331--384. \blue{\textbf{[check: pages]}}
+\bysame, \emph{Exotic fusion systems related to sporadic simple groups}, Math. Proc. Cambridge Philos. Soc. \textbf{178} (2025), 331--384. \blue{\textbf{[check: pages; Theorem~D is numbered as in arXiv:2201.01790]}}
 
 \bibitem[vBG]{vBG}
 Martin van Beek and Pete Gautam, \emph{Fusion systems with $q$-pearls}, in preparation. \blue{\textbf{[check: title and authors]}}

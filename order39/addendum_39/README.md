@@ -20,7 +20,16 @@ The 52 groups:
 | fibre products of a group of order 3^5 with itself | 5 | 25 | 16 | 3.2, 3.3, 3.16, 3.17 |
 | the family S(a,b,c) | 25 | 38 | 38 | 3.18 |
 
-## State of the text (26 December 2026)
+## Correction (27 December 2026)
+
+The group S(w^2,1,-1) of the family S(a,b,c) (file `p9.86644`) is not new: it is isomorphic to
+C_T(Z_2(T)), T a Sylow 3-subgroup of the Thompson group Th, and its two fusion systems are those of
+M. van Beek, Exotic fusion systems related to sporadic simple groups, Theorem D (arXiv:2201.01790).
+The text of 26 December did not say this.  The introduction with its table of the groups, Section 3.18
+and the list of checks in Section 4 do now; the computation is in `../validation/paper39/thompson`.  The numbers 52, 734 and 322 do not change.
+The family S(a,b,c) itself is part of a family for all q = p^a > p, p odd: see `../../families`.
+
+## State of the text (27 December 2026)
 
 The file is a first complete draft for the authors to edit, with the same marks as in
 `../../order38/addendum_v3`:

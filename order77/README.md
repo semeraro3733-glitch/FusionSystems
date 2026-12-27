@@ -23,11 +23,13 @@ with O_7(F) = 1 and O^7(F) = F on the 113147 groups of order 7^7 = 823543, by th
 
 ## Validation of Stage 1a
 
-`tests77.g` is compared with the classification in `../order76` on the groups of order 7^6.  On 27 December, 13:55 UTC, 647 of the 860 groups
-were done, and the comparison continues: no group that the old test rejected survives the new test, and the new test rejects six groups that survived
-the old one, five of class 2 (see above) and number 335, which has no system.  The groups with systems are 262 and 302, of class 2, and 773, 780,
-794 and 807, which were treated first.  These four survive, and all 361 essential subgroups of their 121 systems are among the candidates.
+`tests77.g` was compared with the classification in `../order76` on all 860 groups of order 7^6 (finished on 27 December, about 20 minutes).  No group that
+the old test rejected survives the new test, and the new test rejects six groups that survived the old one: five of class 2 (see above) and number 335,
+which has no system.  122 groups survive both tests.  The groups with systems are 262 and 302, of class 2, and 773, 780, 794 and 807.  These four survive, and
+all 361 essential subgroups of their 121 systems are among the candidates.
 
 ## Log
 
 * 27 December 2026: scripts written; validation on the groups of order 7^6 started.
+* 27 December 2026, 15:20 UTC: validation finished.  Two helper sessions compute Stage 1a in ranges of 5000 groups: numbers 1-5000: 761 survive;
+  55001-60000: none survives, and three groups (56194, 57419, 59820) are open, because the computation of their automorphism groups needs too much memory.

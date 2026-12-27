@@ -1,0 +1,9 @@
+S_w sys 1 |Out_F(S)|=24 [ [ 4, 25, 4, 2, 0, [ true, true ] ] ] exceptions 
+0 failures 0
+S_w sys 2 |Out_F(S)|=72 [ [ 4, 25, 4, 2, 0, [ true, true ] ], 
+  [ 4, 25, 4, 2, 0, [ true, true ] ] ] exceptions 0 failures 0
+S_w sys 3 |Out_F(S)|=72 [ [ 4, 25, 4, 2, 0, [ true, true ] ] ] exceptions 
+0 failures 0
+S_w sys 4 |Out_F(S)|=144 [ [ 4, 25, 4, 2, 0, [ true, true ] ] ] exceptions 
+0 failures 0
+TOTAL bw: 4 systems, failures 0, exceptions (B') 0, time 24606
