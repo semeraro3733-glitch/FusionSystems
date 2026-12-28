@@ -31,4 +31,5 @@ The number in the file name is the number of the group in the SmallGroups librar
 * [`systems.md`](systems.md): a description of every fusion system in one line.
 * If the paper has a table for a group, the number of a fusion system in the file is the number in this table.  On the direct products the fusion systems are described in the paper by their constituents
   (Section 2.2), and the numbers in the files are those of the computation.
+* Six fusion systems on the group `528387` are not built from the two factors.  The rows 1 to 6 of their table in the paper are the systems 12, 39, 38, 27, 41, 42 of the file.
 * The computation: [`computations/order38`](../../computations/order38/README.md).

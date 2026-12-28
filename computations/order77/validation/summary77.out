@@ -1,0 +1,60 @@
+113147 groups: 554 are left by Stage 1a, 27 by the rules (N1)-(N10), 2 have fusion systems, 219 fusion systems
+
+Stage 1a, reasons for the rejection:
+
+  73723  3 does not divide |Aut(S)| (R8)
+  26724  class at most 2
+   8479  characteristic subgroup of order p^k in all candidates
+   3345  no candidate essential subgroup
+    322  characteristic subgroup of order p^k in all candidates (automorphisms)
+
+The rules, reasons for the rejection:
+
+    385  no candidate left (N1)
+     90  the centre (N3)
+     28  one candidate left, normal in S (N1, R3a)
+     11  Aut(S) does not contain the torus of a candidate (N8)
+      5  Aut(S) has a trivial composition factor on S/Phi(S) (N6)
+      4  Aut(Q) does not contain the torus of a candidate (N9)
+      2  an Aut(S)-invariant subgroup of the centre is normal in F (N5)
+      2  (p-1)^2 does not divide |Aut(S)| (N4)
+
+The groups that are left, with the number of the fusion systems:
+
+   89  2393    of maximal class: theorems of Craven, Oliver and Semeraro; ../scripts/count_index_p.g, ../scripts/construct_2393.g
+    0  9655    Stage 2: all fusion systems enumerated
+    0  9697    Stage 2: all fusion systems enumerated
+    0  9772    Stage 2: all fusion systems enumerated
+    0  9847    Stage 2: all fusion systems enumerated
+    0  9956    Stage 2: all fusion systems enumerated
+    0  10165   Stage 2: all fusion systems enumerated
+    0  10274   Stage 2: all fusion systems enumerated
+    0  10419   Stage 2: all fusion systems enumerated
+    0  10830   Stage 2: all fusion systems enumerated
+    0  11241   Stage 2: all fusion systems enumerated
+    0  14104   Stage 2: all fusion systems enumerated
+    0  16967   Stage 2: all fusion systems enumerated
+    0  17116   Stage 2: all fusion systems enumerated
+    0  17921   Stage 2: all fusion systems enumerated
+    0  23577   Stage 2: all fusion systems enumerated
+    0  23858   Stage 2: all fusion systems enumerated
+    0  24663   Stage 2: all fusion systems enumerated
+    0  25468   Stage 2: all fusion systems enumerated
+    0  31075   Stage 2: all fusion systems enumerated
+    0  44516   has a subgroup UT_3(49) of index 7: Proposition 20 of ../../order58/THEORY.md
+    0  44546   has a subgroup UT_3(49) of index 7: Proposition 20 of ../../order58/THEORY.md
+    0  44755   has a subgroup UT_3(49) of index 7: Proposition 20 of ../../order58/THEORY.md
+    0  44956   has a subgroup UT_3(49) of index 7: Proposition 20 of ../../order58/THEORY.md
+    0  78084   the product of a group of order 7^6 and a group of order 7: Proposition 21 of ../../order58/THEORY.md
+  130  111015  7^{1+2}_+ x SmallGroup(7^4,7): the theorem on direct products; ../../order58/scripts/products58.g
+    0  111016  7^{1+2}_+ x SmallGroup(7^4,8): the theorem on direct products; no fusion system on the second factor
+
+The ranges of Stage 1a (recomputed):
+
+ORDER77 1a 1 37700 n=37700 rejected=35725+1599+195 survive=181 problems=0 hash=9263828819fa4a54
+ORDER77 1a 37701 75400 n=37700 rejected=36176+1315+79 survive=130 problems=0 hash=3cbfe52b6ca5dc5b
+ORDER77 1a 75401 90000 n=14600 rejected=13538+902+18 survive=142 problems=0 hash=2e32aeb069ea0113
+ORDER77 1a 90001 105000 n=15000 rejected=14602+300+80 survive=18 problems=0 hash=6f8229df966e6b75
+ORDER77 1a 105001 109500 n=4500 rejected=0+4452+36 survive=12 problems=0 hash=a2463b01077b261e
+ORDER77 1a 109501 111300 n=1800 rejected=108+1620+35 survive=37 problems=0 hash=b513db2b26e05dc0
+ORDER77 1a 111301 113147 n=1847 rejected=298+1509+6 survive=34 problems=0 hash=0848c93a04106409

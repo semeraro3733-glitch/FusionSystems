@@ -924,6 +924,18 @@ v = {int(x.replace(r"\,", "")) for x in re.findall(r"\$(\d+(?:\\,\d+)*)\$", t)}
 nums = (len(L), why["none"], why["char"], why["rules"], len(left))
 report(nums == (7010, 2189, 3921, 873, 27) and set(nums) <= v and sum(int(x[1]) > 0 for x in left) == 13, "the order 5^8: the numbers of groups in the computation are those of computations/order58/data %s" % (nums,))
 
+# ---------------- the numbers of groups of order 7^7 in the section on the computation
+A = [l.rstrip("\n").split(";") for l in lzma.open(os.path.join(comp, "order77", "data", "stage1a.txt.xz"), "rt")]
+N = [l.rstrip("\n").split(";") for l in lzma.open(os.path.join(comp, "order77", "data", "stage1n.txt.xz"), "rt")]
+why = collections.Counter("class" if x[3] == "class at most 2" else "(R8)" if "(R8)" in x[3] else "none" if x[3] == "no candidate essential subgroup" else "char" if x[3].startswith("characteristic subgroup") else x[3] for x in A if x[1] == "reject")
+left = [x[0] for x in A if x[1] == "survive"]
+open77 = [l.split(";", 2) for l in lines_in("order77", "data", "survivors.txt") if l[0] != "#"]
+t = s[s.index(r"\label{s:order77}"):s.index(r"\label{s:checks}")]
+v = {int(x.replace(r"\,", "")) for x in re.findall(r"\$(\d+(?:\\,\d+)*)\$", t)}
+nums = (len(A), why["class"], why["(R8)"], why["none"], why["char"], len(left), len(open77), sum(x[2].startswith("Stage 2") for x in open77))
+report([x[0] for x in A] == [str(i) for i in range(1, 113148)] and sum(why.values()) == sum(nums[1:5]) and [x[0] for x in N] == left and [x[0] for x in N if x[1] == "survive"] == [x[0] for x in open77]
+       and set(nums[1:]) | {nums[3] + nums[4]} <= v, "the order 7^7: the numbers of groups in the computation are those of computations/order77/data %s" % (nums,))
+
 # ============================================================================== F. the folder results/
 bad, missing, n = [], [], 0
 for (o, g), k in sorted(theorem_counts.items()):

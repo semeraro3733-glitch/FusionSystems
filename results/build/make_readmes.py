@@ -10,6 +10,10 @@ first).  The program stops if the numbers do not agree.
 import functools
 import os
 import re
+import sys
+
+sys.dont_write_bytecode = True
+import index as results_index
 
 here = os.path.dirname(os.path.abspath(__file__))
 root = os.path.join(here, "..", "..")
@@ -90,13 +94,15 @@ FILES58 = {"S_0(25)": "S_0", "S_1(25)": "S_1", "S_w(25)": "S_w", "B(5,8;0,0,0,0)
            "5^{1+2}_+ x SmallGroup(5^5,30)": "125_3_x_3125_30", "SmallGroup(5^4,7)^2": "625_7_x_625_7"}
 # tables in the paper whose rows are not all systems, or in which the numbers are different
 PRODUCTS = ("Their descriptions in `systems.md`\n  begin with the name of the fusion system, for example `F_1 x F_2`, `(F_1 x F_2)_diag` or `F_1 wr 2`; these names are explained in [`../README.md`](../README.md).")
+EXTRA = "* Six fusion systems on the group `%s` are not built from the two factors.  The rows 1 to 6 of their table in the paper are the systems %s of the file."
 SPECIAL = {
     ("5_8", "625_7_x_625_7"): PRODUCTS,
     ("7_7", "111015"): PRODUCTS,
     ("7_7", "2393"): "* In the file `2393` the fusion systems are in the order of Table 40 of the paper: the rows are the groups L = O^{7'}(Aut_F(A)) with the module A, where A is the abelian subgroup of index 7,\n"
                      "  then the columns, which are the groups Out_F(S), then the sets of the essential classes V_i and E_i.  The three realizable ones, on the module W_1/W_5 of Alt(7) with only V_0 and A essential,\n"
                      "  have the numbers @REAL2393@.",
-    ("3_9", "4034084638"): "The six fusion systems of the table in the paper which are not built from the two factors are the systems 54, 56, 57, 58, 71 and 72 of the file.",
+    ("3_8", "528387"): EXTRA,
+    ("3_9", "4034084638"): EXTRA,
 }
 
 
@@ -186,7 +192,7 @@ def main_orders():
                T["note"], "", head, "|---|---|--:|--:|---|" + ("---|" if order == "3_9" else "")] + lines + ["| **%d groups** | | **%d** | **%d** | |%s" % (len(files), nsys, nex, " |" if order == "3_9" else ""), "",
                "* `<group>.g`: the group and all its fusion systems, with generators (read them with [`../load.g`](../README.md)).",
                "* [`systems.md`](systems.md): a description of every fusion system in one line."]
-        sp = [v for (o, g), v in SPECIAL.items() if o == order and g in files]
+        sp = [v % (g, ", ".join(str(j) for j, _ in results_index.extra((o, g)))) if v == EXTRA else v for (o, g), v in SPECIAL.items() if o == order and g in files]
         if order == "7_7":
             real = [j for j, d in enumerate(descriptions(order, "2393")[1], 1) if d.startswith("A7 on W_1/W_5, ") and "{V_0}" in d]
             assert len(real) == 3

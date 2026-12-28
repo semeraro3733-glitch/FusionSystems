@@ -15,6 +15,7 @@ fusion systems.  It uses for a group S
     of S-classes and the order of Out_F(E).  The file sides.txt, written by sides.g, contains for each stored fusion system the classes that belong
     to the same factor, the type and the index k of the construction, and the orders of Out_{F_i}(S_i).  For every set of these
     invariants there must be as many stored fusion systems as constructions.  A fusion system is realizable if and only if F_1 and F_2 are.
+    Twelve fusion systems are not built from the factors; they are compared with their tables in the paper.
 """
 import collections
 import os
@@ -191,7 +192,7 @@ def text(cell):
     """the last column of a table as plain text"""
     if cell == "$-$":
         return ""
-    for a, b in ((r"\FDRV", "F_DRV"), (r"\langle ", "<"), (r"\langle", "<"), (r"\rangle", ">"), (r"\mathrm{PGSp}", "PGSp"), (r"\mathrm{P\Gamma Sp}", "PGammaSp"), (r"\mathrm{PGU}", "PGU"), (r"\mathrm{Fi}", "Fi"),
+    for a, b in ((r"\FDRV", "F_DRV"), (r"\langle ", "<"), (r"\langle", "<"), (r"\rangle", ">"), (r"\mathrm{PGSp}", "PGSp"), (r"\mathrm{P\Gamma Sp}", "PGammaSp"), (r"\mathrm{PGU}", "PGU"), (r"\mathrm{P}", "P"), (r"\mathrm{Fi}", "Fi"),
                  (r"{}^", "^"), (r"\mathrm ", ""), (r"\varphi", "phi"), (r"\Gee", "G"), (r"\times ", " x "), (r"\Alt", "Alt"), (r"\Sym", "Sym"), ("$", ""), ("\\", "")):
         cell = cell.replace(a, b)
     return re.sub(r"\s+", " ", re.sub(r"\{(\w+)\}", r"\1", cell)).strip()
@@ -348,6 +349,29 @@ def product(key, sides):
     return res
 
 
+# the tables of the fusion systems which are not built from the factors: log_p |E| and |Z(E)| for the essential subgroups in the columns.  The
+# subgroup T of index 9 is essential in some fusion systems on the first group; on the second one it is never essential.
+EXTRA = {("3_8", "528387"): ("528387.t", {"A^{(1)}": (7, 81), "V_0^{(1)}": (6, 27), "E_0^{(1)}": (7, 9), "T": (6, 729)}),
+         ("3_9", "4034084638"): ("4034084638.t", {"A^{(1)}": (8, 243), "V_0^{(1)}": (7, 81), "E_0^{(1)}": (8, 27)})}
+
+
+def extra(key):
+    """the numbers of the fusion systems in the rows of this table, with the last column; every row must fit exactly one of them"""
+    label, types = EXTRA[key]
+    head, rs = table(label)
+    head = [re.sub(r"^\$\\Out_\\F\((.*)\)\$$", r"\1", h) for h in head]
+    D, sides, res = [invariants(d) for d in stored(*key)], read_sides(), []
+    for r in rs:
+        want = sorted(types[h] + (1 if h == "T" else 2,) for h, c in zip(head, r) if h in types and c != "$-$")
+        cells = {types[h]: order(c) for h, c in zip(head, r) if h in types}
+        good = [j for j, (out, ess) in enumerate(D, 1) if sides[key + (j,)] is None and order(r[head.index("S")]) in (None, out) and sorted(e[:3] for e in ess) == want
+                and all(cells[e[:2]] in (None, e[3]) for e in ess)]
+        assert len(good) == 1 and example(r[-1]), (key, r[0], good)
+        res.append((good[0], text(r[-1])))
+    assert len({j for j, _ in res}) == len(res) == PRODUCTS[key][2], key
+    return res
+
+
 REAL58 = {"L": {1, 2, 3}, "E": set(range(1, 14)) - {8, 10, 13}, "F(5^4,7": {1, 11, 21, 22, 23, 26}, "F(5^5,30": {12, 20, 53}, "F(7^4,7": {3, 6}}
 
 
@@ -397,6 +421,9 @@ def index():
             elif key in PRODUCTS:
                 res = product(key, sides)
                 names, real, how = [x[0] for x in res], [x[1] for x in res], "constituents, %d names" % sum(1 for x in res if x[0])
+                for j, t in extra(key) if key in EXTRA else ():
+                    assert not names[j - 1], (key, j)
+                    groups[j - 1] = t
             elif key == ("7_7", "2393"):
                 names = [d[:d.index(": |Out_F(S)|")] for d in D]
                 real, how = [n.startswith("A7 on W_1/W_5, ") and n.endswith("{V_0}") for n in names], "Section 8.1"
