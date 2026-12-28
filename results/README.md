@@ -16,7 +16,9 @@ Every fusion system found by the classifications, one file for each group S, in 
 `systems.md` with a description of every fusion system in one line.  The proofs, and the finite groups that realize the fusion systems, are in the [paper](../writing/addendum/addendum.pdf).
 
 The table [`index.tsv`](index.tsv) has one line for each of the 2 752 fusion systems, with the mark `realizable` (it is the fusion system of a finite group; 777 fusion systems) or `exotic` (1 975).  The column `name`
-contains the constituents if S is a direct product (see below), the column `finite groups` the groups in the last column of the tables of the paper.  `index.tsv` can be searched on the web page of the repository,
+contains the constituents if S is a direct product (see below), the column `finite groups` the groups in the last column of the tables of the paper.  The column `simple` has the entry `simple` if F is a simple fusion
+system; this holds for 221 of the exotic and 34 of the realizable fusion systems.  The next column describes O^{p'}(F), the smallest normal subsystem of F of index prime to p: `=` means that O^{p'}(F) = F, a number is
+the number of O^{p'}(F) in the same file, and `-` means that O^{p'}(F) is not in the lists, because O^p(O^{p'}(F)) is smaller.  `index.tsv` can be searched on the web page of the repository,
 opened in a spreadsheet program, or used in GAP with `FusionResultsList()`.
 
 ## Loading the fusion systems into GAP
@@ -35,12 +37,15 @@ r.group;                                 # the group S, a pc group
 r.number;                                # 29
 r.descriptions[25];                      # one line on the fusion system number 25
 r.exotic[25];  r.finiteGroups[25];       # false, "G_2(7)": it is the fusion system of this finite group
+r.simple[25];                            # true: it is a simple fusion system
 F := FusionResult( "7_6", "807", 25 );;  # this fusion system (of the group G_2(7)), an object of the package FusionSystems
 OutFSOrder( F );                         # 36
 EssentialSubgroups( F );                 # representatives of the classes of essential subgroups
 IsIsomorphicFusionSystems( F, GroupFusionSystem( G, 7 ) );    # comparison with a finite group G
 # the exotic fusion systems of order 7^6 for which Out_F(S) has order 6:
 Filtered( FusionResultsList(), x -> x.folder = "7_6" and x.exotic and x.outS = 6 );
+# all simple exotic fusion systems:
+Filtered( FusionResultsList(), x -> x.simple and x.exotic );
 ```
 
 The [README of the package](../gap/pkg/FusionSystems/README.md) lists the functions for fusion systems: conjugacy, automizers, focal subgroup, saturation, isomorphism.
@@ -103,13 +108,23 @@ paper).  There one of the factors has fusion systems with several normal subsyst
 cd results && gap -q -b -l ";../gap" -c 'WHICH := [ "5_7" ]; SAT := 20;' check.g < /dev/null
 ```
 
-constructs every fusion system in a folder, compares the orders of Out_F(S), E and Out_F(E) with the description, and tests every twentieth one for saturation, O_p(F) = 1 and O^p(F) = F.  The orders of the automizers
+constructs every fusion system in a folder, compares the orders of Out_F(S), E and Out_F(E) with the description, and tests every twentieth one for saturation, O_p(F) = 1 and O^p(F) = F.  With `SAT := 1;` every
+fusion system is tested; this was done for all 1 249 systems of the orders 5^8 and 7^7 (8.4 hours of CPU time), and all of them pass.  The orders of the automizers
 are computed from matrices; with `FAST := false;` they are computed from the automorphism groups instead, which takes hours.  The files are
 written by the programs in [`build/`](build) from the results of the [computations](../computations/README.md).
+
+```bash
+python3 results/build/pairwise/pairwise.py -j 4
+```
+
+shows that the fusion systems in a file are pairwise not isomorphic.  It compares invariants, and it uses an isomorphism test for the two pairs with the same invariants.  This was done for the folders `5_8` and `7_7`, where the
+lists were not made by one program (1 249 fusion systems and 309 988 pairs); see [`pairwise.txt`](build/pairwise/pairwise.txt) and the explanations in [`invariants.g`](build/pairwise/invariants.g).
 
 ```bash
 python3 results/build/index.py test
 ```
 
 writes `index.tsv` again.  It compares the stored fusion systems with the tables of the paper, and those on direct products with the list of all fusion systems that can be built from the factors, and stops if they do
-not agree.
+not agree.  The columns `simple` and O^{p'}(F) come from [`build/normal.txt`](build/normal.txt), which was computed with [`build/normal.g`](build/normal.g); the method is explained at the beginning of this program and in
+Section 11.10 of the paper.  For a fusion system F that is built from F_1 and F_2 on a direct product, O^{p'}(F) = O^{p'}(F_1) x O^{p'}(F_2).  This is used for the entries `?` of `normal.txt`, and it is checked for all other
+entries; the O^{p'}(F_i) are in [`build/factors.txt`](build/factors.txt), which was computed with [`build/factors.g`](build/factors.g).

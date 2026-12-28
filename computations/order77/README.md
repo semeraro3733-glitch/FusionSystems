@@ -73,7 +73,7 @@ Both numbers were confirmed by second programs, which were written by helper ses
 * `validation/index_p_second.g` for 2393: the numbers agree for every group O^{7'}(Aut_F(A)) and every group Out_F(S), and also the three realizable systems are the same;
 * `validation/second_count77.g` for both groups: 89 systems, 86 of them exotic, and 130 systems, 105 of them exotic.
 
-`../../results/check.g` accepts all 219 systems; five of them were also tested for saturation.
+`../../results/check.g` accepts all 219 systems, and all of them pass the test for saturation, O_7(F) = 1 and O^7(F) = F.
 
 ## Files
 

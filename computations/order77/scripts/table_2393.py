@@ -43,7 +43,7 @@ def table_rows():
     text = open(os.path.join(root, "results", "7_7", "2393.g")).read().replace("\\\n", "")
     descs = re.findall(r'\bdesc\s*:=\s*"([^"]*)"', text)
     index = [l.rstrip("\n").split("\t") for l in open(os.path.join(root, "results", "index.tsv"))]
-    groups = {int(r[2]): r[5] for r in index if r[:2] == ["7_7", "2393"] and r[3] == "realizable"}
+    groups = {int(r[2]): r[6] for r in index if r[:2] == ["7_7", "2393"] and r[3] == "realizable"}
     assert len(descs) == 89 == sum(r[:2] == ["7_7", "2393"] for r in index)
     rows = []
     for j, d in enumerate(descs, 1):

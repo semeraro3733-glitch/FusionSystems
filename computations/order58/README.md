@@ -111,6 +111,8 @@ Two more checks were made by a helper session.  The rules also accept 217 furthe
 (C_5 wr C_5) x C_5^2.  And the lists of groups were generated a second time with other programs (PqDescendants, and the automorphism groups from AutPGrp) for 874 of the parents (74 of order 5^5, 624 of order 5^6 and 176 of order 5^7,
 with 4 223 descendants): all numbers agree.  This check goes on at low priority.
 
+All 1 030 fusion systems of `../../results/5_8` were tested directly (`../../results/check.g` with `SAT := 1`): each of them is saturated, O_5(F) = 1 and O^5(F) = F.
+
 ## Log
 
 * 27 December 2026: directory created; first the two new families in `../families`.

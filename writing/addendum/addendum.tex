@@ -145,7 +145,7 @@ Birmingham B15 2TT\\ United Kingdom
 \address{Department of Mathematical Sciences, Loughborough University, Loughborough LE11 3TU, United Kingdom}
 
 \begin{abstract}
-We determine all saturated fusion systems $\F$ with $O_p(\F)=1$ and $O^p(\F)=\F$ on the groups of order $3^8$, $3^9$, $5^7$, $5^8$, $7^6$ and $7^7$, and decide which of them are exotic. There are $305$ such fusion systems on $16$ of the $1\,396\,077$ groups of order $3^8$, $734$ on $52$ of the $5\,937\,876\,645$ groups of order $3^9$, $147$ on $9$ of the $34\,297$ groups of order $5^7$, $1030$ on $8$ groups of order $5^8$, $273$ on $6$ of the $860$ groups of order $7^6$, and $219$ on $2$ of the $113\,147$ groups of order $7^7$; of these, $204$, $322$, $111$, $954$, $149$ and $191$ are exotic. This extends the lists of \emph{Algorithms for fusion systems with applications to $p$-groups of small order}. Some of the new exotic fusion systems belong to two infinite families, which we construct for all powers $q>p$ of an odd prime $p$, where $p\ge5$ for the second family. In these fusion systems there is a single class of essential subgroups $E$, and $O^{p'}(\Aut_\F(E))\cong\SL_2(q)$ acts on $E$ as on the direct sum of a natural module and a trivial module. We prove that all of them are exotic.
+We determine all saturated fusion systems $\F$ with $O_p(\F)=1$ and $O^p(\F)=\F$ on the groups of order $3^8$, $3^9$, $5^7$, $5^8$, $7^6$ and $7^7$, and decide which of them are exotic. There are $305$ such fusion systems on $16$ of the $1\,396\,077$ groups of order $3^8$, $734$ on $52$ of the $5\,937\,876\,645$ groups of order $3^9$, $147$ on $9$ of the $34\,297$ groups of order $5^7$, $1030$ on $8$ groups of order $5^8$, $273$ on $6$ of the $860$ groups of order $7^6$, and $219$ on $2$ of the $113\,147$ groups of order $7^7$; of these, $204$, $322$, $111$, $954$, $149$ and $191$ are exotic. Exactly $191$ of the $1931$ exotic fusion systems are simple. This extends the lists of \emph{Algorithms for fusion systems with applications to $p$-groups of small order}. Some of the new exotic fusion systems belong to two infinite families, which we construct for all powers $q>p$ of an odd prime $p$, where $p\ge5$ for the second family. In these fusion systems there is a single class of essential subgroups $E$, and $O^{p'}(\Aut_\F(E))\cong\SL_2(q)$ acts on $E$ as on the direct sum of a natural module and a trivial module. We prove that all of them are exotic.
 \end{abstract}
 
 \subjclass[2020]{20D20, 20D05}
@@ -159,7 +159,7 @@ We determine all saturated fusion systems $\F$ with $O_p(\F)=1$ and $O^p(\F)=\F$
 
 Let $p$ be a prime. In \cite{PS21} we described algorithms which, for a given $p$-group $S$, determine all saturated fusion systems $\F$ on $S$ with $O_p(\F)=1$ and $O^p(\F)=\F$, and we listed these fusion systems for the groups of order $p^n$ with $(p,n)\in\{(3,4),\allowbreak(3,5),\allowbreak(3,6),\allowbreak(3,7),\allowbreak(5,4),\allowbreak(5,5),\allowbreak(5,6),\allowbreak(7,4),\allowbreak(7,5)\}$. Here we add six orders to this list, the next two for each of the primes $3$, $5$ and $7$.
 
-\begin{thma} For all $(p,n)\in\{(3,8),\allowbreak(3,9),\allowbreak(5,7),\allowbreak(5,8),\allowbreak(7,6),\allowbreak(7,7)\}$, all saturated fusion systems $\F$ with $O_p(\F)=1$ and $O^p(\F)=\F$ on $p$-groups of order $p^n$ are determined and listed in Sections~\ref{s:3^8}--\ref{s:7^7}. Their numbers are given in Table~\ref{t:summary}.
+\begin{thma} For all $(p,n)\in\{(3,8),\allowbreak(3,9),\allowbreak(5,7),\allowbreak(5,8),\allowbreak(7,6),\allowbreak(7,7)\}$, all saturated fusion systems $\F$ with $O_p(\F)=1$ and $O^p(\F)=\F$ on $p$-groups of order $p^n$ are determined and listed in Sections~\ref{s:3^8}--\ref{s:7^7}. Their numbers are given in Table~\ref{t:summary}, and the simple exotic fusion systems among them in Table~\ref{t:simpleexotic}.
 \end{thma}
 
 As in \cite{PS21} we write \textit{s.f.s} for the saturated fusion systems $\F$ with $O_p(\F)=1$ and $O^p(\F)=\F$ on the groups under consideration, up to isomorphism. For each of them we also decide whether it is \textit{realizable}, that is, the fusion system of a finite group, or \textit{exotic}.
@@ -169,43 +169,81 @@ As in \cite{PS21} we write \textit{s.f.s} for the saturated fusion systems $\F$ 
 \caption{Summary: the saturated fusion systems $\F$ with $O_p(\F)=1$ and $O^p(\F)=\F$}
 \label{t:summary}
 \fontsize{10}{12}\selectfont
-\renewcommand{\arraystretch}{1.35}\setlength{\tabcolsep}{4.5pt}
-\begin{tabular}{|c|r|r|r|r|r|c|c|}
+\renewcommand{\arraystretch}{1.35}\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|c|r|r|r|r|r|r|c|c|}
 \hline
-order & \# groups & with s.f.s & \# s.f.s & realizable & exotic & groups & fusion systems \\ \hline
-$3^8$ & $1\,396\,077$ & $16$ & $305$ & $101$ & $204$ & Theorem~\ref{Thmp^8} & Section~\ref{s:3^8} \\
-$3^9$ & $5\,937\,876\,645$ & $52$ & $734$ & $412$ & $322$ & Theorem~\ref{Thmp^9} & Section~\ref{s:3^9} \\
-$5^7$ & $34\,297$ & $9$ & $147$ & $36$ & $111$ & Theorem~\ref{Thmp^7} & Section~\ref{s:5^7} \\
-$5^8$ & not known & $8$ & $1030$ & $76$ & $954$ & Theorem~\ref{Thmp^8for5} & Section~\ref{s:5^8} \\
-$7^6$ & $860$ & $6$ & $273$ & $124$ & $149$ & Theorem~\ref{Thmp^6} & Section~\ref{s:7^6} \\
-$7^7$ & $113\,147$ & $2$ & $219$ & $28$ & $191$ & Theorem~\ref{Thmp^7for7} & Section~\ref{s:7^7} \\ \hline
-together & & $93$ & $2708$ & $777$ & $1931$ & & \\ \hline
+order & \# groups & with s.f.s & \# s.f.s & realizable & exotic & simple exotic & groups & fusion systems \\ \hline
+$3^8$ & $1\,396\,077$ & $16$ & $305$ & $101$ & $204$ & $13$ & Theorem~\ref{Thmp^8} & Section~\ref{s:3^8} \\
+$3^9$ & $5\,937\,876\,645$ & $52$ & $734$ & $412$ & $322$ & $26$ & Theorem~\ref{Thmp^9} & Section~\ref{s:3^9} \\
+$5^7$ & $34\,297$ & $9$ & $147$ & $36$ & $111$ & $15$ & Theorem~\ref{Thmp^7} & Section~\ref{s:5^7} \\
+$5^8$ & not known & $8$ & $1030$ & $76$ & $954$ & $26$ & Theorem~\ref{Thmp^8for5} & Section~\ref{s:5^8} \\
+$7^6$ & $860$ & $6$ & $273$ & $124$ & $149$ & $51$ & Theorem~\ref{Thmp^6} & Section~\ref{s:7^6} \\
+$7^7$ & $113\,147$ & $2$ & $219$ & $28$ & $191$ & $60$ & Theorem~\ref{Thmp^7for7} & Section~\ref{s:7^7} \\ \hline
+together & & $93$ & $2708$ & $777$ & $1931$ & $191$ & & \\ \hline
 \end{tabular}
 \end{table}
 
-The second and the third column contain the number of all groups of the given order and the number of those which support such a fusion system. So these fusion systems live on very few groups. Table~\ref{t:types} shows what kind of groups they are.
+The second and the third column contain the number of all groups of the given order and the number of those which support such a fusion system. So these fusion systems live on very few groups. The seventh column contains the number of the exotic fusion systems which are simple. Table~\ref{t:types} shows what kind of groups they are.
 
 % ---- Table: the numbers of fusion systems by the type of the group
 \begin{table}[H]
-\caption{The number of fusion systems for each type of group, and in brackets how many of them are exotic}
+\caption{The number of fusion systems for each type of group, and in brackets how many of them are exotic. The last column contains the number of the simple exotic ones}
 \label{t:types}
 \fontsize{9}{11}\selectfont
-\renewcommand{\arraystretch}{1.35}\setlength{\tabcolsep}{2.2pt}
-\begin{tabular}{|l|c|c|c|c|c|c|c|c|}
+\renewcommand{\arraystretch}{1.35}\setlength{\tabcolsep}{1.7pt}
+\begin{tabular}{|l|c|c|c|c|c|c|c|c|c|}
 \hline
-type of $S$ & groups & $3^8$ & $3^9$ & $5^7$ & $5^8$ & $7^6$ & $7^7$ & together \\ \hline
-maximal class & $18$ & $15$ ($12$) & $7$ ($5$) & $11$ ($11$) & $37$ ($34$) & $108$ ($102$) & $89$ ($86$) & $267$ ($250$) \\
-the two families of Section~\ref{s:families} & $31$ & $33$ ($28$) & $38$ ($38$) & $-$ & $46$ ($41$) & $-$ & $-$ & $117$ ($107$) \\
-fibre products $\hat T\times_{C_3}\hat T$ & $5$ & $-$ & $25$ ($16$) & $-$ & $-$ & $-$ & $-$ & $25$ ($16$) \\
-$(5\wr5)\times5$, $(5\wr5)\times5^2$, $(9\wr3)\times9$ & $3$ & $-$ & $4$ ($0$) & $29$ ($14$) & $13$ ($1$) & $-$ & $-$ & $46$ ($15$) \\
-others of Lie type in characteristic $p$ & $6$ & $-$ & $11$ ($0$) & $-$ & $-$ & $23$ ($0$) & $-$ & $34$ ($0$) \\
-direct products of non-abelian groups & $30$ & $257$ ($164$) & $649$ ($263$) & $107$ ($86$) & $934$ ($878$) & $142$ ($47$) & $130$ ($105$) & $2219$ ($1543$) \\ \hline
-all & $93$ & $305$ ($204$) & $734$ ($322$) & $147$ ($111$) & $1030$ ($954$) & $273$ ($149$) & $219$ ($191$) & $2708$ ($1931$) \\ \hline
+type of $S$ & groups & $3^8$ & $3^9$ & $5^7$ & $5^8$ & $7^6$ & $7^7$ & all & simple \\ \hline
+maximal class & $18$ & $15$ ($12$) & $7$ ($5$) & $11$ ($11$) & $37$ ($34$) & $108$ ($102$) & $89$ ($86$) & $267$ ($250$) & $152$ \\
+the two families of Section~\ref{s:families} & $31$ & $33$ ($28$) & $38$ ($38$) & $-$ & $46$ ($41$) & $-$ & $-$ & $117$ ($107$) & $32$ \\
+fibre products $\hat T\times_{C_3}\hat T$ & $5$ & $-$ & $25$ ($16$) & $-$ & $-$ & $-$ & $-$ & $25$ ($16$) & $0$ \\
+$(5\wr5)\times5$, $(5\wr5)\times5^2$, $(9\wr3)\times9$ & $3$ & $-$ & $4$ ($0$) & $29$ ($14$) & $13$ ($1$) & $-$ & $-$ & $46$ ($15$) & $7$ \\
+others of Lie type & $6$ & $-$ & $11$ ($0$) & $-$ & $-$ & $23$ ($0$) & $-$ & $34$ ($0$) & $0$ \\
+direct products & $30$ & $257$ ($164$) & $649$ ($263$) & $107$ ($86$) & $934$ ($878$) & $142$ ($47$) & $130$ ($105$) & $2219$ ($1543$) & $0$ \\ \hline
+all & $93$ & $305$ ($204$) & $734$ ($322$) & $147$ ($111$) & $1030$ ($954$) & $273$ ($149$) & $219$ ($191$) & $2708$ ($1931$) & $191$ \\ \hline
 \end{tabular}
 \end{table}
 
+% ---- Table: the simple exotic fusion systems
+\afterpage{%
+\begin{table}[H]
+\caption{The $191$ simple exotic fusion systems. The numbers are those in the tables of Sections~\ref{s:3^8}--\ref{s:7^7}. The groups with an asterisk have maximal class. The last column gives earlier papers on fusion systems on $S$, and \textit{new} means that we know of none}
+\label{t:simpleexotic}
+\fontsize{9}{11}\selectfont
+\renewcommand{\arraystretch}{1.35}\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|c|l|l|r|c|l|}
+\hline
+order & group $S$ & simple exotic fusion systems & \# & Section & citation(s) \\ \hline
+$3^8$ & $\sg(3^8,2221)^*$ & 2, 3 & $2$ & \ref{3^8.2221} & \cite{DRV07}, \cite{Oli14} \\
+ & $\sg(3^8,i)^*$, $i\in\{2223,2224,2225\}$ & 1 on each & $3$ & \ref{3^8.2223}--\ref{3^8.2225} & \cite{DRV07}, \cite{Oli14}, \cite{PS19} \\
+ & $\sg(3^8,2226)^*$ & 1, 2, 3 & $3$ & \ref{3^8.2226} & \cite{PS19} \\
+ & $\sg(3^8,704128)$, type $\PSp_4(9)$ & 1, 3, 11 & $3$ & \ref{3^8.704128} & \cite{CP10}, \cite{HS}, \cite{GPSvB} \\
+ & $\sg(3^8,i)$, $i\in\{704148,704154\}$ & 1 on each & $2$ & \ref{3^8.704148}, \ref{3^8.704154} & \cite{TP26}, \cite{vBG} \\ \hline
+$3^9$ & $\sg(3^9,17595)^*$ & 2--6 & $5$ & \ref{3^9.17595} & \cite{DRV07}, \cite{Oli14} \\
+ & $S(\omega^2,1,-1)$ & 1 & $1$ & \ref{3^9.Sabc} & \cite{vB25} \\
+ & the other $20$ groups $S(a,1,c)$ & 1 on each & $20$ & \ref{3^9.Sabc} & \textit{new} \\ \hline
+$5^7$ & $\sg(5^7,1287)^*$ & 1, 3, 4 & $3$ & \ref{5^7.1287} & \cite{Oli14}, \cite{OR20}, \cite{GP25} \\
+ & $\mathcal M_0^*,\dots,\mathcal M_4^*$ and $(\mathcal M')^*$ & 1 on each & $6$ & \ref{5^7.1297} & \cite{Gra18}, \cite{GP25} \\
+ & $(5\wr5)\times5$, type $\Alt(30)$ & 1, 7, 8, 13, 14, 24 & $6$ & \ref{5^7.23224} & \cite{COS17} \\ \hline
+$5^8$ & $S_0(25)$, type $\PSp_4(25)$ & 1, 8 & $2$ & \ref{5^8.Sb} & \cite{GPSvB} \\
+ & $S_1(25)$ & 1, 3 & $2$ & \ref{5^8.Sb} & \cite{vB25} \\
+ & $S_\omega(25)$ & 1, 2 & $2$ & \ref{5^8.Sb} & \textit{new} \\
+ & $B(5,8;0,0,0,0)^*$ & 2--10, 21, 22, 27 & $12$ & \ref{5^8.B0000} & \cite{Oli14}, \cite{OR20}, \cite{GP25} \\
+ & $B(5,8;0,1,0,0)^*$ & 1--7 & $7$ & \ref{5^8.B0100} & \cite{Gra18}, \cite{GP25} \\
+ & $(5\wr5)\times5^2$, type $\Alt(35)$ & 1 & $1$ & \ref{5^8.Alt35} & \cite{COS17} \\ \hline
+$7^6$ & $\sg(7^6,794)^*$ & 1, 3--27, 64--67, 76 & $31$ & \ref{7^6.794} & \cite{Oli14}, \cite{COS17}, \cite{GP25} \\
+ & $\sg(7^6,807)^*$, type $\Gee_2(7)$ & 1--15, 17, 23, 24, 26, 27 & $20$ & \ref{7^6.807} & \cite{PS18} \\ \hline
+$7^7$ & $\sg(7^7,2393)^*$ & 4--9, 12--16, 18, 22--30, & $60$ & \ref{7^7.2393} & \cite{COS17}, \cite{GP25} \\
+ & & 34--39, 41, 45, 47--51, 53, & & & \\
+ & & 56--60, 62, 66, 68--74, & & & \\
+ & & 76, 80--89 & & & \\ \hline
+\end{tabular}
+\end{table}
+}
+
 \subsection*{What the lists show}
 \begin{itemize}
+\item \textit{Simple fusion systems.} Exactly $191$ of the exotic fusion systems are simple, and they are given in Table~\ref{t:simpleexotic}. These are all simple exotic fusion systems on groups of the six orders, because a simple fusion system on a $p$-group of order at least $p^2$ satisfies $O_p(\F)=1$ and $O^p(\F)=\F$. Most of them are on groups which are treated in earlier papers, as the table shows. As far as we know, the $22$ fusion systems on $S_\omega(25)$ and on $20$ of the groups $S(a,1,c)$ are new. All but one of them have a single class of essential subgroups, and these belong to the two infinite families below. The other $1740$ exotic fusion systems come from smaller ones: $348$ of them are direct products $\F_1\times\F_2$ of simple fusion systems, and the remaining $1392$ have a proper normal subsystem $O^{p'}(\F)$ of index prime to $p$ (Section~\ref{s:simple}).
 \item \textit{Direct products.} Four fifths of the fusion systems, and of the exotic ones, are on direct products $S_1\times S_2$ of smaller non-abelian groups. All but twelve of them are built from fusion systems on $S_1$ and $S_2$ in a simple way, which we explain in Section~\ref{s:constructions}, and such a fusion system is exotic if and only if one of its constituents is exotic. The twelve others are realizable. They are on Sylow $3$-subgroups of $\Alt(18)$ and $\Alt(21)$.
 \item \textit{Maximal class.} The $18$ groups of maximal class support $250$ exotic fusion systems. Most of them are covered by earlier classification results, for which we give references in Section~\ref{s:groupstables}, but for the orders in question they have not been listed before.
 \item \textit{Two infinite families.} On $31$ of the groups, among them the Sylow subgroups of $\PSp_4(9)$ and $\PSp_4(25)$, there are $107$ exotic fusion systems. In $82$ of them the essential subgroups form a single $S$-conjugacy class, and these belong to two infinite families of exotic fusion systems, which we construct for all powers $q>p$ of an odd prime $p$; see below.
@@ -213,14 +251,14 @@ all & $93$ & $305$ ($204$) & $734$ ($322$) & $147$ ($111$) & $1030$ ($954$) & $2
 \item \textit{Sylow subgroups of simple groups.} On the Sylow $p$-subgroups of $\Omega_7(3)$, $\PSp_6(3)$, $\PSL_3(27)$, $\PSL_3(49)$, $\PSL_4(7)$ and $\PSU_4(7)$, and on that of $\PSL_5(19)$ for $p=3$, all fusion systems in our lists are realizable. On the Sylow $5$-subgroups of $\Alt(30)$ and $\Alt(35)$ there are $14$ exotic fusion systems and one, respectively.
 \end{itemize}
 
-For $p=2$, the reduced, indecomposable fusion systems on the groups of order at most $2^9$ were determined by Andersen, Oliver and Ventura \cite{AOV17}, and those on the groups of order $2^{10}$ very recently by Burrell, Gautam, Lynd and van Beek \cite{BGLvB26}. They show that the Benson--Solomon system $\F_{\Sol}(3)$ \cite{LO02} is the only exotic fusion system on a $2$-group of order at most $2^{10}$.
+For $p=2$, the reduced, indecomposable fusion systems on the groups of order at most $2^9$ were determined by Andersen, Oliver and Ventura \cite{AOV17}, and those on the groups of order $2^{10}$ very recently by Burrell, Gautam, Lynd and van Beek \cite{BGLvB26}. They show that the Benson--Solomon system $\F_{\Sol}(3)$ \cite{LO02} is the only exotic fusion system on a $2$-group of order at most $2^{10}$. The $191$ fusion systems in Table~\ref{t:simpleexotic} are the reduced, indecomposable exotic fusion systems on the groups of our six orders.
 
 \subsection*{Two infinite families of exotic fusion systems}
 In Section~\ref{s:families} we define, for every odd prime $p$ and every power $q>p$ of $p$, a family of $p$-groups $T(Y;b,e,c)$ of order $q^{p+1}|Y|$, where $Y$ is a subgroup of the additive group of $\mathbb F_q$ and $b,e,c\in\mathbb F_q$, and for $p\ge5$ also a family of groups $S_b(q)$ of order $q^{p-1}$. On each of these groups we construct fusion systems with a single class of essential subgroups $E=V\times Z$, where $O^{p'}(\Aut_\F(E))\cong\SL_2(q)$ acts on $V$ as on a natural module and centralizes $Z$, and $Z\cong Y$ in the first family and $Z=1$ in the second one. We prove that all of them are saturated and exotic, and we determine which of them are simple and when two of the groups are isomorphic (Theorems~\ref{t:A}, \ref{t:B} and~\ref{t:iso}). For fixed $q=p^a$ there are simple exotic fusion systems of this kind on more than $\frac{p-2}{p-1}\cdot\frac{q^2}{a}$ pairwise non-isomorphic groups of order $q^{p+2}$.
 
 In our lists these are the fusion systems on the three groups $\sg(3^8,i)$ with $i\in\{704128,\allowbreak704148,\allowbreak704154\}$, on the $25$ groups $S(a,b,c)$ of order $3^9$ (Section~\ref{3^9.Sabc}) and on the three groups $S_b(25)$ of order $5^8$ (Section~\ref{5^8.Sb}), as far as they have a single class of essential subgroups. The first examples which we found are the eight fusion systems on $\sg(3^8,704148)$ and $\sg(3^8,704154)$, which we call the \textit{Gautam fusion systems}. They led to the infinite family of \cite{TP26}: for every odd prime $p$ and every power $q$ of $p$ there are $p$ pairwise non-isomorphic groups of order $q^{p+1}$, each supporting a simple exotic fusion system with a single class of essential subgroups, natural modules for $\SL_2(q)$ of order $q^2$. For $q>p$ this is a part of our first family. Essential subgroups of this kind are called $q$-\textit{pearls} by van Beek and Gautam, who are classifying the saturated fusion systems which have one \cite{vBG}. Two of the other groups were known: van Beek \cite[Theorems~D and~E]{vB25} found one of the groups $S(a,b,c)$ in the Thompson group and $S_1(25)$ in the Monster, with two and nine exotic fusion systems, and speculates that they are part of a much larger class. The first family also contains $54$ groups of order $3^{10}$, which support $44$ further exotic fusion systems (Theorem~\ref{t:C}).
 
-\blue{\textbf{[Query: (1) the authors of \cite{TP26}, whose manuscript carries no author line. (2) The title, the order of the authors and the status of \cite{vBG}, and their definition of a $q$-pearl. (3) Earlier versions of this addendum say that the eight systems ``were found earlier by Gautam''. Is that the right attribution, and is there a reference for it?]}}
+\blue{\textbf{[Query: (1) the authors of \cite{TP26}, whose manuscript carries no author line. (2) The title, the order of the authors and the status of \cite{vBG}, and their definition of a $q$-pearl. (3) Earlier versions of this addendum say that the eight systems ``were found earlier by Gautam''. Is that the right attribution, and is there a reference for it? (4) The essential subgroups of the fusion systems on $S_\omega(25)$ are natural modules for $\SL_2(25)$. Are these fusion systems contained in \cite{vBG}? Then they are not new, and Table~\ref{t:simpleexotic} and the text on it have to be changed.]}}
 
 \begin{itemize}
 \item[\blue{$\bullet$}] \blue{\textbf{[Your words: the story of these examples. How they came out of the computation, and how they led to \cite{TP26}, to the $q$-pearl project \cite{vBG} and to Section~\ref{s:families}.]}}
@@ -231,7 +269,7 @@ The computations were carried out in GAP \cite{GAP}, with the packages AutPGrp \
 
 \begin{itemize}
 \item[\blue{$\bullet$}] \blue{\textbf{[Your words: why return to \cite{PS21} now, and why these six orders. What was out of reach in 2020, and what made it possible: Gautam's theorem on candidates for essential subgroups, the GAP implementation and, for the almost six billion groups of order $3^9$, Burrell's library \cite{Bur22} and the reductions of Section~\ref{s:computation}, which leave fewer than $22$ million groups for the computer; for the order $5^8$, for which there is no library, van Beek's theorem on groups of class $2$ \cite{vB24b}, the generation of the groups with a suitable automorphism (Section~\ref{s:order58}) and the criteria of Section~\ref{s:criteria}.]}}
-\item[\blue{$\bullet$}] \blue{\textbf{[Your words: the contrast between the primes. One exotic fusion system up to order $2^{10}$, against $204$, $322$, $111$, $954$, $149$ and $191$ here; what this says about exotic fusion systems at odd primes.]}}
+\item[\blue{$\bullet$}] \blue{\textbf{[Your words: the contrast between the primes. One exotic fusion system among the reduced, indecomposable ones up to order $2^{10}$, against $13$, $26$, $15$, $26$, $51$ and $60$ here (Table~\ref{t:simpleexotic}); what this says about exotic fusion systems at odd primes.]}}
 \end{itemize}
 
 \subsection*{Further observations}
@@ -453,7 +491,7 @@ Each table lists all saturated fusion systems $\F$ with $O_p(\F)=1$ and $O^p(\F)
 \begin{itemize}
 \item In the first column is a number $j$ which allows us to specify a fusion system $\F(p^n,i,j)$ on $\texttt{SmallGroup($p^n,i$)}$ or, for the order $3^9$, on the group with the number $i$ in GRPS39, which we also denote by $\sg(3^9,i)$.
 \item The next columns give the groups $\Out_\F(P)$ for representatives $P$ of the $S$-conjugacy classes of subgroups which are essential in some fusion system of the table, with $-$ if $P$ is not essential in $\F$. If $X$ and $Y$ are $\F$-conjugate we write $X\sim_\F Y$.
-\item The last two columns give the group $\Out_\F(S)$ and finite groups realizing $\F$, with $-$ if $\F$ is exotic. As in \cite{PS21}, $\FDRV(3^n,i)$ is the exotic fusion system called $\F(3^n,i)$ in \cite[Theorem 5.10]{DRV07}.
+\item The last two columns give the group $\Out_\F(S)$ and finite groups realizing $\F$, with $-$ if $\F$ is exotic. Table~\ref{t:simpleexotic} tells which of the exotic fusion systems are simple. As in \cite{PS21}, $\FDRV(3^n,i)$ is the exotic fusion system called $\F(3^n,i)$ in \cite[Theorem 5.10]{DRV07}.
 \end{itemize}
 The fusion systems on the direct products of two non-abelian groups are not listed one by one. They are described by their constituents, see Section~\ref{s:constructions}. The directory \texttt{results} of \cite{PS26} contains all fusion systems, with generators, and a table \texttt{index.tsv} with one line for each of them.
 
@@ -1969,7 +2007,7 @@ For $t\in\K$ let $\rho(t)$ be the element of $\K$ with $\rho(t)^p=t$. For $b,e\i
 \begin{equation}\label{e:beta}
 \beta(r)=b\,\rho^2(r)-e\,\rho(r).
 \end{equation}
-For $b,e,c\in\K$ and an additive subgroup $Y$ of $\K$ which contains $\beta(\K)$ we define in Section~\ref{s:groups} a group $T(Y;b,e,c)$ of order $q^{p+1}|Y|$. For $p\ge 5$ and $b\in\K$ we also define a group $S_b(q)$ of order $q^{p-1}$. Let $S$ be one of these groups, and put $Y=0$ and $\beta=0$ in the second case. Then $S$ has an elementary abelian subgroup $E=V\times Z_Y$ with $|V|=q^2$ and $Z_Y\cong Y$, and there is a cyclic subgroup $\Lambda$ of $\Aut(S)$ of order $q-1$ which acts on $V\cong\K^2$ as the group of diagonal matrices in $\SL_2(q)$ and centralizes $Z_Y$. We denote by $\T(S)$ the set of all $p'$-subgroups $\Theta$ of $\Aut(S)$ which contain $\Lambda$ and normalize $\Lambda$ and $E$. For $\Theta\in\T(S)$ let $\F_\Theta$ be the fusion system on $S$ which is generated by $\Inn(S)\Theta$ and the group $\SL_2(q)$ of automorphisms of $E$ which acts on $V$ as on its natural module and centralizes $Z_Y$.
+For $b,e,c\in\K$ and an additive subgroup $Y$ of $\K$ which contains $\beta(\K)$ we define in Section~\ref{s:groups} a group $T(Y;b,e,c)$ of order $q^{p+1}|Y|$. For $p\ge 5$ and $b\in\K$ we also define a group $S_b(q)$ of order $q^{p-1}$. Let $S$ be one of these groups, and put $Y=0$ and $\beta=0$ in the second case. Then $S$ has an elementary abelian subgroup $E=V\times Z_Y$ with $|V|=q^2$ and $Z_Y\cong Y$, and there is a cyclic subgroup $\Lambda$ of $\Aut(S)$ of order $q-1$ which acts on $V\cong\K^2$ as the group of diagonal matrices in $\SL_2(q)$ and centralizes $Z_Y$. We denote by $\T(S)$ the set of all $p'$-subgroups $\Theta$ of $\Aut(S)$ which contain $\Lambda$ and normalize $\Lambda$ and $E$. For $\Theta\in\T(S)$ let $\F_\Theta$ be the fusion system on $S$ which is generated by $\Inn(S)\Theta$ and the group $\SL_2(q)$ of automorphisms of $E$ which acts on $V$ as on its natural module and centralizes $Z_Y$ (see Section~\ref{s:systems} for the details).
 
 \begin{thmf}\label{t:A}
 Let $p$ be an odd prime and $q>p$ a power of $p$. Let $S$ be one of the groups $T(Y;b,e,c)$ or, if $p\ge5$, one of the groups $S_b(q)$. Let $\Theta\in\T(S)$ and $\F=\F_\Theta$.
@@ -2041,7 +2079,7 @@ We check the Jacobi identity for elements of the summands. It is clear for three
 $$[[v(s),x_i(t)],x_j(w)]+[x_i(t),[v(s),x_j(w)]]=0,$$
 as $[X_i,X_j]\le X_1$ commutes with $V_0$. The left hand side is zero unless $i+j=p+1$ and $3\le i\le p-2$, and then it is $x_1(((-1)^{i-1}+(-1)^i)\,b\,\rho(stw))=0$.
 
-The formulas (\ref{e:II}) give (2) for the Lie ring, hence for the group. In particular the class is $p-2<p$, and we can use the Lazard correspondence. Let $g=v(s')+\sum_ix_i(t_i)$. Then $[v(s),g]=\sum_{i\ge2}x_{i-1}(st_i)$, which is zero for all $s$ if and only if $g\in V$. This gives $C_S(V_0)=V$, so $Z(S)\le V$, and as $[v(s),x_2(t)]=x_1(st)$, we obtain $Z(S)=X_1$. By (\ref{e:conj}), $v(s)^g\equiv v(s)+x_{m-1}(st_m)$ modulo $X_1+\dots+X_{m-2}$, if $m\ge2$ is maximal with $t_m\ne0$. So $g$ can normalize $V$ only if $m\le2$. As $[V,X_2]\le V$, this shows that $N_S(V)=VX_2$.
+The formulas (\ref{e:II}) give (2) for the Lie ring, hence for the group. In particular the class is $p-2<p$, and we can use the Lazard correspondence. Let $g=v(s')+\sum_ix_i(t_i)$. Then $[v(s),g]=\sum_{i\ge2}x_{i-1}(st_i)$, which is zero for all $s$ if and only if $g\in V$. This gives $C_S(V_0)=V$, so $Z(S)\le V$, and as $[v(s),x_2(t)]=x_1(st)$, we obtain $Z(S)=X_1$. By (\ref{e:conj}), $v(s)^g\equiv v(s)+x_{k-1}(st_k)$ modulo $X_1+\dots+X_{k-2}$, if $k\ge2$ is maximal with $t_k\ne0$. So $g$ can normalize $V$ only if $k\le2$. As $[V,X_2]\le V$, this shows that $N_S(V)=VX_2$.
 \end{proof}
 
 \subsubsection{\texorpdfstring{The groups $T(Y;b,e,c)$}{The groups T(Y;b,e,c)}}
@@ -2079,7 +2117,7 @@ As $A$ has class $p-1<p$, we can regard $A$ as a group, and then the $\varphi_w$
 $$T(Y;b,e,c)=(A\rtimes M)/\langle x_1(t)m_1(t)^{-1}:t\in\K\rangle .$$
 We regard $A$ as a subgroup of $S=T(Y;b,e,c)$ and denote the image of $m(w)$ by $x_p(w)$. So $S$ is the union of the cosets $Ax_p(w)$ for $w\in\K$, it has order $q^{p+1}|Y|$, and
 $$a^{x_p(w)}=\varphi_w(a),\qquad [x_p(w),x_p(w')]=1,\qquad x_p(w)^p=x_1(c\,\rho(w)).$$
-Note that $x_p(w)$ is only determined modulo $X_1$ by our description, if $c\ne 0$; but $X_1$ is central in $S$. We write $X_p$ for the subgroup $\langle x_p(w):w\in\K\rangle X_1$. Let $V=V_0X_1$ and $E=V\times Z_Y$. For a subgroup $Y_1$ of $Y$ let $Z_{Y_1}=\{z(y):y\in Y_1\}$.
+Note that $x_p(w)$ is only determined modulo $X_1$ by our description; but $X_1$ is central in $S$. We write $X_p$ for the subgroup $\langle x_p(w):w\in\K\rangle X_1$. Let $V=V_0X_1$ and $E=V\times Z_Y$. For a subgroup $Y_1$ of $Y$ let $Z_{Y_1}=\{z(y):y\in Y_1\}$.
 
 \begin{Lem}\label{l:I}
 Let $S=T(Y;b,e,c)$.
@@ -2195,7 +2233,7 @@ Suppose first that $b=e=0$. Then the first component of (\ref{e:p3a}) is the det
 $$c'\rho(k_4)\rho(w)+k_1^2k_4\,s^2w=h\big(c\,\rho(w)+s^2w\big)\qquad\text{for all }s,w\in\K.$$
 For $s=0$ this is $h(c\rho(w))=c'\rho(k_4)\rho(w)$. So $h$ is the multiplication by $k_1^2k_4$, and $c'=\mu c$ with $\mu=k_1^2k_4\rho(k_4)^{-1}$. There is a bijection $\eta:Y\to Y'$ such that $g(0,y)$ has the second component $\eta(y)$. So (\ref{e:p3b}) for $(0,y)$ and $(0,w)$ gives $\eta(y)\rho(k_4w)=k_1^2k_4\,y\,\rho(w)$. Hence $\eta(y)=\mu y$ and $Y'=\mu Y$, and the parameters of $\bar S$ are those of Proposition~\ref{p:iso}(2) with $(\alpha,\gamma)=(k_1,k_4)$.
 
-Now let $(b,e)\ne(0,0)$. We claim that $f(\K\times0)=\K\times0$. For $0\ne u\in R/\gamma_3$ let $W_u\le S/R$ be the annihilator of $u$ with respect to (\ref{e:p3b}). If $u=(0,y)$, then $W_u=\K\times0$. If $u=(t,y)$ with $t\ne0$, then $W_u$ is the set of all $(s,w)$ with $s=b\,\rho(t)t^{-1}\rho^2(w)+y\,t^{-1}\rho(w)$. As $\rho^2\ne\rho$, this group determines $b\rho(t)t^{-1}$ and $yt^{-1}$. If $b\ne0$, then it determines $t$ up to a factor in $\FF_3^\times$, and so $W_u=W_{u'}$ only for $u'=\pm u$. If $b=0$, then $Y=\K$ by Lemma~\ref{l:beta}, and $W_{ku}=W_u$ for all $k\in\K^\times$. So $b=0$ if and only if $b'=0$. If $b\ne0$ and $|Y|>3$, then $\K\times0$ is the only group which is equal to $W_u$ for more than two elements $u$, and the claim follows. If $b\ne0$ and $|Y|=3$, then $q=9$. In this case there are $21$ classes of parameters with respect to Proposition~\ref{p:iso}(2), and by the computer calculations of Section~\ref{3^9.Sabc} the corresponding groups are pairwise non-isomorphic. So let $b=b'=0$ and $e,e'\ne0$. Then $\beta$ is injective. For $0\ne x\in S/R$ we consider the group of all $x'\in S/R$ whose bracket (\ref{e:p3a}) with $x$ is zero. If $x\in\K\times0$ or $x\in0\times\K$, then its order is $q$, and otherwise it is $\FF_3x$. So $f$ permutes the groups $\K\times0$ and $0\times\K$. Suppose that it interchanges them. By Proposition~\ref{p:iso} we may assume that $f(s,w)=(f_1(w),f_2(s))$ with $f_1(1)=f_2(1)=1$. Then (\ref{e:p3c}) gives
+Now let $(b,e)\ne(0,0)$. We claim that $f(\K\times0)=\K\times0$. For $0\ne u\in R/\gamma_3$ let $W_u\le S/R$ be the annihilator of $u$ with respect to (\ref{e:p3b}). If $u=(0,y)$, then $W_u=\K\times0$. If $u=(t,y)$ with $t\ne0$, then $W_u$ is the set of all $(s,w)$ with $s=b\,\rho(t)t^{-1}\rho^2(w)+y\,t^{-1}\rho(w)$. As $\rho^2\ne\rho$, this group determines $b\rho(t)t^{-1}$ and $yt^{-1}$. If $b\ne0$, then it determines $t$ up to a factor in $\FF_3^\times$, and so $W_u=W_{u'}$ only for $u'=\pm u$. If $b=0$, then $Y=\K$ by Lemma~\ref{l:beta}, and $W_{ku}=W_u$ for all $k\in\K^\times$. So $b=0$ if and only if $b'=0$. If $b\ne0$ and $|Y|>3$, then $\K\times0$ is the only group which is equal to $W_u$ for more than two elements $u$, and the claim follows. If $b\ne0$ and $|Y|=3$, then $q=9$. In this case there are $21$ classes of parameters with respect to Proposition~\ref{p:iso}(2), and by the computer calculations of Section~\ref{3^9.Sabc}, which were confirmed by a second program, the corresponding groups are pairwise non-isomorphic. So let $b=b'=0$ and $e,e'\ne0$. Then $\beta$ is injective. For $0\ne x\in S/R$ we consider the group of all $x'\in S/R$ whose bracket (\ref{e:p3a}) with $x$ is zero. If $x\in\K\times0$ or $x\in0\times\K$, then its order is $q$, and otherwise it is $\FF_3x$. So $f$ permutes the groups $\K\times0$ and $0\times\K$. Suppose that it interchanges them. By Proposition~\ref{p:iso} we may assume that $f(s,w)=(f_1(w),f_2(s))$ with $f_1(1)=f_2(1)=1$. Then (\ref{e:p3c}) gives
 $$c'\rho(f_2(s))+f_1(w)^2f_2(s)-e'f_1(w)\rho(f_2(s))^2=h\big(c\,\rho(w)+s^2w-e\,s\,\rho(w)^2\big).$$
 For $w=0$ we get $c'=0$, and then for $s=0$ we get $c=0$. If we replace $s$ by $-s$, then we see that
 $$f_1(w)^2f_2(s)=h\big({-e}\,s\,\rho(w)^2\big)\qquad\text{and}\qquad{-e'}f_1(w)\rho(f_2(s))^2=h(s^2w).$$
@@ -2279,7 +2317,7 @@ Now let $\mathcal D=O^{p'}(\F)$. Then $A_0\le\Aut_{\mathcal D}(E)$. As $E$ is fu
 \end{proof}
 
 \begin{Rem}\label{r:converse}
-Let $\F$ be a saturated fusion system on $S$ such that the $\F$-essential subgroups are the $S$-conjugates of $E$ and $O^{p'}(\Aut_\F(E))=A_0$. Then $\F$ is isomorphic to $\F_\Theta$ for some $\Theta\in\T(S)$. Indeed, $\Inn(S)$ is a normal Sylow $p$-subgroup of $\Aut_\F(S)$, and $\Aut_\F(S)$ permutes the $S$-conjugates of $E$. So by the Frattini argument and the theorem of Schur and Zassenhaus, $\Aut_\F(S)=\Inn(S)\Theta$ with a $p'$-group $\Theta$ which normalizes $E$. As in the proof of Theorem~\ref{t:systems}(3), the elements of $\Lambda_E\le N_{A_0}(U)$ extend to elements of $\Aut_\F(S)$. An automorphism of $S$ of order prime to $p$ which centralizes $E$ is trivial, as $C_S(E)=E$. So by the theorem of Schur and Zassenhaus we may replace $\F$ by its image under an automorphism of $S$ which centralizes $E$, and $\Theta$ by a conjugate, such that $\Lambda\le\Theta$. If the restriction of $\theta\in\Theta$ to $E$ is contained in $U\Lambda_E$, then there is a $\lambda\in\Lambda$ such that $\theta\lambda^{-1}$ and the conjugation by an element of $S$ agree on $E$, and it follows that $\theta\lambda^{-1}\in\Theta\cap\Inn(S)=1$. So $\Lambda$ is the preimage in $\Theta$ of $U\Lambda_E=N_{A_0}(U)$, which is a normal subgroup of $N_{\Aut_\F(E)}(U)$. Hence $\Lambda$ is normal in $\Theta$ and $\Theta\in\T(S)$. Finally, $\Aut_\F(E)=A_0N_{\Aut_\F(E)}(U)=A_0\Theta_E$, and $\F=\F_\Theta$ by Alperin's theorem.
+Let $\F$ be a saturated fusion system on $S$ such that the $\F$-essential subgroups are the $S$-conjugates of $E$ and $O^{p'}(\Aut_\F(E))=A_0$. Then $\F$ is isomorphic to $\F_\Theta$ for some $\Theta\in\T(S)$. Indeed, $\Inn(S)$ is a normal Sylow $p$-subgroup of $\Aut_\F(S)$, and $\Aut_\F(S)$ permutes the $S$-conjugates of $E$. So by the Frattini argument and the theorem of Schur and Zassenhaus, $\Aut_\F(S)=\Inn(S)\Theta$ with a $p'$-group $\Theta$ which normalizes $E$. As in the proof of Theorem~\ref{t:systems}(3), the elements of $\Lambda_E\le N_{A_0}(U)$ extend to elements of $\Aut_\F(S)$. An automorphism of $S$ of order prime to $p$ which centralizes $E$ is trivial, as $C_S(E)=E$. So by the theorem of Schur and Zassenhaus we may replace $\F$ by its image under an automorphism of $S$ which centralizes $E$, and $\Theta$ by a conjugate, such that $\Lambda\le\Theta$. If the restriction of $\theta\in\Theta$ to $E$ is contained in $U\Lambda_E$, then there is a $\lambda\in\Lambda$ such that $\theta\lambda^{-1}$ and the conjugation by an element of $S$ agree on $E$. So $\theta\lambda^{-1}$ is contained in $\Inn(S)C_{\Aut(S)}(E)$. This is a $p$-group, and $\Theta$ is a $p'$-group; so $\theta\lambda^{-1}=1$. So $\Lambda$ is the preimage in $\Theta$ of $U\Lambda_E=N_{A_0}(U)$, which is a normal subgroup of $N_{\Aut_\F(E)}(U)$. Hence $\Lambda$ is normal in $\Theta$ and $\Theta\in\T(S)$. Finally, $\Aut_\F(E)=A_0N_{\Aut_\F(E)}(U)=A_0\Theta_E$, and $\F=\F_\Theta$ by Alperin's theorem.
 \end{Rem}
 
 \subsection{Normal subsystems, simplicity and exoticity}\label{s:normal}
@@ -2331,7 +2369,7 @@ We compare our fusion systems with the families of exotic fusion systems for odd
 \begin{enumerate}
 \item $S$ is not of maximal class, as $|S:S'|\ge q^2$. So $\F$ does not occur in \cite{GP25}.
 \item $S$ has no abelian subgroup of index $p$, since otherwise $|S|=p\,|S'|\,|Z(S)|=pq|S'|$. So $\F$ does not occur in \cite{Oli14,COS17,OR20}.
-\item The group $S_n(q)$ of \cite{CP10,GPSvB} with $1\le n\le p-1$ has order $q^{n+2}$ and class $n+1$. So $S\cong S_n(q)$ only if $n=p-1$, $S=T(0;0,0,c)$ and $c=0$, or if $n=p-3$ and $S=S_0(q)$. The group $S_\Lambda(q)$ of \cite{GPSvB} has a centre of order $q^2$. So $S$ is not isomorphic to $S_\Lambda(q)$.
+\item The group $S_n(q)$ of \cite{CP10,GPSvB} with $1\le n\le p-1$ has order $q^{n+2}$ and class $n+1$. So $S\cong S_n(q)$ only if $n=p-1$ and $S=T(0;0,0,0)$, or if $n=p-3$ and $S=S_0(q)$. The group $S_\Lambda(q)$ of \cite{GPSvB} has a centre of order $q^2$. So $S$ is not isomorphic to $S_\Lambda(q)$.
 \item The fusion systems of van Beek on the subgroups of $\Th$ and of the Monster belong to our families, as explained in the introduction.
 \item $\F$ is not a subsystem of index prime to $p$ of the fusion system $\mathcal G$ of a finite simple group of Lie type in a characteristic different from $p$, as in \cite{OR21}. For then $O^{p'}(\mathcal G)=O^{p'}(\F)=\F_\Lambda$, so that $O^{p'}(\Aut_{\mathcal G}(P))=O^{p'}(\Aut_{\F_\Lambda}(P))$ for all $P\le S$. It follows that $\mathcal G$ satisfies the assumptions of Remark~\ref{r:converse}, and $\mathcal G\cong\F_{\Theta'}$ for some $\Theta'\in\T(S)$. But $\F_{\Theta'}$ is exotic.
 \end{enumerate}
@@ -2340,7 +2378,7 @@ The fusion systems of Parker and Stroth \cite{PSt15} are on groups of order $p^{
 
 \subsection{A second proof of the exoticity}\label{s:second}
 
-We now prove Theorem~\ref{t:B} again, without the results of \cite{FF09}, but with more information on the finite simple groups. The proof also applies to fusion systems with two $S$-classes of essential subgroups, which exist on the groups $S_b(25)$ with $b\ne0$. They have no proper non-trivial strongly closed subgroups, so that Theorem~\ref{t:FF} does not apply to them.
+We now prove Theorem~\ref{t:B} again, without the results of \cite{FF09}, but with more information on the finite simple groups. The proof also applies to fusion systems with two $S$-classes of essential subgroups, which exist on the groups $S_b(25)$ with $b\ne0$. They have no proper non-trivial strongly closed subgroups, so that Theorem~\ref{t:FF} does not apply to them. Remark~\ref{r:only25} shows that they exist only for $q=25$.
 
 \begin{Thm}\label{t:second}
 Let $\F$ be one of the following fusion systems.
@@ -2351,7 +2389,7 @@ Let $\F$ be one of the following fusion systems.
 Then $\F$ is exotic.
 \end{Thm}
 
-The rest of Section~\ref{s:second} is the proof of the theorem. We need some properties of the groups in (b). By (\ref{e:II}), $V^*$ is elementary abelian of order $5^4$, $C_S(V^*)=V^*$ and $N_S(V^*)=V^*X_2\ne S$. The group $\SL_2(25)$ has, up to isomorphism, only one faithful irreducible module of order at most $5^4$, the natural module. So $O^{5'}(\Aut_\F(V))$ and $O^{5'}(\Aut_\F(V^*))$ are transitive on the non-trivial elements of $V$ and $V^*$, respectively. As $\Aut_\F(S)$ permutes the $\F$-essential subgroups, all $\F$-conjugates of $V$ are $S$-conjugates of $V$ or $V^*$. Moreover $S$ is the only strongly closed subgroup $P\ne1$: as $P$ is normal in $S$, it contains a non-trivial element of $Z(S)=X_1=V\cap V^*$; so $V$ and $V^*$ are contained in $P$, and so are $[V_0,X_3]$ and $S=\langle V,V^*,X_2\rangle$. In particular $O_5(\F)=1$, as $O_5(\F)$ is strongly closed and contained in $V$.
+The rest of Section~\ref{s:second} is the proof of the theorem. We need some properties of the groups in (b). By (\ref{e:II}), $V^*$ is elementary abelian of order $5^4$, $C_S(V^*)=V^*$ and $N_S(V^*)=V^*X_2\ne S$. The group $\SL_2(25)$ has, up to isomorphism, only one faithful irreducible module of order at most $5^4$, the natural module, and its order is $5^4$. The centre of order $2$ is the only proper non-trivial normal subgroup of $\SL_2(25)$. So a faithful module of order $5^4$ has a faithful composition factor, as otherwise the centre would act trivially on it, and hence it is the natural module. It follows that $O^{5'}(\Aut_\F(V))$ and $O^{5'}(\Aut_\F(V^*))$ are transitive on the non-trivial elements of $V$ and $V^*$, respectively. The $\F$-essential subgroups all have the same order, and $\Aut_\F(S)$ permutes them. So by Alperin's theorem all $\F$-conjugates of $V$ are $S$-conjugates of $V$ or $V^*$. Moreover $S$ is the only strongly closed subgroup $P\ne1$: as $P$ is normal in $S$, it contains a non-trivial element of $Z(S)=X_1=V\cap V^*$; so $V$ and $V^*$ are contained in $P$, and so are $[V_0,X_3]$ and $S=\langle V,V^*,X_2\rangle$. In particular $O_5(\F)=1$, as $O_5(\F)$ is strongly closed and contained in $V$.
 
 Suppose that $\F=\F_S(G)$ for a finite group $G$ with $S\in\Syl_p(G)$. We may assume that $O_{p'}(G)=1$. As $O_p(G)\le O_p(\F)=1$, the generalized Fitting subgroup $F^*(G)=L_1\times\dots\times L_\ell$ is a direct product of non-abelian simple groups, and their orders are divisible by $p$. Let $R=S\cap F^*(G)\ne1$. This is the direct product of the Sylow $p$-subgroups $S\cap L_i\ne1$ of $L_i$. In case (a) let $E_1=E\cap R$, and in case (b) let $E_1=V$.
 
@@ -2371,7 +2409,7 @@ Suppose that $\F=\F_S(G)$ for a finite group $G$ with $S\in\Syl_p(G)$. We may as
 
 (3) In case (a), $E_1=V\times Z_{Y_1}$ is $\Theta$-invariant, as $R$ is strongly closed. By Lemma~\ref{l:hom}(1), $C_R(E_1)=E\cap R=E_1$, and $P$ is an $S$-conjugate of $E_1$. As $R$ is normal in $S$, it is sufficient to consider $P=E_1$, and $R$ is not contained in $N_S(E_1)=EX_2$, as $X_m\le R$ and $m\ge3$. In case (b) the statement holds for $V$ by Lemma~\ref{l:II} and for $V^*$ by the remarks above.
 
-(4) As $L$ is normal in $G$, the group $\Aut_L(E_1)$ is normal in $\Aut_G(E_1)=\Aut_\F(E_1)$. In case (a) let $A_1$ be the group of the restrictions of the elements of $A_0$ to $E_1$, and in case (b) let $A_1=O^{5'}(\Aut_\F(V))$. By Lemma~\ref{l:hom}(1), $A_1$ is a normal subgroup of $\Aut_\F(E_1)$ of index prime to $p$, and it is generated by the conjugates of its Sylow $p$-subgroup $\Aut_{X_2}(E_1)$. As $X_2\le R\le L$, we have $A_1\le\Aut_L(E_1)$. Moreover $O_p(\Aut_L(E_1))\le O_p(\Aut_\F(E_1))\le O_p(A_1)=1$.
+(4) As $L$ is normal in $G$, the group $\Aut_L(E_1)$ is normal in $\Aut_G(E_1)=\Aut_\F(E_1)$. In case (a) let $A_1$ be the group of the restrictions of the elements of $A_0$ to $E_1$, and in case (b) let $A_1=O^{5'}(\Aut_\F(V))$. By Lemma~\ref{l:hom}(1) in case (a), and by definition in case (b), $A_1$ is a normal subgroup of $\Aut_\F(E_1)$ of index prime to $p$, and $A_1\cong\SL_2(q)$. So $\Aut_{X_2}(E_1)$, which has order $q$, is a Sylow $p$-subgroup of $A_1$, and $A_1$ is generated by its conjugates. As $X_2\le R\le L$, we have $A_1\le\Aut_L(E_1)$. Moreover $O_p(\Aut_L(E_1))\le O_p(\Aut_\F(E_1))\le O_p(A_1)=1$.
 \end{proof}
 
 We use the classification of the finite simple groups. In the following four steps we show that $L$ does not exist.
@@ -2395,6 +2433,10 @@ So $L$ is a classical group, $L=\hat L/Z(\hat L)$ with $\hat L=\SL^\epsilon_n(r)
 So $L=\PSL_n^\epsilon(r)$ and $p$ divides $\gcd(n,r-\epsilon)$. We claim that $n\ge q$. Let $\hat Z$ be the Sylow $p$-subgroup of $Z(\hat L)$, let $\hat V$ be the Sylow $p$-subgroup of the preimage of $V$ in $\hat L$, and let $W=k^n$ be the natural module. The commutator map of $\hat V$ defines an alternating biadditive map $V\times V\to\hat Z$. It is invariant under $A_1$, as $\hat Z$ is central in $\hat L$. So its radical is $V$ or $1$. If it is $1$, then $Z(\hat V)=\hat Z$ is cyclic and $\hat V$ has class $2$. The group $\hat Z$ acts faithfully on every irreducible submodule of $W$, as it consists of scalars. So $\hat V$ acts faithfully on it, and its dimension is $|\hat V:Z(\hat V)|^{1/2}=q$. If the radical is $V$, then $\hat V$ is abelian. Let $\Xi$ be the set of its weights on $W$. They agree on $\hat Z$, and $|\Xi|\ge2$, as $\hat V$ does not consist of scalars. The set of all quotients $\chi/\chi'$ with $\chi,\chi'\in\Xi$, $\chi\ne\chi'$, is a non-empty set of non-trivial homomorphisms $V\to k^\times$ which is invariant under $A_1$. So it contains all of them, $|\Xi|(|\Xi|-1)\ge q^2-1$, and $n\ge|\Xi|>q$. This proves the claim. As $p$ divides $r-\epsilon$, we have $(r^i-\epsilon^i)_p=(r-\epsilon)_p\,i_p$ for all $i\ge1$. So
 $$|L|_p=\frac{(r-\epsilon)_p^{\,n-1}\,(n!)_p}{\gcd(n,r-\epsilon)_p}\ \ge\ (r-\epsilon)_p^{\,n-2}\,(n!)_p\ \ge\ p^{\,q-2}(q!)_p=p^{\,q-2+(q-1)/(p-1)} .$$
 On the other hand $|L|_p=|R|\le q^{p+2}=p^{a(p+2)}$. But $q-2+\frac{q-1}{p-1}>a(p+2)$ for all $a\ge2$: for $a=2$ the difference is $p^2-p-5>0$, and if we replace $a$ by $a+1$, then the left hand side grows by $p^{a+1}\geq p^3$ and the right hand side only by $p+2$. This contradiction completes the proof of Theorem~\ref{t:second}.\qed
+
+\begin{Rem}\label{r:only25}
+There are no fusion systems as in Theorem~\ref{t:second}(b) for larger powers of $5$. Let $p=5$, $q>5$ and $b\ne0$, and let $\F$ be a saturated fusion system on $S=S_b(q)$ such that $V^*=X_3X_1$ is $\F$-essential, all $\F$-essential subgroups are $S$-conjugates of $V$ or $V^*$, and $O^{5'}(\Aut_\F(V^*))\cong\SL_2(q)$ acts on $V^*$ as on its natural module. Then $q=25$. To see this, we write the elements of $V^*$ as pairs $(u,t)=x_3(\rho^{-1}(u))\,x_1(t)$. Then $\Aut_S(V^*)$ is the group of the maps $(u,t)\mapsto(u,t+ku)$ with $k\in\K$. It is a Sylow $5$-subgroup of $\SL_2(q)$, and its normalizer in $\SL_2(q)$ contains an element which acts on $V^*/X_1$ as the multiplication by $\tau^{-1}$ and on $X_1$ as the multiplication by $\tau$, for a generator $\tau$ of $\K^\times$. This element extends to $N_S(V^*)=V^*X_2$, and by Alperin's theorem to an automorphism $\psi$ of $S$, as $V^*X_2$ is not contained in an $\F$-essential subgroup. Suppose that $q\ne25$. By the proof of Theorem~\ref{t:iso} there are $\alpha,\gamma\in\K^\times$ and $\phi\in\Aut(\K)$ such that $\psi$ induces the maps $(s,w)\mapsto(\alpha\phi(s),\gamma\phi(w))$ on $S/S'$ and $t\mapsto\alpha^2\gamma\phi(t)$ on $X_1$, and $\alpha^2\gamma\,\phi(b)=b\,\rho(\alpha\gamma^2)$. So $\phi=1$, $\alpha^2\gamma=\rho(\alpha\gamma^2)=\tau$ and $\rho(\gamma)=\tau^{-1}$. This gives $\gamma=\tau^{-5}$, $\alpha^2=\tau^6$ and $\alpha=\tau^{15}$. Hence $\tau^{24}=1$ and $q-1$ divides $24$, a contradiction.
+\end{Rem}
 
 \subsection{\texorpdfstring{The groups for $q=9$ and $q=25$}{The groups for q=9 and q=25}}\label{s:small}
 
@@ -2440,7 +2482,7 @@ The isomorphism classes of the groups are given by Theorem~\ref{t:iso}, and the 
 
 \section{Proofs for the tables of fusion systems}\label{s:proofs}
 
-In this section we prove that the fusion systems in Sections~\ref{s:3^8}--\ref{s:7^7} are realizable or exotic as stated there, as far as this is not known from the literature or contained in Section~\ref{s:families}. For the groups of maximal class of order $5^8$ and $7^7$ and for $(5\wr 5)\times 5^2$ we also classify the fusion systems by theoretical arguments. That the lists for the other groups are complete is a result of the computation, which is the subject of Section~\ref{s:computation}.
+In this section we prove that the fusion systems in Sections~\ref{s:3^8}--\ref{s:7^7} are realizable or exotic as stated there, as far as this is not known from the literature or contained in Section~\ref{s:families}. For the groups of maximal class of order $5^8$ and $7^7$ and for $(5\wr 5)\times 5^2$ we also classify the fusion systems by theoretical arguments. That the lists for the other groups are complete is a result of the computation, which is the subject of Section~\ref{s:computation}. In Section~\ref{s:simple} we determine which of the exotic fusion systems are simple.
 
 \subsection{Direct products and fibre products}\label{s:realproducts}
 We use the notation of Section~\ref{s:constructions}.
@@ -2795,6 +2837,41 @@ We have $O_7(\F)=1$ if $V_0$ is essential, or if some $E_i$ is essential and $Z(
 Let $G$ be a finite group with $\F=\F_S(G)$ and $O_{7'}(G)=1$, and let $T=S\cap E(G)$. By Lemma~\ref{l:exoticbasic} $T\ne1$ is strongly closed in $\F$, so $Z(S)\le T$. We claim that $T$ is not contained in $A$. If $V_0$ is essential, then $V_0\le T$. Otherwise some $E_i$ and $A$ are essential. If $T\le A$, then $T\cap E_i$ is a subgroup of $Z_2(S)$ which is invariant under $\Aut_\F(E_i)$, so it is $Z(S)$, and then $T=Z(S)$ is invariant under $\Aut_\F(A)$, a contradiction. This shows the claim. So $[A,S]\le T$, and $T$ is $S$ or a maximal subgroup of $S$ of maximal class. As $|Z(T)|=7$, $L=E(G)$ is simple, and $G\le\Aut(L)$. No simple group has a non-abelian Sylow $7$-subgroup of order $7^7$: in characteristic $7$ this order occurs only for $\PSL_2(7^7)$, and otherwise the order formulas show that a non-abelian Sylow $7$-subgroup of a simple group has order at most $7^6$ or at least $7^8$. So $|T|=7^6$, and $T$ has an abelian subgroup of index $7$. By the proof of Proposition~\ref{p:794} $L=\PSL_7^\epsilon(q)$ with $7\,\|\,q-\epsilon$. Then $q$ is not a seventh power, so the diagonal automorphisms are the only outer automorphisms of $L$ of order $7$, and $LS=\PGL_7^\epsilon(q)$. The group $G/LS$ is a $7'$-group which is induced by field and graph automorphisms, and $\Out_G(A)=\Sym(7)\times C$, where $C$ is a group of scalars. All seven classes of subgroups $\langle x,Z(S)\rangle\cong7^2$ with $x\in T\setminus A$ are essential in $\F_T(L)$ (Section~\ref{7^6.794}), and they are fused in $S$. So $V_0$ is essential in $\F$, and no $E_i$ is, because the elements of $S\setminus(A\cup T)$ are not conjugate to elements of $T$. If $C=1$, then $O^7(\F)\ne\F$. For $|C|\in\{2,3,6\}$ we get one fusion system each, and they are realized by the extensions of $\PGL_7(8)$ in the proposition.
 \end{proof}
 
+\subsection{Simple fusion systems}\label{s:simple}
+In this section we prove that the simple fusion systems among the exotic fusion systems in our lists are those of Table~\ref{t:simpleexotic}. For normal subsystems of a saturated fusion system see \cite[Section I.6]{AKO11}. A saturated fusion system on $S\ne1$ is \textit{simple} if it has no normal subsystems except itself and the trivial one.
+
+Let $\F$ be a saturated fusion system on $S$, and let $\mathcal D$ be a normal subsystem of $\F$ on a subgroup $T$ of $S$. Then $T$ is strongly closed in $\F$, and $\Aut_{\mathcal D}(P)$ is a normal subgroup of $\Aut_\F(P)$ for all $P\le T$ \cite[Proposition I.6.4]{AKO11}. Suppose that $T=S$. If $P\le S$ is fully normalized in $\F$, then $\Aut_{\mathcal D}(P)$ contains the Sylow $p$-subgroup $\Aut_S(P)$ of $\Aut_\F(P)$ and therefore $O^{p'}(\Aut_\F(P))$. As $\mathcal D$ is invariant under $\F$-isomorphisms, this holds for all $P\le S$. So $\mathcal D$ has index prime to $p$ in $\F$, and it contains $O^{p'}(\F)$, the smallest saturated subsystem of index prime to $p$, which is itself normal in $\F$ \cite[Theorem I.7.7]{AKO11}. Hence $\F$ is simple if and only if $O^{p'}(\F)=\F$ and there is no normal subsystem of $\F$ on a strongly closed subgroup $T$ with $1\ne T\ne S$. For the second condition we use the following lemma, which generalizes an argument in the proof of Proposition~\ref{p:normal}.
+
+\begin{Lem}\label{l:nonormal}
+Let $\F$ be a saturated fusion system on $S$, let $T$ be a strongly closed subgroup of $\F$, and let $E\le T$ be $\F$-centric. Suppose that there is an element $\alpha\in\Aut_\F(S)$ of order prime to $p$ such that $\alpha(E)=E$, the restriction $\alpha|_E$ is contained in the normal closure of $\Aut_T(E)$ in $\Aut_\F(E)$, and $[S,\alpha]\not\le T\,C_S(T)$. Then there is no normal subsystem of $\F$ on $T$.
+\end{Lem}
+
+\begin{proof}
+Suppose that $\mathcal D$ is a normal subsystem of $\F$ on $T$. Then $\Aut_T(E)\le\Aut_{\mathcal D}(E)$, and $\Aut_{\mathcal D}(E)$ is normal in $\Aut_\F(E)$. So $\alpha|_E\in\Aut_{\mathcal D}(E)$. Let $P_0=E$ and $P_{i+1}=N_T(P_i)$ for $i\ge0$. Then $P_n=T$ for some $n$, and all these groups are $\alpha$-invariant, as $T$ is strongly closed. We show by induction that $\alpha|_{P_i}\in\Aut_{\mathcal D}(P_i)$ for all $i$. Suppose that this is true for some $i<n$, and let $\beta=\alpha|_{P_{i+1}}$. As $P_i$ contains $E$, it is $\F$-centric, so it is fully centralized in $\mathcal D$. As $\alpha$ normalizes $N_T(P_i)=P_{i+1}$ and $\mathcal D$ is saturated, $\alpha|_{P_i}$ extends to an element $\psi$ of $\Hom_{\mathcal D}(P_{i+1},T)$. Then $\psi(P_{i+1})\le N_T(P_i)$, and so $\psi\in\Aut_{\mathcal D}(P_{i+1})$. Let $X$ be the group of all elements of $\Aut_\F(P_{i+1})$ which centralize $P_i$. They act trivially on $P_{i+1}/P_i$, too, because $C_{P_{i+1}}(P_i)\le P_i$. So $X$ is a $p$-group. It is normalized by $\beta$, and $\psi\in X\beta$. Some power $\psi_1$ of $\psi$ has order prime to $p$ and is contained in $X\beta$. By the theorem of Schur and Zassenhaus the complements $\langle\psi_1\rangle$ and $\langle\beta\rangle$ of $X$ in $X\langle\beta\rangle$ are conjugate under $X$, and it follows that $\psi_1$ and $\beta$ are conjugate under $X$. As $\Aut_{\mathcal D}(P_{i+1})$ is normal in $\Aut_\F(P_{i+1})$ and contains $\psi_1$, it contains $\beta$.
+
+For $i=n$ we obtain $\alpha|_T\in\Aut_{\mathcal D}(T)$. Let $s\in S$. As $\Aut_{\mathcal D}(T)$ is normal in $\Aut_\F(T)$, it contains the commutator of the conjugation by $s$ and $\alpha|_T$, which is the conjugation of $T$ by $s^{-1}\alpha(s)$. But $\Inn(T)$ is a Sylow $p$-subgroup of $\Aut_{\mathcal D}(T)$, so that $\Aut_S(T)\cap\Aut_{\mathcal D}(T)=\Inn(T)$. Therefore $s^{-1}\alpha(s)\in T\,C_S(T)$. This holds for all $s\in S$, a contradiction.
+\end{proof}
+
+\begin{Prop}\label{p:simplelist}
+Exactly $191$ of the $1931$ exotic fusion systems in Sections~\ref{s:3^8}--\ref{s:7^7} are simple, namely those in Table~\ref{t:simpleexotic}. Exactly $348$ of the others satisfy $O^{p'}(\F)=\F$. They are direct products $\F_1\times\F_2$ of simple fusion systems $\F_1$ and $\F_2$.
+\end{Prop}
+
+\begin{proof}
+Let $\F$ be one of our fusion systems. Let $H_0$ be the normal closure in $\Out_\F(S)$ of the classes of all $\alpha\in\Aut_\F(S)$ for which there is an essential subgroup $E$ with $\alpha(E)=E$ and $\alpha|_E\in O^{p'}(\Aut_\F(E))$. Then $H_0\le\Out_{O^{p'}(\F)}(S)$, and $O^{p'}(\F)=\F$ if and only if $\Out_{O^{p'}(\F)}(S)=\Out_\F(S)$, by \cite[Theorem I.7.7]{AKO11}. Let $\F_0$ be the fusion system on $S$ generated by the preimage of $H_0$ in $\Aut_\F(S)$ and the groups $O^{p'}(\Aut_\F(E))$ for all essential subgroups $E$ of $\F$. It is invariant under $\Aut_\F(S)$. So by Alperin's theorem and the Frattini argument every morphism of $\F$ is the composition of a morphism of $\F_0$ and the restriction of an element of $\Aut_\F(S)$, and for all $P\le S$ the group $\Aut_{\F_0}(P)$ is normal in $\Aut_\F(P)$, and the quotient is isomorphic to a section of $\Out_\F(S)/H_0$. This is a $p'$-group. Hence, if $\F_0$ is saturated, then it has index prime to $p$ in $\F$, and $O^{p'}(\F)=\F_0$.
+
+Suppose first that $S$ is not a direct product of two non-abelian groups. We have computed $H_0$ for the $388$ exotic fusion systems of this kind. For $191$ of them $H_0=\Out_\F(S)$, so that $O^{p'}(\F)=\F$. For the other $197$ fusion systems $H_0\ne\Out_\F(S)$, and $\F_0$ is saturated by computation, so that $O^{p'}(\F)=\F_0\ne\F$. For the $191$ fusion systems with $O^{p'}(\F)=\F$ we have also determined all strongly closed subgroups $T$ with $1\ne T\ne S$. For each of them there are an essential subgroup $E\le T$ and an element $\alpha$ as in Lemma~\ref{l:nonormal}. So these fusion systems are simple. (On the groups of Section~\ref{s:families} this follows also from Theorem~\ref{t:simple}, if there is only one class of essential subgroups.)
+
+Now let $S=S_1\times S_2$ be one of the $30$ direct products. We use the notation of Section~\ref{s:constructions}. As $\F$ is exotic, it is built from two constituents $\F_1$ and $\F_2$. If $\F$ is a diagonal fusion system or of wreath type, then it has a proper saturated subsystem of index prime to $p$, namely $\F_1'\times\F_2'$, $\F_1\times\F_1$ or $(\F_1\times\F_1)_{\triangle k}$, and $O^{p'}(\F)\ne\F$. Products $\F_1\times\F_2$ are not simple. The subsystem $O^{p'}(\F_1)\times O^{p'}(\F_2)$ of $\F_1\times\F_2$ has index prime to $p$, so $O^{p'}(\F_1\times\F_2)=\F_1\times\F_2$ implies that $O^{p'}(\F_i)=\F_i$ for $i=1,2$. The converse holds, too, if $H_0=\Out_{\F_i}(S_i)$ for $\F_i$, as then $H_0=\Out_\F(S)$ for $\F=\F_1\times\F_2$. The same computation for the fusion systems $\F_i$ in Table~\ref{t:factors} shows that $\F_i$ is simple and $H_0=\Out_{\F_i}(S_i)$, except if $\F_i$ has a normal subsystem of index $2$, as given in the last column, or is $\mathcal E_7$ on $7^{1+2}_+$ or $\F(7^4,7,5)$, which have one of index $3$. Let $n_i$ be the number of simple fusion systems on $S_i$ in Table~\ref{t:factors}, and let $r_i$ be the number of the realizable ones among them. By Proposition~\ref{p:products} the number of the exotic products on $S$ with simple constituents is $n_1n_2-r_1r_2$ if $S_1\not\cong S_2$, and $\binom{n_1+1}2-\binom{r_1+1}2$ if $S_1\cong S_2$. For the six orders this gives $40$, $88$, $20$, $175$, $11$ and $14$, together $348$.
+\end{proof}
+
+\begin{Rem}\label{r:simple}
+\begin{enumerate}
+\item Exactly $34$ of the $777$ realizable fusion systems are simple, and each of them is the fusion system of a finite simple group.
+\item Parts of these results were known. The orders of the groups $\Out_\F(S)/\Out_{O^{7'}(\F)}(S)$ for the fusion systems on $\sg(7^6,807)$ are given in \cite[Table 5.1]{PS18}. By \cite[Theorems D and E]{vB25} exactly one of the fusion systems on $S(\omega^2,1,-1)$ and exactly two of those on $S_1(25)$ are simple. The simple fusion systems on $p$-groups with an abelian subgroup of index $p$ are known by \cite{Oli14,COS17,OR20}; we have compared our results for $\sg(7^6,794)$ and $\sg(7^7,2393)$ with these papers. In all cases the results agree.
+\item The programs and their results are in the directory \texttt{results/build} of \cite{PS26}. The table \texttt{results/index.tsv} gives $O^{p'}(\F)$ for every fusion system $\F$ in our lists: it is again one of the fusion systems in the lists, unless $O^p(O^{p'}(\F))\ne O^{p'}(\F)$.
+\end{enumerate}
+\end{Rem}
+
 \section{The computation}\label{s:computation}
 
 We describe how the groups were treated. The proofs which are omitted here, the programs, and logs of all computations are in \cite{PS26}.
@@ -2816,7 +2893,7 @@ A group $S$ of order $p^n$ passes through three stages.
 All groups of these orders were treated individually, with the presentations of \cite{VLE,OV05,NOV04}. Table~\ref{t:stagesthree} shows how many of them are left after each stage. For the order $7^7$ the criteria of Section~\ref{s:criteria} take the place of Stage 1b; see Section~\ref{s:order77}.
 
 % ---- Table: the numbers of groups in the stages of the computation for the orders 3^8, 5^7, 7^6 and 7^7
-\placetable{%
+\afterpage{%
 \begin{table}[H]
 \caption{The groups of order $3^8$, $5^7$, $7^6$ and $7^7$ in the computation}
 \label{t:stagesthree}
@@ -2883,6 +2960,22 @@ $9$ & $1$ & $1$ & $1$ & $0$ & $0$ & $-$ & $-$ \\ \hline
 
 Table~\ref{t:groups39} gives some invariants of the $52$ groups of Theorem~\ref{Thmp^9}. Here the \textit{parent} of $S$ is the quotient of $S$ by the last non-trivial term of its lower exponent-$3$ central series, and $3^n\#i$ stands for $\sg(3^n,i)$.
 
+For seven groups which survive Stage 1b the enumeration of Stage 2 was not feasible, as $\Aut(S)$ is too large. They are $\mathrm{UT}_3(9)\times 3^3$, the groups $3^5\times P$ with $P\in\{W,X,Y\}$ and the groups $3^4\times\hat P$ with $\hat P\in\{\hat W,\hat X,\hat Y\}$ (Sections~\ref{3^9.4034177366} and~\ref{3^9.4034177555}). Separate arguments show that they do not support a saturated fusion system $\F$ with $O_3(\F)=1$ and $O^3(\F)=\F$.
+\blue{\textbf{The computations for the order $3^9$ took several months of CPU time, on up to sixteen cores in November and December 2026.}}
+
+\subsection{\texorpdfstring{Groups of $3$-class $2$}{Groups of 3-class 2}}\label{s:pc2}
+There are $4\,896\,600\,938$ groups of $3$-class $2$, more than four fifths of all groups of order $3^9$. In such a group $\Phi(S)$ is contained in $Z(S)$, and hence in every essential subgroup $E$. So $E$ is normal in $S$, $S/E$ is elementary abelian, and it acts quadratically on $E/\Phi(E)$. Using this, one can prove the following theorem.
+
+\begin{Thm}\label{t:pc2}
+Let $S$ be a group of order $3^9$ and $3$-class $2$, and let $\F$ be a saturated fusion system on $S$ with $O_3(\F)=1$. Then $S\cong\mathrm{UT}_3(27)$, or $\F$ has an essential subgroup $E$ such that $S$ is isomorphic to a fibre product $P\times_{S/E}R$ of one of the following kinds:
+\begin{enumerate}
+\item $|S/E|=3$; $P$ is a group of order $3^{n+1}$ with $2\le n\le 8$, and the kernel of $P\to S/E$ is elementary abelian and $P$ acts on it quadratically and non-trivially; $R$ has order $3^{9-n}$ and $3$-class at most $2$;
+\item $|S/E|=9$; $P\cong\mathrm{UT}_3(9)$, and the kernel of $P\to S/E$ is elementary abelian of order $3^4$; $R$ has order $3^5$.
+\end{enumerate}
+\end{Thm}
+
+The fibre products were listed with the help of the library of small groups. There are $47\,360$, $3\,480$, $780$, $192$, $96$ and $47$ of them for $n=2$, $3$, $4$, $5$, $6$ and $n\in\{7,8\}$, and $995$ for $|S/E|=9$. After Stage 1a, in which we now use that $\Phi(S)\le E$ and $|S/E|\le 9$, there are $2\,247$ groups left, and $784$ of them survive Stage 1b. The three groups $\mathrm{UT}_3(27)$, $3^{1+2}_+\times\mathrm{UT}_3(9)$ and $(3^{1+2}_+)^3$ of Theorem~\ref{Thmp^9} are the only groups of $3$-class $2$ which support a saturated fusion system $\F$ with $O_3(\F)=1$ and $O^3(\F)=\F$.
+
 % ---- Table: invariants of the groups of order 3^9 which support fusion systems
 \afterpage{%
 \begin{table}[H]
@@ -2928,22 +3021,6 @@ $(3^{1+2}_+)^3$ & $3^6\#504$ & $27$ & $6$ & $2$ & $3$ \\ \hline
 \end{tabular}
 \end{table}
 }
-
-For seven groups which survive Stage 1b the enumeration of Stage 2 was not feasible, as $\Aut(S)$ is too large. They are $\mathrm{UT}_3(9)\times 3^3$, the groups $3^5\times P$ with $P\in\{W,X,Y\}$ and the groups $3^4\times\hat P$ with $\hat P\in\{\hat W,\hat X,\hat Y\}$ (Sections~\ref{3^9.4034177366} and~\ref{3^9.4034177555}). Separate arguments show that they do not support a saturated fusion system $\F$ with $O_3(\F)=1$ and $O^3(\F)=\F$.
-\blue{\textbf{The computations for the order $3^9$ took several months of CPU time, on up to sixteen cores in November and December 2026.}}
-
-\subsection{\texorpdfstring{Groups of $3$-class $2$}{Groups of 3-class 2}}\label{s:pc2}
-There are $4\,896\,600\,938$ groups of $3$-class $2$, more than four fifths of all groups of order $3^9$. In such a group $\Phi(S)$ is contained in $Z(S)$, and hence in every essential subgroup $E$. So $E$ is normal in $S$, $S/E$ is elementary abelian, and it acts quadratically on $E/\Phi(E)$. Using this, one can prove the following theorem.
-
-\begin{Thm}\label{t:pc2}
-Let $S$ be a group of order $3^9$ and $3$-class $2$, and let $\F$ be a saturated fusion system on $S$ with $O_3(\F)=1$. Then $S\cong\mathrm{UT}_3(27)$, or $\F$ has an essential subgroup $E$ such that $S$ is isomorphic to a fibre product $P\times_{S/E}R$ of one of the following kinds:
-\begin{enumerate}
-\item $|S/E|=3$; $P$ is a group of order $3^{n+1}$ with $2\le n\le 8$, and the kernel of $P\to S/E$ is elementary abelian and $P$ acts on it quadratically and non-trivially; $R$ has order $3^{9-n}$ and $3$-class at most $2$;
-\item $|S/E|=9$; $P\cong\mathrm{UT}_3(9)$, and the kernel of $P\to S/E$ is elementary abelian of order $3^4$; $R$ has order $3^5$.
-\end{enumerate}
-\end{Thm}
-
-The fibre products were listed with the help of the library of small groups. There are $47\,360$, $3\,480$, $780$, $192$, $96$ and $47$ of them for $n=2$, $3$, $4$, $5$, $6$ and $n\in\{7,8\}$, and $995$ for $|S/E|=9$. After Stage 1a, in which we now use that $\Phi(S)\le E$ and $|S/E|\le 9$, there are $2\,247$ groups left, and $784$ of them survive Stage 1b. The three groups $\mathrm{UT}_3(27)$, $3^{1+2}_+\times\mathrm{UT}_3(9)$ and $(3^{1+2}_+)^3$ of Theorem~\ref{Thmp^9} are the only groups of $3$-class $2$ which support a saturated fusion system $\F$ with $O_3(\F)=1$ and $O^3(\F)=\F$.
 
 \subsection{\texorpdfstring{The descendants of $\sg(3^6,122)$}{The descendants of SmallGroup(3\textasciicircum 6,122)}}\label{s:122}
 Of the $88\,957\,516$ groups with $d(S)=3$ and $3$-class $3$, $87\,994\,384$ are immediate descendants of the group $\sg(3^6,122)$, the free group of exponent $3$ and class $2$ on three generators. In such a group $\Phi(S)$ is elementary abelian of order $3^6$. We call an element $x\in S\setminus\Phi(S)$ \textit{good} if $x^3=1$ and $|[\Phi(S),x]|\le 3$. One shows that $S$ has a good element whenever $S$ supports a saturated fusion system $\F$ with $O_3(\F)=1$. The groups with a good element can be listed directly: there are $724\,379$ of them, where groups with several good elements may be counted more than once. Of these $144$ survive Stage 1a, and none of them supports a saturated fusion system $\F$ with $O_3(\F)=1$.
@@ -3133,12 +3210,14 @@ The following observations support the correctness of the computations.
 \item On the direct products of two non-abelian groups of order $3^8$, $3^9$, $5^7$ and $7^6$, the lists consist of the fusion systems which can be built from the factors by Section~\ref{s:constructions}, and the twelve fusion systems of Tables~\ref{528387.t} and~\ref{4034084638.t}. The enumeration in Stage 2 does not use that the group is a direct product. For $23$ of these $26$ groups, among them all groups of this kind which support exotic fusion systems, the constituents of every single fusion system were determined from the essential subgroups and their automizers, and every construction occurs exactly once.
 \item Two of the groups of part 8, $\sg(3^9,4034084638)$ and $\sg(3^9,4034177555)$, were known to us in advance, as Sylow $3$-subgroups of $\Alt(21)$ and $\PSU_3(8)^2.3$. The reductions leave $26\,521$ of the $584\,439\,916$ groups of this part, and each of the two groups occurs exactly once among them.
 \item The formulas of Section~\ref{3^9.Sabc}, which were found afterwards, predict $21$ groups $S(a,1,c)$ and two fusion systems on six of them and one on each of the others. This is what the computation has found in part 6, by going through $68\,652\,567$ groups.
+\item The identities for the Lie rings in Section~\ref{s:groups}, the numbers of isomorphism classes of groups and of fusion systems $\F_\Theta$ in Section~\ref{s:families}, and Table~\ref{t:310} were confirmed by programs which were written independently of the first ones.
 \item For $40$ of the $52$ groups of order $3^9$ Stage 2 was repeated with a different choice of random elements, with the same result. For seven of the groups with a number in GRPS39 it was also repeated with the presentation given there.
 \item The $28$ numbers of groups in GRPS39 were confirmed by isomorphism tests.
 \item The criteria of Section~\ref{s:criteria} must accept every group which supports a saturated fusion system $\F$ with $O_p(\F)=1$ and $O^p(\F)=\F$, and even the set of the essential subgroups of $\F$. This was checked for $1\,588$ fusion systems on $447$ groups of orders $5^3$--$5^8$ and $7^3$--$7^6$, and for $217$ further fusion systems of order $5^8$. For $126$ groups of order $5^8$ which survive Stage 1a Stage 2 was carried out as well. The criteria exclude $108$ of them, and Stage 2 finds no fusion system on these.
 \item The numbers $1030$ and $89$ of fusion systems of order $5^8$ and on $\sg(7^7,2393)$ were confirmed by second programs, which were written independently of the first ones, and so was the number $130$ for $\sg(7^7,111015)$. The programs for the direct products and for the groups of maximal class give the numbers of fusion systems on $\sg(5^7,32953)$, $\sg(7^6,262)$ and $\sg(7^6,794)$, and on the groups of this kind of smaller order, which were found by enumeration.
 \item The group $\sg(7^7,78084)$, which is excluded by Proposition~\ref{p:78084}, was also treated by the enumeration in Stage~2, which finds no fusion system on it.
-\item A separate program confirmed that no two of the $1249$ fusion systems in our lists for the orders $5^8$ and $7^7$ are isomorphic. It compares the actions of the groups $\Out_\F(S)$ and $\Out_\F(E)$, $E$ essential, on characteristic sections of $S$ and $E$.
+\item The package can also test whether a given fusion system is saturated. All $1249$ fusion systems in our lists for the orders $5^8$ and $7^7$ pass this test. As a control, the test was applied to $82$ fusion systems which had been altered on purpose. It rejects $72$ of them, and for the other ten an independent calculation shows that the changed automizers still satisfy the extension condition.
+\item A separate program confirmed that no two of the $1249$ fusion systems in our lists for the orders $5^8$ and $7^7$ are isomorphic. It compares the actions of the groups $\Out_\F(S)$ and $\Out_\F(E)$, $E$ essential, on characteristic sections of $S$ and $E$, and the intersections of essential subgroups. Only two of the $309\,988$ pairs are not separated in this way, and for these an isomorphism test was used.
 \item On $S_0(25)$, on $S_1(25)$, and on the groups of order $5^8$ with an abelian subgroup of index $5$ our lists agree with \cite{GPSvB}, \cite{vB25} and \cite{COS17,OR20}.
 \item For $874$ of the parents of groups of order $5^8$ the lists of descendants were generated a second time with a different program, with the same numbers.
 \item After the last change of the criteria all groups of order $5^8$ which survive the first test and all groups of order $7^7$ were treated once more with the final programs.
