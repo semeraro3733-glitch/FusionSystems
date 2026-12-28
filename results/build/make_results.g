@@ -2,10 +2,13 @@
 ##
 ##  make_results.g   Writes the files results/<order>/<group>.g from the systems stored by the computations (../../computations).
 ##  usage (in this directory):  gap -q -b -o 4g -l ";../../gap" -c 'WHICH := "5_7";' make_results.g < /dev/null
-##  WHICH:  "3_8", "3_9", "3_10", "5_7", "5_8", "7_6"  (for "5_8" with the absolute path of the directory gap after -l)
+##  WHICH:  "3_8", "3_9", "3_10", "5_7", "5_8", "7_6", "7_7"  (for "5_8" and "7_7" with the absolute path of the directory gap after -l)
 ##  ONLY := [ "17595" ] (optional): only the files for these groups.
 ##  Every file is written from the group S used in the computation: the code of S and, for every system, the images of the generators.  For every
 ##  file it is checked that the group given by the code has the same relations as S with respect to the same generators.
+##  For some groups of the orders 5^8 and 7^7 the systems are not stored in ../../computations; they are constructed here by the programs psl5.g, b4.g, construct_products.g (../../computations/order58/scripts) and
+##  construct_2393.g (../../computations/order77/scripts).  These groups are written one at a time, with ONLY := [ "7.1287.10020" ], [ "C5wrC5_x_C5_x_C5" ], [ "125_3_x_3125_30" ] or [ "625_7_x_625_7" ] for "5_8" and
+##  ONLY := [ "2393" ] or [ "111015" ] for "7_7" (some minutes each, half an hour for "625_7_x_625_7").
 ##
 LoadPackage( "FusionSystems", false );; LoadPackage( "autpgrp", false );; LoadPackage( "sglppow", false );;
 C := Concatenation( DirectoriesPackageLibrary( "FusionSystems", "" )[1]![1], "../../../computations/" );; R := Concatenation( C, "../results/" );;
@@ -39,6 +42,9 @@ MR_Write := function( dir, file, name, S, T ) local code, H, p, out, j, e, a, b,
   AppendTo( out, "] );\n" ); CloseStream( out ); Print( "RESULT ", dir, "/", file, ": ", Length( T ), " systems\n" ); end;;
 MR_Load := function( file, var ) if IsBoundGlobal( var ) and not IsReadOnlyGlobal( var ) then UnbindGlobal( var ); fi; Read( file ); return ValueGlobal( var ); end;;
 MR_Ids := D -> SortedList( List( Filtered( DirectoryContents( D ), f -> Length( f ) > 2 and f{[ Length( f )-1, Length( f ) ]} = ".g" ), f -> f{[ 1 .. Length( f )-2 ]} ) );;
+MR_Do := function( file ) return ONLY <> fail and file in ONLY; end;;     # for the groups that are written one at a time
+MR_Of := function( name, F ) return rec( desc := Concatenation( name, ": ", FS76_DescLine( FS76_Describe( F ) ) ), data := FS76_SystemData( F ) ); end;;
+MR_Set := function( l ) return Concatenation( "{", JoinStringsWithSeparator( l, "," ), "}" ); end;;
 if WHICH = "3_8" then D := Concatenation( C, "order38/data/systems" ); for i in MR_Ids( D ) do MR_Write( WHICH, i, Concatenation( "SmallGroup(6561,", i, ")" ), SmallGroup( 6561, Int( i ) ), MR_Load( Concatenation( D, "/", i, ".g" ), Concatenation( "FS38_SYSTEMS_", i ) ) ); od;
 elif WHICH = "5_7" then D := Concatenation( C, "order57/data/systems" ); for i in MR_Ids( D ) do MR_Write( WHICH, i, Concatenation( "SmallGroup(78125,", i, ")" ), SmallGroup( 5^7, Int( i ) ), MR_Load( Concatenation( D, "/", i, ".g" ), Concatenation( "FS76_SYSTEMS_", i ) ) ); od;
 elif WHICH = "7_6" then D := Concatenation( C, "order76/data/systems" ); for i in MR_Ids( D ) do MR_Write( WHICH, i, Concatenation( "SmallGroup(117649,", i, ")" ), SmallGroup( 7^6, Int( i ) ), MR_Load( Concatenation( D, "/", i, ".g" ), Concatenation( "FS76_SYSTEMS_", i ) ) ); od;
@@ -48,6 +54,30 @@ elif WHICH = "3_9" then
 elif WHICH = "3_10" then Read( Concatenation( C, "families/order3_10/model.g" ) ); MR_el := function( n ) if n = "0" then return 0*om; fi; return om^Int( n{[ 2 .. Length( n ) ]} ); end;
   D := Concatenation( C, "families/order3_10/data/systems" ); for i in MR_Ids( D ) do w := SplitString( i, "_" ){[ 2 .. 4 ]}; T := MR_Load( Concatenation( D, "/", i, ".g" ), "FS39_SYSTEMS" );
     if T <> [] then MR_Write( WHICH, i, Concatenation( "T(", JoinStringsWithSeparator( w, "," ), ")" ), CallFuncList( Model10, List( w, MR_el ) ), T ); fi; od;
+elif WHICH = "5_8" and MR_Do( "7.1287.10020" ) then
+  # the numbers are those of the table in the paper, which has the same rows as [PS21, Table 4] for the group SmallGroup(5^4,7);  the comparison of the list P5_List() with the systems on that group is
+  # in ../../computations/order58/validation/psl5_1.out, and PC_Names.625_7 in construct_products.g gives their numbers in [PS21]
+  ChangeDirectoryCurrent( Concatenation( C, "order58/scripts" ) ); Read( "psl5.g" ); r := P5_Setup( 2 );; L := P5_List();;
+  row := [ 30, 24, 29, 27, 26, 25, 23, 28, 22, 20, 12, 15, 18, 19, 16, 11, 13, 14, 17, 21, 10, 8, 7, 5, 3, 9, 6, 4, 2, 1 ];; if SortedList( row ) <> [ 1 .. 30 ] then Error( "numbers" ); fi;
+  T := [];; for i in [ 1 .. 30 ] do c := L[i];; T[ row[i] ] := MR_Of( MR_Set( Concatenation( List( Filtered( [ "A" ], x -> c.A ), x -> x ), List( c.H, i -> Concatenation( "V_", String( i ) ) ), List( c.B, i -> Concatenation( "E_", String( i ) ) ) ) ), P5_System( r, c ) );; od;
+  MR_Write( WHICH, "7.1287.10020", "B(5,8;0,0,0,0), a Sylow 5-subgroup of PSL_5(q) where 25 divides q-1 exactly", r.S, T );
+elif WHICH = "5_8" and MR_Do( "C5wrC5_x_C5_x_C5" ) then
+  ChangeDirectoryCurrent( Concatenation( C, "order58/scripts" ) ); Read( "b4.g" ); T := [];;
+  # the groups Aut_F(A) in the order of the list B4_List(), and the numbers in the table of the paper
+  L := [ [ "G(4,4,7)", 1 ], [ "G(4,2,7)", 2 ], [ "G(4,1,7)^+", 4 ], [ "G(4,1,7)", 5 ], [ "G(4,1,7)", 3 ], [ "W(D_7)", 6 ], [ "W(B_7)", 7 ], [ "4 x W(D_7)", 8 ], [ "W(A_7)", 9 ], [ "2 x W(A_7)", 10 ], [ "4 x W(A_7)", 11 ],
+    [ "W(E_7)", 12 ], [ "4 o W(E_7)", 13 ] ];;
+  k := 0;; for r in B4_List() do for ty in r.types do k := k+1; T[ L[k][2] ] := MR_Of( Concatenation( "Aut_F(A) = ", L[k][1], ", {A,", rec( H := "V_0", B := "E_0" ).( ty ), "}" ), B4_System( r, ty ) );; od; od;
+  MR_Write( WHICH, "C5wrC5_x_C5_x_C5", "(C_5 wr C_5) x C_5 x C_5, a Sylow 5-subgroup of Alt(35)", B4_S, T );
+elif WHICH = "5_8" and ( MR_Do( "125_3_x_3125_30" ) or MR_Do( "625_7_x_625_7" ) ) then
+  FS76_P := 5; FS76_N := 8; ChangeDirectoryCurrent( Concatenation( C, "order58/scripts" ) ); Read( "construct_products.g" );
+  for x in [ [ "125_3_x_3125_30", "5:3x5", "SmallGroup(125,3) x SmallGroup(3125,30)", [ 3, 30 ] ], [ "625_7_x_625_7", "5:4x4", "SmallGroup(625,7) x SmallGroup(625,7)", [ 7, 7 ] ] ] do if MR_Do( x[1] ) then
+    L := PC_Systems( x[2] );; if List( L, y -> y.ids ) <> [ x[4] ] then Error( "groups" ); fi; MR_Write( WHICH, x[1], x[3], L[1].S, L[1].systems ); fi; od;
+elif WHICH = "7_7" and MR_Do( "111015" ) then
+  FS76_P := 7; FS76_N := 7; ChangeDirectoryCurrent( Concatenation( C, "order58/scripts" ) ); Read( "construct_products.g" ); L := PC_Systems( "7:3x4" );; if List( L, y -> y.ids ) <> [ [ 3, 7 ] ] then Error( "groups" ); fi;
+  MR_Write( WHICH, "111015", "SmallGroup(823543,111015) = SmallGroup(343,3) x SmallGroup(2401,7)", L[1].S, L[1].systems );
+elif WHICH = "7_7" and MR_Do( "2393" ) then
+  ChangeDirectoryCurrent( Concatenation( C, "order77/scripts" ) ); Read( "construct_2393.g" ); T := List( C7_Systems(), x -> rec( desc := x.desc, data := FS76_SystemData( x.F ) ) );;
+  MR_Write( WHICH, "2393", "SmallGroup(823543,2393), a Sylow 7-subgroup of PGL_7(q) where 7 divides q-1 exactly", SmallGroup( 7^7, 2393 ), T );
 elif WHICH = "5_8" then Read( Concatenation( C, "families/order5_8/lib.g" ) );
   for x in [ [ "b0", Zero( F25 ), "S_0", "S_0(25), a Sylow 5-subgroup of PSp_4(25)" ], [ "b1", One( F25 ), "S_1", "S_1(25), the centralizer of Z_2(P) in a Sylow 5-subgroup P of the Monster" ], [ "bw", w0, "S_w", "S_w(25), w a generator of GF(25)^*" ] ] do
     MR_Write( WHICH, x[3], x[4], mk( x[2] ), MR_Load( Concatenation( C, "families/order5_8/data/systems/", x[1], ".g" ), "FS76_SYSTEMS" ) ); od;

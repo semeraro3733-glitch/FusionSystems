@@ -1,0 +1,70 @@
+TESTS (known numbers: 5^4 #7 30, 5^5 #30 58, 7^4 #7 8, 7^5 #32 10, 7^6 #794 79)
+   A not essential: 14   [ |Out_F(S)|, number ]: [ [ 4, 5 ], [ 8, 5 ], [ 16, 4 ] ]
+   G0 = SL_2(p) on V_3: 16   [ [ 4, 5 ], [ 8, 1 ], [ 8, 5 ], [ 16, 5 ] ]
+p = 5, m = 3: 30 systems
+   A not essential: 3   [ |Out_F(S)|, number ]: [ [ 8, 1 ], [ 16, 2 ] ]
+   G0 = SL_2(p) on V_4: 5   [ [ 16, 5 ] ]
+   G0 = SL_2(p) on 1/3: 11   [ [ 8, 1 ], [ 8, 5 ], [ 16, 5 ] ]
+   G0 = SL_2(p) on 2/2: 5   [ [ 16, 5 ] ]
+   G0 = SL_2(p) on 3/1: 3   [ [ 8, 1 ], [ 16, 2 ] ]
+   G0 = 2.A_6: 5   [ [ 16, 5 ] ]
+   G0 = 2^(1+4):5: 11   [ [ 8, 1 ], [ 8, 5 ], [ 16, 5 ] ]
+   G0 = 2^(1+4).A_5: 5   [ [ 16, 5 ] ]
+   G0 = 4o2^(1+4).A_5: 5   [ [ 16, 5 ] ]
+   G0 = 4o2^(1+4).A_6: 5   [ [ 16, 5 ] ]
+p = 5, m = 4: 58 systems
+   A not essential: 4   [ |Out_F(S)|, number ]: [ [ 6, 1 ], [ 12, 1 ], [ 18, 1 ], [ 36, 1 ] ]
+   G0 = SL_2(p) on V_3: 4   [ [ 18, 1 ], [ 18, 1 ], [ 36, 2 ] ]
+p = 7, m = 3: 8 systems
+   A not essential: 4   [ |Out_F(S)|, number ]: [ [ 6, 1 ], [ 12, 1 ], [ 18, 1 ], [ 36, 1 ] ]
+   G0 = SL_2(p) on V_4: 3   [ [ 12, 1 ], [ 36, 2 ] ]
+   G0 = 2.A_7: 3   [ [ 12, 1 ], [ 36, 2 ] ]
+p = 7, m = 4: 10 systems
+   A not essential: 25   [ |Out_F(S)|, number ]: [ [ 6, 9 ], [ 12, 7 ], [ 18, 5 ], [ 36, 4 ] ]
+   G0 = SL_2(p) on V_5: 27   [ [ 6, 9 ], [ 12, 7 ], [ 18, 1 ], [ 18, 5 ], [ 36, 5 ] ]
+   G0 = A_7 on 5: 27   [ [ 6, 9 ], [ 12, 7 ], [ 18, 1 ], [ 18, 5 ], [ 36, 5 ] ]
+p = 7, m = 5: 79 systems
+ORDER 7^7, group 2393 (p = 7, m = 6)
+   A not essential: 4   [ |Out_F(S)|, number ]: [ [ 12, 1 ], [ 18, 1 ], [ 36, 2 ] ]
+   G0 = SL_2(p) on V_6: 5   [ [ 36, 5 ] ]
+   G0 = SL_2(p) on 1/5: 12   [ [ 12, 1 ], [ 18, 1 ], [ 18, 5 ], [ 36, 5 ] ]
+   G0 = SL_2(p) on 2/4: 12   [ [ 12, 7 ], [ 36, 5 ] ]
+   G0 = SL_2(p) on 3/3: 11   [ [ 18, 1 ], [ 18, 5 ], [ 36, 5 ] ]
+   G0 = SL_2(p) on 4/2: 6   [ [ 12, 1 ], [ 36, 5 ] ]
+   G0 = SL_2(p) on 5/1: 3   [ [ 18, 1 ], [ 36, 2 ] ]
+   G0 = A_7 on 5/1: 3   [ [ 18, 1 ], [ 36, 2 ] ]
+   G0 = A_7 on 1/5: 12   [ [ 12, 1 ], [ 18, 1 ], [ 18, 5 ], [ 36, 5 ] ]
+   G0 = U_3(3): 11   [ [ 18, 1 ], [ 18, 5 ], [ 36, 5 ] ]
+   G0 = 3.A_7: 0   [  ]
+   G0 = 6.A_7: 0   [  ]
+   G0 = 6.L_3(4): 5   [ [ 36, 5 ] ]
+   G0 = 6_1.U_4(3): 5   [ [ 36, 5 ] ]
+p = 7, m = 6: 89 systems
+  [ [ 48, 4 ], 1 ], [ [ 48, 8 ], 1 ], [ [ 72, 2 ], 1 ], [ [ 72, 6 ], 1 ], [ [ 72, 8 ], 1 ], [ [ 96, 8 ], 1 ] ]
+   type with |Out| = 12, 2 subgroups 7^2: H1 = S3, 7'-subgroups up to conjugacy: 4
+   type with |Out| = 18, 3 subgroups 7^2: H1 = C2, 7'-subgroups up to conjugacy: 2
+   type with |Out| = 24, 4 subgroups 7^2: H1 = C2, 7'-subgroups up to conjugacy: 2
+   type with |Out| = 36, 6 subgroups 7^2: H1 = C2, 7'-subgroups up to conjugacy: 2
+   type with |Out| = 48, 8 subgroups 7^2: H1 = C2, 7'-subgroups up to conjugacy: 2
+   type with |Out| = 72, 8 subgroups 7^2: H1 = 1, 7'-subgroups up to conjugacy: 1
+   [ 12, 2 ] x {H_0}: 22
+   [ 12, 2 ] x {A,B_0} = PSp_4(7): 10
+   [ 12, 2 ] x {A,H_0}: 10
+   [ 18, 3 ] x {H_0}: 10
+   [ 18, 3 ] x {A,B_0} = PSp_4(7): 5
+   [ 18, 3 ] x {A,H_0}: 5
+   [ 24, 4 ] x {H_0}: 10
+   [ 24, 4 ] x {A,B_0} = PSp_4(7): 5
+   [ 24, 4 ] x {A,H_0}: 5
+   [ 36, 6 ] x {H_0}: 10
+   [ 36, 6 ] x {A,B_0} = PSp_4(7): 5
+   [ 36, 6 ] x {A,H_0}: 5
+   [ 48, 8 ] x {H_0}: 10
+   [ 48, 8 ] x {A,B_0} = PSp_4(7): 5
+   [ 48, 8 ] x {A,H_0}: 5
+   [ 72, 8 ] x {H_0}: 4
+   [ 72, 8 ] x {A,B_0} = PSp_4(7): 2
+   [ 72, 8 ] x {A,H_0}: 2
+ORDER 7^7, together: 219 systems
+ORDER 7^7, group 111015: 130 systems, 25 of them on products of realizable systems, exotic 105
+3579 ms

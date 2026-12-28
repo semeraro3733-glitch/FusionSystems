@@ -1,15 +1,16 @@
 # Order 5^8: the computation
 
 The aim is the classification of the saturated fusion systems F with O_5(F) = 1 and O^5(F) = F on the groups of order 5^8 = 390625, by the methods of
-`../order57` (order 5^7) and `../order39` (order 3^9).  Every group is settled: there are **1 030 fusion systems on 8 groups**.  The whole computation will be repeated with the final version of the programs, so that there will be one line
-of output for every group.
+`../order57` (order 5^7) and `../order39` (order 3^9).  The classification is finished: there are **1 030 fusion systems on 8 groups**, of which 954 are exotic.  All groups were treated again with the final version of the programs, and there is one line of output
+for every group.
 
 | you are looking for | where it is |
 |---|---|
 | the results, with an outline of the theory | [`order_5_8.pdf`](../../writing/in_progress/order_5_8.pdf) in `../../writing/in_progress` |
-| the fusion systems on four of the groups as GAP objects | `../../results/5_8` |
+| all fusion systems, with generators, as GAP objects | [`../../results/5_8`](../../results/5_8/README.md) |
 | the complete theory, with proofs | `THEORY.md` |
-| the outcome for every group that has been finished by hand or by the enumeration | `data/stage2/results.txt` |
+| the outcome for every group | `data/stage1n.txt.xz` (all 7 010 entries), `data/survivors.txt` (the 27 entries that are left by the rules); `python3 scripts/summary58.py` prints a summary |
+| the groups that were finished by the enumeration or by hand during the work | `data/stage2/results.txt` |
 | commands for all stages | `HELPERS.md` |
 
 ## Which groups have to be tested
@@ -22,7 +23,7 @@ with such an automorphism have to be generated.  By Sections 2 to 6 of `THEORY.m
 * class exactly 3, with an automorphism of order 4 (mode A): 106 869 pairs;
 * 41 further groups (`scripts/extra58.g`), for which the automorphism need not exist.
 
-`data/lists/` contains the lists (`k5`, `k6`, `k7a`, `k7b`: parents of order 5^5, 5^6 and 5^7), and in `after_al` the 6 969 groups that are left by the first test, with the 41 further groups.
+`data/lists/` contains the lists (`k5`, `k6`, `k7a`, `k7b`: parents of order 5^5, 5^6 and 5^7), and in `after_al` the 6 969 entries that are left by the first test, with the 41 further groups.  (A few groups occur more than once in this list, with different ids.)
 
 The id of a group, for example 7.1287.10120, consists of the exponent of the order of the parent P = S/K (K the last term of the lower exponent-5 central series), its number in the SmallGroups library, and the
 digits of the subspace that defines S; the function `S58_GroupOfId` in `scripts/stage1a58.g` constructs the group.
@@ -32,12 +33,22 @@ digits of the subspace that defines S; the function `S58_GroupOfId` in `scripts/
 | stage | groups |
 |---|---|
 | test with the automorphism (`scripts/altest58.g`) | about 7 450 of the 216 674 pairs are left |
-| general tests (`scripts/tests58.g`), rules (N1)-(N10) (`scripts/natural.g`), tests with Aut(S) (`scripts/stage1b58.g`) | all groups are rejected except for the groups of the next line |
-| enumeration (Parker and Semeraro), or a theorem | finished: `data/stage2/results.txt` has the outcome for 138 ids.  Fusion systems exist for 10 of them, which are 8 groups: S_0 and 5^4#7 x 5^4#7 occur with two ids each |
+| general tests (`scripts/tests58.g`) and rules (N1)-(N10) (`scripts/natural.g`): the stage `1n` | 27 of the 7 010 entries are left, which are 19 different groups |
+| tests with Aut(S) (`scripts/stage1b58.g`), a theorem or the enumeration (Parker and Semeraro) | 8 groups have fusion systems (13 of the 27 entries), 11 groups have none (14 entries): `data/survivors.txt` |
 
-The groups were rejected with several versions of the programs, because rules were added during the computation.  The repetition with the final version, by the stage `1n` for all groups that pass the first test, replaces these lists.
+The reasons for the rejection of the other 6 983 entries:
 
-The last groups were settled by arguments: Propositions 16D to 16I of `THEORY.md`; the facts about the groups that the proofs use are checked by `scripts/check_open58.g` (`validation/open58.out`).
+| reason | entries |
+|---|--:|
+| all candidates for essential subgroups contain a common characteristic subgroup of S that is also characteristic in them, or invariant under their automorphism groups | 3 921 |
+| there is no candidate | 2 189 |
+| (N1): no candidate, or only one normal subgroup, is left | 428 |
+| (N3): the centre of S is too large | 342 |
+| (N8), (N9): Aut(S), or Aut(Q) for a characteristic subgroup Q, does not contain the torus of the automizer of an essential subgroup | 47 |
+| (N4): 4 does not divide the order of Aut(S) | 30 |
+| (N5), (N6), (N7): invariant subgroups of the centre, trivial composition factors | 26 |
+
+The last groups were settled by arguments: Theorem 17 and Propositions 16D, 16E, 16H and 16I of `THEORY.md`; the facts about the groups that the proofs use are checked by `scripts/check_open58.g` (`validation/open58.out`).
 
 ## Results
 
@@ -59,7 +70,9 @@ The last groups were settled by arguments: Propositions 16D to 16I of `THEORY.md
   order 4.  Aut(S) permutes these five subgroups cyclically, and the seven systems correspond to the seven orbits on their non-empty subsets.  S is the group B(5,8;0,1,0,0) of Blackburn
   (`scripts/present_maxclass58.g`, `validation/present_maxclass.out`).  By Theorem C of Grazian and Parker (arXiv:2011.05011) all seven are simple and
   exotic.  The result was checked with an independent criterion (`scripts/check_maxclass58.g`, `validation/maxclass.out`).
-* **Direct products.**  Theorem 17 of `THEORY.md` reduces the systems on most direct products to the systems on the factors.
+* **Direct products.**  Theorem 17 of `THEORY.md` reduces the systems on most direct products to the systems on the factors.  `scripts/products58.g` counts them, and `scripts/construct_products.g` constructs all of them with generators.
+* **The number 1 030 was counted twice.**  `scripts/count58.g` and `scripts/count58_types.g` were written by a helper session without the programs above; they start from the lists of groups Out_F(S) and of possible automizers and count up to
+  isomorphism: 33 + 748 + 186 + 13 + 30 + 7 systems, and the 9 + 4 systems on S_1 and S_w (`validation/count58.out`).
 
 ## Validation
 
@@ -88,6 +101,16 @@ functions of `scripts/fast58.g` gave the same result as the older ones on 218 gr
 
 The two exceptions are systems on C_5 wr C_5, for which the theory (Proposition 6 of `THEORY.md`) allows that the automorphism does not exist.
 
+The rules were also compared with the enumeration.  On 126 groups of order 5^8 both were run: the rules reject 108 of them, and the enumeration finds no system on any of these 108; of the other 18 groups 10 (as ids, 8 groups) have systems
+(`validation/rules_against_stage2.txt`).  In addition a helper session enumerated the systems on some groups that are finished by the rules (N8) and (N9) or by separate arguments.  With the candidates
+reduced by (N1)-(N7) only, there are no systems on 7.22389.0100100100, 7.22389.0100100200, 7.22389.0100100300, 7.22389.0100100400, 7.22389.1000000000, 7.22394.100000000, 7.22423.1000000000 and 7.115.1144041
+(a test of (N9)); with the candidates reduced also by (N8) there are none on 7.13414.010020000 and 7.13414.200010000.  For 7.22389.0100100000 (time) and 7.4145.031200000 (memory) the enumeration did not finish;
+these two groups are settled by the proofs only.
+
+Two more checks were made by a helper session.  The rules also accept 217 further systems of order 5^8 which were constructed with generators: 174 products on 5^{1+2}_+ x 5^5#30, the 30 systems on 7.1287.10020 and the 13 on
+(C_5 wr C_5) x C_5^2.  And the lists of groups were generated a second time with other programs (PqDescendants, and the automorphism groups from AutPGrp) for 874 of the parents (74 of order 5^5, 624 of order 5^6 and 176 of order 5^7,
+with 4 223 descendants): all numbers agree.  This check goes on at low priority.
+
 ## Log
 
 * 27 December 2026: directory created; first the two new families in `../families`.
@@ -109,3 +132,7 @@ The two exceptions are systems on C_5 wr C_5, for which the theory (Proposition 
 * 27 December 2026, 20:34 UTC: three more rules: (N8) and (N9), the torus of the automizer of an essential subgroup of natural type must come from Aut(S) or from Aut(Q), Q characteristic in S, and (N10), on the Jordan blocks if the automizer
   has only composition factors of dimension 1 and 2.  With them and Propositions 16F to 16I the last 12 groups are finished: none of them has a system.  For two of them Stage 2 gave the same result.
 * 27 December 2026, 21:45 UTC: new layout of the repository.  All systems of product type and the systems on the groups of maximal class are divided into realizable and exotic ones: 76 and 954.  Next: the repetition with the final programs (`HELPERS.md`, last section).
+* 27 December 2026, 21:50 UTC: the repetition with the final programs starts on three helper sessions.  Correction in `scripts/natural.g`: the program stopped with an error if (N8) excluded all of more than 12 classes of candidates (a
+  missing component in the result; no result was wrong).
+* 28 December 2026, 07:15 UTC: all 1 030 fusion systems are in `../../results/5_8` with generators.  The repetition is finished: 7 010 entries, no open case; 27 entries (19 groups) are left by the rules, all of them known before, and 8 of these
+  groups have fusion systems.

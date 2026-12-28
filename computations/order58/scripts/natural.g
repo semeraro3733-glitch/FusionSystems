@@ -109,7 +109,7 @@ FSN_Reduce := function( S, L )
     if I[i].natural then l := First( I[i].into, l -> Size( L[l] ) = Size( I[i].N ) ); if l <> fail and ( ( I[l].idx = p and Number( I[l].VT, x -> x > 1 ) = 1 and I[l].VT[1] <= 3 ) or FSN_N2b( S, I[i], L[l] ) ) then res.conf[i] := l; fi; fi; od;
   ext := function( i, left ) return ForAll( I[i].into, l -> not l in left or l = res.conf[i] ); end;
   for i in [ 1 .. n ] do I[i].hasC := not I[i].natural or FSN_HasC( S, I[i] ); od;
-  left := Filtered( [ 1 .. n ], i -> FSN_Blocks( I[i] ) ); if left = [] then res.reason := "no candidate left (N10)"; return res; fi; repeat changed := false; for i in ShallowCopy( left ) do if not I[i].hasC and ext( i, left ) then RemoveSet( left, i ); changed := true; fi; od; until not changed; res.left := left;
+  left := Filtered( [ 1 .. n ], i -> FSN_Blocks( I[i] ) ); if left = [] then res.reason := "no candidate left (N10)"; res.left := []; return res; fi; repeat changed := false; for i in ShallowCopy( left ) do if not I[i].hasC and ext( i, left ) then RemoveSet( left, i ); changed := true; fi; od; until not changed; res.left := left;
   if left = [] then res.reason := "no candidate left (N1)"; return res; fi;
   if Length( left ) = 1 and IsNormal( S, L[left[1]] ) then res.reason := "one candidate left, normal in S (N1, R3a)"; return res; fi;
   # the possible sets of S-classes of essential subgroups; for more than 12 classes only the set of all classes is used, with the conditions that are inherited by subsets
@@ -149,6 +149,6 @@ FSN_Reduce := function( S, L )
     subs := Filtered( subs, sub -> ForAll( sub, i -> not IsBound( I[i].torQ ) or ext( i, sub ) or bigQ( i, sub ) = fail or I[i].torQ[bigQ( i, sub )] <> false ) ); if subs = [] then res.reason := "Aut(Q) does not contain the torus of a candidate (N9)"; return res; fi; fi;
   if not all then good := Filtered( subs, sub -> ForAll( sub, i -> I[i].tor <> false or not ext( i, sub ) ) ); if good = [] then res.reason := "Aut(S) does not contain the torus of a candidate (N8)"; return res; fi; res.left := Union( good ); res.sets := good; return res; fi;
   sub := ShallowCopy( left ); repeat changed := false; for i in ShallowCopy( sub ) do if I[i].tor = false and ext( i, sub ) then RemoveSet( sub, i ); changed := true; fi; od; until not changed;
-  if Length( sub ) = Length( left ) then return res; fi; c := FSN_Reduce( S, L{sub} ); res.reason := c.reason; res.left := sub{c.left}; if IsBound( c.sets ) then res.sets := List( c.sets, x -> sub{x} ); fi; return res; end;
+  if Length( sub ) = Length( left ) then return res; fi; if sub = [] then res.reason := "Aut(S) does not contain the torus of a candidate (N8)"; res.left := []; return res; fi; c := FSN_Reduce( S, L{sub} ); res.reason := c.reason; res.left := sub{c.left}; if IsBound( c.sets ) then res.sets := List( c.sets, x -> sub{x} ); fi; return res; end;
 # for the records of the candidates returned by the Stage 1a:  the subgroups with their automorphism groups
 FSN_Cands := function( cands ) local c; for c in cands do if not c.elab and IsBound( c.aut ) and IsRecord( c.aut ) and not HasFSAutRec( c.E ) then SetFSAutRec( c.E, c.aut ); fi; od; return List( cands, c -> c.E ); end;

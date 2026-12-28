@@ -1,0 +1,13 @@
+S_0: |D| = 1152, sets {V,Q}, {V,P}, {P}: [ 5, 8, 20 ]
+ROW S_0 (Sylow 5-subgroup of PSp_4(25)): 33
+known numbers, 5^3 #3: 3 (3), 5^4 #7: 30 (30), 5^5 #30: 58 (58), 5^3 x 5^3: 12 (12), 5^3 x 5^4 #7: 107 (107)
+ROW 5^4 #7 x 5^4 #7: 748
+ROW 7.32953.100000000000 = 5^3 #3 x 5^5 #30: 186
+  G0 = A_8, order 20160, N/G0 = C4 x C2: type H 3, type B 0
+  G0 = Sp_6(2), order 1451520, N/G0 = C4: type H 2, type B 0
+  G0 = 2^6:A_7, order 161280, N/G0 = C4 x C2: type H 3, type B 0
+  G0 = 4^6:A_7, order 10321920, N/G0 = C4 x C2: type H 3, type B 2
+ROW 7.33964.100000000000 = C_5 wr C_5 x C_5^2: 13
+ROW 7.1287.10020 (maximal class, abelian subgroup of index 5): 30
+ROW 7.1287.10120 (maximal class, exotic): 7
+sum: 1017;  with the systems of S_1 (9) and S_w (4), which are not counted here: 1030

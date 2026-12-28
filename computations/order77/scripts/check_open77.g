@@ -40,7 +40,15 @@ if "B" in PARTS then S := SmallGroup( 7^7, 78084 ); r := FS58_Cheap( S ); Print(
       ForAll( C4, E1 -> Center( E1 ) = ZS and Index( Normalizer( S, E1 ), E1 ) = 7 and OH_Types( S, E1 ) = [ [ [ 2, 1 ], 6 ] ] and not IsSubset( Q, E1 ) and not IsSubset( R, E1 ) ) );
   C5 := Filtered( L, E1 -> Size( E1 ) = 7^3 ); OH( Concatenation( String( Length( C5 ) ), " classes E of order 7^3: elementary abelian, Z(S) < E, [E,N_S(E)] = Z_1, N_S(E) is not abelian, of order 7^4, and not in Q or R" ), ForAll( C5, E1 -> IsElementaryAbelian( E1 ) and IsSubset( E1, ZS ) and
       CommutatorSubgroup( E1, Normalizer( S, E1 ) ) = Z1 and Size( Normalizer( S, E1 ) ) = 7^4 and not IsAbelian( Normalizer( S, E1 ) ) and not IsSubset( Q, Normalizer( S, E1 ) ) and not IsSubset( R, Normalizer( S, E1 ) ) ) );
-  OH( "there are no other candidates", Length( L ) = 2+Length( C3 )+Length( C4 )+Length( C5 ) ); fi;
+  OH( "there are no other candidates", Length( L ) = 2+Length( C3 )+Length( C4 )+Length( C5 ) );
+  # further facts used in the proof (checks proposed by a second reader of the proof)
+  M0 := Filtered( MaximalSubgroups( S ), M -> not IsSubset( M, ZS ) ); OH( "S is the direct product of a group of maximal class of order 7^6 and a group of order 7", IsElementaryAbelian( ZS ) and ForAny( M0, M -> NilpotencyClassOfGroup( M ) = 5 ) );
+  OH( "Z(S) <= Z(U) and C_S(U) <= U for every candidate U", ForAll( L, U -> IsSubset( Center( U ), ZS ) and IsSubset( U, Centralizer( S, U ) ) ) ); E0 := C3[1]; N0 := Normalizer( S, E0 );
+  OH( "E_0 is not contained in R, E_0 Phi(Q) has index 7 in Q, C_{E_0}(N_S(E_0)) has order 7^3 and contains Z(S), [E_0,N_S(E_0)] has order 7", not IsSubset( R, E0 ) and Index( Q, ClosureGroup( E0, FrattiniSubgroup( Q ) ) ) = 7
+      and Size( Centralizer( E0, N0 ) ) = 7^3 and IsSubset( Centralizer( E0, N0 ), ZS ) and Size( CommutatorSubgroup( E0, N0 ) ) = 7 );
+  OH( "C_{Z(Q)}(S) = Z(S), and C_E(N_S(E)) = Z(S) for the groups E", Centralizer( Center( Q ), S ) = ZS and ForAll( C5, E1 -> Centralizer( E1, Normalizer( S, E1 ) ) = ZS ) );
+  pos := List( C5, E1 -> PositionsProperty( C4, P -> IsConjugate( S, Normalizer( S, E1 ), P ) ) ); OH( Concatenation( "the normalizers of the groups E are conjugate to the groups P, one to one: ", String( pos ) ), Set( pos ) = List( [ 1 .. Length( C4 ) ], i -> [ i ] ) );
+  fi;
 
 # part C: U = <g_3,g_4,g_6> and V = <g_1,g_2,g_5,g_7> for the generators of the library
 if "C" in PARTS then for x in [ [ 111015, 7 ], [ 111016, 8 ], [ 111017, 10 ], [ 111018, 9 ] ] do S := SmallGroup( 7^7, x[1] ); g := Pcgs( S ); U := Subgroup( S, g{[ 3, 4, 6 ]} ); V := Subgroup( S, g{[ 1, 2, 5, 7 ]} );

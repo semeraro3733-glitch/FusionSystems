@@ -12,14 +12,14 @@ with O_7(F) = 1 and O^7(F) = F on the 113147 groups of order 7^7 = 823543, by th
   |Aut(S)| (rule (R8), with its proof in the same header).  It takes less than 0.2 seconds and rejects most groups of the numbers
   1-80000, among them the four groups whose computation had failed for lack of memory (56194, 57419, 59820, 62221).
 
-## State on 27 December 2026
+## State on 28 December 2026
 
 **All 113 147 groups have been treated.  There are 219 fusion systems on 2 groups, of which 191 are exotic.**
 
 | S | systems | exotic | how |
 |---|--:|--:|---|
-| SmallGroup(7^7,2393) = B(7,7;0,0,0,0), a Sylow 7-subgroup of PGL_7(q), v_7(q-1) = 1 | 89 | 86 | of maximal class, with an elementary abelian subgroup of order 7^6; counted with the theorems of Craven, Oliver and Semeraro (arXiv:1606.05133): `scripts/count_index_p.g`, `validation/count_index_p.out` |
-| SmallGroup(7^7,111015) = 7^{1+2}_+ x SmallGroup(7^4,7) | 130 | 105 | Theorem 17 of `../order58/THEORY.md`; `../order58/scripts/products58.g` with `PR_JOB := "7:3x4"`, `validation/products_7_3x4.out`; the realizable ones: `../order58/scripts/realizable_products.g` |
+| SmallGroup(7^7,2393) = B(7,7;0,0,0,0), a Sylow 7-subgroup of PGL_7(q), v_7(q-1) = 1 | 89 | 86 | of maximal class, with an elementary abelian subgroup of order 7^6; counted with the theorems of Craven, Oliver and Semeraro (arXiv:1606.05133): `scripts/count_index_p.g`, `validation/count_index_p.out`; second, independent count: `validation/index_p_second.g`, `validation/index_p_second.out`; generators: `scripts/construct_2393.g` |
+| SmallGroup(7^7,111015) = 7^{1+2}_+ x SmallGroup(7^4,7) | 130 | 105 | Theorem 17 of `../order58/THEORY.md`; `../order58/scripts/products58.g` with `PR_JOB := "7:3x4"`, `validation/products_7_3x4.out`; the realizable ones: `../order58/scripts/realizable_products.g`; generators: `../order58/scripts/construct_products.g` |
 
 | step | groups left |
 |---|--:|
@@ -29,7 +29,10 @@ with O_7(F) = 1 and O^7(F) = F on the 113147 groups of order 7^7 = 823543, by th
 | the other 538 groups: rules (N1)-(N10) (`../order58/scripts/natural.g`), tests with Aut(S), enumeration (0 systems on 24 groups) | 5 |
 | separate arguments for 44516, 44546, 44755, 44956 and 78084 (Section 12 of `../order58/THEORY.md`; `scripts/check_open77.g`, `validation/open77.out`) | 0 |
 
-*Still to be done:* the third and fourth step were carried out while the rules were being developed.  They are being repeated for all 554 groups with the final version of the programs, and one file will contain the outcome for every group.  The number 89 is being checked by a second, independent count.
+*Still to be done:* the third and fourth step were carried out while the rules were being developed.  They are being repeated for all 554 groups with the final version of the programs, and one file will contain the outcome for every group.
+
+All 219 fusion systems are in [`../../results/7_7`](../../results/7_7/README.md), with generators.  The number 89 was confirmed by a second program, which was written by a helper session without knowledge of the first one: the numbers agree for every group
+O^{7'}(Aut_F(A)) and every group Out_F(S), and also the three realizable systems are the same.
 
 * **Groups of maximal class.**  Three groups of maximal class among the survivors have an abelian subgroup gamma_1(S) of order 7^6.  For the others Theorem C of Grazian and Parker gives a criterion for the existence of a system, in terms of
   Aut(S) (`scripts/check_maxclass77.g`, with the proof in its header): none of the 198 groups of maximal class of order 7^7 satisfies it.  Of the groups with gamma_1(S) abelian only 2393 has the necessary automorphisms.
@@ -50,7 +53,11 @@ with O_7(F) = 1 and O^7(F) = F on the 113147 groups of order 7^7 = 823543, by th
 | `scripts/check_maxclass77.g` | the criterion for groups of maximal class |
 | `scripts/products77.g` | the assumptions of the theorem on direct products |
 | `scripts/check_open77.g` | the properties of the last groups that are used in Section 12 of `../order58/THEORY.md` |
-| `scripts/count_index_p.g` | the number of systems on groups S = A<x> with A elementary abelian of order p^m, m < p, and x with one Jordan block on A; tests: 30, 8, 58 and 79 systems on 5^4#7, 7^4#7, 5^5#30 and 7^6#794 |
+| `scripts/index_p.g`, `scripts/count_index_p.g` | the number of systems on groups S = A<x> with A elementary abelian of order p^m, m < p, and x with one Jordan block on A; tests: 30, 8, 58 and 79 systems on 5^4#7, 7^4#7, 5^5#30 and 7^6#794 |
+| `validation/index_p_second.g` | the second count, with matrices for all groups Aut_F(A) and the realizability of every system; tests: 30, 8 and 58 systems on 5^4#7, 7^4#7 and 5^5#30 |
+| `validation/second_count77.g` | a separate count for both groups (89 and 130 systems), written by another helper session before it opened the other programs; tests: 30, 58, 8, 10 and 79 systems on 5^4#7, 5^5#30, 7^4#7, 7^5#32 and 7^6#794 |
+| `validation/second_count77_check.g` | the list of the groups O^{7'}(Aut_F(A)) for this count, derived from the 7-modular character tables and not taken from the literature |
+| `scripts/construct_2393.g` | the 89 systems on SmallGroup(7^7,2393) with generators |
 | `scripts/check_torus77.g` | prints the candidates of a group that are left by all rules |
 | `scripts/ut349.g` | the automorphism group of UT_3(49) for the groups 44516, 44546, 44755 and 44956 |
 | `data/after_stage1a.txt` | the 554 groups that are left by Stage 1a |
@@ -82,3 +89,9 @@ On the numbers 4001-4060 of order 7^7 the versions with and without (R8) leave t
   products finish all of them except 78084 and 78160, and the number of systems on 2393 is still to be counted.
 * 27 December 2026, 21:40 UTC: 78160 is rejected by the final rules.  The four groups that needed too much memory have a subgroup UT_3(49) of index 7, whose automorphism group is known; they survive Stage 1a, and a short argument shows that they have no
   systems.  The same holds for 78084, the product of a group of order 7^6 and a group of order 7.  The systems on 2393 are counted: 89.
+* 27 December 2026, 22:35 UTC: second count for 2393: 89 systems, 3 of them realizable.  The systems on 111015 are in `../../results/7_7`.
+* 28 December 2026, 07:15 UTC: all 219 fusion systems are in `../../results/7_7` with generators.  A helper session has read Section 12 of `../order58/THEORY.md` (the last groups of order 7^7) again; some passages
+  are written in more detail now, and five checks were added to `scripts/check_open77.g`; no result changed.  The repetition with the final programs is running: Stage 1a for all groups on the helper sessions, the rules for
+  the 554 survivors in the main session.
+* 28 December 2026, 07:45 UTC: a second, separate count of all systems of this order by a helper session (`validation/second_count77.g`): 89 on 2393, 86 of them exotic, and 130 on 111015, 105 of them exotic.  `results/check.g` accepts the two files in `../../results/7_7`:
+  219 systems on 2 groups, no failure; five of them were also tested for saturation.

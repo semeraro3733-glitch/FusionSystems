@@ -10,7 +10,7 @@ The programs, data and logs of the classifications, one folder for each order.  
 | [`order57`](order57/README.md) | 5^7 | complete (November 2026) | 147 |
 | [`order76`](order76/README.md) | 7^6 | complete (November 2026) | 273 |
 | [`families`](families/README.md) | the two infinite families; all fusion systems on the members of order 3^10 and on three groups of order 5^8 | complete (December 2026) | 44 + 46 |
-| [`order58`](order58/README.md) | 5^8 | all groups treated; repetition with the final programs **in progress** | 1 030 |
+| [`order58`](order58/README.md) | 5^8 | complete (December 2026) | 1 030 |
 | [`order77`](order77/README.md) | 7^7 | all groups treated; repetition with the final programs **in progress** | 219 |
 
 ## How a classification works

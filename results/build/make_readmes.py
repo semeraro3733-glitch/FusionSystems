@@ -170,35 +170,55 @@ def order310():
     print("3_10: %d groups, %d fusion systems" % (len(files), n))
 
 
+def in_progress(order, title, info, head, notes, comp, note_name):
+    """the orders whose classification is not yet in the paper; info: (file, type, number of fusion systems, number of exotic ones)"""
+    lines, n, ex = [], 0, 0
+    for f, what, k, e in info:
+        name, ds = descriptions(order, f)
+        assert len(ds) == k, (order, f, len(ds), k)
+        n, ex = n + k, ex + e
+        lines.append("| [%s](%s.g) | %s | %d | %d |" % (f, f, what, k, e))
+    out = [GENERATED, "# %s\n" % title] + head + ["", "| file | group S | fusion systems | exotic |", "|---|---|--:|--:|"] + lines + ["| **%d groups** | | **%d** | **%d** |" % (len(info), n, ex), "",
+           "* `<file>.g`: the group and all its fusion systems, with generators (read them with [`../load.g`](../README.md)).",
+           "* [`systems.md`](systems.md): a description of every fusion system in one line."] + notes + [
+           "* The computation: [`computations/%s`](../../computations/%s/README.md); the theorems, tables and proofs are in the note [`%s.pdf`](../../writing/in_progress/%s.pdf).\n" % (comp, comp, note_name, note_name)]
+    write(order, "README.md", "\n".join(out))
+    systems_md(order, title, [x[0] for x in info])
+    print("%s: %d groups, %d fusion systems, %d exotic" % (order, len(info), n, ex))
+
+
+PRODUCTS = ["* On the direct products every description begins with the name of the fusion system: the constituents `L_i`, `E_i` and `F(p^n,k,j)`, and `F_1 x F_2`, `(F_1 x F_2)_diag`, `(F_1 x F_2)_diag3`, `F_1 wr 2`, ...  These names are",
+            "  explained in [`../README.md`](../README.md)."]
+
+
 def order58():
-    info = [("S_0", "Sylow 5-subgroup of PSp_4(25); all systems were known (Grazian, Parker, Semeraro and van Beek)", 28),
-            ("S_1", "the centralizer of Z_2(P) in a Sylow 5-subgroup P of the Monster; the nine systems of van Beek", 9),
-            ("S_w", "the second twisted group of the family in Section 7 of the paper", 4),
-            ("7.1287.10120", "the group B(5,8;0,1,0,0) of maximal class; all essential subgroups are pearls", 7)]
-    lines, n = [], 0
-    for f, what, e in info:
-        name, ds = descriptions("5_8", f)
-        n += len(ds)
-        lines.append("| [%s](%s.g) | %s | %d | %d |" % (f, f, what, len(ds), e))
-    out = [GENERATED, "# Groups of order 5^8 = 390625 (in progress)\n",
-           "The classification of the saturated fusion systems F with O_5(F) = 1 and O^5(F) = F on the groups of this order is finished except for the repetition with the final programs.  The state is in",
-           "[`computations/order58`](../../computations/order58/README.md) and in the note [`order_5_8.pdf`](../../writing/in_progress/order_5_8.pdf).\n",
-           "There are 1 030 fusion systems on 8 groups, and 954 of them are exotic.  This folder contains the 53 fusion systems on four of the groups.\n",
-           "| group | | fusion systems | exotic |", "|---|---|--:|--:|"] + lines + ["",
-           "The systems on four more groups are constructed by programs in [`computations/order58/scripts`](../../computations/order58/scripts) and are not stored here:\n",
-           "| group | fusion systems | exotic | program |", "|---|--:|--:|---|",
-           "| 7.1287.10020 = B(5,8;0,0,0,0), a Sylow 5-subgroup of PSL_5(q), where 25 divides q - 1 exactly | 30 | 27 | `psl5.g` |",
-           "| (C_5 wr C_5) x C_5^2, Sylow 5-subgroup of Alt(35) | 13 | 1 | `b4.g` |",
-           "| 5^{1+2}_+ x SmallGroup(5^5,30) | 186 | 175 | `products58.g` |",
-           "| SmallGroup(5^4,7) x SmallGroup(5^4,7) | 748 | 703 | `products58.g` |\n",
-           "* `<group>.g`: the group and all its fusion systems, with generators (read them with [`../load.g`](../README.md)).",
-           "* [`systems.md`](systems.md): a description of every fusion system in one line.\n"]
-    write("5_8", "README.md", "\n".join(out))
-    systems_md("5_8", "Groups of order 5^8 (in progress)", [f for f, _, _ in info])
-    print("5_8: %d groups, %d fusion systems" % (len(info), n))
+    info = [("S_0", "Sylow 5-subgroup of PSp_4(25); all systems were known (Grazian, Parker, Semeraro and van Beek)", 33, 28),
+            ("S_1", "the centralizer of Z_2(P) in a Sylow 5-subgroup P of the Monster; the nine systems of van Beek", 9, 9),
+            ("S_w", "the second twisted group of the family S_b(q) of the paper", 4, 4),
+            ("7.1287.10020", "the group B(5,8;0,0,0,0) of maximal class, a Sylow 5-subgroup of PSL_5(q) where 25 divides q - 1 exactly", 30, 27),
+            ("7.1287.10120", "the group B(5,8;0,1,0,0) of maximal class; all essential subgroups are pearls", 7, 7),
+            ("C5wrC5_x_C5_x_C5", "(C_5 wr C_5) x C_5 x C_5, a Sylow 5-subgroup of Alt(35)", 13, 1),
+            ("125_3_x_3125_30", "5^{1+2}_+ x SmallGroup(5^5,30)", 186, 175),
+            ("625_7_x_625_7", "SmallGroup(5^4,7) x SmallGroup(5^4,7)", 748, 703)]
+    head = ["The classification of the saturated fusion systems F with O_5(F) = 1 and O^5(F) = F on the groups of this order is complete.  8 of the groups have such fusion systems."]
+    notes = ["* In the files `7.1287.10020`, `7.1287.10120` and `C5wrC5_x_C5_x_C5` the numbers of the fusion systems are those of the tables in the note.  `V_i` and `E_i` are the subgroups of the note, and A is the abelian subgroup",
+             "  of index 5."] + PRODUCTS
+    in_progress("5_8", "Groups of order 5^8 = 390625", info, head, notes, "order58", "order_5_8")
+
+
+def order77():
+    info = [("2393", "SmallGroup(7^7,2393), of maximal class, a Sylow 7-subgroup of PGL_7(q) where 7 divides q - 1 exactly", 89, 86), ("111015", "SmallGroup(7^7,111015) = 7^{1+2}_+ x SmallGroup(7^4,7)", 130, 105)]
+    head = ["The classification of the saturated fusion systems F with O_7(F) = 1 and O^7(F) = F on the 113 147 groups of this order is finished except for the repetition with the final programs.  2 of the groups have such",
+            "fusion systems."]
+    real = [j for j, d in enumerate(descriptions("7_7", "2393")[1], 1) if d.startswith("A7 on W_1/W_5, ") and "{V_0}" in d]
+    assert len(real) == 3
+    notes = ["* In the file `2393` the fusion systems are in the order of the table in the note: the rows are the groups L = O^{7'}(Aut_F(A)) with the module A, where A is the abelian subgroup of index 7, then the columns, which are the groups",
+             "  Out_F(S), then the sets of the essential classes V_i and E_i.  The three realizable ones, on the module W_1/W_5 of Alt(7) with only V_0 and A essential, have the numbers %d, %d and %d." % tuple(real)] + PRODUCTS
+    in_progress("7_7", "Groups of order 7^7 = 823543 (preliminary)", info, head, notes, "order77", "order_7_7")
 
 
 if __name__ == "__main__":
     main_orders()
     order310()
     order58()
+    order77()
