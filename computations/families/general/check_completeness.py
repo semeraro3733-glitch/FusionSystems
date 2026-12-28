@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
-"""Checks for the theorem that the two families contain all fusion systems with one class of essential subgroups of the given kind
+"""Checks for the theorem that the two families contain all fusion systems with abelian essential subgroups of the given kind
 (the section "The two families contain all fusion systems of this kind" of ../../../writing/addendum).  Pure Python, a few seconds.
-usage: python3 -I check_one_class.py
+usage: python3 -I check_completeness.py
  1  the lemma on weights: K(i) is the additive group of GF(q), q = p^a, on which kappa acts as the multiplication by kappa^i.  An equivariant
     additive map K(i) -> K(k) is a sum of maps t -> c t^(p^x) with i p^x = k mod q-1, and an equivariant biadditive map K(i) x K(j) -> K(k)
     is a sum of maps (t,w) -> c t^(p^x) w^(p^y) with i p^x + j p^y = k mod q-1; a trivial module is the case k = 0.  All solutions (x,y)
     are listed and compared with the lemma, for p <= 13 and a <= 6
  2  the Lie rings L_b^m of the second family, 3 <= m <= p-1: the Jacobi identity, the torus, and the isomorphisms L_b^m -> L_b'^m of the
-    proposition on isomorphisms, on random elements, for q = 25, 125, 49, 343, 121, 169"""
+    proposition on isomorphisms, on random elements, for q = 25, 125, 49, 343, 121, 169
+ 3  the groups T(Y;b,e,c) with q = 9, b <> 0 and |Y| = 3: the four subgroups of order 9 of S/R which are abelian modulo the last term of the
+    lower central series, and the set of one or three of them which is used in the proof of the theorem on isomorphisms"""
 import itertools
 import random
 from math import gcd
@@ -149,5 +151,37 @@ for p, a in ((5, 2), (5, 3), (7, 2), (7, 3), (11, 2), (13, 2)):
                 ok[3] &= psi(B(f, g)) == bracket(K, m, b1, psi(f), psi(g))
                 ok[3] &= b == K.zero or (K.log[b1] - K.log[phi(b)]) % gcd(p - 2, K.q - 1) == 0
         check(all(ok), "L_b^m for q = %d, m = %d: Jacobi identity, torus, isomorphisms" % (K.q, m))
+
+# ---------------------------------------------------------------------- 3
+K = Field(3, 2)
+elements = [K.zero] + K.exp[:8]
+cube = lambda t: K.power(t, 3)                                          # for q = 9 this is also rho, and rho^2 = 1
+number = {1: 0, 3: 0}
+ok = True
+for b in K.exp[:8]:
+    for e in K.exp[:8]:
+        beta = lambda r: K.add(K.mul(b, r), K.neg(K.mul(e, cube(r))))
+        Y = {beta(r) for r in elements}
+        if len(Y) != 3:
+            continue
+        pairs = list(itertools.product(elements, repeat=2))             # S/R, the elements (s,w)
+        bra = lambda f, g: (K.add(K.mul(f[0], g[1]), K.neg(K.mul(g[0], f[1]))),
+                            beta(K.add(K.mul(cube(f[0]), g[1]), K.neg(K.mul(cube(g[0]), f[1])))))
+        spaces = set()
+        for f, g in itertools.product(pairs, repeat=2):
+            if bra(f, g) == (K.zero, K.zero):
+                span = {tuple(K.add(*[f[c]] * i, *[g[c]] * j, K.zero) for c in (0, 1)) for i in range(3) for j in range(3)}
+                if len(span) == 9:
+                    spaces.add(frozenset(span))
+        value = lambda u, f: K.add(K.neg(K.mul(f[0], u[0])), K.mul(b, cube(u[0]), f[1]), K.mul(u[1], cube(f[1])))
+        annihilators = {frozenset(f for f in pairs if value(u, f) == K.zero) for u in itertools.product(elements, Y) if any(map(any, u))}
+        W = spaces & annihilators
+        first, second = frozenset((s, K.zero) for s in elements), frozenset((K.zero, w) for w in elements)
+        k = K.exp[1]
+        torus = lambda M: frozenset((K.mul(K.power(k, -1), s), K.mul(cube(k), w)) for s, w in M)
+        ok &= len(spaces) == 4 and first in W and second in spaces - W and len(W) in number and torus(first) == first
+        ok &= all(torus(M) in W and torus(M) != M for M in W - {first})
+        number[len(W)] += 1
+check(ok and sum(number.values()) == 32, "q = 9, |Y| = 3, b <> 0: the set W has one element for %d and three elements for %d pairs (b,e)" % (number[1], number[3]))
 
 print("ALL CHECKS PASSED" if not bad else "%d CHECKS FAILED" % len(bad))
