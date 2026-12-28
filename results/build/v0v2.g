@@ -9,7 +9,7 @@
 Read( "../load.g" );
 r := FusionResults( "3_9", "355816152" );; S := r.group;; pc := Pcgs( S );; el := v -> PcElementByExponentsNC( pc, v );;
 
-# B(3,6;0,1,1,0) with the generators s, s_1, ..., s_5 as in the paper (Section 2.1)
+# B(3,6;0,1,1,0) with the generators s, s_1, ..., s_5 as in the paper (section "The tables and the notation")
 f := FreeGroup( "s", "s1", "s2", "s3", "s4", "s5" );; s := f.1;; x := Concatenation( List( [ 2 .. 6 ], i -> f.( i ) ), [ One( f ), One( f ) ] );;
 rels := Concatenation( List( [ 2 .. 6 ], i -> Comm( x[i-1], s ) / x[i] ), [ Comm( x[1], x[2] ) / x[5], Comm( x[1], x[3] ), Comm( x[1], x[4] ), Comm( x[1], x[5] ), s^3, x[1]^3 * x[2]^3 * x[3] / x[5] ],
                        List( [ 2 .. 5 ], i -> x[i]^3 * x[i+1]^3 * x[i+2] ) );;

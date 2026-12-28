@@ -21,6 +21,18 @@ isomorphism, and for each of them it has been decided whether it is the fusion s
 | 7^6 | 860 | 6 | 273 | 124 | **149** | [list](results/7_6/README.md) |
 | 7^7 | 113 147 | 2 | 219 | 28 | **191** | [list](results/7_7/README.md) |
 
+These fusion systems live on very few groups, and most of them on direct products:
+
+| type of the group | groups | fusion systems | exotic |
+|---|--:|--:|--:|
+| direct products of smaller non-abelian groups | 30 | 2 219 | **1 543** |
+| maximal class | 18 | 267 | **250** |
+| members of the two infinite families of the paper (see below) | 31 | 117 | **107** |
+| five fibre products of order 3^9 | 5 | 25 | **16** |
+| Sylow subgroups of Alt(30) and Alt(35) for p = 5 and of PSL_5(19) for p = 3 | 3 | 46 | **15** |
+| Sylow p-subgroups of six other groups of Lie type in characteristic p | 6 | 34 | 0 |
+| together | 93 | 2 708 | **1 931** |
+
 Some of the new exotic fusion systems belong to two infinite families, for all odd primes p and all powers q > p of p (p at least 5 for the
 second family), with one class of essential subgroups E on which SL_2(q) acts.  They are constructed in the paper; [`results/3_10`](results/3_10/README.md)
 contains the members of the first family of order 3^10.
@@ -29,7 +41,7 @@ contains the members of the first family of order 3^10.
 
 | you want to | look here |
 |---|---|
-| read the results, with proofs | **[`writing/addendum/addendum.pdf`](writing/addendum/addendum.pdf)** |
+| read the results | **[`writing/addendum/addendum.pdf`](writing/addendum/addendum.pdf)**: first the summary, the groups and the tables of the fusion systems, order by order; then the proofs and the computations |
 | look up the fusion systems on one group, or load them into GAP | [`results/`](results/README.md) |
 | search all fusion systems, exotic or not | [`results/index.tsv`](results/index.tsv), a table with one line for each of them |
 | compute with fusion systems in GAP | [`gap/pkg/FusionSystems`](gap/pkg/FusionSystems/README.md), the GAP package |

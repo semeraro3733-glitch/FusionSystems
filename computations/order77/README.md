@@ -5,7 +5,7 @@ The aim is the classification of the saturated fusion systems F with O_7(F) = 1 
 
 | you are looking for | where it is |
 |---|---|
-| the results, with an outline of the theory | Sections 8, 10.7 and 10.9 of the [paper](../../writing/addendum/addendum.pdf) |
+| the results, with an outline of the theory | Sections 9, 11.9, 12.7 and 12.9 of the [paper](../../writing/addendum/addendum.pdf) |
 | all fusion systems, with generators, as GAP objects | [`../../results/7_7`](../../results/7_7/README.md) |
 | the theory, with proofs | the header of `scripts/tests77.g` for Stage 1a; Sections 9 and 10 of `../order58/THEORY.md` for the rules and the direct products, and Section 12 for the last five groups |
 | the outcome for every group | `data/stage1a.txt.xz` (all 113 147 groups), `data/stage1n.txt.xz` (the 554 groups that are left by Stage 1a), `data/stage2.txt`, `data/survivors.txt` (the 27 groups that are left by the rules); `python3 scripts/summary77.py` checks that they belong together and prints a summary (`validation/summary77.out`) |
@@ -54,7 +54,7 @@ The reasons for the rejection:
 | 111016 = 7^{1+2}_+ x SmallGroup(7^4,8) | the same theorem; on the second factor only the elementary abelian subgroup of index 7 can be essential, so there is no system F_2 with O_7(F_2) = 1 | 0 |
 | 9655, 9697, 9772, 9847, 9956, 10165, 10274, 10419, 10830, 11241, 14104, 16967, 17116, 17921, 23577, 23858, 24663, 25468, 31075 | the enumeration, Stage 2 (`scripts/run_stage2_77.g`, `data/stage2.txt`, logs in `logs/stage2.txt.xz`) | 0 |
 | 44516, 44546, 44755, 44956, which contain UT_3(49) with index 7 | Proposition 20 of `../order58/THEORY.md`; `scripts/check_open77.g`, `validation/open77.out` | 0 |
-| 78084 | Proposition 21 of `../order58/THEORY.md`; the same files | 0 |
+| 78084 | Proposition 21 of `../order58/THEORY.md`; the same files; confirmed by the enumeration in Stage 2, `validation/stage2_78084.out` | 0 |
 
 The other eleven groups of maximal class that are left by Stage 1a are rejected by the rules.  They are also excluded by a theorem of Grazian and Parker (arXiv:2011.05011, Theorem C; Proposition 8.1 of the paper): for the 198 groups of maximal class of
 order 7^7 it gives a criterion in terms of Aut(S) (`scripts/check_maxclass77.g`, with the proof in its header).
@@ -86,6 +86,7 @@ Both numbers were confirmed by second programs, which were written by helper ses
 | `scripts/run_stage2_77.g` | Stage 2: the enumeration of all systems on one group |
 | `scripts/index_p.g`, `scripts/count_index_p.g` | the number of systems on groups S = A<x> with A elementary abelian of order p^m, m < p, and x with one Jordan block on A; tests: 30, 8, 58 and 79 systems on 5^4#7, 7^4#7, 5^5#30 and 7^6#794 |
 | `scripts/construct_2393.g` | the 89 systems on SmallGroup(7^7,2393) with generators |
+| `scripts/table_2393.py`, `tables/sys_2393.tex` | the two tables of these systems in the paper, read off from `../../results/7_7/2393.g` |
 | `scripts/products77.g`, `validation/products_cands.out` | the assumptions of the theorem on direct products |
 | `scripts/check_open77.g`, `validation/open77.out` | the properties of the last five groups that are used in Section 12 of `../order58/THEORY.md` |
 | `scripts/check_maxclass77.g`, `validation/maxclass77.out` | the criterion for the 198 groups of maximal class |
@@ -102,6 +103,7 @@ Both numbers were confirmed by second programs, which were written by helper ses
 | `validation/index_p_second.g` | the second count for 2393, with matrices for all groups Aut_F(A) and the realizability of every system; tests: 30, 8 and 58 systems on 5^4#7, 7^4#7 and 5^5#30 |
 | `validation/second_count77.g` | a separate count for both groups (89 and 130 systems), written by another helper session before it opened the other programs; tests: 30, 58, 8, 10 and 79 systems on 5^4#7, 5^5#30, 7^4#7, 7^5#32 and 7^6#794 |
 | `validation/second_count77_check.g` | the list of the groups O^{7'}(Aut_F(A)) for this count, derived from the 7-modular character tables and not taken from the literature |
+| `validation/stage2_78084.out` | the enumeration for the group 78084, which is excluded by an argument: 448 Borel subgroups, no system |
 | `HELPERS.md` | commands for all stages, as they were given to the helper sessions |
 
 ## Validation of Stage 1a
@@ -139,4 +141,5 @@ The rules (N1)-(N10) were checked on all known fusion systems: see `../order58/R
   219 systems on 2 groups, no failure; five of them were also tested for saturation.
 * 28 December 2026, 08:42 UTC: the repetition with the final programs is finished.  Stage 1a: three helper sessions computed all 113 147 groups again in seven ranges; the same 554 groups survive, no group is open, and for the numbers
   70001-80000 and 100001-113147, for which the output of the first run was kept, all lines are identical.  The rules (N1)-(N10): 27 groups are left.  Stage 2: no system on any of the 19 groups to which no theorem was applied (912 Borel
-  subgroups).  There is one line for every group in `data/stage1a.txt.xz` and `data/stage1n.txt.xz`; `scripts/summary77.py` checks these files.  The results are now Section 8 of the paper in `../../writing/addendum`.
+  subgroups).  There is one line for every group in `data/stage1a.txt.xz` and `data/stage1n.txt.xz`; `scripts/summary77.py` checks these files.  The results are now Section 9 of the paper in `../../writing/addendum`.
+* 28 December 2026, 09:12 UTC: a helper session has finished the enumeration for the group 78084 (about an hour): no system, as Proposition 21 of `../order58/THEORY.md` says.

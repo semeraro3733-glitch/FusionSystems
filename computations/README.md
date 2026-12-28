@@ -15,7 +15,7 @@ The programs, data and logs of the classifications, one folder for each order.  
 
 ## How a classification works
 
-Every group S goes through three stages, described in Section 10 of the paper:
+Every group S goes through three stages, described in Section 12 of the paper:
 
 1. **Stage 1a** (`reduce.g` and its fast versions): elementary conditions for the existence of a saturated fusion system F with O_p(F) = 1 and O^p(F) = F.  It rejects almost all groups in a fraction of a second.
 2. **Stage 1b** (`stage1b.g`): conditions that use the automorphism group of S.

@@ -6,7 +6,7 @@ for every group.
 
 | you are looking for | where it is |
 |---|---|
-| the results, with the proofs that are needed for them | Sections 6, 10.7 and 10.8 of the [paper](../../writing/addendum/addendum.pdf) |
+| the results, with the proofs that are needed for them | Sections 7, 11.7, 12.7 and 12.8 of the [paper](../../writing/addendum/addendum.pdf) |
 | all fusion systems, with generators, as GAP objects | [`../../results/5_8`](../../results/5_8/README.md) |
 | the complete theory, with proofs | `THEORY.md` |
 | the outcome for every group | `data/stage1n.txt.xz` (all 7 010 entries), `data/survivors.txt` (the 27 entries that are left by the rules); `python3 scripts/summary58.py` prints a summary |
