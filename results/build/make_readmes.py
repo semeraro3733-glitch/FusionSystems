@@ -98,18 +98,18 @@ def write(order, name, text):
 
 @functools.lru_cache
 def marks():
-    """(folder, group) -> list of (status, name, finite groups) for the fusion systems, from ../index.tsv (written by index.py)"""
+    """(folder, group) -> list of (status, simple, name, finite groups) for the fusion systems, from ../index.tsv (written by index.py)"""
     out = {}
     for l in open(os.path.join(res, "index.tsv")).read().split("\n")[1:]:
         if l:
             c = l.split("\t")
-            out.setdefault((c[0], c[1]), []).append((c[3], c[4], c[5]))
+            out.setdefault((c[0], c[1]), []).append((c[3], c[4], c[5], c[6]))
     return out
 
 
 def systems_md(order, title, files):
     out = [GENERATED, "# %s: the fusion systems\n" % title,
-           "One line for each fusion system F: `realizable` (F is the fusion system of a finite group) or `exotic`; finite groups with this fusion system, or the constituents of F if S is a direct product, as far as they are",
+           "One line for each fusion system F: `realizable` (F is the fusion system of a finite group) or `exotic`; `simple` if F is simple; finite groups with this fusion system, or the constituents of F if S is a direct product, as far as they are",
            "listed in the paper (the names are explained in [`../README.md`](../README.md)); the order and structure of Out_F(S); then for each F-class of essential subgroups E the type of E, the number of S-classes in the class,",
            "the index N:E of E in N_S(E), and Out_F(E).  `cl`, `exp`, `rank` and `#` are the class, exponent, rank and number of E in the SmallGroups library.  The numbers are those in the files; `../load.g` constructs the",
            "systems in GAP.\n"]
@@ -119,10 +119,10 @@ def systems_md(order, title, files):
         assert len(m) == len(ds), (order, f)
         out += ["## [%s](%s.g)" % (name, f), "", "```"]
         for j, d in enumerate(ds, 1):
-            status, nm, groups = m[j - 1]
+            status, simple, nm, groups = m[j - 1]
             label = groups if not nm or d.startswith(nm) else nm
             d = re.sub(r"Out_F\(E\) = (?:order )?(\d+) of order \1\b", r"|Out_F(E)| = \1", d)
-            out.append("%3d: %-10s  %s%s" % (j, status, label and label + ":  ", d))
+            out.append("%3d: %-10s %-6s  %s%s" % (j, status, simple, label and label + ":  ", d))
         out += ["```", ""]
     write(order, "systems.md", "\n".join(out))
 
@@ -155,7 +155,7 @@ def main_orders():
     lab39 = labels39()
     for order, T in TEXT.items():
         files, lines = [], []
-        nsys = nex = 0
+        nsys = nex = nsim = 0
         for f, k, e, c in theorem_groups(order, True):
             sec = NUMBER[re.search(r"\\ref\{([^}]*)\}", c[5]).group(1)]
             if not os.path.exists(os.path.join(res, order, f + ".g")):
@@ -167,14 +167,16 @@ def main_orders():
             typ = {"S_w2_1_w4": "C_T(Z_2(T)), T Sylow in Th"}.get(f, typ)
             group = plain(c[0]) if order == "5_8" else f if f.isdigit() else name.split(",")[0] if not name.startswith("S(") else name
             files.append(f)
-            nsys, nex = nsys + k, nex + e
-            lines.append("| [%s](%s.g) | %s | %d | %d | %s |%s" % (group, f, typ, k, e, sec, " `%s` |" % lab39[f][1] if order == "3_9" else ""))
-        head = "| group | Sylow subgroup of, or name | fusion systems | exotic | section |" + (" computation |" if order == "3_9" else "")
+            sim = sum(x[:2] == ("exotic", "simple") for x in marks()[order, f])
+            nsys, nex, nsim = nsys + k, nex + e, nsim + sim
+            lines.append("| [%s](%s.g) | %s | %d | %d | %d | %s |%s" % (group, f, typ, k, e, sim, sec, " `%s` |" % lab39[f][1] if order == "3_9" else ""))
+        head = "| group | Sylow subgroup of, or name | fusion systems | exotic | simple exotic | section |" + (" computation |" if order == "3_9" else "")
         out = [GENERATED, "# %s\n" % T["title"],
                "%s of this order have saturated fusion systems F with O_%d(F) = 1 and O^%d(F) = F.  There are **%d** such fusion systems up to isomorphism; **%d** are fusion systems of finite groups and"
                % ("%d of the %s groups S" % (len(files), T["groups"]) if T["groups"] else "%d groups S" % len(files), T["p"], T["p"], nsys, nsys - nex),
-               "**%d** are exotic.  This is Theorem %s of the [paper](../../writing/addendum/addendum.pdf); the column `section` gives the section in which the fusion systems on the group are described.\n" % (nex, NUMBER[T["label"]]),
-               T["note"], "", head, "|---|---|--:|--:|---|" + ("---|" if order == "3_9" else "")] + lines + ["| **%d groups** | | **%d** | **%d** | |%s" % (len(files), nsys, nex, " |" if order == "3_9" else ""), "",
+               "**%d** are exotic; **%d** of the exotic ones are simple.  This is Theorem %s and Proposition %s of the [paper](../../writing/addendum/addendum.pdf); the column `section` gives the section in which the fusion systems on"
+               % (nex, nsim, NUMBER[T["label"]], NUMBER["p:simplelist"]), "the group are described.\n",
+               T["note"], "", head, "|---|---|--:|--:|--:|---|" + ("---|" if order == "3_9" else "")] + lines + ["| **%d groups** | | **%d** | **%d** | **%d** | |%s" % (len(files), nsys, nex, nsim, " |" if order == "3_9" else ""), "",
                "* `<group>.g`: the group and all its fusion systems, with generators (read them with [`../load.g`](../README.md)).",
                "* [`systems.md`](systems.md): a description of every fusion system in one line."]
         sp = [v % (g, ", ".join(str(j) for j, _ in results_index.extra((o, g)))) if v == EXTRA else v for (o, g), v in SPECIAL.items() if o == order and g in files]
@@ -187,7 +189,7 @@ def main_orders():
                 "* The computation: [`computations/%s`](../../computations/%s/README.md).\n" % (T["comp"], T["comp"])]
         write(order, "README.md", "\n".join(out))
         systems_md(order, T["title"], files)
-        print("%s: %d groups, %d fusion systems, %d exotic" % (order, len(files), nsys, nex))
+        print("%s: %d groups, %d fusion systems, %d exotic, %d of them simple" % (order, len(files), nsys, nex, nsim))
 
 
 def order310():
@@ -201,7 +203,8 @@ def order310():
     out = [GENERATED, "# A family of groups of order 3^10 = 59049\n",
            "This is not a classification for all groups of this order.  The 54 groups `T(b1,b2,c)`, with b1, b2, c in GF(9), are the groups T(Y;b,e,c) of the first infinite family in Section " + NUMBER["s:families"] + " of the",
            "[paper](../../writing/addendum/addendum.pdf) for q = 9 and Y = GF(9), with b = b1 and e = -b2; w is a generator of the multiplicative group of GF(9) with w^2 = w + 1.  %d of the 54 groups have saturated fusion" % len(files),
-           "systems F with O_3(F) = 1 and O^3(F) = F.  There are **%d** of them up to isomorphism, and all are exotic (Theorem C of the paper).  In each of them the essential subgroups form one class, E is elementary" % n,
+           "systems F with O_3(F) = 1 and O^3(F) = F.  There are **%d** of them up to isomorphism, and all are exotic (Theorem C of the paper); **%d** are simple.  In each of them the essential subgroups form one class, E is elementary"
+           % (n, sum(x[1] == "simple" for f in files for x in marks()["3_10", f])),
            "abelian of order 3^6, and O^{3'}(Aut_F(E)) = SL_2(9) acts on E as on the sum of a natural module and a trivial module.\n",
            "| group | fusion systems | orders of Out_F(S) |", "|---|--:|---|"] + lines + ["| **%d groups** | **%d** | |" % (len(files), n), "",
            "* `<group>.g`: the group and all its fusion systems, with generators (read them with [`../load.g`](../README.md)).",

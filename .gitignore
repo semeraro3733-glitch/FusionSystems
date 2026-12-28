@@ -12,3 +12,5 @@ archive/writing/**/*.out
 # Python
 __pycache__/
 *.pyc
+# outputs of GAP which can be written again
+results/build/pairwise/out/

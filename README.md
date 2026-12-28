@@ -10,31 +10,36 @@ where the orders 3^4 to 3^7, 5^4 to 5^6, 7^4 and 7^5 were treated.
 ## Results
 
 For every group S of the following orders all saturated fusion systems F on S with O_p(F) = 1 and O^p(F) = F have been determined up to
-isomorphism, and for each of them it has been decided whether it is the fusion system of a finite group or *exotic*.
+isomorphism, and for each of them it has been decided whether it is the fusion system of a finite group or *exotic*, and which of the exotic ones are *simple*.
 
-| order | groups of this order | groups with such fusion systems | fusion systems | of finite groups | exotic | |
-|---|--:|--:|--:|--:|--:|---|
-| 3^8 | 1 396 077 | 16 | 305 | 101 | **204** | [list](results/3_8/README.md) |
-| 3^9 | 5 937 876 645 | 52 | 734 | 412 | **322** | [list](results/3_9/README.md) |
-| 5^7 | 34 297 | 9 | 147 | 36 | **111** | [list](results/5_7/README.md) |
-| 5^8 | not known | 8 | 1 030 | 76 | **954** | [list](results/5_8/README.md) |
-| 7^6 | 860 | 6 | 273 | 124 | **149** | [list](results/7_6/README.md) |
-| 7^7 | 113 147 | 2 | 219 | 28 | **191** | [list](results/7_7/README.md) |
+| order | groups of this order | groups with such fusion systems | fusion systems | of finite groups | exotic | simple exotic | |
+|---|--:|--:|--:|--:|--:|--:|---|
+| 3^8 | 1 396 077 | 16 | 305 | 101 | **204** | **13** | [list](results/3_8/README.md) |
+| 3^9 | 5 937 876 645 | 52 | 734 | 412 | **322** | **26** | [list](results/3_9/README.md) |
+| 5^7 | 34 297 | 9 | 147 | 36 | **111** | **15** | [list](results/5_7/README.md) |
+| 5^8 | not known | 8 | 1 030 | 76 | **954** | **26** | [list](results/5_8/README.md) |
+| 7^6 | 860 | 6 | 273 | 124 | **149** | **51** | [list](results/7_6/README.md) |
+| 7^7 | 113 147 | 2 | 219 | 28 | **191** | **60** | [list](results/7_7/README.md) |
 
 These fusion systems live on very few groups, and most of them on direct products:
 
-| type of the group | groups | fusion systems | exotic |
-|---|--:|--:|--:|
-| direct products of smaller non-abelian groups | 30 | 2 219 | **1 543** |
-| maximal class | 18 | 267 | **250** |
-| members of the two infinite families of the paper (see below) | 31 | 117 | **107** |
-| five fibre products of order 3^9 | 5 | 25 | **16** |
-| Sylow subgroups of Alt(30) and Alt(35) for p = 5 and of PSL_5(19) for p = 3 | 3 | 46 | **15** |
-| Sylow p-subgroups of six other groups of Lie type in characteristic p | 6 | 34 | 0 |
-| together | 93 | 2 708 | **1 931** |
+| type of the group | groups | fusion systems | exotic | simple exotic |
+|---|--:|--:|--:|--:|
+| direct products of smaller non-abelian groups | 30 | 2 219 | **1 543** | 0 |
+| maximal class | 18 | 267 | **250** | **152** |
+| members of the two infinite families of the paper (see below) | 31 | 117 | **107** | **32** |
+| five fibre products of order 3^9 | 5 | 25 | **16** | 0 |
+| Sylow subgroups of Alt(30) and Alt(35) for p = 5 and of PSL_5(19) for p = 3 | 3 | 46 | **15** | **7** |
+| Sylow p-subgroups of six other groups of Lie type in characteristic p | 6 | 34 | 0 | 0 |
+| together | 93 | 2 708 | **1 931** | **191** |
 
-Some of the new exotic fusion systems belong to two infinite families, for all odd primes p and all powers q > p of p (p at least 5 for the
-second family), with one class of essential subgroups E on which SL_2(q) acts.  They are constructed in the paper; [`results/3_10`](results/3_10/README.md)
+Only 191 of the 1 931 exotic fusion systems are simple.  They are listed in Table 3 on page 3 of the [paper](writing/addendum/addendum.pdf),
+with the papers in which the groups were considered before.  As far as we know, 22 of them are new: one on each of 20 groups of order 3^9, and
+two on a group of order 5^8.  Of the other exotic fusion systems, 348 are direct products of two smaller simple fusion systems, and the
+remaining 1 392 have a proper normal subsystem of index prime to p.
+
+All but one of the 22 new simple fusion systems belong to two infinite families of exotic fusion systems, for all odd primes p and all powers
+q > p of p (p at least 5 for the second family), with one class of essential subgroups E on which SL_2(q) acts.  They are constructed in the paper; [`results/3_10`](results/3_10/README.md)
 contains the members of the first family of order 3^10.
 
 ## Where to find what

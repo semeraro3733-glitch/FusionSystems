@@ -16,6 +16,11 @@ fusion systems.  It uses for a group S
     to the same factor, the type and the index k of the construction, and the orders of Out_{F_i}(S_i).  For every set of these
     invariants there must be as many stored fusion systems as constructions.  A fusion system is realizable if and only if F_1 and F_2 are.
     Twelve fusion systems are not built from the factors; they are compared with their tables in the paper.
+
+The columns `simple' and O^{p'}(F) are taken from normal.txt, which was computed with normal.g.  On the direct products they are compared
+with the constituents: F is not simple, except for some of the twelve fusion systems, and O^{p'}(F) = O^{p'}(F_1) x O^{p'}(F_2).  This rule
+also gives the entries that are ? in normal.txt.  The O^{p'}(F_i) are taken from factors.txt (see factors.g), and from the lines of
+normal.txt for the other direct products with the same constituents; if there are both, they must agree.
 """
 import collections
 import os
@@ -442,7 +447,80 @@ def index():
             for j in range(k):
                 out, ess = invariants(D[j])
                 rows.append([o, g, str(j + 1), "realizable" if real[j] else "exotic", names[j], groups[j], str(out), str(len(ess)), " ".join("%s(%d)" % (t, n) for t, n in essential_types(D[j]))])
-    return rows, notes
+    return [r[:4] + [x] + r[4:6] + [y] + r[6:] for r, (x, y) in zip(rows, normal(rows))], notes
+
+
+# the other direct products (see ../README.md); all their fusion systems are built from the factors and realizable, and they have no names in the index
+UNNAMED = {("3_9", "4716031896"), ("3_9", "4716032182"), ("3_9", "UT3_3_x_UT3_9"), ("3_9", "UT3_3_x_UT3_3_x_UT3_3")}
+
+
+# On these two groups of type PSL_3(q), with q = 27 and 49, every fusion system F is that of an extension G of L = PSL_3(q) by a group of order prime to p.  So F_S(L) has index prime to p in F, and
+# O^{p'}(F) = O^{p'}(F_S(L)) = F_S(L), which is the fusion system number 1.  (The direct computation with normal.g needs too much memory here.)
+PSL3 = {("3_9", "UT3_27"), ("7_6", "302")}
+
+
+def constituents(name):
+    """the constituents F_1, F_2 in the name of a fusion system on a direct product, and if it is F_1 x F_2"""
+    c = re.findall(r"F\(\d\^\d,\d+,\d+\)|[A-Z]_\d+", re.sub(r"\)_[^()]*(\(8\))?$", ")", name))      # without _diag, _4, _2x2, _Q_8, _Dih(8), ...
+    assert len(c) == (1 if " wr " in name else 2), name
+    return c[0], c[-1], name == "%s x %s" % (c[0], c[-1])
+
+
+def family(name):
+    """W for W_4, and F(5^4,7 for F(5^4,7,11)"""
+    return name[:name.rindex(",")] if "," in name else name[0]
+
+
+def normal(rows):
+    """for each row the entries of the columns `simple' and O^{p'}(F): "=" for F itself, the number of the fusion system O^{p'}(F) in the same file, or "-" if O^p(O^{p'}(F)) <> O^{p'}(F), so that it is not in the lists"""
+    data = {}
+    with open(os.path.join(here, "normal.txt")) as f:
+        for l in f:
+            if l[0] != "#":
+                g, j, out, h0, sub, _, simple, o = l.split()
+                data[g, j] = (out, sub, simple, o, h0)
+    names = {(r[0] + "/" + r[1], r[4]): r[2] for r in rows if " x " in r[4] or " wr " in r[4]}
+    name = {(r[0] + "/" + r[1], r[2]): r[4] for r in rows}
+    prime = {}                                      # (p, constituent F_i) -> the constituent O^{p'}(F_i), or "-": from factors.txt, and from the direct products in normal.txt
+    with open(os.path.join(here, "factors.txt")) as f:
+        for l in f:
+            if l[0] != "#":
+                group, x, y = l.split()
+                prime[group[0], x] = y
+    for (g, j), (_, _, _, o, _) in data.items():
+        nm = name[g, j]
+        if (" x " in nm or " wr " in nm) and o not in "?-":
+            a, b, direct = constituents(nm)
+            c, d, _ = constituents(name[g, o]) if o != "=" else (a, b, 0)
+            for x, y in {(a, c), (b, d)} if family(a) != family(b) else ():
+                assert prime.setdefault((g[0], x), y) == y, (g, j, x, y)
+    res = []
+    for r in rows:
+        g, nm = r[0] + "/" + r[1], r[4]
+        out, sub, simple, o, h0 = data[g, r[2]]
+        assert out == r[6] and (o == "=") == (sub == out) or o == "?", (g, r[2])
+        if (r[0], r[1]) in PSL3 and r[2] != "1":
+            assert re.match(r"P[SG]L_3\((27|49)\)", r[5]) and h0 == data[g, "1"][0] and data[g, "1"][2:4] == ("yes", "=") and o in "?1", (g, r[2])
+            simple, o = "no", "1"
+        if (r[0], r[1]) in UNNAMED:
+            assert simple != "yes", (g, r[2])
+            simple = "no"
+        if " x " in nm or " wr " in nm:             # built from the factors
+            a, b, direct = constituents(nm)
+            assert simple != "yes" and (direct or o != "="), (g, r[2])
+            simple = "no"
+            x, y = prime.get((g[0], a)), prime.get((g[0], b))
+            if x and y:
+                want = "=" if direct and (x, y) == (a, b) else "-" if "-" in (x, y) else names.get((g, "%s x %s" % (x, y))) or names[g, "%s x %s" % (y, x)]
+                assert o in ("?", want), (g, r[2], nm, o, want)
+                o = want
+        assert simple in ("yes", "no") and o != "?" and (simple == "no" or o == "="), (g, r[2], simple, o)
+        res.append((simple == "yes" and "simple" or "", o))
+    column = {(r[0] + "/" + r[1], r[2]): x[1] for r, x in zip(rows, res)}
+    for (g, j), o in column.items():                # O^{p'}(F) = F_o has no subsystem of index prime to p, and |Out_{F_o}(S)| is the computed order of Out_{O^{p'}(F)}(S)
+        if o not in "=-":
+            assert column[g, o] == "=" and data[g, j][1] in ("?", data[g, o][0]), (g, j, o)
+    return res
 
 
 def essential_types(desc):
@@ -450,7 +528,7 @@ def essential_types(desc):
     return [(re.split(r" [(\[#]", x)[0], int(re.search(r"\[(\d+) S-class", x).group(1))) for x in desc.split("essentials: ")[1].split("; ")]
 
 
-HEAD = ["folder", "group", "number", "status", "name", "finite groups", "|Out_F(S)|", "classes of essential subgroups", "essential subgroups (number of S-classes)"]
+HEAD = ["folder", "group", "number", "status", "simple", "name", "finite groups", "O^{p'}(F)", "|Out_F(S)|", "classes of essential subgroups", "essential subgroups (number of S-classes)"]
 
 if __name__ == "__main__":
     rows, notes = index()
@@ -459,4 +537,5 @@ if __name__ == "__main__":
     if "test" in sys.argv:
         print("\n".join(notes))
     real = sum(r[3] == "realizable" for r in rows)
-    print("index.tsv: %d fusion systems, %d realizable, %d exotic" % (len(rows), real, len(rows) - real))
+    print("index.tsv: %d fusion systems, %d realizable, %d exotic; %d of the exotic ones are simple"
+          % (len(rows), real, len(rows) - real, sum(r[3:5] == ["exotic", "simple"] for r in rows)))

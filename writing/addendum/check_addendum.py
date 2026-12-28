@@ -30,8 +30,9 @@ E. the orders 5^8 and 7^7
    2. the three direct products, as in A.2, against the stored fusion systems;
    3. the two theorems, and the numbers of groups in the section on the computation.
 F. the folder results/ contains as many fusion systems on each group as the theorems say; the marks realizable and exotic.
-   The two tables of the introduction (summary, types of groups) and the lists at the beginning of the six sections with
-   the fusion systems are compared with results/index.tsv.
+   The three tables of the introduction (summary, types of groups, simple exotic fusion systems), the numbers in the section
+   on simple fusion systems and the lists at the beginning of the six sections with the fusion systems are compared with
+   results/index.tsv.
 G. the form of the file: one line for each row of a table, no question marks among the examples, citations
    and bibliography, references and labels, the order of the tables in addendum.pdf, and the numbers of sections and
    statements of the paper that are quoted in the README files of this repository.
@@ -676,13 +677,16 @@ def index_set(x):
 
 FACTORS = {"3^{1+2}_+": "E3", r"W=3^4\#7": "W", r"X=3^4\#8": "X", r"Y=3^4\#9": "Y", r"B=3^5\#26": "B", r"C=3^5\#51": "C", r"\mathrm{UT}_3(9)=3^6\#469": "469",
            "5^{1+2}_+": "L", r"5^4\#7": "P", r"5^5\#30": "Q", "7^{1+2}_+": "E7", r"7^4\#7": "P7"}
+factor_of = {}
 bad, seen = [], set()
 for r in body("t:factors"):
     f = FACTORS.get(plain(r[0])) or r[0].strip("$").split("\\#")[1]
     seen.add(f)
     n, x = num(r[3]), r[4]
+    factor_of[f] = [n, x, set(index_set(r[5]))]
     everything = set(range(1, n + 1))
     real = everything if x == "all" else everything - set(index_set(x[11:])) if x.startswith("all except ") else set(index_set(x))
+    factor_of[f][1] = real
     b = "E" if f == "E3" else f
     if b in FAM and (n, real, index_set(r[5])) != (FAM[b][0], FAM[b][1], collections.Counter(y for _, y in FAM[b][2])):
         bad.append(f)
@@ -1023,6 +1027,7 @@ TYPES = {
 }
 kind_of = {tuple(g.split("/")): t for t in TYPES for g in TYPES[t].split()}
 count = collections.defaultdict(lambda: [set(), 0, 0])      # (order, type) -> the groups, the number of fusion systems and of exotic ones
+simple_exotic = collections.defaultdict(set)                # (order, group) -> the numbers of the simple exotic fusion systems
 one_class = 0
 for r in index_rows:
     if r[0] != "3_10":
@@ -1031,13 +1036,20 @@ for r in index_rows:
         c[0].add(r[1])
         c[1] += 1
         c[2] += r[3] == "exotic"
-        one_class += t == "families" and r[3] == "exotic" and r[7] == "1" and r[8].endswith("(1)")
+        if r[3:5] == ["exotic", "simple"]:
+            simple_exotic[r[0], r[1]].add(int(r[2]))
+        one_class += t == "families" and r[3] == "exotic" and r[9] == "1" and r[10].endswith("(1)")
 
 
 def numbers(orders, types):
     """the number of groups, of fusion systems and of exotic ones"""
     c = [count[o, t] for o in orders for t in types if (o, t) in count]
     return [sum(len(x[0]) for x in c), sum(x[1] for x in c), sum(x[2] for x in c)]
+
+
+def simple(orders, types):
+    """the number of simple exotic fusion systems"""
+    return sum(len(v) for (o, g), v in simple_exotic.items() if o in orders and any(g in count[o, t][0] for t in types if (o, t) in count))
 
 
 ALL = [o for o, _, _ in ORDERS]
@@ -1047,23 +1059,111 @@ library["$3^9$"] = sum(num(r[2]) for r in body("t:stages")[:-1])
 good = [r[0] for r in body("t:summary")] == ["$%s$" % x for _, x, _ in ORDERS] + ["together"]
 for (o, x, thm), r in zip(ORDERS, body("t:summary")):
     g, n, e = numbers([o], KINDS)
-    good = good and [num(c) for c in r[2:6]] == [g, n, n - e, e] and r[6:] == [r"Theorem~\ref{%s}" % thm, r"Section~\ref{s:%s}" % x]
+    good = good and [num(c) for c in r[2:7]] == [g, n, n - e, e, simple([o], KINDS)] and r[7:] == [r"Theorem~\ref{%s}" % thm, r"Section~\ref{s:%s}" % x]
     good = good and (r[1] == "not known" if o == "5_8" else num(r[1]) == library["$%s$" % x])
 g, n, e = numbers(ALL, KINDS)
-report(good and [num(c) for c in body("t:summary")[-1][2:6]] == [g, n, n - e, e], "t:summary: %d groups with %d fusion systems, %d of them realizable and %d exotic" % (g, n, n - e, e))
+nsim = simple(ALL, KINDS)
+report(good and [num(c) for c in body("t:summary")[-1][2:7]] == [g, n, n - e, e, nsim], "t:summary: %d groups with %d fusion systems, %d of them realizable and %d exotic; %d of these are simple" % (g, n, n - e, e, nsim))
 
 LABELS = ["maximal class", r"the two families of Section~\ref{s:families}", r"fibre products $\hat T\times_{C_3}\hat T$", r"$(5\wr5)\times5$, $(5\wr5)\times5^2$, $(9\wr3)\times9$",
-          "others of Lie type in characteristic $p$", "direct products of non-abelian groups", "all"]
+          "others of Lie type", "direct products", "all"]
 good = [r[0] for r in body("t:types")] == LABELS
 entry = lambda v: "$-$" if v[0] == 0 else "$%d$ ($%d$)" % (v[1], v[2])
 for r, ks in zip(body("t:types"), [[k] for k in KINDS] + [KINDS]):
-    good = good and r[1:] == ["$%d$" % numbers(ALL, ks)[0]] + [entry(numbers([o], ks)) for o in ALL] + [entry(numbers(ALL, ks))]
+    good = good and r[1:] == ["$%d$" % numbers(ALL, ks)[0]] + [entry(numbers([o], ks)) for o in ALL] + [entry(numbers(ALL, ks)), "$%d$" % simple(ALL, ks)]
 report(good, "t:types: the numbers of fusion systems by the type of the group")
+
+# ---------------- the simple exotic fusion systems
+NAMED = {r"$S(\omega^2,1,-1)$": ("3^9.Sabc", ["S_w2_1_w4"]), "the other $20$ groups $S(a,1,c)$": ("3^9.Sabc", sorted(g for o, g in simple_exotic if o == "3_9" and g.startswith("S_") and g != "S_w2_1_w4")),
+         r"$\mathcal M_0,\dots,\mathcal M_4$ and $(\mathcal M')$": ("5^7.1297", ["1297", "1321", "1360", "1363", "1374", "1384"]), r"$(5\wr5)\times5$": ("5^7.23224", ["23224"]),
+         "$S_0(25)$": ("5^8.Sb", ["S_0"]), "$S_1(25)$": ("5^8.Sb", ["S_1"]), r"$S_\omega(25)$": ("5^8.Sb", ["S_w"]), "$B(5,8;0,0,0,0)$": ("5^8.B0000", ["7.1287.10020"]),
+         "$B(5,8;0,1,0,0)$": ("5^8.B0100", ["7.1287.10120"]), r"$(5\wr5)\times5^2$": ("5^8.Alt35", ["C5wrC5_x_C5_x_C5"])}      # the section, and the names of the groups in results/
+cited = lambda x: set(re.findall(r"\\cite\{([^}]*)\}", re.sub(r"\\blue\{(?:[^{}]|\{[^{}]*\})*\}", "", x)))
+citations = {}                                              # (order, group) -> the papers cited for it in the theorems, without the suggestions in blue
+for o, _, thm in ORDERS:
+    i = s.index(r"\label{%s}" % thm)
+    for r in [cells(x) for x in s[i:s.index(r"\end{tabular}", i)].split("\n") if x.startswith("$") and x.count("&") == 7]:
+        name = r[0] if r[0] != "$-$" else r"$S(\omega^2,1,-1)$" if r[7].startswith("one group: ") else "the other $20$ groups $S(a,1,c)$" if r[6].startswith("$S(a,1,c)$") else r[6]
+        citations[o, name.strip("$").replace(" ", "")] = cited(r[7])
+lines_of, o, bad = [], None, [] if len(citations) == numbers(ALL, KINDS)[0] - 21 + 2 else ["citations"]      # the 21 groups S(a,1,c) are in two rows
+for r in body("t:simpleexotic"):
+    if r[1] == "":                                          # the list of the row before goes on
+        lines_of[-1][2] += r[2]
+    else:
+        o = r[0].strip("$").replace("^", "_") or o
+        lines_of.append([o] + r[1:])
+got, new = {}, {o: sum(num(x[3]) for x in lines_of if x[0] == o and x[5] == r"\textit{new}") for o in ALL}      # new: the numbers of the new ones
+for o, g, x, n, sec, papers in lines_of:
+    g, star = g.replace("^*", ""), "^*" in g
+    m = re.match(r"\$\\sg\((\d)\^(\d),(\d+|i)\)\$(?:, \$i\\in\\\{([\d,]*)\\\}\$)?", g)
+    if m:
+        gs = [m.group(3)] if m.group(3) != "i" else m.group(4).split(",")
+        if "%s_%s" % m.group(1, 2) != o or sec not in [f % tuple(r"\ref{%s.%s}" % (o.replace("_", "^"), i) for i in (gs[0], gs[-1])) for f in ("%s--%s", "%s, %s")] + [r"\ref{%s.%s}" % (o.replace("_", "^"), i) for i in gs[:1] if len(gs) == 1]:
+            bad.append(g)
+    else:
+        label, gs = NAMED[re.sub(r", type.*", "", g)]
+        if sec != r"\ref{%s}" % label:
+            bad.append(g)
+    if x == "1 on each":
+        js = {1}
+    else:
+        js = {j for y in x.split(",") for a, _, b in [y.strip().partition("--")] for j in range(int(a), int(b or a) + 1)}
+    if num(n) != len(js) * len(gs) or star != all(kind_of.get((o, i)) == "maximal class" for i in gs):
+        bad.append(g)
+    want = [citations[o, i] for i in gs + [re.sub(r", type.*", "", g).strip("$").replace(" ", "")] if (o, i) in citations]
+    if not want or cited(papers) != set().union(*want) or (papers == r"\textit{new}") != (not any(want)):
+        bad.append(g + " " + papers)
+    got.update({(o, i): js for i in gs})
+report(not bad and got == dict(simple_exotic) and nsim == sum(map(len, got.values())) and "The $%d$ simple exotic fusion systems." % nsim in s,
+       "t:simpleexotic: the %d simple exotic fusion systems on %d groups %s" % (nsim, len(got), bad or sorted(set(got) ^ set(simple_exotic)) or ""))
+six = [r for r in index_rows if r[0] != "3_10"]
+exotic = [r for r in six if r[3] == "exotic"]
+product = lambda r: r[1] in count[r[0], "product"][0]
+full = [r for r in exotic if r[7] == "=" and r[4] != "simple"]
+other = [r for r in exotic if not product(r)]
+real = [r for r in six if r[3:5] == ["realizable", "simple"]]
+need = ["Exactly $%d$ of the $%d$ exotic fusion systems are simple." % (nsim, len(exotic)), "The other $%d$ exotic fusion systems come from smaller ones: $%d$ of them are direct products" % (len(exotic) - nsim, len(full)),
+        "the $%d$ fusion systems on $S_\\omega(25)$ and on $%d$ of the groups $S(a,1,c)$ are new. All but one of them have a single class of essential subgroups" % (sum(new.values()), new["3_9"]),
+        "the remaining $%d$ have a proper normal subsystem" % (len(exotic) - nsim - len(full)), "against " + ", ".join("$%d$" % simple([o], KINDS) for o in ALL[:-1]) + " and $%d$ here" % simple(ALL[-1:], KINDS),
+        "The $%d$ fusion systems in Table~\\ref{t:simpleexotic} are the reduced" % nsim, "Exactly $%d$ of the $%d$ exotic fusion systems in Sections" % (nsim, len(exotic)), "Exactly $%d$ of the others satisfy" % len(full),
+        "for the $%d$ exotic fusion systems of this kind. For $%d$ of them" % (len(other), nsim), "For the other $%d$ fusion systems $H_0" % (len(other) - nsim), "Exactly $%d$ of the $%d$ realizable fusion systems are simple" % (len(real), len(six) - len(exotic)),
+        "For the six orders this gives " + ", ".join("$%d$" % sum(r[0] == o for r in full) for o in ALL[:-1]) + " and $%d$, together $%d$" % (sum(r[0] == ALL[-1] for r in full), len(full))]
+miss = [x for x in need if x not in s]
+if [sum(r[4] == "simple" and r[9] != "1" for r in exotic if (r[0], r[1]) == ("5_8", "S_w") or r[0] == "3_9" and r[1].startswith("S_") and r[1] != "S_w2_1_w4")] != [1]:
+    miss.append("All but one")
+x = "this holds for %d of the exotic and %d of the realizable fusion systems" % tuple(sum(r[3:5] == [y, "simple"] for r in index_rows) for y in ("exotic", "realizable"))
+if x not in open(os.path.join(root, "results", "README.md")).read():
+    miss.append(x)
+report(not miss and all(map(product, full)) and not any(product(r) for r in exotic if r[4] == "simple"), "the numbers of simple fusion systems in the text %s" % (miss or ""))
+# the same number from the table of the factors: the simple fusion systems on the factors are those without a subsystem of index 2 or 3
+simple_factor = {f: set(range(1, n + 1)) - sub - {"E7": {7}, "P7": {5}}.get(f, set()) for f, (n, _, sub) in factor_of.items()}
+LETTER = {"E": "E3", "L": "L", "W": "W", "X": "X", "Y": "Y", "B": "B", "C": "C"}
+bad, pairs = [], collections.defaultdict(set)
+for r in exotic:
+    if product(r):
+        a, b, direct = results_index.constituents(r[5])
+        key = [("E7" if r[0][0] == "7" and x[0] == "E" else LETTER[x[0]], int(x[2:])) if x[0] != "F" else ({"5^4,7": "P", "5^5,30": "Q", "7^4,7": "P7"}.get(x[2:x.rindex(",")]) or x.split(",")[1], int(x[x.rindex(",") + 1:-1])) for x in (a, b)]
+        if (r[7] == "=") != (direct and all(j in simple_factor[f] for f, j in key)):
+            bad.append((r[0], r[1], r[2]))
+        pairs[r[0], r[1]].add((key[0][0], key[1][0]))
+total = 0
+for (o, g), v in pairs.items():
+    (a, b), = v
+    n, m = [[len(simple_factor[f]), len(simple_factor[f] & factor_of[f][1])] for f in (a, b)]
+    k = n[0] * m[0] - n[1] * m[1] if a != b else (n[0] * (n[0] + 1) - n[1] * (n[1] + 1)) // 2
+    total += k
+    if k != sum(r[:2] == [o, g] for r in full):
+        bad.append((o, g, k))
+report(not bad and total == len(full), "the direct products with O^{p'}(F) = F are those of simple fusion systems on the factors: %d exotic ones %s" % (total, bad[:3] or ""))
+with open(os.path.join(root, "results", "build", "normal.txt")) as f:
+    h0 = {tuple(w[0].split("/")) + (w[1],): (w[3], w[4]) for w in (l.split() for l in f if l[0] != "#")}
+report(all(h0[tuple(r[:3])][0] == h0[tuple(r[:3])][1] for r in other), "for the exotic fusion systems which are not on direct products, O^{p'}(F) is the subsystem F_0 of the proof")
 v = {k: numbers(ALL, [k]) for k in KINDS}
 need = ["The $%d$ groups of maximal class support $%d$ exotic fusion systems" % (v["maximal class"][0], v["maximal class"][2]), "On $%d$ of the groups" % v["families"][0],
         "there are $%d$ exotic fusion systems. In $%d$ of them the essential subgroups form a single $S$-conjugacy class" % (v["families"][2], one_class),
         "Of the $%d$ fusion systems on them $%d$ are exotic" % (v["fibre"][1], v["fibre"][2])]
 miss = [x for x in need if x not in s]
+g, n, e = numbers(ALL, KINDS)
 report(not miss and v["Lie"][2] == 0 and all(0.79 < v["product"][k] / [g, n, e][k] < 0.83 for k in (1, 2)), "the numbers in the introduction %s" % (miss or ""))
 
 LISTS = {"3_8": [["maximal class"], ["families"], ["product"]], "3_9": [["maximal class"], ["Lie", "wreath"], ["fibre"], ["families"], ["product"]], "5_7": [["maximal class"], ["wreath"], ["product"]],
@@ -1114,13 +1214,15 @@ try:
     out = subprocess.run(["pdftotext", "-layout", pdf, "-"], capture_output=True, text=True, check=True).stdout
     n = [int(x) for x in re.findall(r"^\s*Table (\d+)\. (?:Saturated|Summary|The |Groups )", out, re.M | re.I)]
     ncap = doc.count(r"\caption{")
+    report(re.search(r"^\s*Table 3\. The %d simple exotic fusion systems" % nsim, out.split("\f")[2], re.M | re.I) is not None, "Table 3, on page 3, is the table of the simple exotic fusion systems")
     report(n == list(range(1, ncap + 1)), "the %d numbered tables of the PDF are printed in order %s" % (len(n), "" if n == list(range(1, ncap + 1)) else n))
 except (OSError, subprocess.CalledProcessError):
     print("skipped  order of the tables in the PDF (no pdftotext or no PDF)")
 
 # ---------------- the numbers of sections and statements that are quoted in other files ({label} stands for the number)
 QUOTED = {
-    "results/README.md": ["as in Section {s:notation} of the paper", "(Section {s:constructions} of the paper)", "see Section {7^6.262} of the paper", "(Section {3^9.products} of the\npaper)"],
+    "README.md": ["listed in Table 3 on page 3 of the"],
+    "results/README.md": ["Section {s:simple} of the paper.", "as in Section {s:notation} of the paper", "(Section {s:constructions} of the paper)", "see Section {7^6.262} of the paper", "(Section {3^9.products} of the\npaper)"],
     "computations/README.md": ["described in Section {s:computation} of the paper"],
     "computations/order58/README.md": ["Sections {s:5^8}, {s:real58}, {s:criteria} and {s:order58} of the [paper]"],
     "computations/order77/README.md": ["Sections {s:7^7}, {s:real77}, {s:criteria} and {s:order77} of the [paper]", "The results are now Section {s:7^7} of the paper"],
@@ -1128,7 +1230,7 @@ QUOTED = {
     "writing/README.md": ["goes to Section {s:groupstables}, next to"],
     "writing/in_progress/README.md": ["Sections {s:5^8} and {s:7^7} of the paper"],
     "writing/addendum/README.md": [
-        "a summary in Section {s:intro}, the groups in Section {s:groupstables}, and the tables of the fusion systems in Sections {s:3^8} to {s:7^7}", "| {s:intro} | the summary", "| {s:groupstables} | the 93 groups",
+        "a summary in Section {s:intro} (Table 3 lists the 191 simple exotic ones), the groups in Section {s:groupstables}, and the tables of the fusion systems in Sections {s:3^8} to {s:7^7}", "| {s:intro} | the summary", "| {s:groupstables} | the 93 groups",
         "| {s:prelim} | how to read the tables", "| {s:3^8}, {s:3^9} | the tables", "| {s:5^7}, {s:5^8} | the same", "| {s:7^6}, {s:7^7} | the same", "| {s:families} | the two infinite families", "| {s:proofs} | the proofs that",
         "in Sections {s:3^8} to {s:7^7} are realizable", "| {s:computation} | the computation", "the tables of Section {s:computation},", "The formulas of Section {s:families} are", "Sections {s:proofs} and {s:computation} leave out",
         "direct factor (Section {s:three})", "(end of Section {s:order39})", "3-class 2 (Theorem {t:pc2})", "SmallGroup(3^6,122) (Section {s:122})", "d(S) = 4, 5 (Section {s:zmovers})",
@@ -1145,14 +1247,20 @@ for f, phrases in QUOTED.items():
 report(not bad, "the numbers of sections and statements quoted in %d README files %s" % (len(QUOTED), bad or ""))
 front = open(os.path.join(root, "README.md")).read()
 space = lambda k: "{:,}".format(k).replace(",", " ")
-want = ["| %s | %s | %s | %s | %s | **%s** |" % (x, "not known" if o == "5_8" else space(library["$%s$" % x]), numbers([o], KINDS)[0], space(numbers([o], KINDS)[1]), space(numbers([o], KINDS)[1] - numbers([o], KINDS)[2]),
-                                                 space(numbers([o], KINDS)[2])) for o, x, _ in ORDERS]
+want = ["| %s | %s | %s | %s | %s | **%s** | **%d** |" % (x, "not known" if o == "5_8" else space(library["$%s$" % x]), numbers([o], KINDS)[0], space(numbers([o], KINDS)[1]), space(numbers([o], KINDS)[1] - numbers([o], KINDS)[2]),
+                                                 space(numbers([o], KINDS)[2]), simple([o], KINDS)) for o, x, _ in ORDERS]
 for k, name in (("product", "direct products of smaller"), ("maximal class", "maximal class"), ("families", "members of the two"), ("fibre", "five fibre products"), ("wreath", "Sylow subgroups of Alt(30)"), ("Lie", "Sylow p-subgroups of six")):
     g, n, e = numbers(ALL, [k])
-    want.append(r"\| %s[^|]*\| %d \| %s \| %s \|" % (re.escape(name), g, space(n), "0" if e == 0 else r"\*\*%s\*\*" % space(e)))
+    bold = lambda k: "0" if k == 0 else r"\*\*%s\*\*" % space(k)
+    want.append(r"\| %s[^|]*\| %d \| %s \| %s \| %s \|" % (re.escape(name), g, space(n), bold(e), bold(simple(ALL, [k]))))
 g, n, e = numbers(ALL, KINDS)
-want.append("| together | %d | %s | **%s** |" % (g, space(n), space(e)))
-bad = [x for x in want if x not in front and not re.search(x, front)]
+want.append("| together | %d | %s | **%s** | **%d** |" % (g, space(n), space(e), nsim))
+want.append("Only %d of the %s exotic fusion systems are simple." % (nsim, space(e)))
+want.append("As far as we know, %d of them are new: one on each of %d groups of order 3^9, and two on a group of order 5^8." % (sum(new.values()), new["3_9"]))
+want.append("All but one of the %d new simple fusion systems belong to two infinite families" % sum(new.values()))
+want.append("Of the other exotic fusion systems, %d are direct products of two smaller simple fusion systems" % len(full))
+want.append("the remaining %s have a proper normal subsystem" % space(len(exotic) - nsim - len(full)))
+bad = [x for x in want if x not in " ".join(front.split()) and not re.search(x, front)]
 report(not bad, "the two tables on the front page of the repository %s" % (bad or ""))
 
 t = "\n".join(l for l in doc.split("\n") if not l.startswith("%"))

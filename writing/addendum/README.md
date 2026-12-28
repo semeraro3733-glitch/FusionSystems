@@ -3,7 +3,7 @@
 [`addendum.pdf`](addendum.pdf): *Saturated fusion systems on groups of order 3^8, 3^9, 5^7, 5^8, 7^6 and 7^7: an addendum to "Algorithms for fusion systems with
 applications to p-groups of small order"*.  It contains all complete results of this repository.
 
-The results come first: whoever wants to know which fusion systems there are finds a summary in Section 1, the groups in Section 2, and the tables of the fusion systems in Sections 4 to 9.
+The results come first: whoever wants to know which fusion systems there are finds a summary in Section 1 (Table 3 lists the 191 simple exotic ones), the groups in Section 2, and the tables of the fusion systems in Sections 4 to 9.
 
 | section | |
 |---|---|
@@ -16,7 +16,7 @@ The results come first: whoever wants to know which fusion systems there are fin
 | 8, 9 | the same for the orders 7^6 and 7^7 |
 | **Part 2** | **Proofs and computations** |
 | 10 | the two infinite families of exotic fusion systems |
-| 11 | the proofs that the fusion systems in Sections 4 to 9 are realizable or exotic, as stated in the tables |
+| 11 | the proofs that the fusion systems in Sections 4 to 9 are realizable or exotic, as stated in the tables, and the determination of the simple ones |
 | 12 | the computation: the three stages, the reductions for the orders 3^9, 5^8 and 7^7, checks |
 
 The paper is one self-contained file, `addendum.tex`, with all tables and the bibliography:
