@@ -2,7 +2,7 @@
 ##
 ##  make_results.g   Writes the files results/<order>/<group>.g from the systems stored by the computations (../../computations).
 ##  usage (in this directory):  gap -q -b -o 4g -l ";../../gap" -c 'WHICH := "5_7";' make_results.g < /dev/null
-##  WHICH:  "3_8", "3_9", "3_10", "5_7", "5_8", "7_6", "7_7"  (for "5_8" and "7_7" with the absolute path of the directory gap after -l)
+##  WHICH:  "3_3", ..., "3_10", "5_3", ..., "5_8", "7_3", ..., "7_7"  (for "5_8" and "7_7" with the absolute path of the directory gap after -l)
 ##  ONLY := [ "17595" ] (optional): only the files for these groups.
 ##  Every file is written from the group S used in the computation: the code of S and, for every system, the images of the generators.  For every
 ##  file it is checked that the group given by the code has the same relations as S with respect to the same generators.
@@ -17,7 +17,23 @@ MR_Rel := function( S ) local pc, ex, n; pc := Pcgs( S ); n := Length( pc ); ex 
 MR_Vec := function( v ) return Filtered( String( v ), c -> c <> ' ' and c <> '\n' ); end;;
 # If the paper has a table for a group, the systems get the numbers in this table.  The number of the system in the computation, for the rows 1, 2, 3, ...:
 MR_Order := [ [ "3_8/2221", [ 1, 2, 3, 4, 5, 7, 6 ] ], [ "3_8/704148", [ 1, 4, 2, 3, 5 ] ], [ "3_9/17595", [ 1, 2, 6, 5, 4, 3, 7 ] ],
-  [ "3_8/704128", [ 1, 4, 2, 3, 5, 6, 7, 11, 12, 8, 9, 10, 17, 21, 22, 13, 18, 19, 20, 14, 15, 16, 23, 24, 25 ] ] ];;
+  [ "3_8/704128", [ 1, 4, 2, 3, 5, 6, 7, 11, 12, 8, 9, 10, 17, 21, 22, 13, 18, 19, 20, 14, 15, 16, 23, 24, 25 ] ],
+  # the smaller orders: the numbers are those of the tables of [PS21]; the table for 3_6/100 calls the two subgroups V_0 and V_2 of the paper V_1 and V_2
+  [ "3_4/9", [ 1, 2, 3, 4, 5, 7, 6 ] ],
+  [ "5_4/7", [ 1, 2, 3, 4, 5, 6, 7, 9, 8, 10, 11, 14, 12, 13, 17, 15, 16, 18, 20, 19, 21, 22, 23, 28, 26, 24, 25, 27, 30, 29 ] ],
+  [ "7_4/7", [ 1, 2, 5, 3, 4, 6, 7, 8 ] ],
+  [ "3_5/26", [ 1, 2, 5, 6, 4, 3, 7 ] ],
+  [ "3_5/51", [ 1, 5, 2, 3, 4, 7, 6, 9, 8 ] ],
+  [ "5_5/30", [ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 20, 17, 15, 21, 16, 22, 18, 19, 30, 29, 26, 23, 24, 25, 31, 27, 28, 57, 38, 37, 34, 32, 33, 39, 35, 36, 46, 45, 42, 40, 41, 47, 43, 44, 55, 54, 51, 48, 49, 50, 56, 52, 53, 58 ] ],
+  [ "7_5/32", [ 1, 2, 4, 3, 5, 9, 8, 7, 6, 10 ] ],
+  [ "3_6/95", [ 1, 2, 3, 4, 5, 7, 6 ] ],
+  [ "3_6/307", [ 1, 5, 6, 7, 2, 3, 4, 9, 10, 8 ] ],
+  [ "3_6/321", [ 1, 5, 6, 2, 3, 4, 10, 9, 8, 7, 11, 13, 12 ] ],
+  [ "3_6/479", [ 2, 1, 3, 4 ] ],
+  [ "5_6/631", [ 8, 7, 9, 1, 5, 6, 4, 3, 2, 16, 17, 21, 22, 20, 19, 18, 23, 10, 14, 15, 13, 12, 11, 30, 31, 35, 36, 34, 33, 32, 24, 28, 29, 27, 26, 25, 37 ] ],
+  [ "5_6/643", [ 1, 2, 3, 5, 4 ] ],
+  [ "3_7/386", [ 1, 2, 6, 5, 4, 3, 7 ] ],
+  [ "3_7/2007", [ 1, 3, 2 ] ] ];;
 # In the computations the maps stored for an essential subgroup E need not generate the whole group Aut_F(E) (the rest comes from restrictions of maps of larger subgroups), and maps may be stored for a subgroup
 # that is not essential (see ../../computations/order38/scripts/stage2.g).  This happens for the following systems (../check.g finds them); their records are replaced by generators of the full groups Aut_F(E), E essential.
 MR_Full := [ [ "3_8/528387", [ 12, 38, 39 ] ], [ "3_9/4034084638", [ 54, 56, 57, 58, 71, 72 ] ] ];;
@@ -49,6 +65,10 @@ MR_Set := function( l ) return Concatenation( "{", JoinStringsWithSeparator( l, 
 if WHICH = "3_8" then D := Concatenation( C, "order38/data/systems" ); for i in MR_Ids( D ) do MR_Write( WHICH, i, Concatenation( "SmallGroup(6561,", i, ")" ), SmallGroup( 6561, Int( i ) ), MR_Load( Concatenation( D, "/", i, ".g" ), Concatenation( "FS38_SYSTEMS_", i ) ) ); od;
 elif WHICH = "5_7" then D := Concatenation( C, "order57/data/systems" ); for i in MR_Ids( D ) do MR_Write( WHICH, i, Concatenation( "SmallGroup(78125,", i, ")" ), SmallGroup( 5^7, Int( i ) ), MR_Load( Concatenation( D, "/", i, ".g" ), Concatenation( "FS76_SYSTEMS_", i ) ) ); od;
 elif WHICH = "7_6" then D := Concatenation( C, "order76/data/systems" ); for i in MR_Ids( D ) do MR_Write( WHICH, i, Concatenation( "SmallGroup(117649,", i, ")" ), SmallGroup( 7^6, Int( i ) ), MR_Load( Concatenation( D, "/", i, ".g" ), Concatenation( "FS76_SYSTEMS_", i ) ) ); od;
+elif WHICH in [ "3_3", "3_4", "3_5", "3_6", "3_7", "5_3", "5_4", "5_5", "5_6", "7_3", "7_4", "7_5" ] then p := Int( WHICH{[ 1 ]} );; n := Int( WHICH{[ 3 ]} );;
+  D := Concatenation( C, rec( 3 := "small_orders/data/", 5 := "order57/validation/", 7 := "order76/validation/" ).( p ), WHICH );; if p > 3 then D := Concatenation( D, "/data/systems" ); fi;
+  for i in MR_Ids( D ) do if p = 3 then T := "FS39_SYSTEMS"; else T := Concatenation( "FS76_SYSTEMS_", i ); fi;
+    MR_Write( WHICH, i, Concatenation( "SmallGroup(", String( p^n ), ",", i, ")" ), SmallGroup( p^n, Int( i ) ), MR_Load( Concatenation( D, "/", i, ".g" ), T ) ); od;
 elif WHICH = "3_9" then
   for x in ReadAsFunction( Concatenation( R, "build/groups39.g" ) )() do
     MR_Write( WHICH, x[1], x[2], PcGroupCode( x[4], 3^9 ), MR_Load( Concatenation( C, "order39/data/systems/", x[3], ".g" ), "FS39_SYSTEMS" ) ); od;

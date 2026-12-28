@@ -15,7 +15,9 @@ fusion systems.  It uses for a group S
     of S-classes and the order of Out_F(E).  The file sides.txt, written by sides.g, contains for each stored fusion system the classes that belong
     to the same factor, the type and the index k of the construction, and the orders of Out_{F_i}(S_i).  For every set of these
     invariants there must be as many stored fusion systems as constructions.  A fusion system is realizable if and only if F_1 and F_2 are.
-    Twelve fusion systems are not built from the factors; they are compared with their tables in the paper.
+    Twelve fusion systems are not built from the factors; they are compared with their tables in the paper;
+  * for the smaller orders (small.py) the last columns of the tables of [PS21] in small.tsv.  If S is one of the factors above, the fusion system j on S must
+    have the invariants of the fusion system j in the list for this factor, and the same mark `realizable' or `exotic'.
 
 The columns `simple' and O^{p'}(F) are taken from normal.txt, which was computed with normal.g.  On the direct products they are compared
 with the constituents: F is not simple, except for some of the twelve fusion systems, and O^{p'}(F) = O^{p'}(F_1) x O^{p'}(F_2).  This rule
@@ -30,11 +32,12 @@ import sys
 here = os.path.dirname(os.path.abspath(__file__))
 if here not in sys.path:
     sys.path.insert(0, here)
+import small  # noqa: E402
 from paper import NUMBER  # noqa: E402
 
 root = os.path.join(here, "..", "..")
 tex = open(os.path.join(root, "writing", "addendum", "addendum.tex")).read()
-ORDERS = ("3_8", "3_9", "3_10", "5_7", "5_8", "7_6", "7_7")
+ORDERS = ("3_3", "3_4", "3_5", "3_6", "3_7", "3_8", "3_9", "3_10", "5_3", "5_4", "5_5", "5_6", "5_7", "5_8", "7_3", "7_4", "7_5", "7_6", "7_7")
 
 # ============================================================ the stored fusion systems
 
@@ -256,6 +259,7 @@ PRODUCTS = {
     ("3_9", "355816152"): ("E", "F(3^6,100,%d)", 0), ("3_9", "4033258097"): ("E", "F(3^6,149,%d)", 0), ("3_9", "5937814051"): ("E", "F(3^6,479,%d)", 0),
     ("3_9", "4034084638"): ("C", "W", 6), ("3_9", "4034084640"): ("C", "X", 0), ("3_9", "4034084642"): ("C", "Y", 0),
     ("5_7", "32953"): ("L", "F(5^4,7,%d)", 0), ("7_6", "262"): ("E7", "E7", 0),
+    ("3_6", "453"): ("E", "E", 0), ("3_7", "8705"): ("E", "W", 0), ("3_7", "8707"): ("E", "X", 0), ("3_7", "8709"): ("E", "Y", 0), ("5_6", "240"): ("L", "L", 0),
 }
 WREATH = {1: ("2",), 2: ("4", "2x2"), 3: ("6", "Sym(3)"), 6: ("Dih(12)",)}         # the groups X of the fusion systems (F_1 wr 2)_X of index k
 GROUPS = {"C2": "2", "C4": "4", "C2xC2": "2x2", "C6": "6", "S3": "Sym(3)", "D12": "Dih(12)"}      # their names in sides.txt
@@ -381,6 +385,20 @@ def extra(key):
     return res
 
 
+def small_order(o, g):
+    """for each fusion system on a group in small.tsv: realizable, name, finite groups"""
+    cells, D = small.finite_groups()[o + "/" + g], [invariants(d) for d in stored(o, g)]
+    assert len(cells) == len(D), (o, g)
+    real = [c != "-" and not c.startswith("F_DRV") for c in cells]
+    f = small.FACTORS.get(o + "/" + g)
+    if f in FACTOR:                                 # the list of the fusion systems on this factor
+        n, z, systems, r, _ = FACTOR[f]
+        assert [(out, sorted(ess)) for out, ess in D] == [(out, sorted(ess)) for out, ess in systems] and {j for j, x in enumerate(real, 1) if x} == set(r), (o, g)
+    elif f:
+        assert {j for j, x in enumerate(real, 1) if x} == REAL58[f[:f.rindex(",")]], (o, g)
+    return real, ["" if x or c == "-" else c for x, c in zip(real, cells)], [c if x else "" for x, c in zip(real, cells)]
+
+
 REAL58 = {"L": {1, 2, 3}, "E": set(range(1, 14)) - {8, 10, 13}, "F(5^4,7": {1, 11, 21, 22, 23, 26}, "F(5^5,30": {12, 20, 53}, "F(7^4,7": {3, 6}}
 
 
@@ -397,7 +415,9 @@ def theorem_counts():
     """(order, group) -> number of fusion systems, number of exotic ones"""
     sys.path.insert(0, here)
     from make_readmes import TEXT, theorem_groups
-    return {(o, g): (k, e) for o in TEXT for g, k, e in theorem_groups(o)}
+    counts = {(o, g): (k, e) for o in TEXT for g, k, e in theorem_groups(o)}
+    counts.update({(o, g): (k, e) for o in small.GROUPS for g, _, k, e, _ in small.GROUPS[o]})
+    return counts
 
 
 def index():
@@ -433,6 +453,8 @@ def index():
                 for j, t in extra(key) if key in EXTRA else ():
                     assert not names[j - 1], (key, j)
                     groups[j - 1] = t
+            elif o in small.GROUPS:
+                (real, names, groups), how = small_order(o, g), "the tables of [PS21]" if o[2] > "3" else "the tables of [RV04]"
             elif key == ("7_7", "2393"):
                 names = [d[:d.index(": |Out_F(S)|")] for d in D]
                 real, how = [n.startswith("A7 on W_1/W_5, ") and n.endswith("{V_0}") for n in names], "Section " + NUMBER["7^7.2393"]
@@ -480,7 +502,7 @@ def normal(rows):
                 g, j, out, h0, sub, _, simple, o = l.split()
                 data[g, j] = (out, sub, simple, o, h0)
     names = {(r[0] + "/" + r[1], r[4]): r[2] for r in rows if " x " in r[4] or " wr " in r[4]}
-    name = {(r[0] + "/" + r[1], r[2]): r[4] for r in rows}
+    label = {(r[0] + "/" + r[1], r[2]): r[4] for r in rows}
     prime = {}                                      # (p, constituent F_i) -> the constituent O^{p'}(F_i), or "-": from factors.txt, and from the direct products in normal.txt
     with open(os.path.join(here, "factors.txt")) as f:
         for l in f:
@@ -488,10 +510,14 @@ def normal(rows):
                 group, x, y = l.split()
                 prime[group[0], x] = y
     for (g, j), (_, _, _, o, _) in data.items():
-        nm = name[g, j]
+        nm, f = label[g, j], small.FACTORS.get(g)
+        if f and o != "?":                          # S is one of the factors
+            x = name(f, int(j))
+            y = x if o == "=" else "-" if o == "-" else name(f, int(o))
+            assert prime.setdefault((g[0], x), y) == y, (g, j, x, y)
         if (" x " in nm or " wr " in nm) and o not in "?-":
             a, b, direct = constituents(nm)
-            c, d, _ = constituents(name[g, o]) if o != "=" else (a, b, 0)
+            c, d, _ = constituents(label[g, o]) if o != "=" else (a, b, 0)
             for x, y in {(a, c), (b, d)} if family(a) != family(b) else ():
                 assert prime.setdefault((g[0], x), y) == y, (g, j, x, y)
     res = []

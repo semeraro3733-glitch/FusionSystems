@@ -17,22 +17,30 @@ For all q = p^a > p, p odd:
 
 * **Family I**, for every odd p: groups T(Y;b,e,c) of order q^(p+1)|Y| and class p, with b, e, c in GF(q) and an additive subgroup Y of GF(q)
   which contains the image of beta(r) = b r^(1/p^2) - e r^(1/p).  Here E = q^2 x Y.
-* **Family II**, for p >= 5: groups S_b(q) of order q^(p-1) and class p-2, with E = q^2.
+* **Family II**, for p >= 5: groups S_b^m(q) of order q^(m+1) and class m, for 3 <= m <= p-1, with E = q^2, where b = 0 if m = p-1 or m < p/2.
+  S_b(q) means S_b^(p-2)(q), of order q^(p-1).
 * **Theorem A.** For every p'-group Theta of automorphisms of S which contains the torus Lambda (cyclic of order q-1) and normalizes Lambda and E
   there is a saturated system F_Theta with Out_F(S) = Theta and one class of essential subgroups, the class of E.  O_p(F_Theta) = 1,
   O^{p'}(F_Theta) = F_Lambda, and F_Theta is simple if and only if Theta = Lambda and Y is the image of beta.
 * **Theorem B.** All of these systems are exotic.  There are two proofs: a short one with van Beek's criterion (which uses a theorem of Flores and Foote),
   and one with the classification of finite simple groups that also covers the systems with two classes of essential subgroups for q = 25.
+* **Theorem C.** The two families are complete: let F be a saturated fusion system on S <> 1 with O_p(F) = 1, and suppose that every essential subgroup E is abelian
+  and not normal in S, and |N_S(E)/E| > p.  Then F is one of the systems F_Theta, or one of seven exotic fusion systems with two classes of essential subgroups
+  on the groups S_1(25) and S_w(25) of order 5^8.
 * **Isomorphism theorem.** The isomorphism problem for the groups.  For fixed q there are more than (p-2)/(p-1) * q^2/a pairwise non-isomorphic groups of order
   q^(p+2) with a simple exotic system F_Lambda.
-* **Theorem C.** The complete lists for q = 9 (order 3^10) and q = 25 (order 5^8), by computer; see below.
+* **Theorem D.** The complete lists for q = 9 (order 3^10) and q = 25 (order 5^8), by computer; see below.
 
-Known parts of the families: Y = 0 (the preprint "Twisted polynomial p-groups and a family of simple exotic fusion systems"); S_0(q) (Grazian, Parker,
+Known parts of the families: Y = 0 (the preprint "Twisted polynomial p-groups and a family of simple exotic fusion systems"); S_0^m(q) (Clelland and Parker; Grazian, Parker,
 Semeraro, van Beek, arXiv:2502.20873); the case q = p of S_b (Parker and Stroth, arXiv:1409.5102); the group S(w^2,1,-1) of order 3^9 and the group S_1(25)
 of order 5^8 (van Beek, arXiv:2201.01790, Theorems D and E: subgroups of the Sylow subgroups of the Thompson group and of the Monster).  The other systems
 are new as far as we know.  Open: whether there is an overlap with work in preparation by van Beek and Gautam on q-pearls (Y = 0 is the case of a q-pearl).
 
-`python3 -I general/check_two_families.py` checks the formulas and numbers of that section (about 30 seconds, no other program is needed).
+Two programs check formulas and numbers of that section (no other program is needed): `python3 -I general/check_two_families.py` (about 30 seconds; for family II only
+the groups S_b(q)), and `python3 -I general/check_completeness.py` (a few seconds: the lemma on weights in the proof of Theorem C, the groups S_b^m(q) for all m, and a step for q = 9).
+`general/completeness.g` compares Theorem C with all fusion systems in `../../results`: 133 of them satisfy its assumptions, 126 on the groups of the two families with
+one class of essential subgroups and the seven others (`completeness.out`).  `general/moved.g` belongs to a remark after a lemma in the proof of Theorem C: which of the
+groups have automorphisms that move the essential subgroups (`moved.out`).
 
 ## The computations
 
@@ -105,8 +113,8 @@ None of the 54 groups is the group S_Lambda(9) of arXiv:2502.20873, which has or
 ## Files
 
 * `general/`: Lie rings and presentations of the groups for general q, with checks of the orders, the exponents, C_S(E) = E, N_S(E) and the torus of order q-1
-  for S_b with q = 7, 25, 49, 121, 125, 343 (`family2.out`) and for T with q = 3, 5, 7, 9, 25, 27, 49 (`family1.out`);
-  `check_two_families.py`: the check of the formulas and numbers of the section in the addendum;
+  for S_b^m(q) with q = 7, 25, 49, 121, 125, 343 and several values of m (`family2.out`) and for T with q = 3, 5, 7, 9, 25, 27, 49 (`family1.out`);
+  `check_two_families.py`, `check_completeness.py`, `completeness.g`, `moved.g`: see above;
 * `wtest.g`: a test which excludes candidates E for which a characteristic subgroup of N_S(E) prevents SL_2(q); the lemma and
   its proof are in the file.  Used in `order3_10/stage2.g`;
 * `order5_8/iso_types.g`, `.out`: order, class and |Aut(S_b)| for five values of b;

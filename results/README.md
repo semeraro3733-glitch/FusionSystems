@@ -4,20 +4,34 @@ Every fusion system found by the classifications, one file for each group S, in 
 
 | folder | groups of order | groups with fusion systems | fusion systems | |
 |---|---|--:|--:|---|
+| [`3_3`](3_3/README.md) | 3^3 | 1 | 4 | complete |
+| [`3_4`](3_4/README.md) | 3^4 | 3 | 15 | complete |
+| [`3_5`](3_5/README.md) | 3^5 | 2 | 16 | complete |
+| [`3_6`](3_6/README.md) | 3^6 | 11 | 70 | complete |
+| [`3_7`](3_7/README.md) | 3^7 | 8 | 88 | complete |
 | [`3_8`](3_8/README.md) | 3^8 | 16 | 305 | complete |
 | [`3_9`](3_9/README.md) | 3^9 | 52 | 734 | complete |
+| [`5_3`](5_3/README.md) | 5^3 | 1 | 3 | complete |
+| [`5_4`](5_4/README.md) | 5^4 | 1 | 30 | complete |
+| [`5_5`](5_5/README.md) | 5^5 | 1 | 58 | complete |
+| [`5_6`](5_6/README.md) | 5^6 | 15 | 102 | complete |
 | [`5_7`](5_7/README.md) | 5^7 | 9 | 147 | complete |
 | [`5_8`](5_8/README.md) | 5^8 | 8 | 1030 | complete |
+| [`7_3`](7_3/README.md) | 7^3 | 1 | 13 | complete |
+| [`7_4`](7_4/README.md) | 7^4 | 1 | 8 | complete |
+| [`7_5`](7_5/README.md) | 7^5 | 2 | 11 | complete |
 | [`7_6`](7_6/README.md) | 7^6 | 6 | 273 | complete |
 | [`7_7`](7_7/README.md) | 7^7 | 2 | 219 | complete |
 | [`3_10`](3_10/README.md) | 3^10 | 34 | 44 | only the family T(Y;b,e,c) of the paper |
 
 *Fusion system* means here: a saturated fusion system F on S with O_p(F) = 1 and O^p(F) = F, up to isomorphism.  Each folder has a `README.md` with the list of the groups, and a file
 `systems.md` with a description of every fusion system in one line.  The proofs, and the finite groups that realize the fusion systems, are in the [paper](../writing/addendum/addendum.pdf).
+The orders below 3^8, 5^7 and 7^6 are those of earlier articles (A. Ruiz and A. Viruel for p^3, C. Parker and J. Semeraro for the others); these fusion systems were computed again, see
+[`computations/small_orders`](../computations/small_orders/README.md).
 
-The table [`index.tsv`](index.tsv) has one line for each of the 2 752 fusion systems, with the mark `realizable` (it is the fusion system of a finite group; 777 fusion systems) or `exotic` (1 975).  The column `name`
-contains the constituents if S is a direct product (see below), the column `finite groups` the groups in the last column of the tables of the paper.  The column `simple` has the entry `simple` if F is a simple fusion
-system; this holds for 221 of the exotic and 34 of the realizable fusion systems.  The next column describes O^{p'}(F), the smallest normal subsystem of F of index prime to p: `=` means that O^{p'}(F) = F, a number is
+The table [`index.tsv`](index.tsv) has one line for each of the 3 170 fusion systems, with the mark `realizable` (it is the fusion system of a finite group; 969 fusion systems) or `exotic` (2 201).  The column `name`
+contains the constituents if S is a direct product (see below), the column `finite groups` the groups in the last column of the tables of the paper or, for the smaller orders, of the earlier articles.  The column `simple` has the entry `simple` if F is a simple fusion
+system; this holds for 333 of the exotic and 84 of the realizable fusion systems.  The next column describes O^{p'}(F), the smallest normal subsystem of F of index prime to p: `=` means that O^{p'}(F) = F, a number is
 the number of O^{p'}(F) in the same file, and `-` means that O^{p'}(F) is not in the lists, because O^p(O^{p'}(F)) is smaller.  `index.tsv` can be searched on the web page of the repository,
 opened in a spreadsheet program, or used in GAP with `FusionResultsList()`.
 
@@ -109,7 +123,7 @@ cd results && gap -q -b -l ";../gap" -c 'WHICH := [ "5_7" ]; SAT := 20;' check.g
 ```
 
 constructs every fusion system in a folder, compares the orders of Out_F(S), E and Out_F(E) with the description, and tests every twentieth one for saturation, O_p(F) = 1 and O^p(F) = F.  With `SAT := 1;` every
-fusion system is tested; this was done for all 1 249 systems of the orders 5^8 and 7^7 (8.4 hours of CPU time), and all of them pass.  The orders of the automizers
+fusion system is tested; this was done for all 1 249 systems of the orders 5^8 and 7^7 (8.4 hours of CPU time) and for the 418 systems of the smaller orders, and all of them pass.  The orders of the automizers
 are computed from matrices; with `FAST := false;` they are computed from the automorphism groups instead, which takes hours.  The files are
 written by the programs in [`build/`](build) from the results of the [computations](../computations/README.md).
 
@@ -124,7 +138,7 @@ lists were not made by one program (1 249 fusion systems and 309 988 pairs); see
 python3 results/build/index.py test
 ```
 
-writes `index.tsv` again.  It compares the stored fusion systems with the tables of the paper, and those on direct products with the list of all fusion systems that can be built from the factors, and stops if they do
+writes `index.tsv` again.  It compares the stored fusion systems with the tables of the paper (for the smaller orders the finite groups are in [`build/small.tsv`](build/small.tsv)), and those on direct products with the list of all fusion systems that can be built from the factors, and stops if they do
 not agree.  The columns `simple` and O^{p'}(F) come from [`build/normal.txt`](build/normal.txt), which was computed with [`build/normal.g`](build/normal.g); the method is explained at the beginning of this program and in
 Section 11.10 of the paper.  For a fusion system F that is built from F_1 and F_2 on a direct product, O^{p'}(F) = O^{p'}(F_1) x O^{p'}(F_2).  This is used for the entries `?` of `normal.txt`, and it is checked for all other
 entries; the O^{p'}(F_i) are in [`build/factors.txt`](build/factors.txt), which was computed with [`build/factors.g`](build/factors.g).

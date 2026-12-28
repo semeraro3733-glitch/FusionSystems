@@ -15,7 +15,7 @@ The results come first: whoever wants to know which fusion systems there are fin
 | 6, 7 | the same for the orders 5^7 and 5^8 |
 | 8, 9 | the same for the orders 7^6 and 7^7 |
 | **Part 2** | **Proofs and computations** |
-| 10 | the two infinite families of exotic fusion systems |
+| 10 | the two infinite families of exotic fusion systems, and the proof that they contain all fusion systems of this kind |
 | 11 | the proofs that the fusion systems in Sections 4 to 9 are realizable or exotic, as stated in the tables, and the determination of the simple ones |
 | 12 | the computation: the three stages, the reductions for the orders 3^9, 5^8 and 7^7, checks |
 
@@ -38,7 +38,7 @@ python3 writing/addendum/check_addendum.py
 
 compares the tables and numbers of the paper with the data of the computations in a few seconds: the summary, the numbers in the theorems, every row of the tables of fusion systems, the descriptions of
 the direct products by their constituents, the tables of Section 12, the files in `results/`, the form of the file (references, citations, order of the tables), and the numbers of sections and
-statements that are quoted in the README files of this repository.  Please run it after editing.  The formulas of Section 10 are checked by `python3 computations/families/general/check_two_families.py` (half a minute).
+statements that are quoted in the README files of this repository.  Please run it after editing.  The formulas of Section 10 are checked by `python3 computations/families/general/check_two_families.py` (half a minute) and `check_completeness.py` in the same folder.
 
 ## Proofs that are not in the paper
 

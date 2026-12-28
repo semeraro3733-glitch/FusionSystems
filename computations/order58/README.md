@@ -108,8 +108,15 @@ reduced by (N1)-(N7) only, there are no systems on 7.22389.0100100100, 7.22389.0
 these two groups are settled by the proofs only.
 
 Two more checks were made by a helper session.  The rules also accept 217 further systems of order 5^8 which were constructed with generators: 174 products on 5^{1+2}_+ x 5^5#30, the 30 systems on 7.1287.10020 and the 13 on
-(C_5 wr C_5) x C_5^2.  And the lists of groups were generated a second time with other programs (PqDescendants, and the automorphism groups from AutPGrp) for 874 of the parents (74 of order 5^5, 624 of order 5^6 and 176 of order 5^7,
-with 4 223 descendants): all numbers agree.  This check goes on at low priority.
+(C_5 wr C_5) x C_5^2.  And the lists of pairs (a group S of order 5^8, a class of automorphisms of S) were counted a second time for every parent, with programs which were written independently.  There is no difference:
+
+* By descendants (`validation/second_descendants.py`, `.g`).  Here all immediate descendants of order 5^8 of a parent are generated, and the classes are counted in Aut(S).  This was done for 3 814 of the 3 817 groups of order 5^5, 5^6
+  and 5^7 which have such descendants, 28 829 737 groups S in all.  The other three parents (6.38, 6.220 and 7.34289) have too many descendants in one step for the pq program.  This also shows that the parents which do not occur in our
+  lists give no pairs.
+* By automorphisms of the parents (`validation/second_automorphisms.py`, `.g` and `validation/second_orbits.c`), the method of our lists, for all 3 817 parents.  Every single
+  entry of the lists was checked as well: the automorphisms which belong to a parent are pairwise not conjugate, and the entries are in pairwise different orbits.  So the lists contain every pair exactly once.
+
+The table `validation/second_enumeration.txt` contains the numbers for each parent, and explains the two ways.
 
 All 1 030 fusion systems of `../../results/5_8` were tested directly (`../../results/check.g` with `SAT := 1`): each of them is saturated, O_5(F) = 1 and O^5(F) = F.
 
