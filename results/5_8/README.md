@@ -2,24 +2,27 @@
 
 # Groups of order 5^8 = 390625
 
-The classification of the saturated fusion systems F with O_5(F) = 1 and O^5(F) = F on the groups of this order is complete.  8 of the groups have such fusion systems.
+8 groups S of this order have saturated fusion systems F with O_5(F) = 1 and O^5(F) = F.  There are **1030** such fusion systems up to isomorphism; **76** are fusion systems of finite groups and
+**954** are exotic.  This is Theorem 1.4 of the [paper](../../writing/addendum/addendum.pdf); the column `section` gives the section in which the fusion systems on the group are described.
 
-| file | group S | fusion systems | exotic |
-|---|---|--:|--:|
-| [S_0](S_0.g) | Sylow 5-subgroup of PSp_4(25); all systems were known (Grazian, Parker, Semeraro and van Beek) | 33 | 28 |
-| [S_1](S_1.g) | the centralizer of Z_2(P) in a Sylow 5-subgroup P of the Monster; the nine systems of van Beek | 9 | 9 |
-| [S_w](S_w.g) | the second twisted group of the family S_b(q) of the paper | 4 | 4 |
-| [7.1287.10020](7.1287.10020.g) | the group B(5,8;0,0,0,0) of maximal class, a Sylow 5-subgroup of PSL_5(q) where 25 divides q - 1 exactly | 30 | 27 |
-| [7.1287.10120](7.1287.10120.g) | the group B(5,8;0,1,0,0) of maximal class; all essential subgroups are pearls | 7 | 7 |
-| [C5wrC5_x_C5_x_C5](C5wrC5_x_C5_x_C5.g) | (C_5 wr C_5) x C_5 x C_5, a Sylow 5-subgroup of Alt(35) | 13 | 1 |
-| [125_3_x_3125_30](125_3_x_3125_30.g) | 5^{1+2}_+ x SmallGroup(5^5,30) | 186 | 175 |
-| [625_7_x_625_7](625_7_x_625_7.g) | SmallGroup(5^4,7) x SmallGroup(5^4,7) | 748 | 703 |
-| **8 groups** | | **1030** | **954** |
+The groups of order 5^8 are not in a library, and their number is not known.  `S_0`, `S_1` and `S_w` are the groups S_b(25) with b = 0, 1 and w, where w generates the multiplicative group
+of GF(25).  `7.1287.10020` and `7.1287.10120` are the ids of two descendants of SmallGroup(5^7,1287) in the lists of the computation.
 
-* `<file>.g`: the group and all its fusion systems, with generators (read them with [`../load.g`](../README.md)).
+| group | Sylow subgroup of, or name | fusion systems | exotic | section |
+|---|---|--:|--:|---|
+| [S_0(25)](S_0.g) | PSp_4(25) | 33 | 28 | 6.1 |
+| [S_1(25)](S_1.g) |  | 9 | 9 | 6.1 |
+| [S_w(25)](S_w.g) |  | 4 | 4 | 6.1 |
+| [B(5,8;0,0,0,0)](7.1287.10020.g) | PSU_5(49) | 30 | 27 | 6.2 |
+| [B(5,8;0,1,0,0)](7.1287.10120.g) |  | 7 | 7 | 6.2 |
+| [(5 wr 5) x 5^2](C5wrC5_x_C5_x_C5.g) | Alt(35) | 13 | 1 | 6.3 |
+| [5^{1+2}_+ x SmallGroup(5^5,30)](125_3_x_3125_30.g) | PSL_3(5) x PGL_5(11) | 186 | 175 | 6.4 |
+| [SmallGroup(5^4,7)^2](625_7_x_625_7.g) | PSp_4(5)^2 | 748 | 703 | 6.5 |
+| **8 groups** | | **1030** | **954** | |
+
+* `<group>.g`: the group and all its fusion systems, with generators (read them with [`../load.g`](../README.md)).
 * [`systems.md`](systems.md): a description of every fusion system in one line.
-* In the files `7.1287.10020`, `7.1287.10120` and `C5wrC5_x_C5_x_C5` the numbers of the fusion systems are those of the tables in the note.  `V_i` and `E_i` are the subgroups of the note, and A is the abelian subgroup
-  of index 5.
-* On the direct products every description begins with the name of the fusion system: the constituents `L_i`, `E_i` and `F(p^n,k,j)`, and `F_1 x F_2`, `(F_1 x F_2)_diag`, `(F_1 x F_2)_diag3`, `F_1 wr 2`, ...  These names are
-  explained in [`../README.md`](../README.md).
-* The computation: [`computations/order58`](../../computations/order58/README.md); the theorems, tables and proofs are in the note [`order_5_8.pdf`](../../writing/in_progress/order_5_8.pdf).
+* If the paper has a table for a group, the number of a fusion system in the file is the number in this table.  On the direct products the fusion systems are described in the paper by their constituents
+  (Section 2.2), and the numbers in the files are those of the computation. Their descriptions in `systems.md`
+  begin with the name of the fusion system, for example `F_1 x F_2`, `(F_1 x F_2)_diag` or `F_1 wr 2`; these names are explained in [`../README.md`](../README.md).
+* The computation: [`computations/order58`](../../computations/order58/README.md).

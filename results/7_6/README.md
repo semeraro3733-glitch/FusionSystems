@@ -3,18 +3,18 @@
 # Groups of order 7^6 = 117649
 
 6 of the 860 groups S of this order have saturated fusion systems F with O_7(F) = 1 and O^7(F) = F.  There are **273** such fusion systems up to isomorphism; **124** are fusion systems of finite groups and
-**149** are exotic.  This is Theorem 1.4 of the [paper](../../writing/addendum/addendum.pdf); the column `section` gives the section in which the fusion systems on the group are described.
+**149** are exotic.  This is Theorem 1.5 of the [paper](../../writing/addendum/addendum.pdf); the column `section` gives the section in which the fusion systems on the group are described.
 
 The number in the file name is the number of the group in the SmallGroups library.
 
 | group | Sylow subgroup of, or name | fusion systems | exotic | section |
 |---|---|--:|--:|---|
-| [262](262.g) | PSL_3(7)^2 | 142 | 47 | 6.1 |
-| [302](302.g) | PSL_3(49) | 10 | 0 | 6.2 |
-| [773](773.g) | PSL_4(7) | 5 | 0 | 6.3 |
-| [780](780.g) | PSU_4(7) | 8 | 0 | 6.4 |
-| [794](794.g) | PSL_7(8), B(7,6;0,0,0,0) | 79 | 75 | 6.5 |
-| [807](807.g) | G_2(7) | 29 | 27 | 6.6 |
+| [262](262.g) | PSL_3(7)^2 | 142 | 47 | 7.1 |
+| [302](302.g) | PSL_3(49) | 10 | 0 | 7.2 |
+| [773](773.g) | PSL_4(7) | 5 | 0 | 7.3 |
+| [780](780.g) | PSU_4(7) | 8 | 0 | 7.4 |
+| [794](794.g) | PSL_7(8), B(7,6;0,0,0,0) | 79 | 75 | 7.5 |
+| [807](807.g) | G_2(7) | 29 | 27 | 7.6 |
 | **6 groups** | | **273** | **149** | |
 
 * `<group>.g`: the group and all its fusion systems, with generators (read them with [`../load.g`](../README.md)).

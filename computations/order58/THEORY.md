@@ -711,8 +711,8 @@ The system with L = 4^6:A_7, |G/L| = 2 and P = B_0 has G = 4^6:S_7 = G(4,4,7), t
 
 ## 12. The last groups of order 7^7
 
-Here p = 7, S has order 7^7, and F is a saturated fusion system on S.  Stage 1a leaves 554 groups (four of them, 44516, 44546, 44755 and 44956, only with a special program for the automorphism group of UT_3(49)).  Twelve of them have maximal class; they are treated in Section 2 of the note `../../writing/in_progress/order_7_7.pdf`, and one of them,
-the number 2393, has 89 systems.  Four groups are products and are treated by Theorem 17 (see below).  Of the others only the following five groups are not rejected by the rules (N1)-(N10) or by the enumeration.  `../order77/scripts/check_open77.g` checks all properties of the groups that are used here.
+Here p = 7, S has order 7^7, and F is a saturated fusion system on S.  Stage 1a leaves 554 groups (four of them, 44516, 44546, 44755 and 44956, only with a special program for the automorphism group of UT_3(49)).  Twelve of them have maximal class; the rules (N1)-(N10) reject
+eleven of these, and the group with the number 2393 has 89 systems (Section 8.1 of the paper, `../../writing/addendum/addendum.pdf`).  Four groups are products and are treated by Theorem 17 (see below).  Of the others only the following five groups are not rejected by the rules (N1)-(N10) or by the enumeration.  `../order77/scripts/check_open77.g` checks all properties of the groups that are used here.
 
 **Lemma 19.** Let s be an element of GL_2(49) with the eigenvalues l and l^-2, where l has order 48, and let X be a subgroup of GammaL_2(49) that contains s and a transvection.  Then 49 divides |X|.
 

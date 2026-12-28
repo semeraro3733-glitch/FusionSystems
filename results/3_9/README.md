@@ -68,5 +68,6 @@ w^2 = w + 1, so w4 = -1) and three groups of nilpotency class two.  The last col
 * `<group>.g`: the group and all its fusion systems, with generators (read them with [`../load.g`](../README.md)).
 * [`systems.md`](systems.md): a description of every fusion system in one line.
 * If the paper has a table for a group, the number of a fusion system in the file is the number in this table.  On the direct products the fusion systems are described in the paper by their constituents
-  (Section 2.2), and the numbers in the files are those of the computation. The six fusion systems of the table in the paper which are not built from the two factors are the systems 54, 56, 57, 58, 71 and 72 of the file.
+  (Section 2.2), and the numbers in the files are those of the computation.
+* Six fusion systems on the group `4034084638` are not built from the two factors.  The rows 1 to 6 of their table in the paper are the systems 54, 56, 57, 58, 71, 72 of the file.
 * The computation: [`computations/order39`](../../computations/order39/README.md).
