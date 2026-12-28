@@ -14,6 +14,7 @@ import sys
 
 sys.dont_write_bytecode = True
 import index as results_index
+import small
 from paper import NUMBER
 
 here = os.path.dirname(os.path.abspath(__file__))
@@ -192,6 +193,53 @@ def main_orders():
         print("%s: %d groups, %d fusion systems, %d exotic, %d of them simple" % (order, len(files), nsys, nex, nsim))
 
 
+LIBRARY = {3: 5, 4: 15, "3_5": 67, "3_6": 504, "3_7": "9 310", "5_5": 77, "5_6": 684, "7_5": 83}     # the numbers of groups of order p^n
+PS21 = "C. Parker and J. Semeraro, *Algorithms for fusion systems with applications to p-groups of small order* (Math. Comp. 90, 2021; [arXiv:2011.05011](https://arxiv.org/abs/2011.05011))"
+RV04 = "A. Ruiz and A. Viruel, *The classification of p-local finite groups over the extraspecial group of order p^3 and exponent p* (Math. Z. 248, 2004)"
+THEOREM = {4: "5.1", 5: "5.2", 6: "5.5", 7: "5.7"}
+MISPRINTS = "  A few entries in the tables of the article do not agree with the computed fusion systems; they are listed in\n[`computations/small_orders`](../../computations/small_orders/README.md)."
+SMALL_NOTES = {
+    "3_3": "  The fusion systems 1, ..., 4 are called E_1, ..., E_4 in the paper.",
+    "5_3": "  The fusion systems 1, 2, 3 are called L_1, L_2, L_3 in the paper.",
+    "7_3": "  The fusion systems 1, ..., 13 are called E_1, ..., E_13 in the paper.",
+    "3_6": MISPRINTS, "3_7": MISPRINTS, "5_6": MISPRINTS,
+}
+
+
+def small_orders():
+    """the smaller orders, see small.py"""
+    for order, gs in small.GROUPS.items():
+        p, n = map(int, order.split("_"))
+        lines, nsim = [], 0
+        for f, typ, k, e, sec in gs:
+            name, ds = descriptions(order, f)
+            assert len(ds) == k and sum(x[0] == "exotic" for x in marks()[order, f]) == e, (order, f)
+            sim = sum(x[:2] == ("exotic", "simple") for x in marks()[order, f])
+            nsim += sim
+            lines.append("| [%s](%s.g) | %s | %d | %d | %d |%s" % (f, f, typ, k, e, sim, " %s |" % sec if n > 3 else ""))
+        nsys, nex = sum(x[2] for x in gs), sum(x[3] for x in gs)
+        lib = LIBRARY.get(n) or LIBRARY[order]
+        what = ("**%d** of the exotic ones %s simple." % (nsim, "is" if nsim == 1 else "are")) if nex else ""
+        out = [GENERATED, "# Groups of order %d^%d = %d\n" % (p, n, p ** n),
+               "%d of the %s groups S of this order %s saturated fusion systems F with O_%d(F) = 1 and O^%d(F) = F.  There are **%d** such fusion systems up to isomorphism; **%d** are fusion systems of finite groups and"
+               % (len(gs), lib, "has" if len(gs) == 1 else "have", p, p, nsys, nsys - nex), ("**%d** are exotic; " % nex if nex else "none is exotic.") + what + "\n",
+               "This classification is not new.  It was obtained by " + (RV04 if n == 3 else PS21 + ", Theorem " + THEOREM[n]) + ".",
+               "The fusion systems were computed again with the programs of this repository, with the same result, and they are stored here in the same format as those of the larger orders.  The columns `simple` and O^{p'}(F)",
+               "of [`../index.tsv`](../index.tsv) are explained in Section " + NUMBER["s:simple"] + " of the [paper](../../writing/addendum/addendum.pdf).\n",
+               "The number in the file name is the number of the group in the SmallGroups library." + (("  The column `section` refers to the appendix of the article of Parker and Semeraro.  The number of a fusion system\n"
+               "in the file is the number in the table given there.  On the groups without a table (the direct products and the types PSL_3(9), PSL_3(25), PSL_4(5) and PSU_4(5)) the numbers are those of the computation.")
+               if n > 3 else "") + SMALL_NOTES.get(order, "") + "\n",
+               "| group | Sylow subgroup of, or name | fusion systems | exotic | simple exotic |" + (" section |" if n > 3 else ""), "|---|---|--:|--:|--:|" + ("---|" if n > 3 else "")] + lines
+        if len(gs) > 1:
+            out.append("| **%d groups** | | **%d** | **%d** | **%d** |%s" % (len(gs), nsys, nex, nsim, " |" if n > 3 else ""))
+        out += ["", "* `<group>.g`: the group and all its fusion systems, with generators (read them with [`../load.g`](../README.md)).",
+                "* [`systems.md`](systems.md): a description of every fusion system in one line, with finite groups.",
+                "* The computation: [`computations/small_orders`](../../computations/small_orders/README.md).\n"]
+        write(order, "README.md", "\n".join(out))
+        systems_md(order, "Groups of order %d^%d = %d" % (p, n, p ** n), [x[0] for x in gs])
+        print("%s: %d groups, %d fusion systems, %d exotic, %d of them simple" % (order, len(gs), nsys, nex, nsim))
+
+
 def order310():
     d = os.path.join(res, "3_10")
     files = sorted((f[:-2] for f in os.listdir(d) if f.endswith(".g")), key=lambda f: [(-1 if x == "0" else int(x[1:])) for x in f.split("_")[1:]])
@@ -203,8 +251,8 @@ def order310():
     out = [GENERATED, "# A family of groups of order 3^10 = 59049\n",
            "This is not a classification for all groups of this order.  The 54 groups `T(b1,b2,c)`, with b1, b2, c in GF(9), are the groups T(Y;b,e,c) of the first infinite family in Section " + NUMBER["s:families"] + " of the",
            "[paper](../../writing/addendum/addendum.pdf) for q = 9 and Y = GF(9), with b = b1 and e = -b2; w is a generator of the multiplicative group of GF(9) with w^2 = w + 1.  %d of the 54 groups have saturated fusion" % len(files),
-           "systems F with O_3(F) = 1 and O^3(F) = F.  There are **%d** of them up to isomorphism, and all are exotic (Theorem C of the paper); **%d** are simple.  In each of them the essential subgroups form one class, E is elementary"
-           % (n, sum(x[1] == "simple" for f in files for x in marks()["3_10", f])),
+           "systems F with O_3(F) = 1 and O^3(F) = F.  There are **%d** of them up to isomorphism, and all are exotic (Theorem %s of the paper); **%d** are simple.  In each of them the essential subgroups form one class, E is elementary"
+           % (n, NUMBER["t:C"], sum(x[1] == "simple" for f in files for x in marks()["3_10", f])),
            "abelian of order 3^6, and O^{3'}(Aut_F(E)) = SL_2(9) acts on E as on the sum of a natural module and a trivial module.\n",
            "| group | fusion systems | orders of Out_F(S) |", "|---|--:|---|"] + lines + ["| **%d groups** | **%d** | |" % (len(files), n), "",
            "* `<group>.g`: the group and all its fusion systems, with generators (read them with [`../load.g`](../README.md)).",
@@ -218,3 +266,4 @@ def order310():
 if __name__ == "__main__":
     main_orders()
     order310()
+    small_orders()

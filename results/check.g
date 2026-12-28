@@ -9,7 +9,7 @@
 ##  SAT := n: also the test that F is saturated, O_p(F) = 1 and O^p(F) = F for every n-th system (default 0: none; this test can take minutes for one system).
 ##
 Read( "load.g" );
-if not IsBound( WHICH ) then WHICH := [ "3_8", "3_9", "3_10", "5_7", "5_8", "7_6", "7_7" ]; fi;
+if not IsBound( WHICH ) then WHICH := [ "3_3", "3_4", "3_5", "3_6", "3_7", "3_8", "3_9", "3_10", "5_3", "5_4", "5_5", "5_6", "5_7", "5_8", "7_3", "7_4", "7_5", "7_6", "7_7" ]; fi;
 if not IsBound( SAT ) then SAT := 0; fi;
 if not IsBound( FAST ) then FAST := true; fi;
 if not IsBound( PART ) then PART := [ 0, 1 ]; fi;   # the groups with the numbers i = PART[1] modulo PART[2]

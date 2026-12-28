@@ -12,6 +12,7 @@ The programs, data and logs of the classifications, one folder for each order.  
 | [`families`](families/README.md) | the two infinite families; all fusion systems on the members of order 3^10 and on three groups of order 5^8 | complete (December 2026) | 44 + 46 |
 | [`order58`](order58/README.md) | 5^8 | complete (December 2026) | 1 030 |
 | [`order77`](order77/README.md) | 7^7 | complete (December 2026) | 219 |
+| [`small_orders`](small_orders/README.md) | the smaller orders 3^3, ..., 3^7, 5^3, ..., 5^6, 7^3, 7^4, 7^5, known from earlier articles | computed again (December 2026) | 418 |
 
 ## How a classification works
 

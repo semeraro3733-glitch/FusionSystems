@@ -21,7 +21,16 @@ isomorphism, and for each of them it has been decided whether it is the fusion s
 | 7^6 | 860 | 6 | 273 | 124 | **149** | **51** | [list](results/7_6/README.md) |
 | 7^7 | 113 147 | 2 | 219 | 28 | **191** | **60** | [list](results/7_7/README.md) |
 
-These fusion systems live on very few groups, and most of them on direct products:
+The smaller orders are treated in the article of Parker and Semeraro, and the order p^3 in one of A. Ruiz and A. Viruel (Math. Z. 248, 2004).  Those fusion systems were computed again, with the same
+result, and they are stored here in the same form.  So this repository contains all such fusion systems on groups of order at most 3^9, 5^8 and 7^7, for p = 3, 5 and 7.  Their numbers (all / exotic / simple exotic):
+
+| | p^3 | p^4 | p^5 | p^6 | p^7 | p^8 | p^9 |
+|---|---|---|---|---|---|---|---|
+| p = 3 | [4](results/3_3/README.md) / 0 / **0** | [15](results/3_4/README.md) / 8 / **4** | [16](results/3_5/README.md) / 8 / **7** | [70](results/3_6/README.md) / 12 / **8** | [88](results/3_7/README.md) / 45 / **5** | [305](results/3_8/README.md) / 204 / **13** | [734](results/3_9/README.md) / 322 / **26** |
+| p = 5 | [3](results/5_3/README.md) / 0 / **0** | [30](results/5_4/README.md) / 24 / **10** | [58](results/5_5/README.md) / 55 / **45** | [102](results/5_6/README.md) / 54 / **23** | [147](results/5_7/README.md) / 111 / **15** | [1 030](results/5_8/README.md) / 954 / **26** | |
+| p = 7 | [13](results/7_3/README.md) / 3 / **2** | [8](results/7_4/README.md) / 6 / **2** | [11](results/7_5/README.md) / 11 / **6** | [273](results/7_6/README.md) / 149 / **51** | [219](results/7_7/README.md) / 191 / **60** | | |
+
+The fusion systems of the six new orders live on very few groups, and most of them on direct products:
 
 | type of the group | groups | fusion systems | exotic | simple exotic |
 |---|--:|--:|--:|--:|
@@ -40,7 +49,8 @@ remaining 1 392 have a proper normal subsystem of index prime to p.
 
 All but one of the 22 new simple fusion systems belong to two infinite families of exotic fusion systems, for all odd primes p and all powers
 q > p of p (p at least 5 for the second family), with one class of essential subgroups E on which SL_2(q) acts.  They are constructed in the paper; [`results/3_10`](results/3_10/README.md)
-contains the members of the first family of order 3^10.
+contains the members of the first family of order 3^10.  The two families are complete: every saturated fusion system F on S with O_p(F) = 1, in which every essential
+subgroup E is abelian and not normal in S and |N_S(E)/E| > p, belongs to one of them, apart from seven fusion systems on two groups of order 5^8.
 
 ## Where to find what
 

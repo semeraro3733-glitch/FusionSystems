@@ -1,0 +1,71 @@
+<!-- written by results/build/make_readmes.py; do not edit by hand -->
+
+# Groups of order 5^5 = 3125: the fusion systems
+
+One line for each fusion system F: `realizable` (F is the fusion system of a finite group) or `exotic`; `simple` if F is simple; finite groups with this fusion system, or the constituents of F if S is a direct product, as far as they are
+listed in the paper (the names are explained in [`../README.md`](../README.md)); the order and structure of Out_F(S); then for each F-class of essential subgroups E the type of E, the number of S-classes in the class,
+the index N:E of E in N_S(E), and Out_F(E).  `cl`, `exp`, `rank` and `#` are the class, exponent, rank and number of E in the SmallGroups library.  The numbers are those in the files; `../load.g` constructs the
+systems in GAP.
+
+## [SmallGroup(3125,30)](30.g)
+
+```
+  1: exotic     simple  |Out_F(S)| = 8 (C4 x C2); essentials: 5^4 [1 S-class(es), N:E=5, Out_F(E) = A5 : C4 of order 240]; 5^{1+2}_+ [1 S-class(es), N:E=5, Out_F(E) = SL(2,5) : C2 of order 240]; 5^{1+2}_+ [2 S-class(es), N:E=5, Out_F(E) = SL(2,5) of order 120]; 5^{1+2}_+ [2 S-class(es), N:E=5, Out_F(E) = SL(2,5) of order 120]
+  2: exotic     simple  |Out_F(S)| = 8 (C4 x C2); essentials: 5^4 [1 S-class(es), N:E=5, Out_F(E) = (((C2 x Q8) : C2) : C5) : C4 of order 640]; 5^{1+2}_+ [1 S-class(es), N:E=5, Out_F(E) = SL(2,5) : C2 of order 240]; 5^{1+2}_+ [2 S-class(es), N:E=5, Out_F(E) = SL(2,5) of order 120]; 5^{1+2}_+ [2 S-class(es), N:E=5, Out_F(E) = SL(2,5) of order 120]
+  3: exotic     simple  |Out_F(S)| = 8 (C4 x C2); essentials: 5^4 [1 S-class(es), N:E=5, Out_F(E) = A5 : C4 of order 240]; 5^{1+2}_+ [1 S-class(es), N:E=5, Out_F(E) = SL(2,5) : C2 of order 240]; 5^{1+2}_+ [2 S-class(es), N:E=5, Out_F(E) = SL(2,5) of order 120]
+  4: exotic     simple  |Out_F(S)| = 8 (C4 x C2); essentials: 5^4 [1 S-class(es), N:E=5, Out_F(E) = (((C2 x Q8) : C2) : C5) : C4 of order 640]; 5^{1+2}_+ [1 S-class(es), N:E=5, Out_F(E) = SL(2,5) : C2 of order 240]; 5^{1+2}_+ [2 S-class(es), N:E=5, Out_F(E) = SL(2,5) of order 120]
+  5: exotic     simple  |Out_F(S)| = 8 (C4 x C2); essentials: 5^4 [1 S-class(es), N:E=5, Out_F(E) = A5 : C4 of order 240]; 5^{1+2}_+ [2 S-class(es), N:E=5, Out_F(E) = SL(2,5) of order 120]; 5^{1+2}_+ [2 S-class(es), N:E=5, Out_F(E) = SL(2,5) of order 120]
+  6: exotic     simple  |Out_F(S)| = 8 (C4 x C2); essentials: 5^4 [1 S-class(es), N:E=5, Out_F(E) = (((C2 x Q8) : C2) : C5) : C4 of order 640]; 5^{1+2}_+ [2 S-class(es), N:E=5, Out_F(E) = SL(2,5) of order 120]; 5^{1+2}_+ [2 S-class(es), N:E=5, Out_F(E) = SL(2,5) of order 120]
+  7: exotic     simple  |Out_F(S)| = 8 (C4 x C2); essentials: 5^4 [1 S-class(es), N:E=5, Out_F(E) = A5 : C4 of order 240]; 5^{1+2}_+ [1 S-class(es), N:E=5, Out_F(E) = SL(2,5) : C2 of order 240]
+  8: exotic     simple  |Out_F(S)| = 8 (C4 x C2); essentials: 5^4 [1 S-class(es), N:E=5, Out_F(E) = (((C2 x Q8) : C2) : C5) : C4 of order 640]; 5^{1+2}_+ [1 S-class(es), N:E=5, Out_F(E) = SL(2,5) : C2 of order 240]
+  9: exotic     simple  |Out_F(S)| = 8 (C4 x C2); essentials: 5^4 [1 S-class(es), N:E=5, Out_F(E) = A5 : C4 of order 240]; 5^{1+2}_+ [2 S-class(es), N:E=5, Out_F(E) = SL(2,5) of order 120]
+ 10: exotic     simple  |Out_F(S)| = 8 (C4 x C2); essentials: 5^4 [1 S-class(es), N:E=5, Out_F(E) = (((C2 x Q8) : C2) : C5) : C4 of order 640]; 5^{1+2}_+ [2 S-class(es), N:E=5, Out_F(E) = SL(2,5) of order 120]
+ 11: exotic     simple  |Out_F(S)| = 8 (C4 x C2); essentials: 5^4 [1 S-class(es), N:E=5, Out_F(E) = A5 : C4 of order 240]; 5^2 [1 S-class(es), N:E=5, Out_F(E) = SL(2,5) : C2 of order 240]
+ 12: realizable         PGU_5(4).2:  |Out_F(S)| = 8 (C4 x C2); essentials: 5^4 [1 S-class(es), N:E=5, Out_F(E) = C2 x S5 of order 240]; 5^2 [1 S-class(es), N:E=5, Out_F(E) = SL(2,5) : C2 of order 240]
+ 13: exotic     simple  |Out_F(S)| = 8 (C4 x C2); essentials: 5^4 [1 S-class(es), N:E=5, Out_F(E) = (((C2 x Q8) : C2) : C5) : C4 of order 640]; 5^2 [1 S-class(es), N:E=5, Out_F(E) = SL(2,5) : C2 of order 240]
+ 14: exotic             |Out_F(S)| = 8 (C4 x C2); essentials: 5^2 [1 S-class(es), N:E=5, Out_F(E) = SL(2,5) : C2 of order 240]
+ 15: exotic     simple  |Out_F(S)| = 16 (C4 x C4); essentials: 5^4 [1 S-class(es), N:E=5, Out_F(E) = (C2 . ((C2 x C2 x C2 x C2) : A5)) : C4 of order 7680]; 5^{1+2}_+ [1 S-class(es), N:E=5, Out_F(E) = GL(2,5) of order 480]; 5^{1+2}_+ [4 S-class(es), N:E=5, Out_F(E) = SL(2,5) of order 120]
+ 16: exotic     simple  |Out_F(S)| = 16 (C4 x C4); essentials: 5^4 [1 S-class(es), N:E=5, Out_F(E) = GL(2,5) of order 480]; 5^{1+2}_+ [1 S-class(es), N:E=5, Out_F(E) = GL(2,5) of order 480]; 5^{1+2}_+ [4 S-class(es), N:E=5, Out_F(E) = SL(2,5) of order 120]
+ 17: exotic             |Out_F(S)| = 16 (C4 x C4); essentials: 5^4 [1 S-class(es), N:E=5, Out_F(E) = C4 x S5 of order 480]; 5^{1+2}_+ [1 S-class(es), N:E=5, Out_F(E) = GL(2,5) of order 480]; 5^{1+2}_+ [4 S-class(es), N:E=5, Out_F(E) = SL(2,5) of order 120]
+ 18: exotic     simple  |Out_F(S)| = 16 (C4 x C4); essentials: 5^4 [1 S-class(es), N:E=5, Out_F(E) = ((C2 x ((C4 x C2) : C2)) : C2) : S5 of order 7680]; 5^{1+2}_+ [1 S-class(es), N:E=5, Out_F(E) = GL(2,5) of order 480]; 5^{1+2}_+ [4 S-class(es), N:E=5, Out_F(E) = SL(2,5) of order 120]
+ 19: exotic     simple  |Out_F(S)| = 16 (C4 x C4); essentials: 5^4 [1 S-class(es), N:E=5, Out_F(E) = GL(2,5) of order 480]; 5^{1+2}_+ [1 S-class(es), N:E=5, Out_F(E) = GL(2,5) of order 480]; 5^{1+2}_+ [4 S-class(es), N:E=5, Out_F(E) = SL(2,5) of order 120]
+ 20: realizable simple  E_8(2):  |Out_F(S)| = 16 (C4 x C4); essentials: 5^4 [1 S-class(es), N:E=5, Out_F(E) = (C4 . ((C2 x C2 x C2 x C2) : A6)) : C2 of order 46080]; 5^{1+2}_+ [1 S-class(es), N:E=5, Out_F(E) = GL(2,5) of order 480]; 5^{1+2}_+ [4 S-class(es), N:E=5, Out_F(E) = SL(2,5) of order 120]
+ 21: exotic             |Out_F(S)| = 16 (C4 x C4); essentials: 5^4 [1 S-class(es), N:E=5, Out_F(E) = ((((C2 x Q8) : C2) : C5) : C4) : C2 of order 1280]; 5^{1+2}_+ [1 S-class(es), N:E=5, Out_F(E) = GL(2,5) of order 480]; 5^{1+2}_+ [4 S-class(es), N:E=5, Out_F(E) = SL(2,5) of order 120]
+ 22: exotic     simple  |Out_F(S)| = 16 (C4 x C4); essentials: 5^4 [1 S-class(es), N:E=5, Out_F(E) = SL(2,9) : C4 of order 2880]; 5^{1+2}_+ [1 S-class(es), N:E=5, Out_F(E) = GL(2,5) of order 480]; 5^{1+2}_+ [4 S-class(es), N:E=5, Out_F(E) = SL(2,5) of order 120]
+ 23: exotic     simple  |Out_F(S)| = 16 (C4 x C4); essentials: 5^4 [1 S-class(es), N:E=5, Out_F(E) = ((C2 x ((C4 x C2) : C2)) : C2) : S5 of order 7680]; 5^{1+2}_+ [4 S-class(es), N:E=5, Out_F(E) = SL(2,5) of order 120]; 5^2 [1 S-class(es), N:E=5, Out_F(E) = GL(2,5) of order 480]
+ 24: exotic     simple  |Out_F(S)| = 16 (C4 x C4); essentials: 5^4 [1 S-class(es), N:E=5, Out_F(E) = (C2 . ((C2 x C2 x C2 x C2) : A5)) : C4 of order 7680]; 5^{1+2}_+ [4 S-class(es), N:E=5, Out_F(E) = SL(2,5) of order 120]; 5^2 [1 S-class(es), N:E=5, Out_F(E) = GL(2,5) of order 480]
+ 25: exotic     simple  |Out_F(S)| = 16 (C4 x C4); essentials: 5^4 [1 S-class(es), N:E=5, Out_F(E) = GL(2,5) of order 480]; 5^{1+2}_+ [4 S-class(es), N:E=5, Out_F(E) = SL(2,5) of order 120]; 5^2 [1 S-class(es), N:E=5, Out_F(E) = GL(2,5) of order 480]
+ 26: exotic     simple  |Out_F(S)| = 16 (C4 x C4); essentials: 5^4 [1 S-class(es), N:E=5, Out_F(E) = C4 x S5 of order 480]; 5^{1+2}_+ [4 S-class(es), N:E=5, Out_F(E) = SL(2,5) of order 120]; 5^2 [1 S-class(es), N:E=5, Out_F(E) = GL(2,5) of order 480]
+ 27: exotic     simple  |Out_F(S)| = 16 (C4 x C4); essentials: 5^4 [1 S-class(es), N:E=5, Out_F(E) = C4 x S5 of order 480]; 5^{1+2}_+ [4 S-class(es), N:E=5, Out_F(E) = SL(2,5) of order 120]; 5^2 [1 S-class(es), N:E=5, Out_F(E) = GL(2,5) of order 480]
+ 28: exotic     simple  |Out_F(S)| = 16 (C4 x C4); essentials: 5^4 [1 S-class(es), N:E=5, Out_F(E) = GL(2,5) of order 480]; 5^{1+2}_+ [4 S-class(es), N:E=5, Out_F(E) = SL(2,5) of order 120]; 5^2 [1 S-class(es), N:E=5, Out_F(E) = GL(2,5) of order 480]
+ 29: exotic     simple  |Out_F(S)| = 16 (C4 x C4); essentials: 5^4 [1 S-class(es), N:E=5, Out_F(E) = (C4 . ((C2 x C2 x C2 x C2) : A6)) : C2 of order 46080]; 5^{1+2}_+ [4 S-class(es), N:E=5, Out_F(E) = SL(2,5) of order 120]; 5^2 [1 S-class(es), N:E=5, Out_F(E) = GL(2,5) of order 480]
+ 30: exotic     simple  |Out_F(S)| = 16 (C4 x C4); essentials: 5^4 [1 S-class(es), N:E=5, Out_F(E) = ((((C2 x Q8) : C2) : C5) : C4) : C2 of order 1280]; 5^{1+2}_+ [4 S-class(es), N:E=5, Out_F(E) = SL(2,5) of order 120]; 5^2 [1 S-class(es), N:E=5, Out_F(E) = GL(2,5) of order 480]
+ 31: exotic     simple  |Out_F(S)| = 16 (C4 x C4); essentials: 5^4 [1 S-class(es), N:E=5, Out_F(E) = SL(2,9) : C4 of order 2880]; 5^{1+2}_+ [4 S-class(es), N:E=5, Out_F(E) = SL(2,5) of order 120]; 5^2 [1 S-class(es), N:E=5, Out_F(E) = GL(2,5) of order 480]
+ 32: exotic     simple  |Out_F(S)| = 16 (C4 x C4); essentials: 5^{1+2}_+ [4 S-class(es), N:E=5, Out_F(E) = SL(2,5) of order 120]; 5^2 [1 S-class(es), N:E=5, Out_F(E) = GL(2,5) of order 480]
+ 33: exotic     simple  |Out_F(S)| = 16 (C4 x C4); essentials: 5^4 [1 S-class(es), N:E=5, Out_F(E) = ((C2 x ((C4 x C2) : C2)) : C2) : S5 of order 7680]; 5^{1+2}_+ [1 S-class(es), N:E=5, Out_F(E) = GL(2,5) of order 480]
+ 34: exotic     simple  |Out_F(S)| = 16 (C4 x C4); essentials: 5^4 [1 S-class(es), N:E=5, Out_F(E) = (C2 . ((C2 x C2 x C2 x C2) : A5)) : C4 of order 7680]; 5^{1+2}_+ [1 S-class(es), N:E=5, Out_F(E) = GL(2,5) of order 480]
+ 35: exotic     simple  |Out_F(S)| = 16 (C4 x C4); essentials: 5^4 [1 S-class(es), N:E=5, Out_F(E) = GL(2,5) of order 480]; 5^{1+2}_+ [1 S-class(es), N:E=5, Out_F(E) = GL(2,5) of order 480]
+ 36: exotic             |Out_F(S)| = 16 (C4 x C4); essentials: 5^4 [1 S-class(es), N:E=5, Out_F(E) = C4 x S5 of order 480]; 5^{1+2}_+ [1 S-class(es), N:E=5, Out_F(E) = GL(2,5) of order 480]
+ 37: exotic     simple  |Out_F(S)| = 16 (C4 x C4); essentials: 5^4 [1 S-class(es), N:E=5, Out_F(E) = GL(2,5) of order 480]; 5^{1+2}_+ [1 S-class(es), N:E=5, Out_F(E) = GL(2,5) of order 480]
+ 38: exotic     simple  |Out_F(S)| = 16 (C4 x C4); essentials: 5^4 [1 S-class(es), N:E=5, Out_F(E) = (C4 . ((C2 x C2 x C2 x C2) : A6)) : C2 of order 46080]; 5^{1+2}_+ [1 S-class(es), N:E=5, Out_F(E) = GL(2,5) of order 480]
+ 39: exotic             |Out_F(S)| = 16 (C4 x C4); essentials: 5^4 [1 S-class(es), N:E=5, Out_F(E) = ((((C2 x Q8) : C2) : C5) : C4) : C2 of order 1280]; 5^{1+2}_+ [1 S-class(es), N:E=5, Out_F(E) = GL(2,5) of order 480]
+ 40: exotic     simple  |Out_F(S)| = 16 (C4 x C4); essentials: 5^4 [1 S-class(es), N:E=5, Out_F(E) = SL(2,9) : C4 of order 2880]; 5^{1+2}_+ [1 S-class(es), N:E=5, Out_F(E) = GL(2,5) of order 480]
+ 41: exotic     simple  |Out_F(S)| = 16 (C4 x C4); essentials: 5^4 [1 S-class(es), N:E=5, Out_F(E) = ((C2 x ((C4 x C2) : C2)) : C2) : S5 of order 7680]; 5^{1+2}_+ [4 S-class(es), N:E=5, Out_F(E) = SL(2,5) of order 120]
+ 42: exotic     simple  |Out_F(S)| = 16 (C4 x C4); essentials: 5^4 [1 S-class(es), N:E=5, Out_F(E) = (C2 . ((C2 x C2 x C2 x C2) : A5)) : C4 of order 7680]; 5^{1+2}_+ [4 S-class(es), N:E=5, Out_F(E) = SL(2,5) of order 120]
+ 43: exotic     simple  |Out_F(S)| = 16 (C4 x C4); essentials: 5^4 [1 S-class(es), N:E=5, Out_F(E) = GL(2,5) of order 480]; 5^{1+2}_+ [4 S-class(es), N:E=5, Out_F(E) = SL(2,5) of order 120]
+ 44: exotic             |Out_F(S)| = 16 (C4 x C4); essentials: 5^4 [1 S-class(es), N:E=5, Out_F(E) = C4 x S5 of order 480]; 5^{1+2}_+ [4 S-class(es), N:E=5, Out_F(E) = SL(2,5) of order 120]
+ 45: exotic     simple  |Out_F(S)| = 16 (C4 x C4); essentials: 5^4 [1 S-class(es), N:E=5, Out_F(E) = GL(2,5) of order 480]; 5^{1+2}_+ [4 S-class(es), N:E=5, Out_F(E) = SL(2,5) of order 120]
+ 46: exotic     simple  |Out_F(S)| = 16 (C4 x C4); essentials: 5^4 [1 S-class(es), N:E=5, Out_F(E) = (C4 . ((C2 x C2 x C2 x C2) : A6)) : C2 of order 46080]; 5^{1+2}_+ [4 S-class(es), N:E=5, Out_F(E) = SL(2,5) of order 120]
+ 47: exotic             |Out_F(S)| = 16 (C4 x C4); essentials: 5^4 [1 S-class(es), N:E=5, Out_F(E) = ((((C2 x Q8) : C2) : C5) : C4) : C2 of order 1280]; 5^{1+2}_+ [4 S-class(es), N:E=5, Out_F(E) = SL(2,5) of order 120]
+ 48: exotic     simple  |Out_F(S)| = 16 (C4 x C4); essentials: 5^4 [1 S-class(es), N:E=5, Out_F(E) = SL(2,9) : C4 of order 2880]; 5^{1+2}_+ [4 S-class(es), N:E=5, Out_F(E) = SL(2,5) of order 120]
+ 49: exotic     simple  |Out_F(S)| = 16 (C4 x C4); essentials: 5^4 [1 S-class(es), N:E=5, Out_F(E) = ((C2 x ((C4 x C2) : C2)) : C2) : S5 of order 7680]; 5^2 [1 S-class(es), N:E=5, Out_F(E) = GL(2,5) of order 480]
+ 50: exotic     simple  |Out_F(S)| = 16 (C4 x C4); essentials: 5^4 [1 S-class(es), N:E=5, Out_F(E) = (C2 . ((C2 x C2 x C2 x C2) : A5)) : C4 of order 7680]; 5^2 [1 S-class(es), N:E=5, Out_F(E) = GL(2,5) of order 480]
+ 51: exotic     simple  |Out_F(S)| = 16 (C4 x C4); essentials: 5^4 [1 S-class(es), N:E=5, Out_F(E) = GL(2,5) of order 480]; 5^2 [1 S-class(es), N:E=5, Out_F(E) = GL(2,5) of order 480]
+ 52: exotic             |Out_F(S)| = 16 (C4 x C4); essentials: 5^4 [1 S-class(es), N:E=5, Out_F(E) = C4 x S5 of order 480]; 5^2 [1 S-class(es), N:E=5, Out_F(E) = GL(2,5) of order 480]
+ 53: realizable         PGU_5(4).4:  |Out_F(S)| = 16 (C4 x C4); essentials: 5^4 [1 S-class(es), N:E=5, Out_F(E) = C4 x S5 of order 480]; 5^2 [1 S-class(es), N:E=5, Out_F(E) = GL(2,5) of order 480]
+ 54: exotic     simple  |Out_F(S)| = 16 (C4 x C4); essentials: 5^4 [1 S-class(es), N:E=5, Out_F(E) = GL(2,5) of order 480]; 5^2 [1 S-class(es), N:E=5, Out_F(E) = GL(2,5) of order 480]
+ 55: exotic     simple  |Out_F(S)| = 16 (C4 x C4); essentials: 5^4 [1 S-class(es), N:E=5, Out_F(E) = (C4 . ((C2 x C2 x C2 x C2) : A6)) : C2 of order 46080]; 5^2 [1 S-class(es), N:E=5, Out_F(E) = GL(2,5) of order 480]
+ 56: exotic             |Out_F(S)| = 16 (C4 x C4); essentials: 5^4 [1 S-class(es), N:E=5, Out_F(E) = ((((C2 x Q8) : C2) : C5) : C4) : C2 of order 1280]; 5^2 [1 S-class(es), N:E=5, Out_F(E) = GL(2,5) of order 480]
+ 57: exotic     simple  |Out_F(S)| = 16 (C4 x C4); essentials: 5^4 [1 S-class(es), N:E=5, Out_F(E) = SL(2,9) : C4 of order 2880]; 5^2 [1 S-class(es), N:E=5, Out_F(E) = GL(2,5) of order 480]
+ 58: exotic             |Out_F(S)| = 16 (C4 x C4); essentials: 5^2 [1 S-class(es), N:E=5, Out_F(E) = GL(2,5) of order 480]
+```

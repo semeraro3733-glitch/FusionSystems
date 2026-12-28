@@ -4,7 +4,7 @@
 
 This is not a classification for all groups of this order.  The 54 groups `T(b1,b2,c)`, with b1, b2, c in GF(9), are the groups T(Y;b,e,c) of the first infinite family in Section 10 of the
 [paper](../../writing/addendum/addendum.pdf) for q = 9 and Y = GF(9), with b = b1 and e = -b2; w is a generator of the multiplicative group of GF(9) with w^2 = w + 1.  34 of the 54 groups have saturated fusion
-systems F with O_3(F) = 1 and O^3(F) = F.  There are **44** of them up to isomorphism, and all are exotic (Theorem C of the paper); **30** are simple.  In each of them the essential subgroups form one class, E is elementary
+systems F with O_3(F) = 1 and O^3(F) = F.  There are **44** of them up to isomorphism, and all are exotic (Theorem D of the paper); **30** are simple.  In each of them the essential subgroups form one class, E is elementary
 abelian of order 3^6, and O^{3'}(Aut_F(E)) = SL_2(9) acts on E as on the sum of a natural module and a trivial module.
 
 | group | fusion systems | orders of Out_F(S) |
