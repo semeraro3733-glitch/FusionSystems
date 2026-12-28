@@ -22,16 +22,23 @@ B. the order 3^9
    4. the 21 groups S(a,1,c).
 C. the tables of the section on the computation: sums, agreement with each other, with the lists of
    survivors and with the progress tables in computations/order39.
-D. the families: the numbers of groups and fusion systems of order 3^10 and 5^8 (the formulas are checked by
+D. the families: the numbers of groups and fusion systems of order 3^10 (the formulas are checked by
    computations/families/general/check_two_families.py).
-E. the folder results/ contains as many fusion systems on each group as the theorems say.
-F. the form of the file: one line for each row of a table, no question marks among the examples, citations
+E. the orders 5^8 and 7^7
+   1. the tables of fusion systems, row by row, against the fusion systems stored in results/5_8 and results/7_7: the
+      order of Out_F(S), the orders of the automizers and the numbers of S-classes of essential subgroups;
+   2. the three direct products, as in A.2, against the stored fusion systems;
+   3. the two theorems of the introduction, and the numbers of groups in the section on the computation.
+F. the folder results/ contains as many fusion systems on each group as the theorems say.
+G. the form of the file: one line for each row of a table, no question marks among the examples, citations
    and bibliography, references and labels, and the order of the tables in addendum.pdf.
 
 It also reports how many optional passages (blue), queries and places for the authors' own words are left.
 """
+import collections
 import glob
 import itertools
+import lzma
 import os
 import re
 import subprocess
@@ -179,12 +186,14 @@ FAM = {
     "C": dict(n=9, real={1, 2, 5, 6, 7, 8}, sub={2: {6, 7, 8, 9}}),         # SmallGroup(3^5,51)
     "L": dict(n=3, real={1, 2, 3}, sub={2: {2}}),                           # 5^{1+2}_+
     "P": dict(n=30, real={1, 11, 21, 22, 23, 26},                           # SmallGroup(5^4,7)
-              sub={2: set(range(11, 21)) | {23, 24, 25, 26, 28, 29, 30}}),
+              sub={2: set(range(11, 21)) | {23, 24, 25, 26, 28, 29, 30}, 4: {23, 24, 25, 28, 29, 30}}),
+    "Q": dict(n=58, real={12, 20, 53}, sub={2: {12, 14, 17, 21, 36, 39, 44, 47, 52, 53, 56, 58}}),    # SmallGroup(5^5,30)
+    "P7": dict(n=8, real={3, 6}, sub={2: {2, 6, 7, 8}, 3: {5, 8}}),         # SmallGroup(7^4,7)
     "E7": dict(n=13, real=set(range(1, 14)) - {8, 10, 13},                  # 7^{1+2}_+
                sub={2: {4, 6, 9, 11, 12, 13}, 3: {7}, 6: {11}}),
 }
 # the groups X of order 2k of the fusion systems (F wr 2)_X
-WREATH_X = {2: ["4", "2\\times 2"], 3: ["6", "\\Sym(3)"], 6: ["\\Dih(12)"]}
+WREATH_X = {2: ["4", "2\\times 2"], 3: ["6", "\\Sym(3)"], 4: ["8", "4\\times2", "\\Dih(8)", "\\mathrm Q_8"], 6: ["\\Dih(12)"]}
 # group -> (p, n, the families of the two factors, number of fusion systems not built from the factors,
 #           generated tables)
 SPEC = {
@@ -215,6 +224,8 @@ def constructions(f1, f2):
             for b in sorted(F2["sub"][k]):
                 if f1 != f2 or a <= b:
                     res[("diagonal", k, (a, b))] = both(a, b)
+                    if k == 4:      # the quotient is cyclic of order 4 and has two automorphisms: the types 4 and 4'
+                        res[("diagonal", "4'", (a, b))] = both(a, b)
     if f1 == f2:
         for a in range(1, F1["n"] + 1):
             res[("wreath", None, (a, a))] = a in F1["real"]
@@ -273,6 +284,7 @@ def section(p, n, g):
     return s[a:b]
 
 
+FAM_A, WREATH_A = FAM, WREATH_X      # used again in part E
 spec_counts = {}
 bad_data, bad_text = [], []
 for g, (p, n, fams, others, files) in SPEC.items():
@@ -685,7 +697,7 @@ for l in lines("Sabc", "*.out"):
 report({k: v[0] for k, v in par.items()} == grid and all((v[1] == 2) == (k in two) for k, v in par.items()), "the names of the files for the 21 groups S(a,1,c)")
 
 # =================================================================== C. the section on the computation
-# ---------------- the orders 3^8, 5^7 and 7^6
+# ---------------- the orders 3^8, 5^7, 7^6 and 7^7
 def lines_in(*path):
     return [l for l in read(*path).split("\n") if l.strip()]
 
@@ -696,9 +708,11 @@ for o, d in (("$5^7$", "order57"), ("$7^6$", "order76")):
     survive = lambda f: len([l for l in lines_in(d, "data", f) if l.split(";")[1] == "survive"])
     surv[o] = (survive("stage1a.txt"), survive("stage1b.txt"))
 want = {}
-for o, k in (("$3^8$", "3_8"), ("$5^7$", "5_7"), ("$7^6$", "7_6")):
+surv["$7^7$"] = (len(lines_in("order77", "data", "after_stage1a.txt")), len([l for l in lines_in("order77", "data", "survivors.txt") if l[0] != "#"]))
+theorem_counts.update({("7_7", "2393"): 89, ("7_7", "111015"): 130})      # compared with the theorem in part E
+for o, k in (("$3^8$", "3_8"), ("$5^7$", "5_7"), ("$7^6$", "7_6"), ("$7^7$", "7_7")):
     c = [v for (x, g), v in theorem_counts.items() if x == k]
-    want[o] = [{"3_8": 1396077, "5_7": 34297, "7_6": 860}[k], surv[o][0], surv[o][1], len(c), sum(c)]
+    want[o] = [{"3_8": 1396077, "5_7": 34297, "7_6": 860, "7_7": 113147}[k], surv[o][0], surv[o][1], len(c), sum(c)]
 report(st3 == want, "t:stagesthree: the numbers are those of the lists of survivors and of the theorems " + ("" if st3 == want else str((st3, want))))
 # ---------------- the order 3^9
 st = body("t:stages")
@@ -744,12 +758,173 @@ report(want == sorted(found.values()), "t:310: the orders of Out_F(S) are those 
 for name, v in found.items():
     if v:
         theorem_counts["3_10", "T_%s_%s_%s" % name] = len(v)
-# ---------------- the groups S_b(25) of order 5^8
-t = open(os.path.join(root, "results", "5_8", "S_w.g")).read()
-report(sorted(int(x) for x in re.findall(r"\|Out_F\(S\)\| = (\d+)", t)) == [num(r[1]) for r in body("t:58")] == [24, 72, 72, 144], "t:58: the four fusion systems on S_w(25)")
-theorem_counts.update({("5_8", "S_w"): 4, ("5_8", "S_1"): 9, ("5_8", "S_0"): 33})
+# ================================================================================ E. the orders 5^8 and 7^7
+def descs(o, g):
+    """the descriptions of the fusion systems stored in results/"""
+    return re.findall(r'desc\s*:=\s*"([^"]*)"', open(os.path.join(root, "results", o, g + ".g")).read().replace("\\\n", ""))
 
-# ============================================================================== E. the folder results/
+
+def stored_orders(d):
+    """|Out_F(S)|, the orders of the automizers and the number of S-classes of essential subgroups in a description"""
+    c = [(int(x), int(y)) for x, y in re.findall(r"\[(\d+) S-class\(es\)[^\]]*? of order (\d+)\]", d)]
+    return int(re.search(r"\|Out_F\(S\)\| = (\d+)", d).group(1)), sorted(y for x, y in c), sum(x for x, y in c)
+
+
+def closure(gens, mul, one):
+    G, new = {one}, [one]
+    while new:
+        new = [z for z in {mul(x, g) for x in new for g in gens} if z not in G]
+        G |= set(new)
+    return len(G)
+
+
+GROUPS = {r"\SL_2(5)": 120, r"\GL_2(5)": 480, r"\Sym(5)": 120, r"\Sym(3)": 6, r"\Dih(8)": 8, r"\SL_2(25)": 15600, r"\PSL_2(25)": 7800, r"\GL_2(25)": 374400,
+          r"\Gamma\mathrm L_2(25)": 748800, r"G(4,4,7)": 4**6 * 5040, r"G(4,2,7)": 4**7 * 2520, r"G(4,1,7)^+": 4**7 * 2520, r"G(4,1,7)": 4**7 * 5040, r"W(D_7)": 2**6 * 5040, r"W(B_7)": 2**7 * 5040,
+          r"W(A_7)": 40320, r"ZW(E_7)": 2 * 2903040, r"W(E_7)": 2903040, r"Z\times W(D_7)": 2**8 * 5040, r"Z\times W(A_7)": 4 * 40320}
+
+
+def order(x):
+    """the order of a group in the notation of these tables"""
+    x = x.strip()
+    if x.startswith("index"):
+        return order(re.sub(r"^index \$?2\$? in ", "", x)) // 2
+    x = x.strip("$").strip()
+    if x in GROUPS:
+        return GROUPS[x]
+    if x == r"\GL_2(5)/\{\pm I\}":
+        return 240
+    m = re.fullmatch(r"(\\P?SL_2\(25\))\.\\langle(.*)\\rangle", x)
+    if m:           # the subgroup of <delta,phi> = 24:2 or of ( <omega> x <delta> ).<phi> that is generated by these elements
+        gens = []
+        for g in m.group(2).split(","):
+            e = {k: 0 for k in "wdf"}
+            for y, k in re.findall(r"\\(omega|delta|varphi)(?:\^\{?(\d+)\}?)?", g):
+                e[{"omega": "w", "delta": "d", "varphi": "f"}[y]] += int(k or 1)
+            gens.append((e["w"], e["d"], e["f"]))
+        big = m.group(1) == r"\SL_2(25)"        # delta has order 24 modulo SL_2(25), and order 2 modulo Omega_3(25)
+        mul = lambda a, b: ((a[0] + 5 ** a[2] * b[0]) % 24, (a[1] + (5 ** a[2] if big else 1) * b[1]) % (24 if big else 2), (a[2] + b[2]) % 2)
+        return GROUPS[m.group(1)] * closure([mul((0, 0, 0), g) for g in gens], mul, (0, 0, 0))
+    # products and extensions: the operands at the top level
+    parts, depth, cur = [], 0, ""
+    y = x.replace(r"\times", "*").replace("{:}", "*").replace(r"\rtimes", "*").replace(" ", "")
+    y = re.sub(r"(?<=[)\d])\.(?=[(\d\\])", "*", y)
+    for c in y:
+        depth += (c == "(") - (c == ")")
+        if c == "*" and depth == 0:
+            parts.append(cur)
+            cur = ""
+        else:
+            cur += c
+    parts.append(cur)
+    if len(parts) > 1:
+        n = 1
+        for p in parts:
+            n *= order(p)
+        return n
+    if y.startswith("(") and y.endswith(")"):
+        return order(y[1:-1])
+    m = re.fullmatch(r"(\d+)(?:\^\{?(\d+)\}?)?", y)
+    if m:
+        return int(m.group(1)) ** int(m.group(2) or 1)
+    if y == r"4\wr2":
+        return 32
+    raise ValueError("no order known for " + x)
+
+
+exotic58 = {}
+for lab, g, first in (("t:Sb0", "S_0", 1), ("t:B0000", "7.1287.10020", 1), ("t:B0100", "7.1287.10120", 1), ("t:Alt35", "C5wrC5_x_C5_x_C5", 1), ("t:Sb25", "S_1", 2), ("t:Sb25", "S_w", 2)):
+    rs = body(lab)
+    if lab == "t:Sb25":
+        i = [k for k, r in enumerate(rs) if r[0]]
+        rs = rs[i[0]:i[1]] if g == "S_1" else rs[i[1]:]
+    D, bad = descs("5_8", g), []
+    for r, d in zip(rs, D):
+        ess = [c for c in r[first:-2] if plain(c) not in ("-", "")]
+        got = (order(r[-2]), sorted(order(c) for c in ess if r"\sim_\F" not in c), len(ess))
+        if got != stored_orders(d):
+            bad.append((r[first - 1], got, stored_orders(d)))
+    exotic58[g] = sum(plain(r[-1]) == "-" for r in rs)
+    theorem_counts["5_8", g] = len(rs)
+    report(not bad and len(rs) == len(D), "%s: %d rows agree with results/5_8/%s.g: the orders of Out_F(S) and of the automizers, the numbers of S-classes %s" % (lab, len(rs), g, bad or ""))
+
+# ---------------- the three direct products
+FAM, WREATH_X = FAM_A, WREATH_A
+for o, g, fams, sec in (("5_8", "125_3_x_3125_30", ("L", "Q"), "5^8.3x5"), ("5_8", "625_7_x_625_7", ("P", "P"), "5^8.4x4"), ("7_7", "111015", ("E7", "P7"), "7^7.3x4")):
+    cons, got = constructions(*fams), collections.Counter()
+    for d in descs(o, g):
+        x = d.split(":")[0]
+        m = re.fullmatch(r"\(?(?:[LE]_(\d+)|F\(\d\^\d,\d+,(\d+)\)) x F\(\d\^\d,\d+,(\d+)\)(?:\)_diag(.*))?", x)
+        if m:
+            k = m.group(4)
+            got["product" if k is None else "diagonal", None if k is None else {"": 2, "3": 3, "4": 4}.get(k, k), (int(m.group(1) or m.group(2)), int(m.group(3)))] += 1
+        else:
+            m = re.fullmatch(r"\(?F\(5\^4,7,(\d+)\) wr 2(?:\)_(.*))?", x)
+            got["wreath", {None: None, "2x2": "2\\times 2", "4x2": "4\\times2", "Dih(8)": "\\Dih(8)", "Q_8": "\\mathrm Q_8"}.get(m.group(2), m.group(2)), (int(m.group(1)),) * 2] += 1
+    n, e = len(cons), sum(not v for v in cons.values())
+    theorem_counts[o, g] = n
+    exotic58[g] = e
+    kind = lambda t, k=0: len([x for x in cons if x[0] == t and (k == 0 or x[1] == k)])
+    i = s.index(r"\label{%s}" % sec)
+    t = s[i:min(x for x in (s.find(r"\subsection{", i), s.find(r"\section{", i)) if x > 0)]
+    F1, F2 = FAM[fams[0]], FAM[fams[1]]
+    if sec == "5^8.3x5":
+        need = ["$%d$ products" % kind("product"), "$%d$ diagonal fusion systems" % kind("diagonal"), "b\\in%s" % fmt(F2["sub"][2]), "the $%d$ fusion systems with $b\\in%s$ are realizable and the other $%d$ are exotic" % (n - e, fmt(F2["real"]), e),
+                "those with $j\\in%s$ are realizable" % fmt(F2["real"]), "$1\\le j\\le %d$" % F2["n"]]
+    elif sec == "5^8.4x4":
+        rows4 = [(kind("product"), None), (kind("diagonal", 2), None), (kind("diagonal", 4) + kind("diagonal", "4'"), None), (kind("wreath", None), None),
+                 (sum(kind("wreath", x) for x in WREATH_X[2]), None), (sum(kind("wreath", x) for x in WREATH_X[4]), None), (n, n - e)]
+        keys = [[k for k in cons if k[0] == "product"], [k for k in cons if k[:2] == ("diagonal", 2)], [k for k in cons if k[0] == "diagonal" and k[1] != 2], [k for k in cons if k[:2] == ("wreath", None)],
+                [k for k in cons if k[0] == "wreath" and k[1] in WREATH_X[2]], [k for k in cons if k[0] == "wreath" and k[1] in WREATH_X[4]], list(cons)]
+        report([[num(r[2]), num(r[3])] for r in body("t:4x4")] == [[len(k), sum(cons[x] for x in k)] for k in keys], "t:4x4: the numbers of the fusion systems of each kind, and of the realizable ones")
+        need = ["j\\in\\{11,\\dots,20\\}\\cup%s" % fmt(x for x in F2["sub"][2] if x > 20), "if $j\\in%s$, then it has a unique subsystem of index $4$" % fmt(F2["sub"][4]), "$1\\le j\\le %d$" % F2["n"], "The fusion systems $\\F_j$ with $j\\in%s$ are realizable" % fmt(F2["real"])]
+    else:
+        need = ["The $%d$ fusion systems on $S$ are the $%d$ products" % (n, kind("product")), "the $%d$ diagonal fusion systems" % kind("diagonal", 2), "$a\\in%s$ and $b\\in%s$" % (fmt(F1["sub"][2]), fmt(F2["sub"][2])),
+                "the two diagonal fusion systems", "$b\\in%s$" % fmt(F2["sub"][3]), "the $%d$ products with $a\\notin%s$ and $b\\in%s$" % (sum(cons[k] for k in cons if k[0] == "product"), fmt(set(range(1, 14)) - F1["real"]), fmt(F2["real"])),
+                "The other $%d$ are exotic" % e]
+        assert sum(cons[k] for k in cons if k[0] == "diagonal") == 5
+    miss = [x for x in need if x not in t]
+    report(got == collections.Counter(cons.keys()) and not miss, "%s: the %d fusion systems built from the factors are those of results/%s/%s.g, and the numbers in the text %s" % (sec, n, o, g, "" if not miss else "; not found: %s" % miss))
+
+# ---------------- the table of the numbers of fusion systems on SmallGroup(7^7,2393)
+count = collections.Counter()
+for d in descs("7_7", "2393"):
+    m = re.match(r"(.*?), Out_F\(S\) = (Delta(?:_\d)?),", d)
+    count[m.group(1), m.group(2)] += 1
+rs, bad = body("t:2393"), []
+for r in rs[:-1]:
+    l, a = r[0].replace("$", ""), plain(r[1])
+    l = re.sub(r"\\(P?S[LU])_(\d)\((\d)\)", r"\1(\2,\3)", l).replace(r"\Alt(7)", "A7").replace(r"^{\;.}", ".").replace("6._1", "6_1").replace("6_1.", "6_1.")
+    l = "A not essential" if "not essential" in r[0] else l + " on " + ("a simple module" if a == "simple" else a)
+    v = [count.pop((l, x), 0) for x in ("Delta_1", "Delta_2", "Delta_3", "Delta_4", "Delta")]
+    if v != [num(c) for c in r[2:7]] or sum(v) != num(r[7]):
+        bad.append((l, v))
+tot = [sum(num(r[k]) for r in rs[:-1]) for k in range(2, 9)]
+report(not bad and not count and tot == [num(c) for c in rs[-1][2:]] and tot[-2:] == [89, 3], "t:2393: the numbers are those of the stored fusion systems %s" % (bad or dict(count) or ""))
+exotic58["2393"] = 89 - 3
+
+# ---------------- the theorems
+NAMES58 = {"S_0(25)": "S_0", "S_1(25)": "S_1", r"S_\omega(25)": "S_w", "B(5,8;0,0,0,0)": "7.1287.10020", "B(5,8;0,1,0,0)": "7.1287.10120", r"(5\wr5)\times5^2": "C5wrC5_x_C5_x_C5",
+           r"5^{1+2}_+\times\sg(5^5,30)": "125_3_x_3125_30", r"\sg(5^4,7)^2": "625_7_x_625_7", "2393": "2393", "111015": "111015"}
+for thm, o, N, E in (("Thmp^8for5", "5_8", 1030, 954), ("Thmp^7for7", "7_7", 219, 191)):
+    i = s.index(r"\begin{Thm}\label{%s}" % thm)
+    t = s[i:s.index(r"\end{Thm}", i)]
+    rs = [cells(l) for l in t.split("\n") if l.count("&") == 7 and "sec. rank" not in l]
+    got = {NAMES58[plain(r[0]).replace(" ", "")]: (num(r[3]), num(r[4])) for r in rs}
+    want = {g: (v, exotic58[g]) for (x, g), v in theorem_counts.items() if x == o}
+    n, e = sum(v[0] for v in got.values()), sum(v[1] for v in got.values())
+    report(got == want and (n, e) == (N, E) and "the $%d$ saturated fusion systems" % n in t and "$%d$ are fusion systems of finite groups and $%d$ are exotic" % (n - e, e) in t,
+           "Theorem with label %s: %d fusion systems on %d groups, %d exotic %s" % (thm, n, len(got), e, "" if got == want else (got, want)))
+
+# ---------------- the numbers of groups of order 5^8 in the section on the computation
+L = [l.rstrip("\n").split(";") for l in lzma.open(os.path.join(comp, "order58", "data", "stage1n.txt.xz"), "rt")]
+why = collections.Counter("none" if x[4] == "no candidate essential subgroup" else "char" if x[4].startswith("characteristic subgroup") else "rules" for x in L if x[1] == "reject")
+left = [l.split(";") for l in lines_in("order58", "data", "survivors.txt") if l[0] != "#"]
+t = s[s.index(r"\label{s:order58}"):s.index(r"\label{s:order77}")]
+v = {int(x.replace(r"\,", "")) for x in re.findall(r"\$(\d+(?:\\,\d+)*)\$", t)}
+nums = (len(L), why["none"], why["char"], why["rules"], len(left))
+report(nums == (7010, 2189, 3921, 873, 27) and set(nums) <= v and sum(int(x[1]) > 0 for x in left) == 13, "the order 5^8: the numbers of groups in the computation are those of computations/order58/data %s" % (nums,))
+
+# ============================================================================== F. the folder results/
 bad, missing, n = [], [], 0
 for (o, g), k in sorted(theorem_counts.items()):
     f = os.path.join(root, "results", o, g + ".g")
@@ -762,9 +937,25 @@ for (o, g), k in sorted(theorem_counts.items()):
         bad.append((o + "/" + g, m, k))
 report(not bad and not missing, "results/: %d fusion systems on %d groups, as in the paper %s%s"
        % (n, len(theorem_counts) - len(missing), bad or "", "missing files: " + ", ".join(missing) if missing else ""))
-report("Of the $%d$ groups" % len([1 for o, g in theorem_counts if o in ("3_8", "3_9", "5_7", "7_6")]) in s and "$%d$ are direct products" % (8 + 17 + 1 + 1) in s, "the numbers of groups and of direct products in Section 2")
+report("Of the $%d$ groups" % len([1 for o, g in theorem_counts if o != "3_10"]) in s and "$%d$ are direct products" % (8 + 17 + 1 + 2 + 1 + 1) in s, "the numbers of groups and of direct products in Section 2")
 
-# ============================================================================= F. the form of the file
+# ---------------- the marks `realizable' and `exotic' and the names in results/index.tsv
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.join(root, "results", "build"))
+try:
+    import index as results_index
+    rows, _ = results_index.index()
+    with open(os.path.join(root, "results", "index.tsv")) as f:
+        same_rows = [l.rstrip("\n").split("\t") for l in f][1:] == rows
+    readme = open(os.path.join(root, "results", "README.md")).read()
+    same_rows = same_rows and all("{:,}".format(k).replace(",", " ") in readme for k in (len(rows), sum(r[3] == "realizable" for r in rows), sum(r[3] == "exotic" for r in rows)))
+    marks = [r[3] for r in rows if r[0] != "3_10"]
+    report(same_rows, "results/index.tsv: %d fusion systems, %d realizable and %d exotic; the marks agree with the tables, the constituents and the theorems"
+           % (len(marks), marks.count("realizable"), marks.count("exotic")))
+except AssertionError as e:
+    report(False, "results/index.tsv: %s" % e)
+
+# ============================================================================= G. the form of the file
 two = [lab for lab, t in re.findall(r"\\label\{([^}]*)\}(.*?)\\end\{table\}", s, re.S) if "\\begin{tabular}{@{}" in t]
 report(not two and "\\twolines" not in doc, "every row of every table is one line%s" % ("" if not two else "; not in " + ", ".join(two)))
 bad, nsys = [], 0

@@ -11,11 +11,11 @@ The programs, data and logs of the classifications, one folder for each order.  
 | [`order76`](order76/README.md) | 7^6 | complete (November 2026) | 273 |
 | [`families`](families/README.md) | the two infinite families; all fusion systems on the members of order 3^10 and on three groups of order 5^8 | complete (December 2026) | 44 + 46 |
 | [`order58`](order58/README.md) | 5^8 | complete (December 2026) | 1 030 |
-| [`order77`](order77/README.md) | 7^7 | all groups treated; repetition with the final programs **in progress** | 219 |
+| [`order77`](order77/README.md) | 7^7 | complete (December 2026) | 219 |
 
 ## How a classification works
 
-Every group S goes through three stages, described in Section 8 of the paper:
+Every group S goes through three stages, described in Section 10 of the paper:
 
 1. **Stage 1a** (`reduce.g` and its fast versions): elementary conditions for the existence of a saturated fusion system F with O_p(F) = 1 and O^p(F) = F.  It rejects almost all groups in a fraction of a second.
 2. **Stage 1b** (`stage1b.g`): conditions that use the automorphism group of S.

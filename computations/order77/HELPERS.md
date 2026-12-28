@@ -34,5 +34,5 @@ results to the main session by message.
 
    One line per group: `<number>;reject;<reason>;<ms>` or `<number>;survive;<remaining candidates>;<ms>`.  The commands can be started again after an interruption.
 
-6. The repetition with the final version of the programs: first the rules (point 5) with `LIST=../data/after_stage1a.txt` (554 groups; copy the file to a working directory first), then Stage 1a for all ranges of numbers (point 3).
-   Stage 1a needs about 35 seconds for each of the groups 44516, 44546, 44755 and 44956 (`scripts/ut349.g`); all other steps are fast.
+6. Everything was repeated with the final version of the programs: Stage 1a for all numbers (point 3; `../data/stage1a_reports.txt` has the ranges and check sums), then the rules (point 5) for the 554 groups in
+   `../data/after_stage1a.txt`, and Stage 2 for 19 of the groups that are left.  Stage 1a needs about 35 seconds for each of the groups 44516, 44546, 44755 and 44956 (`scripts/ut349.g`); most other groups need a fraction of a second.

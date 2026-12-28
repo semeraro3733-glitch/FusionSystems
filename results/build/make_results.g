@@ -16,7 +16,8 @@ MR_Rel := function( S ) local pc, ex, n; pc := Pcgs( S ); n := Length( pc ); ex 
   return [ RelativeOrders( pc ), List( pc, x -> ex( x^RelativeOrderOfPcElement( pc, x ) ) ), List( [ 1 .. n ], i -> List( [ 1 .. i-1 ], j -> ex( pc[i]^pc[j] ) ) ) ]; end;;
 MR_Vec := function( v ) return Filtered( String( v ), c -> c <> ' ' and c <> '\n' ); end;;
 # If the paper has a table for a group, the systems get the numbers in this table.  The number of the system in the computation, for the rows 1, 2, 3, ...:
-MR_Order := [ [ "3_9/17595", [ 1, 2, 6, 5, 4, 3, 7 ] ] ];;
+MR_Order := [ [ "3_8/2221", [ 1, 2, 3, 4, 5, 7, 6 ] ], [ "3_8/704148", [ 1, 4, 2, 3, 5 ] ], [ "3_9/17595", [ 1, 2, 6, 5, 4, 3, 7 ] ],
+  [ "3_8/704128", [ 1, 4, 2, 3, 5, 6, 7, 11, 12, 8, 9, 10, 17, 21, 22, 13, 18, 19, 20, 14, 15, 16, 23, 24, 25 ] ] ];;
 # In the computations the maps stored for an essential subgroup E need not generate the whole group Aut_F(E) (the rest comes from restrictions of maps of larger subgroups), and maps may be stored for a subgroup
 # that is not essential (see ../../computations/order38/scripts/stage2.g).  This happens for the following systems (../check.g finds them); their records are replaced by generators of the full groups Aut_F(E), E essential.
 MR_Full := [ [ "3_8/528387", [ 12, 38, 39 ] ], [ "3_9/4034084638", [ 54, 56, 57, 58, 71, 72 ] ] ];;
