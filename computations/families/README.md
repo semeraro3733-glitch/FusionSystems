@@ -116,6 +116,7 @@ None of the 54 groups is the group S_Lambda(9) of arXiv:2502.20873, which has or
 * `order5_8/out_action.g`, `.out`: the pairs (K, D) of a 5'-subgroup K of Out(S_b) and a K-invariant set D of directions;
 * `order5_8/monster.g`, `.out`: the isomorphism S_1 = C_P(Z_2(P));
 * `order5_8/stage2.g`, `logs/`, `data/systems/`: the complete search on S_b, its logs, and generators for every system;
+* `order5_8/identify_s0.g`, `data/s0_automizers.txt`: the groups Out_F(S) and Out_F(E) for the 33 systems on S_0, named as extensions of SL_2(25) and PSL_2(25) by diagonal and field automorphisms (the table for S_0 in the paper);
 * `order3_10/classes.g`, `.out`: the classes of parameter triples and the consistency of the presentations;
 * `order3_10/isotest.py`, `isotest.out`: the 54 groups are pairwise non-isomorphic: an isomorphism would induce linear maps over GF(3) on the sections of the
   lower central series that are compatible with the commutator maps and the cube map, and there are none; `isotest_check.g`: the maps used there are the

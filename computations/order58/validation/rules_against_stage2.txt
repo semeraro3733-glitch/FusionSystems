@@ -1,0 +1,129 @@
+# 126 groups of order 5^8 to which both the final rules (general tests and (N1)-(N10), stage 1n) and the enumeration (Stage 2) were applied, 27 December 2026
+# id; stage 1n; reason of the rejection; number of fusion systems found by the enumeration
+6.92.1001000000000,0102000000000; survive; -; 0
+6.92.1001000000000,0102100000000; survive; -; 0
+6.92.1001000000000,0112200000000; survive; -; 0
+6.92.3310100000000,0101200000000; survive; -; 0
+6.240.000100000000,010000000000; survive; -; 748
+6.240.000100000000,010000000100; survive; -; 0
+6.240.000100000000,010000001000; reject; the centre: 1 < rank 2 (N3); 0
+6.240.000100000000,010000002000; reject; the centre: 1 < rank 2 (N3); 0
+6.240.001000000000,000100000000; reject; Aut(S) does not contain the torus of a candidate (N8); 0
+6.240.010000000000,001000000000; survive; -; 748
+6.240.010000000000,001000000001; reject; the centre: 1 < rank 2 (N3); 0
+6.240.010000000000,001000000002; reject; the centre: 1 < rank 2 (N3); 0
+6.240.010000000000,001000000010; survive; -; 0
+6.276.303031000000,242410100000; survive; -; 0
+6.276.323241020000,202040110000; survive; -; 33
+6.276.341000000000,130100300000; survive; -; 9
+6.276.341000000000,230104200000; survive; -; 33
+6.276.341000000000,320100000000; survive; -; 4
+7.360.3101; reject; the centre: 1 < rank 2 (N3); 0
+7.384.3101; reject; the centre: 1 < rank 2 (N3); 0
+7.404.3301; reject; the centre: 1 < rank 2 (N3); 0
+7.430.3301; reject; the centre: 1 < rank 2 (N3); 0
+7.442.3301; reject; the centre: 1 < rank 2 (N3); 0
+7.658.10000; reject; the centre: 1 < rank 2 (N3); 0
+7.658.10100; reject; the centre: 1 < rank 2 (N3); 0
+7.658.11000; reject; the centre: 1 < rank 2 (N3); 0
+7.664.10100; reject; the centre: 1 < rank 2 (N3); 0
+7.722.10000; reject; the centre: 1 < rank 2 (N3); 0
+7.722.11000; reject; the centre: 1 < rank 2 (N3); 0
+7.722.11100; reject; the centre: 1 < rank 2 (N3); 0
+7.722.11300; reject; the centre: 1 < rank 2 (N3); 0
+7.722.12000; reject; the centre: 1 < rank 2 (N3); 0
+7.722.13000; reject; the centre: 1 < rank 2 (N3); 0
+7.722.14000; reject; the centre: 1 < rank 2 (N3); 0
+7.767.200110; reject; the centre: 1 < rank 2 (N3); 0
+7.767.210010; reject; the centre: 1 < rank 2 (N3); 0
+7.767.210012; reject; the centre: 1 < rank 2 (N3); 0
+7.773.110430; reject; Aut(S) does not contain the torus of a candidate (N8); 0
+7.773.110431; reject; (p-1)^1 does not divide |Aut(S)| (N4); 0
+7.773.210310; reject; Aut(S) does not contain the torus of a candidate (N8); 0
+7.773.310240; reject; Aut(S) does not contain the torus of a candidate (N8); 0
+7.773.310241; reject; (p-1)^1 does not divide |Aut(S)| (N4); 0
+7.773.410120; reject; Aut(S) does not contain the torus of a candidate (N8); 0
+7.773.410122; reject; (p-1)^1 does not divide |Aut(S)| (N4); 0
+7.780.100100; reject; (p-1)^1 does not divide |Aut(S)| (N4); 0
+7.780.100110; reject; (p-1)^1 does not divide |Aut(S)| (N4); 0
+7.780.100120; reject; (p-1)^1 does not divide |Aut(S)| (N4); 0
+7.780.100130; reject; (p-1)^1 does not divide |Aut(S)| (N4); 0
+7.780.100140; reject; (p-1)^1 does not divide |Aut(S)| (N4); 0
+7.780.201200; reject; (p-1)^1 does not divide |Aut(S)| (N4); 0
+7.780.201210; reject; Aut(S) does not contain the torus of a candidate (N8); 0
+7.780.201230; reject; (p-1)^1 does not divide |Aut(S)| (N4); 0
+7.780.301300; reject; (p-1)^1 does not divide |Aut(S)| (N4); 0
+7.780.301310; reject; (p-1)^1 does not divide |Aut(S)| (N4); 0
+7.780.301320; reject; (p-1)^1 does not divide |Aut(S)| (N4); 0
+7.780.301330; reject; (p-1)^1 does not divide |Aut(S)| (N4); 0
+7.780.301340; reject; (p-1)^1 does not divide |Aut(S)| (N4); 0
+7.891.4010; reject; the centre: 1 < rank 2 (N3); 0
+7.894.1000; reject; the centre: 1 < rank 2 (N3); 0
+7.897.1010; reject; the centre: 1 < rank 2 (N3); 0
+7.1287.10000; reject; Aut(S) does not contain the torus of a candidate (N8); 0
+7.1287.10010; reject; Aut(S) does not contain the torus of a candidate (N8); 0
+7.1287.10020; survive; -; 30
+7.1287.10021; reject; characteristic subgroup of order 125 in all candidates (automorphisms); 0
+7.1287.10100; reject; (p-1)^1 does not divide |Aut(S)| (N4); 0
+7.1287.10110; reject; (p-1)^1 does not divide |Aut(S)| (N4); 0
+7.1287.10120; survive; -; 7
+7.1287.10121; reject; characteristic subgroup of order 5 in all candidates; 0
+7.1287.10122; reject; characteristic subgroup of order 5 in all candidates; 0
+7.1287.11000; reject; Aut(S) does not contain the torus of a candidate (N8); 0
+7.1287.11001; reject; Aut(S) does not contain the torus of a candidate (N8); 0
+7.1287.11002; reject; characteristic subgroup of order 5 in all candidates; 0
+7.1287.11003; reject; Aut(S) does not contain the torus of a candidate (N8); 0
+7.1287.11004; reject; characteristic subgroup of order 5 in all candidates; 0
+7.1290.20100; reject; (p-1)^1 does not divide |Aut(S)| (N4); 0
+7.1290.20110; reject; (p-1)^1 does not divide |Aut(S)| (N4); 0
+7.1290.20140; reject; Aut(S) has a trivial composition factor on S/Phi(S) (N6); 0
+7.1308.10000; reject; Aut(S) does not contain the torus of a candidate (N8); 0
+7.1308.10001; reject; characteristic subgroup of order 125 in all candidates (automorphisms); 0
+7.1308.10002; reject; characteristic subgroup of order 125 in all candidates (automorphisms); 0
+7.1308.10003; reject; Aut(S) does not contain the torus of a candidate (N8); 0
+7.1308.10004; reject; Aut(S) does not contain the torus of a candidate (N8); 0
+7.1308.11000; reject; (p-1)^1 does not divide |Aut(S)| (N4); 0
+7.1308.11001; reject; (p-1)^1 does not divide |Aut(S)| (N4); 0
+7.1308.11002; reject; (p-1)^1 does not divide |Aut(S)| (N4); 0
+7.1308.11003; reject; no candidate essential subgroup; 0
+7.1308.11004; reject; no candidate essential subgroup; 0
+7.1308.11010; reject; (p-1)^1 does not divide |Aut(S)| (N4); 0
+7.1308.11011; reject; no candidate essential subgroup; 0
+7.1308.11012; reject; no candidate essential subgroup; 0
+7.1308.11013; reject; (p-1)^1 does not divide |Aut(S)| (N4); 0
+7.1308.11014; reject; (p-1)^1 does not divide |Aut(S)| (N4); 0
+7.1308.11040; reject; Aut(S) does not contain the torus of a candidate (N8); 0
+7.1308.11041; reject; Aut(S) does not contain the torus of a candidate (N8); 0
+7.1308.11042; reject; Aut(S) does not contain the torus of a candidate (N8); 0
+7.1308.11043; reject; no candidate essential subgroup; 0
+7.1308.11044; reject; no candidate essential subgroup; 0
+7.1308.12000; reject; Aut(S) does not contain the torus of a candidate (N8); 0
+7.1308.12001; reject; no candidate essential subgroup; 0
+7.1308.12002; reject; Aut(S) does not contain the torus of a candidate (N8); 0
+7.1308.12003; reject; no candidate essential subgroup; 0
+7.1308.12004; reject; Aut(S) does not contain the torus of a candidate (N8); 0
+7.1308.13000; reject; (p-1)^1 does not divide |Aut(S)| (N4); 0
+7.1308.13010; reject; (p-1)^1 does not divide |Aut(S)| (N4); 0
+7.1308.13020; reject; Aut(S) does not contain the torus of a candidate (N8); 0
+7.1308.13021; reject; no candidate essential subgroup; 0
+7.1308.13022; reject; no candidate essential subgroup; 0
+7.1308.13023; reject; no candidate essential subgroup; 0
+7.1308.13024; reject; no candidate essential subgroup; 0
+7.1308.14000; reject; Aut(S) does not contain the torus of a candidate (N8); 0
+7.1308.14001; reject; Aut(S) does not contain the torus of a candidate (N8); 0
+7.1308.14002; reject; no candidate essential subgroup; 0
+7.1308.14003; reject; Aut(S) does not contain the torus of a candidate (N8); 0
+7.1308.14004; reject; no candidate essential subgroup; 0
+7.1374.10310; reject; (p-1)^1 does not divide |Aut(S)| (N4); 0
+7.1374.20101; reject; (p-1)^1 does not divide |Aut(S)| (N4); 0
+7.1374.30411; reject; Aut(S) has a trivial composition factor on Omega_1(Z(S)) (N7); 0
+7.2326.10100000; reject; no candidate left (N1); 0
+7.32953.100000000000; survive; -; 186
+7.32953.100000000100; survive; -; 0
+7.32953.110000000000; reject; the centre: 1 < rank 2 (N3); 0
+7.33964.010000000100; reject; the centre: 2 < rank 3 (N3); 0
+7.34046.010020000000000000; reject; the centre: 1 < rank 3 (N3); 0
+7.34046.010020000000000100; reject; the centre: 1 < rank 3 (N3); 0
+7.34289.0100000000000000000000; reject; the centre: 1 < rank 5 (N3); 0
+B4; survive; -; 13
+# rejected by the rules: 108, of them with fusion systems: 0;  left by the rules: 18

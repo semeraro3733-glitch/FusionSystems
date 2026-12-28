@@ -6,6 +6,7 @@
 ##  With RULES := "natural_second.g" the independent second version of the rules is checked instead of natural.g (then without TORUS).
 ##  With TORUS := true also rule (N8) of torus.g is checked: for every essential subgroup of natural type, or with |N_S(E)/E| = p^2, which satisfies (ext), Aut(S) must contain the torus.
 ##  WHAT = "5_3", .., "5_8", "7_3", .., "7_6":  the systems on the groups of order p^n in ../../order57, ../../order76, ../../families/order5_8 and ../data/systems;  "44": the products of two systems on groups of order 5^4.
+##  ONLY := [ 262, 302 ] restricts the orders 5^3, .., 5^7 and 7^3, .., 7^6 to the groups with these numbers (to divide a long run).
 ##
 FS76_P := 5; if WHAT{[ 1, 2 ]} = "7_" then FS76_P := 7; fi; if FS76_P = 7 then Read( "../../order77/scripts/common.g" ); else Read( "common.g" ); fi;
 Read( Concatenation( FS76_REPO, "/order76/scripts/reduce.g" ) ); if not IsBound( RULES ) then RULES := "natural.g"; fi; Read( RULES ); LoadPackage( "autpgrp", false );; if not IsBound( TORUS ) then TORUS := false; fi; if TORUS then Read( "torus.g" ); fi; NTOR := [ 0, 0, 0 ];;      # NTOR: classes tested with (N8), with (N8'), failures
@@ -25,7 +26,8 @@ FSN_Systems := function( S, T, name ) local pc, all, j, L, e, E, i, r, k, s, n, 
     if Sum( r.info, x -> x.e ) = k then NEX[3] := NEX[3]+1; fi; if IsBound( r.n4 ) and r.n4 then NEX[4] := NEX[4]+1; fi; od;
   if Length( T ) > 0 then r := FSN_Test( S, all, Concatenation( name, " all" ), false ); PrintTo( "*errout*", "# ", name, ": ", Length( T ), " systems, ", Length( all ), " classes of essential subgroups ", List( r.info, x -> [ LogInt( Size( x.E ), FS76_P ), LogInt( x.idx, FS76_P ), x.VT, x.WT, x.natural ] ), ", ", n, " systems test (N1)\n" ); fi; end;;
 FSN_Load := function( file, id ) Read( file ); return ValueGlobal( Concatenation( "FS76_SYSTEMS_", String( id ) ) ); end;;
-FSN_Dir := function( n, D ) local f; for f in SortedList( List( Filtered( List( DirectoryContents( D ), x -> SplitString( x, "." ) ), x -> Length( x ) = 2 and x[2] = "g" ), x -> Int( x[1] ) ) ) do
+if not IsBound( ONLY ) then ONLY := fail; fi;
+FSN_Dir := function( n, D ) local f; for f in SortedList( List( Filtered( List( DirectoryContents( D ), x -> SplitString( x, "." ) ), x -> Length( x ) = 2 and x[2] = "g" ), x -> Int( x[1] ) ) ) do if ONLY <> fail and not f in ONLY then continue; fi;
   FSN_Systems( SmallGroup( FS76_P^n, f ), FSN_Load( Concatenation( D, "/", String( f ), ".g" ), f ), Concatenation( String( FS76_P ), "^", String( n ), " #", String( f ) ) ); od; end;;
 if WHAT in [ "5_3", "5_4", "5_5", "5_6" ] then FSN_Dir( Int( WHAT{[ 3 ]} ), Concatenation( FS76_REPO, "/order57/validation/", WHAT, "/data/systems" ) );
 elif WHAT = "5_7" then FSN_Dir( 7, Concatenation( FS76_REPO, "/order57/data/systems" ) );

@@ -27,7 +27,12 @@ RESULT parts [ "A" ]: checks 12, failures 0; time 127414 ms
 # ok: 6 classes P of non-abelian candidates of order 7^4: Z(P) = Z(S), N_S(P)/P has order 7 and the blocks 2, 1 on P/Phi(P), P is not in Q or R
 # ok: 6 classes E of order 7^3: elementary abelian, Z(S) < E, [E,N_S(E)] = Z_1, N_S(E) is not abelian, of order 7^4, and not in Q or R
 # ok: there are no other candidates
-RESULT parts [ "B" ]: checks 9, failures 0; time 21452 ms
+# ok: S is the direct product of a group of maximal class of order 7^6 and a group of order 7
+# ok: Z(S) <= Z(U) and C_S(U) <= U for every candidate U
+# ok: E_0 is not contained in R, E_0 Phi(Q) has index 7 in Q, C_{E_0}(N_S(E_0)) has order 7^3 and contains Z(S), [E_0,N_S(E_0)] has order 7
+# ok: C_{Z(Q)}(S) = Z(S), and C_E(N_S(E)) = Z(S) for the groups E
+# ok: the normalizers of the groups E are conjugate to the groups P, one to one: [ [ 1 ], [ 2 ], [ 3 ], [ 4 ], [ 5 ], [ 6 ] ]
+RESULT parts [ "B" ]: checks 14, failures 0; time 24691 ms
 # 111015: |U| = 343, |V| = 2401
 RESULT SmallGroup(7^7,111015) = SmallGroup[ 343, 3 ] x SmallGroup [ 2401, 7 ]: true
 # ok: direct product with 7^{1+2}_+

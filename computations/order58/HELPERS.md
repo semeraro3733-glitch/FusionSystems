@@ -41,6 +41,8 @@ Test of the first stage (about 20 seconds on a free machine): blocks 20 to 25 of
 
 ## The repetition with the final version of the programs
 
+(Finished on 28 December 2026: `data/stage1n.txt.xz`, `data/survivors.txt`.)
+
 `data/lists/after_al.txt.xz` contains the 6 969 groups that are left by the test with the automorphism, and the 41 further groups of `scripts/extra58.g`, one line `<id>;survive;0;0;` for each of the 7 010 groups.
 The stage 1n (general tests, then the rules (N1)-(N10)) is applied to all of them.  Part I of N (I = 0, ..., N-1), in the directory `computations/order58/scripts`:
 

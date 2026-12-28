@@ -1,0 +1,40 @@
+257 perfect groups with |G|_7 = 7 in the library, 117 ms
+150 quasi-simple groups; irreducible 7-modular characters of degree 6 [ group, classes in the kernel, field ]:
+   [ [ "(2^2x3).L3(4)", 2, 7 ], 6 ]
+   [ [ "(2x12).L3(4)", 4, 7 ], 6 ]
+   [ [ "(4^2x3).L3(4)", 8, 7 ], 6 ]
+   [ [ "12_1.L3(4)", 2, 7 ], 2 ]
+   [ [ "12_1.U4(3)", 2, 7 ], 2 ]
+   [ [ "12_2.L3(4)", 2, 7 ], 2 ]
+   [ [ "2.J2", 1, 49 ], 2 ]
+   [ [ "2.L2(13)", 1, 49 ], 2 ]
+   [ [ "2.L3(2)", 1, 7 ], 1 ]
+   [ [ "3.A7", 1, 7 ], 2 ]
+   [ [ "6.A7", 1, 7 ], 4 ]
+   [ [ "6.A7", 2, 7 ], 2 ]
+   [ [ "6.L3(4)", 1, 7 ], 2 ]
+   [ [ "6_1.U4(3)", 1, 7 ], 2 ]
+   [ [ "U3(3)", 1, 7 ], 1 ]
+without a 7-modular table [ name, smallest degree > 1 in characteristic 0 ]: [ [ "(3^2x2).U4(3)", 6 ], [ "(3^2x4).U4(3)", 6 ], [ "2.O10-(3)", 2379 ], [ "2.O8+(3)", 260 ], [ "2.O8-(3)", 246 ], [ "2.O9(3)", 780 ], [ "2^2.O8+(3)", 260 ], [ "3^2.U4(3)", 15 ], [ "L3(11)", 132 ], [ "L4(9)", 819 ], 
+  [ "O10+(3)", 2420 ], [ "O10-(3)", 2379 ], [ "O12-(2)", 650 ], [ "O12-(3)", 21900 ], [ "O7(5)", 651 ], [ "O9(3)", 780 ], [ "S6(4)", 378 ], [ "S6(5)", 63 ], [ "S8(3)", 41 ], [ "U4(5)", 104 ], [ "U5(3)", 60 ], [ "U6(4)", 819 ], [ "U7(2)", 42 ] ]
+U3(3) in U3(3).2: classes of elements of order 7: 2 and 1; faithful characters of degree 6 of the larger group: 2, irreducible on the smaller one: [ true, true ], |centre|: 1 and 1
+6.L3(4) in 6.L3(4).2_1: classes of elements of order 7: 2 and 1; faithful characters of degree 6 of the larger group: 4, irreducible on the smaller one: [ true, true, true, true ], |centre|: 6 and 6
+6_1.U4(3) in 6_1.U4(3).2_2: classes of elements of order 7: 2 and 1; faithful characters of degree 6 of the larger group: 4, irreducible on the smaller one: [ true, true, true, true ], |centre|: 6 and 6
+3.A7 in 3.A7.2: classes of elements of order 7: 2 and 1; faithful characters of degree 6 of the larger group: 0, irreducible on the smaller one: [  ], |centre|: 3 and 1
+6.A7 in 6.A7.2: classes of elements of order 7: 2 and 1; faithful characters of degree 6 of the larger group: 0, irreducible on the smaller one: [  ], |centre|: 6 and 2
+A7 in S7: classes of elements of order 7: 2 and 1; faithful characters of degree 6 of the larger group: 2, irreducible on the smaller one: [ true, true ], |centre|: 1 and 1
+3.A7.2: classes in the centre: 1
+6.A7.2: classes in the centre: 2
+20295 ms
+faithful irreducible 7-modular characters of degree 2 .. 5 [ degree, group, field ]: [ [ [ 2, "2.L3(2)", 7 ], 1 ], [ [ 3, "L3(2)", 7 ], 1 ], [ [ 4, "2.A7", 7 ], 1 ], [ [ 4, "2.L3(2)", 7 ], 1 ], [ [ 5, "A7", 7 ], 1 ], [ [ 5, "L3(2)", 7 ], 1 ] ]
+e = 0: non-projective summand of dimension 6, one Jordan block: true, composition factors [ 1, 5 ], socle 1, head 5, h on M/[M,u]: Z(7)^[ 4 ], projective summands [ 7, 14, 14, 7 ]
+e = 1: non-projective summand of dimension 6, one Jordan block: true, composition factors [ 6 ], socle 6, head 6, h on M/[M,u]: Z(7)^[ 5 ], projective summands [ 14, 14, 14 ]
+e = 2: non-projective summand of dimension 6, one Jordan block: true, composition factors [ 5, 1 ], socle 5, head 1, h on M/[M,u]: Z(7)^[ 0 ], projective summands [ 7, 7, 14, 14 ]
+e = 3: non-projective summand of dimension 6, one Jordan block: true, composition factors [ 4, 2 ], socle 4, head 2, h on M/[M,u]: Z(7)^[ 1 ], projective summands [ 14, 14, 14 ]
+e = 4: non-projective summand of dimension 6, one Jordan block: true, composition factors [ 3, 3 ], socle 3, head 3, h on M/[M,u]: Z(7)^[ 2 ], projective summands [ 14, 7, 14, 7 ]
+e = 5: non-projective summand of dimension 6, one Jordan block: true, composition factors [ 2, 4 ], socle 2, head 4, h on M/[M,u]: Z(7)^[ 3 ], projective summands [ 14, 14, 14 ]
+42537 ms
+7-blocks of A_7: defects [ 1, 0, 0, 0, 0 ]
+principal block: ordinary degrees [ 1, 6, 10, 10, 15 ], decomposition matrix [ [ 1, 0, 0 ], [ 1, 1, 0 ], [ 0, 0, 1 ], [ 0, 0, 1 ], [ 0, 1, 1 ] ], Brauer degrees [ 1, 5, 10 ]
+relators 8: dim Z^1 = 6, dim B^1 = 5, dim H^1( A_7, 5 ) = 1
+42624 ms
