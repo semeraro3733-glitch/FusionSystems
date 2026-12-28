@@ -13,7 +13,7 @@ in [`../writing/addendum`](../writing/addendum).  Links inside these files use t
 | `writing/addendum_v3` | self-contained addendum for the orders 3^8, 5^7 and 7^6 (21 December 2026) | [`../writing/addendum`](../writing/addendum), which contains its text |
 | `writing/addendum_39` | self-contained paper on the groups of order 3^9 (27 December 2026) | [`../writing/addendum`](../writing/addendum), which contains its text |
 | `writing/two_families` | note on two infinite families of groups with new exotic fusion systems (27 December 2026) | [`../writing/addendum`](../writing/addendum), which contains its text |
-| `writing/notes_5_8_7_7` | working notes on the orders 5^8 and 7^7 (28 December 2026) | Sections 6, 8 and 10 of [`../writing/addendum`](../writing/addendum), which contains their text |
+| `writing/notes_5_8_7_7` | working notes on the orders 5^8 and 7^7 (28 December 2026) | Sections 7, 9, 11 and 12 of [`../writing/addendum`](../writing/addendum), which contains their text |
 | `writing/drafts_3_9` | drafts and build scripts for the part of `addendum_v2` on the order 3^9 | – |
 | `fastfusion` | a program in Python for the fast search for proto-essential subgroups, independent of any computer algebra system, with a paper (`fastfusion/paper`) and its own tests | the GAP package in [`../gap`](../gap) |
 | `gap_releases` | release archives of the versions 1.1.0 and 1.1.1 of the GAP package | [`../gap`](../gap) |

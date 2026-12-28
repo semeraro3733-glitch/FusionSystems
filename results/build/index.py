@@ -7,10 +7,10 @@
 The answers are in the paper (../../writing/addendum/addendum.tex); this program connects them with the numbers of the stored
 fusion systems.  It uses for a group S
 
-  * the theorem of the introduction, if all fusion systems on S are exotic or all are realizable;
+  * the theorem on the order of S, if all fusion systems on S are exotic or all are realizable;
   * the table for S in the paper, if there is one.  The row j must fit the stored fusion system j: the same order of Out_F(S), and
     the same essential subgroups E with the same orders of Out_F(E).  A fusion system is realizable if there is a group in the last column;
-  * for the direct products S = S_1 x S_2 the constituents F_1 and F_2 (Section 2.2 of the paper).  All fusion systems that can be built
+  * for the direct products S = S_1 x S_2 the constituents F_1 and F_2 (section "Direct products" of the paper).  All fusion systems that can be built
     from the factors are listed here, with the order of Out_F(S) and, for each F-class of essential subgroups, |E|, |Z(E)|, the number
     of S-classes and the order of Out_F(E).  The file sides.txt, written by sides.g, contains for each stored fusion system the classes that belong
     to the same factor, the type and the index k of the construction, and the orders of Out_{F_i}(S_i).  For every set of these
@@ -23,6 +23,10 @@ import re
 import sys
 
 here = os.path.dirname(os.path.abspath(__file__))
+if here not in sys.path:
+    sys.path.insert(0, here)
+from paper import NUMBER  # noqa: E402
+
 root = os.path.join(here, "..", "..")
 tex = open(os.path.join(root, "writing", "addendum", "addendum.tex")).read()
 ORDERS = ("3_8", "3_9", "3_10", "5_7", "5_8", "7_6", "7_7")
@@ -185,7 +189,7 @@ def example(cell):
 
 
 # groups for which the last column of the table uses names that are defined in the text
-NAMES = {("3_9", "89091561"): "L = PSL_3(19); Section 4.2", ("3_9", "4034177555"): "L = PSU_3(8), M = ^3D_4(2); Section 4.17"}
+NAMES = {("3_9", "89091561"): "L = PSL_3(19); Section " + NUMBER["3^9.89091561"], ("3_9", "4034177555"): "L = PSU_3(8), M = ^3D_4(2); Section " + NUMBER["3^9.4034177555"]}
 
 
 def text(cell):
@@ -383,7 +387,7 @@ def named(desc):
     return nm, all(int(b or d) in REAL58[a or c] for a, b, c, d in cons)
 
 
-# ============================================================ the theorems of the introduction
+# ============================================================ the theorems with the lists of groups
 def theorem_counts():
     """(order, group) -> number of fusion systems, number of exotic ones"""
     sys.path.insert(0, here)
@@ -426,10 +430,10 @@ def index():
                     groups[j - 1] = t
             elif key == ("7_7", "2393"):
                 names = [d[:d.index(": |Out_F(S)|")] for d in D]
-                real, how = [n.startswith("A7 on W_1/W_5, ") and n.endswith("{V_0}") for n in names], "Section 8.1"
+                real, how = [n.startswith("A7 on W_1/W_5, ") and n.endswith("{V_0}") for n in names], "Section " + NUMBER["7^7.2393"]
                 groups = [{12: "PGL_7(8).2", 18: "PGL_7(8).3", 36: "PGL_7(8).6"}[invariants(d)[0]] if r else "" for d, r in zip(D, real)]
             elif key == ("3_9", "89099491"):
-                groups = ["(L x L)<sigma,t> (L = PSU_3(8) or PSL_3(64); Section 4.3)"]
+                groups = ["(L x L)<sigma,t> (L = PSU_3(8) or PSL_3(64); Section %s)" % NUMBER["3^9.89099491"]]
             elif " x " in D[0].split("|Out_F(S)|")[0]:
                 names, real = [list(x) for x in zip(*map(named, D))]
                 how = "constituents"

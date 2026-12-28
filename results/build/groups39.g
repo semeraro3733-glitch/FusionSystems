@@ -1,4 +1,4 @@
-# The 52 groups of order 3^9: file name; name; label in ../../computations/order39; code (Tables 1 and 2 of the section on the order 3^9 in the addendum).
+# The 52 groups of order 3^9: file name; name; label in ../../computations/order39; code.  The numbers and names are those in the theorem on the groups of order 3^9 in the paper.
 return [
 [ "17595", "group number 17595 of GRPS39", "r2c8.3", 59495143631109732420191909427774566669542327833709658968065867646 ],
 [ "89091561", "group number 89091561 of GRPS39", "r3c4.116444", 26786983954486368319606936568217225296624744899284110052760252910017800918311780121 ],

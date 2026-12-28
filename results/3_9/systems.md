@@ -22,15 +22,15 @@ systems in GAP.
 ## [group number 89091561 of GRPS39](89091561.g)
 
 ```
-  1: realizable  (L x L)<sigma,t> (L = PSL_3(19); Section 4.2):  |Out_F(S)| = 8 (D8); essentials: 3^6 (|Z|=27, cl 3, exp 9) #481 [2 S-class(es), N:E=3, Out_F(E) = C2 x SL(2,3) of order 48]
-  2: realizable  (L x L)<sigma,(g,g)> (L = PSL_3(19); Section 4.2):  |Out_F(S)| = 8 (C2 x C2 x C2); essentials: 3^6 (|Z|=27, cl 3, exp 9) #481 [1 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]; 3^6 (|Z|=27, cl 3, exp 9) #481 [1 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]
-  3: realizable  (L x L)<sigma,(g,g),t> (L = PSL_3(19); Section 4.2):  |Out_F(S)| = 16 (C2 x D8); essentials: 3^6 (|Z|=27, cl 3, exp 9) #481 [2 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]
+  1: realizable  (L x L)<sigma,t> (L = PSL_3(19); Section 5.7):  |Out_F(S)| = 8 (D8); essentials: 3^6 (|Z|=27, cl 3, exp 9) #481 [2 S-class(es), N:E=3, Out_F(E) = C2 x SL(2,3) of order 48]
+  2: realizable  (L x L)<sigma,(g,g)> (L = PSL_3(19); Section 5.7):  |Out_F(S)| = 8 (C2 x C2 x C2); essentials: 3^6 (|Z|=27, cl 3, exp 9) #481 [1 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]; 3^6 (|Z|=27, cl 3, exp 9) #481 [1 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]
+  3: realizable  (L x L)<sigma,(g,g),t> (L = PSL_3(19); Section 5.7):  |Out_F(S)| = 16 (C2 x D8); essentials: 3^6 (|Z|=27, cl 3, exp 9) #481 [2 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]
 ```
 
 ## [group number 89099491 of GRPS39](89099491.g)
 
 ```
-  1: realizable  (L x L)<sigma,t> (L = PSU_3(8) or PSL_3(64); Section 4.3):  |Out_F(S)| = 8 (D8); essentials: 3^6 (|Z|=27, cl 3, exp 9) #481 [2 S-class(es), N:E=3, Out_F(E) = C2 x SL(2,3) of order 48]
+  1: realizable  (L x L)<sigma,t> (L = PSU_3(8) or PSL_3(64); Section 5.8):  |Out_F(S)| = 8 (D8); essentials: 3^6 (|Z|=27, cl 3, exp 9) #481 [2 S-class(es), N:E=3, Out_F(E) = C2 x SL(2,3) of order 48]
 ```
 
 ## [group number 91796221 of GRPS39](91796221.g)
@@ -503,17 +503,17 @@ systems in GAP.
 ## [group number 4034177555 of GRPS39](4034177555.g)
 
 ```
-  1: realizable  (L x L)<sigma,t> (L = PSU_3(8), M = ^3D_4(2); Section 4.17):  |Out_F(S)| = 8 (D8); essentials: 3^7 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x SL(2,3) of order 48]; 3^7 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x SL(2,3) of order 48]; 3^7 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x SL(2,3) of order 48]
+  1: realizable  (L x L)<sigma,t> (L = PSU_3(8), M = ^3D_4(2); Section 5.10):  |Out_F(S)| = 8 (D8); essentials: 3^7 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x SL(2,3) of order 48]; 3^7 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x SL(2,3) of order 48]; 3^7 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x SL(2,3) of order 48]
   2: exotic      |Out_F(S)| = 8 (D8); essentials: 3^7 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x SL(2,3) of order 48]; 3^7 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x SL(2,3) of order 48]
   3: exotic      |Out_F(S)| = 8 (D8); essentials: 3^7 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x SL(2,3) of order 48]
-  4: realizable  (L x L)<sigma,t,psi_1psi_2> (L = PSU_3(8), M = ^3D_4(2); Section 4.17):  |Out_F(S)| = 16 (C2 x D8); essentials: 3^7 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]; 3^7 (|Z|=27, cl 3, exp 9) [4 S-class(es), N:E=3, Out_F(E) = C2 x SL(2,3) of order 48]
+  4: realizable  (L x L)<sigma,t,psi_1psi_2> (L = PSU_3(8), M = ^3D_4(2); Section 5.10):  |Out_F(S)| = 16 (C2 x D8); essentials: 3^7 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]; 3^7 (|Z|=27, cl 3, exp 9) [4 S-class(es), N:E=3, Out_F(E) = C2 x SL(2,3) of order 48]
   5: exotic      |Out_F(S)| = 16 (C2 x D8); essentials: 3^7 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]
   6: exotic      |Out_F(S)| = 16 (C2 x D8); essentials: 3^7 (|Z|=27, cl 3, exp 9) [4 S-class(es), N:E=3, Out_F(E) = C2 x SL(2,3) of order 48]
-  7: realizable  (L x L)<sigma,psi_1t> (L = PSU_3(8), M = ^3D_4(2); Section 4.17):  |Out_F(S)| = 16 ((C4 x C2) : C2); essentials: 3^7 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]; 3^7 (|Z|=27, cl 3, exp 9) [4 S-class(es), N:E=3, Out_F(E) = C2 x SL(2,3) of order 48]
+  7: realizable  (L x L)<sigma,psi_1t> (L = PSU_3(8), M = ^3D_4(2); Section 5.10):  |Out_F(S)| = 16 ((C4 x C2) : C2); essentials: 3^7 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]; 3^7 (|Z|=27, cl 3, exp 9) [4 S-class(es), N:E=3, Out_F(E) = C2 x SL(2,3) of order 48]
   8: exotic      |Out_F(S)| = 16 ((C4 x C2) : C2); essentials: 3^7 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x GL(2,3) of order 96]
   9: exotic      |Out_F(S)| = 16 ((C4 x C2) : C2); essentials: 3^7 (|Z|=27, cl 3, exp 9) [4 S-class(es), N:E=3, Out_F(E) = C2 x SL(2,3) of order 48]
- 10: realizable  (M x M)<sigma',t> (L = PSU_3(8), M = ^3D_4(2); Section 4.17):  |Out_F(S)| = 32 ((C2 x C2 x C2 x C2) : C2); essentials: 3^8 (|Z|=9, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x C2 x GL(2,3) of order 192]; 3^7 (|Z|=27, cl 3, exp 9) [4 S-class(es), N:E=3, Out_F(E) = C2 x C2 x SL(2,3) of order 96]
- 11: realizable  (L x L)<sigma,t,psi_1,psi_2> (L = PSU_3(8), M = ^3D_4(2); Section 4.17):  |Out_F(S)| = 32 ((C2 x C2 x C2 x C2) : C2); essentials: 3^7 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x C2 x GL(2,3) of order 192]; 3^7 (|Z|=27, cl 3, exp 9) [4 S-class(es), N:E=3, Out_F(E) = C2 x C2 x SL(2,3) of order 96]
+ 10: realizable  (M x M)<sigma',t> (L = PSU_3(8), M = ^3D_4(2); Section 5.10):  |Out_F(S)| = 32 ((C2 x C2 x C2 x C2) : C2); essentials: 3^8 (|Z|=9, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x C2 x GL(2,3) of order 192]; 3^7 (|Z|=27, cl 3, exp 9) [4 S-class(es), N:E=3, Out_F(E) = C2 x C2 x SL(2,3) of order 96]
+ 11: realizable  (L x L)<sigma,t,psi_1,psi_2> (L = PSU_3(8), M = ^3D_4(2); Section 5.10):  |Out_F(S)| = 32 ((C2 x C2 x C2 x C2) : C2); essentials: 3^7 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x C2 x GL(2,3) of order 192]; 3^7 (|Z|=27, cl 3, exp 9) [4 S-class(es), N:E=3, Out_F(E) = C2 x C2 x SL(2,3) of order 96]
  12: exotic      |Out_F(S)| = 32 ((C2 x C2 x C2 x C2) : C2); essentials: 3^7 (|Z|=27, cl 3, exp 9) [2 S-class(es), N:E=3, Out_F(E) = C2 x C2 x GL(2,3) of order 192]
  13: exotic      |Out_F(S)| = 32 ((C2 x C2 x C2 x C2) : C2); essentials: 3^7 (|Z|=27, cl 3, exp 9) [4 S-class(es), N:E=3, Out_F(E) = C2 x C2 x SL(2,3) of order 96]
 ```

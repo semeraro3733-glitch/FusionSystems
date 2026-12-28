@@ -1,7 +1,7 @@
 # Results in progress
 
 This folder is for working notes on orders that are not yet in the [paper](../addendum/README.md), one note for each order.  At the moment there is none: the notes on the orders 5^8 and 7^7 have become
-Sections 6 and 8 of the paper, and the notes themselves are in [`../../archive/writing/notes_5_8_7_7`](../../archive/writing/notes_5_8_7_7).
+Sections 7 and 9 of the paper, and the notes themselves are in [`../../archive/writing/notes_5_8_7_7`](../../archive/writing/notes_5_8_7_7).
 
 ## Starting a note for a new order
 
