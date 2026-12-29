@@ -12,7 +12,9 @@
 ##  (2) if O_p(A) = Inn(Q) or if Q is F-conjugate to one of the E_i, then every element of N_A(Aut_V(Q)) is the restriction of an element of Aut_F(V),
 ##      for V = N_S(Q) and for the groups V with Q < V <= N_S(Q), V/Q elementary abelian; here one V for each A-class of the groups Aut_V(Q) is enough,
 ##      if it is one with |N_S(Q) /\ N_S(V)| maximal.
-##  Then F is saturated.  (In a saturated system all fully normalised Q have the properties (1) and (2).)
+##  Then F is saturated.  (In a saturated system all fully normalised F-centric Q have the properties (1) and (2).)
+##  The program requires in addition that the E_i are fully normalised.  If one is not (or is not F-centric), the answer is [ false, ... ] with this reason; this means only that the
+##  theorem was not applied.  All other negative answers prove that F is not saturated.
 ##
 ##  S1_SatClosed( F )  returns [ true ] or [ false, reason ], as FS_IsSaturatedWithReason of the package.   S1_SAT_INFO := true prints the progress.
 ##
