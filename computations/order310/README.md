@@ -16,7 +16,7 @@ E\* is the set of the essential subgroups E such that O^{3'}(Aut_F(E)) does not 
 | (1) E large and normal in S, \|S/E\| ≥ 9 | 832 groups ([`lists/large_quotient_10.txt`](lists/large_quotient_10.txt)) | 366 left after Stage 1a, 102 after the conditions for single candidates |
 | (3) all members of E\* small | 88 groups; 26 of them if O^3(F) = F | enumeration finished on 24 of the 26 groups: 415 systems |
 | (4) the family T(F_9; b,e,c) | 54 groups | finished: 44 systems on 34 groups ([`../../results/3_10`](../../results/3_10)) |
-| (5) | 17 groups | enumeration running; for 3^{1+2}_+ wr 3 a proof by hand gives exactly 12 systems, all realizable |
+| (5) | 17 groups | 16 of them have no system (rejected in Stages 1a and 1c); for the last one, 3^{1+2}_+ wr 3, a proof by hand gives exactly 12 systems, all realizable; the enumeration is running as a check |
 
 A sixth case (E large, not normal in S, and Ω_1(Z(S)) in all conjugates) gives nothing new by Theorem 5; the 1,182 groups S that contain such a configuration ([`lists/case6_10.txt`](lists/case6_10.txt)) were also determined by computer, as a check.
 
@@ -52,10 +52,16 @@ The groups S that are left are collected without isomorphic copies (equal standa
 python3 -B classes.py /tmp/classes 4 9 60 /tmp/run9/*.txt
 ```
 
-and then go through three stages (REDUCTION.md, Section 11): the conditions of Stage 1a, those of Stage 1c, and the enumeration of the fusion systems (Stage 2).
+The groups then go through three stages (REDUCTION.md, Section 11): the conditions of Stage 1a, those of Stage 1c, and the enumeration of the fusion systems (Stage 2).
 
 ```bash
 python3 -B run_stages.py /tmp/classes/classes.txt /tmp/stages 4 stages=1a,1c,2 nn=9
+```
+
+For order 3^10 a standard presentation takes much longer than Stages 1a and 1c, and for many groups `anupq` cannot compute it.  There `leftovers.py` replaces both commands: first Stages 1a and 1c for all groups, then invariants (`fps.g`), Stage 2 for one group with given invariants, and standard presentations only where they save time; the last file is a summary.
+
+```bash
+python3 -B leftovers.py /tmp/left 4 /tmp/run10/*.txt name=run10
 ```
 
 | program | step |
@@ -64,9 +70,11 @@ python3 -B run_stages.py /tmp/classes/classes.txt /tmp/stages 4 stages=1a,1c,2 n
 | `blocks.g` | normal elementary abelian subgroups with two Jordan blocks (11.7, Lemma 8 and Theorem 8), used in Stages 1a and 1c |
 | `stage1c.g`, `crit.g`, `critz.g` | Stage 1c: conditions for single candidates, tests with Aut(S), the rank condition (11.1, 11.5) |
 | `elab310.g` | abelian candidates (11.2) |
-| `closures3.g` | the groups O^{3'}(Aut_F(P)) for \|N_S(P):P\| = 3 without the group Out(P) (11.3) |
+| `closures3.g`, `closures9.g` | the groups O^{3'}(Aut_F(P)) for \|N_S(P):P\| = 3 and 9 without the group Out(P) (11.3) |
+| `autclass2.g` | Aut(P) for special groups P of large rank (11.9) |
 | `tree.g` | the enumeration for one group Aut_F(S), essential subgroups in decreasing order (11.4) |
 | `saturation.g` | the saturation test with few subgroups (11.6, Theorem 7) |
+| `stage2_part.g`, `merge_parts.py` | Stage 2 for one group with many groups Aut_F(S), divided into parts that run at the same time |
 
 ## Tests
 
@@ -86,6 +94,8 @@ The proofs in [`REDUCTION.md`](REDUCTION.md) do not depend on this program.
 | The saturation test of 11.6 against the complete test of the package, on all systems that are tested in the enumeration for the groups with known systems (`validation/sat_compare.g`) | orders 3^4, ..., 3^7: 289 systems (241 saturated), no difference; 3^8 is running: 195 systems (87 saturated) so far, no difference so far |
 | Stages 1a, 1c and 2 on the Sylow 3-subgroup (order 3^10) of PSL_5(3) | 2 systems, those of PSL_5(3) and PSL_5(3):2; 65 groups Aut_F(S), 2 minutes |
 | The same for PSU_5(3) | 2 systems, those of PSU_5(3) and PSU_5(3):2; 107 groups Aut_F(S), 5 minutes |
+| `closures9.g` against the earlier method, all subgroups of this kind in the groups of order 3^6, ..., 3^9 with known systems | 13 classes of subgroups in 5 groups so far (the last group is still running), no difference |
+| `autclass2.g` against `AutPGrp`: the groups P of order 3^3, ..., 3^6 and rank at most 5 with 1 ≠ Φ(P) ≤ Z(P) elementary abelian | \|Aut(P)\| is the same for the 109 groups for which the method applies |
 | Lemma 8 on all groups of order 3^5 and 3^6 with two Jordan blocks (17 groups): the subgroups that it excludes have no possible group Aut_F(P) | true |
 | Conditions (AB), (J), (Z) and the module tests on the essential subgroups of all known systems (`validation/ab_known.g`) | no exception |
 | The groups T of 11.2 in GL_8(3) against an independent list (`validation/gl78_classes.g`) | the 32 groups K of the table belong to the 21 classes of the list |

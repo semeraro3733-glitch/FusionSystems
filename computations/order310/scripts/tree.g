@@ -361,3 +361,12 @@ if not IsBound( S1_FFBOld ) then   # (the function of the package)
     MakeReadWriteGlobal( "FS_FusionSystemsForBorel" );
 fi;
 FS_FusionSystemsForBorel := S1_TreeForBorel;;
+
+# Out_F(P) = Aut_F(P) / Inn(P) for the descriptions is formed inside Aut_F(P).  (FS38_OutDesc of order38/scripts/stage2.g takes the image in Out(P), and the factor group
+# of the whole of Aut(P), not needed anywhere else in this program, can take some minutes: |P| = 3^9, |Aut(P)| = 17406027729792.)
+FS38_OutDesc := function( A, P )
+    local h, O;
+    h := FS_AutHandle( P ); O := Image( NaturalHomomorphismByNormalSubgroup( ClosureGroup( h.inn, A ), h.inn ) );
+    if Size( O ) <= 2000 and Size( O ) <> 1024 then return StructureDescription( O ); fi;
+    return Concatenation( "order ", String( Size( O ) ) );
+end;;
