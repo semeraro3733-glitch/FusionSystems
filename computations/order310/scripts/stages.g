@@ -38,15 +38,24 @@ Read( "closures3.g" );;
 # the enumeration for one Borel subgroup, essential subgroups in decreasing order, with the saturation test of saturation.g
 Read( "saturation.g" );; Read( "tree.g" );;
 # single candidates: the module tests for |N_S(P):P| at least 9; the rank condition; Stage 1c
-Read( "crit.g" );; Read( "critz.g" );; Read( "stage1c.g" );;
+Read( "crit.g" );; Read( "critz.g" );; Read( "blocks.g" );; Read( "stage1c.g" );;
 # For |S| = 3^10 the group T = N_S(E)/E can be 3^{1+2}_- = 9:3, the Sylow 3-subgroup of L_2(8):3 (on E/Phi(E) of order 3^7); this type is not known to
 # FS38_SylowType, because it is not possible for |S| < 3^10.
 S1_SylowTypeOld := FS38_SylowType;; S1_RequiredDivisorOld := FS38_RequiredDivisor;;
 FS38_SylowType := function( Q ) local t; t := S1_SylowTypeOld( Q ); if t = fail and Size( Q ) = 27 and not IsAbelian( Q ) and Exponent( Q ) = 9 then return "3^{1+2}_-"; fi; return t; end;;
 FS38_RequiredDivisor := function( type ) if type = "3^{1+2}_-" then return 7; fi; return S1_RequiredDivisorOld( type ); end;;
+# Lemma 8 and Theorem 8 (blocks.g) before the tests of the candidates:  a subgroup that does not contain V is not essential in any saturated system on S, so it can be left out of
+# the list of Gautam's theorem;  this also avoids the automorphism groups of large subgroups like 3^{1+2}_+ x 3^6
+S1_CandidatesOld := FS38_Candidates;;
+FS38_Candidates := function( X ) local c; c := S1_CandidatesOld( X ); if ForAny( S1_Blocks( X ), r -> r.blocks >= 2 ) then c := Filtered( c, P -> not S1_L8( X, P ) ); fi; return c; end;;
 # the candidates of Stage 1a are computed once for each group
 S1_CheapInner := FS38_Cheap;; S1_Memo := fail;;
-FS38_Cheap := function( X ) if S1_Memo <> fail and IsIdenticalObj( S1_Memo[1], X ) then return S1_Memo[2]; fi; S1_Memo := [ X, S1_CheapInner( X ) ]; return S1_Memo[2]; end;;
+FS38_Cheap := function( X )
+    local r;
+    if S1_Memo <> fail and IsIdenticalObj( S1_Memo[1], X ) then return S1_Memo[2]; fi;
+    if S1_T8( X ) then r := rec( status := "reject", reason := "two Jordan blocks on Z(M), |M:Z(M)| = 9 (T8)" ); else r := S1_CheapInner( X ); fi;
+    S1_Memo := [ X, r ]; return r;
+end;;
 S1_Line := function( file, line ) local o; o := OutputTextFile( file, true ); SetPrintFormattingStatus( o, false ); PrintTo( o, line, "\n" ); CloseStream( o ); end;;
 S1_Stage2 := function( i, name, S )
     local r, f, k, st;

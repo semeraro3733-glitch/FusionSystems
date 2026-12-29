@@ -27,8 +27,19 @@
 ##  in the package at FS_MaxenoughCoprimeCandidates).  The condition N_K(T)^(v_0 c) <= Res does not depend on c, because c normalises T Q.
 ##  All computations are made in W/Inn(P), or in U Res/Inn(P) if W is not soluble, as pc groups.
 ##
+##  Symmetry and exactness (REDUCTION.md, 11.4).  G_0 := N_Aut(S)(Aut_F(S)) acts on the systems with this group Aut_F(S).  A system F is described by f(j) = Aut_F(P_j)
+##  for j in J and f(j) = "none" for the other j.  Order these functions by the first place where they differ: a group is smaller than "none", and groups are ordered
+##  as in the list of candidates, which depends only on the choices made before.  It is enough to find the smallest member of each orbit of G_0:
+##  (V)  at P_j, choice A:  dropped if some g in G_0 fixes the groups chosen so far and the class j and maps A to a group before A in the list;
+##  (C)  at P_j, choice "a group":  dropped if some g in G_0 fixes the groups chosen so far and maps the class j to a class i < j;
+##  (L)  at a leaf with the set C of chosen classes:  dropped if some g in G_0 maps C to C', the first place i where C and C' differ is in C', and for the chosen classes
+##       before i the list of candidates had only one member;
+##  (X)  a leaf whose choices are not the function f of the system F that they generate is dropped (F is found at the leaf of its own function f):  some P_k is F-conjugate to a chosen
+##       P_i, |N_S(P_k)| = |N_S(P_i)| and k is not chosen, or Aut_F(P_i) is larger than the chosen group, or P_i is not F-centric or not fully normalised.
+##  Two leaves that are left are isomorphic only if an element of G_0 maps the set C of the first one to that of the second one and the orders of the groups agree;
+##  the isomorphism test of the package is used only for such pairs.
 if not IsBound( S1_T_INFO ) then S1_T_INFO := false; fi;
-S1_TStat := rec( nodes := 0, leaves := 0, tested := 0, cands := 0, big := 0 );;
+S1_TStat := rec( nodes := 0, leaves := 0, tested := 0, cands := 0, big := 0, dropC := 0, dropL := 0, dropX := 0, iso := 0 );;
 S1_TSay := function( arg ) if S1_T_INFO then CallFuncList( Print, Concatenation( [ "#T " ], arg, [ "\n" ] ) ); fi; end;;
 
 S1_TGens := function( G ) if IsPcGroup( G ) then return List( Pcgs( G ), y -> y ); else return GeneratorsOfGroup( G ); fi; end;;
@@ -198,7 +209,7 @@ S1_TSym := function( S, F0, borel )
 end;;
 
 S1_TreeForBorel := function( S, borel, proto, classcands, opts )
-    local t0, h, F0, Pess, Pinv, Pidx, i, P, SdS, n, ord, th, D, sym, clhom, results, walk, kept, F, theta, st;
+    local t0, h, F0, Pess, Pinv, Pidx, i, P, SdS, n, ord, th, D, sym, clhom, results, walk, kept, F, theta, st, Pi, PiL, pats, nS, dropL, dropX, G;
     if PrimePGroup( S ) <> 3 or not opts.OpTriv or not opts.pPerfect then return S1_FFBOld( S, borel, proto, classcands, opts ); fi;
     t0 := Runtime(); h := FS_AutHandle( S ); FS_RealizeBorel( borel );
     F0 := FusionSystem( S, borel.gens, [], [] ); F0!.cpl := FS_ComplementDataOfBorel( S, borel );
@@ -236,7 +247,38 @@ S1_TreeForBorel := function( S, borel, proto, classcands, opts )
         if fail in clhom then Error( "S1_TreeForBorel: action on the classes" ); fi;
         clhom := GroupHomomorphismByImagesNC( sym.G, SymmetricGroup( n ), i, clhom );
     fi;
-    results := []; st := rec( nodes := 0, leaves := 0, tested := 0, cands := 0 );
+    results := []; pats := []; st := rec( nodes := 0, leaves := 0, tested := 0, cands := 0, dropC := 0, dropL := 0, dropX := 0, iso := 0 );
+    nS := List( Pess, P -> Size( Normalizer( S, P ) ) );
+    # the group of permutations of the classes, and the elements that are used for (L)
+    if sym = fail then Pi := Group( () ); PiL := []; else
+        Pi := Image( clhom ); if Size( Pi ) <= 3000 then PiL := Filtered( AsList( Pi ), y -> not IsOne( y ) ); else PiL := Concatenation( GeneratorsOfGroup( Pi ), List( [ 1 .. 1000 ], y -> PseudoRandom( Pi ) ) ); fi;
+    fi;
+    dropL := function( chosen )
+        local C, one, y, D1, i0;
+        C := Set( chosen, c -> c.j ); one := List( Filtered( chosen, c -> not c.one ), c -> c.j ); if Length( one ) = 0 then one := n + 1; else one := Minimum( one ); fi;
+        for y in PiL do
+            D1 := OnSets( C, y ); if D1 = C then continue; fi;
+            i0 := Minimum( Difference( Union( C, D1 ), Intersection( C, D1 ) ) );
+            if i0 in D1 and i0 <= one then return true; fi;
+        od;
+        return false;
+    end;
+    # true: F is not saturated (a chosen subgroup is not F-centric or not fully normalised), or the choices are not the function f of F (F is found elsewhere)
+    dropX := function( F, chosen )
+        local C, c, m, comp, k, P;
+        C := Set( chosen, c -> c.j );
+        for c in chosen do
+            m := FS_NodeOf( F, c.P )[1];
+            comp := FS_ComponentWithStop( F, m, node -> not node.centric or node.nS > nS[ c.j ] );
+            if comp = fail then return true; fi;
+            for k in [ 1 .. n ] do
+                if not k in C and Size( Pess[k] ) = Size( c.P ) and nS[k] = nS[ c.j ] and FS_NodeOf( F, Pess[k] )[1] in comp then return true; fi;
+            od;
+            P := F!.nodes[m].rep;
+            if Size( FS_AutSubgroup( FS_AutHandle( P ), Concatenation( FS_AutSGenerators( F, P ), FS_AutFGeneratorsOfNode( F, m ) ) ) ) <> c.size then return true; fi;
+        od;
+        return false;
+    end;
     walk := function( j, chosen, Sym )
         local x, Dj, h0, res, Res, c, gens, perms, SymJ, idx, seen, o, k, A, ga, St, del, pos, invP;
         # can the focal subgroup be S?
@@ -244,14 +286,25 @@ S1_TreeForBorel := function( S, borel, proto, classcands, opts )
         if j > n then
             st.leaves := st.leaves + 1;
             if Length( chosen ) = 0 then return; fi;
+            if dropL( chosen ) then st.dropL := st.dropL + 1; return; fi;
             F := FusionSystem( S, borel.gens, List( chosen, c -> c.P ), List( chosen, c -> c.gens ) ); F!.cpl := F0!.cpl;
             if not IsPPerfectFusionSystem( F ) or not IsOpFTrivial( F ) then return; fi;
+            if dropX( F, chosen ) then st.dropX := st.dropX + 1; return; fi;
             st.tested := st.tested + 1; res := S1_SatClosed( F );
-            if res[1] then SetIsSaturated( F, true ); Add( results, F ); else Info( InfoFusionSystems, 3, "    not saturated: ", res[2] ); fi;
+            if res[1] then
+                # (a new object without the data of the saturation test)
+                F := FusionSystem( S, borel.gens, List( chosen, c -> c.P ), List( chosen, c -> c.gens ) ); F!.cpl := F0!.cpl; SetIsSaturated( F, true );
+                Add( results, F ); Add( pats, [ Set( chosen, c -> c.j ), List( chosen, c -> [ c.j, c.size ] ) ] );
+            else Info( InfoFusionSystems, 3, "    not saturated: ", res[2] ); fi;
             return;
         fi;
         st.nodes := st.nodes + 1;
         walk( j + 1, chosen, Sym );
+        # (C)
+        if Sym <> fail then
+            gens := S1_TGens( Sym ); perms := List( gens, g -> ImageElm( clhom, g ) );
+            if ForAny( perms, p -> j^p <> j ) and Minimum( Orbit( Group( perms ), j ) ) < j then st.dropC := st.dropC + 1; return; fi;
+        fi;
         x := theta( j ); Dj := x.D; h0 := Dj.h;
         if Dj.kind = "closures" and Length( Dj.K ) = 0 then return; fi;
         res := S1_TRes( F0, borel, chosen, Pess[j] );
@@ -282,14 +335,24 @@ S1_TreeForBorel := function( S, borel, proto, classcands, opts )
             A := c.group( c.list[k] ); ga := GeneratorsOfGroup( A );
             gens := List( ga, h0.from ); if not x.id then gens := List( gens, a -> FS_TransportAut( a, x.map ) ); fi;
             if SymJ = fail then St := fail; elif perms = fail then St := SymJ; else St := Stabilizer( SymJ, k, S1_TGens( SymJ ), perms, OnPoints ); fi;
-            walk( j + 1, Concatenation( chosen, [ rec( j := j, P := Pess[j], gens := gens, size := Size( A ),
+            walk( j + 1, Concatenation( chosen, [ rec( j := j, P := Pess[j], gens := gens, size := Size( A ), one := Length( c.list ) = 1,
                   foc := Concatenation( List( gens, a -> List( GeneratorsOfGroup( Pess[j] ), y -> y^-1 * ImagesRepresentative( a, y ) ) ) ) ) ] ), St );
         od;
     end;
     if sym = fail then walk( 1, [], fail ); else walk( 1, [], sym.G ); fi;
-    kept := []; for F in results do if not ForAny( kept, G -> IsIsomorphicFusionSystems( F, G ) ) then Add( kept, F ); fi; od;
-    Info( InfoFusionSystems, 1, "  tree: ", st.nodes, " nodes, ", st.cands, " candidates, ", st.leaves, " leaves, ", st.tested, " systems tested, ", Length( results ), " saturated, ", Length( kept ), " isomorphism classes (", Runtime() - t0, " ms)" );
-    for i in [ "nodes", "leaves", "tested", "cands" ] do S1_TStat.( i ) := S1_TStat.( i ) + st.( i ); od;
+    kept := [];
+    for i in [ 1 .. Length( results ) ] do
+        G := false;
+        for F in kept do
+            if Collected( List( pats[i][2], y -> [ Size( Pess[ y[1] ] ), y[2] ] ) ) <> Collected( List( pats[F][2], y -> [ Size( Pess[ y[1] ] ), y[2] ] ) ) then continue; fi;
+            if sym <> fail and pats[i][1] <> pats[F][1] and RepresentativeAction( Pi, pats[i][1], pats[F][1], OnSets ) = fail then continue; fi;
+            st.iso := st.iso + 1; if IsIsomorphicFusionSystems( results[i], results[F] ) then G := true; break; fi;
+        od;
+        if not G then Add( kept, i ); fi;
+    od;
+    kept := results{ kept };
+    Info( InfoFusionSystems, 1, "  tree: ", st.nodes, " nodes, ", st.cands, " candidates, ", st.leaves, " leaves, ", st.tested, " systems tested (dropped: C ", st.dropC, ", L ", st.dropL, ", X ", st.dropX, "), ", Length( results ), " saturated, ", st.iso, " isomorphism tests, ", Length( kept ), " isomorphism classes (", Runtime() - t0, " ms)" );
+    for i in [ "nodes", "leaves", "tested", "cands", "dropC", "dropL", "dropX", "iso" ] do S1_TStat.( i ) := S1_TStat.( i ) + st.( i ); od;
     return kept;
 end;;
 
