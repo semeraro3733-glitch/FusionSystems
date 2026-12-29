@@ -52,6 +52,8 @@ q > p of p (p at least 5 for the second family), with one class of essential sub
 contains the members of the first family of order 3^10.  The two families are complete: every saturated fusion system F on S with O_p(F) = 1, in which every essential
 subgroup E is abelian and not normal in S and |N_S(E)/E| > p, belongs to one of them, apart from seven fusion systems on two groups of order 5^8.
 
+The order 3^10 is in progress: [`computations/order310`](computations/order310/README.md) contains a proof that only the groups of some explicit lists have to be considered, and the state of the computation.
+
 ## Where to find what
 
 | you want to | look here |

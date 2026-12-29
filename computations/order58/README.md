@@ -93,8 +93,8 @@ essential subgroup of maximal order must be found by the test with the automorph
 | S_1 (nine systems of van Beek) and S_w | 13 | 13 |
 | total | 453, no failure | 470, no failure |
 
-The rules (N1)-(N10) are checked separately (`scripts/check_natural.g`): for every known system the program must accept the set of all essential subgroups.  This was done for 1 588 systems on 447 groups of the
-orders 5^3 to 5^8 and 7^3 to 7^6 (logs `validation/natural_*.out`), without a failure, and the inequalities in the rules (N3), (N6) and (N7) were also tested with the true group Aut_F(S) for all invariant subgroups.  A second program for the rules (N8)-(N10)
+The rules (N1)-(N10) are checked separately (`scripts/check_natural.g`): for every known system the program must accept the set of all essential subgroups.  This was done for 1 598 systems of the
+orders 5^3 to 5^8 and 7^3 to 7^6, among them the 900 products of two systems on 5^4#7 (logs `validation/natural_*.out`), without a failure, and the inequalities in the rules (N3), (N6) and (N7) were also tested with the true group Aut_F(S) for all invariant subgroups.  A second program for the rules (N8)-(N10)
 (`scripts/natural_second.g`, written independently by one of the helper sessions) also accepts all known systems, and gives the same result on the groups for which it was run.  One warning: rule (N9) does not apply to any class of essential subgroups of the known systems, so these systems do not test it.  It is checked by its proof, by
 the second program, and by the enumeration for some of the groups that it rejects.  The tests with Aut(S), after these rules, are checked with `scripts/check_1b58.g`: every essential subgroup must be left.  The faster
 functions of `scripts/fast58.g` gave the same result as the older ones on 218 groups, and the checks on known systems were repeated with them, without a failure.

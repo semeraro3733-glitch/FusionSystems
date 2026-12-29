@@ -1,0 +1,18 @@
+# 7^6 #262: 142 systems, 16 classes of essential subgroups [ [ 5, 1, [ 2, 1, 1 ], [ 2, 1 ], true ], [ 5, 1, [ 2, 1, 1 ], [ 2, 1 ], true ], [ 5, 1, [ 2, 1, 1 ], [ 2, 1 ], true ], [ 5, 1, [ 2, 1, 1 ], [ 2, 1 ], true ], [ 5, 1, [ 2, 1, 1 ], [ 2, 1 ], true ], [ 5, 1, [ 2, 1, 1 ], [ 2, 1 ], true ], [ 5, 1, [ 2, 1, 1 ], [ 2, 1 ], true ], [ 5, 1, [ 2, 1, 1 ], [ 2, 1 ], true ], [ 5, 1, [ 2, 1, 1 ], [ 2, 1 ], true ], [ 5, 1, [ 2, 1, 1 ], [ 2, 1 ], true ], [ 5, 1, [ 2, 1, 1 ], [ 2, 1 ], true ], [ 5, 1, [ 2, 1, 1 ], [ 2, 1 ], true ], [ 5, 1, [ 2, 1, 1 ], [ 2, 1 ], true ], [ 5, 1, [ 2, 1, 1 ], [ 2, 1 ], true ], [ 5, 1, [ 2, 1, 1 ], [ 2, 1 ], true ], [ 5, 1, [ 2, 1, 1 ], [ 2, 1 ], true ] ], 142 systems test (N1)
+TORUS 7_6: classes with (N8) 16, with |T| = p^2 0, failures 0
+TOTAL 7_6: groups 1, systems 142, failures 0; essential classes which test (N1): 1223, pairs excluded by (N2): 0, systems with equality in (N3): 0, systems which test (N4): 142; time 29158956
+# 7^6 #302: 10 systems, 2 classes of essential subgroups [ [ 4, 2, [ ], [ ], false ], [ 4, 2, [ ], [ ], false ] ], 0 systems test (N1)
+TORUS 7_6: classes with (N8) 0, with |T| = p^2 0, failures 0
+TOTAL 7_6: groups 1, systems 10, failures 0; essential classes which test (N1): 0, pairs excluded by (N2): 0, systems with equality in (N3): 0, systems which test (N4): 0; time 2119
+# 7^6 #773: 5 systems, 3 classes of essential subgroups [ [ 5, 1, [ 2, 2 ], [ 1 ], false ], [ 5, 1, [ 2, 1 ], [ 2 ], false ], [ 5, 1, [ 2, 1 ], [ 2 ], false ] ], 0 systems test (N1)
+TORUS 7_6: classes with (N8) 0, with |T| = p^2 0, failures 0
+TOTAL 7_6: groups 1, systems 5, failures 0; essential classes which test (N1): 0, pairs excluded by (N2): 0, systems with equality in (N3): 0, systems which test (N4): 5; time 2511
+# 7^6 #780: 8 systems, 2 classes of essential subgroups [ [ 5, 1, [ 2, 2 ], [ 1 ], false ], [ 4, 2, [ ], [ ], false ] ], 0 systems test (N1)
+TORUS 7_6: classes with (N8) 0, with |T| = p^2 1, failures 0
+TOTAL 7_6: groups 1, systems 8, failures 0; essential classes which test (N1): 0, pairs excluded by (N2): 0, systems with equality in (N3): 8, systems which test (N4): 0; time 4086
+# 7^6 #794: 79 systems, 9 classes of essential subgroups [ [ 5, 1, [ 5 ], [ 5 ], false ], [ 2, 1, [ 2 ], [ 2 ], true ], [ 2, 1, [ 2 ], [ 2 ], true ], [ 2, 1, [ 2 ], [ 2 ], true ], [ 2, 1, [ 2 ], [ 2 ], true ], [ 2, 1, [ 2 ], [ 2 ], true ], [ 2, 1, [ 2 ], [ 2 ], true ], [ 2, 1, [ 2 ], [ 2 ], true ], [ 3, 1, [ 2 ], [ 1 ], true ] ], 79 systems test (N1)
+TORUS 7_6: classes with (N8) 8, with |T| = p^2 0, failures 0
+TOTAL 7_6: groups 1, systems 79, failures 0; essential classes which test (N1): 319, pairs excluded by (N2): 0, systems with equality in (N3): 8, systems which test (N4): 25; time 1590992
+# 7^6 #807: 29 systems, 8 classes of essential subgroups [ [ 2, 1, [ 2 ], [ 2 ], true ], [ 2, 1, [ 2 ], [ 2 ], true ], [ 2, 1, [ 2 ], [ 2 ], true ], [ 2, 1, [ 2 ], [ 2 ], true ], [ 2, 1, [ 2 ], [ 2 ], true ], [ 2, 1, [ 2 ], [ 2 ], true ], [ 5, 1, [ 2 ], [ 2 ], false ], [ 5, 1, [ 4 ], [ 1 ], false ] ], 27 systems test (N1)
+TORUS 7_6: classes with (N8) 6, with |T| = p^2 0, failures 0
+TOTAL 7_6: groups 1, systems 29, failures 0; essential classes which test (N1): 111, pairs excluded by (N2): 0, systems with equality in (N3): 3, systems which test (N4): 29; time 449023
