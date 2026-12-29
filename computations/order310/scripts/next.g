@@ -25,10 +25,11 @@ NX_Residual := function( P, a )
 end;;
 # (R5): the largest subgroup of the intersection of the candidates that is invariant under Aut(S) and all Aut(P)
 NX_R5 := function( cands, S, aS )
-    local X, X0, c, ar, auts, a, img, ch;
+    local X, X0, c, ar, auts, a, img, ch, elab;
     X := S; for c in cands do X := Intersection( X, c.E ); od;
     if Size( X ) = 1 or IsBound( aS.deferred ) then return false; fi;
     if ForAny( cands, c -> c.elab and c.E <> X ) then return false; fi;       # P elementary abelian: only P itself is invariant under Aut( P )
+    elab := ForAny( cands, c -> c.elab );         # then X = P for the elementary abelian candidate P, and no proper subgroup of X is allowed
     auts := Concatenation( aS.glAutos, aS.agAutos );
     for c in cands do
         if c.elab then continue; fi;
@@ -44,7 +45,10 @@ NX_R5 := function( cands, S, aS )
         X0 := X;
         for a in auts do
             img := SubgroupNC( S, List( GeneratorsOfGroup( X ), x -> ImagesRepresentative( a, x ) ) );
-            if not IsSubset( img, X ) then X := Intersection( X, img ); fi;
+            if not IsSubset( img, X ) then
+                if elab then return false; fi;
+                X := Intersection( X, img );
+            fi;
             if Size( X ) = 1 then return false; fi;
         od;
     until Size( X ) = Size( X0 );
