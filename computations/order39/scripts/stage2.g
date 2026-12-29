@@ -69,6 +69,9 @@ if FS39_USE_OUTDATA_SMALLER then Read( FS39_Path( "scripts/outdata_smaller.g" ) 
 if not IsBound( FS39_AUTCACHE ) then FS39_AUTCACHE := true; fi;
 Read( FS39_Path( "scripts/autcache.g" ) );
 if not IsBound( FS39_UResult ) then FS39_UResult := fail; fi;
+# FS39_BorelFilter( S, proto, classcands ): fail, or a function ( S, Kbar ) -> true/false for the borelFilter hook of the
+# setup (necessary conditions for Out_F(S)); not used for the order 3^9, see ../../order310/scripts/borels.g
+if not IsBound( FS39_BorelFilter ) then FS39_BorelFilter := fail; fi;
 # rule (R3a) of Stage 1a and of the filters only with the characteristic check (scripts/r3a_rule.g,
 # from 23 November 2026, about 10:00 UTC; read last, after every file which reads reduce.g)
 Read( FS39_Path( "scripts/r3a_rule.g" ) );
@@ -370,6 +373,7 @@ FS39_Stage2 := function( S, name, logfile, ckfile )
                 fi;
             fi;
             if FS39_UResult <> fail and FS39_UResult.ok then Error( "FS39_UTEST_OK" ); fi;
+            if FS39_BorelFilter <> fail then return FS39_BorelFilter( S, proto, classcands ); fi;
             return fail;
         end;
         uold := BreakOnError; BreakOnError := false;
