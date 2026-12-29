@@ -83,9 +83,11 @@ S1_SatClosed := function( F )
     # S on the conjugates of the E_i
     conj := List( FS_EssentialSConjugates( F ), l -> List( l, r -> r.grp ) ); pc := FS_PcgsOf( S );
     acts := List( conj, function( l )
-        local ims;
+        local ims, keys, nr;
         if Length( l ) = 1 then return fail; fi;
-        ims := List( pc, x -> PermList( List( l, U -> Position( l, ConjugateSubgroup( U, x ) ) ) ) );
+        # (positions are found by the keys of the subgroups: a small E_i can have thousands of conjugates)
+        keys := List( l, U -> FS_KeyOf( S, U ) ); nr := [ 1 .. Length( l ) ]; SortParallel( keys, nr );
+        ims := List( pc, x -> PermList( List( l, U -> nr[ PositionSorted( keys, FS_KeyOf( S, ConjugateSubgroup( U, x ) ) ) ] ) ) );
         return GroupHomomorphismByImagesNC( S, Group( ims ), pc, ims );
     end );
     queue := [ FS_NodeOf( F, S )[1] ]; done := [];

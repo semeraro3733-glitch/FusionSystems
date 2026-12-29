@@ -31,10 +31,12 @@ FS39_CharacteristicSubgroupTestCands := function( cands, S )
     fi; od;
     return S1_CharTestOld( cands, S );
 end;;
+# Aut(P) for special groups P of rank at least 6 without AutPGrp
+Read( "autclass2.g" );;
 # abelian candidates (rank 7 and 8, and those that are not normal in S)
 Read( "elab310.g" );;
 # candidates P with |N_S(P):P| = 3 that are not elementary abelian: without Out(P)
-Read( "closures3.g" );;
+Read( "closures3.g" );; Read( "closures9.g" );;
 # the enumeration for one Borel subgroup, essential subgroups in decreasing order, with the saturation test of saturation.g
 Read( "saturation.g" );; Read( "tree.g" );;
 # single candidates: the module tests for |N_S(P):P| at least 9; the rank condition; Stage 1c
@@ -48,12 +50,19 @@ FS38_RequiredDivisor := function( type ) if type = "3^{1+2}_-" then return 7; fi
 # the list of Gautam's theorem;  this also avoids the automorphism groups of large subgroups like 3^{1+2}_+ x 3^6
 S1_CandidatesOld := FS38_Candidates;;
 FS38_Candidates := function( X ) local c; c := S1_CandidatesOld( X ); if ForAny( S1_Blocks( X ), r -> r.blocks >= 2 ) then c := Filtered( c, P -> not S1_L8( X, P ) ); fi; return c; end;;
+# The module tests of crit.g for a candidate P with |N_S(P):P| at least 9 before its characteristic subgroups and Aut(P) are computed (80-90% of the time of Stage 1a was
+# spent there, mostly for candidates that Stage 1c excludes by these tests in some milliseconds).  A subgroup that fails them is not essential in any saturated system on S.
+S1_Group := fail;; S1_EarlyOld := FS38_ExtraEarlyOrderTest;;
+FS38_ExtraEarlyOrderTest := function( E, type )
+    if S1_Group <> fail and type <> "C3" and CR_Excluded( S1_Group, E ) <> "" then return true; fi;
+    return S1_EarlyOld <> false and S1_EarlyOld( E, type );
+end;;
 # the candidates of Stage 1a are computed once for each group
 S1_CheapInner := FS38_Cheap;; S1_Memo := fail;;
 FS38_Cheap := function( X )
-    local r;
+    local r, old;
     if S1_Memo <> fail and IsIdenticalObj( S1_Memo[1], X ) then return S1_Memo[2]; fi;
-    if S1_T8( X ) then r := rec( status := "reject", reason := "two Jordan blocks on Z(M), |M:Z(M)| = 9 (T8)" ); else r := S1_CheapInner( X ); fi;
+    if S1_T8( X ) then r := rec( status := "reject", reason := "two Jordan blocks on Z(M), |M:Z(M)| = 9 (T8)" ); else old := S1_Group; S1_Group := X; r := S1_CheapInner( X ); S1_Group := old; fi;
     S1_Memo := [ X, r ]; return r;
 end;;
 S1_Line := function( file, line ) local o; o := OutputTextFile( file, true ); SetPrintFormattingStatus( o, false ); PrintTo( o, line, "\n" ); CloseStream( o ); end;;

@@ -434,13 +434,14 @@ end;;
 ##  here this is avoided when the answer is a list of closures.  (FS39_PECOriginal is the package function in the wrapper of
 ##  ../../order39/scripts/stage2.g, which records the calls for the U-test.)
 ##
+S1_ClosuresFor := function( S, P ) if Index( Normalizer( S, P ), P ) = 3 then return S1_Closures3( S, P ); fi; return fail; end;;    # extended in closures9.g
 if not IsBound( S1_PECPackage ) then S1_PECPackage := FS39_PECOriginal; fi;
 FS39_PECOriginal := function( arg )
     local S, P, h, T, user, res, H;
     S := arg[1]; P := arg[2]; user := fail;
     if Length( arg ) > 2 and IsBound( arg[3].candidates ) and PrimePGroup( S ) = 3 then
         if IsElementaryAbelian( P ) then user := arg[3].candidates( S, P );
-        elif Index( Normalizer( S, P ), P ) = 3 then user := S1_Closures3( S, P ); fi;
+        else user := S1_ClosuresFor( S, P ); fi;
     fi;
     if user <> fail and IsRecord( user ) and IsBound( user.kind ) and user.kind = "closures" then
         h := FS_AutHandle( P ); T := ClosureGroup( h.inn, FS_AutSubgroup( h, FS_AutomizerGenerators( S, P ) ) );
