@@ -24,4 +24,5 @@ for dir in DIRS do for x in FusionResultsGroups( dir ) do
     Print( "R ", dir, " ", x[1], " known ", x[2], " found ", Length( r.descriptions ), " incomplete ", r.incomplete, " Borel ", r.nborel, " ", ok, " ", Runtime() - t, " ms\n" );
 od; od;
 Print( "END ", tot, " groups, ", bad, " differences\n" );
+Print( "STAT tree.g ", S1_TStat, "\nSTAT borels.g ", S1_BStat, "\n" );      # (pre: groups Aut_F(S) rejected by tree.g before the enumeration; borels.g has already removed them)
 QUIT;

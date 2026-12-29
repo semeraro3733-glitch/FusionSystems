@@ -72,7 +72,7 @@ S1_Class2Solve := function( D, c, ALL )
         for tries in [ 1 .. Minimum( 200, 3^e ) ] do x := v0 + List( [ 1 .. e ], i -> Random( F ) ) * N; if ok( x ) then return rec( dim := e, g := mat( x, 0 ) ); fi; od;
     fi;
     if e > S1_C2_MAXDIM then return fail; fi;
-    # all elements of the space, as sums y + z;  first two entries of g k^T = 1, then the complete equation
+    # all elements of the space, as sums y + z;  first the entry (1,1) of g k^T = 1, then the complete equation
     res := []; one := One( F ); i := QuoInt( e, 2 ); r1 := [ 1 .. d ]; r2 := [ d^2 + 1 .. d^2 + d ];
     L1 := [ v0 ]; for x in N{[ 1 .. i ]} do L1 := Concatenation( L1, List( L1, y -> y + x ), List( L1, y -> y - x ) ); od;
     L2 := [ 0 * v0 ]; for x in N{[ i+1 .. e ]} do L2 := Concatenation( L2, List( L2, y -> y + x ), List( L2, y -> y - x ) ); od;
@@ -148,6 +148,7 @@ end;;
 ##  * A_V soluble: a pc group with a pcgs through the elementary abelian group of the |W|^d central automorphisms;
 ##  * otherwise, P of exponent 3: Aut(P) is the automorphism group of the Lie algebra L = V + W with the bracket of P (x + y + [x,y]/2 is the product of P;
 ##    here P is identified with L), so it acts linearly on L;  the model is the permutation group on the vectors of L that are not in W.
+##  * otherwise, P of exponent 9:  a permutation group on elements of P (the nice monomorphism of GAP for groups of automorphisms).
 S1_Class2Handle := function( P, r )
     local F, D, d, n, h, A, ind, H, iso, pch, s, lifts, gens, pc, rel, f, col, i, j, k, ex, G, pcs, word, inv, cent, half, vecs, toL, fromL, lin, perm, pos, id9, cgens, m;
     F := GF( 3 ); D := r.D; d := D.d; n := D.n; cent := r.agAutos;
@@ -185,7 +186,12 @@ S1_Class2Handle := function( P, r )
         h.to := a -> PcElementByExponentsNC( pc, ex( a ) );
         h.from := function( x ) return MappedVector( ExponentsOfPcElement( pc, x ), gens ); end;
     else
-        if not D.exp3 then return fail; fi;
+        if not D.exp3 then                                                                       # (exponent 9: a permutation group on elements of P)
+            AssignNiceMonomorphismAutomorphismGroup( A, P ); f := NiceMonomorphism( A ); G := Image( f, A );
+            if Size( G ) <> r.size then Error( "S1_Class2Handle: size" ); fi;
+            h.ispc := false; h.nice := f; h.model := G; h.to := a -> ImagesRepresentative( f, a ); h.from := x -> PreImagesRepresentative( f, x );
+            h.inn := SubgroupNC( h.model, List( GeneratorsOfGroup( P ), g -> h.to( ConjugatorAutomorphismNC( P, g ) ) ) ); return h;
+        fi;
         half := 2 * One( F );                                                                    # 1/2 = 2 in GF(3)
         cgens := Concatenation( AsList( D.v ), AsList( D.w ) ); id9 := IdentityMat( d + n, F );
         # logarithm: product v_1^a_1 ... v_d^a_d w -> the element of L;  v_1^a_1 ... v_d^a_d = exp( sum a_i v_i + 1/2 sum_{i<j} a_i a_j [v_i,v_j] )

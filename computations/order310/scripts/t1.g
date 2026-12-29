@@ -1,7 +1,7 @@
 #############################################################################
 ##  t1.g   rule (T1): a candidate C with |N:C| = 3, N = N_S(C), such that some v in N - C satisfies |[C,v]| = 3, [C,v] <= Z(C).
 ##         Then every essential structure on C is small with V_C = 3^2, C = V_C x K; if C is not normal in S, then S is in list (3) or (5)
-##         of the reduction (helper A, REPORT M3, [B] and [F]), where all systems on S are determined.
+##         of the reduction: (T1'') in Section 8.3 of REDUCTION.md.
 ##
 T1_Small32 := function( N, C )
     local Z, x, Q, q, Z2, reps, c, v, com, gC, y, C1, M1;
