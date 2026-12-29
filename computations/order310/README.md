@@ -65,6 +65,7 @@ python3 -B run_stages.py /tmp/classes/classes.txt /tmp/stages 4 stages=1a,1c,2 n
 | `elab310.g` | abelian candidates (11.2) |
 | `closures3.g` | the groups O^{3'}(Aut_F(P)) for \|N_S(P):P\| = 3 without the group Out(P) (11.3) |
 | `tree.g` | the enumeration for one group Aut_F(S), essential subgroups in decreasing order (11.4) |
+| `saturation.g` | the saturation test with few subgroups (11.6, Theorem 7) |
 
 ## Tests
 
@@ -79,8 +80,10 @@ The proofs in [`REDUCTION.md`](REDUCTION.md) do not depend on this program.
 | Rule (T1'') on the small essential subgroups that are not normal in S (`validation/known_small.g`) | 1,143 subgroups (3^5, ..., 3^9), no exception |
 | Main list for 3^8: 1,063 pairs and the sets of the extension method | all known groups of case (1), \|S/E\| = 3, survive |
 | Main list for 3^9: 9,370 of the 15,350 pairs (types M, A, B, C, NM, ME) and the sets | all 13 known groups of case (1), \|S/E\| = 3, survive; the pairs of type D are still to be done |
-| Stage 1c on all groups of orders 3^5, ..., 3^9 with known systems | orders 3^5, ..., 3^8: all 37 groups are kept; 3^9: running |
-| Stage 2 with the new programs (Section 11) on the groups with known systems (`validation/tree_known.g`) | orders 3^4, ..., 3^7 (24 groups) and 15 of the 16 groups of order 3^8: the numbers of systems are the known ones; the last one and the order 3^9 are running |
+| Stages 1a and 1c on all groups of orders 3^5, ..., 3^9 with known systems | no group is rejected: all 37 groups of orders 3^5, ..., 3^8 and 50 of the 52 groups of order 3^9 are kept; for UT_3(27) and UT_3(3)^3 (class 2, so without a role for 3^10) Stage 1c was not finished |
+| Stage 2 with the new programs (Section 11) on the groups with known systems (`validation/tree_known.g`) | orders 3^4, ..., 3^8 (all 40 groups): the numbers of systems are the known ones; 3^9: not yet run |
+| The saturation test of 11.6 against the complete test of the package, on all systems that are tested in the enumeration for the groups with known systems (`validation/sat_compare.g`) | orders 3^4, 3^5: 46 systems (35 saturated), no difference; the larger orders are running, no difference so far |
+| Stages 1a, 1c and 2 on the Sylow 3-subgroup of PSL_5(3), of order 3^10 | 2 systems, those of PSL_5(3) and PSL_5(3):2; 65 groups Aut_F(S), 2 minutes |
 | Conditions (AB), (J), (Z) and the module tests on the essential subgroups of all known systems (`validation/ab_known.g`) | no exception |
 | The groups T of 11.2 in GL_8(3) against an independent list (`validation/gl78_classes.g`) | the 32 groups K of the table belong to the 21 classes of the list |
 | The tables of linear groups in the proofs of Theorems 5 and 6 (`validation/thm5_table.g`, `validation/elab.g`) | as stated in the text |
