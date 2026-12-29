@@ -120,7 +120,7 @@ surjectivity property.
 ## How it works
 
 **Essential subgroups.** By [Gautam, Theorem 3.6], every essential subgroup
-of a saturated fusion system on S is S-conjugate to one of the subgroups
+of a saturated fusion system F on S is F-conjugate to one of the subgroups
 C_S(xA/A), where A runs through the terms of a central series of S with
 factors of order *p* refining the lower central series and lying in [S,S],
 and xA through the elements of order *p* of S/A.  These candidates are
