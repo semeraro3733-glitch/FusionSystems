@@ -18,8 +18,8 @@
 ##  (3) A_j = K_j Res_j with K_j = O^3'(A_j) (Frattini argument), N_(K_j)(T_j) <= Res_j, and K_j is normalised by Res_j.
 ##  So A_j is one of finitely many groups that depend only on the choices made before, and F is found at a leaf of the tree with the branches
 ##  "P_j is not in J" and "Aut_F(P_j) = A" for the candidates A of (3).  Isomorphic systems may be dropped: the stabiliser of the choices made so
-##  far in N_Aut(S)(Aut_F(S)) acts on the candidates at P_j, and one candidate of each orbit is enough.  At the leaves the focal subgroup, O_3(F)
-##  and the saturation are tested with the functions of the package.
+##  far in N_Aut(S)(Aut_F(S)) acts on the candidates at P_j, and one candidate of each orbit is enough.  At the leaves the focal subgroup and O_3(F)
+##  are tested with the functions of the package, and the saturation with the test of saturation.g.
 ##
 ##  The candidates:  W = N_Aut(P)(T), K one of the closures (up to W-conjugacy), R = N_W(K).  The groups K^w, w in W, normalised by Res correspond
 ##  to the cosets R w fixed by Res, i.e. by a complement Q of T in Res (T is normal in W).  Let U = O_3(W).  If the orbit R U w is fixed by Q, then
@@ -246,7 +246,7 @@ S1_TreeForBorel := function( S, borel, proto, classcands, opts )
             if Length( chosen ) = 0 then return; fi;
             F := FusionSystem( S, borel.gens, List( chosen, c -> c.P ), List( chosen, c -> c.gens ) ); F!.cpl := F0!.cpl;
             if not IsPPerfectFusionSystem( F ) or not IsOpFTrivial( F ) then return; fi;
-            st.tested := st.tested + 1; res := FS_IsSaturatedWithReason( F );
+            st.tested := st.tested + 1; res := S1_SatClosed( F );
             if res[1] then SetIsSaturated( F, true ); Add( results, F ); else Info( InfoFusionSystems, 3, "    not saturated: ", res[2] ); fi;
             return;
         fi;

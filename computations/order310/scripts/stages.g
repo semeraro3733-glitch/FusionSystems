@@ -35,8 +35,8 @@ end;;
 Read( "elab310.g" );;
 # candidates P with |N_S(P):P| = 3 that are not elementary abelian: without Out(P)
 Read( "closures3.g" );;
-# the enumeration for one Borel subgroup, essential subgroups in decreasing order
-Read( "tree.g" );;
+# the enumeration for one Borel subgroup, essential subgroups in decreasing order, with the saturation test of saturation.g
+Read( "saturation.g" );; Read( "tree.g" );;
 # single candidates: the module tests for |N_S(P):P| at least 9; the rank condition; Stage 1c
 Read( "crit.g" );; Read( "critz.g" );; Read( "stage1c.g" );;
 # For |S| = 3^10 the group T = N_S(E)/E can be 3^{1+2}_- = 9:3, the Sylow 3-subgroup of L_2(8):3 (on E/Phi(E) of order 3^7); this type is not known to
